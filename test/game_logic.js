@@ -1,0 +1,256 @@
+// Logik-Test für GAME ohne Browser: node test/game_logic.js
+// Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const R=path.join(__dirname,'..');
+const src=['src/core.js','src/layout.js','src/data.js','src/story.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
+const FAKE=`
+const WORLD={anchor:()=>null};
+const CHARS=(()=>{const C={area:'hof',x:-4,z:-7.5,virt:true,goes:0,dos:0,log:[]};
+ const tick=()=>new Promise(r=>setImmediate(r));
+ C.avatarGo=async(a,x,z)=>{C.goes++;const d=Math.hypot(x-C.x,z-C.z);if(C.virt)CORE.offset+=d/3.5*1000;C.x=x;C.z=z;C.log.push('go '+a+' '+x.toFixed(1)+','+z.toFixed(1));await tick();return true};
+ C.avatarTravel=async to=>{const t=LAYOUT.travel.find(t=>t.from===C.area&&t.to===to);if(!t)return false;await C.avatarGo(C.area,t.at[0],t.at[1]);
+  CORE.emit('travel',{to});if(C.virt)CORE.offset+=800;C.area=to;C.x=t.arrive[0];C.z=t.arrive[1];C.log.push('reise '+to);await tick();return true};
+ C.avatarDo=async(anim,s)=>{C.dos++;if(C.virt)CORE.offset+=s*1000;C.log.push('do '+anim);await tick();return true};
+ C.avatarPos=()=>({area:C.area,x:C.x,z:C.z});C.npcPos=()=>null;return C})();`;
+function makeStore(){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},_m:m}}
+function boot(store,extra,noStory){
+ const ctx={console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
+ vm.createContext(ctx);
+ const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*$/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD})',ctx)}
+let fails=0,oks=0;
+const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const r1=v=>Math.round(v*10)/10;
+async function drain(E){const t0=Date.now();while(E.GAME.queue.length&&Date.now()-t0<8000){await new Promise(r=>setImmediate(r));E.GAME.update(.6)}E.GAME.update(.6)}
+function adv(E,sec){E.CORE.offset+=sec*1000;E.GAME.update(.6)}
+function rec(E){const ev={};for(const k of['toast','levelup','float','dialog','gift','fish:start','stall:sold','obj','objs','orders','npcs','daily','queue','job:start','job:done','panel','inv','coins','energy','xp','tip','area','scene','story','sleep','project','town','mayor','invest','election'])
+ E.CORE.on(k,d=>{(ev[k]=ev[k]||[]).push(d)});return ev}
+const toH=(E,h)=>{const t=E.CORE.time();E.CORE.offset+=((h-t.h+24)%24)*60000;E.GAME.update(.6)};
+function buyAt(E,key,rot,fin){const s=E.GAME.findSpot(key,null,null,rot||0);if(!s)return{ok:false,msg:'kein Platz'};const r=E.GAME.buy(key,s.x,s.z,s.rot);if(r.ok&&fin!==false)E.GAME.dev.finishBuild();return r}
+async function wood(E,n){if(E.CHARS.area!=='wald'){E.GAME.enqueue('weg:hof-wald','reisen');await drain(E)}
+ for(let i=0;i<20&&(E.GAME.inv().holz||0)<n;i++){E.GAME.dev.ripeAll();for(const id of['holz1','holz2'])E.GAME.enqueue(id,'ernten',{silent:true});await drain(E)}
+ E.GAME.enqueue('weg:wald-hof','reisen');await drain(E)}
+async function harvestAll(E,crop){E.GAME.dev.sowAll(crop||'weizen');E.GAME.dev.ripeAll();for(const o of E.GAME.objects())if(o.type==='feld'&&o.state==='ok')E.GAME.enqueue(o.id,'ernten',{silent:true});await drain(E)}
+async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6);const o=G.story().open;if(o){if(log)console.log('    Szene:',o);G.sceneDone(o)}await sleep(2)}}
+
+(async()=>{
+ console.log('\n1) Neues Spiel: leere Startfelder und Ruinen');
+ const st=makeStore();let E=boot(st);const ev=rec(E);
+ await E.GAME.init();const G=E.GAME,S=G.S;
+ ok(S.v===3,'Spielstand-Version 3');
+ ok(S.lv===1&&S.coins===120&&S.energy===70,'Level 1, 120 Taler, Energie 70');
+ const objs=G.objects(),placed=objs.filter(o=>o.movable);
+ ok(placed.length===3&&placed.map(o=>o.id).join()==='p1,p2,p3'&&placed.every(o=>o.type==='feld'&&o.key==='feld'&&o.crop===null),'3 leere Startfelder (p1–p3, crop null)');
+ ok(['haus','lager','stand','bruecke','angel'].every(id=>objs.find(o=>o.id===id).state==='ruine')&&!objs.some(o=>o.type==='ofen'),'Ruinen: Kotten, Scheune, Hofstand, Brücke, Steg; kein Backhaus im Lageplan');
+ ok(['hof_heinz','rathaus','baeckerei','kneipe','schule','haus_alfons','schuetzenplatz','weg:hof-dorf'].every(id=>objs.some(o=>o.id===id)),'Heinz’ Hof und Dorf-Gebäude vorhanden');
+ ok(G.view('p1').state==='leer'&&G.marker('p1').icon==='saat','Feld: state leer, Marker saat');
+ ok(G.marker('stand').icon==='lock'&&G.marker('stand').text==='Lv 7','Hofstand erst ab Level 7');
+ ok(G.cap().max===50&&G.objects()===objs,'Scheunen-Ruine fasst 50; objects() stabil');
+ ok(st.getItem('hof2-spielstand')===null,'Startdaten werden beim Laden NICHT gespeichert');
+
+ console.log('\n2) Geschichte: erste Szenen');
+ G.update(.6);let sc=(ev.scene||[])[0];ok(sc&&sc.id==='k1_ankunft'&&sc.chapter&&sc.chapter.title&&sc.lines.length>=2,"'scene' k1_ankunft mit Kapitel „"+(sc&&sc.chapter&&sc.chapter.title)+"“");
+ ok(sc.lines.some(l=>l.who==='erzaehler'&&l.name==='')&&sc.lines.some(l=>l.who==='alfons'&&l.name==='Alfons'),'Sprecher-Namen (Erzähler leer, Alfons)');
+ G.update(.6);ok((ev.scene||[]).length===1,'nie zwei Szenen zugleich (wartet auf sceneDone)');
+ G.sceneDone('k1_ankunft');await sleep(5);G.update(.6);sc=ev.scene[ev.scene.length-1];ok(sc.id==='e_saeen'&&sc.task,'nächste Szene e_saeen mit Aufgabe: '+(sc.task&&sc.task.text));
+ G.sceneDone('e_saeen');ok(G.story().task&&G.story().task.text===sc.task.text&&G.tip().task,'story().task und tip() zeigen die Aufgabe');
+
+ console.log('\n3) Säen und ernten');
+ let cd=G.card('p1');ok(cd.crops&&cd.crops.find(c=>c.crop==='kartoffel').locked&&cd.actions.find(a=>a.key==='saeen:weizen').enabled&&cd.actions.find(a=>a.key==='saeen:weizen').get.weizen===4,'Karte: Sortenwahl, Kartoffel gesperrt, Weizen +4');
+ let r=G.enqueue('p1','saeen:weizen');ok(r.ok,'Weizen säen');await drain(E);
+ ok(E.CHARS.log.includes('do saeen')&&G.view('p1').state==='waechst'&&G.view('p1').crop==='weizen'&&S.coins===120&&S.energy===70,"avatarDo('saeen'), wächst, Saat gratis, keine Energie");
+ ok(G.objects().find(o=>o.id==='p1').crop==='weizen','objects(): crop am selben Objekt');
+ ok(G.story().task.done,'Aufgabe „Säe Weizen“ erledigt');
+ r=G.enqueue('p2','saeen:moehre');await drain(E);ok(S.coins===118,'Möhren-Saat kostet 2 Taler');
+ adv(E,61);ok(G.view('p1').state==='reif','nach 1 min reif');
+ r=G.enqueue('p1','ernten');await drain(E);ok(G.inv().weizen===6&&S.energy===69&&G.view('p1').state==='leer'&&G.view('p1').crop===null,'geerntet: 2+4 Weizen, Feld wieder leer');
+ ok(!G.enqueue('p1','ernten',{silent:true}).ok,'leeres Feld kann nicht geerntet werden');
+ ok(st.getItem('hof2-spielstand')!==null,'nach dem Spielen gespeichert');
+
+ console.log('\n4) Kotten reparieren, Holz, Scheune');
+ await scenesDone(E);
+ const c0=S.coins,e0=S.energy;r=G.enqueue('haus','reparieren');ok(r.ok,'Reparatur eingereiht');await drain(E);
+ ok(E.CHARS.log.includes('do bauen')&&G.view('haus').state==='bau'&&S.coins===c0-30&&S.energy===e0-3,"hämmert ('bauen'), Bau läuft, 30 Taler/3 Energie");
+ adv(E,31);ok(G.view('haus').state==='ok','Kotten fertig');
+ await wood(E,4);r=G.enqueue('lager','reparieren');ok(r.ok,'Scheune reparieren');await drain(E);G.dev.finishBuild();ok(G.cap().max===100,'Scheune fasst 100');
+
+ console.log('\n5) Schlafen');
+ toH(E,15);ok(!G.canSleep().ok,'15 Uhr: '+G.canSleep().why);
+ toH(E,21.5);ok(G.canSleep().ok,'21:30: Schlafen möglich');G.dev.sowAll('weizen');G.dev.energy(10);
+ r=G.sleep();ok(r.ok,'sleep() → Figur geht zum Kotten');await drain(E);
+ const t6=E.CORE.time();ok(Math.abs(t6.h-6)<.05&&S.energy>=70&&(ev.sleep||[]).length===1&&S.off===E.CORE.offset,'06:00, Energie voll, Ereignis sleep, Uhr-Versatz gespeichert ('+t6.label+')');
+ ok(G.objects().filter(o=>o.type==='feld'&&o.crop).every(o=>G.view(o.id).state==='reif'),'übersprungene Nacht zählt: Felder reif');
+
+ console.log('\n6) Aufträge, Level 2');
+ await harvestAll(E,'weizen');for(const o of G.orders())if(!o.wait&&o.can)G.deliver(o.id);
+ await harvestAll(E,'moehre');for(const o of G.orders())if(!o.wait&&o.can)G.deliver(o.id);
+ ok(S.stats.auftrag>=1,'Aufträge geliefert: '+S.stats.auftrag);if(S.lv<2)G.dev.xp(G.xpNeed(S.lv)-S.xp);
+ const lu=(ev.levelup||[]).find(l=>l.lv===2);ok(lu&&lu.unlocks.includes('Im Laden: Hühnerhof'),'Level 2: '+(lu?lu.unlocks.join('; '):'-'));
+
+ console.log('\n7) Shop, Bauzeit, Platzieren');
+ let sh=G.shop();ok(sh.map(c=>c.cat).join()==='tiere,felder,baeume,gebaeude,deko','Kategorien inkl. gebaeude');
+ const hh=sh[0].items.find(i=>i.key==='huehner');ok(hh.price===80&&hh.time===120&&hh.max===1,'Hühnerhof 80 Taler, Bauzeit 120 s');
+ ok(sh[1].items.length===1&&sh[1].items[0].key==='feld'&&sh[1].items[0].price===30+20*3,'nur ein Feld im Shop, Preis 90 (3 vorhanden)');
+ ok(sh[3].items[0].key==='ofen'&&sh[3].items[0].why==='Ab Level 4','Backhaus im Shop ab Level 4');
+ ok(!G.canPlace('huehner',-5,10,0).ok&&!G.canPlace('huehner',0,2.5,0).ok&&!G.canPlace('huehner',90,0,0).ok,'Pättken / Feld / außerhalb abgelehnt');
+ toH(E,9);G.dev.coins(500);const spot=G.findSpot('huehner');const oa=(ev.objs||[]).length;r=G.buy('huehner',spot.x,spot.z,0);const hid=r.id;
+ ok(r.ok&&ev.objs.length===oa+1&&ev.objs[oa].added[0]===hid,'gekauft '+hid+", 'objs' added");
+ let hv=G.view(hid);ok(hv.state==='bau'&&hv.left>0&&G.marker(hid).bau&&G.card(hid).actions.length===0&&/Baustelle/.test(G.card(hid).status),'Baustelle: '+G.card(hid).status);
+ adv(E,60);ok(G.view(hid).progress>=.45&&G.view(hid).progress<=.55&&G.view(hid).ready===0,'halb gebaut, noch keine Eier');
+ const pmv=G.findSpot(hid,spot.x+1,spot.z+1);r=G.move(hid,pmv.x,pmv.z,0);ok(r.ok&&G.view(hid).state==='bau','Verschieben während der Bauzeit ohne Zeitverlust');
+ adv(E,61);hv=G.view(hid);ok(hv.state==='ok'&&hv.count===3&&hv.ready===0&&hv.locked===false&&typeof hv.asleep==='boolean','fertig: Hühner ziehen ein (count 3, ready 0)');
+ adv(E,121);ok(G.view(hid).ready===3,'nach 2 min 3 Eier');G.enqueue(hid,'sammeln');await drain(E);ok(G.inv().ei===3,'3 Eier');
+ const p3=G.objects().find(o=>o.id==='p3'),mv=G.findSpot('p3',12,9,1);r=G.move('p3',mv.x,mv.z,1);ok(r.ok&&p3.rot===1&&p3.stand[0]===r1(p3.x+3),'Feld p3 verschoben und gedreht');
+ const dk=buyAt(E,'d_kuebel');ok(dk.ok&&G.marker(dk.id)===null&&G.card(dk.id).actions.length===0,'Deko ohne Marker/Aktion');
+ const c1=S.coins;r=G.remove(dk.id);ok(r.ok&&S.coins===c1+7,'Deko abgebaut, halber Preis zurück');
+
+ console.log('\n8) Ausbau mit Bauzeit');
+ G.dev.coins(500);for(let i=0;i<3;i++){G.dev.sowAll('weizen');G.dev.ripeAll();G.enqueue('p1','ernten');await drain(E)}
+ r=G.upgrade('p1');ok(r.ok&&G.card('p1').stars===1&&G.view('p1').upgrading&&r.time===30,'Ausbau bezahlt, ★2 in 30 s');
+ ok(G.card('p1').upgrade.busy,'Karte: wird ausgebaut');adv(E,31);ok(G.card('p1').stars===2,'★2 nach der Bauzeit');
+
+ console.log('\n9) Dorf, Nachbarn, Alfons');
+ if(S.lv<3)ok(!G.enqueue('weg:hof-dorf','reisen',{silent:true}).ok,'Lv '+S.lv+': noch nicht ins Dorf');G.dev.setLevel(3);
+ r=G.enqueue('weg:hof-dorf','reisen');await drain(E);ok(E.CHARS.area==='dorf'&&S.stats.dorf===1&&S.area==='dorf','ins Dorf gereist');
+ r=G.enqueue('weg:dorf-hof','reisen');await drain(E);G.enqueue('weg:hof-wald','reisen');await drain(E);
+ toH(E,11.2);const pa=G.npcPlan('alfons');ok(pa&&pa.area==='dorf','Alfons hat einen Tagesplan ('+pa.label+')');
+ const ach=E.CHARS.log.length;r=G.enqueue('npc:alfons','sprechen');await drain(E);
+ ok(E.CHARS.area==='dorf'&&E.CHARS.log.slice(ach).filter(x=>x.startsWith('reise')).join()==='reise hof,reise dorf','vom Wald zu Alfons: Umstieg über den Hof');
+ const dlg=(ev.dialog||[]).slice(-1)[0];ok(dlg&&dlg.name==='Alfons','Gespräch mit Alfons: '+(dlg?dlg.lines.join(' / '):'-'));
+ const na=G.npc('alfons');ok(na&&na.area==='dorf'&&na.home==='tuer_alfons','npc(alfons): area dorf, home tuer_alfons');
+ toH(E,3);ok(G.npcs().every(n=>n.act==='weg'&&G.npc(n.id).spot===G.npc(n.id).home),'nachts alle zu Hause (tuer_<id>)');
+ const check=(E2,label)=>{let clash=[],hops={};for(const id of E2.GAME.npcs().map(n=>n.id)){let last=null,h=0;for(let x=0;x<24;x+=.5){const a=E2.GAME.npcPlan(id,{h:x}).area;if(last&&a!==last)h++;last=a}hops[id]=h}
+  for(let x=0;x<24;x+=.25){const at={};for(const n of E2.GAME.npcs()){const p=E2.GAME.npcPlan(n.id,{h:x});if(p.act==='weg')continue;if(at[p.spot])clash.push(x+' '+p.spot);at[p.spot]=1}}
+  ok(!clash.length&&Object.values(hops).every(h=>h<=2),label+': keine Überschneidung, Gebietswechsel/Tag '+JSON.stringify(hops)+(clash.length?' '+clash.slice(0,4).join(','):''))};
+ check(E,'Tagespläne vorher');
+
+ console.log('\n10) Angelsteg, Pause, Brücke');
+ G.dev.coins(1000);await wood(E,10);G.enqueue('angel','reparieren');G.enqueue('bruecke','reparieren');await drain(E);G.dev.finishBuild();
+ let fishSeen=0;E.CORE.on('fish:start',()=>{fishSeen++;setImmediate(()=>G.fishResult(true))});
+ toH(E,10);r=G.enqueue('angel','angeln');await drain(E);ok(fishSeen===1&&G.inv().fisch>=1,'Forelle gefangen');
+ ok(G.view('angel').cooldown>=170&&G.marker('angel').pause&&!G.enqueue('angel','angeln',{silent:true}).ok,'Pause: cooldown '+G.view('angel').cooldown+' s, Angeln gesperrt');
+ ok(/verscheucht/.test(G.card('angel').status),'Karte: '+G.card('angel').status);adv(E,181);ok(G.enqueue('angel','angeln',{silent:true}).ok,'nach 3 min wieder angeln');await drain(E);
+
+ console.log('\n11) Backhaus aus dem Shop');
+ G.dev.setLevel(4);const ov=buyAt(E,'ofen');ok(ov.ok&&G.objects().find(o=>o.id===ov.id).type==='ofen','Backhaus gekauft ('+ov.id+')');
+ G.dev.give('weizen',3);r=G.enqueue(ov.id,'backen:brot');ok(r.ok,'Brot backen');await drain(E);adv(E,241);G.enqueue(ov.id,'holen');await drain(E);ok(G.inv().brot===1,'1 Brot');
+
+ console.log('\n12) Dorfprojekt Bäckerei');
+ let pj=G.project('baeckerei');ok(pj.state==='gesperrt'&&pj.why==='Ab Level 5','Bäckerei ab Level 5');
+ ok(G.project('kneipe').locked,'„Linde“ gesperrt');
+ G.dev.setLevel(5);pj=G.project('baeckerei');ok(pj.state==='offen'&&G.marker('baeckerei').icon==='hammer','Bäckerei offen, Hammer-Marker');
+ for(const x of pj.items)G.dev.give(x.item,Math.ceil(x.need/2));G.dev.coins(100);r=G.projectGive('baeckerei');ok(r.ok&&!r.full,'teilweise abgegeben: '+JSON.stringify(r.given));
+ for(const x of G.project('baeckerei').items)G.dev.give(x.item,x.need);G.dev.coins(1000);r=G.projectGive('baeckerei');ok(r.ok&&r.full&&G.project('baeckerei').state==='bau','alles da → Bau');
+ const jp=G.npcPlan('aenne',{h:8}).label;adv(E,G.project('baeckerei').left+1);ok(G.project('baeckerei').done&&(ev.town||[]).some(x=>x.id==='baeckerei')&&G.view('baeckerei').open,"fertig: 'town', view.open");
+ ok(G.npcPlan('aenne',{h:8}).label!==jp,'Ännes Tagesplan wechselt: '+G.npcPlan('aenne',{h:8}).label);
+ G.dev.give('weizen',2);G.dev.give('milch',2);G.dev.give('ei',1);ok(G.card(ov.id).actions.find(a=>a.key==='backen:butterkuchen').enabled,'neues Rezept Butterkuchen');
+ ok(G.project('kneipe').why==='Ab Level 8','„Linde“ ab Level 8');
+
+ console.log('\n13) Hofstand ab Level 7');
+ ok(!G.enqueue('stand','reparieren',{silent:true}).ok,'Lv 5: Hofstand noch nicht');G.dev.setLevel(7);await wood(E,8);G.dev.coins(1000);
+ r=G.enqueue('stand','reparieren');ok(r.ok,'Lv 7: reparieren');await drain(E);G.dev.finishBuild();G.dev.give('weizen',4);
+ r=G.stallPut(0,'weizen',2,2);ok(r.ok,r.msg);adv(E,G.stall().slots[0].left+1);ok(G.stall().slots[0].sold&&S.stats.stand===1,'verkauft');G.stallCollect(0);
+
+ console.log('\n14) Schweine, Trüffel, Kirschen, „Linde“');
+ G.dev.setLevel(9);G.dev.coins(6000);toH(E,10);
+ const sw=buyAt(E,'schweine'),tr=buyAt(E,'trueffel'),ki=buyAt(E,'kirsche');ok(sw.ok&&tr.ok&&ki.ok,'gekauft und fertig gebaut');
+ adv(E,301);ok(G.view(sw.id).ready===2,'2 Speck nach 5 min');adv(E,301);G.enqueue(ki.id,'ernten');await drain(E);ok(G.inv().kirschen===4,'4 Kirschen');
+ for(const x of G.project('kneipe').items)G.dev.give(x.item,x.need);r=G.projectGive('kneipe');G.dev.finishBuild();ok(G.project('kneipe').done,'„Linde“ wieder offen');
+ check(E,'Tagespläne nach den Projekten');
+
+ console.log('\n15) Wahl, Bürgermeister, Investitionen, Gemeindekasse');
+ for(const x of E.STORY.scenes)if(x.chapter<6)S.story.seen[x.id]=1;await scenesDone(E);
+ ok(G.election().phase==='keine','Lv 9: noch keine Wahl');G.dev.setLevel(10);G.update(.6);
+ let el=G.election();ok(el.phase==='offen'&&el.canRun&&!G.mayor().is,'Lv 10 + beide Projekte: Wahl ausgerufen, NICHT automatisch Bürgermeister');
+ ok(G.card('rathaus').actions.some(a=>a.panel==='wahl')&&G.marker('rathaus').icon==='wahl','Rathaus: Kandidieren (panel wahl, Marker wahl)');
+ r=G.electionRun();el=G.election();ok(r.ok&&el.options.length===6&&el.rivals.length===2&&el.rivals.every(x=>x.program.length===2),'Kandidatur: 6 Vorhaben, 2 Gegner ('+el.rivals.map(x=>x.name+': '+x.program.join(' + ')).join(' | ')+')');
+ console.log('    Vorhaben:',el.options.map(o=>o.name+' ['+o.kind+', '+o.difficulty+', Beliebtheit '+o.popularity+']').join(' | '));
+ ok(!G.electionPick([el.options[0].id]).ok,'genau 2 wählen');
+ const inv2=el.options.filter(o=>o.kind==='invest').map(o=>o.id),pick=(inv2.length>=2?inv2:el.options.map(o=>o.id)).slice(0,2);
+ r=G.electionPick(pick);ok(r.ok&&G.election().phase==='wahlkampf'&&G.election().days===2,'Wahlprogramm: '+pick.join(', ')+' – Wahlkampf 2 Tage');
+ ok(!G.electionVote().ok,'Wahl erst nach dem Wahlkampf');
+ ok(!G.investStart(pick[0]).ok,'Investieren nur im Amt');
+ toH(E,13.5);const rp=G.npcPlan('gisela');ok(rp&&rp.area==='dorf'&&G.card('npc:gisela').rival,'Gegnerin Gisela hat im Wahlkampf einen Tagesplan ('+rp.label+')');
+ const rt=G.talk('ludger');ok(rt&&rt.lines.length>=1,'Ludger: '+(rt?rt.lines.join(' / '):'-'));
+ const p0=G.election().poll;for(const id of['heinz','aenne','jupp','marlies','alfons'])G.dev.hearts(id,10);toH(E,12);
+ for(const id of['heinz','jupp']){if(G.npcPlan(id).act!=='weg'){G.enqueue('npc:'+id,'sprechen');await drain(E)}}
+ const p1=G.election().poll;ok(p1.du>p0.du&&p1.total===40,'Umfrage (40 Stimmen) steigt mit Vertrauen/Wahlkampf: '+JSON.stringify(p0)+' → '+JSON.stringify(p1));
+ G.dev.campaignEnd();ok(G.election().phase==='wahl'&&G.election().canVote,'Wahltag');
+ r=G.electionVote();ok((r.result.winner==='du')===r.result.won&&'tie' in r.result,'winner passt zu won, Gleichstand-Feld vorhanden');ok(r.ok&&r.result.won&&G.mayor().is&&G.election().phase==='amt'&&(ev.mayor||[]).length>=1,'gewählt: '+JSON.stringify(r.result.votes));
+ await scenesDone(E,true);
+ ok(G.story().progress&&['k6_wahlabend','k6_sieg'].every(id=>S.story.seen[id]),'Szenen k6_wahlabend und k6_sieg gespielt');
+ el=G.election();ok(el.promises.length===2&&el.termLeft===E.CORE.YDAYS&&el.term===120&&el.termText==='12 Monate','Amtszeit ein Spieljahr ('+el.term+' Tage), 2 Versprechen: '+el.promises.map(x=>x.name).join(', '));
+ ok(/Amtsjahr: noch 12 Monate/.test(el.text),'Statustext: '+el.text);
+ ok(G.invests().length===7&&G.card('rathaus').actions.some(a=>a.panel==='rathaus'),'7 Investitionen, Rathaus: Investitionen planen');
+ G.dev.give('holz',200);G.dev.give('brot',30);G.dev.give('speck',20);G.dev.coins(9000);G.dev.setLevel(12);
+ const one=pick.find(id=>G.invest(id).can)||pick[0];r=G.investStart(one);ok(r.ok&&G.invest(one).state==='bau'&&r.time>=1440,'Investition '+one+': '+r.time+' s Bauzeit');
+ adv(E,r.time+1);ok(G.invest(one).done&&(ev.town||[]).some(x=>x.id===one),"fertig, 'town'");
+ for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o){if(o==='i_'+one)ok(true,'Abschluss-Szene '+o);G.sceneDone(o)}await sleep(2)}
+ ok(G.election().promises.find(x=>x.id===one).done,'Versprechen 1 gehalten');
+ for(const id of['markt','strasse_hof'])if(!G.invest(id).done){G.investStart(id);G.dev.finishBuild()}
+ ok(G.stall().max===9&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 9 Plätze, Weizen bis 5 Taler');
+ r=G.kasseGive(100);ok(r.ok&&S.stats.kasse===100,'kasseGive: '+r.msg);
+ const k0=S.coins;adv(E,1441);ok(S.coins>k0,'Gemeindekasse zahlt: +'+(S.coins-k0)+' Taler');
+ const sz0=(ev.scene||[]).length;adv(E,31*1440);await scenesDone(E,true);ok((ev.scene||[]).slice(sz0).some(x=>/^w_zwischen_/.test(x.id)&&x.lines[0].who==='alfons'),'Zwischenstand von Alfons zur neuen Jahreszeit');
+ const tr0=G.election().trust,h0=G.npcs().map(n=>n.hearts),allKept=G.election().promises.every(x=>x.done);G.dev.termEnd();el=G.election();
+ if(!allKept)ok(el.trust<tr0&&G.npcs().every((n,i)=>n.hearts===Math.max(0,h0[i]-1))&&el.record.broken>=1,'Versprechen gebrochen: Dorfvertrauen '+tr0+' → '+el.trust+', −1 Herz');
+ else ok(el.trust>=tr0&&el.record.kept===2,'beide Versprechen gehalten: Vertrauen '+tr0+' → '+el.trust);
+ ok(el.phase==='offen'&&G.mayor().is,'Neuwahl: man muss sich neu aufstellen (noch im Amt)');
+ await scenesDone(E,true);
+ G.electionRun();const opts2=G.election().options.map(o=>o.id);G.electionPick(opts2.slice(0,2));
+ for(const id of G.npcs().map(n=>n.id)){S.npc[id].hearts=0;S.npc[id].pts=0}S.trust=0;S.elect.record.broken=3;G.dev.campaignEnd();
+ r=G.electionVote();ok(r.result.winner!=='du'&&!r.result.won,'Niederlage: winner = Gegner');ok(r.ok&&!r.result.won&&!G.mayor().is&&G.election().phase==='fremd'&&G.election().fremd,'Neuwahl verloren: '+(G.election().fremd||{}).name+' regiert ('+JSON.stringify(r.result.votes)+')');
+ await scenesDone(E,true);
+ ok(!G.investStart('bus').ok,'Gegner im Amt: keine Investitionen');G.dev.termEnd();ok(G.election().phase==='offen','nach dessen Amtszeit wieder Wahl');
+
+
+ console.log('\n16) Speichern / Neuladen / Offline');
+ const ids=G.objects().filter(o=>o.movable).map(o=>o.id+'@'+o.x+','+o.z+','+o.rot+','+o.state+','+(o.crop||'')).join(' ');G.dev.save();
+ const lvS=S.lv,coinsS=S.coins,offS=E.CORE.offset,phS=G.election().phase;
+ const E2=boot(st);E2.CHARS.place=(a)=>{E2.CHARS.area=a};await E2.GAME.init();E2.GAME.update(.1);
+ ok(E2.CORE.offset>=offS,'Uhr-Versatz (Schlafen) wiederhergestellt');
+ ok(E2.GAME.S.lv===lvS&&E2.GAME.S.coins===coinsS&&E2.GAME.election().phase===phS&&E2.GAME.project('kneipe').done,'Level, Taler, Wahlphase, Projekte gleich');
+ ok(E2.GAME.objects().filter(o=>o.movable).map(o=>o.id+'@'+o.x+','+o.z+','+o.rot+','+o.state+','+(o.crop||'')).join(' ')===ids,'platzierte Objekte gleich (Lage, Drehung, Zustand, Sorte)');
+ const E3s=makeStore();E3s.setItem('hof2-spielstand',JSON.stringify({v:2,obj:{},savedAt:Date.now(),played:true,lv:9,coins:9999}));
+ const E3=boot(E3s);await E3.GAME.init();ok(E3.GAME.S.lv===1&&E3.GAME.S.coins===120,'alter Spielstand (v2) wird verworfen');
+ const st4=makeStore(),E4=boot(st4);await E4.GAME.init();E4.GAME.dev.coins(500);E4.GAME.dev.setLevel(2);const b4=buyAt(E4,'huehner',0,false);E4.GAME.dev.save();const off4=E4.CORE.offset;
+ const E5=boot(st4);E5.CORE.offset=off4+300e3;await E5.GAME.init();E5.GAME.update(.6);ok(E5.GAME.view(b4.id).state==='ok','Bauzeit läuft offline weiter');
+
+ console.log('\n17) Cloud (Attrappe)');
+ const sets=[];const mkClaude=(doc,fromCache)=>({use:async k=>k==='user'?{id:async()=>'u1'}:{doc:p=>({get:async()=>({exists:!!doc,data:()=>doc,metadata:{fromCache}}),set:async x=>{sets.push([p,x])}})}});
+ const E6=boot(makeStore(),{window:{claude:mkClaude(null,false)}});await E6.GAME.init();await sleep(50);ok(sets.length===0,'frisches Spiel: nichts geschrieben');
+ E6.GAME.enqueue('p1','saeen:weizen');await drain(E6);E6.GAME.dev.save();await sleep(2700);ok(sets.length===1&&sets[0][0]==='data/users/u1/hof2','nach dem Spielen: Cloud-Dokument');
+ const saved=JSON.parse(st.getItem('hof2-spielstand'));const cloudDoc={json:JSON.stringify(Object.assign({},saved,{savedAt:Date.now()+9e9,coins:4242})),savedAt:Date.now()+9e9};
+ const E7=boot(makeStore(),{window:{claude:mkClaude(cloudDoc,false)}});await E7.GAME.init();ok(E7.GAME.S.coins===4242,'neuerer Cloud-Stand übernommen');
+
+ console.log('\n18) Ohne STORY: Ersatz-Tipps');
+ {const E8=boot(makeStore(),null,true);await E8.GAME.init();E8.GAME.update(.6);ok(E8.GAME.tip()&&E8.GAME.tip().id==='saat','Tipp: säen');E8.GAME.tipPause();ok(E8.GAME.tip()===null,'tipPause');}
+
+ console.log('\n19) Tagesaufgaben, Karten');
+ {const E9=boot(makeStore());await E9.GAME.init();const d9=E9.GAME.daily();ok(d9.length===4&&!d9.some(x=>/Eier|Hofstand|Obst|Milch/.test(x.label)),'Lv 1: '+d9.map(x=>x.label).join(' | '));}
+ let bad=0;for(const o of G.objects()){const c=G.card(o.id);if(!c||!c.title||!c.status){bad++;console.log('    leer:',o.id)}}ok(!bad,'alle Karten vollständig');
+ for(const id of['rathaus','baeckerei','kneipe','hof_heinz','schuetzenplatz','haus',ov.id])console.log('    '+G.card(id).title+' – '+G.card(id).status);
+
+ console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
+ for(const mins of[10,30]){const Eb=boot(makeStore());await Eb.GAME.init();const Gb=Eb.GAME,t0=Eb.CORE.now(),lvAt={};let acts=0,lastWald=-1e9;
+  const prio=['huehner','feld','apfel','kuehe','ofen'];
+  while(Eb.CORE.now()-t0<mins*60e3){Gb.update(.6);const so=Gb.story().open;if(so)Gb.sceneDone(so);
+   for(const o of Gb.orders())if(!o.wait&&o.can)Gb.deliver(o.id);
+   for(const s of Gb.stall().slots)if(s.sold)Gb.stallCollect(s.slot);
+   for(const o of Gb.objects())if(o.state==='ruine'&&Gb.marker(o.id)&&Gb.marker(o.id).ready&&Gb.enqueue(o.id,'reparieren',{silent:true}).ok)acts++;
+   for(const k of prio){const it=Gb.shop().flatMap(c=>c.items).find(i=>i.key===k);if(it&&!it.locked&&Gb.S.coins>=it.price+40){const r=buyAt(Eb,k,0,false);if(r.ok)acts++}}
+   for(const o of Gb.objects()){if(o.area!=='hof'||o.state!=='ok')continue;const m=Gb.marker(o.id);
+    if(m&&m.ready&&(m.icon==='hand'||m.icon==='saat')){const k=o.type==='feld'&&!o.crop?'saeen:'+(['weizen','moehre','kartoffel','gruenkohl'][acts%4]):'x';if(Gb.enqueue(o.id,k,{silent:true}).ok||Gb.enqueue(o.id,'saeen:weizen',{silent:true}).ok)acts++}}
+   const needWood=Gb.objects().some(o=>o.state==='ruine'&&Gb.S.lv>=Eb.DATA.repair[o.type].lv&&(Gb.inv().holz||0)<((Eb.DATA.repair[o.type].items||{}).holz||0));
+   if(!Gb.queue.length&&needWood&&Eb.CORE.now()-lastWald>90e3){lastWald=Eb.CORE.now();Gb.enqueue('weg:hof-wald','reisen');await drain(Eb);
+    for(const id of['holz1','holz2','pilz1','pilz2','beere1'])if(Gb.marker(id)&&Gb.marker(id).ready&&Gb.enqueue(id,'x',{silent:true}).ok)acts++;await drain(Eb);Gb.enqueue('weg:wald-hof','reisen')}
+   if(Gb.canSleep().ok&&!Gb.queue.length){Gb.sleep();acts++}
+   if(Gb.queue.length)await drain(Eb);else Eb.CORE.offset+=5000;
+   const mm=Math.floor((Eb.CORE.now()-t0)/60e3);if(lvAt[Gb.S.lv]===undefined)lvAt[Gb.S.lv]=mm}
+  console.log(`    nach ${mins} min: Level ${Gb.S.lv} (${Gb.S.xp}/${Gb.xpNeed(Gb.S.lv)} XP), ${Gb.S.coins} Taler, Energie ${Gb.S.energy}, ${acts} Aktionen, Kapitel ${(Gb.story().chapter||{}).index}; Level nach min ${JSON.stringify(lvAt)}`);
+  console.log(`      repariert: ${Gb.objects().filter(o=>o.ruin&&o.state==='ok').map(o=>o.id)} | besitzt: ${Gb.objects().filter(o=>o.movable).map(o=>o.key)}`);
+  if(mins===10)ok(Gb.S.lv>=3,'in den ersten 10 Minuten Level 3 erreicht')}
+
+ console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

@@ -1,0 +1,21 @@
+/* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
+const MAIN=(()=>{
+ const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
+ async function boot(d){
+  try{UI.boot()}catch(e){console.error(e)}
+  await GAME.init(d);
+  try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
+  CHARS.init();UI.init();
+  for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
+  CORE.on('input',()=>{M.lastIn=performance.now()});
+  if(location.protocol==='file:')window.__G={CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,MAIN:M};
+  window.__hofOk=true;requestAnimationFrame(loop)}
+ function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
+  const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;
+  if(now-M.lastF<1000/fps-1.5)return;const dt=Math.min(.05,(now-M.lastF)/1000||.016);M.lastF=now;
+  const t=CORE.time();
+  try{GAME.update(dt,t);CHARS.update(dt,t);WORLD.update(dt,t,idle);WORLD.render();UI.update(dt,t)}catch(e){console.error(e)}}
+ const H=window.claude&&window.claude.hot;
+ if(H&&H.snapshot)H.snapshot(()=>GAME.S);
+ if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
+ return M})();

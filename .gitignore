@@ -1,0 +1,4 @@
+dist_*/
+shots/
+__pycache__/
+dist/_module.mjs

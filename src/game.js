@@ -1,0 +1,1099 @@
+/* ===== GAME: Spielsysteme (Spielsysteme) =====
+   Abschnitte: HILFEN · OBJEKTMODELL · SPIELSTAND & SPEICHERN · TAKT & ZEIT · OBJEKTE (Zustand) · RUINEN · ERFAHRUNG & LEVEL · WARTESCHLANGE ·
+   AUSBAU · SHOP & PLATZIEREN · AUFTRÄGE · VERKAUFSSTAND · NACHBARN · TAGESAUFGABEN · TIPPS · KARTEN & HINWEISE · TESTHILFEN
+   Alles ist zeitstempelbasiert (CORE.now()), deshalb läuft der Hof auch offline weiter und wird beim Laden nachgerechnet.
+   Objekte: feste aus LAYOUT.objects (teils Ruinen) + vom Spieler platzierte (Startfelder, Shop). GAME.objects() liefert alle.
+   view()/marker()/tip() liefern zwischengespeicherte Objekte (2× pro Sekunde neu berechnet, neues Objekt nur bei Änderung). */
+const GAME=(()=>{
+ const KEY='hof2-spielstand',DOC='hof2',VER=3,QMAX=6,TICK=.5;
+ const G={queue:[],sync:'nur auf diesem Gerät'};
+ let S=null,acc=0,dirty=false,lastSave=0,ref=null,dbOk=false,dbt=0,writing=false,again=false,running=false,gen=0,fishWait=null,uid=1,tipC=null,
+  tipUntil=0,tipPid=null,restored=false,areaHold=false,sOpen=null;
+ const sQ=[];
+ const pend=[],views={},marks={},planC={};
+ const OBJS=[],OBJ={};                       // Objekt-Register (gleiche JS-Objekte, solange sie existieren)
+
+ /* ---------- HILFEN ---------- */
+ const now=()=>CORE.now();
+ const emit=(e,d)=>CORE.emit(e,d);
+ const toast=t=>emit('toast',{text:t});
+ const O=id=>OBJ[id];
+ const TY=o=>DATA.types[o.type]||{kind:'info',name:o.type};
+ const I=k=>DATA.items[k]||{name:k,one:k,many:k,price:[1,2],xp:1};
+ const nm=(k,n)=>n===1?I(k).one:I(k).many;
+ const qty=(k,n)=>n+' '+nm(k,n);
+ const list=o=>{const a=Object.keys(o).map(k=>qty(k,o[k]));return a.length>1?a.slice(0,-1).join(', ')+' und '+a[a.length-1]:(a[0]||'')};
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const within=(p,ms)=>{let h;return Promise.race([Promise.resolve(p),new Promise(r=>{h=setTimeout(()=>r('zeit'),ms)})]).finally(()=>clearTimeout(h))};
+ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const pickW=w=>{let s=0;for(const k in w)s+=w[k];let r=Math.random()*s;for(const k in w){r-=w[k];if(r<0)return k}return Object.keys(w)[0]};
+ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+ const dayKey=()=>{const d=new Date(now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ const isNpc=id=>typeof id==='string'&&id.startsWith('npc:');
+ const SY=()=>typeof STORY!=='undefined'&&STORY?STORY:null;
+ const NPCIDS=()=>{const a=DATA.npcs.map(n=>n.id),st=SY();if(st&&st.npcs)for(const k in st.npcs)if(!a.includes(k))a.push(k);return a};
+ const npcC={};
+ // Nachbar = DATA.npcs bzw. STORY.npcs + STORY.npcPatch (before/after je nach cond) + DATA.planFix (Wechsel Hof↔Dorf höchstens zweimal am Tag)
+ function NPC(id){const st=SY(),base=DATA.npcs.find(n=>n.id===id)||(st&&st.npcs&&st.npcs[id]);if(!base)return null;
+  const pt=st&&st.npcPatch&&st.npcPatch[id],after=!!(pt&&pt.cond&&S&&condOk(pt.cond)),key=id+'|'+after;if(npcC[key])return npcC[key];
+  const n=Object.assign({},base,pt&&pt.before||{},after&&pt.after||{}),fx=DATA.planFix[id];
+  if(fx){const pl=after?(fx.after||(pt&&pt.after&&pt.after.plan)||fx.before):fx.before;if(pl)n.plan=pl}
+  if(typeof n.home==='string'&&!n.home.startsWith('tuer_')&&LAYOUT.spots['tuer_'+id])n.home='tuer_'+id;
+  return npcC[key]=n}
+ const locked=o=>(o.lv||1)>S.lv;
+ const title=o=>o.type==='feld'&&o.crop?DATA.crops[o.crop].title:(o.name||TY(o).name);
+ const have=k=>S.inv[k]||0;
+ const fmt=s=>CORE.fmt(s);
+ const r1=v=>Math.round(v*10)/10;
+ const okState=o=>!!o&&o.state==='ok';
+ const REP=o=>o&&o.ruin?DATA.repair[o.type]:null;
+ function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
+  return{used:u,max:l&&!okState(l)?T.ruinCap:T.cap[((s&&s.stars)||1)-1]}}
+ const free=()=>{const c=cap();return Math.max(0,c.max-c.used)};
+ function give(items){for(const k in items){const n=items[k];if(n>0)S.inv[k]=(S.inv[k]||0)+n}}
+ function take(items){for(const k in items){S.inv[k]=(S.inv[k]||0)-items[k];if(S.inv[k]<=0)delete S.inv[k]}}
+ function missing(items){const m={};let any=false;for(const k in items){const d=items[k]-have(k);if(d>0){m[k]=d;any=true}}return any?m:null}
+ function markDirty(){if(!S)return;S.played=true;dirty=true}
+ function apos(){try{return CHARS.avatarPos&&CHARS.avatarPos()}catch(e){return null}}
+ function npcXZ(id){try{const p=CHARS.npcPos&&CHARS.npcPos(id);if(!p)return null;if(Array.isArray(p))return[p[0],p[1]];if(typeof p.x==='number')return[p.x,p.z]}catch(e){}return null}
+ function fpos(id){
+  if(isNpc(id)){const nid=id.slice(4);let p=null;try{p=CHARS.npcPos&&CHARS.npcPos(nid)}catch(e){}   // über dem Kopf: npcPos.top + 0,3 → CHARS.topY + 0,3 → 3,1
+   const ty=(typeof CHARS!=='undefined'&&typeof CHARS.topY==='number')?CHARS.topY+.3:3.1;
+   if(p&&typeof p.x==='number')return{x:p.x,y:typeof p.top==='number'?p.top+.3:ty,z:p.z};
+   if(Array.isArray(p))return{x:p[0],y:ty,z:p[1]};const q=npcPlan(nid);return{x:q.x,y:ty,z:q.z}}
+  try{const v=WORLD.anchor&&WORLD.anchor(id);if(v)return{x:v.x,y:v.y,z:v.z}}catch(e){}
+  const o=O(id);return o?{x:o.x,y:(o.h||1)+.8,z:o.z}:{x:0,y:2,z:0}}
+ function float(id,text,icon,dy){const p=fpos(id);emit('float',{x:p.x,y:p.y+(dy||0),z:p.z,text,icon})}
+
+ /* ---------- OBJEKTMODELL ---------- */
+ // rot k = Drehung um y um k·90° (three.js rotation.y = k·π/2). Vorderseite (Arbeitsplatz): 0 → +z, 1 → +x, 2 → −z, 3 → −x. w/d sind gedreht.
+ const ROT=r=>(((Math.round(+r)||0)%4)+4)%4;
+ const SHOP={};                              // wird in init() aus DATA.shop gefüllt (beim Laden kein Zugriff auf andere Module)
+ function shopInit(){for(const c of DATA.shop)for(const it of c.items)SHOP[it.key]=Object.assign({cat:c.cat},it)}
+ function footOf(type,rot){const f=DATA.foot[type]||[1,1,1];return rot&1?{w:f[1],d:f[0],h:f[2]}:{w:f[0],d:f[1],h:f[2]}}
+ function standAt(type,x,z,rot){const so=DATA.standOff[type];if(so==null)return null;const off=(DATA.foot[type]||[1,1])[1]/2+so;
+  return[r1(x+[0,off,0,-off][rot]),r1(z+[off,0,-off,0][rot])]}
+ function findType(t){for(const o of OBJS)if(o.type===t)return o;return null}
+ function mkFixed(o){const x={id:o.id,key:o.type,type:o.type,area:o.area,x:o.x,z:o.z,rot:ROT((o.rot||0)/(Math.PI/2)),w:o.w,d:o.d,h:o.h,
+   stand:o.stand?o.stand.slice():null,lv:o.lv||1,movable:false,ruin:!!o.ruin,state:'ok',name:o.name||TY(o).name};
+  if(o.crop)x.crop=o.crop;if(o.to)x.to=o.to;return x}
+ function mkPlaced(p){const it=SHOP[p.key],f=footOf(it.type,p.rot);
+  const x={id:p.id,key:p.key,type:it.type,area:'hof',x:p.x,z:p.z,rot:p.rot,w:f.w,d:f.d,h:f.h,stand:standAt(it.type,p.x,p.z,p.rot),lv:1,movable:true,ruin:false,state:'ok',name:it.name};
+  if(it.type==='feld')x.crop=null;else if(it.crop)x.crop=it.crop;return x}
+ function syncState(o){const s=S.obj[o.id];o.state=(s&&s.st)||(o.ruin?'ruine':'ok');if(o.type==='feld'&&s)o.crop=s.crop||null}
+ function buildObjs(){OBJS.length=0;for(const k in OBJ)delete OBJ[k];for(const k in views)delete views[k];for(const k in marks)delete marks[k];
+  for(const o of LAYOUT.objects){const x=mkFixed(o);syncState(x);OBJS.push(x);OBJ[x.id]=x}
+  for(const p of S.placed){const x=mkPlaced(p);syncState(x);OBJS.push(x);OBJ[x.id]=x}}
+ function objects(){return OBJS}
+
+ /* ---------- SPIELSTAND & SPEICHERN ---------- */
+ function objInit(o,t,fresh){const T=TY(o),s={stars:1,n:0};
+  if(T.kind==='grow')s.t0=fresh?t:0;                                            // t0 = 0 → reif (Wald, Bäume)
+  if(o.type==='feld'){s.crop=null;s.t0=0}                                          // Felder starten leer
+  if(T.kind==='tier'){s.ready=fresh?0:T.count[0];s.acc=0;s.last=t}
+  if(T.kind==='ofen'){s.rec=null;s.end=0}
+  if(o.ruin){s.st='ruine';s.bs=0;s.be=0}
+  return s}
+ function reward(items){let c=0,x=0,k=0;for(const i in items){const it=I(i);c+=(it.price[0]+it.price[1])/2*items[i];x+=it.xp*items[i];k++}
+  return{coins:Math.round(c*1.6)+2,xp:Math.round(x*1.2)+1,hearts:k>1?2:1}}
+ function makeOrder(s,slot,from,items){const r=reward(items),n=NPC(from);if(S&&s===S){const f=(invEff('pay')||1)*(fremdEff('orderTaler')||1)*((from==='aenne'&&projDone('baeckerei'))||(from==='jupp'&&projDone('kneipe'))?1.25:1);r.coins=Math.round(r.coins*f)}
+  return{id:'a'+(s.seq++),slot,from,items,coins:r.coins,xp:r.xp,hearts:r.hearts,note:pick(n.notes)}}
+ function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,eAt:t,
+   inv:Object.assign({},DATA.start.inv),obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},daily:null,stats:{},tips:{},tipOff:false,area:'hof',seq:1};
+  for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
+  DATA.orderFirst.forEach((f,i)=>{s.orders[i]=makeOrder(s,i,f.from,Object.assign({},f.items))});
+  return fix(s)}
+ function fix(s){const t=now();
+  const d={lv:1,xp:0,coins:0,energy:0,eAt:t,inv:{},obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},stats:{},tips:{},tipOff:false,area:'hof',seq:1,played:false,savedAt:0,epoch:t,last:t};
+  for(const k in d)if(s[k]===undefined||s[k]===null)s[k]=d[k];
+  if(s.daily===undefined)s.daily=null;
+  s.placed=s.placed.filter(p=>p&&SHOP[p.key]);for(const p of s.placed){p.rot=ROT(p.rot);const n=+String(p.id).slice(1);if(n>=s.pseq)s.pseq=n+1}
+  for(const o of LAYOUT.objects){const x=mkFixed(o);if(!s.obj[o.id])s.obj[o.id]=objInit(x,t,false);if(x.ruin&&!s.obj[o.id].st)s.obj[o.id].st='ruine'}
+  for(const p of s.placed)if(!s.obj[p.id])s.obj[p.id]=objInit(mkPlaced(p),t,false);
+  while(s.stall.length<DATA.stall.slots)s.stall.push(null);
+  if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
+  for(let i=0;i<4;i++)if(!s.orders[i])s.orders[i]={slot:i,wait:t};
+  for(const id of NPCIDS())if(!s.npc[id])s.npc[id]={pts:0,hearts:0,talk:-1,gift:-1};
+  for(const k in s.inv)if(!(s.inv[k]>0))delete s.inv[k];
+  return s}
+ function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+ function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+ function setSync(t){G.sync=t;emit('sync',{text:t})}
+ function push(){if(!dbOk||!ref||!S||!S.played)return;clearTimeout(dbt);dbt=setTimeout(async()=>{if(writing){again=true;return}writing=true;
+  try{await ref.set({json:JSON.stringify(S),savedAt:S.savedAt});setSync('online, auf all deinen Geräten')}catch(e){setSync('nur auf diesem Gerät')}
+  writing=false;if(again){again=false;push()}},2500)}
+ async function cloud(){try{const c=typeof window!=='undefined'&&window.claude;if(!c||!c.use)return;
+  const[u,d]=await Promise.all([c.use('user'),c.use('db')]);if(!u||!d)return;const id=await u.id();if(!id)return;
+  ref=d.doc('data/users/'+id+'/'+DOC);
+  const snap=await Promise.race([ref.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('Zeit')),10000))]);
+  if(snap.exists){const r=JSON.parse((snap.data()||{}).json||'null');
+   if(r&&r.v===VER&&r.obj&&(r.savedAt||0)>(S.savedAt||0)){adopt(r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toast('Dein Spielstand ist geladen')}dbOk=true}
+  else if(!(snap.metadata&&snap.metadata.fromCache))dbOk=true;
+  if(dbOk){setSync('online, auf all deinen Geräten');if(S.played&&(!snap.exists||(S.savedAt||0)>((snap.data()||{}).savedAt||0)))push()}
+ }catch(e){setSync('nur auf diesem Gerät')}}
+ // Ganzen Spielstand übernehmen (Cloud, Neues Spiel): Warteschlange leeren, Objekte neu aufbauen, alles neu melden
+ function adopt(s){gen++;G.queue.length=0;restored=false;areaHold=false;tipUntil=0;tipPid=null;if(fishWait){const r=fishWait;fishWait=null;r(null)}
+  const old=OBJS.filter(o=>o.movable).map(o=>o.id);
+  if((s.off||0)>CORE.offset)CORE.offset=s.off;S=fix(s);CORE.setEpoch(S.epoch);for(const k in planC)delete planC[k];for(const k in npcC)delete npcC[k];sOpen=null;sQ.length=0;buildObjs();tick(true);
+  emit('objs',{added:OBJS.filter(o=>o.movable).map(o=>o.id),removed:old,moved:[]});
+  emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
+ function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
+ async function init(d){
+  shopInit();
+  const t=now();
+  const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
+  S=c[0]?fix(c[0]):newGame(now());
+  CORE.setEpoch(S.epoch);buildObjs();
+  const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
+  tick(true);                                                     // Offline-Fortschritt nachrechnen
+  if(away>60000){const a=summary(),p=[];
+   if(a.sold>b.sold)p.push(`am Hofstand wurde ${a.sold-b.sold===1?'einmal':(a.sold-b.sold)+'-mal'} verkauft`);
+   if(a.ripe)p.push(a.ripe===1?'ein Feld ist reif':a.ripe+' Felder sind reif');
+   // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
+   const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen'].includes(T.kind))continue;
+    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:(o.name||T.name),icon:m.item||(c&&c.item)||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
+   pend.push(['welcome',{away:away/1000,rows:rows.slice(0,8),more:Math.max(0,rows.length-8),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
+  if(typeof addEventListener==='function'){addEventListener('pagehide',save);
+   if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
+  await Promise.race([cloud(),sleep(1200)]);
+  return S}
+ function reset(){const s=newGame(now());s.played=true;adopt(s);save();toast('Neues Spiel gestartet. Viel Freude auf dem Hof!')}
+ // Gebiet der Spielfigur nach dem Laden wiederherstellen (erst im ersten update(), dann sind CHARS und WORLD bereit)
+ function restoreArea(){restored=true;const a=S.area||'hof';if(!LAYOUT.areas[a])return;const p=apos();if(p&&p.area===a)return;
+  const tr=LAYOUT.travel.find(x=>x.to===a),pt=tr?tr.arrive:(LAYOUT.areas[a].spawn||LAYOUT.areas[a].cam);
+  if(typeof CHARS!=='undefined'&&typeof CHARS.place==='function'){try{CHARS.place(a,pt[0],pt[1]);if(WORLD.showArea)WORLD.showArea(a,pt[0],pt[1])}catch(e){console.error('Gebiet',e)}}
+  else{areaHold=true;emit('area',{area:a,x:pt[0],z:pt[1],restore:true})}}   // gespeichertes Gebiet halten, bis jemand die Figur dorthin setzt
+
+ /* ---------- TAKT & ZEIT ---------- */
+ // Spielminuten, in denen Tiere wach sind (6–22 Uhr), als Stammfunktion über die absolute Spielzeit
+ const DAYF=a=>Math.floor(a/1440)*960+CORE.clamp(a%1440-360,0,960);
+ function dayMs(t0,t1){if(t1<=t0)return 0;return(DAYF(CORE.time(t1).abs)-DAYF(CORE.time(t0).abs))/CORE.SPEED*1000}
+ function isDay(t){const h=CORE.time(t).h;return h>=6&&h<22}
+ function regen(t){const R=DATA.energy.regen*1000,M=DATA.energy.max;
+  if(S.energy>=M){S.eAt=t;return false}
+  const n=Math.floor((t-S.eAt)/R);if(n<=0)return false;
+  S.energy=Math.min(M,S.energy+n);S.eAt=S.energy>=M?t:S.eAt+n*R;return true}
+ function spend(e){if(!e)return;const M=DATA.energy.max,was=S.energy>=M;S.energy-=e;if(was&&S.energy<M)S.eAt=now();emit('energy')}
+ function tick(quiet){if(!S)return;const t=now();
+  // Wunsch von Bastian: Während das Spiel zu ist (Lücke > 15 min), vergehen Wahlkampf und Amtszeit nur mit Viertel-Tempo.
+  if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
+   if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
+  if(regen(t)&&!quiet)emit('energy');
+  for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
+  if(!quiet){repairTick(t);villageTick(t)}
+  stallTick(t,quiet);ordersTick(t,quiet);
+  if(dailyEnsure()&&!quiet)emit('daily');
+  refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
+ function update(dt){if(!S)return;
+  if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
+  if(!restored)restoreArea();
+  acc+=dt||0;if(acc<TICK)return;acc=0;tick(false);
+  const p=apos();if(p&&p.area&&LAYOUT.areas[p.area]){if(areaHold&&p.area===S.area)areaHold=false;if(!areaHold&&p.area!==S.area){S.area=p.area;dirty=true}}
+  if(dirty&&Date.now()-lastSave>4000)save()}
+
+ /* ---------- OBJEKTE (Zustand) ---------- */
+ function growMs(o){const T=TY(o),s=S.obj[o.id],base=o.type==='feld'?(o.crop?DATA.crops[o.crop].grow:60):T.grow;return base*1000*T.mul[s.stars-1]}
+ function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]}
+ function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
+ function prog(o,t){const s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
+ function leftS(o,t){const s=S.obj[o.id];return Math.max(0,(s.t0+growMs(o)-t)/1000)}
+ function tierMax(o){const T=TY(o),s=S.obj[o.id];return T.count[s.stars-1]*T.perAnimal}
+ function tierTick(o,t){const s=S.obj[o.id],T=TY(o);
+  if(locked(o)||o.state!=='ok'){s.last=t;return}
+  const c=T.count[s.stars-1],mx=c*T.perAnimal,ev=T.every*1000,ch=T.chanceUp?T.chanceUp[s.stars-1]:T.chance;
+  if(s.ready>=mx){s.ready=mx;s.acc=0;s.last=t;return}
+  s.acc+=dayMs(s.last,t);s.last=t;
+  while(s.acc>=ev&&s.ready<mx){if(!ch||Math.random()<ch)s.ready=Math.min(mx,s.ready+c);s.acc-=ev}
+  if(s.ready>=mx)s.acc=0}
+ function tierLeft(o){const s=S.obj[o.id];return Math.max(0,(TY(o).every*1000-s.acc)/1000)}
+ function ovenState(o,t){const s=S.obj[o.id];if(!s.rec)return'frei';return t>=s.end?'fertig':'backt'}
+ function buildProg(o,t){const s=S.obj[o.id];return s.be>s.bs?CORE.clamp((t-s.bs)/(s.be-s.bs),0,1):0}
+ function mkView0(o,t){const s=S.obj[o.id],T=TY(o),L=locked(o);
+  switch(T.kind){
+   case'grow':{const p=prog(o,t);
+    if(o.type==='feld')return{type:'feld',crop:o.crop||null,field:!o.crop?'leer':p>=1?'reif':'waechst',stage:!o.crop?0:p>=1?3:p<.12?0:p<.55?1:2,ripe:!!o.crop&&p>=1,locked:L,lv:o.lv||1,stars:s.stars};
+    if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return{type:o.type,ripe:p>=1,fruit:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars};
+    return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
+   case'tier':return{type:o.type,count:T.count[s.stars-1],asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
+   case'ofen':{const st=ovenState(o,t);return{type:'ofen',busy:st==='backt',ready:st==='fertig',recipe:s.rec,
+    progress:s.rec?Math.floor(CORE.clamp(1-(s.end-t)/(DATA.recipes[s.rec].time*1000*T.mul[s.stars-1]),0,1)*20)/20:0,locked:L,lv:o.lv||1,stars:s.stars}}
+   case'lager':{const c=cap();return{type:'lager',used:c.used,max:c.max,fill:Math.floor(c.used/c.max*20)/20,stars:s.stars}}
+   case'angel':return{type:'angel',locked:L,lv:o.lv||1,stars:s.stars,cooldown:Math.ceil(Math.max(0,((s.cd||0)-t)/1000)/10)*10};
+   case'weg':return{type:'weg',to:o.to,locked:false};
+   case'deko':return{type:o.type,locked:false};
+   default:
+    if(o.type==='stand')return{type:'stand',slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
+    if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m}}
+    return{type:o.type,locked:false}}}
+ function mkView(o,t){const v=mkView0(o,t),s=S.obj[o.id];
+  if(o.type==='feld'&&o.state==='ok')v.state=v.field;else v.state=o.state;delete v.field;      // Feld: 'leer'|'waechst'|'reif'
+  if(o.state==='bau'){v.progress=Math.floor(buildProg(o,t)*20)/20;v.left=Math.ceil(Math.max(0,(s.be-t)/1000)/5)*5}
+  if(s&&s.up){v.upgrading=true;v.upProgress=Math.floor(CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1)*20)/20}
+  const ex=extView(o,t);if(ex)Object.assign(v,ex);return v}
+ function same(a,b){if(!a||!b)return a===b;for(const k in a){const x=a[k],y=b[k];
+   if(Array.isArray(x)){if(!Array.isArray(y)||x.length!==y.length)return false;for(let i=0;i<x.length;i++)if(!same(x[i],y[i]))return false}
+   else if(x&&typeof x==='object'){if(!same(x,y))return false}else if(x!==y)return false}
+  for(const k in b)if(!(k in a))return false;return true}
+ function mkMarker(id,t){
+  const qi=G.queue.findIndex(j=>j.id===id);
+  if(isNpc(id)){const nid=id.slice(4),n=S.npc[nid];if(!n)return null;const p=npcPlan(nid);if(p.act==='weg')return null;
+   if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false};
+   return n.talk!==CORE.time(t).dayIndex?{icon:'reden',text:null,ready:true}:null}
+  const o=O(id);if(!o)return null;const T=TY(o),s=S.obj[id];
+  if(T.kind==='weg'||T.kind==='deko')return null;
+  if(o.state==='ruine'){const R=REP(o);if(S.lv<R.lv)return{icon:'lock',text:'Lv '+R.lv,ready:false};
+   if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false};return{icon:'hammer',text:null,ready:repairCheck(o,false).ok}}
+  if(o.state==='bau')return{icon:'uhr',text:fmt((s.be-t)/1000),ready:false,bau:true};
+  const xm=extMarker(o,t);if(xm!==undefined)return xm;
+  if(locked(o))return{icon:'lock',text:'Lv '+o.lv,ready:false};
+  if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false,item:itemOf(o)||null};
+  switch(T.kind){
+   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
+   case'tier':if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
+    if(s.ready>0)return{icon:'hand',text:null,ready:true,item:T.item};
+    return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
+   case'angel':return(s.cd||0)>t?{icon:'uhr',text:fmt((s.cd-t)/1000),ready:false,item:'fisch',pause:true}:{icon:'fisch',text:null,ready:true,item:'fisch'};
+   case'ofen':{const st=ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:s.rec};
+    if(st==='backt')return{icon:'ofen',text:fmt((s.end-t)/1000),ready:false,item:s.rec};return null}
+   case'lager':{const c=cap();return c.used>=c.max?{icon:'lager',text:'voll',ready:false}:null}
+   default:
+    if(o.type==='brett')return S.orders.some(r=>r&&r.from&&!missing(r.items))?{icon:'auftrag',text:null,ready:true}:null;
+    if(o.type==='stand')return S.stall.some(x=>x&&x.sold)?{icon:'taler',text:null,ready:true}:null;
+    return null}}
+ function refresh(id,quiet){if(!S)return;const t=now();
+  if(!isNpc(id)){const o=O(id);if(!o){delete views[id];delete marks[id];return}
+   const v=mkView(o,t);if(!views[id]||!same(v,views[id])){const had=!!views[id];views[id]=v;if(had&&!quiet)emit('obj',{id})}}
+  const m=mkMarker(id,t);if(!same(m,marks[id]))marks[id]=m}
+ function refreshAll(quiet){for(const o of OBJS)refresh(o.id,quiet);for(const id of NPCIDS())refresh('npc:'+id,quiet)}
+ function view(id){if(!S)return null;if(!views[id]&&O(id))refresh(id,true);return views[id]||null}
+ function marker(id){if(!S)return null;if(marks[id]===undefined)refresh(id,true);return marks[id]||null}
+
+ /* ---------- RUINEN ---------- */
+ function repairCheck(o,pending){const R=REP(o);if(!R)return{ok:false,msg:'Hier gibt es nichts zu reparieren.'};
+  if(o.state!=='ruine')return{ok:false,msg:o.state==='bau'?'Wird schon repariert.':'Ist schon repariert.',why:'Schon in Arbeit'};
+  if(S.lv<R.lv)return{ok:false,msg:`${title(o)} kannst du ab Level ${R.lv} reparieren.`,why:'Ab Level '+R.lv};
+  if(S.coins<R.taler)return{ok:false,msg:`Dafür fehlen dir ${R.taler-S.coins} Taler.`,why:'Zu wenig Taler'};
+  const m=missing(R.items);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Material fehlt'};
+  const pe=pending?pendE():0;if(R.energy&&S.energy-pe<R.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Sie lädt alle 90 Sekunden um 1 nach.',why:'Zu wenig Energie'};
+  return{ok:true}}
+ function repairInfo(o){const R=REP(o);if(!R)return null;const reqs=[{label:'Level '+R.lv,done:S.lv>=R.lv}];
+  for(const k in R.items)reqs.push({label:`${qty(k,R.items[k])} (${Math.min(have(k),R.items[k])}/${R.items[k]})`,done:have(k)>=R.items[k]});
+  reqs.push({label:R.taler+' Taler',done:S.coins>=R.taler});reqs.push({label:'Energie '+R.energy,done:S.energy>=R.energy});
+  const c=repairCheck(o,true);return{lv:R.lv,cost:R.taler,items:Object.assign({},R.items),energy:R.energy,time:R.time,xp:R.xp,reqs,can:c.ok&&o.state==='ruine',why:c.ok?null:(c.why||c.msg)}}
+ function repairStart(o){const R=REP(o),s=S.obj[o.id],t=now();s.st='bau';s.bs=t;s.be=t+R.time*1000;syncState(o);count('reparatur',1);
+  toast(`${title(o)}: Die Reparatur läuft – fertig in ${fmt(R.time)}.`);refresh(o.id,false);markDirty();save()}
+ function repairTick(t){for(const o of OBJS.slice()){const s=S.obj[o.id];if(!s)continue;
+  if(s.up&&t>=s.ue)upDone(o,s,t);
+  if(o.state!=='bau'||t<s.be)continue;
+  s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');
+  if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');
+   if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp)}
+  else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Die ${T.animal} ziehen ein.`:''));count('gebaut',1);
+   if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t}if(T.kind==='grow'&&o.type!=='feld')s.t0=t}
+  refresh(o.id,false);markDirty();save()}}
+ function upDone(o,s,t){const T=TY(o),old=s.stars;s.stars=s.up;s.up=0;s.ub=s.ue=0;
+  if(T.kind==='tier')s.ready=Math.min(s.ready+(T.count[s.stars-1]-T.count[old-1]),tierMax(o));
+  toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');addXp(5*s.stars);if(o.id==='lager')emit('inv');refresh(o.id,false);markDirty();save()}
+
+ /* ---------- ERFAHRUNG & LEVEL ---------- */
+ const xpNeed=lv=>DATA.next[lv]||DATA.next[DATA.next.length-1];
+ function addXp(n){if(!n||!S)return;S.xp+=n;emit('xp');
+  while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
+  if(S.lv>=DATA.maxLv)S.xp=Math.min(S.xp,xpNeed(S.lv))}
+ const maxOf=(it,lv)=>{let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
+ function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
+  for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
+   if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=T.count[s.stars-1];s.acc=0;s.last=t}
+   add(o.area==='wald'?'Im Wald: '+TY(o).name:title(o));refresh(o.id,false)}
+  for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv&&lv>1&&o.state==='ruine'){add('Reparieren: '+title(o));refresh(o.id,false)}}
+  for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('Im Laden: '+it.name);else if(lv>it.lv&&maxOf(it,lv)>maxOf(it,lv-1))add(`Im Laden: ${it.name} (jetzt bis zu ${maxOf(it,lv)})`)}
+  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv)add('Rezept: '+DATA.recipes[k].name);
+  for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv)add(`Ausbau: ${T.name} ★${i+2}`)})}
+  for(const x of(DATA.levelExtra[lv]||[]))add(x);
+  return a}
+ function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;
+  const un=unlock(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,energie:r.energie}});markDirty()}
+
+ /* ---------- WARTESCHLANGE ---------- */
+ function actionsOf(o){const T=TY(o),s=S.obj[o.id];
+  if(o.state==='ruine'){const R=REP(o),a=[{key:'reparieren',label:'Reparieren',job:title(o)+' reparieren',kind:'reparieren',anim:DATA.repairAnim||'bauen',sec:DATA.repairSec||3,energy:R.energy,n:0,icon:'hammer',items:R.items,taler:R.taler}];
+   if(o.type==='lager')a.push({key:'oeffnen',label:'Scheune ansehen',panel:'lager'});return a}
+  if(o.state==='bau')return o.type==='lager'?[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}]:[];
+  switch(T.kind){
+   case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];
+     return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
+    const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
+    return[{key:T.act||'ernten',label:'Zur Warteschlange',job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
+   case'tier':return[{key:T.act||'sammeln',label:'Zur Warteschlange',job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
+   case'angel':return[{key:T.act||'angeln',label:'Zur Warteschlange',job:'Angeln',kind:'angeln',anim:T.anim,sec:T.sec,energy:T.energy,item:'fisch',n:1,icon:'fisch'}];
+   case'ofen':{if(s.rec){const r=DATA.recipes[s.rec];return[{key:'holen',label:'Herausholen',job:r.name+' herausholen',kind:'holen',anim:'backen',sec:1.4,energy:0,item:r.item,n:r.out+T.add[s.stars-1],icon:r.item,rec:s.rec}]}
+    return Object.keys(DATA.recipes).map(k=>{const r=DATA.recipes[k];
+     return{key:'backen:'+k,label:r.name+' backen',job:r.name+' backen',kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
+   case'lager':return[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}];
+   case'info':{const xa=extActions(o);if(xa)return xa;return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':'Stand öffnen',panel:T.panel}]:[]}
+   case'weg':return[{key:'reisen',label:o.to==='wald'?'In den Wald gehen':'Zurück zum Hof',job:o.to==='wald'?'In den Wald':'Zurück zum Hof',kind:'reisen',energy:0,n:0,icon:'weg'}];
+   default:return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':'Stand öffnen',panel:T.panel}]:[]}}
+ function npcActions(id){const n=NPC(id);return[
+  {key:'sprechen',label:'Sprechen',job:'Mit '+n.name+' sprechen',kind:'reden',anim:'reden',sec:1.2,energy:0,n:0,icon:'reden'},
+  {key:'schenken',label:'Schenken',job:n.name+' beschenken',kind:'schenken',anim:'reden',sec:1,energy:0,n:0,icon:'geschenk',choose:'item'}]}
+ const pendE=()=>G.queue.reduce((a,j)=>a+(j.paid?0:j.energy||0),0);
+ const pendY=()=>G.queue.reduce((a,j)=>a+(j.booked?0:j.n||0),0);
+ function notReady(o,t){const T=TY(o);
+  if(T.kind==='grow'){const l=fmt(leftS(o,t));if(o.type==='feld')return`${DATA.crops[o.crop].ripe.replace(/ (ist|sind) (erntereif|reif)$/,' $1 noch nicht reif')} – noch ${l}.`;return`${T.grows} – noch ${l}.`}
+  if(T.kind==='tier'){if(!isDay(t))return`Die ${T.animal} schlafen. Ab 6 Uhr geht’s weiter.`;return`Noch nichts da – in ${fmt(tierLeft(o))} ist es so weit.`}
+  return'Das geht gerade nicht.'}
+ // Prüft, ob ein Auftrag (jetzt) ausführbar ist. atWork: beim Start der Arbeit (ohne Vormerkungen anderer Aufträge)
+ function check(j,atWork){const t=now();
+  if(isNpc(j.id)){const id=j.id.slice(4),n=NPC(id);if(!n)return{ok:false,msg:'Wer ist das?'};
+   if(npcPlan(id).act==='weg')return{ok:false,msg:`${n.name} ist gerade nicht auf dem Hof.`};
+   if(j.kind==='schenken'){if(!j.item||have(j.item)<1)return{ok:false,msg:'Davon hast du nichts mehr im Speicher.'};
+    if(S.npc[id].gift===CORE.time(t).dayIndex)return{ok:false,msg:`${n.name} hat heute schon ein Geschenk bekommen.`}}
+   return{ok:true}}
+  const o=O(j.id);if(!o)return{ok:false,msg:'Das gibt es nicht mehr.'};const s=S.obj[o.id];
+  if(j.kind==='reparieren')return repairCheck(o,!atWork);
+  if(o.state!=='ok')return o.ruin?{ok:false,msg:`${title(o)} muss erst repariert werden.`,why:'Erst reparieren'}:{ok:false,msg:`${title(o)} wird noch gebaut.`,why:'Wird gebaut'};
+  if(j.kind==='schlafen'){const c=canSleep(j);return c.ok?c:{ok:false,msg:c.why,why:c.why}}
+  if(j.kind==='reisen'&&o.to==='dorf'&&S.lv<DATA.village.dorfLv)return{ok:false,msg:`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`,why:'Ab Level '+DATA.village.dorfLv};
+  if(locked(o))return{ok:false,msg:`Das gibt es erst ab Level ${o.lv}.`,why:'Ab Level '+o.lv};
+  switch(j.kind){
+   case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
+    if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
+    if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
+   case'angeln':if((s.cd||0)>t)return{ok:false,msg:`Die Forellen sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
+   case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
+   case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
+    if(s.ready<1)return{ok:false,msg:notReady(o,t),why:isDay(t)?'Noch nichts da':'Schlafen gerade'};break;
+   case'backen':{const r=DATA.recipes[j.rec];if(s.rec)return{ok:false,msg:'Im Ofen ist schon etwas.',why:'Ofen belegt'};
+    if(S.lv<r.lv)return{ok:false,msg:`${r.name} kannst du ab Level ${r.lv} backen.`,why:'Ab Level '+r.lv};
+    const m=missing(r.in);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Zutaten fehlen'};break}
+   case'holen':if(ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};break}
+  const pe=atWork?0:pendE(),py=atWork?0:pendY();
+  if(j.energy&&S.energy-pe<j.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Sie lädt alle 90 Sekunden um 1 nach.',why:'Zu wenig Energie'};
+  const need=j.kind==='tier'?1:(j.n||0);
+  if(need&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
+  return{ok:true}}
+ function enqueue(id,key,opts){opts=opts||{};
+  const fail=m=>{if(!opts.silent)toast(m);return{ok:false,msg:m}};
+  if(!S)return fail('Einen Moment noch …');
+  let a,o=null;
+  if(isNpc(id)){const nid=id.slice(4);if(!NPC(nid)&&!rivalOf(nid))return fail('Wer ist das?');if(!NPC(nid)){const rp=rivalPlan(nid,CORE.time());if(!rp||rp.act==='weg')return fail('Gerade nicht da.');emit('dialog',rivalTalk(nid));return{ok:true,dialog:true}}const acts=npcActions(nid);a=acts.find(x=>x.key===key)||acts[0];
+   if(a.kind==='schenken'&&!opts.item)opts.item=bestGift(nid);
+   if(a.kind==='schenken'&&!opts.item)return fail('Du hast nichts zum Verschenken im Speicher.')}
+  else{o=O(id);if(!o)return fail('Das gibt es hier nicht.');const acts=actionsOf(o);
+   if(!acts.length)return fail(o.state==='bau'?`${title(o)} wird gerade repariert.`:'Hier gibt es gerade nichts zu tun.');
+   a=acts.find(x=>x.key===key)||(opts.recipe&&acts.find(x=>x.key==='backen:'+opts.recipe))||(key==='saeen'&&acts.find(x=>x.key==='saeen:'+(opts.crop||(S.obj[id]&&S.obj[id].last)||'weizen')));
+   if(!a&&/^backen/.test(key||'')&&S.obj[id]&&S.obj[id].rec)return fail(ovenState(o,now())==='fertig'?'Hol erst heraus, was fertig ist.':'Im Ofen backt schon etwas – noch '+fmt((S.obj[id].end-now())/1000)+'.');
+   if(!a&&key==='ernten'&&o.type==='feld'&&!o.crop)return fail('Das Feld ist leer – erst säen.');
+   a=a||acts.find(x=>x.kind&&check(mkJob(id,x,opts),false).ok)||acts[0];
+   if(a.panel){emit('panel',{name:a.panel,id});return{ok:true,panel:a.panel}}
+   if(a.kind!=='reparieren'&&locked(o))return fail(`Das wird erst ab Level ${o.lv} freigeschaltet.`)}
+  if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 6 Aufgaben auf einmal.');
+  if(G.queue.some(j=>j.id===id))return fail('Das steht schon in der Warteschlange.');
+  const j=mkJob(id,a,opts),c=check(j,false);if(!c.ok)return fail(c.msg);
+  G.queue.push(j);markDirty();emit('queue');refresh(id,true);run();
+  return{ok:true,msg:j.label,uid:j.uid}}
+ function mkJob(id,a,opts){return{uid:uid++,id,action:a.key,icon:a.icon,label:a.job||a.label,state:'wait',kind:a.kind,anim:a.anim||'sammeln',sec:a.sec||1.5,
+  energy:a.energy||0,item:a.kind==='schenken'?opts.item:a.item,n:a.n||0,rec:a.rec||null,crop:a.crop||null,taler:a.taler||0,opts}}
+ function cancel(u){const i=G.queue.findIndex(j=>j.uid===u);if(i<0)return{ok:false,msg:'Nicht gefunden.'};const j=G.queue[i];
+  if(j.state==='work')return{ok:false,msg:'Das ist gleich fertig.'};
+  j.cancel=true;G.queue.splice(i,1);emit('queue');refresh(j.id,true);for(const q of G.queue)refresh(q.id,true);return{ok:true}}
+ async function run(){if(running)return;running=true;const g=gen;
+  try{while(G.queue.length&&g===gen){const j=G.queue[0];
+    try{await doJob(j,g)}catch(e){console.error('Warteschlange',e);toast('Hoppla, da ist etwas schiefgegangen.')}
+    if(g!==gen)break;const i=G.queue.indexOf(j);if(i>=0)G.queue.splice(i,1);j.state='done';
+    emit('queue');refresh(j.id,false);for(const q of G.queue)refresh(q.id,true)}}
+  finally{running=false;if(g!==gen&&G.queue.length)run()}}
+ async function doJob(j,g){const npc=isNpc(j.id),o=npc?null:O(j.id);
+  if(!npc&&!o)return;
+  j.state='walk';emit('queue');refresh(j.id,true);
+  if(j.kind==='reisen'){const c=check(j,true);if(!c.ok){toast(c.msg);return}const p=apos();if(p&&p.area===o.to)return;
+   await goArea(o.to,g);if(g!==gen)return;arrived(o.to);markDirty();return}
+  const area=npc?npcPlan(j.id.slice(4)).area:o.area,p=apos();
+  if(p&&p.area&&p.area!==area){await goArea(area,g);if(g!==gen)return;arrived(area);if(j.cancel)return}
+  let x,z;
+  if(npc){const id=j.id.slice(4),pl=npcPlan(id);if(pl.act==='weg'){toast(`${NPC(id).name} ist gerade nicht auf dem Hof.`);return}
+   const q=npcXZ(id)||[pl.x,pl.z],a=apos()||{x:q[0],z:q[1]+2};let dx=a.x-q[0],dz=a.z-q[1];const d=Math.hypot(dx,dz);if(d<.01){dx=0;dz=1}else{dx/=d;dz/=d}
+   x=q[0]+dx*1.3;z=q[1]+dz*1.3}
+  else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
+  const ok=await within(CHARS.avatarGo(area,x,z),90000);
+  if(g!==gen||j.cancel)return;
+  if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
+  if(ok===false){toast('Da komme ich gerade nicht hin.');return}
+  const c=check(j,true);if(!c.ok){toast(c.msg);return}
+  spend(j.energy);j.paid=true;
+  if(j.kind==='backen'){take(DATA.recipes[j.rec].in);emit('inv')}
+  if(j.kind==='reparieren'){const R=REP(o);S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
+  if(j.kind==='saeen'&&j.taler){S.coins-=j.taler;emit('coins')}
+  j.state='work';emit('queue');emit('job:start',{job:j});markDirty();
+  await within(CHARS.avatarDo(j.anim,j.sec),(j.sec+8)*1000);
+  if(g!==gen)return;
+  let res;if(j.kind==='angeln')res=await fishing(j,g);
+  if(g!==gen)return;
+  book(j,res);j.booked=true;
+  emit('job:done',{job:j})}
+ // Reisen mit Umstieg (Wald ↔ Dorf über den Hof)
+ async function goArea(a,g){for(let i=0;i<3;i++){const p=apos();if(!p||p.area===a)return;const direct=LAYOUT.travel.some(t=>t.from===p.area&&t.to===a);
+   await within(CHARS.avatarTravel(direct?a:'hof'),60000);if(g!==gen)return}}
+ function arrived(a){const q=apos();S.area=(q&&q.area)||a;areaHold=false;dirty=true;if(a==='wald')count('reise',1);if(a==='dorf')count('dorf',1)}
+ async function fishing(j,g){emit('fish:start',{job:j,id:j.id});let done=false;
+  let h;const p=new Promise(r=>{fishWait=r;h=setTimeout(()=>{if(fishWait===r){fishWait=null;r(null)}},45000)});
+  const loop=(async()=>{while(!done&&g===gen){const t0=Date.now();try{await within(CHARS.avatarDo('angeln',.8),3000)}catch(e){break}if(Date.now()-t0<50)await sleep(250)}})();
+  const n=await p;clearTimeout(h);done=true;await within(loop,3000);return n}
+ function fishResult(hit){if(!fishWait)return{ok:false,msg:'Gerade wird nicht geangelt.'};
+  const s=S.obj.angel||{stars:1};
+  const n=hit?1+(Math.random()<DATA.types.angel.double[s.stars-1]?1:0):0;const r=fishWait;fishWait=null;r(n);return{ok:true,fish:n}}
+ const tierCount={ei:'eier',milch:'milch',speck:'speck',trueffel:'trueffel'};
+ function book(j,res){const t=now();
+  if(j.kind==='reden'){const r=talk(j.id.slice(4));emit('dialog',r);return}
+  if(j.kind==='schenken'){gift(j.id.slice(4),j.item);return}
+  const o=O(j.id);if(!o)return;const s=S.obj[o.id],T=TY(o);let item=j.item,n=0,xp=0;
+  switch(j.kind){
+   case'reparieren':repairStart(o);return;
+   case'schlafen':doSleep();return;
+   case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1);refresh(o.id,false);markDirty();return;
+   case'grow':n=Math.min(yieldOf(o),free());s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
+    if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
+    else if(o.area==='wald'){count('wald',1);if(o.type==='holz')count('holz',1)}else count('obst',1);break;
+   case'tier':tierTick(o,t);n=Math.min(s.ready,free());s.ready-=n;s.n++;xp=T.xp;count(tierCount[T.item]||T.item,n);
+    if(!n&&T.chance)toast('Heute hat das Trüffelschwein nichts gefunden.');break;
+   case'angeln':s.cd=t+DATA.village.angelPause*1000;count('angeln',1);if(res==null){toast('Der Fisch ist weggeschwommen. Versuch’s gleich nochmal!');return}
+    if(!res){float(o.id,'Daneben',null);return}
+    n=Math.min(res,free());s.n++;xp=T.xp;count('fisch',n);if(n>1)toast('Doppelter Fang – zwei Forellen!');break;
+   case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
+   case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);break}}
+  if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
+  if(xp){float(o.id,'+'+xp,'stern',.7);addXp(xp)}
+  refresh(o.id,false);refresh('lager',false);markDirty()}
+
+ /* ---------- AUSBAU ---------- */
+ function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=5||locked(o)||o.state!=='ok')return null;
+  if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
+  reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
+  if(u.n)reqs.push({label:`${u.n}-mal ${T.done} (${Math.min(s.n,u.n)}/${u.n})`,done:s.n>=u.n});
+  for(const k in(u.items||{}))reqs.push({label:`${qty(k,u.items[k])} (${Math.min(have(k),u.items[k])}/${u.items[k]})`,done:have(k)>=u.items[k]});
+  return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:DATA.upTime[s.stars-1]||60,cost:u.taler,items:Object.assign({},u.items||{}),effect:u.eff,reqs,
+   can:reqs.every(r=>r.done)&&S.coins>=u.taler,why:reqs.every(r=>r.done)?(S.coins>=u.taler?null:'Dir fehlen '+(u.taler-S.coins)+' Taler'):'Bedingungen fehlen'}}
+ function upgrade(id){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
+  const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&S.obj[id].stars>=5?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
+  if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
+  if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
+  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=t;s.ue=t+u.time*1000;
+  count('ausbau',1);emit('coins');emit('inv');markDirty();
+  toast(`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
+  refresh(id,false);save();return{ok:true,stars:s.stars,toStars:s.up,time:u.time}}
+
+ /* ---------- SHOP & PLATZIEREN ---------- */
+ const ownedOf=key=>{let n=0;for(const o of OBJS)if(o.movable&&o.key===key)n++;return n};
+ const priceOf=it=>it.price+(it.step||0)*ownedOf(it.key);
+ const shopIcon=it=>it.crop||(DATA.types[it.type]&&DATA.types[it.type].item)||it.key;
+ function shopEntry(it){const owned=ownedOf(it.key),max=maxOf(it,Math.max(S.lv,it.lv)),price=priceOf(it),f=footOf(it.type,0),lvLock=S.lv<it.lv,full=!lvLock&&owned>=max;
+  let why=null;if(lvLock)why='Ab Level '+it.lv;else if(full){const nx=it.max.find(([l,n])=>l>S.lv&&n>owned);why=`Höchstzahl erreicht (${owned}/${max})`+(nx?` – mehr ab Level ${nx[0]}`:'')}
+  const e={key:it.key,type:it.type,name:it.name,price,time:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
+  if(it.crop)e.crop=it.crop;return e}
+ function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
+ function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
+ function footprint(k,rot){const t=typeOfKey(k);if(!t)return null;const o=O(k);return footOf(t,rot==null&&o?o.rot:ROT(rot))}
+ const inRect=(px,pz,x,z,w,d)=>Math.abs(px-x)<w/2&&Math.abs(pz-z)<d/2;
+ function inZone(area,x,z){for(const b of LAYOUT.buildZone)if(b.area===area&&x>=b.x0&&x<=b.x1&&z>=b.z0&&z<=b.z1)return true;return false}
+ function segDist(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;let t=l?((px-a[0])*dx+(pz-a[1])*dz)/l:0;t=CORE.clamp(t,0,1);return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz)}
+ function lineDist(px,pz,pts){let m=1e9;for(let i=1;i<pts.length;i++)m=Math.min(m,segDist(px,pz,pts[i-1],pts[i]));return m}
+ // Ersatz-Prüfung des Bodens, solange WORLD.buildable fehlt: Wege, Straße, Bach, feste LAYOUT-Deko
+ function groundWhy(area,x,z){
+  for(const p of LAYOUT.paths)if(p.area===area&&lineDist(x,z,p.pts)<p.w/2+.15)return p.kind==='hofplatz'?'Das ist der Hofplatz.':'Da verläuft ein Pättken.';
+  const R=LAYOUT.road;if(R.area===area&&Math.abs(z-R.z)<R.w/2+.3)return'Das ist die Straße.';
+  const B=LAYOUT.brook;if(B.area===area&&lineDist(x,z,B.pts)<B.w/2+.8)return'Das ist zu nah am Bach.';
+  for(const d of LAYOUT.deco)if(d.area===area&&Math.hypot(d.x-x,d.z-z)<1.4)return'Da steht schon etwas.';
+  return null}
+ function canPlace(k,x,z,rot){if(!S)return{ok:false,why:'Einen Moment noch …'};
+  let type,self=O(k)||null;
+  if(self){if(!self.movable)return{ok:false,why:'Das lässt sich nicht verschieben.'};type=self.type}else{const it=SHOP[k];if(!it)return{ok:false,why:'Unbekanntes Objekt.'};type=it.type}
+  x=+x;z=+z;if(!isFinite(x)||!isFinite(z))return{ok:false,why:'Ungültige Stelle.'};
+  rot=rot==null&&self?self.rot:ROT(rot);
+  const area='hof',f=footOf(type,rot),WB=typeof WORLD!=='undefined'&&typeof WORLD.buildable==='function'?WORLD.buildable:null;
+  const nx=Math.max(2,Math.ceil(f.w/.5)+1),nz=Math.max(2,Math.ceil(f.d/.5)+1);
+  for(let i=0;i<nx;i++)for(let k2=0;k2<nz;k2++){const px=x-f.w/2+.05+(f.w-.1)*i/(nx-1),pz=z-f.d/2+.05+(f.d-.1)*k2/(nz-1);
+   if(!inZone(area,px,pz))return{ok:false,why:'Hier ist kein Bauland.'};
+   if(WB){let b=true;try{b=WB(area,px,pz)}catch(e){}if(!b)return{ok:false,why:'Hier kannst du nicht bauen.'}}
+   else{const g=groundWhy(area,px,pz);if(g)return{ok:false,why:g}}}
+  const gap=DATA.placeGap;
+  for(const o of OBJS){if(o===self||o.area!==area)continue;
+   if(Math.abs(o.x-x)<(o.w+f.w)/2+gap&&Math.abs(o.z-z)<(o.d+f.d)/2+gap)return{ok:false,why:`Zu nah an: ${title(o)}.`};
+   if(o.stand&&inRect(o.stand[0],o.stand[1],x,z,f.w+.6,f.d+.6))return{ok:false,why:`Das versperrt den Platz vor: ${title(o)}.`}}
+  for(const k3 in LAYOUT.spots){const sp=LAYOUT.spots[k3];if(sp.area===area&&inRect(sp.x,sp.z,x,z,f.w+1,f.d+1))return{ok:false,why:'Hier treffen sich die Nachbarn – such dir eine andere Stelle.'}}
+  const st=standAt(type,x,z,rot);
+  if(st){const b=LAYOUT.areas[area].bounds;if(st[0]<b[0]+1||st[0]>b[1]-1||st[1]<b[2]+1||st[1]>b[3]-1)return{ok:false,why:'Der Platz davor liegt außerhalb.'};
+   for(const o of OBJS){if(o===self||o.area!==area)continue;if(inRect(st[0],st[1],o.x,o.z,o.w+.6,o.d+.6))return{ok:false,why:'Der Platz davor ist versperrt.'}}
+   const B=LAYOUT.brook;if(lineDist(st[0],st[1],B.pts)<B.w/2+.3)return{ok:false,why:'Der Platz davor liegt im Bach.'};
+   if(Math.abs(st[1]-LAYOUT.road.z)<LAYOUT.road.w/2)return{ok:false,why:'Der Platz davor liegt auf der Straße.'};
+   try{if(typeof WORLD!=='undefined'&&WORLD.isBlocked&&WORLD.isBlocked(area,st[0],st[1])&&!(self&&inRect(st[0],st[1],self.x,self.z,self.w+.2,self.d+.2)))
+    return{ok:false,why:'Der Platz davor ist versperrt.'}}catch(e){}}
+  return{ok:true,why:null}}
+ // Nächste gültige Stelle (1-m-Raster) um x,z – für „Kaufen startet in der Bildmitte“
+ function findSpot(k,x,z,rot){if(!S)return null;const c=LAYOUT.areas.hof.cam;x=Math.round(x==null?c[0]:x);z=Math.round(z==null?c[1]+8:z);rot=ROT(rot);
+  for(let r=0;r<=30;r++)for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!==r)continue;
+   if(canPlace(k,x+dx,z+dz,rot).ok)return{x:x+dx,z:z+dz,rot}}
+  return null}
+ function buy(key,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const it=SHOP[key];if(!it)return{ok:false,msg:'Das gibt es im Laden nicht.'};
+  const e=shopEntry(it);if(e.locked)return{ok:false,msg:e.why};
+  if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
+  rot=ROT(rot);const c=canPlace(key,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
+  S.coins-=e.price;const id='p'+(S.pseq++),p={id,key,x:r1(+x),z:r1(+z),rot};S.placed.push(p);
+  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=t;so.be=t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
+  count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0);
+  markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
+ function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
+  if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
+  if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
+  rot=rot==null?o.rot:ROT(rot);const c=canPlace(id,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
+  const p=S.placed.find(q=>q.id===id),f=footOf(o.type,rot);p.x=o.x=r1(+x);p.z=o.z=r1(+z);p.rot=o.rot=rot;o.w=f.w;o.d=f.d;o.stand=standAt(o.type,o.x,o.z,rot);
+  emit('objs',{added:[],removed:[],moved:[id]});refresh(id,true);markDirty();save();return{ok:true,msg:'Verschoben'}}
+ // Entfernen (gibt die Hälfte des Grundpreises zurück); Startfelder zählen wie gekaufte
+ function remove(id){if(!S)return{ok:false};const o=O(id);if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
+  if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
+  const it=SHOP[o.key],back=Math.floor((it?it.price:0)/2);
+  S.placed=S.placed.filter(q=>q.id!==id);delete S.obj[id];OBJS.splice(OBJS.indexOf(o),1);delete OBJ[id];delete views[id];delete marks[id];
+  S.coins+=back;emit('coins');emit('objs',{added:[],removed:[id],moved:[]});markDirty();save();return{ok:true,msg:back?`Abgebaut – ${back} Taler zurück`:'Abgebaut',coins:back}}
+
+ /* ---------- AUFTRÄGE ---------- */
+ // Ware ist „verfügbar“, wenn es eine fertige, freigeschaltete Quelle gibt (Feld, Stall, Baum, Wald, Steg, Backhaus mit Rezept)
+ function srcOk(k){for(const o of OBJS){if(o.state!=='ok'||locked(o))continue;const T=TY(o);
+   if((T.kind==='grow'||T.kind==='tier')&&itemOf(o)===k)return true;if(T.kind==='angel'&&k==='fisch')return true}
+  for(const r in DATA.recipes){const R=DATA.recipes[r];if(R.item===k&&okState(findType('ofen'))&&S.lv>=R.lv&&(!R.project||projDone(R.project))&&Object.keys(R.in).every(srcOk))return true}
+  return false}
+ const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&srcOk(k);
+ function genOrder(slot){const busy=new Set(S.orders.filter(r=>r&&r.from).map(r=>r.from));
+  const fams=NPCIDS().filter(id=>!busy.has(id)).sort(()=>Math.random()-.5);
+  for(const f of fams){const w={},ow=DATA.orderWants[f]||(NPC(f)||{}).orderWants||{};for(const k in ow)if(avail(k))w[k]=ow[k];
+   const keys=Object.keys(w);if(!keys.length)continue;
+   const kinds=Math.min(keys.length,S.lv<3?1:S.lv<6?(Math.random()<.5?2:1):rnd(1,3)),items={};
+   while(Object.keys(items).length<kinds){const k=pickW(w);delete w[k];const q=DATA.orderQty[k]||[1,3];items[k]=rnd(q[0],q[1])+(q[1]>=3?Math.floor((S.lv-1)/4):0)}
+   return makeOrder(S,slot,f,items)}
+  return null}
+ function ordersTick(t,quiet){let ch=false;
+  for(let i=0;i<4;i++){const r=S.orders[i];if(r&&!r.from&&t>=(r.wait||0)){const n=genOrder(i);if(n){S.orders[i]=n;ch=true}}}
+  if(ch&&!quiet){emit('orders');emit('npcs')}}
+ function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{
+  if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
+  const n=NPC(r.from),its=Object.keys(r.items).map(k=>({item:k,name:I(k).name,need:r.items[k],have:have(k),ok:have(k)>=r.items[k]}));
+  return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts,can:its.every(x=>x.ok)}})}
+ function deliver(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
+  const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
+  take(r.items);S.coins+=r.coins;const n=NPC(r.from);
+  S.orders[i]={slot:i,wait:now()+DATA.orderPause.deliver*1000*(invEff('orders')||1)};
+  float('brett','+'+r.coins,'taler');float('brett','+'+r.xp,'stern',.7);
+  toast(`${n.family} freut sich: +${r.hearts} Vertrauen`);
+  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp);
+  refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
+ function discard(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
+  S.orders[i]={slot:i,wait:now()+DATA.orderPause.discard*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true}}
+
+ /* ---------- VERKAUFSSTAND ---------- */
+ const priceRange=k=>{const p=I(k).price,m=invEff('price')||1;return[p[0],Math.round(p[1]*m)]};
+ const standOk=()=>okState(OBJ.stand);
+ const slotsN=()=>DATA.stall.slots+(invEff('slots')||0);
+ function sellDelay(k,q,price){const[a,b]=priceRange(k),f=b>a?Math.pow(CORE.clamp((price-a)/(b-a),0,1),1.4):0,F=DATA.stall.fast,W=DATA.stall.slow;
+  const lo=CORE.lerp(F[0],W[0],f),hi=CORE.lerp(F[1],W[1],f);return(lo+Math.random()*(hi-lo))*(1+(q-1)*.04)*(invEff('sell')||1)}
+ function stallPut(slot,item,q,price){if(!S)return{ok:false};const fail=m=>({ok:false,msg:m});
+  if(!standOk())return fail('Der Hofstand muss erst repariert werden.');
+  while(S.stall.length<slotsN())S.stall.push(null);
+  if(!(slot>=0&&slot<slotsN()))return fail('Diesen Platz gibt es nicht.');
+  if(S.stall[slot])return fail('Dieser Platz ist schon belegt.');
+  if(!DATA.items[item])return fail('Diese Ware kenne ich nicht.');
+  q=Math.floor(q||1);if(q<1)return fail('Wie viele möchtest du verkaufen?');
+  if(q>DATA.stall.maxQty)return fail(`Höchstens ${DATA.stall.maxQty} Stück pro Platz.`);
+  if(have(item)<q)return fail(`Du hast nur ${qty(item,have(item))}.`);
+  const[a,b]=priceRange(item);price=Math.round(CORE.clamp(price||a,a,b));
+  const t=now();take({[item]:q});S.stall[slot]={item,qty:q,price,at:t,sell:t+sellDelay(item,q,price)*1000,sold:false};
+  count('standPut',1);emit('inv');refresh('stand',false);markDirty();save();return{ok:true,msg:`${qty(item,q)} für je ${price} Taler auf dem Stand`}}
+ function stallTick(t,quiet){let ch=false;S.stall.forEach((x,i)=>{if(x&&!x.sold&&t>=x.sell){x.sold=true;ch=true;count('stand',1);count('waren',x.qty);
+   if(!quiet){emit('stall:sold',{slot:i,item:x.item,qty:x.qty,price:x.price});toast(`VERKAUFT! Ein Reisender hat ${qty(x.item,x.qty)} gekauft.`)}}});
+  if(ch&&!quiet)refresh('stand',false)}
+ function stallCollect(slot){if(!S)return{ok:false};const x=S.stall[slot];if(!x)return{ok:false,msg:'Hier liegt nichts.'};
+  if(x.sold){const c=x.qty*x.price;S.coins+=c;S.stall[slot]=null;float('stand','+'+c,'taler');emit('coins');refresh('stand',false);markDirty();save();return{ok:true,coins:c}}
+  if(free()<x.qty){const m='In der Scheune ist kein Platz, um die Ware zurückzunehmen.';toast(m);return{ok:false,msg:m}}
+  give({[x.item]:x.qty});S.stall[slot]=null;emit('inv');refresh('stand',false);markDirty();save();return{ok:true,back:true,msg:'Ware zurück in die Scheune genommen'}}
+ function stall(){if(!S)return{slots:[]};const t=now();
+  return{open:standOk(),why:standOk()?null:'Der Hofstand muss erst repariert werden.',max:slotsN(),maxQty:DATA.stall.maxQty,
+   slots:S.stall.map((x,i)=>x?{slot:i,item:x.item,name:I(x.item).name,qty:x.qty,price:x.price,total:x.qty*x.price,sold:!!x.sold,
+   left:x.sold?0:Math.ceil(Math.max(0,x.sell-t)/1000)}:{slot:i,item:null,qty:0,price:0,total:0,sold:false,left:0})}}
+
+ /* ---------- NACHBARN ---------- */
+ function planIdx(n,h){let k=n.plan.length-1;for(let i=0;i<n.plan.length;i++)if(n.plan[i][0]<=h)k=i;return k}
+ const planM=new Map();
+ function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}if(c[k])return c[k];const e=n.plan[k],sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;
+  return c[k]={area:sp.area||'hof',x:sp.x,z:sp.z,face:sp.face||0,act:e[2],label:e[3],spot:e[1],from:e[0]}}
+ function npcPlan(id,t){if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t):null;
+  return planObj(n,planIdx(n,t.h!==undefined?t.h:t.hour))}
+ function nextPlan(n,h){const k=planIdx(n,h),cur=n.plan[k];for(let i=1;i<=n.plan.length;i++){const e=n.plan[(k+i)%n.plan.length];if(e[3]!==cur[3])return e}return cur}
+ function moodOf(id){const s=S.npc[id],r=S.orders.find(x=>x&&x.from===id);
+  if(r)return missing(r.items)?'Hofft auf '+list(r.items):'Freut sich auf deine Lieferung';
+  return DATA.moods[s.hearts]}
+ function npcs(){if(!S)return[];const t=CORE.time();return NPCIDS().map(NPC).map(n=>{const s=S.npc[n.id],p=npcPlan(n.id,t),nx=nextPlan(n,t.h);let moving=false;
+  if(p.act!=='weg'){const q=npcXZ(n.id);if(q)moving=Math.hypot(q[0]-p.x,q[1]-p.z)>1.6}
+  return{id:n.id,name:n.name,full:n.full,role:n.role,family:n.family,about:n.about,hearts:s.hearts,pts:s.pts,ptsNeed:s.hearts<5?DATA.heartPts[s.hearts]:0,
+   mood:moodOf(n.id),doing:moving?'Unterwegs':p.label,next:moving?p.label:nx[3],nextAt:moving?null:nx[0],here:p.act!=='weg',act:p.act,
+   vertrauen:{pts:s.pts,need:s.hearts<5?DATA.heartPts[s.hearts]:0},
+   status:moving?'Unterwegs. Danach: '+p.label:p.label,likes:n.likes.slice(),talked:s.talk===t.dayIndex,gifted:s.gift===t.dayIndex,want:wantOf(n.id)}})}
+ function wantOf(id){const r=S.orders.find(x=>x&&x.from===id);if(!r)return null;const k=Object.keys(r.items)[0];return{order:r.id,item:k,need:r.items[k],have:Math.min(have(k),r.items[k]),items:Object.keys(r.items).length}}
+ function addPts(id,p){const s=S.npc[id];if(!s||!p)return false;let up=false;s.pts+=p;
+  while(s.hearts<5&&s.pts>=DATA.heartPts[s.hearts]){s.pts-=DATA.heartPts[s.hearts];s.hearts++;up=true;heartGift(id,s.hearts)}
+  if(s.hearts>=5)s.pts=0;emit('npcs');if(npcPlan(id).act!=='weg')float('npc:'+id,'+'+p+' Vertrauen','herz');refresh('npc:'+id,true);return up}
+ function heartGift(id,h){const n=NPC(id),items=Object.assign({},n.thanks),taler=15*h,energie=5;
+  const room=free();for(const k in items)items[k]=Math.min(items[k],room);give(items);S.coins+=taler;S.energy+=energie;
+  emit('inv');emit('coins');emit('energy');
+  emit('gift',{title:`${n.name} mag dich! ${'♥'.repeat(h)}`,text:DATA.heartUp,from:id,items:Object.assign({},items,{taler,energie})})}
+ function talk(id){const n=NPC(id);if(!n&&S&&rivalOf(id))return rivalTalk(id);if(!n||!S)return null;const s=S.npc[id],t=CORE.time();
+  if(npcPlan(id,t).act==='weg')return{name:n.name,portrait:id,lines:[`${n.name} ist gerade nicht auf dem Hof.`],hearts:s.hearts};
+  const lines=[pick(n.greet)],first=s.talk!==t.dayIndex;
+  if(!first)lines.push(pick(DATA.talkAgain));
+  else{const r=S.orders.find(x=>x&&x.from===id),tier=s.hearts<=1?0:s.hearts<=3?1:2;
+   if(r&&missing(r.items)&&Math.random()<.5)lines.push(pick(n.order).replace('{items}',list(r.items)));
+   else if(Math.random()<.3)lines.push(DATA.weatherLine[CORE.weather(t.dayIndex)]);
+   lines.push(pick(n.lines[tier]));
+   s.talk=t.dayIndex;dailyMet(id);count('gespraech',1);
+   if(addPts(id,1))lines.push(DATA.heartUp)}
+  markDirty();return{name:n.name,portrait:id,lines,hearts:s.hearts,first}}
+ function bestGift(id){const n=NPC(id);for(const k of n.likes)if(have(k)>0)return k;let b=null;for(const k in S.inv)if(!b||S.inv[k]>S.inv[b])b=k;return b}
+ function gift(id,item){if(!S)return{ok:false};const n=NPC(id);if(!n)return{ok:false,msg:'Wer ist das?'};const s=S.npc[id],d=CORE.time().dayIndex;
+  item=item||bestGift(id);
+  const fail=m=>{toast(m);return{ok:false,msg:m}};
+  if(!item||have(item)<1)return fail('Davon hast du nichts in der Scheune.');
+  if(s.gift===d)return fail(`${n.name} hat heute schon ein Geschenk bekommen. Morgen wieder!`);
+  take({[item]:1});s.gift=d;const liked=n.likes.includes(item);
+  const line=pick(n.gift[liked?'liked':'ok']).replace('{item}',I(item).name);
+  emit('inv');count('schenken',1);markDirty();emit('dialog',{name:n.name,portrait:id,lines:[line]});
+  const v=liked?3:1,up=addPts(id,v);save();return{ok:true,liked,line,vertrauen:v,hearts:s.hearts,up}}
+
+ /* ---------- GESCHICHTE (Story-Maschine) ---------- */
+ // Auslöser (alle Schlüssel gleichzeitig): start, level (≥), repaired, bought, unlocked, project, mayor, hour (≥), first, after; Ziele zusätzlich invest, invests, have, count
+ const FIRST={ernte:'ernte',saat:'saat',auftrag:'auftrag',angeln:'angeln',backen:'backen',verkauf:'stand',schlafen:'schlafen',dorf:'dorf'};
+ const scenesAll=()=>{const st=SY();if(!st||!st.scenes)return[];return st.scenes};
+ function sceneById(id){if(synth[id])return synth[id];const st=SY();if(!st)return null;const a=(st.scenes||[]).find(x=>x.id===id);if(a)return a;const rc=recurring(id);if(rc)return Object.assign({chapter:null,side:true},rc,{recurring:true});
+  for(const k in st.invests||{}){const sc=st.invests[k].scene;if(sc&&sc.id===id)return sc}return null}
+ function unlockedKey(k){
+  if(k==='ausbau')return S.lv>=2&&OBJS.some(o=>o.state==='ok'&&TY(o).up&&!locked(o));
+  if(k==='wahl')return!!elS().ever||elS().phase!=='keine';
+  if(k==='kandidatur')return(S.stats.kandidatur||0)>0;
+  if(k==='wahlkampf')return(S.stats.programm||0)>0;
+  if(k==='wahlabend')return(S.stats.wahl||0)>0;
+  if(k==='schuetzenfest')return S.lv>=15&&investDone('schuetzenplatz');
+  if(k==='dorf')return S.lv>=DATA.village.dorfLv;
+  if(SHOP[k])return S.lv>=SHOP[k].lv;
+  if(DATA.repair[k])return S.lv>=DATA.repair[k].lv;
+  const pd=projDef(k);if(pd)return S.lv>=pd.lv;
+  return false}
+ function condOk(w){if(!w||!S)return false;const t=CORE.time();
+  for(const k in w){const v=w[k];switch(k){
+   case'start':if(!v)return false;break;
+   case'level':if(S.lv<v)return false;break;
+   case'repaired':if(!OBJ[v]||OBJ[v].state!=='ok')return false;break;
+   case'bought':if(!OBJS.some(o=>o.movable&&o.key===v))return false;break;
+   case'unlocked':if(!unlockedKey(v))return false;break;
+   case'project':if(!projDone(v))return false;break;
+   case'mayor':if(!!S.mayor!==!!v)return false;break;
+   case'hour':if(!(t.h>=v||(v>=18&&t.h<6)))return false;break;
+   case'first':if(!(S.stats[FIRST[v]||v]>0))return false;break;
+   case'after':if(!S.story.seen[v])return false;break;
+   case'invest':if(!investDone(v))return false;break;
+   case'invests':if(investCount()<v)return false;break;
+   case'have':for(const i in v)if(have(i)<v[i])return false;break;
+   case'count':for(const i in v)if((S.stats[i]||0)<v[i])return false;break;
+   default:return false}}
+  return true}
+ function goalProg(g){if(!g)return null;if(g.level)return{have:Math.min(S.lv,g.level),need:g.level};if(g.invests)return{have:Math.min(investCount(),g.invests),need:g.invests};
+  if(g.have){const k=Object.keys(g.have)[0];return{have:Math.min(have(k),g.have[k]),need:g.have[k],item:k}}
+  if(g.count){const k=Object.keys(g.count)[0];return{have:Math.min(S.stats[k]||0,g.count[k]),need:g.count[k]}}
+  if(g.unlocked==='wahl'){const n=NPCIDS().filter(id=>S.npc[id].hearts>=DATA.village.mayor.hearts).length;return{have:Math.min(n,DATA.village.mayor.npcs),need:DATA.village.mayor.npcs}}
+  return null}
+ function chapterOf(id){const st=SY();return st&&st.chapters?st.chapters.find(c=>c.id===id)||null:null}
+ function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
+  const lines=(sc.lines||[]).map(l=>({who:l.who,name:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null}));
+  const ch=sc.chapter!=null&&sc.chapter!==S.story.chapter&&!sc.side?chapterOf(sc.chapter):null;
+  emit('scene',{id:sc.id,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
+ function storyTick(){if(!S||sOpen||G.queue.some(j=>j.state==='work'))return;
+  const tk=S.story.task;if(tk&&!tk.done&&condOk(tk.goal)){tk.done=true;toast('Aufgabe geschafft: '+tk.text);emit('story')}
+  while(sQ.length){const id=sQ.shift();const sc=id&&sceneById(id);if(sc&&(sc.recurring||!S.story.seen[id])){emitScene(sc);return}}
+  for(const sc of scenesAll())if(!S.story.seen[sc.id]&&condOk(sc.when)){emitScene(sc);return}
+}
+ function sceneDone(id){if(!S)return{ok:false};const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
+  if(sOpen&&sOpen.id===id)sOpen=null;if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
+  if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
+  if(sc.task&&!sc.side)S.story.task={scene:id,text:sc.task.text,goal:sc.task.goal,done:condOk(sc.task.goal)};
+  const r=sc.reward;if(r){if(r.taler){S.coins+=r.taler;emit('coins')}if(r.energie){S.energy+=r.energie;emit('energy')}if(r.items){give(r.items);emit('inv')}
+   if(r.taler||r.energie||r.items)emit('gift',{title:'Ein Dankeschön',text:'',items:Object.assign({},r.items||{},r.taler?{taler:r.taler}:{},r.energie?{energie:r.energie}:{})});if(r.xp)addXp(r.xp)}
+if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenfest'})}
+  emit('story');markDirty();save();setTimeout(()=>{try{storyTick()}catch(e){}},0);return{ok:true}}
+ function story(){if(!S)return null;const all=scenesAll(),st=SY(),chs=(st&&st.chapters)||[],cid=S.story.chapter!=null?S.story.chapter:(chs[0]&&chs[0].id),ch=chapterOf(cid),tk=S.story.task;
+  return{chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro,index:chs.indexOf(ch)+1,count:chs.length}:null,
+   task:tk?{text:tk.text,done:!!tk.done,progress:goalProg(tk.goal),scene:tk.scene}:null,progress:{seen:all.filter(x=>S.story.seen[x.id]).length,total:all.length},open:sOpen?sOpen.id:null,fest:!!S.fest}}
+
+ /* ---------- DORF: PROJEKTE, BÜRGERMEISTER, INVESTITIONEN ---------- */
+ const DEFPROJ={baeckerei:{name:'Bäckerei Hölscher',npc:'aenne',suggest:{lv:5,taler:200,items:{weizen:20,holz:10,ei:6,milch:4},time:300}},
+  kneipe:{name:'Gasthaus „Zur Linde“',npc:'jupp',suggest:{lv:8,taler:450,items:{holz:20,kartoffel:12,gruenkohl:8,fisch:4,speck:6},time:480}}};
+ function projDef(id){const st=SY(),p=(st&&st.projects&&st.projects[id])||DEFPROJ[id];if(!p)return null;const g=p.suggest||DEFPROJ[id].suggest;
+  return Object.assign({},p,{id,lv:g.lv,taler:g.taler,items:g.items,time:g.time,after:DATA.village.projectAfter[id]||null})}
+ const projS=id=>S.proj[id]||(S.proj[id]={given:{},taler:0,st:'offen',bs:0,be:0});
+ const projDone=id=>!!(S&&S.proj[id]&&S.proj[id].st==='done');
+ function project(id){if(!S)return null;const d=projDef(id);if(!d)return null;const s=projS(id),t=now();
+  const lockLv=S.lv<d.lv,lockAfter=d.after&&!projDone(d.after),state=s.st!=='offen'?s.st:(lockLv||lockAfter?'gesperrt':'offen');
+  const items=Object.keys(d.items).map(k=>({item:k,name:I(k).name,need:d.items[k],given:s.given[k]||0,have:have(k)}));
+  const can=state==='offen'&&(items.some(x=>x.given<x.need&&x.have>0)||(s.taler<d.taler&&S.coins>0));
+  return{id,name:d.name,desc:d.desc||'',npc:d.npc,lv:d.lv,state,locked:state==='gesperrt',why:lockLv?'Ab Level '+d.lv:lockAfter?`Erst die ${projDef(d.after).name} fertig machen`:null,
+   items,taler:{need:d.taler,given:s.taler},time:d.time,progress:state==='bau'?CORE.clamp((t-s.bs)/(s.be-s.bs),0,1):state==='done'?1:0,
+   left:state==='bau'?Math.ceil(Math.max(0,s.be-t)/1000):0,done:state==='done',can,effect:d.effect||'',
+   text:state==='done'?(d.open||d.done||''):state==='bau'?(d.bau||''):(d.closed||d.desc||'')}}
+ const projects=()=>Object.keys(Object.assign({},DEFPROJ,(SY()&&SY().projects)||{})).map(project);
+ function projectGive(id,item){if(!S)return{ok:false};const p=project(id);if(!p)return{ok:false,msg:'Dieses Projekt gibt es nicht.'};
+  if(p.state!=='offen')return{ok:false,msg:p.state==='gesperrt'?p.why+'.':p.done?'Schon fertig.':'Wird schon gebaut.'};
+  const d=projDef(id),s=projS(id),got={};
+  for(const x of p.items){if(item&&item!==x.item)continue;const n=Math.min(x.need-x.given,have(x.item));if(n>0){take({[x.item]:n});s.given[x.item]=x.given+n;got[x.item]=n}}
+  if(!item||item==='taler'){const n=Math.min(d.taler-s.taler,S.coins);if(n>0){S.coins-=n;s.taler+=n;got.taler=n;emit('coins')}}
+  if(!Object.keys(got).length)return{ok:false,msg:'Dir fehlt gerade, was hier noch gebraucht wird.'};
+  emit('inv');const full=Object.keys(d.items).every(k=>(s.given[k]||0)>=d.items[k])&&s.taler>=d.taler;
+  const gi=Object.assign({},got);delete gi.taler;const txt=[list(gi),got.taler?got.taler+' Taler':''].filter(Boolean).join(' und ');
+  if(full){const t=now();s.st='bau';s.bs=t;s.be=t+d.time*1000;toast(`${d.name}: Alles da! Fertig in ${fmt(d.time)}.`)}else toast(`${d.name}: ${txt} abgegeben.`);
+  count('projekt',1);emit('project',{id});refresh(id,false);markDirty();save();return{ok:true,given:got,full}}
+ // Investitionen
+ const INVIDS=()=>{const st=SY();return Object.keys((st&&st.invests)||LAYOUT.invest||{})};
+ const INVNEED={laternen:['strasse_dorf'],schuetzenplatz:['laternen','markt']};
+ function invDef(id){const st=SY(),p=(st&&st.invests&&st.invests[id])||{};const g=p.suggest||{lv:10,taler:500,items:{holz:10},time:600};
+  return Object.assign({},p,{id,name:p.name||id,lv:g.lv,taler:g.taler,items:g.items||{},time:Math.round(g.time*DATA.village.investMul),needs:INVNEED[id]||[],eff:DATA.village.investEffect[id]||{}})}
+ const invS=id=>S.invest[id]||(S.invest[id]={st:'offen',bs:0,be:0});
+ const investDone=id=>!!(S&&S.invest[id]&&S.invest[id].st==='done');
+ const investCount=()=>S?Object.keys(S.invest).filter(investDone).length:0;
+ function invEff(k){if(!S)return null;let r=null;for(const id in S.invest)if(investDone(id)){const e=DATA.village.investEffect[id]||{};if(e[k]!=null)r=k==='slots'?(r||0)+e[k]:e[k]}return r}
+ function invest(id){if(!S)return null;const d=invDef(id),s=invS(id),t=now();
+  const miss=d.needs.filter(x=>!investDone(x)),why=!S.mayor?'Nur als Bürgermeister':S.lv<d.lv?'Ab Level '+d.lv:miss.length?'Erst: '+miss.map(x=>invDef(x).name).join(', '):null;
+  const state=s.st!=='offen'?s.st:why?'gesperrt':'offen',m=missing(d.items),afford=S.coins>=d.taler&&!m;
+  return{id,name:d.name,desc:d.desc||'',effect:d.effect||'',cost:{taler:d.taler,items:Object.assign({},d.items)},time:d.time,lv:d.lv,needs:d.needs.slice(),state,
+   locked:state==='gesperrt',why:state==='offen'&&!afford?(m?'Dir fehlen '+list(m):'Dir fehlen '+(d.taler-S.coins)+' Taler'):why,can:state==='offen'&&afford,
+   progress:state==='bau'?CORE.clamp((t-s.bs)/(s.be-s.bs),0,1):state==='done'?1:0,left:state==='bau'?Math.ceil(Math.max(0,s.be-t)/1000):0,done:state==='done',
+   text:state==='done'?(d.done||''):state==='bau'?(d.bau||''):''}}
+ const invests=()=>S?INVIDS().map(invest):[];
+ function investStart(id){if(!S)return{ok:false};const v=invest(id);if(!v)return{ok:false,msg:'Unbekannt.'};if(!v.can)return{ok:false,msg:(v.why||'Geht gerade nicht')+'.'};
+  const s=invS(id),t=now();S.coins-=v.cost.taler;take(v.cost.items);s.st='bau';s.bs=t;s.be=t+v.time*1000;emit('coins');emit('inv');
+  toast(`${v.name}: Die Arbeiten beginnen – fertig in ${fmt(v.time)}.`);emit('invest',{id});count('investition',1);markDirty();save();return{ok:true,time:v.time}}
+ // Bürgermeister
+ function wahlOk(){return S.lv>=DATA.village.mayor.lv&&projDone('baeckerei')&&projDone('kneipe')}
+ function mayor(){if(!S)return null;const M=DATA.village.mayor,n=NPCIDS().filter(id=>S.npc[id].hearts>=M.hearts).length;
+  return{is:!!S.mayor,since:S.mayor?S.mayor.since:null,can:wahlOk(),phase:elS().phase,reqs:[{label:'Level '+M.lv,done:S.lv>=M.lv},{label:'Bäckerei wieder offen',done:projDone('baeckerei')},
+   {label:'„Linde“ wieder offen',done:projDone('kneipe')}]}}
+ function becomeMayor(){if(S.mayor)return;S.mayor={since:now()};S.kasseDay=CORE.time().dayIndex;toast('Hövelkamp hat gewählt: Du bist jetzt Bürgermeister!');emit('mayor',{is:true});
+  for(const k in npcC)delete npcC[k];refresh('rathaus',false);markDirty();save()}
+ function villageTick(t){
+  for(const id in S.proj){const s=S.proj[id];if(s.st==='bau'&&t>=s.be){s.st='done';const d=projDef(id);toast(d.done||d.name+' ist fertig!');addXp(id==='kneipe'?60:40);
+   for(const k in npcC)delete npcC[k];emit('project',{id});emit('town',{id});refresh(id,false);markDirty();save()}}
+  for(const id in S.invest){const s=S.invest[id];if(s.st==='bau'&&t>=s.be){s.st='done';const d=invDef(id);toast(d.done||d.name+' ist fertig!');
+   if(d.eff.trust)for(const n of NPCIDS())addPts(n,d.eff.trust);if(d.scene&&d.scene.id)sQ.push(d.scene.id);addXp(30);emit('town',{id});markDirty();save()}}
+  electionTick();
+  if(S.mayor){const di=CORE.time(t).dayIndex;if(S.kasseDay==null)S.kasseDay=di;if(di>S.kasseDay){const K=DATA.village.kasse,days=Math.min(7,di-S.kasseDay),pay=(K.base+K.per*investCount())*days;
+   S.kasseDay=di;S.coins+=pay;emit('coins');toast(`Gemeindekasse: +${pay} Taler für Hövelkamp-Arbeit.`);markDirty()}}}
+ // Schlafen (21–6 Uhr) – Sprung über CORE.offset, die Zeit zählt für alles mit
+ function canSleep(j){if(!S)return{ok:false,why:'Einen Moment noch …'};const h=OBJ.haus;if(!h||h.state!=='ok')return{ok:false,why:'Der Kotten muss erst repariert werden.'};
+  const c=CORE.time(),V=DATA.village.sleep;if(!(c.h>=V.from||c.h<V.to))return{ok:false,why:`Schlafen geht erst ab ${V.from} Uhr.`};
+  if(G.queue.some(q=>q!==j&&q.kind!=='schlafen'))return{ok:false,why:'Erst die Warteschlange abarbeiten.'};return{ok:true,why:null}}
+ function goSleep(){const c=canSleep(null);if(!c.ok)return{ok:false,msg:c.why};if(G.queue.some(q=>q.kind==='schlafen'))return{ok:true,msg:'Unterwegs ins Bett'};return enqueue('haus','schlafen')}
+ function doSleep(){const from=now(),t=CORE.time(),to6=DATA.village.sleep.to*60;let d=((to6-t.abs%1440)%1440+1440)%1440;if(d<1)d=1440;
+  CORE.offset+=d/CORE.SPEED*1000;S.off=CORE.offset;S.energy=Math.max(S.energy,DATA.energy.max);S.eAt=now();count('schlafen',1);
+  emit('sleep',{from,to:now()});emit('energy');tick(false);toast('Guten Morgen! Du hast gut geschlafen – die Energie ist voll.');markDirty();save()}
+ // Feste Dorf-Objekte: zusätzliche Felder für view(), Marker, Aktionen
+ function extView(o){switch(o.type){case'baeckerei':case'kneipe':{const p=project(o.type);return p?{project:p.state,open:p.done}:null}
+  case'rathaus':return{mayor:!!S.mayor,election:elS().phase};case'schuetzenplatz':return{ready:investDone('schuetzenplatz'),fest:!!S.fest};default:return null}}
+ function extMarker(o,t){if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);if(!p||p.locked||p.done)return null;
+   return p.state==='bau'?{icon:'uhr',text:fmt(p.left),ready:false,bau:true}:{icon:'hammer',text:null,ready:p.can}}
+  if(o.type==='rathaus'){const ph=elS().phase;if(ph==='offen'||ph==='wahl')return{icon:'wahl',text:null,ready:true};return S.mayor&&invests().some(v=>v.can)?{icon:'taler',text:null,ready:true}:null}
+  return undefined}
+ function extActions(o){if(o.type==='baeckerei'||o.type==='kneipe')return[{key:'oeffnen',label:'Dorfprojekt ansehen',panel:'projekt'}];
+  if(o.type==='rathaus'){const ph=elS().phase;return S.mayor?[{key:'oeffnen',label:'Investitionen planen',panel:'rathaus'}].concat(ph!=='amt'?[{key:'wahl',label:'Zur Wahl',panel:'wahl'}]:[]):ph!=='keine'?[{key:'wahl',label:ph==='offen'?'Kandidieren':'Zur Wahl',panel:'wahl'}]:[]}
+  if(o.type==='haus'&&o.state==='ok')return[{key:'schlafen',label:'Schlafen gehen',job:'Schlafen gehen',kind:'schlafen',anim:'reden',sec:.6,energy:0,n:0,icon:'mond'}];
+  return null}
+ function npc(id){if(!S)return null;const n=npcs().find(x=>x.id===id);if(!n)return null;const p=npcPlan(id),q=npcXZ(id),d=NPC(id);
+  return Object.assign(n,{area:p.area,x:q?q[0]:p.x,z:q?q[1]:p.z,spot:p.spot,home:d.home||null,homeArea:(LAYOUT.spots[d.home]||{}).area||null})}
+
+ /* ---------- WAHL (12.8): Kandidatur, Wahlkampf, Wahl, Amtszeit ---------- */
+ const EL=()=>{const d=DATA.village.election,st=SY(),e=(st&&st.election)||{},yd=CORE.YDAYS||120;
+  return Object.assign({},d,{campaign:e.days||d.campaign,term:e.term||d.term||yd,households:Math.max(0,(e.votes||40)-d.familyVotes*NPCIDS().length)})};
+ // „3 Monate“ / „4 Tage“ (Monat = Länge eines Monats in CORE.MDAYS)
+ function zeitText(days){const md=(CORE.MDAYS&&CORE.MDAYS[0])||30;if(days>=md){const m=Math.round(days/md);return m===1?'1 Monat':m+' Monate'}return days===1?'1 Tag':days+' Tage'}
+ const tageText=d=>d===1?'1 Tag':d+' Tage';
+ const synth={};   // erzeugte Szenen (Zwischenstand je Jahreszeit)
+ function elS(){if(!S.elect)S.elect={phase:'keine',opts:[],picked:[],rivals:[],running:false,camp:0,deeds:0,term:0,promises:[],base:{},record:{kept:0,broken:0,terms:0,wins:0,votes:0},result:null,fremd:null,seed:1,ever:false,wasMayor:false};
+  if(S.trust==null)S.trust=EL().trustStart;return S.elect}
+ const dayNow=()=>CORE.time().dayIndex;
+ const RSCN=()=>{const st=SY();return(st&&st.election&&st.election.scenes)||{}};
+ function recurring(id){const sc=RSCN();for(const k in sc){const v=sc[k];if(v&&v.id===id)return v;if(v&&!v.id&&typeof v==='object')for(const r in v)if(v[r]&&v[r].id===id)return v[r]}return null}
+ function rivalsDef(){const st=SY(),r=st&&st.rivals,base=DATA.village.rivals;
+  if(r&&!Array.isArray(r))return Object.keys(r).map((k,i)=>{const x=r[k],b=base[i]||base[0];return{id:k,name:x.full||x.name||b.name,short:x.name||b.name,role:x.role||b.role,base:b.base,
+   program:(x.program||[]).map(p=>typeof p==='string'?p:p.name),programText:(x.program||[]).map(p=>typeof p==='string'?'':p.text||''),lean:x.lean||{},
+   effect:typeof x.effect==='object'?x.effect.text:(x.effect||b.effect),eff:(x.effect&&x.effect.suggest)||{},slogan:x.slogan||'',poster:x.poster||'',lines:x.lines||{},greet:x.greet||[]}});
+  return base.map(b=>Object.assign({program:[],lean:{},eff:{},lines:{},greet:[]},b))}
+ const rivalOf=id=>rivalsDef().find(r=>r.id===id)||null;
+ // Vorrat der Vorhaben: Investitionen (STORY.invests) + Dorfziele (STORY.pledges bzw. DATA.village.goals)
+ function pledgeDef(id){const st=SY(),p=st&&st.pledges&&st.pledges[id];if(p){const g=(p.suggest&&p.suggest.goal)||{};return Object.assign({id},p,{goal:g})}
+  const G0=DATA.village.goals[id];return G0?{id,name:G0.name,promise:G0.desc,desc:G0.desc,likes:DATA.village.popular[id]||{},hard:G0.hearts?3:G0.n>=20?2:1,
+   goal:G0.hearts?{hearts:G0.hearts}:G0.stat==='auftrag'?{auftraege:G0.n}:G0.stat==='stand'?{verkauf:G0.n}:{stat:G0.stat,n:G0.n}}:null}
+ const PLEDGES=()=>{const st=SY();return Object.keys((st&&st.pledges)||DATA.village.goals)};
+ const DIFF=['leicht','leicht','mittel','schwer'];
+ function optInfo(id){const pl=pledgeDef(id);
+  if(pl){const L=pl.likes||{};return{id,kind:'ziel',name:pl.name,promise:pl.promise||pl.desc,desc:pl.desc,likes:L,popularity:Object.values(L).reduce((a,b)=>a+b,0),difficulty:DIFF[pl.hard||2],hard:pl.hard||2,goal:pl.goal}}
+  const d=invDef(id),L=d.likes||DATA.village.popular[id]||{};
+  return{id,kind:'invest',name:d.name,promise:d.promise||d.desc||'',desc:d.desc||d.effect||'',likes:L,popularity:Object.values(L).reduce((a,b)=>a+b,0),
+   difficulty:DIFF[d.hard||(d.taler>=1000?3:d.taler>=550?2:1)],hard:d.hard||2,cost:{taler:d.taler,items:Object.assign({},d.items)},time:d.time}}
+ const delta=(e,k)=>(S.stats[k]||0)-((e.base||{})[k]||0);
+ function optVal(id,e){const pl=pledgeDef(id);if(!pl){const v=invest(id);return{have:v&&v.done?1:(v?v.progress||0:0),need:1}}const g=pl.goal;
+  if(g.hearts){const ids=NPCIDS(),n=g.npcs||ids.length;return{have:Math.min(n,ids.filter(x=>S.npc[x].hearts>=g.hearts).length),need:n}}
+  if(g.auftraege)return{have:Math.min(g.auftraege,delta(e,'auftrag')),need:g.auftraege};
+  if(g.verkauf)return{have:Math.min(g.verkauf,delta(e,'waren')),need:g.verkauf};
+  if(g.taler)return{have:Math.min(g.taler,delta(e,'kasse')),need:g.taler};
+  if(g.items){const k=Object.keys(g.items)[0],n=g.items[k];if(g.perSeason){const q=Math.ceil(EL().term/((CORE.MDAYS&&CORE.MDAYS[0]||30)*3));let h=0;
+    for(let i=0;i<q;i++)h+=Math.min(n,delta(e,'pledge_'+id+'_'+i));return{have:h,need:n*q,item:k,perSeason:n}}return{have:Math.min(n,delta(e,'pledge_'+id)),need:n,item:k}}
+  if(g.stat)return{have:Math.min(g.n,delta(e,g.stat)),need:g.n};return{have:0,need:1}}
+ const optDone=(id,e)=>{const v=optVal(id,e);return v.have>=v.need};
+ // Stimmen: je benannter Nachbar familyVotes, dazu namenlose Haushalte; Anteil aus Vertrauen, Programm, Wahlkampf, Bilanz
+ function votes(){const e=elS(),E2=EL(),rv=e.rivals.length?e.rivals:rivalsDef();
+  const like=(n)=>e.picked.reduce((a,id)=>a+((optInfo(id).likes||{})[n]||0),0);
+  const rec=e.record.kept*1-e.record.broken*2,deeds=Math.min(e.deeds,20)*.15;const res={du:0};for(const r of rv)res[r.id]=0;
+  const share=(you,others,w)=>{const sum=you+others.reduce((a,b)=>a+b,0);res.du+=w*you/sum;rv.forEach((r,i)=>res[r.id]+=w*others[i]/sum)};
+  for(const n of NPCIDS()){share(Math.max(.2,1+S.npc[n].hearts*.6+like(n)*.4+deeds+rec+S.trust/50),rv.map(r=>(r.base||2.2)+((r.lean||{})[n]||0)*.5),E2.familyVotes)}
+  const avg=f=>NPCIDS().reduce((a,x)=>a+f(x),0)/NPCIDS().length;
+  share(Math.max(.2,1+S.trust/25+avg(like)*.4+deeds+rec),rv.map(r=>(r.base||2.2)+avg(n=>(r.lean||{})[n]||0)*.5),E2.households);
+  const total=E2.households+E2.familyVotes*NPCIDS().length,out={total};let sum=0;for(const k in res){out[k]=Math.round(res[k]);sum+=out[k]}out.du+=total-sum;return out}
+ function election(){if(!S)return null;const e=elS(),d=dayNow(),E2=EL();
+  const prom=e.promises.map(id=>{const v=optVal(id,e);return Object.assign(optInfo(id),{done:v.have>=v.need,progress:CORE.clamp(v.have/v.need,0,1),have:v.have,need:v.need,item:v.item||null})});
+  return{phase:e.phase,running:e.running,options:e.opts.map(id=>Object.assign(optInfo(id),{picked:e.picked.includes(id)})),picked:e.picked.slice(),
+   rivals:e.rivals.map(r=>({id:r.id,name:r.name,short:r.short||r.name,role:r.role,program:r.program.slice(),programText:(r.programText||[]).slice(),slogan:r.slogan||'',poster:r.poster||'',effect:r.effect})),
+   days:e.phase==='wahlkampf'?Math.max(0,e.camp+E2.campaign-d):e.phase==='amt'?Math.max(0,e.term+E2.term-d):e.phase==='fremd'?Math.max(0,e.fremd.until-d):0,term:E2.term,termText:zeitText(E2.term),
+   poll:e.phase==='wahlkampf'||e.phase==='wahl'?votes():null,promises:prom,termLeft:e.phase==='amt'?Math.max(0,e.term+E2.term-d):0,
+   record:Object.assign({},e.record),trust:Math.round(S.trust),result:e.result,mayor:!!S.mayor,fremd:e.fremd?Object.assign({},e.fremd):null,
+   text:elText(e,d),canRun:e.phase==='offen'&&!e.running,canVote:e.phase==='wahl',why:e.phase==='keine'?'Ab Level '+DATA.village.mayor.lv+', wenn Bäckerei und „Linde“ wieder offen sind':null}}
+ function elText(e,d){const st=SY(),U=(st&&st.election&&st.election.ui)||{},E2=EL();let t='';
+  const left=e.phase==='amt'?Math.max(0,e.term+E2.term-d):e.phase==='fremd'&&e.fremd?Math.max(0,e.fremd.until-d):0;
+  if(e.phase==='offen')t=e.running?(U.auswahl||''):(U.offen||'');else if(e.phase==='wahlkampf')t=(U.wahlkampf||'').replace('{tage}',tageText(Math.max(0,e.camp+E2.campaign-d)));
+  else if(e.phase==='wahl')t=U.wahl||'';else if(e.phase==='amt')t=(left<=E2.knapp&&U.knapp?U.knapp:U.amt||'').replace('{zeit}',zeitText(left)).replace('{n}',e.promises.filter(id=>optDone(id,e)).length);
+  else if(e.phase==='fremd'&&e.fremd)t=(U.fremd||'').replace('{name}',e.fremd.name).replace('{zeit}',zeitText(left));
+  return t}
+ function elEmit(extra){emit('election',Object.assign({phase:elS().phase},extra||{}))}
+ function electionRun(){if(!S)return{ok:false};const e=elS();if(e.phase!=='offen')return{ok:false,msg:e.phase==='keine'?election().why+'.':'Gerade ist keine Wahl.'};
+  const r=CORE.rng(hash('wahl|'+(++e.seed)+'|'+S.lv+'|'+dayNow()));
+  const pool=INVIDS().filter(id=>!investDone(id)).concat(PLEDGES().filter(id=>{const p=pledgeDef(id);return!(p.goal.hearts&&optDone(id,{base:{}}))}));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  e.opts=pool.slice(0,6);e.picked=[];e.running=true;e.rivals=rivalsDef().slice(0,2).map(x=>({id:x.id,name:x.name,short:x.short,role:x.role,base:x.base||2.2,effect:x.effect||'',eff:x.eff||{},
+   program:x.program.slice(0,2),programText:(x.programText||[]).slice(0,2),lean:Object.assign({},x.lean),slogan:x.slogan,poster:x.poster}));
+  count('kandidatur',1);elEmit({run:true});markDirty();save();return{ok:true,options:election().options}}
+ function electionPick(ids){if(!S)return{ok:false};const e=elS();if(!e.running||e.phase!=='offen')return{ok:false,msg:'Erst kandidieren.'};
+  ids=(ids||[]).filter((x,i,a)=>e.opts.includes(x)&&a.indexOf(x)===i);if(ids.length!==2)return{ok:false,msg:'Wähle genau 2 Vorhaben.'};
+  e.picked=ids;e.phase='wahlkampf';e.camp=dayNow();e.deeds=0;count('programm',1);toast('Der Wahlkampf beginnt! Sprich mit den Leuten, mach Geschenke und erfülle Aufträge.');
+  elEmit({picked:ids});markDirty();save();return{ok:true}}
+ function electionVote(){if(!S)return{ok:false};const e=elS();if(e.phase!=='wahl')return{ok:false,msg:e.phase==='wahlkampf'?'Der Wahlkampf läuft noch.':'Gerade ist keine Wahl.'};
+  // Gleichstand: Der Amtsinhaber bleibt; ohne Amt braucht man mehr Stimmen als jeder Gegner
+  const v=votes(),wasM=!!S.mayor,first=!(e.record.votes>0),top=e.rivals.slice().sort((a,b)=>v[b.id]-v[a.id])[0],tie=v.du===v[top.id],won=v.du>v[top.id]||(tie&&wasM),best=won?'du':top.id;
+  e.result={votes:v,winner:best,won,tie,day:dayNow()};e.running=false;e.record.votes++;
+  const RS=RSCN();sQ.push(first?'k6_wahlabend':(RS.abend&&RS.abend.id));
+  if(won){e.record.wins++;if(!S.mayor){S.mayor={since:now()};S.kasseDay=dayNow();emit('mayor',{is:true})}e.phase='amt';e.term=dayNow();e.promises=e.picked.slice();e.base=Object.assign({},S.stats);e.season=CORE.time().season;e.warned=false;
+   if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
+   toast(`Hövelkamp hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
+  else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
+   e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+EL().term};e.promises=[];
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${EL().term} Tagen wird neu gewählt.`)}
+  for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
+ function electionTick(){const e=elS(),d=dayNow(),RS=RSCN();
+  if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
+  if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Wahltag! Heute Abend wird in der „Linde“ ausgezählt.');elEmit()}
+ if(e.phase==='amt'&&d<e.term+EL().term){const se=CORE.time().season,st=SY(),SS=st&&st.election&&st.election.season;
+   if(e.season!==se){if(e.season&&SS&&SS[se]){const all=e.promises.every(id=>optDone(id,e)),id='w_zwischen_'+se;
+     synth[id]={id,chapter:null,side:true,recurring:true,lines:[{who:'alfons',text:SS[se][all?0:1]}]};sQ.push(id)}e.season=se}
+   const left=e.term+EL().term-d;if(left<=EL().knapp&&!e.warned&&!e.promises.every(id=>optDone(id,e))){e.warned=true;toast(elText(e,d))}}
+  if(e.phase==='amt'&&d>=e.term+EL().term){let kept=0,broken=0;for(const id of e.promises)optDone(id,e)?kept++:broken++;
+   e.record.terms++;e.record.kept+=kept;e.record.broken+=broken;
+   if(broken){S.trust=Math.max(0,S.trust-EL().broken*broken);for(const n of NPCIDS()){const s=S.npc[n];if(s.hearts>0){s.hearts--;s.pts=0}}emit('npcs');
+    toast(`Die Amtszeit ist um. ${broken===1?'Ein Versprechen':broken+' Versprechen'} nicht gehalten – das Dorf ist enttäuscht.`)}
+   if(kept){S.trust=Math.min(100,S.trust+EL().kept*kept);for(const n of NPCIDS())addPts(n,kept);if(!broken)toast('Die Amtszeit ist um – alle Versprechen gehalten! Hövelkamp vertraut dir.')}
+   const k=broken===0?'gehalten':kept===0?'gebrochen':'teils';if(RS[k])sQ.push(RS[k].id);if(RS.neuwahl)sQ.push(RS.neuwahl.id);
+   e.phase='offen';e.running=false;elEmit({termEnd:{kept,broken}})}
+  if(e.phase==='fremd'&&d>=e.fremd.until){e.phase='offen';e.fremd=null;e.running=false;if(RS.fremd_ende)sQ.push(RS.fremd_ende.id);elEmit()}}
+ function electionDeed(k){const e=S&&S.elect;if(e&&e.phase==='wahlkampf'&&['gespraech','schenken','auftrag'].includes(k)){e.deeds++;S.trust=Math.min(100,S.trust+.5)}}
+ const fremdEff=k=>{const e=S&&S.elect;return e&&e.phase==='fremd'&&e.fremd&&e.fremd.eff?e.fremd.eff[k]:null};
+ // Dorfziele mit Abgabe: Gemeindekasse und Waren (z. B. Brote für die Schule)
+ function kasseGive(n){if(!S)return{ok:false};n=Math.floor(Math.min(n||0,S.coins));if(n<=0)return{ok:false,msg:'Wie viele Taler?'};S.coins-=n;count('kasse',n);emit('coins');elEmit();markDirty();save();return{ok:true,taler:n,msg:`${n} Taler in die Gemeindekasse eingezahlt.`}}
+ function pledgeGive(id){if(!S)return{ok:false};const e=elS(),p=pledgeDef(id);if(!p||!p.goal.items||!e.promises.includes(id))return{ok:false,msg:'Dafür gibt es gerade nichts abzugeben.'};
+  const k=Object.keys(p.goal.items)[0],v=optVal(id,e);let key='pledge_'+id,room=v.need-v.have;
+  if(v.perSeason){const qi=Math.floor((dayNow()-e.term)/((CORE.MDAYS&&CORE.MDAYS[0]||30)*3));key+='_'+qi;room=v.perSeason-delta(e,key)}
+  const n=Math.min(room,have(k));if(n<=0)return{ok:false,msg:room<=0?(v.perSeason?'Für diese Jahreszeit schon erledigt.':'Schon erledigt.'):`Dir fehlen ${I(k).many}.`};
+  take({[k]:n});count(key,n);emit('inv');elEmit();markDirty();save();return{ok:true,given:{[k]:n},msg:`${qty(k,n)} abgegeben.`}}
+ // Gegenkandidaten als Figuren: Tagesplan nur rund um Wahlkampf, Wahl und ihre Amtszeit
+ const RIVALPLAN={gisela:[[0,'west_dorf','weg','Ist zu Hause'],[9,'d_kirche','stehen','Verteilt Flugblätter vor der Kirche'],[12,'west_dorf','weg','Rechnet zu Hause nach'],[14,'d_schuetzen','stehen','Hängt Wahlplakate auf'],[17,'west_dorf','weg','Ist zu Hause']],
+  ludger:[[0,'ost_dorf','weg','Ist zu Hause'],[10,'d_schuetzen','stehen','Misst den Schützenplatz aus'],[13,'d_platz','stehen','Hält eine Rede auf dem Dorfplatz'],[16,'ost_dorf','weg','Telefoniert mit der Baufirma']]};
+ function rivalPlan(id,t){const e=S&&S.elect;if(!e||!['wahlkampf','wahl','fremd'].includes(e.phase)||!e.rivals.some(r=>r.id===id))return null;
+  const pl=RIVALPLAN[id]||RIVALPLAN.gisela,n={id,plan:pl};return planObj(n,planIdx(n,t.h!==undefined?t.h:t.hour))}
+ function rivalTalk(id){const r=rivalOf(id);if(!r)return null;const e=elS(),L=r.lines||{},poll=e.phase==='wahlkampf'||e.phase==='wahl'?votes():null;
+  const key=e.phase==='fremd'?(e.fremd&&e.fremd.id===id?'amt':'niederlage'):poll?(poll[id]>poll.du?'vorn':'hinten'):'vorstellung';
+  const pickL=x=>Array.isArray(x)?x[Math.floor(Math.random()*x.length)]:x;let lines=[];
+  if(r.greet&&r.greet.length)lines.push(pickL(r.greet));const t=L[key]||L.wahlkampf||L.vorstellung;if(t)lines=lines.concat(Array.isArray(t)?[pickL(t)]:[t]);
+  if(!lines.length)lines=[r.slogan||'Moin.'];return{name:r.short||r.name,portrait:id,lines:lines.map(x=>typeof x==='string'?x:x.text||''),rival:true}}
+ function rivalCard(id){const r=rivalOf(id);if(!r)return null;const p=rivalPlan(id,CORE.time());
+  return{id:'npc:'+id,title:r.short||r.name,icon:'npc:'+id,portrait:id,sub:r.role,status:p?p.label:r.slogan,slogan:r.slogan,program:r.program,rival:true,stars:0,maxStars:0,
+   need:{energy:0,items:{}},get:{},actions:[{key:'sprechen',label:'Sprechen',enabled:!!p&&p.act!=='weg',why:p&&p.act!=='weg'?null:'Nicht da'}],upgrade:null,locked:false,queued:false}}
+
+ /* ---------- TAGESAUFGABEN ---------- */
+ function dailyNeed(x){if(!x.need)return true;if(x.need==='obst')return['apfel','haselnuss','kirschen'].some(srcOk);if(x.need==='stand')return standOk();return srcOk(x.need)}
+ function dailyEnsure(){const k=dayKey();if(S.daily&&S.daily.key===k)return false;
+  const r=CORE.rng(hash(k+'|'+S.lv)),lv=S.lv;
+  const tasks=DATA.daily.map(cat=>{let opts=cat.filter(x=>x.lv<=lv&&dailyNeed(x));if(!opts.length)opts=[cat[0]];const d=opts[Math.floor(r()*opts.length)%opts.length];
+   return{c:d.c,icon:d.icon,text:d.text,goal:d.goal(lv),claimed:false,done:false}});
+  S.daily={key:k,lv,c:{},met:[],tasks,bonus:false};return true}
+ function dailyMet(id){if(!S.daily)return;if(!S.daily.met.includes(id)){S.daily.met.push(id);count('reden',1)}}
+ function count(k,n){if(!S)return;S.stats[k]=(S.stats[k]||0)+n;if(n)electionDeed(k);if(!S.daily||!n)return;
+  const c=S.daily.c;c[k]=(c[k]||0)+n;let ch=false;
+  for(const x of S.daily.tasks)if(x.c===k&&!x.done&&c[k]>=x.goal){x.done=true;ch=true;toast('Tagesaufgabe geschafft: '+taskLabel(x))}
+  if(ch)emit('daily')}
+ const taskLabel=x=>x.text.replace('{n}-mal',x.goal===1?'einmal':x.goal+'-mal').replace('{n}',x.goal);
+ function daily(){if(!S||!S.daily)return[];const c=S.daily.c,rw=DATA.dailyReward(S.daily.lv);
+  return S.daily.tasks.map(x=>({icon:x.icon,label:taskLabel(x),prog:Math.min(x.goal,c[x.c]||0),goal:x.goal,done:!!x.done,claimed:!!x.claimed,reward:{taler:rw.taler,xp:rw.xp}}))}
+ function claimDaily(i){if(!S||!S.daily)return{ok:false};const x=S.daily.tasks[i];if(!x)return{ok:false,msg:'Diese Aufgabe gibt es nicht.'};
+  if(x.claimed)return{ok:false,msg:'Schon abgeholt.'};if(!x.done)return{ok:false,msg:'Noch nicht geschafft.'};
+  const rw=DATA.dailyReward(S.daily.lv);x.claimed=true;S.coins+=rw.taler;emit('coins');emit('daily');addXp(rw.xp);
+  if(!S.daily.bonus&&S.daily.tasks.every(y=>y.claimed)){S.daily.bonus=true;const b=DATA.dailyBonus(S.daily.lv);S.coins+=b.taler;S.energy+=b.energie;
+   emit('coins');emit('energy');emit('gift',{title:'Alle Tagesaufgaben geschafft!',text:'Morgen gibt es neue Aufgaben.',items:{taler:b.taler,energie:b.energie}})}
+  markDirty();save();return{ok:true,reward:rw}}
+
+ /* ---------- TIPPS (Heinz führt durch die ersten Schritte) ---------- */
+ const notRuin=id=>!OBJ[id]||OBJ[id].state!=='ruine';
+ const tipDone={saat:()=>S.stats.saat>0,ernte:()=>S.stats.ernte>0,kotten:()=>notRuin('haus'),holz:()=>notRuin('lager')||have('holz')>=4,scheune:()=>notRuin('lager'),
+  auftrag:()=>S.stats.auftrag>0,shop:()=>S.stats.kauf>0,stand:()=>notRuin('stand'),reden:()=>S.stats.gespraech>0,ausbau:()=>S.stats.ausbau>0};
+ const TIPLV={shop:2,stand:7,ausbau:3};
+ function tipCalc(){if(!S)return null;
+  if(S.energy<2&&!G.queue.length)return{who:'heinz',id:'energie',text:DATA.tipEnergy};
+  const c=cap();if(c.used>=c.max*.95)return{who:'heinz',id:'voll',text:DATA.tipFull};
+  if(scenesAll().length){const tk=S.story.task;return tk&&!tk.done?{who:'heinz',id:'task:'+tk.scene,text:tk.text,task:true}:null}
+  for(const x of DATA.tips){if(S.tips[x.id]||S.lv<(TIPLV[x.id]||1)||tipDone[x.id]&&tipDone[x.id]())continue;return{who:'heinz',id:x.id,text:x.text}}
+  return null}
+ // Pause: derselbe Hinweis und Zusatzhinweise (Energie, Lager) bleiben aus, bis die Pause vorbei ist; ist der pausierte Schritt erledigt, kommt der nächste sofort.
+ // tipSkip(id): Schritt überspringen, danach 3 min ganz Ruhe. tipSkip('alle') = tipsOff(true).
+ function tipShown(){if(!S||S.tipOff)return null;const n=tipCalc();if(!n||now()>=tipUntil)return n;
+  if(!tipPid||tipPid==='*'||n.id===tipPid||n.id==='energie'||n.id==='voll')return null;return n}
+ function tipRefresh(){const n=tipShown();if(!same(n,tipC)){tipC=n;emit('tip',n)}}
+ function tip(){if(tipC===null&&S)tipRefresh();return tipC}
+ function tipPause(min){if(!S)return null;tipUntil=now()+(min==null?3:min)*60000;tipPid=tipC?tipC.id:tipPid;tipRefresh();return{until:tipUntil,id:tipPid}}
+ function tipsOff(v){if(!S)return false;if(typeof v==='boolean'&&v!==!!S.tipOff){S.tipOff=v;if(!v){tipUntil=0;tipPid=null}markDirty();save();tipRefresh()}return!!S.tipOff}
+ function tipSkip(id){if(!S)return;if(id==='alle')return tipsOff(true);const k=id||(tipC&&tipC.id);if(k&&k!=='energie'&&k!=='voll'){S.tips[k]=1;markDirty()}tipUntil=now()+3*60000;tipPid='*';tipRefresh()}
+
+ /* ---------- KARTEN & HINWEISE ---------- */
+ const TIERTXT={
+  huehner:{n:r=>`${qty('ei',r)} ${r===1?'liegt':'liegen'} im Nest`,full:'Die Nester sind voll',fullDay:'Die Nester sind voll – sammel die Eier ein!',
+   sleep:'Die Hühner schlafen im Stall. Ab 6 Uhr legen sie wieder.',night:'. Die Hühner schlafen schon – die Eier kannst du trotzdem holen.',wait:l=>'Die Hühner scharren im Hof – nächstes Ei in '+l},
+  kuehe:{n:r=>`Die Kühe geben ${r} Milch`,full:'Die Euter sind voll',fullDay:'Die Euter sind voll – Zeit zum Melken!',
+   sleep:'Die Kühe schlafen im Stall. Morgen früh gibt’s wieder Milch.',night:'. Jetzt schlafen die Kühe – ab 6 Uhr kannst du melken.',wait:l=>'Die Kühe käuen wieder – frische Milch in '+l},
+  schweine:{n:r=>`${r} Speck liegt bereit`,full:'Die Speckkammer ist voll',fullDay:'Die Speckkammer ist voll – hol den Speck ab!',
+   sleep:'Die Bentheimer schlafen tief und fest im Stroh.',night:'. Die Schweine schlafen – ab 6 Uhr kannst du den Speck holen.',wait:l=>'Die Bentheimer suhlen sich – Speck in '+l},
+  trueffel:{n:r=>r===1?'Das Trüffelschwein hat einen Trüffel erschnüffelt!':`Das Trüffelschwein hat ${r} Trüffel erschnüffelt!`,full:'Mehr Trüffel findet es gerade nicht',fullDay:'Mehr Trüffel findet es gerade nicht – hol sie dir!',
+   sleep:'Das Trüffelschwein schnarcht unter dem Baumstumpf.',night:'. Es schläft jetzt – ab 6 Uhr kannst du die Trüffel holen.',wait:l=>'Das Trüffelschwein wühlt mit dem Rüssel – vielleicht findet es in '+l+' etwas'}};
+ function card(id){if(!S)return null;if(isNpc(id))return npcCard(id.slice(4));const o=O(id);if(!o)return null;
+  const T=TY(o),s=S.obj[id],t=now(),L=locked(o),okS=o.state==='ok',star=!!T.up&&okS;
+  const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?5:0,status:'',
+   need:{energy:0,items:{}},get:{},actions:[],upgrade:null,repair:null,state:o.state,movable:o.movable,locked:L,lv:o.lv||1,progress:null,left:null,energy:S.energy,
+   queued:G.queue.some(j=>j.id===id)};
+  const qd=c.queued;
+  const acts=actionsOf(o).map(a=>{const x={key:a.key,label:a.label,enabled:true,why:null};
+   if(a.panel){x.panel=a.panel;return x}
+   x.need={energy:a.energy||0,items:Object.assign({},a.items||{})};if(a.taler)x.need.taler=a.taler;
+   x.get=a.kind==='backen'?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
+   if(a.crop)x.crop=a.crop;
+   if(L&&a.kind!=='reparieren'){x.enabled=false;x.why='Ab Level '+o.lv}
+   else if(qd&&a.kind!=='angeln'){x.enabled=false;x.why='Steht schon in der Warteschlange';x.label='In der Warteschlange'}
+   else if(G.queue.length>=QMAX){x.enabled=false;x.why='Warteschlange voll'}
+   else{const r=check(mkJob(id,a,{}),false);uid--;if(!r.ok){x.enabled=false;x.why=r.why||r.msg}}
+   return x});
+  c.actions=acts;const main=acts.find(a=>a.need&&a.enabled)||acts.find(a=>a.need);if(main){c.need=main.need;c.get=main.get}
+  if(o.ruin&&!okS){const R=REP(o);c.repair=repairInfo(o);
+   if(o.state==='ruine'){c.sub='Ruine – muss repariert werden';c.status=R.ruin;if(S.lv<R.lv)c.status+=` Reparieren geht ab Level ${R.lv}.`}
+   else{const l=(s.be-t)/1000;c.sub='Baustelle';c.status=R.bau+' – noch '+fmt(l);c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l))}
+   if(o.type==='lager'){const k=cap();c.sub+=` · ${k.used} von ${k.max} Plätzen belegt`}
+   return c}
+  if(!o.ruin&&o.state==='bau'){const l=(s.be-t)/1000;c.sub=T.sub||'';c.status=`Baustelle – noch ${fmt(l)}`+(T.kind==='tier'?`. Danach ziehen die ${T.animal} ein.`:'');
+   c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l));c.actions=[];c.need={energy:0,items:{}};c.get={};c.stars=c.maxStars=0;return c}
+  if(L)c.status='Gesperrt – ab Level '+o.lv;
+  switch(T.kind){
+   case'grow':{if(o.type==='feld'&&!o.crop){c.sub=T.sub;c.status='Das Feld ist leer – was möchtest du säen?';c.icon='saat';
+     c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}
+    const p=prog(o,t),cr=o.type==='feld'?DATA.crops[o.crop]:null;c.sub=cr?'Ein Feld nur für '+I(o.crop).name:T.sub;c.progress=p;c.left=Math.ceil(leftS(o,t));
+    if(!L)c.status=p>=1?(cr?cr.ripe:T.ripe):(cr?cr.stages[p<.12?0:p<.55?1:2]:T.grows)+' – noch '+fmt(leftS(o,t));break}
+   case'tier':{const cnt=T.count[s.stars-1],day=isDay(t),X=TIERTXT[o.type]||TIERTXT.huehner;c.sub=cnt+' '+(cnt===1?T.one:T.animal)+' · '+T.sub;
+    if(!L){const r=s.ready;
+     if(r>0){c.status=X.n(r);if(r>=tierMax(o))c.status=day?X.fullDay:X.full;if(!day)c.status+=X.night}
+     else c.status=!day?X.sleep:X.wait(fmt(tierLeft(o)));
+     if(day&&r<tierMax(o)){c.left=Math.ceil(tierLeft(o));c.progress=1-c.left/T.every}c.asleep=!day}
+    break}
+   case'angel':c.sub=T.sub;if(!L&&(s.cd||0)>t){c.status=`Die Forellen sind verscheucht – in ${fmt((s.cd-t)/1000)} beißen sie wieder.`;c.left=Math.ceil((s.cd-t)/1000);c.cooldown=c.left;break}if(!L)c.status=CORE.time(t).isNight?'Im Mondlicht ziehen die Forellen ihre Bahnen. Tipp im richtigen Moment!':'Im Bach stehen Forellen. Tipp im richtigen Moment!';break;
+   case'ofen':{c.sub=T.sub;if(L)break;const st=ovenState(o,t);
+    if(st==='frei')c.status='Der Ofen ist warm. Was möchtest du backen?';
+    else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1];if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+fmt((s.end-t)/1000);c.left=Math.ceil((s.end-t)/1000);c.progress=1-(s.end-t)/tot}}
+    break}
+   case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
+   case'weg':c.sub=o.to==='wald'?'Richtung Wald':o.to==='dorf'?'Richtung Hövelkamp':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt in den Wald – Pilze, Holz und Brombeeren.':o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Hövelkamp.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
+   case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Im Bearbeiten-Modus kannst du es verschieben.';break;
+   default:
+    c.sub=T.sub||'';
+    if(o.type==='brett'){const os=orders(),n=os.filter(x=>!x.wait).length,m=os.filter(x=>!x.wait&&x.can).length;
+     c.status=m?(m===1?'Du kannst einen Auftrag erfüllen!':`Du kannst ${m} Aufträge erfüllen!`):n?(n===1?'Ein Auftrag wartet auf dich':`${n} Aufträge warten auf dich`):'Gleich hängen neue Aufträge'}
+    else if(o.type==='stand'){const sl=S.stall,u=sl.filter(Boolean).length,v=sl.filter(x=>x&&x.sold).length;
+     c.status=v?(v===1?'Etwas wurde verkauft – hol dir die Taler ab!':`${v}-mal verkauft – hol dir die Taler ab!`):u?`${u} von ${sl.length} Plätzen belegt`:'Der Stand ist leer. Stell etwas zum Verkauf hin!'}
+    else if(o.type==='haus'){const night=CORE.time(t).isNight;c.sleep=canSleep(null);c.status=night?'Die Fenster leuchten warm. Drinnen knistert der Ofen.':'Dein Kotten mit grünem Deelentor – wieder wie neu.'}
+    else if(o.type==='bruecke')c.status='Die Brücke trägt wieder – hier kommst du trockenen Fußes über den Bach.';
+    else if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);c.project=p;c.sub=p.text||c.sub;
+     c.status=p.done?(p.text||'Wieder geöffnet!'):p.state==='bau'?`${p.text} – noch ${fmt(p.left)}`:p.locked?`Dorfprojekt: ${p.why}.`:'Dorfprojekt: '+(p.desc||'Hilf beim Wiederaufbau.');
+     if(p.state==='bau'){c.progress=p.progress;c.left=p.left}if(p.locked)c.actions.forEach(a=>{a.enabled=false;a.why=p.why})}
+    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Alfons hat sein Amt niedergelegt – Hövelkamp wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Hövelkamp als Nächstes bekommt.':'Bürgermeister Alfons Tenbrink sitzt hier über den Akten.'}
+    else if(o.type==='hof_heinz')c.status='Heinz’ Hof. Der Kater liegt auf der Fensterbank, im Garten wachsen Bohnen.';
+    else if(o.type==='schule')c.status='Die Dorfschule. Marlies unterrichtet hier und wohnt oben unterm Dach.';
+    else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Alfons’ Tomaten.';
+    else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
+  if(star&&!L){c.upgrade=upInfo(o);if(!c.upgrade&&s.stars>=5)c.maxed=true}
+  return c}
+ function npcCard(id){const n=NPC(id);if(!n)return rivalCard(id);const s=S.npc[id],t=CORE.time(),p=npcPlan(id,t),here=p.act!=='weg',info=npcs().find(x=>x.id===id);
+  const talked=s.talk===t.dayIndex,gifted=s.gift===t.dayIndex,qd=G.queue.some(j=>j.id==='npc:'+id),full=G.queue.length>=QMAX,anyItem=Object.keys(S.inv).length>0;
+  const a1={key:'sprechen',label:'Sprechen',enabled:here&&!qd&&!full,why:!here?n.name+' ist nicht da':qd?'Steht schon in der Warteschlange':full?'Warteschlange voll':null,need:{energy:0,items:{}},get:talked?{}:{vertrauen:1}};
+  const a2={key:'schenken',label:'Schenken',enabled:here&&!qd&&!full&&!gifted&&anyItem,choose:'item',likes:n.likes.slice(),
+   why:!here?n.name+' ist nicht da':gifted?'Heute schon beschenkt':!anyItem?'Nichts in der Scheune':qd?'Steht schon in der Warteschlange':full?'Warteschlange voll':null,need:{energy:0,items:{}},get:{vertrauen:3},
+   note:'Lieblingsware +3 Vertrauen, sonst +1'};
+  return{id:'npc:'+id,title:n.name,icon:'npc:'+id,portrait:id,sub:n.role+' · '+n.family,stars:0,maxStars:0,hearts:s.hearts,maxHearts:5,pts:s.pts,ptsNeed:s.hearts<5?DATA.heartPts[s.hearts]:0,
+   vertrauen:{pts:s.pts,need:s.hearts<5?DATA.heartPts[s.hearts]:0},
+   mood:info.mood,doing:info.doing,next:info.next,likes:n.likes.slice(),about:n.about,
+   status:here?info.status:info.doing+' – '+n.name+' ist gerade nicht auf dem Hof',talked,gifted,need:a1.need,get:a1.get,actions:[a1,a2],upgrade:null,locked:false,queued:qd}}
+
+ /* ---------- ÜBERSICHT FÜR DIE OBERFLÄCHE ---------- */
+ function hud(){if(!S)return null;const c=cap(),M=DATA.energy.max;
+  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
+ function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
+
+ /* ---------- TESTHILFEN ---------- */
+ const dev={
+  give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
+  setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
+  ripeAll(){const t=now();for(const o of OBJS){const T=TY(o),s=S.obj[o.id];if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=tierMax(o);s.acc=0;s.last=t}if(T.kind==='ofen'&&s.rec)s.end=t}
+   refreshAll(false)},
+  repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-1;s.be=t}tick(false)},
+  finishBuild(){const t=now();for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
+  sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
+  noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
+  seeAll(){for(const sc of scenesAll())S.story.seen[sc.id]=1;sOpen=null},
+  mayor(){becomeMayor()},
+  campaignEnd(){const e=elS();if(e.phase==='wahlkampf')e.camp=dayNow()-EL().campaign;tick(false)},
+  termEnd(){const e=elS();if(e.phase==='amt')e.term=dayNow()-EL().term;if(e.phase==='fremd')e.fremd.until=dayNow();tick(false)},
+  energy(n){S.energy=n;S.eAt=now();emit('energy')},
+  coins(n){S.coins=n;emit('coins')},
+  xp(n){addXp(n)},
+  sellAll(){for(const x of S.stall)if(x&&!x.sold)x.sell=0;tick(false)},
+  newOrders(){for(const r of S.orders)if(r&&!r.from)r.wait=0;tick(false)},
+  hearts(id,p){addPts(id,p)},
+  tick(){tick(false)},
+  save(){markDirty();save()},
+  reset,state:()=>S};
+
+ Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
+ return Object.assign(G,{init,update,objects,view,marker,card,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+  shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
+  stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
+  title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

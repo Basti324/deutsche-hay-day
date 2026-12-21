@@ -1,0 +1,653 @@
+/* ===== STORY: Geschichte, Szenen, Erklärungen (Autor) =====
+   Reine Daten, keine Aufrufe anderer Module. Format nach TEAM_SPEC 12.2.
+   Szene: {id, chapter, when:{…}, once:true, lines:[{who,text,mood?}], task?:{text,goal:{…}}, reward?:{taler?,xp?,energie?,items?}, side?:true, event?}
+   when  = alle Schlüssel müssen erfüllt sein (UND): start, level (≥ n), repaired, bought, unlocked, project, mayor, hour (≥ n), first, after.
+   goal  = dieselben Schlüssel wie when, zusätzlich invest:id (Investition fertig) und invests:n (Anzahl fertiger Investitionen).
+   unlocked-Schlüssel dieser Datei: ausbau, wahl, kandidatur, wahlkampf, wahlabend, schuetzenfest (Bedeutung siehe REPORT_story.md).
+   who   = zusätzlich 'gisela' und 'ludger' (Gegenkandidaten, siehe rivals).
+   side  = Erklär-Szene am Rand: hat keine Aufgabe und ersetzt die laufende Aufgabe nicht.
+   mood  = froh | lacht | ernst | traurig | nachdenklich | stolz | verlegen (nur ein Wunsch an das Porträt, darf ignoriert werden). */
+const STORY=(()=>{
+ const say=who=>(text,mood)=>mood?{who,text,mood}:{who,text};
+ const H=say('heinz'),A=say('aenne'),J=say('jupp'),M=say('marlies'),B=say('alfons'),D=say('du'),E=say('erzaehler'),G=say('gisela'),L=say('ludger');
+
+ // ---------- Sprecher ----------
+ const who={heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Marlies',alfons:'Alfons',du:'Du',erzaehler:'',gisela:'Gisela',ludger:'Ludger'};
+
+ // ---------- Kapitel ----------
+ const chapters=[
+  {id:1,title:'Ankommen',intro:'Ein Kotten für einen einzigen Taler – und ein Dorf, das schon lange auf jemanden wartet.'},
+  {id:2,title:'Der Hof lebt',intro:'Die ersten Hühner gackern, am Brett hängen Zettel. Auf dem alten Hof tut sich wat.'},
+  {id:3,title:'Brot für Hövelkamp',intro:'Seit sechs Jahren ist Ännes Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
+  {id:4,title:'Der Hofstand',intro:'An der Landstraße kommen wieder Leute vorbei. Zeit, ihnen etwas anzubieten.'},
+  {id:5,title:'Licht in der „Linde“',intro:'Ein Dorf ohne Kneipe ist wie ein Stammtisch ohne Tisch. Jupp hat einen Plan – und kein Geld.'},
+  {id:6,title:'Die Wahl',intro:'Alfons Tenbrink legt die Amtskette ab. Wer sie als Nächstes trägt, entscheidet das Dorf – und drei wollen sie haben.'},
+  {id:7,title:'Hövelkamp blüht auf',intro:'Der Schlüssel zum Rathaus liegt jetzt bei dir. Ein Jahr Amtszeit, zwei Versprechen – und ein Dorf, das mitzählt.'},
+  {id:8,title:'Schützenfest',intro:'Neun Jahre hing die Vogelstange leer. Dieses Jahr wird in Hövelkamp wieder gefeiert.'}];
+
+ // ---------- Szenen ----------
+ const scenes=[
+  // ===== Kapitel 1 – Ankommen (Level 1) =====
+  {id:'k1_ankunft',chapter:1,when:{start:true},once:true,lines:[
+    E('Hövelkamp, Münsterland. Der Dorfladen ist zu, in der Kneipe brennt kein Licht. Und du stehst vor einem Kotten mit Loch im Dach.'),
+    B('Da sind Sie ja! Tenbrink, Bürgermeister. Ach wat – ich bin der Alfons. Hier duzt sich alles.','froh'),
+    B('Ein Taler für den Kotten, so war et abgemacht. Und die Bedingung kennst du: Bring wieder Leben nach Hövelkamp.'),
+    D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
+    B('Jau, so reden hier die Richtigen. Hier is der Schlüssel. Er klemmt – wie alles in Hövelkamp.','lacht')]},
+  {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},once:true,lines:[
+    H('Moin! Heinz Brüning, der Hof nebenan. Ich bin in Rente, also hab ich Zeit, dir im Weg zu stehen.','froh'),
+    H('Erstmal brauchst du wat auf dem Acker. Tipp ein leeres Feld an und such dir ’ne Sorte aus.'),
+    H('Weizen-Saat kost nix, davon hab ich Säcke voll. Für die anderen Sorten zahlst du ein paar Taler.')],
+   task:{text:'Säe Weizen auf einem deiner Felder',goal:{first:'saat'}}},
+  {id:'e_wachsen',chapter:1,when:{first:'saat'},once:true,lines:[
+    H('Na bitte, drin isser. Weizen braucht ungefähr ’ne Minute, dann steht er goldgelb.'),
+    H('Angucken macht ihn nicht schneller. Hab ich vierzig Jahre lang probiert.','lacht')],
+   task:{text:'Ernte den reifen Weizen',goal:{first:'ernte'}}},
+  {id:'e_ernten',chapter:1,when:{first:'ernte'},once:true,lines:[
+    H('Sauber! Deine erste Ernte in Hövelkamp. Die landet gleich in der Scheune.','froh'),
+    H('Aber guck: Dat Feld is getz leer. Von allein wächst da nix nach – nach jeder Ernte musst du neu einsäen.'),
+    H('Dafür darfst du jedes Mal neu wählen, wat drauf soll. Wat mutt, dat mutt.')],
+   reward:{xp:2}},
+  {id:'e_reparieren',chapter:1,when:{after:'e_ernten'},once:true,lines:[
+    H('So, und getz zu deinem Dach. Tipp den Kotten an und dann auf „Reparieren“.'),
+    H('Dat kost ein paar Taler und Kraft, und ’n Moment dauert et auch. Beim Decken helf ich dir.'),
+    H('So geht dat mit allem, wat hier kaputt rumsteht. Und dat is einiges.','lacht')],
+   task:{text:'Repariere den Kotten',goal:{repaired:'haus'}}},
+  {id:'k1_kotten',chapter:1,when:{repaired:'haus'},once:true,lines:[
+    E('Das Dach ist dicht, im Fenster brennt Licht. Zum ersten Mal seit Jahren.'),
+    H('Kiek an. Da wohnt wieder einer. Meine Frau hat schon gefragt, ob du Eintopf magst.','froh'),
+    D('Ich mag alles, wofür ich nicht selbst kochen muss.')],
+   reward:{taler:10}},
+  {id:'e_wald',chapter:1,when:{after:'k1_kotten'},once:true,lines:[
+    H('Die Scheune is als Nächstes dran. Dafür brauchst du Holz, und dat liegt im Wald.'),
+    H('Oben am Wegweiser geht dat Pättken rein. Tipp ihn an, dann läufst du rüber.'),
+    H('Bruchholz, Pilze, Brombeeren – im Wald wächst alles von selbst nach. Du musst bloß öfter mal gucken gehen.')],
+   task:{text:'Sammle Holz im Wald und repariere die Scheune',goal:{repaired:'lager'}}},
+  {id:'k1_scheune',chapter:1,when:{repaired:'lager',after:'k1_kotten'},once:true,lines:[
+    H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),
+    B('Ich komm grad vorbei und trau meinen Augen nicht. Licht im Kotten, Bretter an der Scheune!'),
+    B('Mach weiter so. Im Dorf reden se schon über dich. Bislang nur Gutes, dat is hier selten.','lacht')],
+   task:{text:'Säe und ernte weiter, bis du Level 2 erreichst',goal:{level:2}},reward:{taler:15,energie:5}},
+  {id:'e_schlafen',chapter:1,side:true,when:{repaired:'haus',hour:21},once:true,lines:[
+    H('Neun Uhr durch! Um die Zeit lieg ich sonst längst in der Kiste.'),
+    H('Ab getz kannst du dich im Kotten hinlegen. Tipp den Kotten an oder den Mond da oben.'),
+    H('Um sechs bist du wieder wach und frisch. Und der Acker wächst über Nacht ganz normal weiter.')]},
+  {id:'e_morgen',chapter:1,side:true,when:{first:'schlafen'},once:true,lines:[
+    E('Sechs Uhr. Über den Feldern hängt Nebel, irgendwo kräht ein Hahn.'),
+    H('Moin! Na, ausgeschlafen? Dann is die Kraft ja wieder voll. Auf geht’s!','froh')]},
+
+  // ===== Kapitel 2 – Der Hof lebt (Level 2–3) =====
+  {id:'e_brett',chapter:2,when:{level:2},once:true,lines:[
+    H('Hasse dat Brett vorm Kotten gesehen? Da hängen die Nachbarn ihre Wünsche dran.'),
+    H('Bring ihnen, wat draufsteht. Dafür gibt’s Taler und Erfahrung – und se mögen dich jedes Mal ’n bissken mehr.'),
+    H('Passt dir ein Zettel nicht, nimm ihn runter. Dann hängt bald ein neuer da.')],
+   task:{text:'Erfülle einen Auftrag am Auftragsbrett',goal:{first:'auftrag'}}},
+  {id:'k2_auftrag',chapter:2,when:{first:'auftrag'},once:true,lines:[
+    M('Hallo! Marlies Kemper, ich bin die Lehrerin hier. Du lieferst wirklich? Das hat sich in zehn Minuten rumgesprochen.','froh'),
+    M('In Hövelkamp gibt es zwölf Schulkinder und keinen Laden. Ein Hof, der etwas hergibt, ist da eine Sensation.'),
+    D('Zehn Minuten? Das ging ja schnell.'),
+    M('Das war langsam. Früher hätte Änne es über die Brottheke erledigt.','lacht')],
+   reward:{taler:10}},
+  {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},once:true,lines:[
+    H('Getz wird et Zeit für Viecher. Im Shop gibt’s Ställe, Felder und Bäume – die stellst du selber auf.'),
+    H('Nach dem Kaufen schiebst du dat Ding hin, wo et grün leuchtet. Drehen geht auch.'),
+    H('Dann wird erstmal gebaut. Dat dauert – ein Feld kurz, ein Stall länger. Die Uhr drüber zeigt dir, wann et fertig is.'),
+    H('Aufbauen dauert ’n bisschen – beim Hühnerhof zwei Minuten. Erst dann ziehen die Hühner ein.'),
+    H('Und wenn et dir später nicht mehr gefällt: Mit dem Hammer verrückst du alles. Dat geht sofort, ohne Bauzeit.'),
+    H('Ich hab meinen Misthaufen dreimal umgesetzt. Meine Frau wollt et so.','lacht')],
+   task:{text:'Kaufe im Shop einen Hühnerhof und stell ihn auf',goal:{bought:'huehner'}}},
+  {id:'e_huehner',chapter:2,when:{bought:'huehner'},once:true,lines:[
+    H('Kaum is der Stall fertig, ziehen se ein. Braune und weiße, wie et sich gehört.','froh'),
+    H('Hühner legen nur tagsüber. Nachts hocken se im Stall und wollen ihre Ruhe.'),
+    H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
+   reward:{xp:3}},
+  {id:'e_dorf',chapter:2,when:{after:'e_huehner'},once:true,lines:[
+    H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Hövelkamp.'),
+    H('Da wohnen se alle: Änne, Jupp, Marlies, der Alfons. Jeder hat sein Haus, abends findest du se da.'),
+    H('Viel los is nicht. Aber dat sollst du ja ändern.')],
+   task:{text:'Besuche das Dorf Hövelkamp',goal:{first:'dorf'}}},
+  {id:'k2_dorf',chapter:2,when:{first:'dorf'},once:true,lines:[
+    E('Der Dorfplatz: eine alte Linde, ein Brunnen, die Kirche. An der Bäckerei sind die Läden zu, das Gasthaus ist dunkel.'),
+    A('Du bist dat vom Kotten! Ich bin die Änne. Dat da war meine Bäckerei. Getz back ich nur noch für mich.','traurig'),
+    J('Und ich bin der Jupp, Wirt ohne Wirtschaft. Dat Bier is alle, der Humor noch nicht.','lacht'),
+    B('Früher war hier samstags kein Durchkommen. Du siehst, et gibt wat zu tun. Aber eins nach dem andern.')],
+   task:{text:'Kümmere dich um Hof und Aufträge, bis du Level 3 erreichst',goal:{level:3}},reward:{taler:15}},
+  {id:'e_ausbau',chapter:2,side:true,when:{unlocked:'ausbau'},once:true,lines:[
+    H('Siehst du die Sterne auf der Karte? Felder, Ställe und die Scheune kannst du ausbauen.'),
+    H('Dafür musst du oft genug geerntet haben, dat richtige Level haben und Taler hinlegen.'),
+    H('Der Ausbau braucht auch seine Bauzeit, aber du kannst derweil ganz normal weiterernten.'),
+    H('Danach gibt’s mehr Ertrag oder et geht schneller. Fünf Sterne sind dat höchste der Gefühle.')]},
+  {id:'k2_bruecke',chapter:2,when:{level:3,after:'k2_dorf'},once:true,lines:[
+    H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
+    H('Mit Holz und ein paar Talern kriegst du die wieder hin. Dat wär wat fürs ganze Dorf.')],
+   task:{text:'Repariere die Brücke über den Bach',goal:{repaired:'bruecke'}}},
+  {id:'e_bruecke',chapter:2,when:{repaired:'bruecke'},once:true,lines:[
+    M('Sie trägt! Ich bin extra dreimal hin und her gegangen. Rein wissenschaftlich natürlich.','froh'),
+    M('Jetzt kannst du auch ans andere Ufer. Und wir Nachbarn sind viel schneller bei dir.'),
+    H('Dat vergisst dir hier keiner. Die mögen dich getz alle ein Stücksken mehr.')],
+   task:{text:'Repariere den Angelsteg am Bach',goal:{repaired:'angel'}},reward:{taler:20}},
+  {id:'e_angeln',chapter:2,when:{repaired:'angel'},once:true,lines:[
+    J('Ein Steg! Endlich wieder ein Grund, stundenlang nix zu tun und dabei wichtig auszusehen.','froh'),
+    J('Pass auf: Angel raus, Pose angucken. Erst wenn se abtaucht, tippst du. Zu früh is genauso schlecht wie zu spät.'),
+    J('Im Bach stehen Forellen. Die brat ich dir in Butter, wenn ich je wieder ’ne Küche hab.')],
+   task:{text:'Angle am Steg',goal:{first:'angeln'}}},
+  {id:'e_angelpause',chapter:2,when:{first:'angeln'},once:true,lines:[
+    J('Siehste, und getz sind se verscheucht. Nach jedem Wurf is drei Minuten Ruhe am Steg, Fang oder nicht.'),
+    J('Die Karte zeigt dir, wann et wieder geht. Solang machst du wat anderes. Oder nix, dat kann ich dir beibringen.','lacht')],
+   task:{text:'Erreiche Level 4',goal:{level:4}}},
+  {id:'e_baeume',chapter:2,side:true,when:{bought:'apfel'},once:true,lines:[
+    M('Ein Apfelbaum! Das Schöne an Bäumen und Sträuchern: Die musst du nur einmal pflanzen.'),
+    M('Anders als auf dem Acker wächst das Obst immer wieder von selbst nach. Du brauchst bloß zu pflücken.'),
+    H('Und Schatten gibt er auch. Für Leute, die arbeiten, is dat allerdings nix.','lacht')]},
+
+  // ===== Kapitel 3 – Brot für Hövelkamp (Level 4–6) =====
+  {id:'k3_start',chapter:3,when:{level:4},once:true,lines:[
+    A('Schätzken, ich hab deinen Weizen gesehen. So schöner Weizen, und keiner backt wat draus!','traurig'),
+    A('Mein Ofen im Dorf is vor sechs Jahren gerissen. Seitdem is die Backstube zu.'),
+    H('Im Shop gibt’s getz unter „Gebäude“ ein Backhaus. Dat kannst du hinstellen, wo du willst.'),
+    A('Ein Backhaus? Dann zeig ich dir, wie dat geht. Ich hab ja sonst nix zu tun.','froh')],
+   task:{text:'Kaufe im Shop ein Backhaus',goal:{bought:'ofen'}}},
+  {id:'e_backhaus',chapter:3,when:{bought:'ofen'},once:true,lines:[
+    A('Och, is der schön! Ein richtiger Steinofen.','froh'),
+    A('Tipp dat Backhaus an und such dir ein Rezept aus. Für Brot brauchst du nur Weizen.'),
+    A('Dann heißt et warten. Wenn et duftet, holst du dat Brot raus – vorher kannst du nix Neues einschieben.'),
+    A('Ein Ofen is wie ein Haustier. Den musst du kennen.')],
+   task:{text:'Backe dein erstes Brot',goal:{first:'backen'}}},
+  {id:'e_kuehe',chapter:3,side:true,when:{bought:'kuehe'},once:true,lines:[
+    H('Schwarzbunte! Da geht mir dat Herz auf. Zwölf Stück hatten wir früher.','froh'),
+    H('Melken kannst du tagsüber, ab sechs Uhr morgens. Nachts schlafen die Damen, da läuft nix.'),
+    H('Milch is gutes Geld. Und die Änne wird se dir aus den Händen reißen.')]},
+  {id:'k3_brot',chapter:3,when:{first:'backen'},once:true,lines:[
+    A('Darf ich? … Kruste gut. Krume gut. Schätzken, dat is ein Brot!','froh'),
+    A('Sechs Jahre hab ich dat nicht mehr gerochen. Getz hab ich wat im Auge. Mehl wahrscheinlich.','verlegen'),
+    H('Wenn die Änne wieder backen könnt … ich würd jeden Morgen um sechs vor der Tür stehen.')],
+   task:{text:'Erreiche Level 5',goal:{level:5}},reward:{taler:20,xp:5}},
+  {id:'e_projekte',chapter:3,when:{level:5,after:'k3_brot'},once:true,lines:[
+    B('Ich hab mit Änne geredet. Die Gemeindekasse is leer, aber wenn alle anpacken, kriegen wir den Ofen neu gemauert.'),
+    B('Dat nennen wir ein Dorfprojekt. Geh zur Bäckerei im Dorf, da steht, wat gebraucht wird.'),
+    B('Du lieferst Waren und Taler ab, so viel du grad hast. Wenn alles da is, wird gebaut. Dat dauert ’n Weilchen.'),
+    A('Und wenn die Backstube wieder aufmacht, kriegst du dat erste Brötchen. Und alle meine Rezepte.','froh')],
+   task:{text:'Dorfprojekt: Bring Ännes Bäckerei wieder zum Laufen',goal:{project:'baeckerei'}}},
+  {id:'k3_baeckerei',chapter:3,when:{project:'baeckerei'},once:true,lines:[
+    E('Vier Uhr früh. Zum ersten Mal seit sechs Jahren brennt Licht in der Bäckerei Hölscher. Es duftet bis zur Kirche.'),
+    A('Auf! Wir haben auf! Dat Schild hab ich dreimal poliert.','stolz'),
+    H('Ein Brötchen, Änne. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','froh'),
+    B('Der erste Ort is zurück. Siehst du dat, Hövelkamp? Et geht doch!'),
+    A('Für dich gibt’s ab getz neue Rezepte, Schätzken. Und ich häng dir öfter mal wat ans Brett.')],
+   task:{text:'Erreiche Level 7',goal:{level:7}},reward:{taler:60,xp:15,energie:10}},
+
+  // ===== Kapitel 4 – Der Hofstand (Level 7) =====
+  {id:'k4_start',chapter:4,when:{level:7},once:true,lines:[
+    H('Is dir dat aufgefallen? Seit auf dem Kotten wieder wat los is, fahren Leute über die Landstraße.'),
+    H('Unten an der Straße liegt noch der alte Hofstand. Umgekippt, aber dat Holz is gut.'),
+    H('Stell den wieder auf. Dann halten die Reisenden an und kaufen bei dir ein.')],
+   task:{text:'Repariere den Hofstand an der Landstraße',goal:{repaired:'stand'}}},
+  {id:'e_hofstand',chapter:4,when:{repaired:'stand'},once:true,lines:[
+    H('Steht wie ’ne Eins! Getz leg wat rein: Stand antippen, Ware aussuchen, Preis festlegen.'),
+    H('Billig is fix weg. Für teure Sachen brauchen die Leute länger, bis se zugreifen.'),
+    H('Verkauft wird auch, wenn du grad woanders bist. Die Taler holst du dir später am Stand ab.')],
+   task:{text:'Verkaufe etwas an deinem Hofstand',goal:{first:'verkauf'}}},
+  {id:'k4_verkauf',chapter:4,when:{first:'verkauf'},once:true,lines:[
+    E('Eine Radfahrerin hält an, kauft, schaut sich um. „Schön habt ihr’s hier“, sagt sie. Und meint das ganze Dorf.'),
+    M('Hast du das gehört? „Schön habt ihr’s hier.“ Das hat seit Jahren niemand über Hövelkamp gesagt.','froh'),
+    J('Durchreisende! Mit Durst! Und ich steh hier ohne Zapfhahn. Dat is doch Folter.')],
+   task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
+
+  // ===== Kapitel 5 – Licht in der „Linde“ (Level 8–9) =====
+  {id:'k5_start',chapter:5,when:{level:8,project:'baeckerei'},once:true,lines:[
+    J('Hömma, ich muss mit dir reden. Die „Linde“ steht seit neun Jahren dunkel. Seit dem letzten Schützenfest.'),
+    J('Die Zapfanlage is hin, die Küche auch. Aber die Theke – die Theke is noch erstklassig.'),
+    B('Bei der Bäckerei hat et geklappt. Machen wir aus der „Linde“ dat nächste Dorfprojekt.'),
+    J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
+   task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
+  {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
+    H('Bentheimer! Rosa mit schwarzen Flecken, die kommen hier aus der Nachbarschaft.','froh'),
+    H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),
+    H('Bratkartoffeln mit Speck … ich sach nur: Mein Sonntag is gerettet.')]},
+  {id:'e_trueffel',chapter:5,side:true,when:{bought:'trueffel'},once:true,lines:[
+    J('Ein Trüffelschwein! In Hövelkamp! Ich werd verrückt.','lacht'),
+    J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
+    J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
+  {id:'k5_linde',chapter:5,when:{project:'kneipe'},once:true,lines:[
+    E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
+    J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
+    H('Dat hab ich gehört, Jupp! … Na gut. Aber nur heute.'),
+    A('Brot vom Dorf, Bier vom Dorf. Getz fehlt bloß noch einer, der dat alles zusammenhält.'),
+    B('Darüber, Änne, muss demnächst mal dat ganze Dorf reden.','nachdenklich')],
+   task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
+
+  // ===== Kapitel 6 – Die Wahl (Level 10) =====
+  {id:'k6_ruecktritt',chapter:6,when:{level:10,project:'kneipe'},once:true,lines:[
+    B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
+    B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Hövelkamp wählt einen neuen Bürgermeister.'),
+    D('Und wer soll das machen?'),
+    B('Dat entscheid nicht ich, dat entscheidet dat Dorf. Aber aufstellen lassen kann sich jeder. Auch der vom Kotten.'),
+    B('Wenn du willst: Im Rathaus liegt die Liste. Gewählt bist du damit noch lange nicht. Du trittst gegen andere an.')],
+   task:{text:'Lass dich im Rathaus als Kandidat aufstellen',goal:{unlocked:'kandidatur'}}},
+  {id:'e_wahlprogramm',chapter:6,when:{unlocked:'kandidatur'},once:true,lines:[
+    B('Du stehst auf der Liste! Getz brauchst du ein Programm. Ich hab dir sechs Vorhaben rausgelegt.'),
+    B('Such dir zwei davon aus. Dat sind deine Wahlversprechen – die stehen dann auf deinem Plakat.'),
+    B('Guck genau hin: Jeder im Dorf hat seine Lieblinge. Änne will wat anderes als Jupp, und Heinz sowieso.'),
+    B('Und nimm nix, wat du nicht schaffst. Wirst du gewählt, müssen beide in deiner Amtszeit fertig sein. Versprochen is versprochen.','ernst')],
+   task:{text:'Wähle 2 von 6 Vorhaben als deine Wahlversprechen',goal:{unlocked:'wahlkampf'}}},
+  {id:'k6_gegner',chapter:6,when:{unlocked:'wahlkampf'},once:true,lines:[
+    E('Am nächsten Morgen hängen drei Plakate am Dorfplatz. Deins ist das in der Mitte. Das schiefe.'),
+    G('Gisela Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.'),
+    G('Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'),
+    L('Averbeck, Averbeck Bau! Ludger für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!','lacht'),
+    L('Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'),
+    D('Dann sehen wir uns am Wahlabend.')]},
+  {id:'e_wahlkampf',chapter:6,when:{after:'k6_gegner'},once:true,lines:[
+    H('So, Wahlkampf. Zwei Tage haste. Danach wird in der „Linde“ ausgezählt.'),
+    H('Reden schwingen musst du hier nicht. Sprich mit den Leuten, bring ihnen wat mit, erledige ihre Zettel am Brett.'),
+    H('Wer dir vertraut, wählt dich. Und wem dein Programm gefällt, auch. Im Rathaus hängt die Umfrage, da siehst du, wie et steht.'),
+    H('Meine Stimme haste. Die von meiner Frau musst du dir selbst verdienen.','lacht')],
+   task:{text:'Mach zwei Tage Wahlkampf: reden, schenken, Aufträge erfüllen',goal:{unlocked:'wahlabend'}}},
+  {id:'k6_wahlabend',chapter:6,event:'wahl',when:{unlocked:'wahlabend'},once:true,lines:[
+    E('Wahlabend in der „Linde“. So voll war der Saal zuletzt beim Schützenball vor neun Jahren.'),
+    J('Ruhe! Die Urne is ein Bierfass, aber ein sauberes. Marlies zählt, ich zapf. Jeder, wat er kann.','lacht'),
+    M('Vierzig Stimmzettel. Ich zähle zweimal. Und wer dazwischenruft, bekommt eine Strafarbeit.'),
+    G('Ich hab ’n Taschenrechner mit. Nur für alle Fälle.'),
+    L('Brauchste nicht, Gisela. Meinen Stapel erkennt man von hier.'),
+    B('Dreißig Jahre hab ich da vorn gesessen. Von hier hinten is dat viel spannender. Fang an, Marlies!','froh')]},
+  {id:'k6_sieg',chapter:6,when:{mayor:true},once:true,lines:[
+    M('Damit steht es fest. Hövelkamp hat gewählt – und der Kotten stellt den Bürgermeister!','froh'),
+    B('Dann häng ich dir die Kette um. Pass gut auf Hövelkamp auf. Ich pass derweil auf meine Tomaten auf.','stolz'),
+    G('Glückwunsch. Ich guck dir trotzdem auf die Finger. Jeden Taler.'),
+    L('Respekt! Wenn du mal wat Großes bauen willst – meine Karte haste ja. Und die von meinem Bagger.'),
+    H('Mein Nachbar, der Bürgermeister. Dat erzähl ich jedem. Auch denen, die et nicht hören wollen.','stolz')],
+   reward:{taler:150,xp:40,energie:20}},
+
+  // ===== Kapitel 7 – Hövelkamp blüht auf (Level 10–14) =====
+  {id:'e_rathaus',chapter:7,when:{after:'k6_sieg'},once:true,lines:[
+    B('Hier, der Schlüssel zum Rathaus. Der klemmt übrigens auch.','lacht'),
+    B('Deine Amtszeit dauert ein ganzes Jahr: Frühling, Sommer, Herbst, Winter. Danach wird neu gewählt.'),
+    B('Bis dahin müssen deine zwei Versprechen stehen. Im Rathaus siehst du, wie viele Monate noch bleiben.'),
+    B('Jedes Vorhaben kost Taler und Material und braucht lange zum Bauen. Wer erst im Herbst anfängt, wird im Winter nervös.'),
+    B('Hältst du Wort, danken se et dir bei der nächsten Wahl. Brichst du et, vergisst dat hier keiner. Glaub mir.','ernst'),
+    B('Mehr bauen darfst du immer. Für jedes fertige Vorhaben legt dir die Gemeindekasse täglich ein paar Taler hin.')],
+   task:{text:'Starte im Rathaus dein erstes Wahlversprechen und bring es zu Ende',goal:{invests:1}}},
+  {id:'k7_plan',chapter:7,when:{mayor:true,level:12},once:true,lines:[
+    M('Herr Bürgermeister, die Kinder haben eine Frage. Was ist ein Schützenfest? Sie kennen es nur von Fotos.'),
+    H('Neun Jahre is dat letzte her. Da war Alfons noch König und Jupp hat dat Zelt fast abgefackelt.'),
+    J('Dat war die Fritteuse! … Aber der Platz hinterm Dorf, der wär noch da. Zugewachsen, aber da.'),
+    D('Dann richten wir ihn her. Hövelkamp kriegt sein Schützenfest zurück.')],
+   task:{text:'Richte als Bürgermeister den Schützenplatz her',goal:{invest:'schuetzenplatz'}}},
+
+  // ===== Kapitel 8 – Schützenfest (Level 15, Finale) =====
+  {id:'k8_fest',chapter:8,event:'schuetzenfest',when:{unlocked:'schuetzenfest',mayor:true},once:true,lines:[
+    E('Samstagmorgen. Fahnen an jedem Haus, die Blaskapelle aus dem Nachbardorf, und über dem Platz hängt wieder ein Holzvogel.'),
+    B('Neun Jahre hat die Stange leer gestanden. Herr Bürgermeister – eröffnen Sie! Heute sieze ich dich, dat gehört sich so.','stolz'),
+    D('Hövelkamp! Vor ein paar Jahren gab’s hier einen Kotten für einen Taler. Guckt euch an, wat draus geworden is.'),
+    J('Schön gesacht! Und getz wird geschossen, gegessen und getanzt. In der Reihenfolge, sonst gibt et Verletzte.','lacht'),
+    A('Butterkuchen für alle! Ich hab seit drei Uhr gebacken.','froh'),
+    E('Der Vogel fällt beim 214. Schuss. Wer ihn getroffen hat? Darüber streitet Hövelkamp noch in zwanzig Jahren.')],
+   reward:{taler:300,xp:80,energie:30}},
+  {id:'k8_ausklang',chapter:8,when:{after:'k8_fest'},once:true,lines:[
+    E('Spät am Abend. Die Lichterketten brennen noch, vom Platz weht Musik herüber.'),
+    H('Weißt du noch? Loch im Dach, drei leere Felder und ein Schlüssel, der klemmt.'),
+    H('Getz is hier Leben. Ohne dich wär et still geblieben. Dat mein ich ernst.','stolz'),
+    H('So. Und morgen früh wird wieder gesät. Von allein wächst hier nämlich nix – außer Hövelkamp.','lacht')]}];
+
+ // ---------- Dorfprojekte (vor dem Amt) ----------
+ // suggest = unverbindlicher Vorschlag des Autors für Level, Kosten (Taler + Waren) und Bauzeit in s; GAME entscheidet.
+ const projects={
+  baeckerei:{id:'baeckerei',name:'Bäckerei Hölscher',npc:'aenne',spot:'d_baeckerei',scene:'k3_baeckerei',
+   desc:'Ännes Ofen ist vor sechs Jahren gerissen. Mit Material und Talern wird er neu gemauert – dann gibt es wieder Brot im Dorf.',
+   closed:'Die Läden sind zu, im Schaufenster liegt Staub. „Vorübergehend geschlossen“ steht da – seit sechs Jahren.',
+   bau:'Der Ofen wird neu gemauert, Änne putzt schon die Theke',
+   done:'Die Bäckerei Hölscher hat wieder geöffnet!',
+   open:'Es duftet nach frischem Brot. Änne steht hinter der Theke.',
+   effect:'Neue Rezepte von Änne, mehr Aufträge und morgens Kundschaft im Dorf',
+   suggest:{lv:5,taler:200,items:{weizen:20,holz:10,ei:6,milch:4},time:300}},
+  kneipe:{id:'kneipe',name:'Gasthaus „Zur Linde“',npc:'jupp',spot:'d_kneipe',scene:'k5_linde',
+   desc:'Seit dem letzten Schützenfest ist die „Linde“ dunkel. Jupp braucht eine neue Zapfanlage und eine Küche, die nicht qualmt.',
+   closed:'Die Fenster sind dunkel, die Stühle stehen auf den Tischen. An der Tür hängt noch das Plakat vom letzten Schützenfest.',
+   bau:'In der „Linde“ wird gehämmert, Jupp probiert schon Sprüche für die Theke',
+   done:'In der „Linde“ brennt wieder Licht!',
+   open:'Aus der Gaststube kommen Stimmen und Gelächter. Es riecht nach Bratkartoffeln.',
+   effect:'Neue Aufträge aus Jupps Küche, abends Leben auf dem Dorfplatz',
+   suggest:{lv:8,taler:450,items:{holz:20,kartoffel:12,gruenkohl:8,fisch:4,speck:6},time:480}}};
+
+ // ---------- Investitionen des Bürgermeisters ----------
+ // scene = Abschluss-Szene (GAME zeigt sie, wenn die Investition fertig ist); suggest wie oben.
+ // promise = Text als Wahlversprechen (Ich-Form, fürs Plakat und die Auswahlkarte); likes = Beliebtheit je Nachbar 0..3; hard = Schwierigkeit 1..3.
+ const invests={
+  strasse_dorf:{id:'strasse_dorf',promise:'Ich pflastere die Dorfstraße – Schluss mit Schlaglöchern zwischen Hof und Dorf.',likes:{heinz:3,aenne:2,jupp:1,marlies:1,alfons:2},hard:2,name:'Dorfstraße pflastern',
+   desc:'Aus dem Feldweg ins Dorf wird eine ordentliche Pflasterstraße.',effect:'Du bist schneller im Dorf und wieder zurück',
+   bau:'An der Dorfstraße wird gepflastert',done:'Die Dorfstraße ist gepflastert!',
+   scene:{id:'i_strasse_dorf',chapter:7,lines:[
+    H('Kein Schlagloch mehr! Ich bin die Strecke mit dem Rad gefahren und hab nicht einmal geflucht.','froh'),
+    A('Und die Brötchen kommen heil bei dir an. Getz bist du ruckzuck im Dorf, Schätzken.')]},
+   suggest:{lv:10,taler:400,items:{holz:10},time:600}},
+  strasse_hof:{id:'strasse_hof',promise:'Ich baue die Landstraße aus – mit Radweg, damit wieder Gäste nach Hövelkamp finden.',likes:{heinz:2,aenne:1,jupp:3,marlies:0,alfons:1},hard:2,name:'Landstraße ausbauen',
+   desc:'Die Landstraße am Hof wird breiter und bekommt einen Radweg.',effect:'Mehr Reisende kaufen an deinem Hofstand',
+   bau:'An der Landstraße wird gebaut',done:'Die Landstraße ist ausgebaut!',
+   scene:{id:'i_strasse_hof',chapter:7,lines:[
+    H('Hasse gesehen, wat getz an der Straße los is? Radfahrer, Ausflügler, sogar ein Reisebus!'),
+    H('Die halten alle bei dir am Stand. Leg lieber wat mehr rein.','froh')]},
+   suggest:{lv:11,taler:600,items:{holz:15},time:720}},
+  laternen:{id:'laternen',promise:'Ich bringe Licht ins Dorf – Laternen für Dorfplatz und Dorfstraße.',likes:{heinz:1,aenne:1,jupp:3,marlies:2,alfons:2},hard:1,name:'Laternen fürs Dorf',
+   desc:'Warmes Licht für Dorfplatz und Dorfstraße.',effect:'Abends ist im Dorf länger etwas los',
+   bau:'Im Dorf werden Laternen aufgestellt',done:'Die Laternen im Dorf leuchten!',
+   scene:{id:'i_laternen',chapter:7,lines:[
+    M('Sind die schön! Abends sieht der Dorfplatz jetzt aus wie auf einer Postkarte.','froh'),
+    J('Und meine Gäste finden nach Hause. Die meisten. Heinz hat getz bloß keine Ausrede mehr.','lacht')]},
+   suggest:{lv:10,taler:300,items:{holz:8},time:480}},
+  markt:{id:'markt',promise:'Ich hole den Wochenmarkt zurück auf den Dorfplatz – jeden Samstag, wie früher.',likes:{heinz:2,aenne:3,jupp:2,marlies:1,alfons:2},hard:3,name:'Wochenmarkt',
+   desc:'Marktstände auf dem Dorfplatz – wie früher jeden Samstag.',effect:'Ein zweiter Verkaufsort mit besseren Preisen als am Hofstand',
+   bau:'Auf dem Dorfplatz werden Marktstände gezimmert',done:'Der Wochenmarkt ist eröffnet!',
+   scene:{id:'i_markt',chapter:7,lines:[
+    A('Ein Markt auf dem Dorfplatz! Meine Mutter hat hier schon Stuten verkauft.','froh'),
+    B('Auf dem Markt zahlen die Leute besser als an der Straße. Bring ruhig deine feinsten Sachen her.'),
+    J('Und wer vom Einkaufen Durst kriegt, weiß ja, wo ich wohne.','lacht')]},
+   suggest:{lv:12,taler:800,items:{holz:20},time:900}},
+  bus:{id:'bus',promise:'Ich sorge dafür, dass der Bus aus der Kreisstadt wieder in Hövelkamp hält.',likes:{heinz:0,aenne:2,jupp:1,marlies:3,alfons:2},hard:2,name:'Bushaltestelle',
+   desc:'Der Bus aus der Kreisstadt hält wieder in Hövelkamp.',effect:'Mehr Aufträge am Auftragsbrett',
+   bau:'Am Dorfrand entsteht eine Bushaltestelle',done:'Der Bus hält wieder in Hövelkamp!',
+   scene:{id:'i_bus',chapter:7,lines:[
+    M('Der Bus hält wieder! Dreimal am Tag. Zwei neue Familien haben schon ihre Kinder angemeldet.','froh'),
+    H('Mehr Leute, mehr Hunger. Guck mal aufs Brett – da hängen getz mehr Zettel als früher.')]},
+   suggest:{lv:11,taler:500,items:{holz:12},time:600}},
+  spielplatz:{id:'spielplatz',promise:'Ich baue den Kindern einen Spielplatz neben der Schule.',likes:{heinz:1,aenne:2,jupp:0,marlies:3,alfons:1},hard:2,name:'Spielplatz',
+   desc:'Schaukel, Rutsche und ein Kletterhuhn neben der Schule.',effect:'Die Nachbarn fassen schneller Vertrauen zu dir',
+   bau:'Neben der Schule wird ein Spielplatz gebaut',done:'Der Spielplatz ist fertig!',
+   scene:{id:'i_spielplatz',chapter:7,lines:[
+    M('Die Kinder wollen gar nicht mehr rein. Zum ersten Mal ist die Pause zu kurz und nicht der Unterricht zu lang.','froh'),
+    M('Das ganze Dorf redet davon. So etwas vergessen dir die Leute nicht.'),
+    J('Ich hab die Rutsche getestet. Hält.','lacht')]},
+   suggest:{lv:12,taler:550,items:{holz:25},time:720}},
+  schuetzenplatz:{id:'schuetzenplatz',promise:'Ich richte den Schützenplatz her – Hövelkamp feiert wieder Schützenfest.',likes:{heinz:2,aenne:2,jupp:3,marlies:1,alfons:3},hard:3,name:'Schützenplatz herrichten',
+   desc:'Gras mähen, Vogelstange aufrichten, Tanzboden zimmern, Fahnen aufhängen.',effect:'Hövelkamp kann wieder Schützenfest feiern',
+   bau:'Der Schützenplatz wird hergerichtet',done:'Der Schützenplatz ist bereit fürs Fest!',
+   scene:{id:'i_schuetzenplatz',chapter:8,lines:[
+    B('Die Vogelstange steht. Kerzengerade. Ich hab se selbst mit der Wasserwaage geprüft.','stolz'),
+    J('Zelt bestellt, Fässer bestellt, Fritteuse steht diesmal draußen. Ich lern ja dazu.','lacht'),
+    A('Fehlt nur noch, dat der Bürgermeister dat Fest ausruft. Sobald du so weit bist, Schätzken.')],
+    task:{text:'Erreiche Level 15 – dann beginnt das Schützenfest',goal:{unlocked:'schuetzenfest'}}},
+   suggest:{lv:14,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
+
+ // ---------- Neuer Nachbar: Alfons (Aufbau wie DATA.npcs) ----------
+ // plan: [Stunde ab, Ort, Tätigkeit, Text]. Ort 'tuer_<id>' mit 'weg' = im eigenen Haus; anderer Ort mit 'weg' = dort im Gebäude.
+ const npcs={
+  alfons:{id:'alfons',name:'Alfons',full:'Alfons Tenbrink',role:'Bürgermeister',family:'Familie Tenbrink',home:'tuer_alfons',
+   about:'Seit dreißig Jahren Bürgermeister von Hövelkamp. Müde vom Amt, aber nicht vom Dorf.',
+   likes:['apfelkuchen','fisch','kirschen','haselnuss'],thanks:{apfel:3},
+   orderWants:{apfel:2,kartoffel:2,brot:2,fisch:1,ei:1,kirschen:1,apfelkuchen:1},
+   plan:[[0,'tuer_alfons','weg','Schläft'],[7,'d_kirche','stehen','Dreht seine Morgenrunde um die Kirche'],[8,'d_rathaus','stehen','Schließt das Rathaus auf'],
+    [9,'d_rathaus','weg','Sitzt im Rathaus über den Akten'],[11,'d_platz','stehen','Schaut auf dem Dorfplatz nach dem Rechten'],[12,'tuer_alfons','weg','Isst zu Mittag'],
+    [14,'d_brunnen','stehen','Füttert am Brunnen die Tauben'],[15,'feld','stehen','Schaut, wat aus dem Kotten geworden is'],[16,'d_bank','sitzen','Sitzt auf der Bank unter der Linde'],
+    [17,'d_rathaus','stehen','Schließt das Rathaus ab'],[18,'d_platz','stehen','Dreht seine Abendrunde'],[19,'tuer_alfons','weg','Ist zu Hause'],[22,'tuer_alfons','weg','Schläft']],
+   greet:['Moin! Na, wat macht der Kotten?','Tach auch! Schön, dich zu sehen.','Moin, moin. Haste ’n Moment?'],
+   lines:[
+    ['Dreißig Jahre Bürgermeister. Am Anfang hab ich Bänder durchgeschnitten, am Ende nur noch Läden zugemacht.',
+     'Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!',
+     'Die Gemeindekasse? Da liegt ein Taler drin. Deiner.','Hövelkamp is nicht tot. Et hält bloß ’n sehr langen Mittagsschlaf.'],
+    ['Die grüne Krawatte is vom Schützenverein. Ich trag se jeden Tag, damit se nicht aus der Übung kommt.',
+     'Meine Tomaten sind dat Einzige im Dorf, wat jedes Jahr pünktlich fertig wird.','Früher hab ich jeden Samstag auf dem Platz die Hände geschüttelt. Getz schüttel ich den Kopf.',
+     'Heinz und ich waren zusammen in der Schule. Er hat abgeschrieben. Von mir! Dat erklärt einiges.'],
+    ['Weißt du, wat mich am meisten freut? Dat wieder Kinder auf dem Dorfplatz Krach machen.','Ich war dreimal Schützenkönig. Beim dritten Mal hat meine Frau gesacht: Getz reicht et.',
+     'Wenn ich mal nicht mehr kann, soll dat Dorf in guten Händen sein. Ich wüsste da schon welche.','Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.']],
+   order:['Ich hab wat ans Brett gehängt: {items}. Ganz amtlich, mit Stempel.'],
+   gift:{liked:['{item}! Mein lieber Scholli, woher weißt du dat? Danke dir!','Och, {item}. Dat is Bestechung. Ich nehm se an.'],ok:['Dat is aber aufmerksam. Dankeschön!','Für mich? Dat hat lange keiner mehr gemacht. Danke!']},
+   notes:['Für die Ratssitzung – mit vollem Magen stimmt et sich besser ab','Für den Seniorenkaffee','Für meine Frau, die hat Besuch','Für den Schützenverein']}};
+
+ // ---------- Änderungen an bestehenden Nachbarn ----------
+ // cond = Zustand, ab dem 'after' gilt; vorher 'before'. Fehlt ein Feld in 'after', gilt das aus 'before'. Felder ersetzen die aus DATA.npcs.
+ const npcPatch={
+  heinz:{cond:{mayor:true},
+   before:{home:'tuer_heinz',about:'Bauer in Rente mit dem Hof nebenan. Hilft dir beim Neuanfang und weiß zu allem eine Geschichte.',
+    plan:[[0,'tuer_heinz','weg','Schläft'],[6,'hof','arbeiten','Schaut auf dem Hof nach dem Rechten'],[8,'feld','stehen','Begutachtet deine Felder'],
+     [10,'brett','lesen','Liest das Auftragsbrett'],[11,'bank','sitzen','Macht Pause auf der Bank'],[13,'bach','stehen','Schaut am Bach den Forellen zu'],
+     [15,'hof','arbeiten','Hilft auf dem Hof'],[17,'d_bank','sitzen','Sitzt im Dorf auf der Bank unter der Linde'],[19,'bildstock','stehen','Hält am Bildstock inne'],
+     [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']],
+    lines:[
+     ['Schön, dat auf dem Kotten wieder Licht brennt. Der stand ja lange leer.','Wenn du wat brauchst – ich bin nebenan. Musst nur rufen.',
+      'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.'],
+     ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Wald liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
+      'Früher hatten wir hier zwölf Kühe. Getz hab ich nur noch meine Katzen.','Am Bildstock hab ich schon als Junge gesessen und Kastanien sortiert.'],
+     ['Aus dir is ’n richtiger Münsterländer geworden. Wat mutt, dat mutt!','Ohne dich wär et hier ganz schön still. Dat mein ich ernst.',
+      'Meine Frau sacht immer: Heinz, du redest zu viel. Aber mit dir red ich gern.','Der Kotten sieht wieder aus wie früher. Nee – schöner!']]},
+   after:{lines:[
+     ['Moin, Herr Bürgermeister! … Nee, dat krieg ich nicht ernst über die Lippen.','Dat du getz im Rathaus sitzt, ändert nix: Der Weizen sät sich nicht von allein.',
+      'Der Alfons zählt seit der Wahl seine Tomaten. Er sacht, dat is entspannter als der Haushalt.'],
+     ['Wenn du Straßen baust, denk an mein Knie. Kopfsteinpflaster is wat für junge Leute.','Früher hab ich über die Gemeinde geschimpft. Getz bist du die Gemeinde. Dat is unpraktisch.',
+      'Bratkartoffeln mit Speck gehen auch für Bürgermeister. Ich lad dich ein.'],
+     ['Mein Nachbar regiert dat Dorf, und ich hab ihm dat Säen beigebracht. Dat steht mal auf meinem Grabstein.','Hövelkamp war noch nie so lebendig. Und ich wohn hier seit fünfundsechzig Jahren.',
+      'Egal, wat auf dem Türschild steht: Für mich bleibst du der vom Kotten.']]}},
+  aenne:{cond:{project:'baeckerei'},
+   before:{home:'tuer_aenne',about:'Bäckerin ohne Backstube: Ihre Bäckerei im Dorf ist seit sechs Jahren geschlossen. Das Herz ist groß geblieben.',
+    plan:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
+     [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
+     [13,'tuer_aenne','weg','Macht Mittag'],[14,'bank','sitzen','Strickt auf der Bank'],[16,'feld','stehen','Schaut, ob der Weizen gut steht'],
+     [17,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],[18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']],
+    greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Schön, dat mal einer vorbeikommt.'],
+    lines:[
+     ['Ich bin die Änne. Die Bäckerei im Dorf gehört mir – nur backen kann ich da nicht mehr.','Eier vom Hof schmecken doch ganz anders als die aus’m Laden.',
+      'Um vier Uhr früh bin ich immer noch wach. Sechs Jahre ohne Backstube, aber der Wecker im Kopf bleibt.','Wenn der Ofen reißt, reißt dat halbe Dorf mit. Hab ich gelernt.'],
+     ['Für Apfelkuchen nimm säuerliche Äpfel. Dann wird er schön saftig.','Mein Rosinenstuten war bekannt bis nach Warendorf! War, Schätzken. War.',
+      'Früher kam Heinz jeden Morgen auf ein Brötchen. Getz kommt er auf ein Schwätzchen. Dat Brötchen fehlt uns beiden.','Ein Ofen is wie ein Haustier. Den musst du kennen.'],
+     ['Wenn ich je wieder backe, zeig ich dir mein Rezept für Butterkuchen. Aber nicht weitersagen!','Du gehörst getz zu uns, dat steht fest.',
+      'Seit du da bist, guck ich wieder öfter zur Backstube rüber. Dat is deine Schuld.','Bei dir auf’m Hof fühl ich mich wie früher bei meiner Oma.']],
+    order:['Ich hab wat ans Brett gehängt: {items}. Für meine Küche daheim.'],
+    notes:['Für meinen Küchenofen daheim','Für den Sonntagsstuten','Für die Kaffeetafel im Pfarrheim','Zum Ausprobieren – ich komm sonst aus der Übung']},
+   after:{about:'Hat ihre Bäckerei im Dorf wieder aufgemacht – und ein großes Herz sowieso.',
+    plan:[[0,'tuer_aenne','weg','Schläft'],[4,'tuer_aenne','weg','Backt in der Backstube'],[7,'d_baeckerei','arbeiten','Verkauft Brötchen vor der Bäckerei'],
+     [12,'tuer_aenne','weg','Hält Mittagsruhe'],[14,'bank','sitzen','Strickt auf der Bank'],[16,'feld','stehen','Schaut, ob der Weizen gut steht'],
+     [17,'d_brunnen','stehen','Plaudert am Brunnen'],[18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']],
+    greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Ich riech noch nach Hefeteig, oder?'],
+    lines:[
+     ['Die Backstube läuft wieder. Ich kneif mich jeden Morgen um vier, ob dat stimmt.','Frischer Weizen is bei mir immer gern gesehen. Getz erst recht.',
+      'Eier vom Hof schmecken doch ganz anders als die aus’m Laden.','Wenn du Fragen zum Backen hast, frag mich ruhig.'],
+     ['Für Apfelkuchen nimm säuerliche Äpfel. Dann wird er schön saftig.','Mein Rosinenstuten is wieder bekannt bis nach Warendorf!',
+      'Heinz kommt jeden Morgen auf ein Brötchen vorbei. Und auf ein Schwätzchen.','Ein Ofen is wie ein Haustier. Den musst du kennen.'],
+     ['Wenn du mal Zeit hast, zeig ich dir mein Rezept für Butterkuchen. Aber nicht weitersagen!','Du gehörst getz zu uns, dat steht fest.',
+      'Ich hab dir ’ne Ecke im Schaufenster freigehalten. Für deine Äpfel.','Ohne dich wär der Ofen kalt geblieben. Dat vergess ich dir nie, Schätzken.']],
+    order:['Für die Backstube bräuchte ich {items}. Hängt am Brett!'],
+    notes:['Für die Backstube','Für den Sonntagsstuten','Für die Kaffeetafel im Pfarrheim','Für ein neues Rezept']}},
+  jupp:{cond:{project:'kneipe'},
+   before:{home:'tuer_jupp',about:'Wirt ohne Wirtschaft: Sein Gasthaus „Zur Linde“ ist seit Jahren dunkel. Einen Spruch hat er trotzdem immer parat.',
+    plan:[[0,'tuer_jupp','weg','Schläft'],[9,'d_kneipe','arbeiten','Fegt vor der dunklen „Linde“'],[10,'bach','stehen','Steht am Bach und denkt ans Angeln'],
+     [12,'d_platz','stehen','Füttert auf dem Dorfplatz die Spatzen'],[13,'brett','lesen','Liest das Auftragsbrett'],[14,'bank2','sitzen','Macht ein Nickerchen auf der Bank'],
+     [16,'bildstock','stehen','Spaziert zum Bildstock'],[17,'d_kneipe','stehen','Steht vor der „Linde“ und guckt die Fenster an'],
+     [20,'tuer_jupp','weg','Sitzt allein in der dunklen Gaststube'],[23,'tuer_jupp','weg','Schläft']],
+    greet:['Moin! Ich würd dir ja ’n Pils anbieten …','Na, wie isses? Durst? Ich auch.','Tach! Ich hab Zeit. Dat is ja dat Problem.'],
+    lines:[
+     ['Ich bin der Jupp. Mir gehört die „Linde“ im Dorf. Also dat Gebäude. Der Betrieb macht grad Pause. Seit neun Jahren.','Grünkohl mit Mettwurst – dafür kamen die Leute früher von weit her.',
+      'Ein Wirt ohne Kneipe is wie ’n Angler ohne Bach. Wobei, Bach hätten wir ja.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
+     ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Doppelkopf spielen wir getz bei Heinz in der Küche. Der schummelt, sach ich dir.',
+      'Die Theke polier ich jeden Freitag. Kommt keiner, aber se soll nicht denken, ich hätt se vergessen.','Marlies hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
+     ['Wenn die „Linde“ je wieder aufmacht, is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
+      'Seit du hier bist, üb ich wieder Zapfen. Trocken, vorm Spiegel. Sieht bescheuert aus.','Wenn du mal heiratest, die Feier machen wir bei mir. Bis dahin hab ich auch wieder Strom.']],
+    order:['Ich hab wat ans Brett gehängt: {items}. Für meine Küche oben, sei so gut.'],
+    notes:['Für meine Küche oben – ich koch mir wat','Zum Üben, damit ich et nicht verlern','Für den Doppelkopf-Abend bei Heinz','Für ein Mittagessen wie früher']},
+   after:{about:'Führt das Gasthaus „Zur Linde“ – wieder mit Licht, Zapfhahn und einem Spruch für jeden Gast.',
+    plan:[[0,'tuer_jupp','weg','Macht die Kneipe zu'],[2,'tuer_jupp','weg','Schläft aus'],[10,'bach','stehen','Steht am Bach und denkt ans Angeln'],
+     [12,'kunde','stehen','Schaut an der Landstraße nach frischer Ware'],[13,'brett','lesen','Liest das Auftragsbrett'],[14,'bank2','sitzen','Macht ein Nickerchen auf der Bank'],
+     [16,'d_kneipe','arbeiten','Stellt Stühle vor die „Linde“'],[17,'d_kneipe','stehen','Begrüßt die Gäste vor der „Linde“'],[19,'tuer_jupp','weg','Zapft in der „Linde“']],
+    greet:['Moin! Auch ’n Pils?','Na, wie isses? Durst?','Tach! Die „Linde“ macht erst abends auf, ich hab Zeit.'],
+    lines:[
+     ['Die „Linde“ läuft wieder! Gestern war et so voll, dat Heinz stehen musste. Er hat sich beschwert. Herrlich.','Grünkohl mit Mettwurst – dafür kommen die Leute wieder von weit her.',
+      'Wenn du Forellen fängst, sach Bescheid. Die brat ich in Butter.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
+     ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
+      'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Marlies hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
+     ['Bei mir is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
+      'Auf der Karte steht getz „Forelle vom Hövelkamp“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
+    order:['Die Küche braucht {items}. Steht am Brett, sei so gut.'],
+    notes:['Für die Kneipenküche','Für den Stammtisch am Freitag','Für das Mittagsgericht','Für die Karte der Woche']}},
+  marlies:{cond:{mayor:true},
+   before:{home:'tuer_marlies',about:'Lehrerin der kleinen Dorfschule – zwölf Kinder, eine Klasse. Will alles ganz genau wissen.',
+    plan:[[0,'tuer_marlies','weg','Schläft'],[7,'tuer_marlies','weg','Unterrichtet in der Schule'],[12,'d_schule','stehen','Verabschiedet die Kinder am Schultor'],
+     [13,'d_bank','sitzen','Korrigiert Hefte auf der Bank unter der Linde'],[15,'bildstock','stehen','Liest am Bildstock'],[16,'brett','lesen','Liest das Auftragsbrett'],
+     [17,'bach','stehen','Spaziert am Bach entlang'],[19,'d_kirche','stehen','Hört dem Abendläuten zu'],[20,'tuer_marlies','weg','Bereitet den Unterricht vor'],
+     [22,'tuer_marlies','weg','Schläft']],
+    lines:[
+     ['Ich unterrichte an der Dorfschule. Zwölf Kinder, alle in einem Raum. Wird es eins weniger, macht das Schulamt zu.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
+      'Brombeeren im Wald – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
+     ['Die Kopfweiden am Bach werden alle paar Jahre geschnitten. Sonst brechen sie auseinander.','Die Kinder fragen jeden Tag, was es bei dir Neues gibt. Du bist Unterrichtsstoff.',
+      'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Jupp meint, er hätte bei meinen Gedichten zugehört. Er hat geschnarcht.'],
+     ['Darf ich mit der Klasse mal einen Ausflug zu deinem Hof machen? Das wär so schön!','Du hast aus dem alten Kotten etwas ganz Besonderes gemacht.',
+      'Die Kinder haben dich gemalt – mit Feldern und allem. Es hängt im Klassenzimmer.','Ich hatte schon Bewerbungen für die Stadt geschrieben. Die liegen jetzt ganz unten in der Schublade.']],
+    notes:['Für das Schulfest','Für den Kuchenbasar','Für den Sachkundeunterricht','Für den Ausflug mit der Klasse']},
+   after:{lines:[
+     ['Guten Tag, Herr Bürgermeister! Die Kinder üben schon, wie man das schreibt. Es hat sehr viele Buchstaben.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
+      'Das Schulamt hat geschrieben. Zum ersten Mal ging es nicht ums Schließen.'],
+     ['Ich habe eine Liste mit Vorschlägen fürs Rathaus. Sie ist alphabetisch sortiert und elf Seiten lang.','Die Kinder spielen in der Pause Dorfversammlung. Jupp wird immer überstimmt.',
+      'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer. Auch für Bürgermeister.'],
+     ['Die Bewerbungen für die Stadt hab ich weggeworfen. Ich bleibe.','Die Kinder haben dich gemalt – mit Amtskette und Hühnern. Es hängt im Klassenzimmer.',
+      'Weißt du was? Du bist meine liebste Nachbarschaft. Und mein liebster Bürgermeister, aber sag das Alfons nicht.']]}},
+  alfons:{cond:{unlocked:'wahl'},
+   before:{},
+   after:{role:'Altbürgermeister',about:'Dreißig Jahre Bürgermeister, jetzt glücklich im Ruhestand. Hilft dir mit Rat, Tomaten und alten Geschichten.',
+    plan:[[0,'tuer_alfons','weg','Schläft'],[8,'d_kirche','stehen','Dreht seine Morgenrunde um die Kirche'],[9,'d_bank','sitzen','Liest Zeitung auf der Bank unter der Linde'],
+     [11,'d_platz','stehen','Plaudert auf dem Dorfplatz'],[12,'tuer_alfons','weg','Isst zu Mittag'],[14,'d_brunnen','stehen','Füttert am Brunnen die Tauben'],
+     [15,'feld','stehen','Schaut bei dir auf dem Hof vorbei'],[16,'d_rathaus','stehen','Guckt am Rathaus vorbei – nur mal so'],[17,'tuer_alfons','weg','Gießt seine Tomaten'],
+     [22,'tuer_alfons','weg','Schläft']],
+    greet:['Moin! Na, wat macht der Kotten?','Tach auch! Ich hab Zeit. Herrlich is dat.','Moin! Frag mich wat – ich bin getz zuständig für nix.'],
+    lines:[
+     ['Ich schlaf getz bis sieben. Dreißig Jahre lang hat mich um fünf der Haushalt geweckt.','Wenn im Rathaus der Schlüssel klemmt: links anheben, dann drehen. Amtsgeheimnis.',
+      'Wer auch immer dat Amt hat: Frag mich ruhig um Rat. Ich sach dann, wie ich et falsch gemacht hab.'],
+     ['Die grüne Krawatte trag ich weiter. Die gehört zum Schützenverein, nicht zum Amt.','Meine Tomaten kriegen getz die Aufmerksamkeit, die früher der Kreistag hatte. Se danken et mir mehr.',
+      'Heinz sacht, ich bin getz Rentner wie er. Ich sach: Ich bin Altbürgermeister. Dat is Rentner mit Titel.'],
+     ['Ich war dreimal Schützenkönig. Wenn der Vogel wieder hängt, schieß ich mit. Aber nur zum Spaß. Wahrscheinlich.','Wen ich wähle, sach ich keinem. Aber ich hab da einen Kotten im Verdacht.',
+      'Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.']],
+    notes:['Für meine Frau, die hat Besuch','Für den Seniorenkaffee','Für den Schützenverein','Zum Einkochen – ich hab getz Zeit']}}};
+
+ // ---------- Weitere Wahlversprechen (Dorfziele, keine Bauwerke) ----------
+ // Zusammen mit invests der Vorrat, aus dem GAME je Wahl 6 Vorhaben mischt. suggest.goal = Vorschlag, woran GAME das Ziel misst.
+ const pledges={
+  auftraege:{id:'auftraege',name:'Offenes Ohr',promise:'Ich kümmere mich um jeden Zettel am Brett – 100 erfüllte Aufträge in meinem Amtsjahr.',
+   desc:'Erfülle in deinem Amtsjahr 100 Aufträge der Nachbarn.',likes:{heinz:2,aenne:2,jupp:2,marlies:2,alfons:1},hard:2,
+   done:'Versprechen gehalten: 100 Aufträge erfüllt!',suggest:{goal:{auftraege:100}}},
+  nachbarn:{id:'nachbarn',name:'Gute Nachbarschaft',promise:'Ich bin für alle da – am Ende meines Amtsjahres vertraut mir jeder Nachbar.',
+   desc:'Erreiche bis zum Ende des Amtsjahres bei allen fünf Nachbarn mindestens 4 Herzen.',likes:{heinz:3,aenne:2,jupp:1,marlies:2,alfons:3},hard:2,
+   done:'Versprechen gehalten: Alle Nachbarn vertrauen dir!',suggest:{goal:{hearts:4,npcs:5}}},
+  kasse:{id:'kasse',name:'Volle Gemeindekasse',promise:'Ich fülle die Gemeindekasse auf – 5000 Taler für schlechte Zeiten.',
+   desc:'Zahle in deinem Amtsjahr 5000 Taler in die Gemeindekasse ein.',likes:{heinz:1,aenne:1,jupp:0,marlies:1,alfons:3},hard:3,
+   done:'Versprechen gehalten: Die Gemeindekasse ist gefüllt!',suggest:{goal:{taler:5000}}},
+  schulbrot:{id:'schulbrot',name:'Pausenbrot für alle',promise:'Kein Kind lernt mit leerem Magen – ich bringe der Schule in jeder Jahreszeit 15 Brote.',
+   desc:'Liefere in jeder Jahreszeit deines Amtsjahres 15 Brote an die Schule (60 im Jahr).',likes:{heinz:1,aenne:3,jupp:0,marlies:3,alfons:1},hard:1,
+   done:'Versprechen gehalten: Die Schulkinder sind satt!',suggest:{goal:{items:{brot:15},perSeason:true,spot:'d_schule'}}},
+  hofladen:{id:'hofladen',name:'Hövelkamp is(s)t regional',promise:'Was hier wächst, wird hier verkauft – 400 Waren vom Hof für Dorf und Durchreisende.',
+   desc:'Verkaufe in deinem Amtsjahr 400 Waren am Hofstand oder auf dem Wochenmarkt.',likes:{heinz:2,aenne:1,jupp:3,marlies:1,alfons:1},hard:1,
+   done:'Versprechen gehalten: 400 Waren aus Hövelkamp verkauft!',suggest:{goal:{verkauf:400}}}};
+
+ // ---------- Gegenkandidaten ----------
+ // look = Vorgabe fürs Figurenbuch (Spielzeugfigur wie alle: runder großer Kopf, Punktaugen, rosa Wangen, kein Mund).
+ // program = ihr eigenes Wahlprogramm (2 Punkte); lean = wie sehr die Nachbarn ihnen zuneigen 0..3; effect = kleiner Dorf-Effekt, falls sie gewinnen (Vorschlag).
+ // lines: vorstellung (einmal, steht auch in Szene k6_gegner), wahlkampf (Gespräch im Wahlkampf), vorn/hinten (je nach Umfrage), sieg/niederlage (Wahlabend), amt (wenn sie regieren).
+ const rivals={
+  gisela:{id:'gisela',name:'Gisela',full:'Gisela Vornholt',role:'Vorsitzende der Landfrauen',age:'um die 60',
+   character:'Sparfüchsin mit spitzer Zunge und weichem Kern. Kennt jeden Preis im Kreis und jede Familie im Dorf. Hält Ausgaben für Charakterschwäche.',
+   look:{text:'Klein und drahtig. Silbergraue Dauerwelle, Lesebrille an einer Kette, dunkelblaue Steppweste über weißer Bluse mit Blümchen, '
+     +'grauer Wollrock, feste braune Schuhe. Hat immer ein Haushaltsbuch unterm Arm.',
+    hair:'#c9cdd2',vest:'#2f4a6b',blouse:'#f4f1ea',skirt:'#6f7378',shoes:'#5a3a22',prop:'Haushaltsbuch (rot, #a8322c)'},
+   slogan:'Erst rechnen, dann reden.',poster:'Gisela Vornholt – Hövelkamp kann sich mich leisten.',
+   program:[{name:'Sparkurs',text:'Kein Taler geht raus, bevor er zweimal umgedreht is.'},
+    {name:'Dorfputz',text:'Jeden Samstag wird gefegt. Besen kosten nix, die hat jeder.'}],
+   lean:{heinz:1,aenne:2,jupp:0,marlies:1,alfons:2},
+   effect:{text:'Sparkurs: Die Gemeindekasse zahlt nichts aus, dafür gibt es am Auftragsbrett etwas mehr Taler je Auftrag.',suggest:{orderTaler:1.1}},
+   home:'tuer_gisela',
+   greet:['Tach. Wat kost dat?','Na, Konkurrenz? Setz dich, Sitzen is umsonst.','Moin. Ich hab nachgerechnet.'],
+   lines:{
+    vorstellung:['Gisela Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.',
+     'Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'],
+    wahlkampf:['Deine Versprechen hab ich durchgerechnet. Schön sind se. Teuer auch.','Ich verteil keine Kugelschreiber. Die Leute haben doch alle schon einen.',
+     'Der Averbeck verspricht ’ne Umgehungsstraße. Um wat denn? Hier is doch nix, wat man umgehen müsste.','Ich mach Wahlkampf an der Haustür. Da gibt’s meistens noch ’n Stück Kuchen.'],
+    vorn:['Die Umfrage sieht gut aus für mich. Ich freu mich aber erst, wenn et nix mehr kostet.','Siehste: Die Leute mögen et, wenn einer rechnen kann.'],
+    hinten:['Du liegst vorn. Ich hab dreimal nachgerechnet. Leider stimmt et.','Noch is nicht gewählt. Und ich hab noch Marmelade zu verteilen.'],
+    sieg:['Ich nehm die Wahl an. Die Amtskette wird übrigens nicht neu vergoldet, dat sach ich gleich.','Danke, Hövelkamp. Die Feier is kurz, der Strom is teuer.'],
+    niederlage:['Glückwunsch. Ich guck dir trotzdem auf die Finger. Jeden Taler.','Verloren. Na gut. Dann spar ich mir wenigstens die Antrittsrede.'],
+    amt:['Als Bürgermeisterin sach ich dir: Die Kasse stimmt. Auf den Taler.','Bauen? Getz? Frag nächstes Jahr nochmal. Oder besser: Stell dich wieder auf.',
+     'Du machst gute Arbeit auf dem Hof. Dat sach ich nicht oft. Dat kost mich Überwindung.']}},
+  ludger:{id:'ludger',name:'Ludger',full:'Ludger Averbeck',role:'Bauunternehmer (Averbeck Bau)',age:'um die 50',
+   character:'Laut, herzlich, von sich selbst begeistert. Denkt in Baggern und großen Zahlen. Meint es nicht böse – er kann nur nicht klein.',
+   look:{text:'Groß und breit. Dunkelblonde, nach hinten gekämmte Haare, Schnäuzer, gelber Bauhelm unterm Arm oder auf dem Kopf, '
+     +'kariertes Sakko in Braun-Beige über hellblauem Hemd, zu kurze rote Krawatte, dunkle Hose, staubige Arbeitsschuhe.',
+    hair:'#b08a4a',helmet:'#f2c21a',jacket:'#9a7a52',shirt:'#a9c8e6',tie:'#c0392b',trousers:'#3a3a40',shoes:'#6b5a48',prop:'Bauhelm, aufgerollter Bauplan'},
+   slogan:'Averbeck baut dat!',poster:'Ludger Averbeck – Großes für Hövelkamp. Sehr Großes.',
+   program:[{name:'Umgehungsstraße',text:'Vier Spuren ums Dorf. Dann is man schneller dran vorbei.'},
+    {name:'Gewerbepark Hövelkamp-Süd',text:'Auf der Kuhwiese. Die Kühe kriegen ’n Parkplatz.'}],
+   lean:{heinz:1,aenne:0,jupp:2,marlies:0,alfons:1},
+   effect:{text:'Dauerbaustelle: Im Dorf steht ein Bagger, Shop-Objekte sind etwas schneller gebaut, aber die Nachbarn sind genervt.',suggest:{buildTime:0.9}},
+   home:'tuer_ludger',
+   greet:['Na, Chef! Alles im Lot?','Tach! Haste mein Plakat gesehen? Dat große?','Moin! Ich hab da wat vor. Wat Großes.'],
+   lines:{
+    vorstellung:['Averbeck, Averbeck Bau! Ludger für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!',
+     'Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'],
+    wahlkampf:['Ich hab hundert Plakate drucken lassen. Dat Dorf hat vierzig Wähler. Sicher is sicher.','Dein Programm is süß. Meins hat ’n Kreisverkehr.',
+     'Die Gisela will sparen. Ich will bauen. Und du willst … wat war et noch? Wat mit Hühnern?','Wenn ich gewinn, kriegt jeder Haushalt ’ne Schubkarre. Mit meinem Namen drauf.'],
+    vorn:['Die Umfrage! Hasse gesehen? Ich überleg schon, wo mein Denkmal hinkommt.','Läuft bei mir. Wie frischer Estrich.'],
+    hinten:['Umfragen sind wie Kostenvoranschläge. Am Ende kommt et immer anders.','Du liegst vorn? Dat is nur, weil mein Plakat die Sicht versperrt.'],
+    sieg:['Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','Danke, danke! Die Feier geht auf mich. Die Rechnung an die Gemeinde.'],
+    niederlage:['Respekt! Wenn du mal wat Großes bauen willst – meine Karte haste ja. Und die von meinem Bagger.','Verloren? Ich? Na, dann bau ich mir eben ’ne Garage. ’ne große.'],
+    amt:['Als Bürgermeister sach ich: Et wird gebaut! Wat genau, klär ich noch.','Der Gewerbepark verzögert sich. Im Frühling war et zu nass, im Sommer zu heiß. Getz wollen die Kühe nicht umziehen.',
+     'Ehrlich? Regieren is mehr Papier als Beton. Dat hat mir keiner gesacht.']}}};
+
+ // ---------- Wahl: wiederkehrende Szenen und Texte ----------
+ // Diese Szenen sind NICHT einmalig – GAME spielt sie bei jeder Wahl bzw. am Ende jeder Amtszeit (Ereignis 'election').
+ // Die einmaligen Szenen der ersten Wahl stehen oben in scenes (k6_…). {du},{g},{l} in ui-Texten = Stimmenzahlen, {tage} = z. B. „2 Tage“, {zeit} = z. B. „3 Monate“ oder „4 Tage“.
+ // season = Zwischenstand von Alfons zu Beginn jeder Jahreszeit im Amtsjahr: [alle Versprechen fertig, noch offen].
+ const election={
+  days:2,term:120,termText:'ein Spieljahr (120 Spieltage, alle vier Jahreszeiten)',votes:40,
+  ui:{offen:'Hövelkamp wählt! Im Rathaus kannst du dich aufstellen lassen.',
+   auswahl:'Wähle 2 von 6 Vorhaben. Wirst du gewählt, müssen beide in deiner Amtszeit fertig werden.',
+   wahlkampf:'Wahlkampf – noch {tage} bis zum Wahlabend. Reden, Geschenke und erfüllte Aufträge bringen Stimmen.',
+   wahl:'Heute Abend wird in der „Linde“ ausgezählt.',
+   amt:'Dein Amtsjahr: noch {zeit}. Versprechen gehalten: {n} von 2.',
+   fremd:'{name} regiert. Die nächste Wahl ist in {zeit}.',
+   knapp:'Dein Amtsjahr endet bald – noch {zeit} für deine Versprechen!',
+   ergebnis:'Du {du} · Gisela {g} · Ludger {l}',
+   nicht:'Du hast dich nicht aufstellen lassen. Die nächste Wahl kommt bestimmt.'},
+  season:{
+   fruehling:['Frühling, und du bist schon durch mit deinen Versprechen? Mein lieber Scholli.','Frühling! Die beste Zeit zum Anfangen. Deine Versprechen warten im Rathaus.'],
+   sommer:['Sommer, und beide Versprechen stehen. Dann kannst du ja getz in Ruhe ernten.','Sommer. Dat halbe Dorf sitzt draußen und guckt, ob bei deinen Vorhaben wat passiert.'],
+   herbst:['Herbst, und du hast Wort gehalten. Die Ernte is eingefahren, sozusagen.','Herbst. Getz wird et Zeit. Wat bis zum ersten Frost nicht läuft, wird eng.'],
+   winter:['Winter, und alles is fertig. Setz dich an den Ofen, du hast et dir verdient.','Winter. Dat Amtsjahr geht zu Ende und im Dorf zählen se die Tage. Deine Versprechen auch.']},
+  scenes:{
+   abend:{id:'w_abend',lines:[
+    E('Wahlabend in der „Linde“. Auf der Theke steht das Bierfass mit den Stimmzetteln.'),
+    J('Selbe Urne, selbe Regeln: Marlies zählt, ich zapf, und keiner fasst dat Fass an.','lacht'),
+    M('Vierzig Stimmzettel. Ich beginne. Ruhe bitte – ja, auch du, Ludger.')]},
+   sieg:{id:'w_sieg',lines:[
+    M('Das Ergebnis ist eindeutig. Der Kotten stellt den Bürgermeister!','froh'),
+    B('Die Kette steht dir. Ein Jahr, vier Jahreszeiten, zwei Versprechen. Du weißt ja, wie dat läuft.'),
+    H('Hab ich doch gesacht! Jupp, eine Runde. Auf den Bürgermeister. Der zahlt.','lacht')]},
+   wiederwahl:{id:'w_wiederwahl',lines:[
+    M('Wiedergewählt! Hövelkamp weiß, was es an dir hat.','froh'),
+    A('Wer Wort hält, kriegt auch wieder ’n Kreuzken. So einfach is dat, Schätzken.'),
+    B('Zweimal gewählt. Dat hab ich beim ersten Mal auch gedacht: einmal noch. Dann waren et dreißig Jahre.','lacht')]},
+   niederlage:{
+    gisela:{id:'w_niederlage_gisela',lines:[
+     M('Die meisten Stimmen hat … Gisela Vornholt. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
+     G('Ich nehm die Wahl an. Die Amtskette wird übrigens nicht neu vergoldet, dat sach ich gleich.'),
+     H('Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Gisela baut bis dahin garantiert nix.'),
+     B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]},
+    ludger:{id:'w_niederlage_ludger',lines:[
+     M('Die meisten Stimmen hat … Ludger Averbeck. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
+     L('Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','lacht'),
+     H('Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'),
+     B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]}},
+   gehalten:{id:'w_gehalten',lines:[
+    B('Ein Jahr rum, einmal durch alle Jahreszeiten. Und beide Versprechen gehalten! Dat hab ich selten geschafft.','stolz'),
+    A('Dat spricht sich rum, Schätzken. Auf dich is Verlass, sagen se im Laden.','froh'),
+    H('Wer Wort hält, hat bei der nächsten Wahl gute Karten. Die Leute vergessen dat nicht.')]},
+   teils:{id:'w_teils',lines:[
+    B('Dat Amtsjahr is um. Ein Versprechen gehalten, eins offen. Halb voll oder halb leer – dat Dorf is sich nicht einig.','nachdenklich'),
+    G('Ich hab mitgeschrieben. Eins von zwei. Dat sind fünfzig Prozent. In der Schule wär dat ’ne Vier.'),
+    H('Dat kost dich Stimmen, da mach dir nix vor. Aber mit dir reden tun se noch.')]},
+   gebrochen:{id:'w_gebrochen',lines:[
+    B('Ein ganzes Jahr hattest du Zeit. Und von deinen Versprechen steht keins. Dat tut mir in der Seele weh.','traurig'),
+    A('Ich hab dich gewählt, Schätzken. Ich hab mich drauf verlassen.','traurig'),
+    H('Die Leute sind enttäuscht, alle miteinander. Bei der Neuwahl kriegst du dat zu spüren.','ernst'),
+    H('Aber Vertrauen wächst nach, wenn man wat dafür tut. Anders als dein Weizen. Fang wieder klein an.')]},
+   neuwahl:{id:'w_neuwahl',lines:[
+    B('Dat Amtsjahr is vorbei, et wird neu gewählt. Wer weitermachen will, muss wieder auf die Liste. Auch du.'),
+    B('Im Rathaus liegen sechs neue Vorhaben. Und dat Dorf weiß noch genau, wat aus den letzten geworden is.'),
+    L('Ich tret wieder an! Neues Plakat. Noch größer.','lacht'),
+    G('Ich auch. Altes Plakat. Dat war ja noch gut.')]},
+   fremd_ende:{id:'w_fremd_ende',lines:[
+    H('Ein Jahr rum, et wird wieder gewählt. Na? Juckt et dich nicht in den Fingern?'),
+    B('Die Liste liegt im Rathaus. Dat Dorf hat getz den Vergleich – dat muss kein Nachteil für dich sein.')]}}};
+
+ return{who,chapters,scenes,projects,invests,pledges,rivals,election,npcs,npcPatch}})();
