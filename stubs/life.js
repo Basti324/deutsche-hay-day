@@ -4,6 +4,7 @@ const LIFE=(()=>{
  const L={on:true,sound:true};
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
  const NB=10,NV=7,NS=3,NP=46,NF=26,NG=7;     // … NG = Gartenvögel am Boden (Spatz, Rotkehlchen, Amsel, Blaumeise)                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
+ let MVb=null,MVw=null,MSh=null;
  let MG=null;const gb=[],flock={x:0,z:0,t:0};
  let MB=null,MV=null,MP=null,MF=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
  const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[],fly=[];
@@ -42,6 +43,22 @@ const LIFE=(()=>{
     x.fillStyle=k.bk;x.beginPath();x.moveTo(54,20);x.lineTo(63,24);x.lineTo(54,27);x.closePath();x.fill();
     x.fillStyle='#fff';x.beginPath();x.arc(48,21,3.4,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(49,21,2,0,7);x.fill();x.restore()})});
   TX.glow=tex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,220,1)');g.addColorStop(.25,'rgba(230,255,120,.8)');g.addColorStop(1,'rgba(200,255,80,0)');x.fillStyle=g;x.fillRect(0,0,64,64)})}
+ // Echter 3D-Vogel (Blick nach +z, Länge 1): Rumpf mit hellem Bauch, Kopf, Schnabel, Gabelschwanz + ein Flügel (wird gespiegelt). Farben stecken in den Ecken.
+ function birdGeo(){const paint=(g,fn)=>{g=g.index?g.toNonIndexed():g;const p=g.attributes.position,c=new Float32Array(p.count*3),k=new THREE.Color();for(let i=0;i<p.count;i++){k.set(fn(p.getX(i),p.getY(i),p.getZ(i)));c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b}
+   g.setAttribute('color',new THREE.BufferAttribute(c,3));g.deleteAttribute('uv');return g},M=new THREE.Matrix4(),P=[];
+  const add=(g,x,y,z,sx,sy,sz,rx,ry,rz,fn)=>{g.applyMatrix4(M.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx,sy,sz)));P.push(paint(g,fn))};
+  const BACK=0x26324a,BELLY=0xf3efe6,THROAT=0xb5452c,BEAK=0x2a2622;
+  add(new THREE.SphereGeometry(.5,10,7),0,0,0,.34,.3,1,0,0,0,(x,y)=>y<-.03?BELLY:BACK);                         // Rumpf
+  add(new THREE.SphereGeometry(.17,8,6),0,.07,.5,1,1,1.05,0,0,0,(x,y,z)=>y<.03&&z>.5?THROAT:BACK);               // Kopf
+  add(new THREE.ConeGeometry(.055,.17,5),0,.06,.72,1,1,1,Math.PI/2,0,0,()=>BEAK);                                 // Schnabel
+  for(const s of[-1,1])add(new THREE.BoxGeometry(.07,.025,.55),s*.09,.02,-.68,1,1,1,0,s*-.28,0,()=>BACK);         // Gabelschwanz
+  const body=mergeGeometries(P);body.computeVertexNormals();
+  // Flügel: Wurzel bei x = 0, Spitze bei x ≈ 1,15, leicht nach hinten gepfeilt, mit etwas Dicke
+  const W=[[0,.3],[.45,.22],[.85,.02],[1.15,-.42],[.8,-.22],[.42,-.16],[0,-.22]],sh=new THREE.Shape(W.map(([x,z])=>new THREE.Vector2(x,z)));
+  let wing=new THREE.ExtrudeGeometry(sh,{depth:.03,bevelEnabled:false});wing.rotateX(Math.PI/2);wing.translate(0,.045,0);wing=paint(wing,(x,y,z)=>x>.8?0x161c2c:y<.03?0x8f98a8:BACK);wing.computeVertexNormals();
+  return{body,wing}}
+ function solid(geo,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  // Instanz-Wolke mit Bildausschnitt je Instanz (aCell = Spalte, Spaltenzahl)
  function cloud(t,n,cols,o={}){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(.5,0,0);const cell=new Float32Array(n);g.setAttribute('aCell',new THREE.InstancedBufferAttribute(cell,1));
   const m=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,fog:true,toneMapped:false,alphaTest:o.add?0:.35,transparent:!!o.add,depthWrite:!o.add,blending:o.add?THREE.AdditiveBlending:THREE.NormalBlending});
@@ -49,10 +66,10 @@ const LIFE=(()=>{
   const q=new THREE.InstancedMesh(g,m,n);q.frustumCulled=false;q.renderOrder=3;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);q.userData.cell=cell;
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();makeTex();
-  MB=cloud(TX.bf,NB*2,BPAT.length);MV=cloud(TX.bird,(NV+NS)*3,2);MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MG=cloud(TX.gb,NG,4);
+  MB=cloud(TX.bf,NB*2,BPAT.length);{const G=birdGeo();MVb=solid(G.body,NV+NS);MVw=solid(G.wing,(NV+NS)*2)}
+  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MG=cloud(TX.gb,NG,4);
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
-  for(let k=0;k<NV+NS;k++){MV.userData.cell[k*3]=0;MV.userData.cell[k*3+1]=0;MV.userData.cell[k*3+2]=1}MV.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
   const ct=tex(128,128,(x)=>{const gr=x.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)});
   for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ct,transparent:true,opacity:.2,depthWrite:false,color:0x1a2a40,fog:false}));
@@ -71,10 +88,12 @@ const LIFE=(()=>{
  function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
   if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);M.setColorAt(i,COL)}}
  const hide=(M,i)=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();M.setMatrixAt(i,D.matrix)};
- // Ein Vogel = zwei Flügel + Rumpf. fl = Flügelschlag (rad), bank = Schräglage in der Kurve
- function drawBird(k,x,y,z,h,fl,sc,col,kd,bank){const i=k*3;put(MV,i,x,y,z,h,fl+(bank||0),sc,sc*.62,col,kd);put(MV,i+1,x,y,z,h,-fl+(bank||0),-sc,sc*.62,col,kd);
-  D.position.set(x-Math.cos(h)*sc*.22,y-.02,z+Math.sin(h)*sc*.22);D.rotation.set(0,h+Math.PI/2,bank||0);D.scale.set(sc*.95,1,sc*.5);D.updateMatrix();MV.setMatrixAt(i+2,D.matrix);COL.set(col).multiplyScalar(kd*.9);MV.setColorAt(i+2,COL)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MV,MP,MF,MG])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ // Ein Vogel = Rumpf + zwei Flügel (echte 3D-Teile) + weicher Schatten am Boden. fl = Flügelschlag (rad), bank = Schräglage, pitch = Nase hoch/runter
+ function drawBird(k,x,y,z,h,fl,sc,col,kd,bank,pitch){D.position.set(x,y,z);D.rotation.set(pitch||0,h,bank||0);D.scale.set(sc,sc,sc);D.updateMatrix();MVb.setMatrixAt(k,D.matrix);MVb.setColorAt(k,COL.set(col));
+  for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
+  const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
+ function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -88,15 +107,15 @@ const LIFE=(()=>{
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
   bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900){hide(MV,k*3);hide(MV,k*3+1);hide(MV,k*3+2);continue}
+  for(let k=0;k<NV;k++){if(bird.t>-900){hideBird(k);continue}
    const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
-   const gl=Math.sin(T*.6+k*1.3)>.55,fl=gl?-.12:Math.sin(T*6.5+k*1.7)*.7;drawBird(k,bx,bird.y+Math.sin(T*1.3+k)*.35,bz,h,fl,1.9,t.season==='winter'?0x16171c:0x4a5262,kd,0)}
+   const gl=Math.sin(T*.6+k*1.3)>.55,fl=gl?.1:Math.sin(T*6.5+k*1.7)*.6;drawBird(k,bx,bird.y+Math.sin(T*1.3+k)*.35,bz,h,fl,1.7,t.season==='winter'?0x55555c:0xd8d2c4,kd,0,0)}
   if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(8,16):t.season==='fruehling'?rnd(14,26):rnd(30,60)}
   // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
-  sw.forEach((s,n)=>{const k=NV+n;if(!day||rain||t.season==='winter'||t.season==='herbst'){hide(MV,k*3);hide(MV,k*3+1);hide(MV,k*3+2);return}   // Schwalben sind Sommergäste
+  sw.forEach((s,n)=>{const k=NV+n;if(!day||rain||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
    s.cx+=(c.x-s.cx)*Math.min(1,dt*.25);s.cz+=(c.z-s.cz)*Math.min(1,dt*.25);s.a+=s.w*dt;const rr=s.r*(1+.35*Math.sin(s.a*1.7+s.ph)),x=s.cx+Math.cos(s.a)*rr,z=s.cz+Math.sin(s.a)*rr*.8;
-   const y=4.2+Math.sin(s.a*2.3+s.ph)*2.6+Math.sin(T*.4+s.ph)*1,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),gl=Math.sin(T*1.1+s.ph)>.2,fl=gl?-.18:Math.sin(T*16+s.ph)*.8;
-   drawBird(k,x,y,z,h,fl,.95,0x1d2740,kd,s.w>0?-.5:.5)});
+   const y=4.2+Math.sin(s.a*2.3+s.ph)*2.6+Math.sin(T*.4+s.ph)*1,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),gl=Math.sin(T*1.1+s.ph)>.2,fl=gl?.12:Math.sin(T*16+s.ph)*.7,pt=-Math.cos(s.a*2.3+s.ph)*.25;
+   drawBird(k,x,y,z,h,fl,.85,0xffffff,kd,s.w>0?-.45:.45,pt)});
   // Gartenvögel: hüpfen als kleiner Trupp über den Hof, picken, drehen sich um und flattern ein Stück weiter. Im Winter bleiben Rotkehlchen, Amsel und Meise.
   {const A=WORLD.camAngles?WORLD.camAngles():{yaw:0,el:48},yw=A.yaw*Math.PI/180,el=A.el*Math.PI/180,rx=Math.cos(yw),rz=-Math.sin(yw),gOn=day&&!hail&&wet!=='regen';
    flock.t-=dt;if(flock.t<=0||Math.hypot(flock.x-c.x,flock.z-c.z)>30){flock.t=rnd(9,20);flock.x=c.x+rnd(-12,12);flock.z=c.z+rnd(-6,12);for(const g of gb){g.tx=flock.x+rnd(-4,4);g.tz=flock.z+rnd(-3,3);g.air=1}}
@@ -108,7 +127,7 @@ const LIFE=(()=>{
     const sz=.8,cell=t.season==='winter'&&g.k===0?1:g.k;if(MG.userData.cell[n]!==cell){MG.userData.cell[n]=cell;MG.geometry.attributes.aCell.needsUpdate=true}
     D.position.set(g.x-rx*sz/2*g.face,y+.02+sz*.5*Math.cos(el),g.z-rz*sz/2*g.face);D.rotation.set(Math.PI/2-el,yw,0);D.scale.set(sz*g.face,1,sz*(1-tilt*.3));D.updateMatrix();MG.setMatrixAt(n,D.matrix);MG.setColorAt(n,COL.set(0xffffff).multiplyScalar(kd))});
    MG.instanceMatrix.needsUpdate=true;if(MG.instanceColor)MG.instanceColor.needsUpdate=true}
-  MB.instanceMatrix.needsUpdate=true;MV.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;if(MV.instanceColor)MV.instanceColor.needsUpdate=true;
+  MB.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;for(const m of[MVb,MVw,MSh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
   // Blüten (Frühling), Pusteblumen-Schirmchen (Sommer), Laub (Herbst); an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
   const cellOf=hail?3:windy?0:t.season==='fruehling'?1:t.season==='sommer'?2:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='sommer'?[0xffffff,0xfdfbe6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,wind=wet==='nebel'?.5:1.6;
   if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
@@ -189,4 +208,4 @@ const LIFE=(()=>{
   CORE.on('job:start',d=>{if(d&&/repar|bau/.test(d.kind||d.key||d.act||''))play('hammer')})}
  hooks();
  const set=(k,key,v)=>{if(v===undefined)return L[k];L[k]=!!v;try{localStorage.setItem(key,v?'1':'0')}catch(e){}if(k==='sound'&&v)audio();return L[k]};
- return{_dbg:{flock,gb},update,play,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();
+ return{_dbg:{flock,gb,sw,bird},update,play,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();
