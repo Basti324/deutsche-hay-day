@@ -107,15 +107,15 @@ const LIFE=(()=>{
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
   bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900){hideBird(k);continue}
+  for(let k=0;k<NV;k++){if(bird.t>-900||k>4){hideBird(k);continue}
    const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
-   const gl=Math.sin(T*.6+k*1.3)>.55,fl=gl?.1:Math.sin(T*6.5+k*1.7)*.6;drawBird(k,bx,bird.y+Math.sin(T*1.3+k)*.35,bz,h,fl,1.7,t.season==='winter'?0x55555c:0xd8d2c4,kd,0,0)}
-  if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(8,16):t.season==='fruehling'?rnd(14,26):rnd(30,60)}
+   const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,t.season==='winter'?0x55555c:0xd8d2c4,kd,0,0)}
+  if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(25,45):t.season==='fruehling'?rnd(40,70):rnd(80,140)}
   // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
-  sw.forEach((s,n)=>{const k=NV+n;if(!day||rain||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
-   s.cx+=(c.x-s.cx)*Math.min(1,dt*.25);s.cz+=(c.z-s.cz)*Math.min(1,dt*.25);s.a+=s.w*dt;const rr=s.r*(1+.35*Math.sin(s.a*1.7+s.ph)),x=s.cx+Math.cos(s.a)*rr,z=s.cz+Math.sin(s.a)*rr*.8;
-   const y=4.2+Math.sin(s.a*2.3+s.ph)*2.6+Math.sin(T*.4+s.ph)*1,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),gl=Math.sin(T*1.1+s.ph)>.2,fl=gl?.12:Math.sin(T*16+s.ph)*.7,pt=-Math.cos(s.a*2.3+s.ph)*.25;
-   drawBird(k,x,y,z,h,fl,.85,0xffffff,kd,s.w>0?-.45:.45,pt)});
+  sw.forEach((s,n)=>{const k=NV+n;if(n>1||!day||rain||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
+   s.cx+=(c.x-s.cx)*Math.min(1,dt*.25);s.cz+=(c.z-s.cz)*Math.min(1,dt*.25);s.a+=s.w*.6*dt;const rr=s.r*(1+.35*Math.sin(s.a*1.7+s.ph)),x=s.cx+Math.cos(s.a)*rr,z=s.cz+Math.sin(s.a)*rr*.8;
+   const y=4.4+Math.sin(s.a*1.3+s.ph)*1.1+Math.sin(T*.3+s.ph)*.4,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),ga=Math.min(1,Math.max(0,(.3-Math.sin(T*.7+s.ph))*2.5)),fl=.12+ga*Math.sin(T*8+s.ph)*.45,pt=-Math.cos(s.a*1.3+s.ph)*.08;
+   drawBird(k,x,y,z,h,fl,.55,0xffffff,kd,s.w>0?-.22:.22,pt)});
   // Gartenvögel: hüpfen als kleiner Trupp über den Hof, picken, drehen sich um und flattern ein Stück weiter. Im Winter bleiben Rotkehlchen, Amsel und Meise.
   {const A=WORLD.camAngles?WORLD.camAngles():{yaw:0,el:48},yw=A.yaw*Math.PI/180,el=A.el*Math.PI/180,rx=Math.cos(yw),rz=-Math.sin(yw),gOn=false; // Gartenvögel abgeschaltet (auf Wunsch entfernt)
    flock.t-=dt;if(flock.t<=0||Math.hypot(flock.x-c.x,flock.z-c.z)>30){flock.t=rnd(9,20);flock.x=c.x+rnd(-12,12);flock.z=c.z+rnd(-6,12);for(const g of gb){g.tx=flock.x+rnd(-4,4);g.tz=flock.z+rnd(-3,3);g.air=1}}
