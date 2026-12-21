@@ -1363,7 +1363,7 @@ diffuseColor.rgb*=col;`)};
  /* ---------- KAMERA & STEUERUNG ----------
     Perspektive, FOV 35°, Neigung 58°, kein Drehen. Ziehen = Verschieben mit Nachgleiten, Mausrad/Pinch = Zoomen,
     beides gedämpft und an die Grenzen des Gebiets gebunden. */
- const FOV=35,EL0=56*Math.PI/180,ELMIN=30*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
+ const FOV=35,EL0=48*Math.PI/180,ELMIN=30*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
  const ANG={el:EL0,tel:EL0,yaw:0,tyaw:0,pel:0,pyaw:0,free:true};try{ANG.free=localStorage.getItem('hof2-kamfrei')!=='0'}catch(e){}
  const CAM={tx:0,tz:0,cx:0,cz:0,td:80,cd:80,vx:0,vz:0,drag:false,min:30,max:140,def:80};
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
