@@ -167,7 +167,7 @@ const UI=(()=>{
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();
   setTxt('en-txt',fmtN(d.en)+'/'+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(d.coins));setTxt('lv-txt','Lv '+d.lv);setW('xp-fill',d.xp/Math.max(1,d.need));
+  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));setTxt('lv-txt','Lv '+d.lv);setW('xp-fill',d.xp/Math.max(1,d.need));
   setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex);setTxt('clk-time',t.label);setTxt('clk-year','Jahr '+t.year);
@@ -406,7 +406,7 @@ const UI=(()=>{
    return`<button type="button" class="sd${off?' off':''}" data-ai="${i}" aria-label="${esc(itemName(k))} säen${off&&a.why?' – '+esc(a.why):''}">${itemIc(k)}<b>${esc(itemName(k))}</b><small>${off?esc(a.why||'gesperrt'):pr?ic('i-taler')+pr:'gratis'}</small></button>`}).join('')+'</div>';
   const acts=acts0.map(x=>x[0]),multi=npc||acts.filter(a=>a.need&&(toList(a.need.items).length||a.get)).length>1;
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
-   return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
+   return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   el.innerHTML=h}
  const chipsNeedMini=need=>need?toList(need.items).map(([k,n])=>`<span class="sub">${itemIc(k)}${n}</span>`).join(''):'';
@@ -573,6 +573,13 @@ const UI=(()=>{
      `<small>${g>1?`${fmtN(Math.min(p,g))}/${g} · `:''}${rw.map(([k,n])=>`${ic(symFor(k))}${n}`).join(' ')}</small></div>`+
      (claim?`<button type="button" class="btn-g" data-a="claim" data-i="${i}">Abholen</button>`:x.done?`<span class="done" aria-label="Erledigt">${ic('i-haken')}</span>`:'')+'</div>'}).join('')}</div>`
     :`<div class="empty">Heute gibt es keine Tagesaufgaben.</div>`}};
+ // --- Diamanten ---
+ WINS.gems=()=>{const g=G('gemInfo')||{have:0,energy:5,perMin:1},h=hud(),full=h.en>=h.enMax;
+  return{title:'Diamanten',sub:'Du hast '+fmtN(g.have),icon:ic('i-diamant'),cls:'mid',
+   body:`<div class="dl"><div class="dli">${ic('i-energie')}<div><b>Energie auffüllen</b><small>Sofort wieder volle Energie</small></div><button type="button" class="btn-g ${full||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button></div>`+
+    `<div class="dli">${ic('i-uhr')}<div><b>Wartezeiten überspringen</b><small>Tipp ein Feld, einen Stall oder eine Baustelle an und wähl „Sofort fertig“. Jede angefangene Minute kostet ${g.perMin} Diamant.</small></div></div>`+
+    `<div class="dli">${ic('i-stern')}<div><b>So bekommst du Diamanten</b><small>2 für jeden Levelaufstieg, 1 wenn alle Tagesaufgaben erledigt sind.</small></div></div></div>`}};
+ ACT.gemen=()=>{const r=G('gemEnergy')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-energie':undefined);hudTick();refreshWin('gems')};
  // --- Willkommen zurück ---
  WINS.welcome=a=>{a=a||{};const R=a.rows||[],here=avatarArea();
   return{title:'Willkommen zurück!',sub:'Du warst '+fmtT(a.away||0)+' weg',icon:ic('i-herz'),cls:'mid',
@@ -921,7 +928,7 @@ const UI=(()=>{
   dbgSet(!!store.get('hof2-dbg',false));U.tipsOn=has(GAME,'tipsOff')?!G('tipsOff'):store.get('hof2-tipps',true)!==false;
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
-  $('btn-menu').addEventListener('click',()=>openWin('menu'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
+  $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
   $('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
@@ -949,7 +956,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('levelup',d=>{popup('levelup',d);refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});

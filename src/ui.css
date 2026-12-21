@@ -109,6 +109,7 @@ h2,h3,h4,p{margin:0}
 body.win-open #dbg{opacity:.35}
 .t-coin{display:flex;align-items:center;gap:5px;height:40px;padding:0 13px 0 6px;font:900 18px var(--font)}
 .t-coin .ic{width:28px;height:28px}
+.t-gem{cursor:pointer;border:0;color:#fbeee0}.btn-g .gem{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(20,40,70,.35);font-weight:900}.btn-g .gem .ic{width:18px;height:18px}
 #btn-menu{width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--red),0 0 0 4px var(--cream),0 3px 0 4px rgba(34,18,29,.4)}
 #btn-menu:active{transform:translateY(2px)}
 .t-cap{display:flex;align-items:center;gap:6px;min-height:42px;padding:4px 11px 5px 6px;text-align:left}

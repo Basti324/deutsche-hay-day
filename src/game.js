@@ -314,7 +314,7 @@ const GAME=(()=>{
   for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv)add(`Ausbau: ${T.name} ★${i+2}`)})}
   for(const x of(DATA.levelExtra[lv]||[]))add(x);
   return a}
- function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;
+ function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;gems();S.gems+=2;emit('gems');
   const un=unlock(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,energie:r.energie}});markDirty()}
 
  /* ---------- WARTESCHLANGE ---------- */
@@ -375,7 +375,7 @@ const GAME=(()=>{
   const need=j.kind==='tier'?1:(j.n||0);
   if(need&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
   return{ok:true}}
- function enqueue(id,key,opts){opts=opts||{};
+ function enqueue(id,key,opts){opts=opts||{};if(key==='gem:skip')return gemSkip(id);
   const fail=m=>{if(!opts.silent)toast(m);return{ok:false,msg:m}};
   if(!S)return fail('Einen Moment noch …');
   let a,o=null;
@@ -955,7 +955,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function claimDaily(i){if(!S||!S.daily)return{ok:false};const x=S.daily.tasks[i];if(!x)return{ok:false,msg:'Diese Aufgabe gibt es nicht.'};
   if(x.claimed)return{ok:false,msg:'Schon abgeholt.'};if(!x.done)return{ok:false,msg:'Noch nicht geschafft.'};
   const rw=DATA.dailyReward(S.daily.lv);x.claimed=true;S.coins+=rw.taler;emit('coins');emit('daily');addXp(rw.xp);
-  if(!S.daily.bonus&&S.daily.tasks.every(y=>y.claimed)){S.daily.bonus=true;const b=DATA.dailyBonus(S.daily.lv);S.coins+=b.taler;S.energy+=b.energie;
+  if(!S.daily.bonus&&S.daily.tasks.every(y=>y.claimed)){S.daily.bonus=true;const b=DATA.dailyBonus(S.daily.lv);S.coins+=b.taler;S.energy+=b.energie;gems();S.gems+=1;emit('gems');
    emit('coins');emit('energy');emit('gift',{title:'Alle Tagesaufgaben geschafft!',text:'Morgen gibt es neue Aufgaben.',items:{taler:b.taler,energie:b.energie}})}
   markDirty();save();return{ok:true,reward:rw}}
 
@@ -1064,8 +1064,31 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    status:here?info.status:info.doing+' – '+n.name+' ist gerade nicht auf dem Hof',talked,gifted,need:a1.need,get:a1.get,actions:[a1,a2],upgrade:null,locked:false,queued:qd}}
 
  /* ---------- ÜBERSICHT FÜR DIE OBERFLÄCHE ---------- */
+ /* ---------- Diamanten: seltene zweite Währung. Es gibt sie für Levelaufstiege und erledigte Tagesaufgaben; damit überspringt man Wartezeiten,
+    füllt Energie auf oder kauft fehlende Waren. (Echtgeld-Käufe gibt es nicht – das ginge erst in einer Store-App.) ---------- */
+ const GEM={start:20,perMin:1,energy:5,talerPerGem:12};
+ function gems(){if(!S)return 0;if(S.gems==null)S.gems=GEM.start;return S.gems}
+ // Restzeit eines Objekts in Sekunden + Art der Wartezeit
+ function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
+  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'){const l=leftS(o,t);if(l>0)return['grow',l]}
+  if(T.kind==='tier'&&o.state==='ok'&&isDay(t)&&s.ready<tierMax(o)){const l=tierLeft(o);if(l>0)return['tier',l]}
+  if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
+  if(T.kind==='ofen'&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
+  if(s.up&&s.ue>t)return['up',(s.ue-t)/1000];return null}
+ function gemCost(id){const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?Math.max(1,Math.ceil(w[1]/60*GEM.perMin)):0}
+ function gemSkip(id){const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
+  if(gems()<n){toast(`Dafür brauchst du ${n} Diamanten – du hast ${S.gems}.`);return{ok:false,msg:'Zu wenig Diamanten'}}
+  const s=S.obj[o.id];S.gems-=n;if(w[0]==='bau')s.be=t;else if(w[0]==='grow')s.t0=t-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=t;else if(w[0]==='up')s.ue=t;
+  emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
+ function gemEnergy(){if(!S)return{ok:false};const M=DATA.energy.max;if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
+  S.gems-=GEM.energy;S.energy=M;S.eAt=now();emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
+ function gemPrice(k,n){const it=DATA.items[k];if(!it)return 0;return Math.max(1,Math.ceil((it.price?it.price[1]:10)*(n||1)/GEM.talerPerGem))}
+ function gemBuy(k,n){n=Math.max(1,n|0);if(!S||!DATA.items[k])return{ok:false};const c=gemPrice(k,n),cp=cap();if(cp.used+n>cp.max)return{ok:false,msg:'Dafür ist in der Scheune kein Platz.'};
+  if(gems()<c)return{ok:false,msg:`Dafür brauchst du ${c} Diamanten.`};S.gems-=c;S.inv[k]=(S.inv[k]||0)+n;emit('gems');emit('inv');refreshAll(false);markDirty();save();return{ok:true,msg:'Gekauft!',gems:c}}
+ // Karte um die Diamanten-Aktion ergänzen
+ function cardG(id){const c=card(id);if(!c||isNpc(id))return c;const n=gemCost(id);if(n>0){c.actions=(c.actions||[]).concat([{key:'gem:skip',label:'Sofort fertig',gem:n,kind:'gem',icon:'diamant',enabled:gems()>=n,why:gems()>=n?'':'Zu wenig Diamanten',need:{energy:0,items:{}},get:null}])}return c}
  function hud(){if(!S)return null;const c=cap(),M=DATA.energy.max;
-  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
+  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,gems:gems(),lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
  function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
 
  /* ---------- TESTHILFEN ---------- */
@@ -1093,7 +1116,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{init,update,objects,view,marker,card,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
   title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

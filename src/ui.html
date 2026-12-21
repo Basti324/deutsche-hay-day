@@ -73,6 +73,7 @@
 <symbol id="i-mehl" viewBox="0 0 40 40"><path d="M10 11c3-3.4 17-3.4 20 0l3.4 22.6c0 3-2 4.4-4.4 4.4H11c-2.4 0-4.4-1.4-4.4-4.4z" fill="#f6f1e4" stroke="#4b2a1c" stroke-width="1.5"/><path d="M12 10c4 2.4 12 2.4 16 0" stroke="#b5452f" stroke-width="2.4" fill="none"/><use href="#wz-ear" transform="translate(4.6 14) scale(.78)"/></symbol>
 <symbol id="i-kiste" viewBox="0 0 40 40"><g stroke="#4b2a1c" stroke-width="1.5" stroke-linejoin="round"><path d="M6 13l4-5h20l4 5z" fill="#ddb07a"/><rect x="6" y="13" width="28" height="22" rx="2" fill="#c8955a"/></g><path d="M6 20.4h28M6 27.6h28" stroke="#4b2a1c" stroke-width="1.1"/><path d="M9 15l22 18" stroke="#a87442" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <!-- ===== Oberfläche ===== -->
+<symbol id="i-diamant" viewBox="0 0 40 40"><path d="M11 6h18l8 10-17 20L3 16z" fill="#4fc3ff" stroke="#16324b" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l-8 10h34L29 6z" fill="#9be3ff" stroke="#16324b" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 16l6 20 6-20zM11 6l3 10M29 6l-3 10M20 6v10" fill="#2f9fe6" stroke="#16324b" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 13l4-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-taler" viewBox="0 0 40 40"><circle cx="20" cy="21.8" r="15" fill="#c98a14" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="14.2" fill="#f5bf3c" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="9.8" fill="none" stroke="#d99a1e" stroke-width="2"/><path d="M20 12.6c-3.6 2.4-3.8 8.4 0 12.4 3.8-4 3.6-10 0-12.4zM20 25v2.6" fill="#d99a1e" stroke="#b07812" stroke-width="1"/><ellipse cx="13.6" cy="14.6" rx="2.2" ry="3.4" fill="#fff" opacity=".45" transform="rotate(35 13.6 14.6)"/></symbol>
 <symbol id="i-stern" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#ffcf3f" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 16.6l3.4-.6 2-4" stroke="#fff3b0" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-stern0" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#d8cbb2" stroke="#8a775e" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -160,6 +161,7 @@
 
  <div id="hudR" class="hud">
   <div class="hrow r1">
+   <button type="button" class="tile t-coin t-gem" id="btn-gem" title="Diamanten"><svg class="ic"><use href="#i-diamant"/></svg><b id="gem-txt">0</b></button>
    <div class="tile t-coin" title="Taler"><svg class="ic"><use href="#i-taler"/></svg><b id="coin-txt">0</b></div>
    <button type="button" class="rbtn" id="btn-menu" aria-label="Menü"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>

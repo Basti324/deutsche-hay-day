@@ -97,7 +97,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  ok(!G.canPlace('huehner',-5,10,0).ok&&!G.canPlace('huehner',0,2.5,0).ok&&!G.canPlace('huehner',90,0,0).ok,'Pättken / Feld / außerhalb abgelehnt');
  toH(E,9);G.dev.coins(500);const spot=G.findSpot('huehner');const oa=(ev.objs||[]).length;r=G.buy('huehner',spot.x,spot.z,0);const hid=r.id;
  ok(r.ok&&ev.objs.length===oa+1&&ev.objs[oa].added[0]===hid,'gekauft '+hid+", 'objs' added");
- let hv=G.view(hid);ok(hv.state==='bau'&&hv.left>0&&G.marker(hid).bau&&G.card(hid).actions.length===0&&/Baustelle/.test(G.card(hid).status),'Baustelle: '+G.card(hid).status);
+ let hv=G.view(hid);ok(hv.state==='bau'&&hv.left>0&&G.marker(hid).bau&&G.card(hid).actions.filter(a=>a.key!=='gem:skip').length===0&&/Baustelle/.test(G.card(hid).status),'Baustelle: '+G.card(hid).status);
  adv(E,60);ok(G.view(hid).progress>=.45&&G.view(hid).progress<=.55&&G.view(hid).ready===0,'halb gebaut, noch keine Eier');
  const pmv=G.findSpot(hid,spot.x+1,spot.z+1);r=G.move(hid,pmv.x,pmv.z,0);ok(r.ok&&G.view(hid).state==='bau','Verschieben während der Bauzeit ohne Zeitverlust');
  adv(E,61);hv=G.view(hid);ok(hv.state==='ok'&&hv.count===3&&hv.ready===0&&hv.locked===false&&typeof hv.asleep==='boolean','fertig: Hühner ziehen ein (count 3, ready 0)');

@@ -128,6 +128,7 @@ h2,h3,h4,p{margin:0}
 body.win-open #dbg{opacity:.35}
 .t-coin{display:flex;align-items:center;gap:5px;height:40px;padding:0 13px 0 6px;font:900 18px var(--font)}
 .t-coin .ic{width:28px;height:28px}
+.t-gem{cursor:pointer;border:0;color:#fbeee0}.btn-g .gem{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(20,40,70,.35);font-weight:900}.btn-g .gem .ic{width:18px;height:18px}
 #btn-menu{width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--red),0 0 0 4px var(--cream),0 3px 0 4px rgba(34,18,29,.4)}
 #btn-menu:active{transform:translateY(2px)}
 .t-cap{display:flex;align-items:center;gap:6px;min-height:42px;padding:4px 11px 5px 6px;text-align:left}
@@ -850,6 +851,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 <symbol id="i-mehl" viewBox="0 0 40 40"><path d="M10 11c3-3.4 17-3.4 20 0l3.4 22.6c0 3-2 4.4-4.4 4.4H11c-2.4 0-4.4-1.4-4.4-4.4z" fill="#f6f1e4" stroke="#4b2a1c" stroke-width="1.5"/><path d="M12 10c4 2.4 12 2.4 16 0" stroke="#b5452f" stroke-width="2.4" fill="none"/><use href="#wz-ear" transform="translate(4.6 14) scale(.78)"/></symbol>
 <symbol id="i-kiste" viewBox="0 0 40 40"><g stroke="#4b2a1c" stroke-width="1.5" stroke-linejoin="round"><path d="M6 13l4-5h20l4 5z" fill="#ddb07a"/><rect x="6" y="13" width="28" height="22" rx="2" fill="#c8955a"/></g><path d="M6 20.4h28M6 27.6h28" stroke="#4b2a1c" stroke-width="1.1"/><path d="M9 15l22 18" stroke="#a87442" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <!-- ===== Oberfläche ===== -->
+<symbol id="i-diamant" viewBox="0 0 40 40"><path d="M11 6h18l8 10-17 20L3 16z" fill="#4fc3ff" stroke="#16324b" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l-8 10h34L29 6z" fill="#9be3ff" stroke="#16324b" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 16l6 20 6-20zM11 6l3 10M29 6l-3 10M20 6v10" fill="#2f9fe6" stroke="#16324b" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 13l4-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-taler" viewBox="0 0 40 40"><circle cx="20" cy="21.8" r="15" fill="#c98a14" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="14.2" fill="#f5bf3c" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="9.8" fill="none" stroke="#d99a1e" stroke-width="2"/><path d="M20 12.6c-3.6 2.4-3.8 8.4 0 12.4 3.8-4 3.6-10 0-12.4zM20 25v2.6" fill="#d99a1e" stroke="#b07812" stroke-width="1"/><ellipse cx="13.6" cy="14.6" rx="2.2" ry="3.4" fill="#fff" opacity=".45" transform="rotate(35 13.6 14.6)"/></symbol>
 <symbol id="i-stern" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#ffcf3f" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 16.6l3.4-.6 2-4" stroke="#fff3b0" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-stern0" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#d8cbb2" stroke="#8a775e" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -937,6 +939,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 
  <div id="hudR" class="hud">
   <div class="hrow r1">
+   <button type="button" class="tile t-coin t-gem" id="btn-gem" title="Diamanten"><svg class="ic"><use href="#i-diamant"/></svg><b id="gem-txt">0</b></button>
    <div class="tile t-coin" title="Taler"><svg class="ic"><use href="#i-taler"/></svg><b id="coin-txt">0</b></div>
    <button type="button" class="rbtn" id="btn-menu" aria-label="Menü"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
@@ -5056,7 +5059,7 @@ const GAME=(()=>{
   for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv)add(`Ausbau: ${T.name} ★${i+2}`)})}
   for(const x of(DATA.levelExtra[lv]||[]))add(x);
   return a}
- function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;
+ function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;gems();S.gems+=2;emit('gems');
   const un=unlock(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,energie:r.energie}});markDirty()}
 
  /* ---------- WARTESCHLANGE ---------- */
@@ -5117,7 +5120,7 @@ const GAME=(()=>{
   const need=j.kind==='tier'?1:(j.n||0);
   if(need&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
   return{ok:true}}
- function enqueue(id,key,opts){opts=opts||{};
+ function enqueue(id,key,opts){opts=opts||{};if(key==='gem:skip')return gemSkip(id);
   const fail=m=>{if(!opts.silent)toast(m);return{ok:false,msg:m}};
   if(!S)return fail('Einen Moment noch …');
   let a,o=null;
@@ -5697,7 +5700,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function claimDaily(i){if(!S||!S.daily)return{ok:false};const x=S.daily.tasks[i];if(!x)return{ok:false,msg:'Diese Aufgabe gibt es nicht.'};
   if(x.claimed)return{ok:false,msg:'Schon abgeholt.'};if(!x.done)return{ok:false,msg:'Noch nicht geschafft.'};
   const rw=DATA.dailyReward(S.daily.lv);x.claimed=true;S.coins+=rw.taler;emit('coins');emit('daily');addXp(rw.xp);
-  if(!S.daily.bonus&&S.daily.tasks.every(y=>y.claimed)){S.daily.bonus=true;const b=DATA.dailyBonus(S.daily.lv);S.coins+=b.taler;S.energy+=b.energie;
+  if(!S.daily.bonus&&S.daily.tasks.every(y=>y.claimed)){S.daily.bonus=true;const b=DATA.dailyBonus(S.daily.lv);S.coins+=b.taler;S.energy+=b.energie;gems();S.gems+=1;emit('gems');
    emit('coins');emit('energy');emit('gift',{title:'Alle Tagesaufgaben geschafft!',text:'Morgen gibt es neue Aufgaben.',items:{taler:b.taler,energie:b.energie}})}
   markDirty();save();return{ok:true,reward:rw}}
 
@@ -5806,8 +5809,31 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    status:here?info.status:info.doing+' – '+n.name+' ist gerade nicht auf dem Hof',talked,gifted,need:a1.need,get:a1.get,actions:[a1,a2],upgrade:null,locked:false,queued:qd}}
 
  /* ---------- ÜBERSICHT FÜR DIE OBERFLÄCHE ---------- */
+ /* ---------- Diamanten: seltene zweite Währung. Es gibt sie für Levelaufstiege und erledigte Tagesaufgaben; damit überspringt man Wartezeiten,
+    füllt Energie auf oder kauft fehlende Waren. (Echtgeld-Käufe gibt es nicht – das ginge erst in einer Store-App.) ---------- */
+ const GEM={start:20,perMin:1,energy:5,talerPerGem:12};
+ function gems(){if(!S)return 0;if(S.gems==null)S.gems=GEM.start;return S.gems}
+ // Restzeit eines Objekts in Sekunden + Art der Wartezeit
+ function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
+  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'){const l=leftS(o,t);if(l>0)return['grow',l]}
+  if(T.kind==='tier'&&o.state==='ok'&&isDay(t)&&s.ready<tierMax(o)){const l=tierLeft(o);if(l>0)return['tier',l]}
+  if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
+  if(T.kind==='ofen'&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
+  if(s.up&&s.ue>t)return['up',(s.ue-t)/1000];return null}
+ function gemCost(id){const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?Math.max(1,Math.ceil(w[1]/60*GEM.perMin)):0}
+ function gemSkip(id){const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
+  if(gems()<n){toast(`Dafür brauchst du ${n} Diamanten – du hast ${S.gems}.`);return{ok:false,msg:'Zu wenig Diamanten'}}
+  const s=S.obj[o.id];S.gems-=n;if(w[0]==='bau')s.be=t;else if(w[0]==='grow')s.t0=t-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=t;else if(w[0]==='up')s.ue=t;
+  emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
+ function gemEnergy(){if(!S)return{ok:false};const M=DATA.energy.max;if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
+  S.gems-=GEM.energy;S.energy=M;S.eAt=now();emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
+ function gemPrice(k,n){const it=DATA.items[k];if(!it)return 0;return Math.max(1,Math.ceil((it.price?it.price[1]:10)*(n||1)/GEM.talerPerGem))}
+ function gemBuy(k,n){n=Math.max(1,n|0);if(!S||!DATA.items[k])return{ok:false};const c=gemPrice(k,n),cp=cap();if(cp.used+n>cp.max)return{ok:false,msg:'Dafür ist in der Scheune kein Platz.'};
+  if(gems()<c)return{ok:false,msg:`Dafür brauchst du ${c} Diamanten.`};S.gems-=c;S.inv[k]=(S.inv[k]||0)+n;emit('gems');emit('inv');refreshAll(false);markDirty();save();return{ok:true,msg:'Gekauft!',gems:c}}
+ // Karte um die Diamanten-Aktion ergänzen
+ function cardG(id){const c=card(id);if(!c||isNpc(id))return c;const n=gemCost(id);if(n>0){c.actions=(c.actions||[]).concat([{key:'gem:skip',label:'Sofort fertig',gem:n,kind:'gem',icon:'diamant',enabled:gems()>=n,why:gems()>=n?'':'Zu wenig Diamanten',need:{energy:0,items:{}},get:null}])}return c}
  function hud(){if(!S)return null;const c=cap(),M=DATA.energy.max;
-  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
+  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,gems:gems(),lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
  function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
 
  /* ---------- TESTHILFEN ---------- */
@@ -5835,7 +5861,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{init,update,objects,view,marker,card,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
   title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
@@ -6010,7 +6036,7 @@ const UI=(()=>{
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();
   setTxt('en-txt',fmtN(d.en)+'/'+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(d.coins));setTxt('lv-txt','Lv '+d.lv);setW('xp-fill',d.xp/Math.max(1,d.need));
+  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));setTxt('lv-txt','Lv '+d.lv);setW('xp-fill',d.xp/Math.max(1,d.need));
   setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex);setTxt('clk-time',t.label);setTxt('clk-year','Jahr '+t.year);
@@ -6249,7 +6275,7 @@ const UI=(()=>{
    return`<button type="button" class="sd${off?' off':''}" data-ai="${i}" aria-label="${esc(itemName(k))} säen${off&&a.why?' – '+esc(a.why):''}">${itemIc(k)}<b>${esc(itemName(k))}</b><small>${off?esc(a.why||'gesperrt'):pr?ic('i-taler')+pr:'gratis'}</small></button>`}).join('')+'</div>';
   const acts=acts0.map(x=>x[0]),multi=npc||acts.filter(a=>a.need&&(toList(a.need.items).length||a.get)).length>1;
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
-   return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
+   return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   el.innerHTML=h}
  const chipsNeedMini=need=>need?toList(need.items).map(([k,n])=>`<span class="sub">${itemIc(k)}${n}</span>`).join(''):'';
@@ -6416,6 +6442,13 @@ const UI=(()=>{
      `<small>${g>1?`${fmtN(Math.min(p,g))}/${g} · `:''}${rw.map(([k,n])=>`${ic(symFor(k))}${n}`).join(' ')}</small></div>`+
      (claim?`<button type="button" class="btn-g" data-a="claim" data-i="${i}">Abholen</button>`:x.done?`<span class="done" aria-label="Erledigt">${ic('i-haken')}</span>`:'')+'</div>'}).join('')}</div>`
     :`<div class="empty">Heute gibt es keine Tagesaufgaben.</div>`}};
+ // --- Diamanten ---
+ WINS.gems=()=>{const g=G('gemInfo')||{have:0,energy:5,perMin:1},h=hud(),full=h.en>=h.enMax;
+  return{title:'Diamanten',sub:'Du hast '+fmtN(g.have),icon:ic('i-diamant'),cls:'mid',
+   body:`<div class="dl"><div class="dli">${ic('i-energie')}<div><b>Energie auffüllen</b><small>Sofort wieder volle Energie</small></div><button type="button" class="btn-g ${full||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button></div>`+
+    `<div class="dli">${ic('i-uhr')}<div><b>Wartezeiten überspringen</b><small>Tipp ein Feld, einen Stall oder eine Baustelle an und wähl „Sofort fertig“. Jede angefangene Minute kostet ${g.perMin} Diamant.</small></div></div>`+
+    `<div class="dli">${ic('i-stern')}<div><b>So bekommst du Diamanten</b><small>2 für jeden Levelaufstieg, 1 wenn alle Tagesaufgaben erledigt sind.</small></div></div></div>`}};
+ ACT.gemen=()=>{const r=G('gemEnergy')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-energie':undefined);hudTick();refreshWin('gems')};
  // --- Willkommen zurück ---
  WINS.welcome=a=>{a=a||{};const R=a.rows||[],here=avatarArea();
   return{title:'Willkommen zurück!',sub:'Du warst '+fmtT(a.away||0)+' weg',icon:ic('i-herz'),cls:'mid',
@@ -6764,7 +6797,7 @@ const UI=(()=>{
   dbgSet(!!store.get('hof2-dbg',false));U.tipsOn=has(GAME,'tipsOff')?!G('tipsOff'):store.get('hof2-tipps',true)!==false;
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
-  $('btn-menu').addEventListener('click',()=>openWin('menu'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
+  $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
   $('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
@@ -6792,7 +6825,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('levelup',d=>{popup('levelup',d);refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});
