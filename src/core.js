@@ -12,7 +12,7 @@ const CORE=(()=>{
  // Spieljahr beginnt im Frühling: Jan–Mär Frühling, Apr–Jun Sommer, Jul–Sep Herbst, Okt–Dez Winter
  const SEASON=['fruehling','fruehling','fruehling','sommer','sommer','sommer','herbst','herbst','herbst','winter','winter','winter'];
  const SEASON_NAME={winter:'Winter',fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst'};
- const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel'};
+ const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel',wind:'Windig',hagel:'Hagelschauer'};
  // Tageslicht je Jahreszeit (Aufgang, Untergang, max. Sonnenhöhe in Grad) – fürs Spiel etwas freundlicher als echt
  const DAY={winter:[7.5,17.5,16],fruehling:[6.25,19.75,42],sommer:[5.25,21.5,60],herbst:[6.75,18.75,32]};
  const YEAR=YDAYS*1440,START=9*60;                   // Spielbeginn: 1. Januar, Jahr 1, 09:00 (Frühlingsmorgen)
@@ -27,8 +27,8 @@ const CORE=(()=>{
   const dayIndex=Math.floor(abs/1440);
   return{abs,year,month,day:doy+1,hour,minute,h,season,isNight:light<.15,light,sunAz,sunEl,dayIndex,
    label:String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0'),dateLabel:(doy+1)+'. '+MONTHS[month]}}
- const WT={winter:[['schnee',.45],['wolken',.3],['sonne',.15],['nebel',.1]],fruehling:[['sonne',.4],['wolken',.3],['regen',.25],['nebel',.05]],
-  sommer:[['sonne',.6],['wolken',.25],['regen',.15]],herbst:[['wolken',.35],['regen',.3],['nebel',.2],['sonne',.15]]};
+ const WT={winter:[['schnee',.42],['wolken',.25],['sonne',.15],['nebel',.08],['wind',.1]],fruehling:[['sonne',.38],['wolken',.22],['regen',.2],['wind',.12],['hagel',.04],['nebel',.04]],
+  sommer:[['sonne',.58],['wolken',.2],['regen',.12],['wind',.06],['hagel',.04]],herbst:[['wolken',.27],['regen',.25],['wind',.18],['nebel',.15],['sonne',.15]]};
  function seasonOf(dayIndex){let d=((dayIndex%YDAYS)+YDAYS)%YDAYS,m=0;while(d>=MDAYS[m]){d-=MDAYS[m];m++}return SEASON[m]}
  function weather(dayIndex){if(dayIndex===Math.floor(START/1440))return'sonne';
   const r=rng(dayIndex*7919+13)();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a)return k}return'wolken'}

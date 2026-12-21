@@ -1004,7 +1004,7 @@ const CORE=(()=>{
  // Spieljahr beginnt im Frühling: Jan–Mär Frühling, Apr–Jun Sommer, Jul–Sep Herbst, Okt–Dez Winter
  const SEASON=['fruehling','fruehling','fruehling','sommer','sommer','sommer','herbst','herbst','herbst','winter','winter','winter'];
  const SEASON_NAME={winter:'Winter',fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst'};
- const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel'};
+ const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel',wind:'Windig',hagel:'Hagelschauer'};
  // Tageslicht je Jahreszeit (Aufgang, Untergang, max. Sonnenhöhe in Grad) – fürs Spiel etwas freundlicher als echt
  const DAY={winter:[7.5,17.5,16],fruehling:[6.25,19.75,42],sommer:[5.25,21.5,60],herbst:[6.75,18.75,32]};
  const YEAR=YDAYS*1440,START=9*60;                   // Spielbeginn: 1. Januar, Jahr 1, 09:00 (Frühlingsmorgen)
@@ -1019,8 +1019,8 @@ const CORE=(()=>{
   const dayIndex=Math.floor(abs/1440);
   return{abs,year,month,day:doy+1,hour,minute,h,season,isNight:light<.15,light,sunAz,sunEl,dayIndex,
    label:String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0'),dateLabel:(doy+1)+'. '+MONTHS[month]}}
- const WT={winter:[['schnee',.45],['wolken',.3],['sonne',.15],['nebel',.1]],fruehling:[['sonne',.4],['wolken',.3],['regen',.25],['nebel',.05]],
-  sommer:[['sonne',.6],['wolken',.25],['regen',.15]],herbst:[['wolken',.35],['regen',.3],['nebel',.2],['sonne',.15]]};
+ const WT={winter:[['schnee',.42],['wolken',.25],['sonne',.15],['nebel',.08],['wind',.1]],fruehling:[['sonne',.38],['wolken',.22],['regen',.2],['wind',.12],['hagel',.04],['nebel',.04]],
+  sommer:[['sonne',.58],['wolken',.2],['regen',.12],['wind',.06],['hagel',.04]],herbst:[['wolken',.27],['regen',.25],['wind',.18],['nebel',.15],['sonne',.15]]};
  function seasonOf(dayIndex){let d=((dayIndex%YDAYS)+YDAYS)%YDAYS,m=0;while(d>=MDAYS[m]){d-=MDAYS[m];m++}return SEASON[m]}
  function weather(dayIndex){if(dayIndex===Math.floor(START/1440))return'sonne';
   const r=rng(dayIndex*7919+13)();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a)return k}return'wolken'}
@@ -1384,7 +1384,7 @@ const DATA=(()=>{
  const talkAgain=['Wir haben doch vorhin schon geplaudert! Aber ich red immer gern.','Schon wieder da? Na, dat freut mich.'];
  const weatherLine={schnee:'Bei dem Schnee bleib ich am liebsten am Ofen. Aber die Tiere wollen ja versorgt sein.',
   regen:'Regen is gut für die Felder. Für mein Knie nich.',nebel:'Nebel wie Milchsuppe heute. Pass auf, dat du dich nicht verläufst.',
-  sonne:'Herrlich, die Sonne! Da wird man direkt wieder jung.',wolken:'Grau in grau – typisch Münsterland. Dat wird schon wieder.'};
+  sonne:'Herrlich, die Sonne! Da wird man direkt wieder jung.',wind:'Dat pustet heute! Halt bloß deine Mütze fest.',hagel:'Hagel is angesagt. Wenn et losgeht, stell dich lieber unter.',wolken:'Grau in grau – typisch Münsterland. Dat wird schon wieder.'};
  const heartUp='Ich glaub, wir werden richtig gute Freunde. Hier, dat is für dich!';
 
  // ---------- Aufträge ----------
@@ -3480,13 +3480,18 @@ diffuseColor.rgb*=col;`)};
   W.mats.crown.color.copy(s==='winter'?WINT:s==='fruehling'?SPRG:_C.setRGB(1,1,1));
   W.mats.crownOrch.color.setRGB(...(s==='winter'?[.75,.85,.8]:s==='herbst'?[1.6,1.02,.55]:S.crown));W.shDirty=true}
  function weatherParams(wx){ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
-  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'?.8:1}
+  if(wx==='hagel'){ENV.precipT=1;ENV.mode=1;ENV.wetT=1}
+  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
+  ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
   const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day){ENV.day=t.dayIndex;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
   if(dt===0){ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
   ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
   GU.snow.value=ENV.snow;GU.wet.value=ENV.wet;
+  // Windstärke: alle wiegenden Materialien (Bäume, Kronen, Felder, Gras) schwanken an windigen Tagen stärker, in Böen
+  {ENV.wind=(ENV.wind||1)+((ENV.windT||1)-(ENV.wind||1))*k;const gust=ENV.wind>1.2?1+.35*Math.sin(W.uTime.value*.7)*Math.sin(W.uTime.value*.23+1):1;
+   for(const n in W.mats){const m=W.mats[n],U=m&&m.userData&&m.userData.U;if(U&&U.uAmp){if(U.amp0===undefined)U.amp0=U.uAmp.value;U.uAmp.value=U.amp0*ENV.wind*gust}}}
   const light=t.light,el=t.sunEl,night=1-sst(.12,.62,light),gold=(1-sst(.04,.3,Math.max(el,0)))*sst(.02,.45,light);ENV.night=night;
   // Sonne (sichtbare Höhe etwas angehoben, damit Schatten nicht endlos werden) / Mond
   const elV=Math.min(.74,Math.max(.3,.24+Math.max(el,0)*.95)),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
@@ -3495,7 +3500,7 @@ diffuseColor.rgb*=col;`)};
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
   H.intensity=lerp(.62+(1-ENV.sunK)*.7,1.25,night);
   // Nebel/Hintergrund
-  const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen')fc.lerp(COL.fogRain,.7);
+  const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
   if(LT.sky){const u=LT.sky.material.uniforms,grey=1-ENV.sunK;SKY.top.copy(SKY.tDay).lerp(SKY.tDusk,gold*.75).lerp(SKY.tGrey,grey*.8).lerp(SKY.tNight,night);u.uTop.value.copy(SKY.top);u.uHor.value.copy(fc);
    u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
@@ -3719,7 +3724,7 @@ diffuseColor.rgb*=col;`)};
  // Kamerawinkel setzen (Grad) – ohne Angaben zurück auf Standard
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
- return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
 
@@ -6804,74 +6809,117 @@ const UI=(()=>{
 
 /* ==== src/life.js ==== */
 /* ===== LIFE: Leben in der Welt – Schmetterlinge, Vögel, Blüten/Laub, Glühwürmchen, Wolkenschatten, Geräusche =====
-   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Ein Draw Call für alle Flieger, drei für Wolkenschatten. */
+   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, drei für Wolkenschatten. */
 const LIFE=(()=>{
  const L={on:true,sound:true};
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
- const NB=9,NV=7,NP=46,NF=26,N=NB*2+NV*2+NP+NF;           // Schmetterlinge, Vögel (je 2 Flügel), Blätter, Glühwürmchen
- let mesh=null,clouds=[],D=null,COL=null,T=0,area='',ready=false;
- const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15,gap:6},pet=[],fly=[];
+ const NB=10,NV=7,NS=3,NP=46,NF=26;                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
+ let MB=null,MV=null,MP=null,MF=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
+ const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[],fly=[];
  const rnd=(a,b)=>a+Math.random()*(b-a);
- const BCOL=[0xffffff,0xffd84a,0xff9a3c,0x7fb8ff,0xf7a8c8,0xfff3b0];
+ // Flügelmuster: [Grundfarbe, Saum, Fleckfarbe]
+ const BPAT=[['#ffffff','#2a2a2a','#2a2a2a'],['#ffd23a','#3a2a10','#ff8a1c'],['#ff8a2a','#2a1a10','#ffffff'],['#6fb4ff','#16305a','#ffffff'],['#f59ac4','#5a2040','#ffffff'],['#fff2a8','#6a5a20','#ff9a3c'],['#b88cff','#33205a','#ffe07a'],['#ff5a4a','#3a1010','#ffe07a']];
  function bounds(){const b=LAYOUT.areas[area||'hof'].bounds;return{x0:b[0],x1:b[1],z0:b[2],z1:b[3]}}
- // Mittelpunkt des Bildes auf dem Boden – dort spielt sich das Leben ab
  const _v=new THREE.Vector3();
  function center(){const c=WORLD.camera;c.getWorldDirection(_v);const k=_v.y<-.05?-c.position.y/_v.y:40;return{x:c.position.x+_v.x*k,z:c.position.z+_v.z*k}}
- function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();
-  const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(.5,0,0);       // Scharnier an der Kante x = 0
-  mesh=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide,fog:true,toneMapped:false}),N);
-  mesh.frustumCulled=false;mesh.renderOrder=3;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  for(let i=0;i<N;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);mesh.setColorAt(i,COL.set(0xffffff))}
-  WORLD.scene.add(mesh);
-  // Wolkenschatten: weiche dunkle Flecken, die langsam über das Land ziehen
-  const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d'),gr=x.createRadialGradient(64,64,6,64,64,64);
-  gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
-  const tex=new THREE.CanvasTexture(cv);
-  for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.2,depthWrite:false,color:0x1a2a40,fog:false}));
+ // Bilder für Flügel, Blätter usw. werden einmal gezeichnet (kein Laden von Dateien)
+ function tex(w,h,draw){const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+ function makeTex(){
+  // Schmetterlingsflügel: Körperseite links (u = 0). Alle Muster nebeneinander in einem Streifen.
+  TX.bf=tex(64*BPAT.length,64,(x,W,H)=>{BPAT.forEach(([base,edge,spot],i)=>{x.save();x.translate(i*64,0);
+    const wing=()=>{x.beginPath();x.moveTo(2,34);x.bezierCurveTo(8,2,56,-4,61,16);x.bezierCurveTo(64,30,40,36,26,36);x.bezierCurveTo(44,40,50,58,34,61);x.bezierCurveTo(20,63,6,50,2,34);x.closePath()};
+    wing();x.fillStyle=edge;x.fill();x.save();wing();x.clip();x.translate(1.5,0);x.scale(.86,.86);x.translate(3,5);wing();const g=x.createLinearGradient(0,0,60,0);g.addColorStop(0,base);g.addColorStop(1,base);x.fillStyle=g;x.fill();x.restore();
+    x.fillStyle=spot;for(const[cx,cy,r]of[[46,16,5],[33,50,4.5],[52,26,2.5]]){x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+    x.strokeStyle=edge;x.globalAlpha=.35;x.lineWidth=1.2;for(const[ex,ey]of[[54,12],[50,28],[38,52],[26,56]]){x.beginPath();x.moveTo(4,34);x.lineTo(ex,ey);x.stroke()}x.restore()})});
+  // Vogel: links Flügel (Körperseite u = 0), rechts Rumpf von oben (Kopf oben)
+  TX.bird=tex(128,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.moveTo(0,22);x.bezierCurveTo(22,6,48,4,63,14);x.bezierCurveTo(52,20,44,24,40,30);x.bezierCurveTo(34,34,26,36,20,42);x.bezierCurveTo(12,46,4,46,0,44);x.closePath();x.fill();
+   x.translate(64,0);x.beginPath();x.ellipse(32,30,9,17,0,0,7);x.fill();x.beginPath();x.arc(32,11,6.5,0,7);x.fill();x.beginPath();x.moveTo(29,5);x.lineTo(32,-1);x.lineTo(35,5);x.fill();
+   x.beginPath();x.moveTo(25,42);x.lineTo(18,63);x.lineTo(32,52);x.lineTo(46,63);x.lineTo(39,42);x.closePath();x.fill()});
+  // Blatt, Blütenblatt, Pusteblumen-Schirmchen, Hagelkorn in einem Streifen
+  TX.pt=tex(256,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.moveTo(4,32);x.quadraticCurveTo(26,2,60,32);x.quadraticCurveTo(26,62,4,32);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;x.beginPath();x.moveTo(6,32);x.lineTo(56,32);x.stroke();
+   for(const k of[18,30,42]){x.beginPath();x.moveTo(k,32);x.lineTo(k+8,22);x.moveTo(k,32);x.lineTo(k+8,42);x.stroke()}
+   x.translate(64,0);const g=x.createRadialGradient(20,32,2,32,32,30);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,.75)');x.fillStyle=g;x.beginPath();x.moveTo(6,32);x.bezierCurveTo(14,6,52,4,58,30);x.bezierCurveTo(54,58,16,58,6,32);x.fill();
+   x.translate(64,0);x.strokeStyle='#fff';x.lineWidth=1.6;for(let i=0;i<12;i++){const a=i/12*6.283;x.beginPath();x.moveTo(32,32);x.lineTo(32+Math.cos(a)*24,32+Math.sin(a)*24);x.stroke();x.beginPath();x.arc(32+Math.cos(a)*24,32+Math.sin(a)*24,2.6,0,7);x.fillStyle='#fff';x.fill()}
+   x.translate(64,0);const h=x.createRadialGradient(26,26,2,32,32,26);h.addColorStop(0,'#fff');h.addColorStop(.7,'#dfeaf6');h.addColorStop(1,'rgba(200,220,240,0)');x.fillStyle=h;x.beginPath();x.arc(32,32,26,0,7);x.fill()});
+  TX.glow=tex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,220,1)');g.addColorStop(.25,'rgba(230,255,120,.8)');g.addColorStop(1,'rgba(200,255,80,0)');x.fillStyle=g;x.fillRect(0,0,64,64)})}
+ // Instanz-Wolke mit Bildausschnitt je Instanz (aCell = Spalte, Spaltenzahl)
+ function cloud(t,n,cols,o={}){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(.5,0,0);const cell=new Float32Array(n);g.setAttribute('aCell',new THREE.InstancedBufferAttribute(cell,1));
+  const m=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,fog:true,toneMapped:false,alphaTest:o.add?0:.35,transparent:!!o.add,depthWrite:!o.add,blending:o.add?THREE.AdditiveBlending:THREE.NormalBlending});
+  m.onBeforeCompile=sh=>{sh.vertexShader='attribute float aCell;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv=vec2((vMapUv.x+aCell)/'+cols.toFixed(1)+',vMapUv.y);')};
+  const q=new THREE.InstancedMesh(g,m,n);q.frustumCulled=false;q.renderOrder=3;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);q.userData.cell=cell;
+  for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
+ function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();makeTex();
+  MB=cloud(TX.bf,NB*2,BPAT.length);MV=cloud(TX.bird,(NV+NS)*3,2);MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});
+  for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
+  for(let k=0;k<NV+NS;k++){MV.userData.cell[k*3]=0;MV.userData.cell[k*3+1]=0;MV.userData.cell[k*3+2]=1}MV.geometry.attributes.aCell.needsUpdate=true;
+  // Wolkenschatten
+  const ct=tex(128,128,(x)=>{const gr=x.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)});
+  for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ct,transparent:true,opacity:.2,depthWrite:false,color:0x1a2a40,fog:false}));
    m.rotation.x=-Math.PI/2;m.renderOrder=1;m.userData={ox:rnd(-70,70),oz:rnd(-40,40),s:rnd(38,64),v:rnd(1.6,2.6)};WORLD.scene.add(m);clouds.push(m)}
-  for(let i=0;i<NB;i++)bf.push({x:0,y:1,z:0,h:rnd(0,6),ph:rnd(0,6),tx:0,tz:0,c:BCOL[i%BCOL.length],s:rnd(.42,.6),live:false});
-  for(let i=0;i<NP;i++)pet.push({x:0,y:-9,z:0,vy:0,ph:rnd(0,6),s:rnd(.16,.26)});
-  for(let i=0;i<NF;i++)fly.push({x:0,y:1,z:0,ph:rnd(0,6),bx:0,bz:0});
+  for(let i=0;i<NB;i++)bf.push({x:0,y:1,z:0,h:rnd(0,6),ph:rnd(0,6),tx:0,tz:0,s:rnd(.5,.72),rest:0});
+  for(let i=0;i<NS;i++)sw.push({a:rnd(0,6),r:rnd(9,16),w:rnd(.5,.8)*(i%2?1:-1),ph:rnd(0,6),cx:0,cz:0});
+  for(let i=0;i<NP;i++)pet.push({x:0,y:-9,z:0,vy:0,ph:rnd(0,6),s:rnd(.2,.32)});
+  for(let i=0;i<NF;i++)fly.push({ph:rnd(0,6),bx:0,bz:0});
   respawn()}
  function respawn(){const c=center(),b=bounds();
-  for(const f of bf){f.x=c.x+rnd(-18,18);f.z=c.z+rnd(-18,18);f.tx=f.x;f.tz=f.z;f.y=rnd(.7,1.6);f.live=true}
+  for(const f of bf){f.x=c.x+rnd(-18,18);f.z=c.z+rnd(-18,18);f.tx=f.x;f.tz=f.z;f.y=rnd(.7,1.6)}
+  for(const s of sw){s.cx=c.x+rnd(-6,6);s.cz=c.z+rnd(-6,6)}
   for(const p of pet){p.x=c.x+rnd(-26,26);p.z=c.z+rnd(-22,22);p.y=rnd(0,9)}
   for(const f of fly){f.bx=CORE.clamp(c.x+rnd(-22,22),b.x0,b.x1);f.bz=CORE.clamp(c.z+rnd(-18,18),b.z0,b.z1)}}
- function put(i,x,y,z,h,roll,sx,sz,col,k){D.position.set(x,y,z);D.rotation.set(0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);
-  if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);mesh.setColorAt(i,COL)}}
- const hide=i=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)};
- function update(dt,t){if(!ready){init();if(!ready)return}mesh.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
+  if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);M.setColorAt(i,COL)}}
+ const hide=(M,i)=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();M.setMatrixAt(i,D.matrix)};
+ // Ein Vogel = zwei Flügel + Rumpf. fl = Flügelschlag (rad), bank = Schräglage in der Kurve
+ function drawBird(k,x,y,z,h,fl,sc,col,kd,bank){const i=k*3;put(MV,i,x,y,z,h,fl+(bank||0),sc,sc*.62,col,kd);put(MV,i+1,x,y,z,h,-fl+(bank||0),-sc,sc*.62,col,kd);
+  D.position.set(x-Math.cos(h)*sc*.22,y-.02,z+Math.sin(h)*sc*.22);D.rotation.set(0,h+Math.PI/2,bank||0);D.scale.set(sc*.95,1,sc*.5);D.updateMatrix();MV.setMatrixAt(i+2,D.matrix);COL.set(col).multiplyScalar(kd*.9);MV.setColorAt(i+2,COL)}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MV,MP,MF])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee',kd=.35+.65*lit;let i=0;
-  // Schmetterlinge: flattern in kleinen Bögen von Ziel zu Ziel, nur bei Tag und trockenem Wetter, nicht im Winter
-  const bOn=day&&!rain&&t.season!=='winter';
-  for(const f of bf){if(!bOn){hide(i++);hide(i++);continue}
-   const dx=f.tx-f.x,dz=f.tz-f.z,dd=Math.hypot(dx,dz);if(dd<.6||Math.hypot(f.x-c.x,f.z-c.z)>34){f.tx=c.x+rnd(-20,20);f.tz=c.z+rnd(-18,18)}
-   const want=Math.atan2(dx,dz);let dh=want-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*2.2)+Math.sin(T*3+f.ph)*dt*1.6;
-   const sp=2.1;f.x+=Math.sin(f.h)*sp*dt;f.z+=Math.cos(f.h)*sp*dt;f.y=1.15+Math.sin(T*2.3+f.ph)*.45+Math.sin(T*9+f.ph)*.08;
-   const fl=.25+Math.abs(Math.sin(T*15+f.ph))*1.05;put(i++,f.x,f.y,f.z,f.h,fl,f.s,f.s*.8,f.c,kd);put(i++,f.x,f.y,f.z,f.h,-fl,-f.s,f.s*.8,f.c,kd)}
-  // Vögel: ab und zu zieht ein kleiner Keil über den Himmel
-  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*70;bird.z=c.z-bird.dz*70;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900){hide(i++);hide(i++);continue}
-   const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.2+(-bird.dz)*side*row*1.7,bz=bird.z-bird.dz*row*2.2+bird.dx*side*row*1.7,h=Math.atan2(bird.dx,bird.dz),fl=Math.sin(T*7+k)*.75;
-   put(i++,bx,bird.y+Math.sin(T*1.3+k)*.3,bz,h,fl,1.1,.55,0x2b2f3a,kd);put(i++,bx,bird.y+Math.sin(T*1.3+k)*.3,bz,h,-fl,-1.1,.55,0x2b2f3a,kd)}
-  if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>80&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=rnd(14,30)}
-  // Blüten (Frühling), Pusteblumen-Flöckchen (Sommer), Laub (Herbst), nichts im Winter (dort schneit es ohnehin)
-  const pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='sommer'?[0xffffff,0xfdfbe6,0xffffff]:t.season==='herbst'?[0xd9822b,0xc0492b,0xe3b23c]:null,wind=wet==='nebel'?.5:1.6;
-  for(let k=0;k<NP;k++){const p=pet[k];if(!pc||rain||!day){hide(i++);continue}
-   p.y-=(t.season==='sommer'?.35:.75)*dt;p.x+=(wind+Math.sin(T*1.1+p.ph)*.9)*dt;p.z+=Math.cos(T*.9+p.ph)*.6*dt;
+  const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
+  // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
+  const bOn=day&&!rain&&!windy&&t.season!=='winter';
+  bf.forEach((f,n)=>{const i=n*2;if(!bOn){hide(MB,i);hide(MB,i+1);return}
+   if(f.rest>0){f.rest-=dt;f.y+=(0.12-f.y)*Math.min(1,dt*5);const fl=1.15+Math.sin(T*2.2+f.ph)*.35;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd);return}
+   const dx=f.tx-f.x,dz=f.tz-f.z,dd=Math.hypot(dx,dz);if(dd<.6||Math.hypot(f.x-c.x,f.z-c.z)>34){if(dd<.6&&Math.random()<.4)f.rest=rnd(2.5,6);f.tx=c.x+rnd(-20,20);f.tz=c.z+rnd(-18,18)}
+   const want=Math.atan2(dx,dz);let dh=want-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*2.2)+Math.sin(T*3+f.ph)*dt*1.8;
+   f.x+=Math.sin(f.h)*2.2*dt;f.z+=Math.cos(f.h)*2.2*dt;f.y+=((1.2+Math.sin(T*2.1+f.ph)*.55+Math.sin(T*8+f.ph)*.1)-f.y)*Math.min(1,dt*4);
+   const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
+  // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
+  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
+  for(let k=0;k<NV;k++){if(bird.t>-900){hide(MV,k*3);hide(MV,k*3+1);hide(MV,k*3+2);continue}
+   const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
+   const gl=Math.sin(T*.6+k*1.3)>.55,fl=gl?-.12:Math.sin(T*6.5+k*1.7)*.7;drawBird(k,bx,bird.y+Math.sin(T*1.3+k)*.35,bz,h,fl,1.5,0x3a4250,kd,0)}
+  if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=rnd(14,30)}
+  // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
+  sw.forEach((s,n)=>{const k=NV+n;if(!day||rain||t.season==='winter'){hide(MV,k*3);hide(MV,k*3+1);hide(MV,k*3+2);return}
+   s.cx+=(c.x-s.cx)*Math.min(1,dt*.25);s.cz+=(c.z-s.cz)*Math.min(1,dt*.25);s.a+=s.w*dt;const rr=s.r*(1+.35*Math.sin(s.a*1.7+s.ph)),x=s.cx+Math.cos(s.a)*rr,z=s.cz+Math.sin(s.a)*rr*.8;
+   const y=4.2+Math.sin(s.a*2.3+s.ph)*2.6+Math.sin(T*.4+s.ph)*1,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),gl=Math.sin(T*1.1+s.ph)>.2,fl=gl?-.18:Math.sin(T*16+s.ph)*.8;
+   drawBird(k,x,y,z,h,fl,.72,0x1d2740,kd,s.w>0?-.5:.5)});
+  MB.instanceMatrix.needsUpdate=true;MV.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;if(MV.instanceColor)MV.instanceColor.needsUpdate=true;
+  // Blüten (Frühling), Pusteblumen-Schirmchen (Sommer), Laub (Herbst); an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
+  const cellOf=hail?3:windy?0:t.season==='fruehling'?1:t.season==='sommer'?2:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='sommer'?[0xffffff,0xfdfbe6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,wind=wet==='nebel'?.5:1.6;
+  if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
+  for(let k=0;k<NP;k++){const p=pet[k];
+   if(hail){p.vy=(p.vy||0)-38*dt;p.y+=p.vy*dt;p.x+=3*dt;if(p.y<.08){if(p.b){p.x=c.x+rnd(-24,24);p.z=c.z+rnd(-20,20);p.y=rnd(8,16);p.vy=-rnd(10,16);p.b=0}else{p.y=.08;p.vy=rnd(3,6);p.b=1}}
+    put(MP,k,p.x-.14,p.y,p.z,0,0,.28,.28,0xf4f8ff,1,-1.1);continue}
+   if(windy&&day){const wc=t.season==='winter'?[0xffffff,0xe8eef6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:[0x6fb23e,0x9fd058,0xe6d27a];
+    p.y+=Math.sin(T*3+p.ph)*1.2*dt-.25*dt;p.x+=(9+Math.sin(T*.7+p.ph)*4)*dt;p.z+=Math.cos(T*1.3+p.ph)*1.5*dt;if(p.y<.1||p.y>9||p.x-c.x>32){p.x=c.x-rnd(20,34);p.z=c.z+rnd(-24,24);p.y=rnd(.5,7)}
+    put(MP,k,p.x,p.y,p.z,T*5+p.ph,Math.sin(T*6+p.ph)*1.4,p.s*1.5,p.s,wc[k%3],kd,Math.sin(T*4+p.ph));continue}
+   if(!pc||rain||!day){hide(MP,k);continue}
+   p.y-=(t.season==='sommer'?.3:.75)*dt;p.x+=(wind+Math.sin(T*1.1+p.ph)*.9)*dt;p.z+=Math.cos(T*.9+p.ph)*.6*dt;
    if(p.y<.05||p.x-c.x>30){p.x=c.x+rnd(-30,22);p.z=c.z+rnd(-22,22);p.y=rnd(5,10)}
-   put(i++,p.x,p.y,p.z,T*1.7+p.ph,Math.sin(T*2.4+p.ph)*1.2,p.s,p.s*.8,pc[k%3],kd)}
-  // Glühwürmchen: nur nachts im Sommerhalbjahr
-  const fOn=night&&!rain&&(t.season==='sommer'||t.season==='fruehling'||t.season==='herbst');
-  for(let k=0;k<NF;k++){const f=fly[k];if(!fOn){hide(i++);continue}
+   const sm=t.season==='sommer';put(MP,k,p.x,p.y,p.z,T*(sm?.4:1.7)+p.ph,sm?0:Math.sin(T*2.4+p.ph)*1.2,p.s*(sm?1.4:1.2),p.s*(sm?1.4:1),pc[k%3],kd,sm?-1.1:Math.sin(T*1.9+p.ph)*.8)}
+  MP.instanceMatrix.needsUpdate=true;if(MP.instanceColor)MP.instanceColor.needsUpdate=true;
+  // Glühwürmchen: weich leuchtende Punkte, nur nachts
+  const fOn=night&&!rain&&!windy&&t.season!=='winter';
+  for(let k=0;k<NF;k++){const f=fly[k];if(!fOn){hide(MF,k);continue}
    if(Math.hypot(f.bx-c.x,f.bz-c.z)>36){f.bx=c.x+rnd(-24,24);f.bz=c.z+rnd(-20,20)}
-   const gl=.35+.65*Math.max(0,Math.sin(T*1.6+f.ph));put(i++,f.bx+Math.sin(T*.5+f.ph)*1.6,1+Math.sin(T*.7+f.ph*2)*.6,f.bz+Math.cos(T*.4+f.ph)*1.6,T,.6,.11*gl+.03,.11*gl+.03,0xeaff7a,gl)}
-  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-  // Wolkenschatten nur bei Sonne/Wolken am Tag
-  const cOn=day&&(wet==='sonne'||wet==='wolken'),b=bounds(),span=(b.x1-b.x0)+160;
-  for(const m of clouds){const u=m.userData;m.visible=cOn;if(!cOn)continue;u.ox+=u.v*dt;if(u.ox>span/2)u.ox=-span/2;
-   m.position.set((b.x0+b.x1)/2+u.ox,.09,(b.z0+b.z1)/2+u.oz);m.scale.set(u.s,u.s*.7,1);m.material.opacity=(wet==="wolken"?.26:.19)*lit}
+   const gl=Math.max(0,Math.sin(T*1.6+f.ph)),sz=.25+.55*gl;put(MF,k,f.bx+Math.sin(T*.5+f.ph)*1.6-sz/2,1+Math.sin(T*.7+f.ph*2)*.6,f.bz+Math.cos(T*.4+f.ph)*1.6,0,0,sz,sz,0xffffff,.25+.75*gl,-1.1)}
+  MF.instanceMatrix.needsUpdate=true;if(MF.instanceColor)MF.instanceColor.needsUpdate=true;
+  // Wolkenschatten nur bei Sonne/Wolken/Wind am Tag
+  const cOn=day&&(wet==='sonne'||wet==='wolken'||wet==='wind'),b=bounds(),span=(b.x1-b.x0)+160;
+  for(const m of clouds){const u=m.userData;m.visible=cOn;if(!cOn)continue;u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;
+   m.position.set((b.x0+b.x1)/2+u.ox,.09,(b.z0+b.z1)/2+u.oz);m.scale.set(u.s,u.s*.7,1);m.material.opacity=(wet==='wolken'?.26:.19)*lit}
   snd(dt,t);fx(dt)}
 
  /* ---------- Lichtstimmung über dem Bild: kräftigere Farben, Vignette, Sonnenschein von der Sonnenseite, Lichtstrahlen am Morgen/Abend ----------
@@ -6916,7 +6964,8 @@ const LIFE=(()=>{
   step:()=>thud(.05,300,.05),build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=n=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n]()};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
-  const wet=CORE.weather(t.dayIndex);windG.gain.value+=((wet==='regen'?.16:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt);
+  const wet=CORE.weather(t.dayIndex);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
+  if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=rnd(1.2,5)}}
   nextAnimal-=dt;if(nextAnimal<=0){nextAnimal=rnd(9,22);if(!t.isNight&&WORLD.area==='hof'&&typeof GAME!=='undefined'&&GAME.objects){const o=GAME.objects().filter(x=>x.state==='ok'&&['huehner','kuehe','schweine','trueffel'].includes(x.type));
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
