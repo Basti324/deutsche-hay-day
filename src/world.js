@@ -1364,7 +1364,7 @@ diffuseColor.rgb*=col;`)};
     Perspektive, FOV 35°, Neigung 58°, kein Drehen. Ziehen = Verschieben mit Nachgleiten, Mausrad/Pinch = Zoomen,
     beides gedämpft und an die Grenzen des Gebiets gebunden. */
  const FOV=35,EL0=56*Math.PI/180,ELMIN=30*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
- const ANG={el:EL0,tel:EL0,yaw:0,tyaw:0,pel:0,pyaw:0};
+ const ANG={el:EL0,tel:EL0,yaw:0,tyaw:0,pel:0,pyaw:0,free:true};try{ANG.free=localStorage.getItem('hof2-kamfrei')!=='0'}catch(e){}
  const CAM={tx:0,tz:0,cx:0,cz:0,td:80,cd:80,vx:0,vz:0,drag:false,min:30,max:140,def:80};
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
  function camLimits(){const cv=W.renderer.domElement,asp=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),k=2*Math.tan(FOV/2*Math.PI/180)*asp;
@@ -1403,9 +1403,9 @@ diffuseColor.rgb*=col;`)};
   addEventListener('pointermove',e=>{const p0=pts.get(e.pointerId);if(!p0)return;const px=e.clientX-p0.x,py=e.clientY-p0.y;p0.x=e.clientX;p0.y=e.clientY;
    if(GH.drag){if(e.pointerId===GH.pid)ghostMove(e.clientX,e.clientY);return}
    if(pts.size>=2&&pinch){const[a,b]=[...pts.values()];CAM.td=cl(pinch.td*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),CAM.min,CAM.max);
-    let da=Math.atan2(b.y-a.y,b.x-a.x)-pinch.a;da=Math.atan2(Math.sin(da),Math.cos(da));ANG.tyaw=cl(pinch.yaw+da,-YAWMAX,YAWMAX);
-    ANG.tel=cl(pinch.el+((a.y+b.y)/2-pinch.my)*.006,ELMIN,ELMAX);CORE.emit('input');return}
-   if(pts.size===1&&st&&(e.buttons===2||e.shiftKey)){moved=99;ANG.tyaw=cl(ANG.tyaw-px*.006,-YAWMAX,YAWMAX);ANG.tel=cl(ANG.tel+py*.005,ELMIN,ELMAX);CORE.emit('input');return}
+    if(ANG.free){let da=Math.atan2(b.y-a.y,b.x-a.x)-pinch.a;da=Math.atan2(Math.sin(da),Math.cos(da));const dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-1);   // kleine Totzone, damit Zoomen nicht versehentlich dreht/neigt
+     ANG.tyaw=cl(pinch.yaw+dz(da/.1)*.1,-YAWMAX,YAWMAX);ANG.tel=cl(pinch.el+dz(((a.y+b.y)/2-pinch.my)/22)*22*.006,ELMIN,ELMAX)}CORE.emit('input');return}
+   if(pts.size===1&&st&&ANG.free&&(e.buttons===2||e.shiftKey)){moved=99;ANG.tyaw=cl(ANG.tyaw-px*.006,-YAWMAX,YAWMAX);ANG.tel=cl(ANG.tel+py*.005,ELMIN,ELMAX);CORE.emit('input');return}
    if(pts.size===1&&st){moved=Math.max(moved,Math.hypot(e.clientX-st.x,e.clientY-st.y));if(moved<7)return;const[dx,dz]=panBy(px,py),n=performance.now(),dt=Math.max(8,n-last.t)/1000;
     CAM.vx=CAM.vx*.55+dx/dt*.45;CAM.vz=CAM.vz*.55+dz/dt*.45;last.t=n;CORE.emit('input')}});
   const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
@@ -1546,6 +1546,7 @@ diffuseColor.rgb*=col;`)};
  function dispose(){W.scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});for(const k in W.mats){const m=W.mats[k];if(m&&m.dispose)m.dispose()}for(const a of AREAS)A[a].mask&&A[a].mask.dispose();setPost(false);W.renderer.dispose()}
  // Kamerawinkel setzen (Grad) – ohne Angaben zurück auf Standard
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
- return Object.assign(W,{camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
+ return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
