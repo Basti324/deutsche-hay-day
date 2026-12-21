@@ -59,4 +59,9 @@ open(out, 'w', encoding='utf-8').write(head)
 js = '\n'.join(parts)
 open(os.path.join(os.path.dirname(out), '_module.mjs'), 'w', encoding='utf-8').write(
     "import * as THREE from 'three';\nimport {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';\nimport {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';\n" + js)
+# Webseiten-Fassung (docs/): dieselbe Seite mit App-Angaben für den Startbildschirm (Vollbild, Querformat)
+if os.path.abspath(out) == os.path.join(ROOT, 'dist', 'index.html'):
+    web = head.replace('<title>Deutsche Hay Day</title>', '<title>Hövelkamp</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2b1d2e">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Hövelkamp">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<meta name="robots" content="noindex">', 1)
+    os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
+    open(os.path.join(ROOT, 'docs', 'index.html'), 'w', encoding='utf-8').write(web)
 print('gebaut:', out, f'{len(head)//1024} KB', '| Quellen:', ', '.join(used))
