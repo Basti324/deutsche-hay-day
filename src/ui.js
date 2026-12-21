@@ -591,11 +591,14 @@ const UI=(()=>{
     `<div class="stats"><div><b id="st-fps">${Math.round(s.fps||0)}</b>Bilder/s</div><div><b id="st-calls">${s.calls||0}</b>Draw Calls</div><div><b id="st-tris">${fmtK(s.tris||0)}</b>Dreiecke</div><div><b id="st-lvl">${QN[s.lvl]||s.lvl||'–'}</b>Stufe jetzt</div><div><b id="st-pr">${(+s.pr||1).toFixed(2)}</b>Pixel-Ratio</div></div>`+
     `<button type="button" class="tgl ${U.dbg?'on':''}" data-a="dbg"><span>Leistungsanzeige im Bild</span><i></i></button>`+
     `<p style="margin-top:6px">Ruckelt es? Stell auf „Niedrig“. Bei „Auto“ passt sich die Qualität selbst an.</p></div>`+
+    `<div class="mn-sec"><h4>Leben und Ton</h4><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.sound()?'on':''}" data-a="snd"><span>Geräusche</span><i></i></button><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.enabled()?'on':''}" data-a="life"><span>Schmetterlinge, Vögel, Wolkenschatten</span><i></i></button></div>`+
     `<div class="mn-sec"><h4>Kamera</h4><button type="button" class="tgl ${W('camFree')!==false?'on':''}" data-a="camfree"><span>Winkel selbst verstellen</span><i></i></button><p style="margin-top:6px">Aus: fester Blickwinkel, zwei Finger zoomen nur noch.</p></div>`+
     `<div class="mn-sec"><h4>Hinweise</h4><button type="button" class="tgl ${U.tipsOn?'on':''}" data-a="tips"><span>Tipps von Heinz</span><i></i></button></div>`+
     `<div class="mn-sec"><h4>So geht’s</h4><p>Ziehen: Karte verschieben. Zwei Finger oder Mausrad: zoomen. Zwei Finger drehen oder hoch- und runterschieben: Blickwinkel ändern.</p><p>Tippen: Feld, Tier oder Nachbarn auswählen und die Arbeit in die Warteschlange legen. Antippen eines Symbols in der Warteschlange bricht die Aufgabe ab.</p></div>`+
     `<div class="mn-sec"><h4>Spielstand</h4><p>Dein Hof wird automatisch gespeichert – <span id="st-sync">${esc(GAME.sync||'auf diesem Gerät')}</span>.</p></div>`}};
  ACT.quali=d=>{W('setQuality',d.q);const s=W('stats');if(!s||s.pick===undefined)store.set('hof2-quali',d.q);renderWin(false)};
+ ACT.snd=()=>{if(typeof LIFE!=='undefined'){LIFE.sound(!LIFE.sound());if(LIFE.sound())LIFE.play('plop')}renderWin(false)};
+ ACT.life=()=>{if(typeof LIFE!=='undefined')LIFE.enabled(!LIFE.enabled());renderWin(false)};
  ACT.camfree=()=>{W('camFree',W('camFree')===false);renderWin(false)};
  ACT.dbg=()=>{dbgSet(!U.dbg);renderWin(false)};
  ACT.tips=()=>{tipsSet(!U.tipsOn);renderWin(false)};
