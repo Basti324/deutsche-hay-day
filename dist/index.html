@@ -3543,7 +3543,7 @@ diffuseColor.rgb*=col;`)};
  function applyOffset(){const c=W.camera,cv=W.renderer.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;
   if(Math.abs(INS.cur)<.5&&Math.abs(INS.want)<.5){if(c.view&&c.view.enabled)c.clearViewOffset();return}c.setViewOffset(w,h,0,-INS.cur,w,h)}
  function placeCam(){const c=W.camera;CAM.px=CAM.cx;CAM.pz=CAM.cz;CAM.pd=CAM.cd;ANG.pel=ANG.el;ANG.pyaw=ANG.yaw;const ce=Math.cos(ANG.el);c.position.set(CAM.cx+CAM.cd*ce*Math.sin(ANG.yaw),CAM.cd*Math.sin(ANG.el),CAM.cz+CAM.cd*ce*Math.cos(ANG.yaw));c.lookAt(CAM.cx,0,CAM.cz);c.updateMatrixWorld();
-  const f=W.scene.fog,fk=Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25);f.near=CAM.cd*.92*ENV.fogK*fk;f.far=CAM.cd*(1.75+.5*ENV.fogK)*fk*1.15;   // flacher Blick: Dunst rückt weiter wegfitShadow();
+  const f=W.scene.fog,fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));f.near=CAM.cd*1.08*ENV.fogK*fk;f.far=CAM.cd*(1.75+.5*ENV.fogK)*fk*1.15;   // flacher Blick: Dunst rückt weiter wegfitShadow();
   const u=W.mats.weather.uniforms;u.uCenter.value.set(CAM.cx,0,CAM.cz-6);u.uScale.value=W.renderer.domElement.height/(2*Math.tan(FOV/2*Math.PI/180))}
  function camStep(dt){ghostEdgePan(dt);if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
   if(!CAM.drag&&Math.abs(CAM.vx)+Math.abs(CAM.vz)>.05){CAM.tx+=CAM.vx*dt;CAM.tz+=CAM.vz*dt;const f=Math.exp(-dt*4.2);CAM.vx*=f;CAM.vz*=f;CORE.emit('input')}
