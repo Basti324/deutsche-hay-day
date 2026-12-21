@@ -298,8 +298,8 @@ diffuseColor.rgb*=col;`)};
  function axis(a,b,fine,fs,mid,mr,ms,cs){const out=[a];let x=a;
   while(x<b-1e-6){let s=Math.abs(x-mid)<mr?ms:cs;for(const[f0,f1]of fine){if(x>=f0-1e-6&&x<f1-1e-6)s=fs;else if(f0>x&&f0<x+s)s=f0-x}x=Math.min(b,x+s);out.push(x)}return out}
  function buildGround(a){const[cx,cz]=areaC(a),D=A[a];let xs,zs;
-  if(a==='hof'){xs=axis(cx-130,cx+130,[[-48,-35],[-34,-18]],.5,cx,70,3,10);zs=axis(cz-120,cz+120,[[-70,70]],1.6,cz,60,3,10)}
-  else{const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-112,cx+112,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,10);zs=axis(cz-112,cz+112,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,10)}
+  if(a==='hof'){xs=axis(cx-460,cx+460,[[-48,-35],[-34,-18]],.5,cx,70,3,14);zs=axis(cz-440,cz+440,[[-70,70]],1.6,cz,60,3,14)}
+  else{const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
   const nx=xs.length,nzz=zs.length,pos=new Float32Array(nx*nzz*3),uv=new Float32Array(nx*nzz*2),M=MS(a),x0=cx-M/2,z0=cz-M/2;
   for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=xs[i],z=zs[j];pos[k*3]=x;pos[k*3+1]=-depth(a,x,z);pos[k*3+2]=z;uv[k*2]=(x-x0)/M;uv[k*2+1]=1-(z-z0)/M}
   const idx=[];for(let j=0;j<nzz-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i;idx.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
@@ -1096,6 +1096,10 @@ diffuseColor.rgb*=col;`)};
    if(Math.abs(x-cx)>farX||Math.abs(z-cz)>farZ)p*=.36;
    if(rnd()>p||!free(a,x,z,.9))return 0;return{mix}});
   for(const q of pts){const k=pickKind(q.v.mix||dense),s=k==='fichte'?.85+rnd()*.6:k==='kiefer'?.9+rnd()*.35:.85+rnd()*.4;add(k,q.x,q.z,s)}
+  {const ix=hw+33,iz=hd+29,ox=hw+190,oz=hd+170,rz=LAYOUT.road.area===a?LAYOUT.road.z:1e9;
+   const out=scatter(a,2600,[cx-ox,cx+ox,cz-oz,cz+oz],7.5,(x,z)=>{const dx=Math.abs(x-cx),dz=Math.abs(z-cz);if(dx<ix&&dz<iz)return 0;if(Math.abs(z-rz)<7||inFeld(x,z))return 0;if(z-cz>iz-4&&z-cz<iz+150&&dx<hw+55)return 0;   // Süden frei lassen: dort steht die Kamera
+    const e=Math.max((dx-ix)/(ox-ix),(dz-iz)/(oz-iz));return rnd()<.92-.35*e?{e}:0});
+   for(const q of out)T.fichteF.push({x:q.x,z:q.z,s:1.5+rnd()*1.3+q.v.e*.8,ry:rnd()*6.28})}
   if(a==='hof'){for(const[k,x,z,s]of[['eiche',-15,-26,1.25],['birke',-12,-28,1],['eiche',25,-27,1.3],['birke',44,-20,1.05],['birke',41,-24,.95],['eiche',-30.5,-30,1.3],
     ['birke',-33,20,1],['eiche',-48,10,1.3],['birke',-52,-2,1.05],['eiche',-36,32,1.2],['birke',30,38,1],['eiche',-20.5,16.5,1.05]])if(free(a,x,z,.3))add(k,x,z,s);
    for(const[z,side]of[[-17,1],[-3,1],[16,1],[21.5,1],[-25,-1],[-9,-1],[12,-1],[19,-1],[-33,1],[-44,-1],[28,1],[30,-1],[-40,1]]){const bx=brookX(z),x=bx+side*(BR.w/2+1.6);if(free(a,x,z,-.3,true)||Math.abs(z)>30){T.weide.push({x,z,s:.9+rnd()*.25,ry:rnd()*6});blockC(D,x,z,.5);D.aoC.push({x,z,r:1.4,amt:.45})}}
@@ -1267,7 +1271,9 @@ diffuseColor.rgb*=col;`)};
    const flw=new Bd();for(const p of D.flowerPts)put(flw,G.flowers,{x:p.x,z:p.z,ry:p.x,s:.8+(p.x*7%1+1)%1*.5});
    finishMesh(D,D.base,M.world,true,'bauten-'+a);finishMesh(D,D.soft,M.tree,true,'gehoelz-'+a);finishMesh(D,D.plant,M.plant,false,'stauden-'+a);
    D.crownMesh=finishMesh(D,D.crownB,M.crownOrch,true,'obstkronen-'+a);D.crS=finishMesh(D,crS,M.crown,true,'kronen-'+a);D.crWm=finishMesh(D,crW,M.crown,true,'winterkronen-'+a);
-   D.far=finishMesh(D,far,M.tree,false,'fernwald-'+a);D.flowers=finishMesh(D,flw,M.plant,false,'blumen-'+a);
+   D.far=finishMesh(D,far,M.tree,false,'fernwald-'+a);
+   {const hl=new Bd(false),[hx,hz]=areaC(a);seed(a.length*57+5);for(let i=0;i<22;i++){const an=i/22*6.283+rnd()*.2,R=330+rnd()*90,r=70+rnd()*70;hl.orb(r,C.lf,hx+Math.cos(an)*R,-r*.1,hz+Math.sin(an)*R,1.5+rnd()*.6,.2+rnd()*.14,1,[.5+rnd()*.1,.74,.58],10)}
+    D.hills=finishMesh(D,hl,M.world,false,'huegel-'+a)}D.flowers=finishMesh(D,flw,M.plant,false,'blumen-'+a);
    if(D.signs.length){const sm=new THREE.Mesh(mergeGeometries(D.signs),M.sign);D.signs.forEach(g=>g.dispose());sm.name='schilder-'+a;D.grp.add(sm)}
    buildTufts(a);buildGround(a);
    }
@@ -1309,7 +1315,7 @@ diffuseColor.rgb*=col;`)};
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }`});
-  LT.sky=new THREE.Mesh(new THREE.SphereGeometry(560,32,16),m);LT.sky.renderOrder=-100;LT.sky.frustumCulled=false;W.scene.add(LT.sky)}
+  LT.sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),m);LT.sky.renderOrder=-100;LT.sky.frustumCulled=false;W.scene.add(LT.sky)}
  function setupLights(){const sc=W.scene;setupSky();LT.hemi=new THREE.HemisphereLight(0xdde9f6,0x7f9a5c,1.3);sc.add(LT.hemi);
   const s=LT.sun=new THREE.DirectionalLight(0xfff0da,2.3);s.castShadow=true;s.shadow.bias=-.0004;s.shadow.normalBias=.045;s.shadow.camera.near=1;s.shadow.camera.far=420;sc.add(s,s.target);
   LT.pts=[0,1].map(()=>{const p=new THREE.PointLight(0xffb060,0,13,1.6);p.visible=false;sc.add(p);return p});
@@ -1552,7 +1558,7 @@ diffuseColor.rgb*=col;`)};
   r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
   r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.info.autoReset=false;
   {const sm=r.shadowMap,orig=sm.render.bind(sm);sm.render=(l,sc,cam)=>{const run=sm.enabled&&(sm.autoUpdate||sm.needsUpdate);if(run){PS.c0=r.info.render.calls;PS.t0=r.info.render.triangles}orig(l,sc,cam);if(run){PS.c1=r.info.render.calls;PS.t1=r.info.render.triangles}}}
-  const sc=W.scene=new THREE.Scene();sc.background=new THREE.Color(0xcfe0e6);sc.fog=new THREE.Fog(0xcfe0e6,80,200);W.camera=new THREE.PerspectiveCamera(FOV,1,1,700);
+  const sc=W.scene=new THREE.Scene();sc.background=new THREE.Color(0xcfe0e6);sc.fog=new THREE.Fog(0xcfe0e6,80,200);W.camera=new THREE.PerspectiveCamera(FOV,1,1,1100);
   try{const p=localStorage.getItem('hof2-grafik');if(p&&(QS[p]||p==='auto')){Q.pick=p;if(p!=='auto')Q.lvl=p}}catch(e){}
   r.localClippingEnabled=true;const t0=performance.now();makeMaterials();buildWorld();setupLights();buildDyn();buildBlocked();buildBuildable();syncObjects(true);buildInvest();
   W.ring=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),W.mats.ring);W.ring.visible=false;W.ring.renderOrder=8;W.ring.frustumCulled=false;sc.add(W.ring);
