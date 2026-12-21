@@ -3499,7 +3499,8 @@ diffuseColor.rgb*=col;`)};
  /* ---------- KAMERA & STEUERUNG ----------
     Perspektive, FOV 35°, Neigung 58°, kein Drehen. Ziehen = Verschieben mit Nachgleiten, Mausrad/Pinch = Zoomen,
     beides gedämpft und an die Grenzen des Gebiets gebunden. */
- const FOV=35,EL=56*Math.PI/180;
+ const FOV=35,EL0=56*Math.PI/180,ELMIN=30*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
+ const ANG={el:EL0,tel:EL0,yaw:0,tyaw:0,pel:0,pyaw:0};
  const CAM={tx:0,tz:0,cx:0,cz:0,td:80,cd:80,vx:0,vz:0,drag:false,min:30,max:140,def:80};
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
  function camLimits(){const cv=W.renderer.domElement,asp=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),k=2*Math.tan(FOV/2*Math.PI/180)*asp;
@@ -3514,14 +3515,16 @@ diffuseColor.rgb*=col;`)};
   if(w<h){INS.top=Math.min(170,h*.2);INS.bottom=96}else{INS.top=Math.min(60,h*.08);INS.bottom=80}INS.want=(INS.top-INS.bottom)/2}
  function applyOffset(){const c=W.camera,cv=W.renderer.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;
   if(Math.abs(INS.cur)<.5&&Math.abs(INS.want)<.5){if(c.view&&c.view.enabled)c.clearViewOffset();return}c.setViewOffset(w,h,0,-INS.cur,w,h)}
- function placeCam(){const c=W.camera;CAM.px=CAM.cx;CAM.pz=CAM.cz;CAM.pd=CAM.cd;c.position.set(CAM.cx,CAM.cd*Math.sin(EL),CAM.cz+CAM.cd*Math.cos(EL));c.lookAt(CAM.cx,0,CAM.cz);c.updateMatrixWorld();
+ function placeCam(){const c=W.camera;CAM.px=CAM.cx;CAM.pz=CAM.cz;CAM.pd=CAM.cd;ANG.pel=ANG.el;ANG.pyaw=ANG.yaw;const ce=Math.cos(ANG.el);c.position.set(CAM.cx+CAM.cd*ce*Math.sin(ANG.yaw),CAM.cd*Math.sin(ANG.el),CAM.cz+CAM.cd*ce*Math.cos(ANG.yaw));c.lookAt(CAM.cx,0,CAM.cz);c.updateMatrixWorld();
   const f=W.scene.fog;f.near=CAM.cd*.92*ENV.fogK;f.far=CAM.cd*(1.75+.5*ENV.fogK);fitShadow();
   const u=W.mats.weather.uniforms;u.uCenter.value.set(CAM.cx,0,CAM.cz-6);u.uScale.value=W.renderer.domElement.height/(2*Math.tan(FOV/2*Math.PI/180))}
  function camStep(dt){ghostEdgePan(dt);if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
   if(!CAM.drag&&Math.abs(CAM.vx)+Math.abs(CAM.vz)>.05){CAM.tx+=CAM.vx*dt;CAM.tz+=CAM.vz*dt;const f=Math.exp(-dt*4.2);CAM.vx*=f;CAM.vz*=f;CORE.emit('input')}
   else if(!CAM.drag){CAM.vx=CAM.vz=0}clampT();const k=1-Math.exp(-dt*(CAM.drag?22:8)),dx=CAM.tx-CAM.cx,dz=CAM.tz-CAM.cz,dd=CAM.td-CAM.cd;
-  if(Math.abs(dx)+Math.abs(dz)+Math.abs(dd)<.002){if(CAM.cx!==CAM.px||CAM.cz!==CAM.pz||CAM.cd!==CAM.pd){placeCam();return true}CAM.moving=false;return false}CAM.cx+=dx*k;CAM.cz+=dz*k;CAM.cd+=dd*k;placeCam();CAM.moving=true;return true}
- function panBy(px,py){const ch=W.renderer.domElement.clientHeight||innerHeight,upp=2*CAM.cd*Math.tan(FOV/2*Math.PI/180)/ch,dx=-px*upp,dz=-py*upp/Math.sin(EL);CAM.tx+=dx;CAM.tz+=dz;return[dx,dz]}
+  ANG.tel=cl(ANG.tel,ELMIN,ELMAX);ANG.tyaw=cl(ANG.tyaw,-YAWMAX,YAWMAX);const de=ANG.tel-ANG.el,dy=ANG.tyaw-ANG.yaw;
+  if(Math.abs(de)+Math.abs(dy)>.0005){const ka=1-Math.exp(-dt*14);ANG.el+=de*ka;ANG.yaw+=dy*ka}else{ANG.el=ANG.tel;ANG.yaw=ANG.tyaw}
+  if(Math.abs(dx)+Math.abs(dz)+Math.abs(dd)<.002){if(CAM.cx!==CAM.px||CAM.cz!==CAM.pz||CAM.cd!==CAM.pd||ANG.el!==ANG.pel||ANG.yaw!==ANG.pyaw){placeCam();return true}CAM.moving=false;return false}CAM.cx+=dx*k;CAM.cz+=dz*k;CAM.cd+=dd*k;placeCam();CAM.moving=true;return true}
+ function panBy(px,py){const ch=W.renderer.domElement.clientHeight||innerHeight,upp=2*CAM.cd*Math.tan(FOV/2*Math.PI/180)/ch,a=-px*upp,b=py*upp/Math.sin(ANG.el),cy=Math.cos(ANG.yaw),sy=Math.sin(ANG.yaw),dx=a*cy-b*sy,dz=-a*sy-b*cy;CAM.tx+=dx;CAM.tz+=dz;return[dx,dz]}
  function setupControls(cv){const pts=new Map();let st=null,pinch=null,moved=0,last=null,onMark=false;
   // Startet auch, wenn der Finger auf einem Hinweis-Symbol der Oberfläche (#marks) landet: Ziehen verschiebt dann trotzdem die Karte,
   // ein reiner Tipp bleibt beim Symbol (die Oberfläche bekommt ihren click wie gewohnt).
@@ -3530,12 +3533,15 @@ diffuseColor.rgb*=col;`)};
    if(pts.size===1&&!mark&&GH.g){const h=ghostHit(e.clientX,e.clientY);if(h){GH.drag=h;GH.pid=e.pointerId;st=null;CAM.vx=CAM.vz=0;CAM.drag=false;return}}
    if(GH.drag)return;
    if(pts.size===1){onMark=mark;st={x:e.clientX,y:e.clientY,t:performance.now()};last={t:performance.now()};moved=0;CAM.vx=CAM.vz=0;CAM.drag=true}
-   else if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,td:CAM.td};moved=99}};
+   else if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,td:CAM.td,a:Math.atan2(b.y-a.y,b.x-a.x),yaw:ANG.tyaw,my:(a.y+b.y)/2,el:ANG.tel};moved=99}};
   cv.addEventListener('pointerdown',e=>down(e,false));
   document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t!==cv&&t.closest&&t.closest('#marks'))down(e,true)},true);
   addEventListener('pointermove',e=>{const p0=pts.get(e.pointerId);if(!p0)return;const px=e.clientX-p0.x,py=e.clientY-p0.y;p0.x=e.clientX;p0.y=e.clientY;
    if(GH.drag){if(e.pointerId===GH.pid)ghostMove(e.clientX,e.clientY);return}
-   if(pts.size>=2&&pinch){const[a,b]=[...pts.values()];CAM.td=cl(pinch.td*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),CAM.min,CAM.max);CORE.emit('input');return}
+   if(pts.size>=2&&pinch){const[a,b]=[...pts.values()];CAM.td=cl(pinch.td*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),CAM.min,CAM.max);
+    let da=Math.atan2(b.y-a.y,b.x-a.x)-pinch.a;da=Math.atan2(Math.sin(da),Math.cos(da));ANG.tyaw=cl(pinch.yaw+da,-YAWMAX,YAWMAX);
+    ANG.tel=cl(pinch.el+((a.y+b.y)/2-pinch.my)*.006,ELMIN,ELMAX);CORE.emit('input');return}
+   if(pts.size===1&&st&&(e.buttons===2||e.shiftKey)){moved=99;ANG.tyaw=cl(ANG.tyaw-px*.006,-YAWMAX,YAWMAX);ANG.tel=cl(ANG.tel+py*.005,ELMIN,ELMAX);CORE.emit('input');return}
    if(pts.size===1&&st){moved=Math.max(moved,Math.hypot(e.clientX-st.x,e.clientY-st.y));if(moved<7)return;const[dx,dz]=panBy(px,py),n=performance.now(),dt=Math.max(8,n-last.t)/1000;
     CAM.vx=CAM.vx*.55+dx/dt*.45;CAM.vz=CAM.vz*.55+dz/dt*.45;last.t=n;CORE.emit('input')}});
   const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
@@ -3543,7 +3549,7 @@ diffuseColor.rgb*=col;`)};
    if(pts.size===0){CAM.drag=false;if(st&&!onMark&&e.type==='pointerup'&&moved<8&&performance.now()-st.t<650){CAM.vx=CAM.vz=0;tap(e.clientX,e.clientY)}if(!last||performance.now()-last.t>90||e.type!=='pointerup'){CAM.vx=CAM.vz=0}st=null;pinch=null;onMark=false}
    else if(pts.size===1){st={x:0,y:0,t:0};last={t:performance.now()};pinch=null;moved=99}};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',()=>{pts.clear();CAM.drag=false;st=null;pinch=null;GH.drag=null});
-  cv.addEventListener('wheel',e=>{e.preventDefault();CAM.td=cl(CAM.td*Math.exp(e.deltaY*.0011),CAM.min,CAM.max);CORE.emit('input')},{passive:false})}
+  cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{e.preventDefault();CAM.td=cl(CAM.td*Math.exp(e.deltaY*.0011),CAM.min,CAM.max);CORE.emit('input')},{passive:false})}
  /* Schattenkamera eng um die sichtbare Bodenfläche, an Texel gerastet (gegen Flimmern) */
  const LR=new THREE.Vector3(),LU=new THREE.Vector3(),_corn=[0,1,2,3].map(()=>new THREE.Vector3()),_ndc=[[-1,-1],[1,-1],[1,1],[-1,1]],_sd=new THREE.Vector3();
  const SH={cu:0,cv:0,hu:0,hv:0,nu:0,want:false,last:0};
@@ -3674,7 +3680,9 @@ diffuseColor.rgb*=col;`)};
  function stats(){return{fps:Math.round(Q.fps),calls:PS.calls,tris:PS.tris,shadowCalls:PS.shCalls,shadowTris:PS.shTris,lvl:Q.lvl,pick:Q.pick,pr:Q.pr,
   shadow:W.renderer&&W.renderer.shadowMap.enabled?shadowSize():0}}
  function dispose(){W.scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});for(const k in W.mats){const m=W.mats[k];if(m&&m.dispose)m.dispose()}for(const a of AREAS)A[a].mask&&A[a].mask.dispose();setPost(false);W.renderer.dispose()}
- return Object.assign(W,{init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ // Kamerawinkel setzen (Grad) – ohne Angaben zurück auf Standard
+ function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
+ return Object.assign(W,{camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
 
