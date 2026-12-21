@@ -752,3 +752,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 .term-s{display:grid;grid-template-columns:repeat(4,1fr);font:800 11.5px var(--font);color:var(--mute);text-align:center;margin-top:3px}
 @media (max-height:500px){.pb-in{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:min(420px,calc(100vw - 16px))}.pb-why{flex-basis:100%;max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* Diamanten-Anzeige: im Hochformat Platz schaffen */
+@media (max-width:480px) and (orientation:portrait){.t-en{width:140px}.t-gem{padding:0 8px 0 4px;font-size:16px}.t-gem .ic{width:22px;height:22px}}
+@media (max-width:372px) and (orientation:portrait){.t-en{width:118px}}
