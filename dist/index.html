@@ -6955,7 +6955,7 @@ const LIFE=(()=>{
    const y=4.2+Math.sin(s.a*2.3+s.ph)*2.6+Math.sin(T*.4+s.ph)*1,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),gl=Math.sin(T*1.1+s.ph)>.2,fl=gl?.12:Math.sin(T*16+s.ph)*.7,pt=-Math.cos(s.a*2.3+s.ph)*.25;
    drawBird(k,x,y,z,h,fl,.85,0xffffff,kd,s.w>0?-.45:.45,pt)});
   // Gartenvögel: hüpfen als kleiner Trupp über den Hof, picken, drehen sich um und flattern ein Stück weiter. Im Winter bleiben Rotkehlchen, Amsel und Meise.
-  {const A=WORLD.camAngles?WORLD.camAngles():{yaw:0,el:48},yw=A.yaw*Math.PI/180,el=A.el*Math.PI/180,rx=Math.cos(yw),rz=-Math.sin(yw),gOn=day&&!hail&&wet!=='regen';
+  {const A=WORLD.camAngles?WORLD.camAngles():{yaw:0,el:48},yw=A.yaw*Math.PI/180,el=A.el*Math.PI/180,rx=Math.cos(yw),rz=-Math.sin(yw),gOn=false; // Gartenvögel abgeschaltet (auf Wunsch entfernt)
    flock.t-=dt;if(flock.t<=0||Math.hypot(flock.x-c.x,flock.z-c.z)>30){flock.t=rnd(9,20);flock.x=c.x+rnd(-12,12);flock.z=c.z+rnd(-6,12);for(const g of gb){g.tx=flock.x+rnd(-4,4);g.tz=flock.z+rnd(-3,3);g.air=1}}
    gb.forEach((g,n)=>{if(!gOn||(t.season==='winter'&&g.k===0&&n>3)){hide(MG,n);return}
     const dx=g.tx-g.x,dz=g.tz-g.z,dd=Math.hypot(dx,dz);let y=0,tilt=0;
