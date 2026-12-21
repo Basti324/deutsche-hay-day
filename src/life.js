@@ -82,10 +82,10 @@ const LIFE=(()=>{
  function fx(dt){fxT-=dt;if(fxT>0)return;fxT=.4;if(!FX){fxInit();if(!FX)return}const a=WORLD.atmo?WORLD.atmo():null;
   if(!L.on||!a||a.lvl==='niedrig'){FX.d.style.display='none';FX.cv.style.filter='';return}FX.d.style.display='';
   const n=a.night,g=a.gold,sun=a.sunK*(1-n),c=WORLD.camera;
-  FX.cv.style.filter=`saturate(${(1.2+.12*g-.1*n).toFixed(2)}) contrast(${(1.07+.04*g).toFixed(2)})`;
+  FX.cv.style.filter=`saturate(${(1.28+.06*g-.16*n).toFixed(2)}) contrast(${(1.1+.02*g).toFixed(2)})`;
   // Sonnenseite auf dem Bildschirm: Sonnenrichtung in Kamerakoordinaten
   _v.set(a.sun[0],a.sun[1],a.sun[2]).transformDirection(c.matrixWorldInverse);const sx=50+_v.x*60,sy=Math.max(-25,18-_v.y*45);
-  FX.gl.style.background=`radial-gradient(ellipse at ${sx.toFixed(0)}% ${sy.toFixed(0)}%,rgba(255,${(214-60*g)|0},${(150-70*g)|0},${(.13*sun+.3*g*(1-n)).toFixed(3)}) 0%,rgba(255,200,140,0) 62%)`;
+  FX.gl.style.background=`radial-gradient(ellipse at ${sx.toFixed(0)}% ${sy.toFixed(0)}%,rgba(255,${(214-60*g)|0},${(150-70*g)|0},${(.07*sun+.3*g*(1-n)).toFixed(3)}) 0%,rgba(255,200,140,0) 62%)`;
   FX.ry.style.opacity=(g*(1-n)*.5*a.sunK).toFixed(3);FX.ry.style.transform=_v.x>0?'scaleX(-1)':'';
   FX.tn.style.background=n>.5?`rgba(40,70,160,${(.22*n).toFixed(3)})`:`rgba(255,${(200-50*g)|0},${(120-40*g)|0},${(.05+.13*g).toFixed(3)})`}
 

@@ -3420,16 +3420,16 @@ diffuseColor.rgb*=col;`)};
     Ein HemisphereLight + ein DirectionalLight (Sonne, nachts Mond, wirft als einziges Schatten), höchstens 2 PointLights
     für Laternen. Fenster/Laternen leuchten über das Glas der Palette, weiche Lichtflecken am Boden sind additive Quads. */
  const LT={};const ENV={season:null,snow:0,snowT:0,wet:0,wetT:0,fogK:1,sunK:1,precip:0,precipT:0,mode:0,night:0,wx:null,day:-1};
- const SEASON={fruehling:{g1:0x86c25a,g2:0xa8d66e,tuft:[1.05,1.12,.9],crown:[1.15,1.22,.85],fl:true},sommer:{g1:0x78ab4a,g2:0x9bc45a,tuft:[1,1,1],crown:[1,1,1],fl:true},
+ const SEASON={fruehling:{g1:0x5aa63c,g2:0x82c44e,tuft:[1.05,1.12,.9],crown:[1.15,1.22,.85],fl:true},sommer:{g1:0x55993a,g2:0x7cb848,tuft:[1,1,1],crown:[1,1,1],fl:true},
   herbst:{g1:0x8c9a4c,g2:0xb2a457,tuft:[1.25,.95,.6],crown:null,fl:false},winter:{g1:0x8a9a6a,g2:0x9ba77a,tuft:[1.6,.82,.75],crown:'w',fl:false}};
  const LEAF=new THREE.Color(PAL[9]),tint=h=>{const c=new THREE.Color(h);c.r/=LEAF.r;c.g/=LEAF.g;c.b/=LEAF.b;return c};
  const AUT=[0xe08a2c,0xe3b53a,0xc8502e,0xb08a3a,0xd9a43c,0x9fae48].map(tint),WINT=tint(0x8a7c70),SPRG=tint(0x7cc25a);
- const COL={fogDay:new THREE.Color(0xcfe0e6),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xffb880),fogNight:new THREE.Color(0x1b2347),
+ const COL={fogDay:new THREE.Color(0x9fd0f2),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xffb880),fogNight:new THREE.Color(0x1b2347),
   skyDay:new THREE.Color(0xa9c8ff),skyDusk:new THREE.Color(0x9a9fe0),skyNight:new THREE.Color(0x6577bd),gGreen:new THREE.Color(0x7f9a5c),gSnow:new THREE.Color(0x8e9cb6),gNight:new THREE.Color(0x27346a),
   sunDay:new THREE.Color(0xffe6bf),sunGold:new THREE.Color(0xff9a48),moon:new THREE.Color(0xa6b8ff),wNight:new THREE.Color(.28,.34,.6),fog:new THREE.Color(),tmp:new THREE.Color()};
  const sunDir=new THREE.Vector3(0,1,0),moonDir=new THREE.Vector3(-.35,.8,.45).normalize();
  // Himmelskuppel: Verlauf Zenit → Horizont, Sonnen-/Mondscheibe mit Hof, ziehende Wolken, Sterne. Folgt der Kamera, schreibt keine Tiefe.
- const SKY={top:new THREE.Color(),tDay:new THREE.Color(0x2f7fe0),tDusk:new THREE.Color(0x3b4f9a),tNight:new THREE.Color(0x050a1c),tGrey:new THREE.Color(0x8a99a8)};
+ const SKY={top:new THREE.Color(),tDay:new THREE.Color(0x1f6fe0),tDusk:new THREE.Color(0x3b4f9a),tNight:new THREE.Color(0x050a1c),tGrey:new THREE.Color(0x8a99a8)};
  function setupSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
    uniforms:{uTop:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(0,1,0)},uSunC:{value:new THREE.Color()},uNight:{value:0},uCloud:{value:.4},uT:W.uTime},
    vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -3474,11 +3474,11 @@ diffuseColor.rgb*=col;`)};
   GU.snow.value=ENV.snow;GU.wet.value=ENV.wet;
   const light=t.light,el=t.sunEl,night=1-sst(.12,.62,light),gold=(1-sst(.04,.3,Math.max(el,0)))*sst(.02,.45,light);ENV.night=night;
   // Sonne (sichtbare Höhe etwas angehoben, damit Schatten nicht endlos werden) / Mond
-  const elV=Math.max(.3,.24+Math.max(el,0)*.95),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
+  const elV=Math.min(.74,Math.max(.3,.24+Math.max(el,0)*.95)),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
   sunDir.copy(_V).lerp(moonDir,sst(.35,.9,night)).normalize();
-  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.3,3.0,gold)*(.25+.75*ENV.sunK),.7,night);
+  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.5,3.0,gold)*(.25+.75*ENV.sunK),.7,night);
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
-  H.intensity=lerp(.78+(1-ENV.sunK)*.6,1.25,night);
+  H.intensity=lerp(.62+(1-ENV.sunK)*.7,1.25,night);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen')fc.lerp(COL.fogRain,.7);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
@@ -3487,7 +3487,7 @@ diffuseColor.rgb*=col;`)};
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
   GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
-  W.renderer.toneMappingExposure=lerp(lerp(1.0,1.06,gold),1.12,night);
+  W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night);
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);
@@ -3526,7 +3526,7 @@ diffuseColor.rgb*=col;`)};
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
  function camLimits(){const cv=W.renderer.domElement,asp=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),k=2*Math.tan(FOV/2*Math.PI/180)*asp;
   // Figuren (Spielzeugmaßstab ×1,5 ≈ 2,7 m) sollen bei Standardzoom ≥ 34 px (Handy hoch) bzw. ≥ 6 % der Bildhöhe (quer) sein
-  const old=CAM.def;CAM.min=Math.max(14,(asp<1?6:11)/k);CAM.max=Math.min(130,(asp<1?40:72)/k);CAM.def=cl((asp<1?19:36)/k,CAM.min,CAM.max);
+  const old=CAM.def;CAM.min=Math.max(14,(asp<1?6:11)/k);CAM.max=Math.min(130,(asp<1?40:72)/k);CAM.def=cl((asp<1?19:46)/k,CAM.min,CAM.max);
   if(old!==CAM.def){const r=CAM.td/old;CAM.td=CAM.cd=cl(CAM.def*(isFinite(r)?r:1),CAM.min,CAM.max)}}
  function clampT(){const b=LAYOUT.areas[W.area].bounds,m=3;CAM.tx=cl(CAM.tx,b[0]+m,b[1]-m);CAM.tz=cl(CAM.tz,b[2]+m,b[3]-m);CAM.td=cl(CAM.td,CAM.min,CAM.max)}
  /* Bildschirm-Versatz: Der Zielpunkt liegt in der Mitte der freien Fläche zwischen HUD (oben) und Dock/Karte (unten). setInset(top,bottom) in CSS-px. */
@@ -6872,10 +6872,10 @@ const LIFE=(()=>{
  function fx(dt){fxT-=dt;if(fxT>0)return;fxT=.4;if(!FX){fxInit();if(!FX)return}const a=WORLD.atmo?WORLD.atmo():null;
   if(!L.on||!a||a.lvl==='niedrig'){FX.d.style.display='none';FX.cv.style.filter='';return}FX.d.style.display='';
   const n=a.night,g=a.gold,sun=a.sunK*(1-n),c=WORLD.camera;
-  FX.cv.style.filter=`saturate(${(1.2+.12*g-.1*n).toFixed(2)}) contrast(${(1.07+.04*g).toFixed(2)})`;
+  FX.cv.style.filter=`saturate(${(1.28+.06*g-.16*n).toFixed(2)}) contrast(${(1.1+.02*g).toFixed(2)})`;
   // Sonnenseite auf dem Bildschirm: Sonnenrichtung in Kamerakoordinaten
   _v.set(a.sun[0],a.sun[1],a.sun[2]).transformDirection(c.matrixWorldInverse);const sx=50+_v.x*60,sy=Math.max(-25,18-_v.y*45);
-  FX.gl.style.background=`radial-gradient(ellipse at ${sx.toFixed(0)}% ${sy.toFixed(0)}%,rgba(255,${(214-60*g)|0},${(150-70*g)|0},${(.13*sun+.3*g*(1-n)).toFixed(3)}) 0%,rgba(255,200,140,0) 62%)`;
+  FX.gl.style.background=`radial-gradient(ellipse at ${sx.toFixed(0)}% ${sy.toFixed(0)}%,rgba(255,${(214-60*g)|0},${(150-70*g)|0},${(.07*sun+.3*g*(1-n)).toFixed(3)}) 0%,rgba(255,200,140,0) 62%)`;
   FX.ry.style.opacity=(g*(1-n)*.5*a.sunK).toFixed(3);FX.ry.style.transform=_v.x>0?'scaleX(-1)':'';
   FX.tn.style.background=n>.5?`rgba(40,70,160,${(.22*n).toFixed(3)})`:`rgba(255,${(200-50*g)|0},${(120-40*g)|0},${(.05+.13*g).toFixed(3)})`}
 
