@@ -35,7 +35,7 @@ const LIFE=(()=>{
  function put(i,x,y,z,h,roll,sx,sz,col,k){D.position.set(x,y,z);D.rotation.set(0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);
   if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);mesh.setColorAt(i,COL)}}
  const hide=i=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)};
- function update(dt,t){if(!ready){init();if(!ready)return}mesh.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}mesh.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee',kd=.35+.65*lit;let i=0;
   // Schmetterlinge: flattern in kleinen Bögen von Ziel zu Ziel, nur bei Tag und trockenem Wetter, nicht im Winter
@@ -67,7 +67,27 @@ const LIFE=(()=>{
   const cOn=day&&(wet==='sonne'||wet==='wolken'),b=bounds(),span=(b.x1-b.x0)+160;
   for(const m of clouds){const u=m.userData;m.visible=cOn;if(!cOn)continue;u.ox+=u.v*dt;if(u.ox>span/2)u.ox=-span/2;
    m.position.set((b.x0+b.x1)/2+u.ox,.09,(b.z0+b.z1)/2+u.oz);m.scale.set(u.s,u.s*.7,1);m.material.opacity=(wet==="wolken"?.26:.19)*lit}
-  snd(dt,t)}
+  snd(dt,t);fx(dt)}
+
+ /* ---------- Lichtstimmung über dem Bild: kräftigere Farben, Vignette, Sonnenschein von der Sonnenseite, Lichtstrahlen am Morgen/Abend ----------
+    Läuft als Ebene des Browsers über der 3D-Ansicht (kostet fast keine Rechenleistung). */
+ let FX=null,fxT=0;
+ function fxInit(){const cv=document.getElementById('cv');if(!cv||FX)return;const st=document.createElement('style');
+  st.textContent='#atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden}#atmo i{position:absolute;inset:0;display:block}'+
+   '#atmo .gl{mix-blend-mode:screen}#atmo .ry{mix-blend-mode:screen;inset:-30%;background:repeating-linear-gradient(115deg,rgba(255,236,190,0) 0 5%,rgba(255,236,190,.55) 7%,rgba(255,236,190,0) 10% 17%,rgba(255,236,190,.35) 19%,rgba(255,236,190,0) 23%);'+
+   '-webkit-mask-image:linear-gradient(160deg,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%);mask-image:linear-gradient(160deg,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%);animation:atmoRy 26s ease-in-out infinite alternate}'+
+   '@keyframes atmoRy{from{transform:translateX(-3%)}to{transform:translateX(3%)}}#atmo .vg{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,16,40,.34) 100%)}#atmo .tn{mix-blend-mode:soft-light}';
+  document.head.appendChild(st);const d=document.createElement('div');d.id='atmo';d.innerHTML='<i class="tn"></i><i class="gl"></i><i class="ry"></i><i class="vg"></i>';cv.insertAdjacentElement('afterend',d);
+  FX={cv,d,tn:d.children[0],gl:d.children[1],ry:d.children[2],vg:d.children[3]}}
+ function fx(dt){fxT-=dt;if(fxT>0)return;fxT=.4;if(!FX){fxInit();if(!FX)return}const a=WORLD.atmo?WORLD.atmo():null;
+  if(!L.on||!a||a.lvl==='niedrig'){FX.d.style.display='none';FX.cv.style.filter='';return}FX.d.style.display='';
+  const n=a.night,g=a.gold,sun=a.sunK*(1-n),c=WORLD.camera;
+  FX.cv.style.filter=`saturate(${(1.2+.12*g-.1*n).toFixed(2)}) contrast(${(1.07+.04*g).toFixed(2)})`;
+  // Sonnenseite auf dem Bildschirm: Sonnenrichtung in Kamerakoordinaten
+  _v.set(a.sun[0],a.sun[1],a.sun[2]).transformDirection(c.matrixWorldInverse);const sx=50+_v.x*60,sy=Math.max(-25,18-_v.y*45);
+  FX.gl.style.background=`radial-gradient(ellipse at ${sx.toFixed(0)}% ${sy.toFixed(0)}%,rgba(255,${(214-60*g)|0},${(150-70*g)|0},${(.13*sun+.3*g*(1-n)).toFixed(3)}) 0%,rgba(255,200,140,0) 62%)`;
+  FX.ry.style.opacity=(g*(1-n)*.5*a.sunK).toFixed(3);FX.ry.style.transform=_v.x>0?'scaleX(-1)':'';
+  FX.tn.style.background=n>.5?`rgba(40,70,160,${(.22*n).toFixed(3)})`:`rgba(255,${(200-50*g)|0},${(120-40*g)|0},${(.05+.13*g).toFixed(3)})`}
 
  /* ---------- Geräusche (alles im Gerät erzeugt, keine Dateien) ---------- */
  let AC=null,master=null,noise=null,windG=null,nextChirp=2,nextAnimal=9;

@@ -1288,11 +1288,29 @@ diffuseColor.rgb*=col;`)};
   herbst:{g1:0x8c9a4c,g2:0xb2a457,tuft:[1.25,.95,.6],crown:null,fl:false},winter:{g1:0x8a9a6a,g2:0x9ba77a,tuft:[1.6,.82,.75],crown:'w',fl:false}};
  const LEAF=new THREE.Color(PAL[9]),tint=h=>{const c=new THREE.Color(h);c.r/=LEAF.r;c.g/=LEAF.g;c.b/=LEAF.b;return c};
  const AUT=[0xe08a2c,0xe3b53a,0xc8502e,0xb08a3a,0xd9a43c,0x9fae48].map(tint),WINT=tint(0x8a7c70),SPRG=tint(0x7cc25a);
- const COL={fogDay:new THREE.Color(0xcfe0e6),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xf0c49c),fogNight:new THREE.Color(0x1b2347),
-  skyDay:new THREE.Color(0xc9d9f0),skyDusk:new THREE.Color(0xaab6da),skyNight:new THREE.Color(0x6577bd),gGreen:new THREE.Color(0x7f9a5c),gSnow:new THREE.Color(0x8e9cb6),gNight:new THREE.Color(0x27346a),
-  sunDay:new THREE.Color(0xfff0da),sunGold:new THREE.Color(0xffae62),moon:new THREE.Color(0xa6b8ff),wNight:new THREE.Color(.28,.34,.6),fog:new THREE.Color(),tmp:new THREE.Color()};
+ const COL={fogDay:new THREE.Color(0xcfe0e6),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xffb880),fogNight:new THREE.Color(0x1b2347),
+  skyDay:new THREE.Color(0xa9c8ff),skyDusk:new THREE.Color(0x9a9fe0),skyNight:new THREE.Color(0x6577bd),gGreen:new THREE.Color(0x7f9a5c),gSnow:new THREE.Color(0x8e9cb6),gNight:new THREE.Color(0x27346a),
+  sunDay:new THREE.Color(0xffe6bf),sunGold:new THREE.Color(0xff9a48),moon:new THREE.Color(0xa6b8ff),wNight:new THREE.Color(.28,.34,.6),fog:new THREE.Color(),tmp:new THREE.Color()};
  const sunDir=new THREE.Vector3(0,1,0),moonDir=new THREE.Vector3(-.35,.8,.45).normalize();
- function setupLights(){const sc=W.scene;LT.hemi=new THREE.HemisphereLight(0xdde9f6,0x7f9a5c,1.3);sc.add(LT.hemi);
+ // Himmelskuppel: Verlauf Zenit → Horizont, Sonnen-/Mondscheibe mit Hof, ziehende Wolken, Sterne. Folgt der Kamera, schreibt keine Tiefe.
+ const SKY={top:new THREE.Color(),tDay:new THREE.Color(0x2f7fe0),tDusk:new THREE.Color(0x3b4f9a),tNight:new THREE.Color(0x050a1c),tGrey:new THREE.Color(0x8a99a8)};
+ function setupSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+   uniforms:{uTop:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(0,1,0)},uSunC:{value:new THREE.Color()},uNight:{value:0},uCloud:{value:.4},uT:W.uTime},
+   vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`varying vec3 vD;uniform vec3 uTop,uHor,uSun,uSunC;uniform float uNight,uCloud,uT;
+    float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+    void main(){vec3 d=normalize(vD);float h=clamp(d.y,0.,1.);vec3 c=mix(uHor,uTop,pow(h,.5));
+     float sd=max(dot(d,normalize(uSun)),0.);c+=uSunC*(pow(sd,900.)*6.+pow(sd,40.)*.45+pow(sd,5.)*.16);
+     vec2 q=d.xz/(d.y+.22)*1.6+vec2(uT*.006,uT*.002);float n=vn(q)*.6+vn(q*2.3+3.)*.3+vn(q*5.1)*.1;float cl=smoothstep(1.-uCloud*.75,1.05-uCloud*.35,n)*smoothstep(.0,.16,d.y);
+     vec3 cc=mix(uHor*1.05+uSunC*.25,vec3(1.),.55*(1.-uNight))+uSunC*pow(sd,6.)*.5;c=mix(c,cc,cl*.85);
+     vec3 g=floor(d*170.);float st=step(.9972,h2(g.xy+g.z*7.))*uNight*smoothstep(.02,.3,d.y)*(1.-cl);c+=vec3(st)*(.6+.4*sin(uT*2.+g.x));
+     gl_FragColor=vec4(c,1.);
+     #include <tonemapping_fragment>
+     #include <colorspace_fragment>
+    }`});
+  LT.sky=new THREE.Mesh(new THREE.SphereGeometry(560,32,16),m);LT.sky.renderOrder=-100;LT.sky.frustumCulled=false;W.scene.add(LT.sky)}
+ function setupLights(){const sc=W.scene;setupSky();LT.hemi=new THREE.HemisphereLight(0xdde9f6,0x7f9a5c,1.3);sc.add(LT.hemi);
   const s=LT.sun=new THREE.DirectionalLight(0xfff0da,2.3);s.castShadow=true;s.shadow.bias=-.0004;s.shadow.normalBias=.045;s.shadow.camera.near=1;s.shadow.camera.far=420;sc.add(s,s.target);
   LT.pts=[0,1].map(()=>{const p=new THREE.PointLight(0xffb060,0,13,1.6);p.visible=false;sc.add(p);return p});
   // Glut im Backhaus (Billboard, additiv)
@@ -1320,17 +1338,20 @@ diffuseColor.rgb*=col;`)};
   GU.snow.value=ENV.snow;GU.wet.value=ENV.wet;
   const light=t.light,el=t.sunEl,night=1-sst(.12,.62,light),gold=(1-sst(.04,.3,Math.max(el,0)))*sst(.02,.45,light);ENV.night=night;
   // Sonne (sichtbare Höhe etwas angehoben, damit Schatten nicht endlos werden) / Mond
-  const elV=Math.max(.34,.3+Math.max(el,0)*.95),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
+  const elV=Math.max(.3,.24+Math.max(el,0)*.95),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
   sunDir.copy(_V).lerp(moonDir,sst(.35,.9,night)).normalize();
-  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(2.6,2.1,gold)*(.25+.75*ENV.sunK),.62,night);
+  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.3,3.0,gold)*(.25+.75*ENV.sunK),.7,night);
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
-  H.intensity=lerp(1.05+(1-ENV.sunK)*.45,1.35,night);
+  H.intensity=lerp(.78+(1-ENV.sunK)*.6,1.25,night);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen')fc.lerp(COL.fogRain,.7);
-  fc.lerp(COL.fogDusk,gold*.38).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
+  fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
+  if(LT.sky){const u=LT.sky.material.uniforms,grey=1-ENV.sunK;SKY.top.copy(SKY.tDay).lerp(SKY.tDusk,gold*.75).lerp(SKY.tGrey,grey*.8).lerp(SKY.tNight,night);u.uTop.value.copy(SKY.top);u.uHor.value.copy(fc);
+   u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
+  ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
   GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
-  W.renderer.toneMappingExposure=lerp(.98,1.08,night);
+  W.renderer.toneMappingExposure=lerp(lerp(1.0,1.06,gold),1.12,night);
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);
@@ -1363,7 +1384,7 @@ diffuseColor.rgb*=col;`)};
  /* ---------- KAMERA & STEUERUNG ----------
     Perspektive, FOV 35°, Neigung 58°, kein Drehen. Ziehen = Verschieben mit Nachgleiten, Mausrad/Pinch = Zoomen,
     beides gedämpft und an die Grenzen des Gebiets gebunden. */
- const FOV=35,EL0=48*Math.PI/180,ELMIN=30*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
+ const FOV=35,EL0=48*Math.PI/180,ELMIN=13*Math.PI/180,ELMAX=74*Math.PI/180,YAWMAX=70*Math.PI/180;   // Winkel selbst verstellbar: Neigung 30–74°, Drehung ±70°
  const ANG={el:EL0,tel:EL0,yaw:0,tyaw:0,pel:0,pyaw:0,free:true};try{ANG.free=localStorage.getItem('hof2-kamfrei')!=='0'}catch(e){}
  const CAM={tx:0,tz:0,cx:0,cz:0,td:80,cd:80,vx:0,vz:0,drag:false,min:30,max:140,def:80};
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
@@ -1380,7 +1401,7 @@ diffuseColor.rgb*=col;`)};
  function applyOffset(){const c=W.camera,cv=W.renderer.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;
   if(Math.abs(INS.cur)<.5&&Math.abs(INS.want)<.5){if(c.view&&c.view.enabled)c.clearViewOffset();return}c.setViewOffset(w,h,0,-INS.cur,w,h)}
  function placeCam(){const c=W.camera;CAM.px=CAM.cx;CAM.pz=CAM.cz;CAM.pd=CAM.cd;ANG.pel=ANG.el;ANG.pyaw=ANG.yaw;const ce=Math.cos(ANG.el);c.position.set(CAM.cx+CAM.cd*ce*Math.sin(ANG.yaw),CAM.cd*Math.sin(ANG.el),CAM.cz+CAM.cd*ce*Math.cos(ANG.yaw));c.lookAt(CAM.cx,0,CAM.cz);c.updateMatrixWorld();
-  const f=W.scene.fog;f.near=CAM.cd*.92*ENV.fogK;f.far=CAM.cd*(1.75+.5*ENV.fogK);fitShadow();
+  const f=W.scene.fog,fk=Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25);f.near=CAM.cd*.92*ENV.fogK*fk;f.far=CAM.cd*(1.75+.5*ENV.fogK)*fk*1.15;   // flacher Blick: Dunst rückt weiter wegfitShadow();
   const u=W.mats.weather.uniforms;u.uCenter.value.set(CAM.cx,0,CAM.cz-6);u.uScale.value=W.renderer.domElement.height/(2*Math.tan(FOV/2*Math.PI/180))}
  function camStep(dt){ghostEdgePan(dt);if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
   if(!CAM.drag&&Math.abs(CAM.vx)+Math.abs(CAM.vz)>.05){CAM.tx+=CAM.vx*dt;CAM.tz+=CAM.vz*dt;const f=Math.exp(-dt*4.2);CAM.vx*=f;CAM.vz*=f;CORE.emit('input')}
@@ -1547,6 +1568,6 @@ diffuseColor.rgb*=col;`)};
  // Kamerawinkel setzen (Grad) – ohne Angaben zurück auf Standard
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
- return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
