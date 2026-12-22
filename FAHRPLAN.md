@@ -121,11 +121,12 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 34. Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
 35. Diamanten: fehlende Waren direkt kaufen.
 36. Story und Dialoge.
-37. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten.
+37. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
 
 ### Feinschliff
 38. Fenster und Leisten, Querformat-Layout.
 39. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
+40. Flüssiger laufen (22.12. gemeldet: es ruckelt): Gemessen am vollen Testhof etwa 830.000 Dreiecke pro Bild, größter Posten ist der Wald. Vorschlag: entfernte Bäume, Blumen und Gebäude einfacher zeichnen, Schatten beim Schieben seltener neu berechnen, danach auf dem iPad prüfen.
 40. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 41. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
