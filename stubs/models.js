@@ -8,14 +8,14 @@ const MODELS=(()=>{
  // Schnee wie in der übrigen Welt: liegt auf allem, was nach oben zeigt, und taut mit der Jahreszeit
  // Waldkronen, die zwischen Kamera und Bildmitte stehen, werden durchscheinend (gilt nur für Instanzen = Wald, nicht für die eigenen Obstbäume)
  const ZIEL={get value(){return WORLD._dbg.CAM.cd||30}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';
- function snowy(m,lo,hi,leaf){m.onBeforeCompile=sh=>{const G=WORLD._dbg.GU;sh.uniforms.uSnow=G.snow;sh.uniforms.uSnowCol=G.snowCol;
+ function snowy(m,lo,hi,leaf,nadel){m.onBeforeCompile=sh=>{const G=WORLD._dbg.GU;sh.uniforms.uSnow=G.snow;sh.uniforms.uSnowCol=G.snowCol;
    sh.vertexShader='varying vec3 vWN;varying vec3 vWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vWN=normalize(mat3(modelMatrix)*normal);vWP=(modelMatrix*vec4(position,1.)).xyz;');
    let f='uniform float uSnow;uniform vec3 uSnowCol;varying vec3 vWN;varying vec3 vWP;\n'+sh.fragmentShader;
-   f=f.replace('#include <color_fragment>','#include <color_fragment>\n {float wv=sin(vWP.x*5.3+vWP.y*3.1)*sin(vWP.z*4.7-vWP.y*2.3)*'+(leaf?'.24':'.09')+';float sk=smoothstep('+lo+','+hi+',normalize(vWN).y+wv)*uSnow;'+(leaf?'float sh0=clamp(vColor.r,.55,1.);diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol*sh0,sk);':'diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol,sk);')+'}');
+   f=f.replace('#include <color_fragment>','#include <color_fragment>\n {float wv=sin(vWP.x*5.3+vWP.y*3.1)*sin(vWP.z*4.7-vWP.y*2.3)*'+(leaf?'.24':'.09')+';float sk=smoothstep('+lo+','+hi+',normalize(vWN).y+wv'+(nadel?'*.55+(dot(diffuseColor.rgb,vec3(.3,.6,.1))/max(.35,vColor.r)-.085)*3.2':'')+')*uSnow;'+(leaf?'float sh0=clamp(vColor.r,.55,1.);diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol*sh0,sk);':'diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol,sk);')+'}');
    if(leaf){sh.uniforms.uZiel=ZIEL;sh.vertexShader=sh.vertexShader.replace('varying vec3 vWN;','varying vec3 vWN;varying vec4 vCP;').replace('#include <project_vertex>','#include <project_vertex>\n vCP=gl_Position;');
     f='uniform float uZiel;varying vec4 vCP;\n'+f.replace('#include <map_fragment>',FADE+'\n#include <map_fragment>')}
    if(leaf)f=f.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
-   sh.fragmentShader=f};m.customProgramCacheKey=()=>'schnee'+lo+hi+(leaf?1:0)}
+   sh.fragmentShader=f};m.customProgramCacheKey=()=>'schnee'+lo+hi+(leaf?1:0)+(nadel?'n':'')}
  const cache={},live={};let L=null,ready=false,decoDone=false;
  function load(f){if(!cache[f])cache[f]=new Promise((res,rej)=>{L.load(DIR+f+'.gltf',g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;const mt=m.material;if(mt.map)mt.map.colorSpace=THREE.SRGBColorSpace;mt.metalness=0;mt.roughness=.85;if(!mt.userData.sn){mt.userData.sn=1;snowy(mt,'.45','.7')}}});res(g.scene)},undefined,rej)});return cache[f]}
  function fit(src,w){const o=src.clone(true),b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3()),k=w/Math.max(s.x,s.z),g=new THREE.Group();o.scale.setScalar(k);o.position.y=-b.min.y*k;g.add(o);return g}
@@ -40,7 +40,7 @@ const MODELS=(()=>{
     for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=1.5;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);let b=(.5+.5*rad)*(.72+.38*hy);if(/Pine/.test(old.name)){const h1=(p.getY(k)-bb.min.y)/(bb.max.y-bb.min.y),rr=Math.hypot(p.getX(k),p.getZ(k))/((bb.max.x-bb.min.x)*.5*(1.08-h1)+.12);b=.42+.72*Math.min(1,rr)+.12*h1}col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
     ge.setAttribute('color',new THREE.BufferAttribute(col,3));nn.needsUpdate=true;
     const nadel=/Pine/.test(old.name),lk=nadel?'nadel':'laub';let lm=leafMs[lk];
-    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:old.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.5':'.58',nadel?'.8':'.86',true);
+    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:old.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
      lm.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:old.map,alphaTest:.42});if(nadel){lm.color.setRGB(.86,.9,.86);lm.userData.nadel=1}else leafM=lm}
     m.material=lm;m.customDepthMaterial=lm.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
    else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5');m.receiveShadow=true}});return sc}
@@ -70,8 +70,13 @@ const MODELS=(()=>{
  function blueten(sc,f){let leaf=null;sc.traverse(m=>{if(m.isMesh&&m.userData.leaf)leaf=m});if(!leaf)return;const m=new THREE.Mesh(bluetenGeo(f,.185,f==='CommonTree_5'),blMat());m.userData.blossom=1;m.visible=false;m.position.copy(leaf.position);m.quaternion.copy(leaf.quaternion);m.scale.copy(leaf.scale);leaf.parent.add(m)}
  // Busch: kahle Ruten im Winter, Weißdornblüten im Frühling, rote Beeren im Herbst, Kätzchen für den Haselstrauch
  function buschRuten(){const gs=[],Y=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),D=new THREE.Vector3(),seg=(a,b,r0,r1)=>{D.subVectors(b,a);const l=D.length(),g=new THREE.CylinderGeometry(r1,r0,l,4,1,true);q.setFromUnitVectors(Y,D.normalize());g.applyQuaternion(q);g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);gs.push(g)};
-  BLP.Busch.forEach((e,k)=>{const a=new THREE.Vector3(e[0]*.18,-.1,e[2]*.18),m=new THREE.Vector3(e[0]*.62,e[1]*.55,e[2]*.62),t=new THREE.Vector3(e[0],e[1]+.08,e[2]);seg(a,m,.03,.02);seg(m,t,.02,.007);for(let u=0;u<2;u++){const w=k*1.9+u*3;seg(m.clone().lerp(t,.35+u*.3),new THREE.Vector3(t.x+Math.cos(w)*.22,t.y+.02+u*.08,t.z+Math.sin(w)*.22),.011,.005)}});
+  const st=[...BLP.Busch];BLP.Busch.forEach((e,k)=>{const c=Math.cos(1.1),n=Math.sin(1.1);st.push([(e[0]*c-e[2]*n)*.92,e[1]*(.82+(k%4)*.07),(e[0]*n+e[2]*c)*.92])});
+  st.forEach((e,k)=>{const a=new THREE.Vector3(e[0]*.2,-.12,e[2]*.2),m=new THREE.Vector3(e[0]*.62,e[1]*.55,e[2]*.62),t=new THREE.Vector3(e[0],e[1]+.1,e[2]);seg(a,m,.026,.018);seg(m,t,.018,.006);for(let u=0;u<4;u++){const w=k*1.9+u*1.7,f=.2+u*.2,q0=m.clone().lerp(t,f);seg(q0,new THREE.Vector3(q0.x+Math.cos(w)*.24,q0.y+.13+u*.02,q0.z+Math.sin(w)*.24),.0095,.004)}});
   const g=mergeGeometries(gs);gs.forEach(x=>x.dispose());return g}
+ // eine zusammenhängende, unruhige Schneehaube oben auf dem Busch, an den Seiten schauen die Ruten heraus
+ function schneeHaube(){let g=new THREE.IcosahedronGeometry(1,3);g.deleteAttribute('normal');g.deleteAttribute('uv');g=mergeVertices(g);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=Math.sin(x*5.1+z*3.7)*Math.cos(z*4.9-x*2.3),r=.58+n*.13;const top=y>0?y*(.34+n*.07):y*.07-(Math.max(0,n)*.09);p.setXYZ(i,x*r+.03,.78+top-(x*x+z*z)*.1,z*r)}
+  g.computeVertexNormals();return g}
+ let scM=null;const schneeMat=()=>scM||(scM=new THREE.MeshLambertMaterial({color:new THREE.Color(.93,.97,1.06),emissive:0x1c222c}));
  function twigMat(){if(!twigM){twigM=new THREE.MeshLambertMaterial({color:0x7a4a33});snowy(twigM,'.12','.5')}return twigM}
  let beM=null,kaM=null;
  function beerenGeo(){const gs=[];BLP.Busch.forEach((e,k)=>{for(let u=0;u<3;u++){const w=k+u*2.1,g=new THREE.IcosahedronGeometry(.042,0);g.translate(e[0]+e[3]*.05+Math.cos(w)*.06,e[1]+e[4]*.05-.02*u,e[2]+e[5]*.05+Math.sin(w)*.06);gs.push(g)}});const g=mergeGeometries(gs);gs.forEach(x=>x.dispose());return g}
@@ -89,7 +94,7 @@ const MODELS=(()=>{
  function growTree(t,snap){let k=1;if(t.o.state==='bau'){let v=null;try{v=GAME.view(t.o.id)}catch(e){}const p=v&&v.progress!=null?v.progress:0,q=p*p*(3-2*p);k=.13+.87*q}
   const old=t.k;t.k=snap&&k===1?1:t.k+(k-t.k)*.25;if(Math.abs(t.k-k)<.004)t.k=k;t.g.scale.setScalar(t.d.s*t.k);if(t.d.y)t.g.position.y=t.d.y*t.k;if(Math.abs(old-t.k)>.002)WORLD.shDirty=true}
  function tickTrees(){let s='sommer';try{s=CORE.time().season}catch(e){}if(leafM&&leafM.userData.s!==s){leafM.userData.s=s;leafM.color.setRGB(...(LEAF[s]||LEAF.sommer));WORLD.shDirty=true}
-  if(!forestDone)buildForest();if(forestSeason!==s){forestSeason=s;const w=s==='winter';for(const F of forest)if(F.laub){if(F.part==='leaf')F.im.visible=!w;else if(F.part==='twig')F.im.visible=w;else if(F.part==='bl')F.im.visible=s==='fruehling';else if(F.part==='be')F.im.visible=s==='herbst'||w&&!!F.win}WORLD.shDirty=true}
+  if(!forestDone)buildForest();if(forestSeason!==s){forestSeason=s;const w=s==='winter';for(const F of forest)if(F.laub){if(F.part==='leaf')F.im.visible=!w;else if(F.part==='twig')F.im.visible=w;else if(F.part==='bl')F.im.visible=s==='fruehling';else if(F.part==='sh')F.im.visible=w;else if(F.part==='be')F.im.visible=s==='herbst'||w&&!!F.win}WORLD.shDirty=true}
   for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=WORLD.area===(t.area||'hof');growTree(t);const w=s==='winter';if(t.w!==s){t.w=s;t.g.traverse(m=>{if(m.userData.blossom)m.visible=s==='fruehling';else if(m.userData.leaf)m.visible=!w;else if(m.userData.twig)m.visible=w});WORLD.shDirty=true}}}
  // ---- Wald in Hofnähe: dieselben Paket-Bäume, als Instanzen je Kachel (wenige Zeichenaufrufe, Kacheln außerhalb des Bildes fallen weg) ----
  const WALD={eiche:['CommonTree_3',.82],birke:['CommonTree_5',.8],fichte:['Pine_5',.92],fichte1:['Pine_1',1.02],fichte2:['Pine_4',.8],kiefer:['Pine_2',.95],weide:['CommonTree_2',.68],busch:['Busch',1.22],beere:['Busch',1.05],immer:['Busch',1.25]},forest=[];let forestDone=false;
@@ -109,14 +114,15 @@ const MODELS=(()=>{
  const LITE=[];
  function buildForest(){const A=WORLD._dbg&&WORLD._dbg.A;if(forestDone||!A)return;for(const a in A)if(!A[a].packTrees)return;forestDone=true;
   const M4=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),col=new THREE.Color(),TL=45;
-  for(const a in A){const by={};for(const p of A[a].packTrees){if(p.k==='fichte'){const h=Math.abs(Math.sin(p.x*5.1+p.z*2.3)*917.7)%1;p.k=h<.4?'fichte':h<.75?'fichte1':'fichte2'}if(p.k==='busch'&&Math.abs(Math.sin(p.x*7.3+p.z*3.9)*531.7)%1<.42)p.k='immer';const k=p.k+'|'+Math.floor(p.x/TL)+'|'+Math.floor(p.z/TL);(by[k]||(by[k]=[])).push(p)}
+  for(const a in A){const by={};for(const p of A[a].packTrees){if(p.k==='fichte'){const h=Math.abs(Math.sin(p.x*5.1+p.z*2.3)*917.7)%1;p.k=h<.4?'fichte':h<.75?'fichte1':'fichte2'}if(p.k==='busch'&&Math.abs(Math.sin(p.x*7.3+p.z*3.9)*531.7)%1<.26)p.k='immer';const k=p.k+'|'+Math.floor(p.x/TL)+'|'+Math.floor(p.z/TL);(by[k]||(by[k]=[])).push(p)}
    for(const k in by){const list=by[k],kind=k.split('|')[0],[f,sc]=WALD[kind];loadTree(f).then(src=>{const pt=src.userData.parts||(src.userData.parts=lite(parts(src),/Pine/.test(f)));
-     const setz=(im,L)=>{L.forEach((p,i)=>{const h=p.fix?0:Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1,s=sc*p.s*(p.fix?1:.9+h*.25);im.setMatrixAt(i,M4.compose(P.set(p.x,0,p.z),Q.setFromAxisAngle(Y,p.fix?p.ry:p.ry+h*6.28),S.set(s,p.fix?s:s*(.94+h*.14),s)))});im.instanceMatrix.needsUpdate=true;im.computeBoundingSphere();im.computeBoundingBox();A[a].grp.add(im)};
+     const setz=(im,L)=>{L.forEach((p,i)=>{const h=p.fix?0:Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1,s=sc*p.s*(p.fix?1:.9+h*.25);im.setMatrixAt(i,M4.compose(P.set(p.x,p.y||0,p.z),Q.setFromAxisAngle(Y,p.fix?p.ry:p.ry+h*6.28),S.set(s,p.fix?s:s*(.94+h*.14),s)))});im.instanceMatrix.needsUpdate=true;im.computeBoundingSphere();im.computeBoundingBox();A[a].grp.add(im)};
      if(kind==='busch'||kind==='beere'||kind==='immer'){if(!pt.bl)pt.bl=bluetenGeo('Busch',.085,false);if(!pt.be){pt.be=beerenGeo();if(!beM)beM=new THREE.MeshLambertMaterial({color:0xc62a22,emissive:0x2a0504})}
       const bl=kind==='beere'?list:list.filter(p=>Math.abs(Math.sin(p.x*3.7+p.z*9.1)*1571.3)%1<.6);if(bl.length){const im=new THREE.InstancedMesh(pt.bl,blMat(),bl.length);setz(im,bl);im.visible=false;forest.push({im,part:'bl',laub:true});
+       if(kind==='busch'){if(!pt.sh)pt.sh=schneeHaube();const ih=new THREE.InstancedMesh(pt.sh,schneeMat(),list.length);setz(ih,list);ih.castShadow=true;ih.visible=false;forest.push({im:ih,part:'sh',laub:true})}
        if(kind!=='beere'){const ib=new THREE.InstancedMesh(pt.be,beM,bl.length);setz(ib,bl);ib.visible=false;forest.push({im:ib,part:'be',laub:true,win:kind==='immer'})}}}
      if(kind==='birke'){const wk=list.filter(p=>Math.abs(Math.sin(p.x*3.7+p.z*9.1)*1571.3)%1<.45);if(wk.length){if(!pt.bl)pt.bl=bluetenGeo('CommonTree_5',.24,false);const im=new THREE.InstancedMesh(pt.bl,blMat(),wk.length);
-       wk.forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1,s=sc*p.s*(.9+h*.25);im.setMatrixAt(i,M4.compose(P.set(p.x,0,p.z),Q.setFromAxisAngle(Y,p.ry+h*6.28),S.set(s,s*(.94+h*.14),s)))});
+       wk.forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1,s=sc*p.s*(.9+h*.25);im.setMatrixAt(i,M4.compose(P.set(p.x,p.y||0,p.z),Q.setFromAxisAngle(Y,p.ry+h*6.28),S.set(s,s*(.94+h*.14),s)))});
        im.instanceMatrix.needsUpdate=true;im.computeBoundingSphere();im.computeBoundingBox();im.name='wald-blueten';im.visible=false;A[a].grp.add(im);forest.push({im,part:'bl',laub:true})}}
      for(const part of['bark','leaf','twig']){const q=pt[part];if(!q)continue;const im=new THREE.InstancedMesh(q.g,q.mat,list.length);im.castShadow=part!=='twig';im.receiveShadow=false;if(q.dep)im.customDepthMaterial=q.dep;
       list.forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1;
