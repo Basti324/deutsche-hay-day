@@ -209,7 +209,7 @@ diffuseColor.rgb*=col;`)};
     const a=this.ao?(.56+.44*sst(-.05,1.4,yy))*(.8+.2*(nor.getY(i)*.5+.5)):1;col[i*3]=tr[0]*a;col[i*3+1]=tr[1]*a;col[i*3+2]=tr[2]*a}
    gg.setAttribute('uv',new THREE.BufferAttribute(uv,2));gg.setAttribute('color',new THREE.BufferAttribute(col,3));this.list.push(gg);return this}
   box(w,h,d,p,x,y,z,ry=0,t=1,r=0){return this.boxC(w,h,d,p,x,y+h/2,z,0,ry,0,t,r)}
-  boxC(w,h,d,p,x,y,z,rx=0,ry=0,rz=0,t=1,r=0){const rr=Math.min(r,w/2-.002,h/2-.002,d/2-.002);
+  boxC(w,h,d,p,x,y,z,rx=0,ry=0,rz=0,t=1,r=0){{const e=((this.zi=((this.zi||0)+7)%23)+1)*.0006;w+=e;h+=e;d+=e}const rr=Math.min(r,w/2-.002,h/2-.002,d/2-.002);
    return this.g(rr>=.05?new RoundedBoxGeometry(w,h,d,1,rr):new THREE.BoxGeometry(w,h,d),p,x,y,z,rx,ry,rz,1,1,1,t)}
   cyl(rt,rb,h,p,x,y,z,s=10,t=1){return this.g(new THREE.CylinderGeometry(rt,rb,h,s),p,x,y+h/2,z,0,0,0,1,1,1,t)}
   cylC(rt,rb,h,p,x,y,z,rx=0,ry=0,rz=0,s=10,t=1){return this.g(new THREE.CylinderGeometry(rt,rb,h,s),p,x,y,z,rx,ry,rz,1,1,1,t)}
@@ -418,7 +418,7 @@ diffuseColor.rgb*=col;`)};
   B.cyl(.38,.3,.5,C.sl,-hw-2,0,hd-.2,10,.8);B.boxC(.05,1,.05,C.wd,-hw-1.9,.7,hd-.2,.3,0,.2,1);B.orb(.6,C.so,hw+1.3,.05,-hd+.3,1.2,.5,1,[1.25,1.15,.85],8)}
 
  // KOTTEN: Fachwerk, roter Klinker, dunkle Balken, weiße Sprossenfenster, grünes rundes Deelentor, Ziegeldach, Pferdeköpfe
- function bHaus(X,R){const B=X.B,w=10,d=8,H=3.6,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],wt=R?OLD:1;
+ function bHaus(X,R){const B=X.B,w=10,d=8,H=3.6,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],wt=R?OLD:[1.06,.99,.92];
   B.box(w+.3,.36,d+.3,C.sn,0,0,0,0,.72,.06);B.box(w,H,d,C.br,0,.3,0,0,wt,.03);gableZ(B,0,H+.3,0,w,d,4.1,C.br,R?OLD:.97,C.rf,R?ROOF_OLD:1,.62,{barge:R?null:C.wh,old:R});
   const post=(x,y0,y1)=>B.box(.24,y1-y0,.14,bm,x,y0,fz+.02,0,bt),rail=(x0,x1,y)=>B.box(x1-x0,.2,.14,bm,(x0+x1)/2,y,fz+.02,0,bt);
   const brace=(xa,ya,xb,yb)=>{const L=Math.hypot(xb-xa,yb-ya);B.boxC(L,.18,.13,bm,(xa+xb)/2,(ya+yb)/2,fz+.02,0,0,Math.atan2(yb-ya,xb-xa),bt)};
@@ -434,7 +434,7 @@ diffuseColor.rgb*=col;`)};
   else{B.boxC(3.4,.28,.08,C.wd2,0,1.7,fz+.26,0,0,.16,[.9,.8,.7],.02);B.boxC(3.4,.28,.08,C.wd2,0,.95,fz+.27,0,0,-.12,[.85,.78,.7],.02);B.box(.9,.9,.06,C.dk,.9,.36,fz+.21,0,.5);
    B.boxC(3.9,.3,.2,C.wd,.25,3.35,fz+.1,0,0,-.08,[.8,.72,.65],.03)}
   B.box(3.9,.16,.8,C.sn,0,0,fz+.35,0,.8,.04);
-  if(!R){for(const x of[-3.62,3.62])win(B,x,2.1,fz+.03,1.1,1.25,{shut:true,box:true});for(const x of[-1.35,1.35])win(B,x,gy+1.3,fz+.03,.72,.85,{})}
+  if(!R){for(const x of[-3.62,3.62])win(B,x,2.1,fz+.03,1.1,1.25,{shut:true,box:true});for(const x of[-1.35,1.35])win(B,x,gy+1.3,fz+.03,.72,.85,{box:true})}
   else{for(const x of[-3.62,3.62])winRuin(B,x,2.1,fz+.03,1.1,1.25);for(const x of[-1.35,1.35])winRuin(B,x,gy+1.3,fz+.03,.72,.85);
    B.boxC(.55,1.3,.06,C.gn,-4.55,1.45,fz+.12,0,.25,.35,[.65,.6,.55],.02);B.box(1.3,.9,.08,C.dk,-1.6,1.1,fz+.03,0,.45);B.box(.8,.6,.08,C.dk,2.9,.6,fz+.03,0,.45)}
   B.cylC(.22,.22,.12,C.dk,0,gy+2.6,fz+.04,Math.PI/2,0,0,12,1);
@@ -445,15 +445,41 @@ diffuseColor.rgb*=col;`)};
    lantern(B,2.15,2.45,fz+.32);B.box(.12,.12,.4,C.dk,2.15,2.98,fz+.18);
    for(const x of[-2.2,2.2]){B.cyl(.28,.22,.5,C.rd,x,0,fz+.75,10,[.8,.55,.45]);B.blob(.38,C.lf,x,.78,fz+.75,1,.85,1,1.05,.18,x)}
    B.cylC(.03,.03,1.4,C.wd,4.4,.7,fz+.25,0,0,.25,5);B.cone(.16,.4,C.st,4.57,0,fz+.25,6,.85);
-   B.cyl(.32,.28,.45,C.wd,-4.6,0,fz+.6,10,.9);for(let i=0;i<4;i++)B.cylC(.07,.07,.5,C.wd2,-4.7+i*.08,.55,fz+.6,0,0,Math.PI/2+.2*i,6);
+   B.cyl(.32,.28,.45,C.wd,-5.05,0,fz+1.55,10,.9);for(let i=0;i<4;i++)B.cylC(.07,.07,.5,C.wd2,-5.15+i*.08,.55,fz+1.55,0,0,Math.PI/2+.2*i,6);
+   cozyHaus(B,fz,H,gy);
    tufts(B,-5.2,5.2,fz+.4,fz+1.2,12,7);tufts(B,w/2+.2,w/2+.8,-4,4,6,8)}
   else{B.box(.8,1.8,.8,C.br,1.9,5.5,-1,0,OLD,.03);rubble(B,1.2,2.8,-2.2,.2,5,3);B.boxC(.5,.2,.25,C.br,1.5,6.2,-.2,.3,0,.6,OLD);
    roofPatchZ(B,0,H+.3,0,w,4.1,1,.42,-1.8,1.7,2,C.dk,.55);roofPatchZ(B,0,H+.3,0,w,4.1,1,.7,2.2,1.1,1.3,C.dk,.5);roofPatchZ(B,0,H+.3,0,w,4.1,1,.25,1.2,1.5,1.7,C.lf,[.75,.9,.62]);
    roofPatchZ(B,0,H+.3,0,w,4.1,-1,.5,-2.6,1.4,1.3,C.lf,[.72,.88,.6]);roofPatchZ(B,0,H+.3,0,w,4.1,-1,.62,1.5,1.3,1.6,C.dk,.5);
    boards(B,-4,4,fz+.6,fz+2.2,7,11);rubble(B,-5,-2.5,fz+.5,fz+1.8,9,12);nettles(B,-5.4,5.4,fz+.3,fz+1.4,7,13);nettles(B,w/2+.1,w/2+1,-4,4,4,14);
    B.cylC(.55,.55,.08,C.wd2,3.6,.5,fz+1.3,Math.PI/2,0,1.2,12,[.8,.72,.66]);B.cylC(.42,.42,.1,C.dk,3.6,.5,fz+1.3,Math.PI/2,0,1.2,10,.5)}
-  X.h=9.3;xR(X,0,0,w+.4,d+.4);xAO(X,0,0,w+.6,d+.6,.75);xDirt(X,0,fz+1.2,4.5,2.2,R?.75:.55);
+  X.h=9.3;xR(X,0,0,w+.4,d+.4);if(!R)xR(X,-3.55,fz+.6,2.1,.8);xAO(X,0,0,w+.6,d+.6,.75);xDirt(X,0,fz+1.2,4.5,2.2,R?.75:.55);
   if(!R){X.fx.smoke.push({x:1.9,y:9.2,z:-1,k:1});X.fx.lamps.push({x:2.15,y:2.6,z:fz+.45});xPool(X,2.15,fz+1.85,3.2,1.1);for(const x of[-3.62,3.62])xPool(X,x,fz+1.6,2.1,.7)}}
+
+ // GEMÜTLICHES RUND UMS HAUS: Hausbank mit Decke, Kissen und Katze, Kletterrose am Torbogen, Lichterkette, Türkranz, Fußmatte, Trittsteine, Wetterhahn, Efeu
+ function cozyHaus(B,fz,H,gy){const bx=-3.55,bz=fz+.62,WARM=[1.05,.72,.6];
+  B.box(1.9,.1,.5,C.wd,bx,.42,bz,0,1.12,.03);B.boxC(1.9,.42,.08,C.wd,bx,.88,bz-.25,-.1,0,0,1.06,.03);
+  for(const s of[-.82,.82]){B.box(.1,.42,.44,C.wd2,bx+s,0,bz,0,1,.02);B.box(.09,.66,.09,C.wd2,bx+s,.42,bz-.25,0,1,.02)}
+  B.box(.78,.07,.56,C.rd,bx-.5,.5,bz,0,WARM,.03);B.boxC(.78,.34,.06,C.rd,bx-.5,.38,bz+.29,.1,0,0,WARM,.02);for(let i=0;i<3;i++)B.box(.78,.075,.06,C.wh,bx-.5,.5,bz-.18+i*.18,0,[1,.95,.85]);
+  B.boxC(.44,.38,.18,C.st,bx+.62,.74,bz-.13,-.28,0,.12,[1.05,.95,.8],.08);
+  {const cx=bx+.08,T=[1.1,.66,.32];B.orb(.17,C.st,cx,.66,bz+.02,1.3,.95,1,T,8);B.orb(.115,C.st,cx+.2,.86,bz+.05,1,1,1,T,8);for(const s of[-1,1])B.cone(.04,.09,C.st,cx+.2+s*.06,.94,bz+.05,4,T);
+   B.cylC(.03,.025,.34,C.st,cx-.24,.62,bz+.12,Math.PI/2,0,.5,5,T);B.orb(.045,C.wh,cx+.27,.83,bz+.13,1,1,1,1,5)}
+  // Kletterrose: wächst links am Torbogen hoch und halb über den Bogen
+  {const P=[];for(let i=0;i<6;i++)P.push([-2.08+Math.sin(i*1.7)*.06,.5+i*.44]);for(let i=0;i<=7;i++){const a=Math.PI-i*.2;P.push([Math.cos(a)*2.1,2.72+Math.sin(a)*1.22])}
+   P.forEach(([x,y],i)=>{B.blob(.2+(i%3)*.04,C.lf,x,y,fz+.2,1.15,.9,.7,i%2?[.8,1,.75]:1.05,.22,i+3,0);if(i%2===0||i>8)B.orb(.075,C.rd,x+(i%3-1)*.1,y+.08,fz+.34,1,1,1,i%3?TI.pink:1,6)});
+   B.cylC(.035,.05,2.9,C.wd2,-2.08,1.75,fz+.12,0,0,.02,5,.8)}
+  // Lichterkette in zwei Bögen unter dem oberen Balken (Glas leuchtet nachts)
+  for(const[x0,x1]of[[-4.85,-2.0],[2.0,4.85]]){let px=x0,py=H+.02;for(let i=1;i<=8;i++){const u=i/8,x=x0+(x1-x0)*u,y=H+.02-Math.sin(u*Math.PI)*.34,L=Math.hypot(x-px,y-py);
+    B.boxC(L,.02,.02,C.dk,(x+px)/2,(y+py)/2,fz+.22,0,0,Math.atan2(y-py,x-px),.7);if(i<8)B.orb(.07,C.gl,x,y-.07,fz+.22,1,1.15,1,TI.cream,6);px=x;py=y}}
+  // Türkranz mit Schleife, Fußmatte, Trittsteine
+  B.g(new THREE.TorusGeometry(.27,.075,6,14),C.lf,.82,1.95,fz+.23,0,0,0,1,1,1,[.8,1,.72]);B.orb(.07,C.rd,.82,1.7,fz+.27,1.5,.8,1,1,6);for(let i=0;i<5;i++)B.orb(.04,C.rd,.82+Math.cos(i*1.26+.4)*.27,1.95+Math.sin(i*1.26+.4)*.27,fz+.3,1,1,1,1,5);
+  B.box(1.5,.04,.56,C.rd,0,.17,fz+.44,0,[.78,.5,.4],.01);
+  [[.1,1.5,.42],[-.35,2.35,.36],[.3,3.15,.4],[-.15,3.95,.34]].forEach(([x,z,r],i)=>B.cyl(r,r+.04,.07,C.sn,x,0,fz+z,7,i%2?[.98,.95,.9]:[.9,.88,.86]));
+  // Wetterhahn auf dem First
+  {const y=gy+4.1+.25,z=1.4;B.cyl(.03,.03,1,C.dk,0,y,z,5,.7);B.boxC(.9,.035,.035,C.dk,0,y+.55,z,0,Math.PI/2,0,.7);B.cone(.07,.18,C.dk,0,y+.47,z+.5,4,.7);
+   B.boxC(.05,.3,.34,C.st,0,y+.86,z,0,0,0,[1.1,.85,.4],.03);B.boxC(.05,.2,.16,C.st,0,y+1.02,z+.16,0,0,0,[1.1,.85,.4],.03);B.boxC(.05,.22,.18,C.rd,0,y+.9,z-.24,.5,0,0,1,.02);B.orb(.05,C.rd,0,y+1.15,z+.18,.6,1,1,1,5)}
+  // Efeu an der rechten Hausecke
+  for(let i=0;i<7;i++)B.blob(.26-(i*.02),C.lf,4.95+Math.sin(i*2.1)*.12,.5+i*.5,fz+.12+Math.cos(i*1.3)*.05,1,.95,.6,i%2?[.72,.95,.7]:[.85,1.05,.8],.24,i+11,0)}
 
  // SCHEUNE / SPEICHER: unten Klinker, oben Fachwerk mit hellem Gefach, Aufzugsgaube mit Kranbalken, großes Holztor
  function bLager(X,R){const B=X.B,w=9,d=8,h1=2.9,h2=2.4,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],cr=R?[.85,.8,.7]:TI.cream;
