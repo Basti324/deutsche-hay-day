@@ -32,6 +32,7 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 24. Level-Freischaltungen und Balance.
 25. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
 28. Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit Punkt 27), Backhaus, Hofstand, Trüffelgehege und Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
+29. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten.
 
 ## Für später vorgemerkt
 - Sprachen: drei Fassungen zur Auswahl, Münsterländisch (wie jetzt, mit „dat“ und „wat“), normales Hochdeutsch und Englisch.
