@@ -42,8 +42,10 @@ Noch nicht abgenommen:
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
-- [ ] Wiese und Weide (22.12. abends noch einmal überarbeitet: Halme, Blumengruppen, Herbstlaub, Schneewehen, Urteil steht aus)
-- [ ] Oberflächen aller Gebäude (22.12. abends mit Relief, Dachziegeln, Blättern und weicheren Schatten, Urteil steht aus)
+- [ ] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, Urteil steht aus)
+- [ ] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, Urteil steht aus)
+- [ ] Bewegungen der Tiere (22.12. neu für Hühner, Kühe, Schweine, Trüffelschweine und Hund, Urteil steht aus)
+- [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
 - [ ] Wege
 - [ ] Bach, Teich, Brücke, Angelsteg
@@ -131,6 +133,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 - 22.12.2026, 17:30: 4,95 MB
 - 22.12.2026, 18:30: 4,97 MB (+20 KB)
 - 22.12.2026, 19:10: 4,98 MB (+7 KB)
+- 22.12.2026, 19:50: 5,00 MB (+22 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -145,6 +148,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. nachts: Bewegungen für alle Hoftiere, im Testhof einzeln zum Antippen. Neuer Rasen. Neues Umland in Hof, Wald und Dorf in allen vier Jahreszeiten; auch bei niedriger Grafik sichtbar (vorher fehlte dort der Fernwald, und der Bach lief als brauner Streifen weiter)
 - 22.12. später Abend: Alle Gebäude mit echtem Relief (Fugen, Dachziegel, Holz fangen Licht), einzelne Dachziegel, Blätter an Efeu und Büschen, Fensterglanz; Schatten weicher und auf dem Handy doppelt so fein; Grasfläche mit Halmen, Gänseblümchen und Löwenzahn, im Herbst Laub, im Winter Schneewehen; klare Wegränder, Asphalt mit Körnung. Hofladen ab Stufe 4 mit Pflaster, dazu Preisschilder, Zwiebelzopf und Kräuterbund. Backhaus mit Brottisch, Pflaster, Zwiebelzopf und Kräutern.
 - 22.12. 18 Uhr: Knöpfe Stufe rauf/runter bei Scheune und Hofladen repariert; Menü schließt beim Ausbauen, Baustelle mit Gerüst; feine Oberflächen für alle Gebäude, Wiese und Wege; Hühnerhof, Kuhweide und Trüffelgehege detailreicher; Schärfe auf dem Handy wird nicht mehr so stark gesenkt; beiger Sack vor der Scheune entfernt.
 - 22.12. abends: Stufe wird bei jedem Gebäude angezeigt; Tiere einzeln kaufen (Shop-Reiter „Tiere“ oder am Stall); neue Kuh; Tiere weichen einander aus, Gehege größer; sichtbare Stufen für alle Ställe; Hofladen in fünf Stufen mit bis zu 9 Plätzen; Scheune in allen Stufen detailreicher; geschlossene Schneedecke auf Ziegeldächern; kein Sprechtext mehr beim Abgeben am Auftragsbrett.

@@ -337,14 +337,17 @@ function buildDog(){const bones=mkBones([['root',null,0,0,0],['body','root',0,.4
 function henGeos(){const W='#f6f1e6',RD='#d9382e';
  const b=new PB({skin:false,tint:true,lo:0,hi:.42});b.add(SPH(.2,0,.3,-.02,1,.92,1.22,14,10),W,0,{tint:1});b.add(SPH(.15,0,.3,.13,1,1,1,12,8),W,0,{tint:1});
  b.add(SPH(.09,0,.45,-.23,.8,1.5,.7,10,8,-.5),W,0,{tint:1,k:.95});b.add(SPH(.07,0,.39,-.28,.7,1.2,.6,8,6,-.8),W,0,{tint:1,k:.9});
- for(const s of[-1,1])b.add(SPH(.12,s*.17,.31,-.03,.42,.85,1.25,10,8),W,0,{tint:1,k:.9});b.add(SPH(.1,0,.4,.1,1,1.2,1,10,8),W,0,{tint:1});
+ b.add(SPH(.1,0,.4,.1,1,1.2,1,10,8),W,0,{tint:1});
  const hd=new PB({skin:false,tint:true,lo:.3,hi:.6});hd.add(SPH(.105,0,.55,.19,1,1.05,1,12,10),W,0,{tint:1});
  for(const[y,z,r]of[[.655,.14,.04],[.675,.19,.05],[.655,.245,.04]])hd.add(SPH(r,0,y,z,.7,1,1,8,6),RD,0,{ao:false});hd.add(SPH(.035,0,.47,.27,.8,1.3,.8,8,6),RD);
  hd.add(CONE(.035,.09,0,.53,.31,PI/2,0,0,6),'#f0b43a',0,{ao:false});
  for(const s of[-1,1]){hd.add(SPH(.022,s*.085,.57,.25,1,1,1,8,6),'#1c1614',0,{ao:false});hd.add(SPH(.008,s*.088,.58,.266,1,1,1,4,4),'#ffffff',0,{ao:false})}
  const head=hd.build();head.translate(0,-.42,-.13);
  const l=new PB({skin:false,lo:0,hi:.2});l.add(CYL(.017,.017,.16,0,.09,0,0,0,0,5),'#e8a33a');for(const a of[-.5,0,.5])l.add(BOX(.018,.014,.09,Math.sin(a)*.04,.007,Math.cos(a)*.04,0,a,0),'#e8a33a');
- const leg=l.build();leg.translate(0,-.17,0);return{body:b.build(),head,leg}}
+ const leg=l.build();leg.translate(0,-.17,0);const w=new PB({skin:false,tint:true,lo:-.4,hi:.1});w.add(SPH(.12,0,-.075,-.05,.42,.88,1.25,10,8),W,0,{tint:1,k:.9});w.add(SPH(.07,0,-.13,-.13,.36,.8,1.1,8,6),W,0,{tint:1,k:.84});
+ return{body:b.build(),head,leg,wing:w.build(),lid:lider(.085,.572-.42,.252-.13,.031,W,.8)}}
+// Geschlossene Augen: zwei Lider mit Wimpernbogen, liegen über den Augen und sind sonst unsichtbar
+function lider(x,y,z,r,col,sx=.7,sy=1,dy=0){const b=new PB({skin:false,tint:true,lo:-9,hi:-8});for(const s of[-1,1]){b.add(SPH(r,s*x,y,z,sx,sy,1,10,8),col,0,{tint:1});b.add(TOR(r*.8,r*.13,s*(x+r*sx*.72),y+r*.12,z+r*.28,0,s*(PI/2-.62),PI,PI,10,5,1,.6,1),'#2a1c18',0,{ao:false})}return b.build()}
 // Körper aus Querschnitten: rings = [z, Mitte y, halbe Breite, halbe Höhe]. Ergibt eine durchgehende, weiche Form
 function LOFT(rings,u=28,v=26,sq=2.25){const P=[],I=[],N=rings.length,cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
  for(let j=0;j<=v;j++){const f=j/v*(N-1),k=Math.min(N-2,f|0),t=f-k,q=n=>cr(rings[Math.max(0,k-1)][n],rings[k][n],rings[k+1][n],rings[Math.min(N-1,k+2)][n],t),z=q(0),y=q(1),rx=Math.max(.004,q(2)),ry=Math.max(.004,q(3));
@@ -378,7 +381,7 @@ function cowGeos(){const W='#fbf8f1',BK='#2f2a29',PK='#f4adb0',PD='#e58e95',HF='
  const l=new PB({skin:false,lo:-.68,hi:-.1});l.add(CYL(.135,.1,.3,0,-.1,0,0,0,0,14),W);l.add(CYL(.1,.078,.2,0,-.33,0,0,0,0,14),W);l.add(SPH(.088,0,-.36,.012,1,.9,1,12,8),W);l.add(CYL(.076,.084,.2,0,-.47,0,0,0,0,14),W);
  for(const q of[-1,1])l.add(SPH(.072,q*.042,-.585,.022,.72,.72,1.2,10,7),HF);
  const t=new PB({skin:false,lo:-.9,hi:0});t.add(CYL(.034,.022,.66,0,-.33,-.03,.05,0,0,8),W);t.add(SPH(.075,0,-.72,-.045,.95,1.7,.95,10,8),BK);t.add(CONE(.05,.14,0,-.86,-.045,PI,0,0,8),BK);
- return{bodyA:body(0),bodyB:body(1),neck:n.build(),head:h.build(),leg:l.build(),tail:t.build()}}
+ return{bodyA:body(0),bodyB:body(1),neck:n.build(),head:h.build(),leg:l.build(),tail:t.build(),lid:lider(.2,.075,.207,.076,'#4a4140',.72,1.05)}}
 // Schweine (Figur schaut nach +z): Körper je Rasse, Kopf/Beine/Schwanz geteilt und je Instanz getönt (rosa bzw. braun; Schlamm dunkelt alles ab)
 function pigGeos(){const W='#ffffff';
  const body=(col,o)=>{const b=new PB({skin:false,tint:true,lo:.1,hi:.8});b.add(xf(new THREE.CapsuleGeometry(.38,.3,4,14),0,.52,0,PI/2,o.ry||0,0,.98,1,1),col,0,Object.assign({tint:1},o));return b};
@@ -392,7 +395,7 @@ function pigGeos(){const W='#ffffff';
  const head=h.build();head.translate(0,-.56,-.42);
  const l=new PB({skin:false,tint:true,lo:-.3,hi:0});l.add(CYL(.08,.075,.24,0,-.13,0,0,0,0,7),W,0,{tint:1});l.add(CYL(.081,.081,.06,0,-.25,0,0,0,0,7),'#4a3a34',0,{tint:0});
  const t=new PB({skin:false,tint:true,lo:0,hi:.2});const tg=new THREE.TorusGeometry(.06,.022,5,12,PI*1.7);tg.rotateY(PI/2);tg.translate(0,.055,-.05);t.add(tg,W,0,{tint:1});
- return{bodyB:bodyB.build(),bodyT:bodyT.build(),head,leg:l.build(),tail:t.build()}}
+ return{bodyB:bodyB.build(),bodyT:bodyT.build(),head,leg:l.build(),tail:t.build(),lid:lider(.142,.683-.56,.803-.42,.046,W,1,1.05)}}
 function inst(geo,cap){const m=new THREE.InstancedMesh(geo,MAT.body,cap);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.count=0;m.visible=false;
  m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;m.raycast=()=>{};WORLD.scene.add(m);return m}
 function setCount(m,n){m.count=n;m.visible=n>0;if(n>0)m.instanceMatrix.needsUpdate=true}
@@ -647,7 +650,7 @@ function updAvatar(dt){const H=AV.H,m=H.m;
  blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- HUND ---------- */
-const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1};
+const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1};
 const D_BY=0,D_BP=1,D_BR=2,D_HP=3,D_HY=4,D_HR=5,D_EL=6,D_ER=7,D_TW=8,D_TP=9,D_FL=10,D_FR=11,D_BL=12,D_BRL=13;
 function updDog(dt){const m=DOG.H.m,A=AV.H.m,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
@@ -677,6 +680,14 @@ function updDog(dt){const m=DOG.H.m,A=AV.H.m,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DO
  const sp=m.v,t=clk;DOG.ph+=sp*dt/((sp>3.8?1.1:.62)*S)*TAU;const w=clamp(sp/1.6,0,1),run=sst(3.6,5,sp),s=Math.sin(DOG.ph),c=Math.cos(DOG.ph);
  if(DOG.state==='sit'){bt[D_BY]=-.2;bt[D_BP]=-.6;bt[D_FL]=-.6;bt[D_FR]=-.6;bt[D_BL]=1.35;bt[D_BRL]=1.35;bt[D_HP]=.35;bt[D_TP]=.5}
  if(DOG.state==='lie'){bt[D_BY]=-.25;bt[D_FL]=1.45;bt[D_FR]=1.45;bt[D_BL]=1.3;bt[D_BRL]=1.3;bt[D_HP]=.25;bt[D_HR]=.15;bt[D_TP]=.9}
+ // Kleine Einlagen, wenn er wartet: schütteln, zum Spielen auffordern, Schwanz jagen, im Sitzen kratzen
+ const ruhig=(DOG.state==='idle'||DOG.state==='sit')&&sp<.2;if(!ruhig)DOG.akt=null;else if(DOG.akt){DOG.at+=dt;if(DOG.at>DOG.ad){DOG.akt=null;DOG.na=rr(4,10);m.tyaw=m.yaw}}
+ else if((DOG.na-=dt)<0){DOG.akt=DOG.state==='sit'?'kratzen':['schuetteln','spielen','schwanz'][Math.random()*3|0];DOG.at=0;DOG.ad={kratzen:2.8,schuetteln:1.2,spielen:2.8,schwanz:2.2}[DOG.akt]}
+ if(DOG.akt){const u=DOG.at,e=huell(u,DOG.ad,.3);
+  if(DOG.akt==='schuetteln'){ov[D_BR]+=.26*Math.sin(u*32)*e;ov[D_HR]+=.4*Math.sin(u*32+.8)*e;ov[D_EL]+=.9*Math.abs(Math.sin(u*32))*e;ov[D_ER]+=.9*Math.abs(Math.cos(u*32))*e}
+  else if(DOG.akt==='spielen'){bt[D_BP]=.42;bt[D_BY]=-.06;bt[D_FL]=bt[D_FR]=1.35;bt[D_BL]=bt[D_BRL]=.4;bt[D_HP]=-.55;bt[D_TP]=-.5;ov[D_TW]+=.7*Math.sin(u*20)*e;ov[D_BY]+=.03*Math.abs(Math.sin(u*10))*e}
+  else if(DOG.akt==='schwanz'){const d=7.5*e*dt;m.yaw+=d;m.tyaw=m.yaw;DOG.ph+=9*e*dt;const q=Math.sin(DOG.ph);ov[D_FL]+=.5*q*e;ov[D_BRL]+=.5*q*e;ov[D_FR]-=.5*q*e;ov[D_BL]-=.5*q*e;ov[D_HY]+=.9*e;ov[D_BY]+=.05*Math.abs(q)*e;ov[D_TW]-=.6*e}
+  else{ov[D_BL]+=(.35+.32*Math.sin(u*26))*e;ov[D_HR]-=.4*e;ov[D_HP]+=.15*e+.05*Math.sin(u*26)*e;ov[D_BR]+=.1*e}}
  const sniff=DOG.state==='sniff'?1:0;if(sniff){bt[D_HP]=.75;ov[D_HY]+=.25*Math.sin(t*9);ov[D_HP]+=.05*Math.sin(t*23)}
  const trot=w*(1-run),gal=w*run;
  ov[D_FL]+=(s*.6*trot+s*.8*gal);ov[D_BRL]+=(s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);ov[D_FR]+=(-s*.6*trot+s*.8*gal);ov[D_BL]+=(-s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);
@@ -859,7 +870,7 @@ function gehe(P,a,n,v,turn,dt){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz)
  a.blk=Math.max(0,(a.blk||0)-dt);const w=Math.atan2(ux,uz);let da=w-a.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));const k=Math.max(0,1-Math.abs(da)/1.5),s=Math.min(d,v*dt*(P.kind==='hen'?1:k));a.x+=ux*s;a.z+=uz*s;a.yaw=dampA(a.yaw,w,turn,dt);return 1}
 function frei(P){const pen=P.info;let bx=0,bz=0,bs=-1;for(let t=0;t<24;t++){const x=rr(pen.x0+.5,pen.x1-.5),z=rr(pen.z0+.4,pen.z1-.4);let m=9;for(const b of P.A)m=Math.min(m,Math.hypot(b.x-x,b.z-z));if(pen.hin)for(const h of pen.hin)m=Math.min(m,Math.hypot(h[0]-x,h[1]-z)-h[2]);if(m>bs){bs=m;bx=x;bz=z}}return[bx,bz]}
 function newAnimal(P,i){const[x,z]=frei(P);
- return{x,z,yaw:rr(0,TAU),tx:x,tz:z,wait:rr(0,3),ph:rr(0,6),ph0:rr(0,6),walk:0,peck:0,pk:0,pkOn:false,look:0,lt:0,lk:0,sit:0,lie:0,graze:0,gz:true,flick:rr(1,5),
+ return{x,z,yaw:rr(0,TAU),tx:x,tz:z,wait:rr(0,3),ph:rr(0,6),ph0:rr(0,6),walk:0,peck:0,pk:0,pkOn:false,look:0,lt:0,lk:0,sit:0,lie:0,q:Math.random()*3|0,akt:null,at:0,ad:0,
   v:P.kind==='hen'?rr(.7,1.1):i%2,sc:P.kind==='hen'?rr(.88,1):rr(.92,1),tint:(i*3+P.A.length)%5,mode:'idle',modeT:rr(.5,3),root:0,side:0,mud:0,rs:Math.random()<.5?-1:1,toMud:false}}
 // Ställe mit der Objektliste abgleichen (Kauf, Verschieben, Entfernen)
 function syncPens(){const L=objList(),seen={};
@@ -880,97 +891,165 @@ function pollPens(){const lv=(GAME.S&&GAME.S.lv)||1;let re=false;
   while(P.A.length<P.n+P.np)P.A.push(newAnimal(P,P.A.length));
   let wi=null;try{wi=WORLD.penInfo?WORLD.penInfo(P.id):null}catch(e){}if(wi!==P.wi){if(P.wi!==undefined){P.key='';re=true}P.wi=wi}}
  if(re)syncPens()}
-function updHenPen(P,dt,base){const pen=P.info,n=Math.min(P.n,ACAP.hen-base),asleep=P.asleep,B=HEN,HS=CFG.henScale,A=P.A;if(n<=0)return base;if(!asleep)platz(P,n,dt);
- for(let i=0;i<n;i++){const h=A[i],ii=base+i;
-  if(asleep){const sp=sleepSpot(pen,i,n,'hen'),dx=sp.x-h.x,dz=sp.z-h.z,d=Math.hypot(dx,dz);
-   if(d>.06){const s=Math.min(d,1.1*dt);h.x+=dx/d*s;h.z+=dz/d*s;h.yaw=dampA(h.yaw,Math.atan2(dx,dz),8,dt);h.walk=damp(h.walk,1,8,dt);h.sit=damp(h.sit,0,6,dt)}
-   else{h.walk=damp(h.walk,0,8,dt);h.yaw=dampA(h.yaw,pen.yaw,3,dt);h.sit=damp(h.sit,1,2.5,dt)}h.peck=damp(h.peck,0,8,dt);h.look=damp(h.look,0,3,dt)}
-  else{h.sit=damp(h.sit,0,4,dt);
-   if(h.wait>0){h.wait-=dt;h.walk=damp(h.walk,0,10,dt);h.pk-=dt;if(h.pk<=0){h.pk=rr(.3,.8);h.pkOn=Math.random()<.55}
-    h.peck=damp(h.peck,h.pkOn&&Math.sin(clk*15+i*1.7)>.1?1:0,h.pkOn?24:9,dt);h.lt-=dt;if(h.lt<=0){h.lt=rr(.35,1.3);h.lk=rr(-.9,.9)}h.look=damp(h.look,h.lk,14,dt);
-    if(h.wait<=0&&!ziel(P,h,n))h.wait=rr(.6,2)}
-   else{const g=gehe(P,h,n,h.v,10,dt);if(!g)h.wait=rr(.8,4);h.walk=damp(h.walk,g===1?1:0,10,dt)
-    h.peck=damp(h.peck,0,10,dt);h.look=damp(h.look,0,6,dt)}}
-  h.ph+=dt*15*h.walk;const sc=h.sc*HS,bob=(Math.abs(Math.sin(h.ph))*.05*h.walk-.14*h.sit)*sc;
-  _M2.compose(_P.set(h.x,bob,h.z),_Q.setFromAxisAngle(_Y,h.yaw),_S.set(sc,sc,sc));B.body.setMatrixAt(ii,_M2);
-  const t=HT[h.tint];_C.setRGB(t[0],t[1],t[2]);B.body.setColorAt(ii,_C);B.head.setColorAt(ii,_C);
-  _M.makeRotationFromEuler(_E.set(h.peck*1.05+h.sit*.35,h.look*(1-h.sit),0,'YXZ'));_M.setPosition(0,.42-h.sit*.05,.13+h.peck*.04);_M.premultiply(_M2);B.head.setMatrixAt(ii,_M);
-  const ls=Math.max(.02,1-h.sit);for(let l=0;l<2;l++){const sw=Math.sin(h.ph+(l?PI:0))*.7*h.walk;_M.compose(_P.set(l?-.06:.06,.17,0),_Q.setFromAxisAngle(_X,-sw),_S.set(1,ls,1));_M.premultiply(_M2);B.leg.setMatrixAt(ii*2+l,_M)}
-  blob(h.x,h.z,.42*sc,.5*sc,h.yaw)}
- return base+n}
+/* ---------- BEWEGUNGEN ----------
+   Jedes Tier hat eine Pose aus Zahlen: a.p gleitet weich zum Ziel ZI, OV kommt als schnelles Zittern oder Wippen obendrauf.
+   Zwischen den Wegen spielt es Bewegungen ab: a.akt = Name, a.at = Zeit darin, a.ad = Dauer. Liste mit [Häufigkeit, Dauer von, bis].
+   Neue Bewegung: hier eintragen, in der Pose-Funktion der Tierart beschreiben, im Testhof erscheint der Knopf von selbst. */
+const BEW={
+ hen:{picken:[5,2.6,5],scharren:[3,2.6,3.6],gucken:[2.5,1.6,3.4],putzen:[1.6,3,4.6],flattern:[1,1.7,2.2],staubbad:[.8,5.5,8],schuetteln:[.9,1,1.2]},
+ cow:{grasen:[6,8,15],kauen:[2.6,4,8],umsehen:[1.6,3,5],fliegen:[1.4,3,4.5],lecken:[1.1,4,5.5],muhen:[.8,2.8,3.2],liegen:[1,16,28],hopsen:[.3,2.4,2.4]},
+ pigB:{wuehlen:[3.4,4,8],schnuppern:[2,2.4,4],liegen:[1.1,8,15],sitzen:[1,3.5,6],kratzen:[1.1,3,4],hopsen:[.7,1.9,1.9],schuetteln:[.7,1.1,1.3],suhlen:[0,11.4,11.4]},
+ pigT:{wuehlen:[6,5,9],schnuppern:[3,2.4,4],liegen:[.9,8,15],sitzen:[.7,3.5,6],kratzen:[.9,3,4],hopsen:[.5,1.9,1.9],schuetteln:[.6,1.1,1.3],suhlen:[0,11.4,11.4]}};
+const ZI=new Float32Array(24),OV=new Float32Array(24),PF=new Float32Array(24);
+const huell=(t,d,a=.35,b=a)=>Math.min(sst(0,a,t),1-sst(d-b,d,t)),bruch=x=>x-Math.floor(x);
+function starte(a,kind,name){const B=BEW[kind];if(!B[name])return;a.akt=name;a.at=0;a.ad=rr(B[name][1],B[name][2]);a.dir=Math.random()<.5?-1:1;a.tk=0;a.zufall=Math.random()*9}
+function waehle(P,a){const B=BEW[P.kind];let s=0;for(const k in B)if(k!==a.vor)s+=B[k][0];let r=Math.random()*s;for(const k in B){if(k===a.vor)continue;r-=B[k][0];if(r<=0&&B[k][0]){a.vor=k;return starte(a,P.kind,k)}}}
+// Tagesablauf: ein paar Bewegungen, dann ein neuer Platz. Liefert true, solange das Tier läuft
+function lebe(P,a,n,dt,v,turn){
+ if(a.akt){a.at+=dt;if(a.at>=a.ad){const w=a.akt;a.akt=null;a.q--;a.wait=rr(.1,.6);if(P.kind==='pigT'&&w==='wuehlen'&&Math.random()<.3)starte(a,P.kind,'hopsen')}return false}
+ if(a.wait>0){a.wait-=dt;return false}
+ if(a.q>0){waehle(P,a);return false}
+ if(!a.unter){const m=P.info.mud;a.toMud=!!m&&Math.random()<.3&&!P.A.some((b,i)=>i<n&&b!==a&&(b.akt==='suhlen'||b.toMud));a.gt=0;
+  if(a.toMud){const w=rr(0,TAU),r=m.r*.25;a.tx=m.x+Math.cos(w)*r;a.tz=m.z+Math.sin(w)*r}else if(!ziel(P,a,n)){a.q=1;return false}
+  a.unter=true;a.eilig=P.kind==='hen'&&Math.random()<.18}
+ const g=gehe(P,a,n,v*(a.eilig?2.1:1),turn,dt);
+ if(!g){a.unter=false;a.q=1+(Math.random()*2.4|0);a.wait=.15;if(a.toMud&&Math.hypot(a.tx-a.x,a.tz-a.z)<.6)starte(a,P.kind,'suhlen');a.toMud=false}
+ return g===1}
+// Zum Schlafplatz gehen; true, sobald das Tier dort ist
+function insBett(P,a,sp,v,turn,dt,liegt0){a.akt=null;a.unter=a.toMud=false;a.q=1;const dx=sp.x-a.x,dz=sp.z-a.z,d=Math.hypot(dx,dz);
+ if(d>.07&&!liegt0){const s=Math.min(d,v*dt);a.x+=dx/d*s;a.z+=dz/d*s;a.yaw=dampA(a.yaw,Math.atan2(dx,dz),turn,dt);return false}a.yaw=dampA(a.yaw,P.info.yaw,1.5,dt);return true}
+// Schrittzähler aus der wirklich gelaufenen Strecke (cy = Meter je Schrittfolge): die Füße rutschen nicht
+function schreite(a,dt,cy,ein){const d=a.lx===undefined?0:Math.hypot(a.x-a.lx,a.z-a.lz);a.lx=a.x;a.lz=a.z;const v=dt>0?d/dt:0;a.ph+=Math.min(d,.2)/cy;a.walk=damp(a.walk,ein||v>.12?clamp(v/.35,0,1):0,8,dt)}
+let SW=0,LI=0;   // Beinschwung und Anheben für Phase u (0..1), st = Anteil am Boden
+function schritt(u,A,st){u=bruch(u);if(u<st){SW=A*(1-2*u/st);LI=0}else{const k=(u-st)/(1-st);SW=-A*Math.cos(k*PI);LI=Math.sin(k*PI)}}
+function gleite(a,rate,dt){const p=a.p||(a.p=new Float32Array(24)),k=1-Math.exp(-rate*dt);for(let i=0;i<24;i++){p[i]+=(ZI[i]-p[i])*k;PF[i]=p[i]+OV[i]}}
+const zwinker=(a,dt)=>{a.bz=(a.bz===undefined?rr(1,4):a.bz)-dt;if(a.bz<0)a.bz=rr(1.8,5.5);return a.bz<.13};
+// Teil an Körpermatrix _M2 hängen
+const teil=(m,i,x,y,z,rx,ry,rz,sx=1,sy=1,sz=1)=>{_M.compose(_P.set(x,y,z),_Q.setFromEuler(_E.set(rx,ry,rz,'YXZ')),_S.set(sx,sy,sz));_M.premultiply(_M2);m.setMatrixAt(i,_M)};
+// Körper um den Punkt (0, py) neigen (rx = Nase runter, rz = Seite) und in die Welt stellen
+function rumpf(a,sc,py,dy,rx,rz,sx=1,sy=1,sz=1,ry=0){_M2.compose(_P.set(a.x,(py+dy)*sc,a.z),_Q.setFromEuler(_E.set(rx,a.yaw+ry,rz,'YXZ')),_S.set(sc*sx,sc*sy,sc*sz));_M.makeTranslation(0,-py,0);_M2.multiply(_M)}
+
+/* Krümel: Matschspritzer, Erde, Staub, Federn. Ein gemeinsamer Vorrat kleiner Kugeln */
+const KR={m:null,L:[],i:0,N:110};
+function kruemel(x,y,z,vx,vy,vz,s,col,life,art=0){const k=KR.L[KR.i=(KR.i+1)%KR.N];k.x=x;k.y=y;k.z=z;k.vx=vx;k.vy=vy;k.vz=vz;k.s=s;k.t=0;k.d=life;k.a=art;k.c=col}
+const F_MATSCH=new THREE.Color('#4b2f1f'),F_ERDE=new THREE.Color('#7a5638'),F_STAUB=new THREE.Color('#c9ab7e'),F_GRAS=new THREE.Color('#5f9a3c'),F_FEDER=new THREE.Color('#fbf6ea');
+function updKruemel(dt){let n=0;for(const k of KR.L){if(k.t>=k.d)continue;k.t+=dt;const u=k.t/k.d;if(k.a===1){k.vx*=1-2*dt;k.vz*=1-2*dt;k.vy*=1-2*dt}else if(k.a===2){k.vy=damp(k.vy,-.35,4,dt);k.vx=damp(k.vx,Math.sin(k.t*5+k.s*90)*.3,4,dt)}else k.vy-=7*dt;
+  k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;if(k.y<.02){k.y=.02;k.vx=k.vz=0;k.vy=0}const s=k.s*(k.a===1?(.5+1.1*u)*(1-sst(.45,1,u)):1-sst(.75,1,u)),f=k.a===2;
+  _M.compose(_P.set(k.x,k.y,k.z),_Q.setFromEuler(_E.set(f?k.t*3:0,k.t*2,f?.6:0)),_S.set(s*(f?1.6:1),s*(f?.18:.85),s));KR.m.setMatrixAt(n,_M);KR.m.setColorAt(n++,k.c)}
+ setCount(KR.m,n);if(n)KR.m.instanceColor.needsUpdate=true}
+// Spritzer rundum, bei vorn!==null nur in diese Richtung
+function spritz(a,sc,n,col,s,v,y,vorn=null,r=.3,art=0){for(let i=0;i<n;i++){const w=vorn===null?rr(0,TAU):a.yaw+vorn+rr(-.5,.5),q=v*rr(.5,1.1);kruemel(a.x+Math.sin(w)*r*sc,y*sc,a.z+Math.cos(w)*r*sc,Math.sin(w)*q,rr(.7,1.5)*v*(art===1?.35:1),Math.cos(w)*q,s*rr(.6,1.2)*sc,col,rr(.5,.95)*(art?1.5:1),art)}}
+
+/* HUHN: 0 Neigung, 1 Rollen, 2 Höhe, 3/4 Flügel links/rechts, 5 Kopf runter, 6 Kopf drehen, 7 Kopf schief, 8 Kopf vor, 9 Hals hoch, 10 Hocken, 11/12 Beine, 13 Aufplustern */
+function poseHuhn(P,h,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=h.at,e=h.akt?huell(t,h.ad):0,sc=h.sc*CFG.henScale;let zu=zwinker(h,dt),rate=11;
+ if(h.walk>.05){const w=h.walk,k=bruch(h.ph*2);OV[8]=.05*w*(k<.65?1-2*k/.65:-1+2*(k-.65)/.35);OV[1]=.07*Math.sin(h.ph*TAU)*w;OV[2]=.022*Math.abs(Math.sin(h.ph*TAU))*w;OV[3]=OV[4]=h.eilig?w*(.55+.25*Math.sin(clk*22)):0;ZI[0]=h.eilig?.22*w:0;ZI[9]=h.eilig?.05:.015;
+  for(let l=0;l<2;l++){schritt(h.ph+l*.5,.62,.6);OV[11+l]=SW*w}}
+ if(asleep==='da'){ZI[10]=1;ZI[13]=.1+.02*Math.sin(clk*1.5+h.ph0);ZI[5]=.3;ZI[6]=.5*h.rs;ZI[9]=-.07;zu=h.p&&h.p[10]>.6;rate=3}
+ else switch(h.akt){
+  case'picken':{const z=t*2.3+h.zufall,ser=bruch(z/5)<.72,k=bruch(z),down=ser?sst(.1,.3,k)*(1-sst(.42,.62,k)):0;ZI[0]=(ser?.5:.05)*e;ZI[5]=(ser?.45:-.1)*e;OV[0]=.36*down*e;OV[5]=.42*down*e;ZI[6]=ser?0:.6*h.dir*Math.sin(z);if(down>.95&&h.tk!==Math.floor(z)){h.tk=Math.floor(z);spritz(h,sc,2,F_ERDE,.016,.5,.03,0,.42)}break}
+  case'scharren':{const z=t/.36,j=Math.floor(z),k=bruch(z),phase=bruch(t/1.75),an=phase<.62?1:0,l=Math.floor(t/1.75)%2;ZI[0]=(an?.22:.6)*e;ZI[5]=(an?.25:.55)*e;if(an){OV[11+l]=(k<.35?lerp(0,.75,k/.35):lerp(.75,-.95,sst(.35,.6,k))*(1-sst(.75,1,k)))*e;OV[2]=.03*Math.sin(k*PI)*e;OV[1]=(l?.1:-.1)*e;if(k>.45&&h.tk!==j){h.tk=j;spritz(h,sc,5,F_ERDE,.026,1.3,.05,PI,.12)}}else{OV[0]=.25*Math.max(0,Math.sin(t*17))*e;OV[5]=.3*Math.max(0,Math.sin(t*17))*e}break}
+  case'gucken':{h.lt-=dt;if(h.lt<=0){h.lt=rr(.3,.9);h.lk=rr(-1.1,1.1);h.ls=rr(-.4,.4)}ZI[6]=h.lk*e;ZI[7]=(h.ls||0)*e;ZI[9]=.045*e;ZI[0]=-.08*e;rate=16;break}
+  case'putzen':{const s=h.dir,k=Math.sin(t*16)*(bruch(t*.7)<.7?1:0);ZI[6]=2.2*s*e;ZI[5]=.55*e;ZI[7]=.25*s*e;ZI[s>0?3:4]=.5*e;ZI[13]=.05*e;OV[5]=.13*k*e;OV[6]=.1*k*e;zu=zu||e>.8&&bruch(t*.35)<.5;break}
+  case'flattern':{const f=huell(t,h.ad,.25,.45);ZI[0]=-.42*e;ZI[9]=.06*e;OV[3]=OV[4]=(.95+.85*Math.sin(t*30))*f;OV[2]=.13*Math.abs(Math.sin(t*5.2))*f;ZI[5]=.2*e;for(const l of[11,12])OV[l]=-.35*f*Math.abs(Math.sin(t*5.2));if(t>.4&&!h.tk){h.tk=1;spritz(h,sc,4,F_FEDER,.05,.7,.35,null,.2,2);spritz(h,sc,5,F_STAUB,.06,.8,.05,null,.25,1)}break}
+  case'staubbad':{const f=huell(t,h.ad,.7,1.2),b=bruch(t*.45)<.62?1:.15;ZI[10]=f;ZI[13]=.12*f;ZI[1]=.28*h.dir*f;OV[1]=.2*Math.sin(t*9)*f*b;OV[3]=(.35+.35*Math.sin(t*21))*f*b;OV[4]=(.35+.35*Math.sin(t*21+1.5))*f*b;ZI[6]=.8*h.dir*f;ZI[7]=.4*h.dir*f;OV[11]=.35*Math.sin(t*14)*f*b;zu=zu||f>.8;if(b===1&&f>.5&&t-h.tk>.16){h.tk=t;spritz(h,sc,2,F_STAUB,.075,.75,.08,null,.25,1)}break}
+  case'schuetteln':{ZI[13]=.14*e;OV[1]=.22*Math.sin(t*36)*e;OV[6]=.3*Math.sin(t*36+.8)*e;OV[3]=OV[4]=.3*e;if(t>.35&&!h.tk){h.tk=1;spritz(h,sc,3,F_STAUB,.05,.7,.3,null,.2,1);spritz(h,sc,1,F_FEDER,.045,.5,.35,null,.2,2)}break}}
+ gleite(h,rate,dt);h.sit=PF[10];const B=HEN,p=PF,pf=1+p[13],hk=h.sit;
+ rumpf(h,sc,.2,p[2]-.135*hk,p[0],p[1],pf,1+p[13]*.6,1+p[13]*.5);B.body.setMatrixAt(i,_M2);
+ const c=HT[h.tint];_C.setRGB(c[0],c[1],c[2]);B.body.setColorAt(i,_C);B.head.setColorAt(i,_C);B.lid.setColorAt(i,_C);
+ for(let s=0;s<2;s++){const q=s?-1:1,f=Math.max(0,p[3+s]);teil(B.wing,i*2+s,q*.165,.385,.02,-.25*Math.min(1,f),0,q*f,1,1+.38*Math.min(1.2,f),1+.1*f);B.wing.setColorAt(i*2+s,_C)}
+ for(let l=0;l<2;l++)teil(B.leg,i*2+l,l?-.06:.06,.17,0,-p[11+l]-p[0]*.9,0,0,1,Math.max(.05,1-hk*.9),1);
+ teil(B.head,i,0,.42+p[9],.13+p[8],p[5],p[6],p[7],1/pf,1,1);B.lid.setMatrixAt(i,zu?_M:M_NULL);
+ blob(h.x,h.z,.42*sc,.5*sc,h.yaw)}
+function updHenPen(P,dt,base){const n=Math.min(P.n,ACAP.hen-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
+ for(let i=0;i<n;i++){const h=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,h,sleepSpot(P.info,i,n,'hen'),1.1,8,dt,h.sit>.4)?'da':null;else if(h.sit>.35&&!h.akt)h.wait=Math.max(h.wait,.1);
+  if(!P.asleep)ein=lebe(P,h,n,dt,h.v,10);schreite(h,dt,.56,ein);poseHuhn(P,h,base+i,dt,da)}return base+n}
 function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3)return;for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
  _M.compose(_P.set(hx+.25*s0*3*Math.sin(k*5+i)+k*s0,hy+k*1.2*s0*3,hz),WORLD.camera.quaternion,_S.set(s,s,s));Z.setMatrixAt(zN++,_M)}}
-function updCowPen(P,dt,base){const pen=P.info,n=Math.min(P.n,ACAP.cow-base),asleep=P.asleep,B=COW,CS=CFG.cowScale,A=P.A;if(n<=0)return base;if(!asleep)platz(P,n,dt);
- for(let i=0;i<n;i++){const c=A[i],ii=base+i;
-  if(asleep){const sp=sleepSpot(pen,i,n,'cow'),dx=sp.x-c.x,dz=sp.z-c.z,d=Math.hypot(dx,dz);
-   if(d>.06&&c.lie<.3){const s=Math.min(d,.75*dt);c.x+=dx/d*s;c.z+=dz/d*s;c.yaw=dampA(c.yaw,Math.atan2(dx,dz),4,dt);c.walk=damp(c.walk,1,4,dt)}
-   else{c.walk=damp(c.walk,0,5,dt);c.yaw=dampA(c.yaw,pen.yaw,1.5,dt);c.lie=damp(c.lie,1,1.2,dt)}c.graze=damp(c.graze,0,2,dt);c.look=damp(c.look,0,2,dt)}
-  else{c.lie=damp(c.lie,0,1.5,dt);if(c.lie>.2){c.walk=0}
-   else if(c.wait>0){c.wait-=dt;c.walk=damp(c.walk,0,5,dt);c.graze=damp(c.graze,c.gz?1:0,1.6,dt);c.lt-=dt;if(c.lt<=0){c.lt=rr(2,5);c.gz=Math.random()<.65;c.lk=c.gz?0:rr(-.7,.7)}
-    c.look=damp(c.look,c.lk,2,dt);if(c.wait<=0){if(c.graze>.35){c.gz=false;c.wait=.15}else if(!ziel(P,c,n))c.wait=rr(2,5)}}
-   else{const g=gehe(P,c,n,.62,2.2,dt);if(!g){c.wait=rr(5,13);c.lt=0}c.walk=damp(c.walk,g===1?1:0,4,dt)
-    c.graze=damp(c.graze,0,3,dt);c.look=damp(c.look,0,2,dt)}}
-  c.ph+=dt*5*c.walk;const lie=c.lie,cs=c.sc*CS,bob=(Math.abs(Math.sin(c.ph))*.025*c.walk-.45*lie)*cs;
-  _M2.compose(_P.set(c.x,bob,c.z),_Q.setFromAxisAngle(_Y,c.yaw),_S.set(cs,cs,cs));
-  if(c.v){if(CN.b<ACAP.cow)B.bodyB.setMatrixAt(CN.b++,_M2)}else if(CN.a<ACAP.cow)B.bodyA.setMatrixAt(CN.a++,_M2);
-  // Hals senkt sich zum Grasen, der Kopf hängt daran
-  const gr=c.graze*c.graze*(3-2*c.graze),na=lerp(-.62,.8,gr)+lie*.12+.03*Math.sin(clk*.9+i)+.05*Math.sin(c.ph*2)*c.walk,ha=lerp(.16,.98,gr)+lie*.12+gr*.07*Math.sin(clk*5+i*2);
-  _M.makeRotationFromEuler(_E.set(na,c.look*.45+lie*.2,0,'YXZ'));_M.setPosition(0,1.12,.6);_M.premultiply(_M2);B.neck.setMatrixAt(ii,_M);
-  _MN.makeRotationFromEuler(_E.set(ha-na,c.look*.6+lie*.15,lie*.12,'YXZ'));_MN.setPosition(0,.05,.45);_MN.premultiply(_M);B.head.setMatrixAt(ii,_MN);
-  for(let l=0;l<4;l++){const sw=Math.sin(c.ph+((l===0||l===3)?0:PI))*.42*c.walk,fx=l%2?-.25:.25,fz=l<2?.52:-.56;_M.compose(_P.set(fx,.64,fz),_Q.setFromAxisAngle(_X,-sw),_S.set(1,Math.max(.02,1-lie*.98),1));_M.premultiply(_M2);B.leg.setMatrixAt(ii*4+l,_M)}
-  c.flick-=dt;if(c.flick<=0)c.flick=rr(2,6);const fl=c.flick<.5?Math.sin(c.flick*25)*.5:0;
-  _M.makeRotationFromEuler(_E.set(.12+lie*1.0,0,(Math.sin(clk*2.2+c.ph0)*.3+fl)*(1-lie*.8)));_M.setPosition(0,1.36,-.82);_M.premultiply(_M2);B.tail.setMatrixAt(ii,_M);
-  if(lie>.7)zzz(c.x+Math.sin(c.yaw)*1.25*cs,1.15*cs,c.z+Math.cos(c.yaw)*1.25*cs,i,.34*cs*sst(.7,1,lie));
-  blob(c.x,c.z,1.05*cs,1.9*cs,c.yaw)}
- return base+n}
-// Schweine: laufen, wühlen (Rüssel am Boden, Trüffelschwein öfter), suhlen (Seitenlage im Schlamm, werden dabei dunkel), schlafen auf der Seite.
-// Ferkel (kleiner, flinker) wuseln hinter der Mutter her und machen mit.
-function updPigPen(P,dt,base){const pen=P.info,n=P.n,tot=Math.min(P.A.length,n+P.np,ACAP.pig-base),asleep=P.asleep,PS=CFG.pigScale,A=P.A,truf=P.kind==='pigT',B=PIG;if(tot<=0)return base;
- if(!asleep)platz(P,Math.min(n,tot),dt);
- for(let i=0;i<tot;i++){const g=A[i],small=i>=n,ii=base+i,mom=small&&n>0?A[(i-n)%n]:null;
-  if(asleep){let sx,sz;if(mom){sx=mom.tx+Math.cos(mom.yaw)*(.55+.3*(i-n))*PS;sz=mom.tz-Math.sin(mom.yaw)*(.55+.3*(i-n))*PS}else{const sp=sleepSpot(pen,i,n,P.kind);sx=sp.x;sz=sp.z}
-   g.tx=sx;g.tz=sz;const dx=sx-g.x,dz=sz-g.z,d=Math.hypot(dx,dz);
-   if(d>.08&&g.side<.3){const s=Math.min(d,(small?1:.6)*dt);g.x+=dx/d*s;g.z+=dz/d*s;g.yaw=dampA(g.yaw,Math.atan2(dx,dz),5,dt);g.walk=damp(g.walk,1,5,dt)}
-   else{g.walk=damp(g.walk,0,5,dt);g.yaw=dampA(g.yaw,pen.yaw,1.5,dt);g.side=damp(g.side,1,1.2,dt)}g.root=damp(g.root,0,3,dt);g.mud=Math.max(0,g.mud-dt*.01);g.mode='sleep'}
-  else{g.modeT-=dt;
-   if(mom){if(g.modeT<=0||g.mode==='sleep'){g.modeT=rr(.6,1.8);const k=(i-n+1),bx=mom.x-Math.sin(mom.yaw)*.8*PS+Math.cos(mom.yaw)*(k-1.5)*.45*PS,bz=mom.z-Math.cos(mom.yaw)*.8*PS-Math.sin(mom.yaw)*(k-1.5)*.45*PS;
-     g.tx=clamp(bx+rr(-.3,.3),pen.x0,pen.x1);g.tz=clamp(bz+rr(-.3,.3),pen.z0,pen.z1)}
-    const far=Math.hypot(g.tx-g.x,g.tz-g.z)>.12;g.mode=far?'walk':mom.mode==='wallow'?'wallow':mom.mode==='root'?'root':'idle'}
-   else if(g.mode!=='walk'&&g.modeT<=0){g.toMud=!!pen.mud&&Math.random()<(truf?.08:.3)&&!A.some((b,q)=>q<n&&b!==g&&(b.mode==='wallow'||b.toMud&&b.mode==='walk'));
-    if(g.toMud){const a=rr(0,TAU),r=pen.mud.r*.4;g.tx=pen.mud.x+Math.cos(a)*r;g.tz=pen.mud.z+Math.sin(a)*r}else if(!ziel(P,g,n)){g.mode='idle';g.modeT=rr(1.5,3.5)}
-    if(g.toMud||g.modeT<=0){g.gt=0;g.mode='walk'}}
-   if(g.mode==='walk'){const go=gehe(P,g,n,.6,4,dt);g.walk=damp(g.walk,go===1?1:0,6,dt);if(!go){if(g.toMud&&Math.hypot(g.tx-g.x,g.tz-g.z)>.5)g.toMud=false;if(g.toMud){g.mode='wallow';g.modeT=rr(7,13)}else if(Math.random()<(truf?.65:.35)){g.mode='root';g.modeT=rr(3,7)}else{g.mode='idle';g.modeT=rr(1.5,4)}}}
-   else g.walk=damp(g.walk,0,6,dt);
-   if(g.mode==='root'&&!mom&&Math.random()<dt*.15){g.yaw+=rr(-.4,.4)}
-   g.root=damp(g.root,g.mode==='root'?1:0,4,dt);g.side=damp(g.side,g.mode==='wallow'?1:0,g.mode==='wallow'?1.6:2.5,dt);
-   g.mud=g.mode==='wallow'?Math.min(1,g.mud+dt*.25):Math.max(0,g.mud-dt*.012);
-   g.lt-=dt;if(g.lt<=0){g.lt=rr(.8,2.5);g.lk=g.mode==='idle'?rr(-.7,.7):0}g.look=damp(g.look,g.lk,4,dt)}
-  // Matrizen
-  const sc=g.sc*PS*(small?.52:1),side=g.side,roll=side*(1.25+.1*Math.sin(clk*1.4+g.ph0)*(g.mode==='wallow'?1:.2))*g.rs;
-  g.ph+=dt*(small?16:8)*g.walk;const bob=(Math.abs(Math.sin(g.ph))*.035*g.walk+.16*side)*sc;
-  _Q.setFromAxisAngle(_Y,g.yaw);_Q2.setFromAxisAngle(_Zax,roll);_Q.multiply(_Q2);_M2.compose(_P.set(g.x,bob,g.z),_Q,_S.set(sc,sc,sc));
-  if(truf){if(PN.t<ACAP.pig)B.bodyT.setMatrixAt(PN.t++,_M2)}else if(PN.b<ACAP.pig)B.bodyB.setMatrixAt(PN.b++,_M2);
-  const mf=g.mud*.85;_C.setRGB(1,1,1).lerp(MUD,mf);if(truf)B.bodyT.setColorAt(Math.max(0,PN.t-1),_C);else B.bodyB.setColorAt(Math.max(0,PN.b-1),_C);
-  _C2.copy(truf?BROWN:PINK).multiply(_C);B.head.setColorAt(ii,_C2);B.tail.setColorAt(ii,_C2);
-  _M.makeRotationFromEuler(_E.set(.55*g.root+.08*Math.sin(clk*9+g.ph0)*g.root-.12*side,g.look*(1-g.root)+.35*Math.sin(clk*6.5+g.ph0)*g.root,0,'YXZ'));_M.setPosition(0,.56-.05*g.root,.42);_M.premultiply(_M2);B.head.setMatrixAt(ii,_M);
-  for(let l=0;l<4;l++){const sw=Math.sin(g.ph+((l===0||l===3)?0:PI))*.55*g.walk+side*.25*(l<2?1:-1),fx=l%2?-.19:.19,fz=l<2?.26:-.26;_M.compose(_P.set(fx,.28,fz),_Q.setFromAxisAngle(_X,-sw),_S.set(1,1,1));_M.premultiply(_M2);B.leg.setMatrixAt(ii*4+l,_M);B.leg.setColorAt(ii*4+l,_C2)}
-  _M.makeRotationFromEuler(_E.set(.2,0,.45*Math.sin(clk*(g.walk>.3?11:4)+g.ph0)));_M.setPosition(0,.6,-.56);_M.premultiply(_M2);B.tail.setMatrixAt(ii,_M);
-  if(asleep&&side>.7&&!small)zzz(g.x+Math.sin(g.yaw)*.6*sc,.75*sc,g.z+Math.cos(g.yaw)*.6*sc,i,.3*sc*sst(.7,1,side));
-  blob(g.x,g.z,.75*sc,1.25*sc,g.yaw)}
- return base+tot}
+
+/* KUH: 0 Höhe, 1 Neigung, 2 Rollen, 3 Hals (− hoch, + runter), 4 Hals drehen, 5 Kopf (absolut), 6 Kopf drehen, 7 Kopf schief, 8–11 Beine, 12 vorn liegen, 13 hinten liegen, 14 Schwanz seitlich, 15 Schwanz heben, 16 Bauch */
+function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?huell(t,c.ad,.8):0,cs=c.sc*CFG.cowScale;let zu=zwinker(c,dt),kau=0,rate=4.5;
+ ZI[3]=-.62;ZI[5]=.16;OV[14]=.22*Math.sin(clk*1.9+c.ph0);OV[16]=.012*Math.sin(clk*1.7+c.ph0);
+ if(c.walk>.03){const w=c.walk;for(let l=0;l<4;l++){schritt(c.ph+[.25,.75,0,.5][l],.4,.64);OV[8+l]=SW*w;OV[18+l]=LI*w}OV[1]=.018*Math.sin(c.ph*2*TAU)*w;OV[2]=.03*Math.sin(c.ph*TAU)*w;OV[0]=.018*Math.sin(c.ph*2*TAU+1)*w;OV[3]=.075*Math.sin(c.ph*2*TAU+.7)*w;OV[5]=.05*Math.sin(c.ph*2*TAU+.2)*w}
+ if(asleep==='da'){ZI[12]=1;ZI[13]=c.p&&c.p[12]>.6?1:0;ZI[3]=.28;ZI[4]=.75*c.rs;ZI[5]=.62;ZI[6]=.45*c.rs;zu=c.p&&c.p[13]>.7;rate=1.9;OV[16]=.025*Math.sin(clk*1.2+c.ph0)}
+ else switch(c.akt){
+  case'grasen':{const k=bruch(t/1.5),zug=sst(.7,.8,k)*(1-sst(.82,1,k)),hoch=bruch((t+c.zufall)/7)>.8?1:0;if(hoch){ZI[3]=lerp(-.62,.25,e);ZI[5]=.35;kau=e}else{ZI[3]=lerp(-.62,.82,e);ZI[5]=lerp(.16,1.0,e);ZI[4]=.3*Math.sin(t*.62+c.zufall)*e;OV[5]=(-.16*zug+.03*Math.sin(t*11))*e;OV[7]=.12*zug*c.dir*e;if(zug>.9&&e>.9&&c.tk!==Math.floor(t/1.5)){c.tk=Math.floor(t/1.5);spritz(c,cs,2,F_GRAS,.02,.6,.12,0,1.45)}}
+   c.lauf=e>.9&&!hoch&&bruch((t+c.zufall)/5)<.22?.3:0;break}
+  case'kauen':ZI[4]=.25*Math.sin(t*.5+c.zufall)*e;kau=e;break;
+  case'umsehen':ZI[4]=.75*Math.sin(t*1.25+c.zufall)*e;ZI[6]=.5*Math.sin(t*1.25+c.zufall+.3)*e;ZI[3]=-.75;break;
+  case'fliegen':{const b=bruch(t*.55)<.4?1:0;OV[14]=1.05*Math.sin(t*5.4)*e;ZI[15]=.45*e;OV[7]=.24*Math.sin(t*17)*b*e;OV[6]=.18*Math.sin(t*17+1)*b*e;ZI[3]=-.7;const k=bruch(t*.8),l=c.dir>0?2:3;OV[8+l]=.35*Math.max(0,Math.sin(k*PI*2))*e;OV[18+l]=1.3*Math.max(0,Math.sin(k*PI*2))*e;break}
+  case'lecken':ZI[3]=-.12*e-.62*(1-e);ZI[4]=.88*c.dir*e;ZI[6]=1.3*c.dir*e;ZI[5]=.42*e+.16;OV[5]=.13*Math.sin(t*6)*e;OV[6]=.09*Math.sin(t*6+1)*e;zu=zu||e>.9;break;
+  case'muhen':{const m=sst(.5,.95,t)*(1-sst(2,2.5,t));ZI[3]=lerp(-.62,-.38,m);ZI[5]=lerp(.16,-.5,m);OV[5]=.022*Math.sin(t*38)*m;OV[16]=.05*m;ZI[15]=.35*m;zu=zu||m>.7;rate=6;break}
+  case'liegen':{const f=sst(.1,1.1,t)*(1-sst(c.ad-1.1,c.ad-.1,t)),h=sst(.8,1.9,t)*(1-sst(c.ad-2.1,c.ad-1.1,t));ZI[12]=f;ZI[13]=h;const r=f*h;ZI[3]=lerp(-.62,-.42,r)+.35*(f-r);ZI[4]=.35*Math.sin(t*.3+c.zufall)*r;kau=r;zu=zu||r>.9&&bruch(t*.12)<.55;rate=9;break}
+  case'hopsen':{const k=bruch(t/.8),l=Math.sin(k*PI),f=huell(t,c.ad,.2);OV[0]=.24*l*f;OV[1]=.26*Math.sin(k*TAU)*f;OV[8]=OV[9]=.55*l*f;OV[10]=OV[11]=-.8*sst(.35,.75,k)*(1-sst(.8,1,k))*f;ZI[15]=1.5*f;OV[7]=.15*Math.sin(t*8)*f;ZI[3]=-.75;break}}
+ if(c.akt!=='grasen')c.lauf=0;if(kau){const k=t*6.2;OV[7]+=.05*Math.sin(k)*kau;OV[6]+=.045*Math.cos(k)*kau;OV[5]+=.022*Math.sin(k*2)*kau}
+ gleite(c,rate,dt);const p=PF,B=COW,f=clamp(p[12],0,1),h=clamp(p[13],0,1);c.lie=Math.max(f,h);
+ rumpf(c,cs,.8,p[0]-.215*(f+h),p[1]+.4*(f-h),p[2]+.07*f*h*c.rs,1+p[16],1+p[16],1);
+ if(c.v){if(CN.b<ACAP.cow)B.bodyB.setMatrixAt(CN.b++,_M2)}else if(CN.a<ACAP.cow)B.bodyA.setMatrixAt(CN.a++,_M2);
+ for(let l=0;l<4;l++){const v=l<2,k=v?f:h,s=l%2?-1:1;teil(B.leg,i*4+l,s*(.25+.13*k),.64-.03*k,(v?.52:-.56)+(v?.02:.06)*k,-(p[8+l]*(1-k)+(v?1.46:1.42)*k),0,s*.1*k,1,(1-.13*p[18+l])*(1-.22*k),1)}
+ teil(B.tail,i,0,1.36,-.82,.12+p[15]+.75*h,0,p[14]*(1-.5*h));
+ _M.makeRotationFromEuler(_E.set(p[3],p[4],0,'YXZ'));_M.setPosition(0,1.12,.6);_M.premultiply(_M2);B.neck.setMatrixAt(i,_M);
+ _MN.makeRotationFromEuler(_E.set(p[5]-p[3],p[6],p[7],'YXZ'));_MN.setPosition(0,.05,.45);_MN.premultiply(_M);B.head.setMatrixAt(i,_MN);B.lid.setMatrixAt(i,zu?_MN:M_NULL);
+ if(asleep&&h>.8)zzz(c.x+Math.sin(c.yaw+.5*c.rs)*1.25*cs,1.1*cs,c.z+Math.cos(c.yaw+.5*c.rs)*1.25*cs,i,.34*cs);
+ blob(c.x,c.z,1.05*cs,1.9*cs,c.yaw)}
+function updCowPen(P,dt,base){const n=Math.min(P.n,ACAP.cow-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
+ for(let i=0;i<n;i++){const c=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,c,sleepSpot(P.info,i,n,'cow'),.75,4,dt,c.lie>.25)?'da':null;
+  else if(c.lie>.15&&!c.akt){c.wait=.2}else{ein=lebe(P,c,n,dt,.62,2.2);if(c.lauf&&!voraus(P,c,n,Math.sin(c.yaw),Math.cos(c.yaw))){c.x+=Math.sin(c.yaw)*c.lauf*dt;c.z+=Math.cos(c.yaw)*c.lauf*dt}}
+  schreite(c,dt,.72,ein);poseKuh(P,c,base+i,dt,da)}return base+n}
+
+/* SCHWEIN: 0 Höhe, 1 Neigung, 2 Rollen, 3 Kopf runter, 4 Kopf drehen, 5 Kopf schief, 6–9 Beine, 10 vorn liegen, 11 hinten liegen, 12 Bauch, 13 seitlich, 18–21 Beine heben
+   Suhlen: hinknien, auf die Seite, auf den Rücken und strampeln, weiter auf die andere Seite, aufstehen und schütteln */
+function poseSchwein(P,g,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=g.at,e=g.akt?huell(t,g.ad,.4):0,sc=g.sc*CFG.pigScale,truf=P.kind==='pigT',B=PIG;let zu=zwinker(g,dt),rate=8,roll=0,wedel=g.walk>.3?9:3.5,wa=.35;
+ OV[12]=.012*Math.sin(clk*2.1+g.ph0);
+ if(g.walk>.03){const w=g.walk;for(let l=0;l<4;l++){schritt(g.ph+(l===0||l===3?0:.5),.55,.56);OV[6+l]=SW*w;OV[18+l]=LI*w}OV[0]=.03*Math.abs(Math.sin(g.ph*TAU))*w;OV[2]=.05*Math.sin(g.ph*TAU)*w;OV[3]=.06*Math.sin(g.ph*2*TAU)*w;OV[1]=.02*Math.sin(g.ph*2*TAU+1)*w}
+ let matsch=false;
+ if(asleep==='da'){ZI[2]=1.38*g.rs;ZI[0]=-.17;ZI[12]=.02;ZI[6]=ZI[7]=.35;ZI[8]=ZI[9]=-.15;ZI[3]=.12;OV[12]=.03*Math.sin(clk*1.5+g.ph0);OV[3]=.03*Math.sin(clk*1.5+g.ph0);zu=Math.abs(g.p?g.p[2]:0)>.8;rate=2.2;wa=.08}
+ else switch(g.akt){
+  case'wuehlen':{const k=bruch(t/2.1),wurf=sst(.78,.86,k)*(1-sst(.9,1,k));ZI[1]=.14*e;ZI[3]=.8*e;OV[3]=(.07*Math.sin(t*13)-.75*wurf)*e;ZI[4]=.38*Math.sin(t*1.7+g.zufall)*e;OV[4]=.07*Math.sin(t*13+1)*e;OV[0]=.012*Math.sin(t*13)*e;OV[6]=.12*Math.sin(t*3)*e;OV[7]=-.12*Math.sin(t*3)*e;wedel=8;const q=Math.floor(t/.3);if(e>.8&&wurf<.1&&g.tk!==q){g.tk=q;spritz(g,sc,2,F_ERDE,.028,.7,.06,0,.95)}if(wurf>.9&&g.tw!==Math.floor(t/2.1)){g.tw=Math.floor(t/2.1);spritz(g,sc,6,F_ERDE,.036,1.3,.35,0,.95)}break}
+  case'schnuppern':ZI[3]=-.32*e;ZI[4]=.6*Math.sin(t*1.5+g.zufall)*e;OV[3]=.045*Math.sin(t*22)*(bruch(t*1.2)<.6?1:0)*e;ZI[1]=-.05*e;break;
+  case'liegen':{const v=sst(.05,.7,t)*(1-sst(g.ad-.6,g.ad,t)),h=sst(.45,1.2,t)*(1-sst(g.ad-1,g.ad-.4,t));ZI[10]=v;ZI[11]=h;ZI[3]=.22*h;ZI[4]=.3*g.dir*h;OV[12]=.022*Math.sin(t*1.8)*h;zu=zu||h>.9&&bruch(t*.1+g.zufall)<.7;rate=11;wa=.2;break}
+  case'sitzen':case'kratzen':{const f=huell(t,g.ad,.6),s=g.dir;ZI[1]=-.5*f;ZI[0]=-.09*f;ZI[6]=ZI[7]=-.5*f;ZI[11]=.85*f;ZI[3]=.3*f;ZI[4]=.45*Math.sin(t*.9+g.zufall)*f;rate=9;
+   if(g.akt==='kratzen'){const l=s>0?8:9,b=bruch(t*.6)<.75?f:f*.3;ZI[2]=.2*s*f;ZI[4]=-.35*s*f;ZI[5]=.38*s*f;g.kr=l;OV[l]=(1.0+.34*Math.sin(t*27))*b;OV[2]=.03*Math.sin(t*27)*b;OV[5]+=.04*Math.sin(t*27)*b;zu=zu||f>.8}break}
+  case'hopsen':{const k=bruch(t/.6),l=Math.sin(k*PI),f=huell(t,g.ad,.15);OV[0]=.26*l*f;OV[1]=.2*Math.cos(k*PI)*-1*f;OV[6]=OV[7]=.7*l*f;OV[8]=OV[9]=-.7*l*f;OV[12]=(l<.15?.07:-.02)*f;ZI[3]=-.2*f;g.yaw+=g.dir*3.3*l*f*dt;wedel=16;wa=.6;zu=zu||l>.4;if(k<.12&&g.tk!==Math.floor(t/.6)){g.tk=Math.floor(t/.6);spritz(g,sc,4,F_STAUB,.07,.7,.05,null,.3,1)}break}
+  case'schuetteln':OV[2]=.2*Math.sin(t*34)*e;OV[5]=.35*Math.sin(t*34+.9)*e;wedel=20;wa=.7;zu=zu||e>.5;if(g.mud>.2&&t-g.tk>.09&&e>.4){g.tk=t;spritz(g,sc,2,F_MATSCH,.035,1.7,.6)}break;
+  case'suhlen':{matsch=true;const l=sst(0,.9,t)*(1-sst(9.1,10,t)),s=g.dir,ob=sst(3.9,4.8,t)*(1-sst(7.2,8.1,t)),sh=sst(10,10.2,t)*(1-sst(11,11.4,t));
+   ZI[10]=ZI[11]=sst(0,.8,t)*(1-sst(1,1.7,t))+sst(8.3,8.9,t)*(1-sst(9.1,9.9,t));ZI[0]=-.2*sst(.9,1.8,t)*(1-sst(8.3,9,t));
+   roll=s*(1.42*sst(1,2,t)+(PI-1.42)*sst(3.7,4.7,t)+(PI-1.42)*sst(7.1,8,t)+1.42*sst(8.2,9,t));
+   const reib=sst(1.9,2.3,t)*(1-sst(8,8.3,t));OV[2]=reib*(ob*.38*Math.sin(t*4.6)+(1-ob)*.17*Math.sin(t*6));OV[13]=reib*.09*Math.sin(t*(ob>.5?4.6:6)+1);
+   for(let q=0;q<4;q++)OV[6+q]=ob*(.6*Math.sin(t*8.5+[0,PI,PI*.6,PI*1.6][q]))+(1-ob)*reib*.3*Math.sin(t*5+q*1.7);
+   ZI[3]=.25*l-.45*ob;OV[4]=.28*Math.sin(t*4.6+.8)*reib;OV[5]=.12*Math.sin(t*4.6)*reib;zu=zu||reib>.6;wedel=13;wa=.6;OV[2]+=.22*Math.sin(t*34)*sh;OV[5]+=.35*Math.sin(t*34+.9)*sh;
+   if((reib>.5&&t-g.tk>.17)||(sh>.4&&t-g.tk>.08)){g.tk=t;spritz(g,sc,sh>.4?3:2,F_MATSCH,.045,sh>.4?1.8:1.25,sh>.4?.6:.12,null,.45)}rate=9;break}}
+ g.mud=matsch?Math.min(1,g.mud+dt*.2):Math.max(0,g.mud-dt*(asleep?.01:.012));
+ gleite(g,rate,dt);const p=PF,v=clamp(p[10],0,1),h=clamp(p[11],0,1);g.side=matsch&&t>.3&&t<9.8?1:Math.max(v*h,Math.min(1,Math.abs(p[2])/1.2));
+ const nied=.065*(v+(g.akt==='sitzen'||g.akt==='kratzen'?0:h)),sl=p[13]*sc,gx=g.x,gz=g.z;if(sl){g.x+=Math.cos(g.yaw)*sl;g.z-=Math.sin(g.yaw)*sl}
+ rumpf(g,sc,.52,p[0]-nied,p[1]+.18*(v-(g.akt==='sitzen'||g.akt==='kratzen'?v:h)),p[2]+roll,1+p[12],1+p[12],1-p[12]*.6);g.x=gx;g.z=gz;
+ const mf=g.mud*.85;_C.setRGB(1,1,1).lerp(MUD,mf);if(truf){if(PN.t<ACAP.pig){B.bodyT.setColorAt(PN.t,_C);B.bodyT.setMatrixAt(PN.t++,_M2)}}else if(PN.b<ACAP.pig){B.bodyB.setColorAt(PN.b,_C);B.bodyB.setMatrixAt(PN.b++,_M2)}
+ _C2.copy(truf?BROWN:PINK).multiply(_C);
+ for(let l=0;l<4;l++){const vo=l<2,k=vo?v:h,s=l%2?-1:1;teil(B.leg,i*4+l,s*(.19+.07*k),.28+.02*k,(vo?.26:-.26)+(vo?.02:.04)*k,-(p[6+l]+1.38*k),0,s*.12*k,1,(1-.22*p[18+l])*(1-.1*k),1);B.leg.setColorAt(i*4+l,_C2)}
+ teil(B.tail,i,0,.6,-.56,.2,0,wa*Math.sin(clk*wedel+g.ph0));B.tail.setColorAt(i,_C2);
+ teil(B.head,i,0,.56-.03*Math.max(0,p[3]),.42,p[3],p[4],p[5]);B.head.setColorAt(i,_C2);B.lid.setMatrixAt(i,zu?_M:M_NULL);B.lid.setColorAt(i,_C2);
+ if(asleep==='da'&&g.side>.8)zzz(g.x+Math.sin(g.yaw)*.6*sc,.75*sc,g.z+Math.cos(g.yaw)*.6*sc,i,.3*sc);
+ blob(g.x,g.z,.75*sc,1.25*sc,g.yaw)}
+function updPigPen(P,dt,base){const n=Math.min(P.n,ACAP.pig-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
+ for(let i=0;i<n;i++){const g=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,g,sleepSpot(P.info,i,n,P.kind),.6,5,dt,g.side>.3)?'da':null;
+  else if(g.side>.2&&!g.akt)g.wait=.2;else ein=lebe(P,g,n,dt,.6,4);
+  schreite(g,dt,.58,ein);poseSchwein(P,g,base+i,dt,da)}return base+n}
+// Testhof: alle Tiere einer Art (hen, cow, pig) machen sofort diese Bewegung; ein Schwein geht zum Suhlen gleich in den Matsch
+function vorfuehren(art,name){let n=0;for(const P of PENS){if(P.area!==WORLD.area||!P.kind.startsWith(art)||P.asleep)continue;const m=P.info.mud;for(let i=0;i<P.n;i++){const a=P.A[i];if(name==='suhlen'){if(!m||i)continue;a.x=a.tx=m.x;a.z=a.tz=m.z}a.unter=a.toMud=false;a.q=1;a.lx=undefined;starte(a,P.kind,name);n++}}return n}
+const M_NULL=new THREE.Matrix4().makeScale(0,0,0);
 function updAnimals(dt,area){let hi=0,ci=0,pi=0;CN.a=CN.b=0;PN.b=PN.t=0;
  for(let k=0;k<PENS.length;k++){const P=PENS[k];if(P.area!==area||!P.n||!P.info||P.hidden)continue;
   if(P.kind==='hen')hi=updHenPen(P,dt,hi);else if(P.kind==='cow')ci=updCowPen(P,dt,ci);else pi=updPigPen(P,dt,pi)}
- setCount(HEN.body,hi);setCount(HEN.head,hi);setCount(HEN.leg,hi*2);if(hi){HEN.body.instanceColor.needsUpdate=true;HEN.head.instanceColor.needsUpdate=true}
- setCount(COW.bodyA,CN.a);setCount(COW.bodyB,CN.b);setCount(COW.head,ci);setCount(COW.neck,ci);setCount(COW.leg,ci*4);setCount(COW.tail,ci);
- setCount(PIG.bodyB,PN.b);setCount(PIG.bodyT,PN.t);setCount(PIG.head,pi);setCount(PIG.leg,pi*4);setCount(PIG.tail,pi);
- if(pi)for(const k of PIGK)PIG[k].instanceColor.needsUpdate=true}
-const PIGK=['bodyB','bodyT','head','leg','tail'];
+ setCount(HEN.body,hi);setCount(HEN.head,hi);setCount(HEN.leg,hi*2);setCount(HEN.wing,hi*2);setCount(HEN.lid,hi);if(hi){HEN.wing.instanceColor.needsUpdate=HEN.lid.instanceColor.needsUpdate=true;HEN.body.instanceColor.needsUpdate=true;HEN.head.instanceColor.needsUpdate=true}
+ setCount(COW.bodyA,CN.a);setCount(COW.bodyB,CN.b);setCount(COW.head,ci);setCount(COW.neck,ci);setCount(COW.leg,ci*4);setCount(COW.tail,ci);setCount(COW.lid,ci);
+ setCount(PIG.bodyB,PN.b);setCount(PIG.bodyT,PN.t);setCount(PIG.head,pi);setCount(PIG.leg,pi*4);setCount(PIG.tail,pi);setCount(PIG.lid,pi);
+ if(pi)for(const k of PIGK)PIG[k].instanceColor.needsUpdate=true;updKruemel(dt)}
+const PIGK=['bodyB','bodyT','head','leg','tail','lid'];
 function initAnimals(){const hg=henGeos(),cg=cowGeos(),pg=pigGeos();
- HEN.body=inst(hg.body,ACAP.hen);HEN.head=inst(hg.head,ACAP.hen);HEN.leg=inst(hg.leg,ACAP.hen*2);
- COW.bodyA=inst(cg.bodyA,ACAP.cow);COW.bodyB=inst(cg.bodyB,ACAP.cow);COW.head=inst(cg.head,ACAP.cow);COW.neck=inst(cg.neck,ACAP.cow);COW.leg=inst(cg.leg,ACAP.cow*4);COW.tail=inst(cg.tail,ACAP.cow);
- PIG.bodyB=inst(pg.bodyB,ACAP.pig);PIG.bodyT=inst(pg.bodyT,ACAP.pig);PIG.head=inst(pg.head,ACAP.pig);PIG.leg=inst(pg.leg,ACAP.pig*4);PIG.tail=inst(pg.tail,ACAP.pig);
- _C.setRGB(1,1,1);for(const m of[HEN.body,HEN.head,PIG.bodyB,PIG.bodyT,PIG.head,PIG.leg,PIG.tail])for(let i=0;i<m.instanceMatrix.count;i++)m.setColorAt(i,_C);
+ HEN.body=inst(hg.body,ACAP.hen);HEN.head=inst(hg.head,ACAP.hen);HEN.leg=inst(hg.leg,ACAP.hen*2);HEN.wing=inst(hg.wing,ACAP.hen*2);HEN.lid=inst(hg.lid,ACAP.hen);
+ COW.bodyA=inst(cg.bodyA,ACAP.cow);COW.bodyB=inst(cg.bodyB,ACAP.cow);COW.head=inst(cg.head,ACAP.cow);COW.neck=inst(cg.neck,ACAP.cow);COW.leg=inst(cg.leg,ACAP.cow*4);COW.tail=inst(cg.tail,ACAP.cow);COW.lid=inst(cg.lid,ACAP.cow);
+ PIG.bodyB=inst(pg.bodyB,ACAP.pig);PIG.bodyT=inst(pg.bodyT,ACAP.pig);PIG.head=inst(pg.head,ACAP.pig);PIG.leg=inst(pg.leg,ACAP.pig*4);PIG.tail=inst(pg.tail,ACAP.pig);PIG.lid=inst(pg.lid,ACAP.pig);
+ {const k=new PB({skin:false,tint:true,lo:-9,hi:-8});k.add(SPH(1,0,0,0,1,1,1,8,6),'#ffffff',0,{tint:1});KR.m=inst(k.build(),KR.N);KR.m.receiveShadow=false;for(let i=0;i<KR.N;i++)KR.L.push({t:1,d:0})}
+ _C.setRGB(1,1,1);for(const m of[KR.m,HEN.lid,HEN.wing,PIG.lid,HEN.body,HEN.head,PIG.bodyB,PIG.bodyT,PIG.head,PIG.leg,PIG.tail])for(let i=0;i<m.instanceMatrix.count;i++)m.setColorAt(i,_C);
  syncPens();pollPens()}
 /* ---------- SCHATTEN & ZEICHEN ---------- */
 let BL=null,Z=null,RING=null,nb=0;
@@ -1030,7 +1109,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
  updRing(dt)}catch(e){if(!errOnce){errOnce=true;console.error('CHARS.update',e)}}}
 function dispose(){ready=false;const geos=new Set(),mats=new Set();
- const all=[AV.H&&AV.H.grp,DOG.H&&DOG.H.grp,BL,Z,RING,...NPCS.map(N=>N.H.grp),...TRV.map(T=>T.H.grp),...VIL.map(V=>V.H.grp),...Object.values(HEN),...Object.values(COW)];
+ const all=[AV.H&&AV.H.grp,DOG.H&&DOG.H.grp,BL,Z,RING,...NPCS.map(N=>N.H.grp),...TRV.map(T=>T.H.grp),...VIL.map(V=>V.H.grp),...Object.values(HEN),...Object.values(COW),...Object.values(PIG),KR.m];
  for(const o of all){if(!o)continue;o.traverse(x=>{if(x.geometry)geos.add(x.geometry);if(x.material)mats.add(x.material);if(x.skeleton)x.skeleton.dispose()});if(o.parent)o.parent.remove(o)}
  for(const g of geos)g.dispose();for(const m of mats)m.dispose();for(const t of[MAT.atlas,MAT.blobT,MAT.zT])t&&t.dispose();
  for(const k in GR)delete GR[k];NPCS.length=0;TRV.length=0}
@@ -1065,5 +1144,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{_pens:()=>PENS,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
