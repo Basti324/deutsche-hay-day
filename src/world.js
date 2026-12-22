@@ -766,7 +766,7 @@ diffuseColor.rgb*=col;`)};
   const cl=astBaum(T,sd,{n:4,h0:1.38,up:.66,l:.86,r:.13,sp:.9,cr:.5,bk});laub(K,cl,sd,[[.84,1,.74],[.92,1.08,.78],[.78,.95,.7],[.88,1.02,.72]]);
   X.fx.fruit={kind:'apfel',pts:haengen(cl,24),ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  function bHasel(X,sd){const T=XT(X),K=XK(X);seed(sd+7);for(let i=0;i<9;i++){const a=i*.7+rnd()*.3,t=.25+rnd()*.25,l=1.8+rnd()*.8;T.cylC(.035,.06,l,C.wd2,Math.cos(a)*(.15+l*t*.5),l*.48,Math.sin(a)*(.15+l*t*.5),Math.sin(a)*t,0,-Math.cos(a)*t,5,[.95,.85,.75])}
-  const cr=[[.95,0,1.7,0],[.75,.7,1.35,.35],[.75,-.65,1.4,-.2],[.7,.1,2.3,-.1],[.6,-.3,1.2,.7],[.65,.5,1.9,-.55]];if(SEA!=='winter')cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.9,1,[1.05,.95,1.1][i%3],.2,i+3));
+  const cr=[[.95,0,1.7,0],[.75,.7,1.35,.35],[.75,-.65,1.4,-.2],[.7,.1,2.3,-.1],[.6,-.3,1.2,.7],[.65,.5,1.9,-.55]];if(SEA!=='winter')cr.forEach(([r,x,y,z],i)=>K.blob(r,SEA==='herbst'?C.st:C.lf,x,y,z,1,.9,1,SEA==='herbst'?[[.62,.62,.5],[.55,.5,.45],[.66,.58,.4]][i%3]:[1.05,.95,1.1][i%3],.2,i+3));
   const pts=[];for(let i=0;i<10;i++){const[r,cx,cy,cz]=cr[i%cr.length],a=i*2.1+.5,b=-.2+rnd()*.6;pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
   X.fx.fruit={kind:'nuss',pts,ground:[]};if(SEA==='winter'){for(let i=0;i<22;i++){const a=i*2.4,l=.5+rnd()*.5,y=1+rnd()*1,r=.3+rnd()*.5;T.cylC(.012,.022,l,C.wd2,Math.cos(a)*r,y+l*.4,Math.sin(a)*r,Math.sin(a)*.6,0,-Math.cos(a)*.6,4,[1.05,.9,.8])}}X.h=3;xC(X,0,0,1.1);X.fx.ao.push({c:1,x:0,z:0,r:1.8,amt:.5})}
  // KIRSCHBAUM: rotbraune Ringelborke, runde Krone; Kirschen paarweise, im Frühling Blüten
@@ -1434,10 +1434,12 @@ diffuseColor.rgb*=col;`)};
    const put=(B,geo,p,sy=1)=>{const g=geo.clone(),sc=p.s||1;g.applyMatrix4(_M.compose(_P.set(p.x,p.y||0,p.z),_Q.setFromAxisAngle(_Y,p.ry||0),_S.set(sc,sc*sy,sc)));B.list.push(g);return g};
    const putR=(B,geo,p)=>{const g=put(B,geo,p),n=g.attributes.position.count,r=new Float32Array(n);r.fill(p.rv??(p.rv=rnd()));g.setAttribute('aRnd',new THREE.BufferAttribute(r,1))};
    const crS=new Bd(),crW=new Bd(),far=new Bd();seed(a.length*31);
-   for(const p of T.fichte)put(D.soft,G.fichte,p);for(const p of T.kiefer)put(D.soft,G.kiefer,p);for(const p of T.fichteF)put(far,G.fichteF,p);
-   for(const p of T.eiche){put(D.soft,G.eicheS,p);putR(crS,G.eicheK,p);putR(crW,G.eicheKW,p)}
-   for(const p of T.birke){put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
-   for(const p of T.weide){put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
+   // Waldbäume in Hofnähe kommen als Modelle aus dem Stylized Nature MegaKit (MODELS baut sie), weiter draußen bleiben die leichten eigenen
+   const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+PKM||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,s:p.s||1,ry:p.ry||0,k});return true};D.packTrees=[];
+   for(const p of T.fichte)if(!pk(p,'fichte'))put(D.soft,G.fichte,p);for(const p of T.kiefer)if(!pk(p,'kiefer'))put(D.soft,G.kiefer,p);for(const p of T.fichteF)put(far,G.fichteF,p);
+   for(const p of T.eiche){if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p);putR(crS,G.eicheK,p);putR(crW,G.eicheKW,p)}
+   for(const p of T.birke){if(pk(p,'birke'))continue;put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
+   for(const p of T.weide){if(pk(p,'weide'))continue;put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
    for(const p of D.hedge)put(D.soft,G.hecke,p);
    for(const p of D.posts)put(D.base,G.post,{x:p.x,z:p.z,ry:p.ry,s:1},p.h);for(const p of D.pickets)put(D.base,G.picket,p);for(const p of D.stones)put(D.base,G.stone,p);
    const flw=new Bd();for(const p of D.flowerPts)put(flw,G.flowers,{x:p.x,z:p.z,ry:p.x,s:.8+(p.x*7%1+1)%1*.5});
