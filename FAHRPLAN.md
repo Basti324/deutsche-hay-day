@@ -38,6 +38,7 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 27. Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze.
 
 ## Erledigt
+- Ställe gemütlicher: Hühnerhof (weiße Kanten, Blumenkasten, Herz an der Tür, Sonnenblumen, Schild, Gießkanne), Kuhweide (Milchkannen, Laterne, Kuhglocke, Schild, Blumenkübel), Schweinestall (Blumenkasten, Efeu, Laterne, Schild, Eimer, Kürbisse).
 - Obstbäume (Apfel, Kirsche) und Waldbeeren-Strauch als Modelle (Quaternius), Früchte hängen an den Stellen des Modells.
 - Kartoffeln neu gebaut (Erdhügel, Kraut, Blüten, Knollen).
 - Feldfrüchte als Modelle (Quaternius): Weizen, Möhren, Grünkohl in drei Wachstumsstufen.

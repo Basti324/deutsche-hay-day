@@ -615,6 +615,11 @@ diffuseColor.rgb*=col;`)};
    Z.pen={x0:Math.min(c1[0],c2[0]),x1:Math.max(c1[0],c2[0]),z0:Math.min(c1[1],c2[1]),z1:Math.max(c1[1],c2[1]),sleep:q.sleep.map(p=>P(p[0],p[1])),house:{x:H.x,z:H.z,w:H.w,d:H.d}};
    if(q.mud){const[mx,mz]=P(q.mud.x,q.mud.z);Z.pen.mud={x:mx,z:mz,r:q.mud.r}}}
   X.h=Y.h}
+ // Kleinteile für gemütliche Ställe: Sonnenblume, Milchkanne, Namensschild auf Pfahl
+ function sonnenblume(B,x,z,h=1.5,ry=0){B.cylC(.03,.04,h,C.lf,x,h/2,z,0,0,.05,5,[.8,1,.7]);for(const[y,q]of[[h*.4,1],[h*.62,-1]])B.orb(.13,C.lf,x+q*.13,y,z,1.3,.35,.8,[.85,1.05,.75],5);
+  B.sub(x,h,z,ry,b=>{for(let i=0;i<10;i++){const a=i*.628;b.boxC(.2,.07,.03,C.st,Math.cos(a)*.2,Math.sin(a)*.2+.02,.03,0,0,a,[1.15,.98,.3],.02)}b.cylC(.14,.14,.07,C.wd2,0,.02,.04,Math.PI/2,0,0,10,[.8,.6,.45])})}
+ function kanne(B,x,z,t=1){B.cyl(.2,.2,.5,C.sn,x,0,z,12,[1.15*t,1.15*t,1.2*t]);B.cyl(.12,.19,.15,C.sn,x,.5,z,12,[1.1*t,1.1*t,1.15*t]);B.cyl(.14,.14,.07,C.sn,x,.65,z,12,t);B.boxC(.03,.2,.24,C.dk,x+.2,.45,z,0,0,0,.6,.01)}
+ function schild(B,x,z,ry,col=C.wh,t=TI.cream){B.cyl(.05,.06,1.1,C.wd2,x,0,z,6,1);B.sub(x,1.05,z,ry,b=>{b.box(.8,.4,.06,col,0,0,0,0,t,.03);b.box(.86,.06,.08,C.wd2,0,.4,0,0,1);for(let i=0;i<3;i++)b.box(.5-i*.12,.035,.02,C.dk,0,.1+i*.09,.04,0,.6)})}
  // HÜHNERHOF: Staketenzaun, Hühnerstall auf Stelzen mit Rampe, Futtertrog, Stroh
  function dHuehner(Y,W,D,gz){const B=Y.B,hw=W/2,hd=D/2;penFence(B,W,D,gz,{pick:1,h:1});
   const cx=-hw+1.4,cz=-hd+1.1;for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])B.box(.14,.6,.14,C.wd2,cx+a*1,0,cz+b*.65);
@@ -623,6 +628,11 @@ diffuseColor.rgb*=col;`)};
   B.box(.45,.35,.06,C.gl,cx-.55,1.15,cz+.8,0,TI.cream);B.box(.6,.5,.7,C.wd,cx-1.45,.75,cz+.1,0,1,.03);
   B.box(1.4,.22,.4,C.wd2,hw-1.3,0,hd-.8,0,1.1,.03);B.box(1.2,.06,.28,C.st,hw-1.3,.2,hd-.8,0,[1,.85,.5]);B.cyl(.25,.3,.22,C.sn,-hw+.8,0,hd-.8,10,.9);B.cyl(.22,.22,.02,C.sn,-hw+.8,.2,hd-.8,10,[.5,.65,.8]);
   for(let i=0;i<6;i++)B.blob(.35,C.st,cx-.6+(i%3)*.5,.02,cz+1.5+(i>>1)*.15,1.2,.2,1,[.95,.85,.55],.2,i);
+  for(const q of[-1,1])B.box(.1,1.32,.1,C.wh,cx+q*1.14,.55,cz+.76,0,TI.cream,.02);B.box(2.4,.1,.1,C.wh,cx,1.8,cz+.76,0,TI.cream,.02);
+  B.box(.6,.14,.16,C.wd2,cx-.55,.92,cz+.86,0,1,.02);for(let i=0;i<4;i++){B.orb(.07,C.lf,cx-.76+i*.14,1.1,cz+.87,1,.8,1,1.05,5);B.orb(.05,i%2?C.rd:C.st,cx-.76+i*.14,1.17,cz+.9,1,1,1,i%2?1:[1.1,.95,.4],5)}
+  for(const q of[-1,1])B.orb(.06,C.rd,cx+.5+q*.045,1.08,cz+.83,1,1,.5,TI.pink,6);B.boxC(.1,.1,.03,C.rd,cx+.5,1.03,cz+.83,0,0,Math.PI/4,TI.pink);
+  sonnenblume(B,hw-.55,-hd+.6,1.7,-.5);sonnenblume(B,hw-1.05,-hd+.5,1.35,-.2);sonnenblume(B,hw-.45,-hd+1.15,1.5,-.9);schild(B,hw-.4,hd-.2,-.3);
+  B.cyl(.14,.16,.26,C.gn,cx+1.45,0,cz+1.1,10,[1.1,1.3,1.1]);B.cylC(.025,.03,.3,C.gn,cx+1.62,.24,cz+1.1,0,0,-.9,5,[1.1,1.3,1.1]);B.g(new THREE.TorusGeometry(.1,.018,5,10,Math.PI),C.gn,cx+1.45,.26,cz+1.1,0,0,0,1,1,1,[1.1,1.3,1.1]);
   Y.h=2.4;xR(Y,0,0,W+.3,D+.3);xDirt(Y,0,0,W-.4,D-.4,.85,.6);xAO(Y,cx,cz,2.8,2,.6);
   Y.fx.pen={house:{x:cx,z:cz,w:2.6,d:1.9},x0:-hw+.45,x1:hw-.45,z0:-hd+2.25,z1:hd-.45,sleep:[0,1,2,3,4,5,6,7].map(i=>[cx-.8+(i%4)*.45,cz+1.75+(i>>2)*.45])};
   Y.fx.eggs=[];for(let i=0;i<6;i++)Y.fx.eggs.push([cx-1.6+(i%3)*.18,0,cz+(i>>1)*.1+.45])}
@@ -637,6 +647,9 @@ diffuseColor.rgb*=col;`)};
   B.box(1.6,.9,.5,C.wd2,cxs-1.2,.55,sz0+.35,0,1.05,.03);for(let i=0;i<7;i++)B.box(.04,.7,.04,C.wd2,cxs-1.95+i*.25,.7,sz0+.62);B.blob(.45,C.st,cxs-1.2,1.35,sz0+.35,1.6,.6,.6,[1,.9,.55],.25,3);
   B.box(1.7,.55,.6,C.sn,hw-.9,0,hd-1.7,Math.PI/2,.88,.08);B.box(1.5,.05,.45,C.sn,hw-.9,.5,hd-1.7,Math.PI/2,[.5,.65,.8]);B.box(.3,.25,.3,C.wh,-hw+.6,0,hd-.6,0,TI.pink,.04);
   B.cylC(.6,.6,1,C.st,-hw+1.2,.6,hd-1.1,Math.PI/2,.3,0,14,[1.02,.9,.6]);B.cylC(.48,.48,1.02,C.st,-hw+1.2,.6,hd-1.1,Math.PI/2,.3,0,14,[.9,.78,.5]);
+  kanne(B,sx1+.55,sz1-.5);kanne(B,sx1+1.05,sz1-.25,.95);kanne(B,sx1+.75,sz1+.2,1.02);lantern(B,sx1+.02,2.25,sz1+.3);B.box(.1,.1,.34,C.dk,sx1+.02,2.75,sz1+.16);Y.fx.lamps.push({x:sx1+.02,y:2.4,z:sz1+.4});xPool(Y,sx1+.2,sz1+1.4,2.6,.8);
+  B.box(.3,.04,.04,C.dk,cxs,2.2,sz1+.12);B.cyl(.1,.14,.18,C.st,cxs,1.98,sz1+.12,8,[1.1,.85,.35]);B.orb(.04,C.dk,cxs,1.95,sz1+.12,1,1,1,.6,5);
+  schild(B,hw-.35,hd-.2,-.4);kuebel(B,sx1+1.6,sz0+.7,3);
   tufts(B,-hw+.5,hw-.5,-hd+3.2,hd-.4,22,62,.35,.8);
   Y.h=3;xR(Y,0,0,W+.3,D+.3);xAO(Y,cxs,(sz0+sz1)/2,ws+.6,ds+.6,.6);xDirt(Y,cxs,sz1+.6,ws,1.6,.45);
   const sl=[];for(let i=0;i<4;i++)sl.push([sx0+.85+i*1.5,sz1-.55]);sl.push([sx0+1.6,sz1+1.2],[sx0+3.6,sz1+1.2]);
@@ -653,6 +666,11 @@ diffuseColor.rgb*=col;`)};
   seed(5);for(let i=0;i<8;i++){const a=i*.8,r=1.45+rnd()*.4;B.orb(.12+rnd()*.1,C.so,mx+Math.cos(a)*r*1.25,.03,mz+Math.sin(a)*r,1,.3,1,[.6,.48,.4],6)}
   // Trog und Heu
   B.box(1.6,.32,.5,C.wd,hw-1.25,0,-hd+.9,0,[1.05,.9,.75],.04);B.box(1.4,.06,.34,C.so,hw-1.25,.3,-hd+.9,0,[.8,.65,.45]);B.cylC(.5,.5,.9,C.st,hw-1,.5,hd-1,Math.PI/2,.5,0,12,[1.02,.9,.6]);
+  B.box(.62,.14,.16,C.wd2,cx-.85,.56,cz+sd/2+.1,0,1,.02);for(let i=0;i<4;i++){B.orb(.07,C.lf,cx-1.06+i*.14,.74,cz+sd/2+.11,1,.8,1,1.05,5);B.orb(.05,i%2?C.wh:C.rd,cx-1.06+i*.14,.81,cz+sd/2+.14,1,1,1,i%2?1:TI.pink,5)}
+  for(let i=0;i<5;i++)B.blob(.22-i*.02,C.lf,cx+sw/2-.05+Math.sin(i*2)*.08,.3+i*.36,cz+sd/2+.06,1,.95,.55,i%2?[.72,.95,.7]:[.85,1.05,.8],.24,i+31,0);
+  lantern(B,cx+1.15,1.55,cz+sd/2+.3);B.box(.1,.1,.34,C.dk,cx+1.15,2.05,cz+sd/2+.16);Y.fx.lamps.push({x:cx+1.15,y:1.7,z:cz+sd/2+.4});xPool(Y,cx+1.15,cz+sd/2+1.3,2.2,.7);
+  schild(B,hw-.35,hd-.2,-.4);B.cyl(.17,.14,.28,C.sn,hw-2.3,0,-hd+.9,10,[1,1,1.05]);
+  B.orb(.24,C.rd,hw-.7,.2,-hd+1.7,1.1,.8,1.1,TI.orange,8);B.orb(.17,C.rd,hw-1.15,.14,-hd+1.9,1.1,.8,1.1,TI.orange,7);B.cyl(.03,.03,.1,C.lf,hw-.7,.38,-hd+1.7,5,.8);
   tufts(B,-hw+.4,hw-.4,-hd+.4,hd-.4,12,71,.3,.6);
   Y.h=2.6;xR(Y,0,0,W+.3,D+.3);xDirt(Y,0,0,W-.3,D-.3,.95,.5);xAO(Y,cx,cz,sw+.5,sd+.5,.6);
   Y.fx.pen={mud:{x:mx,z:mz,r:1.5},house:{x:cx,z:cz,w:sw+.2,d:sd+.2},x0:-hw+.5,x1:hw-.5,z0:cz+sd/2+.35,z1:hd-.5,sleep:[[cx-.9,cz+sd/2+.55],[cx-.1,cz+sd/2+.6],[cx+.7,cz+sd/2+.55],[cx-.5,cz+sd/2+1.2],[cx+.3,cz+sd/2+1.25],[cx+1.1,cz+sd/2+1.2]]}}
