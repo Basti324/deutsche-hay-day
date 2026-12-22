@@ -3310,7 +3310,7 @@ diffuseColor.rgb*=col;`)};
   if(L>=3){  sonnenblume(B,hw-.55,-hd+.6,1.7,-.5);sonnenblume(B,hw-1.05,-hd+.5,1.35,-.2);sonnenblume(B,hw-.45,-hd+1.15,1.5,-.9);if(L>=4){sonnenblume(B,hw-1.5,-hd+.45,1.6,.2);sonnenblume(B,hw-1.95,-hd+.55,1.25,.4)}}schild(B,hw-.4,hd-.2,-.3);
   const gx=cx+1.45*kk;if(L>=2){B.cyl(.14,.16,.26,C.gn,gx,0,cz+1.1,10,[1.1,1.3,1.1]);B.cylC(.025,.03,.3,C.gn,gx+.17,.24,cz+1.1,0,0,-.9,5,[1.1,1.3,1.1]);B.g(new THREE.TorusGeometry(.1,.018,5,10,Math.PI),C.gn,gx,.26,cz+1.1,0,0,0,1,1,1,[1.1,1.3,1.1])}
   Y.h=L>=5?4.8:2.4*kk+.3;xR(Y,0,0,W+.3,D+.3);xDirt(Y,0,0,W-.4,D-.4,.85,.6);xAO(Y,cx,cz,2.8,2,.6);
-  Y.fx.pen={house:{x:cx,z:cz,w:2.6*kk,d:1.9*kk},hin:[[hw-1.7,hd-.8,.3],[hw-.9,hd-.8,.3],[-hw+.8,hd-.8,.34],[hw-.8,gz-.55,.45],[-.15,hd-1.35,.1],[-1.25,hd-1.35,.1]].concat(L>=3?[[-hw+.75,.75,.45]]:[],L>=5?[[hw-.62,hd-2.6,.35]]:[]),x0:-hw+.45,x1:hw-.45,z0:cz+1.15*kk+.15,z1:hd-.45,sleep:[0,1,2,3,4,5,6,7].map(i=>[cx-.8+(i%4)*.5,cz+1.75*kk+.1+(i>>2)*.5])};
+  Y.fx.pen={house:{x:cx,z:cz,w:2.6*kk,d:1.9*kk},hin:[[cx+.5*kk,cz+1.05*kk,.27],[cx+.5*kk,cz+1.45*kk,.27],[cx+.5*kk,cz+1.85*kk,.24],[hw-1.7,hd-.8,.3],[hw-.9,hd-.8,.3],[-hw+.8,hd-.8,.34],[hw-.8,gz-.55,.45],[-.15,hd-1.35,.1],[-1.25,hd-1.35,.1]].concat(L>=3?[[-hw+.75,.75,.45]]:[],L>=5?[[hw-.62,hd-2.6,.35]]:[]),x0:-hw+.45,x1:hw-.45,z0:cz+1.15*kk+.15,z1:hd-.45,sleep:[0,1,2,3,4,5,6,7].map(i=>[cx-.8+(i%4)*.5,cz+1.75*kk+.1+(i>>2)*.5])};
   Y.fx.eggs=[];for(let i=0;i<6;i++)Y.fx.eggs.push([cx-1.65*kk+(i%3)*.18,0,cz+(i>>1)*.1+.5*kk])}
  // Teile unter einem Dach: bekommen keinen Schnee (Flächen nach oben werden für den Schnee-Shader leicht gekippt)
  // Bauteil samt allen Teilen um den Punkt (cx,cz) vergrößern oder verkleinern
@@ -5446,7 +5446,7 @@ function loese(A,n,kind,pen,runden,luft=1.03,B=pen){const K=KO[kind],S=kapS(kind
    for(let j=i+1;j<n;j++){const b=A[j],Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
     let d=nah(a.x+as*h,a.z+ac*h,a.x+as*v,a.z+ac*v,b.x+bs*h,b.z+bc*h,b.x+bs*v,b.z+bc*v);if(d>=w)continue;let mx=NV[0],mz=NV[1];if(d<.03){mx=b.x-a.x+(i-j)*.013;mz=b.z-a.z+.011;const q=Math.hypot(mx,mz);mx/=q;mz/=q;d=0}else{mx/=d;mz/=d}
     const o=w-d,lb=liegt(b),ka=la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
-   if(pen.hin&&!la)for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
+   if(pen.hin&&(!la||a.platz))for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
    const hx=Math.abs(as)*L*.8,hz=Math.abs(ac)*L*.8,x0=B.x0+hx,x1=B.x1-hx,z0=B.z0+hz,z1=B.z1-hz;a.x=x0<x1?clamp(a.x,x0,x1):(x0+x1)/2;a.z=z0<z1?clamp(a.z,z0,z1):(z0+z1)/2}
   if(rest<.004)break}
  return rest}
@@ -5455,8 +5455,8 @@ function platz(P,n,dt){const A=P.A,S=kapS(P.kind),B=P.asleep&&P.bettB||P.info;if
  for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
 // Schlafplätze für die Nacht: so weit auseinandergezogen, dass alle nebeneinander passen; jedes Tier bekommt den nächsten freien
 function betten(P,n){if(P.bn===n&&P.bi===P.info)return;P.bn=n;P.bi=P.info;const I=P.info,L=[],B={x0:I.x0,x1:I.x1,z0:I.z0,z1:I.z1};
- for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
- P.bettB=B;loese(L,n,P.kind,{...I,hin:null},200,1.08,B);const frei=L.slice(),wer=P.A.slice(0,n);
+ for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1,platz:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
+ P.bettB=B;loese(L,n,P.kind,I,300,P.kind==='cow'?1.2:1.1,B);const frei=L.slice(),wer=P.A.slice(0,n);
  while(wer.length){let bd=1e9,bi=0,bj=0;wer.forEach((a,i)=>frei.forEach((q,j)=>{const d=Math.hypot(a.x-q.x,a.z-q.z);if(d<bd){bd=d;bi=i;bj=j}}));wer[bi].bett=frei[bj];wer[bi].bt=0;wer.splice(bi,1);frei.splice(bj,1)}}
 // Gehen mit Rücksicht: liefert true, solange das Tier wirklich läuft; bei Stau stehen bleiben und nach kurzer Zeit umplanen
 function gehe(P,a,n,v,turn,dt){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);a.gt=(a.gt||0)+dt;if(d<.12*kapS(P.kind)+.03||a.gt>14)return 0;const ux=dx/d,uz=dz/d;
@@ -6907,7 +6907,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Größerer Speicher: Rechts daneben (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht
  const FREI=[[13.5,18,-20.5,-13.8],[19.4,26.8,-13,-9]],inFrei=o=>o.area==='hof'&&FREI.some(r=>o.x+o.w/2>r[0]&&o.x-o.w/2<r[1]&&o.z+o.d/2>r[2]&&o.z-o.d/2<r[3]);
  function rueck(){if(S.fuss2&&S.platz2)return;const tier=!S.fuss2;S.fuss2=S.platz2=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
-  if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Der Speicher braucht jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
+  if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Die Scheune braucht jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},

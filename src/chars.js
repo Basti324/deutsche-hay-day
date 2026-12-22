@@ -871,7 +871,7 @@ function loese(A,n,kind,pen,runden,luft=1.03,B=pen){const K=KO[kind],S=kapS(kind
    for(let j=i+1;j<n;j++){const b=A[j],Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
     let d=nah(a.x+as*h,a.z+ac*h,a.x+as*v,a.z+ac*v,b.x+bs*h,b.z+bc*h,b.x+bs*v,b.z+bc*v);if(d>=w)continue;let mx=NV[0],mz=NV[1];if(d<.03){mx=b.x-a.x+(i-j)*.013;mz=b.z-a.z+.011;const q=Math.hypot(mx,mz);mx/=q;mz/=q;d=0}else{mx/=d;mz/=d}
     const o=w-d,lb=liegt(b),ka=la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
-   if(pen.hin&&!la)for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
+   if(pen.hin&&(!la||a.platz))for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
    const hx=Math.abs(as)*L*.8,hz=Math.abs(ac)*L*.8,x0=B.x0+hx,x1=B.x1-hx,z0=B.z0+hz,z1=B.z1-hz;a.x=x0<x1?clamp(a.x,x0,x1):(x0+x1)/2;a.z=z0<z1?clamp(a.z,z0,z1):(z0+z1)/2}
   if(rest<.004)break}
  return rest}
@@ -880,8 +880,8 @@ function platz(P,n,dt){const A=P.A,S=kapS(P.kind),B=P.asleep&&P.bettB||P.info;if
  for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
 // Schlafplätze für die Nacht: so weit auseinandergezogen, dass alle nebeneinander passen; jedes Tier bekommt den nächsten freien
 function betten(P,n){if(P.bn===n&&P.bi===P.info)return;P.bn=n;P.bi=P.info;const I=P.info,L=[],B={x0:I.x0,x1:I.x1,z0:I.z0,z1:I.z1};
- for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
- P.bettB=B;loese(L,n,P.kind,{...I,hin:null},200,1.08,B);const frei=L.slice(),wer=P.A.slice(0,n);
+ for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1,platz:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
+ P.bettB=B;loese(L,n,P.kind,I,300,P.kind==='cow'?1.2:1.1,B);const frei=L.slice(),wer=P.A.slice(0,n);
  while(wer.length){let bd=1e9,bi=0,bj=0;wer.forEach((a,i)=>frei.forEach((q,j)=>{const d=Math.hypot(a.x-q.x,a.z-q.z);if(d<bd){bd=d;bi=i;bj=j}}));wer[bi].bett=frei[bj];wer[bi].bt=0;wer.splice(bi,1);frei.splice(bj,1)}}
 // Gehen mit Rücksicht: liefert true, solange das Tier wirklich läuft; bei Stau stehen bleiben und nach kurzer Zeit umplanen
 function gehe(P,a,n,v,turn,dt){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);a.gt=(a.gt||0)+dt;if(d<.12*kapS(P.kind)+.03||a.gt>14)return 0;const ux=dx/d,uz=dz/d;
