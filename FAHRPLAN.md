@@ -47,7 +47,7 @@ Noch nicht abgenommen:
 - [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, dazu neue ferne Bäume, 22.12. „sieht sehr gut aus“)
 - [x] Bewegungen der Hühner (22.12. „auch gut“)
 - [x] Bewegungen der Schweine (22.12. „sehen cool aus“)
-- [ ] Bewegungen der Kühe (22.12. Hopsen „passt so“; Liegen: Beine jetzt mit dem Körper verbunden, Urteil steht aus)
+- [x] Bewegungen der Kühe (22.12. „Kühe sind gut“)
 - [ ] Bewegungen des Hundes (22.12. neu, Urteil steht aus)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
