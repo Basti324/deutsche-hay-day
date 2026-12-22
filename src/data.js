@@ -60,18 +60,18 @@ const DATA=(()=>{
    sub:'Bruchholz vom letzten Sturm',ripe:'Ein Stamm liegt bereit zum Hacken',grows:'Hier sammelt sich neues Bruchholz'},
   beeren:{act:'ernten',kind:'grow',name:'Brombeerhecke',item:'brombeeren',grow:180,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.2,add:ADD,mul:MUL,up:upWald,
    sub:'Vorsicht, die Ranken pieksen',ripe:'Die Brombeeren sind reif',grows:'Die Brombeeren reifen'},
-  huehner:{act:'sammeln',kind:'tier',night:true,name:'Hühnerhof',job:'Eier sammeln',item:'ei',animal:'Hühner',one:'Huhn',count:[3,4,5,6,8],every:120,perAnimal:2,energy:1,xp:2,verb:'Eier sammeln',done:'gesammelt',anim:'sammeln',sec:2,
+  huehner:{act:'sammeln',kind:'tier',night:true,name:'Hühnerhof',job:'Eier sammeln',item:'ei',animal:'Hühner',one:'Huhn',cap:[2,3,4,5,6],every:120,perAnimal:2,energy:1,xp:2,verb:'Eier sammeln',done:'gesammelt',anim:'sammeln',sec:2,
    sub:'Braune und weiße Hühner mit rotem Kamm',
-   up:[{lv:3,n:5,taler:60,eff:'+1 Huhn'},{lv:5,n:15,taler:160,eff:'+1 Huhn'},{lv:8,n:30,taler:380,eff:'+1 Huhn'},{lv:11,n:50,taler:700,eff:'+2 Hühner'}]},
-  kuehe:{act:'sammeln',kind:'tier',night:false,name:'Kuhweide',job:'Kühe melken',item:'milch',animal:'Kühe',one:'Kuh',count:[2,3,4,5,6],every:240,perAnimal:2,energy:2,xp:3,verb:'melken',done:'gemolken',anim:'melken',sec:2.6,
+   up:[{lv:3,n:5,taler:60,eff:'Platz für 3 Hühner'},{lv:5,n:15,taler:160,eff:'Platz für 4 Hühner'},{lv:8,n:30,taler:380,eff:'Platz für 5 Hühner'},{lv:11,n:50,taler:700,eff:'Platz für 6 Hühner'}]},
+  kuehe:{act:'sammeln',kind:'tier',night:false,name:'Kuhweide',job:'Kühe melken',item:'milch',animal:'Kühe',one:'Kuh',cap:[2,3,4,5,6],every:240,perAnimal:2,energy:2,xp:3,verb:'melken',done:'gemolken',anim:'melken',sec:2.6,
    sub:'Schwarzbunte Holsteiner mit rosa Maul',
-   up:[{lv:4,n:5,taler:100,eff:'+1 Kuh'},{lv:6,n:15,taler:240,eff:'+1 Kuh'},{lv:9,n:30,taler:500,eff:'+1 Kuh'},{lv:12,n:50,taler:900,eff:'+1 Kuh'}]},
-  schweine:{act:'sammeln',kind:'tier',night:false,name:'Schweinestall',job:'Speck holen',item:'speck',animal:'Bentheimer Schweine',one:'Bentheimer Schwein',count:[2,3,4,5,6],every:300,perAnimal:2,energy:2,xp:4,verb:'holen',done:'abgeholt',anim:'sammeln',sec:2.4,
+   up:[{lv:4,n:5,taler:100,eff:'Platz für 3 Kühe'},{lv:6,n:15,taler:240,eff:'Platz für 4 Kühe'},{lv:9,n:30,taler:500,eff:'Platz für 5 Kühe'},{lv:12,n:50,taler:900,eff:'Platz für 6 Kühe'}]},
+  schweine:{act:'sammeln',kind:'tier',night:false,name:'Schweinestall',job:'Speck holen',item:'speck',animal:'Bentheimer Schweine',one:'Bentheimer Schwein',cap:[2,3,4,5,6],every:300,perAnimal:2,energy:2,xp:4,verb:'holen',done:'abgeholt',anim:'sammeln',sec:2.4,
    sub:'Bentheimer Landschweine – rosa mit schwarzen Flecken, mit Suhle',
-   up:[{lv:7,n:5,taler:180,eff:'+1 Schwein'},{lv:9,n:15,taler:380,eff:'+1 Schwein'},{lv:12,n:30,taler:700,eff:'+1 Schwein'},{lv:15,n:50,taler:1200,eff:'+1 Schwein'}]},
-  trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelgehege',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',count:[1,2,2,3,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
+   up:[{lv:7,n:5,taler:180,eff:'Platz für 3 Schweine'},{lv:9,n:15,taler:380,eff:'Platz für 4 Schweine'},{lv:12,n:30,taler:700,eff:'Platz für 5 Schweine'},{lv:15,n:50,taler:1200,eff:'Platz für 6 Schweine'}]},
+  trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelgehege',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',cap:[1,2,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
    sub:'Braun und borstig – die Nase immer am Boden',
-   up:[{lv:21,n:5,taler:900,eff:'+1 Trüffelschwein'},{lv:23,n:12,taler:1400,eff:'öfter fündig'},{lv:26,n:25,taler:2000,eff:'+1 Trüffelschwein'},{lv:29,n:40,taler:2800,eff:'öfter fündig'}],chanceUp:[.6,.6,.75,.75,.9]},
+   up:[{lv:23,n:10,taler:2000,eff:'Platz für 2 Trüffelschweine, öfter fündig'},{lv:27,n:30,taler:4000,eff:'Platz für 3 Trüffelschweine, noch öfter fündig'}],chanceUp:[.6,.75,.9]},
   kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
    sub:'Im Frühling blüht er schneeweiß',ripe:'Die Kirschen sind reif',grows:'Die Kirschen reifen'},
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
@@ -91,7 +91,8 @@ const DATA=(()=>{
   lager:{act:'oeffnen',kind:'lager',name:'Scheune',cap:[100,150,220,300,400],ruinCap:50,sub:'Hier lagern alle deine Waren',
    up:[{lv:2,taler:60,items:{holz:4},eff:'Platz für 150 Waren'},{lv:4,taler:180,items:{holz:10},eff:'Platz für 220 Waren'},{lv:7,taler:420,items:{holz:20},eff:'Platz für 300 Waren'},{lv:10,taler:850,items:{holz:35},eff:'Platz für 400 Waren'}]},
   brett:{act:'oeffnen',kind:'info',name:'Auftragsbrett',panel:'auftraege',sub:'Die Nachbarn hängen hier ihre Wünsche auf'},
-  stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende'},
+  stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende',slots:[4,6,8,10,12],
+   up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'8 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'10 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'12 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp'},
   weg:{act:'reisen',kind:'weg',name:'Wegweiser',sub:'Pättken in die Nachbarschaft'},
   d_bank:{kind:'deko',name:'Gartenbank',sub:'Ein Plätzchen für eine Pause'},
@@ -102,7 +103,7 @@ const DATA=(()=>{
   d_karre:{kind:'deko',name:'Handkarren',sub:'Jede Jahreszeit anders beladen'},d_lavendel:{kind:'deko',name:'Lavendeltöpfe',sub:'Duftet nach Sommer'},d_sitz:{kind:'deko',name:'Hockerrunde',sub:'Für den Kaffee mit Nachbarn'},d_geraet:{kind:'deko',name:'Gerätezaun',sub:'Schaufel, Harke und Hacke griffbereit'},
   d_heu:{kind:'deko',name:'Heuballen',sub:'Riecht nach Sommer'}};
  // Grundfläche je Typ bei rot = 0: [w (x), d (z), h]; stand = Abstand des Arbeitsplatzes vor der Vorderkante (+z), null = kein Arbeitsplatz
- const foot={ofen:[4.6,4,5],feld:[4.4,4.4,1],huehner:[8,7,3],kuehe:[9,8,3.6],schweine:[8,7,2.6],trueffel:[7,6,2.4],apfel:[3.4,3.4,5],hasel:[2.6,2.6,3],kirsche:[3.4,3.4,5],
+ const foot={ofen:[4.6,4,5],feld:[4.4,4.4,1],huehner:[8,7,3],kuehe:[11,9,4.4],schweine:[9,8,3.4],trueffel:[8,7,3.2],apfel:[3.4,3.4,5],hasel:[2.6,2.6,3],kirsche:[3.4,3.4,5],
   d_bank:[2,1,1],d_laterne:[.6,.6,2.6],d_kuebel:[1,1,.9],d_zaun:[3,.4,1],d_vogelhaus:[.8,.8,2.2],d_heu:[1.6,1.2,1.2],d_karre:[2,1.4,1.2],d_lavendel:[1.4,1.2,1],d_sitz:[2.4,2,1],d_geraet:[2.2,.8,1.3]};
  const standOff={ofen:.9,feld:.8,huehner:.8,kuehe:.8,schweine:.8,trueffel:.8,apfel:.7,hasel:.7,kirsche:.7};
 
@@ -125,11 +126,16 @@ const DATA=(()=>{
  // ---------- Shop ----------
  // time = Bauzeit in s nach dem Platzieren, price = Grundpreis, step = Aufpreis je schon vorhandenem Stück derselben Sorte, max = [[ab Level, Höchstzahl], …], xp = beim Kauf
  const shop=[
-  {cat:'tiere',name:'Tiere',items:[
-   {key:'huehner',type:'huehner',time:120,name:'Hühnerhof',price:80,step:120,lv:2,max:[[2,1],[8,2]],xp:8,desc:'Stall mit 3 Hühnern. Sie legen tagsüber Eier.'},
-   {key:'kuehe',type:'kuehe',time:240,name:'Kuhweide',price:220,step:250,lv:4,max:[[4,1],[10,2]],xp:15,desc:'Weide mit 2 Kühen. Melken tagsüber ab 6 Uhr.'},
-   {key:'schweine',type:'schweine',time:360,name:'Schweinestall',price:360,step:400,lv:6,max:[[6,1],[12,2]],xp:20,desc:'Bentheimer Landschweine mit Suhle. Liefern Speck.'},
-   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes: Ein Trüffelschwein schnüffelt nach seltenen Trüffeln.'}]},
+  {cat:'tiere',name:'Ställe',items:[
+   {key:'huehner',type:'huehner',time:120,name:'Hühnerhof',price:45,step:90,lv:2,max:[[2,1],[8,2]],xp:8,desc:'Leerer Stall für 2 Hühner. Die Hühner kaufst du einzeln dazu.'},
+   {key:'kuehe',type:'kuehe',time:240,name:'Kuhweide',price:120,step:200,lv:4,max:[[4,1],[10,2]],xp:15,desc:'Leere Weide für 2 Kühe. Die Kühe kaufst du einzeln dazu.'},
+   {key:'schweine',type:'schweine',time:360,name:'Schweinestall',price:200,step:300,lv:6,max:[[6,1],[12,2]],xp:20,desc:'Leerer Stall mit Suhle für 2 Schweine. Die Schweine kaufst du einzeln dazu.'},
+   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes. Platz für 1 Trüffelschwein, das du dazukaufst.'}]},
+  {cat:'vieh',name:'Tiere',items:[
+   {key:'t_huhn',type:'vieh',stall:'huehner',name:'Huhn',price:15,step:10,lv:2,max:[[2,99]],xp:2,desc:'Legt tagsüber Eier.'},
+   {key:'t_kuh',type:'vieh',stall:'kuehe',name:'Kuh',price:50,step:30,lv:4,max:[[4,99]],xp:4,desc:'Gibt tagsüber Milch.'},
+   {key:'t_schwein',type:'vieh',stall:'schweine',name:'Schwein',price:80,step:50,lv:6,max:[[6,99]],xp:5,desc:'Bentheimer Landschwein, liefert Speck.'},
+   {key:'t_trueffel',type:'vieh',stall:'trueffel',name:'Trüffelschwein',price:1500,step:1000,lv:20,max:[[20,99]],xp:30,desc:'Findet seltene Trüffel. Selten und teuer.'}]},
   {cat:'felder',name:'Felder',items:[
    {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Möhren, Kartoffeln oder Grünkohl.'}]},
   {cat:'baeume',name:'Bäume & Sträucher',items:[
@@ -349,7 +355,7 @@ const DATA=(()=>{
   {id:'holz',text:'Für die Scheune brauchst du Holz. Oben am Wegweiser geht’s in den Wald – da liegt genug Bruchholz.'},
   {id:'scheune',text:'Mit dem Holz kannst du die Scheune flicken. Dann passt auch viel mehr hinein.'},
   {id:'auftrag',text:'Am Auftragsbrett vorm Kotten hängen die Wünsche der Nachbarn. Liefer was ab – dat gibt Taler und Erfahrung.'},
-  {id:'shop',text:'Im Laden gibt’s Ställe, Felder und Bäume – die stellst du selbst auf. Wie wär’s mit ein paar Hühnern?'},
+  {id:'shop',text:'Im Laden gibt’s Ställe, Felder und Bäume – die stellst du selbst auf. Wie wär’s mit einem Hühnerhof und zwei Hühnern?'},
   {id:'reden',text:'Sprich ruhig mal mit den Nachbarn – tipp sie einfach an. Einmal am Tag freuen se sich besonders.'},
   {id:'stand',text:'Der Hofstand an der Straße ist umgekippt. Reparier ihn, dann kaufen Reisende deine Waren.'},
   {id:'ausbau',text:'Felder und Ställe kannst du ausbauen. Dann gibt’s mehr Ertrag. Schau mal auf die Sterne in der Karte.'}];

@@ -90,18 +90,19 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  const lu=(ev.levelup||[]).find(l=>l.lv===2);ok(lu&&lu.unlocks.includes('Im Laden: Hühnerhof'),'Level 2: '+(lu?lu.unlocks.join('; '):'-'));
 
  console.log('\n7) Shop, Bauzeit, Platzieren');
- let sh=G.shop();ok(sh.map(c=>c.cat).join()==='tiere,felder,baeume,gebaeude,deko','Kategorien inkl. gebaeude');
- const hh=sh[0].items.find(i=>i.key==='huehner');ok(hh.price===80&&hh.time===120&&hh.max===1,'Hühnerhof 80 Taler, Bauzeit 120 s');
- ok(sh[1].items.length===1&&sh[1].items[0].key==='feld'&&sh[1].items[0].price===30+20*3,'nur ein Feld im Shop, Preis 90 (3 vorhanden)');
- ok(sh[3].items[0].key==='ofen'&&sh[3].items[0].why==='Ab Level 4','Backhaus im Shop ab Level 4');
+ let sh=G.shop();ok(sh.map(c=>c.cat).join()==='tiere,vieh,felder,baeume,gebaeude,deko','Kategorien inkl. gebaeude');
+ const hh=sh[0].items.find(i=>i.key==='huehner');ok(hh.price===45&&hh.time===120&&hh.max===1,'Hühnerhof 45 Taler, Bauzeit 120 s');
+ ok(sh[2].items.length===1&&sh[2].items[0].key==='feld'&&sh[2].items[0].price===30+20*3,'nur ein Feld im Shop, Preis 90 (3 vorhanden)');
+ ok(sh[4].items[0].key==='ofen'&&sh[4].items[0].why==='Ab Level 4','Backhaus im Shop ab Level 4');
  ok(!G.canPlace('huehner',-5,10,0).ok&&!G.canPlace('huehner',0,2.5,0).ok&&!G.canPlace('huehner',90,0,0).ok,'Pättken / Feld / außerhalb abgelehnt');
  toH(E,9);G.dev.coins(500);const spot=G.findSpot('huehner');const oa=(ev.objs||[]).length;r=G.buy('huehner',spot.x,spot.z,0);const hid=r.id;
  ok(r.ok&&ev.objs.length===oa+1&&ev.objs[oa].added[0]===hid,'gekauft '+hid+", 'objs' added");
  let hv=G.view(hid);ok(hv.state==='bau'&&hv.left>0&&G.marker(hid).bau&&G.card(hid).actions.filter(a=>a.key!=='gem:skip').length===0&&/Baustelle/.test(G.card(hid).status),'Baustelle: '+G.card(hid).status);
  adv(E,60);ok(G.view(hid).progress>=.45&&G.view(hid).progress<=.55&&G.view(hid).ready===0,'halb gebaut, noch keine Eier');
  const pmv=G.findSpot(hid,spot.x+1,spot.z+1);r=G.move(hid,pmv.x,pmv.z,0);ok(r.ok&&G.view(hid).state==='bau','Verschieben während der Bauzeit ohne Zeitverlust');
- adv(E,61);hv=G.view(hid);ok(hv.state==='ok'&&hv.count===3&&hv.ready===0&&hv.locked===false&&typeof hv.asleep==='boolean','fertig: Hühner ziehen ein (count 3, ready 0)');
- adv(E,121);ok(G.view(hid).ready===3,'nach 2 min 3 Eier');G.enqueue(hid,'sammeln');await drain(E);ok(G.inv().ei===3,'3 Eier');
+ adv(E,61);hv=G.view(hid);ok(hv.state==='ok'&&hv.count===0&&hv.plaetze===2&&hv.ready===0&&hv.locked===false&&typeof hv.asleep==='boolean','fertig: leerer Stall mit 2 Plätzen');
+ adv(E,121);ok(G.view(hid).ready===0,'ohne Hühner keine Eier');G.dev.coins(500);for(const n of[1,2]){r=G.buyTier('t_huhn');ok(r.ok&&r.tiere===n,'Huhn '+n+' gekauft')}ok(!G.buyTier('t_huhn').ok,'drittes Huhn: kein Platz');ok(!G.remove(hid).ok,'Stall lässt sich im normalen Spiel nicht abbauen');
+ adv(E,121);ok(G.view(hid).ready===2,'nach 2 min 2 Eier');G.enqueue(hid,'sammeln');await drain(E);ok(G.inv().ei===2,'2 Eier');
  const p3=G.objects().find(o=>o.id==='p3'),mv=G.findSpot('p3',12,9,1);r=G.move('p3',mv.x,mv.z,1);ok(r.ok&&p3.rot===1&&p3.stand[0]===r1(p3.x+3),'Feld p3 verschoben und gedreht');
  const dk=buyAt(E,'d_kuebel');ok(dk.ok&&G.marker(dk.id)===null&&G.card(dk.id).actions.length===0,'Deko ohne Marker/Aktion');
  const c1=S.coins;r=G.remove(dk.id);ok(r.ok&&S.coins===c1+7,'Deko abgebaut, halber Preis zurück');
@@ -156,7 +157,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  console.log('\n14) Schweine, Trüffel, Kirschen, „Linde“');
  G.dev.setLevel(9);G.dev.coins(6000);toH(E,10);
  ok(G.shop().flatMap(c=>c.items).find(i=>i.key==='trueffel').locked,'Trüffelgehege: Lv 9 noch gesperrt');
- const sw=buyAt(E,'schweine'),ki=buyAt(E,'kirsche');ok(sw.ok&&ki.ok,'gekauft und fertig gebaut');
+ const sw=buyAt(E,'schweine'),ki=buyAt(E,'kirsche');ok(sw.ok&&ki.ok,'gekauft und fertig gebaut');G.buyTier('t_schwein');G.buyTier('t_schwein');
  adv(E,301);ok(G.view(sw.id).ready===2,'2 Speck nach 5 min');adv(E,301);G.enqueue(ki.id,'ernten');await drain(E);ok(G.inv().kirschen===4,'4 Kirschen');
  for(const x of G.project('kneipe').items)G.dev.give(x.item,x.need);r=G.projectGive('kneipe');G.dev.finishBuild();ok(G.project('kneipe').done,'„Linde“ wieder offen');
  check(E,'Tagespläne nach den Projekten');
@@ -191,7 +192,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o){if(o==='i_'+one)ok(true,'Abschluss-Szene '+o);G.sceneDone(o)}await sleep(2)}
  ok(G.election().promises.find(x=>x.id===one).done,'Versprechen 1 gehalten');
  for(const id of['markt','strasse_hof'])if(!G.invest(id).done){G.investStart(id);G.dev.finishBuild()}
- ok(G.stall().max===9&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 9 Plätze, Weizen bis 5 Taler');
+ ok(G.stall().max===(G.card('stand').stars===1?7:9)&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 3 Plätze mehr, Weizen bis 5 Taler');
  r=G.kasseGive(100);ok(r.ok&&S.stats.kasse===100,'kasseGive: '+r.msg);
  const k0=S.coins;adv(E,1441);ok(S.coins>k0,'Gemeindekasse zahlt: +'+(S.coins-k0)+' Taler');
  const sz0=(ev.scene||[]).length;adv(E,31*1440);await scenesDone(E,true);ok((ev.scene||[]).slice(sz0).some(x=>/^w_zwischen_/.test(x.id)&&x.lines[0].who==='alfons'),'Zwischenstand von Alfons zur neuen Jahreszeit');
@@ -238,21 +239,21 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  {const sa=makeStore(),N=boot(sa);await N.GAME.init(null,'normal');N.GAME.dev.coins(77);N.GAME.dev.save();const vor=sa.getItem('hof2-spielstand');
   const T=boot(sa);await T.GAME.init(null,'admin');const g=T.GAME;g.update(.6);
   ok(g.S.lv===T.DATA.maxLv&&g.S.placed.length===0&&g.objects().every(o=>o.state==='ok'),'Testhof: höchstes Level, leer, nichts kaputt');
-  const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>!i.locked&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
+  const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>(i.vieh||!i.locked)&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
   const r=[];for(const k of['huehner','kuehe','schweine','trueffel','ofen','trueffel']){const b=buyAt(T,k,r.length%4,false);r.push(b.ok)}g.update(.6);ok(r.every(Boolean)&&g.objects().every(o=>o.state==='ok'),'alle Ställe gekauft, auch zweimal');
-  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).stars===2,'Ausbau sofort fertig');
+  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).stars===2,'Ausbau sofort fertig');for(let i=0;i<3;i++)g.buyTier('t_kuh',k1.id);ok(g.view(k1.id).count===3,'3 Kühe auf Stufe 2');g.adminDo.stufe(k1.id,-1);ok(g.view(k1.id).stars===1&&g.view(k1.id).count===2,'Stufe runter: 2 Kühe passen noch');ok(g.stall().max===4,'Hofladen Stufe 1: 4 Plätze');for(let i=0;i<4;i++)g.adminDo.stufe('stand',1);ok(g.stall().max===12&&g.card('stand').stars===5,'Hofladen Stufe 5: 12 Plätze');const nO=g.objects().length;ok(g.remove(k1.id).ok&&g.objects().length===nO-1,'Entfernen geht im Testhof');
   for(const z of['winter','sommer','fruehling','herbst']){const v=T.CORE.now();g.adminDo.season(z);if(T.CORE.time().season!==z||T.CORE.now()<v)ok(false,'Sprung '+z)}g.adminDo.hour(23);ok(Math.floor(T.CORE.time().h)===23&&T.CORE.time().season==='herbst','Jahreszeit und Uhrzeit springen');
   g.dev.save();ok(sa.getItem('hof2-spielstand')===vor&&!!sa.getItem('hof2-testhof'),'normaler Spielstand unberührt');
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
  for(const mins of[10,30]){const Eb=boot(makeStore());await Eb.GAME.init();const Gb=Eb.GAME,t0=Eb.CORE.now(),lvAt={};let acts=0,lastWald=-1e9;
-  const prio=['huehner','feld','apfel','kuehe','ofen'];
+  const prio=['huehner','t_huhn','t_kuh','feld','apfel','kuehe','ofen'];
   while(Eb.CORE.now()-t0<mins*60e3){Gb.update(.6);const so=Gb.story().open;if(so)Gb.sceneDone(so);
    for(const o of Gb.orders())if(!o.wait&&o.can)Gb.deliver(o.id);
    for(const s of Gb.stall().slots)if(s.sold)Gb.stallCollect(s.slot);
    for(const o of Gb.objects())if(o.state==='ruine'&&Gb.marker(o.id)&&Gb.marker(o.id).ready&&Gb.enqueue(o.id,'reparieren',{silent:true}).ok)acts++;
-   for(const k of prio){const it=Gb.shop().flatMap(c=>c.items).find(i=>i.key===k);if(it&&!it.locked&&Gb.S.coins>=it.price+40){const r=buyAt(Eb,k,0,false);if(r.ok)acts++}}
+   for(const k of prio){const it=Gb.shop().flatMap(c=>c.items).find(i=>i.key===k);if(it&&!it.locked&&Gb.S.coins>=it.price+40){const r=it.vieh?Gb.buyTier(k):buyAt(Eb,k,0,false);if(r.ok)acts++}}
    for(const o of Gb.objects()){if(o.area!=='hof'||o.state!=='ok')continue;const m=Gb.marker(o.id);
     if(m&&m.ready&&(m.icon==='hand'||m.icon==='saat')){const k=o.type==='feld'&&!o.crop?'saeen:'+(['weizen','moehre','kartoffel','gruenkohl'][acts%4]):'x';if(Gb.enqueue(o.id,k,{silent:true}).ok||Gb.enqueue(o.id,'saeen:weizen',{silent:true}).ok)acts++}}
    const needWood=Gb.objects().some(o=>o.state==='ruine'&&Gb.S.lv>=Eb.DATA.repair[o.type].lv&&(Gb.inv().holz||0)<((Eb.DATA.repair[o.type].items||{}).holz||0));

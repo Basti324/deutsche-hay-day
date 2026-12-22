@@ -92,16 +92,16 @@ const STORY=(()=>{
     H('Getz wird et Zeit für Viecher. Im Shop gibt’s Ställe, Felder und Bäume – die stellst du selber auf.'),
     H('Nach dem Kaufen schiebst du dat Ding hin, wo et grün leuchtet. Drehen geht auch.'),
     H('Dann wird erstmal gebaut. Dat dauert – ein Feld kurz, ein Stall länger. Die Uhr drüber zeigt dir, wann et fertig is.'),
-    H('Aufbauen dauert ’n bisschen – beim Hühnerhof zwei Minuten. Erst dann ziehen die Hühner ein.'),
+    H('Aufbauen dauert ’n bisschen – beim Hühnerhof zwei Minuten. Die Hühner kaufst du danach einzeln dazu.'),
     H('Und wenn et dir später nicht mehr gefällt: Mit dem Hammer verrückst du alles. Dat geht sofort, ohne Bauzeit.'),
     H('Ich hab meinen Misthaufen dreimal umgesetzt. Meine Frau wollt et so.','lacht')],
    task:{text:'Kaufe im Shop einen Hühnerhof und stell ihn auf',goal:{bought:'huehner'}}},
   {id:'e_huehner',chapter:2,when:{bought:'huehner'},once:true,lines:[
-    H('Kaum is der Stall fertig, ziehen se ein. Braune und weiße, wie et sich gehört.','froh'),
+    H('So ’n leerer Stall is nix. Wenn er fertig is, holst du dir im Shop zwei Hühner. Braune oder weiße, wie et kommt.','froh'),
     H('Hühner legen nur tagsüber. Nachts hocken se im Stall und wollen ihre Ruhe.'),
     H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
-   reward:{xp:3}},
-  {id:'e_dorf',chapter:2,when:{after:'e_huehner'},once:true,lines:[
+   task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
+  {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
     H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Hövelkamp.'),
     H('Da wohnen se alle: Änne, Jupp, Marlies, der Alfons. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],

@@ -91,7 +91,7 @@ const GAME=(()=>{
  function objInit(o,t,fresh){const T=TY(o),s={stars:1,n:0};
   if(T.kind==='grow')s.t0=fresh?t:0;                                            // t0 = 0 → reif (Wald, Bäume)
   if(o.type==='feld'){s.crop=null;s.t0=0}                                          // Felder starten leer
-  if(T.kind==='tier'){s.ready=fresh?0:T.count[0];s.acc=0;s.last=t}
+  if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t;s.tiere=0}
   if(T.kind==='ofen'){s.rec=null;s.end=0}
   if(o.ruin){s.st='ruine';s.bs=0;s.be=0}
   return s}
@@ -111,7 +111,11 @@ const GAME=(()=>{
   s.placed=s.placed.filter(p=>p&&SHOP[p.key]);for(const p of s.placed){p.rot=ROT(p.rot);const n=+String(p.id).slice(1);if(n>=s.pseq)s.pseq=n+1}
   for(const o of LAYOUT.objects){const x=mkFixed(o);if(!s.obj[o.id])s.obj[o.id]=objInit(x,t,false);if(x.ruin&&!s.obj[o.id].st)s.obj[o.id].st='ruine'}
   for(const p of s.placed)if(!s.obj[p.id])s.obj[p.id]=objInit(mkPlaced(p),t,false);
-  while(s.stall.length<DATA.stall.slots)s.stall.push(null);
+  // Umstellung 22.12.2026: Tiere werden einzeln gekauft (vorhandene Tiere bleiben), Trüffelgehege hat 3 Stufen, Hofstand ist ausbaubar
+  const ALT={huehner:[3,4,5,6,8],kuehe:[2,3,4,5,6],schweine:[2,3,4,5,6],trueffel:[1,2,2,3,3]};
+  for(const p of s.placed){const a=s.obj[p.id],k=SHOP[p.key]&&SHOP[p.key].type;if(!a||!ALT[k])continue;if(a.tiere==null)a.tiere=ALT[k][(a.stars||1)-1]||0;if(k==='trueffel'&&a.stars>3){a.stars=3;a.up=0}}
+  if(!s.standNeu){s.standNeu=1;const a=s.obj.stand;if(a&&a.st==='ok')a.stars=Math.max(2,a.stars||1)}
+  while(s.stall.length<DATA.types.stand.slots[0])s.stall.push(null);
   if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
   for(let i=0;i<4;i++)if(!s.orders[i])s.orders[i]={slot:i,wait:t};
   for(const id of NPCIDS())if(!s.npc[id])s.npc[id]={pts:0,hearts:0,talk:-1,gift:-1};
@@ -195,7 +199,7 @@ const GAME=(()=>{
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
  function update(dt){if(!S)return;if(G.halt){const n=Date.now();CORE.offset-=n-G.halt;G.halt=n}
   if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
-  if(!restored)restoreArea();
+  if(!restored){restoreArea();try{rueck()}catch(e){console.error(e)}}
   acc+=dt||0;if(acc<TICK)return;acc=0;tick(false);
   const p=apos();if(p&&p.area&&LAYOUT.areas[p.area]){if(areaHold&&p.area===S.area)areaHold=false;if(!areaHold&&p.area!==S.area){S.area=p.area;dirty=true}}
   if(dirty&&Date.now()-lastSave>4000)save()}
@@ -209,10 +213,12 @@ const GAME=(()=>{
  function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;const w=d>=110?140-d:20-d;return Math.max(0,(w*1440-c.h*60)/CORE.SPEED)}   // Frühling beginnt am 1. März = Tag 20
  function prog(o,t){const s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
  function leftS(o,t){const s=S.obj[o.id];if(ruht(o,t))return bisFruehling(t)+growMs(o)/1000;return Math.max(0,(s.t0+growMs(o)-t)/1000)}
- function tierMax(o){const T=TY(o),s=S.obj[o.id];return T.count[s.stars-1]*T.perAnimal}
+ const maxSt=o=>{const u=TY(o).up;return u?u.length+1:0};
+ const tierN=o=>(S.obj[o.id]&&S.obj[o.id].tiere)||0,tierPl=o=>Math.max(TY(o).cap[Math.min(S.obj[o.id].stars,TY(o).cap.length)-1],tierN(o));   // Tiere im Stall, Plätze im Stall
+ function tierMax(o){return tierN(o)*TY(o).perAnimal}
  function tierTick(o,t){const s=S.obj[o.id],T=TY(o);
   if(locked(o)||o.state!=='ok'){s.last=t;return}
-  const c=T.count[s.stars-1],mx=c*T.perAnimal,ev=T.every*1000,ch=T.chanceUp?T.chanceUp[s.stars-1]:T.chance;
+  const c=tierN(o);if(!c){s.ready=0;s.acc=0;s.last=t;return}const mx=c*T.perAnimal,ev=T.every*1000,ch=T.chanceUp?T.chanceUp[s.stars-1]:T.chance;
   if(s.ready>=mx){s.ready=mx;s.acc=0;s.last=t;return}
   s.acc+=dayMs(s.last,t);s.last=t;
   while(s.acc>=ev&&s.ready<mx){if(!ch||Math.random()<ch)s.ready=Math.min(mx,s.ready+c);s.acc-=ev}
@@ -226,7 +232,7 @@ const GAME=(()=>{
     if(o.type==='feld')return{type:'feld',crop:o.crop||null,field:!o.crop?'leer':p>=1?'reif':'waechst',stage:!o.crop?0:p>=1?3:p<.12?0:p<.55?1:2,ripe:!!o.crop&&p>=1,locked:L,lv:o.lv||1,stars:s.stars};
     if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return{type:o.type,ripe:p>=1,fruit:Math.floor(p*20)/20,ruht:ruht(o,t),locked:L,lv:o.lv||1,stars:s.stars};
     return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
-   case'tier':return{type:o.type,count:T.count[s.stars-1],asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
+   case'tier':return{type:o.type,count:tierN(o),plaetze:tierPl(o),asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
    case'ofen':{const st=ovenState(o,t);return{type:'ofen',busy:st==='backt',ready:st==='fertig',recipe:s.rec,
     progress:s.rec?Math.floor(CORE.clamp(1-(s.end-t)/(DATA.recipes[s.rec].time*1000*T.mul[s.stars-1]),0,1)*20)/20:0,locked:L,lv:o.lv||1,stars:s.stars}}
    case'lager':{const c=cap();return{type:'lager',used:c.used,max:c.max,fill:Math.floor(c.used/c.max*20)/20,stars:s.stars}}
@@ -234,7 +240,7 @@ const GAME=(()=>{
    case'weg':return{type:'weg',to:o.to,locked:false};
    case'deko':return{type:o.type,locked:false};
    default:
-    if(o.type==='stand')return{type:'stand',slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
+    if(o.type==='stand')return{type:'stand',stars:s.stars,slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
     if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m}}
     return{type:o.type,locked:false}}}
  function mkView(o,t){const v=mkView0(o,t),s=S.obj[o.id];
@@ -261,7 +267,7 @@ const GAME=(()=>{
   if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false,item:itemOf(o)||null};
   switch(T.kind){
    case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
-   case'tier':if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
+   case'tier':if(!tierN(o))return{icon:'shop',text:null,ready:true};if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
     if(s.ready>0)return{icon:'hand',text:null,ready:true,item:T.item};
     return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
    case'angel':return(s.cd||0)>t?{icon:'uhr',text:fmt((s.cd-t)/1000),ready:false,item:'fisch',pause:true}:{icon:'fisch',text:null,ready:true,item:'fisch'};
@@ -300,11 +306,11 @@ const GAME=(()=>{
   s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');
   if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');
    if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp)}
-  else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Die ${T.animal} ziehen ein.`:''));count('gebaut',1);
+  else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Jetzt fehlen noch ${T.animal} – die gibt es im Shop.`:''));count('gebaut',1);
    if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t}if(T.kind==='grow'&&o.type!=='feld')s.t0=t}
   refresh(o.id,false);markDirty();save()}}
- function upDone(o,s,t){const T=TY(o),old=s.stars;s.stars=s.up;s.up=0;s.ub=s.ue=0;
-  if(T.kind==='tier')s.ready=Math.min(s.ready+(T.count[s.stars-1]-T.count[old-1]),tierMax(o));
+ function upDone(o,s,t){const T=TY(o);s.stars=s.up;s.up=0;s.ub=s.ue=0;
+  if(o.type==='stand')slotSync();
   toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');addXp(5*s.stars);if(o.id==='lager')emit('inv');refresh(o.id,false);markDirty();save()}
 
  /* ---------- ERFAHRUNG & LEVEL ---------- */
@@ -315,8 +321,7 @@ const GAME=(()=>{
  const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
  function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
   for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
-   if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=T.count[s.stars-1];s.acc=0;s.last=t}
-   add(o.area==='wald'?'Im Wald: '+TY(o).name:title(o));refresh(o.id,false)}
+   if(T.kind==='grow')s.t0=0;add(o.area==='wald'?'Im Wald: '+TY(o).name:title(o));refresh(o.id,false)}
   for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv&&lv>1&&o.state==='ruine'){add('Reparieren: '+title(o));refresh(o.id,false)}}
   for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('Im Laden: '+it.name);else if(lv>it.lv&&maxOf(it,lv)>maxOf(it,lv-1))add(`Im Laden: ${it.name} (jetzt bis zu ${maxOf(it,lv)})`)}
   for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv)add('Rezept: '+DATA.recipes[k].name);
@@ -352,7 +357,7 @@ const GAME=(()=>{
  const pendY=()=>G.queue.reduce((a,j)=>a+(j.booked?0:j.n||0),0);
  function notReady(o,t){const T=TY(o);
   if(T.kind==='grow'){if(ruht(o,t))return`${o.name||T.name} hält Winterruhe. Im Frühling trägt er wieder.`;const l=fmt(leftS(o,t));if(o.type==='feld')return`${DATA.crops[o.crop].ripe.replace(/ (ist|sind) (erntereif|reif)$/,' $1 noch nicht reif')} – noch ${l}.`;return`${T.grows} – noch ${l}.`}
-  if(T.kind==='tier'){if(!isDay(t))return`Die ${T.animal} schlafen. Ab 6 Uhr geht’s weiter.`;return`Noch nichts da – in ${fmt(tierLeft(o))} ist es so weit.`}
+  if(T.kind==='tier'){if(!tierN(o))return`Der Stall ist noch leer. ${T.animal} gibt es im Shop.`;if(!isDay(t))return`Die ${T.animal} schlafen. Ab 6 Uhr geht’s weiter.`;return`Noch nichts da – in ${fmt(tierLeft(o))} ist es so weit.`}
   return'Das geht gerade nicht.'}
  // Prüft, ob ein Auftrag (jetzt) ausführbar ist. atWork: beim Start der Arbeit (ohne Vormerkungen anderer Aufträge)
  function check(j,atWork){const t=now();
@@ -478,7 +483,7 @@ const GAME=(()=>{
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
  /* ---------- AUSBAU ---------- */
- function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=5||locked(o)||o.state!=='ok')return null;
+ function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;
   if(ADMIN&&!s.up)return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:0,cost:0,items:{},effect:T.up[s.stars-1].eff,reqs:[{label:'Im Testhof sofort fertig',done:true}],can:true,why:null};
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
   reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
@@ -487,7 +492,7 @@ const GAME=(()=>{
   return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:DATA.upTime[s.stars-1]||60,cost:u.taler,items:Object.assign({},u.items||{}),effect:u.eff,reqs,
    can:reqs.every(r=>r.done)&&S.coins>=u.taler,why:reqs.every(r=>r.done)?(S.coins>=u.taler?null:'Dir fehlen '+(u.taler-S.coins)+' Taler'):'Bedingungen fehlen'}}
  function upgrade(id){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
-  const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&S.obj[id].stars>=5?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
+  const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
   S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=ADMIN?t-2000:t;s.ue=ADMIN?t-1000:t+u.time*1000;
@@ -499,10 +504,20 @@ const GAME=(()=>{
  const ownedOf=key=>{let n=0;for(const o of OBJS)if(o.movable&&o.key===key)n++;return n};
  const priceOf=it=>it.price+(it.step||0)*ownedOf(it.key);
  const shopIcon=it=>it.crop||(DATA.types[it.type]&&DATA.types[it.type].item)||it.key;
- function shopEntry(it){const owned=ownedOf(it.key),max=maxOf(it,Math.max(S.lv,it.lv)),price=priceOf(it),f=footOf(it.type,0),lvLock=S.lv<it.lv,full=!lvLock&&owned>=max;
+ function shopEntry(it){if(it.stall)return viehEntry(it);const owned=ownedOf(it.key),max=maxOf(it,Math.max(S.lv,it.lv)),price=priceOf(it),f=footOf(it.type,0),lvLock=S.lv<it.lv,full=!lvLock&&owned>=max;
   let why=null;if(lvLock)why='Ab Level '+it.lv;else if(full){const nx=it.max.find(([l,n])=>l>S.lv&&n>owned);why=`Höchstzahl erreicht (${owned}/${max})`+(nx?` – mehr ab Level ${nx[0]}`:'')}
   const e={key:it.key,type:it.type,name:it.name,price,time:ADMIN?0:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
   if(it.crop)e.crop=it.crop;return e}
+ // TIERE: werden einzeln gekauft und ziehen in einen Stall mit freiem Platz
+ const staelle=it=>OBJS.filter(o=>o.type===it.stall&&o.state==='ok'),viehOf=it=>OBJS.reduce((n,o)=>n+(o.type===it.stall?tierN(o):0),0),viehItem=type=>{for(const k in SHOP)if(SHOP[k].stall===type)return SHOP[k];return null};
+ function viehEntry(it){const L=staelle(it),da=viehOf(it),pl=L.reduce((n,o)=>n+tierPl(o),0),frei=L.some(o=>tierN(o)<tierPl(o)),price=it.price+it.step*da,T=DATA.types[it.stall],lvLock=S.lv<it.lv,bau=OBJS.some(o=>o.type===it.stall&&o.state==='bau');
+  const why=lvLock?'Ab Level '+it.lv:!L.length?(bau?`${T.name} wird noch gebaut`:`Erst ${T.name} kaufen`):!frei?'Kein Platz mehr – Stall ausbauen':null;
+  return{key:it.key,type:'vieh',stall:it.stall,vieh:true,name:it.name,price,time:0,lv:it.lv,owned:da,max:pl,locked:!!why,why,afford:S.coins>=price,w:1,d:1,h:1,desc:it.desc,icon:DATA.types[it.stall].item,xp:it.xp||0}}
+ function buyTier(key,id){if(!S)return{ok:false,msg:'Einen Moment noch …'};const it=SHOP[key];if(!it||!it.stall)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=viehEntry(it);
+  let o=id?O(id):null;if(o&&(o.type!==it.stall||o.state!=='ok'))o=null;if(!o)o=staelle(it).find(q=>tierN(q)<tierPl(q));
+  if(S.lv<it.lv||!o)return{ok:false,msg:e.why||'Dafür fehlt ein Stall.'};if(tierN(o)>=tierPl(o))return{ok:false,msg:'In diesem Stall ist kein Platz mehr. Bau ihn aus.'};
+  if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
+  const s=S.obj[o.id];S.coins-=e.price;if(!s.tiere){s.acc=0;s.ready=0;s.last=now()}s.tiere=tierN(o)+1;count('tierkauf',1);emit('coins');float(o.id,'+1 '+it.name,'herz');toast(`${it.name} ist eingezogen: ${TY(o).name}, ${s.tiere} von ${tierPl(o)} Plätzen belegt.`);addXp(it.xp||0);refresh(o.id,false);markDirty();save();return{ok:true,id:o.id,tiere:s.tiere}}
  function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
  function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
  function footprint(k,rot){const t=typeOfKey(k);if(!t)return null;const o=O(k);return footOf(t,rot==null&&o?o.rot:ROT(rot))}
@@ -547,6 +562,7 @@ const GAME=(()=>{
    if(canPlace(k,x+dx,z+dz,rot).ok)return{x:x+dx,z:z+dz,rot}}
   return null}
  function buy(key,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const it=SHOP[key];if(!it)return{ok:false,msg:'Das gibt es im Laden nicht.'};
+  if(it.stall)return buyTier(key);
   const e=shopEntry(it);if(e.locked)return{ok:false,msg:e.why};
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
   rot=ROT(rot);const c=canPlace(key,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
@@ -561,7 +577,9 @@ const GAME=(()=>{
   const p=S.placed.find(q=>q.id===id),f=footOf(o.type,rot);p.x=o.x=r1(+x);p.z=o.z=r1(+z);p.rot=o.rot=rot;o.w=f.w;o.d=f.d;o.stand=standAt(o.type,o.x,o.z,rot);
   emit('objs',{added:[],removed:[],moved:[id]});refresh(id,true);markDirty();save();return{ok:true,msg:'Verschoben'}}
  // Entfernen (gibt die Hälfte des Grundpreises zurück); Startfelder zählen wie gekaufte
- function remove(id){if(!S)return{ok:false};const o=O(id);if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
+ // Abbauen gibt es nur im Testhof. Im normalen Spiel lassen sich nur Deko-Stücke wieder verkaufen
+ const canRemove=id=>{const o=O(id);return!!(o&&o.movable&&(ADMIN||TY(o).kind==='deko'))};
+ function remove(id){if(!S)return{ok:false};const o=O(id);if(o&&!canRemove(id))return{ok:false,msg:'Gebäude lassen sich nicht abbauen, nur verschieben.'};if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
   const it=SHOP[o.key],back=Math.floor((it?it.price:0)/2);
   S.placed=S.placed.filter(q=>q.id!==id);delete S.obj[id];OBJS.splice(OBJS.indexOf(o),1);delete OBJ[id];delete views[id];delete marks[id];
@@ -570,7 +588,7 @@ const GAME=(()=>{
  /* ---------- AUFTRÄGE ---------- */
  // Ware ist „verfügbar“, wenn es eine fertige, freigeschaltete Quelle gibt (Feld, Stall, Baum, Wald, Steg, Backhaus mit Rezept)
  function srcOk(k){for(const o of OBJS){if(o.state!=='ok'||locked(o))continue;const T=TY(o);
-   if((T.kind==='grow'||T.kind==='tier')&&itemOf(o)===k)return true;if(T.kind==='angel'&&k==='fisch')return true}
+   if((T.kind==='grow'||T.kind==='tier'&&tierN(o)>0)&&itemOf(o)===k)return true;if(T.kind==='angel'&&k==='fisch')return true}
   for(const r in DATA.recipes){const R=DATA.recipes[r];if(R.item===k&&okState(findType('ofen'))&&S.lv>=R.lv&&(!R.project||projDone(R.project))&&Object.keys(R.in).every(srcOk))return true}
   return false}
  const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&srcOk(k);
@@ -603,12 +621,13 @@ const GAME=(()=>{
  /* ---------- VERKAUFSSTAND ---------- */
  const priceRange=k=>{const p=I(k).price,m=invEff('price')||1;return[p[0],Math.round(p[1]*m)]};
  const standOk=()=>okState(OBJ.stand);
- const slotsN=()=>DATA.stall.slots+(invEff('slots')||0);
+ const slotsN=()=>DATA.types.stand.slots[Math.min(5,((S.obj.stand||{}).stars)||1)-1]+(invEff('slots')||0);
+ function slotSync(){const n=slotsN();while(S.stall.length<n)S.stall.push(null);while(S.stall.length>n){const x=S.stall.pop();if(x){if(x.sold)S.coins+=x.qty*x.price;else give({[x.item]:x.qty})}}}
  function sellDelay(k,q,price){const[a,b]=priceRange(k),f=b>a?Math.pow(CORE.clamp((price-a)/(b-a),0,1),1.4):0,F=DATA.stall.fast,W=DATA.stall.slow;
   const lo=CORE.lerp(F[0],W[0],f),hi=CORE.lerp(F[1],W[1],f);return(lo+Math.random()*(hi-lo))*(1+(q-1)*.04)*(invEff('sell')||1)}
  function stallPut(slot,item,q,price){if(!S)return{ok:false};const fail=m=>({ok:false,msg:m});
   if(!standOk())return fail('Der Hofstand muss erst repariert werden.');
-  while(S.stall.length<slotsN())S.stall.push(null);
+  slotSync();
   if(!(slot>=0&&slot<slotsN()))return fail('Diesen Platz gibt es nicht.');
   if(S.stall[slot])return fail('Dieser Platz ist schon belegt.');
   if(!DATA.items[item])return fail('Diese Ware kenne ich nicht.');
@@ -625,7 +644,7 @@ const GAME=(()=>{
   if(x.sold){const c=x.qty*x.price;S.coins+=c;S.stall[slot]=null;float('stand','+'+c,'taler');emit('coins');refresh('stand',false);markDirty();save();return{ok:true,coins:c}}
   if(free()<x.qty){const m='In der Scheune ist kein Platz, um die Ware zurückzunehmen.';toast(m);return{ok:false,msg:m}}
   give({[x.item]:x.qty});S.stall[slot]=null;emit('inv');refresh('stand',false);markDirty();save();return{ok:true,back:true,msg:'Ware zurück in die Scheune genommen'}}
- function stall(){if(!S)return{slots:[]};const t=now();
+ function stall(){if(!S)return{slots:[]};slotSync();const t=now();
   return{open:standOk(),why:standOk()?null:'Der Hofstand muss erst repariert werden.',max:slotsN(),maxQty:DATA.stall.maxQty,
    slots:S.stall.map((x,i)=>x?{slot:i,item:x.item,name:I(x.item).name,qty:x.qty,price:x.price,total:x.qty*x.price,sold:!!x.sold,
    left:x.sold?0:Math.ceil(Math.max(0,x.sell-t)/1000)}:{slot:i,item:null,qty:0,price:0,total:0,sold:false,left:0})}}
@@ -700,6 +719,7 @@ const GAME=(()=>{
    case'start':if(!v)return false;break;
    case'level':if(S.lv<v)return false;break;
    case'repaired':if(!OBJ[v]||OBJ[v].state!=='ok')return false;break;
+   case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
    case'bought':if(!OBJS.some(o=>o.movable&&o.key===v))return false;break;
    case'unlocked':if(!unlockedKey(v))return false;break;
    case'project':if(!projDone(v))return false;break;
@@ -1020,7 +1040,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    sleep:'Das Trüffelschwein schnarcht unter dem Baumstumpf.',night:'. Es schläft jetzt – ab 6 Uhr kannst du die Trüffel holen.',wait:l=>'Das Trüffelschwein wühlt mit dem Rüssel – vielleicht findet es in '+l+' etwas'}};
  function card(id){if(!S)return null;if(isNpc(id))return npcCard(id.slice(4));const o=O(id);if(!o)return null;
   const T=TY(o),s=S.obj[id],t=now(),L=locked(o),okS=o.state==='ok',star=!!T.up&&okS;
-  const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?5:0,status:'',
+  const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?maxSt(o):0,status:'',
    need:{energy:0,items:{}},get:{},actions:[],upgrade:null,repair:null,state:o.state,movable:o.movable,locked:L,lv:o.lv||1,progress:null,left:null,energy:S.energy,
    queued:G.queue.some(j=>j.id===id)};
   const qd=c.queued;
@@ -1040,7 +1060,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    else{const l=(s.be-t)/1000;c.sub='Baustelle';c.status=R.bau+' – noch '+fmt(l);c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l))}
    if(o.type==='lager'){const k=cap();c.sub+=` · ${k.used} von ${k.max} Plätzen belegt`}
    return c}
-  if(!o.ruin&&o.state==='bau'){const l=(s.be-t)/1000;c.sub=T.sub||'';c.status=(T.kind==='grow'&&o.type!=='feld'?`Frisch gepflanzt – wächst noch ${fmt(l)} an`:`Baustelle – noch ${fmt(l)}`)+(T.kind==='tier'?`. Danach ziehen die ${T.animal} ein.`:'');
+  if(!o.ruin&&o.state==='bau'){const l=(s.be-t)/1000;c.sub=T.sub||'';c.status=(T.kind==='grow'&&o.type!=='feld'?`Frisch gepflanzt – wächst noch ${fmt(l)} an`:`Baustelle – noch ${fmt(l)}`)+(T.kind==='tier'?`. Danach kaufst du im Shop die Tiere dazu.`:'');
    c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l));c.actions=[];c.need={energy:0,items:{}};c.get={};c.stars=c.maxStars=0;return c}
   if(L)c.status='Gesperrt – ab Level '+o.lv;
   switch(T.kind){
@@ -1048,8 +1068,9 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
      c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}
     const p=prog(o,t),cr=o.type==='feld'?DATA.crops[o.crop]:null;c.sub=cr?'Ein Feld nur für '+I(o.crop).name:T.sub;c.progress=p;c.left=Math.ceil(leftS(o,t));
     if(!L&&ruht(o,t))c.status='Winterruhe – im Frühling wächst neues Obst heran.';else if(!L)c.status=p>=1?(cr?cr.ripe:T.ripe):(cr?cr.stages[p<.12?0:p<.55?1:2]:T.grows)+' – noch '+fmt(leftS(o,t));break}
-   case'tier':{const cnt=T.count[s.stars-1],day=isDay(t),X=TIERTXT[o.type]||TIERTXT.huehner;c.sub=cnt+' '+(cnt===1?T.one:T.animal)+' · '+T.sub;
-    if(!L){const r=s.ready;
+   case'tier':{const cnt=tierN(o),pl=tierPl(o),day=isDay(t),X=TIERTXT[o.type]||TIERTXT.huehner,vi=viehItem(o.type);c.sub=T.sub;
+    if(vi){const e=viehEntry(vi);c.tiere={n:cnt,max:pl,label:T.animal,key:vi.key,name:vi.name,price:e.price,can:cnt<pl&&S.coins>=e.price&&S.lv>=vi.lv,why:cnt>=pl?(s.stars<maxSt(o)?'Alle Plätze belegt – bau den Stall aus':'Alle Plätze belegt'):S.lv<vi.lv?'Ab Level '+vi.lv:S.coins<e.price?`Dir fehlen ${e.price-S.coins} Taler`:null}}
+    if(!L&&!cnt)c.status='Der Stall ist noch leer. Kauf dein erstes Tier.';else if(!L){const r=s.ready;
      if(r>0){c.status=X.n(r);if(r>=tierMax(o))c.status=day?X.fullDay:X.full;if(!day)c.status+=X.night}
      else c.status=!day?X.sleep:X.wait(fmt(tierLeft(o)));
      if(day&&r<tierMax(o)){c.left=Math.ceil(tierLeft(o));c.progress=1-c.left/T.every}c.asleep=!day}
@@ -1078,7 +1099,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='schule')c.status='Die Dorfschule. Marlies unterrichtet hier und wohnt oben unterm Dach.';
     else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Alfons’ Tomaten.';
     else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
-  if(star&&!L){c.upgrade=upInfo(o);if(!c.upgrade&&s.stars>=5)c.maxed=true}
+  if(star&&!L){c.upgrade=upInfo(o);if(!c.upgrade&&s.stars>=maxSt(o))c.maxed=true}
   return c}
  function npcCard(id){const n=NPC(id);if(!n)return rivalCard(id);const s=S.npc[id],t=CORE.time(),p=npcPlan(id,t),here=p.act!=='weg',info=npcs().find(x=>x.id===id);
   const talked=s.talk===t.dayIndex,gifted=s.gift===t.dayIndex,qd=G.queue.some(j=>j.id==='npc:'+id),full=G.queue.length>=QMAX,anyItem=Object.keys(S.inv).length>0;
@@ -1127,7 +1148,13 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},
   hold(on){G.halt=on?Date.now():0},
-  reif(){dev.ripeAll();tick(false)},leer(){reset()}};
+  reif(){dev.ripeAll();tick(false)},leer(){reset()},
+  // Stufe eines Gebäudes rauf oder runter, Tier wieder wegnehmen (nur Testhof)
+  stufe(id,d){const o=O(id);if(!ADMIN||!o||o.state!=='ok'||!maxSt(o))return{ok:false};const s=S.obj[id];s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
+  tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};
+ // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
+ function rueck(){if(S.fuss2)return;S.fuss2=1;const mv=[];for(const o of OBJS){if(!o.movable||TY(o).kind!=='tier'||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
+  if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast('Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
@@ -1156,4 +1183,4 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
-  adminDo:admin,peek,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
+  adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

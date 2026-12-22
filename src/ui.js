@@ -396,12 +396,23 @@ const UI=(()=>{
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}`+
    (u.reqs||[]).map(reqRow).join('')+
    `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
+ const stufe=(st,ms)=>ms>0?`<span class="rbadge stf">Stufe ${st} von ${ms}</span>`:'';
+ // Tiere im Stall: belegte Plätze und Kauf direkt an der Karte
+ function vieHtml(c){const t=c.tiere;if(!t)return'';let p='';for(let i=0;i<t.max;i++)p+=`<i class="${i<t.n?'on':''}">${i<t.n?ic(shopSym(t.key)):''}</i>`;
+  return`<div class="cd-vieh"><div class="vh-t"><b>${esc(t.label)}</b><span>${t.n} von ${t.max} Plätzen belegt</span></div><div class="vh-p">${p}</div>`+
+   (t.n<t.max?`<button type="button" class="btn-g${t.can?'':' off'}" data-vieh="${esc(t.key)}">${ic(shopSym(t.key))}<span>${esc(t.name)} kaufen</span><span class="sub">${ic('i-taler')}${fmtN(t.price)}</span></button>`:'')+(t.why?`<p class="why">${esc(t.why)}</p>`:'')+'</div>'}
+ // nur im Testhof: Stufe rauf und runter, Tier wegnehmen, Gebäude entfernen
+ function admHtml(id){if(!GAME.admin)return'';const c=G('card',id);if(!c||c.state!=='ok')return'';const b=[];if(c.maxStars>0)b.push(`<button type="button" class="btn-c${c.stars>1?'':' off'}" data-tst="runter" data-id="${esc(id)}">Stufe runter</button><button type="button" class="btn-c${c.stars<c.maxStars?'':' off'}" data-tst="rauf" data-id="${esc(id)}">Stufe rauf</button>`);
+  if(c.tiere)b.push(`<button type="button" class="btn-c${c.tiere.n?'':' off'}" data-tst="tier" data-id="${esc(id)}">Tier wegnehmen</button>`);if(G('canRemove',id))b.push(`<button type="button" class="btn-c rot" data-tst="weg" data-id="${esc(id)}">Entfernen</button>`);
+  return b.length?`<div class="cd-adm"><small>Nur im Testhof</small><div class="ad-r">${b.join('')}</div></div>`:''}
+ function admAct(d){const A=GAME.adminDo,id=d.id;if(d.tst==='weg'){const r=act(()=>G('remove',id));if(r.ok!==false)closeCard();return}
+  const r=d.tst==='tier'?A.tierWeg(id):A.stufe(id,d.tst==='rauf'?1:-1);if(r&&r.stars)toast('Stufe '+r.stars,'i-stern');if(CD){CD.key='';cardDo()}if(WN)renderWin(false)}
  function renderCard(c){CD.c=c;const key=JSON.stringify(Object.assign({},c,{status:0,left:0,progress:0,energy:0,doing:0,next:0,cooldown:0}))+'|'+!!((G('view',CD.id)||{}).cooldown>0)+'|'+hud().en+'|'+JSON.stringify(invMap());
   if(key===CD.key){const s=$('cd-status');if(s&&s.textContent!==(c.status||''))s.textContent=c.status||'';
    const cl=$('cd-cool'),cv=G('view',CD.id);if(cl&&cv){const r=+cv.cooldown||0;cl.style.width=(clamp(1-r/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)+'%';const t2='Wieder in '+fmtT(r);if($('cd-cleft').textContent!==t2)$('cd-cleft').textContent=t2}
    const pg=$('cd-prog');if(pg){pg.style.width=(bauProg(c)*100).toFixed(1)+'%';const l=$('cd-left'),t=bauLeft(c);if(l&&l.textContent!==t)l.textContent=t}return}CD.key=key;const rs=cardState(c);
   const npc=isNpc(CD.id),el=$('card');el.classList.toggle('npc',npc);
-  const ms=+pick(c.maxStars,0),st=+pick(c.stars,0);let stars='';if(ms>0){stars='<span class="stars" aria-label="Stufe '+st+' von '+ms+'">';for(let i=0;i<ms;i++)stars+=ic(i<st?'i-stern':'i-stern0');stars+='</span>'}
+  const ms=+pick(c.maxStars,0),st=+pick(c.stars,0);let stars='';if(ms>0){stars='<span class="stars" aria-label="Stufe '+st+' von '+ms+'">';for(let i=0;i<ms;i++)stars+=ic(i<st?'i-stern':'i-stern0');stars+='</span>';stars=stufe(st,ms)}
   const title=npc&&String(c.title).includes(':')?((NPCN(CD.id.slice(4))||{}).name||c.title):c.title;
   let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>`+
    `<div class="cd-head"><div class="cd-ic ${rs==='ruine'?'ruin':''}">${npc?pt(c.portrait||CD.id):icon(c.icon||objIcon(CD.id))}</div><div class="cd-t"><h3 id="cd-title">${esc(title)}${rs==='ruine'?'<span class="rbadge">Ruine</span>':rs==='bau'?'<span class="rbadge bau">Im Bau</span>':stars}</h3>`+
@@ -415,7 +426,8 @@ const UI=(()=>{
   else if(rs==='ruine')h+=repHtml(c);
   else if(rs==='bau')h+=bauHtml(c);
   else{const nd=chipsNeed(c.need),gt=chipsGet(c.get);
-   if(nd||gt)h+=`<div class="cd-ng">${nd?`<div><span>Du brauchst</span><div class="chips">${nd}</div></div>`:''}${gt?`<div><span>Du bekommst</span><div class="chips">${gt}</div></div>`:''}</div>`}
+   if((nd||gt)&&!(c.tiere&&!c.tiere.n))h+=`<div class="cd-ng">${nd?`<div><span>Du brauchst</span><div class="chips">${nd}</div></div>`:''}${gt?`<div><span>Du bekommst</span><div class="chips">${gt}</div></div>`:''}</div>`}
+  if(rs==='ok')h+=vieHtml(c);
   const cv=npc?null:G('view',CD.id),cool=cv&&+cv.cooldown>0?+cv.cooldown:0;
   if(cool)h+=`<div class="cd-bau cool">${ic('i-uhr')}<span class="bar"><i id="cd-cool" style="width:${(clamp(1-cool/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)}%"></i></span><small id="cd-cleft">Wieder in ${fmtT(cool)}</small></div>`;
   const all=c.actions||[],seeds=all.map((a,i)=>[a,i]).filter(([a])=>/^saeen:/.test(a.key)),acts0=seeds.length>1?all.map((a,i)=>[a,i]).filter(([a])=>!/^saeen:/.test(a.key)):all.map((a,i)=>[a,i]);
@@ -425,11 +437,14 @@ const UI=(()=>{
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
+  if(!npc)h+=admHtml(CD.id);
   el.innerHTML=h}
  const chipsNeedMini=need=>need?toList(need.items).map(([k,n])=>`<span class="sub">${itemIc(k)}${n}</span>`).join(''):'';
  const chipsGetMini=get=>toList(get).map(([k,n])=>/^(herz|vertrauen)$/.test(k)?`<span class="sub">+${n} Vertrauen</span>`:`<span class="sub">→ ${itemIc(k)}${n}</span>`).join('');
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
+  if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
+  if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
   if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id,insetApply())},40);return}
   if(b.dataset.up!==undefined){const u=CD.c&&CD.c.upgrade;if(u&&!u.can){toast(u.why||(u.reqs||[]).filter(r=>!r.done).map(r=>r.label).join(', ')||'Noch nicht möglich.');return}
    const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){if(U.toastN===n)toast('Ausgebaut auf Stufe '+pick(r.stars,'')+'!','i-stern');CD.key='';CD.upOpen=false}cardRefresh();return}
@@ -488,9 +503,9 @@ const UI=(()=>{
   const ready=os.filter(o=>!o.wait&&o.can).length;
   return{title:'Auftragsbrett',sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
    body:`<div class="board">${list}</div>${nbr}`}};
- const THX=['Dank dir! Dat kann ich gut gebrauchen.','Wunderbar – genau so hab ich mir dat vorgestellt!','Du bist ’ne Wucht. Bis zum nächsten Mal!','Herrlich frisch! Danke schön.'];
- ACT.deliver=d=>{const o=(G('orders')||[]).find(x=>String(x.id)===String(d.id)),dn=U.dlgN||0;const r=act(()=>G('deliver',d.id));
-  if(r.ok&&o&&o.from)setTimeout(()=>{if((U.dlgN||0)===dn){closeWin();onDialog({who:o.from,name:whoName(o.from),lines:[r.thanks||o.thanks||THX[Math.floor(Math.random()*THX.length)]]})}},60);if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(' · '),'i-haken')}refreshWin('orders')};
+ ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
+  // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
+  if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
  ACT.discard=d=>{const st=WN.st;if(st.confirm!==d.id){st.confirm=d.id;clearTimeout(U.discT);U.discT=setTimeout(()=>{if(WN&&WN.st===st){st.confirm=null;refreshWin('orders')}},2600);refreshWin('orders');return}
   st.confirm=null;act(()=>G('discard',d.id));toast('Auftrag abgelehnt – bald kommt ein neuer.');refreshWin('orders')};
  // --- Verkaufsstand ---
@@ -511,8 +526,9 @@ const UI=(()=>{
    if(x.sold)return`<button type="button" class="slot full" data-a="collect" data-i="${x.i}" aria-label="Verkauft – Taler einsammeln">${itemIc(x.item)}<span class="qty">${x.qty}×</span><span class="sold">VERKAUFT!<small>${ic('i-taler')} ${fmtN(x.total)} einsammeln</small></span></button>`;
    return`<button type="button" class="slot full" data-a="take" data-i="${x.i}" aria-label="${esc(itemName(x.item))} liegt aus">${itemIc(x.item)}<span class="qty">${x.qty}× ${esc(itemName(x.item,x.qty))}</span><span class="pchip">${ic('i-taler')}${fmtN(x.total)}</span><small class="mute" style="font-size:11.5px">${x.left?'Wartet auf Käufer':'Liegt aus'}</small></button>`}).join('');
   const sold=slots.filter(x=>x.sold).length;
-  return{title:'Dein Hofstand',sub:sold?'Tippe auf „Verkauft!“, um die Taler einzusammeln':'Reisende auf der Landstraße kaufen hier ein',icon:ic('i-stand'),extra:coinChip(),
-   body:AWN+`<div class="slots">${h}</div>`}};
+  const sc=G('card','stand')||{};
+  return{title:'Dein Hofladen'+(sc.maxStars?` (Stufe ${sc.stars} von ${sc.maxStars})`:''),sub:sold?'Tippe auf „Verkauft!“, um die Taler einzusammeln':'Reisende auf der Landstraße kaufen hier ein',icon:ic('i-stand'),extra:coinChip(),
+   body:AWN+`<div class="slots">${h}</div>`+(sc.upgrade?`<div style="margin-top:12px">${upHtml(sc.upgrade,'stand')}</div>`:'')+admHtml('stand')}};
  function sellView(st){const inv=invMap(),keys=itemKeys().filter(k=>inv[k]>0);for(const k in inv)if(inv[k]>0&&!keys.includes(k))keys.push(k);
   const base={title:'Was willst du verkaufen?',back:true,cls:'sell-win mid',icon:null};
   if(!keys.length)return{...base,body:`<div class="empty">Dein Speicher ist leer.<br>Ernte erst etwas, dann kannst du es hier verkaufen.</div>`};
@@ -550,11 +566,11 @@ const UI=(()=>{
  WINS.lager=()=>{const inv=invMap(),h=hud(),keys=itemKeys().filter(k=>inv[k]>0);for(const k in inv)if(inv[k]>0&&!keys.includes(k))keys.push(k);
   const p=h.used/Math.max(1,h.max),cls=h.used>=h.max?'full':p>=.85?'warn':'';const c=G('card','lager');
   const rn=objState('lager')!=='ok'?`<div class="ruin-note sm">${ic('i-hammer')}<div><b>Die Scheune ist noch kaputt.</b><p>Bis zur Reparatur passt nur wenig hinein.</p></div><button type="button" class="btn-c" data-a="goruin" data-id="lager">Ansehen</button></div>`:'';
-  return{title:'Speicher',sub:'Hier lagern alle deine Waren',icon:ic('i-lager'),extra:coinChip(),
+  return{title:'Speicher'+(c&&c.maxStars?` (Stufe ${c.stars} von ${c.maxStars})`:''),sub:'Hier lagern alle deine Waren',icon:ic('i-lager'),extra:coinChip(),
    body:rn+`<div class="capline">${ic('i-lager')}<span class="bar ${cls}"><i style="width:${(clamp(p,0,1)*100).toFixed(1)}%"></i></span><b>${fmtN(h.used)}/${fmtN(h.max)}</b></div>`+
     (keys.length?`<div class="grid">${keys.map(k=>`<div class="cell">${itemIc(k)}<b>${fmtN(inv[k])}</b><small>${esc(itemName(k))}</small></div>`).join('')}</div>`
      :`<div class="empty">Dein Speicher ist noch leer.<br>Ernte Felder, sammle Eier – alles landet hier.</div>`)+
-    (c&&c.upgrade?`<div style="margin-top:12px">${upHtml(c.upgrade,'lager')}</div>`:'')}};
+    (c&&c.upgrade?`<div style="margin-top:12px">${upHtml(c.upgrade,'lager')}</div>`:'')+admHtml('lager')}};
  // --- Nachbarn ---
  WINS.nachbarn=()=>{const ns=G('npcs')||(DATA.npcs||[]).map(n=>({...n,hearts:0}));
   return{title:'Nachbarn',sub:'Wer gerade was macht – tippe, um hinzugehen',icon:ic('i-herz'),cls:'',
@@ -637,8 +653,8 @@ const UI=(()=>{
  ACT.tips=()=>{tipsSet(!U.tipsOn);renderWin(false)};
  function dbgSet(on){U.dbg=on;store.set('hof2-dbg',on);$('dbg').hidden=!on;body().classList.toggle('dbg-on',on);statsTick()}
  // --- Shop (Runde 4): Kategorien, Preis, Level-Sperre, Anzahl/Max → „Kaufen“ startet das Platzieren ---
- const CATN={gebaeude:'Gebäude',tiere:'Tiere',felder:'Felder',baeume:'Bäume & Sträucher',deko:'Deko'},CATS={gebaeude:'Gebäude',tiere:'Tiere',felder:'Felder',baeume:'Bäume',deko:'Deko'},
-  CATI={gebaeude:'i-ofen',tiere:'s-huehner',felder:'s-feldbeet',baeume:'s-apfel',deko:'s-laterne'};
+ const CATN={gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume & Sträucher',deko:'Deko'},CATS={gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume',deko:'Deko'},
+  CATI={gebaeude:'i-ofen',tiere:'s-huehner',vieh:'s-t_kuh',felder:'s-feldbeet',baeume:'s-apfel',deko:'s-laterne'};
  function shopData(){const r=G('shop');return Array.isArray(r)?r.filter(c=>c&&Array.isArray(c.items)):[]}
  function shopItem(k){for(const c of shopData())for(const it of c.items)if(it.key===k)return it;return null}
  function shopState(it,h){const lv=+it.lv||1,lock=lv>h.lv,max=it.max==null?null:+it.max,own=+it.owned||0,full=!lock&&((max!=null&&own>=max)||it.locked===true),price=+it.price||0,
@@ -649,7 +665,7 @@ const UI=(()=>{
   return`<div class="si${s.lock?' lock':''}${s.can?'':' off'}"><div class="si-ic">${ic(sym)}${s.lock?`<span class="si-lv">${ic('i-schloss')}Lv ${s.lv}</span>`:''}</div>`+
    `<b class="si-n">${esc(it.name||it.key)}</b>${it.desc?`<small class="si-d">${esc(it.desc)}</small>`:''}`+
    `<span class="si-meta">${s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
-   `<button type="button" class="btn-g si-b${s.can?'':' off'}" data-a="shopbuy" data-k="${esc(it.key)}" aria-label="${esc((it.name||it.key)+(s.can?' kaufen für '+s.price+' Taler':' – '+(s.why||'nicht verfügbar')))}">${s.lock?ic('i-schloss')+'<span>Lv '+s.lv+'</span>':s.full?'<span>Alle da</span>':ic('i-taler')+'<span>'+fmtN(s.price)+'</span>'}</button>`+
+   `<button type="button" class="btn-g si-b${s.can?'':' off'}" data-a="shopbuy" data-k="${esc(it.key)}" aria-label="${esc((it.name||it.key)+(s.can?' kaufen für '+s.price+' Taler':' – '+(s.why||'nicht verfügbar')))}">${s.lock?ic('i-schloss')+'<span>Lv '+s.lv+'</span>':s.full?`<span>${it.vieh?(s.max?'Kein Platz':'Kein Stall'):'Alle da'}</span>`:ic('i-taler')+'<span>'+fmtN(s.price)+'</span>'}</button>`+
    (!s.can&&s.why&&!s.lock?`<small class="si-why">${esc(s.why)}</small>`:'')+`</div>`}
  WINS.shop=(a,st)=>{const cats=shopData(),h=hud(),base={title:'Shop',sub:'Kaufen und selbst auf dem Hof aufstellen',icon:ic('i-shop'),extra:coinChip(),cls:'shop-win'};
   if(!cats.length)return{...base,body:`<div class="empty">Der Shop wird gerade eingeräumt …<br>Schau gleich nochmal vorbei.</div>`};
@@ -658,7 +674,7 @@ const UI=(()=>{
     return`<button type="button" role="tab" aria-selected="${c.cat===st.cat}" class="tab${c.cat===st.cat?' on':''}" data-a="cat" data-c="${esc(c.cat)}">${ic(ci&&symOk(ci)?ci:'i-shop')}<span>${esc(CATS[c.cat]||c.name||c.cat)}</span>${n?`<b class="tb-n">${n}</b>`:''}</button>`}).join('')}</div>`;
   return{...base,body:tabs+`<h3 class="shop-h">${esc(C.name||CATN[C.cat]||'')}</h3><div class="shop-grid">${(C.items||[]).map(it=>shopCard(it,h)).join('')||'<div class="empty">Hier gibt es noch nichts.</div>'}</div>`}};
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
- ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}startBuy(it)};
+ ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.vieh){const r=G('buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
  const LVPLAN=[[1,'Felder bestellen, Kotten und Scheune reparieren'],[2,'Auftragsbrett und Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
  WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
@@ -756,7 +772,7 @@ const UI=(()=>{
      :`<div class="empty">Dein Speicher ist leer – du hast gerade nichts zum Verschenken.</div>`)}};
  ACT.give=d=>{const a=WN.arg||{};const r=act(()=>G('enqueue',a.id,a.key||'schenken',{item:d.k}));if(r.ok!==false)closeWin()};
  function winClick(e){const wins=$('wins');if(e.target===wins){closeWin();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
- function winUp(e){const b=e.target.closest('[data-up]');if(!b||!WN)return;e.stopPropagation();const id=b.dataset.up;const c=G('card',id),u=c&&c.upgrade;
+ function winUp(e){const t=e.target.closest('[data-tst]');if(t&&WN){e.stopPropagation();if(!t.classList.contains('off'))admAct(t.dataset);return}const b=e.target.closest('[data-up]');if(!b||!WN)return;e.stopPropagation();const id=b.dataset.up;const c=G('card',id),u=c&&c.upgrade;
   if(u&&!u.can){toast(u.why||'Noch nicht möglich.');return}const n=U.toastN,r=act(()=>G('upgrade',id));if(r.ok&&U.toastN===n)toast('Ausgebaut auf Stufe '+pick(r.stars,'')+'!','i-stern');renderWin(false)}
  function winInput(e){const r=e.target.dataset&&e.target.dataset.r;if(!r||!WN)return;WN.st[r]=+e.target.value;sellUpd()}
 
@@ -822,7 +838,7 @@ const UI=(()=>{
  function placeCancel(silent){const P=ED.P;if(!P)return;if(P.mode==='move')hideOrig(P.id,false);const back=ED.fromShop&&!silent;placeEnd();if(back)editSet(false)}
  function placeEnd(){ED.P=null;W('setGhost',null);$('placebar').hidden=true;body().classList.remove('placing');ebHint();for(const m of MKL)m.key='';markerData()}
  function pbRender(){const P=ED.P;if(!P)return;const k=[P.mode,P.name,P.price,P.valid,P.why,hud().coins>=P.price].join('|');if(k===ED.pbKey)return;ED.pbKey=k;ED.delAsk=0;$('pb-why').classList.remove('ask');
-  const del=document.querySelector('#placebar .pb-del');if(del)del.hidden=!(P.mode==='move'&&has(GAME,'remove'));
+  const del=document.querySelector('#placebar .pb-del');if(del)del.hidden=!(P.mode==='move'&&G('canRemove',P.id));
   $('pb-info').innerHTML=ic(shopSym(P.key,P.type,P.crop))+`<b>${esc(P.name)}</b>`+(P.mode==='buy'?`<span class="pchip">${ic('i-taler')}${fmtN(P.price)}</span>`+(P.time?`<span class="pchip">${ic('i-uhr')}${fmtT(P.time)}</span>`:''):'');
   const w=$('pb-why');w.hidden=P.valid;w.textContent=P.valid?'':P.why;
   const ok=document.querySelector('#placebar .pb-ok');ok.classList.toggle('off',!P.valid);ok.setAttribute('aria-label',P.mode==='buy'?'Kaufen und hier aufstellen':'Hier abstellen');
