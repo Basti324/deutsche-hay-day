@@ -4,7 +4,7 @@ Wir gehen Punkt für Punkt durch. Neue Ideen werden hier einsortiert.
 
 Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand jetzt: rund 1 MB). Platz für echte Modelle, Texturen, Musik und Töne ist also reichlich da.
 
-1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu (Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten.
+1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten.
 2. Gebäudestufen wie bei Hay Day und Clash of Clans: Gebäude starten klein und schlicht und werden mit jeder Verbesserung größer, schöner und professioneller. Ziel: bis zu 20 Stufen je Gebäude, meist nur kleine optische Veränderungen, alle 5 Stufen eine große. Jede Stufe erhöht auch den Nutzen (Scheune: Lagerplatz). Stand: Scheune hat 5 sichtbare Stufen (Schuppen, kleine rote Scheune, Klinkersockel, Fachwerk mit Aufzugsgaube, dazu Dachreiter und Anbau). Offen: auf 20 Stufen ausbauen, Kotten, Ställe, Backhaus, Hofstand. Dazu das Aussehen beim Bauen und Verbessern überarbeiten.
 3. Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Felsen, Gestrüpp, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen.
 4. Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
@@ -39,7 +39,8 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 
 ## Erledigt
 - Ställe gemütlicher: Hühnerhof (weiße Kanten, Blumenkasten, Herz an der Tür, Sonnenblumen, Schild, Gießkanne), Kuhweide (Milchkannen, Laterne, Kuhglocke, Schild, Blumenkübel), Schweinestall (Blumenkasten, Efeu, Laterne, Schild, Eimer, Kürbisse).
-- Obstbäume (Apfel, Kirsche) und Waldbeeren-Strauch als Modelle (Quaternius), Früchte hängen an den Stellen des Modells.
+- Obstbäume und Beerenstrauch wieder eigene Modelle (Paket-Bäume gefielen nicht): kräftiger Stamm mit Wurzelansatz, runde volle Krone.
+- Kuhstall neu: kleiner roter Stall mit Ziegeldach.
 - Kartoffeln neu gebaut (Erdhügel, Kraut, Blüten, Knollen).
 - Feldfrüchte als Modelle (Quaternius): Weizen, Möhren, Grünkohl in drei Wachstumsstufen.
 - Scheune in fünf sichtbaren Stufen.
