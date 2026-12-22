@@ -20,7 +20,7 @@ const DATA=(()=>{
   brot:{name:'Brot',one:'Brot',many:'Brote',price:[14,20],xp:4,art:'das',src:'Backhaus'},
   apfelkuchen:{name:'Apfelkuchen',one:'Apfelkuchen',many:'Apfelkuchen',price:[30,42],xp:8,art:'der',src:'Backhaus'},
   speck:{name:'Speck',one:'Speck',many:'Speck',price:[12,18],xp:3,art:'der',src:'Schweinestall'},
-  trueffel:{name:'Trüffel',one:'Trüffel',many:'Trüffel',price:[40,60],xp:8,art:'der',src:'Trüffelgehege'},
+  trueffel:{name:'Trüffel',one:'Trüffel',many:'Trüffel',price:[40,60],xp:8,art:'der',src:'Trüffelschweinehof'},
   kirschen:{name:'Kirschen',one:'Kirsche',many:'Kirschen',price:[5,8],xp:2,art:'die',src:'Kirschbaum'},
   butterkuchen:{name:'Butterkuchen',one:'Butterkuchen',many:'Butterkuchen',price:[34,46],xp:9,art:'der',src:'Backhaus'},
   bratkartoffeln:{name:'Bratkartoffeln',one:'Portion Bratkartoffeln',many:'Portionen Bratkartoffeln',price:[26,36],xp:7,art:'die',src:'Backhaus'}};
@@ -69,7 +69,7 @@ const DATA=(()=>{
   schweine:{act:'sammeln',kind:'tier',night:false,name:'Schweinestall',job:'Speck holen',item:'speck',animal:'Bentheimer Schweine',one:'Bentheimer Schwein',cap:[2,3,4,5,6],every:300,perAnimal:2,energy:2,xp:4,verb:'holen',done:'abgeholt',anim:'sammeln',sec:2.4,
    sub:'Bentheimer Landschweine – rosa mit schwarzen Flecken, mit Suhle',
    up:[{lv:7,n:5,taler:180,eff:'Platz für 3 Schweine'},{lv:9,n:15,taler:380,eff:'Platz für 4 Schweine'},{lv:12,n:30,taler:700,eff:'Platz für 5 Schweine'},{lv:15,n:50,taler:1200,eff:'Platz für 6 Schweine'}]},
-  trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelgehege',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',cap:[1,2,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
+  trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelschweinehof',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',cap:[1,2,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
    sub:'Braun und borstig – die Nase immer am Boden',
    up:[{lv:23,n:10,taler:2000,eff:'Platz für 2 Trüffelschweine, öfter fündig'},{lv:27,n:30,taler:4000,eff:'Platz für 3 Trüffelschweine, noch öfter fündig'}],chanceUp:[.6,.75,.9]},
   kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
@@ -130,7 +130,7 @@ const DATA=(()=>{
    {key:'huehner',type:'huehner',time:120,name:'Hühnerhof',price:45,step:90,lv:2,max:[[2,1],[8,2]],xp:8,desc:'Leerer Stall für 2 Hühner. Die Hühner kaufst du einzeln dazu.'},
    {key:'kuehe',type:'kuehe',time:240,name:'Kuhweide',price:120,step:200,lv:4,max:[[4,1],[10,2]],xp:15,desc:'Leere Weide für 2 Kühe. Die Kühe kaufst du einzeln dazu.'},
    {key:'schweine',type:'schweine',time:360,name:'Schweinestall',price:200,step:300,lv:6,max:[[6,1],[12,2]],xp:20,desc:'Leerer Stall mit Suhle für 2 Schweine. Die Schweine kaufst du einzeln dazu.'},
-   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes. Platz für 1 Trüffelschwein, das du dazukaufst.'}]},
+   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelschweinehof',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes. Platz für 1 Trüffelschwein, das du dazukaufst.'}]},
   {cat:'vieh',name:'Tiere',items:[
    {key:'t_huhn',type:'vieh',stall:'huehner',name:'Huhn',price:15,step:10,lv:2,max:[[2,99]],xp:2,desc:'Legt tagsüber Eier.'},
    {key:'t_kuh',type:'vieh',stall:'kuehe',name:'Kuh',price:50,step:30,lv:4,max:[[4,99]],xp:4,desc:'Gibt tagsüber Milch.'},

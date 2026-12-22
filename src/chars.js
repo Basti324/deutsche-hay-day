@@ -378,7 +378,8 @@ function cowGeos(){const W='#fbf8f1',BK='#2f2a29',PK='#f4adb0',PD='#e58e95',HF='
  for(const[x,y,z,a]of[[0,.275,.02,.075],[-.055,.255,.05,.058],[.055,.255,.05,.058],[0,.25,.1,.055]])h.add(SPH(a,x,y,z,1,.8,1.1,10,7),W);   // Stirnlocke
  h.add(TOR(.085,.009,0,-.115,.64,-.25,0,PI,PI,14,5,1,.55,1),'#a5565d',0,{ao:false});
  // Bein: kräftiger Oberschenkel, Knie, Huf mit zwei Klauen (Ursprung oben)
- const l=new PB({skin:false,lo:-.68,hi:-.1});l.add(CYL(.135,.1,.3,0,-.1,0,0,0,0,14),W);l.add(CYL(.1,.078,.2,0,-.33,0,0,0,0,14),W);l.add(SPH(.088,0,-.36,.012,1,.9,1,12,8),W);l.add(CYL(.076,.084,.2,0,-.47,0,0,0,0,14),W);
+ const l=new PB({skin:false,lo:-.68,hi:-.1});l.add(SPH(.15,0,.07,0,.93,1.25,1,16,12),W);   // Keule: steckt im Stehen im Rumpf, verbindet im Liegen Bein und Bauch
+ l.add(CYL(.135,.1,.3,0,-.1,0,0,0,0,14),W);l.add(CYL(.1,.078,.2,0,-.33,0,0,0,0,14),W);l.add(SPH(.088,0,-.36,.012,1,.9,1,12,8),W);l.add(CYL(.076,.084,.2,0,-.47,0,0,0,0,14),W);
  for(const q of[-1,1])l.add(SPH(.072,q*.042,-.585,.022,.72,.72,1.2,10,7),HF);
  const t=new PB({skin:false,lo:-.9,hi:0});t.add(CYL(.034,.022,.66,0,-.33,-.03,.05,0,0,8),W);t.add(SPH(.075,0,-.72,-.045,.95,1.7,.95,10,8),BK);t.add(CONE(.05,.14,0,-.86,-.045,PI,0,0,8),BK);
  return{bodyA:body(0),bodyB:body(1),neck:n.build(),head:h.build(),leg:l.build(),tail:t.build(),lid:lider(.2,.075,.207,.076,'#4a4140',.72,1.05)}}

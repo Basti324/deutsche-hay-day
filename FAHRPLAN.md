@@ -33,7 +33,8 @@ Abgenommen:
 - [x] Ställe drehen (22.12. „ebenfalls sehr gut“)
 
 Noch nicht abgenommen:
-- [ ] Neue Büsche und Hecken in der Wildnis, Haselstrauch, Brombeerhecke (22.12. „im Winter noch bisschen komisch“, danach Winter neu: braunes Buchenlaub mit Schnee statt Schneekappen, Urteil steht aus)
+- [ ] Haselstrauch, Brombeerhecke (Urteil steht aus)
+- [x] Büsche und Hecken in der Wildnis (22.12. „die Büsche passen“, 22.12. „im Winter noch bisschen komisch“, danach Winter neu: braunes Buchenlaub mit Schnee statt Schneekappen; Bäume und Büsche stehen nicht mehr ineinander)
 - [ ] Tannen mit gemalten Nadeln (22.12. überarbeitet, Urteil steht aus)
 - [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
@@ -46,7 +47,7 @@ Noch nicht abgenommen:
 - [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, dazu neue ferne Bäume, 22.12. „sieht sehr gut aus“)
 - [x] Bewegungen der Hühner (22.12. „auch gut“)
 - [x] Bewegungen der Schweine (22.12. „sehen cool aus“)
-- [ ] Bewegungen der Kühe (22.12. Liegen und Hopsen „bisschen komisch“, danach neu gemacht, Urteil steht aus)
+- [ ] Bewegungen der Kühe (22.12. Hopsen „passt so“; Liegen: Beine jetzt mit dem Körper verbunden, Urteil steht aus)
 - [ ] Bewegungen des Hundes (22.12. neu, Urteil steht aus)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
@@ -70,7 +71,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), 22.12. „sieht gut aus“ | [x] |
 | Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
-| Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu | [ ] |
+| Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
 | Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen, 22.12. „sieht gut aus“ | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
 | Brücke, Angelsteg | 1 | Reparatur vorhanden | [ ] |
@@ -88,7 +89,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
     - Mehr Stufen für die Scheune (22.12. gewünscht), Stufen für Kotten und Backhaus.
-    - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelgehege 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
+    - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
     - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
@@ -138,15 +139,17 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
 
 ### Später
-14. **Mit anderen spielen** (Ideen vom 22.12.). Braucht Konten und einen Server im Internet, das ist ein großer Schritt.
-    - Läden anderer Spieler auf der ganzen Welt durchstöbern und dort einkaufen.
-    - Clans: gemeinsam Aufträge schaffen, sich helfen, eigener Name und Wappen.
+14. **Mit anderen spielen** (Ideen von Bastian, 22.12.2026).
+    - Läden anderer Spieler: Jeder Spieler hat seinen Hofladen, andere auf der ganzen Welt können ihn durchstöbern und dort einkaufen.
+    - Clans: Man gründet einen Clan oder tritt einem bei. Vorschläge: eigener Name und Wappen, gemeinsame Aufträge, sich gegenseitig mit Waren helfen.
+    - Voraussetzungen: Konto für jeden Spieler, Spielstand auf einem Server im Internet (kostet laufend Geld), Schutz vor Schummeln, Regeln für Namen und Nachrichten, Datenschutz.
+    - Sinnvolle Reihenfolge: erst Hofladen (Punkt 4) und Hofnamen (Punkt 5) fertig, dann Konten, dann fremde Läden, zuletzt Clans.
 15. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
 16. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 17. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
 ## Namen zum Zustimmen (nur Bastian hakt ab)
-- [ ] Trüffelgehege: „komischer Name“ (22.12.). Vorschläge: Trüffelwald, Trüffelgarten, Trüffelhof
+- [ ] Trüffelschweinehof (vorher Trüffelgehege; 22.12.: „Trüffelschweine“ soll komplett im Namen vorkommen)
 - [ ] Hofname: gibt es noch nicht, soll man selbst eingeben
 - [ ] Hund: heißt bisher nur intern Bello, soll man selbst benennen
 - [ ] Dorf: Hövelkamp
@@ -163,6 +166,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, 20:10: 5,00 MB (+3 KB)
 - 22.12.2026, 21:00: 5,01 MB (+8 KB)
 - 22.12.2026, 22:00: 5,01 MB (+1 KB)
+- 22.12.2026, 22:30: 5,01 MB (+2 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -177,6 +181,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.
 - 22.12. 22 Uhr: Kühe liegen mit eingeklappten Beinen und hopsen runder; lockere Erdhügel im Trüffelgehege; Hecken im Winter mit braunem Laub und Schnee; Liste nach Priorität geordnet und zusammengefasst.
 - 22.12. 21 Uhr: Ferne Bäume verbiegen sich nicht mehr wie Gummi und sehen aus wie der Wald am Hof (Bilder der echten Bäume, zu Wallhecken und Waldstücken gesetzt). Kuhweide schöner, in allen vier Jahreszeiten.
 - 22.12. nachts: Bewegungen für alle Hoftiere, im Testhof einzeln zum Antippen. Neuer Rasen. Neues Umland in Hof, Wald und Dorf in allen vier Jahreszeiten; auch bei niedriger Grafik sichtbar (vorher fehlte dort der Fernwald, und der Bach lief als brauner Streifen weiter)

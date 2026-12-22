@@ -156,7 +156,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n14) Schweine, Trüffel, Kirschen, „Linde“');
  G.dev.setLevel(9);G.dev.coins(6000);toH(E,10);
- ok(G.shop().flatMap(c=>c.items).find(i=>i.key==='trueffel').locked,'Trüffelgehege: Lv 9 noch gesperrt');
+ ok(G.shop().flatMap(c=>c.items).find(i=>i.key==='trueffel').locked,'Trüffelschweinehof: Lv 9 noch gesperrt');
  const sw=buyAt(E,'schweine'),ki=buyAt(E,'kirsche');ok(sw.ok&&ki.ok,'gekauft und fertig gebaut');G.buyTier('t_schwein');G.buyTier('t_schwein');
  adv(E,301);ok(G.view(sw.id).ready===2,'2 Speck nach 5 min');adv(E,301);G.enqueue(ki.id,'ernten');await drain(E);ok(G.inv().kirschen===4,'4 Kirschen');
  for(const x of G.project('kneipe').items)G.dev.give(x.item,x.need);r=G.projectGive('kneipe');G.dev.finishBuild();ok(G.project('kneipe').done,'„Linde“ wieder offen');

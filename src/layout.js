@@ -92,7 +92,7 @@ const LAYOUT=(()=>{
  // Landschaft (nur Optik): Allee an der Landstraße, Streuobstwiese, Blumenwiesen, Nachbarfelder
  const scenery={allee:{z:[38.6,45.4],x0:-120,x1:120,step:9},obstwiese:{area:'hof',x0:44,x1:58,z0:6,z1:32},
   wiesen:[{area:'hof',x:-45,z:24,r:9},{area:'hof',x:28,z:-36,r:7},{area:'hof',x:-40,z:-34,r:6}],
-  felder:[{x0:-80,x1:-40,z0:52,z1:76},{x0:-30,x1:20,z0:52,z1:70},{x0:56,x1:96,z0:-20,z1:20}]};
+  felder:[{x0:-80,x1:-40,z0:52,z1:76},{x0:-30,x1:20,z0:52,z1:70},{x0:56,x1:96,z0:-20,z1:20,rand:6}]};
  const travel=[{id:'weg:hof-wald',from:'hof',to:'wald',at:[2,-44],arrive:[W,29]},{id:'weg:wald-hof',from:'wald',to:'hof',at:[W,31.6],arrive:[2,-41]},
   {id:'weg:hof-dorf',from:'hof',to:'dorf',at:[-14,38.4],arrive:[D,2.6]},{id:'weg:dorf-hof',from:'dorf',to:'hof',at:[D,15.4],arrive:[-12,38]}];
  // Hilfen

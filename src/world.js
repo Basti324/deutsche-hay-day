@@ -1390,7 +1390,8 @@ diffuseColor.rgb*=col;`)};
   B.sub(0,8,2.6,0,b=>{b.cylC(.3,.3,.4,C.dk,0,0,0,Math.PI/2,0,0,8);for(let k=0;k<4;k++){const a=k*Math.PI/2+.3,ca=Math.cos(a),sa=Math.sin(a);b.boxC(.22,7,.15,C.wd2,-sa*3.5,ca*3.5,.2,0,0,a);b.boxC(1.3,5,.06,C.wh,-sa*4+ca*.8,ca*4+sa*.8,.28,0,0,a,.95)}});
   B.box(1.2,2,.1,C.wd2,0,0,3.1,0,1);D.base.put(B.geo(),d.x,d.z,0)}
  const DECO2={kirche:bKirche,linde:bLinde,brunnen:bBrunnen,dorfhaus:bDorfhaus,windmuehle:bMuehle};
- function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f of(LAYOUT.scenery||{}).felder||[]){const w=f.x1-f.x0,dz=f.z1-f.z0,cx=(f.x0+f.x1)/2,cz=(f.z0+f.z1)/2,tt=[[C.so,.95],[C.st,[1.05,1,.7]],[C.lf,[.95,1.05,.8]],[C.gr,[1,1.08,.75]]][Math.floor(rnd()*4)];
+ function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of(LAYOUT.scenery||{}).felder||[]){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
+  const w=f.x1-f.x0,dz=f.z1-f.z0,cx=(f.x0+f.x1)/2,cz=(f.z0+f.z1)/2,tt=[[C.so,.95],[C.st,[1.05,1,.7]],[C.lf,[.95,1.05,.8]],[C.gr,[1,1.08,.75]]][Math.floor(rnd()*4)];
   B.box(w,.06,dz,tt[0],cx,0,cz,0,tt[1]);const n=Math.floor(w/1.6);for(let i=0;i<n;i++)B.box(.7,.12,dz-1,tt[0],f.x0+.8+i*1.6,0,cz,0,Array.isArray(tt[1])?tt[1].map(v=>v*.86):tt[1]*.86)}}
  // Laternenplätze im Dorf: vor der Investition stehen dort alte, dunkle Masten
  const DORF_LAMPS=Dx=>[[Dx+2.6,30],[Dx-2.6,19],[Dx+6.2,-5.2],[Dx-6.2,5.2],[Dx-17,-2.4],[Dx-32,2.4],[Dx+17,2.4],[Dx+32,-2.4],[Dx-2.6,-13],[Dx+2.6,-19.5],[Dx+2.6,42]];
@@ -1700,6 +1701,12 @@ diffuseColor.rgb*=col;`)};
    const al=sc.allee;if(al)for(const zz of al.z)for(let x=al.x0;x<=al.x1;x+=al.step){const xx=x+(rnd()-.5)*1.5;if(Math.abs(xx-5)<5||Math.abs(xx+5)<3||Math.abs(xx+15)<3||Math.abs(xx-brookX(LAYOUT.road.z))<5||Math.abs(xx+9)<2.5||Math.abs(xx+7.4)<2||!sichtFrei(a,xx,zz))continue;
     T.eiche.push({x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6});blockC(D,xx,zz,.55)}
    for(const p of LAYOUT.ponds)if(p.area===a)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}}}
+ // Bäume und Büsche auseinanderrücken: kein Baum in einer Hecke oder in einem anderen Baum, kein Busch am Stamm oder in einem anderen Busch
+ function entzerren(a){const D=A[a],T=D.trees,weg=p=>{const i=D.blk.findIndex(b=>b.t===1&&b.x===p.x&&b.z===p.z);if(i>=0)D.blk.splice(i,1);const j=D.aoC.findIndex(b=>b.x===p.x&&b.z===p.z);if(j>=0)D.aoC.splice(j,1)},ok=[];
+  const wand=p=>(D.walls||[]).some(([ax,az,bx,bz,l])=>{const t=cl(((p.x-ax)*(bx-ax)+(p.z-az)*(bz-az))/(l*l),0,1);return Math.hypot(p.x-ax-(bx-ax)*t,p.z-az-(bz-az)*t)<2.7});
+  for(const k of['eiche','birke','weide','kiefer','fichte'])for(const p of T[k])if(p.hecke)ok.push(p);
+  for(const k of['weide','eiche','birke','kiefer','fichte'])T[k]=T[k].filter(p=>{if(p.hecke)return true;if(wand(p)||ok.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1.35*(p.s+q.s))){weg(p);return false}ok.push(p);return true});
+  const B=[];D.hedge=D.hedge.filter(p=>{if(ok.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.55+.9*p.s)||!p.hecke&&(B.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.8*(p.s+q.s))||wand(p))){if(!p.hecke)weg(p);return false}B.push(p);return true})}
  // Streuobstwiese (Obstbäume in lockeren Reihen) und Blumenwiesen
  function obstwiese(a){const D=A[a],ob=(LAYOUT.scenery||{}).obstwiese;if(!ob||ob.area!==a)return;
   const h=(x,z,k)=>{const v=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return v-Math.floor(v)};let n=0;
@@ -1720,7 +1727,11 @@ diffuseColor.rgb*=col;`)};
   const segs=[];let s0=0;for(const g of gap||[]){segs.push([s0,g[0]]);s0=g[1]}segs.push([s0,1]);
   for(const[t0,t1]of segs){if(t1-t0<.02)continue;const ax=x0+(x1-x0)*t0,az=z0+(z1-z0)*t0,bx=x0+(x1-x0)*t1,bz=z0+(z1-z0)*t1,l=Math.hypot(bx-ax,bz-az);
    (D.walls||(D.walls=[])).push([ax,az,bx,bz,l]);
-   for(let i=0;i<=Math.round(l/1.5);i++){const t=i/Math.max(1,Math.round(l/1.5)),x=ax+(bx-ax)*t+(rnd()-.5)*.5,z=az+(bz-az)*t+(rnd()-.5)*.5;D.hedge.push({x,z,y:.3,s:.95+rnd()*.5,ry:rnd()*6});if(rnd()<.12)D.trees.eiche.push({x,z,s:1+rnd()*.3,ry:rnd()*6})}
+   // Büsche in gleichmäßigem Abstand; etwa alle 14 m steht statt eines Busches ein Baum, mit freiem Platz links und rechts
+   const h=(i,k)=>{const v=Math.sin(ax*7.1+az*3.3+i*12.99+k*78.23)*43758.5453;return v-Math.floor(v)},m=Math.max(1,Math.round(l/1.65)),dx=(bx-ax)/l,dz=(bz-az)/l;let nb=5+(h(0,9)*5|0);
+   for(let i=0;i<=m;i++){const u=i/m*l,q=(h(i,1)-.5)*.3;if(i===nb&&i<m-1){D.trees.eiche.push({x:ax+dx*u,z:az+dz*u,y:.3,s:1+h(i,2)*.25,ry:h(i,3)*6,hecke:1});nb+=7+(h(i,4)*5|0);continue}
+    D.hedge.push({x:ax+dx*u-dz*q,z:az+dz*u+dx*q,y:.3,s:.92+h(i,5)*.26,ry:h(i,6)*6,hecke:1})}
+   for(let i=0;i<=Math.round(l/1.5);i++){for(let k=0;k<4;k++)rnd();if(rnd()<.12){rnd();rnd()}}   // hält die Zufallsfolge für alles Weitere unverändert
    const nx=Math.sin(ang),nzz=Math.cos(ang);for(let k=0;k<=Math.ceil(l/1);k++){const t=k/Math.ceil(l/1);D.blk.push({t:1,x:ax+(bx-ax)*t,z:az+(bz-az)*t,r:1.45})}
    D.aoR.push({x:(ax+bx)/2,z:(az+bz)/2,w:Math.abs(bx-ax)+2.6,d:Math.abs(bz-az)+2.6,amt:.35,soft:1})}}
  // Grasbüschel, Blumen, Steine streuen
@@ -1865,7 +1876,7 @@ diffuseColor.rgb*=col;`)};
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
-  for(const a of AREAS){plantForest(a);scatterSmall(a)}obstwiese('hof');blumenwiesen('hof');
+  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
