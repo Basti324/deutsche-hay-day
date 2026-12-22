@@ -42,8 +42,8 @@ Noch nicht abgenommen:
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
-- [ ] Wiese und Weide (22.12. neu: Grashalme, Klee, Gänseblümchen, Löwenzahn, Urteil steht aus)
-- [ ] Oberflächen aller Gebäude (22.12. neu: Holzmaserung, Ziegel, Putz, Stroh, Urteil steht aus)
+- [ ] Wiese und Weide (22.12. abends noch einmal überarbeitet: Halme, Blumengruppen, Herbstlaub, Schneewehen, Urteil steht aus)
+- [ ] Oberflächen aller Gebäude (22.12. abends mit Relief, Dachziegeln, Blättern und weicheren Schatten, Urteil steht aus)
 - [ ] Gras und Farn in der Wildnis
 - [ ] Wege
 - [ ] Bach, Teich, Brücke, Angelsteg
@@ -61,12 +61,12 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 |---|---|---|---|
 | Kotten | 1 | „sehr schön“, Ausbau zum Stufenhaus offen | [x] |
 | Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben | [ ] |
-| Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze | [ ] |
+| Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf | [ ] |
 | Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), Urteil steht aus | [ ] |
 | Kuhweide | 5 | Kühe gut, Weide 22.12. neu bewachsen, mit Holztränke, Pumpe und Heuraufe | [ ] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand | [ ] |
-| Backhaus | 1 | „schon mal sehr schön“, Stufen noch zu bauen | [ ] |
+| Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen | [ ] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
 | Brücke, Angelsteg | 1 | Reparatur vorhanden | [ ] |
 
@@ -130,6 +130,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 ## Größenverlauf
 - 22.12.2026, 17:30: 4,95 MB
 - 22.12.2026, 18:30: 4,97 MB (+20 KB)
+- 22.12.2026, 19:10: 4,98 MB (+7 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -140,11 +141,13 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Eingebaut: KayKit Medieval Hexagon, Quaternius Nature Crops, Quaternius Stylized Nature MegaKit (alle CC0), Handpainted 3D Farm Starter Kit von serensonlu (freie und kommerzielle Projekte erlaubt).
 - Crops Stuff von SadCattle: geprüft, nicht eingebaut. Auf der Seite steht keine Lizenz, der Stil ist dunkler, der Weizen hat 177.000 Dreiecke. Brauchbar wären Mais und Kürbis.
 - Animated Farm Animals von Left It Running: geprüft, nicht eingebaut. Kostenlos (CC0) sind nur Kuh, Schwein und Huhn, die Fassung mit allen Tieren kostet Geld. Der Stil ist kantiger als unserer, die Kuh haben wir darum selbst neu modelliert. https://leftitrunning.itch.io/animated-farm-animals
+- KayKit Restaurant Bits (CC0): angesehen, nicht eingebaut. Kisten, Gläser, Käse und Brot, aber glatte Flächen ohne unsere Oberflächen; für einen Innenraum im Kotten oder Backhaus später gut brauchbar. https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. später Abend: Alle Gebäude mit echtem Relief (Fugen, Dachziegel, Holz fangen Licht), einzelne Dachziegel, Blätter an Efeu und Büschen, Fensterglanz; Schatten weicher und auf dem Handy doppelt so fein; Grasfläche mit Halmen, Gänseblümchen und Löwenzahn, im Herbst Laub, im Winter Schneewehen; klare Wegränder, Asphalt mit Körnung. Hofladen ab Stufe 4 mit Pflaster, dazu Preisschilder, Zwiebelzopf und Kräuterbund. Backhaus mit Brottisch, Pflaster, Zwiebelzopf und Kräutern.
 - 22.12. 18 Uhr: Knöpfe Stufe rauf/runter bei Scheune und Hofladen repariert; Menü schließt beim Ausbauen, Baustelle mit Gerüst; feine Oberflächen für alle Gebäude, Wiese und Wege; Hühnerhof, Kuhweide und Trüffelgehege detailreicher; Schärfe auf dem Handy wird nicht mehr so stark gesenkt; beiger Sack vor der Scheune entfernt.
-- 22.12. abends: Stufe wird bei jedem Gebäude angezeigt; Tiere einzeln kaufen (Shop-Reiter „Tiere“ oder am Stall); neue Kuh; Tiere weichen einander aus, Gehege größer; sichtbare Stufen für alle Ställe; Hofladen in fünf Stufen mit bis zu 12 Plätzen; Scheune in allen Stufen detailreicher; geschlossene Schneedecke auf Ziegeldächern; kein Sprechtext mehr beim Abgeben am Auftragsbrett.
+- 22.12. abends: Stufe wird bei jedem Gebäude angezeigt; Tiere einzeln kaufen (Shop-Reiter „Tiere“ oder am Stall); neue Kuh; Tiere weichen einander aus, Gehege größer; sichtbare Stufen für alle Ställe; Hofladen in fünf Stufen mit bis zu 9 Plätzen; Scheune in allen Stufen detailreicher; geschlossene Schneedecke auf Ziegeldächern; kein Sprechtext mehr beim Abgeben am Auftragsbrett.
 - Startauswahl mit Testhof, Ställe drehen im Bauen-Modus, Übergang am Erdwall, Trüffelgehege, Backhaus und Hofstand neu, vier neue Deko-Stücke.
 - Ställe gemütlicher: Hühnerhof (weiße Kanten, Blumenkasten, Herz an der Tür, Sonnenblumen, Schild, Gießkanne), Kuhweide (Milchkannen, Laterne, Kuhglocke, Schild, Blumenkübel), Schweinestall (Blumenkasten, Efeu, Laterne, Schild, Eimer, Kürbisse).
 - Obstbäume halten Winterruhe, wachsen als Setzling an, kein Gerüst.

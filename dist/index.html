@@ -2245,7 +2245,7 @@ const WORLD=(()=>{
   blue:[.62,.66,.75],cream:[1,.96,.86],dark:[.55,.55,.55],lanz:[.62,.72,1.0],moss:[.8,.95,.7]};
  const palUV=i=>[((i%4)+.5)/4,1-(Math.floor(i/4)+.5)/4];
  // gemeinsame Uniforms (Schnee, Fenster-Leuchten, Jahreszeit-Farben des Bodens)
- const GU={snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
+ const GU={fein:{value:1},wiese:{value:new THREE.Vector2(1,0)},snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
   g1:{value:new THREE.Color()},g2:{value:new THREE.Color()},p1:{value:new THREE.Color()},p2:{value:new THREE.Color()},
   d1:{value:new THREE.Color()},bank:{value:new THREE.Color()},roadC:{value:new THREE.Color(0x6c6a6e)},s1:{value:new THREE.Color(0xeef3f9)},
   autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0},cl:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1)]},clA:{value:0}};
@@ -2274,7 +2274,7 @@ float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(
  sp=instanceMatrix*sp;
 #endif
  vSnP=(modelMatrix*sp).xyz;}`;
- const F_HEAD='uniform float uSnow;uniform float uSnowK;uniform float uWin;uniform vec3 uSnowCol;\nvarying vec3 vSnN;varying vec3 vSnP;\n'+NOISE;
+ const F_HEAD='uniform float uFein;uniform float uSnow;uniform float uSnowK;uniform float uWin;uniform vec3 uSnowCol;\nvarying vec3 vSnN;varying vec3 vSnP;\n'+NOISE;
  const F_SNOW=`#include <color_fragment>
 float isGlass=0.;
 #ifdef USE_MAP
@@ -2293,36 +2293,45 @@ totalEmissiveRadiance+=isGlass*uWin*vec3(1.,.48,.11)*.95;`;
  /* Oberflächen: feine Maserung, Ziegel, Putz, Stein, Stroh je Palettenfarbe, in Metern gerechnet und darum in jeder Nähe scharf.
     aG = (längs, quer, Kennzahl) in Millimetern je Bauteil; Kennzahl ab 1000 = große Fläche. Blendet mit der Entfernung aus, damit nichts flimmert. */
  const F_DET=`#include <color_fragment>
+float dH=0.;
 #ifdef USE_MAP
 {float px=max(length(fwidth(vG.xy)),1e-4);float near=1.-smoothstep(.02,.085,px),fine=1.-smoothstep(.004,.022,px);
- if(near>.01){int pi=int(floor(vMapUv.x*4.))+4*int(floor((1.-vMapUv.y)*4.));float sd=mod(vG.z,1000.),gross=step(1000.,vG.z);vec2 g=vG.xy+sd*.37;float d=0.;
+ if(near>.01){int pi=int(floor(vMapUv.x*4.))+4*int(floor((1.-vMapUv.y)*4.));float sd=mod(vG.z,1000.),gross=step(1000.,vG.z),ho=.007;vec2 g=vG.xy+sd*.37;float d=0.;
   if(pi==5||pi==6||pi==1){float w=vn2(vec2(g.x*.9,g.y*7.))*.5;float a=vn2(vec2(g.x*2.2,g.y*34.+w*5.)),b=vn2(vec2(g.x*5.,g.y*95.+w*9.));float rg=abs(fract(g.y*9.+w*2.6)-.5)*2.;
    d=(a-.5)*.42+(rg-.5)*.2*smoothstep(.2,.8,a)+fine*(b-.5)*.34;vec2 kc=floor(vec2(g.x*1.1,g.y*4.));float kh=h21(kc+sd);if(kh>.8){vec2 kp=(fract(vec2(g.x*1.1,g.y*4.))-.5)*vec2(1.7,.5);float kd=length(kp-vec2(kh-.9,0.));d-=.5*smoothstep(.13,.03,kd)-.18*smoothstep(.2,.14,kd)*smoothstep(.1,.14,kd);}
    if(pi==1)d*=.8;}
   else if(pi==7||pi==15){float a=vn2(vec2(g.x*2.,g.y*42.)),b=vn2(g*9.);d=(a-.5)*.2+(b-.5)*.1-fine*.3*smoothstep(.74,.86,vn2(vec2(g.x*7.,g.y*30.+9.)))*smoothstep(.5,.8,vn2(g*2.3));}
   else if(pi==0){float a=vn2(g*3.1),b=vn2(g*17.),c=vn2(vec2(g.x*26.,g.y*70.));d=(a-.5)*.1+(b-.5)*.09+fine*(c-.5)*.12;}
-  else if(pi==2){if(gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q),id=floor(q);float m=min(min(f.x,1.-f.x)*2.9,min(f.y,1.-f.y));float br=(h21(id)-.5)*.34+(vn2(g*22.)-.5)*.2*fine;float jo=1.-smoothstep(.05,.12,m);d=mix(br,.42,jo*near);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.4,.4,.2)))*vec3(1.25,1.12,.98),jo*near*.8);}
+  else if(pi==2){if(gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q),id=floor(q);float m=min(min(f.x,1.-f.x)*2.9,min(f.y,1.-f.y));float br=(h21(id)-.5)*.34+(vn2(g*22.)-.5)*.2*fine;float jo=1.-smoothstep(.05,.12,m);d=mix(br,.42,jo*near);dH=(br*.012-jo*.013)*near;ho=0.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.4,.4,.2)))*vec3(1.25,1.12,.98),jo*near*.8);}
    else d=(vn2(g*14.)-.5)*.26+fine*(vn2(g*48.)-.5)*.26;}
+  else if(pi==3&&vG.z>1999.){vec2 q=vG.xy/vec2(.25,.6);float id=floor(q.x),u=fract(q.x),a=vn2(g*vec2(5.,2.)),c=vn2(g*42.);float rund=sin(u*3.1416),fu=1.-smoothstep(.0,.07,min(u,1.-u));
+   d=(h21(vec2(id,sd))-.5)*.3+(a-.5)*.16+fine*(c-.5)*.16+(rund-.6)*.16-fu*.42;dH=(rund*.03+(c-.5)*.003*fine)*near;ho=0.;}
   else if(pi==3){float a=vn2(g*2.3),b=vn2(vec2(g.x*5.,g.y*11.)),c=vn2(g*42.);d=(a-.5)*.24+(b-.5)*.16+fine*(c-.5)*.22;}
   else if(pi==12||pi==4){float a=vn2(g*3.7),b=vn2(g*13.),c=vn2(g*47.);d=(a-.5)*.24+(b-.5)*.2+fine*(c-.5)*.26-.22*fine*smoothstep(.06,.0,abs(vn2(g*4.3+5.)-.5));}
   else if(pi==10){float a=vn2(vec2(g.x*3.,g.y*46.)),b=vn2(vec2(g.x*7.,g.y*120.)),c=vn2(g*2.7);d=(a-.5)*.5+fine*(b-.5)*.46+(c-.5)*.16;}
-  else if(pi==8||pi==9){float a=vn2(g*11.),b=vn2(g*31.);d=(a-.5)*.26+fine*(b-.5)*.24;}
+  else if(pi==8||pi==9){float bl=0.;for(int i=0;i<2;i++){vec3 p=vSnP*(i==0?8.5:11.)+float(i)*vec3(3.7,1.3,5.1),c=floor(p);float h=h21(c.xy+c.z*17.3),k=h21(c.yz+c.x*9.1+4.);vec3 f=fract(p)-.5-(vec3(h,k,fract(h*7.+k))-.5)*.4;float an=h*6.28;f.xy=mat2(cos(an),-sin(an),sin(an),cos(an))*f.xy;
+    float r=length(f*vec3(1.75,1.,1.2));float bt=(1.-smoothstep(.34,.46,r))*(.75+.5*k);bt*=1.-.3*(1.-smoothstep(.0,.06,abs(f.x)));bl=max(bl,bt);}
+   d=(bl-.55)*.62+fine*(vn2(g*31.)-.5)*.16;dH=bl*.02*near;ho=0.;}
   else if(pi==11){float a=vn2(g*7.),b=vn2(g*37.);d=(a-.5)*.3+fine*(b-.5)*.34;}
-  diffuseColor.rgb*=1.+d*near;}}
+  else if(pi==13){float s=g.x*.8+g.y*.6;d=.34*smoothstep(.3,.34,fract(s*1.3))*(1.-smoothstep(.52,.56,fract(s*1.3)))+.2*smoothstep(.6,.62,fract(s*1.3))*(1.-smoothstep(.66,.68,fract(s*1.3)));ho=0.;}
+  dH+=d*ho*near;diffuseColor.rgb*=1.+d*near;}}
 #endif
 `;
+ // Relief: Die Höhe dH aus F_DET kippt die Normale, dadurch fangen Fugen, Pfannen, Maserung und Blätter echtes Licht
+ const F_REL=`#include <normal_fragment_begin>
+if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 gr=sign(dt)*(dFdx(dH)*r1+dFdy(dH)*r2);float mx=abs(dt)*1.1,gl=length(gr);if(gl>mx)gr*=mx/gl;normal=normalize(abs(dt)*normal-gr);}`;
  /* mkMat: MeshLambertMaterial mit Palette. o.wind = Wind-Amplitude, o.snow = Schneefaktor (0 = kein Schnee) */
  function mkMat(key,o={}){
   const m=new THREE.MeshLambertMaterial({map:o.noMap?null:W.mats.pal,vertexColors:!o.noVC,color:o.color??0xffffff,
    transparent:!!o.transparent,side:o.side??THREE.FrontSide});
   const U={uSnowK:{value:o.snow??1},uAmp:{value:o.wind||0}};m.userData.U=U;
   if(o.aut){U.uAut={value:0};U.uAutC=GU.autC}
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:o.noGlow?{value:0}:GU.win});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:o.noGlow?{value:0}:GU.win});
    let v=V_HEAD+sh.vertexShader;if(o.wind)v=v.replace('#include <begin_vertex>',V_WIND);
    if(o.aut){v='attribute float aRnd;varying float vRnd;\n'+v.replace('#include <begin_vertex>','#include <begin_vertex>\nvRnd=aRnd;')}
    sh.vertexShader=v.replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
    let f=(F_HEAD+sh.fragmentShader).replace('#include <color_fragment>',F_SNOW).replace('#include <emissivemap_fragment>',F_GLOW);
-   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec3(aG.xy*.001,aG.z);');f='varying vec3 vG;\n'+f.replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;')}
+   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec3(aG.xy*.001,aG.z);');f='varying vec3 vG;\n'+f.replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;').replace('#include <normal_fragment_begin>',F_REL)}
    if(o.two)f=f.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
    if(o.aut)f='uniform float uAut;uniform vec3 uAutC[4];varying float vRnd;\n'+f.replace('float isGlass=0.;','diffuseColor.rgb*=mix(vec3(.9+.2*vRnd),uAutC[int(min(3.,floor(vRnd*4.)))],uAut);\nfloat isGlass=0.;');
    sh.fragmentShader=f};
@@ -2417,10 +2426,10 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
  /* Boden: Lambert + Maske (R = Pättken/Sand, G = Erde/Ufer, B = Umgebungsverdeckung), Straße analytisch,
     Gras-Variation per Rauschen, Winter: Schnee, Wege matschig-braun, Böschungen über die Normale */
  function groundMat(mask,road){const m=new THREE.MeshLambertMaterial({map:mask});const U={uRoad:{value:new THREE.Vector4(road?road.z:0,road?road.w/2:0,road?1:0,0)}};
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,
-    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWet:GU.wet,uCl:GU.cl,uClA:GU.clA});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,
+    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWiese:GU.wiese,uWet:GU.wet,uCl:GU.cl,uClA:GU.clA});
    sh.vertexShader=(V_HEAD+sh.vertexShader).replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
-   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
+   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;uniform vec2 uWiese;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
 vec4 mk=texture2D(map,vMapUv);vec2 q=vSnP.xz,qr=mat2(.8,-.6,.6,.8)*q;
 float n1=vn2(q*.07),n2=vn2(qr*.31+7.),n3=vn2(qr*1.7+3.)*.65+vn2(mat2(.6,.8,-.8,.6)*q*3.1)*.35;
 vec3 gc=mix(uG1,uG2,smoothstep(.25,.75,n1*.65+n2*.35))*(.92+.14*n3);
@@ -2430,7 +2439,17 @@ if(gn>.01){vec2 a1=mat2(.96,.28,-.28,.96)*q,a2=mat2(.87,-.5,.5,.87)*q;float b1=v
  float bl=mix(b1,b2,smoothstep(.35,.65,vn2(q*.9+5.)));gc*=1.+gn*((bl-.5)*.46+gf*(b3-.5)*.34);
  vec2 kc=floor(q*3.4),kf=fract(q*3.4)-.5;float kh=h21(kc),kl=smoothstep(.55,.72,vn2(q*.42+50.));vec2 ko=kf-(vec2(h21(kc+3.),h21(kc+9.))-.5)*.5;float an=atan(ko.y,ko.x)*1.5+kh*6.;float kr=length(ko)/(.17+.07*abs(cos(an)));
  gc=mix(gc,gc*vec3(.74,.98,.86)*(1.12-.35*kr),gn*kl*step(.35,kh)*(1.-smoothstep(.85,1.,kr)));}
-float pth=smoothstep(.15,.6,mk.r+(n3-.5)*.16);
+float hb=.42;if(gn>.01&&uFein>.5){hb=0.;for(int i=0;i<3;i++){float w=float(i)*2.1+.35+(vn2(q*.6+float(i)*9.)-.5)*1.3,cs=cos(w),sn=sin(w);vec2 b=mat2(cs,-sn,sn,cs)*q*vec2(15.,4.6)+float(i)*3.7;b.y+=h21(vec2(floor(b.x),float(i)))*1.;vec2 c=floor(b),f=fract(b);float h=h21(c+float(i)*13.);
+ float br=.4*(1.-f.y)+.04,x=abs(f.x-.5-(h-.5)*.3*f.y);float bd=(1.-smoothstep(br*.55,br,x))*smoothstep(.0,.12,f.y)*step(.25,h);hb=max(hb,bd*(.35+.65*f.y)*(.7+.6*h));}
+ gc*=1.+gn*(hb-.42)*.5;gc=mix(gc,gc*vec3(1.12,1.04,.8),gn*hb*.5);}
+// Wiese: Gänseblümchen und Löwenzahn in Gruppen (Frühling, Sommer), buntes Laub (Herbst); weiche helle und dunkle Flecken bis in die Ferne
+gc*=1.+(vn2(q*.95+11.)-.5)*.2+(vn2(qr*.13+40.)-.5)*.22;
+float gw=1.-smoothstep(.018,.045,gpx);if(gw>.01&&uFein>.5&&uWiese.x+uWiese.y>.01)for(int i=0;i<2;i++){vec2 b=(i==0?q:qr)*(i==0?2.3:3.1)+float(i)*21.,c=floor(b);float h=h21(c+5.),k=h21(c+31.);vec2 f=(fract(b)-.5-(vec2(k,fract(k*17.))-.5)*.7)/(i==0?2.3:3.1);float grp=smoothstep(.48,.72,vn2(q*.21+float(i)*13.));
+ if(h<uWiese.x*(.04+.32*grp)){float an=atan(f.y,f.x),rd=length(f),gelb=step(.62,k),R=mix(.052*(.8+.2*abs(cos(an*4.))),.042,gelb);gc*=1.-.35*gw*(1.-smoothstep(R,R*1.9,length(f-vec2(.012,.02))));
+  vec3 bc=mix(mix(vec3(.95,.72,.08),vec3(.93,.92,.88),smoothstep(.014,.02,rd)),vec3(.98,.74,.04)*(.85+.3*smoothstep(.0,.03,rd)),gelb);gc=mix(gc,bc,gw*(1.-smoothstep(R*.85,R,rd)));}
+ else if(h>1.-uWiese.y*(.12+.4*grp)){float w=k*6.28;f=mat2(cos(w),-sin(w),sin(w),cos(w))*f;float e=length(f*vec2(1.,1.9+2.5*abs(f.x)/.09)),mr=1.-.3*(1.-smoothstep(.003,.007,abs(f.y)));vec3 lc=k<.35?vec3(.72,.26,.05):k<.7?vec3(.85,.52,.08):vec3(.5,.13,.06);gc*=1.-.3*gw*(1.-smoothstep(.09,.14,e));gc=mix(gc,lc*mr,gw*(1.-smoothstep(.075,.09,e)));}}
+float pe=mk.r+(n3-.5)*.16-gn*(hb-.35)*.2,pth=mix(smoothstep(.15,.6,pe),smoothstep(.31,.41,pe),gn);
+gc*=1.-gn*.3*smoothstep(.12,.34,pe);
 vec3 sand=mix(uP1,uP2,n2*.7+n3*.3);
 if(gn>.01){float sk=vn2(q*19.);sand*=1.+gn*((sk-.5)*.16+gf*(vn2(q*52.)-.5)*.2);vec2 pc=floor(q*4.2),pf=fract(q*4.2)-.5;float ph=h21(pc+77.);vec2 po=(pf-(vec2(h21(pc+1.),h21(pc+5.))-.5)*.6)*vec2(1.,1.25);float pr=length(po)/(.05+.09*fract(ph*7.));
  sand=mix(sand,sand*mix(vec3(.72,.7,.7),vec3(1.2,1.2,1.22),fract(ph*13.))*(1.08-.3*pr),gn*step(.72,ph)*(1.-smoothstep(.8,1.,pr)));}
@@ -2438,13 +2457,16 @@ float dirt=clamp(mk.g+(n3-.5)*.25,0.,1.);
 float road=uRoad.z*(1.-smoothstep(uRoad.y-.2,uRoad.y+.1,abs(q.y-uRoad.x)+(n3-.5)*.12));
 vec3 col=mix(gc,uD1*(.82+.32*n2)*(1.+gn*((vn2(q*13.)-.5)*.34+gf*(vn2(q*41.)-.5)*.3)),dirt*.9);
 col=mix(col,sand,pth);
-col=mix(col,uRoadC*(.9+.14*n3),road);
+vec3 asp=uRoadC*(.9+.14*n3);if(gn>.01&&road>.01){float k1=h21(floor(q*34.)),k2=vn2(q*27.),ri=abs(vn2(q*vec2(.7,1.1)+3.)-.5)+abs(vn2(q*5.)-.5)*.05;float sp=abs(abs(q.y-uRoad.x)-uRoad.y*.5);
+ asp*=1.+gn*((k2-.5)*.3+gf*(k1-.5)*.34*step(.45,k1)-.1*(1.-smoothstep(.2,.7,sp))-.34*gf*(1.-smoothstep(.004,.016,ri))*smoothstep(.5,.7,n1));}
+col=mix(col,asp,road);
 float slope=1.-smoothstep(.8,.96,vSnN.y);
 col=mix(col,uBank*(.8+.35*n3),slope);
 vec3 snowC=mix(vec3(.86,.98,1.26),vec3(.60,.78,1.16),smoothstep(.35,.85,n1*.75+n3*.25)*.55);
-vec3 mud=mix(vec3(.50,.47,.47),vec3(.70,.74,.84),smoothstep(.2,.65,n3*.6+n2*.4));
+vec3 mud=mix(vec3(.50,.47,.47),vec3(.70,.74,.84),smoothstep(.2,.65,n3*.6+n2*.4+gn*(vn2(q*9.)-.5)*.5));if(gn>.01)mud*=1.+gn*((vn2(q*21.)-.5)*.2+gf*(vn2(q*55.)-.5)*.2);
 col=mix(col,mud,uSnow*pth*.92);
 float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.2*mk.b);
+snowC*=1.+(vn2(q*vec2(.8,2.1)+n2*2.)-.5)*.1+gn*((vn2(q*8.)-.5)*.07+gf*step(.985,h21(floor(q*42.)))*.5);
 col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
@@ -2460,7 +2482,7 @@ diffuseColor.rgb*=col;`)};
  let agN=0;
  function oberfl(g,p,sx,sy,sz){const P=g.attributes.position,n=P.count,a=new Int16Array(n*3),q=P.array;let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];const S=[Math.abs(sx),Math.abs(sy),Math.abs(sz)];
   for(let i=0;i<n;i++)for(let k=0;k<3;k++){const v=q[i*3+k]*S[k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
-  const D=[hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]],L=D[1]>=D[0]&&D[1]>=D[2]?1:D[0]>=D[2]?0:2,M=(D[0]*D[1]>1.2||D[2]*D[1]>1.2)&&Math.max(...D)>1.3,sd=(agN=(agN*7+13)%997)+(M?1000:0),mauer=p===C.br||p===C.sn;
+  const D=[hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]],L=D[1]>=D[0]&&D[1]>=D[2]?1:D[0]>=D[2]?0:2,M=(D[0]*D[1]>1.2||D[2]*D[1]>1.2)&&Math.max(...D)>1.3,SD=[...D].sort((a,b)=>a-b),dach=p===C.rf&&SD[0]<.25&&SD[1]>.28&&SD[2]>1.1,sd=(agN=(agN*7+13)%997)+(dach?2000:M?1000:0),mauer=p===C.br||p===C.sn;
   for(let i=0;i+2<n;i+=3){const b=i*3,ux=(q[b+3]-q[b])*S[0],uy=(q[b+4]-q[b+1])*S[1],uz=(q[b+5]-q[b+2])*S[2],vx=(q[b+6]-q[b])*S[0],vy=(q[b+7]-q[b+1])*S[1],vz=(q[b+8]-q[b+2])*S[2];
    const nx=Math.abs(uy*vz-uz*vy),ny=Math.abs(uz*vx-ux*vz),nz=Math.abs(ux*vy-uy*vx),F=nx>=ny&&nx>=nz?0:ny>=nz?1:2;
    let A=L,Q;if(F===L)A=F===0?2:0;if(mauer&&F!==1)A=F===0?2:0;Q=3-F-A;
@@ -2939,6 +2961,15 @@ diffuseColor.rgb*=col;`)};
    for(let i=0;i<4;i++)B.blob(.45,C.st,2.6+i*.5,.2,fz+.9,1.3,.6,1,[.62,.58,.42],.25,i);boards(B,-4.4,4.4,fz+.5,fz+2.4,6,23);nettles(B,-4.8,4.8,fz+.3,fz+1.3,7,24);nettles(B,-w/2-.9,-w/2-.1,-3.5,3.5,4,25)}
   if(!R&&st>=5)barnTop(X,w,d,fz,h1+h2+.3+3.1,cr);X.h=R||st<5?9:11;xR(X,0,0,w+.4,d+.4);if(!R)xC(X,w/2+.55,2.4,.5);xAO(X,0,0,w+.6,d+.6,.75);xDirt(X,-1,fz+1.5,4,2.6,R?.7:.5);if(!R)xPool(X,-1,fz+1.6,2.6,.55)}
 
+ // Pflaster aus runden Feldsteinen (Fläche x0..x1, z0..z1), im Winter liegt nur am Rand Schnee darauf
+ function pflaster(B,x0,x1,z0,z1,sd=1){seed(sd*11+5);const st=.27,nz=Math.max(1,Math.round((z1-z0)/st)),nx=Math.round((x1-x0)/st);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const rand=(i===0||i===nx-1)&&rnd()<.4;if(rand)continue;const k=.8+rnd()*.32;B.orb(.15,C.sn,x0+(i+.5+(j%2)*.4)*(x1-x0)/nx+(rnd()-.5)*.05,.005,z0+(j+.5)*(z1-z0)/nz+(rnd()-.5)*.05,.92+rnd()*.2,.26,.9+rnd()*.15,[k,k*.96,k*.88],8)}}
+ // Preisschildchen aus Schiefer
+ const preis=(B,x,y,z)=>{B.boxC(.24,.16,.02,C.wd2,x,y,z,-.18,0,0,1.15,.008);B.boxC(.2,.12,.022,C.dk,x,y,z+.004,-.18,0,0,1.2,.005);for(let i=0;i<2;i++)B.boxC(.12-i*.04,.015,.01,C.wh,x,y+.025-i*.045,z+.018-i*.008,-.18,0,0,.95)};
+ // Zwiebelzopf und Kräuterbund zum Aufhängen
+ const zopf=(B,x,y,z)=>{B.cylC(.012,.012,.6,C.st,x,y-.28,z,0,0,0,5,[.9,.75,.5]);for(let i=0;i<8;i++)B.orb(.06,C.wd,x+(i%2?.045:-.045),y-.14-i*.055,z+.03+(i%3)*.012,1,1.08,1,[[1.25,.85,.5],[1.15,.7,.42],[1.3,1.12,.95]][i%3],8);B.boxC(.09,.07,.05,C.rd,x,y-.06,z+.03,0,0,0,1,.02)};
+ const kraeuter=(B,x,y,z,t=[.85,1.05,.75])=>{for(let i=0;i<7;i++)B.boxC(.022,.36,.022,C.lf,x+(i-3)*.02,y-.24,z,(i%3-1)*.14,0,(i-3)*.09,t,.008);B.boxC(.07,.05,.07,C.st,x,y-.09,z,0,0,0,[1,.85,.55],.02);if(SEA==='sommer'||SEA==='fruehling')for(let i=0;i<5;i++)B.orb(.03,C.wh,x+(i-2)*.05,y-.42+(i%2)*.04,z+.02,1,1.3,1,[.6,.42,.95],6)};
+ // Brot: runder Laib mit Schnitten, langes Brot
+ const laib=(B,x,y,z,k=1,lang)=>{B.orb(.15*k,C.wd,x,y+.07*k,z,lang?1.75:1.05,.7,1,[1.05,.72,.42],12);for(let i=-1;i<2;i++)B.boxC(.022*k,.02,.17*k,C.wh,x+i*(lang?.11:.06)*k,y+.17*k-Math.abs(i)*.012,z,0,.5,0,[1,.86,.62],.008)};
  // BACKHAUS: Klinker, Ziegeldach, Ofenkuppel hinten, Ofenmaul vorn mit Glut
  function bOfen(X,R){const B=X.B,w=3.8,d=3.2,H=2.4;
   if(R){B.box(w+.3,.3,d+.3,C.sn,0,0,0,0,.72,.05);B.box(w,H*.8,d,C.br,0,.25,0,0,OLD,.03);
@@ -2970,6 +3001,9 @@ diffuseColor.rgb*=col;`)};
    for(let r=0;r<4;r++)for(let i=0;i<5-r;i++)B.cylC(.125,.13,.95,C.wd,-w/2-.62,.13+r*.22,-1.25+i*.26+r*.13,Math.PI/2,Math.PI/2,0,8,[[1.05,.95,.8],[.95,.84,.7]][(r+i)%2]);for(const z of[-1.42,-.05])B.box(.1,1.05,.1,C.wd2,-w/2-.62,0,z,0,1);
    B.cylC(.025,.025,2.1,C.wd,ox-1.06,1.05,fz+.34,-.12,0,.05,6,1.1);B.boxC(.34,.42,.03,C.wd,ox-1.12,2.14,fz+.21,-.12,0,.05,1.15,.02);
    for(let i=0;i<2;i++){B.blob(.3,C.wh,1.85+i*.42,.3,fz+.5+i*.12,.8,1.05,.7,[1,.95,.82],.12,i+3,2);B.orb(.1,C.wh,1.85+i*.42,.66,fz+.5+i*.12,1,.7,1,[.98,.9,.75],7)}
+   // Tischchen mit frischem Brot, Kräuterbunde unter dem Vordach, Pflaster vor Ofen und Tür
+   B.sub(-w/2-.55,0,fz+.12,.1,b=>{for(const q of[-1,1])for(const u of[-1,1])b.box(.07,.68,.07,C.wd2,q*.36,0,u*.2,0,1.05,.02);b.box(.92,.06,.58,C.wd,0,.68,0,0,1.1,.02);b.box(.5,.02,.62,C.wh,0,.735,0,0,TI.cream,.008);for(const u of[-1,1])b.box(.5,.16,.015,C.wh,0,.59,u*.31,0,TI.cream,.005);for(const u of[-1,1])b.box(.5,.03,.018,C.rd,0,.62,u*.313,0,1,.005);laib(b,-.2,.75,.1,1);laib(b,.14,.75,.12,.9,1);laib(b,.12,.75,-.12,1,1);laib(b,-.2,.75,-.14,.85);laib(b,-.03,.9,0,.9)});
+   for(const[q,t]of[[-.6,0],[0,1],[.6,0]])t?zopf(B,ox+q,1.86,fz+1.02):kraeuter(B,ox+q,1.9,fz+1.02);pflaster(B,-2,1.75,fz+.62,fz+1.75,6);
    if(SEA==='winter')tanne(B,.2,fz+.62,1.15);else if(SEA==='herbst'){kuerbis(B,.22,fz+.5,.24);kuerbis(B,.46,fz+.86,.16)}else kram(X,'topf',.2,0,fz+.55,0,1);if(SEA==='fruehling'||SEA==='sommer')kram(X,'lavendel',.2,.23,fz+.55,.7,SEA==='sommer'?1.05:.8);
    kranz(B,1.02,1.12,fz+.2,.19);kram(X,'kiste',-w/2-.55,0,.95,1.5,.9);if(SEA==='herbst')kram(X,'kuerbisk',-w/2-.55,.28,.95,.4,.8);kram(X,'schemel',-2.2,0,fz+.75,.3,.75);
    tufts(B,2,2.3,-1.3,1.2,4,31);tufts(B,-2.1,-1.95,.2,1.4,2,33)}
@@ -2977,7 +3011,7 @@ diffuseColor.rgb*=col;`)};
    B.g(new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false,curveSegments:10}),C.sn,0,.75,d/2+.01,0,0,0,1.25,1.2,1,[.85,.8,.75]);B.g(new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:10}),C.dk,0,.82,d/2+.05,0,0,0,1,1,1,.4);B.box(1.7,.16,.5,C.sn,0,.62,d/2+.2,0,.85,.03);
    B.boxC(.75,.95,.05,C.dk,.6,.2,d/2+.7,-1.4,.3,0,.6);B.box(.8,.7,.1,C.dk,-1.3,1,d/2+.01,0,.45);B.box(.6,.5,.1,C.dk,-.6,.5,-d/2-.02,0,.4);
    rubble(B,-2.5,2.5,d/2+.3,d/2+1.8,12,32);boards(B,-2.5,2.2,-d/2-.4,d/2+1.6,4,33);nettles(B,-2.6,2.6,d/2+.2,d/2+1.2,5,34)}
-  X.h=5;xR(X,0,0,w+.4,d+.6);if(!R)xR(X,-.92,d/2+.5,2.2,1.2);xAO(X,0,0,w+.8,d+.8,.7);xDirt(X,0,d/2+1.4,3.4,2,.55);
+  X.h=5;xR(X,0,0,w+.4,d+.6);if(!R){xR(X,-.92,d/2+.5,2.2,1.2);xR(X,-w/2-.55,d/2+.12,1,.7)}xAO(X,0,0,w+.8,d+.8,.7);xDirt(X,0,d/2+1.4,3.4,2,.55);
   if(!R){X.fx.smoke.push({x:.85,y:5.2,z:-.55,k:.8,busy:1});X.fx.ember={x:-.92,y:.98,z:d/2+.45};xPool(X,-.92,d/2+.8,2.2,.6);xPool(X,1.5,d/2+1,2.2,.6);X.fx.loaves=[[-1.48,d/2+.68],[-1.08,d/2+.7],[-.68,d/2+.68]]}}
  // HOFSTAND mit gestreifter Markise, Schild „Hofladen“; Waren auf 6 Plätzen (Instanzen)
  function bStand(X,R,L=3){const B=X.B,w=4.2;
@@ -3011,7 +3045,7 @@ diffuseColor.rgb*=col;`)};
     if(L>=4)for(let i=0;i<13;i++){const u=i/12;B.orb(.05,C.gl,-w/2+u*w,(L===5?2.2:2.36)-.14*Math.sin(u*Math.PI*2)**2,L===5?.82:.7,1,1.2,1,[1.3,1.1,.6],8)}
     lantern(B,2.25+(L===5?.12:0),1.95,L===5?.98:.45);B.box(.05,.4,.05,C.dk,2.25+(L===5?.12:0),2.35,L===5?.98:.45);if(L>=4){lantern(B,-2.25-(L===5?.12:0),1.95,L===5?.98:.45);B.box(.05,.4,.05,C.dk,-2.25-(L===5?.12:0),2.35,L===5?.98:.45);X.fx.lamps.push({x:-2.25,y:2,z:.6})}
     const z1=L===5?1.12:.98;kiste(-1.35,z1,.06,0);kiste(L>=3?-.4:1.2,z1,-.05,L>=3?1:2);kram(X,'korb',.45,.02,z1,.4,1);if(L>=3)kiste(1.35,z1,.1,2);
-    tafel(w/2+.75);B.box(.7,.45,.5,C.wd,-w/2-.65,0,.6,.2,1,.03);B.box(.6,.4,.5,C.wd,-w/2-.6,.45,.6,-.1,.92,.03);for(let i=0;i<5;i++)B.orb(.12,C.rd,-w/2-.8+i*.1,.9,.6+(i%2)*.1,1,1,1,1,8);
+    for(const x of L>=3?[-1.35,-.4,1.35]:[-1.35,1.2])preis(B,x,.5,z1+.36);if(L>=3)for(const q of[-1,1])(q<0?zopf:kraeuter)(B,q*(w/2-.22),L===5?2.36:2.3,L===5?.86:.66);if(L>=4)pflaster(B,-w/2-.2,w/2+.4,L===5?.8:.7,L===5?1.75:1.6,L);tafel(w/2+.75);B.box(.7,.45,.5,C.wd,-w/2-.65,0,.6,.2,1,.03);B.box(.6,.4,.5,C.wd,-w/2-.6,.45,.6,-.1,.92,.03);for(let i=0;i<5;i++)B.orb(.12,C.rd,-w/2-.8+i*.1,.9,.6+(i%2)*.1,1,1,1,1,8);
     if(L>=3){if(SEA==='winter'){tanne(B,-w/2-.65,-.35,1.7);kram(X,'karre',w/2+2.1,0,.35,-.35,1)}else{kram(X,'karre',w/2+2.1,0,.35,-.35,1);if(SEA==='herbst'){kram(X,'kuerbis',w/2+2.05,.36,.4,.5,.95);kram(X,'kuerbisk',w/2+2.15,.36,-.05,2,.8)}else{kram(X,'topf',w/2+2,.36,.5,0,.95);kram(X,'lavendel',w/2+2,.56,.5,.8,1.05);kram(X,'topf',w/2+2.15,.36,.02,1,.8);kram(X,'klee',w/2+2.15,.52,.02,2,1)}}xC(X,w/2+2.1,.35,.8)}
     kram(X,'hocker',-w/2-.66,0,-.25,.4,1)}
    tufts(B,-w/2-.5,w/2+.5,-1,-.8,5,41);X.fx.lamps.push({x:2.25,y:2,z:.45});xPool(X,2.25,1.35,2.4,.7);if(L>=4)xPool(X,-2,1.4,2.6,.7)}
@@ -4070,7 +4104,7 @@ diffuseColor.rgb*=col;`)};
   const N=3200,g=new THREE.BufferGeometry(),p=new Float32Array(N*3),r=new Float32Array(N);seed(9);for(let i=0;i<N;i++){p[i*3]=rnd();p[i*3+1]=rnd();p[i*3+2]=rnd();r[i]=rnd()}
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aR',new THREE.BufferAttribute(r,1));LT.rain=new THREE.Points(g,W.mats.weather);LT.rain.frustumCulled=false;LT.rain.renderOrder=6;sc.add(LT.rain)}
  function applySeason(s,instant){const S=SEASON[s]||SEASON.sommer;ENV.season=s;ENV.snowT=s==='winter'?1:0;if(instant)ENV.snow=ENV.snowT;
-  GU.g1.value.set(S.g1);GU.g2.value.set(S.g2);GU.p1.value.set(0xdcc28e);GU.p2.value.set(0xc6a26a);GU.d1.value.set(0x8a6a48);GU.bank.value.set(0x6a5642);
+  GU.g1.value.set(S.g1);GU.g2.value.set(S.g2);GU.p1.value.set(0xdcc28e);GU.p2.value.set(0xc6a26a);GU.d1.value.set(0x8a6a48);GU.bank.value.set(0x6a5642);GU.wiese.value.set(s==='fruehling'?1:s==='sommer'?.75:s==='herbst'?.12:0,s==='herbst'?1:0);
   W.mats.grass.color.setRGB(...S.tuft);W.mats.crown.color.setRGB(1,1,1);
   const win=s==='winter';for(const a of AREAS){const D=A[a];for(const q in D.jahrM||{})for(const m of D.jahrM[q])m.visible=q===s;for(const m of D.crS||[])m.visible=!win;for(const m of D.crWm||[])m.visible=win;for(const m of D.crownMesh||[])m.visible=!win;for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=q===s&&W.grassOn!==false}
   const cu=W.mats.crown.userData.U;cu.uAut.value=s==='herbst'?1:0;AUT.slice(0,4).forEach((c,i)=>GU.autC.value[i].copy(c));
@@ -4094,9 +4128,9 @@ diffuseColor.rgb*=col;`)};
   // Sonne (sichtbare Höhe etwas angehoben, damit Schatten nicht endlos werden) / Mond
   const elV=Math.min(.74,Math.max(.3,.24+Math.max(el,0)*.95)),az=cl(t.sunAz,.12,Math.PI-.12);_V.set(Math.cos(az)*Math.cos(elV),Math.sin(elV),Math.sin(az)*Math.cos(elV));
   sunDir.copy(_V).lerp(moonDir,sst(.35,.9,night)).normalize();
-  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.5,3.0,gold)*(.25+.75*ENV.sunK),.7,night);
+  const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.25,2.85,gold)*(.25+.75*ENV.sunK),.7,night);
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
-  H.intensity=lerp(.62+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
+  H.intensity=lerp(1.0+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
@@ -4261,13 +4295,13 @@ diffuseColor.rgb*=col;`)};
  function groundY(area,x,z){const L=STEGS[area];if(!L)return 0;for(const s of L)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1){if(s.arc){const c=s.x1-s.x0>s.z1-s.z0,u=c?(x-(s.x0+s.x1)/2):(z-(s.z0+s.z1)/2);return .16+.22*Math.cos(u/s.arc*Math.PI)}return s.y}return 0}
 
  /* ---------- QUALITÄT ----------
-    pr = höchste Pixel-Ratio · sh = Schattenkarte (0 = aus, Handy höchstens 1024) · grass = Grasbüschel je Gebiet ·
+    pr = höchste Pixel-Ratio · sh = Schattenkarte (0 = aus, Handy höchstens 2048) · grass = Grasbüschel je Gebiet ·
     wx = Anteil Wetterpartikel · post = Bloom + Vignette. „auto“ senkt bei dauerhaft < 45 FPS erst die Pixel-Ratio, dann die Stufe. */
  const QS={niedrig:{pr:1,sh:0,grass:900,wx:.45,post:false},mittel:{pr:2.5,sh:2048,grass:2400,wx:.75,post:false},hoch:{pr:3,sh:3072,grass:4200,wx:1,post:true}};
  const Q={pick:'auto',lvl:MOBILE?'mittel':'hoch',pr:1,fps:60,frames:0,t0:0,low:0,grace:0,idle:false};
- function shadowSize(){const s=QS[Q.lvl].sh;return MOBILE?Math.min(s,1024):s}
+ function shadowSize(){const s=QS[Q.lvl].sh;return MOBILE?Math.min(s,2048):s}
  function setQuality(name){if(!QS[name]&&name!=='auto')return;Q.pick=name;try{localStorage.setItem('hof2-grafik',name)}catch(e){}Q.lvl=name==='auto'?(MOBILE?'mittel':'hoch'):name;Q.low=0;Q.vor=null;Q.fest=false;applyQuality()}
- function applyQuality(){const q=QS[Q.lvl],r=W.renderer;Q.pr=Math.min(devicePixelRatio||1,q.pr);r.setPixelRatio(Q.pr);
+ function applyQuality(){const q=QS[Q.lvl],r=W.renderer;GU.fein.value=Q.lvl==='niedrig'?0:1;Q.pr=Math.min(devicePixelRatio||1,q.pr);r.setPixelRatio(Q.pr);
   const sz=shadowSize(),on=sz>0;if(r.shadowMap.enabled!==on){r.shadowMap.enabled=on;W.scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)})}
   LT.sun.castShadow=on;if(on&&LT.sun.shadow.mapSize.x!==sz){LT.sun.shadow.mapSize.set(sz,sz);if(LT.sun.shadow.map){LT.sun.shadow.map.dispose();LT.sun.shadow.map=null}}
   if(!on){PS.shCalls=PS.shTris=0}for(const a of AREAS){buildTufts(a);for(const f of A[a].far||[])f.visible=Q.lvl!=='niedrig'}setPost(q.post);resize();W.shDirty=true;Q.grace=performance.now()+6000}
