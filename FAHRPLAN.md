@@ -29,7 +29,7 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 23. Story und Dialoge.
 24. Level-Freischaltungen und Balance.
 25. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
-28. Jahreszeiten an allen Modellen: Jedes Gebäude, jeder Baum und jedes Objekt soll je nach Jahreszeit anders aussehen, zum Beispiel Schnee auf Dächern und Bäumen im Winter, Blüten im Frühling, buntes Laub im Herbst. Dabei auch lösen: Im Winter hängen reife Äpfel und Kirschen noch frei in der Luft am kahlen Baum.
+28. Jahreszeiten an allen Modellen: Jedes Gebäude, jeder Baum und jedes Objekt soll je nach Jahreszeit anders aussehen, zum Beispiel Schnee auf Dächern und Bäumen im Winter, Blüten im Frühling, buntes Laub im Herbst. Stand: Winter überarbeitet (saubere Schneedecke, festgetretene Wege, Schnee auf Obstbäumen und Kleinkram). Offen: Sonnenblumen und Blumenkübel blühen im Winter weiter, Bach ohne Eis, Figuren ohne Winterkleidung.
 
 ## Für später vorgemerkt
 - Sprachen: drei Fassungen zur Auswahl, Münsterländisch (wie jetzt, mit „dat“ und „wat“), normales Hochdeutsch und Englisch.

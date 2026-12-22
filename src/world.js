@@ -25,7 +25,7 @@ const WORLD=(()=>{
   blue:[.62,.66,.75],cream:[1,.96,.86],dark:[.55,.55,.55],lanz:[.62,.72,1.0],moss:[.8,.95,.7]};
  const palUV=i=>[((i%4)+.5)/4,1-(Math.floor(i/4)+.5)/4];
  // gemeinsame Uniforms (Schnee, Fenster-Leuchten, Jahreszeit-Farben des Bodens)
- const GU={snow:{value:0},snowCol:{value:new THREE.Color(0xeef3f8)},win:{value:0},
+ const GU={snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
   g1:{value:new THREE.Color()},g2:{value:new THREE.Color()},p1:{value:new THREE.Color()},p2:{value:new THREE.Color()},
   d1:{value:new THREE.Color()},bank:{value:new THREE.Color()},roadC:{value:new THREE.Color(0x6c6a6e)},s1:{value:new THREE.Color(0xeef3f9)},
   autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0}};
@@ -186,10 +186,10 @@ col=mix(col,sand,pth);
 col=mix(col,uRoadC*(.9+.14*n3),road);
 float slope=1.-smoothstep(.8,.96,vSnN.y);
 col=mix(col,uBank*(.8+.35*n3),slope);
-vec3 snowC=mix(uS1,uS2,smoothstep(.3,.8,n1*.5+n3*.5));
-vec3 mud=mix(uMud*(.85+.3*n2),uS2*.92,smoothstep(.35,.8,n3*.7+n2*.3)*.75);
+vec3 snowC=mix(vec3(.86,.98,1.26),vec3(.60,.78,1.16),smoothstep(.35,.85,n1*.75+n3*.25)*.55);
+vec3 mud=mix(vec3(.50,.47,.47),vec3(.70,.74,.84),smoothstep(.2,.65,n3*.6+n2*.4));
 col=mix(col,mud,uSnow*pth*.92);
-float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.4*smoothstep(.6,.85,n2*.7+n3*.3)-.35*mk.b);
+float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.2*mk.b);
 col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
@@ -704,7 +704,7 @@ diffuseColor.rgb*=col;`)};
  // OBSTBÄUME AUS MODELL-DATEIEN (Stylized Nature MegaKit, CC0): Stamm und Krone lädt MODELS, hier stehen nur Erdscheibe und die Stellen, an denen die Früchte hängen. Mit ?modelle=0 gelten die selbst gebauten Bäume
  const OBST_ON=!/[?&]modelle=0/.test(location.search),OBST={apfel:[{"f":"CommonTree_1","s":0.62,"pts":[[0.58,2.15,0.55],[0.71,2.36,-0.15],[-0.86,3.56,0.12],[-0.43,2.09,-0.17],[-1.19,2.8,-0.47],[-0.86,2.39,-0.23],[0.66,3.35,0.85],[1.04,2.54,0.47],[0.3,1.9,-0.21],[-0.33,2.22,0.71],[0.85,3.55,-0.62],[-1.07,2.71,0.32],[0.71,2.8,0.92],[0.67,1.69,-0.5],[-0.24,2.7,0.9],[-0.44,2.45,-0.79],[-0.03,2.74,-0.85],[0.35,3.21,-0.89],[-0.43,3.54,-0.79],[0.91,3.06,-0.04],[0.43,3.61,-0.26],[0.08,1.45,-0.41],[0.39,2.46,-0.92],[-0.55,2.98,-0.87],[-0.56,2.31,1.11],[0.15,2.22,0.84]],"c":[-0.02,2.9,0.04],"h":4.35},{"f":"CommonTree_2","s":0.6,"pts":[[0.66,2.72,-0.85],[-1.15,2.86,0.03],[-0.15,2.16,-0.74],[0.7,3.44,-0.71],[0.65,2.23,-0.27],[-0.85,2.35,-0.75],[0.19,2.52,1.19],[-0.02,2.25,-0.2],[0.35,2.13,0.68],[0.85,2.98,-0.35],[0.69,2.77,0.51],[-0.51,2.07,0.67],[-0.51,2.21,-0.36],[1.06,2.75,0.14],[-0.68,3.0,0.75],[-0.72,2.82,-0.66],[1.15,2.6,-0.34],[0.39,2.71,-0.49],[-0.51,2.55,0.56],[-0.69,3.33,-0.31],[-0.87,2.41,0.23],[-0.33,3.75,-0.53],[-1.33,2.36,0.16],[-0.38,2.46,-1.09],[0.79,3.44,-0.21],[0.44,2.17,-0.74]],"c":[0.01,3.09,0.17],"h":4.44}],kirsche:[{"f":"CommonTree_5","s":0.64,"pts":[[-0.7,2.58,-0.46],[0.35,2.34,0.84],[0.35,3.26,-0.77],[-0.54,3.42,-0.89],[1.01,2.82,0.55],[-0.54,2.21,-0.11],[0.49,2.24,0.29],[-0.27,1.85,0.42],[0.72,2.67,-0.3],[-0.26,3.5,0.99],[-1.07,2.6,0.41],[-0.97,3.37,-0.17],[-0.59,2.64,0.8],[-0.86,3.04,0.32],[-0.07,3.54,-0.77],[0.33,3.37,0.75],[-0.59,3.46,0.62],[-0.67,1.97,-0.58],[-0.47,2.19,-1.12],[-0.16,1.9,-0.17],[0.63,3.02,1.01],[0.66,3.5,0.42],[-0.1,2.88,-1.02],[-0.77,1.98,0.31],[-0.23,2.14,0.97],[-0.77,3.08,-0.54],[-1.07,2.21,-0.05],[-0.29,2.39,-0.71],[0.64,3.61,-0.51],[0.21,2.56,-0.79]],"c":[-0.05,2.92,-0.03],"h":4.33}]};
  const obstVar=(type,sd)=>OBST_ON&&OBST[type]?OBST[type][sd%OBST[type].length]:null;
- function bObst(X,type,sd,kind,ground){const m=obstVar(type,sd),T=XT(X);T.blob(.42,C.so,0,.01,0,1.25,.14,1.25,[.8,.68,.58],.1,sd+2,1);X.fx.fruit={kind,pts:m.pts,ground};X.h=m.h;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
+ function bObst(X,type,sd,kind,ground){const m=obstVar(type,sd),T=XT(X);T.blob(.42,C.so,0,.01,0,1.25,.14,1.25,[.8,.68,.58],.1,sd+2,1);X.fx.fruit={kind,pts:m.pts.map(p=>[m.c[0]+(p[0]-m.c[0])*.86,m.c[1]+(p[1]-m.c[1])*.93-.05,m.c[2]+(p[2]-m.c[2])*.86]),ground};X.h=m.h;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // ASTBAUM: Stamm teilt sich in Hauptäste, diese in Zweige. An den Zweigenden sitzen einzelne Laubbüschel, dazwischen bleibt Astwerk sichtbar
  const _AY=new THREE.Vector3(0,1,0),_AD=new THREE.Vector3(),_AQ=new THREE.Quaternion();
  function limb(T,a,b,r0,r1,t,seg){_AD.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const l=_AD.length(),g=new THREE.CylinderGeometry(r1,r0,l*1.04,seg,1,false);_AQ.setFromUnitVectors(_AY,_AD.normalize());g.applyQuaternion(_AQ);g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);T.g(g,C.wd2,0,0,0,0,0,0,1,1,1,t)}
@@ -1484,7 +1484,7 @@ diffuseColor.rgb*=col;`)};
   sunDir.copy(_V).lerp(moonDir,sst(.35,.9,night)).normalize();
   const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.5,3.0,gold)*(.25+.75*ENV.sunK),.7,night);
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
-  H.intensity=lerp(.62+(1-ENV.sunK)*.7,1.25,night);
+  H.intensity=lerp(.62+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
@@ -1713,4 +1713,4 @@ diffuseColor.rgb*=col;`)};
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  kit:{Bd,C,TI,PAL,palUV},_dbg:{angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  kit:{Bd,C,TI,PAL,palUV},_dbg:{GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
