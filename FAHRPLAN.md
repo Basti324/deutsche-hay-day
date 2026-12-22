@@ -28,6 +28,8 @@ Abgenommen:
 - [x] Waldbäume (Laubbäume, Tannen) in allen vier Jahreszeiten
 - [x] Wald (22.12. „sieht auch gut aus“)
 - [ ] Waldabschnitt mit Holz, Pilzen und Co. (22.12. „will ich mir nochmal genauer anschauen“)
+- [x] Ruinen von Kotten und Scheune (22.12. neu als verfallene Holzhütten, „Ruinen einbauen“)
+- [ ] Schatten wandern fließend mit der Sonne (22.12. neu, Urteil steht aus)
 - [ ] Symbole über Gehegen und Objekten (22.12. „muss noch bearbeitet werden“)
 - [x] Blumen in der Wildnis (22.12. „sehen gut aus“)
 - [x] Übergang Erdwall zur Wiese (22.12. „sieht gut aus“)
@@ -97,7 +99,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Noch offen: längste Bauzeit (Vorschlag 1 Minute bis 8 Stunden), Steine und Nägel als neue Materialien.
     - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Aussehen beim Bauen und Verbessern.
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
-    - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
+    - Ruinen von Kotten und Scheune: seit 22.12. verfallene kleine Holzhütten, passend zu Stufe 1, in allen vier Jahreszeiten (Bastian: „Ruinen einbauen“).
+    - **Verbesserungskosten** (22.12. noch einmal gewünscht): Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
     - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
 3. **Symbole und Wald** (22.12. gewünscht).
     - Symbole über den Gehegen und anderen Objekten überarbeiten (bereit zum Sammeln, Wartezeit, Schloss, Hammer usw.): schöner und einheitlich. Bilder vor dem Einbauen.
@@ -180,6 +183,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, 22:30: 5,01 MB (+2 KB)
 - 22.12.2026, spät abends: 5,03 MB (+14 KB)
 - 22.12.2026, nachts: 5,04 MB (+13 KB)
+- 22.12.2026, nachts (2): 5,05 MB (+12 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -194,6 +198,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. nachts (2): Neue Ruinen von Kotten und Scheune, im Testhof über „Zur Ruine“ anzusehen; Gerüst passt zur Größe der Hütten; Schatten wandern fließend statt alle 3 Sekunden zu springen.
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.
 - 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.
 - 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.

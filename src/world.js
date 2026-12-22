@@ -1651,6 +1651,9 @@ diffuseColor.rgb*=col;`)};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
  const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
+ const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
+ const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
  const REC={},OBJ_BY={},GEO={};let FALLBACK=null;
  let LISTC=null,LISTS=null;
  function objList(){try{if(typeof GAME!=='undefined'&&GAME.objects){const l=GAME.objects();if(l){if(l===LISTS&&LISTC&&LISTC.length===l.length+LISTC.extra)return LISTC;const ids=new Set(l.map(o=>o.id)),ex=LAYOUT.objects.filter(o=>!ids.has(o.id)).map(o=>({...o,state:o.ruin?'ruine':'ok'}));
@@ -1710,9 +1713,9 @@ diffuseColor.rgb*=col;`)};
   if(R.area!==o.area){A[R.area].grp.remove(R.grp);A[o.area].grp.add(R.grp);R.area=o.area}
   if(!R.e||R.e.key!==key){release(R.e);R.e=acquire(o)}
   const bau=st==='bau',up=!bau&&imAusbau(o);
-  if(bau&&!R.scaf){const B=new Bd(),sc=SCAF[o.type];if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)scaffold(B,sc[0],sc[1],sc[2]);else if(NOCLIP[o.type])bauKit(B,o.type==='bruecke'?3.6:2,o.type==='bruecke'?1.6:1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
+  if(bau&&!R.scaf){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)B.sub(0,0,sc[3]||0,0,b=>scaffold(b,sc[0],sc[1],sc[2]));else if(NOCLIP[o.type])bauKit(B,o.type==='bruecke'?3.6:2,o.type==='bruecke'?1.6:1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
-  if(up&&!R.scaf){const B=new Bd(),X=R.e.X,ph=X.fx.pen&&X.fx.pen.house,sc=SCAF[o.type];if(ph)B.sub(ph.x,0,ph.z,0,b=>scaffold(b,ph.w+(o.type==='kuehe'?2.2:.5),ph.d+(o.type==='kuehe'?1.2:.5),Math.max(1.9,Math.min(5,X.h*.85))));else if(sc)scaffold(B,sc[0],sc[1],Math.max(2,Math.min(sc[2],X.h*.85)));else if(NOCLIP[o.type])bauKit(B,2,1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}
+  if(up&&!R.scaf){const B=new Bd(),X=R.e.X,ph=X.fx.pen&&X.fx.pen.house,sc=scafOf(o);if(ph)B.sub(ph.x,0,ph.z,0,b=>scaffold(b,ph.w+(o.type==='kuehe'?2.2:.5),ph.d+(o.type==='kuehe'?1.2:.5),Math.max(1.9,Math.min(5,X.h*.85))));else if(sc)B.sub(0,0,sc[3]||0,0,b=>scaffold(b,sc[0],sc[1],Math.max(2,Math.min(sc[2],X.h*.85))));else if(NOCLIP[o.type])bauKit(B,2,1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}
   if(!bau&&!up&&R.scaf){R.scaf.dispose();R.scaf=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}
@@ -2264,11 +2267,17 @@ diffuseColor.rgb*=col;`)};
   // innerhalb des Randes und Zoom-Änderung < 10 % → Schattenkarte bleibt gültig
   if(!force&&SH.hu>0&&Math.abs(cu-SH.cu)+hu<=SH.hu&&Math.abs(cv-SH.cv)+hv<=SH.hv&&hu>SH.nu*.9&&hu<SH.nu*1.1)return;
   SH.want=true;SH.ncu=cu;SH.ncv=cv;SH.nhu=hu;SH.nhv=hv;if(force)applyShadow()}
- function applyShadow(){const S=LT.sun;SH.want=false;SH.last=performance.now();const hu0=SH.nhu,hu=Math.ceil(SH.nhu*1.28/4)*4,hv=Math.ceil(SH.nhv*1.28/4)*4,sz=S.shadow.mapSize.x,tx=hu*2/sz,ty=hv*2/sz,
+ function applyShadow(){const S=LT.sun;SH.want=false;SH.last=performance.now();const hu0=SH.nhu,
+   // wandert nur die Sonne, bleibt die Größe der Karte gleich, solange alles hineinpasst: sonst springt die Schärfe
+   bleib=SH.sonne&&SH.hu>=SH.nhu*1.04&&SH.hv>=SH.nhv*1.04&&SH.hu<SH.nhu*1.6&&SH.hv<SH.nhv*1.6,hu=bleib?SH.hu:Math.ceil(SH.nhu*1.28/4)*4,hv=bleib?SH.hv:Math.ceil(SH.nhv*1.28/4)*4,sz=S.shadow.mapSize.x,tx=hu*2/sz,ty=hv*2/sz,
    su=Math.round(SH.ncu/tx)*tx,sv=Math.round(SH.ncv/ty)*ty;SH.cu=su;SH.cv=sv;SH.hu=hu;SH.hv=hv;SH.nu=hu0;
   _V2.copy(LR).multiplyScalar(su).addScaledVector(LU,sv);_V.set(CAM.cx,0,CAM.cz);_V2.addScaledVector(_sd,_V.dot(_sd)-_V2.dot(_sd));
   S.target.position.copy(_V2);S.position.copy(_V2).addScaledVector(_sd,180);S.target.updateMatrixWorld();S.updateMatrixWorld();
   const c=S.shadow.camera;c.left=-hu;c.right=hu;c.top=hv;c.bottom=-hv;c.updateProjectionMatrix();W.shDirty=true}
+ // Die Schatten wandern in winzigen Schritten mit der Sonne (rund 10-mal pro Sekunde, das sieht fließend aus). Schafft das Gerät seine Bilder nicht, seltener.
+ // Beim Verschieben der Karte seltener. Große Sprünge (Schlafen, Testhof) sofort
+ function sonneWandert(){const w=lastSun.angleTo(sunDir);if(w<1e-4)return;const seit=performance.now()-SH.last,q=Q.fps/(Q.idle?30:60),takt=CAM.moving?320:(Q.lvl==='hoch'?130:95)*(q>.8?1:q>.5?2:4);
+  if(w<.03&&seit<takt)return;lastSun.copy(sunDir);SH.sonne=w<.03;fitShadow(true);SH.sonne=false}
  // höchstens alle 220 ms während der Bewegung, sofort am Ende der Bewegung
  function stepShadow(){if(SH.want&&(!CAM.moving||performance.now()-SH.last>320))applyShadow()}
 
@@ -2367,7 +2376,7 @@ diffuseColor.rgb*=col;`)};
  /* ---------- SCHLEIFE ---------- */
  let grasT=0,dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
  function update(dt,t,idle){Q.idle=!!idle;t=t||CORE.time();W.uTime.value+=dt;W.mats.water.uniforms.uTime.value=W.uTime.value;W.mats.weather.uniforms.uTime.value=W.uTime.value;
-  camStep(dt);applyTime(t,dt);if(lastSun.angleTo(sunDir)>.012){lastSun.copy(sunDir);fitShadow(true)}stepShadow();
+  camStep(dt);applyTime(t,dt);sonneWandert();stepShadow();
   const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}stepBau(dt,rd);
   if(dynDirty||nowMs-dynT>1000){dynT=nowMs;dynDirty=false;checkDyn(false)}if(rd&&ENV.night>.05)placePointLights();
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
