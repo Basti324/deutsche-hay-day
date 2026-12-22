@@ -43,8 +43,8 @@ Noch nicht abgenommen:
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
-- [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, 22.12. „mag die Grafik sehr gerne“)
-- [ ] Bewegungen der Tiere (22.12. neu für Hühner, Kühe, Schweine, Trüffelschweine und Hund, Urteil steht aus)
+- [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, dazu neue ferne Bäume, 22.12. „sieht sehr gut aus“)
+- [ ] Bewegungen der Tiere (22.12. neu für Hühner, Kühe, Schweine, Trüffelschweine und Hund, 22.12. „die ich bis jetzt gesehen habe, sind auch sehr gut“, Rest noch anschauen)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
 - [ ] Wege
@@ -65,7 +65,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben | [ ] |
 | Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf | [ ] |
 | Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), Urteil steht aus | [ ] |
-| Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; Urteil steht aus | [ ] |
+| Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand | [ ] |
 | Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen | [ ] |
@@ -111,7 +111,9 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 26. Geschenke und Sprechen überarbeiten, angelehnt an Stardew Valley: einmal am Tag reden gibt Vertrauen, jede Figur hat Lieblings-, Mag-ich- und Mag-ich-nicht-Geschenke, begrenzte Geschenke pro Woche, Geburtstage zählen mehr, neue Gespräche je Herzstufe.
 27. Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
 28. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
-29. Brücke mit echtem Nutzen: Die Reparatur schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
+29. Brücke und Angeln gemeinsam besprechen (22.12. gewünscht).
+    - Brücke: was man mit ihr machen kann. Stand jetzt: Die Reparatur gibt Erfahrung und Freundschaft, sonst nichts. Bisherige Idee: Sie schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
+    - Angeln: wie es sich spielt und was man fängt. Stand jetzt: Angelsteg ab Level 3 reparieren, im richtigen Moment tippen, es gibt nur Forellen, danach kurze Pause. Vorschläge: mehrere Fischarten je Jahreszeit und Tageszeit, seltene Fänge, Stufen für den Steg, Fisch für Aufträge und Hofladen.
 30. Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
 
 ### Wirtschaft und Spielablauf
