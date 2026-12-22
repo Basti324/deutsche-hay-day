@@ -3,7 +3,7 @@
 Wir gehen Punkt für Punkt durch. Neue Ideen werden hier einsortiert.
 
 1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Dazu Feldfrüchte, Sträucher und Obstbäume grafisch überarbeiten und prüfen, was man alles anbauen kann. Flackern an Gebäuden beobachten.
-2. Ausbaustufen sichtbar machen: Wenn man ein Gebäude verbessert, ändert sich auch sein Aussehen (größer, neues Dach, Anbau, Deko).
+2. Gebäudestufen wie bei Hay Day und Clash of Clans: Gebäude starten klein und schlicht und werden mit jeder Verbesserung größer, schöner und professioneller (Scheune, Kotten, Ställe, Backhaus, Hofstand je 4–5 Stufen). Der jetzige, reich geschmückte Kotten ist dann eine späte Stufe. Dazu das Aussehen beim Bauen und Verbessern überarbeiten (Baustelle, Gerüst, Übergang gefallen Bastian noch nicht).
 3. Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Felsen, Gestrüpp, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen.
 4. Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 5. Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
