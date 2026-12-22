@@ -183,7 +183,7 @@ const GAME=(()=>{
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
   if(regen(t)&&!quiet)emit('energy');
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t)}
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -783,6 +783,24 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    {label:'„Linde“ wieder offen',done:projDone('kneipe')}]}}
  function becomeMayor(){if(S.mayor)return;S.mayor={since:now()};S.kasseDay=CORE.time().dayIndex;toast('Hövelkamp hat gewählt: Du bist jetzt Bürgermeister!');emit('mayor',{is:true});
   for(const k in npcC)delete npcC[k];refresh('rathaus',false);markDirty();save()}
+ /* ---------- BESUCHER (wie die Kunden bei Hay Day): Ab und zu kommt ein Nachbar auf den Hof und möchte etwas kaufen ----------
+    Grenzen, damit es nicht zu stark wird: höchstens etwa einmal pro Spieltag, der Besucher bestimmt Ware und Menge,
+    nur einfache Waren, mittlerer Preis (der Hofstand bringt mehr), nach ein paar Minuten geht er wieder. */
+ const VIS={lv:2,gap:[18,30],stay:6,retry:5,max:5,no:{trueffel:1,apfelkuchen:1,brot:1,speck:1}};
+ function visitPick(){const P=[];for(const id in DATA.orderWants){const s=S.npc[id];if(!s)continue;for(const k in DATA.orderWants[id]){if(VIS.no[k]||have(k)<2)continue;P.push([id,k])}}
+  if(!P.length)return null;const[from,item]=P[Math.floor(Math.random()*P.length)],q=DATA.orderQty[item]||[2,4],n=Math.max(1,Math.min(have(item),VIS.max,q[0]+Math.floor(Math.random()*(q[1]-q[0]+1)))),p=I(item).price;
+  return{id:'v'+(S.seq++),from,item,n,coins:Math.max(1,Math.round(n*(p[0]+p[1])/2))}}
+ function visitTick(t){if(!S||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
+  if(V.cur){if(t>=V.cur.until){const n=NPC(V.cur.from);V.cur=null;V.next=t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;toast(n.name+' ist wieder gegangen.');emit('visitor',null);markDirty()}return}
+  if(t<V.next||CHARS_SLEEP())return;const c=visitPick();if(!c){V.next=t+VIS.retry*60000;return}c.until=t+VIS.stay*60000;V.cur=c;emit('visitor',visitor());markDirty()}
+ const CHARS_SLEEP=()=>{try{return typeof CHARS!=='undefined'&&CHARS.sleeping}catch(e){return false}};
+ function visitor(){const c=S&&S.visit&&S.visit.cur;if(!c)return null;const n=NPC(c.from);return{id:c.id,from:c.from,who:n.name,item:c.item,name:I(c.item).name,n:c.n,have:have(c.item),coins:c.coins,left:Math.max(0,Math.ceil((c.until-now())/1000)),can:have(c.item)>=c.n}}
+ function visitEnd(){const V=S.visit;V.cur=null;V.next=now()+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;emit('visitor',null);markDirty();save()}
+ function visitSell(){const c=S&&S.visit&&S.visit.cur;if(!c)return{ok:false,msg:'Der Besuch ist schon wieder weg.'};const n=NPC(c.from);
+  if(have(c.item)<c.n){const msg='Dafür hast du nicht mehr genug '+I(c.item).name+'.';toast(msg);return{ok:false,msg}}
+  take({[c.item]:c.n});S.coins+=c.coins;count('besuch',1);emit('inv');emit('coins');addPts(c.from,1);addXp(Math.max(1,Math.round(c.n*(I(c.item).xp||1)/2)));visitEnd();
+  return{ok:true,coins:c.coins,msg:`${n.name} bedankt sich: +${c.coins} Taler`}}
+ function visitNo(){const c=S&&S.visit&&S.visit.cur;if(!c)return{ok:false};const n=NPC(c.from);visitEnd();return{ok:true,msg:n.name+' nickt und geht weiter.'}}
  function villageTick(t){
   for(const id in S.proj){const s=S.proj[id];if(s.st==='bau'&&t>=s.be){s.st='done';const d=projDef(id);toast(d.done||d.name+' ist fertig!');addXp(id==='kneipe'?60:40);
    for(const k in npcC)delete npcC[k];emit('project',{id});emit('town',{id});refresh(id,false);markDirty();save()}}
@@ -1101,6 +1119,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   finishBuild(){const t=now();for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
   sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
   noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
+  visitNow(){if(!S.visit)S.visit={next:0,cur:null};S.visit.cur=null;S.visit.next=0;visitTick(now());return visitor()},
   seeAll(){for(const sc of scenesAll())S.story.seen[sc.id]=1;sOpen=null},
   mayor(){becomeMayor()},
   campaignEnd(){const e=elS();if(e.phase==='wahlkampf')e.camp=dayNow()-EL().campaign;tick(false)},
@@ -1116,7 +1135,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
   title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

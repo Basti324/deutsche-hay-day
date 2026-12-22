@@ -776,6 +776,13 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 @media (max-width:480px) and (orientation:portrait){.t-en{width:140px}.t-gem{padding:0 8px 0 4px;font-size:16px}.t-gem .ic{width:22px;height:22px}}
 @media (max-width:372px) and (orientation:portrait){.t-en{width:118px}}
 
+/* Besuch auf dem Hof */
+.vis{display:flex;gap:12px;align-items:flex-start}.vis-p{flex:none;width:92px}.vis-p svg,.vis-p img{width:92px;height:auto;display:block}
+.vis-t p{margin:0 0 8px;font:700 15.5px/1.35 var(--font)}.vis-t small{display:block;margin-top:6px;font:700 12.5px var(--font);color:var(--mute)}
+.vis-r{display:flex;align-items:center;gap:8px;background:var(--paper2);border-radius:10px;padding:8px 10px;font:900 15px var(--font)}.vis-r .ic{width:26px;height:26px}.vis-r span{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.vis-b{display:flex;gap:10px;margin-top:12px}.vis-b button{flex:1;min-height:46px;font:900 16px var(--font);border-radius:12px;cursor:pointer}
+.btn-x{border:0;background:#e0cfaa;color:var(--ink);box-shadow:0 3px 0 #c5b089}.vis-row{width:100%;margin-bottom:8px;box-shadow:inset 0 0 0 2.5px var(--gold)}
+
 </style>
 </head>
 <body>
@@ -4941,7 +4948,7 @@ const GAME=(()=>{
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
   if(regen(t)&&!quiet)emit('energy');
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t)}
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -5541,6 +5548,24 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    {label:'„Linde“ wieder offen',done:projDone('kneipe')}]}}
  function becomeMayor(){if(S.mayor)return;S.mayor={since:now()};S.kasseDay=CORE.time().dayIndex;toast('Hövelkamp hat gewählt: Du bist jetzt Bürgermeister!');emit('mayor',{is:true});
   for(const k in npcC)delete npcC[k];refresh('rathaus',false);markDirty();save()}
+ /* ---------- BESUCHER (wie die Kunden bei Hay Day): Ab und zu kommt ein Nachbar auf den Hof und möchte etwas kaufen ----------
+    Grenzen, damit es nicht zu stark wird: höchstens etwa einmal pro Spieltag, der Besucher bestimmt Ware und Menge,
+    nur einfache Waren, mittlerer Preis (der Hofstand bringt mehr), nach ein paar Minuten geht er wieder. */
+ const VIS={lv:2,gap:[18,30],stay:6,retry:5,max:5,no:{trueffel:1,apfelkuchen:1,brot:1,speck:1}};
+ function visitPick(){const P=[];for(const id in DATA.orderWants){const s=S.npc[id];if(!s)continue;for(const k in DATA.orderWants[id]){if(VIS.no[k]||have(k)<2)continue;P.push([id,k])}}
+  if(!P.length)return null;const[from,item]=P[Math.floor(Math.random()*P.length)],q=DATA.orderQty[item]||[2,4],n=Math.max(1,Math.min(have(item),VIS.max,q[0]+Math.floor(Math.random()*(q[1]-q[0]+1)))),p=I(item).price;
+  return{id:'v'+(S.seq++),from,item,n,coins:Math.max(1,Math.round(n*(p[0]+p[1])/2))}}
+ function visitTick(t){if(!S||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
+  if(V.cur){if(t>=V.cur.until){const n=NPC(V.cur.from);V.cur=null;V.next=t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;toast(n.name+' ist wieder gegangen.');emit('visitor',null);markDirty()}return}
+  if(t<V.next||CHARS_SLEEP())return;const c=visitPick();if(!c){V.next=t+VIS.retry*60000;return}c.until=t+VIS.stay*60000;V.cur=c;emit('visitor',visitor());markDirty()}
+ const CHARS_SLEEP=()=>{try{return typeof CHARS!=='undefined'&&CHARS.sleeping}catch(e){return false}};
+ function visitor(){const c=S&&S.visit&&S.visit.cur;if(!c)return null;const n=NPC(c.from);return{id:c.id,from:c.from,who:n.name,item:c.item,name:I(c.item).name,n:c.n,have:have(c.item),coins:c.coins,left:Math.max(0,Math.ceil((c.until-now())/1000)),can:have(c.item)>=c.n}}
+ function visitEnd(){const V=S.visit;V.cur=null;V.next=now()+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;emit('visitor',null);markDirty();save()}
+ function visitSell(){const c=S&&S.visit&&S.visit.cur;if(!c)return{ok:false,msg:'Der Besuch ist schon wieder weg.'};const n=NPC(c.from);
+  if(have(c.item)<c.n){const msg='Dafür hast du nicht mehr genug '+I(c.item).name+'.';toast(msg);return{ok:false,msg}}
+  take({[c.item]:c.n});S.coins+=c.coins;count('besuch',1);emit('inv');emit('coins');addPts(c.from,1);addXp(Math.max(1,Math.round(c.n*(I(c.item).xp||1)/2)));visitEnd();
+  return{ok:true,coins:c.coins,msg:`${n.name} bedankt sich: +${c.coins} Taler`}}
+ function visitNo(){const c=S&&S.visit&&S.visit.cur;if(!c)return{ok:false};const n=NPC(c.from);visitEnd();return{ok:true,msg:n.name+' nickt und geht weiter.'}}
  function villageTick(t){
   for(const id in S.proj){const s=S.proj[id];if(s.st==='bau'&&t>=s.be){s.st='done';const d=projDef(id);toast(d.done||d.name+' ist fertig!');addXp(id==='kneipe'?60:40);
    for(const k in npcC)delete npcC[k];emit('project',{id});emit('town',{id});refresh(id,false);markDirty();save()}}
@@ -5859,6 +5884,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   finishBuild(){const t=now();for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
   sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
   noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
+  visitNow(){if(!S.visit)S.visit={next:0,cur:null};S.visit.cur=null;S.visit.next=0;visitTick(now());return visitor()},
   seeAll(){for(const sc of scenesAll())S.story.seen[sc.id]=1;sOpen=null},
   mayor(){becomeMayor()},
   campaignEnd(){const e=elS();if(e.phase==='wahlkampf')e.camp=dayNow()-EL().campaign;tick(false)},
@@ -5874,7 +5900,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
   title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
@@ -6423,7 +6449,7 @@ const UI=(()=>{
  // --- Nachbarn ---
  WINS.nachbarn=()=>{const ns=G('npcs')||(DATA.npcs||[]).map(n=>({...n,hearts:0}));
   return{title:'Nachbarn',sub:'Wer gerade was macht – tippe, um hinzugehen',icon:ic('i-herz'),cls:'',
-   body:`<div class="npcs">${ns.map(n=>{const hs=+pick(n.hearts,0);let hh='';for(let i=0;i<5;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
+   body:(G('visitor')?`<button type="button" class="np vis-row" data-a="vopen">${pt(G('visitor').from)}<div class="np-b"><h3>${esc(G('visitor').who)} ist zu Besuch<small>möchte etwas kaufen</small></h3></div></button>`:'')+`<div class="npcs">${ns.map(n=>{const hs=+pick(n.hearts,0);let hh='';for(let i=0;i<5;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
     return`<button type="button" class="np" data-a="npc" data-id="${esc(n.id)}">${pt(n.id)}<div class="np-b"><h3>${esc(n.name)}<small>${esc(n.role||'')}</small></h3><div class="hearts" aria-label="${hs} von 5 Herzen">${hh}</div>`+
      (n.mood?`<div class="np-l">${ic('i-herz')}<span>${esc(n.mood)}</span></div>`:'')+`<div class="np-l">${ic('i-pin')}<span>${esc(n.status||n.doing||'')}</span></div>`+
      ((n.likes||[]).length?`<div class="likes">Mag gern ${n.likes.map(k=>itemIc(k)).join('')}</div>`:'')+`</div></button>`}).join('')}</div>`}};
@@ -6461,6 +6487,15 @@ const UI=(()=>{
    body:`<div class="dl"><div class="dli">${ic('i-energie')}<div><b>Energie auffüllen</b><small>Sofort wieder volle Energie</small></div><button type="button" class="btn-g ${full||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button></div>`+
     `<div class="dli">${ic('i-uhr')}<div><b>Wartezeiten überspringen</b><small>Tipp ein Feld, einen Stall oder eine Baustelle an und wähl „Sofort fertig“. Jede angefangene Minute kostet ${g.perMin} Diamant.</small></div></div>`+
     `<div class="dli">${ic('i-stern')}<div><b>So bekommst du Diamanten</b><small>2 für jeden Levelaufstieg, 1 wenn alle Tagesaufgaben erledigt sind.</small></div></div></div>`}};
+ // --- Besuch auf dem Hof: Ein Nachbar möchte etwas kaufen ---
+ WINS.visitor=()=>{const v=G('visitor');if(!v)return{title:'Besuch',sub:'',icon:ic('i-herz'),cls:'mid',body:'<div class="empty">Der Besuch ist schon wieder gegangen.</div>'};
+  return{title:'Besuch auf dem Hof',sub:esc(v.who)+' möchte etwas kaufen',icon:ic('i-herz'),cls:'mid',
+   body:`<div class="vis"><div class="vis-p">${pt(v.from)}</div><div class="vis-t"><p>„Moin! Hast du ${v.n} ${esc(itemName(v.item,v.n))} für mich? Ich geb dir ${v.coins} Taler dafür.“</p>`+
+    `<div class="vis-r">${itemIc(v.item)}<b>${v.n} × ${esc(itemName(v.item,v.n))}</b><span>${ic('i-taler')}${v.coins}</span></div><small>Du hast ${v.have}. ${esc(v.who)} bleibt noch ${Math.max(1,Math.ceil(v.left/60))} Min.</small></div></div>`+
+    `<div class="vis-b"><button type="button" class="btn-g ${v.can?'':'off'}" data-a="vsell">Verkaufen</button><button type="button" class="btn-x" data-a="vno">Nein danke</button></div>`}};
+ ACT.vsell=()=>{const r=G('visitSell')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-taler':undefined);if(r.ok){hudTick();closeWin()}};
+ ACT.vno=()=>{const r=G('visitNo')||{};if(r.msg)toast(r.msg);closeWin()};
+ ACT.vopen=()=>{openWin('visitor')};
  ACT.gemen=()=>{const r=G('gemEnergy')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-energie':undefined);hudTick();refreshWin('gems')};
  // --- Willkommen zurück ---
  WINS.welcome=a=>{a=a||{};const R=a.rows||[],here=avatarArea();
@@ -6837,7 +6872,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('levelup',d=>{popup('levelup',d);refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});

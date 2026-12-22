@@ -541,7 +541,7 @@ const UI=(()=>{
  // --- Nachbarn ---
  WINS.nachbarn=()=>{const ns=G('npcs')||(DATA.npcs||[]).map(n=>({...n,hearts:0}));
   return{title:'Nachbarn',sub:'Wer gerade was macht – tippe, um hinzugehen',icon:ic('i-herz'),cls:'',
-   body:`<div class="npcs">${ns.map(n=>{const hs=+pick(n.hearts,0);let hh='';for(let i=0;i<5;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
+   body:(G('visitor')?`<button type="button" class="np vis-row" data-a="vopen">${pt(G('visitor').from)}<div class="np-b"><h3>${esc(G('visitor').who)} ist zu Besuch<small>möchte etwas kaufen</small></h3></div></button>`:'')+`<div class="npcs">${ns.map(n=>{const hs=+pick(n.hearts,0);let hh='';for(let i=0;i<5;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
     return`<button type="button" class="np" data-a="npc" data-id="${esc(n.id)}">${pt(n.id)}<div class="np-b"><h3>${esc(n.name)}<small>${esc(n.role||'')}</small></h3><div class="hearts" aria-label="${hs} von 5 Herzen">${hh}</div>`+
      (n.mood?`<div class="np-l">${ic('i-herz')}<span>${esc(n.mood)}</span></div>`:'')+`<div class="np-l">${ic('i-pin')}<span>${esc(n.status||n.doing||'')}</span></div>`+
      ((n.likes||[]).length?`<div class="likes">Mag gern ${n.likes.map(k=>itemIc(k)).join('')}</div>`:'')+`</div></button>`}).join('')}</div>`}};
@@ -579,6 +579,15 @@ const UI=(()=>{
    body:`<div class="dl"><div class="dli">${ic('i-energie')}<div><b>Energie auffüllen</b><small>Sofort wieder volle Energie</small></div><button type="button" class="btn-g ${full||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button></div>`+
     `<div class="dli">${ic('i-uhr')}<div><b>Wartezeiten überspringen</b><small>Tipp ein Feld, einen Stall oder eine Baustelle an und wähl „Sofort fertig“. Jede angefangene Minute kostet ${g.perMin} Diamant.</small></div></div>`+
     `<div class="dli">${ic('i-stern')}<div><b>So bekommst du Diamanten</b><small>2 für jeden Levelaufstieg, 1 wenn alle Tagesaufgaben erledigt sind.</small></div></div></div>`}};
+ // --- Besuch auf dem Hof: Ein Nachbar möchte etwas kaufen ---
+ WINS.visitor=()=>{const v=G('visitor');if(!v)return{title:'Besuch',sub:'',icon:ic('i-herz'),cls:'mid',body:'<div class="empty">Der Besuch ist schon wieder gegangen.</div>'};
+  return{title:'Besuch auf dem Hof',sub:esc(v.who)+' möchte etwas kaufen',icon:ic('i-herz'),cls:'mid',
+   body:`<div class="vis"><div class="vis-p">${pt(v.from)}</div><div class="vis-t"><p>„Moin! Hast du ${v.n} ${esc(itemName(v.item,v.n))} für mich? Ich geb dir ${v.coins} Taler dafür.“</p>`+
+    `<div class="vis-r">${itemIc(v.item)}<b>${v.n} × ${esc(itemName(v.item,v.n))}</b><span>${ic('i-taler')}${v.coins}</span></div><small>Du hast ${v.have}. ${esc(v.who)} bleibt noch ${Math.max(1,Math.ceil(v.left/60))} Min.</small></div></div>`+
+    `<div class="vis-b"><button type="button" class="btn-g ${v.can?'':'off'}" data-a="vsell">Verkaufen</button><button type="button" class="btn-x" data-a="vno">Nein danke</button></div>`}};
+ ACT.vsell=()=>{const r=G('visitSell')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-taler':undefined);if(r.ok){hudTick();closeWin()}};
+ ACT.vno=()=>{const r=G('visitNo')||{};if(r.msg)toast(r.msg);closeWin()};
+ ACT.vopen=()=>{openWin('visitor')};
  ACT.gemen=()=>{const r=G('gemEnergy')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-energie':undefined);hudTick();refreshWin('gems')};
  // --- Willkommen zurück ---
  WINS.welcome=a=>{a=a||{};const R=a.rows||[],here=avatarArea();
@@ -955,7 +964,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('levelup',d=>{popup('levelup',d);refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});

@@ -756,3 +756,10 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 /* Diamanten-Anzeige: im Hochformat Platz schaffen */
 @media (max-width:480px) and (orientation:portrait){.t-en{width:140px}.t-gem{padding:0 8px 0 4px;font-size:16px}.t-gem .ic{width:22px;height:22px}}
 @media (max-width:372px) and (orientation:portrait){.t-en{width:118px}}
+
+/* Besuch auf dem Hof */
+.vis{display:flex;gap:12px;align-items:flex-start}.vis-p{flex:none;width:92px}.vis-p svg,.vis-p img{width:92px;height:auto;display:block}
+.vis-t p{margin:0 0 8px;font:700 15.5px/1.35 var(--font)}.vis-t small{display:block;margin-top:6px;font:700 12.5px var(--font);color:var(--mute)}
+.vis-r{display:flex;align-items:center;gap:8px;background:var(--paper2);border-radius:10px;padding:8px 10px;font:900 15px var(--font)}.vis-r .ic{width:26px;height:26px}.vis-r span{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.vis-b{display:flex;gap:10px;margin-top:12px}.vis-b button{flex:1;min-height:46px;font:900 16px var(--font);border-radius:12px;cursor:pointer}
+.btn-x{border:0;background:#e0cfaa;color:var(--ink);box-shadow:0 3px 0 #c5b089}.vis-row{width:100%;margin-bottom:8px;box-shadow:inset 0 0 0 2.5px var(--gold)}
