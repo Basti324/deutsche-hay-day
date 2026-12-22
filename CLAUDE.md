@@ -5,7 +5,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 
 ## Zusammenarbeit mit Bastian
 - Deutsch, kurz, ohne Fachwörter. Er liest auf dem Handy.
-- Chronologisch nach dem Fahrplan arbeiten. Jede neue Idee sofort dort eintragen und die Liste nach Logik neu sortieren.
+- Chronologisch nach dem Fahrplan arbeiten. Jede neue Idee sofort dort eintragen und die Liste nach Priorität neu sortieren (Abhängigkeiten beachten). Punkte zusammenfassen, die man zusammen machen kann.
 - Nur Bastian hakt Designs und Gebäude ab.
 - Fertiges immer mit Bildern zeigen. Er testet selbst, keine großen Prüfrunden mit mehreren Agenten.
 - Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).

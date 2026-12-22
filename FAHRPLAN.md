@@ -33,10 +33,10 @@ Abgenommen:
 - [x] Ställe drehen (22.12. „ebenfalls sehr gut“)
 
 Noch nicht abgenommen:
-- [ ] Neue Büsche und Hecken in der Wildnis, Haselstrauch, Brombeerhecke (22.12. neu gebaut, Urteil steht aus)
+- [ ] Neue Büsche und Hecken in der Wildnis, Haselstrauch, Brombeerhecke (22.12. „im Winter noch bisschen komisch“, danach Winter neu: braunes Buchenlaub mit Schnee statt Schneekappen, Urteil steht aus)
 - [ ] Tannen mit gemalten Nadeln (22.12. überarbeitet, Urteil steht aus)
 - [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
-- [ ] Steine und Felsen (22.12. neu gebaut, Urteil steht aus)
+- [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
@@ -44,10 +44,13 @@ Noch nicht abgenommen:
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
 - [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, dazu neue ferne Bäume, 22.12. „sieht sehr gut aus“)
-- [ ] Bewegungen der Tiere (22.12. neu für Hühner, Kühe, Schweine, Trüffelschweine und Hund, 22.12. „die ich bis jetzt gesehen habe, sind auch sehr gut“, Rest noch anschauen)
+- [x] Bewegungen der Hühner (22.12. „auch gut“)
+- [x] Bewegungen der Schweine (22.12. „sehen cool aus“)
+- [ ] Bewegungen der Kühe (22.12. Liegen und Hopsen „bisschen komisch“, danach neu gemacht, Urteil steht aus)
+- [ ] Bewegungen des Hundes (22.12. neu, Urteil steht aus)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
-- [ ] Wege
+- [x] Wege (22.12. „sehen gut aus“, selbst bauen und verschieben steht in der Reihenfolge)
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
 - [ ] Schweine, Trüffelschweine
@@ -62,13 +65,13 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Gebäude | Stufen | Stand | Abgenommen |
 |---|---|---|---|
 | Kotten | 1 | „sehr schön“, Ausbau zum Stufenhaus offen | [x] |
-| Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben | [ ] |
-| Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf | [ ] |
-| Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), Urteil steht aus | [ ] |
+| Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben, 22.12. „braucht mehr Level“ | [ ] |
+| Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf, 22.12. „sieht gut aus“ | [x] |
+| Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), 22.12. „sieht gut aus“ | [x] |
 | Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
-| Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand | [ ] |
-| Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen | [ ] |
+| Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu | [ ] |
+| Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen, 22.12. „sieht gut aus“ | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
 | Brücke, Angelsteg | 1 | Reparatur vorhanden | [ ] |
 
@@ -76,61 +79,81 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Testhof hat einen eigenen Spielstand: Level 30, leerer Hof, alles im Shop kostet faktisch nichts und ist sofort fertig, Sprünge zu Jahreszeit, Tageszeit und Wetter, Uhr anhalten, Hof leeren. Nur im Testhof: Gebäude entfernen, Stufe rauf und runter, Tiere wegnehmen. Das ist ausdrücklich kein Feature des normalen Spiels. Neue Funktionen immer auch im Testhof ausprobierbar machen.
 
 ## Reihenfolge
-Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Mühle vor Füttern, Füttern vor neuen Tieren). Bei jeder neuen Idee wird neu einsortiert. Neu sortiert und durchnummeriert am 22.12.2026.
+Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ein Punkt. Was andere Punkte brauchen, kommt zuerst (Mühle vor Füttern, Füttern vor neuen Tieren). Bei jeder neuen Idee wird neu einsortiert und zusammengefasst. Neu geordnet am 22.12.2026, spät abends.
 
-### Aussehen
-1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall und Schweinestall sind neu, alle Ställe zeigen jetzt mit der Vorderseite zur Kamera. Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
-2. Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelgehege 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
-3. Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
-4. Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
-5. Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
-6. Deko aus dem Shop: Auswahl, Aussehen, Preise und was man wieder verkaufen darf.
-7. Eigener Hof: Kotten, Scheune, Ställe, Backhaus, Hofstand. Abgleich mit der Gebäude-Abnahme.
-8. Landschaft: Bäume, Rasen, Bach, Wege, Münsterland-Details.
-9. Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Trüffelgehege, Backhaus, Hofstand, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit dem saisonalen Anbau), Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
+### Als Nächstes
+1. **Flüssig laufen und Fehler.**
+    - Tempo (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Offen: auf dem iPad nachmessen; falls nötig Gebäude und Gehege vereinfachen. Grafik „Hoch“ leichter machen, ohne dass man viel davon sieht.
+    - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
+    - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
+2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
+    - Mehr Stufen für die Scheune (22.12. gewünscht), Stufen für Kotten und Backhaus.
+    - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelgehege 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
+    - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
+    - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
+    - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
+3. **Hofgelände: Ruinen, Freiräumen, eigene Wege.**
+    - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
+    - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
+4. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
+    - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
+    - Auftragsbrett überarbeiten.
+    - Diamanten: fehlende Waren direkt kaufen.
+5. **Namen.** Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
+6. **Level, Sorten und Balance.**
+    - Level-Freischaltungen und Balance. Dazu festlegen, wie viel man pro Ernte und pro Sammeln bekommt: Ertrag je Feld und Sorte, Eier je Huhn und Runde, Milch je Kuh, Obst je Baum, und wie stark der Ertrag mit jeder Stufe steigt. Stand jetzt je Ernte auf Stufe 1: Weizen 4, Möhren 3, Kartoffeln 3, Grünkohl 3, Äpfel 3, Kirschen 4, Haselnüsse 3, Brombeeren 3, Pilze 2, Holz 2. Tiere legen bis zu 2 Stück je Tier zurück (3 Hühner = höchstens 6 Eier auf einmal).
+    - Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
 
-### Hof und Tiere
-10. Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen.
-11. Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
-12. Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
-13. Mühle als eigenes Gebäude mit Stufen: mahlt Mehl für das Backhaus und Futter für die Tiere. Muss vor dem Füttern fertig sein.
-14. Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
-15. Weitere Nutztiere (Ideen am 22.12. bestätigt). Enten am Teich (Enteneier, Federn), Gänse (Federn, zu St. Martin gefragt), Schafe (Wolle, später Stricksachen), Ziegen (Ziegenmilch, Käse), Bienen (Honig, mehr Ertrag bei Blumen und Obstbäumen in der Nähe, Winterruhe), Kaninchen (Angorawolle), Truthahn, Esel oder Kaltblutpferd (zieht den Wagen, größere Lieferungen), Alpaka als Rarität. Mögliche Reihenfolge: Hühner, Kühe, Enten, Schweine, Schafe, Bienen, Ziegen, Gänse, Pferd, zuletzt Trüffelschweine. Trüffelschweine werden immer als letztes freigeschaltet (jetzt Level 20).
-16. Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
-17. Felder und Pflanzen.
-18. Tiere.
-19. Figuren mit Gewohnheiten (winken, strecken, mit dem Hund spielen).
-20. Reaktionen beim Antippen.
-
-### Nachbarn und Dorf
-21. Dorf insgesamt besprechen und überarbeiten: Aussehen von Hövelkamp (Häuser, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Plätze und Wege in derselben Qualität wie der Hof), was man dort tun kann, was sich im Dorf mit der Zeit verändert. Die folgenden Punkte bauen darauf auf.
-22. Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
-23. Besuchen-Knopf im Menü „Nachbarn“ (Sprung zu Heinz und zu den Häusern im Dorf).
-24. Heinz: Hofladen mit täglich wechselnden Waren und „Abgucken“ (ab welchem Level bekomme ich das Gebäude). Kein Helfen, kein Tauschen.
-25. Häuser der anderen Figuren: jedes passend zum Charakter und besuchbar (erst nur außen).
-26. Geschenke und Sprechen überarbeiten, angelehnt an Stardew Valley: einmal am Tag reden gibt Vertrauen, jede Figur hat Lieblings-, Mag-ich- und Mag-ich-nicht-Geschenke, begrenzte Geschenke pro Woche, Geburtstage zählen mehr, neue Gespräche je Herzstufe.
-27. Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
-28. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
-29. Brücke und Angeln gemeinsam besprechen (22.12. gewünscht).
+### Danach
+7. **Mühle und Füttern.**
+    - Mühle als eigenes Gebäude mit Stufen: mahlt Mehl für das Backhaus und Futter für die Tiere. Muss vor dem Füttern fertig sein.
+    - Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
+8. **Brücke und Angeln** (22.12. gewünscht).
     - Brücke: was man mit ihr machen kann. Stand jetzt: Die Reparatur gibt Erfahrung und Freundschaft, sonst nichts. Bisherige Idee: Sie schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
     - Angeln: wie es sich spielt und was man fängt. Stand jetzt: Angelsteg ab Level 3 reparieren, im richtigen Moment tippen, es gibt nur Forellen, danach kurze Pause. Vorschläge: mehrere Fischarten je Jahreszeit und Tageszeit, seltene Fänge, Stufen für den Steg, Fisch für Aufträge und Hofladen.
-30. Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
+9. **Neue Tiere und Haustiere.**
+    - Weitere Nutztiere (Ideen am 22.12. bestätigt). Enten am Teich (Enteneier, Federn), Gänse (Federn, zu St. Martin gefragt), Schafe (Wolle, später Stricksachen), Ziegen (Ziegenmilch, Käse), Bienen (Honig, mehr Ertrag bei Blumen und Obstbäumen in der Nähe, Winterruhe), Kaninchen (Angorawolle), Truthahn, Esel oder Kaltblutpferd (zieht den Wagen, größere Lieferungen), Alpaka als Rarität. Mögliche Reihenfolge: Hühner, Kühe, Enten, Schweine, Schafe, Bienen, Ziegen, Gänse, Pferd, zuletzt Trüffelschweine. Trüffelschweine werden immer als letztes freigeschaltet (jetzt Level 20).
+    - Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
+10. **Start ins Spiel und Geschichte.**
+    - Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
+    - Story und Dialoge.
+11. **Aussehen fertig machen.**
+    - Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall und Schweinestall sind neu, alle Ställe zeigen jetzt mit der Vorderseite zur Kamera. Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
+    - Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Trüffelgehege, Backhaus, Hofstand, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit dem saisonalen Anbau), Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
+    - Deko aus dem Shop: Auswahl, Aussehen, Preise und was man wieder verkaufen darf.
+    - Landschaft: Bäume, Rasen, Bach, Wege, Münsterland-Details.
+    - Felder und Pflanzen.
+    - Figuren mit Gewohnheiten (winken, strecken, mit dem Hund spielen).
+    - Reaktionen beim Antippen.
+    - Fenster und Leisten, Querformat-Layout.
+12. **Dorf und Nachbarn.**
+    - Dorf insgesamt besprechen und überarbeiten: Aussehen von Hövelkamp (Häuser, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Plätze und Wege in derselben Qualität wie der Hof), was man dort tun kann, was sich im Dorf mit der Zeit verändert. Die folgenden Punkte bauen darauf auf.
+    - Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
+    - Heinz: Hofladen mit täglich wechselnden Waren und „Abgucken“ (ab welchem Level bekomme ich das Gebäude). Kein Helfen, kein Tauschen.
+    - Häuser der anderen Figuren: jedes passend zum Charakter und besuchbar (erst nur außen).
+    - Besuchen-Knopf im Menü „Nachbarn“ (Sprung zu Heinz und zu den Häusern im Dorf).
+    - Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
+13. **Freundschaft und Geschenke.**
+    - Geschenke und Sprechen überarbeiten, angelehnt an Stardew Valley: einmal am Tag reden gibt Vertrauen, jede Figur hat Lieblings-, Mag-ich- und Mag-ich-nicht-Geschenke, begrenzte Geschenke pro Woche, Geburtstage zählen mehr, neue Gespräche je Herzstufe.
+    - Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
 
-### Wirtschaft und Spielablauf
-31. Auftragsbrett überarbeiten.
-32. Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
-33. Level-Freischaltungen und Balance. Dazu festlegen, wie viel man pro Ernte und pro Sammeln bekommt: Ertrag je Feld und Sorte, Eier je Huhn und Runde, Milch je Kuh, Obst je Baum, und wie stark der Ertrag mit jeder Stufe steigt. Stand jetzt je Ernte auf Stufe 1: Weizen 4, Möhren 3, Kartoffeln 3, Grünkohl 3, Äpfel 3, Kirschen 4, Haselnüsse 3, Brombeeren 3, Pilze 2, Holz 2. Tiere legen bis zu 2 Stück je Tier zurück (3 Hühner = höchstens 6 Eier auf einmal).
-34. Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
-35. Diamanten: fehlende Waren direkt kaufen.
-36. Story und Dialoge.
-37. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
+### Später
+14. **Mit anderen spielen** (Ideen vom 22.12.). Braucht Konten und einen Server im Internet, das ist ein großer Schritt.
+    - Läden anderer Spieler auf der ganzen Welt durchstöbern und dort einkaufen.
+    - Clans: gemeinsam Aufträge schaffen, sich helfen, eigener Name und Wappen.
+15. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
+16. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
+17. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
-### Feinschliff
-38. Fenster und Leisten, Querformat-Layout.
-39. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
-40. Flüssiger laufen (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Offen: auf dem iPad nachmessen; falls nötig Gebäude und Gehege vereinfachen.
-40. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
-41. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
+## Namen zum Zustimmen (nur Bastian hakt ab)
+- [ ] Trüffelgehege: „komischer Name“ (22.12.). Vorschläge: Trüffelwald, Trüffelgarten, Trüffelhof
+- [ ] Hofname: gibt es noch nicht, soll man selbst eingeben
+- [ ] Hund: heißt bisher nur intern Bello, soll man selbst benennen
+- [ ] Dorf: Hövelkamp
+- [ ] Gebäude: Kotten, Scheune, Hofstand (oder Hofladen), Hühnerhof, Kuhweide, Schweinestall, Backhaus, Angelsteg
+- [ ] Nachbarn: Heinz, Änne, Jupp, Marlies
+- [ ] Weitere Leute: Gisela Vornholt, Ludger Averbeck
+- [ ] Orte im Dorf: Bäckerei Hölscher, Gasthaus „Zur Linde“, Haus Tenbrink, Schützenplatz
 
 ## Größenverlauf
 - 22.12.2026, 17:30: 4,95 MB
@@ -139,6 +162,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 - 22.12.2026, 19:50: 5,00 MB (+22 KB)
 - 22.12.2026, 20:10: 5,00 MB (+3 KB)
 - 22.12.2026, 21:00: 5,01 MB (+8 KB)
+- 22.12.2026, 22:00: 5,01 MB (+1 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -153,6 +177,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. 22 Uhr: Kühe liegen mit eingeklappten Beinen und hopsen runder; lockere Erdhügel im Trüffelgehege; Hecken im Winter mit braunem Laub und Schnee; Liste nach Priorität geordnet und zusammengefasst.
 - 22.12. 21 Uhr: Ferne Bäume verbiegen sich nicht mehr wie Gummi und sehen aus wie der Wald am Hof (Bilder der echten Bäume, zu Wallhecken und Waldstücken gesetzt). Kuhweide schöner, in allen vier Jahreszeiten.
 - 22.12. nachts: Bewegungen für alle Hoftiere, im Testhof einzeln zum Antippen. Neuer Rasen. Neues Umland in Hof, Wald und Dorf in allen vier Jahreszeiten; auch bei niedriger Grafik sichtbar (vorher fehlte dort der Fernwald, und der Bach lief als brauner Streifen weiter)
 - 22.12. später Abend: Alle Gebäude mit echtem Relief (Fugen, Dachziegel, Holz fangen Licht), einzelne Dachziegel, Blätter an Efeu und Büschen, Fensterglanz; Schatten weicher und auf dem Handy doppelt so fein; Grasfläche mit Halmen, Gänseblümchen und Löwenzahn, im Herbst Laub, im Winter Schneewehen; klare Wegränder, Asphalt mit Körnung. Hofladen ab Stufe 4 mit Pflaster, dazu Preisschilder, Zwiebelzopf und Kräuterbund. Backhaus mit Brottisch, Pflaster, Zwiebelzopf und Kräutern.

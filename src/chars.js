@@ -980,12 +980,12 @@ function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?hue
   case'lecken':ZI[3]=-.12*e-.62*(1-e);ZI[4]=.88*c.dir*e;ZI[6]=1.3*c.dir*e;ZI[5]=.42*e+.16;OV[5]=.13*Math.sin(t*6)*e;OV[6]=.09*Math.sin(t*6+1)*e;zu=zu||e>.9;break;
   case'muhen':{const m=sst(.5,.95,t)*(1-sst(2,2.5,t));ZI[3]=lerp(-.62,-.38,m);ZI[5]=lerp(.16,-.5,m);OV[5]=.022*Math.sin(t*38)*m;OV[16]=.05*m;ZI[15]=.35*m;zu=zu||m>.7;rate=6;break}
   case'liegen':{const f=sst(.1,1.1,t)*(1-sst(c.ad-1.1,c.ad-.1,t)),h=sst(.8,1.9,t)*(1-sst(c.ad-2.1,c.ad-1.1,t));ZI[12]=f;ZI[13]=h;const r=f*h;ZI[3]=lerp(-.62,-.42,r)+.35*(f-r);ZI[4]=.35*Math.sin(t*.3+c.zufall)*r;kau=r;zu=zu||r>.9&&bruch(t*.12)<.55;rate=9;break}
-  case'hopsen':{const k=bruch(t/.8),l=Math.sin(k*PI),f=huell(t,c.ad,.2);OV[0]=.24*l*f;OV[1]=.26*Math.sin(k*TAU)*f;OV[8]=OV[9]=.55*l*f;OV[10]=OV[11]=-.8*sst(.35,.75,k)*(1-sst(.8,1,k))*f;ZI[15]=1.5*f;OV[7]=.15*Math.sin(t*8)*f;ZI[3]=-.75;break}}
+  case'hopsen':{const k=bruch(t/.8),u=clamp((k-.2)/.62,0,1),l=Math.sin(u*PI),d=1-sst(0,.2,Math.min(Math.abs(k-.1),Math.abs(k-.92))*2),f=huell(t,c.ad,.25);OV[0]=(.3*l-.07*d)*f;OV[1]=-.13*Math.cos(u*PI)*l*1.6*f;OV[2]=.05*Math.sin(t*3.9)*l*f;OV[8]=.5*l*f;OV[9]=.34*l*f;OV[18]=3.2*l*f+.8*d*f;OV[19]=2.6*l*f+.8*d*f;const h=sst(.3,.65,u)*(1-sst(.72,1,u));OV[10]=-.5*h*f;OV[11]=-.38*h*f;OV[20]=OV[21]=(1.6*l*(1-h)+.8*d)*f;OV[16]+=.035*d*f;ZI[15]=.95*f;OV[14]+=.35*Math.sin(t*7)*f;OV[7]=.07*Math.sin(t*7.8)*f;OV[3]=-.1*l*f;ZI[3]=-.68;break}}
  if(c.akt!=='grasen')c.lauf=0;if(kau){const k=t*6.2;OV[7]+=.05*Math.sin(k)*kau;OV[6]+=.045*Math.cos(k)*kau;OV[5]+=.022*Math.sin(k*2)*kau}
  gleite(c,rate,dt);const p=PF,B=COW,f=clamp(p[12],0,1),h=clamp(p[13],0,1);c.lie=Math.max(f,h);
  rumpf(c,cs,.8,p[0]-.215*(f+h),p[1]+.4*(f-h),p[2]+.07*f*h*c.rs,1+p[16],1+p[16],1);
  if(c.v){if(CN.b<ACAP.cow)B.bodyB.setMatrixAt(CN.b++,_M2)}else if(CN.a<ACAP.cow)B.bodyA.setMatrixAt(CN.a++,_M2);
- for(let l=0;l<4;l++){const v=l<2,k=v?f:h,s=l%2?-1:1;teil(B.leg,i*4+l,s*(.25+.13*k),.64-.03*k,(v?.52:-.56)+(v?.02:.06)*k,-(p[8+l]*(1-k)+(v?1.46:1.42)*k),0,s*.1*k,1,(1-.13*p[18+l])*(1-.22*k),1)}
+ for(let l=0;l<4;l++){const v=l<2,k=v?f:h,s=l%2?-1:1;teil(B.leg,i*4+l,s*(.25+(v?-.06:.05)*k),.64-(v?.01:.02)*k,(v?.52:-.56)+(v?-.2:.2)*k,-(p[8+l]*(1-k)+1.36*k),s*(v?-.12:.16)*k,0,1-.12*k,(1-.13*p[18+l])*(1-(v?.2:.3)*k),1-.12*k)}
  teil(B.tail,i,0,1.36,-.82,.12+p[15]+.75*h,0,p[14]*(1-.5*h));
  _M.makeRotationFromEuler(_E.set(p[3],p[4],0,'YXZ'));_M.setPosition(0,1.12,.6);_M.premultiply(_M2);B.neck.setMatrixAt(i,_M);
  _MN.makeRotationFromEuler(_E.set(p[5]-p[3],p[6],p[7],'YXZ'));_MN.setPosition(0,.05,.45);_MN.premultiply(_M);B.head.setMatrixAt(i,_MN);B.lid.setMatrixAt(i,zu?_MN:M_NULL);
