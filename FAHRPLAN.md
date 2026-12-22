@@ -30,6 +30,11 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 24. Level-Freischaltungen und Balance.
 25. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
 
+## Für später vorgemerkt
+- Sprachen: drei Fassungen zur Auswahl, Münsterländisch (wie jetzt, mit „dat“ und „wat“), normales Hochdeutsch und Englisch.
+- Sorten und Freischalt-Level der Feldfrüchte festlegen (Kandidaten: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren; evtl. Sorten nur in bestimmten Jahreszeiten).
+- Tiere bleiben eigene Modelle (Paket-Tiere gefielen im Vergleich weniger, Hühner und Kühe gefallen wie sie sind).
+
 ## Erledigt
 - Feldfrüchte als Modelle (Quaternius): Weizen, Möhren, Grünkohl in drei Wachstumsstufen.
 - Scheune in fünf sichtbaren Stufen.
