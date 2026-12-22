@@ -88,12 +88,15 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
-    - Mehr Stufen für die Scheune (22.12. gewünscht), Stufen für die Angelstelle (22.12. gewünscht, Nutzen je Stufe zusammen mit Punkt 8), Stufen für Kotten und Backhaus.
+    - Entschieden am 22.12.: Scheune 10 Stufen (später mehr, wenn alles größer wird). Backhaus 5 sichtbare Stufen, die Funktion wird noch besprochen. Angelstelle 5 sichtbare Stufen. Kotten 5 Stufen, jede erhöht die höchste Energie. Ställe und Trüffelschweinehof bleiben, wie sie sind.
+    - Vor dem Einbauen zeigt Claude Bilder von allen neuen Stufen, erst nach der Zustimmung kommen sie ins Spiel.
+    - Ertrag (wie viel jede Stufe bringt) wird getrennt angepasst, siehe Punkt 6.
+    - Noch offen: längste Bauzeit (Vorschlag 1 Minute bis 8 Stunden), Steine und Nägel als neue Materialien.
     - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
     - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
-3. **Hofgelände: Ruinen, Freiräumen, eigene Wege.**
+3. **Hofgelände: Ruinen, Freiräumen, eigene Wege.** Kommt direkt nach den Gebäuden. Der Hof soll am Anfang richtig verlassen aussehen (22.12.).
     - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 4. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
