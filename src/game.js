@@ -1030,7 +1030,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    else{const l=(s.be-t)/1000;c.sub='Baustelle';c.status=R.bau+' – noch '+fmt(l);c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l))}
    if(o.type==='lager'){const k=cap();c.sub+=` · ${k.used} von ${k.max} Plätzen belegt`}
    return c}
-  if(!o.ruin&&o.state==='bau'){const l=(s.be-t)/1000;c.sub=T.sub||'';c.status=`Baustelle – noch ${fmt(l)}`+(T.kind==='tier'?`. Danach ziehen die ${T.animal} ein.`:'');
+  if(!o.ruin&&o.state==='bau'){const l=(s.be-t)/1000;c.sub=T.sub||'';c.status=(T.kind==='grow'&&o.type!=='feld'?`Frisch gepflanzt – wächst noch ${fmt(l)} an`:`Baustelle – noch ${fmt(l)}`)+(T.kind==='tier'?`. Danach ziehen die ${T.animal} ein.`:'');
    c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l));c.actions=[];c.need={energy:0,items:{}};c.get={};c.stars=c.maxStars=0;return c}
   if(L)c.status='Gesperrt – ab Level '+o.lv;
   switch(T.kind){

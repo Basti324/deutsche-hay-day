@@ -991,7 +991,7 @@ diffuseColor.rgb*=col;`)};
  const STATIC_T={brett:1,weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8,7],kuehe:[9,8],schweine:[8,7],trueffel:[7,6],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4]};
- const NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  const REC={},OBJ_BY={},GEO={};let FALLBACK=null;
  let LISTC=null,LISTS=null;
  function objList(){try{if(typeof GAME!=='undefined'&&GAME.objects){const l=GAME.objects();if(l){if(l===LISTS&&LISTC&&LISTC.length===l.length+LISTC.extra)return LISTC;const ids=new Set(l.map(o=>o.id)),ex=LAYOUT.objects.filter(o=>!ids.has(o.id)).map(o=>({...o,state:o.ruin?'ruine':'ok'}));
@@ -1047,7 +1047,7 @@ diffuseColor.rgb*=col;`)};
   if(R.area!==o.area){A[R.area].grp.remove(R.grp);A[o.area].grp.add(R.grp);R.area=o.area}
   if(!R.e||R.e.key!==key){release(R.e);R.e=acquire(o)}
   const bau=st==='bau';
-  if(bau&&!R.scaf){const B=new Bd(),sc=SCAF[o.type];if(sc)scaffold(B,sc[0],sc[1],sc[2]);else if(NOCLIP[o.type])bauKit(B,o.type==='bruecke'?3.6:2,o.type==='bruecke'?1.6:1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
+  if(bau&&!R.scaf){const B=new Bd(),sc=SCAF[o.type];if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)scaffold(B,sc[0],sc[1],sc[2]);else if(NOCLIP[o.type])bauKit(B,o.type==='bruecke'?3.6:2,o.type==='bruecke'?1.6:1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
   if(!bau&&R.scaf){R.scaf.dispose();R.scaf=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
@@ -1087,7 +1087,7 @@ diffuseColor.rgb*=col;`)};
  // Baufortschritt (Schnittebene) gleitend nachführen
  function stepBau(dt,read){for(const id in REC){const R=REC[id];if(R.st!=='bau')continue;
    if(read){let v=null;try{v=GAME.view(id)}catch(e){}R.progT=cl(v&&v.progress!=null?v.progress:R.progT,0,1)}
-   const old=R.prog;R.prog+=(R.progT-R.prog)*Math.min(1,Math.max(dt,.05)*2);if(R.clip)R.clip.clippingPlanes[0].constant=.15+(R.e.X.h+.4)*R.prog;if(Math.abs(R.prog-old)>.004)W.shDirty=true}}
+   const old=R.prog;R.prog+=(R.progT-R.prog)*Math.min(1,Math.max(dt,.05)*2);if(R.clip&&PLANT[R.o.type]){R.clip.clippingPlanes[0].constant=99;const q=R.prog*R.prog*(3-2*R.prog),sc=.13+.87*q;if(R.mB)for(const m of R.mB)m.scale.setScalar(sc)}else if(R.clip)R.clip.clippingPlanes[0].constant=.15+(R.e.X.h+.4)*R.prog;if(Math.abs(R.prog-old)>.004)W.shDirty=true}}
 
  /* ---------- PLATZIEREN: Vorschau („Geist“), Raster im Bearbeiten-Modus, Baubarkeit ---------- */
  const GH={g:null,grp:null,e:null,key:'',plate:null,x:0,z:0,w:1,d:1,drag:null,valid:true,sx:0,sy:0,area:'hof'};
