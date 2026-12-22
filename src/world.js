@@ -701,35 +701,35 @@ diffuseColor.rgb*=col;`)};
   let g;if(Math.abs(lx)/(w0/2)>=Math.abs(lz)/(d0/2))g=lx>0?0:2;else g=lz<0?1:3;
   const a=g*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),gz=lx*sa+lz*ca,D=g%2?w0:d0;return[g,Math.round(cl(gz,-D/2+1.2,D/2-1.2)*2)/2]}
  // OBSTBÄUME: Stamm + Äste (Gehölz), Krone (Obstkronen-Material), Früchte als Instanzen
- // Blätterkrone: Auf die Laubkugeln kommen viele einzelne Blätter, die nach außen zeigen. So bekommt der Baum einen blättrigen Umriss statt glatter Bälle
- const _LQ=new THREE.Quaternion(),_LZ=new THREE.Vector3(0,0,1),_LN=new THREE.Vector3(),_LM=new THREE.Matrix4(),_LS=new THREE.Vector3(),_LP=new THREE.Vector3(),_LR=new THREE.Quaternion();
- function leafGeo(){const g=new THREE.BufferGeometry();const P=[[-.5,.42,0],[0,0,.0],[0,.5,.1],[.5,.42,0],[0,1,-.06]];const I=[0,1,2, 1,3,2, 0,2,4, 2,3,4];const a=[];for(const i of I)a.push(...P[i]);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));g.computeVertexNormals();return g}
- const _LT=new THREE.Vector3(),_LB=new THREE.Vector3(),_LD=new THREE.Vector3();
- function leafCrown(K,cr,sd,tints,per=62,size=1){seed(sd*17+5);for(let c=0;c<cr.length;c++){const[r,cx,cy,cz]=cr[c],n=Math.round(per*r*r);
-   for(let i=0;i<n;i++){const u=1-2*(i+.5)/n,ph=i*2.39996+c*1.7,rr=Math.sqrt(1-u*u),nx=Math.cos(ph)*rr,ny=u,nz=Math.sin(ph)*rr;if(ny<-.62)continue;
-    const px=cx+nx*r*.97,py=cy+ny*r*.88,pz=cz+nz*r*.97;let hid=false;for(let o=0;o<cr.length;o++){if(o===c)continue;const q=cr[o];if(Math.hypot(px-q[1],(py-q[2])/.9,pz-q[3])<q[0]*.86){hid=true;break}}if(hid)continue;
-    _LN.set(nx,ny,nz);_LD.set((rnd()-.5)*.9,-1,(rnd()-.5)*.9);_LT.copy(_LD).addScaledVector(_LN,-_LD.dot(_LN));if(_LT.lengthSq()<.02)_LT.set(1,0,0);_LT.normalize();
-    const ti=.35+rnd()*.35,cs=Math.cos(ti),sn=Math.sin(ti);_LD.copy(_LT).multiplyScalar(cs).addScaledVector(_LN,sn);_LN.multiplyScalar(cs).addScaledVector(_LT,-sn);_LB.crossVectors(_LD,_LN);
-    const w=size*(.2+rnd()*.07),l=size*(.4+rnd()*.16);_LM.makeBasis(_LB.multiplyScalar(w),_LD.multiplyScalar(l),_LN);_LM.setPosition(px,py+.08,pz);
-    const g=leafGeo();g.applyMatrix4(_LM);const t=tints[(i*7+c)%tints.length],k=.82+rnd()*.3+ny*.1;K.g(g,C.lf,0,0,0,0,0,0,1,1,1,t.map(v=>v*k))}}}
- function bApfel(X,sd){const T=XT(X),K=XK(X);seed(sd*3+1);T.cyl(.27,.46,.4,C.wd2,0,0,0,10,.95);T.cylC(.23,.28,.9,C.wd2,.04,.8,0,0,0,-.08,10,1);T.cylC(.2,.24,.75,C.wd2,.03,1.5,.02,.05,0,.1,10,1.03);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.38,.08,Math.sin(i*1.6+.4)*.38,0,-(i*1.6+.4),-.3,.92,.07);
-  for(const[a,l,t]of[[.4,1.1,.7],[2.4,1,.8],[4.3,.9,.6]])T.cylC(.08,.13,l,C.wd2,Math.cos(a)*.3,1.7+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,1);
-  const cr=[[1.32,0,2.95,0],[1.05,.95,2.6,.45],[1,-.92,2.65,-.3],[.95,.18,3.68,.1],[.9,-.38,2.48,.9],[.86,.52,3.18,-.78],[.8,-.15,2.5,-.92]];
-  cr.forEach(([r,x,y,z],i)=>K.blob(r*.95,C.lf,x,y,z,1,.9,1,[[.7,.86,.66],[.76,.92,.7],[.66,.82,.63]][i%3],.09,i+sd,2));K.blob(.62,C.lf,0,2.15,0,1.6,.5,1.6,[.62,.78,.6],.1,9,2);
-  leafCrown(K,cr,sd,[[.9,1.08,.8],[1.02,1.18,.86],[.82,1,.76],[1.08,1.22,.9]]);
-  const ap=[];for(let i=0;i<26;i++){const a=i*2.4+rnd()*.4,b=-.35+rnd()*.95,[r,cx,cy,cz]=cr[i%cr.length];ap.push([cx+Math.cos(a)*r*Math.cos(b)*1.04,cy+Math.sin(b)*r*.9,cz+Math.sin(a)*r*Math.cos(b)*1.04])}
-  X.fx.fruit={kind:'apfel',pts:ap,ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.2,amt:.5})}
+ // ASTBAUM: Stamm teilt sich in Hauptäste, diese in Zweige. An den Zweigenden sitzen einzelne Laubbüschel, dazwischen bleibt Astwerk sichtbar
+ const _AY=new THREE.Vector3(0,1,0),_AD=new THREE.Vector3(),_AQ=new THREE.Quaternion();
+ function limb(T,a,b,r0,r1,t,seg){_AD.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const l=_AD.length(),g=new THREE.CylinderGeometry(r1,r0,l*1.04,seg,1,false);_AQ.setFromUnitVectors(_AY,_AD.normalize());g.applyQuaternion(_AQ);g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);T.g(g,C.wd2,0,0,0,0,0,0,1,1,1,t)}
+ function astBaum(T,sd,o){seed(sd*13+3);const cl=[];
+  const grow=(p,d,l,r,lv)=>{const bend=lv?.0:.12,m=[p[0]+d[0]*l*.5,p[1]+d[1]*l*.5-bend,p[2]+d[2]*l*.5],e=[p[0]+d[0]*l,p[1]+d[1]*l+bend,p[2]+d[2]*l];
+   if(lv===0){limb(T,p,m,r,r*.84,o.bk,8);limb(T,m,e,r*.84,r*.68,o.bk,8)}else limb(T,p,e,r,r*.66,o.bk,lv===1?6:5);
+   if(lv>=2){cl.push([o.cr*(.82+rnd()*.34),e[0]+d[0]*.18,e[1]+.12,e[2]+d[2]*.18]);return}
+   const n=2+(lv===0&&rnd()<.5?1:0),az0=Math.atan2(d[2],d[0]);for(let i=0;i<n;i++){const az=az0+(i-(n-1)/2)*o.sp+(rnd()-.5)*.4,up=Math.min(.94,Math.max(.12,d[1]+(rnd()-.45)*.5-(lv?.12:0))),h=Math.sqrt(1-up*up);grow(e,[Math.cos(az)*h,up,Math.sin(az)*h],l*(.62+rnd()*.14),r*.6,lv+1)}
+   cl.push([o.cr*(.8+rnd()*.25),e[0],e[1]+.28,e[2]])};
+  for(let i=0;i<o.n;i++){const az=i*6.283/o.n+sd*.9+(rnd()-.5)*.5,up=o.up+(rnd()-.5)*.16,h=Math.sqrt(1-up*up);grow([Math.cos(az)*.06,o.h0,Math.sin(az)*.06],[Math.cos(az)*h,up,Math.sin(az)*h],o.l*(.9+rnd()*.2),o.r,0)}
+  grow([0,o.h0,0],[.08,.99,.05],o.l*.75,o.r*.9,1);return cl}
+ // Laubbüschel: unten und innen dunkler, oben heller, jedes etwas anders getönt
+ function laub(K,cl,sd,tints,sy=.8){let y0=1e9,y1=-1e9;for(const c of cl){y0=Math.min(y0,c[2]);y1=Math.max(y1,c[2])}
+  cl.forEach(([r,x,y,z],i)=>{const k=.74+(y-y0)/(y1-y0+.01)*.36,t=tints[i%tints.length];K.blob(r,C.lf,x,y,z,1.08,sy,1.08,t.map(v=>v*k),.17,i*3+sd,2)})}
+ function haengen(cl,n){const pts=[];for(let i=0;i<n;i++){const[r,cx,cy,cz]=cl[(i*5+1)%cl.length],a=i*2.4+rnd()*.6,b=-.7+rnd()*1.05;pts.push([cx+Math.cos(a)*r*Math.cos(b)*1.02,cy+Math.sin(b)*r*.8,cz+Math.sin(a)*r*Math.cos(b)*1.02])}return pts}
+ // APFELBAUM: kurzer knorriger Stamm, breit ausladende Äste, lockere Krone, Äpfel hängen unter dem Laub
+ function bApfel(X,sd){const T=XT(X),K=XK(X),bk=[.98,.9,.84];seed(sd*3+1);T.cyl(.25,.44,.4,C.wd2,0,0,0,10,bk);T.cylC(.21,.26,.62,C.wd2,.03,.68,0,0,0,-.07,10,bk);T.cylC(.2,.215,.5,C.wd2,.02,1.2,.01,.04,0,.08,10,bk);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.36,.08,Math.sin(i*1.6+.4)*.36,0,-(i*1.6+.4),-.3,bk,.07);
+  T.orb(.2,C.wd2,.2,.85,.12,1,.8,.8,bk,6);
+  const cl=astBaum(T,sd,{n:4,h0:1.38,up:.66,l:.86,r:.13,sp:.9,cr:.5,bk});laub(K,cl,sd,[[.84,1,.74],[.92,1.08,.78],[.78,.95,.7],[.88,1.02,.72]]);
+  X.fx.fruit={kind:'apfel',pts:haengen(cl,24),ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  function bHasel(X,sd){const T=XT(X),K=XK(X);seed(sd+7);for(let i=0;i<9;i++){const a=i*.7+rnd()*.3,t=.25+rnd()*.25,l=1.8+rnd()*.8;T.cylC(.035,.06,l,C.wd2,Math.cos(a)*(.15+l*t*.5),l*.48,Math.sin(a)*(.15+l*t*.5),Math.sin(a)*t,0,-Math.cos(a)*t,5,[.95,.85,.75])}
   const cr=[[.95,0,1.7,0],[.75,.7,1.35,.35],[.75,-.65,1.4,-.2],[.7,.1,2.3,-.1],[.6,-.3,1.2,.7],[.65,.5,1.9,-.55]];cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.9,1,[1.05,.95,1.1][i%3],.2,i+3));
   const pts=[];for(let i=0;i<10;i++){const[r,cx,cy,cz]=cr[i%cr.length],a=i*2.1+.5,b=-.2+rnd()*.6;pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
   X.fx.fruit={kind:'nuss',pts,ground:[]};X.h=3;xC(X,0,0,1.1);X.fx.ao.push({c:1,x:0,z:0,r:1.8,amt:.5})}
  // KIRSCHBAUM: rotbraune Ringelborke, runde Krone; Kirschen paarweise, im Frühling Blüten
  function bKirsche(X,sd){const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
-  for(const[a,l,t]of[[.9,1.2,.75],[3,1.1,.7],[5,1,.65]])T.cylC(.07,.12,l,C.wd2,Math.cos(a)*.3,1.9+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,bk);
-  const cr=[[1.25,0,3,0],[.95,.8,2.75,.45],[.95,-.8,2.8,-.25],[.85,.1,3.7,.05],[.8,-.3,2.6,.75],[.75,.45,3.3,-.7]];
-  cr.forEach(([r,x,y,z],i)=>K.blob(r*.95,C.lf,x,y,z,1,.92,1,[[.64,.82,.64],[.7,.88,.68],[.6,.78,.6]][i%3],.09,i+sd+20,2));leafCrown(K,cr,sd+40,[[.8,1,.78],[.9,1.1,.84],[.74,.94,.72],[.96,1.14,.86]]);T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);
-  const pts=[];for(let i=0;i<18;i++){const a=i*2.3+rnd()*.4,b=-.3+rnd()*.8,[r,cx,cy,cz]=cr[i%cr.length];pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
-  X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=4.5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
+  T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);const cr=astBaum(T,sd+4,{n:4,h0:1.85,up:.8,l:.85,r:.105,sp:.8,cr:.47,bk});laub(K,cr,sd+20,[[.74,.94,.72],[.82,1,.76],[.7,.9,.68]],.85);
+  const pts=haengen(cr,18);
+  X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // DEKO zum Kaufen
  function bDekoX(X,key,w,d){const B=X.B;
   if(key==='d_bank'){B.box(1.7,.09,.46,C.wd,0,.36,.05,0,1.1,.02);B.boxC(1.7,.36,.07,C.wd,0,.72,-.2,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,.05,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.19,0,1)}
