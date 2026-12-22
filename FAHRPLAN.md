@@ -101,30 +101,31 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 20. Reaktionen beim Antippen.
 
 ### Nachbarn und Dorf
-21. Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
-22. Besuchen-Knopf im Menü „Nachbarn“ (Sprung zu Heinz und zu den Häusern im Dorf).
-23. Heinz: Hofladen mit täglich wechselnden Waren und „Abgucken“ (ab welchem Level bekomme ich das Gebäude). Kein Helfen, kein Tauschen.
-24. Häuser der anderen Figuren: jedes passend zum Charakter und besuchbar (erst nur außen).
-25. Geschenke und Sprechen überarbeiten, angelehnt an Stardew Valley: einmal am Tag reden gibt Vertrauen, jede Figur hat Lieblings-, Mag-ich- und Mag-ich-nicht-Geschenke, begrenzte Geschenke pro Woche, Geburtstage zählen mehr, neue Gespräche je Herzstufe.
-26. Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
-27. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
-28. Brücke mit echtem Nutzen: Die Reparatur schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
-29. Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
+21. Dorf insgesamt besprechen und überarbeiten: Aussehen von Hövelkamp (Häuser, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Plätze und Wege in derselben Qualität wie der Hof), was man dort tun kann, was sich im Dorf mit der Zeit verändert. Die folgenden Punkte bauen darauf auf.
+22. Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
+23. Besuchen-Knopf im Menü „Nachbarn“ (Sprung zu Heinz und zu den Häusern im Dorf).
+24. Heinz: Hofladen mit täglich wechselnden Waren und „Abgucken“ (ab welchem Level bekomme ich das Gebäude). Kein Helfen, kein Tauschen.
+25. Häuser der anderen Figuren: jedes passend zum Charakter und besuchbar (erst nur außen).
+26. Geschenke und Sprechen überarbeiten, angelehnt an Stardew Valley: einmal am Tag reden gibt Vertrauen, jede Figur hat Lieblings-, Mag-ich- und Mag-ich-nicht-Geschenke, begrenzte Geschenke pro Woche, Geburtstage zählen mehr, neue Gespräche je Herzstufe.
+27. Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
+28. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
+29. Brücke mit echtem Nutzen: Die Reparatur schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
+30. Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
 
 ### Wirtschaft und Spielablauf
-30. Auftragsbrett überarbeiten.
-31. Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
-32. Level-Freischaltungen und Balance. Dazu festlegen, wie viel man pro Ernte und pro Sammeln bekommt: Ertrag je Feld und Sorte, Eier je Huhn und Runde, Milch je Kuh, Obst je Baum, und wie stark der Ertrag mit jeder Stufe steigt. Stand jetzt je Ernte auf Stufe 1: Weizen 4, Möhren 3, Kartoffeln 3, Grünkohl 3, Äpfel 3, Kirschen 4, Haselnüsse 3, Brombeeren 3, Pilze 2, Holz 2. Tiere legen bis zu 2 Stück je Tier zurück (3 Hühner = höchstens 6 Eier auf einmal).
-33. Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
-34. Diamanten: fehlende Waren direkt kaufen.
-35. Story und Dialoge.
-36. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten.
+31. Auftragsbrett überarbeiten.
+32. Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
+33. Level-Freischaltungen und Balance. Dazu festlegen, wie viel man pro Ernte und pro Sammeln bekommt: Ertrag je Feld und Sorte, Eier je Huhn und Runde, Milch je Kuh, Obst je Baum, und wie stark der Ertrag mit jeder Stufe steigt. Stand jetzt je Ernte auf Stufe 1: Weizen 4, Möhren 3, Kartoffeln 3, Grünkohl 3, Äpfel 3, Kirschen 4, Haselnüsse 3, Brombeeren 3, Pilze 2, Holz 2. Tiere legen bis zu 2 Stück je Tier zurück (3 Hühner = höchstens 6 Eier auf einmal).
+34. Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
+35. Diamanten: fehlende Waren direkt kaufen.
+36. Story und Dialoge.
+37. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten.
 
 ### Feinschliff
-37. Fenster und Leisten, Querformat-Layout.
-38. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
-39. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
-40. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
+38. Fenster und Leisten, Querformat-Layout.
+39. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
+40. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
+41. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
 ## Größenverlauf
 - 22.12.2026, 17:30: 4,95 MB
