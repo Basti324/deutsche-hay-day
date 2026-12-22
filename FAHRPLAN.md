@@ -55,7 +55,7 @@ Noch nicht abgenommen:
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
 - [ ] Schweine, Trüffelschweine
-- [ ] Laufwege der Tiere im Stall (22.12. neu, weichen einander aus, Gehege größer)
+- [ ] Laufwege der Tiere im Stall (22.12. neu, weichen einander aus, Gehege größer; danach feste Körper: Tiere stecken nicht mehr ineinander, auch nachts nicht)
 - [ ] Dorf: Häuser der Figuren, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Mühle
 - [ ] Heinz' Hof
 - [ ] Fenster, Knöpfe und Leisten
@@ -65,16 +65,16 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 
 | Gebäude | Stufen | Stand | Abgenommen |
 |---|---|---|---|
-| Kotten | 1 | „sehr schön“, Ausbau zum Stufenhaus offen | [x] |
-| Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben, 22.12. „braucht mehr Level“ | [ ] |
+| Kotten | 1 | heutiges Aussehen „sehr schön“; Entwurf mit 5 Stufen: 22.12. „zwischen 1 und 3 nicht viel Unterschied“, danach Stufe 1 und 2 neu als Holzkate wie die ersten Stufen der Scheune (Urteil steht aus) | [x] |
+| Scheune (Speicher) | 10 | 22.12. zehn Stufen vom kleinen Schuppen bis zum Kornspeicher mit Turm, Platz für 100 bis 1.000 Waren, „Der Speicher ist gut“ | [x] |
 | Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf, 22.12. „sieht gut aus“ | [x] |
 | Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), 22.12. „sieht gut aus“ | [x] |
 | Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
-| Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen, 22.12. „sieht gut aus“ | [x] |
+| Backhaus | 5 | 22.12. fünf sichtbare Stufen, „Das Backhaus passt“; die Funktion wird noch besprochen | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
-| Brücke, Angelsteg | 1 | Reparatur vorhanden, Angelstelle soll mehrere Level bekommen (22.12.) | [ ] |
+| Brücke, Angelstelle | 1 | Entwurf mit 5 Stufen: 22.12. „gefällt mir noch nicht“, Steg wie ein Staudamm, Häuschen viel zu groß; danach neu: Steg bleibt immer kurz, Häuschen so klein wie ein Gartenhaus (Urteil steht aus) | [ ] |
 
 ## Testhof
 Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Testhof hat einen eigenen Spielstand: Level 30, leerer Hof, alles im Shop kostet faktisch nichts und ist sofort fertig, Sprünge zu Jahreszeit, Tageszeit und Wetter, Uhr anhalten, Hof leeren. Nur im Testhof: Gebäude entfernen, Stufe rauf und runter, Tiere wegnehmen. Das ist ausdrücklich kein Feature des normalen Spiels. Neue Funktionen immer auch im Testhof ausprobierbar machen.
@@ -89,10 +89,10 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
     - Entschieden am 22.12.: Scheune 10 Stufen (später mehr, wenn alles größer wird). Backhaus 5 sichtbare Stufen, die Funktion wird noch besprochen. Angelstelle 5 sichtbare Stufen. Kotten 5 Stufen, jede erhöht die höchste Energie. Ställe und Trüffelschweinehof bleiben, wie sie sind.
-    - Vor dem Einbauen zeigt Claude Bilder von allen neuen Stufen, erst nach der Zustimmung kommen sie ins Spiel. Entwürfe für Scheune 1 bis 10, Kotten, Backhaus und Angelstelle sind am 22.12. gezeichnet und liegen im Zweig `entwurf-gebaeude` (Urteil steht aus). Beim Einbauen beachten: alte Spielstände umrechnen (Scheune alt 3, 4, 5 wird 4, 5, 8), Baufläche neben Scheune, Kotten und Angelhütte freihalten, höchste Energie je Kottenstufe.
+    - Vor dem Einbauen zeigt Claude Bilder von allen neuen Stufen, erst nach der Zustimmung kommen sie ins Spiel. Eingebaut am 22.12.: Scheune (10) und Backhaus (5). Neu gezeichnet und noch nicht im Spiel: Kotten und Angelstelle, sie liegen im Zweig `entwurf-gebaeude`. Beim Einbauen beachten: Baufläche neben Kotten und Angelhäuschen freihalten, höchste Energie je Kottenstufe (Vorschlag 70, 80, 90, 105, 120).
     - Ertrag (wie viel jede Stufe bringt) wird getrennt angepasst, siehe Punkt 6.
     - Noch offen: längste Bauzeit (Vorschlag 1 Minute bis 8 Stunden), Steine und Nägel als neue Materialien.
-    - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
+    - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für den Kotten, Aussehen beim Bauen und Verbessern.
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
     - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
@@ -172,6 +172,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, 21:00: 5,01 MB (+8 KB)
 - 22.12.2026, 22:00: 5,01 MB (+1 KB)
 - 22.12.2026, 22:30: 5,01 MB (+2 KB)
+- 22.12.2026, spät abends: 5,03 MB (+14 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -186,6 +187,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.
 - 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.
 - 22.12. 22 Uhr: Kühe liegen mit eingeklappten Beinen und hopsen runder; lockere Erdhügel im Trüffelgehege; Hecken im Winter mit braunem Laub und Schnee; Liste nach Priorität geordnet und zusammengefasst.
 - 22.12. 21 Uhr: Ferne Bäume verbiegen sich nicht mehr wie Gummi und sehen aus wie der Wald am Hof (Bilder der echten Bäume, zu Wallhecken und Waldstücken gesetzt). Kuhweide schöner, in allen vier Jahreszeiten.
