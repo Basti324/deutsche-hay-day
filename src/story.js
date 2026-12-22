@@ -66,8 +66,9 @@ const STORY=(()=>{
   {id:'k1_scheune',chapter:1,when:{repaired:'lager',after:'k1_kotten'},once:true,lines:[
     H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),
     B('Ich komm grad vorbei und trau meinen Augen nicht. Licht im Kotten, Bretter an der Scheune!'),
-    B('Mach weiter so. Im Dorf reden se schon über dich. Bislang nur Gutes, dat is hier selten.','lacht')],
-   task:{text:'Säe und ernte weiter, bis du Level 2 erreichst',goal:{level:2}},reward:{taler:15,energie:5}},
+    B('Mach weiter so. Im Dorf reden se schon über dich. Bislang nur Gutes, dat is hier selten.','lacht'),
+    H('Eins noch: Vorm Kotten liegt dat alte Auftragsbrett im Dreck. Zwei Stück Holz und ’n paar Taler, dann steht et wieder.')],
+   task:{text:'Repariere das Auftragsbrett vor dem Kotten',goal:{repaired:'brett'}},reward:{taler:15,energie:5}},
   {id:'e_schlafen',chapter:1,side:true,when:{repaired:'haus',hour:21},once:true,lines:[
     H('Neun Uhr durch! Um die Zeit lieg ich sonst längst in der Kiste.'),
     H('Ab getz kannst du dich im Kotten hinlegen. Tipp den Kotten an oder den Mond da oben.'),
@@ -77,10 +78,11 @@ const STORY=(()=>{
     H('Moin! Na, ausgeschlafen? Dann is die Kraft ja wieder voll. Auf geht’s!','froh')]},
 
   // ===== Kapitel 2 – Der Hof lebt (Level 2–3) =====
-  {id:'e_brett',chapter:2,when:{level:2},once:true,lines:[
-    H('Hasse dat Brett vorm Kotten gesehen? Da hängen die Nachbarn ihre Wünsche dran.'),
+  {id:'e_brett',chapter:2,when:{repaired:'brett',after:'k1_scheune'},once:true,lines:[
+    H('Dat Brett vorm Kotten steht wieder! Da hängen die Nachbarn ihre Wünsche dran.','froh'),
     H('Bring ihnen, wat draufsteht. Dafür gibt’s Taler und Erfahrung – und se mögen dich jedes Mal ’n bissken mehr.'),
-    H('Passt dir ein Zettel nicht, nimm ihn runter. Dann hängt bald ein neuer da.')],
+    H('Passt dir ein Zettel nicht, nimm ihn runter. Dann hängt bald ein neuer da.'),
+    H('Und wenn du dat Brett ausbaust, passen mehr Zettel dran. Sechs sind dat Höchste.')],
    task:{text:'Erfülle einen Auftrag am Auftragsbrett',goal:{first:'auftrag'}}},
   {id:'k2_auftrag',chapter:2,when:{first:'auftrag'},once:true,lines:[
     M('Hallo! Marlies Kemper, ich bin die Lehrerin hier. Du lieferst wirklich? Das hat sich in zehn Minuten rumgesprochen.','froh'),

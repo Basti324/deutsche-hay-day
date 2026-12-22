@@ -90,7 +90,8 @@ const DATA=(()=>{
    up:[{lv:5,n:3,taler:120,items:{holz:4},eff:'10 % schneller'},{lv:7,n:10,taler:260,items:{holz:8},eff:'20 % schneller'},{lv:9,n:20,taler:480,items:{holz:12},eff:'+1 Stück je Backgang'},{lv:12,n:35,taler:800,items:{holz:20},eff:'40 % schneller'}]},
   lager:{act:'oeffnen',kind:'lager',name:'Scheune',cap:[100,150,200,250,300,350,400,450,500,550],ruinCap:50,sub:'Hier lagern alle deine Waren',
    up:[{lv:2,taler:60,items:{holz:4},eff:'Platz für 150 Waren'},{lv:4,taler:180,items:{holz:10},eff:'Platz für 200 Waren'},{lv:7,taler:420,items:{holz:20},eff:'Platz für 250 Waren'},{lv:10,taler:850,items:{holz:35},eff:'Platz für 300 Waren'},{lv:13,taler:1300,items:{holz:45},eff:'Platz für 350 Waren'},{lv:16,taler:2000,items:{holz:55},eff:'Platz für 400 Waren'},{lv:19,taler:3000,items:{holz:65},eff:'Platz für 450 Waren'},{lv:22,taler:4500,items:{holz:80},eff:'Platz für 500 Waren'},{lv:25,taler:6500,items:{holz:99},eff:'Platz für 550 Waren'}]},
-  brett:{act:'oeffnen',kind:'info',name:'Auftragsbrett',panel:'auftraege',sub:'Die Nachbarn hängen hier ihre Wünsche auf'},
+  brett:{act:'oeffnen',kind:'info',name:'Auftragsbrett',panel:'auftraege',sub:'Die Nachbarn hängen hier ihre Wünsche auf',auftraege:[2,3,4,5,6],   // Aufträge gleichzeitig je Stufe
+   up:[{lv:2,taler:40,items:{holz:4},eff:'3 Aufträge gleichzeitig'},{lv:4,taler:120,items:{holz:8},eff:'4 Aufträge gleichzeitig'},{lv:8,taler:400,items:{holz:18},eff:'5 Aufträge gleichzeitig'},{lv:13,taler:1000,items:{holz:32},eff:'6 Aufträge gleichzeitig'}]},
   stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende',slots:[5,6,7,8,9],
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
@@ -117,6 +118,8 @@ const DATA=(()=>{
    ruin:'Das Dach ist eingestürzt, die Fenster sind blind. Reparier den Kotten – dann hast du wieder ein Zuhause.',bau:'Heinz hilft beim Dachdecken',done:'Der Kotten ist wieder bewohnbar!'},
   lager:{lv:1,taler:20,items:{holz:4},energy:3,time:45,xp:8,
    ruin:'Die Scheune ist morsch – viel passt nicht hinein. Mit Holz aus dem Wald lässt sie sich flicken.',bau:'Neue Bretter für die Scheune',done:'Die Scheune steht wieder – jetzt passt viel mehr hinein!'},
+  brett:{lv:1,taler:10,items:{holz:2},energy:2,time:20,xp:5,
+   ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
   angel:{lv:3,taler:50,items:{holz:4},energy:3,time:60,xp:10,

@@ -328,7 +328,7 @@ const UI=(()=>{
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
   const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';
-  if(ty==='brett'){openWin('orders');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
+  if(ty==='brett'&&ok){openWin('orders');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
   if((id==='baeckerei'||id==='kneipe')&&has(GAME,'project')){const pj=G('project',id);if(pj&&!pj.done&&pj.state!=='done'){openWin('project',{id});return}}
   if(id==='rathaus'&&has(GAME,'mayor')&&(G('mayor')||{}).is){openWin('rathaus');return}
   openCard(id)}
@@ -492,7 +492,10 @@ const UI=(()=>{
   return{id:pick(o.id,i),items,who,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
    coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
    left:pick(o.left,o.until?Math.max(0,(o.until-CORE.now())/1000):undefined),can:pick(o.can,items.length&&items.every(([k,n])=>(inv[k]||0)>=n))}}
- WINS.orders=(a,st)=>{const os=(G('orders')||[]).map(normOrder),inv=invMap(),nb=G('npcs')||[];
+ WINS.orders=(a,st)=>{if(objState('brett')!=='ok'){const bau=objState('brett')==='bau';
+   return{title:'Auftragsbrett',icon:ic('i-auftrag'),cls:'mid',body:ruinNote('brett',bau?'Das Auftragsbrett wird gerade gebaut.':'Das Auftragsbrett ist noch eine Ruine.',
+    bau?'Sobald es fertig ist, hängen die Nachbarn hier ihre Wünsche auf.':'Reparier es, dann hängen die Nachbarn hier ihre Wünsche auf.',bau?'Baufortschritt ansehen':'Zur Ruine')}}
+  const bc=G('card','brett')||{};const os=(G('orders')||[]).map(normOrder),inv=invMap(),nb=G('npcs')||[];
   const cards=os.map(o=>{if(o.wait)return`<div class="ord wait">${ic('i-uhr')}<b${o.in>0?` data-until="${CORE.now()+o.in*1000}" data-pre="Ein neuer Auftrag in " data-end="Gleich kommt ein neuer Auftrag"`:''}>${esc(o.in>0?'Ein neuer Auftrag in '+fmtT(o.in):(o.text||'Gleich kommt ein neuer Auftrag'))}</b></div>`;
    const conf=st.confirm===String(o.id);
    return`<div class="ord ${o.can?'can':''}"><span class="pinn"></span>${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
@@ -505,8 +508,8 @@ const UI=(()=>{
   const nbr=nb.length?`<p class="sec">Von den Nachbarn</p><div class="nbrs">${nb.map(n=>{const o=os.find(x=>x.who===n.id&&!x.wait);
     return`<div class="nb">${pt(n.id)}<div><b>${esc(n.name)}${o?` <span style="font-size:12px;color:${o.can?'#2e6a22':'#b3262b'}">${o.items.map(([k,c])=>`${fmtN(Math.min(inv[k]||0,c))}/${c}`).join(' · ')}</span>`:''}</b><small>${esc(n.status||n.doing||'')}</small></div></div>`}).join('')}</div>`:'';
   const ready=os.filter(o=>!o.wait&&o.can).length;
-  return{title:'Auftragsbrett',sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
-   body:`<div class="board">${list}</div>${nbr}`}};
+  return{title:'Auftragsbrett'+(bc.maxStars?` (Stufe ${bc.stars} von ${bc.maxStars})`:''),sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
+   body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
@@ -680,7 +683,7 @@ const UI=(()=>{
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
  ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.vieh){const r=G('buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
- const LVPLAN=[[1,'Felder bestellen, Kotten und Scheune reparieren'],[2,'Auftragsbrett und Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
+ const LVPLAN=[[1,'Felder bestellen, Kotten, Scheune und Auftragsbrett reparieren'],[2,'Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
  WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
   return{title:'Aufgaben',sub:'Mit jedem Level kommt Neues dazu',icon:ic('i-buch'),cls:'mid',
    body:(d.task.text?`<div class="st-cur"><small>Jetzt dran</small><b>${esc(d.task.text)}</b>${d.pr!=null?`<span class="bar"><i style="width:${(d.pr*100).toFixed(0)}%"></i></span>`:''}</div>`:'')+

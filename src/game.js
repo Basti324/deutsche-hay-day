@@ -102,13 +102,14 @@ const GAME=(()=>{
  function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t-CORE.VORLAUF,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,eAt:t,
    inv:Object.assign({},DATA.start.inv),obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},daily:null,stats:{},tips:{},tipOff:false,area:'hof',seq:1};
   for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
-  DATA.orderFirst.forEach((f,i)=>{s.orders[i]=makeOrder(s,i,f.from,Object.assign({},f.items))});
   return fix(s)}
  function fix(s){const t=now();
   const d={lv:1,xp:0,coins:0,energy:0,eAt:t,inv:{},obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},stats:{},tips:{},tipOff:false,area:'hof',seq:1,played:false,savedAt:0,epoch:t,last:t};
   for(const k in d)if(s[k]===undefined||s[k]===null)s[k]=d[k];
   if(s.daily===undefined)s.daily=null;
   s.placed=s.placed.filter(p=>p&&SHOP[p.key]);for(const p of s.placed){p.rot=ROT(p.rot);const n=+String(p.id).slice(1);if(n>=s.pseq)s.pseq=n+1}
+  // Umstellung 22.12.2026: Auftragsbrett hat Ruine und 5 Stufen. Wer schon spielt, behält seine 4 Aufträge (Stufe 3)
+  if(!s.brettNeu){s.brettNeu=1;const a=s.obj.brett;if(a&&!a.st){a.st='ok';a.stars=3}}
   for(const o of LAYOUT.objects){const x=mkFixed(o);if(!s.obj[o.id])s.obj[o.id]=objInit(x,t,false);if(x.ruin&&!s.obj[o.id].st)s.obj[o.id].st='ruine'}
   for(const p of s.placed)if(!s.obj[p.id])s.obj[p.id]=objInit(mkPlaced(p),t,false);
   // Umstellung 22.12.2026: Tiere werden einzeln gekauft (vorhandene Tiere bleiben), Trüffelschweinehof hat 3 Stufen, Hofstand ist ausbaubar
@@ -121,7 +122,7 @@ const GAME=(()=>{
   if(!s.kottenNeu){s.kottenNeu=1;const a=s.obj.haus;if(a&&a.st==='ok')a.stars=Math.max(3,a.stars||1)}
   while(s.stall.length<DATA.types.stand.slots[0])s.stall.push(null);
   if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
-  for(let i=0;i<4;i++)if(!s.orders[i])s.orders[i]={slot:i,wait:t};
+  brettSync(s,t);
   for(const id of NPCIDS())if(!s.npc[id])s.npc[id]={pts:0,hearts:0,talk:-1,gift:-1};
   for(const k in s.inv)if(!(s.inv[k]>0))delete s.inv[k];
   return s}
@@ -247,7 +248,7 @@ const GAME=(()=>{
    case'deko':return{type:o.type,locked:false};
    default:
     if(o.type==='stand')return{type:'stand',stars:s.stars,slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
-    if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m}}
+    if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m,stars:s.stars}}
     return T.up&&s?{type:o.type,locked:false,stars:s.stars}:{type:o.type,locked:false}}}
  function mkView(o,t){const v=mkView0(o,t),s=S.obj[o.id];
   if(o.type==='feld'&&o.state==='ok')v.state=v.field;else v.state=o.state;delete v.field;      // Feld: 'leer'|'waechst'|'reif'
@@ -310,13 +311,13 @@ const GAME=(()=>{
   if(s.up&&(ADMIN?!(ADM_UP[o.id]>Date.now()):t>=s.ue))upDone(o,s,t);
   if(o.state!=='bau'||t<s.be)continue;
   s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');
-  if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');
+  if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');if(o.type==='brett')ordersTick(t,false);
    if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp)}
   else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Jetzt fehlen noch ${T.animal} – die gibt es im Shop.`:''));count('gebaut',1);
    if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t}if(T.kind==='grow'&&o.type!=='feld')s.t0=t}
   refresh(o.id,false);markDirty();save()}}
  function upDone(o,s,t){const T=TY(o);s.stars=s.up;s.up=0;s.ub=s.ue=0;
-  if(o.type==='stand')slotSync();
+  if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(t,false);
   toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(5*s.stars);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
 
  /* ---------- ERFAHRUNG & LEVEL ---------- */
@@ -601,15 +602,20 @@ const GAME=(()=>{
   return false}
  const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&srcOk(k);
  function genOrder(slot){const busy=new Set(S.orders.filter(r=>r&&r.from).map(r=>r.from));
-  const fams=NPCIDS().filter(id=>!busy.has(id)).sort(()=>Math.random()-.5);
+  const mix=NPCIDS().sort(()=>Math.random()-.5),fams=mix.filter(id=>!busy.has(id)).concat(mix.filter(id=>busy.has(id)));   // erst Nachbarn ohne Zettel, sonst hängt jemand einen zweiten auf
   for(const f of fams){const w={},ow=DATA.orderWants[f]||(NPC(f)||{}).orderWants||{};for(const k in ow)if(avail(k))w[k]=ow[k];
    const keys=Object.keys(w);if(!keys.length)continue;
    const kinds=Math.min(keys.length,S.lv<3?1:S.lv<6?(Math.random()<.5?2:1):rnd(1,3)),items={};
    while(Object.keys(items).length<kinds){const k=pickW(w);delete w[k];const q=DATA.orderQty[k]||[1,3];items[k]=rnd(q[0],q[1])+(q[1]>=3?Math.floor((S.lv-1)/4):0)}
    return makeOrder(S,slot,f,items)}
   return null}
- function ordersTick(t,quiet){let ch=false;
-  for(let i=0;i<4;i++){const r=S.orders[i];if(r&&!r.from&&t>=(r.wait||0)){const n=genOrder(i);if(n){S.orders[i]=n;ch=true}}}
+ // Das Auftragsbrett bestimmt, wie viele Zettel hängen: Ruine keine, dann 2 bis 6 je Stufe. Die ersten Zettel sind fest vorgegeben
+ function ordersN(s){const a=s.obj.brett;return a&&a.st==='ok'?DATA.types.brett.auftraege[Math.min(5,a.stars||1)-1]:0}
+ function brettSync(s,t){const n=ordersN(s);let ch=s.orders.length!==n;if(s.orders.length>n)s.orders.length=n;
+  for(let i=0;i<n;i++)if(!s.orders[i]){const f=!s.erste&&DATA.orderFirst[i];s.orders[i]=f&&S===s?makeOrder(s,i,f.from,Object.assign({},f.items)):{slot:i,wait:t};ch=true}
+  if(n&&S===s)s.erste=1;return ch}
+ function ordersTick(t,quiet){let ch=brettSync(S,t);
+  for(let i=0;i<S.orders.length;i++){const r=S.orders[i];if(r&&!r.from&&t>=(r.wait||0)){const n=genOrder(i);if(n){S.orders[i]=n;ch=true}}}
   if(ch&&!quiet){emit('orders');emit('npcs')}}
  function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{
   if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
@@ -1161,8 +1167,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   // Unter Stufe 1 liegt bei Kotten, Scheune, Hofstand und Angelsteg die Ruine
   ruinBar(id){const o=O(id);return!!(ADMIN&&o&&o.ruin&&maxSt(o))},
   stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o))return{ok:false};const s=S.obj[id];
-   if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
-   if(o.state!=='ok')return{ok:false};s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
+   if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
+   if(o.state!=='ok')return{ok:false};s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
   tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht

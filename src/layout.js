@@ -13,7 +13,7 @@ const LAYOUT=(()=>{
   // Hof – feste Objekte, teils als Ruine (ruin:true → zuerst reparieren)
   o('haus','haus','hof',-6,-16,10,8,8,[-6,-10.6],{name:'Kotten',ruin:true}),
   o('lager','lager','hof',9,-16,9,8,8,[9,-10.8],{name:'Scheune',ruin:true}),
-  o('brett','brett','hof',2,-9.6,2.8,.8,2.8,[2,-7.6],{name:'Auftragsbrett'}),
+  o('brett','brett','hof',2,-9.6,2.8,.8,2.8,[2,-7.6],{name:'Auftragsbrett',ruin:true}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),

@@ -44,8 +44,8 @@ Noch nicht abgenommen:
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. neues Holzgerüst gezeichnet, Urteil steht aus)
-- [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. gezeichnet, Urteil steht aus)
+- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Holzgerüst „sieht noch nicht gut aus“, danach Bauzaun mit Plane und Schleife im Zweig `entwurf-gebaeude` gezeichnet; erst gemeinsam einig werden, dann einbauen)
+- [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. „kannst du einbauen“, ist im Spiel, Urteil im Spiel steht aus)
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
@@ -77,6 +77,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
+| Auftragsbrett | 5 | 22.12. neu: Ruine und 5 Stufen, 2, 3, 4, 5, 6 Aufträge gleichzeitig; Kosten vorläufig | [ ] |
 | Backhaus | 5 | 22.12. fünf sichtbare Stufen, „Das Backhaus passt“; die Funktion wird noch besprochen | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
 | Angelstelle | 5 | 22.12. Steg bleibt kurz, dazu Angel, Bank, Ruderboot, kleines Häuschen; „sieht gut aus“ | [x] |
@@ -111,7 +112,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
-    - **Auftragsbrett mit Stufen** (22.12. gewünscht): Ruine und 5 Stufen, je Stufe ein Auftrag mehr: 2, 3, 4, 5, höchstens 6. Gezeichnet im Zweig `entwurf-gebaeude`, erst nach dem Urteil einbauen. Beim Einbau: alte Spielstände (4 Aufträge) starten auf Stufe 3; die Geschichte braucht das Brett am Anfang, also Reparatur früh und billig.
+    - **Aufträge neu regeln** (22.12. gewünscht, kommt später): besprechen, wie die Aufträge ablaufen. Stand jetzt: 2 bis 6 Aufträge je nach Stufe des Auftragsbretts, nach dem Liefern kommt nach 30 Sekunden ein neuer, nach dem Ablehnen nach 60 Sekunden, ohne Frist. Offen: wer was bestellt (es gibt nur 5 Nachbarn, bei 6 Zetteln hängt einer zwei auf), Menge und Schwierigkeit je Level, Belohnung, Wartezeiten, besondere Aufträge. Durch die nur noch 2 Aufträge am Anfang steigt man etwas langsamer auf.
     - Diamanten: fehlende Waren direkt kaufen.
 6. **Namen.** Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
 7. **Level, Sorten und Balance.**
@@ -185,6 +186,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, spät abends: 5,03 MB (+14 KB)
 - 22.12.2026, nachts: 5,04 MB (+13 KB)
 - 22.12.2026, nachts (2): 5,05 MB (+12 KB)
+- 22.12.2026, nachts (3): 5,06 MB (+11 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -200,6 +202,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 
 ## Erledigt
 - 22.12. nachts (2): Neue Ruinen von Kotten und Scheune, im Testhof über „Zur Ruine“ anzusehen; Gerüst passt zur Größe der Hütten; Schatten wandern fließend statt alle 3 Sekunden zu springen.
+- 22.12. nachts (3): Auftragsbrett als Ruine und in 5 Stufen (2 bis 6 Aufträge), früh und billig zu reparieren, im Testhof über „Stufe runter“ und „Stufe rauf“ anzusehen; wer schon spielte, hat Stufe 3 und behält alle 4 Aufträge.
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.
 - 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.
 - 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.
