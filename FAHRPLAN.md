@@ -17,17 +17,17 @@ Abgenommen:
 - [x] Schmetterlinge
 - [x] Vögel
 - [x] Hühnerstall
+- [x] Kotten (fürs Erste)
+- [x] Scheune (fürs Erste)
 - [x] Obstbäume (Apfel, Kirsche) in allen vier Jahreszeiten
 - [x] Waldbäume (Laubbäume, Tannen) in allen vier Jahreszeiten
 
 Noch nicht abgenommen:
-- [ ] Sträucher: Haselstrauch, Waldbeeren, Hecken, Büsche
-- [ ] Winter insgesamt (Schnee, Wege, Eis)
+- [ ] Büsche in der Wildnis (gemeinsam besprechen), dazu Haselstrauch, Waldbeeren und Hecken
+- [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
 - [ ] Steine und Felsen
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Kotten
-- [ ] Scheune in allen Stufen
 - [ ] Kuhstall (neu bauen, größer)
 - [ ] Schweinestall, Trüffelgehege
 - [ ] Backhaus und Hofstand
