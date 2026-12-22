@@ -9,6 +9,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Nur Bastian hakt Designs und Gebäude ab.
 - Fertiges immer mit Bildern zeigen. Er testet selbst, keine großen Prüfrunden mit mehreren Agenten.
 - Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).
+- Zu jedem neuen Gebäude gehört das Baugerüst von Anfang an dazu: für den Neubau und für jeden Ausbau mitentwerfen, an die nächste Stufe anpassen, im gleichen Holzstil, und zusammen mit den Stufen als Bild zeigen.
 - Alles Neue gleich für alle vier Jahreszeiten bauen. Jahreszeiten folgen den echten Monaten, Start am 1. März.
 - Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
 - Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.

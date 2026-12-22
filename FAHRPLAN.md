@@ -121,7 +121,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 
 ### Danach
 8. **Neue Gebäude, Mühle und Füttern** (neue Gebäude am 22.12. gewünscht).
-    - Neue Gebäude: welche dazukommen, legen wir gemeinsam fest. Jedes bekommt eine eigene Aufgabe, sichtbare Stufen, Baukosten, Bauzeit und alle vier Jahreszeiten. Bilder vor dem Einbauen.
+    - Neue Gebäude: welche dazukommen, legen wir gemeinsam fest. Jedes bekommt eine eigene Aufgabe, sichtbare Stufen, Baukosten, Bauzeit, alle vier Jahreszeiten und ein eigenes, zu jeder Stufe passendes Baugerüst (22.12. fest vereinbart). Bilder vor dem Einbauen.
     - Vorschläge von Claude (noch nicht entschieden): Mühle (Mehl und Futter), Molkerei (Butter und Käse aus Milch), Räucherkammer (Schinken und Räucherfisch), Einmachküche (Marmelade und Saft aus Obst), Gewächshaus (Gemüse auch im Winter), Imkerei (Honig), Webstube (Wolle), Schmiede (Nägel und besseres Werkzeug). Ställe für neue Tiere siehe Punkt 10.
     - Mühle als eigenes Gebäude mit Stufen: mahlt Mehl für das Backhaus und Futter für die Tiere. Muss vor dem Füttern fertig sein.
     - Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
@@ -189,6 +189,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, nachts (3): 5,06 MB (+11 KB)
 - 22.12.2026, nachts (4): 5,07 MB (+3 KB)
 - 22.12.2026, nachts (5): 5,07 MB (+1 KB)
+- 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -207,6 +208,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (3): Auftragsbrett als Ruine und in 5 Stufen (2 bis 6 Aufträge), früh und billig zu reparieren, im Testhof über „Stufe runter“ und „Stufe rauf“ anzusehen; wer schon spielte, hat Stufe 3 und behält alle 4 Aufträge.
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
+- 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.
 - 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.
 - 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.

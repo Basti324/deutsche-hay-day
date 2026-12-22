@@ -2311,7 +2311,9 @@ diffuseColor.rgb*=col;`)};
    if(pts.size===0){CAM.drag=false;if(st&&!onMark&&e.type==='pointerup'&&moved<8&&performance.now()-st.t<650){CAM.vx=CAM.vz=0;tap(e.clientX,e.clientY)}if(!last||performance.now()-last.t>90||e.type!=='pointerup'){CAM.vx=CAM.vz=0}st=null;pinch=null;onMark=false}
    else if(pts.size===1){st={x:0,y:0,t:0};last={t:performance.now()};pinch=null;moved=99}};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',()=>{pts.clear();CAM.drag=false;st=null;pinch=null;GH.drag=null});
-  cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{e.preventDefault();CAM.td=cl(CAM.td*Math.exp(e.deltaY*.0011),CAM.min,CAM.max);CORE.emit('input')},{passive:false})}
+  cv.addEventListener('contextmenu',e=>e.preventDefault());// Strg + Mausrad dreht den Blick, Strg + Umschalt + Mausrad kippt ihn. Aufziehen am Touchpad meldet der Browser auch als „Strg“, deshalb zählt nur die echte Taste
+  let strg=false;addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Meta')strg=true});addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Meta')strg=false});addEventListener('blur',()=>{strg=false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();if(strg&&(e.ctrlKey||e.metaKey)){if(ANG.free){const v=cl((e.deltaY||e.deltaX)*(e.deltaMode===1?33:1),-150,150);if(e.shiftKey)ANG.tel=cl(ANG.tel+v*.0009,ELMIN,ELMAX);else ANG.tyaw=cl(ANG.tyaw+v*.0014,-YAWMAX,YAWMAX)}CORE.emit('input');return}CAM.td=cl(CAM.td*Math.exp(e.deltaY*.0011),CAM.min,CAM.max);CORE.emit('input')},{passive:false})}
  /* Schattenkamera eng um die sichtbare Bodenfläche, an Texel gerastet (gegen Flimmern) */
  const LR=new THREE.Vector3(),LU=new THREE.Vector3(),_corn=[0,1,2,3].map(()=>new THREE.Vector3()),_ndc=[[-1,-1],[1,-1],[1,1],[-1,1]],_sd=new THREE.Vector3();
  const SH={cu:0,cv:0,hu:0,hv:0,nu:0,want:false,last:0};
