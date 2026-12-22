@@ -701,6 +701,10 @@ diffuseColor.rgb*=col;`)};
   let g;if(Math.abs(lx)/(w0/2)>=Math.abs(lz)/(d0/2))g=lx>0?0:2;else g=lz<0?1:3;
   const a=g*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),gz=lx*sa+lz*ca,D=g%2?w0:d0;return[g,Math.round(cl(gz,-D/2+1.2,D/2-1.2)*2)/2]}
  // OBSTBÄUME: Stamm + Äste (Gehölz), Krone (Obstkronen-Material), Früchte als Instanzen
+ // OBSTBÄUME AUS MODELL-DATEIEN (Stylized Nature MegaKit, CC0): Stamm und Krone lädt MODELS, hier stehen nur Erdscheibe und die Stellen, an denen die Früchte hängen. Mit ?modelle=0 gelten die selbst gebauten Bäume
+ const OBST_ON=!/[?&]modelle=0/.test(location.search),OBST={apfel:[{"f":"CommonTree_1","s":0.62,"pts":[[0.58,2.15,0.55],[0.71,2.36,-0.15],[-0.86,3.56,0.12],[-0.43,2.09,-0.17],[-1.19,2.8,-0.47],[-0.86,2.39,-0.23],[0.66,3.35,0.85],[1.04,2.54,0.47],[0.3,1.9,-0.21],[-0.33,2.22,0.71],[0.85,3.55,-0.62],[-1.07,2.71,0.32],[0.71,2.8,0.92],[0.67,1.69,-0.5],[-0.24,2.7,0.9],[-0.44,2.45,-0.79],[-0.03,2.74,-0.85],[0.35,3.21,-0.89],[-0.43,3.54,-0.79],[0.91,3.06,-0.04],[0.43,3.61,-0.26],[0.08,1.45,-0.41],[0.39,2.46,-0.92],[-0.55,2.98,-0.87],[-0.56,2.31,1.11],[0.15,2.22,0.84]],"c":[-0.02,2.9,0.04],"h":4.35},{"f":"CommonTree_2","s":0.6,"pts":[[0.66,2.72,-0.85],[-1.15,2.86,0.03],[-0.15,2.16,-0.74],[0.7,3.44,-0.71],[0.65,2.23,-0.27],[-0.85,2.35,-0.75],[0.19,2.52,1.19],[-0.02,2.25,-0.2],[0.35,2.13,0.68],[0.85,2.98,-0.35],[0.69,2.77,0.51],[-0.51,2.07,0.67],[-0.51,2.21,-0.36],[1.06,2.75,0.14],[-0.68,3.0,0.75],[-0.72,2.82,-0.66],[1.15,2.6,-0.34],[0.39,2.71,-0.49],[-0.51,2.55,0.56],[-0.69,3.33,-0.31],[-0.87,2.41,0.23],[-0.33,3.75,-0.53],[-1.33,2.36,0.16],[-0.38,2.46,-1.09],[0.79,3.44,-0.21],[0.44,2.17,-0.74]],"c":[0.01,3.09,0.17],"h":4.44}],kirsche:[{"f":"CommonTree_5","s":0.64,"pts":[[-0.7,2.58,-0.46],[0.35,2.34,0.84],[0.35,3.26,-0.77],[-0.54,3.42,-0.89],[1.01,2.82,0.55],[-0.54,2.21,-0.11],[0.49,2.24,0.29],[-0.27,1.85,0.42],[0.72,2.67,-0.3],[-0.26,3.5,0.99],[-1.07,2.6,0.41],[-0.97,3.37,-0.17],[-0.59,2.64,0.8],[-0.86,3.04,0.32],[-0.07,3.54,-0.77],[0.33,3.37,0.75],[-0.59,3.46,0.62],[-0.67,1.97,-0.58],[-0.47,2.19,-1.12],[-0.16,1.9,-0.17],[0.63,3.02,1.01],[0.66,3.5,0.42],[-0.1,2.88,-1.02],[-0.77,1.98,0.31],[-0.23,2.14,0.97],[-0.77,3.08,-0.54],[-1.07,2.21,-0.05],[-0.29,2.39,-0.71],[0.64,3.61,-0.51],[0.21,2.56,-0.79]],"c":[-0.05,2.92,-0.03],"h":4.33}]};
+ const obstVar=(type,sd)=>OBST_ON&&OBST[type]?OBST[type][sd%OBST[type].length]:null;
+ function bObst(X,type,sd,kind,ground){const m=obstVar(type,sd),T=XT(X);T.blob(.42,C.so,0,.01,0,1.25,.14,1.25,[.8,.68,.58],.1,sd+2,1);X.fx.fruit={kind,pts:m.pts,ground};X.h=m.h;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // ASTBAUM: Stamm teilt sich in Hauptäste, diese in Zweige. An den Zweigenden sitzen einzelne Laubbüschel, dazwischen bleibt Astwerk sichtbar
  const _AY=new THREE.Vector3(0,1,0),_AD=new THREE.Vector3(),_AQ=new THREE.Quaternion();
  function limb(T,a,b,r0,r1,t,seg){_AD.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const l=_AD.length(),g=new THREE.CylinderGeometry(r1,r0,l*1.04,seg,1,false);_AQ.setFromUnitVectors(_AY,_AD.normalize());g.applyQuaternion(_AQ);g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);T.g(g,C.wd2,0,0,0,0,0,0,1,1,1,t)}
@@ -717,7 +721,7 @@ diffuseColor.rgb*=col;`)};
   cl.forEach(([r,x,y,z],i)=>{const k=.74+(y-y0)/(y1-y0+.01)*.36,t=tints[i%tints.length];K.blob(r,C.lf,x,y,z,1.08,sy,1.08,t.map(v=>v*k),.17,i*3+sd,2)})}
  function haengen(cl,n){const pts=[];for(let i=0;i<n;i++){const[r,cx,cy,cz]=cl[(i*5+1)%cl.length],a=i*2.4+rnd()*.6,b=-.7+rnd()*1.05;pts.push([cx+Math.cos(a)*r*Math.cos(b)*1.02,cy+Math.sin(b)*r*.8,cz+Math.sin(a)*r*Math.cos(b)*1.02])}return pts}
  // APFELBAUM: kurzer knorriger Stamm, breit ausladende Äste, lockere Krone, Äpfel hängen unter dem Laub
- function bApfel(X,sd){const T=XT(X),K=XK(X),bk=[.98,.9,.84];seed(sd*3+1);T.cyl(.25,.44,.4,C.wd2,0,0,0,10,bk);T.cylC(.21,.26,.62,C.wd2,.03,.68,0,0,0,-.07,10,bk);T.cylC(.2,.215,.5,C.wd2,.02,1.2,.01,.04,0,.08,10,bk);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.36,.08,Math.sin(i*1.6+.4)*.36,0,-(i*1.6+.4),-.3,bk,.07);
+ function bApfel(X,sd,own){if(!own&&obstVar('apfel',sd))return bObst(X,'apfel',sd,'apfel',[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]);const T=XT(X),K=XK(X),bk=[.98,.9,.84];seed(sd*3+1);T.cyl(.25,.44,.4,C.wd2,0,0,0,10,bk);T.cylC(.21,.26,.62,C.wd2,.03,.68,0,0,0,-.07,10,bk);T.cylC(.2,.215,.5,C.wd2,.02,1.2,.01,.04,0,.08,10,bk);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.36,.08,Math.sin(i*1.6+.4)*.36,0,-(i*1.6+.4),-.3,bk,.07);
   T.orb(.2,C.wd2,.2,.85,.12,1,.8,.8,bk,6);
   const cl=astBaum(T,sd,{n:4,h0:1.38,up:.66,l:.86,r:.13,sp:.9,cr:.5,bk});laub(K,cl,sd,[[.84,1,.74],[.92,1.08,.78],[.78,.95,.7],[.88,1.02,.72]]);
   X.fx.fruit={kind:'apfel',pts:haengen(cl,24),ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
@@ -726,7 +730,7 @@ diffuseColor.rgb*=col;`)};
   const pts=[];for(let i=0;i<10;i++){const[r,cx,cy,cz]=cr[i%cr.length],a=i*2.1+.5,b=-.2+rnd()*.6;pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
   X.fx.fruit={kind:'nuss',pts,ground:[]};X.h=3;xC(X,0,0,1.1);X.fx.ao.push({c:1,x:0,z:0,r:1.8,amt:.5})}
  // KIRSCHBAUM: rotbraune Ringelborke, runde Krone; Kirschen paarweise, im Frühling Blüten
- function bKirsche(X,sd){const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
+ function bKirsche(X,sd,own){if(!own&&obstVar('kirsche',sd))return bObst(X,'kirsche',sd,'kirsche',[[.7,.06,1],[-.5,.06,1.2]]);const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
   T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);const cr=astBaum(T,sd+4,{n:4,h0:1.85,up:.8,l:.85,r:.105,sp:.8,cr:.47,bk});laub(K,cr,sd+20,[[.74,.94,.72],[.82,1,.76],[.7,.9,.68]],.85);
   const pts=haengen(cr,18);
   X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
@@ -1218,7 +1222,7 @@ diffuseColor.rgb*=col;`)};
  function obstwiese(a){const D=A[a],ob=(LAYOUT.scenery||{}).obstwiese;if(!ob||ob.area!==a)return;
   const h=(x,z,k)=>{const v=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return v-Math.floor(v)};let n=0;
   for(let x=ob.x0+2,ix=0;x<=ob.x1-1;x+=6.5,ix++)for(let z=ob.z0+2,iz=0;z<=ob.z1-1;z+=6.5,iz++){const px=x+(h(x,z,1)-.5)*1.8+(iz%2)*1.2,pz=z+(h(x,z,2)-.5)*1.8;if(!free(a,px,pz,.5,true))continue;
-   const X=newX(),kir=(n++%3)===1;if(kir)bKirsche(X,(ix*3+iz)%5);else bApfel(X,(ix*5+iz)%5);const sc=.78+h(x,z,3)*.3,ry=h(x,z,4)*6.28;
+   const X=newX(),kir=(n++%3)===1;if(kir)bKirsche(X,(ix*3+iz)%5,true);else bApfel(X,(ix*5+iz)%5,true);const sc=.78+h(x,z,3)*.3,ry=h(x,z,4)*6.28;
    const put=(src,dst)=>{const g=src.geo();g.applyMatrix4(_M.compose(_P.set(px,0,pz),_Q.setFromAxisAngle(_Y,ry),_S.set(sc,sc,sc)));dst.list.push(g)};
    put(X.T,D.soft);put(X.K,D.crownB);X.B.list.forEach(g=>g.dispose());if(X.P)X.P.list.forEach(g=>g.dispose());blockC(D,px,pz,.55);D.aoC.push({x:px,z:pz,r:2,amt:.45});
    for(let k=0;k<5;k++){const an=h(x,z,10+k)*6.28,r=1.6+h(x,z,20+k)*2.2;D.flowerPts.push({x:px+Math.cos(an)*r,z:pz+Math.sin(an)*r})}}
@@ -1709,4 +1713,4 @@ diffuseColor.rgb*=col;`)};
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  kit:{Bd,C,TI,PAL,palUV},_dbg:{A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  kit:{Bd,C,TI,PAL,palUV},_dbg:{angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

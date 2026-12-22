@@ -21,7 +21,31 @@ const MODELS=(()=>{
     if(i<0||j<0||i>=R.nx||j>=R.nz)continue;const cx=R.b[0]+(i+.5)*RS,cz=R.b[2]+(j+.5)*RS;if(Math.hypot(cx-x,cz-z)<=r){R.g0[j*R.nx+i]=1;R.g[j*R.nx+i]=1}}}
   try{CORE.emit('objs',{added:[],removed:[],moved:[]})}catch(e){}return true}
  function deco(){if(decoDone)return;decoDone=true;let n=0;const tb=setInterval(()=>{if(block()||++n>20)clearInterval(tb)},500);for(const[f,x,z,w,r]of DECO)load(f).then(src=>{const g=fit(src,w);g.position.set(x,0,z);g.rotation.y=r;g.userData.hof=1;WORLD.scene.add(g);live['deco:'+f+x]={g,area:'hof',deco:1};WORLD.shDirty=true}).catch(()=>{})}
+ // ---- Obstbäume aus dem Stylized Nature MegaKit (Quaternius, CC0): echter Stamm mit Ästen, Krone aus gemalten Blättern ----
+ const NDIR='models/natur/',tcache={},trees={};let leafM=null;
+ const LEAF={fruehling:[1.05,1.62,.95],sommer:[.9,1.45,.9],herbst:[2.3,1.25,.35],winter:[1,1,1]};
+ function prepTree(sc){sc.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;const old=m.material;if(old.map)old.map.colorSpace=THREE.SRGBColorSpace;
+   if(/Leaves/.test(old.name)){const ge=m.geometry,p=ge.attributes.position,nn=ge.attributes.normal,bb=new THREE.Box3().setFromBufferAttribute(p),c=bb.getCenter(new THREE.Vector3()),R=bb.getSize(new THREE.Vector3()).length()*.42,v=new THREE.Vector3(),col=new Float32Array(p.count*3);
+    for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=.7;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);const b=(.5+.5*rad)*(.72+.38*hy);col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
+    ge.setAttribute('color',new THREE.BufferAttribute(col,3));nn.needsUpdate=true;
+    if(!leafM){leafM=new THREE.MeshLambertMaterial({map:old.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});
+     leafM.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
+     leafM.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:old.map,alphaTest:.42})}
+    m.material=leafM;m.customDepthMaterial=leafM.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
+   else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:new THREE.Color().setRGB(1.45,1.3,1.15)});m.receiveShadow=true}});return sc}
+ function loadTree(f){if(!tcache[f])tcache[f]=new Promise((res,rej)=>L.load(NDIR+f+'.gltf',g=>res(prepTree(g.scene)),undefined,rej));return tcache[f]}
+ function syncTrees(){if(!ready||!on)return;const D=WORLD._dbg,list=(typeof GAME!=='undefined'&&GAME.objects&&GAME.objects())||[],seen={};
+  for(const o of list){const d=D.treeOf(o);if(!d)continue;seen[o.id]=1;let t=trees[o.id];
+   if(!t){t=trees[o.id]={g:null,k:.13};loadTree(d.f).then(src=>{if(trees[o.id]!==t)return;t.g=src.clone(true);WORLD.scene.add(t.g);WORLD.shDirty=true;putTree(o,t,d)}).catch(e=>{console.warn('Modell fehlt',d.f,e);delete trees[o.id]})}
+   else if(t.g)putTree(o,t,d)}
+  for(const id in trees)if(!seen[id]){if(trees[id].g)WORLD.scene.remove(trees[id].g);delete trees[id];WORLD.shDirty=true}}
+ function putTree(o,t,d){t.o=o;t.d=d;t.area=o.area;t.g.position.set(o.x,0,o.z);t.g.rotation.y=WORLD._dbg.angOf(o);growTree(t,true);t.g.visible=WORLD.area===o.area}
+ // frisch gepflanzt: Der Baum wächst vom Setzling auf volle Größe (wie der Fortschritt der Pflanzzeit)
+ function growTree(t,snap){let k=1;if(t.o.state==='bau'){let v=null;try{v=GAME.view(t.o.id)}catch(e){}const p=v&&v.progress!=null?v.progress:0,q=p*p*(3-2*p);k=.13+.87*q}
+  const old=t.k;t.k=snap&&k===1?1:t.k+(k-t.k)*.25;if(Math.abs(t.k-k)<.004)t.k=k;t.g.scale.setScalar(t.d.s*t.k);if(Math.abs(old-t.k)>.002)WORLD.shDirty=true}
+ function tickTrees(){let s='sommer';try{s=CORE.time().season}catch(e){}if(leafM&&leafM.userData.s!==s){leafM.userData.s=s;leafM.color.setRGB(...(LEAF[s]||LEAF.sommer));WORLD.shDirty=true}
+  for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=WORLD.area===(t.area||'hof');growTree(t);t.g.traverse(m=>{if(m.userData.leaf)m.visible=s!=='winter'})}}
  function init(){if(ready||!on||typeof WORLD==='undefined'||!WORLD.scene)return;ready=true;L=new GLTFLoader();
-  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(sync,60));CORE.on('area',()=>setTimeout(vis,0));sync();deco();setInterval(vis,700)}
+  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();setInterval(vis,700);setInterval(tickTrees,250)}
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
  return{init,sync:()=>sync(),get on(){return on}}})();
