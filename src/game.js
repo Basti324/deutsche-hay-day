@@ -223,7 +223,12 @@ const GAME=(()=>{
  const maxSt=o=>{const u=TY(o).up;return u?u.length+1:0};
  const tierN=o=>(S.obj[o.id]&&S.obj[o.id].tiere)||0,tierPl=o=>Math.max(TY(o).cap[Math.min(S.obj[o.id].stars,TY(o).cap.length)-1],tierN(o));   // Tiere im Stall, Plätze im Stall
  function tierMax(o){return tierN(o)*TY(o).perAnimal}
+ // AUSBAU: So lange gebaut wird, steht die Produktion still (Ställe, Backhaus, Angelstelle). Was schon fertig ist, kann man abholen
+ const baut=o=>{const s=S.obj[o.id];return!!(s&&s.up)},STEHT={tier:1,ofen:1,angel:1},steht=o=>baut(o)&&!!STEHT[TY(o).kind];
+ const ofenRest=(o,t)=>{const s=S.obj[o.id];return s.up&&s.rest>0?s.rest:s.end-t};   // ms, die im Ofen noch fehlen; der Teig wartet, bis der Ausbau fertig ist
+ function weiter(o,s,t){const e=s.ue?Math.min(t,s.ue):t;if(TY(o).kind==='tier')s.last=Math.max(s.last||0,e);if(s.rest>0)s.end=e+s.rest;delete s.rest}
  function tierTick(o,t){const s=S.obj[o.id],T=TY(o);
+  if(s.up){s.last=Math.max(s.last,Math.min(t,s.ue));return}
   if(locked(o)||o.state!=='ok'){s.last=t;return}
   const c=tierN(o);if(!c){s.ready=0;s.acc=0;s.last=t;return}const mx=c*T.perAnimal,ev=T.every*1000,ch=T.chanceUp?T.chanceUp[s.stars-1]:T.chance;
   if(s.ready>=mx){s.ready=mx;s.acc=0;s.last=t;return}
@@ -231,7 +236,7 @@ const GAME=(()=>{
   while(s.acc>=ev&&s.ready<mx){if(!ch||Math.random()<ch)s.ready=Math.min(mx,s.ready+c);s.acc-=ev}
   if(s.ready>=mx)s.acc=0}
  function tierLeft(o){const s=S.obj[o.id];return Math.max(0,(TY(o).every*1000-s.acc)/1000)}
- function ovenState(o,t){const s=S.obj[o.id];if(!s.rec)return'frei';return t>=s.end?'fertig':'backt'}
+ function ovenState(o,t){const s=S.obj[o.id];if(!s.rec)return'frei';return ofenRest(o,t)<=0?'fertig':'backt'}
  function buildProg(o,t){const s=S.obj[o.id];return s.be>s.bs?CORE.clamp((t-s.bs)/(s.be-s.bs),0,1):0}
  function mkView0(o,t){const s=S.obj[o.id],T=TY(o),L=locked(o);
   switch(T.kind){
@@ -241,7 +246,7 @@ const GAME=(()=>{
     return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
    case'tier':return{type:o.type,count:tierN(o),plaetze:tierPl(o),asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
    case'ofen':{const st=ovenState(o,t);return{type:'ofen',busy:st==='backt',ready:st==='fertig',recipe:s.rec,
-    progress:s.rec?Math.floor(CORE.clamp(1-(s.end-t)/(DATA.recipes[s.rec].time*1000*T.mul[s.stars-1]),0,1)*20)/20:0,locked:L,lv:o.lv||1,stars:s.stars}}
+    progress:s.rec?Math.floor(CORE.clamp(1-ofenRest(o,t)/(DATA.recipes[s.rec].time*1000*T.mul[s.stars-1]),0,1)*20)/20:0,locked:L,lv:o.lv||1,stars:s.stars}}
    case'lager':{const c=cap();return{type:'lager',used:c.used,max:c.max,fill:Math.floor(c.used/c.max*20)/20,stars:s.stars}}
    case'angel':return{type:'angel',locked:L,lv:o.lv||1,stars:s.stars,cooldown:Math.ceil(Math.max(0,((s.cd||0)-t)/1000)/10)*10};
    case'weg':return{type:'weg',to:o.to,locked:false};
@@ -272,6 +277,7 @@ const GAME=(()=>{
   const xm=extMarker(o,t);if(xm!==undefined)return xm;
   if(locked(o))return{icon:'lock',text:'Lv '+o.lv,ready:false};
   if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false,item:itemOf(o)||null};
+  if(steht(o)&&!(T.kind==='tier'&&s.ready>0&&(isDay(t)||T.night))&&!(T.kind==='ofen'&&ovenState(o,t)==='fertig'))return ADMIN?{icon:'hammer',text:null,ready:false}:{icon:'uhr',text:fmt((s.ue-t)/1000),ready:false,bau:true};
   switch(T.kind){
    case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
    case'tier':if(!tierN(o))return{icon:'shop',text:null,ready:true};if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
@@ -279,7 +285,7 @@ const GAME=(()=>{
     return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
    case'angel':return(s.cd||0)>t?{icon:'uhr',text:fmt((s.cd-t)/1000),ready:false,item:'fisch',pause:true}:{icon:'fisch',text:null,ready:true,item:'fisch'};
    case'ofen':{const st=ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:s.rec};
-    if(st==='backt')return{icon:'ofen',text:fmt((s.end-t)/1000),ready:false,item:s.rec};return null}
+    if(st==='backt')return{icon:'ofen',text:fmt(ofenRest(o,t)/1000),ready:false,item:s.rec};return null}
    case'lager':{const c=cap();return c.used>=c.max?{icon:'lager',text:'voll',ready:false}:null}
    default:
     if(o.type==='brett')return S.orders.some(r=>r&&r.from&&!missing(r.items))?{icon:'auftrag',text:null,ready:true}:null;
@@ -316,7 +322,7 @@ const GAME=(()=>{
   else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Jetzt fehlen noch ${T.animal} – die gibt es im Shop.`:''));count('gebaut',1);
    if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t}if(T.kind==='grow'&&o.type!=='feld')s.t0=t}
   refresh(o.id,false);markDirty();save()}}
- function upDone(o,s,t){const T=TY(o);s.stars=s.up;s.up=0;s.ub=s.ue=0;
+ function upDone(o,s,t){const T=TY(o);weiter(o,s,t);s.stars=s.up;s.up=0;s.ub=s.ue=0;
   if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(t,false);
   toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(5*s.stars);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
 
@@ -364,6 +370,7 @@ const GAME=(()=>{
  const pendY=()=>G.queue.reduce((a,j)=>a+(j.booked?0:j.n||0),0);
  function notReady(o,t){const T=TY(o);
   if(T.kind==='grow'){if(ruht(o,t))return`${o.name||T.name} hält Winterruhe. Im Frühling trägt er wieder.`;const l=fmt(leftS(o,t));if(o.type==='feld')return`${DATA.crops[o.crop].ripe.replace(/ (ist|sind) (erntereif|reif)$/,' $1 noch nicht reif')} – noch ${l}.`;return`${T.grows} – noch ${l}.`}
+  if(steht(o))return`${title(o)} wird gerade ausgebaut. So lange gibt es hier nichts Neues.`;
   if(T.kind==='tier'){if(!tierN(o))return`Der Stall ist noch leer. ${T.animal} gibt es im Shop.`;if(!isDay(t))return`Die ${T.animal} schlafen. Ab 6 Uhr geht’s weiter.`;return`Noch nichts da – in ${fmt(tierLeft(o))} ist es so weit.`}
   return'Das geht gerade nicht.'}
  // Prüft, ob ein Auftrag (jetzt) ausführbar ist. atWork: beim Start der Arbeit (ohne Vormerkungen anderer Aufträge)
@@ -383,11 +390,11 @@ const GAME=(()=>{
    case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
     if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
-   case'angeln':if((s.cd||0)>t)return{ok:false,msg:`Die Forellen sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
+   case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die Forellen sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
    case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
    case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
-    if(s.ready<1)return{ok:false,msg:notReady(o,t),why:isDay(t)?'Noch nichts da':'Schlafen gerade'};break;
-   case'backen':{const r=DATA.recipes[j.rec];if(s.rec)return{ok:false,msg:'Im Ofen ist schon etwas.',why:'Ofen belegt'};
+    if(s.ready<1)return{ok:false,msg:notReady(o,t),why:baut(o)?'Wird ausgebaut':isDay(t)?'Noch nichts da':'Schlafen gerade'};break;
+   case'backen':{const r=DATA.recipes[j.rec];if(baut(o))return{ok:false,msg:'Das Backhaus wird gerade ausgebaut. Danach kannst du wieder backen.',why:'Wird ausgebaut'};if(s.rec)return{ok:false,msg:'Im Ofen ist schon etwas.',why:'Ofen belegt'};
     if(S.lv<r.lv)return{ok:false,msg:`${r.name} kannst du ab Level ${r.lv} backen.`,why:'Ab Level '+r.lv};
     const m=missing(r.in);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Zutaten fehlen'};break}
    case'holen':if(ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};break}
@@ -406,7 +413,7 @@ const GAME=(()=>{
   else{o=O(id);if(!o)return fail('Das gibt es hier nicht.');const acts=actionsOf(o);
    if(!acts.length)return fail(o.state==='bau'?`${title(o)} wird gerade repariert.`:'Hier gibt es gerade nichts zu tun.');
    a=acts.find(x=>x.key===key)||(opts.recipe&&acts.find(x=>x.key==='backen:'+opts.recipe))||(key==='saeen'&&acts.find(x=>x.key==='saeen:'+(opts.crop||(S.obj[id]&&S.obj[id].last)||'weizen')));
-   if(!a&&/^backen/.test(key||'')&&S.obj[id]&&S.obj[id].rec)return fail(ovenState(o,now())==='fertig'?'Hol erst heraus, was fertig ist.':'Im Ofen backt schon etwas – noch '+fmt((S.obj[id].end-now())/1000)+'.');
+   if(!a&&/^backen/.test(key||'')&&S.obj[id]&&S.obj[id].rec)return fail(ovenState(o,now())==='fertig'?'Hol erst heraus, was fertig ist.':'Im Ofen backt schon etwas – noch '+fmt(ofenRest(o,now())/1000)+'.');
    if(!a&&key==='ernten'&&o.type==='feld'&&!o.crop)return fail('Das Feld ist leer – erst säen.');
    a=a||acts.find(x=>x.kind&&check(mkJob(id,x,opts),false).ok)||acts[0];
    if(a.panel){emit('panel',{name:a.panel,id});return{ok:true,panel:a.panel}}
@@ -503,7 +510,7 @@ const GAME=(()=>{
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
-  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+5000;emit('ausbau',{id});
+  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();if(TY(o).kind==='tier')tierTick(o,t);if(TY(o).kind==='ofen'&&s.rec&&s.end>t)s.rest=s.end-t;s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+5000;emit('ausbau',{id});
   count('ausbau',1);emit('coins');emit('inv');markDirty();
   toast(ADMIN?`${title(o)} wird ausgebaut …`:`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
   refresh(id,false);save();return{ok:true,stars:s.stars,toStars:s.up,time:u.time}}
@@ -1092,7 +1099,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    case'angel':c.sub=T.sub;if(!L&&(s.cd||0)>t){c.status=`Die Forellen sind verscheucht – in ${fmt((s.cd-t)/1000)} beißen sie wieder.`;c.left=Math.ceil((s.cd-t)/1000);c.cooldown=c.left;break}if(!L)c.status=CORE.time(t).isNight?'Im Mondlicht ziehen die Forellen ihre Bahnen. Tipp im richtigen Moment!':'Im Bach stehen Forellen. Tipp im richtigen Moment!';break;
    case'ofen':{c.sub=T.sub;if(L)break;const st=ovenState(o,t);
     if(st==='frei')c.status='Der Ofen ist warm. Was möchtest du backen?';
-    else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1];if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+fmt((s.end-t)/1000);c.left=Math.ceil((s.end-t)/1000);c.progress=1-(s.end-t)/tot}}
+    else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1];if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+fmt(ofenRest(o,t)/1000);c.left=Math.ceil(ofenRest(o,t)/1000);c.progress=1-ofenRest(o,t)/tot}}
     break}
    case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
    case'weg':c.sub=o.to==='wald'?'Richtung Wald':o.to==='dorf'?'Richtung Hövelkamp':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt in den Wald – Pilze, Holz und Brombeeren.':o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Hövelkamp.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
@@ -1113,7 +1120,9 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='schule')c.status='Die Dorfschule. Marlies unterrichtet hier und wohnt oben unterm Dach.';
     else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Alfons’ Tomaten.';
     else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
-  if(star&&!L){c.upgrade=upInfo(o);if(!c.upgrade&&s.stars>=maxSt(o))c.maxed=true}
+  if(steht(o)){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange bleibt der Ofen kalt.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
+   c.status='Wird gerade ausgebaut. '+W+(da?' Was fertig ist, kannst du noch abholen.':'');c.progress=c.left=null}
+  if(star&&!L){c.upgrade=upInfo(o);if(c.upgrade&&!c.upgrade.busy&&STEHT[T.kind])c.upgrade.pause='Während des Ausbaus steht hier alles still.';if(!c.upgrade&&s.stars>=maxSt(o))c.maxed=true}
   return c}
  function npcCard(id){const n=NPC(id);if(!n)return rivalCard(id);const s=S.npc[id],t=CORE.time(),p=npcPlan(id,t),here=p.act!=='weg',info=npcs().find(x=>x.id===id);
   const talked=s.talk===t.dayIndex,gifted=s.gift===t.dayIndex,qd=G.queue.some(j=>j.id==='npc:'+id),full=G.queue.length>=QMAX,anyItem=Object.keys(S.inv).length>0;
@@ -1134,6 +1143,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Restzeit eines Objekts in Sekunden + Art der Wartezeit
  function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
   if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'&&!ruht(o,t)){const l=leftS(o,t);if(l>0)return['grow',l]}
+  if(s.up&&STEHT[T.kind])return s.ue>t?['up',(s.ue-t)/1000]:null;
   if(T.kind==='tier'&&o.state==='ok'&&isDay(t)&&s.ready<tierMax(o)){const l=tierLeft(o);if(l>0)return['tier',l]}
   if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
   if(T.kind==='ofen'&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
@@ -1168,12 +1178,12 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   ruinBar(id){const o=O(id);return!!(ADMIN&&o&&o.ruin&&maxSt(o))},
   stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o))return{ok:false};const s=S.obj[id];
    if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
-   if(o.state!=='ok')return{ok:false};s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
+   if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
   tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht
  const FREI=[[13.5,18,-20.5,-13.8],[19.4,26.8,-13,-9]].concat(LAYOUT.frei.map(r=>[r.x0,r.x1,r.z0,r.z1])),inFrei=o=>o.area==='hof'&&FREI.some(r=>o.x+o.w/2>r[0]&&o.x-o.w/2<r[1]&&o.z+o.d/2>r[2]&&o.z-o.d/2<r[3]);
- function rueck(){if(S.fuss2&&S.platz3)return;const tier=!S.fuss2;S.fuss2=S.platz3=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
+ function rueck(){if(S.fuss2&&S.platz4)return;const tier=!S.fuss2;S.fuss2=S.platz4=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
   if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Die Gebäude brauchen jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},

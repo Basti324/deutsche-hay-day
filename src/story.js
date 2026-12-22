@@ -117,7 +117,7 @@ const STORY=(()=>{
   {id:'e_ausbau',chapter:2,side:true,when:{unlocked:'ausbau'},once:true,lines:[
     H('Siehst du die Sterne auf der Karte? Felder, Ställe und die Scheune kannst du ausbauen.'),
     H('Dafür musst du oft genug geerntet haben, dat richtige Level haben und Taler hinlegen.'),
-    H('Der Ausbau braucht auch seine Bauzeit, aber du kannst derweil ganz normal weiterernten.'),
+    H('Der Ausbau braucht auch seine Bauzeit, und so lange macht dat Gebäude Pause: keine Eier, keine Milch, kein Brot. Felder wachsen weiter.'),
     H('Danach gibt’s mehr Ertrag oder et geht schneller. Fünf Sterne sind dat höchste der Gefühle.')]},
   {id:'k2_bruecke',chapter:2,when:{level:3},once:true,lines:[
     H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
