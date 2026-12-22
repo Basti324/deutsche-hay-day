@@ -30,7 +30,7 @@ const MODELS=(()=>{
  function deco(){if(decoDone)return;decoDone=true;let n=0;const tb=setInterval(()=>{if(block()||++n>20)clearInterval(tb)},500);for(const[f,x,z,w,r]of DECO)load(f).then(src=>{const g=fit(src,w);g.position.set(x,0,z);g.rotation.y=r;g.userData.hof=1;WORLD.scene.add(g);live['deco:'+f+x]={g,area:'hof',deco:1};WORLD.shDirty=true}).catch(()=>{})}
  // ---- Obstbäume aus dem Stylized Nature MegaKit (Quaternius, CC0): echter Stamm mit Ästen, Krone aus gemalten Blättern ----
  const NDIR='models/natur/',tcache={},trees={};let leafM=null;
- const LEAF={fruehling:[1.05,1.62,.95],sommer:[.9,1.45,.9],herbst:[3.3,1.12,.3],winter:[.62,.95,.85]};
+ const LEAF={fruehling:[1.05,1.62,.95],sommer:[.9,1.45,.9],herbst:[6.4,1.35,.3],winter:[.62,.95,.85]};
  function prepTree(sc){sc.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;const old=m.material;if(old.map)old.map.colorSpace=THREE.SRGBColorSpace;
    if(/Leaves/.test(old.name)){const ge=m.geometry,p=ge.attributes.position,nn=ge.attributes.normal,bb=new THREE.Box3().setFromBufferAttribute(p),c=bb.getCenter(new THREE.Vector3()),R=bb.getSize(new THREE.Vector3()).length()*.42,v=new THREE.Vector3(),col=new Float32Array(p.count*3);
     for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=.7;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);const b=(.5+.5*rad)*(.72+.38*hy);col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
