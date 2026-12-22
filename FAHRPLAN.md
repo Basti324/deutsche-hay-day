@@ -6,6 +6,8 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand 2
 
 **Feste Regel (22.12.2026):** Alles, was neu ins Spiel kommt, wird gleich für alle vier Jahreszeiten gebaut (Frühling, Sommer, Herbst, Winter) und in allen vieren auf Bildern geprüft.
 
+**Kalender:** Jahreszeiten wie in echt: März bis Mai Frühling, Juni bis August Sommer, September bis November Herbst, Dezember bis Februar Winter. Ein neues Spiel startet am 1. März.
+
 **Größe:** Bei jeder neuen Version die aktuelle Größe des Spiels mitteilen.
 
 ## Design-Abnahme (nur Bastian hakt ab)
@@ -23,7 +25,8 @@ Abgenommen:
 - [x] Waldbäume (Laubbäume, Tannen) in allen vier Jahreszeiten
 
 Noch nicht abgenommen:
-- [ ] Büsche in der Wildnis (gemeinsam besprechen), dazu Haselstrauch, Waldbeeren und Hecken
+- [ ] Neue Büsche und Hecken in der Wildnis, Haselstrauch, Brombeerhecke (22.12. neu gebaut, Urteil steht aus)
+- [ ] Tannen mit gemalten Nadeln (22.12. überarbeitet, Urteil steht aus)
 - [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
 - [ ] Steine und Felsen
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
@@ -66,7 +69,7 @@ Noch nicht abgenommen:
 21. Dorf-Funktionen im echten Ablauf prüfen (Projekte, Wahl, Rathaus).
 22. Diamanten: fehlende Waren direkt kaufen.
 23. Story und Dialoge.
-24. Level-Freischaltungen und Balance.
+24. Level-Freischaltungen und Balance. Dazu festlegen, wie viel man pro Ernte und pro Sammeln bekommt: Ertrag je Feld und Sorte, Eier je Huhn und Runde, Milch je Kuh, Obst je Baum, und wie stark der Ertrag mit jeder Stufe steigt. Stand jetzt je Ernte auf Stufe 1: Weizen 4, Möhren 3, Kartoffeln 3, Grünkohl 3, Äpfel 3, Kirschen 4, Haselnüsse 3, Brombeeren 3, Pilze 2, Holz 2. Tiere legen bis zu 2 Stück je Tier zurück (3 Hühner = höchstens 6 Eier auf einmal).
 25. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
 28. Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit Punkt 27), Backhaus, Hofstand, Trüffelgehege und Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
 29. Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten.

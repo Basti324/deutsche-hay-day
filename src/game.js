@@ -99,7 +99,7 @@ const GAME=(()=>{
   return{coins:Math.round(c*1.6)+2,xp:Math.round(x*1.2)+1,hearts:k>1?2:1}}
  function makeOrder(s,slot,from,items){const r=reward(items),n=NPC(from);if(S&&s===S){const f=(invEff('pay')||1)*(fremdEff('orderTaler')||1)*((from==='aenne'&&projDone('baeckerei'))||(from==='jupp'&&projDone('kneipe'))?1.25:1);r.coins=Math.round(r.coins*f)}
   return{id:'a'+(s.seq++),slot,from,items,coins:r.coins,xp:r.xp,hearts:r.hearts,note:pick(n.notes)}}
- function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,eAt:t,
+ function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t-CORE.VORLAUF,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,eAt:t,
    inv:Object.assign({},DATA.start.inv),obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},daily:null,stats:{},tips:{},tipOff:false,area:'hof',seq:1};
   for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
   DATA.orderFirst.forEach((f,i)=>{s.orders[i]=makeOrder(s,i,f.from,Object.assign({},f.items))});
@@ -201,7 +201,7 @@ const GAME=(()=>{
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
  // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
  const RUHT={apfel:1,kirsche:1,hasel:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
- function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;return Math.max(0,((120-d)*1440-c.h*60)/CORE.SPEED)}
+ function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;const w=d>=110?140-d:20-d;return Math.max(0,(w*1440-c.h*60)/CORE.SPEED)}   // Frühling beginnt am 1. März = Tag 20
  function prog(o,t){const s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
  function leftS(o,t){const s=S.obj[o.id];if(ruht(o,t))return bisFruehling(t)+growMs(o)/1000;return Math.max(0,(s.t0+growMs(o)-t)/1000)}
  function tierMax(o){const T=TY(o),s=S.obj[o.id];return T.count[s.stars-1]*T.perAnimal}
