@@ -1,0 +1,35 @@
+# Hövelkamp (Arbeitstitel „Deutsche Hay Day“)
+
+Bauernhofspiel für den Browser, Vorbilder „Ninem: Karadeniz“ und Hay Day, spielt im Münsterland (Dorf Hövelkamp). Hobbyprojekt von Bastian, vielleicht später App Store.
+Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.md`, `REVIEW.md` und `TEAM_SPEC.md` sind alt und nur zum Nachschlagen.
+
+## Zusammenarbeit mit Bastian
+- Deutsch, kurz, ohne Fachwörter. Er liest auf dem Handy.
+- Chronologisch nach dem Fahrplan arbeiten. Jede neue Idee sofort dort eintragen und die Liste nach Logik neu sortieren.
+- Nur Bastian hakt Designs und Gebäude ab.
+- Fertiges immer mit Bildern zeigen. Er testet selbst, keine großen Prüfrunden mit mehreren Agenten.
+- Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).
+- Alles Neue gleich für alle vier Jahreszeiten bauen. Jahreszeiten folgen den echten Monaten, Start am 1. März.
+- Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
+- Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.
+- Stil: gemütlich, rund, detailreich, Querformat. Keine Kapitel, alles läuft über das Level. Beim Abgeben am Auftragsbrett kein Sprechtext.
+- Keine Grafiken, Texte, Namen oder Muster aus Ninem oder Hay Day übernehmen. „Hay Day“ ist eine Marke von Supercell, der veröffentlichte Name darf sie nicht enthalten. Spieltexte auf Deutsch.
+- Größe höchstens 200 MB.
+
+## Aufbau
+- `src/` Module als IIFE mit globalen Namen: core, layout, data (alle Werte, Preise, Stufen), story, meshes, world (Welt, Gebäude, Boden), chars (Figuren, Tiere), game (Regeln, Spielstand), ui, life (Töne, Funken), models (Paketmodelle), main.
+- `python3 build.py` baut `dist/index.html` und `docs/index.html`. Danach `node --check dist/_module.mjs`.
+- `node test/game_logic.js` muss 0 Fehler melden.
+- Nach Änderungen an `src/models.js` die Datei nach `stubs/models.js` kopieren.
+- Three.js 0.170.0 per Importmap von jsdelivr.
+- Bilder: `python3 test/bild.py ziel.png art:stufe:jahreszeit:stunde:dx:dz:drehung:hoehe:zoom …` (Playwright, Hinweise in der Datei).
+
+## Welt
+- Bauteile über die Klasse `Bd` (box, cyl, orb, blob, sub …), Farben `C.*` mal Tönung, Jahreszeit `SEA`. Ställe: `dKuehe, dSchweine, dHuehner, dTrueffel(Y,W,D,gz,Stufe)`, Scheune `barnSmall/bLager`, Hofladen `bStand`.
+- Feine Oberflächen (Holz, Ziegel, Putz, Stroh) entstehen im Shader `F_DET` aus dem Attribut `aG`; neue Teile über `Bd` bekommen es von selbst.
+- `Y.fx.pen` beschreibt den Laufbereich der Tiere, `hin` die Hindernisse `[x,z,Radius]`. Neue Gegenstände im Gehege dort eintragen, sonst laufen Tiere hindurch.
+- Testhof: `?start=admin`, normal: `?start=normal`, getrennte Spielstände `hof2-testhof` und `hof2-spielstand`. Spielstände bei Änderungen immer übernehmen (`fix()` in game.js).
+
+## Veröffentlichen
+GitHub Pages zeigt den Ordner `docs` vom Zweig `main`: https://basti324.github.io/deutsche-hay-day/
+Online ist eine Änderung erst, wenn sie auf `main` liegt.

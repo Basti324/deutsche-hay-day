@@ -447,8 +447,10 @@ const UI=(()=>{
   if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
   if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id,insetApply())},40);return}
   if(b.dataset.up!==undefined){const u=CD.c&&CD.c.upgrade;if(u&&!u.can){toast(u.why||(u.reqs||[]).filter(r=>!r.done).map(r=>r.label).join(', ')||'Noch nicht möglich.');return}
-   const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){if(U.toastN===n)toast('Ausgebaut auf Stufe '+pick(r.stars,'')+'!','i-stern');CD.key='';CD.upOpen=false}cardRefresh();return}
+   const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){bauZeigen(b.dataset.up);return}cardRefresh();return}
   if(b.dataset.ai!==undefined){const a=(CD.c.actions||[])[+b.dataset.ai];if(a)doAction(CD.id,a)}}
+ // Nach dem Ausbauen alle Menüs zu und das Gebäude ins Bild holen
+ function bauZeigen(id){if(CD)closeCard();if(WN)closeWin();const o=(G('objects')||[]).find(q=>q.id===id);if(o&&has(WORLD,'focus'))setTimeout(()=>W('focus',o.x,o.z),60)}
  function doAction(id,a){
   if(a.key==='schlafen'&&has(GAME,'sleep')){closeCard();sleepGo();return}
   if(a.choose==='crop'||a.key==='saeen'){openWin('seeds',{id});return}
@@ -773,7 +775,7 @@ const UI=(()=>{
  ACT.give=d=>{const a=WN.arg||{};const r=act(()=>G('enqueue',a.id,a.key||'schenken',{item:d.k}));if(r.ok!==false)closeWin()};
  function winClick(e){const wins=$('wins');if(e.target===wins){closeWin();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
  function winUp(e){const t=e.target.closest('[data-tst]');if(t&&WN){e.stopPropagation();if(!t.classList.contains('off'))admAct(t.dataset);return}const b=e.target.closest('[data-up]');if(!b||!WN)return;e.stopPropagation();const id=b.dataset.up;const c=G('card',id),u=c&&c.upgrade;
-  if(u&&!u.can){toast(u.why||'Noch nicht möglich.');return}const n=U.toastN,r=act(()=>G('upgrade',id));if(r.ok&&U.toastN===n)toast('Ausgebaut auf Stufe '+pick(r.stars,'')+'!','i-stern');renderWin(false)}
+  if(u&&!u.can){toast(u.why||'Noch nicht möglich.');return}const r=act(()=>G('upgrade',id));if(r.ok){bauZeigen(id);return}renderWin(false)}
  function winInput(e){const r=e.target.dataset&&e.target.dataset.r;if(!r||!WN)return;WN.st[r]=+e.target.value;sellUpd()}
 
  /* ---------- BAUEN: Bearbeiten-Modus und Platzieren (Runde 4) ----------
@@ -986,7 +988,7 @@ const UI=(()=>{
   $('card').addEventListener('click',cardClick);
   for(const el of[$('card'),$('wins')])el.addEventListener('pointerdown',()=>{U.down=true});
   addEventListener('pointerup',flush);addEventListener('pointercancel',flush);
-  const wins=$('wins');wins.addEventListener('click',e=>{if(e.target.closest('[data-up]')){winUp(e);return}winClick(e)});wins.addEventListener('input',winInput);
+  const wins=$('wins');wins.addEventListener('click',e=>{if(e.target.closest('[data-up],[data-tst]')){winUp(e);return}winClick(e)});wins.addEventListener('input',winInput);
   $('dlg').addEventListener('click',dlgTap);$('fish').addEventListener('pointerdown',fishTap);
   $('pop').addEventListener('click',e=>{if(e.target.closest('[data-a="ok"]')){const a=POP.after;POP.after=null;nextPop();if(a&&!POP.on)openWin(a)}});
   $('story').addEventListener('click',()=>openWin('story'));$('btn-sleep').addEventListener('click',sleepGo);

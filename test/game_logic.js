@@ -192,7 +192,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o){if(o==='i_'+one)ok(true,'Abschluss-Szene '+o);G.sceneDone(o)}await sleep(2)}
  ok(G.election().promises.find(x=>x.id===one).done,'Versprechen 1 gehalten');
  for(const id of['markt','strasse_hof'])if(!G.invest(id).done){G.investStart(id);G.dev.finishBuild()}
- ok(G.stall().max===(G.card('stand').stars===1?7:9)&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 3 Plätze mehr, Weizen bis 5 Taler');
+ ok(G.stall().max===(G.card('stand').stars===1?8:9)&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 3 Plätze mehr, Weizen bis 5 Taler');
  r=G.kasseGive(100);ok(r.ok&&S.stats.kasse===100,'kasseGive: '+r.msg);
  const k0=S.coins;adv(E,1441);ok(S.coins>k0,'Gemeindekasse zahlt: +'+(S.coins-k0)+' Taler');
  const sz0=(ev.scene||[]).length;adv(E,31*1440);await scenesDone(E,true);ok((ev.scene||[]).slice(sz0).some(x=>/^w_zwischen_/.test(x.id)&&x.lines[0].who==='alfons'),'Zwischenstand von Alfons zur neuen Jahreszeit');
@@ -241,7 +241,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   ok(g.S.lv===T.DATA.maxLv&&g.S.placed.length===0&&g.objects().every(o=>o.state==='ok'),'Testhof: höchstes Level, leer, nichts kaputt');
   const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>(i.vieh||!i.locked)&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
   const r=[];for(const k of['huehner','kuehe','schweine','trueffel','ofen','trueffel']){const b=buyAt(T,k,r.length%4,false);r.push(b.ok)}g.update(.6);ok(r.every(Boolean)&&g.objects().every(o=>o.state==='ok'),'alle Ställe gekauft, auch zweimal');
-  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).stars===2,'Ausbau sofort fertig');for(let i=0;i<3;i++)g.buyTier('t_kuh',k1.id);ok(g.view(k1.id).count===3,'3 Kühe auf Stufe 2');g.adminDo.stufe(k1.id,-1);ok(g.view(k1.id).stars===1&&g.view(k1.id).count===2,'Stufe runter: 2 Kühe passen noch');ok(g.stall().max===4,'Hofladen Stufe 1: 4 Plätze');for(let i=0;i<4;i++)g.adminDo.stufe('stand',1);ok(g.stall().max===12&&g.card('stand').stars===5,'Hofladen Stufe 5: 12 Plätze');const nO=g.objects().length;ok(g.remove(k1.id).ok&&g.objects().length===nO-1,'Entfernen geht im Testhof');
+  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).upgrading&&g.view(k1.id).stars===1,'Ausbau: Baustelle läuft');g.dev.finishBuild();g.update(.6);ok(g.view(k1.id).stars===2,'Ausbau fertig');for(let i=0;i<3;i++)g.buyTier('t_kuh',k1.id);ok(g.view(k1.id).count===3,'3 Kühe auf Stufe 2');g.adminDo.stufe(k1.id,-1);ok(g.view(k1.id).stars===1&&g.view(k1.id).count===2,'Stufe runter: 2 Kühe passen noch');ok(g.stall().max===5,'Hofladen Stufe 1: 5 Plätze');for(let i=0;i<4;i++)g.adminDo.stufe('stand',1);ok(g.stall().max===9&&g.card('stand').stars===5,'Hofladen Stufe 5: 9 Plätze');const nO=g.objects().length;ok(g.remove(k1.id).ok&&g.objects().length===nO-1,'Entfernen geht im Testhof');
   for(const z of['winter','sommer','fruehling','herbst']){const v=T.CORE.now();g.adminDo.season(z);if(T.CORE.time().season!==z||T.CORE.now()<v)ok(false,'Sprung '+z)}g.adminDo.hour(23);ok(Math.floor(T.CORE.time().h)===23&&T.CORE.time().season==='herbst','Jahreszeit und Uhrzeit springen');
   g.dev.save();ok(sa.getItem('hof2-spielstand')===vor&&!!sa.getItem('hof2-testhof'),'normaler Spielstand unberührt');
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
