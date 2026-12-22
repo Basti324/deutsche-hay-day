@@ -178,6 +178,7 @@ const GAME=(()=>{
   S.energy=Math.min(M,S.energy+n);S.eAt=S.energy>=M?t:S.eAt+n*R;return true}
  function spend(e){if(!e)return;const M=DATA.energy.max,was=S.energy>=M;S.energy-=e;if(was&&S.energy<M)S.eAt=now();emit('energy')}
  function tick(quiet){if(!S)return;const t=now();
+  if(CORE.time(t).season==='winter')for(const o of OBJS)if(RUHT[o.type]&&o.state==='ok'&&S.obj[o.id])S.obj[o.id].t0=t;
   // Wunsch von Bastian: Während das Spiel zu ist (Lücke > 15 min), vergehen Wahlkampf und Amtszeit nur mit Viertel-Tempo.
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
@@ -198,8 +199,11 @@ const GAME=(()=>{
  function growMs(o){const T=TY(o),s=S.obj[o.id],base=o.type==='feld'?(o.crop?DATA.crops[o.crop].grow:60):T.grow;return base*1000*T.mul[s.stars-1]}
  function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]}
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
- function prog(o,t){const s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
- function leftS(o,t){const s=S.obj[o.id];return Math.max(0,(s.t0+growMs(o)-t)/1000)}
+ // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
+ const RUHT={apfel:1,kirsche:1,hasel:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
+ function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;return Math.max(0,((120-d)*1440-c.h*60)/CORE.SPEED)}
+ function prog(o,t){const s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
+ function leftS(o,t){const s=S.obj[o.id];if(ruht(o,t))return bisFruehling(t)+growMs(o)/1000;return Math.max(0,(s.t0+growMs(o)-t)/1000)}
  function tierMax(o){const T=TY(o),s=S.obj[o.id];return T.count[s.stars-1]*T.perAnimal}
  function tierTick(o,t){const s=S.obj[o.id],T=TY(o);
   if(locked(o)||o.state!=='ok'){s.last=t;return}
@@ -215,7 +219,7 @@ const GAME=(()=>{
   switch(T.kind){
    case'grow':{const p=prog(o,t);
     if(o.type==='feld')return{type:'feld',crop:o.crop||null,field:!o.crop?'leer':p>=1?'reif':'waechst',stage:!o.crop?0:p>=1?3:p<.12?0:p<.55?1:2,ripe:!!o.crop&&p>=1,locked:L,lv:o.lv||1,stars:s.stars};
-    if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return{type:o.type,ripe:p>=1,fruit:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars};
+    if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return{type:o.type,ripe:p>=1,fruit:Math.floor(p*20)/20,ruht:ruht(o,t),locked:L,lv:o.lv||1,stars:s.stars};
     return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
    case'tier':return{type:o.type,count:T.count[s.stars-1],asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
    case'ofen':{const st=ovenState(o,t);return{type:'ofen',busy:st==='backt',ready:st==='fertig',recipe:s.rec,
@@ -251,7 +255,7 @@ const GAME=(()=>{
   if(locked(o))return{icon:'lock',text:'Lv '+o.lv,ready:false};
   if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false,item:itemOf(o)||null};
   switch(T.kind){
-   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
+   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
    case'tier':if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
     if(s.ready>0)return{icon:'hand',text:null,ready:true,item:T.item};
     return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
@@ -342,7 +346,7 @@ const GAME=(()=>{
  const pendE=()=>G.queue.reduce((a,j)=>a+(j.paid?0:j.energy||0),0);
  const pendY=()=>G.queue.reduce((a,j)=>a+(j.booked?0:j.n||0),0);
  function notReady(o,t){const T=TY(o);
-  if(T.kind==='grow'){const l=fmt(leftS(o,t));if(o.type==='feld')return`${DATA.crops[o.crop].ripe.replace(/ (ist|sind) (erntereif|reif)$/,' $1 noch nicht reif')} – noch ${l}.`;return`${T.grows} – noch ${l}.`}
+  if(T.kind==='grow'){if(ruht(o,t))return`${o.name||T.name} hält Winterruhe. Im Frühling trägt er wieder.`;const l=fmt(leftS(o,t));if(o.type==='feld')return`${DATA.crops[o.crop].ripe.replace(/ (ist|sind) (erntereif|reif)$/,' $1 noch nicht reif')} – noch ${l}.`;return`${T.grows} – noch ${l}.`}
   if(T.kind==='tier'){if(!isDay(t))return`Die ${T.animal} schlafen. Ab 6 Uhr geht’s weiter.`;return`Noch nichts da – in ${fmt(tierLeft(o))} ist es so weit.`}
   return'Das geht gerade nicht.'}
  // Prüft, ob ein Auftrag (jetzt) ausführbar ist. atWork: beim Start der Arbeit (ohne Vormerkungen anderer Aufträge)
@@ -1037,7 +1041,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    case'grow':{if(o.type==='feld'&&!o.crop){c.sub=T.sub;c.status='Das Feld ist leer – was möchtest du säen?';c.icon='saat';
      c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}
     const p=prog(o,t),cr=o.type==='feld'?DATA.crops[o.crop]:null;c.sub=cr?'Ein Feld nur für '+I(o.crop).name:T.sub;c.progress=p;c.left=Math.ceil(leftS(o,t));
-    if(!L)c.status=p>=1?(cr?cr.ripe:T.ripe):(cr?cr.stages[p<.12?0:p<.55?1:2]:T.grows)+' – noch '+fmt(leftS(o,t));break}
+    if(!L&&ruht(o,t))c.status='Winterruhe – im Frühling wächst neues Obst heran.';else if(!L)c.status=p>=1?(cr?cr.ripe:T.ripe):(cr?cr.stages[p<.12?0:p<.55?1:2]:T.grows)+' – noch '+fmt(leftS(o,t));break}
    case'tier':{const cnt=T.count[s.stars-1],day=isDay(t),X=TIERTXT[o.type]||TIERTXT.huehner;c.sub=cnt+' '+(cnt===1?T.one:T.animal)+' · '+T.sub;
     if(!L){const r=s.ready;
      if(r>0){c.status=X.n(r);if(r>=tierMax(o))c.status=day?X.fullDay:X.full;if(!day)c.status+=X.night}
@@ -1088,7 +1092,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function gems(){if(!S)return 0;if(S.gems==null)S.gems=GEM.start;return S.gems}
  // Restzeit eines Objekts in Sekunden + Art der Wartezeit
  function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
-  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'){const l=leftS(o,t);if(l>0)return['grow',l]}
+  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'&&!ruht(o,t)){const l=leftS(o,t);if(l>0)return['grow',l]}
   if(T.kind==='tier'&&o.state==='ok'&&isDay(t)&&s.ready<tierMax(o)){const l=tierLeft(o);if(l>0)return['tier',l]}
   if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
   if(T.kind==='ofen'&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
