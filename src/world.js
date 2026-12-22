@@ -701,12 +701,23 @@ diffuseColor.rgb*=col;`)};
   let g;if(Math.abs(lx)/(w0/2)>=Math.abs(lz)/(d0/2))g=lx>0?0:2;else g=lz<0?1:3;
   const a=g*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),gz=lx*sa+lz*ca,D=g%2?w0:d0;return[g,Math.round(cl(gz,-D/2+1.2,D/2-1.2)*2)/2]}
  // OBSTBÄUME: Stamm + Äste (Gehölz), Krone (Obstkronen-Material), Früchte als Instanzen
+ // Blätterkrone: Auf die Laubkugeln kommen viele einzelne Blätter, die nach außen zeigen. So bekommt der Baum einen blättrigen Umriss statt glatter Bälle
+ const _LQ=new THREE.Quaternion(),_LZ=new THREE.Vector3(0,0,1),_LN=new THREE.Vector3(),_LM=new THREE.Matrix4(),_LS=new THREE.Vector3(),_LP=new THREE.Vector3(),_LR=new THREE.Quaternion();
+ function leafGeo(){const g=new THREE.BufferGeometry();const P=[[-.5,.42,0],[0,0,.0],[0,.5,.1],[.5,.42,0],[0,1,-.06]];const I=[0,1,2, 1,3,2, 0,2,4, 2,3,4];const a=[];for(const i of I)a.push(...P[i]);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));g.computeVertexNormals();return g}
+ const _LT=new THREE.Vector3(),_LB=new THREE.Vector3(),_LD=new THREE.Vector3();
+ function leafCrown(K,cr,sd,tints,per=62,size=1){seed(sd*17+5);for(let c=0;c<cr.length;c++){const[r,cx,cy,cz]=cr[c],n=Math.round(per*r*r);
+   for(let i=0;i<n;i++){const u=1-2*(i+.5)/n,ph=i*2.39996+c*1.7,rr=Math.sqrt(1-u*u),nx=Math.cos(ph)*rr,ny=u,nz=Math.sin(ph)*rr;if(ny<-.62)continue;
+    const px=cx+nx*r*.97,py=cy+ny*r*.88,pz=cz+nz*r*.97;let hid=false;for(let o=0;o<cr.length;o++){if(o===c)continue;const q=cr[o];if(Math.hypot(px-q[1],(py-q[2])/.9,pz-q[3])<q[0]*.86){hid=true;break}}if(hid)continue;
+    _LN.set(nx,ny,nz);_LD.set((rnd()-.5)*.9,-1,(rnd()-.5)*.9);_LT.copy(_LD).addScaledVector(_LN,-_LD.dot(_LN));if(_LT.lengthSq()<.02)_LT.set(1,0,0);_LT.normalize();
+    const ti=.35+rnd()*.35,cs=Math.cos(ti),sn=Math.sin(ti);_LD.copy(_LT).multiplyScalar(cs).addScaledVector(_LN,sn);_LN.multiplyScalar(cs).addScaledVector(_LT,-sn);_LB.crossVectors(_LD,_LN);
+    const w=size*(.2+rnd()*.07),l=size*(.4+rnd()*.16);_LM.makeBasis(_LB.multiplyScalar(w),_LD.multiplyScalar(l),_LN);_LM.setPosition(px,py+.08,pz);
+    const g=leafGeo();g.applyMatrix4(_LM);const t=tints[(i*7+c)%tints.length],k=.82+rnd()*.3+ny*.1;K.g(g,C.lf,0,0,0,0,0,0,1,1,1,t.map(v=>v*k))}}}
  function bApfel(X,sd){const T=XT(X),K=XK(X);seed(sd*3+1);T.cyl(.27,.46,.4,C.wd2,0,0,0,10,.95);T.cylC(.23,.28,.9,C.wd2,.04,.8,0,0,0,-.08,10,1);T.cylC(.2,.24,.75,C.wd2,.03,1.5,.02,.05,0,.1,10,1.03);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.38,.08,Math.sin(i*1.6+.4)*.38,0,-(i*1.6+.4),-.3,.92,.07);
   for(const[a,l,t]of[[.4,1.1,.7],[2.4,1,.8],[4.3,.9,.6]])T.cylC(.08,.13,l,C.wd2,Math.cos(a)*.3,1.7+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,1);
   const cr=[[1.32,0,2.95,0],[1.05,.95,2.6,.45],[1,-.92,2.65,-.3],[.95,.18,3.68,.1],[.9,-.38,2.48,.9],[.86,.52,3.18,-.78],[.8,-.15,2.5,-.92]];
-  cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.9,1,[[.86,1,.8],[.95,1.08,.84],[.8,.94,.75]][i%3],.09,i+sd,2));K.blob(.62,C.lf,0,2.15,0,1.6,.5,1.6,[.74,.88,.7],.1,9,2);
-  for(const[x,y,z]of[[.1,4.25,.15],[-.55,3.55,.5],[.8,3.4,.3],[-.2,3.3,-.75]])K.blob(.52,C.lf,x,y,z,1.15,.6,1.1,[1.05,1.17,.86],.1,x*9+sd,2);
-  const ap=[];for(let i=0;i<16;i++){const a=i*2.4+rnd()*.4,b=-.25+rnd()*.75,[r,cx,cy,cz]=cr[i%cr.length];ap.push([cx+Math.cos(a)*r*Math.cos(b)*.98,cy+Math.sin(b)*r*.84,cz+Math.sin(a)*r*Math.cos(b)*.98])}
+  cr.forEach(([r,x,y,z],i)=>K.blob(r*.95,C.lf,x,y,z,1,.9,1,[[.7,.86,.66],[.76,.92,.7],[.66,.82,.63]][i%3],.09,i+sd,2));K.blob(.62,C.lf,0,2.15,0,1.6,.5,1.6,[.62,.78,.6],.1,9,2);
+  leafCrown(K,cr,sd,[[.9,1.08,.8],[1.02,1.18,.86],[.82,1,.76],[1.08,1.22,.9]]);
+  const ap=[];for(let i=0;i<26;i++){const a=i*2.4+rnd()*.4,b=-.35+rnd()*.95,[r,cx,cy,cz]=cr[i%cr.length];ap.push([cx+Math.cos(a)*r*Math.cos(b)*1.04,cy+Math.sin(b)*r*.9,cz+Math.sin(a)*r*Math.cos(b)*1.04])}
   X.fx.fruit={kind:'apfel',pts:ap,ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.2,amt:.5})}
  function bHasel(X,sd){const T=XT(X),K=XK(X);seed(sd+7);for(let i=0;i<9;i++){const a=i*.7+rnd()*.3,t=.25+rnd()*.25,l=1.8+rnd()*.8;T.cylC(.035,.06,l,C.wd2,Math.cos(a)*(.15+l*t*.5),l*.48,Math.sin(a)*(.15+l*t*.5),Math.sin(a)*t,0,-Math.cos(a)*t,5,[.95,.85,.75])}
   const cr=[[.95,0,1.7,0],[.75,.7,1.35,.35],[.75,-.65,1.4,-.2],[.7,.1,2.3,-.1],[.6,-.3,1.2,.7],[.65,.5,1.9,-.55]];cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.9,1,[1.05,.95,1.1][i%3],.2,i+3));
@@ -716,7 +727,7 @@ diffuseColor.rgb*=col;`)};
  function bKirsche(X,sd){const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
   for(const[a,l,t]of[[.9,1.2,.75],[3,1.1,.7],[5,1,.65]])T.cylC(.07,.12,l,C.wd2,Math.cos(a)*.3,1.9+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,bk);
   const cr=[[1.25,0,3,0],[.95,.8,2.75,.45],[.95,-.8,2.8,-.25],[.85,.1,3.7,.05],[.8,-.3,2.6,.75],[.75,.45,3.3,-.7]];
-  cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.92,1,[[.8,.96,.78],[.88,1.03,.82],[.74,.9,.72]][i%3],.09,i+sd+20,2));for(const[x,y,z]of[[.05,4.3,.1],[-.5,3.65,.45],[.75,3.5,.2]])K.blob(.48,C.lf,x,y,z,1.15,.6,1.1,[.98,1.12,.84],.1,x*7+sd,2);T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);
+  cr.forEach(([r,x,y,z],i)=>K.blob(r*.95,C.lf,x,y,z,1,.92,1,[[.64,.82,.64],[.7,.88,.68],[.6,.78,.6]][i%3],.09,i+sd+20,2));leafCrown(K,cr,sd+40,[[.8,1,.78],[.9,1.1,.84],[.74,.94,.72],[.96,1.14,.86]]);T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);
   const pts=[];for(let i=0;i<18;i++){const a=i*2.3+rnd()*.4,b=-.3+rnd()*.8,[r,cx,cy,cz]=cr[i%cr.length];pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
   X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=4.5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // DEKO zum Kaufen
@@ -1303,7 +1314,7 @@ diffuseColor.rgb*=col;`)};
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function buildDyn(){const M=W.mats;
   for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
-  dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,64,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);dyn('beere',geoBerry(),M.base,40,'wald',true);
+  dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);dyn('beere',geoBerry(),M.base,40,'wald',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');dyn('brot',geoLoaf(),M.base,4,'hof');dyn('pilz',geoMush(),M.world,8,'wald');
   dyn('logR',geoLogR(),M.world,6,'wald').m.castShadow=true;dyn('logS',geoLogS(),M.world,6,'wald').m.castShadow=true;dyn('kiste',geoCrate(),M.base,6,'hof');dyn('ware',geoHeap(),M.base,6,'hof',true)}
