@@ -580,9 +580,9 @@ function avatarGo(area,x,z){if(!ready)return Promise.resolve(false);wake();const
   // Weite Wege: Die Figur springt mit einem „Plopp“ bis kurz vors Ziel und läuft nur die letzten Schritte.
   {const P=m.path,n=m.pn;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);
    if(L>TELE_MIN*CFG.scale){let rest=TELE_REST*CFG.scale,jx=P[0],jz=P[1];for(let i=n-1;i>0;i--){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d>=rest){const k=rest/(d||1);jx=bx+(ax-bx)*k;jz=bz+(az-bz)*k;break}rest-=d;jx=ax;jz=az}
-    const H=AV.H,yaw=Math.atan2(x-jx,z-jz);m.x=jx;m.z=jz;m.v=0;m.yaw=m.tyaw=yaw;const D=DOG.H.m,k=1.1*CFG.scale;D.x=jx-Math.sin(yaw)*k;D.z=jz-Math.cos(yaw)*k;D.yaw=yaw;D.moving=false;trailReset();
-    const t0=performance.now(),s0=H.s||CFG.scale,pop=()=>{const u=Math.min(1,(performance.now()-t0)/260);if(SL.mode)return;H.grp.scale.setScalar(s0*(.25+.75*u+.18*Math.sin(u*Math.PI)));if(u<1)requestAnimationFrame(pop)};pop();
-    try{CORE.emit('teleport',{x:jx,z:jz})}catch(e){}
+    const H=AV.H,yaw=Math.atan2(x-jx,z-jz),fx0=m.x,fz0=m.z;m.x=jx;m.z=jz;m.v=0;m.yaw=m.tyaw=yaw;const D=DOG.H.m,k=1.1*CFG.scale;D.x=jx-Math.sin(yaw)*k;D.z=jz-Math.cos(yaw)*k;D.yaw=yaw;D.moving=false;trailReset();
+    const t0=performance.now(),s0=H.s||CFG.scale,pop=()=>{const u=Math.min(1,Math.max(0,(performance.now()-t0-140)/300));if(SL.mode)return;H.grp.scale.setScalar(Math.max(.001,s0*(u+.22*Math.sin(u*Math.PI))));if(u<1)requestAnimationFrame(pop)};pop();
+    try{CORE.emit('teleport',{from:[fx0,fz0],to:[jx,jz]})}catch(e){}
     if(!moverGo(m,x,z,false)){res(true);return}}}
   AV.res=res})}
 // Arbeitsnamen aus GAME/DATA, die auf vorhandene Bewegungen abgebildet werden

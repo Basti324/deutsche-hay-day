@@ -51,7 +51,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  ok(st.getItem('hof2-spielstand')===null,'Startdaten werden beim Laden NICHT gespeichert');
 
  console.log('\n2) Geschichte: erste Szenen');
- G.update(.6);let sc=(ev.scene||[])[0];ok(sc&&sc.id==='k1_ankunft'&&sc.chapter&&sc.chapter.title&&sc.lines.length>=2,"'scene' k1_ankunft mit Kapitel „"+(sc&&sc.chapter&&sc.chapter.title)+"“");
+ G.update(.6);let sc=(ev.scene||[])[0];ok(sc&&sc.id==='k1_ankunft'&&!sc.chapter&&sc.lines.length>=2,"'scene' k1_ankunft ohne Kapitel");
  ok(sc.lines.some(l=>l.who==='erzaehler'&&l.name==='')&&sc.lines.some(l=>l.who==='alfons'&&l.name==='Alfons'),'Sprecher-Namen (Erzähler leer, Alfons)');
  G.update(.6);ok((ev.scene||[]).length===1,'nie zwei Szenen zugleich (wartet auf sceneDone)');
  G.sceneDone('k1_ankunft');await sleep(5);G.update(.6);sc=ev.scene[ev.scene.length-1];ok(sc.id==='e_saeen'&&sc.task,'nächste Szene e_saeen mit Aufgabe: '+(sc.task&&sc.task.text));

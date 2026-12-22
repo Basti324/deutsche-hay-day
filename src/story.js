@@ -117,7 +117,7 @@ const STORY=(()=>{
     H('Dafür musst du oft genug geerntet haben, dat richtige Level haben und Taler hinlegen.'),
     H('Der Ausbau braucht auch seine Bauzeit, aber du kannst derweil ganz normal weiterernten.'),
     H('Danach gibt’s mehr Ertrag oder et geht schneller. Fünf Sterne sind dat höchste der Gefühle.')]},
-  {id:'k2_bruecke',chapter:2,when:{level:3,after:'k2_dorf'},once:true,lines:[
+  {id:'k2_bruecke',chapter:2,when:{level:3},once:true,lines:[
     H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
     H('Mit Holz und ein paar Talern kriegst du die wieder hin. Dat wär wat fürs ganze Dorf.')],
    task:{text:'Repariere die Brücke über den Bach',goal:{repaired:'bruecke'}}},
@@ -162,7 +162,7 @@ const STORY=(()=>{
     A('Sechs Jahre hab ich dat nicht mehr gerochen. Getz hab ich wat im Auge. Mehl wahrscheinlich.','verlegen'),
     H('Wenn die Änne wieder backen könnt … ich würd jeden Morgen um sechs vor der Tür stehen.')],
    task:{text:'Erreiche Level 5',goal:{level:5}},reward:{taler:20,xp:5}},
-  {id:'e_projekte',chapter:3,when:{level:5,after:'k3_brot'},once:true,lines:[
+  {id:'e_projekte',chapter:3,when:{level:5},once:true,lines:[
     B('Ich hab mit Änne geredet. Die Gemeindekasse is leer, aber wenn alle anpacken, kriegen wir den Ofen neu gemauert.'),
     B('Dat nennen wir ein Dorfprojekt. Geh zur Bäckerei im Dorf, da steht, wat gebraucht wird.'),
     B('Du lieferst Waren und Taler ab, so viel du grad hast. Wenn alles da is, wird gebaut. Dat dauert ’n Weilchen.'),
@@ -194,10 +194,10 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
 
   // ===== Kapitel 5 – Licht in der „Linde“ (Level 8–9) =====
-  {id:'k5_start',chapter:5,when:{level:8,project:'baeckerei'},once:true,lines:[
+  {id:'k5_start',chapter:5,when:{level:8},once:true,lines:[
     J('Hömma, ich muss mit dir reden. Die „Linde“ steht seit neun Jahren dunkel. Seit dem letzten Schützenfest.'),
     J('Die Zapfanlage is hin, die Küche auch. Aber die Theke – die Theke is noch erstklassig.'),
-    B('Bei der Bäckerei hat et geklappt. Machen wir aus der „Linde“ dat nächste Dorfprojekt.'),
+    B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
     J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
    task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
   {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
@@ -217,7 +217,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
 
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
-  {id:'k6_ruecktritt',chapter:6,when:{level:10,project:'kneipe'},once:true,lines:[
+  {id:'k6_ruecktritt',chapter:6,when:{level:10},once:true,lines:[
     B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
     B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Hövelkamp wählt einen neuen Bürgermeister.'),
     D('Und wer soll das machen?'),

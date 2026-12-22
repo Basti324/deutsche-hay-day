@@ -5,6 +5,7 @@ const LIFE=(()=>{
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
  const NB=10,NV=7,NS=3,NP=46,NF=26,NG=7;     // … NG = Gartenvögel am Boden (Spatz, Rotkehlchen, Amsel, Blaumeise)                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
  let MVb=null,MVw=null,MSh=null;
+ let MT=null;const NT=30,tp=[];
  let MG=null;const gb=[],flock={x:0,z:0,t:0};
  let MB=null,MV=null,MP=null,MF=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
  const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[],fly=[];
@@ -67,7 +68,7 @@ const LIFE=(()=>{
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();makeTex();
   MB=cloud(TX.bf,NB*2,BPAT.length);{const G=birdGeo();MVb=solid(G.body,NV+NS);MVw=solid(G.wing,(NV+NS)*2)}
-  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MG=cloud(TX.gb,NG,4);
+  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MT=cloud(TX.glow,NT,1,{add:true});for(let i=0;i<NT;i++)tp.push({t:9,d:1,x:0,y:0,z:0,vx:0,vy:0,vz:0,s:.3,c:0xffffff});MG=cloud(TX.gb,NG,4);
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
@@ -93,7 +94,7 @@ const LIFE=(()=>{
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -105,6 +106,9 @@ const LIFE=(()=>{
    const want=Math.atan2(dx,dz);let dh=want-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*2.2)+Math.sin(T*3+f.ph)*dt*1.8;
    f.x+=Math.sin(f.h)*2.2*dt;f.z+=Math.cos(f.h)*2.2*dt;f.y+=((1.2+Math.sin(T*2.1+f.ph)*.55+Math.sin(T*8+f.ph)*.1)-f.y)*Math.min(1,dt*4);
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
+  // Funken beim Sprung der Figur: ein Kranz steigt am alten Platz auf, einer sprüht am neuen auseinander
+  for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
+  MT.instanceMatrix.needsUpdate=true;if(MT.instanceColor)MT.instanceColor.needsUpdate=true;
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
   bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
   for(let k=0;k<NV;k++){if(bird.t>-900||k>4){hideBird(k);continue}
@@ -203,7 +207,7 @@ const LIFE=(()=>{
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
   if(snd.flock){snd.flock=0;for(let i=0;i<3;i++)tone(1900,1500,.12,.03,'sine',i*.3)}}
  function hooks(){addEventListener('pointerdown',()=>{audio();if(AC&&AC.state==='suspended')AC.resume()},{passive:true});
-  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',()=>play('pop'));CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
+  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',e=>{play('pop');if(!MT||!e||!e.from)return;let n=0;const burst=(p,cnt,up,del)=>{for(let j=0;j<cnt&&n<NT;j++,n++){const q=tp[n],a=j/cnt*6.283+rnd(-.3,.3),r=rnd(.5,1.1);q.t=-del-rnd(0,.08);q.d=rnd(.45,.75);q.x=p[0]+Math.cos(a)*r*.4;q.z=p[1]+Math.sin(a)*r*.4;q.y=rnd(.2,1.6);q.vx=Math.cos(a)*r*1.6;q.vz=Math.sin(a)*r*1.6;q.vy=up*rnd(.8,2.2);q.s=rnd(.3,.6);q.c=j%3?0xffe08a:0xffffff}};burst(e.from,12,2.2,0);burst(e.to,18,1.2,.14)});CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
   CORE.on('coins',()=>{const n=performance.now();if(n-lastCoin>400){lastCoin=n;play('coin')}});CORE.on('objs',d=>{if(d&&d.added&&d.added.length&&d.added.length<3)play('build')});
   CORE.on('job:start',d=>{if(d&&/repar|bau/.test(d.kind||d.key||d.act||''))play('hammer')})}
  hooks();

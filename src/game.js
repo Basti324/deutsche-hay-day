@@ -711,7 +711,7 @@ const GAME=(()=>{
  function chapterOf(id){const st=SY();return st&&st.chapters?st.chapters.find(c=>c.id===id)||null:null}
  function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
   const lines=(sc.lines||[]).map(l=>({who:l.who,name:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null}));
-  const ch=sc.chapter!=null&&sc.chapter!==S.story.chapter&&!sc.side?chapterOf(sc.chapter):null;
+  const ch=null;   // keine Kapitel mehr: alles läuft über das Level
   emit('scene',{id:sc.id,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
  function storyTick(){if(!S||sOpen||G.queue.some(j=>j.state==='work'))return;
   const tk=S.story.task;if(tk&&!tk.done&&condOk(tk.goal)){tk.done=true;toast('Aufgabe geschafft: '+tk.text);emit('story')}
@@ -738,7 +738,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  const projS=id=>S.proj[id]||(S.proj[id]={given:{},taler:0,st:'offen',bs:0,be:0});
  const projDone=id=>!!(S&&S.proj[id]&&S.proj[id].st==='done');
  function project(id){if(!S)return null;const d=projDef(id);if(!d)return null;const s=projS(id),t=now();
-  const lockLv=S.lv<d.lv,lockAfter=d.after&&!projDone(d.after),state=s.st!=='offen'?s.st:(lockLv||lockAfter?'gesperrt':'offen');
+  const lockLv=S.lv<d.lv,lockAfter=false,state=s.st!=='offen'?s.st:(lockLv||lockAfter?'gesperrt':'offen');
   const items=Object.keys(d.items).map(k=>({item:k,name:I(k).name,need:d.items[k],given:s.given[k]||0,have:have(k)}));
   const can=state==='offen'&&(items.some(x=>x.given<x.need&&x.have>0)||(s.taler<d.taler&&S.coins>0));
   return{id,name:d.name,desc:d.desc||'',npc:d.npc,lv:d.lv,state,locked:state==='gesperrt',why:lockLv?'Ab Level '+d.lv:lockAfter?`Erst die ${projDef(d.after).name} fertig machen`:null,

@@ -1605,7 +1605,7 @@ const STORY=(()=>{
     H('Dafür musst du oft genug geerntet haben, dat richtige Level haben und Taler hinlegen.'),
     H('Der Ausbau braucht auch seine Bauzeit, aber du kannst derweil ganz normal weiterernten.'),
     H('Danach gibt’s mehr Ertrag oder et geht schneller. Fünf Sterne sind dat höchste der Gefühle.')]},
-  {id:'k2_bruecke',chapter:2,when:{level:3,after:'k2_dorf'},once:true,lines:[
+  {id:'k2_bruecke',chapter:2,when:{level:3},once:true,lines:[
     H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
     H('Mit Holz und ein paar Talern kriegst du die wieder hin. Dat wär wat fürs ganze Dorf.')],
    task:{text:'Repariere die Brücke über den Bach',goal:{repaired:'bruecke'}}},
@@ -1650,7 +1650,7 @@ const STORY=(()=>{
     A('Sechs Jahre hab ich dat nicht mehr gerochen. Getz hab ich wat im Auge. Mehl wahrscheinlich.','verlegen'),
     H('Wenn die Änne wieder backen könnt … ich würd jeden Morgen um sechs vor der Tür stehen.')],
    task:{text:'Erreiche Level 5',goal:{level:5}},reward:{taler:20,xp:5}},
-  {id:'e_projekte',chapter:3,when:{level:5,after:'k3_brot'},once:true,lines:[
+  {id:'e_projekte',chapter:3,when:{level:5},once:true,lines:[
     B('Ich hab mit Änne geredet. Die Gemeindekasse is leer, aber wenn alle anpacken, kriegen wir den Ofen neu gemauert.'),
     B('Dat nennen wir ein Dorfprojekt. Geh zur Bäckerei im Dorf, da steht, wat gebraucht wird.'),
     B('Du lieferst Waren und Taler ab, so viel du grad hast. Wenn alles da is, wird gebaut. Dat dauert ’n Weilchen.'),
@@ -1682,10 +1682,10 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
 
   // ===== Kapitel 5 – Licht in der „Linde“ (Level 8–9) =====
-  {id:'k5_start',chapter:5,when:{level:8,project:'baeckerei'},once:true,lines:[
+  {id:'k5_start',chapter:5,when:{level:8},once:true,lines:[
     J('Hömma, ich muss mit dir reden. Die „Linde“ steht seit neun Jahren dunkel. Seit dem letzten Schützenfest.'),
     J('Die Zapfanlage is hin, die Küche auch. Aber die Theke – die Theke is noch erstklassig.'),
-    B('Bei der Bäckerei hat et geklappt. Machen wir aus der „Linde“ dat nächste Dorfprojekt.'),
+    B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
     J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
    task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
   {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
@@ -1705,7 +1705,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
 
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
-  {id:'k6_ruecktritt',chapter:6,when:{level:10,project:'kneipe'},once:true,lines:[
+  {id:'k6_ruecktritt',chapter:6,when:{level:10},once:true,lines:[
     B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
     B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Hövelkamp wählt einen neuen Bürgermeister.'),
     D('Und wer soll das machen?'),
@@ -4309,9 +4309,9 @@ function avatarGo(area,x,z){if(!ready)return Promise.resolve(false);wake();const
   // Weite Wege: Die Figur springt mit einem „Plopp“ bis kurz vors Ziel und läuft nur die letzten Schritte.
   {const P=m.path,n=m.pn;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);
    if(L>TELE_MIN*CFG.scale){let rest=TELE_REST*CFG.scale,jx=P[0],jz=P[1];for(let i=n-1;i>0;i--){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d>=rest){const k=rest/(d||1);jx=bx+(ax-bx)*k;jz=bz+(az-bz)*k;break}rest-=d;jx=ax;jz=az}
-    const H=AV.H,yaw=Math.atan2(x-jx,z-jz);m.x=jx;m.z=jz;m.v=0;m.yaw=m.tyaw=yaw;const D=DOG.H.m,k=1.1*CFG.scale;D.x=jx-Math.sin(yaw)*k;D.z=jz-Math.cos(yaw)*k;D.yaw=yaw;D.moving=false;trailReset();
-    const t0=performance.now(),s0=H.s||CFG.scale,pop=()=>{const u=Math.min(1,(performance.now()-t0)/260);if(SL.mode)return;H.grp.scale.setScalar(s0*(.25+.75*u+.18*Math.sin(u*Math.PI)));if(u<1)requestAnimationFrame(pop)};pop();
-    try{CORE.emit('teleport',{x:jx,z:jz})}catch(e){}
+    const H=AV.H,yaw=Math.atan2(x-jx,z-jz),fx0=m.x,fz0=m.z;m.x=jx;m.z=jz;m.v=0;m.yaw=m.tyaw=yaw;const D=DOG.H.m,k=1.1*CFG.scale;D.x=jx-Math.sin(yaw)*k;D.z=jz-Math.cos(yaw)*k;D.yaw=yaw;D.moving=false;trailReset();
+    const t0=performance.now(),s0=H.s||CFG.scale,pop=()=>{const u=Math.min(1,Math.max(0,(performance.now()-t0-140)/300));if(SL.mode)return;H.grp.scale.setScalar(Math.max(.001,s0*(u+.22*Math.sin(u*Math.PI))));if(u<1)requestAnimationFrame(pop)};pop();
+    try{CORE.emit('teleport',{from:[fx0,fz0],to:[jx,jz]})}catch(e){}
     if(!moverGo(m,x,z,false)){res(true);return}}}
   AV.res=res})}
 // Arbeitsnamen aus GAME/DATA, die auf vorhandene Bewegungen abgebildet werden
@@ -5460,7 +5460,7 @@ const GAME=(()=>{
  function chapterOf(id){const st=SY();return st&&st.chapters?st.chapters.find(c=>c.id===id)||null:null}
  function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
   const lines=(sc.lines||[]).map(l=>({who:l.who,name:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null}));
-  const ch=sc.chapter!=null&&sc.chapter!==S.story.chapter&&!sc.side?chapterOf(sc.chapter):null;
+  const ch=null;   // keine Kapitel mehr: alles läuft über das Level
   emit('scene',{id:sc.id,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
  function storyTick(){if(!S||sOpen||G.queue.some(j=>j.state==='work'))return;
   const tk=S.story.task;if(tk&&!tk.done&&condOk(tk.goal)){tk.done=true;toast('Aufgabe geschafft: '+tk.text);emit('story')}
@@ -5487,7 +5487,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  const projS=id=>S.proj[id]||(S.proj[id]={given:{},taler:0,st:'offen',bs:0,be:0});
  const projDone=id=>!!(S&&S.proj[id]&&S.proj[id].st==='done');
  function project(id){if(!S)return null;const d=projDef(id);if(!d)return null;const s=projS(id),t=now();
-  const lockLv=S.lv<d.lv,lockAfter=d.after&&!projDone(d.after),state=s.st!=='offen'?s.st:(lockLv||lockAfter?'gesperrt':'offen');
+  const lockLv=S.lv<d.lv,lockAfter=false,state=s.st!=='offen'?s.st:(lockLv||lockAfter?'gesperrt':'offen');
   const items=Object.keys(d.items).map(k=>({item:k,name:I(k).name,need:d.items[k],given:s.given[k]||0,have:have(k)}));
   const can=state==='offen'&&(items.some(x=>x.given<x.need&&x.have>0)||(s.taler<d.taler&&S.coins>0));
   return{id,name:d.name,desc:d.desc||'',npc:d.npc,lv:d.lv,state,locked:state==='gesperrt',why:lockLv?'Ab Level '+d.lv:lockAfter?`Erst die ${projDef(d.after).name} fertig machen`:null,
@@ -6096,8 +6096,8 @@ const UI=(()=>{
   let pr=task.progress!=null?task.progress:(d.progress&&d.progress.need!=null?d.progress:null);if(pr&&typeof pr==='object')pr=+pr.need>0?+pr.have/+pr.need:null;else pr=pr==null?null:+pr;
   return{ch,task,pr:pr==null?null:clamp(pr,0,1),raw:d}}
  function storyTick(force){const el=$('story');if(!el)return;const d=storyData();if(!d||!d.task.text){if(!el.hidden){el.hidden=true;zoneRefresh();fitQueue()}return}
-  const k=JSON.stringify([d.ch.n,d.ch.title,d.task.text,d.task.done,d.pr]);if(k===H.story&&!force)return;H.story=k;
-  $('st-chap').textContent=(d.ch.n?'Kapitel '+d.ch.n+(d.ch.title?' – ':''):'')+(d.ch.title||'');$('st-task').textContent=d.task.text;
+  const k=JSON.stringify([d.task.text,d.task.done,d.pr]);if(k===H.story&&!force)return;H.story=k;
+  $('st-chap').textContent='Aufgabe';$('st-task').textContent=d.task.text;
   const f=$('st-fill');f.parentNode.hidden=d.pr==null;if(d.pr!=null)f.style.width=(d.pr*100).toFixed(0)+'%';el.classList.toggle('done',!!d.task.done);
   if(el.hidden){el.hidden=false;setTimeout(()=>{zoneRefresh();fitQueue()},30)}}
  // Schlafen: Mond-Knopf ab 21 Uhr (bis 5:59), wenn GAME.canSleep es erlaubt; 'sleep' → Abblende „Gute Nacht“ / „Guten Morgen“
@@ -6507,12 +6507,11 @@ const UI=(()=>{
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
  ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
- WINS.story=()=>{const d=storyData()||{ch:{},task:{}},L=((typeof STORY!=='undefined'&&STORY.chapters)||(d.raw&&d.raw.chapters)||[]).map((c,i)=>Object.assign({n:i+1},c));
-  const cur=L.findIndex(c=>c.id===d.ch.id||(d.ch.n&&c.n===d.ch.n));
-  return{title:'Geschichte',sub:'Hövelkamp wieder lebendig machen',icon:ic('i-buch'),cls:'mid',
+ const LVPLAN=[[1,'Felder bestellen, Kotten und Scheune reparieren'],[2,'Auftragsbrett und Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
+ WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
+  return{title:'Aufgaben',sub:'Mit jedem Level kommt Neues dazu',icon:ic('i-buch'),cls:'mid',
    body:(d.task.text?`<div class="st-cur"><small>Jetzt dran</small><b>${esc(d.task.text)}</b>${d.pr!=null?`<span class="bar"><i style="width:${(d.pr*100).toFixed(0)}%"></i></span>`:''}</div>`:'')+
-    (L.length?`<ol class="chaps">${L.map((c,i)=>{const st=cur<0?'':i<cur?'done':i===cur?'cur':'next';
-     return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):c.n}</span><div><b>${esc(c.title||'')}</b>${st!=='next'&&c.intro?`<small>${esc(c.intro)}</small>`:st==='next'?'<small>Noch verborgen …</small>':''}</div></li>`}).join('')}</ol>`:'<div class="empty">Die Geschichte beginnt gleich.</div>')}};
+    `<ol class="chaps">${LVPLAN.map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
  // --- Säen (wenn GAME nur eine Aktion mit Sortenwahl liefert) ---
  WINS.seeds=a=>{const id=a&&a.id,c=G('card',id)||{},acts=(c.actions||[]).filter(x=>/^saeen:/.test(x.key));
   const list=acts.length?acts.map(x=>({k:x.key.slice(6),key:x.key,off:x.enabled===false,why:x.why,pr:+pick(x.need&&x.need.taler,x.price,0)})):
@@ -6852,6 +6851,7 @@ const LIFE=(()=>{
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
  const NB=10,NV=7,NS=3,NP=46,NF=26,NG=7;     // … NG = Gartenvögel am Boden (Spatz, Rotkehlchen, Amsel, Blaumeise)                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
  let MVb=null,MVw=null,MSh=null;
+ let MT=null;const NT=30,tp=[];
  let MG=null;const gb=[],flock={x:0,z:0,t:0};
  let MB=null,MV=null,MP=null,MF=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
  const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[],fly=[];
@@ -6914,7 +6914,7 @@ const LIFE=(()=>{
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();makeTex();
   MB=cloud(TX.bf,NB*2,BPAT.length);{const G=birdGeo();MVb=solid(G.body,NV+NS);MVw=solid(G.wing,(NV+NS)*2)}
-  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MG=cloud(TX.gb,NG,4);
+  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MT=cloud(TX.glow,NT,1,{add:true});for(let i=0;i<NT;i++)tp.push({t:9,d:1,x:0,y:0,z:0,vx:0,vy:0,vz:0,s:.3,c:0xffffff});MG=cloud(TX.gb,NG,4);
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
@@ -6940,7 +6940,7 @@ const LIFE=(()=>{
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -6952,6 +6952,9 @@ const LIFE=(()=>{
    const want=Math.atan2(dx,dz);let dh=want-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*2.2)+Math.sin(T*3+f.ph)*dt*1.8;
    f.x+=Math.sin(f.h)*2.2*dt;f.z+=Math.cos(f.h)*2.2*dt;f.y+=((1.2+Math.sin(T*2.1+f.ph)*.55+Math.sin(T*8+f.ph)*.1)-f.y)*Math.min(1,dt*4);
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
+  // Funken beim Sprung der Figur: ein Kranz steigt am alten Platz auf, einer sprüht am neuen auseinander
+  for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
+  MT.instanceMatrix.needsUpdate=true;if(MT.instanceColor)MT.instanceColor.needsUpdate=true;
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
   bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
   for(let k=0;k<NV;k++){if(bird.t>-900||k>4){hideBird(k);continue}
@@ -7050,7 +7053,7 @@ const LIFE=(()=>{
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
   if(snd.flock){snd.flock=0;for(let i=0;i<3;i++)tone(1900,1500,.12,.03,'sine',i*.3)}}
  function hooks(){addEventListener('pointerdown',()=>{audio();if(AC&&AC.state==='suspended')AC.resume()},{passive:true});
-  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',()=>play('pop'));CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
+  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',e=>{play('pop');if(!MT||!e||!e.from)return;let n=0;const burst=(p,cnt,up,del)=>{for(let j=0;j<cnt&&n<NT;j++,n++){const q=tp[n],a=j/cnt*6.283+rnd(-.3,.3),r=rnd(.5,1.1);q.t=-del-rnd(0,.08);q.d=rnd(.45,.75);q.x=p[0]+Math.cos(a)*r*.4;q.z=p[1]+Math.sin(a)*r*.4;q.y=rnd(.2,1.6);q.vx=Math.cos(a)*r*1.6;q.vz=Math.sin(a)*r*1.6;q.vy=up*rnd(.8,2.2);q.s=rnd(.3,.6);q.c=j%3?0xffe08a:0xffffff}};burst(e.from,12,2.2,0);burst(e.to,18,1.2,.14)});CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
   CORE.on('coins',()=>{const n=performance.now();if(n-lastCoin>400){lastCoin=n;play('coin')}});CORE.on('objs',d=>{if(d&&d.added&&d.added.length&&d.added.length<3)play('build')});
   CORE.on('job:start',d=>{if(d&&/repar|bau/.test(d.kind||d.key||d.act||''))play('hammer')})}
  hooks();

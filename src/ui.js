@@ -223,8 +223,8 @@ const UI=(()=>{
   let pr=task.progress!=null?task.progress:(d.progress&&d.progress.need!=null?d.progress:null);if(pr&&typeof pr==='object')pr=+pr.need>0?+pr.have/+pr.need:null;else pr=pr==null?null:+pr;
   return{ch,task,pr:pr==null?null:clamp(pr,0,1),raw:d}}
  function storyTick(force){const el=$('story');if(!el)return;const d=storyData();if(!d||!d.task.text){if(!el.hidden){el.hidden=true;zoneRefresh();fitQueue()}return}
-  const k=JSON.stringify([d.ch.n,d.ch.title,d.task.text,d.task.done,d.pr]);if(k===H.story&&!force)return;H.story=k;
-  $('st-chap').textContent=(d.ch.n?'Kapitel '+d.ch.n+(d.ch.title?' – ':''):'')+(d.ch.title||'');$('st-task').textContent=d.task.text;
+  const k=JSON.stringify([d.task.text,d.task.done,d.pr]);if(k===H.story&&!force)return;H.story=k;
+  $('st-chap').textContent='Aufgabe';$('st-task').textContent=d.task.text;
   const f=$('st-fill');f.parentNode.hidden=d.pr==null;if(d.pr!=null)f.style.width=(d.pr*100).toFixed(0)+'%';el.classList.toggle('done',!!d.task.done);
   if(el.hidden){el.hidden=false;setTimeout(()=>{zoneRefresh();fitQueue()},30)}}
  // Schlafen: Mond-Knopf ab 21 Uhr (bis 5:59), wenn GAME.canSleep es erlaubt; 'sleep' → Abblende „Gute Nacht“ / „Guten Morgen“
@@ -634,12 +634,11 @@ const UI=(()=>{
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
  ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
- WINS.story=()=>{const d=storyData()||{ch:{},task:{}},L=((typeof STORY!=='undefined'&&STORY.chapters)||(d.raw&&d.raw.chapters)||[]).map((c,i)=>Object.assign({n:i+1},c));
-  const cur=L.findIndex(c=>c.id===d.ch.id||(d.ch.n&&c.n===d.ch.n));
-  return{title:'Geschichte',sub:'Hövelkamp wieder lebendig machen',icon:ic('i-buch'),cls:'mid',
+ const LVPLAN=[[1,'Felder bestellen, Kotten und Scheune reparieren'],[2,'Auftragsbrett und Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
+ WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
+  return{title:'Aufgaben',sub:'Mit jedem Level kommt Neues dazu',icon:ic('i-buch'),cls:'mid',
    body:(d.task.text?`<div class="st-cur"><small>Jetzt dran</small><b>${esc(d.task.text)}</b>${d.pr!=null?`<span class="bar"><i style="width:${(d.pr*100).toFixed(0)}%"></i></span>`:''}</div>`:'')+
-    (L.length?`<ol class="chaps">${L.map((c,i)=>{const st=cur<0?'':i<cur?'done':i===cur?'cur':'next';
-     return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):c.n}</span><div><b>${esc(c.title||'')}</b>${st!=='next'&&c.intro?`<small>${esc(c.intro)}</small>`:st==='next'?'<small>Noch verborgen …</small>':''}</div></li>`}).join('')}</ol>`:'<div class="empty">Die Geschichte beginnt gleich.</div>')}};
+    `<ol class="chaps">${LVPLAN.map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
  // --- Säen (wenn GAME nur eine Aktion mit Sortenwahl liefert) ---
  WINS.seeds=a=>{const id=a&&a.id,c=G('card',id)||{},acts=(c.actions||[]).filter(x=>/^saeen:/.test(x.key));
   const list=acts.length?acts.map(x=>({k:x.key.slice(6),key:x.key,off:x.enabled===false,why:x.why,pr:+pick(x.need&&x.need.taler,x.price,0)})):
