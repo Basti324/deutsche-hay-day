@@ -639,19 +639,25 @@ diffuseColor.rgb*=col;`)};
  // KUHWEIDE: Holzzaun, offener Unterstand (Pultdach) zum Liegen, Heuraufe, Tränke, Salzleckstein, Rundballen
  function dKuehe(Y,W,D,gz){const B=Y.B,hw=W/2,hd=D/2;penFence(B,W,D,gz,{rails:[.95,.5],h:1.2,step:1.8});
   const sx0=-hw+.3,sx1=Math.min(hw-2.6,sx0+6.1),sz0=-hd+.25,sz1=-hd+2.9,cxs=(sx0+sx1)/2,ws=sx1-sx0,ds=sz1-sz0;
-  for(const px of[sx0,cxs,sx1]){B.box(.22,3,.22,C.wd2,px,0,sz1,0,1.05,.03);B.box(.22,2.55,.22,C.wd2,px,0,sz0,0,1.05,.03)}
-  planks(B,ws,1.9,.08,C.wd,cxs,.05,sz0,14,[1.05,.92,.78]);for(const px of[sx0,sx1])B.sub(px,0,(sz0+sz1)/2,Math.PI/2,b=>planks(b,ds-.3,1.1,.08,C.wd,0,.05,0,8,[1,.9,.75]));
-  const tilt=Math.atan2(.45,ds);B.boxC(ws+.7,.14,ds+.5,C.wd2,cxs,2.82,(sz0+sz1)/2,-tilt,0,0,.95,.03);
-  for(let i=0;i<9;i++){const zz=sz0-.25+(i+.5)*(ds+.5)/9;B.boxC(ws+.75,.07,(ds+.5)/9+.04,C.sl,cxs,2.9+.45*((zz-sz0)/ds)-.22,zz,-tilt-.05,0,0,i%2?.95:1.08,.02)}
+  // Kleiner roter Kuhstall: Bretterwände auf Steinsockel, weiße Pfosten und Balken, vorn offen, Satteldach mit Ziegeln, halbe Stalltür, Hufeisen
+  {const RT=[1.12,.6,.5],czs=(sz0+sz1)/2,hh=2.45;
+   B.box(ws+.24,.2,.24,C.sn,cxs,0,sz0,0,.78,.04);for(const px of[sx0,sx1])B.box(.24,.2,ds+.1,C.sn,px,0,czs,0,.78,.04);
+   B.box(ws,hh,.14,C.wd,cxs,.1,sz0,0,RT,.02);planks(B,ws-.1,hh-.1,.05,C.wd,cxs,.15,sz0+.09,Math.round(ws/.42),RT);planks(B,ws-.1,hh-.1,.05,C.wd,cxs,.15,sz0-.09,Math.round(ws/.42),RT);
+   for(const px of[sx0,sx1]){B.box(.14,hh,ds,C.wd,px,.1,czs,0,RT,.02);B.sub(px+(px<cxs?.09:-.09),0,czs,Math.PI/2,b=>planks(b,ds-.1,hh-.1,.05,C.wd,0,.15,0,Math.round(ds/.42),RT));B.sub(px+(px<cxs?-.09:.09),0,czs,Math.PI/2,b=>planks(b,ds-.1,hh-.1,.05,C.wd,0,.15,0,Math.round(ds/.42),RT))}
+   for(const px of[sx0,cxs,sx1]){B.box(.26,hh+.1,.26,C.wh,px,0,sz1,0,TI.cream,.05);for(const q of[-1,1]){if((px===sx0&&q<0)||(px===sx1&&q>0))continue;B.boxC(.75,.13,.1,C.wh,px+q*.3,hh-.25,sz1,0,0,q*.8,TI.cream,.03)}}
+   B.box(ws+.36,.26,.28,C.wh,cxs,hh,sz1,0,TI.cream,.05);B.box(ws+.36,.2,.2,C.wh,cxs,hh+.05,sz0,0,TI.cream,.04);
+   B.sub(cxs,hh+.26,czs,Math.PI/2,b=>gableZ(b,0,0,0,ds+.5,ws+.5,1.3,C.wd,RT,C.rf,[.9,.86,.84],.42,{barge:C.wh}));
+   B.g(new THREE.TorusGeometry(.16,.035,5,10,Math.PI*1.2),C.dk,cxs,hh+.12,sz1+.16,0,0,-Math.PI*.1-Math.PI/2,1,1,1,.7);
+   B.sub(sx0+.16,0,sz1+.1,.55,b=>{b.box(1.25,1.05,.08,C.wd2,.68,.12,0,0,[1.25,.95,.75],.02);for(const q of[-1,1])b.boxC(1.5,.11,.04,C.wh,.68,.64,.06,0,0,q*.7,TI.cream,.02);b.box(1.25,.1,.05,C.wh,.68,1.08,.06,0,TI.cream,.02);b.box(1.25,.1,.05,C.wh,.68,.14,.06,0,TI.cream,.02)})}
   B.box(ws-.4,.06,ds-.4,C.st,cxs,.0,(sz0+sz1)/2,0,[.95,.85,.55]);seed(W*7+D);for(let i=0;i<10;i++)B.blob(.35,C.st,cxs-ws/2+.5+rnd()*(ws-1),.02,sz0+.4+rnd()*(ds-.8),1.3,.22,1,[.95,.85,.55],.2,i);
   B.box(1.6,.9,.5,C.wd2,cxs-1.2,.55,sz0+.35,0,1.05,.03);for(let i=0;i<7;i++)B.box(.04,.7,.04,C.wd2,cxs-1.95+i*.25,.7,sz0+.62);B.blob(.45,C.st,cxs-1.2,1.35,sz0+.35,1.6,.6,.6,[1,.9,.55],.25,3);
   B.box(1.7,.55,.6,C.sn,hw-.9,0,hd-1.7,Math.PI/2,.88,.08);B.box(1.5,.05,.45,C.sn,hw-.9,.5,hd-1.7,Math.PI/2,[.5,.65,.8]);B.box(.3,.25,.3,C.wh,-hw+.6,0,hd-.6,0,TI.pink,.04);
   B.cylC(.6,.6,1,C.st,-hw+1.2,.6,hd-1.1,Math.PI/2,.3,0,14,[1.02,.9,.6]);B.cylC(.48,.48,1.02,C.st,-hw+1.2,.6,hd-1.1,Math.PI/2,.3,0,14,[.9,.78,.5]);
-  kanne(B,sx1+.55,sz1-.5);kanne(B,sx1+1.05,sz1-.25,.95);kanne(B,sx1+.75,sz1+.2,1.02);lantern(B,sx1+.02,2.25,sz1+.3);B.box(.1,.1,.34,C.dk,sx1+.02,2.75,sz1+.16);Y.fx.lamps.push({x:sx1+.02,y:2.4,z:sz1+.4});xPool(Y,sx1+.2,sz1+1.4,2.6,.8);
-  B.box(.3,.04,.04,C.dk,cxs,2.2,sz1+.12);B.cyl(.1,.14,.18,C.st,cxs,1.98,sz1+.12,8,[1.1,.85,.35]);B.orb(.04,C.dk,cxs,1.95,sz1+.12,1,1,1,.6,5);
+  kanne(B,sx1+.55,sz1-.5);kanne(B,sx1+1.05,sz1-.25,.95);kanne(B,sx1+.75,sz1+.2,1.02);lantern(B,sx1+.02,1.75,sz1+.34);B.box(.1,.1,.34,C.dk,sx1+.02,2.25,sz1+.2);Y.fx.lamps.push({x:sx1+.02,y:1.9,z:sz1+.45});xPool(Y,sx1+.2,sz1+1.4,2.6,.8);
+  B.cyl(.012,.012,.3,C.dk,cxs+.9,2.12,sz1+.1,4,.6);B.cyl(.1,.14,.18,C.st,cxs+.9,1.95,sz1+.1,8,[1.1,.85,.35]);B.orb(.04,C.dk,cxs+.9,1.92,sz1+.1,1,1,1,.6,5);
   schild(B,hw-.35,hd-.2,-.4);kuebel(B,sx1+1.6,sz0+.7,3);
   tufts(B,-hw+.5,hw-.5,-hd+3.2,hd-.4,22,62,.35,.8);
-  Y.h=3;xR(Y,0,0,W+.3,D+.3);xAO(Y,cxs,(sz0+sz1)/2,ws+.6,ds+.6,.6);xDirt(Y,cxs,sz1+.6,ws,1.6,.45);
+  Y.h=4.3;xR(Y,0,0,W+.3,D+.3);xAO(Y,cxs,(sz0+sz1)/2,ws+.6,ds+.6,.6);xDirt(Y,cxs,sz1+.6,ws,1.6,.45);
   const sl=[];for(let i=0;i<4;i++)sl.push([sx0+.85+i*1.5,sz1-.55]);sl.push([sx0+1.6,sz1+1.2],[sx0+3.6,sz1+1.2]);
   Y.fx.pen={house:{x:cxs,z:(sz0+sz1)/2,w:ws,d:ds},x0:-hw+.7,x1:hw-.7,z0:sz1+.5,z1:hd-.7,sleep:sl}}
  // SCHWEINESTALL (Bentheimer Landschwein): Bretterzaun, Klinker-Stall mit Ziegeldach, Suhle, Trog, Stroh
