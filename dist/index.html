@@ -3670,7 +3670,7 @@ diffuseColor.rgb*=col;`)};
  /* ---------- QUALITÄT ----------
     pr = höchste Pixel-Ratio · sh = Schattenkarte (0 = aus, Handy höchstens 1024) · grass = Grasbüschel je Gebiet ·
     wx = Anteil Wetterpartikel · post = Bloom + Vignette. „auto“ senkt bei dauerhaft < 45 FPS erst die Pixel-Ratio, dann die Stufe. */
- const QS={niedrig:{pr:1,sh:0,grass:400,wx:.45,post:false},mittel:{pr:1.5,sh:1024,grass:900,wx:.75,post:false},hoch:{pr:2,sh:2048,grass:1400,wx:1,post:true}};
+ const QS={niedrig:{pr:1,sh:0,grass:400,wx:.45,post:false},mittel:{pr:2,sh:2048,grass:900,wx:.75,post:false},hoch:{pr:3,sh:3072,grass:1400,wx:1,post:true}};
  const Q={pick:'auto',lvl:MOBILE?'mittel':'hoch',pr:1,fps:60,frames:0,t0:0,low:0,grace:0,idle:false};
  function shadowSize(){const s=QS[Q.lvl].sh;return MOBILE?Math.min(s,1024):s}
  function setQuality(name){if(!QS[name]&&name!=='auto')return;Q.pick=name;try{localStorage.setItem('hof2-grafik',name)}catch(e){}Q.lvl=name==='auto'?(MOBILE?'mittel':'hoch'):name;Q.low=0;applyQuality()}
