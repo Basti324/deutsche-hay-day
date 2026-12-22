@@ -1232,8 +1232,10 @@ diffuseColor.rgb*=col;`)};
    for(let di=-1;di<=1&&ok;di++)for(let dj=-1;dj<=1&&ok;dj++){const L=H.get(key(i+di,j+dj));if(L)for(const q of L)if(Math.hypot(q.x-x,q.z-z)<minD*(q.r||1)){ok=false;break}}
    if(!ok)continue;const p={x,z,r:typeof r==='number'?r:1,v:r};out.push(p);const kk=key(i,j);(H.get(kk)||H.set(kk,[]).get(kk)).push(p)}return out}
  function pickKind(mix){let r=rnd(),acc=0;for(const[k,p]of mix){acc+=p;if(r<acc)return k}return mix[0][0]}
+ // Sicht frei halten: kein Baum dicht am Weg, an antippbaren Dingen oder südlich davor (dort steht die Kamera und die Krone würde sie verdecken)
+ function sichtFrei(a,x,z){if(pathDist(a,x,z)<2.3)return false;for(const o of LAYOUT.objects){if(o.area!==a)continue;const dx=Math.abs(x-o.x)-o.w/2,dz=z-o.z,weg=o.type==='weg';if(Math.hypot(Math.max(0,dx),Math.max(0,Math.abs(dz)-o.d/2))<(weg?4.5:2.6))return false;if(dx<(weg?4:2.2)&&dz>0&&dz-o.d/2<(weg?15:9))return false}return true}
  function plantForest(a){const D=A[a],[cx,cz]=areaC(a),b=LAYOUT.areas[a].bounds,hw=(b[1]-b[0])/2,hd=(b[3]-b[2])/2;seed(a==='hof'?101:a==='dorf'?303:202);
-  const farX=hw+12,farZ=hd+12,T=D.trees,add=(k,x,z,s)=>{const far=Math.abs(x-cx)>farX||Math.abs(z-cz)>farZ;if(far)k='fichteF';T[k].push({x,z,s,ry:rnd()*6.28});
+  const farX=hw+12,farZ=hd+12,T=D.trees,add=(k,x,z,s)=>{const far=Math.abs(x-cx)>farX||Math.abs(z-cz)>farZ;if(!sichtFrei(a,x,z)){rnd();return}if(far)k='fichteF';T[k].push({x,z,s,ry:rnd()*6.28});
    if(Math.abs(x-cx)<hw+20&&Math.abs(z-cz)<hd+20)D.aoC.push({x,z,r:1.3*s,amt:.4});if(k!=='fichteF')blockC(D,x,z,.45*s)};
   const dense=[['fichte',.5],['kiefer',.2],['birke',.14],['eiche',.16]],light=[['eiche',.55],['birke',.45]],wald=[['eiche',.26],['birke',.3],['fichte',.32],['kiefer',.12]];
   const sc=LAYOUT.scenery||{},inFeld=(x,z)=>(sc.felder||[]).some(f=>x>f.x0-2&&x<f.x1+2&&z>f.z0-2&&z<f.z1+2),inWiese=(x,z)=>(sc.wiesen||[]).some(w=>w.area===a&&Math.hypot(x-w.x,z-w.z)<w.r+1);
@@ -1254,11 +1256,11 @@ diffuseColor.rgb*=col;`)};
    for(const q of out)T.fichteF.push({x:q.x,z:q.z,s:1.5+rnd()*1.3+q.v.e*.8,ry:rnd()*6.28})}
   if(a==='hof'){for(const[k,x,z,s]of[['eiche',-15,-26,1.25],['birke',-12,-28,1],['eiche',25,-27,1.3],['birke',44,-20,1.05],['birke',41,-24,.95],['eiche',-30.5,-30,1.3],
     ['birke',-33,20,1],['eiche',-48,10,1.3],['birke',-52,-2,1.05],['eiche',-36,32,1.2],['birke',30,38,1],['eiche',-20.5,16.5,1.05]])if(free(a,x,z,.3))add(k,x,z,s);
-   for(const[z,side]of[[-17,1],[-3,1],[16,1],[21.5,1],[-25,-1],[-9,-1],[12,-1],[19,-1],[-33,1],[-44,-1],[28,1],[30,-1],[-40,1]]){const bx=brookX(z),x=bx+side*(BR.w/2+1.6);if(free(a,x,z,-.3,true)||Math.abs(z)>30){T.weide.push({x,z,s:.9+rnd()*.25,ry:rnd()*6});blockC(D,x,z,.5);D.aoC.push({x,z,r:1.4,amt:.45})}}
+   for(const[z,side]of[[-17,1],[-3,1],[16,1],[21.5,1],[-25,-1],[-9,-1],[12,-1],[19,-1],[-33,1],[-44,-1],[28,1],[30,-1],[-40,1]]){const bx=brookX(z),x=bx+side*(BR.w/2+1.6);if(sichtFrei(a,x,z)&&(free(a,x,z,-.3,true)||Math.abs(z)>30)){T.weide.push({x,z,s:.9+rnd()*.25,ry:rnd()*6});blockC(D,x,z,.5);D.aoC.push({x,z,r:1.4,amt:.45})}}
    // Allee entlang der Landstraße (Eichen), Kopfweiden um den Teich
-   const al=sc.allee;if(al)for(const zz of al.z)for(let x=al.x0;x<=al.x1;x+=al.step){const xx=x+(rnd()-.5)*1.5;if(Math.abs(xx-5)<5||Math.abs(xx+5)<3||Math.abs(xx+15)<3||Math.abs(xx-brookX(LAYOUT.road.z))<5||Math.abs(xx+9)<2.5||Math.abs(xx+7.4)<2)continue;
+   const al=sc.allee;if(al)for(const zz of al.z)for(let x=al.x0;x<=al.x1;x+=al.step){const xx=x+(rnd()-.5)*1.5;if(Math.abs(xx-5)<5||Math.abs(xx+5)<3||Math.abs(xx+15)<3||Math.abs(xx-brookX(LAYOUT.road.z))<5||Math.abs(xx+9)<2.5||Math.abs(xx+7.4)<2||!sichtFrei(a,xx,zz))continue;
     T.eiche.push({x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6});blockC(D,xx,zz,.55)}
-   for(const p of LAYOUT.ponds)if(p.area===a)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}}}
+   for(const p of LAYOUT.ponds)if(p.area===a)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}}}
  // Streuobstwiese (Obstbäume in lockeren Reihen) und Blumenwiesen
  function obstwiese(a){const D=A[a],ob=(LAYOUT.scenery||{}).obstwiese;if(!ob||ob.area!==a)return;
   const h=(x,z,k)=>{const v=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return v-Math.floor(v)};let n=0;

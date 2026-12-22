@@ -15,10 +15,12 @@ Abgenommen:
 - [x] Kartoffeln
 - [x] Hühner
 - [x] Schmetterlinge
+- [x] Vögel
+- [x] Hühnerstall
+- [x] Obstbäume (Apfel, Kirsche) in allen vier Jahreszeiten
+- [x] Waldbäume (Laubbäume, Tannen) in allen vier Jahreszeiten
 
 Noch nicht abgenommen:
-- [ ] Obstbäume (Apfel, Kirsche), alle vier Jahreszeiten
-- [ ] Waldbäume (Laubbäume, Tannen), alle vier Jahreszeiten
 - [ ] Sträucher: Haselstrauch, Waldbeeren, Hecken, Büsche
 - [ ] Winter insgesamt (Schnee, Wege, Eis)
 - [ ] Steine und Felsen
@@ -27,7 +29,7 @@ Noch nicht abgenommen:
 - [ ] Kotten
 - [ ] Scheune in allen Stufen
 - [ ] Kuhstall (neu bauen, größer)
-- [ ] Schweinestall, Hühnerstall, Trüffelgehege
+- [ ] Schweinestall, Trüffelgehege
 - [ ] Backhaus und Hofstand
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
@@ -36,7 +38,6 @@ Noch nicht abgenommen:
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
 - [ ] Kühe, Schweine, Trüffelschweine
-- [ ] Vögel
 - [ ] Dorf: Häuser der Figuren, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Mühle
 - [ ] Heinz' Hof
 - [ ] Fenster, Knöpfe und Leisten
