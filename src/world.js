@@ -582,28 +582,163 @@ diffuseColor.rgb*=col;`)};
  function nettles(B,x0,x1,z0,z1,n,sd){seed(sd);for(let i=0;i<n;i++)B.blob(.32+rnd()*.25,C.lf,x0+rnd()*(x1-x0),.18,z0+rnd()*(z1-z0),1.1,.75,1,[.72,.86,.62],.3,i+sd,0);tufts(B,x0,x1,z0,z1,n*2,sd+1,.35,.9)}
  function winRuin(B,x,y,z,w=1,h=1.1){B.box(w+.22,h+.22,.12,C.wh,x,y-h/2-.11,z,0,[.72,.7,.64]);B.box(w,h,.1,C.dk,x,y-h/2,z+.04,0,.55);
   B.boxC(w+.35,.16,.06,C.wd2,x,y-h*.2,z+.14,0,0,.35,[.9,.8,.7],.02);B.boxC(w+.35,.16,.06,C.wd2,x,y-h*.6,z+.15,0,0,-.3,[.85,.78,.7],.02)}
- // Gerüst für den Bau (lokal, um eine Grundfläche w×d, Höhe h) + Baumaterial
- function scaffold(B,w,d,h){const p=C.wh,t=[.97,.97,.95],hw=w/2+.35,hd=d/2+.35,lv=[h*.34,h*.67,h];
-  // Pfosten: Ecken + Zwischenpfosten alle ~2,2 m, mit Fußplatten
-  const nx=Math.max(1,Math.round(2*hw/2.2)),nz=Math.max(1,Math.round(2*hd/2.2)),P=[];
-  for(let i=0;i<=nx;i++){const x=-hw+2*hw*i/nx;P.push([x,hd],[x,-hd])}for(let i=1;i<nz;i++){const z=-hd+2*hd*i/nz;P.push([hw,z],[-hw,z])}
-  for(const[x,z]of P){B.box(.16,h+.5,.16,p,x,0,z,0,t);B.box(.34,.06,.34,C.sl,x,0,z,0,.8)}
-  // Laufstege aus Holzbohlen + weiße Geländerholme je Etage
-  for(const y of lv){B.box(2*hw+.2,.08,.62,C.wd,0,y-.5,hd-.02,0,[1.25,1.1,.85]);B.box(2*hw+.2,.08,.62,C.wd,0,y-.5,-hd+.02,0,[1.2,1.05,.82]);
-   B.box(.62,.08,2*hd-.5,C.wd,hw-.02,y-.5,0,0,[1.22,1.08,.84]);B.box(.62,.08,2*hd-.5,C.wd,-hw+.02,y-.5,0,0,[1.18,1.04,.8]);
-   for(const z of[hd+.26,-hd-.26]){B.box(2*hw+.4,.08,.08,p,0,y+.35,z,0,t);B.box(2*hw+.4,.06,.06,p,0,y-.05,z,0,t)}
-   for(const x of[hw+.26,-hw-.26]){B.box(.08,.08,2*hd+.4,p,x,y+.35,0,0,t);B.box(.06,.06,2*hd+.4,p,x,y-.05,0,0,t)}}
-  // Kreuzstreben vorn (je Feld im Wechsel) und an den Seiten
-  for(let i=0;i<nx;i++){const x0=-hw+2*hw*i/nx,L0=2*hw/nx,L=Math.hypot(L0,lv[0]),an=Math.atan2(lv[0],L0)*(i%2?1:-1);B.boxC(L,.06,.06,p,x0+L0/2,lv[0]/2-.2,hd+.1,0,0,an,t);B.boxC(L,.06,.06,p,x0+L0/2,lv[0]/2-.2,-hd-.1,0,0,-an,t)}
-  // Leiter vorn links, schräg angelehnt
-  {const lx=-hw+.9,H=lv[1]-.4,an=.22;for(const s of[-.22,.22])B.boxC(.07,H+.6,.07,C.wd,lx+s,H/2,hd+.75,an,0,0,[1.3,1.12,.8]);for(let i=1;i<8;i++)B.boxC(.5,.05,.05,C.wd,lx,i*H/8,hd+.75+Math.sin(an)*(H/2-i*H/8),0,0,0,[1.3,1.12,.8])}
-  // Staubnetz (grün) an einer Seite, rot-weißes Absperrband vorn, Wimpel am höchsten Pfosten
-  B.box(.03,lv[1]-.2,2*hd*.7,C.gn,hw+.33,.5,0,0,[.75,1.05,.8]);
-  for(let i=0;i<8;i++)B.box((2*hw+2)/8,.14,.03,i%2?C.wh:C.rd,-hw-1+(i+.5)*(2*hw+2)/8,.62,hd+1.5,0,1);for(const x of[-hw-1,hw+1])B.box(.09,.8,.09,C.wd,x,0,hd+1.5,0,1.1);
-  B.box(.06,.9,.06,p,hw,h+.5,hd,0,t);B.box(.5,.3,.03,C.rd,hw+.28,h+1.05,hd,0,1);
-  // Baumaterial: Bretterstapel, Ziegel, Mörtelkübel mit Schaufel, Sandhaufen
-  for(let i=0;i<5;i++)B.box(1.9,.09,.28,C.wd,hw+1.5,i*.1,hd+.5,.08*i,[1.2,1.05,.85]);for(let i=0;i<9;i++)B.box(.42,.2,.2,C.br,-hw-1.2+(i%3)*.44,(i/3|0)*.2,hd+.6,0,1,.03);
-  B.cyl(.38,.3,.5,C.sl,-hw-2,0,hd-.2,10,.8);B.boxC(.05,1,.05,C.wd,-hw-1.9,.7,hd-.2,.3,0,.2,1);B.orb(.6,C.so,hw+1.3,.05,-hd+.3,1.2,.5,1,[1.25,1.15,.85],8)}
+ /* GERÜST AUS HOLZ: Rundhölzer mit Seil verbunden, Laufbretter, Leitern. Kleine Gebäude eine Etage, große zwei. Vorn bleibt die Mitte frei */
+ const RH=[[1.12,1.2,1.35],[1,1.06,1.16],[1.18,1.25,1.4]],SEIL=[1.12,1.02,.74];
+ const stamm=(B,x0,y0,z0,x1,y1,z1,r=.075,i=0)=>{const dx=x1-x0,dy=y1-y0,dz=z1-z0,L=Math.hypot(dx,dy,dz),g=new THREE.CylinderGeometry(r*.9,r,L,8),m=new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L)));g.applyMatrix4(m);B.g(g,C.wd,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,0,0,1,1,1,RH[((i%3)+3)%3])};
+ const bund=(B,x,y,z,r=.115)=>{for(const k of[-.045,0,.045])B.cylC(r,r,.035,C.so,x,y+k,z,0,0,0,8,SEIL)};
+ function leiter(B,x,y0,z0,y1,z1,b=.24){const n=Math.max(3,Math.round((y1-y0)/.34));for(const q of[-b,b])stamm(B,x+q,y0,z0,x+q,y1+.55,z1-(z0-z1)*.55/(y1-y0),.045,1);for(let i=1;i<=n;i++){const t=i/(n+.4);stamm(B,x-b-.06,y0+(y1-y0)*t,z0+(z1-z0)*t+.02,x+b+.06,y0+(y1-y0)*t,z0+(z1-z0)*t+.02,.03,i)}}
+ function wimpelSeil(B,x0,z0,x1,z1,y=.72,n0=0){const L=Math.hypot(x1-x0,z1-z0),n=Math.max(3,Math.round(L/.42)),ry=-Math.atan2(z1-z0,x1-x0),D=[[C.rd,1],[C.wh,[1,.97,.88]],[C.gn,1.1]];let P=null;for(let i=0;i<=n;i++){const t=i/n,q=[x0+(x1-x0)*t,y-.16*Math.sin(Math.PI*t),z0+(z1-z0)*t];if(P)stamm(B,...P,...q,.014,0);P=q;if(i&&i<n){const f=D[(i+n0)%3];B.g(new THREE.ConeGeometry(.12,.24,3),f[0],q[0],q[1]-.13,q[2],Math.PI,ry,0,1,1,.12,f[1])}}}
+ const pflock=(B,x,z,h=.85)=>{B.cylC(.05,.065,h,C.wd,x,h/2,z,0,0,(x>0?-1:1)*.04,7,RH[1]);bund(B,x,h-.14,z,.075)};
+ function baustoff(B,x,z,s=1,k=1){// Bretterstapel mit Säge auf dem Bock, Ziegel, Mörtelkübel
+  for(let i=0;i<5;i++)B.box(1.7,.08,.24,C.wd,x+s*1.35+(i%2)*.06,i*.085,z-.05,.05*(i%3-1),[1.15-.05*(i%2),1,.82],.01);B.box(1.7,.08,.24,C.wd,x+s*1.4,0,z-.32,.04,[1.05,.95,.78],.01);
+  if(k){for(const q of[-.32,.32])for(const a of[-1,1])B.boxC(.07,.78,.07,C.wd2,x+s*1.35+q,.34,z+.85+a*.14,a*-.42,0,0,1.15,.01);stamm(B,x+s*1.35-.75,.7,z+.85,x+s*1.35+.7,.7,z+.85,.085,2);B.boxC(.5,.13,.015,C.sl,x+s*1.35+.12,.84,z+.85,0,Math.PI/2-.2,.12,1.2);B.boxC(.05,.17,.13,C.wd2,x+s*1.35+.07,.9,z+1.1,.1,0,0,1.1,.02)}}
+ function ziegelKuebel(B,x,z,s=-1){for(let i=0;i<8;i++)B.boxC(.4,.18,.19,C.br,x+s*.5+(i%3)*.42*s,.09+(i/3|0)*.19,z,0,(i%2)*.06,0,1-.06*(i%3),.02);
+  B.cyl(.32,.27,.42,C.wd,x+s*.7,0,z+.62,11,[1.05,.9,.75]);for(const y of[.1,.32])B.cyl(.325,.31,.04,C.dk,x+s*.7,y,z+.62,11,.8);B.cyl(.28,.28,.03,C.so,x+s*.7,.37,z+.62,11,[1.1,1.05,.95]);B.cylC(.025,.025,.95,C.wd,x+s*.62,.72,z+.62,.22,0,.3*s,6,[1.1,.95,.75])}
+ /* MASSGERÜST: Das Gebäude wird in kleine Würfel (12 cm) zerlegt. Laufbretter, Pfosten und Leitern kommen nur dorthin, wo wirklich Luft ist */
+ function vermessen(gs,F,c=.12){const X=F.x1-F.x0,Z=F.z1-F.z0,nx=Math.ceil(X/c),nz=Math.ceil(Z/c),ny=Math.ceil(12/c),A8=new Uint8Array(nx*ny*nz),T=new Float32Array(nx*nz),set=(x,y,z)=>{const i=Math.floor((x-F.x0)/c),k=Math.floor((z-F.z0)/c),j=Math.floor(y/c);if(i<0||k<0||j<0||i>=nx||k>=nz||j>=ny)return;A8[i+nx*(k+nz*j)]=1;if(y>T[i+nx*k])T[i+nx*k]=y};
+  for(const g of gs){const p=g.attributes.position,ix=g.index,n=(ix?ix.count:p.count)/3|0,q=i=>ix?ix.getX(i):i;for(let t=0;t<n;t++){const a=q(t*3),b=q(t*3+1),d=q(t*3+2),ax=p.getX(a),ay=p.getY(a),az=p.getZ(a),ux=p.getX(b)-ax,uy=p.getY(b)-ay,uz=p.getZ(b)-az,vx=p.getX(d)-ax,vy=p.getY(d)-ay,vz=p.getZ(d)-az,m=Math.max(1,Math.ceil(Math.hypot(ux,uy,uz)/c*1.3)),o=Math.max(1,Math.ceil(Math.hypot(vx,vy,vz)/c*1.3));
+    for(let e=0;e<=m;e++)for(let f=0;f<=o;f++){const s=e/m,r=f/o;if(s+r>1.0001)continue;set(ax+ux*s+vx*r,ay+uy*s+vy*r,az+uz*s+vz*r)}}}
+  const V={A8,T,c,nx,ny,nz,F,plus(W){for(let i=0;i<A8.length;i++)A8[i]|=W.A8[i];for(let i=0;i<T.length;i++)if(W.T[i]>T[i])T[i]=W.T[i];return V},zahl(x0,x1,y0,y1,z0,z1){let n=0;const I=v=>Math.floor((v-F.x0)/c),K=v=>Math.floor((v-F.z0)/c);for(let j=Math.max(0,Math.floor(y0/c));j<=Math.min(ny-1,Math.floor(y1/c));j++)for(let k=Math.max(0,K(z0));k<=Math.min(nz-1,K(z1));k++)for(let i=Math.max(0,I(x0));i<=Math.min(nx-1,I(x1));i++)n+=A8[i+nx*(k+nz*j)];return n},
+   top(x,z){const i=Math.floor((x-F.x0)/c),k=Math.floor((z-F.z0)/c);return i<0||k<0||i>=nx||k>=nz?0:T[i+nx*k]},
+   mass(y0,y1){let a=99,b=-99,d=99,e=-99,h=0;for(let j=Math.floor(y0/c);j<Math.min(ny,y1/c);j++)for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)if(A8[i+nx*(k+nz*j)]){a=Math.min(a,i);b=Math.max(b,i);d=Math.min(d,k);e=Math.max(e,k);h=j}return{x0:F.x0+a*c,x1:F.x0+(b+1)*c,z0:F.z0+d*c,z1:F.z0+(e+1)*c,h:(h+1)*c}}};return V}
+ const frei=(V,x0,x1,y0,y1,z0,z1)=>V.zahl(Math.min(x0,x1),Math.max(x0,x1),y0,y1,Math.min(z0,z1),Math.max(z0,z1))===0;
+ function massGeruest(B,V,o={}){seed(41);const E=V.mass(1.15,12),H=E.h,gross=H>4.9&&E.x1-E.x0>6,b=.52,mitte=[(E.x0+E.x1)/2,(E.z0+E.z1)/2];let leiterDa=false;
+  // Seite: u läuft an der Wand entlang, a zeigt nach außen
+  const S={vorn:{P:(u,a)=>[u,E.z1+a],u0:E.x0,u1:E.x1,qx:1,s:1},hinten:{P:(u,a)=>[u,E.z0-a],u0:E.x0,u1:E.x1,qx:1,s:-1},links:{P:(u,a)=>[E.x0-a,u],u0:E.z0,u1:E.z1,qx:0,s:-1},rechts:{P:(u,a)=>[E.x1+a,u],u0:E.z0,u1:E.z1,qx:0,s:1}};
+  const kasten=(q,u0,u1,a0,a1,y0,y1)=>{const p=q.P(u0,a0),r=q.P(u1,a1);return frei(V,p[0],r[0],y0,y1,p[1],r[1])};
+  // bester Platz für ein Laufbrett in der Nähe der Wunschhöhe: lang, frei und dicht an der Wand
+  const suche=(q,ziel,um)=>{let best=null;for(const a of[.1,.3,.56,.74])for(let y=ziel-um;y<=ziel+um+.01;y+=.12){let st=null;const zu=(e)=>{if(st!==null&&e-st>=1.25){const L=e-st,w=L-Math.abs(y-ziel)*1.1-a*2.6;if(!best||w>best.w)best={w,u0:st+.06,u1:e-.06,a,y}}st=null};
+     for(let u=q.u0-.1;u<q.u1+.1;u+=.12){if(kasten(q,u,u+.12,a-b,a,y-.2,y+.12)&&kasten(q,u,u+.12,a-.12,a,y+.1,y+.9)){if(st===null)st=u}else zu(u)}zu(q.u1+.1)}return best};
+  const brett=(q,d)=>{const A=d.a-.02,L=d.u1-d.u0,m=(d.u0+d.u1)/2;for(const k of[0,1,2]){const c=q.P(m+(k-1)*.03,A-.1-k*.165),l=L+.1-k*.05;B.boxC(q.qx?l:.155,.055,q.qx?.155:l,C.wd,c[0],d.y,c[1],0,(rnd()-.5)*.01,0,[1.22-.05*k,1.2-.05*k,1.2],.012)}};
+  const pfosten=(q,u,a,y)=>{const f=v=>kasten(q,v-.1,v+.1,a-.08,a+.12,.45,y);let v=u;if(!f(u))for(const k of[.2,-.2,.4,-.4,.6,-.6])if(f(u+k)){v=u+k;break}const p=q.P(v,a+.03),i=Math.round(v*3)+9;stamm(B,p[0],-.05,p[1],p[0],y,p[1],.075,i);B.blob(.15,C.sn,p[0]+.03,.03,p[1]+.03,1.2,.55,1.1,.85,.2,i);return v};
+  const seite=(q,ebenen)=>{const D=ebenen.map(e=>{let d=suche(q,e[0],e[1]);if(d&&kasten(q,d.u0,d.u1,d.a-b-.55,d.a-b,d.y-.2,d.y+.8))d=null;   // steht zu weit weg vom Gebäude
+    // vorn nur ein Stück: unten links, oben rechts, damit man das Gebäude sieht
+    if(d&&q===S.vorn){const L=d.u1-d.u0,w=Math.max(1.5,L*.4);if(L>2.2){if(e===ebenen[0])d.u1=d.u0+w;else d.u0=d.u1-w}}return d}).filter(Boolean);if(!D.length)return;const A=Math.max(...D.map(d=>d.a)),us=[];
+   for(const d of D){d.a=A===d.a?A:(kasten(q,d.u0,d.u1,A-b,A,d.y-.2,d.y+.12)?A:d.a);brett(q,d);const n=Math.max(1,Math.round((d.u1-d.u0)/2.7));for(let i=0;i<=n;i++)us.push([d.u0+.06+(d.u1-d.u0-.12)*i/n,d])}
+   us.sort((x,y)=>x[0]-y[0]);const P=[];for(const[u,d]of us){const l=P[P.length-1];if(l&&u-l.u<.75){l.y=Math.max(l.y,d.y);l.a=Math.max(l.a,d.a);l.d.push(d)}else P.push({u,y:d.y,a:d.a,d:[d]})}
+   for(const p of P){p.v=pfosten(q,p.u,p.a,p.y+1.02);const m=q.P(p.v,p.a+.03);for(const d of D)if(p.v>d.u0-.3&&p.v<d.u1+.3&&p.y>=d.y-.01){bund(B,m[0],d.y-.09,m[1],.1);bund(B,m[0],d.y+.8,m[1],.09);let in_=p.a-b-.1;const e=q.P(p.v,in_),f=q.P(p.v,p.a+.2);stamm(B,e[0],d.y-.09,e[1],f[0],d.y-.09,f[1],.045,1)}}
+   for(const d of D){for(const[h,r]of[[-.09,.05],[.8,.042]]){const x=q.P(d.u0-.14,d.a+.1),y=q.P(d.u1+.14,d.a+.1);stamm(B,x[0],d.y+h,x[1],y[0],d.y+h,y[1],r,h>0?0:2)}
+    const x=q.P(d.u0,d.a+.1),y=q.P(d.u1,d.a+.1);stamm(B,x[0],d.y+.42,x[1],y[0],d.y+.4,y[1],.018,0)}
+   // Schräge im ersten Feld
+   const d=D[0],w=Math.min(d.u1,d.u0+2.6);if(q!==S.vorn){const x=q.P(d.u0+.1,d.a+.13),y=q.P(w,d.a+.13);stamm(B,x[0],.12,x[1],y[0],d.y-.12,y[1],.04,1)}
+   return D};
+  const eb=gross?[[2.15,.5],[Math.min(4.3,H*.58),.7]]:[[Math.max(1.2,Math.min(2.2,H*.58)),.45]];
+  const V1=seite(S.vorn,eb),R1=seite(S.rechts,eb),L1=seite(S.links,eb);if(gross)seite(S.hinten,eb);
+  // Leitern vorn: dort, wo vor der Wand nichts steht
+  if(V1){const lt=(d,y0,ends)=>{for(const u of ends){const a0=y0?d.a-.12:d.a+.72,a1=y0?d.a-.3:d.a+.12;if(y0||kasten(S.vorn,u-.32,u+.32,d.a,d.a+.85,.4,d.y+.4)){const p=S.vorn.P(u,a0),q=S.vorn.P(u,a1);leiter(B,p[0],y0,p[1],d.y+(y0?0:.02),q[1],y0?.17:.21);return true}}};const d=V1[0];lt(d,0,[d.u0+.5,d.u1-.5,d.u0+1.1,d.u1-1.1,mitte[0]]);
+   // Seilzug am rechten Ende
+   const e=V1[V1.length-1],u=e.u1-.06,p=S.vorn.P(u,e.a+.03),y=e.y+1.05;stamm(B,p[0],y-.12,p[1]-.25,p[0],y,p[1]+.62,.045,2);B.g(new THREE.TorusGeometry(.09,.028,6,12),C.dk,p[0],y-.16,p[1]+.5,0,Math.PI/2,0,1,1,1,.9);const h=e.y*.45;stamm(B,p[0],h+.36,p[1]+.5,p[0],y-.2,p[1]+.5,.012,0);B.cyl(.14,.11,.22,C.wd,p[0],h,p[1]+.5,10,[1.05,.9,.75]);B.cyl(.145,.14,.025,C.dk,p[0],h+.15,p[1]+.5,10,.8);for(const s of[-1,1])stamm(B,p[0]+s*.12,h+.2,p[1]+.5,p[0],h+.38,p[1]+.5,.01,0)}
+  // Dachleiter liegt genau auf der Schräge
+  if(H>2.6&&o.dach!==0){const tz=(x,z)=>V.top(x,z);let L=null;const pr=(f,lo,hi,ac)=>{for(const w of ac){let pk=lo,py=0;for(let u=lo;u<=hi;u+=.12){const t=f(u,w);if(t>py+.02){py=t;pk=u}}const e=hi-.22,ey=f(e,w),m=(pk+e)/2+.12,my=f(m,w),glatt=[-.3,.3].every(k=>Math.abs(f(m,w+k)-my)<.2)&&[.25,.5,.75].every(k=>{const u=e+(pk+.35-e)*k;return Math.abs(f(u,w)-(ey+(py-.2-ey)*k))<.3});if(py-ey>.7&&hi-pk>.8&&glatt)return{pk,py,e,ey,w}}};
+   const dz=E.z1-E.z0,dx=E.x1-E.x0;L=pr((u,w)=>tz(w,u),E.z0,E.z1,[.72,.28,.6,.4].map(k=>E.x0+dx*k));const quer=!!L;if(!L)L=pr(tz,E.x0,E.x1,[.68,.5,.35].map(k=>E.z0+dz*k));
+   if(L){const n=Math.hypot(L.e-L.pk,L.py-L.ey),nu=(L.py-L.ey)/n*.16,ny=(L.e-L.pk)/n*.16,a=[L.e+nu,L.ey+ny],q=[L.pk+.35+nu,L.py-.35*(L.py-L.ey)/(L.e-L.pk)+ny],pt=(t,s)=>{const u=a[0]+(q[0]-a[0])*t,y=a[1]+(q[1]-a[1])*t;return quer?[L.w+s,y,u]:[u,y,L.w+s]};for(const s of[-.22,.22])stamm(B,...pt(0,s),...pt(1,s),.042,1);const m=Math.round(n/.36);for(let i=1;i<m;i++)stamm(B,...pt(i/m,-.27),...pt(i/m,.27),.028,i)}}
+  if(o.lager!==0)baustelle(B,V,E,gross,o)}
+ /* ROHBAU: Vergleicht die jetzige mit der nächsten Stufe. Wo etwas Neues hinkommt, steht schon das frische Balkenwerk in der späteren Form */
+ const balken=(B,a,b,q=.075,i=0)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dx,dy,dz);if(L<.05)return;const g=new THREE.BoxGeometry(q*2,L+q,q*2),m=new THREE.Matrix4(),y=new THREE.Vector3(dx/L,dy/L,dz/L),x=Math.abs(y.y)>.95?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0).cross(y).normalize(),z=x.clone().cross(y).normalize();x.crossVectors(y,z).normalize();m.makeBasis(x,y,z);g.applyMatrix4(m);B.g(g,C.wd,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,0,0,0,1,1,1,[[1.34,1.3,1.3],[1.26,1.2,1.16],[1.4,1.36,1.38]][((i%3)+3)%3])};
+ function rohbau(B,V0,V1){const{nx,nz,c,F}=V1,neu=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),X=i=>F.x0+(i+.5)*c,Z=k=>F.z0+(k+.5)*c,G=[];
+  for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){const t=V1.T[i+nx*k];if(t>1.5&&t-V0.T[i+nx*k]>.55)neu[i+nx*k]=1}
+  // schmale Ränder weg (Dachüberstände, Rinnen), dann zusammenhängende Stücke suchen
+  const kern=(i,k)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const x=i+a,z=k+b;if(x<0||z<0||x>=nx||z>=nz||!neu[x+nx*z])return 0}return 1},K=new Uint8Array(nx*nz);for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)K[i+nx*k]=kern(i,k);
+  for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){if(!K[i+nx*k]||seen[i+nx*k])continue;const st=[[i,k]],q={i0:i,i1:i,k0:k,k1:k,n:0,M:new Set()};seen[i+nx*k]=1;while(st.length){const[a,b]=st.pop();q.n++;q.M.add(a+nx*b);q.i0=Math.min(q.i0,a);q.i1=Math.max(q.i1,a);q.k0=Math.min(q.k0,b);q.k1=Math.max(q.k1,b);for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=a+u,z=b+v;if(x>=0&&z>=0&&x<nx&&z<nz&&K[x+nx*z]&&!seen[x+nx*z]){seen[x+nx*z]=1;st.push([x,z])}}}if(q.n*c*c>.9&&(q.i1-q.i0)*c>.7&&(q.k1-q.k0)*c>.5)G.push(q)}
+  let pf=0;const hoch=[],E1=V1.mass(1.15,12),klein=E1.x1-E1.x0<5,dick=klein?.048:.07,eps=klein?.2:.34;
+  // Gauben, Türmchen und kleine Giebel: ein sauberer kleiner Dachstuhl mit vier Pfosten, Rähm und Sparren statt gemessener Linien
+  const klKasten=(q,boden)=>{const w=(q.i1-q.i0)*c,d=(q.k1-q.k0)*c;if(Math.min(w,d)>3.2||Math.max(w,d)>4.2)return false;const t=(i,k)=>V1.T[Math.max(0,Math.min(nx-1,i))+nx*Math.max(0,Math.min(nz-1,k))];let top=0,ti=0,tk=0;for(const m of q.M)if(V1.T[m]>top){top=V1.T[m];ti=m%nx;tk=m/nx|0}
+   const x0=X(q.i0),x1=X(q.i1),z0=Z(q.k0),z1=Z(q.k1),mi=(q.i0+q.i1)>>1,mk=(q.k0+q.k1)>>1;let sx=0,sz=0;for(let i=q.i0;i<=q.i1;i++)sx+=top-t(i,tk);for(let k=q.k0;k<=q.k1;k++)sz+=top-t(ti,k);sx/=q.i1-q.i0+1;sz/=q.k1-q.k0+1;
+   const spitz=sx>.18&&sz>.18&&Math.max(sx,sz)<2.2*Math.min(sx,sz),laengsZ=sx>=sz,rand=[];for(const m of q.M){const i=m%nx,k=m/nx|0;if(laengsZ?(i-q.i0<2||q.i1-i<2):(k-q.k0<2||q.k1-k<2))rand.push(V1.T[m])}rand.sort((a,b)=>a-b);
+   const ho=top-.1,tr=Math.min(ho-.12,rand[rand.length>>1]-.1),e=dick*.9;let n=0;const P=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];if(!klein)for(const p of P){const sx=Math.sign((x0+x1)/2-p[0]),sz=Math.sign((z0+z1)/2-p[1]);if(V0.top(p[0],p[1])<1.2)for(let e=.12;e<.9;e+=.12)if(V0.top(p[0],p[1]+sz*e)>1.2){p[1]+=sz*(e+.12);break}else if(V0.top(p[0]+sx*e,p[1])>1.2){p[0]+=sx*(e+.12);break}}
+   for(const[x,z]of P){const u=Math.max(V0.top(x,z),boden?boden(x,z)-.1:0);if(tr-u>.12)balken(B,[x,Math.max(-.05,u-.12),z],[x,tr,z],e,n++)}for(let i=0;i<4;i++)balken(B,[P[i][0],tr,P[i][1]],[P[(i+1)%4][0],tr,P[(i+1)%4][1]],e,i);
+   if(ho-tr>.22){const xm=(x0+x1)/2,zm=(z0+z1)/2;if(spitz)for(const[x,z]of P)balken(B,[x,tr,z],[xm,ho,zm],e*.85,n++);else{const L=laengsZ?d:w,m=Math.max(1,Math.round(L/.85));for(let i=0;i<=m;i++){const f=i/m;if(laengsZ){const z=z0+d*f;balken(B,[x0,tr,z],[xm,ho,z],e*.85,i);balken(B,[x1,tr,z],[xm,ho,z],e*.85,i+1)}else{const x=x0+w*f;balken(B,[x,tr,z0],[x,ho,zm],e*.85,i);balken(B,[x,tr,z1],[x,ho,zm],e*.85,i+1)}}if(laengsZ)balken(B,[xm,ho,z0],[xm,ho,z1],e,1);else balken(B,[x0,ho,zm],[x1,ho,zm],e,1)}}
+   if(!hoch[0]||ho>hoch[1])hoch.splice(0,3,(x0+x1)/2,ho,(z0+z1)/2);return true};
+ // Großes Satteldach: aus dem mittleren Querschnitt des neuen Dachs entsteht ein richtiger Dachstuhl. Rähm auf der Wand, durchgehende Sparren, Kehlbalken, First; Gauben stehen als eigener kleiner Rahmen darauf
+  // das ganze neue Dach, auch wo es nur knapp über dem alten liegt
+  const ganz=q=>{const g={i0:q.i0,i1:q.i1,k0:q.k0,k1:q.k1,n:0,M:new Set(q.M)},st=[...q.M];while(st.length){const a=st.pop(),i=a%nx,k=a/nx|0;g.n++;g.i0=Math.min(g.i0,i);g.i1=Math.max(g.i1,i);g.k0=Math.min(g.k0,k);g.k1=Math.max(g.k1,k);if(i<1||k<1||i>nx-2||k>nz-2)continue;for(const b of[a+1,a-1,a+nx,a-nx])if(!g.M.has(b)&&V1.T[b]>1.6&&Math.abs(V1.T[b]-V1.T[a])<.3){g.M.add(b);st.push(b)}}return g};
+  const kl=[];const dachstuhl=q=>{if(q.n*c*c<(klein?2.5:6))return false;let best=null;for(const lz of[false,true]){// lz: First läuft entlang z
+     const u0=lz?q.i0:q.k0,u1=lz?q.i1:q.k1,v0=lz?q.k0:q.i0,v1=lz?q.k1:q.i1,pr=[];let gut=0,n=0;for(let u=u0;u<=u1;u++){const L=[];for(let v=v0;v<=v1;v++){const m=lz?u+nx*v:v+nx*u;if(q.M.has(m))L.push(V1.T[m])}if(L.length<(v1-v0)*.5)continue;L.sort((a,b)=>a-b);const h=L[L.length>>1];pr.push([u,h]);for(const t of L){n++;if(Math.abs(t-h)<.3)gut++}}
+     if(pr.length>8&&(!best||gut/n>best.g))best={g:gut/n,lz,pr,v0,v1}}
+   if(!best||best.g<.62)return false;const{lz,pr,v0,v1}=best,U=u=>lz?X(u):Z(u),Vv=v=>lz?Z(v):X(v),pt=(u,y,v)=>lz?[u,y,v]:[v,y,u];const top=Math.max(...pr.map(p=>p[1])),fi=pr.filter(p=>p[1]>top-.14),um=(U(fi[0][0])+U(fi[fi.length-1][0]))/2,A=[U(pr[0][0]),pr[0][1]-.12],E=[U(pr[pr.length-1][0]),pr[pr.length-1][1]-.12],yf=top-.16;if(yf-A[1]<.8||yf-E[1]<.8||um-A[0]<.7||E[0]-um<.7)return false;
+   const va=Vv(v0)+.1,ve=Vv(v1)-.1,L=ve-va,n=Math.max(2,Math.round(L/(klein?.8:1.3))),VS=Array.from({length:n+1},(_,i)=>va+L*i/n),prof=u=>{const a=Math.max(0,Math.min(pr.length-1,Math.round((u-U(pr[0][0]))/c)));return pr[a][1]},alt=(u,v)=>{const p=pt(u,0,v);return V0.top(p[0],p[2])};
+   // Knick im Dach (flacher Auslauf) mitnehmen, sonst eine gerade Schräge je Seite
+   const seite=(R)=>{const m=[um,yf],l=pr.filter(p=>R[0]<um?U(p[0])<um-.3:U(p[0])>um+.3).map(p=>[U(p[0]),p[1]-.12]);let w=0,k=null;for(const p of l){const t=(p[0]-R[0])/(m[0]-R[0]),d=Math.abs(p[1]-(R[1]+(m[1]-R[1])*t));if(d>w){w=d;k=p}}return w>.36&&Math.abs(k[0]-R[0])>.5&&Math.abs(k[0]-m[0])>.5?[R,k,m]:[R,m]};
+   // Gauben: was deutlich über der Dachfläche liegt
+   const ga=[],D=new Set(),sd=new Set();for(const m of q.M){const i=m%nx,k=m/nx|0,u=lz?U(i):U(k);if(V1.T[m]-prof(u)>.28&&V1.T[m]-V0.T[m]>.3&&Math.abs(u-um)>.25)D.add(m)}
+   for(const m of D){if(sd.has(m))continue;const st=[m],g={i0:nx,i1:0,k0:nz,k1:0,n:0,M:new Set()};sd.add(m);while(st.length){const a=st.pop(),i=a%nx,k=a/nx|0;g.n++;g.M.add(a);g.i0=Math.min(g.i0,i);g.i1=Math.max(g.i1,i);g.k0=Math.min(g.k0,k);g.k1=Math.max(g.k1,k);for(const b of[a+1,a-1,a+nx,a-nx])if(D.has(b)&&!sd.has(b)){sd.add(b);st.push(b)}}if(g.n*c*c>.7&&(g.i1-g.i0)*c>.6&&(g.k1-g.k0)*c>.6)ga.push({q:g,u0:lz?X(g.i0):Z(g.k0),u1:lz?X(g.i1):Z(g.k1),v0:lz?Z(g.k0):X(g.i0),v1:lz?Z(g.k1):X(g.i1)})}
+   // überlappende Teile gehören zur selben Gaube: nur das größte bleibt
+   ga.sort((a,b)=>b.q.n-a.q.n);for(let i=ga.length-1;i>0;i--)if(ga.slice(0,i).some(g=>ga[i].v0<g.v1+.9&&ga[i].v1>g.v0-.9&&ga[i].u0<g.u1+.6&&ga[i].u1>g.u0-.6)){const e=ga[i],g=ga.find(g=>g!==e&&e.v0<g.v1+.9&&e.v1>g.v0-.9);g.u0=Math.min(g.u0,e.u0);g.u1=Math.max(g.u1,e.u1);g.v0=Math.min(g.v0,e.v0);g.v1=Math.max(g.v1,e.v1);for(const k of['i0','k0'])g.q[k]=Math.min(g.q[k],e.q[k]);for(const k of['i1','k1'])g.q[k]=Math.max(g.q[k],e.q[k]);for(const m of e.q.M)g.q.M.add(m);ga.splice(i,1)}
+   let nr=0;const strich=(a,b,w,min=.34)=>{let lu=0;for(let f=0;f<6;f++){const g=(f+.5)/6;lu+=a[1]+(b[1]-a[1])*g-V0.top(a[0]+(b[0]-a[0])*g,a[2]+(b[2]-a[2])*g)}if(lu/6>min){balken(B,a,b,w,nr++);return 1}return 0};
+   for(const R of[A,E]){const S=seite(R),dir=Math.sign(um-R[0]),wand=R[0]+dir*(klein?.22:.5),hoehe=u=>{for(let i=1;i<S.length;i++)if((u-S[i-1][0])*dir>=-.001&&(S[i][0]-u)*dir>=-.001)return S[i-1][1]+(S[i][1]-S[i-1][1])*(u-S[i-1][0])/(S[i][0]-S[i-1][0]);return S[0][1]};
+     for(const v of VS){const g=ga.find(g=>v>g.v0+.05&&v<g.v1-.05&&(g.u0+g.u1)/2*dir<um*dir);for(let i=1;i<S.length;i++){let a=S[i-1],b=S[i];if(g){const ob=dir>0?g.u1:g.u0;if((b[0]-ob)*dir<.35)continue;if((ob-a[0])*dir>0)a=[ob,hoehe(ob)]}strich(pt(a[0],a[1],v),pt(b[0],b[1],v),dick,.16)}}
+     // Rähm, darunter Stiele bis auf die alte Wand oder den Boden
+     const yr=hoehe(wand)-dick*2,luecke=ga.filter(g=>(g.u0+g.u1)/2*dir<um*dir&&(dir>0?g.u0:-g.u1)<(dir>0?wand+.3:-wand+.3)).sort((a,b)=>a.v0-b.v0);let v=va;for(const g of[...luecke,null]){const e=g?g.v0:ve;if(e-v>.3)strich(pt(wand,yr,v),pt(wand,yr,e),dick*1.1,.12);if(g)v=g.v1}
+     const m=Math.max(1,Math.round(L/(klein?1.5:2.6)));for(let i=0;i<=m;i++){const v=va+L*i/m,p=pt(wand,yr,v);if(luecke.some(g=>v>g.v0+.1&&v<g.v1-.1))continue;const u=V0.top(p[0],p[2]);if(yr-u>.3)balken(B,[p[0],Math.max(-.05,u-.08),p[2]],p,dick*1.1,nr++)}
+     // Mittelpfette
+     if(Math.abs(um-R[0])>3){const um2=(wand+um)/2,y=hoehe(um2)-dick*2;let v=va;for(const g of[...ga.filter(g=>um2>g.u0-.1&&um2<g.u1+.1).sort((a,b)=>a.v0-b.v0),null]){const e=g?g.v0:ve;if(e-v>.3)strich(pt(um2,y,v),pt(um2,y,e),dick*.9);if(g)v=g.v1}}
+     R.h=hoehe}
+   strich(pt(um,yf,va),pt(um,yf,ve),dick*1.15);
+   // Kehlbalken verbinden je zwei Sparren, an den Giebeln steht ein Firststiel
+   const yk=yf-(yf-Math.max(A[1],E[1]))*.42,such=R=>{let l=R[0],h=um;for(let i=0;i<14;i++){const m=(l+h)/2;R.h(m)<yk?l=m:h=m}return l},ka=such(A),ke=such(E);VS.forEach((v,i)=>{strich(pt(ka,yk,v),pt(ke,yk,v),dick*.8,.2);if(i===0||i===n){const u=alt(um,v),un=u<.4?yk:u-.08;if(yf-un>.4)balken(B,pt(um,un,v),pt(um,yf,v),dick,nr++)}});
+   if(!hoch[0]||yf>hoch[1])hoch.splice(0,3,...pt(um,yf,(va+ve)/2));for(const g of ga)if(!kl.some(e=>e.i0<g.q.i1+3&&e.i1>g.q.i0-3&&e.k0<g.q.k1+3&&e.k1>g.q.k0-3))klKasten(g.q,(x,z)=>prof(lz?x:z));return true};
+  // kleine Stücke zuerst, damit das große Dach sie ausspart und nicht doppelt zeichnet
+  G.sort((a,b)=>a.n-b.n);for(const q of G){if(klKasten(q)){kl.push(q);continue}if(q.n*c*c>(klein?2.5:6)&&dachstuhl(ganz(q))||dachstuhl(q))continue;const lin=(quer)=>{const a0=quer?q.k0:q.i0,a1=quer?q.k1:q.i1,L=(a1-a0)*c,n=Math.max(1,Math.round(L/1.5));
+     for(let m=0;m<=n;m++){const a=Math.round(a0+(a1-a0)*m/n),P=[];const b0=quer?q.i0:q.k0,b1=quer?q.i1:q.k1;let lauf=[];
+      const fertig=()=>{if(lauf.length*c>.5){// auf wenige gerade Balken vereinfachen
+        const R=[];const dp=(u,v)=>{let w=0,mm=-1;for(let e=u+1;e<v;e++){const t=(e-u)/(v-u),d=Math.abs(lauf[e][1]-(lauf[u][1]+(lauf[v][1]-lauf[u][1])*t));if(d>w){w=d;mm=e}}if(w>eps&&v-u>3){dp(u,mm);dp(mm,v)}else R.push([lauf[u],lauf[v]])};dp(0,lauf.length-1);R.forEach(([u,v],e)=>{const hz=Math.hypot(u[0]-v[0],u[2]-v[2]);let luft=0,auf=0;for(let f=0;f<5;f++){const g=(f+.5)/5,o=V0.top(u[0]+(v[0]-u[0])*g,u[2]+(v[2]-u[2])*g);if(o>1.2)auf++;luft+=u[1]+(v[1]-u[1])*g-o}if(hz>(auf>2?.9:.2)&&luft/5>(auf>2?.68:.42)&&Math.abs(u[1]-v[1])<hz*1.9)balken(B,u,v,dick,m+e)});
+        for(const e of[lauf[0],lauf[lauf.length-1]])P.push(e);if(lauf.length*c>3.2&&V0.top(lauf[lauf.length>>1][0],lauf[lauf.length>>1][2])>.4)P.push(lauf[lauf.length>>1])}lauf=[]};
+      for(let b=b0;b<=b1;b++){const x=quer?b:a,z=quer?a:b;if(q.M.has(x+nx*z)){const y=V1.T[x+nx*z]-.12;lauf.push([X(x),y,Z(z)]);if(!hoch[0]||y>hoch[1])hoch.splice(0,3,X(x),y,Z(z))}else fertig()}fertig();
+      if(quer)for(const p of P){// Pfosten bis zum Boden oder bis auf das, was schon steht
+        const u=V0.top(p[0],p[2]);if(p[1]-u<(u>.4?1.1:.5)||pf>26)continue;balken(B,[p[0],Math.max(-.05,u-.05),p[2]],p,dick*1.1,pf++);if(p[1]-u>1.6&&m<n&&m%2===0){const w=Math.min(1.1,(a1-a0)*c/n*.8),yy=p[1]-.15;const x2=p[0],z2=p[2]+w;if(q.M.has(Math.round((x2-F.x0)/c-.5)+nx*Math.round((z2-F.z0)/c-.5)))balken(B,[p[0],yy-w,p[2]],[x2,yy,z2],.05,pf)}}}};lin(true);lin(false)}
+  return{n:G.length,hoch:hoch.length?hoch:null}}
+ // Richtkranz: grüner Kranz mit bunten Bändern auf einer Stange, weht über der höchsten Ausbaustufe
+ function richtkranz(B,x,y,z,s=1){y+=.45*s;stamm(B,x,y-.4-.45*s,z,x,y+1.25*s,z,.045,1);const yy=y+.82*s;B.g(new THREE.TorusGeometry(.36*s,.1*s,7,16),C.lf,x,yy,z,Math.PI/2,0,0,1,1,1,[.72,.95,.7]);for(let i=0;i<8;i++){const a=i*Math.PI/4;B.orb(.06*s,[C.rd,C.st,C.wh][i%3],x+Math.cos(a)*.38*s,yy+.07*s,z+Math.sin(a)*.38*s,1,1,1,1.1,6);if(i%2===0)stamm(B,x+Math.cos(a)*.36*s,yy,z+Math.sin(a)*.36*s,x,y+1.2*s,z,.014,0);
+   B.boxC(.075*s,.62*s,.015,[C.rd,C.wh,C.gn,C.st][i%4],x+Math.cos(a)*.38*s,yy-.38*s,z+Math.sin(a)*.38*s,.12*Math.sin(a),-a,.1*Math.cos(a),1.08,.005)}B.orb(.07*s,C.st,x,y+1.3*s,z,1,1,1,[1.15,.92,.38],8)}
+ function holzVorrat(B,x,z,s=-1){// Rundhölzer mit Keil und Nageleimer
+  for(let i=0;i<6;i++){const e=i<3?0:i<5?1:2,u=(i<3?i:i<5?i-2.5:1)*.25;B.cylC(.12,.12,1.3,C.wd,x+s*.75,.12+e*.21,z-.2+u,0,0,Math.PI/2,9,RH[i%3]);for(const q of[-1,1])B.cylC(.095,.095,.02,C.wd,x+s*.75+q*.65,.12+e*.21,z-.2+u,0,0,Math.PI/2,9,[1.42,1.38,1.4])}
+  B.cyl(.17,.13,.26,C.sl,x+s*.35,0,z+.78,10,[.9,.95,1]);for(let i=0;i<4;i++)B.cylC(.012,.012,.2,C.dk,x+s*.35+(i-1.5)*.05,.3,z+.78+(i%2)*.06,.3*(i%2?1:-1),0,.2*(i-1.5),4,1.4)}
+ /* GEHEGE: Beim Ausbau ändert sich oft mehr als das Haus. Hier wird das ganze Gehege verglichen: Wo etwas Neues hinkommt, entsteht eine kleine eigene Baustelle; wird der Zaun erneuert, sieht man auch das */
+ const ZAUNNEU={huehner:[2,5],kuehe:[2,3,5],schweine:[2,5],trueffel:[3]};
+ function kleinbau(B,x0,x1,z0,z1,h,fr,nr=0){const g=.16;x0-=g;x1+=g;z0-=g;z1+=g;for(const[a,b]of[[0,1],[1,0]]){const m=a?(z0+z1)/2:(x0+x1)/2,d=a?z1-z0:x1-x0;if(d<.95){if(a){z0=m-.475;z1=m+.475}else{x0=m-.475;x1=m+.475}}}
+  const E=[[x0,z1],[x1,z1],[x1,z0],[x0,z0]],hoch=h>.9,ho=Math.min(h+.12,2.9),mx=(x0+x1)/2,mz=(z0+z1)/2;
+  if(hoch){for(const[x,z]of E){stamm(B,x,-.1,z,x,ho+.18,z,.05,nr);bund(B,x,ho,z,.078);B.orb(.1,C.sl,x,.03,z,1,.6,1,1,7)}
+   for(let i=0;i<4;i++){const a=E[i],b=E[(i+1)%4];stamm(B,a[0],ho,a[1],b[0],ho,b[1],.042,i);if(h>1.7&&i!==0)stamm(B,a[0],ho*.52,a[1],b[0],ho*.52,b[1],.034,i+1)}
+   stamm(B,x0,.15,z0,x0,ho-.1,z1,.032,2);const lz=z1+.42;leiter(B,x0+.3,0,lz,Math.max(.8,ho-.25),z1+.05,.16);
+   if(h>1.7)for(const k of[0,1])B.boxC(x1-x0+.2,.045,.15,C.wd,mx,ho+.05,z0+.1+k*.17,0,.01*k,0,[1.24,1.2,1.2],.01)}
+  else{for(const[x,z]of E){stamm(B,x,-.06,z,x,.52,z,.042,nr);B.cylC(.046,.046,.07,C.rd,x,.5,z,0,0,0,7,1)}for(let i=0;i<4;i++){const a=E[i],b=E[(i+1)%4];stamm(B,a[0],.42,a[1],b[0],.42,b[1],.013,0)}
+   B.blob(.3,C.so,mx,.03,mz,(x1-x0)*1.15,.18,(z1-z0)*1.15,[.86,.74,.62],.14,5,1);
+   // Spaten steckt in der Erde
+   stamm(B,mx+.12,.1,mz,mx+.26,.95,mz-.06,.026,1);B.boxC(.2,.26,.03,C.sl,mx+.1,.08,mz,0,0,-.16,[.8,.85,.92],.01);stamm(B,mx+.17,.95,mz-.06,mx+.35,.93,mz-.06,.022,1)}
+  // Bretter liegen bereit, wenn davor Platz ist
+  if(fr(mx,z1+.75))for(let i=0;i<3;i++)B.boxC(.95,.05,.13,C.wd,mx+.25-(i>1?.06:0),.05+(i>1?.055:0),z1+.62+(i%2)*.16,0,.06*(i-1),0,[1.24-.05*i,1.2-.05*i,1.18],.01)}
+ function zaunbau(B,w,d,ziel){const hw=w/2,hd=d/2,S=[[-hw,hd,hw,hd,0,1],[hw,hd,hw,-hd,1,0],[-hw,-hd,-hw,hd,-1,0]];
+  S.forEach(([ax,az,bx,bz,nx,nz],q)=>{const L=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(L/(q?2.7:2.3)));for(let i=0;i<=n;i++){const t=(i+(q?.5:.0))/n;if(t>1)continue;const x=ax+(bx-ax)*t,z=az+(bz-az)*t;
+     // frischer Pfosten vor dem alten Zaun, nach außen abgestützt
+     stamm(B,x+nx*.13,-.08,z+nz*.13,x+nx*.13,1.32,z+nz*.13,.062,i);stamm(B,x+nx*.62,.02,z+nz*.62,x+nx*.15,.92,z+nz*.15,.036,i+1);bund(B,x+nx*.13,.9,z+nz*.13,.09)}
+    // einzelne neue Querlatten sind schon dran
+    for(let i=0;i<n;i++){const t0=(i+(q?.5:0))/n,t1=t0+1/n;if(t1>1.01||(i+q)%3===2)continue;for(const y of(i+q)%3?[1.02]:[.6,1.02]){const x0=ax+(bx-ax)*t0+nx*.2,z0=az+(bz-az)*t0+nz*.2,x1=ax+(bx-ax)*t1+nx*.2,z1=az+(bz-az)*t1+nz*.2;balken(B,[x0,y,z0],[x1,y,z1],.04,i+q)}}});
+  // Vorrat und Sägebock vor dem Zaun
+  B.boxC(1.5,.09,.42,C.wd,-hw*.42,.05,hd+.95,0,.05,0,[1.24,1.2,1.2],.012);for(let i=0;i<4;i++)B.boxC(1.4,.07,.11,C.wd,-hw*.42+.02*i,.13,hd+.8+i*.12,0,.05,0,[[1.3,1.26,1.24],[1.18,1.12,1.08]][i%2],.012)}
+ function gehegeBau(B,R,N,o,F,ziel){const[w,d]=dims0(o),f={x0:-w/2-.5,x1:w/2+.5,z0:-d/2-.5,z1:d/2+.5},gs=e=>['B','S'].map(k=>e.G[k]).filter(Boolean),a=vermessen(gs(R.e),f,.2),b=vermessen(gs(N),f,.2),{nx,ny,nz,c}=a,D=new Map(),jm=Math.min(ny-1,30),hs={x0:F.x0+.35,x1:F.x1-.35,z0:F.z0,z1:F.z1-.2};
+  for(let k=1;k<nz-1;k++)for(let i=1;i<nx-1;i++){const x=f.x0+(i+.5)*c,z=f.z0+(k+.5)*c;if(x>hs.x0&&x<hs.x1&&z>hs.z0&&z<hs.z1)continue;let n=0,h=0;for(let j=0;j<jm;j++)if(b.A8[i+nx*(k+nz*j)]){let t=0;for(let e=-1;e<2&&!t;e++)for(let g=-1;g<2&&!t;g++)for(let l=j?-1:0;l<2&&!t;l++)t=a.A8[i+e+nx*(k+g+nz*(j+l))];if(!t){n++;h=(j+1)*c}}if(n)D.set(i+nx*k,h)}
+  const seen=new Set(),hin=[],neu=[],fr=(x,z)=>Math.abs(x)<w/2-.5&&z<d/2-.6&&a.zahl(x-.4,x+.5,.2,1.2,z-.2,z+.2)===0;let nr=0;
+  for(const m of D.keys()){if(seen.has(m))continue;const st=[m],q=[nx,0,nz,0,0,0];seen.add(m);while(st.length){const e=st.pop(),i=e%nx,k=e/nx|0;q[0]=Math.min(q[0],i);q[1]=Math.max(q[1],i);q[2]=Math.min(q[2],k);q[3]=Math.max(q[3],k);q[4]++;q[5]=Math.max(q[5],D.get(e));for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const g=e+u+nx*v;if(D.has(g)&&!seen.has(g)){seen.add(g);st.push(g)}}}
+   const x0=f.x0+q[0]*c,x1=f.x0+(q[1]+1)*c,z0=f.z0+q[2]*c,z1=f.z0+(q[3]+1)*c,A=q[4]*c*c;if(A<.3||q[5]<=.45&&A<.6||x1-x0>4.5||z1-z0>4)continue;
+   const g=.3,X0=Math.max(-w/2+g,x0),X1=Math.min(w/2-g,x1),Z0=Math.max(-d/2+g,z0),Z1=Math.min(d/2-g,z1);if(X1-X0<.2||Z1-Z0<.2)continue;neu.push({X0,X1,Z0,Z1,h:q[5],g:A*(q[5]>.9?3:1)})}
+  // nur die größten Neuerungen, sonst wird es zu voll
+  neu.sort((a,b)=>b.g-a.g);let fl=0;for(const e of neu.slice(0,4)){if(e.h<=.9&&++fl>2)continue;kleinbau(B,e.X0,e.X1,e.Z0,e.Z1,e.h,fr,nr++);hin.push([(e.X0+e.X1)/2,(e.Z0+e.Z1)/2,Math.max(e.X1-e.X0,e.Z1-e.Z0)/2+.3])}
+  if((ZAUNNEU[o.type]||[]).includes(ziel))zaunbau(B,w,d,ziel);
+  // Tiere laufen um die kleinen Baustellen herum
+  R.hinBau=hin}
+ // Material und Wimpelseil: steht nur, wo Platz ist
+ function baustelle(B,V,E,gross,o={}){const z=E.z1+.55,plz=(x,w,d)=>frei(V,x-w/2,x+w/2,.3,1.3,z-d/2,z+d/2);if(plz(E.x1+1.3,1.9,.8))baustoff(B,E.x1+.1,E.z1+.35,1,gross);if(plz(E.x0-.9,1.4,.8))(o.holz?holzVorrat:ziegelKuebel)(B,E.x0-.2,E.z1+.2,-1);if((o.ziel||3)<3)return;
+  const zz=E.z1+1.25,x0=E.x0-.3,x1=E.x1+.3;pflock(B,x0,zz);pflock(B,x1,zz);if(x1-x0>5.5){const m=(x0+x1)/2;pflock(B,m,zz);wimpelSeil(B,x0,zz,m,zz);wimpelSeil(B,m,zz,x1,zz,.72,1)}else wimpelSeil(B,x0,zz,x1,zz)}
+ // B: Baustelle ohne Gerüst, nur Leitern an Wand und Dachkante
+ // Neue Weide: abgesteckt mit Pflöcken und Wimpeln, Zaunpfähle und Hammer liegen bereit
+ function absteckung(B,w,d){const hw=w/2+.12,hd=d/2+.12,K=[[-hw,hd],[hw,hd],[hw,-hd],[-hw,-hd]];K.forEach((a,i)=>{const b=K[(i+1)%4],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/2.6));for(let k=0;k<n;k++){const p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],u=p(k/n),v=p((k+1)/n);pflock(B,u[0],u[1],1);wimpelSeil(B,u[0],u[1],v[0],v[1],.86,k+i)}});
+  B.sub(hw-1.3,0,hd-.8,.25,b=>{for(let i=0;i<7;i++){const r=i<4?0:1;stamm(b,-.85,.09+r*.16,(i%4-1.5)*.19+r*.1,.85,.09+r*.16,(i%4-1.5)*.19+r*.1,.09,i)}});
+  B.cylC(.03,.03,1,C.wd,-hw+.8,.5,hd-.5,.1,0,.2,6,[1.1,.95,.75]);B.boxC(.38,.2,.2,C.sl,-hw+.7,1,hd-.45,.1,0,.2,.9,.03)}
+ // Kleines wie Bänke, Zäune, Deko: vier Rundhölzer mit Seil
+ function rahmen(B,w,d,h){const hw=w/2+.2,hd=d/2+.2;[[-hw,hd],[hw,hd],[hw,-hd],[-hw,-hd]].forEach(([x,z],i,K)=>{stamm(B,x,-.05,z,x,h+.22,z,.065,i);bund(B,x,h,z,.09);const n=K[(i+1)%4];stamm(B,x,h,z,n[0],h,n[1],.045,i+1)});stamm(B,-hw,.1,-hd-.06,hw,h-.05,-hd-.06,.04,1);if(h>1.6){for(const k of[-1,0,1])B.boxC(2*hw+.2,.05,.17,C.wd,0,h*.5+.08,hd-.25+k*.18,0,0,0,[1.16,1.02,.84],.01);stamm(B,-hw-.1,h*.5,hd,hw+.1,h*.5,hd,.045,2);leiter(B,-hw+.35,0,hd+.5,h*.5+.05,hd+.06,.17)}wimpelSeil(B,-hw,hd+.09,hw,hd+.09,.6)}
+ // Am Bach: Stützpfähle beidseits, Floß mit Werkzeug. L entlang x, Mitte cx, halbe Breite b
+ function bauWasser(B,x0,x1,b,fl){for(const x of[x0+.35,x1-.35]){for(const q of[-1,1]){stamm(B,x,-1.1,q*(b+.28),x,1.15,q*(b+.24),.09,q+1);bund(B,x,.02,q*(b+.26));bund(B,x,.95,q*(b+.25))}stamm(B,x,.95,-b-.5,x,.95,b+.5,.06,1)}for(const q of[-1,1]){stamm(B,x0,.02,q*(b+.38),x1,.02,q*(b+.38),.06,2);stamm(B,x0+.35,-.4,q*(b+.36),x1-.35,.9,q*(b+.36),.045,0)}
+  B.sub(fl[0],fl[1],fl[2],.18,c=>{for(let i=0;i<7;i++)stamm(c,-.95-(i%2)*.08,0,(i-3)*.2,.95+(i%3)*.05,0,(i-3)*.2,.1,i);for(const q of[-.6,.6]){stamm(c,q,.11,-.72,q,.11,.72,.045,1)}for(let i=0;i<3;i++)c.box(1.2,.06,.2,C.wd,.1,.14+i*.065,.25,.06*i,[1.15,1.02,.84]);c.cyl(.17,.13,.25,C.wd,-.55,.12,-.25,10,[1.05,.9,.75]);c.cylC(.022,.022,.7,C.wd,.3,.2,-.3,0,.5,Math.PI/2,6,[1.1,.95,.75]);c.boxC(.12,.12,.26,C.sl,.6,.22,-.46,0,.5,0,.9,.02)})}
 
  // KOTTEN: Fachwerk, roter Klinker, dunkle Balken, weiße Sprossenfenster, grünes rundes Deelentor, Ziegeldach, Pferdeköpfe
  function bHaus(X,R,L=3){if(R)return hausRuine(X);if(L<3)return hausKlein(X,L);const B=X.B,w=10,d=8,H=3.6,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],wt=R?OLD:[1.06,.99,.92];
@@ -1047,7 +1182,8 @@ diffuseColor.rgb*=col;`)};
   if(o.pick){const m=Math.round(L/.24);for(let i=0;i<m;i++){const t=(i+.5)/m,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;B.box(.08,.82,.035,o.pc??C.wd,x,0,z,ang,o.ptint||[1.15,1.05,.9]);B.g(new THREE.ConeGeometry(.057,.14,4,1,true),o.pc??C.wd,x,.89,z,0,ang+Math.PI/4,0,1,1,.45,o.ptint||[1.15,1.05,.9])}}}
  // Rechteck-Zaun mit Toröffnung auf +x bei z=gz (Entwurfsrahmen)
  function penFence(B,W,D,gz,o){const hw=W/2,hd=D/2,g0=gz-.85,g1=gz+.85;fenceL(B,-hw,-hd,hw,-hd,o);fenceL(B,-hw,hd,hw,hd,o);fenceL(B,-hw,-hd,-hw,hd,o);fenceL(B,hw,-hd,hw,g0,o);fenceL(B,hw,g1,hw,hd,o);
-  B.sub(hw,0,g0,o.tor||-1.1,b=>{b.box(.08,(o.h||1.05)-.1,1.6,C.wd,0,.08,.8,0,1.1,.02);for(const y of[.3,.75])b.boxC(.05,.09,1.6,C.wd2,.05,y,.8,0,0,0,1.15);b.boxC(.05,.09,1.75,C.wd2,.05,.53,.8,.5,0,0,1.15)})}
+  // Tor geschlossen, mit Riegel am Pfosten
+  B.sub(hw,0,g0+.05,0,b=>{b.boxC(.05,.06,.34,C.dk,.07,.75,1.58,0,0,0,1.2,.01);b.box(.08,(o.h||1.05)-.1,1.6,C.wd,0,.08,.8,0,1.1,.02);for(const y of[.3,.75])b.boxC(.05,.09,1.6,C.wd2,.05,y,.8,0,0,0,1.15);b.boxC(.05,.09,1.75,C.wd2,.05,.53,.8,.5,0,0,1.15)})}
  // Gehege im Entwurfsrahmen (Tor auf +x) bauen und in die Objektlage drehen: g 0:+x 1:−z 2:−x 3:+z
  // Der Stall schaut immer nach vorn (Süden, zur Kamera). Das Tor sitzt rechts (g=0) oder gespiegelt links (g=2)
  function spiegeln(g){g.scale(-1,1,1);const n=g.attributes.position.count;for(const k in g.attributes){const A=g.attributes[k],m=A.itemSize,a=A.array;for(let i=0;i<n;i+=3)for(let q=0;q<m;q++){const t=a[(i+1)*m+q];a[(i+1)*m+q]=a[(i+2)*m+q];a[(i+2)*m+q]=t}}return g}
@@ -1166,7 +1302,7 @@ diffuseColor.rgb*=col;`)};
   for(let i=0;i<4;i++)B.blob(.2+(i%2)*.07,C.lf,cx+(-.35+i*.24)*w,(vh+hh)/2+.15-(.2-i*.11)*Math.sin(ang)*d*1,cz-(.2-i*.11)*d*1,1.4,.28,1.1,SEA==='herbst'?[.9,.85,.45]:TI.moss,.3,i+3,1)}
  function drin(B,fn){const b=new Bd(B.ao,B.yo);fn(b);for(const g of b.list){const n=g.attributes.normal;for(let i=0;i<n.count;i++)if(n.getY(i)>.2)n.setXYZ(i,n.getX(i)*.3,.18,.93);B.list.push(g)}}
  // KUHWEIDE: Holzzaun, offener Unterstand (Pultdach) zum Liegen, Heuraufe, Tränke, Salzleckstein, Rundballen
- function dKuehe(Y,W,D,gz,L=3){const B=Y.B,hw=W/2,hd=D/2,ZA=L>=5?{rails:[1,.62,.24],h:1.25,step:1.85,rc:C.wh,rt:TI.cream}:L>=3?{rails:[.95,.5],h:1.2,step:1.8}:{rails:L===1?[.8,.42]:[.95,.5],h:L===1?1.05:1.15,step:2.2,rh:.09,rt:[.9,.8,.68]};penFence(B,W,D,gz,{...ZA,tor:-3.02});
+ function dKuehe(Y,W,D,gz,L=3){const B=Y.B,hw=W/2,hd=D/2,ZA=L>=5?{rails:[1,.62,.24],h:1.25,step:1.85,rc:C.wh,rt:TI.cream}:L>=3?{rails:[.95,.5],h:1.2,step:1.8}:{rails:L===1?[.8,.42]:[.95,.5],h:L===1?1.05:1.15,step:2.2,rh:.09,rt:[.9,.8,.68]};penFence(B,W,D,gz,ZA);
   const sx0=-hw+.3,sx1=Math.min(hw-2.2,sx0+[4.7,5.3,6.3,7.4,7.1][L-1]),sz0=-hd+.25,sz1=-hd+3.75,cxs=(sx0+sx1)/2,ws=sx1-sx0,ds=sz1-sz0;
   // KUHSTALL: Giebel zur Weide. Klinkersockel, dunkelrote Bretter, weiße Kanten, breites Tor mit zwei aufgeschobenen Torflügeln, Heuluke mit Kranbalken
   // Stufe 1: offener Unterstand. 2: Holzstall. 3: roter Stall mit Klinkersockel. 4: größer, mit Lüftungstürmchen und Blumen. 5: dazu Silo, weißer Zaun, goldener Wetterhahn
@@ -1705,7 +1841,7 @@ diffuseColor.rgb*=col;`)};
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -1723,7 +1859,8 @@ diffuseColor.rgb*=col;`)};
  const hashId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
  const typeKey=o=>o.key||(o.type+(o.crop?':'+o.crop:''));
  function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
- function starsOf(o){try{const v=GAME.view(o.id);return(v&&v.stars)||1}catch(e){return 1}}
+ let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
+ function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
  const geoKey=o=>geoKey0(o)+'|'+SEA;
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
@@ -1763,15 +1900,33 @@ diffuseColor.rgb*=col;`)};
  function mkClipMat(){const m=mkMat('world',{noGlow:1,det:1});m.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),0)];m.clipShadows=true;return m}
  // Fertige Objekte werden je Kachel (30 m) und Material zu wenigen Meshes zusammengefasst (rebuildBatches);
  // eigene Meshes hat ein Objekt nur im Bau (Schnittebene + Gerüst).
+ const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3},STEIN={haus:3,lager:5,ofen:1,brett:3};
+ // Als Schritte gebaut (yield): Beim Ausbau wird je Bild nur ein Schritt gerechnet, damit das Spiel nicht hakt
+ function*geruestSchritte(B,R,o){const up=imAusbau(o),da=R.e.X.fx.pen&&R.e.X.fx.pen.house,gs=e=>['B','S','P'].map(k=>e.G[k]).filter(Boolean);let N=null,S=starsOf(o);
+  if(up&&S<(VOLL[o.type]||0)){STPLUS=1;try{N=acquire(o)}finally{STPLUS=0}}try{if(N)yield;
+  const H=[da,N&&N.X.fx.pen&&N.X.fx.pen.house].filter(Boolean),F=H.length?{x0:Math.min(...H.map(h=>h.x-h.w/2))-1.4,x1:Math.max(...H.map(h=>h.x+h.w/2))+1.4,z0:Math.min(...H.map(h=>h.z-h.d/2))-1.2,z1:Math.max(...H.map(h=>h.z+h.d/2))+1.5}:{x0:-9.5,x1:9.5,z0:-7.5,z1:7.5};
+  const V=vermessen(gs(R.e),F),ziel=up?S+1:1;let roh=null;if(N){yield;const V1=vermessen(gs(N),F);yield;roh=rohbau(B,V,V1);V.plus(V1);yield}
+  // Neubau: das ganze Balkenwerk steht schon, das Haus wächst darin hoch
+  if(!up)rohbau(B,vermessen([],F),V);
+  massGeruest(B,V,{dach:up?1:0,lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
+  if(up&&da&&N){yield;gehegeBau(B,R,N,o,F,ziel)}
+  if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
+   const E=V.mass(1.15,12);let b=null;for(let x=E.x0+.4;x<E.x1-.4;x+=.12)for(let z=E.z0+.4;z<E.z1-.4;z+=.12){const t=V.top(x,z)-Math.abs(x-(E.x0+E.x1)/2)*.02-Math.abs(z-E.z1)*.45;if(!b||t>b[1])b=[x,t,z]}const h=roh&&roh.hoch;if(h)b=[h[0],h[1],h[2]];if(b)richtkranz(B,b[0],h?h[1]+.1:V.top(b[0],b[2]),b[2],da||o.type==='brett'||o.type==='stand'?.7:1.35)}
+  }finally{release(N)}}
+ function geruestFuer(B,R,o){const g=geruestSchritte(B,R,o);while(!g.next().done);}
+ const bauSteg=(B,o)=>{const br=o.type==='bruecke';if(br){bauWasser(B,-2.6,2.6,1.2,[.2,.02,2.7]);baustoff(B,2.6,2.6,1,1)}else{bauWasser(B,-1.7,1.2,.75,[-.75,.02,2.15]);baustoff(B,.9,1.5,1,1)}};
  const imAusbau=o=>{if((o.state||'ok')!=='ok')return false;try{const v=GAME.view(o.id);return!!(v&&v.upgrading)}catch(e){return false}};
+ function hinDazu(R,o){if(R.hinBau&&R.fx.pen&&R.fx.pen.hin){const t=angOf(o),c=Math.cos(t),n=Math.sin(t);R.fx.pen={...R.fx.pen,hin:R.fx.pen.hin.concat(R.hinBau.map(q=>[o.x+q[0]*c+q[1]*n,o.z-q[0]*n+q[1]*c,q[2]]))}}}
+ // je Bild ein Schritt für höchstens eine Baustelle
+ function gwSchritt(){for(const id in REC){const R=REC[id];if(!R.gw)continue;if(!R.gw.g.next().done)return;R.scaf=R.gw.B.geo();R.gw=null;hinDazu(R,R.o);markTile(R);rebuildBatches();dynDirty=true;W.shDirty=true;W.objVer=(W.objVer|0)+1;return}}
  function updRec(R,o){const M=W.mats,st=o.state||'ok',key=geoKey(o);R.o=o;
   if(R.area!==o.area){A[R.area].grp.remove(R.grp);A[o.area].grp.add(R.grp);R.area=o.area}
   if(!R.e||R.e.key!==key){release(R.e);R.e=acquire(o)}
   const bau=st==='bau',up=!bau&&imAusbau(o);
-  if(bau&&!R.scaf){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)B.sub(0,0,sc[3]||0,0,b=>scaffold(b,sc[0],sc[1],sc[2]));else if(NOCLIP[o.type])bauKit(B,o.type==='bruecke'?3.6:2,o.type==='bruecke'?1.6:1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
+  if(bau&&!R.scaf){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
-  if(up&&!R.scaf){const B=new Bd(),X=R.e.X,ph=X.fx.pen&&X.fx.pen.house,sc=scafOf(o);if(ph)B.sub(ph.x,0,ph.z,0,b=>scaffold(b,ph.w+(o.type==='kuehe'?2.2:.5),ph.d+(o.type==='kuehe'?1.2:.5),Math.max(1.9,Math.min(5,X.h*.85))));else if(sc)B.sub(0,0,sc[3]||0,0,b=>scaffold(b,sc[0],sc[1],Math.max(2,Math.min(sc[2],X.h*.85))));else if(NOCLIP[o.type])bauKit(B,2,1.3);else{const[w0,d0]=dims0(o);whiteFrame(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}
-  if(!bau&&!up&&R.scaf){R.scaf.dispose();R.scaf=null}
+  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
+  if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}
   if(bau&&!NOCLIP[o.type]){if(!R.clip){R.clip=mkClipMat();R.prog=0;R.clip.clippingPlanes[0].constant=.15}
@@ -1783,7 +1938,7 @@ diffuseColor.rgb*=col;`)};
    else for(const g of gs){const m=new THREE.Mesh(g,R.clip);m.castShadow=true;m.receiveShadow=true;R.grp.add(m);R.mB.push(m)}}
   else if(R.clip){R.clip.dispose();R.clip=null}
   R.st=st;R.grp.position.set(o.x,0,o.z);R.grp.rotation.y=angOf(o);R.grp.updateMatrixWorld(true);R.grp.visible=!R.hidden;
-  R.fx=fxWorld(R.e.X.fx,o.x,o.z,angOf(o),st==='ok');markTile(R)}
+  R.fx=fxWorld(R.e.X.fx,o.x,o.z,angOf(o),st==='ok');if(up)hinDazu(R,o);markTile(R)}
  const BATCH={},dirtyT=new Set();
  function markTile(R){if(R.tileKey)dirtyT.add(R.tileKey);R.tileKey=R.area+'|'+tileOf(R.area,R.o.x,R.o.z);dirtyT.add(R.tileKey)}
  function rebuildBatches(){const MAT={B:W.mats.world,T:W.mats.tree,K:W.mats.crownOrch,P:W.mats.plant,S:W.mats.sign};
@@ -1795,7 +1950,7 @@ diffuseColor.rgb*=col;`)};
    BATCH[tk]=out}dirtyT.clear()}
  function makeRec(o){const R={id:o.id,o,area:o.area,grp:new THREE.Group(),tileKey:null,e:null,mB:null,bG:null,st:null,hidden:false,clip:null,scaf:null,prog:0,progT:0,fx:null,sig:''};
   R.grp.name='obj-'+o.id;A[o.area].grp.add(R.grp);REC[o.id]=R;return R}
- function removeRec(R){A[R.area].grp.remove(R.grp);if(R.tileKey)dirtyT.add(R.tileKey);release(R.e);if(R.scaf)R.scaf.dispose();if(R.bG)R.bG.dispose();if(R.clip)R.clip.dispose();delete REC[R.id];delete ANCH[R.id]}
+ function removeRec(R){A[R.area].grp.remove(R.grp);if(R.tileKey)dirtyT.add(R.tileKey);release(R.e);if(R.gw)R.gw.g.return();if(R.scaf)R.scaf.dispose();if(R.bG)R.bG.dispose();if(R.clip)R.clip.dispose();delete REC[R.id];delete ANCH[R.id]}
  let objCheckT=0;
  function syncObjects(force){const list=objList(),seen=new Set();let changed=!!force;
   for(const o of list){seen.add(o.id);OBJ_BY[o.id]=o;if(STATIC_T[o.type]&&isFixed(o))continue;if(!A[o.area])continue;
@@ -2441,7 +2596,7 @@ diffuseColor.rgb*=col;`)};
  let grasT=0,dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
  function update(dt,t,idle){Q.idle=!!idle;t=t||CORE.time();W.uTime.value+=dt;W.mats.water.uniforms.uTime.value=W.uTime.value;W.mats.weather.uniforms.uTime.value=W.uTime.value;
   camStep(dt);applyTime(t,dt);sonneWandert();stepShadow();
-  const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}stepBau(dt,rd);
+  const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}else gwSchritt();stepBau(dt,rd);
   if(dynDirty||nowMs-dynT>1000){dynT=nowMs;dynDirty=false;checkDyn(false)}if(rd&&ENV.night>.05)placePointLights();
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
   const gv=CAM.cd<CAM.def*1.5;if(gv!==W.grassOn||nowMs-grasT>180){W.grassOn=gv;grasT=nowMs;const weit=Q.lvl==='niedrig'?62:Q.lvl==='mittel'?84:135,nah=m=>{if(!m.boundingSphere&&m.geometry.boundingSphere===null)m.geometry.computeBoundingSphere();const b=m.boundingSphere||m.geometry.boundingSphere;return _V.copy(b.center).distanceTo(W.camera.position)-b.radius<weit},D=A[W.area];

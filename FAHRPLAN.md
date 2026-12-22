@@ -44,7 +44,7 @@ Noch nicht abgenommen:
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. weiter: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen. Liegt als Entwurf bereit
+- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. eingebaut, wartet auf Abnahme im Spiel: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen; beim Neubau steht zuerst das Balkenwerk und das Haus wächst darin hoch
 - [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. „kannst du einbauen“, ist im Spiel, Urteil im Spiel steht aus)
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
@@ -103,7 +103,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ruinen von Kotten und Scheune: seit 22.12. verfallene kleine Holzhütten, passend zu Stufe 1, in allen vier Jahreszeiten (Bastian: „Ruinen einbauen“).
     - **Verbesserungskosten** (22.12. noch einmal gewünscht): Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
-    - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Neues Holzgerüst (Rundhölzer mit Seil, vorn frei, Floß am Angelsteg, abgesteckte Weide) liegt im Zweig `entwurf-gebaeude`. Offen: arbeitende Figuren, Übergang von alter zu neuer Stufe.
+    - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Neues Holzgerüst am 22.12. eingebaut. Offen: arbeitende Figuren, Übergang von alter zu neuer Stufe.
 3. **Symbole und Wald** (22.12. gewünscht).
     - Symbole über den Gehegen und anderen Objekten überarbeiten (bereit zum Sammeln, Wartezeit, Schloss, Hammer usw.): schöner und einheitlich. Bilder vor dem Einbauen.
     - Waldabschnitt mit Holz, Pilzen, Brombeeren und Haselnüssen: Bastian schaut ihn sich noch einmal genauer an, danach überarbeiten.
@@ -194,6 +194,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, nachts (4): 5,07 MB (+3 KB)
 - 22.12.2026, nachts (5): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
+- 22.12.2026, nachts (7): 5,10 MB (+31 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -213,6 +214,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 22.12. nachts (7): Neues Baugerüst aus Holz für alle Gebäude und Gehege, passend zu jeder Stufe: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten, kleine Baustellen für neue Dinge im Gehege, Tiere laufen darum herum. Alle Gehegetore sind geschlossen.
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.
 - 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.
 - 22.12. 22:30 Uhr: Beine der liegenden Kuh mit dem Körper verbunden; Hecken gleichmäßig, Bäume und Büsche auseinandergerückt; Trüffelgehege heißt jetzt Trüffelschweinehof; Nachbaracker ragt nicht mehr unter der Hecke durch.
