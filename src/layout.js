@@ -43,7 +43,7 @@ const LAYOUT=(()=>{
  // Startobjekte eines neuen Spiels (verschiebbar, gehören dem Spieler): drei leere Felder
  const start=[{key:'feld',x:0,z:2.5,rot:0},{key:'feld',x:6,z:2.5,rot:0},{key:'feld',x:12,z:2.5,rot:0}];
  // Bauflächen (Rechtecke x0,x1,z0,z1); Feinprüfung über WORLD.buildable
- const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:15,x1:40,z0:-24,z1:-11}];
+ const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:18,x1:40,z0:-24,z1:-11}];
  // Wege (Pättkes): Polylinien mit Breite
  const paths=[
   {area:'hof',w:3.2,pts:[[-5,40],[-5,-8]]},
@@ -80,8 +80,8 @@ const LAYOUT=(()=>{
   tuer_aenne:{area:'dorf',x:D-12.2,z:-6,face:Math.PI},tuer_jupp:{area:'dorf',x:D+6.8,z:4.4,face:0},tuer_marlies:{area:'dorf',x:D-14.5,z:3.8,face:0},
   tuer_alfons:{area:'dorf',x:D-24,z:-6,face:Math.PI},west_dorf:{area:'dorf',x:D-48,z:0},ost_dorf:{area:'dorf',x:D+48,z:0}};
  // feste Deko (blockiert, kein Bauplatz)
- const deco=[{type:'bulldog',area:'hof',x:14.5,z:-11,rot:-.6},{type:'bildstock',area:'hof',x:-9,z:37},{type:'pumpe',area:'hof',x:-1.5,z:-11.6},
-  {type:'holzstapel',area:'hof',x:-12.5,z:-12,rot:0},{type:'milchkannen',area:'hof',x:-12.6,z:-17.2,rot:Math.PI/2},
+ const deco=[{type:'bulldog',area:'hof',x:21.2,z:-11.2,rot:-.6},{type:'bildstock',area:'hof',x:-9,z:37},{type:'pumpe',area:'hof',x:-1.5,z:-11.6},
+  {type:'holzstapel',area:'hof',x:-12.5,z:-12,rot:0},{type:'milchkannen',area:'hof',x:-14.9,z:-17.2,rot:Math.PI/2},
   {type:'windmuehle',area:'hof',x:44,z:74},
   {type:'kirche',area:'dorf',x:D,z:-33},{type:'linde',area:'dorf',x:D-2.7,z:-1.5},{type:'brunnen',area:'dorf',x:D+3,z:2.2},
   {type:'dorfhaus',area:'dorf',x:D-24,z:9.5,rot:Math.PI,v:0},{type:'dorfhaus',area:'dorf',x:D+24,z:-10.5,v:1},{type:'dorfhaus',area:'dorf',x:D+24,z:9.5,rot:Math.PI,v:2},

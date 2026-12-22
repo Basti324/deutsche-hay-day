@@ -3,8 +3,8 @@
 const MODELS=(()=>{
  const DIR='models/kaykit/',on=!/[?&]modelle=0/.test(location.search);
  const MAP={};   // Gebäude bleiben im eigenen Fachwerk (Probelauf mit Paket-Häusern gefiel weniger)
- const DECO=[['building_well_red',-13.5,-6.5,2.8,0],['barrel',-15.3,-9.9,1.3,0],['barrel',-14.2,-10.4,1.3,1],['crate_A_big',18.3,-11.3,1.7,.3],['crate_B_small',19.6,-10.5,1.1,-.4],
-  ['wheelbarrow',-1.5,-7.2,2.3,2.4],['resource_lumber',18.6,-8.4,2.4,.2],['bucket_water',-12.2,-5.2,1,0],['crate_open',-11.6,-8.2,1.5,.5]];
+ const DECO=[['building_well_red',-13.5,-6.5,2.8,0],['barrel',-15.3,-9.9,1.3,0],['barrel',-14.2,-10.4,1.3,1],['crate_A_big',24.4,-11.5,1.7,.3],['crate_B_small',25.7,-10.7,1.1,-.4],
+  ['wheelbarrow',-1.5,-7.2,2.3,2.4],['resource_lumber',24.6,-9.2,2.4,.2],['bucket_water',-12.2,-5.2,1,0],['crate_open',-11.6,-8.2,1.5,.5]];
  // Schnee wie in der übrigen Welt: liegt auf allem, was nach oben zeigt, und taut mit der Jahreszeit
  // Waldkronen, die zwischen Kamera und Bildmitte stehen, werden durchscheinend (gilt nur für Instanzen = Wald, nicht für die eigenen Obstbäume)
  const ZIEL={get value(){return WORLD._dbg.CAM.cd||30}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';

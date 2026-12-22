@@ -88,12 +88,12 @@ const DATA=(()=>{
   ofen:{act:['backen:<rezept>','holen'],kind:'ofen',name:'Backhaus',verb:'backen',done:'gebacken',anim:'backen',sec:2.2,mul:[1,.9,.8,.7,.6],add:[0,0,0,1,1],
    sub:'Der alte Steinofen wird mit Holz geheizt',
    up:[{lv:5,n:3,taler:120,items:{holz:4},eff:'10 % schneller'},{lv:7,n:10,taler:260,items:{holz:8},eff:'20 % schneller'},{lv:9,n:20,taler:480,items:{holz:12},eff:'+1 Stück je Backgang'},{lv:12,n:35,taler:800,items:{holz:20},eff:'40 % schneller'}]},
-  lager:{act:'oeffnen',kind:'lager',name:'Scheune',cap:[100,150,220,300,400],ruinCap:50,sub:'Hier lagern alle deine Waren',
-   up:[{lv:2,taler:60,items:{holz:4},eff:'Platz für 150 Waren'},{lv:4,taler:180,items:{holz:10},eff:'Platz für 220 Waren'},{lv:7,taler:420,items:{holz:20},eff:'Platz für 300 Waren'},{lv:10,taler:850,items:{holz:35},eff:'Platz für 400 Waren'}]},
+  lager:{act:'oeffnen',kind:'lager',name:'Scheune',cap:[100,150,220,300,400,500,620,750,870,1000],ruinCap:50,sub:'Hier lagern alle deine Waren',
+   up:[{lv:2,taler:60,items:{holz:4},eff:'Platz für 150 Waren'},{lv:4,taler:180,items:{holz:10},eff:'Platz für 220 Waren'},{lv:7,taler:420,items:{holz:20},eff:'Platz für 300 Waren'},{lv:10,taler:850,items:{holz:35},eff:'Platz für 400 Waren'},{lv:13,taler:1300,items:{holz:45},eff:'Platz für 500 Waren'},{lv:16,taler:2000,items:{holz:55},eff:'Platz für 620 Waren'},{lv:19,taler:3000,items:{holz:65},eff:'Platz für 750 Waren'},{lv:22,taler:4500,items:{holz:80},eff:'Platz für 870 Waren'},{lv:25,taler:6500,items:{holz:99},eff:'Platz für 1000 Waren'}]},
   brett:{act:'oeffnen',kind:'info',name:'Auftragsbrett',panel:'auftraege',sub:'Die Nachbarn hängen hier ihre Wünsche auf'},
   stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende',slots:[5,6,7,8,9],
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
-  haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp'},
+  haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',up:[{lv:4,taler:150,items:{holz:8},eff:'mehr Energie'},{lv:8,taler:400,items:{holz:16},eff:'mehr Energie'},{lv:12,taler:900,items:{holz:28},eff:'mehr Energie'},{lv:17,taler:2000,items:{holz:45},eff:'mehr Energie'}]},
   weg:{act:'reisen',kind:'weg',name:'Wegweiser',sub:'Pättken in die Nachbarschaft'},
   d_bank:{kind:'deko',name:'Gartenbank',sub:'Ein Plätzchen für eine Pause'},
   d_laterne:{kind:'deko',name:'Laterne',sub:'Leuchtet abends warm'},
@@ -157,7 +157,7 @@ const DATA=(()=>{
    {key:'d_karre',type:'d_karre',time:10,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:3,desc:'Jede Jahreszeit anders beladen.'}]}];
  const placeGap=.4;
  // Bauzeit für Ausbaustufen in s (★2, ★3, ★4, ★5) – das Objekt bleibt währenddessen nutzbar
- const upTime=[30,90,240,600];                       // Mindestabstand zwischen Objekten in m
+ const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
  // Symbol für Objektkarten (Waren-id oder eigener Schlüssel)
  const icons={feld:null,apfel:'apfel',hasel:'haselnuss',pilze:'pilze',holz:'holz',beeren:'brombeeren',huehner:'ei',kuehe:'milch',angel:'fisch',ofen:'brot',
   lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg'};

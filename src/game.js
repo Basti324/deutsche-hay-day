@@ -242,7 +242,7 @@ const GAME=(()=>{
    default:
     if(o.type==='stand')return{type:'stand',stars:s.stars,slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
     if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m}}
-    return{type:o.type,locked:false}}}
+    return T.up&&s?{type:o.type,locked:false,stars:s.stars}:{type:o.type,locked:false}}}
  function mkView(o,t){const v=mkView0(o,t),s=S.obj[o.id];
   if(o.type==='feld'&&o.state==='ok')v.state=v.field;else v.state=o.state;delete v.field;      // Feld: 'leer'|'waechst'|'reif'
   if(o.state==='bau'){v.progress=Math.floor(buildProg(o,t)*20)/20;v.left=Math.ceil(Math.max(0,(s.be-t)/1000)/5)*5}
