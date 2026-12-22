@@ -99,10 +99,11 @@ const DATA=(()=>{
   d_kuebel:{kind:'deko',name:'Blumenkübel',sub:'Bunte Blumen im Holzkübel'},
   d_zaun:{kind:'deko',name:'Zaunstück',sub:'Weißer Lattenzaun, 3 m'},
   d_vogelhaus:{kind:'deko',name:'Vogelhaus',sub:'Für Meisen und Spatzen'},
+  d_karre:{kind:'deko',name:'Handkarren',sub:'Jede Jahreszeit anders beladen'},d_lavendel:{kind:'deko',name:'Lavendeltöpfe',sub:'Duftet nach Sommer'},d_sitz:{kind:'deko',name:'Hockerrunde',sub:'Für den Kaffee mit Nachbarn'},d_geraet:{kind:'deko',name:'Gerätezaun',sub:'Schaufel, Harke und Hacke griffbereit'},
   d_heu:{kind:'deko',name:'Heuballen',sub:'Riecht nach Sommer'}};
  // Grundfläche je Typ bei rot = 0: [w (x), d (z), h]; stand = Abstand des Arbeitsplatzes vor der Vorderkante (+z), null = kein Arbeitsplatz
  const foot={ofen:[4.6,4,5],feld:[4.4,4.4,1],huehner:[8,7,3],kuehe:[9,8,3.6],schweine:[8,7,2.6],trueffel:[7,6,2.4],apfel:[3.4,3.4,5],hasel:[2.6,2.6,3],kirsche:[3.4,3.4,5],
-  d_bank:[2,1,1],d_laterne:[.6,.6,2.6],d_kuebel:[1,1,.9],d_zaun:[3,.4,1],d_vogelhaus:[.8,.8,2.2],d_heu:[1.6,1.2,1.2]};
+  d_bank:[2,1,1],d_laterne:[.6,.6,2.6],d_kuebel:[1,1,.9],d_zaun:[3,.4,1],d_vogelhaus:[.8,.8,2.2],d_heu:[1.6,1.2,1.2],d_karre:[2,1.4,1.2],d_lavendel:[1.4,1.2,1],d_sitz:[2.4,2,1],d_geraet:[2.2,.8,1.3]};
  const standOff={ofen:.9,feld:.8,huehner:.8,kuehe:.8,schweine:.8,trueffel:.8,apfel:.7,hasel:.7,kirsche:.7};
 
  // ---------- Ruinen (feste Objekte mit ruin:true) ----------
@@ -143,7 +144,11 @@ const DATA=(()=>{
    {key:'d_bank',type:'d_bank',time:10,name:'Gartenbank',price:30,step:0,lv:2,max:[[2,4]],xp:2,desc:'Ein Plätzchen für eine Pause.'},
    {key:'d_heu',type:'d_heu',time:10,name:'Heuballen',price:20,step:0,lv:2,max:[[2,6]],xp:1,desc:'Riecht nach Sommer.'},
    {key:'d_laterne',type:'d_laterne',time:10,name:'Laterne',price:45,step:0,lv:3,max:[[3,8]],xp:2,desc:'Leuchtet abends warm.'},
-   {key:'d_vogelhaus',type:'d_vogelhaus',time:10,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:2,desc:'Für Meisen und Spatzen.'}]}];
+   {key:'d_vogelhaus',type:'d_vogelhaus',time:10,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:2,desc:'Für Meisen und Spatzen.'},
+   {key:'d_lavendel',type:'d_lavendel',time:10,name:'Lavendeltöpfe',price:25,step:0,lv:2,max:[[2,6]],xp:1,desc:'Drei Tontöpfe mit Lavendel und Klee.'},
+   {key:'d_geraet',type:'d_geraet',time:10,name:'Gerätezaun',price:40,step:0,lv:3,max:[[3,3]],xp:2,desc:'Schaufel, Harke und Hacke griffbereit.'},
+   {key:'d_sitz',type:'d_sitz',time:10,name:'Hockerrunde',price:60,step:0,lv:5,max:[[5,3]],xp:2,desc:'Drei Hocker um eine Kiste, für den Kaffee mit Nachbarn.'},
+   {key:'d_karre',type:'d_karre',time:10,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:3,desc:'Jede Jahreszeit anders beladen.'}]}];
  const placeGap=.4;
  // Bauzeit für Ausbaustufen in s (★2, ★3, ★4, ★5) – das Objekt bleibt währenddessen nutzbar
  const upTime=[30,90,240,600];                       // Mindestabstand zwischen Objekten in m

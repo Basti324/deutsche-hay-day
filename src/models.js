@@ -130,7 +130,18 @@ const MODELS=(()=>{
       setz(im,list);if(im.instanceColor)im.instanceColor.needsUpdate=true;im.name='wald-'+kind;
       const laub=!/fichte|kiefer|beere|immer/.test(kind);if(kind==='immer'&&part==='twig')continue;if(kind==='immer'&&part==='leaf'){if(!leafMs.immer){const m=leafMs.immer=new THREE.MeshLambertMaterial({map:q.mat.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});m.color.setRGB(.62,1.12,.95);snowy(m,'.58','.86',true)}im.material=leafMs.immer}if(part==='twig')im.visible=false;forest.push({im,part,laub})}forestSeason=null;WORLD.shDirty=true}).catch(e=>console.warn('Modell fehlt',f,e))}}}
  let forestSeason=null;
+  // ---- Handgemalte Gegenstände (serensonlu, Handpainted Farm): alle Teile teilen sich ein Bild und werden je Gebiet zu EINEM Netz zusammengefasst ----
+ let KG=null,kM=null,kSig='';const kMesh={};
+ function loadKram(){L.load('models/farm/farm.gltf',g=>{const G={};g.scene.traverse(m=>{if(m.isMesh)G[m.name]=m.geometry});const t=new THREE.TextureLoader().load('models/farm/farm.webp',()=>{WORLD.shDirty=true});t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.anisotropy=4;
+   kM=new THREE.MeshLambertMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide,color:new THREE.Color().setRGB(1.35,1.3,1.22)});snowy(kM,'.5','.75');kM.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.45});KG=G;syncKram()},undefined,e=>console.warn('Modell fehlt: farm',e))}
+ function syncKram(){if(!KG||!WORLD.kram)return;const K=WORLD.kram(),sig=K.map(k=>[k.n,k.x.toFixed(2),k.y,k.z.toFixed(2),k.ry.toFixed(2),k.s,k.area].join()).join('|');if(sig===kSig)return;kSig=sig;
+  const by={};for(const k of K)if(KG[k.n])(by[k.area]||(by[k.area]=[])).push(k);
+  for(const a in kMesh){WORLD.scene.remove(kMesh[a]);kMesh[a].geometry.dispose();delete kMesh[a];delete live['kram:'+a]}
+  const q=new THREE.Quaternion(),M=new THREE.Matrix4(),P=new THREE.Vector3(),S=new THREE.Vector3(),E=new THREE.Euler();
+  for(const a in by){const gs=by[a].map(k=>{q.setFromEuler(E.set(k.nei?k.nei[0]:0,k.ry,k.nei?k.nei[1]:0,'YXZ'));return KG[k.n].clone().applyMatrix4(M.compose(P.set(k.x,k.y,k.z),q,S.setScalar(k.s)))});
+   const g=mergeGeometries(gs);gs.forEach(x=>x.dispose());const m=kMesh[a]=new THREE.Mesh(g,kM);m.name='kram-'+a;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=kM.userData.depth;m.visible=WORLD.area===a;WORLD.scene.add(m);live['kram:'+a]={g:m,area:a,deco:1}}
+  WORLD.shDirty=true}
  function init(){if(ready||!on||typeof WORLD==='undefined'||!WORLD.scene)return;ready=true;L=new GLTFLoader();
-  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();setInterval(vis,700);setInterval(tickTrees,250)}
+  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();loadKram();setInterval(syncKram,400);setInterval(vis,700);setInterval(tickTrees,250)}
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
  return{LITE,init,sync:()=>sync(),get on(){return on}}})();
