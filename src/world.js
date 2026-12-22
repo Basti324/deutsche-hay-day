@@ -1282,7 +1282,7 @@ diffuseColor.rgb*=col;`)};
     die Geometrie wird je Art/Zustand/Größe zwischengespeichert und von gleichen Objekten geteilt (GEO, Referenzzähler).
     Wald-Objekte, Brett und Wegweiser sind unveränderlich und stecken in den Kacheln. */
  const STATIC_T={brett:1,weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
- const DEF_FP={feld:[4.4,4.4],huehner:[8,7],kuehe:[11,9],schweine:[9,8],trueffel:[8,7],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
+ const DEF_FP={feld:[4.4,4.4],huehner:[8,7],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[8,7],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
  const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  const REC={},OBJ_BY={},GEO={};let FALLBACK=null;

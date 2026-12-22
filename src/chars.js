@@ -847,17 +847,18 @@ function voraus(P,a,n,ux,uz){const K=KAP[P.kind],S=kapS(P.kind),L=K.L*S,R=K.R*S,
  for(let i=0;i<n;i++){const b=A[i];if(b===a)continue;if(kapD(fx,fz,b,L)<R*1.5&&(b.x-a.x)*ux+(b.z-a.z)*uz>0)return b.walk>.3&&i>me?0:1}
  return 0}
 function platz(P,n,dt){const pen=P.info,K=KAP[P.kind],S=kapS(P.kind),L=K.L*S,R=K.R*S,A=P.A,f=Math.min(1,dt*7);
- for(let i=0;i<n;i++){const a=A[i];if(liegt(a))continue;const as=Math.sin(a.yaw)*L,ac=Math.cos(a.yaw)*L;
-  for(let j=i+1;j<n;j++){const b=A[j];if(liegt(b))continue;const bs=Math.sin(b.yaw)*L,bc=Math.cos(b.yaw)*L;let md=1e9,mx=1,mz=0;
+ for(let i=0;i<n;i++){const a=A[i],la=liegt(a);const as=Math.sin(a.yaw)*L,ac=Math.cos(a.yaw)*L;
+  for(let j=i+1;j<n;j++){const b=A[j],lb=liegt(b);if(la&&lb)continue;const bs=Math.sin(b.yaw)*L,bc=Math.cos(b.yaw)*L;let md=1e9,mx=1,mz=0;
    for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const dx=b.x+bs*v-a.x-as*u,dz=b.z+bc*v-a.z-ac*u,d=Math.hypot(dx,dz);if(d<md){md=d;mx=dx;mz=dz}}
-   if(md<2*R){if(md<.02){mx=b.x-a.x||.1;mz=b.z-a.z||.1;md=Math.hypot(mx,mz)}const k=(2*R-md)*.5*f/md;a.x-=mx*k;a.z-=mz*k;b.x+=mx*k;b.z+=mz*k}}
-  if(pen.hin)for(const h of pen.hin)for(let u=-1;u<=1;u++){const dx=a.x+as*u-h[0],dz=a.z+ac*u-h[1],d=Math.hypot(dx,dz)||.01,o=h[2]+R*.85-d;if(o>0){a.x+=dx/d*o*f;a.z+=dz/d*o*f}}}
+   if(md<2*R){if(md<.02){mx=b.x-a.x||.1;mz=b.z-a.z||.1;md=Math.hypot(mx,mz)}const k=(2*R-md)*f/md,ka=la?0:lb?1:.5,kb=lb?0:la?1:.5;a.x-=mx*k*ka;a.z-=mz*k*ka;b.x+=mx*k*kb;b.z+=mz*k*kb}}
+  if(pen.hin&&!la)for(const h of pen.hin)for(let u=-1;u<=1;u++){const dx=a.x+as*u-h[0],dz=a.z+ac*u-h[1],d=Math.hypot(dx,dz)||.01,o=h[2]+R*.85-d;if(o>0){a.x+=dx/d*o*f;a.z+=dz/d*o*f}}}
  for(let i=0;i<n;i++){const a=A[i],hx=Math.abs(Math.sin(a.yaw))*L*.8,hz=Math.abs(Math.cos(a.yaw))*L*.8,x0=pen.x0+hx,x1=pen.x1-hx,z0=pen.z0+hz,z1=pen.z1-hz;a.x+=((x0<x1?clamp(a.x,x0,x1):(x0+x1)/2)-a.x)*f;a.z+=((z0<z1?clamp(a.z,z0,z1):(z0+z1)/2)-a.z)*f}}
 // Gehen mit Rücksicht: liefert true, solange das Tier wirklich läuft; bei Stau stehen bleiben und nach kurzer Zeit umplanen
 function gehe(P,a,n,v,turn,dt){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);a.gt=(a.gt||0)+dt;if(d<.12*kapS(P.kind)+.03||a.gt>14)return 0;const ux=dx/d,uz=dz/d;
  if(voraus(P,a,n,ux,uz)){a.blk=(a.blk||0)+dt;if(a.blk>.7){a.blk=0;if(!ziel(P,a,n))return 0}return 2}
  a.blk=Math.max(0,(a.blk||0)-dt);const w=Math.atan2(ux,uz);let da=w-a.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));const k=Math.max(0,1-Math.abs(da)/1.5),s=Math.min(d,v*dt*(P.kind==='hen'?1:k));a.x+=ux*s;a.z+=uz*s;a.yaw=dampA(a.yaw,w,turn,dt);return 1}
-function newAnimal(P,i){const pen=P.info,x=rr(pen.x0,pen.x1),z=rr(pen.z0,pen.z1);
+function frei(P){const pen=P.info;let bx=0,bz=0,bs=-1;for(let t=0;t<24;t++){const x=rr(pen.x0+.5,pen.x1-.5),z=rr(pen.z0+.4,pen.z1-.4);let m=9;for(const b of P.A)m=Math.min(m,Math.hypot(b.x-x,b.z-z));if(pen.hin)for(const h of pen.hin)m=Math.min(m,Math.hypot(h[0]-x,h[1]-z)-h[2]);if(m>bs){bs=m;bx=x;bz=z}}return[bx,bz]}
+function newAnimal(P,i){const[x,z]=frei(P);
  return{x,z,yaw:rr(0,TAU),tx:x,tz:z,wait:rr(0,3),ph:rr(0,6),ph0:rr(0,6),walk:0,peck:0,pk:0,pkOn:false,look:0,lt:0,lk:0,sit:0,lie:0,graze:0,gz:true,flick:rr(1,5),
   v:P.kind==='hen'?rr(.7,1.1):i%2,sc:P.kind==='hen'?rr(.88,1):rr(.92,1),tint:(i*3+P.A.length)%5,mode:'idle',modeT:rr(.5,3),root:0,side:0,mud:0,rs:Math.random()<.5?-1:1,toMud:false}}
 // Ställe mit der Objektliste abgleichen (Kauf, Verschieben, Entfernen)

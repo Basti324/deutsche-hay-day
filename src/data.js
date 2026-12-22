@@ -103,7 +103,7 @@ const DATA=(()=>{
   d_karre:{kind:'deko',name:'Handkarren',sub:'Jede Jahreszeit anders beladen'},d_lavendel:{kind:'deko',name:'Lavendeltöpfe',sub:'Duftet nach Sommer'},d_sitz:{kind:'deko',name:'Hockerrunde',sub:'Für den Kaffee mit Nachbarn'},d_geraet:{kind:'deko',name:'Gerätezaun',sub:'Schaufel, Harke und Hacke griffbereit'},
   d_heu:{kind:'deko',name:'Heuballen',sub:'Riecht nach Sommer'}};
  // Grundfläche je Typ bei rot = 0: [w (x), d (z), h]; stand = Abstand des Arbeitsplatzes vor der Vorderkante (+z), null = kein Arbeitsplatz
- const foot={ofen:[4.6,4,5],feld:[4.4,4.4,1],huehner:[8,7,3],kuehe:[11,9,4.4],schweine:[9,8,3.4],trueffel:[8,7,3.2],apfel:[3.4,3.4,5],hasel:[2.6,2.6,3],kirsche:[3.4,3.4,5],
+ const foot={ofen:[4.6,4,5],feld:[4.4,4.4,1],huehner:[8,7,3],kuehe:[11.6,10.2,4.4],schweine:[9,8,3.4],trueffel:[8,7,3.2],apfel:[3.4,3.4,5],hasel:[2.6,2.6,3],kirsche:[3.4,3.4,5],
   d_bank:[2,1,1],d_laterne:[.6,.6,2.6],d_kuebel:[1,1,.9],d_zaun:[3,.4,1],d_vogelhaus:[.8,.8,2.2],d_heu:[1.6,1.2,1.2],d_karre:[2,1.4,1.2],d_lavendel:[1.4,1.2,1],d_sitz:[2.4,2,1],d_geraet:[2.2,.8,1.3]};
  const standOff={ofen:.9,feld:.8,huehner:.8,kuehe:.8,schweine:.8,trueffel:.8,apfel:.7,hasel:.7,kirsche:.7};
 
