@@ -11,7 +11,7 @@ const CHARS=(()=>{
 /* ---------- KONFIG ---------- */
 const CFG={
  scale:1.5,        // Größe von Menschen und Hund (Spielzeugmaß: Figur ≈ 2,7 m, etwa Haustürhöhe)
- henScale:1.45,cowScale:1.3,pigScale:1.35,   // Tiere (Kühe etwas kleiner, damit 6 Kühe auf eine Weide passen)
+ henScale:1.45,cowScale:1.06,pigScale:1.35,   // Tiere (Kühe etwas kleiner, damit 6 Kühe auf eine Weide passen)
  headUp:.17,       // Kopf im Stehen/Gehen leicht zur (steilen) Kamera heben, damit das Gesicht lesbar bleibt
  benchY:.45,       // Sitzhöhe der Bänke (world.js bBench)
  avSpeed:3.7,      // Spielfigur m/s

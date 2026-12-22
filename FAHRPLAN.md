@@ -28,17 +28,17 @@ Noch nicht abgenommen:
 - [ ] Neue Büsche und Hecken in der Wildnis, Haselstrauch, Brombeerhecke (22.12. neu gebaut, Urteil steht aus)
 - [ ] Tannen mit gemalten Nadeln (22.12. überarbeitet, Urteil steht aus)
 - [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
-- [ ] Steine und Felsen
+- [ ] Steine und Felsen (22.12. neu gebaut, Urteil steht aus)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Kuhstall (neu bauen, größer)
-- [ ] Schweinestall, Trüffelgehege
+- [ ] Kuhstall (22.12. neu und größer, Kühe etwas kleiner, Urteil steht aus)
+- [ ] Schweinestall (22.12. neu als kleines Fachwerkhaus, Urteil steht aus)
+- [ ] Trüffelgehege
 - [ ] Backhaus und Hofstand
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus
-- [ ] Blumen in der Wildnis und Blumenwiesen (überarbeiten, passend zu den neuen Bäumen, je Jahreszeit)
-- [ ] Gras und Grasbüschel in der Wildnis (überarbeiten, je Jahreszeit)
+- [ ] Blumen, Gras, Farn und Erdwälle in der Wildnis (22.12. neu gebaut für alle vier Jahreszeiten, Urteil steht aus)
 - [ ] Wege
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
@@ -48,7 +48,7 @@ Noch nicht abgenommen:
 - [ ] Fenster, Knöpfe und Leisten
 
 ## Reihenfolge
-1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall gefällt noch nicht und wird neu gestaltet; Größenverhältnis stimmt nicht (Kühe zu groß oder Stall zu klein). Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
+1. Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall und Schweinestall sind neu, alle Ställe zeigen jetzt mit der Vorderseite zur Kamera. Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
 2. Gebäudestufen wie bei Hay Day und Clash of Clans: Gebäude starten klein und schlicht und werden mit jeder Verbesserung größer, schöner und professioneller. Ziel: bis zu 20 Stufen je Gebäude, meist nur kleine optische Veränderungen, alle 5 Stufen eine große. Jede Stufe erhöht auch den Nutzen (Scheune: Lagerplatz). Stand: Scheune hat 5 sichtbare Stufen (Schuppen, kleine rote Scheune, Klinkersockel, Fachwerk mit Aufzugsgaube, dazu Dachreiter und Anbau). Offen: auf 20 Stufen ausbauen, Kotten, Ställe, Backhaus, Hofstand. Dazu das Aussehen beim Bauen und Verbessern überarbeiten.
 3. Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen.
 4. Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
