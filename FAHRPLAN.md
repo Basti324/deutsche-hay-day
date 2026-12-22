@@ -65,7 +65,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Scheune (Speicher) | 5 | 22.12. alle Stufen viel detailreicher, Stufe 5 neu mit Rundbogentor, Uhrtürmchen, drei Gauben | [ ] |
 | Hofladen | 5 | 22.12. neu, jetzt 5, 6, 7, 8, 9 Plätze; abends Pflaster, Preisschilder, Zwiebelzopf | [ ] |
 | Hühnerhof | 5 | 22.12. auf Wunsch noch einmal detailreicher (Läden, Nestkästen, Staubbad, Schaukel, Futtersilo), Urteil steht aus | [ ] |
-| Kuhweide | 5 | Kühe gut, Weide 22.12. neu bewachsen, mit Holztränke, Pumpe und Heuraufe | [ ] |
+| Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; Urteil steht aus | [ ] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelgehege | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand | [ ] |
 | Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen | [ ] |
@@ -136,6 +136,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 - 22.12.2026, 19:10: 4,98 MB (+7 KB)
 - 22.12.2026, 19:50: 5,00 MB (+22 KB)
 - 22.12.2026, 20:10: 5,00 MB (+3 KB)
+- 22.12.2026, 21:00: 5,01 MB (+8 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -150,6 +151,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - Vorschlag: Ultimate Animated Animal Pack von Quaternius (CC0): Esel, Alpaka, Husky, Shiba, Fuchs, Hirsch, Pferd. https://quaternius.com/packs/ultimateanimatedanimals.html
 
 ## Erledigt
+- 22.12. 21 Uhr: Ferne Bäume verbiegen sich nicht mehr wie Gummi und sehen aus wie der Wald am Hof (Bilder der echten Bäume, zu Wallhecken und Waldstücken gesetzt). Kuhweide schöner, in allen vier Jahreszeiten.
 - 22.12. nachts: Bewegungen für alle Hoftiere, im Testhof einzeln zum Antippen. Neuer Rasen. Neues Umland in Hof, Wald und Dorf in allen vier Jahreszeiten; auch bei niedriger Grafik sichtbar (vorher fehlte dort der Fernwald, und der Bach lief als brauner Streifen weiter)
 - 22.12. später Abend: Alle Gebäude mit echtem Relief (Fugen, Dachziegel, Holz fangen Licht), einzelne Dachziegel, Blätter an Efeu und Büschen, Fensterglanz; Schatten weicher und auf dem Handy doppelt so fein; Grasfläche mit Halmen, Gänseblümchen und Löwenzahn, im Herbst Laub, im Winter Schneewehen; klare Wegränder, Asphalt mit Körnung. Hofladen ab Stufe 4 mit Pflaster, dazu Preisschilder, Zwiebelzopf und Kräuterbund. Backhaus mit Brottisch, Pflaster, Zwiebelzopf und Kräutern.
 - 22.12. 18 Uhr: Knöpfe Stufe rauf/runter bei Scheune und Hofladen repariert; Menü schließt beim Ausbauen, Baustelle mit Gerüst; feine Oberflächen für alle Gebäude, Wiese und Wege; Hühnerhof, Kuhweide und Trüffelgehege detailreicher; Schärfe auf dem Handy wird nicht mehr so stark gesenkt; beiger Sack vor der Scheune entfernt.
