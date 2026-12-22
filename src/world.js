@@ -89,6 +89,7 @@ float dH=0.;
   else if(pi==3){float a=vn2(g*2.3),b=vn2(vec2(g.x*5.,g.y*11.)),c=vn2(g*42.);d=(a-.5)*.24+(b-.5)*.16+fine*(c-.5)*.22;}
   else if(pi==12||pi==4){float a=vn2(g*3.7),b=vn2(g*13.),c=vn2(g*47.);d=(a-.5)*.24+(b-.5)*.2+fine*(c-.5)*.26-.22*fine*smoothstep(.06,.0,abs(vn2(g*4.3+5.)-.5));}
   else if(pi==10){float a=vn2(vec2(g.x*3.,g.y*46.)),b=vn2(vec2(g.x*7.,g.y*120.)),c=vn2(g*2.7);d=(a-.5)*.5+fine*(b-.5)*.46+(c-.5)*.16;}
+  else if((pi==8||pi==9)&&uFein<.5)d=(vn2(g*9.)-.5)*.4;
   else if(pi==8||pi==9){float bl=0.;for(int i=0;i<2;i++){vec3 p=vSnP*(i==0?8.5:11.)+float(i)*vec3(3.7,1.3,5.1),c=floor(p);float h=h21(c.xy+c.z*17.3),k=h21(c.yz+c.x*9.1+4.);vec3 f=fract(p)-.5-(vec3(h,k,fract(h*7.+k))-.5)*.4;float an=h*6.28;f.xy=mat2(cos(an),-sin(an),sin(an),cos(an))*f.xy;
     float r=length(f*vec3(1.75,1.,1.2));float bt=(1.-smoothstep(.34,.46,r))*(.75+.5*k);bt*=1.-.3*(1.-smoothstep(.0,.06,abs(f.x)));bl=max(bl,bt);}
    d=(bl-.55)*.62+fine*(vn2(g*31.)-.5)*.16;dH=bl*.02*near;ho=0.;}
@@ -2056,7 +2057,7 @@ diffuseColor.rgb*=col;`)};
   S.target.position.copy(_V2);S.position.copy(_V2).addScaledVector(_sd,180);S.target.updateMatrixWorld();S.updateMatrixWorld();
   const c=S.shadow.camera;c.left=-hu;c.right=hu;c.top=hv;c.bottom=-hv;c.updateProjectionMatrix();W.shDirty=true}
  // höchstens alle 220 ms während der Bewegung, sofort am Ende der Bewegung
- function stepShadow(){if(SH.want&&(!CAM.moving||performance.now()-SH.last>220))applyShadow()}
+ function stepShadow(){if(SH.want&&(!CAM.moving||performance.now()-SH.last>320))applyShadow()}
 
  /* ---------- TIPPEN ----------
     Unsichtbare Trefferkästen je Objekt (nicht in der Szene) + addPickable (Figuren). 'pick' {id} oder 'ground' {area,x,z}. */
@@ -2112,22 +2113,31 @@ diffuseColor.rgb*=col;`)};
 
  /* ---------- QUALITÄT ----------
     pr = höchste Pixel-Ratio · sh = Schattenkarte (0 = aus, Handy höchstens 2048) · grass = Grasbüschel je Gebiet ·
-    wx = Anteil Wetterpartikel · post = Bloom + Vignette. „auto“ senkt bei dauerhaft < 45 FPS erst die Pixel-Ratio, dann die Stufe. */
+    wx = Anteil Wetterpartikel · post = Bloom + Vignette. „auto“ senkt bei dauerhaft < 45 FPS erst die Pixel-Ratio, dann die Stufe (siehe LEITER). */
  const QS={niedrig:{pr:1,sh:0,grass:2000,wx:.45,post:false},mittel:{pr:2.5,sh:2048,grass:4200,wx:.75,post:false},hoch:{pr:3,sh:3072,grass:8000,wx:1,post:true}};
  const Q={pick:'auto',lvl:MOBILE?'mittel':'hoch',pr:1,fps:60,frames:0,t0:0,low:0,grace:0,idle:false};
  function shadowSize(){const s=QS[Q.lvl].sh;return MOBILE?Math.min(s,2048):s}
- function setQuality(name){if(!QS[name]&&name!=='auto')return;Q.pick=name;try{localStorage.setItem('hof2-grafik',name)}catch(e){}Q.lvl=name==='auto'?(MOBILE?'mittel':'hoch'):name;Q.low=0;Q.vor=null;Q.fest=false;applyQuality()}
- function applyQuality(){const q=QS[Q.lvl],r=W.renderer;GU.fein.value=Q.lvl==='niedrig'?0:1;Q.pr=Math.min(devicePixelRatio||1,q.pr);r.setPixelRatio(Q.pr);
+ function setQuality(name){if(!QS[name]&&name!=='auto')return;Q.pick=name;try{localStorage.setItem('hof2-grafik',name)}catch(e){}Q.lvl=name==='auto'?(MOBILE?'mittel':'hoch'):name;Q.low=Q.gut=0;Q.vor=null;Q.fest=false;Q.basis=Q.deckel=null;try{localStorage.removeItem('hof2-stufe3')}catch(e){}applyQuality()}
+ function applyQuality(){const q=QS[Q.lvl],r=W.renderer;GU.fein.value=Q.lvl==='niedrig'?0:1;Q.pr=Math.min(devicePixelRatio||1,q.pr);
+  // Tablets haben sehr viele Bildpunkte: „auto“ beginnt dort mit höchstens rund 2,4 Millionen
+  if(Q.pick==='auto'&&MOBILE){const cv=r.domElement,fl=(cv.clientWidth||innerWidth)*(cv.clientHeight||innerHeight);Q.pr=Math.min(Q.pr,Math.max(1.2,Math.sqrt(2.4e6/fl)))}r.setPixelRatio(Q.pr);
   const sz=shadowSize(),on=sz>0;if(r.shadowMap.enabled!==on){r.shadowMap.enabled=on;W.scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)})}
   LT.sun.castShadow=on;if(on&&LT.sun.shadow.mapSize.x!==sz){LT.sun.shadow.mapSize.set(sz,sz);if(LT.sun.shadow.map){LT.sun.shadow.map.dispose();LT.sun.shadow.map=null}}
   if(!on){PS.shCalls=PS.shTris=0}for(const a of AREAS)buildTufts(a);setPost(q.post);resize();W.shDirty=true;Q.grace=performance.now()+6000}
+ // Leiter für „auto“: erst weniger Bildpunkte, dann weniger Aufwand. Der gefundene Platz wird gemerkt, damit das Spiel beim nächsten Start gleich flüssig beginnt
+ const LEITER=[['hoch',3],['hoch',2],['mittel',2.5],['mittel',2],['mittel',1.7],['mittel',1.4],['niedrig',1.4],['niedrig',1.2],['niedrig',1]],LKEY='hof2-stufe3';
+ const stufeJetzt=()=>{const d=devicePixelRatio||1;let k=0;LEITER.forEach(([l,p],i)=>{if(l===Q.lvl&&Math.min(d,p)>=Q.pr-.01)k=i});return k};
+ function stufeAuf(i){const[l,p]=LEITER[i],pr=Math.min(devicePixelRatio||1,p);if(Q.lvl!==l){Q.lvl=l;applyQuality()}Q.pr=pr;W.renderer.setPixelRatio(pr);resize();Q.low=0;Q.grace=performance.now()+2500}
+ function tiefer(n){const d=devicePixelRatio||1,k=stufeJetzt();let i=k;while(n>0&&i<LEITER.length-1){i++;if(LEITER[i][0]!==Q.lvl||Math.min(d,LEITER[i][1])<Q.pr-.01||i>k+1)n--}return i}
  function perf(now){Q.frames++;if(!Q.t0)Q.t0=now;if(now-Q.t0<1000)return;Q.fps=Q.frames*1000/(now-Q.t0);Q.frames=0;Q.t0=now;
-  if(Q.pick!=='auto'||Q.idle||document.hidden||now<Q.grace)return;
-  // Hat das letzte Absenken nichts gebracht (z. B. Stromsparmodus mit festen 30 Bildern), zurück auf scharf und nicht weiter senken
-  if(Q.vor){const v=Q.vor;Q.vor=null;if(Q.fps<v.fps*1.12){Q.pr=v.pr;Q.fest=true;W.renderer.setPixelRatio(Q.pr);resize();return}}
-  if(Q.fest)return;if(Q.fps<45)Q.low++;else Q.low=0;
-  const boden=Math.min(devicePixelRatio||1,1.5);
-  if(Q.low>=4){Q.low=0;Q.grace=now+4000;if(Q.pr>boden+.01){Q.vor={pr:Q.pr,fps:Q.fps};Q.pr=Math.max(boden,Q.pr-.5);W.renderer.setPixelRatio(Q.pr);resize()}else if(Q.lvl!=='niedrig'){const pr=Q.pr;Q.lvl=Q.lvl==='hoch'?'mittel':'niedrig';applyQuality();Q.pr=pr;W.renderer.setPixelRatio(pr);resize()}}}
+  if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25)return;
+  // Nur wenn das Gerät selbst auf etwa 30 Bilder begrenzt (Stromsparmodus) und Absenken nichts bringt: zurück auf scharf und so lassen
+  if(Q.vor){const v=Q.vor;Q.vor=null;if(v.fps>26&&v.fps<33&&Q.fps<v.fps*1.12){Q.fest=true;stufeAuf(v.k);return}}
+  if(Q.basis==null)Q.basis=stufeJetzt();
+  // Läuft es 20 Sekunden lang flüssig, eine Stufe schöner versuchen, aber keine, an der es heute schon einmal geruckelt hat
+  if(Q.fps>55){if(++Q.gut>=20){Q.gut=0;const k=stufeJetzt();if(k-1>=Q.basis&&(Q.deckel==null||k-1>Q.deckel)){Q.low=0;stufeAuf(k-1);try{localStorage.setItem(LKEY,k-1)}catch(e){}return}}}else Q.gut=0;
+  if(Q.fest&&Q.fps>25)return;if(Q.fps<45)Q.low++;else Q.low=0;
+  if(Q.low>=(Q.fps<25?2:4)){const k=stufeJetzt(),i=tiefer(Q.fps<34?2:1);Q.low=0;if(i===k)return;Q.vor={k,fps:Q.fps};Q.deckel=k;stufeAuf(i);try{localStorage.setItem(LKEY,i)}catch(e){}}}
  /* ---------- NACHBEARBEITUNG (nur „hoch“): dezentes Bloom + leichte Vignette, kein SSAO (AO steckt in Vertex-Farben + Bodenmaske) */
  const POST={comp:null,loading:false,bloom:null};
  const VIGN={uniforms:{tDiffuse:{value:null},uStr:{value:.3}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -2142,12 +2152,14 @@ diffuseColor.rgb*=col;`)};
   if(POST.comp){POST.comp.setPixelRatio(Q.pr);POST.comp.setSize(w,h);if(POST.bloom)POST.bloom.resolution.set(w/2,h/2)}defaultInset();INS.cur=INS.want;applyOffset();camLimits();clampT();placeCam();fitShadow(true)}
 
  /* ---------- SCHLEIFE ---------- */
- let dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
+ let grasT=0,dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
  function update(dt,t,idle){Q.idle=!!idle;t=t||CORE.time();W.uTime.value+=dt;W.mats.water.uniforms.uTime.value=W.uTime.value;W.mats.weather.uniforms.uTime.value=W.uTime.value;
   camStep(dt);applyTime(t,dt);if(lastSun.angleTo(sunDir)>.012){lastSun.copy(sunDir);fitShadow(true)}stepShadow();
   const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}stepBau(dt,rd);
   if(dynDirty||nowMs-dynT>1000){dynT=nowMs;dynDirty=false;checkDyn(false)}if(rd&&ENV.night>.05)placePointLights();
-  const gv=CAM.cd<CAM.def*1.5;if(gv!==W.grassOn){W.grassOn=gv;for(const a of AREAS){for(const m of A[a].tufts||[])m.visible=gv&&m.count>0;for(const q in A[a].flowS||{})for(const m of A[a].flowS[q])m.visible=gv&&q===ENV.season}}
+  // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
+  const gv=CAM.cd<CAM.def*1.5;if(gv!==W.grassOn||nowMs-grasT>180){W.grassOn=gv;grasT=nowMs;const weit=Q.lvl==='niedrig'?62:Q.lvl==='mittel'?84:135,nah=m=>{if(!m.boundingSphere&&m.geometry.boundingSphere===null)m.geometry.computeBoundingSphere();const b=m.boundingSphere||m.geometry.boundingSphere;return _V.copy(b.center).distanceTo(W.camera.position)-b.radius<weit},D=A[W.area];
+   for(const m of D.tufts||[])m.visible=gv&&m.count>0&&nah(m);for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=gv&&q===ENV.season&&nah(m)}
   for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();updAnchors()}
  const PS={calls:0,tris:0,shCalls:0,shTris:0,shAt:0};
  function render(){const r=W.renderer;r.info.reset();const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;
@@ -2165,7 +2177,7 @@ diffuseColor.rgb*=col;`)};
   try{const p=localStorage.getItem('hof2-grafik');if(p&&(QS[p]||p==='auto')){Q.pick=p;if(p!=='auto')Q.lvl=p}}catch(e){}
   r.localClippingEnabled=true;const t0=performance.now();makeMaterials();buildWorld();setupLights();buildDyn();buildBlocked();buildBuildable();syncObjects(true);buildInvest();
   W.ring=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),W.mats.ring);W.ring.visible=false;W.ring.renderOrder=8;W.ring.frustumCulled=false;sc.add(W.ring);
-  const t=CORE.time();applyTime(t,0);lastSun.copy(sunDir);applyQuality();const s=LAYOUT.areas.hof.cam,port=innerWidth<innerHeight;
+  const t=CORE.time();applyTime(t,0);lastSun.copy(sunDir);applyQuality();if(Q.pick==='auto')try{Q.basis=stufeJetzt();const i=parseInt(localStorage.getItem(LKEY),10);if(i>=0&&i<LEITER.length&&i>stufeJetzt())stufeAuf(i)}catch(e){}const s=LAYOUT.areas.hof.cam,port=innerWidth<innerHeight;
   // Startbild: auf dem Handy hochkant den Kotten ganz zeigen (unter dem HUD), sonst der Kamerapunkt aus LAYOUT
   showArea('hof',port?-4.2:s[0],port?-6.5:s[1]);
   checkDyn(true);setupControls(cv);addEventListener('resize',resize);CORE.on('obj',()=>{dynDirty=true;objDirty=true});CORE.on('town',()=>checkInvest());CORE.on('project',()=>{objDirty=true});CORE.on('objs',()=>{objDirty=true;dynDirty=true;syncObjects(false)});

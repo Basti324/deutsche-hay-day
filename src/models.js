@@ -110,8 +110,12 @@ const MODELS=(()=>{
   const names=Object.keys(n.attributes),out={};for(const a of names)out[a]=[];for(let t=0;t<p.count;t+=3){if(key[t]===key[t+1]||key[t]===key[t+2]||key[t+1]===key[t+2])continue;for(let q=0;q<3;q++){const i=t+q,c=cell.get(key[i]);for(const a of names){const A=n.attributes[a];if(a==='position')out[a].push(c[0]/c[3],c[1]/c[3],c[2]/c[3]);else for(let w=0;w<A.itemSize;w++)out[a].push(A.array[i*A.itemSize+w])}}}
   const g2=new THREE.BufferGeometry();for(const a of names)g2.setAttribute(a,new THREE.Float32BufferAttribute(out[a],n.attributes[a].itemSize));return g2}
  function lite(pt,nadel){const o={},tri=g=>(g.index?g.index.count:g.attributes.position.count)/3;for(const k in pt){const q=pt[k];let g=q.g;
-   if(k==='leaf'){const busch=!pt.bark,r=thin(g,nadel?.62:busch?.5:.3,nadel?1.2:busch?1.35:1.75);g=r[0]}else if(k==='bark')g=coarse(g,.2);else g=coarse(g,.09);o[k]={g,mat:q.mat,dep:q.dep};LITE.push([k,tri(q.g),tri(g)])}return o}
- const LITE=[];
+   if(k==='leaf'){const busch=!pt.bark,r=thin(g,nadel?.62:busch?.5:.3,nadel?1.2:busch?1.35:1.75);g=r[0]}else if(k==='bark')g=coarse(g,.2);else g=coarse(g,.09);o[k]={g,mat:q.mat,dep:q.dep};
+   // Fernfassung: aus der Weite nicht zu unterscheiden, aber nur ein Bruchteil der Dreiecke
+   o[k].fern=k==='leaf'?thin(g,nadel?.5:.42,nadel?1.32:1.5)[0]:coarse(g,k==='bark'?.42:.16);LITE.push([k,tri(q.g),tri(g)])}return o}
+ const LITE=[],LOD=[];const LV=new THREE.Vector3();
+ // Je Waldstück: nah = volle Fassung, weit weg = Fernfassung ohne Schattenwurf. Etwas Spielraum, damit nichts hin und her springt
+ function weite(){const c=WORLD.camera;if(!c||!LOD.length)return;const s=WORLD.stats().lvl,D=s==='niedrig'?34:s==='mittel'?62:90;for(const l of LOD){const b=l.im.boundingSphere;if(!b||!l.im.parent||!l.im.parent.visible)continue;const d=LV.copy(b.center).distanceTo(c.position)-b.radius,w=l.weit?d>D-6:d>D;if(w!==l.weit){l.weit=w;l.im.geometry=w?l.fern:l.nah;l.im.castShadow=l.cast&&!(w&&d>D*1.9)}}}
  function buildForest(){const A=WORLD._dbg&&WORLD._dbg.A;if(forestDone||!A)return;for(const a in A)if(!A[a].packTrees)return;forestDone=true;
   const M4=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),col=new THREE.Color(),TL=45;
   for(const a in A){const by={};for(const p of A[a].packTrees){if(p.k==='fichte'){const h=Math.abs(Math.sin(p.x*5.1+p.z*2.3)*917.7)%1;p.k=h<.4?'fichte':h<.75?'fichte1':'fichte2'}if(p.k==='busch'&&Math.abs(Math.sin(p.x*7.3+p.z*3.9)*531.7)%1<.26)p.k='immer';const k=p.k+'|'+Math.floor(p.x/TL)+'|'+Math.floor(p.z/TL);(by[k]||(by[k]=[])).push(p)}
@@ -127,7 +131,7 @@ const MODELS=(()=>{
      for(const part of['bark','leaf','twig']){const q=pt[part];if(!q)continue;const im=new THREE.InstancedMesh(q.g,q.mat,list.length);im.castShadow=part!=='twig';im.receiveShadow=false;if(q.dep)im.customDepthMaterial=q.dep;
       list.forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1;
        if(part==='leaf'){const v=.86+h*.3;if(kind==='busch'||kind==='immer'){if(h<.35)col.setRGB(v*.72,v*.8,v*.9);else if(h<.7)col.setRGB(v*.9,v*.88,v*.7);else col.setRGB(v*1.05,v*.95,v*.8)}else if(kind==='beere')col.setRGB(v*.75,v*.86,v*.95);else if(kind==='birke')col.setRGB(v*1.12,v*1.05,v*.7);else if(kind==='weide')col.setRGB(v*1.05,v*1.08,v*.85);else if(kind==='eiche')col.setRGB(v*.92,v*.95,v);else col.setRGB(v,v,v);im.setColorAt(i,col)}});
-      setz(im,list);if(im.instanceColor)im.instanceColor.needsUpdate=true;im.name='wald-'+kind;
+      setz(im,list);if(im.instanceColor)im.instanceColor.needsUpdate=true;im.name='wald-'+kind;if(q.fern)LOD.push({im,nah:q.g,fern:q.fern,cast:im.castShadow,weit:false});
       const laub=!/fichte|kiefer|beere|immer/.test(kind);if(kind==='immer'&&part==='twig')continue;if(kind==='immer'&&part==='leaf'){if(!leafMs.immer){const m=leafMs.immer=new THREE.MeshLambertMaterial({map:q.mat.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});m.color.setRGB(.62,1.12,.95);snowy(m,'.58','.86',true)}im.material=leafMs.immer}if(part==='twig')im.visible=false;forest.push({im,part,laub})}forestSeason=null;WORLD.shDirty=true}).catch(e=>console.warn('Modell fehlt',f,e))}}}
  let forestSeason=null;
   // ---- Handgemalte Gegenstände (serensonlu, Handpainted Farm): alle Teile teilen sich ein Bild und werden je Gebiet zu EINEM Netz zusammengefasst ----
@@ -142,6 +146,6 @@ const MODELS=(()=>{
    const g=mergeGeometries(gs);gs.forEach(x=>x.dispose());const m=kMesh[a]=new THREE.Mesh(g,kM);m.name='kram-'+a;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=kM.userData.depth;m.visible=WORLD.area===a;WORLD.scene.add(m);live['kram:'+a]={g:m,area:a,deco:1}}
   WORLD.shDirty=true}
  function init(){if(ready||!on||typeof WORLD==='undefined'||!WORLD.scene)return;ready=true;L=new GLTFLoader();
-  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();loadKram();setInterval(syncKram,400);setInterval(vis,700);setInterval(tickTrees,250)}
+  for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();loadKram();setInterval(syncKram,400);setInterval(vis,700);setInterval(weite,200);setInterval(tickTrees,250)}
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
  return{LITE,init,sync:()=>sync(),get on(){return on}}})();

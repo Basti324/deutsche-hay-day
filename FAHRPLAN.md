@@ -42,8 +42,8 @@ Noch nicht abgenommen:
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
-- [ ] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, Urteil steht aus)
-- [ ] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, Urteil steht aus)
+- [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
+- [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, 22.12. „mag die Grafik sehr gerne“)
 - [ ] Bewegungen der Tiere (22.12. neu für Hühner, Kühe, Schweine, Trüffelschweine und Hund, Urteil steht aus)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [ ] Gras und Farn in der Wildnis
@@ -126,7 +126,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 ### Feinschliff
 38. Fenster und Leisten, Querformat-Layout.
 39. Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
-40. Flüssiger laufen (22.12. gemeldet: es ruckelt): Gemessen am vollen Testhof etwa 830.000 Dreiecke pro Bild, größter Posten ist der Wald. Vorschlag: entfernte Bäume, Blumen und Gebäude einfacher zeichnen, Schatten beim Schieben seltener neu berechnen, danach auf dem iPad prüfen.
+40. Flüssiger laufen (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Offen: auf dem iPad nachmessen; falls nötig Gebäude und Gehege vereinfachen.
 40. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 41. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
@@ -135,6 +135,7 @@ Nach Logik sortiert: Was andere Punkte brauchen, kommt zuerst (zum Beispiel Müh
 - 22.12.2026, 18:30: 4,97 MB (+20 KB)
 - 22.12.2026, 19:10: 4,98 MB (+7 KB)
 - 22.12.2026, 19:50: 5,00 MB (+22 KB)
+- 22.12.2026, 20:10: 5,00 MB (+3 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
