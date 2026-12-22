@@ -71,7 +71,7 @@ const DATA=(()=>{
    up:[{lv:7,n:5,taler:180,eff:'+1 Schwein'},{lv:9,n:15,taler:380,eff:'+1 Schwein'},{lv:12,n:30,taler:700,eff:'+1 Schwein'},{lv:15,n:50,taler:1200,eff:'+1 Schwein'}]},
   trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelgehege',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',count:[1,2,2,3,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
    sub:'Braun und borstig – die Nase immer am Boden',
-   up:[{lv:10,n:5,taler:400,eff:'+1 Trüffelschwein'},{lv:12,n:12,taler:700,eff:'öfter fündig'},{lv:14,n:25,taler:1100,eff:'+1 Trüffelschwein'},{lv:17,n:40,taler:1600,eff:'öfter fündig'}],chanceUp:[.6,.6,.75,.75,.9]},
+   up:[{lv:21,n:5,taler:900,eff:'+1 Trüffelschwein'},{lv:23,n:12,taler:1400,eff:'öfter fündig'},{lv:26,n:25,taler:2000,eff:'+1 Trüffelschwein'},{lv:29,n:40,taler:2800,eff:'öfter fündig'}],chanceUp:[.6,.6,.75,.75,.9]},
   kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
    sub:'Im Frühling blüht er schneeweiß',ripe:'Die Kirschen sind reif',grows:'Die Kirschen reifen'},
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
@@ -128,7 +128,7 @@ const DATA=(()=>{
    {key:'huehner',type:'huehner',time:120,name:'Hühnerhof',price:80,step:120,lv:2,max:[[2,1],[8,2]],xp:8,desc:'Stall mit 3 Hühnern. Sie legen tagsüber Eier.'},
    {key:'kuehe',type:'kuehe',time:240,name:'Kuhweide',price:220,step:250,lv:4,max:[[4,1],[10,2]],xp:15,desc:'Weide mit 2 Kühen. Melken tagsüber ab 6 Uhr.'},
    {key:'schweine',type:'schweine',time:360,name:'Schweinestall',price:360,step:400,lv:6,max:[[6,1],[12,2]],xp:20,desc:'Bentheimer Landschweine mit Suhle. Liefern Speck.'},
-   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:650,step:0,lv:9,max:[[9,1]],xp:30,desc:'Ein Trüffelschwein schnüffelt nach seltenen Trüffeln.'}]},
+   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes: Ein Trüffelschwein schnüffelt nach seltenen Trüffeln.'}]},
   {cat:'felder',name:'Felder',items:[
    {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Möhren, Kartoffeln oder Grünkohl.'}]},
   {cat:'baeume',name:'Bäume & Sträucher',items:[
@@ -170,7 +170,7 @@ const DATA=(()=>{
  const levelReward=lv=>({taler:15+lv*5,energie:15});
  const levelExtra={2:['Aufträge mit Holz, Pilzen und Brombeeren']};   // Shop, Reparaturen, Wald, Rezepte und Ausbaustufen kommen automatisch dazu
  // Ab welchem Level Waren in Aufträgen vorkommen; außerdem muss es eine fertige Quelle auf dem Hof geben (Feld, Stall, Baum, Steg, Backhaus)
- const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:9};
+ const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:20};
 
  // ---------- Energie & Start ----------
  const energy={max:70,regen:90,start:70};

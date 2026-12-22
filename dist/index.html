@@ -774,6 +774,28 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 .vis-b{display:flex;gap:10px;margin-top:12px}.vis-b button{flex:1;min-height:46px;font:900 16px var(--font);border-radius:12px;cursor:pointer}
 .btn-x{border:0;background:#e0cfaa;color:var(--ink);box-shadow:0 3px 0 #c5b089}.vis-row{width:100%;margin-bottom:8px;box-shadow:inset 0 0 0 2.5px var(--gold)}
 
+/* ===== Startauswahl und Testhof ===== */
+#ld-wahl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;width:min(760px,100%);margin:auto 0}
+#ld-wahl[hidden]{display:none}
+#loading.wahl .ld-tip,#loading.wahl .ld-bar{display:none}
+.lw{flex:1 1 280px;max-width:370px;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;color:#fff;background:linear-gradient(var(--green2),var(--green));box-shadow:0 0 0 2px var(--greenD),0 5px 0 2px var(--greenD),0 14px 26px rgba(0,0,0,.25);font-family:var(--font)}
+.lw-t{background:linear-gradient(#6b4a63,var(--plum));box-shadow:0 0 0 2px var(--plumD),0 5px 0 2px var(--plumD),0 14px 26px rgba(0,0,0,.25)}
+.lw .ic{width:52px;height:52px;flex:none}
+.lw b{display:block;font:900 21px/1.15 var(--font);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.lw small{display:block;margin-top:3px;font:800 14px/1.25 var(--font)}
+.lw:active{transform:translateY(3px)}
+.pb-r{width:auto;border-radius:24px;display:flex;align-items:center;gap:6px;padding:0 15px 0 11px;font:900 15px var(--font)}
+.t-adm{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:4px 14px 4px 6px;font:900 15px var(--font)}
+.t-adm[hidden]{display:none}.t-adm .ic{width:30px;height:30px}
+body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
+#adm{position:fixed;z-index:24;left:calc(var(--sl) + 8px);top:50%;transform:translateY(-50%);width:236px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:20px 12px 12px;border-radius:14px;overscroll-behavior:contain;}
+#adm[hidden]{display:none}
+#adm h4{font:900 13px var(--font);margin:8px 0 5px}
+.ad-h{display:flex;align-items:center;justify-content:space-between}.ad-h b{font:900 18px var(--font)}.ad-x{width:44px;height:40px;display:grid;place-items:center;color:var(--red)}.ad-x .ic{width:22px;height:22px}
+.ad-r{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ad-r .btn-c{min-height:40px;padding:0 4px;font-size:14px}
+@media (max-height:500px){body.placing #editbar{display:none}.pb-in{padding-bottom:9px;margin-top:calc(-1 * var(--sb))}}
+
 </style>
 </head>
 <body>
@@ -823,12 +845,16 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
  </svg>
  <div class="ld-front">
   <div class="ld-logo"><span class="ld-t1">Deutsche</span><span class="ld-t2">Hay Day</span><span class="ld-sub">Ein Hof im Münsterland</span></div>
+  <div id="ld-wahl" hidden>
+   <button type="button" class="lw" data-m="normal"><svg class="ic"><use href="#i-weizen"/></svg><span><b>Normales Spiel</b><small id="lw-n">Von vorn anfangen</small></span></button>
+   <button type="button" class="lw lw-t" data-m="admin"><svg class="ic"><use href="#i-hammer"/></svg><span><b>Testhof</b><small id="lw-a">Höchstes Level, leerer Hof, alles im Shop</small></span></button>
+  </div>
   <div class="ld-tip"><div class="band"></div><b>Tipp</b><p id="ld-tiptext">Felder wachsen nach der Ernte von selbst wieder nach.</p></div>
   <div class="ld-bar"><i id="ld-fill"></i><span id="ld-txt">Der Hof wird geladen …</span></div>
   <div id="ld-err" hidden><p id="ld-errtext"></p><button type="button" class="btn-g" onclick="location.reload()">Neu laden</button></div>
  </div>
 </div>
-<script>setTimeout(function(){if(!window.__hofOk){var e=document.getElementById('ld-err'),t=document.getElementById('ld-errtext');if(e&&t&&e.hidden){t.textContent='Der Hof lädt gerade nicht. Prüf die Internetverbindung und lade die Seite neu.';e.hidden=false}}},30000)</script>
+<script>setTimeout(function z(){if(window.__hofWahl){setTimeout(z,15000);return}if(!window.__hofOk){var e=document.getElementById('ld-err'),t=document.getElementById('ld-errtext');if(e&&t&&e.hidden){t.textContent='Der Hof lädt gerade nicht. Prüf die Internetverbindung und lade die Seite neu.';e.hidden=false}}},30000)</script>
 
 <svg id="ui-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -936,6 +962,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
    <div class="tile t-lv" title="Level"><span class="lv-top"><svg class="ic"><use href="#i-stern"/></svg><b id="lv-txt">Lv 1</b></span><span class="bar xp-bar"><i id="xp-fill"></i></span></div>
   </div>
   <div class="flags" id="flags" role="group" aria-label="Tagesaufgaben"></div>
+  <button type="button" class="tile t-adm" id="btn-adm" hidden aria-expanded="false"><svg class="ic"><use href="#i-hammer"/></svg><b>Testhof</b></button>
   <button type="button" class="tile t-story" id="story" hidden aria-label="Geschichte: aktuelle Aufgabe"><svg class="ic"><use href="#i-buch"/></svg><span class="st-in"><small id="st-chap"></small><b id="st-task"></b><span class="bar st-bar"><i id="st-fill"></i></span></span></button>
  </header>
 
@@ -951,6 +978,8 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 
  <div id="tip" hidden role="status"><button type="button" class="tip-pt" id="tip-open" aria-label="Hinweis einklappen"><svg viewBox="12 10 176 176" aria-hidden="true"><use id="tip-use" href="#pf-heinz" width="200" height="230"/></svg><b class="tip-dot" aria-hidden="true">!</b></button><p id="tip-txt"></p><button type="button" class="tip-x" id="tip-x" aria-label="Tipps pausieren"><svg class="ic"><use href="#i-kreuz"/></svg></button></div>
 
+ <div id="adm" class="paper" hidden></div>
+
  <nav id="dock" aria-label="Hauptmenü">
   <button type="button" data-dock="nachbarn"><span class="dk-c"><svg class="ic"><use href="#i-nachbarn"/></svg></span><span class="dk-l">Nachbarn</span><b class="badge" hidden></b></button>
   <button type="button" data-dock="karte"><span class="dk-c"><svg class="ic"><use href="#i-karte"/></svg></span><span class="dk-l">Karte</span><b class="badge" hidden></b></button>
@@ -962,7 +991,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
  <button type="button" id="btn-edit" aria-label="Bearbeiten: Objekte verschieben und bauen"><span class="be-c"><svg class="ic"><use href="#i-hammer"/></svg></span><span class="dk-l">Bauen</span></button>
  <div id="editbar" hidden role="toolbar" aria-label="Bearbeiten">
   <button type="button" class="eb-shop" data-eb="shop" aria-label="Shop öffnen"><span class="dk-c"><svg class="ic"><use href="#i-shop"/></svg></span></button>
-  <div class="eb-txt"><b id="eb-title">Bearbeiten</b><small id="eb-hint">Tippe ein Objekt an, um es zu verschieben.</small></div>
+  <div class="eb-txt"><b id="eb-title">Bearbeiten</b><small id="eb-hint">Tippe ein Objekt an, um es zu verschieben oder zu drehen.</small></div>
   <button type="button" class="btn-g eb-done" data-eb="done"><svg class="ic"><use href="#i-haken"/></svg>Fertig</button>
  </div>
  <div id="placebar" hidden>
@@ -970,7 +999,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
    <div class="pb-info" id="pb-info"></div>
    <div class="pb-row">
     <button type="button" class="pb-b pb-x" data-pb="x" aria-label="Abbrechen"><svg class="ic"><use href="#i-kreuz"/></svg></button>
-    <button type="button" class="pb-b pb-r" data-pb="r" aria-label="Drehen"><svg class="ic"><use href="#i-drehen"/></svg></button>
+    <button type="button" class="pb-b pb-r" data-pb="r" aria-label="Drehen"><svg class="ic"><use href="#i-drehen"/></svg><span>Drehen</span></button>
     <button type="button" class="pb-b pb-ok" data-pb="ok" aria-label="Hier platzieren"><svg class="ic"><use href="#i-haken"/></svg></button>
     <button type="button" class="pb-b pb-del" data-pb="del" aria-label="Abbauen" hidden><svg class="ic"><use href="#i-muell"/></svg></button>
    </div>
@@ -1028,10 +1057,10 @@ const CORE=(()=>{
  const WT={winter:[['schnee',.42],['wolken',.25],['sonne',.15],['nebel',.08],['wind',.1]],fruehling:[['sonne',.38],['wolken',.22],['regen',.2],['wind',.12],['hagel',.04],['nebel',.04]],
   sommer:[['sonne',.58],['wolken',.2],['regen',.12],['wind',.06],['hagel',.04]],herbst:[['wolken',.27],['regen',.25],['wind',.18],['nebel',.15],['sonne',.15]]};
  function seasonOf(dayIndex){let d=((dayIndex%YDAYS)+YDAYS)%YDAYS,m=0;while(d>=MDAYS[m]){d-=MDAYS[m];m++}return SEASON[m]}
- function weather(dayIndex){if(dayIndex===20)return'sonne';   // erster Spieltag: immer Sonne
+ function weather(dayIndex){if(C.wetter)return C.wetter;if(dayIndex===20)return'sonne';   // erster Spieltag: immer Sonne
   const r=rng(dayIndex*7919+13)();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a)return k}return'wolken'}
  function fmt(sec){sec=Math.max(0,Math.ceil(sec));if(sec<60)return sec+' s';const m=Math.ceil(sec/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
- return Object.assign(C,{on,off,emit,now,time,weather,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
+ return Object.assign(C,{on,off,emit,now,time,weather,wetter:null,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
 
 /* ==== src/layout.js ==== */
 /* ===== LAYOUT: Lageplan von Hof, Wald und Dorf (Runde 5: Welt & Licht) =====
@@ -1210,7 +1239,7 @@ const DATA=(()=>{
    up:[{lv:7,n:5,taler:180,eff:'+1 Schwein'},{lv:9,n:15,taler:380,eff:'+1 Schwein'},{lv:12,n:30,taler:700,eff:'+1 Schwein'},{lv:15,n:50,taler:1200,eff:'+1 Schwein'}]},
   trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelgehege',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',count:[1,2,2,3,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
    sub:'Braun und borstig – die Nase immer am Boden',
-   up:[{lv:10,n:5,taler:400,eff:'+1 Trüffelschwein'},{lv:12,n:12,taler:700,eff:'öfter fündig'},{lv:14,n:25,taler:1100,eff:'+1 Trüffelschwein'},{lv:17,n:40,taler:1600,eff:'öfter fündig'}],chanceUp:[.6,.6,.75,.75,.9]},
+   up:[{lv:21,n:5,taler:900,eff:'+1 Trüffelschwein'},{lv:23,n:12,taler:1400,eff:'öfter fündig'},{lv:26,n:25,taler:2000,eff:'+1 Trüffelschwein'},{lv:29,n:40,taler:2800,eff:'öfter fündig'}],chanceUp:[.6,.6,.75,.75,.9]},
   kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
    sub:'Im Frühling blüht er schneeweiß',ripe:'Die Kirschen sind reif',grows:'Die Kirschen reifen'},
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
@@ -1267,7 +1296,7 @@ const DATA=(()=>{
    {key:'huehner',type:'huehner',time:120,name:'Hühnerhof',price:80,step:120,lv:2,max:[[2,1],[8,2]],xp:8,desc:'Stall mit 3 Hühnern. Sie legen tagsüber Eier.'},
    {key:'kuehe',type:'kuehe',time:240,name:'Kuhweide',price:220,step:250,lv:4,max:[[4,1],[10,2]],xp:15,desc:'Weide mit 2 Kühen. Melken tagsüber ab 6 Uhr.'},
    {key:'schweine',type:'schweine',time:360,name:'Schweinestall',price:360,step:400,lv:6,max:[[6,1],[12,2]],xp:20,desc:'Bentheimer Landschweine mit Suhle. Liefern Speck.'},
-   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:650,step:0,lv:9,max:[[9,1]],xp:30,desc:'Ein Trüffelschwein schnüffelt nach seltenen Trüffeln.'}]},
+   {key:'trueffel',type:'trueffel',time:480,name:'Trüffelgehege',price:2500,step:0,lv:20,max:[[20,1]],xp:60,desc:'Etwas ganz Besonderes: Ein Trüffelschwein schnüffelt nach seltenen Trüffeln.'}]},
   {cat:'felder',name:'Felder',items:[
    {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Möhren, Kartoffeln oder Grünkohl.'}]},
   {cat:'baeume',name:'Bäume & Sträucher',items:[
@@ -1309,7 +1338,7 @@ const DATA=(()=>{
  const levelReward=lv=>({taler:15+lv*5,energie:15});
  const levelExtra={2:['Aufträge mit Holz, Pilzen und Brombeeren']};   // Shop, Reparaturen, Wald, Rezepte und Ausbaustufen kommen automatisch dazu
  // Ab welchem Level Waren in Aufträgen vorkommen; außerdem muss es eine fertige Quelle auf dem Hof geben (Feld, Stall, Baum, Steg, Backhaus)
- const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:9};
+ const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:20};
 
  // ---------- Energie & Start ----------
  const energy={max:70,regen:90,start:70};
@@ -2186,7 +2215,8 @@ const WORLD=(()=>{
  const GU={snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
   g1:{value:new THREE.Color()},g2:{value:new THREE.Color()},p1:{value:new THREE.Color()},p2:{value:new THREE.Color()},
   d1:{value:new THREE.Color()},bank:{value:new THREE.Color()},roadC:{value:new THREE.Color(0x6c6a6e)},s1:{value:new THREE.Color(0xeef3f9)},
-  autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0}};
+  autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0},cl:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1)]},clA:{value:0}};
+ function cloudShade(L,a){GU.clA.value=L?a:0;if(L)L.forEach((u,i)=>GU.cl.value[i].set(u.x,u.z,u.s/2,u.s*.35))}
  const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 `;
@@ -2333,9 +2363,9 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
     Gras-Variation per Rauschen, Winter: Schnee, Wege matschig-braun, Böschungen über die Normale */
  function groundMat(mask,road){const m=new THREE.MeshLambertMaterial({map:mask});const U={uRoad:{value:new THREE.Vector4(road?road.z:0,road?road.w/2:0,road?1:0,0)}};
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,
-    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWet:GU.wet});
+    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWet:GU.wet,uCl:GU.cl,uClA:GU.clA});
    sh.vertexShader=(V_HEAD+sh.vertexShader).replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
-   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad;uniform float uWet;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
+   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
 vec4 mk=texture2D(map,vMapUv);vec2 q=vSnP.xz,qr=mat2(.8,-.6,.6,.8)*q;
 float n1=vn2(q*.07),n2=vn2(qr*.31+7.),n3=vn2(qr*1.7+3.)*.65+vn2(mat2(.6,.8,-.8,.6)*q*3.1)*.35;
 vec3 gc=mix(uG1,uG2,smoothstep(.25,.75,n1*.65+n2*.35))*(.92+.14*n3);
@@ -2355,6 +2385,7 @@ float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.2*mk.
 col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
+if(uClA>0.)for(int i=0;i<3;i++){float cd=length((q-uCl[i].xy)/uCl[i].zw)+(n1-.5)*.7+(n2-.5)*.2;col*=1.-uClA*smoothstep(1.,.25,cd);}
 diffuseColor.rgb*=col;`)};
   m.customProgramCacheKey=()=>'hofw-ground';return m}
 
@@ -2535,10 +2566,11 @@ diffuseColor.rgb*=col;`)};
   const mask=drawMask(a,x0,z0);D.mask=mask;const road=LAYOUT.road.area===a?LAYOUT.road:null;
   const m=new THREE.Mesh(g,groundMat(mask,road));m.receiveShadow=true;m.name='boden-'+a;D.grp.add(m);D.ground=m;
   // Erdwälle der Hecken: sanfte Hügel mit unruhigem Rand, gleiches Material wie der Boden
-  if(D.walls){const P=[],U=[],I=[],K=11;for(const[ax,az,bx,bz,l]of D.walls){const n=Math.max(3,Math.round(l/.7)),dx=(bx-ax)/l,dz=(bz-az)/l,o=P.length/3;
-    for(let i=0;i<=n;i++){const t=i/n,sx=ax+(bx-ax)*t,sz=az+(bz-az)*t,en=sst(0,1.5,Math.min(t,1-t)*l+.15);for(let k=0;k<K;k++){const u=k/(K-1)*2-1,no=nz(sx*.45+u*.9,2.2,sz*.45-u*.7),w=(1.55+nz(sx*.3,u>0?5:9,sz*.3)*.45)*(.55+.45*en),h=(.44+no*.16)*en*Math.pow(Math.cos(u*Math.PI/2),1.15),x=sx-dz*u*w,z=sz+dx*u*w;P.push(x,h-(Math.abs(u)>.99?.06:0),z);U.push((x-x0)/M,1-(z-z0)/M)}}
+  if(D.walls){const P=[],U=[],I=[],K=17;for(const[ax,az,bx,bz,l]of D.walls){const n=Math.max(3,Math.round(l/.7)),dx=(bx-ax)/l,dz=(bz-az)/l,o=P.length/3;
+    for(let i=0;i<=n;i++){const t=i/n,sx=ax+(bx-ax)*t,sz=az+(bz-az)*t,en=sst(0,1.5,Math.min(t,1-t)*l+.15);for(let k=0;k<K;k++){const u=k/(K-1)*2-1,no=nz(sx*.45+u*.9,2.2,sz*.45-u*.7),w=(2.35+nz(sx*.3,u>0?5:9,sz*.3)*.7)*(.55+.45*en),cu=Math.cos(u*Math.PI/2),h=(.42+no*.16*cu)*en*cu*cu,x=sx-dz*u*w,z=sz+dx*u*w;P.push(x,h-(k===0||k===K-1?.006:0),z);U.push((x-x0)/M,1-(z-z0)/M)}}
     for(let i=0;i<n;i++)for(let k=0;k<K-1;k++){const q=o+i*K+k;I.push(q,q+1,q+K,q+1,q+K+1,q+K)}}
    const w=new THREE.BufferGeometry();w.setAttribute('position',new THREE.Float32BufferAttribute(P,3));w.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));w.setIndex(I);w.computeVertexNormals();if(w.attributes.normal.getY(Math.floor(K/2))<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}w.setIndex(I);w.computeVertexNormals()}
+   {const N=w.attributes.normal;for(let i=0;i<N.count;i++){const e=Math.min(i%K,K-1-i%K),f=e===0?0:e===1?.35:e===2?.75:1;if(f<1){const x=N.getX(i)*f,z=N.getZ(i)*f,y=N.getY(i)*f+1-f,q=Math.hypot(x,y,z);N.setXYZ(i,x/q,y/q,z/q)}}}
    const wm=new THREE.Mesh(w,m.material);wm.receiveShadow=true;wm.name='wall-'+a;D.grp.add(wm)}}
 
  /* Maske zeichnen: additiv in getrennte Kanäle, weiche Ränder durch mehrere Striche abnehmender Breite */
@@ -3371,7 +3403,7 @@ diffuseColor.rgb*=col;`)};
   if(!GH.grp){GH.grp=new THREE.Group();W.scene.add(GH.grp);GH.mat=new THREE.MeshLambertMaterial({map:W.mats.pal,vertexColors:true,transparent:true,opacity:.62,depthWrite:true});
    GH.plate=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),plateMat());GH.plate.renderOrder=8;GH.plate.frustumCulled=false;W.scene.add(GH.plate)}
   const b=g.id?objById(g.id):null,o={id:g.id||'ghost',key:g.key||(b&&b.key),type:g.type||(b&&b.type),crop:g.crop||(b&&b.crop),x:g.x,z:g.z,rot:g.rot|0,w:g.w,d:g.d,movable:true,state:'ok',
-   stand:b&&b.stand&&(b.rot|0)===(g.rot|0)?[b.stand[0]-b.x+g.x,b.stand[1]-b.z+g.z]:null};
+   stand:null};{const fd=(DEF_FP[o.type]||[2,2])[1]/2+.8,q=o.rot%4;if(PEN[o.type])o.stand=[g.x+[0,fd,0,-fd][q],g.z+[fd,0,-fd,0][q]]}
   if(!o.type&&o.key){const p=o.key.split(':');o.type=p[0].startsWith('d_')?'deko':p[0];o.crop=o.crop||p[1]}
   if(!o.w||!o.d){const fp=DEF_FP[o.key]||DEF_FP[o.type]||[2,2],odd=o.rot%2===1;o.w=odd?fp[1]:fp[0];o.d=odd?fp[0]:fp[1]}
   const key=geoKey(o);if(key!==GH.key){for(const m of GH.grp.children.slice())GH.grp.remove(m);release(GH.e);GH.e=acquire(o);GH.key=key;
@@ -3750,7 +3782,7 @@ diffuseColor.rgb*=col;`)};
   ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
-  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day){ENV.day=t.dayIndex;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
+  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day||ENV.wf!==CORE.wetter){ENV.day=t.dayIndex;ENV.wf=CORE.wetter;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
   if(dt===0){ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
   ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
@@ -3992,7 +4024,7 @@ diffuseColor.rgb*=col;`)};
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
-  setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
+  cloudShade,setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
 
 /* ==== src/chars.js ==== */
@@ -5023,7 +5055,7 @@ return{init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode}
    Objekte: feste aus LAYOUT.objects (teils Ruinen) + vom Spieler platzierte (Startfelder, Shop). GAME.objects() liefert alle.
    view()/marker()/tip() liefern zwischengespeicherte Objekte (2× pro Sekunde neu berechnet, neues Objekt nur bei Änderung). */
 const GAME=(()=>{
- const KEY='hof2-spielstand',DOC='hof2',VER=3,QMAX=6,TICK=.5;
+ let KEY='hof2-spielstand',ADMIN=false;const DOC='hof2',VER=3,QMAX=6,TICK=.5;
  const G={queue:[],sync:'nur auf diesem Gerät'};
  let S=null,acc=0,dirty=false,lastSave=0,ref=null,dbOk=false,dbt=0,writing=false,again=false,running=false,gen=0,fishWait=null,uid=1,tipC=null,
   tipUntil=0,tipPid=null,restored=false,areaHold=false,sOpen=null;
@@ -5066,7 +5098,7 @@ const GAME=(()=>{
  const r1=v=>Math.round(v*10)/10;
  const okState=o=>!!o&&o.state==='ok';
  const REP=o=>o&&o.ruin?DATA.repair[o.type]:null;
- function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
+ function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];if(ADMIN)return{used:u,max:99999};const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
   return{used:u,max:l&&!okState(l)?T.ruinCap:T.cap[((s&&s.stars)||1)-1]}}
  const free=()=>{const c=cap();return Math.max(0,c.max-c.used)};
  function give(items){for(const k in items){const n=items[k];if(n>0)S.inv[k]=(S.inv[k]||0)+n}}
@@ -5135,6 +5167,11 @@ const GAME=(()=>{
   for(const id of NPCIDS())if(!s.npc[id])s.npc[id]={pts:0,hearts:0,talk:-1,gift:-1};
   for(const k in s.inv)if(!(s.inv[k]>0))delete s.inv[k];
   return s}
+ // TESTHOF (Admin): eigener Spielstand, höchstes Level, leerer Hof, alles kostet nichts und ist sofort fertig
+ const KEYS={normal:'hof2-spielstand',admin:'hof2-testhof'};
+ function peek(m){try{const s=JSON.parse(localStorage.getItem(KEYS[m]));return s&&s.v===VER&&s.obj&&s.played?{lv:s.lv,coins:s.coins,placed:(s.placed||[]).length,at:s.savedAt}:null}catch(e){return null}}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st='ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=DATA.energy.max;S.eAt=now();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
@@ -5142,7 +5179,7 @@ const GAME=(()=>{
  function push(){if(!dbOk||!ref||!S||!S.played)return;clearTimeout(dbt);dbt=setTimeout(async()=>{if(writing){again=true;return}writing=true;
   try{await ref.set({json:JSON.stringify(S),savedAt:S.savedAt});setSync('online, auf all deinen Geräten')}catch(e){setSync('nur auf diesem Gerät')}
   writing=false;if(again){again=false;push()}},2500)}
- async function cloud(){try{const c=typeof window!=='undefined'&&window.claude;if(!c||!c.use)return;
+ async function cloud(){if(ADMIN)return;try{const c=typeof window!=='undefined'&&window.claude;if(!c||!c.use)return;
   const[u,d]=await Promise.all([c.use('user'),c.use('db')]);if(!u||!d)return;const id=await u.id();if(!id)return;
   ref=d.doc('data/users/'+id+'/'+DOC);
   const snap=await Promise.race([ref.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('Zeit')),10000))]);
@@ -5158,12 +5195,12 @@ const GAME=(()=>{
   emit('objs',{added:OBJS.filter(o=>o.movable).map(o=>o.id),removed:old,moved:[]});
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
- async function init(d){
-  shopInit();
+ async function init(d,mode){
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[ADMIN?'admin':'normal'];if(ADMIN)d=null;
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
-  S=c[0]?fix(c[0]):newGame(now());
+  S=c[0]?fix(c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill()}
   CORE.setEpoch(S.epoch);buildObjs();
   const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
   tick(true);                                                     // Offline-Fortschritt nachrechnen
@@ -5178,7 +5215,7 @@ const GAME=(()=>{
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
   return S}
- function reset(){const s=newGame(now());s.played=true;adopt(s);save();toast('Neues Spiel gestartet. Viel Freude auf dem Hof!')}
+ function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
  // Gebiet der Spielfigur nach dem Laden wiederherstellen (erst im ersten update(), dann sind CHARS und WORLD bereit)
  function restoreArea(){restored=true;const a=S.area||'hof';if(!LAYOUT.areas[a])return;const p=apos();if(p&&p.area===a)return;
   const tr=LAYOUT.travel.find(x=>x.to===a),pt=tr?tr.arrive:(LAYOUT.areas[a].spawn||LAYOUT.areas[a].cam);
@@ -5195,7 +5232,7 @@ const GAME=(()=>{
   const n=Math.floor((t-S.eAt)/R);if(n<=0)return false;
   S.energy=Math.min(M,S.energy+n);S.eAt=S.energy>=M?t:S.eAt+n*R;return true}
  function spend(e){if(!e)return;const M=DATA.energy.max,was=S.energy>=M;S.energy-=e;if(was&&S.energy<M)S.eAt=now();emit('energy')}
- function tick(quiet){if(!S)return;const t=now();
+ function tick(quiet){if(!S)return;const t=now();adminFill();
   if(CORE.time(t).season==='winter')for(const o of OBJS)if(RUHT[o.type]&&o.state==='ok'&&S.obj[o.id])S.obj[o.id].t0=t;
   // Wunsch von Bastian: Während das Spiel zu ist (Lücke > 15 min), vergehen Wahlkampf und Amtszeit nur mit Viertel-Tempo.
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
@@ -5206,7 +5243,7 @@ const GAME=(()=>{
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
- function update(dt){if(!S)return;
+ function update(dt){if(!S)return;if(G.halt){const n=Date.now();CORE.offset-=n-G.halt;G.halt=n}
   if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
   if(!restored)restoreArea();
   acc+=dt||0;if(acc<TICK)return;acc=0;tick(false);
@@ -5325,7 +5362,7 @@ const GAME=(()=>{
  function addXp(n){if(!n||!S)return;S.xp+=n;emit('xp');
   while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
   if(S.lv>=DATA.maxLv)S.xp=Math.min(S.xp,xpNeed(S.lv))}
- const maxOf=(it,lv)=>{let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
+ const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
  function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
   for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
    if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=T.count[s.stars-1];s.acc=0;s.last=t}
@@ -5492,6 +5529,7 @@ const GAME=(()=>{
 
  /* ---------- AUSBAU ---------- */
  function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=5||locked(o)||o.state!=='ok')return null;
+  if(ADMIN&&!s.up)return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:0,cost:0,items:{},effect:T.up[s.stars-1].eff,reqs:[{label:'Im Testhof sofort fertig',done:true}],can:true,why:null};
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
   reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
   if(u.n)reqs.push({label:`${u.n}-mal ${T.done} (${Math.min(s.n,u.n)}/${u.n})`,done:s.n>=u.n});
@@ -5502,7 +5540,7 @@ const GAME=(()=>{
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&S.obj[id].stars>=5?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
-  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=t;s.ue=t+u.time*1000;
+  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=ADMIN?t-2000:t;s.ue=ADMIN?t-1000:t+u.time*1000;
   count('ausbau',1);emit('coins');emit('inv');markDirty();
   toast(`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
   refresh(id,false);save();return{ok:true,stars:s.stars,toStars:s.up,time:u.time}}
@@ -5513,7 +5551,7 @@ const GAME=(()=>{
  const shopIcon=it=>it.crop||(DATA.types[it.type]&&DATA.types[it.type].item)||it.key;
  function shopEntry(it){const owned=ownedOf(it.key),max=maxOf(it,Math.max(S.lv,it.lv)),price=priceOf(it),f=footOf(it.type,0),lvLock=S.lv<it.lv,full=!lvLock&&owned>=max;
   let why=null;if(lvLock)why='Ab Level '+it.lv;else if(full){const nx=it.max.find(([l,n])=>l>S.lv&&n>owned);why=`Höchstzahl erreicht (${owned}/${max})`+(nx?` – mehr ab Level ${nx[0]}`:'')}
-  const e={key:it.key,type:it.type,name:it.name,price,time:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
+  const e={key:it.key,type:it.type,name:it.name,price,time:ADMIN?0:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
   if(it.crop)e.crop=it.crop;return e}
  function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
  function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
@@ -5563,7 +5601,7 @@ const GAME=(()=>{
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
   rot=ROT(rot);const c=canPlace(key,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
   S.coins-=e.price;const id='p'+(S.pseq++),p={id,key,x:r1(+x),z:r1(+z),rot};S.placed.push(p);
-  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=t;so.be=t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
+  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
   count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0);
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
@@ -5812,7 +5850,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function visitPick(){const P=[];for(const id in DATA.orderWants){const s=S.npc[id];if(!s)continue;for(const k in DATA.orderWants[id]){if(VIS.no[k]||have(k)<2)continue;P.push([id,k])}}
   if(!P.length)return null;const[from,item]=P[Math.floor(Math.random()*P.length)],q=DATA.orderQty[item]||[2,4],n=Math.max(1,Math.min(have(item),VIS.max,q[0]+Math.floor(Math.random()*(q[1]-q[0]+1)))),p=I(item).price;
   return{id:'v'+(S.seq++),from,item,n,coins:Math.max(1,Math.round(n*(p[0]+p[1])/2))}}
- function visitTick(t){if(!S||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
+ function visitTick(t){if(!S||ADMIN||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
   if(V.cur){if(t>=V.cur.until){const n=NPC(V.cur.from);V.cur=null;V.next=t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;toast(n.name+' ist wieder gegangen.');emit('visitor',null);markDirty()}return}
   if(t<V.next||CHARS_SLEEP())return;const c=visitPick();if(!c){V.next=t+VIS.retry*60000;return}c.until=t+VIS.stay*60000;V.cur=c;emit('visitor',visitor());markDirty()}
  const CHARS_SLEEP=()=>{try{return typeof CHARS!=='undefined'&&CHARS.sleeping}catch(e){return false}};
@@ -5939,7 +5977,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+EL().term};e.promises=[];
    const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
- function electionTick(){const e=elS(),d=dayNow(),RS=RSCN();
+ function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
   if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Wahltag! Heute Abend wird in der „Linde“ ausgezählt.');elEmit()}
  if(e.phase==='amt'&&d<e.term+EL().term){const se=CORE.time().season,st=SY(),SS=st&&st.election&&st.election.season;
@@ -6132,6 +6170,14 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
 
  /* ---------- TESTHILFEN ---------- */
+ // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
+ function jump(ms){CORE.offset+=ms;markDirty();tick(false);emit('state')}
+ const admin={
+  season(z){const t=CORE.time();if(t.season===z)return;let d=t.dayIndex+1;while(CORE.seasonOf(d)!==z)d++;jump((d+12-t.dayIndex)*1440*1000)},
+  hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
+  wetter(w){CORE.wetter=w||null},
+  hold(on){G.halt=on?Date.now():0},
+  reif(){dev.ripeAll();tick(false)},leer(){reset()}};
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
@@ -6160,7 +6206,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
-  title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
+  adminDo:admin,peek,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/ui.js ==== */
 /* ===== UI: Oberfläche (Rolle Oberfläche) =====
@@ -6316,6 +6362,23 @@ const UI=(()=>{
   'Ein Pättken ist im Münsterland ein schmaler Sandweg.','Tippe auf ein Objekt und leg die Arbeit in die Warteschlange.',
   'Energie lädt langsam von selbst wieder auf.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Wald gibt es Pilze, Holz und Brombeeren.'];
+ // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
+ function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
+  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
+ // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
+ const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
+ function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+   `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`}
+ function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
+  b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
+  p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
+   if(k==='zu'){b.click();return}
+   if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
+   if(k==='wahl'){GAME.save();location.href=location.pathname;return}
+   if(k==='hour')A.hour(+v);else if(k==='hold')A.hold(!GAME.halt);else{if(k==='leer'&&ED.on)editSet(false);A[k](v)}
+   admAsk=0;setTimeout(admRender,60)})}
  function boot(){injectPortraits();U.ldP=6;setLd(U.ldP);let ti=Math.floor(Math.random()*TIPS.length);const tt=$('ld-tiptext');if(tt)tt.textContent=TIPS[ti];
   U.ldT=setInterval(()=>{U.ldP+=(93-U.ldP)*.05;setLd(U.ldP)},140);
   U.ldTip=setInterval(()=>{ti=(ti+1)%TIPS.length;if(tt)tt.textContent=TIPS[ti]},4200)}
@@ -6923,7 +6986,7 @@ const UI=(()=>{
   ED.on=on;body().classList.toggle('edit-mode',on);W('setEdit',on);$('editbar').hidden=!on;toastPlace();for(const m of MKL)m.key='';markerData();ebHint();setTimeout(()=>{zoneRefresh();fitQueue()},30)}
  function ebHint(){const P=ED.P,t=$('eb-title'),h=$('eb-hint');if(!t)return;
   t.textContent=P?(P.mode==='buy'?'Neu: '+P.name:P.name+' verschieben'):'Bearbeiten';
-  h.textContent=P?'Zieh die Vorschau oder tipp auf eine freie Stelle.':'Tippe ein Objekt an, um es zu verschieben.'}
+  h.textContent=P?'Zieh die Vorschau oder tipp auf eine freie Stelle.':'Tippe ein Objekt an, um es zu verschieben oder zu drehen.'}
  function fpOf(P,rot){const f=G('footprint',P.ref,rot);if(f&&f.w>0&&f.d>0)return f;const odd=(rot-P.rot0b+4)%2===1;return odd?{w:P.d0,d:P.w0}:{w:P.w0,d:P.d0}}
  function inZone(x0,x1,z0,z1){const Z=LAYOUT.buildZone||[];if(!Z.length)return true;const pts=[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[(x0+x1)/2,(z0+z1)/2]];
   return pts.every(([x,z])=>Z.some(q=>(!q.area||q.area==='hof')&&x>=q.x0-.01&&x<=q.x1+.01&&z>=q.z0-.01&&z<=q.z1+.01))}
@@ -6957,7 +7020,10 @@ const UI=(()=>{
   let q=WORLD.project(BV.v.set(P.x-P.w/2,0,P.z),PO);const ax=q.x,aon=q.on;q=WORLD.project(BV.v.set(P.x+P.w/2,0,P.z),PO);const bx=q.x,bon=q.on;q=WORLD.project(BV.v.set(P.x,0,P.z-P.d/2),PO);const cy=q.y;
   if(!aon||!bon||ax<8||bx>innerWidth-8||cy<hb+120||cy>innerHeight-170)W('focus',P.x,P.z)}
  function placeMoveTo(x,z){const P=ED.P;if(!P||typeof x!=='number'||typeof z!=='number')return;if(x===P.x&&z===P.z)return;P.x=x;P.z=z;placeCheck()}
- function placeRotate(){const P=ED.P;if(!P)return;P.rot=(P.rot+1)%4;const f=fpOf(P,P.rot);P.w=f.w;P.d=f.d;P.x=snapC(P.x,P.w);P.z=snapC(P.z,P.d);placeCheck()}
+ function placeRotate(){const P=ED.P;if(!P)return;P.rot=(P.rot+1)%4;const f=fpOf(P,P.rot);P.w=f.w;P.d=f.d;P.x=snapC(P.x,P.w);P.z=snapC(P.z,P.d);
+  // passt es gedreht nicht mehr genau hierhin, rückt es höchstens 2 m zur Seite
+  if(P.valid&&has(GAME,'canPlace')&&!G('canPlace',P.ref,P.x,P.z,P.rot).ok){let b=null,bd=9;for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){const e=dx*dx+dz*dz;if(e&&e<bd&&G('canPlace',P.ref,P.x+dx,P.z+dz,P.rot).ok){b=[dx,dz];bd=e}}if(b){P.x+=b[0];P.z+=b[1]}}
+  placeCheck()}
  function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){toast(P.why||'Hier ist kein Platz.');return}
   const n=U.toastN;
   if(P.mode==='buy'){if(!has(GAME,'buy')){toast('Kaufen geht gerade noch nicht.');return}const r=act(()=>G('buy',P.key,P.x,P.z,P.rot));if(r.ok===false)return;
@@ -6974,6 +7040,8 @@ const UI=(()=>{
   ED.pbX=ED.pbY=-1}
  // Leiste über der Vorschau; passt sie dort nicht hin (HUD), darunter; passt auch das nicht (Querformat), seitlich daneben
  function pbPos(){const P=ED.P,el=$('placebar');if(!P||!BV.v)return;const inn=el.firstElementChild,H=inn.offsetHeight||100,Wd=(inn.offsetWidth||200)/2,hb=$('hudL').getBoundingClientRect().bottom+6;
+  // Handy quer: Leiste fest am unteren Rand, damit das Gebäude beim Drehen und Schieben frei zu sehen ist
+  if(innerHeight<=500){const x=Math.round(innerWidth/2),y=innerHeight-8;if(ED.pbM!=='side'){ED.pbM='side';inn.classList.remove('up');inn.classList.add('side')}if(x!==ED.pbX||y!==ED.pbY){ED.pbX=x;ED.pbY=y;el.style.transform='translate3d('+x+'px,'+y+'px,0)'}return}
   const eb=$('editbar'),lim=innerHeight-(eb&&!eb.hidden?eb.offsetHeight+18:20);
   let q=WORLD.project(BV.v.set(P.x,.2,P.z-P.d/2),PO);const ny=q.y;q=WORLD.project(BV.v.set(P.x,.2,P.z+P.d/2),PO);const sy=q.y;
   q=WORLD.project(BV.v.set(P.x,0,P.z),PO);const cx=q.x,cy=q.y;let x=cx,y,mode='';
@@ -7102,7 +7170,7 @@ const UI=(()=>{
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
-  $('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
+  admInit();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
   document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':`Energie lädt nach${h.next?' – +1 in '+fmtT(h.next):''}.`,'i-energie')});
@@ -7141,12 +7209,12 @@ const UI=(()=>{
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh()}}
  function liveTimers(){if(!WN)return;for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
- return{boot,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
+ return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();
 
 /* ==== src/life.js ==== */
 /* ===== LIFE: Leben in der Welt – Schmetterlinge, Vögel, Blüten/Laub, Glühwürmchen, Wolkenschatten, Geräusche =====
-   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, drei für Wolkenschatten. */
+   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, Wolkenschatten liegen im Bodenmaterial. */
 const LIFE=(()=>{
  const L={on:true,sound:true};
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
@@ -7219,9 +7287,7 @@ const LIFE=(()=>{
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
-  const ct=tex(128,128,(x)=>{const gr=x.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)});
-  for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ct,transparent:true,opacity:.2,depthWrite:false,color:0x1a2a40,fog:false}));
-   m.rotation.x=-Math.PI/2;m.renderOrder=1;m.userData={ox:rnd(-70,70),oz:rnd(-40,40),s:rnd(38,64),v:rnd(1.6,2.6)};WORLD.scene.add(m);clouds.push(m)}
+  for(let i=0;i<3;i++)clouds.push({ox:rnd(-70,70),oz:rnd(-40,40),s:rnd(38,64),v:rnd(1.6,2.6)});
   for(let i=0;i<NB;i++)bf.push({x:0,y:1,z:0,h:rnd(0,6),ph:rnd(0,6),tx:0,tz:0,s:rnd(.5,.72),rest:0});
   for(let i=0;i<NS;i++)sw.push({a:rnd(0,6),r:rnd(9,16),w:rnd(.5,.8)*(i%2?1:-1),ph:rnd(0,6),cx:0,cz:0});
   for(let i=0;i<NP;i++)pet.push({x:0,y:-9,z:0,vy:0,ph:rnd(0,6),s:rnd(.2,.32)});
@@ -7241,7 +7307,7 @@ const LIFE=(()=>{
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -7301,8 +7367,8 @@ const LIFE=(()=>{
   MF.instanceMatrix.needsUpdate=true;if(MF.instanceColor)MF.instanceColor.needsUpdate=true;
   // Wolkenschatten nur bei Sonne/Wolken/Wind am Tag
   const cOn=day&&(wet==='sonne'||wet==='wolken'||wet==='wind'),b=bounds(),span=(b.x1-b.x0)+160;
-  for(const m of clouds){const u=m.userData;m.visible=cOn;if(!cOn)continue;u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;
-   m.position.set((b.x0+b.x1)/2+u.ox,.09,(b.z0+b.z1)/2+u.oz);m.scale.set(u.s,u.s*.7,1);m.material.opacity=(wet==='wolken'?.26:.19)*lit}
+  // Der Schatten wird im Bodenmaterial gerechnet und läuft so auch über Hügel und Erdwälle
+  if(WORLD.cloudShade){if(cOn)for(const u of clouds){u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;u.x=(b.x0+b.x1)/2+u.ox;u.z=(b.z0+b.z1)/2+u.oz}WORLD.cloudShade(cOn?clouds:null,(wet==='wolken'?.26:.19)*lit)}
   snd(dt,t);fx(dt)}
 
  /* ---------- Lichtstimmung über dem Bild: kräftigere Farben, Vignette, Sonnenschein von der Sonnenseite, Lichtstrahlen am Morgen/Abend ----------
@@ -7503,9 +7569,13 @@ const MODELS=(()=>{
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
+ // Startauswahl: normales Spiel oder Testhof. Mit ?start=normal bzw. ?start=admin direkt hinein
+ async function wahl(d){const q=(/[?&]start=(normal|admin)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
+  const mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
-  await GAME.init(d);
+  await new Promise(r=>setTimeout(r,60));
+  await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});

@@ -43,12 +43,16 @@
  </svg>
  <div class="ld-front">
   <div class="ld-logo"><span class="ld-t1">Deutsche</span><span class="ld-t2">Hay Day</span><span class="ld-sub">Ein Hof im Münsterland</span></div>
+  <div id="ld-wahl" hidden>
+   <button type="button" class="lw" data-m="normal"><svg class="ic"><use href="#i-weizen"/></svg><span><b>Normales Spiel</b><small id="lw-n">Von vorn anfangen</small></span></button>
+   <button type="button" class="lw lw-t" data-m="admin"><svg class="ic"><use href="#i-hammer"/></svg><span><b>Testhof</b><small id="lw-a">Höchstes Level, leerer Hof, alles im Shop</small></span></button>
+  </div>
   <div class="ld-tip"><div class="band"></div><b>Tipp</b><p id="ld-tiptext">Felder wachsen nach der Ernte von selbst wieder nach.</p></div>
   <div class="ld-bar"><i id="ld-fill"></i><span id="ld-txt">Der Hof wird geladen …</span></div>
   <div id="ld-err" hidden><p id="ld-errtext"></p><button type="button" class="btn-g" onclick="location.reload()">Neu laden</button></div>
  </div>
 </div>
-<script>setTimeout(function(){if(!window.__hofOk){var e=document.getElementById('ld-err'),t=document.getElementById('ld-errtext');if(e&&t&&e.hidden){t.textContent='Der Hof lädt gerade nicht. Prüf die Internetverbindung und lade die Seite neu.';e.hidden=false}}},30000)</script>
+<script>setTimeout(function z(){if(window.__hofWahl){setTimeout(z,15000);return}if(!window.__hofOk){var e=document.getElementById('ld-err'),t=document.getElementById('ld-errtext');if(e&&t&&e.hidden){t.textContent='Der Hof lädt gerade nicht. Prüf die Internetverbindung und lade die Seite neu.';e.hidden=false}}},30000)</script>
 
 <svg id="ui-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -156,6 +160,7 @@
    <div class="tile t-lv" title="Level"><span class="lv-top"><svg class="ic"><use href="#i-stern"/></svg><b id="lv-txt">Lv 1</b></span><span class="bar xp-bar"><i id="xp-fill"></i></span></div>
   </div>
   <div class="flags" id="flags" role="group" aria-label="Tagesaufgaben"></div>
+  <button type="button" class="tile t-adm" id="btn-adm" hidden aria-expanded="false"><svg class="ic"><use href="#i-hammer"/></svg><b>Testhof</b></button>
   <button type="button" class="tile t-story" id="story" hidden aria-label="Geschichte: aktuelle Aufgabe"><svg class="ic"><use href="#i-buch"/></svg><span class="st-in"><small id="st-chap"></small><b id="st-task"></b><span class="bar st-bar"><i id="st-fill"></i></span></span></button>
  </header>
 
@@ -171,6 +176,8 @@
 
  <div id="tip" hidden role="status"><button type="button" class="tip-pt" id="tip-open" aria-label="Hinweis einklappen"><svg viewBox="12 10 176 176" aria-hidden="true"><use id="tip-use" href="#pf-heinz" width="200" height="230"/></svg><b class="tip-dot" aria-hidden="true">!</b></button><p id="tip-txt"></p><button type="button" class="tip-x" id="tip-x" aria-label="Tipps pausieren"><svg class="ic"><use href="#i-kreuz"/></svg></button></div>
 
+ <div id="adm" class="paper" hidden></div>
+
  <nav id="dock" aria-label="Hauptmenü">
   <button type="button" data-dock="nachbarn"><span class="dk-c"><svg class="ic"><use href="#i-nachbarn"/></svg></span><span class="dk-l">Nachbarn</span><b class="badge" hidden></b></button>
   <button type="button" data-dock="karte"><span class="dk-c"><svg class="ic"><use href="#i-karte"/></svg></span><span class="dk-l">Karte</span><b class="badge" hidden></b></button>
@@ -182,7 +189,7 @@
  <button type="button" id="btn-edit" aria-label="Bearbeiten: Objekte verschieben und bauen"><span class="be-c"><svg class="ic"><use href="#i-hammer"/></svg></span><span class="dk-l">Bauen</span></button>
  <div id="editbar" hidden role="toolbar" aria-label="Bearbeiten">
   <button type="button" class="eb-shop" data-eb="shop" aria-label="Shop öffnen"><span class="dk-c"><svg class="ic"><use href="#i-shop"/></svg></span></button>
-  <div class="eb-txt"><b id="eb-title">Bearbeiten</b><small id="eb-hint">Tippe ein Objekt an, um es zu verschieben.</small></div>
+  <div class="eb-txt"><b id="eb-title">Bearbeiten</b><small id="eb-hint">Tippe ein Objekt an, um es zu verschieben oder zu drehen.</small></div>
   <button type="button" class="btn-g eb-done" data-eb="done"><svg class="ic"><use href="#i-haken"/></svg>Fertig</button>
  </div>
  <div id="placebar" hidden>
@@ -190,7 +197,7 @@
    <div class="pb-info" id="pb-info"></div>
    <div class="pb-row">
     <button type="button" class="pb-b pb-x" data-pb="x" aria-label="Abbrechen"><svg class="ic"><use href="#i-kreuz"/></svg></button>
-    <button type="button" class="pb-b pb-r" data-pb="r" aria-label="Drehen"><svg class="ic"><use href="#i-drehen"/></svg></button>
+    <button type="button" class="pb-b pb-r" data-pb="r" aria-label="Drehen"><svg class="ic"><use href="#i-drehen"/></svg><span>Drehen</span></button>
     <button type="button" class="pb-b pb-ok" data-pb="ok" aria-label="Hier platzieren"><svg class="ic"><use href="#i-haken"/></svg></button>
     <button type="button" class="pb-b pb-del" data-pb="del" aria-label="Abbauen" hidden><svg class="ic"><use href="#i-muell"/></svg></button>
    </div>

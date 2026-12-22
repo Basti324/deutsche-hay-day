@@ -1,9 +1,13 @@
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
+ // Startauswahl: normales Spiel oder Testhof. Mit ?start=normal bzw. ?start=admin direkt hinein
+ async function wahl(d){const q=(/[?&]start=(normal|admin)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
+  const mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
-  await GAME.init(d);
+  await new Promise(r=>setTimeout(r,60));
+  await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});

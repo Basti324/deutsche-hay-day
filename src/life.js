@@ -1,5 +1,5 @@
 /* ===== LIFE: Leben in der Welt – Schmetterlinge, Vögel, Blüten/Laub, Glühwürmchen, Wolkenschatten, Geräusche =====
-   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, drei für Wolkenschatten. */
+   Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, Wolkenschatten liegen im Bodenmaterial. */
 const LIFE=(()=>{
  const L={on:true,sound:true};
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
@@ -72,9 +72,7 @@ const LIFE=(()=>{
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
-  const ct=tex(128,128,(x)=>{const gr=x.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)});
-  for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ct,transparent:true,opacity:.2,depthWrite:false,color:0x1a2a40,fog:false}));
-   m.rotation.x=-Math.PI/2;m.renderOrder=1;m.userData={ox:rnd(-70,70),oz:rnd(-40,40),s:rnd(38,64),v:rnd(1.6,2.6)};WORLD.scene.add(m);clouds.push(m)}
+  for(let i=0;i<3;i++)clouds.push({ox:rnd(-70,70),oz:rnd(-40,40),s:rnd(38,64),v:rnd(1.6,2.6)});
   for(let i=0;i<NB;i++)bf.push({x:0,y:1,z:0,h:rnd(0,6),ph:rnd(0,6),tx:0,tz:0,s:rnd(.5,.72),rest:0});
   for(let i=0;i<NS;i++)sw.push({a:rnd(0,6),r:rnd(9,16),w:rnd(.5,.8)*(i%2?1:-1),ph:rnd(0,6),cx:0,cz:0});
   for(let i=0;i<NP;i++)pet.push({x:0,y:-9,z:0,vy:0,ph:rnd(0,6),s:rnd(.2,.32)});
@@ -94,7 +92,7 @@ const LIFE=(()=>{
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;for(const c of clouds)c.visible=L.on;if(!L.on){snd(dt,t);fx(dt);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -154,8 +152,8 @@ const LIFE=(()=>{
   MF.instanceMatrix.needsUpdate=true;if(MF.instanceColor)MF.instanceColor.needsUpdate=true;
   // Wolkenschatten nur bei Sonne/Wolken/Wind am Tag
   const cOn=day&&(wet==='sonne'||wet==='wolken'||wet==='wind'),b=bounds(),span=(b.x1-b.x0)+160;
-  for(const m of clouds){const u=m.userData;m.visible=cOn;if(!cOn)continue;u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;
-   m.position.set((b.x0+b.x1)/2+u.ox,.09,(b.z0+b.z1)/2+u.oz);m.scale.set(u.s,u.s*.7,1);m.material.opacity=(wet==='wolken'?.26:.19)*lit}
+  // Der Schatten wird im Bodenmaterial gerechnet und läuft so auch über Hügel und Erdwälle
+  if(WORLD.cloudShade){if(cOn)for(const u of clouds){u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;u.x=(b.x0+b.x1)/2+u.ox;u.z=(b.z0+b.z1)/2+u.oz}WORLD.cloudShade(cOn?clouds:null,(wet==='wolken'?.26:.19)*lit)}
   snd(dt,t);fx(dt)}
 
  /* ---------- Lichtstimmung über dem Bild: kräftigere Farben, Vignette, Sonnenschein von der Sonnenseite, Lichtstrahlen am Morgen/Abend ----------

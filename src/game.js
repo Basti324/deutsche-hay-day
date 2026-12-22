@@ -5,7 +5,7 @@
    Objekte: feste aus LAYOUT.objects (teils Ruinen) + vom Spieler platzierte (Startfelder, Shop). GAME.objects() liefert alle.
    view()/marker()/tip() liefern zwischengespeicherte Objekte (2× pro Sekunde neu berechnet, neues Objekt nur bei Änderung). */
 const GAME=(()=>{
- const KEY='hof2-spielstand',DOC='hof2',VER=3,QMAX=6,TICK=.5;
+ let KEY='hof2-spielstand',ADMIN=false;const DOC='hof2',VER=3,QMAX=6,TICK=.5;
  const G={queue:[],sync:'nur auf diesem Gerät'};
  let S=null,acc=0,dirty=false,lastSave=0,ref=null,dbOk=false,dbt=0,writing=false,again=false,running=false,gen=0,fishWait=null,uid=1,tipC=null,
   tipUntil=0,tipPid=null,restored=false,areaHold=false,sOpen=null;
@@ -48,7 +48,7 @@ const GAME=(()=>{
  const r1=v=>Math.round(v*10)/10;
  const okState=o=>!!o&&o.state==='ok';
  const REP=o=>o&&o.ruin?DATA.repair[o.type]:null;
- function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
+ function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];if(ADMIN)return{used:u,max:99999};const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
   return{used:u,max:l&&!okState(l)?T.ruinCap:T.cap[((s&&s.stars)||1)-1]}}
  const free=()=>{const c=cap();return Math.max(0,c.max-c.used)};
  function give(items){for(const k in items){const n=items[k];if(n>0)S.inv[k]=(S.inv[k]||0)+n}}
@@ -117,6 +117,11 @@ const GAME=(()=>{
   for(const id of NPCIDS())if(!s.npc[id])s.npc[id]={pts:0,hearts:0,talk:-1,gift:-1};
   for(const k in s.inv)if(!(s.inv[k]>0))delete s.inv[k];
   return s}
+ // TESTHOF (Admin): eigener Spielstand, höchstes Level, leerer Hof, alles kostet nichts und ist sofort fertig
+ const KEYS={normal:'hof2-spielstand',admin:'hof2-testhof'};
+ function peek(m){try{const s=JSON.parse(localStorage.getItem(KEYS[m]));return s&&s.v===VER&&s.obj&&s.played?{lv:s.lv,coins:s.coins,placed:(s.placed||[]).length,at:s.savedAt}:null}catch(e){return null}}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st='ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=DATA.energy.max;S.eAt=now();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
@@ -124,7 +129,7 @@ const GAME=(()=>{
  function push(){if(!dbOk||!ref||!S||!S.played)return;clearTimeout(dbt);dbt=setTimeout(async()=>{if(writing){again=true;return}writing=true;
   try{await ref.set({json:JSON.stringify(S),savedAt:S.savedAt});setSync('online, auf all deinen Geräten')}catch(e){setSync('nur auf diesem Gerät')}
   writing=false;if(again){again=false;push()}},2500)}
- async function cloud(){try{const c=typeof window!=='undefined'&&window.claude;if(!c||!c.use)return;
+ async function cloud(){if(ADMIN)return;try{const c=typeof window!=='undefined'&&window.claude;if(!c||!c.use)return;
   const[u,d]=await Promise.all([c.use('user'),c.use('db')]);if(!u||!d)return;const id=await u.id();if(!id)return;
   ref=d.doc('data/users/'+id+'/'+DOC);
   const snap=await Promise.race([ref.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('Zeit')),10000))]);
@@ -140,12 +145,12 @@ const GAME=(()=>{
   emit('objs',{added:OBJS.filter(o=>o.movable).map(o=>o.id),removed:old,moved:[]});
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
- async function init(d){
-  shopInit();
+ async function init(d,mode){
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[ADMIN?'admin':'normal'];if(ADMIN)d=null;
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
-  S=c[0]?fix(c[0]):newGame(now());
+  S=c[0]?fix(c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill()}
   CORE.setEpoch(S.epoch);buildObjs();
   const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
   tick(true);                                                     // Offline-Fortschritt nachrechnen
@@ -160,7 +165,7 @@ const GAME=(()=>{
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
   return S}
- function reset(){const s=newGame(now());s.played=true;adopt(s);save();toast('Neues Spiel gestartet. Viel Freude auf dem Hof!')}
+ function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
  // Gebiet der Spielfigur nach dem Laden wiederherstellen (erst im ersten update(), dann sind CHARS und WORLD bereit)
  function restoreArea(){restored=true;const a=S.area||'hof';if(!LAYOUT.areas[a])return;const p=apos();if(p&&p.area===a)return;
   const tr=LAYOUT.travel.find(x=>x.to===a),pt=tr?tr.arrive:(LAYOUT.areas[a].spawn||LAYOUT.areas[a].cam);
@@ -177,7 +182,7 @@ const GAME=(()=>{
   const n=Math.floor((t-S.eAt)/R);if(n<=0)return false;
   S.energy=Math.min(M,S.energy+n);S.eAt=S.energy>=M?t:S.eAt+n*R;return true}
  function spend(e){if(!e)return;const M=DATA.energy.max,was=S.energy>=M;S.energy-=e;if(was&&S.energy<M)S.eAt=now();emit('energy')}
- function tick(quiet){if(!S)return;const t=now();
+ function tick(quiet){if(!S)return;const t=now();adminFill();
   if(CORE.time(t).season==='winter')for(const o of OBJS)if(RUHT[o.type]&&o.state==='ok'&&S.obj[o.id])S.obj[o.id].t0=t;
   // Wunsch von Bastian: Während das Spiel zu ist (Lücke > 15 min), vergehen Wahlkampf und Amtszeit nur mit Viertel-Tempo.
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
@@ -188,7 +193,7 @@ const GAME=(()=>{
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
- function update(dt){if(!S)return;
+ function update(dt){if(!S)return;if(G.halt){const n=Date.now();CORE.offset-=n-G.halt;G.halt=n}
   if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
   if(!restored)restoreArea();
   acc+=dt||0;if(acc<TICK)return;acc=0;tick(false);
@@ -307,7 +312,7 @@ const GAME=(()=>{
  function addXp(n){if(!n||!S)return;S.xp+=n;emit('xp');
   while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
   if(S.lv>=DATA.maxLv)S.xp=Math.min(S.xp,xpNeed(S.lv))}
- const maxOf=(it,lv)=>{let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
+ const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
  function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
   for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
    if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=T.count[s.stars-1];s.acc=0;s.last=t}
@@ -474,6 +479,7 @@ const GAME=(()=>{
 
  /* ---------- AUSBAU ---------- */
  function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=5||locked(o)||o.state!=='ok')return null;
+  if(ADMIN&&!s.up)return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:0,cost:0,items:{},effect:T.up[s.stars-1].eff,reqs:[{label:'Im Testhof sofort fertig',done:true}],can:true,why:null};
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
   reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
   if(u.n)reqs.push({label:`${u.n}-mal ${T.done} (${Math.min(s.n,u.n)}/${u.n})`,done:s.n>=u.n});
@@ -484,7 +490,7 @@ const GAME=(()=>{
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&S.obj[id].stars>=5?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
-  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=t;s.ue=t+u.time*1000;
+  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();s.up=s.stars+1;s.ub=ADMIN?t-2000:t;s.ue=ADMIN?t-1000:t+u.time*1000;
   count('ausbau',1);emit('coins');emit('inv');markDirty();
   toast(`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
   refresh(id,false);save();return{ok:true,stars:s.stars,toStars:s.up,time:u.time}}
@@ -495,7 +501,7 @@ const GAME=(()=>{
  const shopIcon=it=>it.crop||(DATA.types[it.type]&&DATA.types[it.type].item)||it.key;
  function shopEntry(it){const owned=ownedOf(it.key),max=maxOf(it,Math.max(S.lv,it.lv)),price=priceOf(it),f=footOf(it.type,0),lvLock=S.lv<it.lv,full=!lvLock&&owned>=max;
   let why=null;if(lvLock)why='Ab Level '+it.lv;else if(full){const nx=it.max.find(([l,n])=>l>S.lv&&n>owned);why=`Höchstzahl erreicht (${owned}/${max})`+(nx?` – mehr ab Level ${nx[0]}`:'')}
-  const e={key:it.key,type:it.type,name:it.name,price,time:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
+  const e={key:it.key,type:it.type,name:it.name,price,time:ADMIN?0:it.time||0,lv:it.lv,owned,max,locked:lvLock||full,why,afford:S.coins>=price,w:f.w,d:f.d,h:f.h,desc:it.desc,icon:shopIcon(it),xp:it.xp||0};
   if(it.crop)e.crop=it.crop;return e}
  function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
  function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
@@ -545,7 +551,7 @@ const GAME=(()=>{
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
   rot=ROT(rot);const c=canPlace(key,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
   S.coins-=e.price;const id='p'+(S.pseq++),p={id,key,x:r1(+x),z:r1(+z),rot};S.placed.push(p);
-  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=t;so.be=t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
+  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
   count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0);
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
@@ -794,7 +800,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function visitPick(){const P=[];for(const id in DATA.orderWants){const s=S.npc[id];if(!s)continue;for(const k in DATA.orderWants[id]){if(VIS.no[k]||have(k)<2)continue;P.push([id,k])}}
   if(!P.length)return null;const[from,item]=P[Math.floor(Math.random()*P.length)],q=DATA.orderQty[item]||[2,4],n=Math.max(1,Math.min(have(item),VIS.max,q[0]+Math.floor(Math.random()*(q[1]-q[0]+1)))),p=I(item).price;
   return{id:'v'+(S.seq++),from,item,n,coins:Math.max(1,Math.round(n*(p[0]+p[1])/2))}}
- function visitTick(t){if(!S||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
+ function visitTick(t){if(!S||ADMIN||S.lv<VIS.lv)return;if(!S.visit)S.visit={next:t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000,cur:null};const V=S.visit;
   if(V.cur){if(t>=V.cur.until){const n=NPC(V.cur.from);V.cur=null;V.next=t+(VIS.gap[0]+Math.random()*(VIS.gap[1]-VIS.gap[0]))*60000;toast(n.name+' ist wieder gegangen.');emit('visitor',null);markDirty()}return}
   if(t<V.next||CHARS_SLEEP())return;const c=visitPick();if(!c){V.next=t+VIS.retry*60000;return}c.until=t+VIS.stay*60000;V.cur=c;emit('visitor',visitor());markDirty()}
  const CHARS_SLEEP=()=>{try{return typeof CHARS!=='undefined'&&CHARS.sleeping}catch(e){return false}};
@@ -921,7 +927,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+EL().term};e.promises=[];
    const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
- function electionTick(){const e=elS(),d=dayNow(),RS=RSCN();
+ function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
   if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Wahltag! Heute Abend wird in der „Linde“ ausgezählt.');elEmit()}
  if(e.phase==='amt'&&d<e.term+EL().term){const se=CORE.time().season,st=SY(),SS=st&&st.election&&st.election.season;
@@ -1114,6 +1120,14 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
 
  /* ---------- TESTHILFEN ---------- */
+ // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
+ function jump(ms){CORE.offset+=ms;markDirty();tick(false);emit('state')}
+ const admin={
+  season(z){const t=CORE.time();if(t.season===z)return;let d=t.dayIndex+1;while(CORE.seasonOf(d)!==z)d++;jump((d+12-t.dayIndex)*1440*1000)},
+  hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
+  wetter(w){CORE.wetter=w||null},
+  hold(on){G.halt=on?Date.now():0},
+  reif(){dev.ripeAll();tick(false)},leer(){reset()}};
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
@@ -1142,4 +1156,4 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
-  title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
+  adminDo:admin,peek,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

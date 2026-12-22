@@ -155,7 +155,8 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n14) Schweine, Trüffel, Kirschen, „Linde“');
  G.dev.setLevel(9);G.dev.coins(6000);toH(E,10);
- const sw=buyAt(E,'schweine'),tr=buyAt(E,'trueffel'),ki=buyAt(E,'kirsche');ok(sw.ok&&tr.ok&&ki.ok,'gekauft und fertig gebaut');
+ ok(G.shop().flatMap(c=>c.items).find(i=>i.key==='trueffel').locked,'Trüffelgehege: Lv 9 noch gesperrt');
+ const sw=buyAt(E,'schweine'),ki=buyAt(E,'kirsche');ok(sw.ok&&ki.ok,'gekauft und fertig gebaut');
  adv(E,301);ok(G.view(sw.id).ready===2,'2 Speck nach 5 min');adv(E,301);G.enqueue(ki.id,'ernten');await drain(E);ok(G.inv().kirschen===4,'4 Kirschen');
  for(const x of G.project('kneipe').items)G.dev.give(x.item,x.need);r=G.projectGive('kneipe');G.dev.finishBuild();ok(G.project('kneipe').done,'„Linde“ wieder offen');
  check(E,'Tagespläne nach den Projekten');
@@ -232,6 +233,17 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  {const E9=boot(makeStore());await E9.GAME.init();const d9=E9.GAME.daily();ok(d9.length===4&&!d9.some(x=>/Eier|Hofstand|Obst|Milch/.test(x.label)),'Lv 1: '+d9.map(x=>x.label).join(' | '));}
  let bad=0;for(const o of G.objects()){const c=G.card(o.id);if(!c||!c.title||!c.status){bad++;console.log('    leer:',o.id)}}ok(!bad,'alle Karten vollständig');
  for(const id of['rathaus','baeckerei','kneipe','hof_heinz','schuetzenplatz','haus',ov.id])console.log('    '+G.card(id).title+' – '+G.card(id).status);
+
+ console.log('\n19b) Testhof (Admin)');
+ {const sa=makeStore(),N=boot(sa);await N.GAME.init(null,'normal');N.GAME.dev.coins(77);N.GAME.dev.save();const vor=sa.getItem('hof2-spielstand');
+  const T=boot(sa);await T.GAME.init(null,'admin');const g=T.GAME;g.update(.6);
+  ok(g.S.lv===T.DATA.maxLv&&g.S.placed.length===0&&g.objects().every(o=>o.state==='ok'),'Testhof: höchstes Level, leer, nichts kaputt');
+  const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>!i.locked&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
+  const r=[];for(const k of['huehner','kuehe','schweine','trueffel','ofen','trueffel']){const b=buyAt(T,k,r.length%4,false);r.push(b.ok)}g.update(.6);ok(r.every(Boolean)&&g.objects().every(o=>o.state==='ok'),'alle Ställe gekauft, auch zweimal');
+  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).stars===2,'Ausbau sofort fertig');
+  for(const z of['winter','sommer','fruehling','herbst']){const v=T.CORE.now();g.adminDo.season(z);if(T.CORE.time().season!==z||T.CORE.now()<v)ok(false,'Sprung '+z)}g.adminDo.hour(23);ok(Math.floor(T.CORE.time().h)===23&&T.CORE.time().season==='herbst','Jahreszeit und Uhrzeit springen');
+  g.dev.save();ok(sa.getItem('hof2-spielstand')===vor&&!!sa.getItem('hof2-testhof'),'normaler Spielstand unberührt');
+  g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
  for(const mins of[10,30]){const Eb=boot(makeStore());await Eb.GAME.init();const Gb=Eb.GAME,t0=Eb.CORE.now(),lvAt={};let acts=0,lastWald=-1e9;

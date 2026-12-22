@@ -151,6 +151,23 @@ const UI=(()=>{
   'Ein Pättken ist im Münsterland ein schmaler Sandweg.','Tippe auf ein Objekt und leg die Arbeit in die Warteschlange.',
   'Energie lädt langsam von selbst wieder auf.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Wald gibt es Pilze, Holz und Brombeeren.'];
+ // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
+ function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
+  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
+ // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
+ const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
+ function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+   `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`}
+ function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
+  b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
+  p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
+   if(k==='zu'){b.click();return}
+   if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
+   if(k==='wahl'){GAME.save();location.href=location.pathname;return}
+   if(k==='hour')A.hour(+v);else if(k==='hold')A.hold(!GAME.halt);else{if(k==='leer'&&ED.on)editSet(false);A[k](v)}
+   admAsk=0;setTimeout(admRender,60)})}
  function boot(){injectPortraits();U.ldP=6;setLd(U.ldP);let ti=Math.floor(Math.random()*TIPS.length);const tt=$('ld-tiptext');if(tt)tt.textContent=TIPS[ti];
   U.ldT=setInterval(()=>{U.ldP+=(93-U.ldP)*.05;setLd(U.ldP)},140);
   U.ldTip=setInterval(()=>{ti=(ti+1)%TIPS.length;if(tt)tt.textContent=TIPS[ti]},4200)}
@@ -758,7 +775,7 @@ const UI=(()=>{
   ED.on=on;body().classList.toggle('edit-mode',on);W('setEdit',on);$('editbar').hidden=!on;toastPlace();for(const m of MKL)m.key='';markerData();ebHint();setTimeout(()=>{zoneRefresh();fitQueue()},30)}
  function ebHint(){const P=ED.P,t=$('eb-title'),h=$('eb-hint');if(!t)return;
   t.textContent=P?(P.mode==='buy'?'Neu: '+P.name:P.name+' verschieben'):'Bearbeiten';
-  h.textContent=P?'Zieh die Vorschau oder tipp auf eine freie Stelle.':'Tippe ein Objekt an, um es zu verschieben.'}
+  h.textContent=P?'Zieh die Vorschau oder tipp auf eine freie Stelle.':'Tippe ein Objekt an, um es zu verschieben oder zu drehen.'}
  function fpOf(P,rot){const f=G('footprint',P.ref,rot);if(f&&f.w>0&&f.d>0)return f;const odd=(rot-P.rot0b+4)%2===1;return odd?{w:P.d0,d:P.w0}:{w:P.w0,d:P.d0}}
  function inZone(x0,x1,z0,z1){const Z=LAYOUT.buildZone||[];if(!Z.length)return true;const pts=[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[(x0+x1)/2,(z0+z1)/2]];
   return pts.every(([x,z])=>Z.some(q=>(!q.area||q.area==='hof')&&x>=q.x0-.01&&x<=q.x1+.01&&z>=q.z0-.01&&z<=q.z1+.01))}
@@ -792,7 +809,10 @@ const UI=(()=>{
   let q=WORLD.project(BV.v.set(P.x-P.w/2,0,P.z),PO);const ax=q.x,aon=q.on;q=WORLD.project(BV.v.set(P.x+P.w/2,0,P.z),PO);const bx=q.x,bon=q.on;q=WORLD.project(BV.v.set(P.x,0,P.z-P.d/2),PO);const cy=q.y;
   if(!aon||!bon||ax<8||bx>innerWidth-8||cy<hb+120||cy>innerHeight-170)W('focus',P.x,P.z)}
  function placeMoveTo(x,z){const P=ED.P;if(!P||typeof x!=='number'||typeof z!=='number')return;if(x===P.x&&z===P.z)return;P.x=x;P.z=z;placeCheck()}
- function placeRotate(){const P=ED.P;if(!P)return;P.rot=(P.rot+1)%4;const f=fpOf(P,P.rot);P.w=f.w;P.d=f.d;P.x=snapC(P.x,P.w);P.z=snapC(P.z,P.d);placeCheck()}
+ function placeRotate(){const P=ED.P;if(!P)return;P.rot=(P.rot+1)%4;const f=fpOf(P,P.rot);P.w=f.w;P.d=f.d;P.x=snapC(P.x,P.w);P.z=snapC(P.z,P.d);
+  // passt es gedreht nicht mehr genau hierhin, rückt es höchstens 2 m zur Seite
+  if(P.valid&&has(GAME,'canPlace')&&!G('canPlace',P.ref,P.x,P.z,P.rot).ok){let b=null,bd=9;for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){const e=dx*dx+dz*dz;if(e&&e<bd&&G('canPlace',P.ref,P.x+dx,P.z+dz,P.rot).ok){b=[dx,dz];bd=e}}if(b){P.x+=b[0];P.z+=b[1]}}
+  placeCheck()}
  function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){toast(P.why||'Hier ist kein Platz.');return}
   const n=U.toastN;
   if(P.mode==='buy'){if(!has(GAME,'buy')){toast('Kaufen geht gerade noch nicht.');return}const r=act(()=>G('buy',P.key,P.x,P.z,P.rot));if(r.ok===false)return;
@@ -809,6 +829,8 @@ const UI=(()=>{
   ED.pbX=ED.pbY=-1}
  // Leiste über der Vorschau; passt sie dort nicht hin (HUD), darunter; passt auch das nicht (Querformat), seitlich daneben
  function pbPos(){const P=ED.P,el=$('placebar');if(!P||!BV.v)return;const inn=el.firstElementChild,H=inn.offsetHeight||100,Wd=(inn.offsetWidth||200)/2,hb=$('hudL').getBoundingClientRect().bottom+6;
+  // Handy quer: Leiste fest am unteren Rand, damit das Gebäude beim Drehen und Schieben frei zu sehen ist
+  if(innerHeight<=500){const x=Math.round(innerWidth/2),y=innerHeight-8;if(ED.pbM!=='side'){ED.pbM='side';inn.classList.remove('up');inn.classList.add('side')}if(x!==ED.pbX||y!==ED.pbY){ED.pbX=x;ED.pbY=y;el.style.transform='translate3d('+x+'px,'+y+'px,0)'}return}
   const eb=$('editbar'),lim=innerHeight-(eb&&!eb.hidden?eb.offsetHeight+18:20);
   let q=WORLD.project(BV.v.set(P.x,.2,P.z-P.d/2),PO);const ny=q.y;q=WORLD.project(BV.v.set(P.x,.2,P.z+P.d/2),PO);const sy=q.y;
   q=WORLD.project(BV.v.set(P.x,0,P.z),PO);const cx=q.x,cy=q.y;let x=cx,y,mode='';
@@ -937,7 +959,7 @@ const UI=(()=>{
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
-  $('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
+  admInit();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
   document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':`Energie lädt nach${h.next?' – +1 in '+fmtT(h.next):''}.`,'i-energie')});
@@ -976,5 +998,5 @@ const UI=(()=>{
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh()}}
  function liveTimers(){if(!WN)return;for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
- return{boot,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
+ return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();

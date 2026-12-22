@@ -28,7 +28,8 @@ const WORLD=(()=>{
  const GU={snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
   g1:{value:new THREE.Color()},g2:{value:new THREE.Color()},p1:{value:new THREE.Color()},p2:{value:new THREE.Color()},
   d1:{value:new THREE.Color()},bank:{value:new THREE.Color()},roadC:{value:new THREE.Color(0x6c6a6e)},s1:{value:new THREE.Color(0xeef3f9)},
-  autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0}};
+  autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0},cl:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1)]},clA:{value:0}};
+ function cloudShade(L,a){GU.clA.value=L?a:0;if(L)L.forEach((u,i)=>GU.cl.value[i].set(u.x,u.z,u.s/2,u.s*.35))}
  const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 `;
@@ -175,9 +176,9 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
     Gras-Variation per Rauschen, Winter: Schnee, Wege matschig-braun, Böschungen über die Normale */
  function groundMat(mask,road){const m=new THREE.MeshLambertMaterial({map:mask});const U={uRoad:{value:new THREE.Vector4(road?road.z:0,road?road.w/2:0,road?1:0,0)}};
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,
-    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWet:GU.wet});
+    uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWet:GU.wet,uCl:GU.cl,uClA:GU.clA});
    sh.vertexShader=(V_HEAD+sh.vertexShader).replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
-   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad;uniform float uWet;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
+   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
 vec4 mk=texture2D(map,vMapUv);vec2 q=vSnP.xz,qr=mat2(.8,-.6,.6,.8)*q;
 float n1=vn2(q*.07),n2=vn2(qr*.31+7.),n3=vn2(qr*1.7+3.)*.65+vn2(mat2(.6,.8,-.8,.6)*q*3.1)*.35;
 vec3 gc=mix(uG1,uG2,smoothstep(.25,.75,n1*.65+n2*.35))*(.92+.14*n3);
@@ -197,6 +198,7 @@ float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.2*mk.
 col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
+if(uClA>0.)for(int i=0;i<3;i++){float cd=length((q-uCl[i].xy)/uCl[i].zw)+(n1-.5)*.7+(n2-.5)*.2;col*=1.-uClA*smoothstep(1.,.25,cd);}
 diffuseColor.rgb*=col;`)};
   m.customProgramCacheKey=()=>'hofw-ground';return m}
 
@@ -377,10 +379,11 @@ diffuseColor.rgb*=col;`)};
   const mask=drawMask(a,x0,z0);D.mask=mask;const road=LAYOUT.road.area===a?LAYOUT.road:null;
   const m=new THREE.Mesh(g,groundMat(mask,road));m.receiveShadow=true;m.name='boden-'+a;D.grp.add(m);D.ground=m;
   // Erdwälle der Hecken: sanfte Hügel mit unruhigem Rand, gleiches Material wie der Boden
-  if(D.walls){const P=[],U=[],I=[],K=11;for(const[ax,az,bx,bz,l]of D.walls){const n=Math.max(3,Math.round(l/.7)),dx=(bx-ax)/l,dz=(bz-az)/l,o=P.length/3;
-    for(let i=0;i<=n;i++){const t=i/n,sx=ax+(bx-ax)*t,sz=az+(bz-az)*t,en=sst(0,1.5,Math.min(t,1-t)*l+.15);for(let k=0;k<K;k++){const u=k/(K-1)*2-1,no=nz(sx*.45+u*.9,2.2,sz*.45-u*.7),w=(1.55+nz(sx*.3,u>0?5:9,sz*.3)*.45)*(.55+.45*en),h=(.44+no*.16)*en*Math.pow(Math.cos(u*Math.PI/2),1.15),x=sx-dz*u*w,z=sz+dx*u*w;P.push(x,h-(Math.abs(u)>.99?.06:0),z);U.push((x-x0)/M,1-(z-z0)/M)}}
+  if(D.walls){const P=[],U=[],I=[],K=17;for(const[ax,az,bx,bz,l]of D.walls){const n=Math.max(3,Math.round(l/.7)),dx=(bx-ax)/l,dz=(bz-az)/l,o=P.length/3;
+    for(let i=0;i<=n;i++){const t=i/n,sx=ax+(bx-ax)*t,sz=az+(bz-az)*t,en=sst(0,1.5,Math.min(t,1-t)*l+.15);for(let k=0;k<K;k++){const u=k/(K-1)*2-1,no=nz(sx*.45+u*.9,2.2,sz*.45-u*.7),w=(2.35+nz(sx*.3,u>0?5:9,sz*.3)*.7)*(.55+.45*en),cu=Math.cos(u*Math.PI/2),h=(.42+no*.16*cu)*en*cu*cu,x=sx-dz*u*w,z=sz+dx*u*w;P.push(x,h-(k===0||k===K-1?.006:0),z);U.push((x-x0)/M,1-(z-z0)/M)}}
     for(let i=0;i<n;i++)for(let k=0;k<K-1;k++){const q=o+i*K+k;I.push(q,q+1,q+K,q+1,q+K+1,q+K)}}
    const w=new THREE.BufferGeometry();w.setAttribute('position',new THREE.Float32BufferAttribute(P,3));w.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));w.setIndex(I);w.computeVertexNormals();if(w.attributes.normal.getY(Math.floor(K/2))<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}w.setIndex(I);w.computeVertexNormals()}
+   {const N=w.attributes.normal;for(let i=0;i<N.count;i++){const e=Math.min(i%K,K-1-i%K),f=e===0?0:e===1?.35:e===2?.75:1;if(f<1){const x=N.getX(i)*f,z=N.getZ(i)*f,y=N.getY(i)*f+1-f,q=Math.hypot(x,y,z);N.setXYZ(i,x/q,y/q,z/q)}}}
    const wm=new THREE.Mesh(w,m.material);wm.receiveShadow=true;wm.name='wall-'+a;D.grp.add(wm)}}
 
  /* Maske zeichnen: additiv in getrennte Kanäle, weiche Ränder durch mehrere Striche abnehmender Breite */
@@ -1213,7 +1216,7 @@ diffuseColor.rgb*=col;`)};
   if(!GH.grp){GH.grp=new THREE.Group();W.scene.add(GH.grp);GH.mat=new THREE.MeshLambertMaterial({map:W.mats.pal,vertexColors:true,transparent:true,opacity:.62,depthWrite:true});
    GH.plate=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),plateMat());GH.plate.renderOrder=8;GH.plate.frustumCulled=false;W.scene.add(GH.plate)}
   const b=g.id?objById(g.id):null,o={id:g.id||'ghost',key:g.key||(b&&b.key),type:g.type||(b&&b.type),crop:g.crop||(b&&b.crop),x:g.x,z:g.z,rot:g.rot|0,w:g.w,d:g.d,movable:true,state:'ok',
-   stand:b&&b.stand&&(b.rot|0)===(g.rot|0)?[b.stand[0]-b.x+g.x,b.stand[1]-b.z+g.z]:null};
+   stand:null};{const fd=(DEF_FP[o.type]||[2,2])[1]/2+.8,q=o.rot%4;if(PEN[o.type])o.stand=[g.x+[0,fd,0,-fd][q],g.z+[fd,0,-fd,0][q]]}
   if(!o.type&&o.key){const p=o.key.split(':');o.type=p[0].startsWith('d_')?'deko':p[0];o.crop=o.crop||p[1]}
   if(!o.w||!o.d){const fp=DEF_FP[o.key]||DEF_FP[o.type]||[2,2],odd=o.rot%2===1;o.w=odd?fp[1]:fp[0];o.d=odd?fp[0]:fp[1]}
   const key=geoKey(o);if(key!==GH.key){for(const m of GH.grp.children.slice())GH.grp.remove(m);release(GH.e);GH.e=acquire(o);GH.key=key;
@@ -1592,7 +1595,7 @@ diffuseColor.rgb*=col;`)};
   ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
-  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day){ENV.day=t.dayIndex;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
+  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day||ENV.wf!==CORE.wetter){ENV.day=t.dayIndex;ENV.wf=CORE.wetter;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
   if(dt===0){ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
   ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
@@ -1834,5 +1837,5 @@ diffuseColor.rgb*=col;`)};
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  return Object.assign(W,{camFree,camAngle,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
-  setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
+  cloudShade,setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   kit:{Bd,C,TI,PAL,palUV},_dbg:{GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
