@@ -8,13 +8,13 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:')window.__G={CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;
   if(now-M.lastF<1000/fps-1.5)return;const dt=Math.min(.05,(now-M.lastF)/1000||.016);M.lastF=now;
   const t=CORE.time();
-  try{GAME.update(dt,t);CHARS.update(dt,t);WORLD.update(dt,t,idle);try{LIFE.update(dt,t)}catch(e){}WORLD.render();UI.update(dt,t)}catch(e){console.error(e)}}
+  try{GAME.update(dt,t);CHARS.update(dt,t);WORLD.update(dt,t,idle);try{LIFE.update(dt,t)}catch(e){}try{MODELS.init()}catch(e){}WORLD.render();UI.update(dt,t)}catch(e){console.error(e)}}
  const H=window.claude&&window.claude.hot;
  if(H&&H.snapshot)H.snapshot(()=>GAME.S);
  if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
