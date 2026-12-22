@@ -677,7 +677,10 @@ diffuseColor.rgb*=col;`)};
   let g;if(Math.abs(lx)/(w0/2)>=Math.abs(lz)/(d0/2))g=lx>0?0:2;else g=lz<0?1:3;
   const a=g*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),gz=lx*sa+lz*ca,D=g%2?w0:d0;return[g,Math.round(cl(gz,-D/2+1.2,D/2-1.2)*2)/2]}
  // OBSTBÄUME: Stamm + Äste (Gehölz), Krone (Obstkronen-Material), Früchte als Instanzen
- function bApfel(X,sd){const T=XT(X),K=XK(X);seed(sd*3+1);T.cyl(.2,.3,1.7,C.wd2,0,0,0,8,1);
+ function bApfel(X,sd){const T=XT(X),K=XK(X);seed(sd*3+1);
+  {const ap=meshTree(T,K,'baum',.0155*(1+(sd%3-1)*.05),sd*2.1+.4,-.35,.45,[1,1.02,.98][sd%3]);
+   if(ap){const all=ap.concat(ap.map(([x,y,z],i)=>[x*.82+(i%2?.18:-.14),y-.3,z*.82+(i%3-1)*.12])).slice(0,16);X.fx.fruit={kind:'apfel',pts:all,ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.5;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.2,amt:.5});return}}
+  T.cyl(.2,.3,1.7,C.wd2,0,0,0,8,1);
   for(const[a,l,t]of[[.4,1.1,.7],[2.4,1,.8],[4.3,.9,.6]])T.cylC(.08,.13,l,C.wd2,Math.cos(a)*.3,1.7+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,1);
   const cr=[[1.35,0,2.85,0],[1,.85,2.55,.5],[.95,-.8,2.6,-.3],[.9,.2,3.55,.1],[.85,-.35,2.4,.8],[.8,.5,3.1,-.7]];
   cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.85,1,[.9,1,1.05][i%3],.17,i+sd));K.blob(.6,C.lf,0,2.2,0,1.6,.5,1.6,.85,.2,9);
@@ -688,7 +691,10 @@ diffuseColor.rgb*=col;`)};
   const pts=[];for(let i=0;i<10;i++){const[r,cx,cy,cz]=cr[i%cr.length],a=i*2.1+.5,b=-.2+rnd()*.6;pts.push([cx+Math.cos(a)*r*Math.cos(b)*.97,cy+Math.sin(b)*r*.85,cz+Math.sin(a)*r*Math.cos(b)*.97])}
   X.fx.fruit={kind:'nuss',pts,ground:[]};X.h=3;xC(X,0,0,1.1);X.fx.ao.push({c:1,x:0,z:0,r:1.8,amt:.5})}
  // KIRSCHBAUM: rotbraune Ringelborke, runde Krone; Kirschen paarweise, im Frühling Blüten
- function bKirsche(X,sd){const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
+ function bKirsche(X,sd){const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);
+  {const kp=meshTree(T,K,'baum',.0162*(1+(sd%3-1)*.05),sd*1.7+2.6,.3,-.4,[.86,.98,.9],bk);
+   if(kp){const all=kp.concat(kp.map(([x,y,z],i)=>[x*.8+(i%2?-.2:.16),y-.25,z*.8+(i%3-1)*.14])).slice(0,18);X.fx.fruit={kind:'kirsche',pts:all,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=4.6;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5});return}}
+  T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
   for(const[a,l,t]of[[.9,1.2,.75],[3,1.1,.7],[5,1,.65]])T.cylC(.07,.12,l,C.wd2,Math.cos(a)*.3,1.9+l*.3,Math.sin(a)*.3,Math.sin(a)*t,0,-Math.cos(a)*t,6,bk);
   const cr=[[1.25,0,3,0],[.95,.8,2.75,.45],[.95,-.8,2.8,-.25],[.85,.1,3.7,.05],[.8,-.3,2.6,.75],[.75,.45,3.3,-.7]];
   cr.forEach(([r,x,y,z],i)=>K.blob(r,C.lf,x,y,z,1,.92,1,[.85,.95,1][i%3],.15,i+sd+20));
@@ -753,7 +759,10 @@ diffuseColor.rgb*=col;`)};
  function bPilze(o,D){const B=D.plant;seed(o.x*5+o.z);B.blob(.75,C.lf,o.x,-.42,o.z,1.3,.7,1.1,TI.moss,.25,o.x);for(let i=0;i<9;i++){const a=rnd()*6.28,r=.4+rnd()*.7;B.boxC(.22,.02,.13,C.st,o.x+Math.cos(a)*r,.03,o.z+Math.sin(a)*r,0,rnd()*3,0,[1.1,.7,.35])}
   D.mush.push({id:o.id,x:o.x,z:o.z});D.dirtC.push({x:o.x,z:o.z,r:1.8,amt:.6});blockC(D,o.x,o.z,.55)}
  function bHolz(o,D){D.logs.push({id:o.id,x:o.x,z:o.z,ry:o.rot||0});blockR(D,o.x,o.z,o.w,o.d);D.dirtC.push({x:o.x,z:o.z,r:2.6,amt:.5});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.45})}
- function bBeeren(o,D){const T=new Bd();seed(o.x+o.z*3);for(let i=0;i<14;i++){const a=i*.45+rnd()*.3,l=1+rnd()*.8;T.cylC(.03,.04,l,C.wd2,o.x+Math.cos(a)*.6,.5,o.z+Math.sin(a)*.4,Math.sin(a)*.9,0,-Math.cos(a)*.9,4,[1.1,.7,.7])}
+ function bBeeren(o,D){const T=new Bd();seed(o.x+o.z*3);
+  {const bp=meshTree(T,T,'busch',.0135,(o.x*.7+o.z)%6.28,o.x,o.z,[.85,.95,.78]);
+   if(bp){D.soft.list.push(T.geo());blockR(D,o.x,o.z,o.w,o.d);D.fruit[o.id]={kind:'beere',pts:bp.concat(bp.map(([x,y,z],i)=>[o.x+(x-o.x)*.7,y*.75+.1,o.z+(z-o.z)*.7])).slice(0,14),ground:[]};D.aoC.push({x:o.x,z:o.z,r:2,amt:.45});return}}
+  for(let i=0;i<14;i++){const a=i*.45+rnd()*.3,l=1+rnd()*.8;T.cylC(.03,.04,l,C.wd2,o.x+Math.cos(a)*.6,.5,o.z+Math.sin(a)*.4,Math.sin(a)*.9,0,-Math.cos(a)*.9,4,[1.1,.7,.7])}
   const cr=[[.8,0,.6,0],[.65,.85,.5,.2],[.65,-.85,.5,-.1],[.55,.3,.95,-.3],[.5,-.4,.9,.35]];cr.forEach(([r,x,y,z],i)=>T.blob(r,C.lf,o.x+x,y,o.z+z,1.1,.8,1,[.75,.85,.7],.25,i+o.x));
   D.soft.list.push(T.geo());blockR(D,o.x,o.z,o.w,o.d);const pts=[];for(let i=0;i<14;i++){const[r,x,y,z]=cr[i%cr.length],a=i*2.3,b=-.1+rnd()*.6;pts.push([o.x+x+Math.cos(a)*r*1.1*Math.cos(b),y+Math.sin(b)*r*.8,o.z+z+Math.sin(a)*r*Math.cos(b)])}
   D.fruit[o.id]={kind:'beere',pts,ground:[]};D.aoC.push({x:o.x,z:o.z,r:2,amt:.45})}
@@ -1217,9 +1226,14 @@ diffuseColor.rgb*=col;`)};
  const CROPS=['weizen','moehre','kartoffel','gruenkohl'],CROP_M={};
  // Modelle aus MESHES (Quaternius): Stufe 0 jung, 1 halb, 2 reif. Maßstab je Sorte, damit die reife Pflanze gut aufs Feld passt
  const CROP_SC={weizen:.0108,moehre:.0085,gruenkohl:.0115},CROP_DY={weizen:0,moehre:.02,gruenkohl:.05};
- function meshCrop(k,st){const M0=typeof MESHES!=='undefined'&&MESHES[k]&&MESHES[k][st];if(!M0)return null;const B=new Bd(),sc=CROP_SC[k]/10;
-  for(const[pal,tint,b64]of M0){const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|bin.charCodeAt(i*2+1)<<8;if(v>32767)v-=65536;pos[i]=v}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();
+ function meshGeos(name,st=0){const M0=typeof MESHES!=='undefined'&&MESHES[name]&&MESHES[name][st];if(!M0)return null;return M0.map(([pal,tint,b64])=>{const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);
+   for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|bin.charCodeAt(i*2+1)<<8;if(v>32767)v-=65536;pos[i]=v}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();return[pal,tint,g]})}
+ // Baum oder Strauch aus MESHES: Holz in Bd „T“, Laub in Bd „K“ (wiegt sich im Wind). Liefert die Fruchtstellen passend gedreht und skaliert
+ function meshTree(T,K,name,sc,ry,ox=0,oz=0,leafT=1,barkT=1){const P=meshGeos(name);if(!P)return null;const k=sc/10,mul=(t,m)=>Array.isArray(m)?t.map((v,i)=>v*m[i]):t.map(v=>v*m);
+  for(const[pal,tint,g]of P){const wood=pal!=='lf';(wood?T:K).g(g,C[pal],ox,0,oz,0,ry,0,k,k,k,mul(tint,wood?barkT:leafT))}
+  const c=Math.cos(ry),sn=Math.sin(ry);return((typeof MESH_PTS!=='undefined'&&MESH_PTS[name])||[]).map(([x,y,z])=>[ox+(x*c+z*sn)*sc,y*sc,oz+(-x*sn+z*c)*sc])}
+ function meshCrop(k,st){const P=meshGeos(k,st);if(!P)return null;const B=new Bd(),sc=CROP_SC[k]/10;
+  for(const[pal,tint,g]of P){
    // Weizen: ein Halm allein wirkt dünn, darum steht an jeder Stelle ein Büschel aus fünf leicht gedrehten, etwas kräftigeren Halmen
    if(k==='weizen')for(let j=0;j<5;j++){const a=j*1.257+.4,r=j?.13:0,v=.86+((j*7)%5)*.07;B.g(g.clone(),C[pal],Math.cos(a)*r,0,Math.sin(a)*r,(j%2?.07:-.06),a*1.7,(j%3-1)*.06,sc*1.5,sc*v,sc*1.5,Array.isArray(tint)?tint.map(x=>x*(.94+j*.03)):tint)}
    else B.g(g,C[pal],0,CROP_DY[k]||0,0,0,0,0,sc,sc,sc,tint)}
