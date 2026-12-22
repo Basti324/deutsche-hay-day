@@ -34,7 +34,7 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand j
 - Sprachen: drei Fassungen zur Auswahl, Münsterländisch (wie jetzt, mit „dat“ und „wat“), normales Hochdeutsch und Englisch.
 - Sorten und Freischalt-Level der Feldfrüchte festlegen (Kandidaten: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren; evtl. Sorten nur in bestimmten Jahreszeiten).
 - Tiere bleiben eigene Modelle (Paket-Tiere gefielen im Vergleich weniger, Hühner und Kühe gefallen wie sie sind).
-26. Sprachen (später): Münsterländer Platt-Einschlag wie jetzt als Standard, dazu Hochdeutsch und Englisch, vielleicht Türkisch. Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
+26. Sprachen (später): Münsterländer Platt-Einschlag wie jetzt als Standard, dazu Hochdeutsch und Englisch, vielleicht Türkisch. Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü. Idee: deutsche Dialekte zur Auswahl (z. B. Münsterländisch, Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch).
 
 ## Erledigt
 - Feldfrüchte als Modelle (Quaternius): Weizen, Möhren, Grünkohl in drei Wachstumsstufen.

@@ -3395,8 +3395,14 @@ diffuseColor.rgb*=col;`)};
     B.g(new THREE.ConeGeometry(.03,.5,3,1,true),C.st,.06,.25,0,0,0,-.4,1,1,1,[.9,.85,.55])}}
   else if(k==='moehre'){B.blob(ripe?.24:.18,C.lf,0,ripe?.22:.16,0,1.1,.8,1,1.15,.3,4,0);for(let q=0;q<(ripe?8:6);q++){const a=q*.9;B.g(new THREE.ConeGeometry(.045,ripe?.62:.45,3,1,true),C.lf,Math.cos(a)*.04,ripe?.32:.24,Math.sin(a)*.04,Math.sin(a)*.5,0,-Math.cos(a)*.5,1,1,1,q%2?1.1:1.25)}
    if(ripe){B.cyl(.1,.12,.16,C.rd,0,-.04,0,8,TI.orange);B.orb(.1,C.rd,0,.1,0,1,.5,1,TI.orange,7)}}
-  else if(k==='kartoffel'){if(!ripe)B.blob(.26,C.lf,0,.2,0,1.1,.75,1.1,1.05,.22,1);else{B.blob(.4,C.lf,0,.3,0,1.15,.8,1.15,.95,.22,2);B.blob(.25,C.lf,.25,.22,.2,1,.8,1,1.1,.22,3,0);
-    for(let q=0;q<3;q++){const a=q*2.1;B.g(new THREE.SphereGeometry(.065,5,3),q%2?C.wh:C.gl,Math.cos(a)*.24,.6,Math.sin(a)*.24,0,0,0,1,.8,1,q%2?1:TI.purple)}}}
+  else if(k==='kartoffel'){   // Kartoffel: Erdhügel, buschiges Kraut aus einzelnen Blättern; reif mit weißen Blüten und Knollen, die aus dem Hügel schauen
+   B.orb(.34,C.so,0,.02,0,1.25,.4,1.25,.98,5);const n=ripe?8:6,R0=ripe?.21:.15,H0=ripe?.3:.2;
+   for(let q=0;q<n;q++){const a=q*2.4,r=R0*(.55+(q%3)*.28),y=H0*(.75+(q%4)*.16),tl=.5+(q%3)*.12,t=q%2?[.78,1,.7]:[.9,1.08,.78];
+    B.twig(.018,.024,y+.08,C.lf,Math.cos(a)*r*.5,(y+.08)/2+.06,Math.sin(a)*r*.5,Math.sin(a)*.35,0,-Math.cos(a)*.35,4,[.7,.9,.6]);
+    B.orb(.12,C.lf,Math.cos(a)*r,y+.12,Math.sin(a)*r,1.25,.42,.95,t,5);B.orb(.085,C.lf,Math.cos(a+.5)*r*1.5,y+.06,Math.sin(a+.5)*r*1.5,1.2,.4,.9,t.map(v=>v*.94),5)}
+   B.blob(ripe?.2:.14,C.lf,0,H0+.1,0,1.1,.75,1.1,[.86,1.05,.74],.2,2,0);
+   if(ripe){for(let q=0;q<4;q++){const a=q*1.7+.4,r=.17;B.orb(.05,C.wh,Math.cos(a)*r,.5+(q%2)*.05,Math.sin(a)*r,1,.55,1,1,5);B.orb(.022,C.st,Math.cos(a)*r,.525+(q%2)*.05,Math.sin(a)*r,1,1,1,[1.1,.95,.4],4)}
+    for(let q=0;q<3;q++){const a=q*2.2+1;B.orb(.085,C.wd,Math.cos(a)*.33,.09,Math.sin(a)*.33,1.25,.8,1,[1.28,1.1,.8],5)}}}
   else{const s=ripe?1:.6,t=[.55,.82,.82];B.cyl(.05,.07,.35*s,C.lf,0,0,0,5,[.7,.9,.7]);for(let q=0;q<(ripe?7:5);q++){const a=q*.9;B.blob(.2*s,C.lf,Math.cos(a)*.17*s,(.32+(q%3)*.1)*s,Math.sin(a)*.17*s,1,.85,1,q%2?t:t.map(v=>v*1.12),.35,q,0)}
    B.blob(.18*s,C.lf,0,.62*s,0,1,.9,1,t.map(v=>v*1.2),.35,9,0)}
   return B.geo()}
