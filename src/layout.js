@@ -44,6 +44,8 @@ const LAYOUT=(()=>{
  const start=[{key:'feld',x:0,z:2.5,rot:0},{key:'feld',x:6,z:2.5,rot:0},{key:'feld',x:12,z:2.5,rot:0}];
  // Bauflächen (Rechtecke x0,x1,z0,z1); Feinprüfung über WORLD.buildable
  const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:18,x1:40,z0:-24,z1:-11}];
+ // Hier wächst später etwas: links am Kotten der Anbau (Stufe 4), neben dem Angelsteg das Häuschen (Stufe 5)
+ const frei=[{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'}];
  // Wege (Pättkes): Polylinien mit Breite
  const paths=[
   {area:'hof',w:3.2,pts:[[-5,40],[-5,-8]]},
@@ -98,4 +100,4 @@ const LAYOUT=(()=>{
  // Hilfen
  const byId={};for(const x of objects)byId[x.id]=x;
  const areaOf=(x)=>x>W-80?'wald':x<D+80?'dorf':'hof';
- return{W,D,areas,objects,byId,paths,road,brook,bridges,ponds,spots,deco,travel,areaOf,start,buildZone,invest,scenery}})();
+ return{W,D,areas,objects,byId,paths,road,brook,bridges,ponds,spots,deco,travel,areaOf,start,buildZone,frei,invest,scenery}})();
