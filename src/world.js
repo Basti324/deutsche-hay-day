@@ -229,19 +229,17 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
  function karteTex(a){const N=300,id=new Uint8Array(N*N),hh=new Uint8Array(N*N),[cx,cz]=areaC(a);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=cx+(i+.5)/N*920-460,z=cz+(j+.5)/N*920-460,o=zelle(a,x,z);id[j*N+i]=o.k;hh[j*N+i]=o.h*255}
   const d=new Uint8Array(N*N*4),t=new THREE.DataTexture(d,N,N);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;
   t.jahr=s=>{const F=FLUR[s].map(h=>[1,3,5].map(q=>parseInt(h.slice(q,q+2),16)));for(let i=0;i<N*N;i++){const c=F[id[i]],k=.9+hh[i]/255*.2;d[i*4]=Math.min(255,c[0]*k);d[i*4+1]=Math.min(255,c[1]*k);d[i*4+2]=Math.min(255,c[2]*k);d[i*4+3]=id[i]===0||id[i]===5?0:hh[i]&1?128:255}t.needsUpdate=true};return t}
- function geoFernlaub(v){const B=new Bd();B.blob(1.5,C.lf,0,3.5,0,1,.95,1,[.86,1,1.06][v],.34,v*3+1,1);for(let i=0;i<3;i++){const w=i*2.1+v;B.blob(1.05+.15*((i+v)%2),C.lf,Math.cos(w)*1.15,2.6+.35*i,Math.sin(w)*1.15,1.1,.85,1,[.95,.86,1][(v+i)%3],.34,v*3+i+5,0)}return B.geo()}
- function geoFernstamm(){const B=new Bd();B.twig(.16,.26,2.4,C.wd2,0,1.2,0,0,0,0,5,.9);return B.geo()}
  const giebel=(B,w,h,d,p,x,y,z,ry,t)=>{const f=new THREE.Shape();f.moveTo(-w/2,0);f.lineTo(w/2,0);f.lineTo(0,h);f.closePath();const g=new THREE.ExtrudeGeometry(f,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);B.g(g,p,x,y,z,0,ry,0,1,1,1,t)};
  function fernhaus(B,x,y,z,w,d,ry,rot){B.sub(x,y-1.5,z,ry,b=>{b.box(w,5,d,C.br,0,0,0,0,[1,.92,.88]);giebel(b,w+.9,w*.62,d+.9,C.rf,0,4.9,0,0,rot?1:[.8,.72,.72]);for(const q of[-1,1])for(let i=-1;i<2;i++)b.box(.12,1.1,.9,C.wh,q*(w/2+.02),2.9,i*d*.3);b.box(w*.34,2.6,.12,C.gn,0,1.5,d/2+.03);b.box(.8,2.4,.8,C.br,w*.18,5+w*.32,-d*.2)})}
  // Orte relativ zur Gebietsmitte: k = Kirchdorf, h = Einzelhof, m = Mühle
  const FERNORT={hof:[['k',-128,-138],['m',118,-124],['h',22,-152],['h',196,-58],['h',-186,-26]],wald:[['m',-120,-118],['h',128,-104]],dorf:[['m',112,-116],['h',-60,-140],['h',-158,-40],['h',168,-30]]};
- function umland(a,crS,crW,far,put,putR){const D=A[a],[cx,cz]=areaC(a),b=LAYOUT.areas[a].bounds,hw=(b[1]-b[0])/2,hd=(b[3]-b[2])/2,O=FERNORT[a]||[],rz=LAYOUT.road.area===a?LAYOUT.road.z:1e9,B=new Bd(false);seed(a.length*91+7);
-  const L=scatter(a,34000,[cx-hw-215,cx+hw+215,cz-hd-215,cz+hd+90],5,(x,z)=>{const e=kante(a,x,z);if(e<33||e>212)return 0;if(z-cz>hd+18&&Math.abs(x-cx)<hw+70)return 0;if(Math.abs(z-rz)<7||a==='hof'&&Math.abs(x-brookX(z))<5)return 0;for(const o of O)if(Math.hypot(x-cx-o[1],z-cz-o[2])<(o[0]==='k'?34:15))return 0;
-   for(const f of(LAYOUT.scenery||{}).felder||[])if(x>f.x0-2&&x<f.x1+2&&z>f.z0-2&&z<f.z1+2)return 0;const c=zelle(a,x,z);if(c.k===5)return{w:1};return c.e<2.4&&c.hk>.22?{w:0}:0});
-  const G=[0,1,2].map(geoFernlaub),St=geoFernstamm();
-  for(const p of L){const q={x:p.x,z:p.z,y:hoehe(a,p.x,p.z)-.25,ry:rnd()*6.28},w=p.v.w;if(w?h01(Math.floor(p.x/60),Math.floor(p.z/60),4)<.5?rnd()<.85:rnd()<.25:rnd()<.05){q.s=1.05+rnd()*.7;put(far,TREE_GEO.fichteF,q)}
-   else{const bu=!w&&rnd()<.45;q.s=bu?.5+rnd()*.3:1+rnd()*.75;if(bu)q.y-=q.s*1.3;else put(far,St,q);const v=rnd()*3|0;putR(crS,G[v],q);putR(crW,G[v],{...q,s:q.s*.72,y:q.y+q.s*.8})}}
-  G.forEach(g=>g.dispose());St.dispose();
+ function umland(a){const D=A[a],[cx,cz]=areaC(a),b=LAYOUT.areas[a].bounds,hw=(b[1]-b[0])/2,hd=(b[3]-b[2])/2,O=FERNORT[a]||[],rz=LAYOUT.road.area===a?LAYOUT.road.z:1e9,B=new Bd(false);seed(a.length*91+7);
+  // Bäume des Umlands: nur Ort, Größe und Art. MODELS zeichnet dafür Bilder der echten Waldbäume (fernbilder). Waldstücke dicht, Feldgrenzen als Wallhecke mit Überhältern
+  const F=D.fernB=[],frei=(x,z)=>{const e=kante(a,x,z);if(e<31||e>212)return false;if(z-cz>hd+18&&Math.abs(x-cx)<hw+70)return false;if(Math.abs(z-rz)<7||a==='hof'&&Math.abs(x-brookX(z))<5)return false;for(const o of O)if(Math.hypot(x-cx-o[1],z-cz-o[2])<(o[0]==='k'?34:15))return false;
+   for(const f of(LAYOUT.scenery||{}).felder||[])if(x>f.x0-2&&x<f.x1+2&&z>f.z0-2&&z<f.z1+2)return false;return true};
+  for(let gz=cz+hd+90;gz>cz-hd-212;gz-=2)for(let gx=cx-hw-212;gx<cx+hw+212;gx+=2){const x=gx+rnd()*1.6,z=gz+rnd()*1.6,t=rnd(),u=rnd(),v=rnd();if(!frei(x,z))continue;const c=zelle(a,x,z),y=hoehe(a,x,z);
+   if(c.k===5){if(t<.2)F.push({x,z,y,s:.95+u*.5,k:v<(c.h<.5?.72:.25)?['fichte','fichte1','fichte2','kiefer'][v*40%4|0]:v*37%1<.6?'eiche':'birke'});else if(t<.3&&c.e<3)F.push({x,z,y,s:.8+u*.5,k:'busch'})}
+   else if(c.e<1.7&&c.hk>.2){F.push({x,z,y:y-.15,s:.85+u*.65,k:'busch'});if(t<.13)F.push({x,z,y,s:.8+v*.55,k:u<.6?'eiche':'birke'})}}
   for(const[k,dx,dz]of O){const x=cx+dx,z=cz+dz,y=hoehe(a,x,z);
    if(k==='h'){fernhaus(B,x,y,z,9,14,.4+dx,true);fernhaus(B,x+13,hoehe(a,x+13,z+5),z+5,7,9,1.7+dx,false)}
    else if(k==='k'){B.sub(x,y-1,z,.5,q=>{q.box(6,19,6,C.sn,0,0,-8,0,[1.1,1.02,.9]);q.box(6.5,.5,6.5,C.sn,0,19,-8,0,.9);q.g(new THREE.ConeGeometry(4.5,15,4),C.sl,0,27,-8,0,Math.PI/4,0,1,1,1,[.75,1.05,.95]);q.orb(.35,C.st,0,34.8,-8,1,1,1,1.3);for(const s of[-1,1]){q.box(.1,2.4,1.3,C.dk,s*3.02,14,-8);q.box(1.3,2.4,.1,C.dk,0,14,-8+s*3.02);for(let i=0;i<4;i++)q.box(.12,3.6,1.1,C.dk,s*4.53,2.4,-2.5+i*3.6)}
@@ -1841,17 +1839,17 @@ diffuseColor.rgb*=col;`)};
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
   for(const a of AREAS){plantForest(a);scatterSmall(a)}obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
-  const G=TREE_GEO;G.fichte=geoFichte(false);G.fichteF=geoFichte(true);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
+  const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
   const M=W.mats;
   for(const a of AREAS){const D=A[a],T=D.trees;
    // Bäume, Hecken, Pfosten, Latten, Steine, Blumen werden je Kachel mit den statischen Teilen zusammengefasst (wenige Draw Calls, Culling je Kachel)
    const put=(B,geo,p,sy=1)=>{const g=geo.clone(),sc=p.s||1;g.applyMatrix4(_M.compose(_P.set(p.x,p.y||0,p.z),_Q.setFromAxisAngle(_Y,p.ry||0),_S.set(sc,sc*sy,sc)));B.list.push(g);return g};
    const putR=(B,geo,p,sy)=>{const g=put(B,geo,p,sy),n=g.attributes.position.count,r=new Float32Array(n);r.fill(p.rv??(p.rv=rnd()));g.setAttribute('aRnd',new THREE.BufferAttribute(r,1))};
-   const crS=new Bd(),crW=new Bd(),far=new Bd();seed(a.length*31);
+   const crS=new Bd(),crW=new Bd();seed(a.length*31);
    // Waldbäume in Hofnähe kommen als Modelle aus dem Stylized Nature MegaKit (MODELS baut sie), weiter draußen bleiben die leichten eigenen
    const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+PKM||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,y:p.y||0,s:p.s||1,ry:p.ry||0,k});return true};D.packTrees=(D.packBeere||[]).slice();
-   for(const p of T.fichte)if(!pk(p,'fichte'))put(D.soft,G.fichte,p);for(const p of T.kiefer)if(!pk(p,'kiefer'))put(D.soft,G.kiefer,p);for(const p of T.fichteF)put(far,G.fichteF,p);
+   for(const p of T.fichte)if(!pk(p,'fichte'))put(D.soft,G.fichte,p);for(const p of T.kiefer)if(!pk(p,'kiefer'))put(D.soft,G.kiefer,p);
    for(const p of T.eiche){if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p);putR(crS,G.eicheK,p);putR(crW,G.eicheKW,p)}
    for(const p of T.birke){if(pk(p,'birke'))continue;put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
    for(const p of T.weide){if(pk(p,'weide'))continue;put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
@@ -1862,10 +1860,9 @@ diffuseColor.rgb*=col;`)};
     for(const q of['fruehling','sommer','herbst','winter']){SEA=q;const fw=new Bd(),TG={},tg=(art,v)=>TG[art+v]||(TG[art+v]=tuff(art,v));for(const p of wo)if(inn(p))put(fw,tg('farn',1),p);
      for(const p of D.flowerPts){const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];put(fw,tg(art,1+Math.floor(h2*97)%2),{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5})}
      D.flowS[q]=finishMesh(D,fw,M.plant,false,'blumen-'+q+'-'+a);for(const k in TG)TG[k].dispose()}SEA='sommer'}
-   umland(a,crS,crW,far,put,putR);
+   umland(a);for(const p of T.fichteF)D.fernB.push({x:p.x,z:p.z,y:0,s:p.s*.95,k:rnd()<.5?'fichte':'fichte1'});D.fernB.sort((p,q)=>q.z-p.z);
    finishMesh(D,D.base,M.world,true,'bauten-'+a);finishMesh(D,D.soft,M.tree,true,'gehoelz-'+a);finishMesh(D,D.plant,M.plant,false,'stauden-'+a);
    D.crownMesh=finishMesh(D,D.crownB,M.crownOrch,true,'obstkronen-'+a);D.crS=finishMesh(D,crS,M.crown,true,'kronen-'+a);D.crWm=finishMesh(D,crW,M.crown,true,'winterkronen-'+a);
-   D.far=finishMesh(D,far,M.tree,false,'fernwald-'+a);
    D.jahrM={};if(D.jahrL){for(const q of['fruehling','sommer','herbst','winter']){SEA=q;const jb=new Bd();for(const fn of D.jahrL)fn(jb);D.jahrM[q]=finishMesh(D,jb,M.world,true,'jahr-'+q+'-'+a)||[]}SEA='sommer'}
    if(D.signs.length){const sm=new THREE.Mesh(mergeGeometries(D.signs),M.sign);D.signs.forEach(g=>g.dispose());sm.name='schilder-'+a;D.grp.add(sm)}
    buildTufts(a);buildGround(a);
