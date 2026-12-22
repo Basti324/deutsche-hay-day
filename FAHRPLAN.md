@@ -28,8 +28,8 @@ Abgenommen:
 - [x] Waldbäume (Laubbäume, Tannen) in allen vier Jahreszeiten
 - [x] Wald (22.12. „sieht auch gut aus“)
 - [ ] Waldabschnitt mit Holz, Pilzen und Co. (22.12. „will ich mir nochmal genauer anschauen“)
-- [x] Ruinen von Kotten und Scheune (22.12. neu als verfallene Holzhütten, „Ruinen einbauen“)
-- [ ] Schatten wandern fließend mit der Sonne (22.12. neu, Urteil steht aus)
+- [x] Ruinen von Kotten und Scheune (22.12. neu als verfallene Holzhütten, abgenommen)
+- [x] Schatten wandern fließend mit der Sonne (22.12. abgenommen)
 - [ ] Symbole über Gehegen und Objekten (22.12. „muss noch bearbeitet werden“)
 - [x] Blumen in der Wildnis (22.12. „sehen gut aus“)
 - [x] Übergang Erdwall zur Wiese (22.12. „sieht gut aus“)
@@ -44,7 +44,8 @@ Noch nicht abgenommen:
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
+- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. neues Holzgerüst gezeichnet, Urteil steht aus)
+- [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. gezeichnet, Urteil steht aus)
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
@@ -101,7 +102,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ruinen von Kotten und Scheune: seit 22.12. verfallene kleine Holzhütten, passend zu Stufe 1, in allen vier Jahreszeiten (Bastian: „Ruinen einbauen“).
     - **Verbesserungskosten** (22.12. noch einmal gewünscht): Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
-    - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Offen: schönere Baustelle, arbeitende Figuren, Übergang von alter zu neuer Stufe.
+    - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Neues Holzgerüst (Rundhölzer mit Seil, vorn frei, Floß am Angelsteg, abgesteckte Weide) liegt im Zweig `entwurf-gebaeude`. Offen: arbeitende Figuren, Übergang von alter zu neuer Stufe.
 3. **Symbole und Wald** (22.12. gewünscht).
     - Symbole über den Gehegen und anderen Objekten überarbeiten (bereit zum Sammeln, Wartezeit, Schloss, Hammer usw.): schöner und einheitlich. Bilder vor dem Einbauen.
     - Waldabschnitt mit Holz, Pilzen, Brombeeren und Haselnüssen: Bastian schaut ihn sich noch einmal genauer an, danach überarbeiten.
@@ -110,7 +111,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
-    - Auftragsbrett überarbeiten.
+    - **Auftragsbrett mit Stufen** (22.12. gewünscht): Ruine und 5 Stufen, je Stufe ein Auftrag mehr: 2, 3, 4, 5, höchstens 6. Gezeichnet im Zweig `entwurf-gebaeude`, erst nach dem Urteil einbauen. Beim Einbau: alte Spielstände (4 Aufträge) starten auf Stufe 3; die Geschichte braucht das Brett am Anfang, also Reparatur früh und billig.
     - Diamanten: fehlende Waren direkt kaufen.
 6. **Namen.** Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
 7. **Level, Sorten und Balance.**
