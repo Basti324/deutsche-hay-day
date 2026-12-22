@@ -844,7 +844,7 @@ function sleepSpot(P,i,n,kind){const c=PCFG[kind],box=P.shelter||P.house;
 /* PLATZ IM GEHEGE: Jedes Tier ist eine Kapsel (Länge L, Radius R) statt eines Punktes.
    ziel(): freies Ziel mit Abstand zu allen Tieren, ihren Zielen und festen Hindernissen, dazu ein freier Weg dorthin.
    voraus(): Läuft jemand oder etwas im Weg, bleibt das Tier stehen; nach kurzer Zeit sucht es ein neues Ziel.
-   platz(): schiebt Tiere sanft auseinander, die sich doch berühren, und hält Kopf und Hinterteil im Zaun. */
+   platz(): siehe FESTE KÖRPER. */
 const KAP={cow:{L:.72,R:.5},pigB:{L:.34,R:.42},pigT:{L:.34,R:.42},hen:{L:.05,R:.2}},kapS=k=>k==='cow'?CFG.cowScale:k==='hen'?CFG.henScale:CFG.pigScale;
 const segD=(px,pz,ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz,t=l>1e-9?clamp(((px-ax)*dx+(pz-az)*dz)/l,0,1):0;return Math.hypot(px-ax-dx*t,pz-az-dz*t)};
 const kapD=(x,z,b,L)=>{const s=Math.sin(b.yaw)*L,c=Math.cos(b.yaw)*L;return segD(x,z,b.x-s,b.z-c,b.x+s,b.z+c)};
@@ -858,13 +858,31 @@ function ziel(P,a,n){const pen=P.info,K=KAP[P.kind],S=kapS(P.kind),L=K.L*S,R=K.R
 function voraus(P,a,n,ux,uz){const K=KAP[P.kind],S=kapS(P.kind),L=K.L*S,R=K.R*S,fx=a.x+ux*(L+R*.8),fz=a.z+uz*(L+R*.8),A=P.A,me=A.indexOf(a);
  for(let i=0;i<n;i++){const b=A[i];if(b===a)continue;if(kapD(fx,fz,b,L)<R*1.5&&(b.x-a.x)*ux+(b.z-a.z)*uz>0)return b.walk>.3&&i>me?0:1}
  return 0}
-function platz(P,n,dt){const pen=P.info,K=KAP[P.kind],S=kapS(P.kind),L=K.L*S,R=K.R*S,A=P.A,f=Math.min(1,dt*7);
- for(let i=0;i<n;i++){const a=A[i],la=liegt(a);const as=Math.sin(a.yaw)*L,ac=Math.cos(a.yaw)*L;
-  for(let j=i+1;j<n;j++){const b=A[j],lb=liegt(b);if(la&&lb)continue;const bs=Math.sin(b.yaw)*L,bc=Math.cos(b.yaw)*L;let md=1e9,mx=1,mz=0;
-   for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const dx=b.x+bs*v-a.x-as*u,dz=b.z+bc*v-a.z-ac*u,d=Math.hypot(dx,dz);if(d<md){md=d;mx=dx;mz=dz}}
-   if(md<2*R){if(md<.02){mx=b.x-a.x||.1;mz=b.z-a.z||.1;md=Math.hypot(mx,mz)}const k=(2*R-md)*f/md,ka=la?0:lb?1:.5,kb=lb?0:la?1:.5;a.x-=mx*k*ka;a.z-=mz*k*ka;b.x+=mx*k*kb;b.z+=mz*k*kb}}
-  if(pen.hin&&!la)for(const h of pen.hin)for(let u=-1;u<=1;u++){const dx=a.x+as*u-h[0],dz=a.z+ac*u-h[1],d=Math.hypot(dx,dz)||.01,o=h[2]+R*.85-d;if(o>0){a.x+=dx/d*o*f;a.z+=dz/d*o*f}}}
- for(let i=0;i<n;i++){const a=A[i],hx=Math.abs(Math.sin(a.yaw))*L*.8,hz=Math.abs(Math.cos(a.yaw))*L*.8,x0=pen.x0+hx,x1=pen.x1-hx,z0=pen.z0+hz,z1=pen.z1-hz;a.x+=((x0<x1?clamp(a.x,x0,x1):(x0+x1)/2)-a.x)*f;a.z+=((z0<z1?clamp(a.z,z0,z1):(z0+z1)/2)-a.z)*f}}
+/* FESTE KÖRPER: Kein Tier steckt je in einem anderen. Jeder Körper ist eine Strecke vom Hinterteil (h) bis zur Nase (v) mit Dicke R, auf der Seite liegend S.
+   loese() schiebt Körper auseinander, bis sich keine zwei mehr überschneiden, und hält sie aus Trögen und Zaun heraus. Liegende Tiere weichen kaum, stehende ganz.
+   platz() macht das in jedem Bild, höchstens in Schrittgeschwindigkeit, damit niemand springt (frisch gekaufte oder versetzte Tiere sofort). */
+const KO={cow:{h:-.45,v:1.04,R:.51,S:.58},pigB:{h:-.14,v:.5,R:.4,S:.53},pigT:{h:-.14,v:.5,R:.4,S:.53},hen:{h:-.12,v:.17,R:.24,S:.26}},NV=[0,0];
+function nah(ax,az,bx,bz,cx,cz,dx,dz){   // kleinster Abstand zweier Strecken; NV = Richtung von der ersten zur zweiten
+ const ux=bx-ax,uz=bz-az,wx=dx-cx,wz=dz-cz,q=ux*wz-uz*wx,ex=cx-ax,ez=cz-az;if(Math.abs(q)>1e-6){const t=(ex*wz-ez*wx)/q,k=(ex*uz-ez*ux)/q;if(t>=0&&t<=1&&k>=0&&k<=1){NV[0]=NV[1]=0;return 0}}
+ let m=1e9;const p=(px,pz,x0,z0,x1,z1,v)=>{const lx=x1-x0,lz=z1-z0,l=lx*lx+lz*lz,t=l>1e-9?clamp(((px-x0)*lx+(pz-z0)*lz)/l,0,1):0,vx=(x0+lx*t-px)*v,vz=(z0+lz*t-pz)*v,d=Math.hypot(vx,vz);if(d<m){m=d;NV[0]=vx;NV[1]=vz}};
+ p(ax,az,cx,cz,dx,dz,1);p(bx,bz,cx,cz,dx,dz,1);p(cx,cz,ax,az,bx,bz,-1);p(dx,dz,ax,az,bx,bz,-1);return m}
+function loese(A,n,kind,pen,runden,luft=1.03,B=pen){const K=KO[kind],S=kapS(kind),h=K.h*S,v=K.v*S,L=KAP[kind].L*S;let rest=0;
+ for(let r=0;r<runden;r++){rest=0;for(let i=0;i<n;i++){const a=A[i],as=Math.sin(a.yaw),ac=Math.cos(a.yaw),Ra=lerp(K.R,K.S,clamp(a.side||0,0,1))*S,la=liegt(a);
+   for(let j=i+1;j<n;j++){const b=A[j],Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
+    let d=nah(a.x+as*h,a.z+ac*h,a.x+as*v,a.z+ac*v,b.x+bs*h,b.z+bc*h,b.x+bs*v,b.z+bc*v);if(d>=w)continue;let mx=NV[0],mz=NV[1];if(d<.03){mx=b.x-a.x+(i-j)*.013;mz=b.z-a.z+.011;const q=Math.hypot(mx,mz);mx/=q;mz/=q;d=0}else{mx/=d;mz/=d}
+    const o=w-d,lb=liegt(b),ka=la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
+   if(pen.hin&&!la)for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
+   const hx=Math.abs(as)*L*.8,hz=Math.abs(ac)*L*.8,x0=B.x0+hx,x1=B.x1-hx,z0=B.z0+hz,z1=B.z1-hz;a.x=x0<x1?clamp(a.x,x0,x1):(x0+x1)/2;a.z=z0<z1?clamp(a.z,z0,z1):(z0+z1)/2}
+  if(rest<.004)break}
+ return rest}
+function platz(P,n,dt){const A=P.A,S=kapS(P.kind),B=P.asleep&&P.bettB||P.info;if(P.neu||P.nl!==n||P.li!==P.info){P.neu=false;P.nl=n;P.li=P.info;loese(A,n,P.kind,P.info,80,1.03,B);for(let i=0;i<n;i++)A[i].lx=undefined;return}
+ for(let i=0;i<n;i++){A[i].px=A[i].x;A[i].pz=A[i].z}loese(A,n,P.kind,P.info,8,1.03,B);
+ for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
+// Schlafplätze für die Nacht: so weit auseinandergezogen, dass alle nebeneinander passen; jedes Tier bekommt den nächsten freien
+function betten(P,n){if(P.bn===n&&P.bi===P.info)return;P.bn=n;P.bi=P.info;const I=P.info,L=[],B={x0:I.x0,x1:I.x1,z0:I.z0,z1:I.z1};
+ for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
+ P.bettB=B;loese(L,n,P.kind,{...I,hin:null},200,1.08,B);const frei=L.slice(),wer=P.A.slice(0,n);
+ while(wer.length){let bd=1e9,bi=0,bj=0;wer.forEach((a,i)=>frei.forEach((q,j)=>{const d=Math.hypot(a.x-q.x,a.z-q.z);if(d<bd){bd=d;bi=i;bj=j}}));wer[bi].bett=frei[bj];wer[bi].bt=0;wer.splice(bi,1);frei.splice(bj,1)}}
 // Gehen mit Rücksicht: liefert true, solange das Tier wirklich läuft; bei Stau stehen bleiben und nach kurzer Zeit umplanen
 function gehe(P,a,n,v,turn,dt){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);a.gt=(a.gt||0)+dt;if(d<.12*kapS(P.kind)+.03||a.gt>14)return 0;const ux=dx/d,uz=dz/d;
  if(voraus(P,a,n,ux,uz)){a.blk=(a.blk||0)+dt;if(a.blk>.7){a.blk=0;if(!ziel(P,a,n))return 0}return 2}
@@ -880,7 +898,7 @@ function syncPens(){const L=objList(),seen={};
   P.o=o;const key=o.area+'|'+o.x+'|'+o.z+'|'+o.w+'|'+o.d+'|'+(o.rot||0);
   if(key!==P.key){const old=P.info;P.info=penOf(o,kind);P.area=o.area;
    if(old&&P.key){const dx=P.info.ox-old.ox,dz=P.info.oz-old.oz,same=Math.abs(P.info.fx-old.fx)<.01&&Math.abs(P.info.fz-old.fz)<.01;
-    for(const a of P.A){if(same){a.x+=dx;a.z+=dz;a.tx+=dx;a.tz+=dz}else{a.x=a.tx=rr(P.info.x0,P.info.x1);a.z=a.tz=rr(P.info.z0,P.info.z1)}}}
+    for(const a of P.A){if(same){a.x+=dx;a.z+=dz;a.tx+=dx;a.tz+=dz}else{a.x=a.tx=rr(P.info.x0,P.info.x1);a.z=a.tz=rr(P.info.z0,P.info.z1);P.neu=true}}}
    P.key=key}}
  for(let i=PENS.length-1;i>=0;i--)if(!seen[PENS[i].id]){delete PENID[PENS[i].id];PENS.splice(i,1)}
  for(const o of L)if(o.ruin&&!RUIN[o.id])RUIN[o.id]={area:o.area,st:o.state}}
@@ -889,7 +907,7 @@ function pollPens(){const lv=(GAME.S&&GAME.S.lv)||1;let re=false;
  for(let k=0;k<PENS.length;k++){const P=PENS[k],o=P.o;let v=null;try{v=GAME.view(P.id)}catch(e){}
   const ok=!!v&&!v.locked&&(!v.state||v.state==='ok')&&(o.lv||1)<=lv;P.n=ok?Math.min(PCFG[P.kind].max,v.count|0):0;P.asleep=!!(v&&v.asleep);
   P.np=0;   // nur gekaufte Tiere, keine Ferkel dazu
-  while(P.A.length<P.n+P.np)P.A.push(newAnimal(P,P.A.length));
+  while(P.A.length<P.n+P.np){P.A.push(newAnimal(P,P.A.length));P.neu=true}
   let wi=null;try{wi=WORLD.penInfo?WORLD.penInfo(P.id):null}catch(e){}if(wi!==P.wi){if(P.wi!==undefined){P.key='';re=true}P.wi=wi}}
  if(re)syncPens()}
 /* ---------- BEWEGUNGEN ----------
@@ -916,9 +934,13 @@ function lebe(P,a,n,dt,v,turn){
  const g=gehe(P,a,n,v*(a.eilig?2.1:1),turn,dt);
  if(!g){a.unter=false;a.q=1+(Math.random()*2.4|0);a.wait=.15;if(a.toMud&&Math.hypot(a.tx-a.x,a.tz-a.z)<.6)starte(a,P.kind,'suhlen');a.toMud=false}
  return g===1}
-// Zum Schlafplatz gehen; true, sobald das Tier dort ist
-function insBett(P,a,sp,v,turn,dt,liegt0){a.akt=null;a.unter=a.toMud=false;a.q=1;const dx=sp.x-a.x,dz=sp.z-a.z,d=Math.hypot(dx,dz);
- if(d>.07&&!liegt0){const s=Math.min(d,v*dt);a.x+=dx/d*s;a.z+=dz/d*s;a.yaw=dampA(a.yaw,Math.atan2(dx,dz),turn,dt);return false}a.yaw=dampA(a.yaw,P.info.yaw,1.5,dt);return true}
+function nacht(P,n){if(P.asleep)betten(P,n);else if(P.bn){P.bn=0;for(const a of P.A){a.bett=null;a.imBett=false;a.bt=0}}}
+// Zum Schlafplatz gehen und dabei um die anderen herumlaufen; true, sobald das Tier dort ist. Kommt es nicht durch, legt es sich dort hin, wo es steht
+function insBett(P,a,n,v,turn,dt,liegt0){a.akt=null;a.unter=a.toMud=false;a.q=1;const sp=a.bett||a,dx=sp.x-a.x,dz=sp.z-a.z,d=Math.hypot(dx,dz);
+ if(!liegt0&&!a.imBett){a.bt=(a.bt||0)+dt;if(d<.07||a.bt>5&&d<.3||a.bt>16)a.imBett=true;
+  else{let ux=dx/d,uz=dz/d;const K=KO[P.kind],S=kapS(P.kind),w=(K.R+K.S)*S*1.5;for(let i=0;i<n;i++){const b=P.A[i];if(b===a)continue;const ex=b.x-a.x,ez=b.z-a.z,q=Math.hypot(ex,ez),vo=(ex*dx+ez*dz)/d;if(q>w+K.v*S||vo<=0||vo>d+.2)continue;const se=ex*uz-ez*ux>0?-1:1,k=1.3*(1-q/(w+K.v*S))+.25;const ox=ux;ux+=uz*se*k;uz-=ox*se*k}
+   const l=Math.hypot(ux,uz)||1,s=Math.min(d,v*dt);a.x+=ux/l*s;a.z+=uz/l*s;a.yaw=dampA(a.yaw,Math.atan2(ux,uz),turn,dt);return false}}
+ a.yaw=dampA(a.yaw,P.info.yaw,1.5,dt);return true}
 // Schrittzähler aus der wirklich gelaufenen Strecke (cy = Meter je Schrittfolge): die Füße rutschen nicht
 function schreite(a,dt,cy,ein){const d=a.lx===undefined?0:Math.hypot(a.x-a.lx,a.z-a.lz);a.lx=a.x;a.lz=a.z;const v=dt>0?d/dt:0;a.ph+=Math.min(d,.2)/cy;a.walk=damp(a.walk,ein||v>.12?clamp(v/.35,0,1):0,8,dt)}
 let SW=0,LI=0;   // Beinschwung und Anheben für Phase u (0..1), st = Anteil am Boden
@@ -961,8 +983,8 @@ function poseHuhn(P,h,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=h.at,e=h.akt?hu
  for(let l=0;l<2;l++)teil(B.leg,i*2+l,l?-.06:.06,.17,0,-p[11+l]-p[0]*.9,0,0,1,Math.max(.05,1-hk*.9),1);
  teil(B.head,i,0,.42+p[9],.13+p[8],p[5],p[6],p[7],1/pf,1,1);B.lid.setMatrixAt(i,zu?_M:M_NULL);
  blob(h.x,h.z,.42*sc,.5*sc,h.yaw)}
-function updHenPen(P,dt,base){const n=Math.min(P.n,ACAP.hen-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
- for(let i=0;i<n;i++){const h=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,h,sleepSpot(P.info,i,n,'hen'),1.1,8,dt,h.sit>.4)?'da':null;else if(h.sit>.35&&!h.akt)h.wait=Math.max(h.wait,.1);
+function updHenPen(P,dt,base){const n=Math.min(P.n,ACAP.hen-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
+ for(let i=0;i<n;i++){const h=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,h,n,1.1,8,dt,h.sit>.4)?'da':null;else if(h.sit>.35&&!h.akt)h.wait=Math.max(h.wait,.1);
   if(!P.asleep)ein=lebe(P,h,n,dt,h.v,10);schreite(h,dt,.56,ein);poseHuhn(P,h,base+i,dt,da)}return base+n}
 function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3)return;for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
  _M.compose(_P.set(hx+.25*s0*3*Math.sin(k*5+i)+k*s0,hy+k*1.2*s0*3,hz),WORLD.camera.quaternion,_S.set(s,s,s));Z.setMatrixAt(zN++,_M)}}
@@ -992,8 +1014,8 @@ function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?hue
  _MN.makeRotationFromEuler(_E.set(p[5]-p[3],p[6],p[7],'YXZ'));_MN.setPosition(0,.05,.45);_MN.premultiply(_M);B.head.setMatrixAt(i,_MN);B.lid.setMatrixAt(i,zu?_MN:M_NULL);
  if(asleep&&h>.8)zzz(c.x+Math.sin(c.yaw+.5*c.rs)*1.25*cs,1.1*cs,c.z+Math.cos(c.yaw+.5*c.rs)*1.25*cs,i,.34*cs);
  blob(c.x,c.z,1.05*cs,1.9*cs,c.yaw)}
-function updCowPen(P,dt,base){const n=Math.min(P.n,ACAP.cow-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
- for(let i=0;i<n;i++){const c=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,c,sleepSpot(P.info,i,n,'cow'),.75,4,dt,c.lie>.25)?'da':null;
+function updCowPen(P,dt,base){const n=Math.min(P.n,ACAP.cow-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
+ for(let i=0;i<n;i++){const c=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,c,n,.75,4,dt,c.lie>.25)?'da':null;
   else if(c.lie>.15&&!c.akt){c.wait=.2}else{ein=lebe(P,c,n,dt,.62,2.2);if(c.lauf&&!voraus(P,c,n,Math.sin(c.yaw),Math.cos(c.yaw))){c.x+=Math.sin(c.yaw)*c.lauf*dt;c.z+=Math.cos(c.yaw)*c.lauf*dt}}
   schreite(c,dt,.72,ein);poseKuh(P,c,base+i,dt,da)}return base+n}
 
@@ -1030,8 +1052,8 @@ function poseSchwein(P,g,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=g.at,e=g.akt
  teil(B.head,i,0,.56-.03*Math.max(0,p[3]),.42,p[3],p[4],p[5]);B.head.setColorAt(i,_C2);B.lid.setMatrixAt(i,zu?_M:M_NULL);B.lid.setColorAt(i,_C2);
  if(asleep==='da'&&g.side>.8)zzz(g.x+Math.sin(g.yaw)*.6*sc,.75*sc,g.z+Math.cos(g.yaw)*.6*sc,i,.3*sc);
  blob(g.x,g.z,.75*sc,1.25*sc,g.yaw)}
-function updPigPen(P,dt,base){const n=Math.min(P.n,ACAP.pig-base),A=P.A;if(n<=0)return base;if(!P.asleep)platz(P,n,dt);
- for(let i=0;i<n;i++){const g=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,g,sleepSpot(P.info,i,n,P.kind),.6,5,dt,g.side>.3)?'da':null;
+function updPigPen(P,dt,base){const n=Math.min(P.n,ACAP.pig-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
+ for(let i=0;i<n;i++){const g=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,g,n,.6,5,dt,g.side>.3)?'da':null;
   else if(g.side>.2&&!g.akt)g.wait=.2;else ein=lebe(P,g,n,dt,.6,4);
   schreite(g,dt,.58,ein);poseSchwein(P,g,base+i,dt,da)}return base+n}
 // Testhof: alle Tiere einer Art (hen, cow, pig) machen sofort diese Bewegung; ein Schwein geht zum Suhlen gleich in den Matsch
@@ -1145,5 +1167,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

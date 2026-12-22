@@ -606,7 +606,7 @@ diffuseColor.rgb*=col;`)};
   B.cyl(.38,.3,.5,C.sl,-hw-2,0,hd-.2,10,.8);B.boxC(.05,1,.05,C.wd,-hw-1.9,.7,hd-.2,.3,0,.2,1);B.orb(.6,C.so,hw+1.3,.05,-hd+.3,1.2,.5,1,[1.25,1.15,.85],8)}
 
  // KOTTEN: Fachwerk, roter Klinker, dunkle Balken, weiße Sprossenfenster, grünes rundes Deelentor, Ziegeldach, Pferdeköpfe
- function bHaus(X,R,L=3){if(R)L=0;const B=X.B,w=10,d=8,H=3.6,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],wt=R?OLD:[1.06,.99,.92];
+ function bHaus(X,R,L=3){if(R)L=0;else if(L<3)return hausKlein(X,L);const B=X.B,w=10,d=8,H=3.6,fz=d/2,bm=C.dk,bt=R?[.75,.72,.7]:[.9,.85,.82],wt=R?OLD:[1.06,.99,.92];
   B.box(w+.3,.36,d+.3,C.sn,0,0,0,0,.72,.06);B.box(w,H,d,C.br,0,.3,0,0,wt,.03);gableZ(B,0,H+.3,0,w,d,4.1,C.br,R?OLD:.97,C.rf,R?ROOF_OLD:L===1?[.86,.8,.76]:1,.62,{barge:R?null:L===1?C.wd2:C.wh,old:R||L===1});
   const post=(x,y0,y1)=>B.box(.24,y1-y0,.14,bm,x,y0,fz+.02,0,bt),rail=(x0,x1,y)=>B.box(x1-x0,.2,.14,bm,(x0+x1)/2,y,fz+.02,0,bt);
   const brace=(xa,ya,xb,yb)=>{const L=Math.hypot(xb-xa,yb-ya);B.boxC(L,.18,.13,bm,(xa+xb)/2,(ya+yb)/2,fz+.02,0,0,Math.atan2(yb-ya,xb-xa),bt)};
@@ -666,6 +666,29 @@ diffuseColor.rgb*=col;`)};
   // Vorgarten rechts und links: Lattenzaun mit Beet
   for(const q of[-1,1]){const xa=2.5,xb=5,z=fz+2,n=9;for(let i=0;i<=n;i++){const x=q*(xa+(xb-xa)*i/n);B.box(.11,.62,.05,C.wh,x,.08,z,0,cr,.01);B.cone(.075,.12,C.wh,x,.7,z,4,cr)}for(const y of[.24,.5])B.box(xb-xa+.1,.06,.05,C.wh,q*(xa+xb)/2,y,z-.05,0,cr);for(let i=0;i<=4;i++){const zz=fz+.55+i*.34;B.box(.05,.62,.11,C.wh,q*xb,.08,zz,0,cr,.01);B.cone(.075,.12,C.wh,q*xb,.7,zz,4,cr)}for(const y of[.24,.5])B.box(.05,.06,1.6,C.wh,q*(xb-.05),y,fz+1.25,0,cr);
    B.box(2.2,.12,.55,C.so,q*3.75,0,z-.42,0,.95,.05);for(let i=0;i<8;i++){const fl=flor(i),x=q*(2.8+i*.27),k=.14+(i%3)*.03;B.orb(k,C.lf,x,.2,z-.42+(i%2)*.12,1,.9,1,LAUB(),7);if(SEA!=='winter'){B.orb(.085,fl[0],x,.38+(i%3)*.05,z-.4+(i%2)*.12,1,1,1,fl[1],7)}}xR(X,q*3.75,fz+1.75,2.6,.7)}}
+
+ // STUFE 1 und 2, passend zur Scheune: 1 schlichte Holzkate mit Bretterdach · 2 rotes Holzhaus auf Klinkersockel mit Ziegeldach. Vorderwand immer bei z = +4
+ function hausKlein(X,L){const B=X.B,g=L===2,w=g?8:6.6,d=g?6.8:5.6,h=g?3:2.45,rise=g?3.2:2.5,fz=d/2,zc=4-fz,wt=g?[1.12,.6,.5]:[.95,.82,.66],cr=TI.cream,y0=g?1.35:.25,ph=g?h-1.1:h,H=h+.25;
+  B.sub(0,0,zc,0,b=>{b.box(w+.25,.28,d+.25,C.sn,0,0,0,0,.74,.05);
+   if(g){b.box(w,1.12,d,C.br,0,.25,0,0,[.95,.9,.86],.03);klinker(b,w-.1,1,0,.32,fz+.005,51,.4);for(const q of[-1,1])b.sub(q*(w/2+.005),0,0,q*Math.PI/2,c=>klinker(c,d-.1,1,0,.32,0,52+q,.34));b.box(w-.04,h-1.1,d-.04,C.wd,0,1.35,0,0,wt,.03);b.box(w+.12,.13,d+.12,C.dk,0,1.3,0,0,[.9,.85,.82])}else{b.box(w,h,d,C.wd,0,.25,0,0,wt,.03);feldsteine(b,w,0,fz+.12,6)}
+   planks(b,w-.12,ph,.06,C.wd,0,y0,fz+.005,Math.round(w/.42),wt);for(const q of[-1,1])b.sub(q*(w/2+.005),0,0,Math.PI/2,c=>planks(c,d-.12,ph,.06,C.wd,0,y0,0,Math.round(d/.42),wt));
+   gableZ(b,0,H,0,w+.1,d+.1,rise,C.wd,wt,g?C.rf:C.wd2,g?[.95,.9,.88]:[.78,.64,.5],g?.52:.4,{barge:g?C.wh:C.wd2,wulst:g?.44:0,step:g?.38:.3});
+   // Giebel mit senkrechten Brettern
+   {const n=Math.round(w/.42);for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n,hh=rise*(1-Math.abs(x)/(w/2))-.12;if(hh>.15)b.box(w/n-.03,hh,.05,C.wd,x,H,fz+.06,0,wt.map(v=>v*(i%3?1:.9)*(i%2?1.04:.98)),.015)}}
+   b.box(w+.14,.17,.13,g?C.wh:C.wd2,0,h+.12,fz+.04,0,g?cr:.9,.03);for(const q of[-1,1])b.box(.2,h,.2,g?C.wh:C.wd2,q*(w/2-.03),.25,fz-.03,0,g?cr:.9,.03);
+   // Tür
+   const dw=g?1.5:1.2,dh=g?2.15:1.95;b.box(dw+.28,dh+.16,.1,g?C.wh:C.wd2,0,.22,fz+.05,0,g?cr:.78,.02);planks(b,dw,dh,.08,g?C.gn:C.wd2,0,.25,fz+.1,g?6:5,g?[1.02,1.1,1.04]:[1.15,.95,.76]);for(const y of[.62,dh-.35])band(b,-dw*.18,y,fz+.17,dw*.6);b.orb(.055,C.dk,dw/2-.18,1.2,fz+.19,1,1,1,1.2,8);if(g){b.boxC(.44,.44,.05,C.gl,0,1.75,fz+.16,0,0,Math.PI/4,TI.cream);kranz(b,0,1.15,fz+.2,.22)}else b.g(new THREE.TorusGeometry(.13,.032,7,16,Math.PI*1.45),C.sn,0,dh+.5,fz+.12,0,0,-2.35,1,1,1,.85);
+   b.box(dw+.7,.14,.75,C.sn,0,0,fz+.42,0,.84,.04);
+   // Fenster vorn, im Giebel und an den Seiten
+   for(const q of[-1,1]){win(b,q*(g?2.6:2.05),g?2.15:1.65,fz+.05,g?1:.8,g?1.05:.85,{shut:g,box:g});b.sub(q*(w/2+.03),0,0,q*Math.PI/2,c=>{for(const u of g?[-1.5,1.5]:[-1.2,1.2])win(c,u,g?2.2:1.65,.03,.8,.85,{shut:g})})}win(b,0,H+(g?1.15:.85),fz+.1,g?.85:.62,g?.85:.6,{box:g});
+   // Schornstein: erst Feldstein, dann Klinker
+   const kx=g?1.6:1.4,ky=H+rise*(1-kx/(w/2));b.box(.7,g?1.9:1.45,.7,g?C.br:C.sn,kx,ky-.35,-.7,0,g?.92:[.86,.82,.76],.05);b.box(.84,.15,.84,g?C.dk:C.sn,kx,ky+(g?1.55:1.1),-.7,0,g?.8:.75,.03);b.box(.36,.12,.36,C.dk,kx,ky+(g?1.7:1.25),-.7,0,.5);X.fx.smoke.push({x:kx,y:ky+(g?2:1.6),z:zc-.7,k:.9});
+   if(!g){for(let i=0;i<5;i++){const q=i%2?1:-1,u=.3+(i%3)*.2;b.blob(.22+(i%2)*.07,C.lf,q*w/2*(1-u),H+rise*u+.22,-1.9+i*.85,1.1,.4,1.3,SEA==='herbst'?[.9,.85,.45]:TI.moss,.3,i+2,1)}
+    b.boxC(1.5,.06,1.3,C.wd,-1.7,H+rise*(1-1.7/(w/2))+.24,.9,0,0,Math.atan2(rise,w/2),[1.2,1.02,.76],.02);b.cylC(.03,.03,1.4,C.wd,w/2-.3,.7,fz+.25,0,0,.2,5);b.cone(.16,.4,C.st,w/2-.13,0,fz+.25,6,.85)}
+   else{kuebel(b,-1.35,fz+.7,3);kuebel(b,1.35,fz+.7,5);efeu(b,-w/2+.12,.3,2.4,fz+.16,2,1)}
+   lantern(b,g?1.12:.98,g?1.85:1.6,fz+.32);b.box(.1,.1,.36,C.dk,g?1.12:.98,(g?1.85:1.6)+.52,fz+.18);X.fx.lamps.push({x:g?1.12:.98,y:g?2:1.75,z:4.45});
+   tufts(b,-w/2,w/2,fz+.35,fz+1,9,7);tufts(b,w/2+.2,w/2+.7,-2.5,2.5,5,8)});
+  xPool(X,1,5.6,2.8,.9);X.h=H+rise+.9;xR(X,0,zc,w+.4,d+.4);xAO(X,0,zc,w+.6,d+.6,.72);xDirt(X,0,5.2,3.6,2.2,.55)}
 
  // GEMÜTLICHES RUND UMS HAUS: Hausbank mit Decke, Kissen und Katze, Kletterrose am Torbogen, Lichterkette, Türkranz, Fußmatte, Trittsteine, Wetterhahn, Efeu
  function cozyHaus(B,fz,H,gy){const bx=-3.55,bz=fz+.62,WARM=[1.05,.72,.6];
@@ -1307,46 +1330,35 @@ diffuseColor.rgb*=col;`)};
     for(const e of[-1,1])b.box(.7,.4,.5,C.sn,s*(w/2+.1),-.1,e*(L/2-.2),0,.8,.1);b.box(.2,1,L-1.2,C.wd2,s*(w/2-.2),-.95,0,0,R?[.7,.66,.6]:.8,.02)}
    if(R){b.boxC(.25,.08,1.6,C.wd,.7,-.15,.9,.4,.3,0,[.75,.68,.6]);nettles(b,-w/2-.5,w/2+.5,L/2-.2,L/2+.8,3,91)}});
   X.h=1.2;if(!R){X.fx.steg={x0:-L/2,x1:L/2,z0:-w/2+.25,z1:w/2-.25,y:.25,arc:L,ax:'x'};X.fx.lamps.push({x:L/2+.5,y:1.6,z:w/2+.3,pole:1});xPool(X,L/2+.5,w/2+.3,2.2,.55);lantern(B,L/2+.5,1.4,w/2+.3,true)}}
- // ANGELSTELLE am Bach (zeigt nach Westen). Ruine: schiefe Pfähle. 1 einfacher Steg · 2 Geländer, Eimer, Kiste · 3 längerer Steg mit Plattform, Bank, Laterne · 4 Bootsschuppen und Ruderboot · 5 Angelhütte aus Fachwerk mit Vordach und Lichterkette
- function bSteg(X,R,L0=1){const B=X.B,lang=!R&&L0>=3,x0=1.2,x1=lang?-2.2:-1.7,L=x0-x1,cx=(x0+x1)/2,nb=lang?11:9;seed(23);
+ // ANGELSTELLE am Bach (zeigt nach Westen). Ruine: schiefe Pfähle. 1 einfacher Steg · 2 Geländer, Eimer, Kiste · 3 Bank und Laterne auf dem Steg · 4 Ruderboot und Netz · 5 kleines Angelhäuschen am Ufer. Der Steg bleibt immer gleich kurz
+ function bSteg(X,R,L0=1){const B=X.B,x0=1.2,x1=-1.7,L=x0-x1,cx=(x0+x1)/2,nb=9;seed(23);
   for(let i=0;i<nb;i++){const x=x1+(i+.5)*L/nb;if(R&&(i%2===0||i===5))continue;B.boxC(L/nb-.04,.09,R?1.1:1.5,C.wd,x,.1,R?(rnd()-.5)*.3:0,0,R?(rnd()-.5)*.3:0,R?(rnd()-.5)*.15:0,R?[.78,.7,.62]:(i%2?1.05:.95)*(L0===1?.92:1),.015)}
   for(const z of[-.68,.68])B.box(L,.12,.12,C.wd2,cx,-.06,z,0,R?[.75,.7,.64]:1);for(const x of[x1+.15,cx-.5,x0-.15])for(const z of[-.7,.7])B.boxC(.16,1.1,.16,C.wd2,x,-.4,z,R?(rnd()-.5)*.25:0,0,R?(rnd()-.5)*.25:0,.95,.03);
   if(R){B.box(.12,.5,.12,C.wd2,x1+.12,.1,-.72,0,.8);B.boxC(.1,.08,1.2,C.wd2,x1+.6,-.1,.3,.3,.6,0,.8);X.h=.6;return}
   X.fx.steg={x0:x1,x1:x0,z0:-.75,z1:.75,y:.15};
   const eimer=(x,z)=>{B.cyl(.22,.18,.35,C.sl,x,.15,z,10,[.9,.95,1]);B.cyl(.2,.2,.02,C.sn,x,.48,z,10,[.5,.65,.8]);B.g(new THREE.TorusGeometry(.2,.012,5,12,Math.PI),C.dk,x,.5,z,0,.4,0,1,1,1,.8)},rute=(x,z,ry=0)=>{B.sub(x,0,z,ry,b=>{b.cylC(.03,.02,2.4,C.wd2,0,.9,0,0,0,1.1,5,1.1);b.cylC(.007,.007,1.6,C.wh,-1.25,.65,0,0,0,.05,3,1)})};
   if(L0===1){eimer(x1+1.3,.45);X.h=.6;return}
-  if(!lang){for(const z of[-.72,.72])B.box(.12,.8,.12,C.wd2,x1+.12,.1,z,0,1);B.box(.1,.08,1.56,C.wd2,x1+.12,.85,0,0,1);eimer(x1+1.1,.45);B.box(.5,.32,.34,C.wd,x1+1.8,.15,-.4,.3,1.05,.03);rute(x1+.9,-.35);for(const z of[-.72])for(const x of[-.6,.5])B.box(.11,.75,.11,C.wd2,x,.1,z,0,1,.02);B.box(2.2,.08,.08,C.wd,-.6,.8,-.72,0,1.05,.02);X.h=1;return}
-  // Plattform am Stegende mit Geländer, Bank und Laterne
-  const px=x1-.62,pz=3.3;for(let i=0;i<10;i++)B.box(1.5,.09,pz/10-.03,C.wd,px,.06,-pz/2+(i+.5)*pz/10,0,i%2?1.05:.95,.015);for(const x of[-.66,.66])B.box(.12,.12,pz,C.wd2,px+x,-.07,0,0,1);for(const x of[-.66,.66])for(const z of[-1,0,1])B.box(.17,1.1,.17,C.wd2,px+x,-1,z*(pz/2-.12),0,.95,.03);
-  for(const[x,z]of[[-.68,-1.57],[-.68,1.57],[.68,-1.57],[.68,1.57],[-.68,0]])B.box(.12,.85,.12,C.wd2,px+x,.1,z,0,1,.02);for(const y of[.48,.84]){B.box(.08,.08,3.1,C.wd,px-.68,y,0,0,1.06,.02);for(const q of[-1,1])B.box(1.36,.08,.08,C.wd,px,y,q*1.57,0,1.06,.02)}
-  B.box(1.05,.08,.42,C.wd,px+.02,.52,-1.2,0,1.12,.03);B.boxC(1.05,.36,.07,C.wd,px+.02,.88,-1.42,-.08,0,0,1.08,.03);for(const q of[-.42,.42])B.box(.09,.4,.38,C.wd2,px+q,.12,-1.2,0,1,.02);B.box(.42,.07,.4,C.rd,px-.2,.6,-1.2,0,[1.05,.72,.6],.03);
-  B.box(.13,1.95,.13,C.wd2,px+.68,.1,1.57,0,1,.03);B.boxC(.5,.08,.08,C.wd2,px+.5,2,1.57,0,0,0,1);lantern(B,px+.3,1.42,1.57);X.fx.lamps.push({x:px+.3,y:1.6,z:1.6});xPool(X,px+.3,1.1,2.4,.7);
-  eimer(px+.3,.85);eimer(x1+1.5,.48);rute(px-.1,.3);rute(px-.1,-.45,.18);B.box(.5,.32,.34,C.wd,x1+2.2,.15,-.45,.3,1.05,.03);
-  const rohr=(x,z)=>{for(let i=0;i<4;i++){B.cylC(.025,.03,1.3,C.gr,x+(i%2)*.12,.6,z+i*.1,(i-1.5)*.08,0,(i%2-.5)*.14,4,TI.olive);B.cylC(.05,.05,.26,C.wd2,x+(i%2)*.12,1.2+(i%3)*.08,z+i*.1,0,0,0,6,.9)}};rohr(.9,1.15);
-  if(L0===3){X.h=1.6;return}
-  // Ruderboot am Steg
-  B.sub(-1.15,-.12,2.25,.12,b=>{const u=(a,l)=>{const s=new THREE.Shape();s.moveTo(0,l);s.bezierCurveTo(a*1.15,l*.55,a*1.1,-l*.35,a*.72,-l);s.lineTo(-a*.72,-l);s.bezierCurveTo(-a*1.1,-l*.35,-a*1.15,l*.55,0,l);return s};const ring=(a,l,t,h,y,p,c)=>{const s=u(a,l);s.holes.push(u(a-t,l-t*1.6));b.g(new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:10}),p,0,y,0,-Math.PI/2,0,0,1,1,1,c)};
-   b.g(new THREE.ExtrudeGeometry(u(.5,1.35),{depth:.1,bevelEnabled:false,curveSegments:10}),C.wd2,0,.02,0,-Math.PI/2,0,0,1,1,1,.85);ring(.55,1.42,.1,.17,.03,C.gn,[.95,1.05,.98]);ring(.6,1.5,.1,.16,.19,C.wh,TI.cream);ring(.64,1.56,.14,.06,.35,C.wd,1.1);for(const z of[-.75,.05])b.box(1.02,.06,.26,C.wd,0,.27,z,0,1.12,.02);
-   for(const q of[-1,1]){b.cylC(.025,.025,1.9,C.wd,q*.3,.42,.1,Math.PI/2,q*.06,0,6,1.15);b.boxC(.17,.03,.42,C.wd,q*.36,.42,1.05,0,q*.06,0,1.12,.01)}b.box(.4,.12,.3,C.rd,0,.33,-.75,0,[1.05,.72,.6],.04)});B.cylC(.02,.02,1.1,C.st,-1.05,.2,1.05,1.15,0,0,5,[.8,.7,.5]);
-  // Schuppen bzw. Hütte am Ufer
-  const hx=3.05,hz=3.1,gr=L0>=5,w=gr?3.3:2.5,d=gr?2.8:2.2,h=gr?2.35:2,f=d/2,wt=gr?TI.cream:[.72,.86,.92],bt=[.9,.85,.82];
-  B.sub(hx,0,hz,0,b=>{b.box(w+.2,.24,d+.2,C.sn,0,-.02,0,0,.78,.05);
-   if(gr){b.box(w,.85,d,C.br,0,.18,0,0,[.98,.92,.88],.03);klinker(b,w-.1,.8,0,.22,f+.004,41,.36);b.box(w-.04,h-.6,d-.04,C.wh,0,1,0,0,wt,.02);const FR=(c,W,n)=>{for(const y of[.96,h+.14])c.box(W+.06,.15,.1,C.dk,0,y,.02,0,bt,.02);for(let i=0;i<=n;i++)c.box(.15,h-.85,.1,C.dk,-W/2+.05+i*(W-.1)/n,1,.02,0,bt,.02)};b.sub(0,0,f,0,c=>FR(c,w,3));for(const q of[-1,1])b.sub(q*w/2,0,0,q*Math.PI/2,c=>{FR(c,d,3);win(c,0,1.72,.03,.65,.7,{box:true});for(const u of[-1,1])c.boxC(1.35,.11,.08,C.dk,u*.95,1.72,.03,0,0,u*1.05,bt)})}
-   else{b.box(w,h,d,C.wd,0,.2,0,0,wt,.02);planks(b,w-.08,h,.05,C.wd,0,.2,f,7,[.8,.95,1.02]);for(const q of[-1,1])b.sub(q*w/2,0,0,q*Math.PI/2,c=>{planks(c,d-.08,h,.05,C.wd,0,.2,0,6,[.8,.95,1.02]);win(c,0,1.4,.03,.55,.6,{})});for(const q of[-1,1])b.box(.16,h,.16,C.wh,q*(w/2-.03),.2,f-.02,0,TI.cream,.02)}
-   gableZ(b,0,h+.2,0,w+.06,d+.06,gr?1.5:1.1,gr?C.wh:C.wd,gr?TI.cream:[.8,.95,1.02],gr?C.rf:C.wd2,gr?[.98,.92,.9]:[.9,.78,.64],.36,{barge:C.wh,step:.32,wulst:gr?.4:0});if(gr){b.boxC(.14,1.3,.09,C.dk,0,h+.85,f+.06,0,0,0,bt,.02);b.boxC(1.9,.12,.09,C.dk,0,h+.82,f+.06,0,0,0,bt,.02)}
-   // Tür, Fenster, Fischschild
-   const tx=gr?-.62:-.35;b.box(.98,1.75,.1,C.wh,tx,.18,f+.03,0,TI.cream,.02);planks(b,.8,1.62,.06,C.gn,tx,.22,f+.09,4,[1.02,1.1,1.04]);b.orb(.045,C.dk,tx+.27,1,f+.16,1,1,1,1.2,7);win(b,gr?.85:.72,1.55,f+.04,gr?.75:.55,.65,{box:true,shut:0});
-   b.sub(0,h+(gr?.78:.5),f+(gr?.42:.46),0,c=>{const T=[1.0,1.12,1.2];c.orb(.24,C.sl,0,0,0,1.65,.72,.32,T,12);c.g(new THREE.ConeGeometry(.17,.24,4),C.sl,.46,0,0,0,0,Math.PI/2,1,1,.35,T);c.orb(.035,C.dk,-.24,.05,.075,1,1,1,.5,6);c.boxC(.16,.12,.03,C.sl,.02,.17,0,0,0,.3,T,.01)});
-   b.box(1.3,.12,.55,C.sn,tx,-.02,f+.35,0,.88,.04);
-   // Netz zum Trocknen, Reusen, Fass
-   const nx=-w/2-.5;for(const q of[-1,1])b.box(.09,1.6,.09,C.wd2,nx,0,q*.85-.1,0,1,.02);b.box(.08,.08,1.85,C.wd2,nx,1.55,-.1,0,1,.02);for(let i=0;i<9;i++)b.box(.015,1.05-.18*Math.abs(i-4)*.35,.015,C.st,nx,.5+.06*Math.abs(i-4),-.9+i*.2,0,[.95,.9,.78]);for(let i=0;i<5;i++)b.box(.015,.015,1.6,C.st,nx,.62+i*.2,-.1,0,[.95,.9,.78]);for(let i=0;i<4;i++)b.orb(.06,C.rd,nx+.02,1.5,-.7+i*.4,1,1,1,1,6);
-   b.cyl(.34,.3,.75,C.wd2,w/2-.1,0,f+.5,12,1.1);for(const y of[.15,.55])b.cyl(.355,.355,.05,C.dk,w/2-.1,y,f+.5,12,.8);for(let i=0;i<3;i++)b.orb(.12,C.sl,w/2-.2+i*.1,.78,f+.42+i*.08,1.7,.6,.7,[1,1.12,1.2],8);
-   if(gr){// Vordach mit Pfosten, Räucherofen, Lichterkette
-    for(const q of[-1,1])b.box(.13,2.05,.13,C.dk,q*(w/2-.1),0,f+.85,0,bt,.02);b.box(w,.14,.14,C.dk,0,2.02,f+.85,0,bt,.02);for(let i=0;i<3;i++)b.boxC(w+.3,.09,.4,C.rf,0,2.5-i*.13,f+.15+i*.34,.36,0,0,i%2?.98:1.06,.035);for(let i=0;i<11;i++){const u=i/10;b.orb(.045,C.gl,-w/2+.1+u*(w-.2),1.98-.1*Math.sin(u*Math.PI*2)**2,f+.95,1,1.2,1,[1.3,1.1,.6],8)}for(let i=0;i<4;i++){b.cylC(.006,.006,.2,C.st,.35+i*.24,1.93,f+.85,0,0,0,3,.8);b.orb(.08,C.st,.35+i*.24,1.72,f+.85,.5,1.7,.8,[.95,.7,.35],8)}
-    b.box(.5,1.5,.5,C.br,w/2-.5,h+.5,-.6,0,.92,.03);b.box(.64,.12,.64,C.sn,w/2-.5,h+2,-.6,0,.9,.03);b.box(w+.1,.1,1.2,C.wd,0,0,f+.6,0,.95,.02);kuebel(b,-w/2-.15,f+.95,2)}
-   tufts(b,-w/2,w/2,-f-.6,-f-.2,5,81)});
-  if(gr){X.fx.smoke.push({x:hx+w/2-.5,y:h+2.3,z:hz-.6,k:.6});X.fx.lamps.push({x:hx,y:1.8,z:hz+f+1.3});xPool(X,hx,hz+f+1.4,2.8,.8)}
-  xR(X,hx,hz,w+.3,d+.3);xAO(X,hx,hz,w+.5,d+.5,.65);xDirt(X,hx-.6,hz+f+.6,2.6,1.8,.55);X.h=gr?4.3:3.5}
+  const ph=(x,z,y=.75)=>B.box(.11,y,.11,C.wd2,x,.1,z,0,1,.02);
+  for(const z of[-.7,.7])ph(x1+.1,z);B.box(.08,.08,1.5,C.wd,x1+.1,.82,0,0,1.05,.02);for(const x of[-.55,.55])ph(x,-.7);B.box(2.2,.08,.08,C.wd,-.55,.8,-.7,0,1.05,.02);
+  eimer(x1+.55,.45);rute(x1+.75,-.3);B.box(.42,.28,.3,C.wd,x1+2.3,.15,.45,.3,1.05,.03);if(L0===2){X.h=1;return}
+  // 3: Bank und Laterne
+  const bx=-.35;B.box(.95,.07,.36,C.wd,bx,.48,-.42,0,1.12,.03);B.boxC(.95,.3,.06,C.wd,bx,.8,-.6,-.08,0,0,1.08,.03);for(const u of[-.38,.38])B.box(.08,.36,.32,C.wd2,bx+u,.12,-.42,0,1,.02);B.box(.36,.06,.34,C.rd,bx-.2,.55,-.42,0,[1.05,.72,.6],.03);
+  B.box(.11,1.75,.11,C.wd2,.95,.05,-.74,0,1,.03);B.boxC(.4,.07,.07,C.wd2,.8,1.76,-.74,0,0,0,1);B.sub(.66,1.22,-.74,0,b=>lantern(b,0,0,0));X.fx.lamps.push({x:.66,y:1.45,z:-.6});xPool(X,.7,0,2.2,.7);if(L0===3){X.h=1.9;return}
+  // 4: Ruderboot (klein, am Steg vertäut) und Netz zum Trocknen
+  B.sub(-1,-.1,1.75,.1,b=>{const u=(a,l)=>{const c=new THREE.Shape();c.moveTo(0,l);c.bezierCurveTo(a*1.15,l*.55,a*1.1,-l*.35,a*.72,-l);c.lineTo(-a*.72,-l);c.bezierCurveTo(-a*1.1,-l*.35,-a*1.15,l*.55,0,l);return c},ring=(a,l,w,h,y,p,c)=>{const o=u(a,l);o.holes.push(u(a-w,l-w*1.6));b.g(new THREE.ExtrudeGeometry(o,{depth:h,bevelEnabled:false,curveSegments:10}),p,0,y,0,-Math.PI/2,0,0,1,1,1,c)};
+   b.g(new THREE.ExtrudeGeometry(u(.36,.9),{depth:.07,bevelEnabled:false,curveSegments:10}),C.wd2,0,.02,0,-Math.PI/2,0,0,1,1,1,.85);ring(.4,.96,.07,.13,.03,C.gn,[.95,1.05,.98]);ring(.44,1.02,.08,.12,.15,C.wh,TI.cream);ring(.47,1.06,.1,.045,.27,C.wd,1.1);for(const z of[-.5,.08])b.box(.74,.05,.2,C.wd,0,.2,z,0,1.12,.02);
+   for(const o of[-1,1]){b.cylC(.02,.02,1.35,C.wd,o*.2,.32,.1,Math.PI/2,o*.06,0,6,1.15);b.boxC(.13,.025,.3,C.wd,o*.24,.32,.78,0,o*.06,0,1.12,.01)}});B.cylC(.015,.015,.5,C.st,-.95,.16,.72,1.1,0,0,5,[.8,.7,.5]);
+  {const nx=2.05,nz=1.35;for(const o of[-1,1])B.box(.08,1.25,.08,C.wd2,nx+o*.62,0,nz,0,1,.02);B.box(1.36,.07,.07,C.wd2,nx,1.2,nz,0,1,.02);for(let i=0;i<8;i++){const c=Math.abs(i-3.5);B.box(.014,.62+c*.05,.014,C.st,nx-.52+i*.149,.52-c*.05,nz,0,[.95,.9,.78])}for(let i=0;i<4;i++)B.box(1.1,.014,.014,C.st,nx,.58+i*.17,nz,0,[.95,.9,.78]);for(let i=0;i<4;i++)B.orb(.05,C.rd,nx-.45+i*.3,1.17,nz+.03,1,1,1,1,6)}
+  if(L0===4){xR(X,2.05,1.35,1.4,.3);X.h=1.9;return}
+  // 5: Angelhäuschen, gerade so groß wie ein Gartenhäuschen
+  const hx=3.1,hz=2.75,w=1.75,d=1.5,h=1.6,f=d/2,wt=[.8,.95,1.02];
+  B.sub(hx,0,hz,-.12,b=>{b.box(w+.16,.16,d+.16,C.sn,0,-.02,0,0,.78,.04);b.box(w,h,d,C.wd,0,.12,0,0,wt,.02);planks(b,w-.06,h,.045,C.wd,0,.12,f,6,wt);for(const o of[-1,1]){b.sub(o*w/2,0,0,o*Math.PI/2,c=>{planks(c,d-.06,h,.045,C.wd,0,.12,0,5,wt);win(c,0,1.12,.02,.42,.42,{})});b.box(.12,h,.12,C.wh,o*(w/2-.02),.12,f-.02,0,TI.cream,.02)}
+   gableZ(b,0,h+.12,0,w+.04,d+.04,.78,C.wd,wt,C.rf,[.98,.92,.9],.22,{barge:C.wh,step:.22,wulst:.26});
+   b.box(.74,1.36,.08,C.wh,-.32,.1,f+.03,0,TI.cream,.02);planks(b,.6,1.26,.05,C.gn,-.32,.13,f+.08,4,[1.02,1.1,1.04]);b.orb(.035,C.dk,-.12,.75,f+.13,1,1,1,1.2,7);win(b,.42,1.08,f+.03,.4,.42,{box:true});
+   b.sub(0,h+.38,f+.27,0,c=>{const T=[1,1.12,1.2];c.orb(.14,C.sl,0,0,0,1.65,.72,.35,T,12);c.g(new THREE.ConeGeometry(.1,.14,4),C.sl,.27,0,0,0,0,Math.PI/2,1,1,.35,T);c.orb(.022,C.dk,-.14,.03,.045,1,1,1,.5,6)});
+   b.box(.9,.08,.4,C.sn,-.32,-.01,f+.26,0,.88,.03);b.cyl(.2,.17,.42,C.wd2,w/2+.05,0,f+.22,10,1.1);b.cyl(.21,.21,.04,C.dk,w/2+.05,.26,f+.22,10,.8);for(let i=0;i<3;i++)b.orb(.07,C.sl,w/2-.01+i*.05,.44,f+.17+i*.05,1.7,.6,.7,[1,1.12,1.2],7);
+   for(let i=0;i<2;i++)b.cylC(.018,.014,1.7,C.wd,-w/2-.1-i*.08,.85,f-.1-i*.18,-.1,0,.06+i*.03,5,1.1);tufts(b,-w/2,w/2,-f-.4,-f-.1,4,81)});
+  xR(X,hx,hz,w+.3,d+.3);xAO(X,hx,hz,w+.4,d+.4,.6);xDirt(X,hx-.3,hz+f+.4,1.5,1,.5);X.h=2.7}
  function angelReeds(o,D){const P=D.plant;seed(77);for(let i=0;i<14;i++){const x=o.x+.4+rnd()*1.2,z=o.z+(rnd()<.5?-1:1)*(1+rnd()*.9);P.cylC(.022,.03,1.1+rnd()*.7,C.gr,x,.4,z,(rnd()-.5)*.3,0,(rnd()-.5)*.3,4,TI.olive);if(i%4===0)P.cylC(.05,.05,.26,C.wd2,x,1.1+rnd()*.3,z,0,0,0,6,.9)}}
  function bridgePaths(D){for(const br of LAYOUT.bridges)if(br.area===D.name){const L=br.len;D.extraPaths.push({pts:[[br.x+L/2-.3,br.z],[br.x+L/2+1.5,br.z]],w:2.2},{pts:[[br.x-L/2+.3,br.z],[br.x-L/2-2,br.z+.3],[br.x-L/2-7,br.z+1.5]],w:2,amt:.8})}}
  // Bau-Material für Brücke/Steg im Bau
