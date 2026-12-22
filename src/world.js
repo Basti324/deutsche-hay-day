@@ -100,7 +100,7 @@ float dH=0.;
 `;
  // Relief: Die Höhe dH aus F_DET kippt die Normale, dadurch fangen Fugen, Pfannen, Maserung und Blätter echtes Licht
  const F_REL=`#include <normal_fragment_begin>
-if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 gr=sign(dt)*(dFdx(dH)*r1+dFdy(dH)*r2);float mx=abs(dt)*1.1,gl=length(gr);if(gl>mx)gr*=mx/gl;normal=normalize(abs(dt)*normal-gr);}`;
+if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 gr=sign(dt)*(dFdx(dH)*r1+dFdy(dH)*r2);float mx=abs(dt)*1.1,gl=length(gr);if(gl>mx)gr*=mx/gl;vec3 rn=abs(dt)*normal-gr;if(dot(rn,rn)>1e-20)normal=normalize(rn);}`;
  /* mkMat: MeshLambertMaterial mit Palette. o.wind = Wind-Amplitude, o.snow = Schneefaktor (0 = kein Schnee) */
  function mkMat(key,o={}){
   const m=new THREE.MeshLambertMaterial({map:o.noMap?null:W.mats.pal,vertexColors:!o.noVC,color:o.color??0xffffff,
@@ -1482,7 +1482,7 @@ diffuseColor.rgb*=col;`)};
    if(L>=4){const z=L===5?.38:.2;for(const q of L===5?[-1,1]:[0]){const bw=L===5?1.05:2.2,x=q*.88;B.box(bw,.2,.24,C.gn,x,.54,z,0,1,.03);for(let i=0,m=Math.round(bw/.24);i<m;i++){const f=flor(i),xx=x-bw/2+.13+i*(bw-.26)/(m-1);B.orb(.12,C.lf,xx,.75,z,1,.75,1,SEA==='winter'?[.42,.68,.5]:LAUB(),7);B.orb(.07,f[0],xx+.02,.82+(i%2)*.04,z+.07,1,1,1,f[1],7)}}}
    // Laternen: 3 rechts, ab 4 beidseitig
    const LA=L===3?[1]:[-1,1];for(const q of LA){const x=q*(px+.3),y=ph-.75,z=L===5?.36:0;B.boxC(.34,.05,.05,C.dk,q*(px+.17),y+.68,z,0,0,0,1);lantern(B,x,y,z);X.fx.lamps.push({x,y:y+.2,z:z+.3})}
-   X.fx.pools.push({x:0,z:1.2,r:3});
+   xPool(X,0,1.2,3,.8);
    if(L===5){// Glockentürmchen auf dem First
     const y=ph+rise+.2,k=.68;B.box(.62*k,.14,.62*k,C.wd2,0,y,0,0,1,.02);for(const a of[-1,1])for(const c of[-1,1])B.box(.06,.52*k,.06,C.wh,a*.22*k,y+.12,c*.22*k);B.cone(.52*k,.42*k,C.rf,0,y+.66*k,0,4,1);B.cylC(.07*k,.17*k,.24*k,C.st,0,y+.44*k,0,0,0,0,12,[1.15,.92,.38]);B.orb(.06*k,C.st,0,y+1.12*k,0,1,1,1,[1.15,.92,.38],8);if(SEA==='winter')B.cone(.4*k,.3*k,C.wh,0,y+.84*k,0,4,[1.02,1.03,1.06])
     B.sub(px+.62,0,.3,0,b=>kuebel(b,0,0,3));if(SEA==='winter'||SEA==='herbst')for(const q of[-1,1])kranz(B,q*px,ph-1.15,.5,.2)}
@@ -2418,12 +2418,13 @@ diffuseColor.rgb*=col;`)};
  /* ---------- NACHBEARBEITUNG (nur „hoch“): dezentes Bloom + leichte Vignette, kein SSAO (AO steckt in Vertex-Farben + Bodenmaske) */
  const POST={comp:null,loading:false,bloom:null};
  const VIGN={uniforms:{tDiffuse:{value:null},uStr:{value:.3}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform sampler2D tDiffuse;uniform float uStr;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;c.rgb*=1.-uStr*smoothstep(.15,.8,dot(d,d)*2.);gl_FragColor=c;}'};
+  fragmentShader:'uniform sampler2D tDiffuse;uniform float uStr;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);if(any(isnan(c))||any(isinf(c)))c=vec4(0.,0.,0.,1.);vec2 d=vUv-.5;c.rgb*=1.-uStr*smoothstep(.15,.8,dot(d,d)*2.);gl_FragColor=c;}'};
  async function setPost(on){if(!on){if(POST.comp){POST.comp.passes.forEach(p=>p.dispose&&p.dispose());POST.comp.renderTarget1.dispose();POST.comp.renderTarget2.dispose();POST.comp=null}return}
   if(POST.comp||POST.loading)return;POST.loading=true;
   try{const[a,b,c,d,e]=await Promise.all(['EffectComposer','RenderPass','UnrealBloomPass','ShaderPass','OutputPass'].map(n=>import(`three/addons/postprocessing/${n}.js`)));
    if(QS[Q.lvl].post&&!POST.comp){const rt=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4});const cp=new a.EffectComposer(W.renderer,rt);
-    cp.addPass(new b.RenderPass(W.scene,W.camera));POST.bloom=new c.UnrealBloomPass(new THREE.Vector2(256,256),.22,.35,.86);cp.addPass(POST.bloom);cp.addPass(new d.ShaderPass(VIGN));cp.addPass(new e.OutputPass());POST.comp=cp;resize()}}
+    cp.addPass(new b.RenderPass(W.scene,W.camera));POST.bloom=new c.UnrealBloomPass(new THREE.Vector2(256,256),.22,.35,.86);{// Sicherheitsnetz: Ein kaputter Bildpunkt (keine Zahl) darf nicht ins Leuchten, sonst wird daraus ein großes dunkles Rechteck
+     const m=POST.bloom.materialHighPassFilter;m.fragmentShader=m.fragmentShader.replace('float v = luminance','if(any(isnan(texel))||any(isinf(texel)))texel=vec4(0.,0.,0.,1.);\nfloat v = luminance');m.needsUpdate=true}cp.addPass(POST.bloom);cp.addPass(new d.ShaderPass(VIGN));cp.addPass(new e.OutputPass());POST.comp=cp;resize()}}
   catch(err){console.warn('Nachbearbeitung nicht verfügbar',err)}POST.loading=false}
  function resize(){const r=W.renderer,cv=r.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;r.setSize(w,h,false);W.camera.aspect=w/h;W.camera.updateProjectionMatrix();
   if(POST.comp){POST.comp.setPixelRatio(Q.pr);POST.comp.setSize(w,h);if(POST.bloom)POST.bloom.resolution.set(w/2,h/2)}defaultInset();INS.cur=INS.want;applyOffset();camLimits();clampT();placeCam();fitShadow(true)}
