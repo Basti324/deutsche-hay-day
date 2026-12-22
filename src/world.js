@@ -426,7 +426,7 @@ diffuseColor.rgb*=col;`)};
   const brace=(xa,ya,xb,yb)=>{const L=Math.hypot(xb-xa,yb-ya);B.boxC(L,.18,.13,bm,(xa+xb)/2,(ya+yb)/2,fz+.02,0,0,Math.atan2(yb-ya,xb-xa),bt)};
   for(const x of[-4.88,-2.35,2.35,4.88])post(x,.36,H+.3);rail(-5,-1.9,.36);rail(1.9,5,.36);rail(-5,5,H+.12);rail(-5,-2.35,2.55);rail(2.35,5,2.55);
   brace(-4.88,2.6,-3.7,H+.15);brace(4.88,2.6,3.7,H+.15);
-  const gy=H+.3;rail(-3.6,3.6,gy+1.6);for(const x of[-2.3,2.3])post(x,gy,gy+1.6);post(0,gy+1.6,gy+3.7);brace(-2.3,gy+.1,-3.9,gy+.9);brace(2.3,gy+.1,3.9,gy+.9);brace(0,gy+1.7,-1.25,gy+3.05);brace(0,gy+1.7,1.25,gy+3.05);
+  const gy=H+.3;rail(-2.7,2.7,gy+1.6);for(const x of[-2.3,2.3])post(x,gy,gy+1.6);post(0,gy+1.6,gy+3.7);brace(-2.3,gy+.1,-3.55,gy+.72);brace(2.3,gy+.1,3.55,gy+.72);brace(0,gy+1.7,-1.25,gy+3.05);brace(0,gy+1.7,1.25,gy+3.05);
   const door=(wd,ht,rx,ry)=>{const s=new THREE.Shape();s.moveTo(-wd/2,0);s.lineTo(wd/2,0);s.lineTo(wd/2,ht);s.absellipse(0,ht,rx,ry,0,Math.PI,false);s.lineTo(-wd/2,0);return s};
   B.g(new THREE.ExtrudeGeometry(door(3.7,2.35,1.85,1.05),{depth:.16,bevelEnabled:false,curveSegments:14}),C.wh,0,.34,fz-.06,0,0,0,1,1,1,R?[.75,.72,.66]:1);
   B.g(new THREE.ExtrudeGeometry(door(3.2,2.3,1.6,.85),{depth:.16,bevelEnabled:false,curveSegments:14}),C.gn,0,.34,fz+.02,0,0,0,1,1,1,R?[.7,.68,.6]:1);
@@ -442,7 +442,7 @@ diffuseColor.rgb*=col;`)};
   B.cylC(.22,.22,.12,C.dk,0,gy+2.6,fz+.04,Math.PI/2,0,0,12,1);
   for(let z=-3.9;z<=3.91;z+=2.6)B.box(.14,H,.24,bm,w/2+.02,.3,z,0,bt);B.box(.14,.2,d,bm,w/2+.02,H+.12,0,0,bt);B.box(.14,.2,d,bm,w/2+.02,2.55,0,0,bt);
   for(const z of[-1.3,1.3])B.sub(w/2+.03,0,z,Math.PI/2,b=>R?winRuin(b,0,2.1,0,1,1.15):win(b,0,2.1,0,1,1.15,{shut:true}));
-  const ang=Math.atan2(4.1,w/2),Y=H+.3+4.1+.3,ta=Math.tan(ang);for(const s of R?[1]:[-1,1]){B.boxC(1.05,.2,.08,C.wh,-s*.42,Y+.42*ta+.05,fz+.66,0,0,-s*ang,1);B.boxC(.42,.2,.08,C.wh,-s*.98,Y+.95*ta+.18,fz+.66,0,0,s*.35,1);B.g(new THREE.ConeGeometry(.07,.2,4),C.wh,-s*.86,Y+.95*ta+.38,fz+.66,0,0,s*.3,1,1,.6,1)}
+  const ang=Math.atan2(4.1,w/2),Y=H+.3+4.1+.3,ta=Math.tan(ang);if(!R){B.box(.16,.62,.16,C.wh,0,Y-.2,fz+.6,0,TI.cream,.04);B.orb(.13,C.wh,0,Y+.5,fz+.6,1,1,1,TI.cream,8)}else for(const s of[1]){B.boxC(1.05,.2,.08,C.wh,-s*.42,Y+.42*ta+.05,fz+.66,0,0,-s*ang,1);B.boxC(.42,.2,.08,C.wh,-s*.98,Y+.95*ta+.18,fz+.66,0,0,s*.35,1);B.g(new THREE.ConeGeometry(.07,.2,4),C.wh,-s*.86,Y+.95*ta+.38,fz+.66,0,0,s*.3,1,1,.6,1)}
   if(!R){B.box(.8,3.3,.8,C.br,1.9,5.5,-1,0,.92,.03);B.box(1,.18,1,C.dk,1.9,8.8,-1,0,.8);B.box(.5,.25,.5,C.dk,1.9,8.98,-1,0,.6);
    lantern(B,2.15,2.45,fz+.32);B.box(.12,.12,.4,C.dk,2.15,2.98,fz+.18);
    for(const x of[-2.2,2.2]){B.cyl(.28,.22,.5,C.rd,x,0,fz+.75,10,[.8,.55,.45]);B.blob(.38,C.lf,x,.78,fz+.75,1,.85,1,1.05,.18,x)}
@@ -1214,7 +1214,16 @@ diffuseColor.rgb*=col;`)};
  /* ---------- ZUSTAND → 3D ----------
     Feldfrüchte je Sorte und Stufe, Obst, Eier, Brote, Pilze, Holz, Waren am Stand: InstancedMeshes, die neu befüllt werden,
     sobald sich der Zustand eines Objekts ändert (Ereignis 'obj' + Prüfung etwa jede Sekunde). */
- const CROPS=['weizen','moehre','kartoffel','gruenkohl'];
+ const CROPS=['weizen','moehre','kartoffel','gruenkohl'],CROP_M={};
+ // Modelle aus MESHES (Quaternius): Stufe 0 jung, 1 halb, 2 reif. Maßstab je Sorte, damit die reife Pflanze gut aufs Feld passt
+ const CROP_SC={weizen:.0108,moehre:.0085,gruenkohl:.0115},CROP_DY={weizen:0,moehre:.02,gruenkohl:.05};
+ function meshCrop(k,st){const M0=typeof MESHES!=='undefined'&&MESHES[k]&&MESHES[k][st];if(!M0)return null;const B=new Bd(),sc=CROP_SC[k]/10;
+  for(const[pal,tint,b64]of M0){const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|bin.charCodeAt(i*2+1)<<8;if(v>32767)v-=65536;pos[i]=v}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();
+   // Weizen: ein Halm allein wirkt dünn, darum steht an jeder Stelle ein Büschel aus fünf leicht gedrehten, etwas kräftigeren Halmen
+   if(k==='weizen')for(let j=0;j<5;j++){const a=j*1.257+.4,r=j?.13:0,v=.86+((j*7)%5)*.07;B.g(g.clone(),C[pal],Math.cos(a)*r,0,Math.sin(a)*r,(j%2?.07:-.06),a*1.7,(j%3-1)*.06,sc*1.5,sc*v,sc*1.5,Array.isArray(tint)?tint.map(x=>x*(.94+j*.03)):tint)}
+   else B.g(g,C[pal],0,CROP_DY[k]||0,0,0,0,0,sc,sc,sc,tint)}
+  return B.geo()}
  function geoCrop(k,ripe){const B=new Bd();
   if(k==='weizen'){if(!ripe){B.blob(.27,C.lf,0,.22,0,1.05,.9,.95,[1.1,1.15,.8],.25,2,0)}if(!ripe)for(let s=0;s<6;s++){const a=s*1.05;B.g(new THREE.ConeGeometry(.03,.7,3,1,true),C.lf,Math.cos(a)*.05,.35,Math.sin(a)*.05,Math.sin(a)*.28,0,-Math.cos(a)*.28,1,1,1,[1.1,1.15,.78])}
    else{B.blob(.3,C.st,0,.42,0,1.05,1.15,.95,[1,.86,.52],.25,3,0);for(let s=0;s<5;s++){const a=s*1.26+.3,tl=(s-2)*.09;B.twig(.016,.02,.95,C.st,Math.cos(a)*.09,.47,Math.sin(a)*.09,tl,0,-tl,3,[1,.9,.66]);B.g(new THREE.SphereGeometry(.06,5,3),C.st,Math.cos(a)*.09-tl*.5,1.02,Math.sin(a)*.09,0,0,0,1,2.5,1,[1.08,.86,.48])}
@@ -1227,7 +1236,7 @@ diffuseColor.rgb*=col;`)};
    B.blob(.18*s,C.lf,0,.62*s,0,1,.9,1,t.map(v=>v*1.2),.35,9,0)}
   return B.geo()}
  const CROP_L={};function cropLayout(k){if(CROP_L[k])return CROP_L[k];const a=[];seed(k.length*13+1);
-  const rows=[-1.6,-.8,0,.8,1.6],nz_=k==='weizen'?8:k==='moehre'?7:4;for(const x of rows)for(let j=0;j<nz_;j++)a.push([x+(rnd()-.5)*.1,-1.6+j*3.2/(nz_-1)+(rnd()-.5)*.1,rnd()*6.28,.9+rnd()*.2]);return CROP_L[k]=a}
+  const rows=[-1.6,-.8,0,.8,1.6],nz_=k==='weizen'?8:k==='moehre'?5:4;for(const x of rows)for(let j=0;j<nz_;j++)a.push([x+(rnd()-.5)*.1,-1.6+j*3.2/(nz_-1)+(rnd()-.5)*.1,rnd()*6.28,.9+rnd()*.2]);return CROP_L[k]=a}
  function geoWeeds(){const B=new Bd();tufts(B,-.6,.6,-.6,.6,5,3,.4,.9);B.blob(.3,C.lf,.2,.15,-.2,1.2,.7,1,[.85,1,.7],.25,2,0);B.g(new THREE.DodecahedronGeometry(.18,0),C.sn,-.35,.1,.3,0,0,0,1,.6,1,1);flowers(B,-.5,.5,-.5,.5,2,4);return B.geo()}
  function geoApple(){const B=new Bd(false);B.orb(.12,C.wh,0,0,0,1,.92,1,1,7);B.cyl(.012,.012,.07,C.dk,0,.1,0,3,1);return B.geo()}
  function geoNut(){const B=new Bd(false);for(let i=0;i<3;i++){const a=i*2.1;B.orb(.06,C.wh,Math.cos(a)*.05,0,Math.sin(a)*.05,1,1.2,1,1,5)}B.orb(.06,C.wh,0,.07,0,1.4,.4,1.4,.8,5);return B.geo()}
@@ -1257,7 +1266,7 @@ diffuseColor.rgb*=col;`)};
  function dPush(kind,x,y,z,ry,s,sy,hex){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);_M.compose(_P.set(x,y,z),_Q.setFromAxisAngle(_Y,ry),_S.set(s,sy??s,s));d.m.setMatrixAt(d.n,_M);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){const L=cropLayout(k).length*4;dyn(k+'0',geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,64,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);dyn('beere',geoBerry(),M.base,40,'wald',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');dyn('brot',geoLoaf(),M.base,4,'hof');dyn('pilz',geoMush(),M.world,8,'wald');
@@ -1275,7 +1284,7 @@ diffuseColor.rgb*=col;`)};
    if(o.type==='feld'){if(!R)continue;const a=angOf(o),c=Math.cos(a),sn=Math.sin(a),[w0,d0]=dims0(o),kx=w0/4.4,kz=d0/4.4;
     if(v.locked){seed(hashId(o.id));for(let i=0;i<7;i++){const lx=(rnd()-.5)*(w0-1),lz=(rnd()-.5)*(d0-1);dPush('weeds',o.x+lx*c+lz*sn,.3,o.z-lx*sn+lz*c,rnd()*6,.8+rnd()*.5)}continue}
     const st=v.stage|0,k=v.crop||o.crop||(o.key||'').split(':')[1];if(!st||!CROPS.includes(k))continue;const ripe=st>=3,sc=ripe?1:st===2?.75:.42;
-    for(const[dx,dz,ry,s]of cropLayout(k)){const lx=dx*kx,lz=dz*kz;dPush(k+(ripe?1:0),o.x+lx*c+lz*sn,.36,o.z-lx*sn+lz*c,ry+a,sc*s)}}
+    for(const[dx,dz,ry,s]of cropLayout(k)){const lx=dx*kx,lz=dz*kz;dPush(k+(ripe?'1':CROP_M[k]?(st===1?'a':'0'):'0'),o.x+lx*c+lz*sn,.36,o.z-lx*sn+lz*c,ry+a,(CROP_M[k]?1:sc)*s)}}
    else if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'||o.type==='beeren'){const F=(fx&&fx.fruit)||D.fruit[o.id];if(!F||v.locked&&o.type!=='beeren')continue;
     const f=o.type==='beeren'?(v.ready?1:cl(v.amount??0,0,1)):cl(v.fruit??(v.ripe?1:0),0,1);
     if(spring&&(o.type==='apfel'||o.type==='kirsche')&&f<.5)F.pts.forEach((p,i)=>dPush('bluete',p[0],p[1]+.05,p[2],i*1.3,.8+(i%3)*.15,undefined,i%3?_blW:_blP));
