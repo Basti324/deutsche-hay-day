@@ -39,8 +39,19 @@ const MODELS=(()=>{
      snowy(leafM,'.58','.86',true);
      leafM.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:old.map,alphaTest:.42})}
     m.material=leafM;m.customDepthMaterial=leafM.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
-   else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.3','.6');m.receiveShadow=true}});return sc}
- function loadTree(f){if(!tcache[f])tcache[f]=new Promise((res,rej)=>L.load(NDIR+f+'.gltf',g=>res(prepTree(g.scene)),undefined,rej));return tcache[f]}
+   else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5');m.receiveShadow=true}});return sc}
+ // Wintergeäst: dünne Zweige vom nächsten Ast zu den Stellen, an denen sonst Laub sitzt. So hat der kahle Baum eine volle, natürliche Krone
+ let twigM=null;
+ function twigs(sc){let bark=null,leaf=null;sc.traverse(m=>{if(m.isMesh){if(m.userData.leaf)leaf=m;else bark=m}});if(!bark||!leaf)return;
+  const bp=bark.geometry.attributes.position,lp=leaf.geometry.attributes.position,A=new THREE.Vector3(),E=new THREE.Vector3(),D=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),gs=[];let y0=1e9;for(let i=0;i<lp.count;i++)y0=Math.min(y0,lp.getY(i));
+  const nodes=[];for(let i=0;i<bp.count;i+=2)if(bp.getY(i)>y0*.8)nodes.push([bp.getX(i),bp.getY(i),bp.getZ(i),.05]);
+  const seg=(a,b,r0,r1)=>{D.subVectors(b,a);const l=D.length();if(l<.05)return;const g=new THREE.CylinderGeometry(r1,r0,l,5,1,true);q.setFromUnitVectors(Y,D.normalize());g.applyQuaternion(q);g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);gs.push(g)};
+  const N=150;for(let k=0;k<N;k++){const i=Math.floor((k*.61803%1)*lp.count);E.fromBufferAttribute(lp,i);let bd=1e9,bn=null;for(const n of nodes){const d=(n[0]-E.x)**2+((n[1]-E.y)*1.2)**2+(n[2]-E.z)**2+(n[1]>E.y?.35:0);if(d<bd){bd=d;bn=n}}
+   if(!bn)continue;A.set(bn[0],bn[1],bn[2]);const M=A.clone().lerp(E,.5);M.y+=.1*Math.sin(k*3.1);M.x+=.08*Math.sin(k*5.7);M.z+=.08*Math.cos(k*4.3);const r=Math.min(.055,.022+Math.sqrt(bd)*.03);seg(A,M,r,r*.7);seg(M,E,r*.7,r*.25);
+   nodes.push([M.x,M.y,M.z],[E.x,E.y,E.z])}
+  const g=mergeGeometries(gs);gs.forEach(x=>x.dispose());if(!twigM){twigM=new THREE.MeshLambertMaterial({color:0x7a4a33});snowy(twigM,'.12','.5')}
+  const m=new THREE.Mesh(g,twigM);m.castShadow=true;m.userData.twig=1;m.visible=false;m.position.copy(bark.position);m.quaternion.copy(bark.quaternion);m.scale.copy(bark.scale);bark.parent.add(m)}
+ function loadTree(f){if(!tcache[f])tcache[f]=new Promise((res,rej)=>L.load(NDIR+f+'.gltf',g=>{const t=prepTree(g.scene);try{twigs(t)}catch(e){console.warn('Zweige',e)}res(t)},undefined,rej));return tcache[f]}
  function syncTrees(){if(!ready||!on)return;const D=WORLD._dbg,list=(typeof GAME!=='undefined'&&GAME.objects&&GAME.objects())||[],seen={};
   for(const o of list){const d=D.treeOf(o);if(!d)continue;seen[o.id]=1;let t=trees[o.id];
    if(!t){t=trees[o.id]={g:null,k:.13};loadTree(d.f).then(src=>{if(trees[o.id]!==t)return;t.g=src.clone(true);WORLD.scene.add(t.g);WORLD.shDirty=true;putTree(o,t,d)}).catch(e=>{console.warn('Modell fehlt',d.f,e);delete trees[o.id]})}
@@ -51,7 +62,7 @@ const MODELS=(()=>{
  function growTree(t,snap){let k=1;if(t.o.state==='bau'){let v=null;try{v=GAME.view(t.o.id)}catch(e){}const p=v&&v.progress!=null?v.progress:0,q=p*p*(3-2*p);k=.13+.87*q}
   const old=t.k;t.k=snap&&k===1?1:t.k+(k-t.k)*.25;if(Math.abs(t.k-k)<.004)t.k=k;t.g.scale.setScalar(t.d.s*t.k);if(Math.abs(old-t.k)>.002)WORLD.shDirty=true}
  function tickTrees(){let s='sommer';try{s=CORE.time().season}catch(e){}if(leafM&&leafM.userData.s!==s){leafM.userData.s=s;leafM.color.setRGB(...(LEAF[s]||LEAF.sommer));WORLD.shDirty=true}
-  for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=WORLD.area===(t.area||'hof');growTree(t);}}
+  for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=WORLD.area===(t.area||'hof');growTree(t);const w=s==='winter';if(t.w!==w){t.w=w;t.g.traverse(m=>{if(m.userData.leaf)m.visible=!w;else if(m.userData.twig)m.visible=w});WORLD.shDirty=true}}}
  function init(){if(ready||!on||typeof WORLD==='undefined'||!WORLD.scene)return;ready=true;L=new GLTFLoader();
   for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();setInterval(vis,700);setInterval(tickTrees,250)}
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
