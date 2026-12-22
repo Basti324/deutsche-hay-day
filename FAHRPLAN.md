@@ -2,7 +2,7 @@
 
 Wir gehen Punkt für Punkt durch. Neue Ideen werden hier einsortiert.
 
-1. Grafik insgesamt: Umstellung auf fertige 3D-Modelle prüfen. KayKit-Testszene gefiel („gar nicht schlecht“). Nächster Kandidat: Quaternius (Farm Buildings, Animated Farm Animals, Crops Pack mit 5 Wachstumsstufen), Bastian lädt die Pakete herunter.
+1. Grafik insgesamt: Eigenes Fachwerk bleibt (Probelauf mit KayKit-Häusern gefiel weniger als der alte Stand), Kleinkram aus dem KayKit-Paket bleibt. Eigene Gebäude gezielt verschönern. Offen: Quaternius-Pakete für Tiere und Pflanzen (Bastian müsste sie herunterladen).
 2. Ausbaustufen sichtbar machen: Wenn man ein Gebäude verbessert, ändert sich auch sein Aussehen (größer, neues Dach, Anbau, Deko).
 3. Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
 4. Besuchen-Knopf im Menü „Nachbarn“ (Sprung zu Heinz und zu den Häusern im Dorf).
