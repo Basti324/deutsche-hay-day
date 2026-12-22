@@ -100,7 +100,7 @@ float dH=0.;
 `;
  // Relief: Die Höhe dH aus F_DET kippt die Normale, dadurch fangen Fugen, Pfannen, Maserung und Blätter echtes Licht
  const F_REL=`#include <normal_fragment_begin>
-if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 gr=sign(dt)*(dFdx(dH)*r1+dFdy(dH)*r2);float mx=abs(dt)*1.1,gl=length(gr);if(gl>mx)gr*=mx/gl;normal=normalize(abs(dt)*normal-gr);}`;
+if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);vec3 gr=sign(dt)*(dFdx(dH)*r1+dFdy(dH)*r2);float mx=abs(dt)*1.1,gl=length(gr);if(gl>mx)gr*=mx/gl;vec3 rn=abs(dt)*normal-gr;if(dot(rn,rn)>1e-20)normal=normalize(rn);}`;
  /* mkMat: MeshLambertMaterial mit Palette. o.wind = Wind-Amplitude, o.snow = Schneefaktor (0 = kein Schnee) */
  function mkMat(key,o={}){
   const m=new THREE.MeshLambertMaterial({map:o.noMap?null:W.mats.pal,vertexColors:!o.noVC,color:o.color??0xffffff,
@@ -598,7 +598,7 @@ diffuseColor.rgb*=col;`)};
  function vermessen(gs,F){const c=.12,X=F.x1-F.x0,Z=F.z1-F.z0,nx=Math.ceil(X/c),nz=Math.ceil(Z/c),ny=Math.ceil(12/c),A8=new Uint8Array(nx*ny*nz),T=new Float32Array(nx*nz),set=(x,y,z)=>{const i=Math.floor((x-F.x0)/c),k=Math.floor((z-F.z0)/c),j=Math.floor(y/c);if(i<0||k<0||j<0||i>=nx||k>=nz||j>=ny)return;A8[i+nx*(k+nz*j)]=1;if(y>T[i+nx*k])T[i+nx*k]=y};
   for(const g of gs){const p=g.attributes.position,ix=g.index,n=(ix?ix.count:p.count)/3|0,q=i=>ix?ix.getX(i):i;for(let t=0;t<n;t++){const a=q(t*3),b=q(t*3+1),d=q(t*3+2),ax=p.getX(a),ay=p.getY(a),az=p.getZ(a),ux=p.getX(b)-ax,uy=p.getY(b)-ay,uz=p.getZ(b)-az,vx=p.getX(d)-ax,vy=p.getY(d)-ay,vz=p.getZ(d)-az,m=Math.max(1,Math.ceil(Math.hypot(ux,uy,uz)/c*1.3)),o=Math.max(1,Math.ceil(Math.hypot(vx,vy,vz)/c*1.3));
     for(let e=0;e<=m;e++)for(let f=0;f<=o;f++){const s=e/m,r=f/o;if(s+r>1.0001)continue;set(ax+ux*s+vx*r,ay+uy*s+vy*r,az+uz*s+vz*r)}}}
-  const V={A8,c,nx,ny,nz,F,zahl(x0,x1,y0,y1,z0,z1){let n=0;const I=v=>Math.floor((v-F.x0)/c),K=v=>Math.floor((v-F.z0)/c);for(let j=Math.max(0,Math.floor(y0/c));j<=Math.min(ny-1,Math.floor(y1/c));j++)for(let k=Math.max(0,K(z0));k<=Math.min(nz-1,K(z1));k++)for(let i=Math.max(0,I(x0));i<=Math.min(nx-1,I(x1));i++)n+=A8[i+nx*(k+nz*j)];return n},
+  const V={A8,T,c,nx,ny,nz,F,plus(W){for(let i=0;i<A8.length;i++)A8[i]|=W.A8[i];for(let i=0;i<T.length;i++)if(W.T[i]>T[i])T[i]=W.T[i];return V},zahl(x0,x1,y0,y1,z0,z1){let n=0;const I=v=>Math.floor((v-F.x0)/c),K=v=>Math.floor((v-F.z0)/c);for(let j=Math.max(0,Math.floor(y0/c));j<=Math.min(ny-1,Math.floor(y1/c));j++)for(let k=Math.max(0,K(z0));k<=Math.min(nz-1,K(z1));k++)for(let i=Math.max(0,I(x0));i<=Math.min(nx-1,I(x1));i++)n+=A8[i+nx*(k+nz*j)];return n},
    top(x,z){const i=Math.floor((x-F.x0)/c),k=Math.floor((z-F.z0)/c);return i<0||k<0||i>=nx||k>=nz?0:T[i+nx*k]},
    mass(y0,y1){let a=99,b=-99,d=99,e=-99,h=0;for(let j=Math.floor(y0/c);j<Math.min(ny,y1/c);j++)for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)if(A8[i+nx*(k+nz*j)]){a=Math.min(a,i);b=Math.max(b,i);d=Math.min(d,k);e=Math.max(e,k);h=j}return{x0:F.x0+a*c,x1:F.x0+(b+1)*c,z0:F.z0+d*c,z1:F.z0+(e+1)*c,h:(h+1)*c}}};return V}
  const frei=(V,x0,x1,y0,y1,z0,z1)=>V.zahl(Math.min(x0,x1),Math.max(x0,x1),y0,y1,Math.min(z0,z1),Math.max(z0,z1))===0;
@@ -632,9 +632,32 @@ diffuseColor.rgb*=col;`)};
   if(H>2.6){const tz=(x,z)=>V.top(x,z);let L=null;const pr=(f,lo,hi,ac)=>{for(const w of ac){let pk=lo,py=0;for(let u=lo;u<=hi;u+=.12){const t=f(u,w);if(t>py+.02){py=t;pk=u}}const e=hi-.22,ey=f(e,w),m=(pk+e)/2+.12,my=f(m,w),glatt=[-.3,.3].every(k=>Math.abs(f(m,w+k)-my)<.2)&&[.25,.5,.75].every(k=>{const u=e+(pk+.35-e)*k;return Math.abs(f(u,w)-(ey+(py-.2-ey)*k))<.3});if(py-ey>.7&&hi-pk>.8&&glatt)return{pk,py,e,ey,w}}};
    const dz=E.z1-E.z0,dx=E.x1-E.x0;L=pr((u,w)=>tz(w,u),E.z0,E.z1,[.72,.28,.6,.4].map(k=>E.x0+dx*k));const quer=!!L;if(!L)L=pr(tz,E.x0,E.x1,[.68,.5,.35].map(k=>E.z0+dz*k));
    if(L){const n=Math.hypot(L.e-L.pk,L.py-L.ey),nu=(L.py-L.ey)/n*.16,ny=(L.e-L.pk)/n*.16,a=[L.e+nu,L.ey+ny],q=[L.pk+.35+nu,L.py-.35*(L.py-L.ey)/(L.e-L.pk)+ny],pt=(t,s)=>{const u=a[0]+(q[0]-a[0])*t,y=a[1]+(q[1]-a[1])*t;return quer?[L.w+s,y,u]:[u,y,L.w+s]};for(const s of[-.22,.22])stamm(B,...pt(0,s),...pt(1,s),.042,1);const m=Math.round(n/.36);for(let i=1;i<m;i++)stamm(B,...pt(i/m,-.27),...pt(i/m,.27),.028,i)}}
-  if(o.lager!==0)baustelle(B,V,E,gross)}
+  if(o.lager!==0)baustelle(B,V,E,gross,o)}
+ /* ROHBAU: Vergleicht die jetzige mit der nächsten Stufe. Wo etwas Neues hinkommt, steht schon das frische Balkenwerk in der späteren Form */
+ const balken=(B,a,b,q=.075,i=0)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dx,dy,dz);if(L<.05)return;const g=new THREE.BoxGeometry(q*2,L+q,q*2),m=new THREE.Matrix4(),y=new THREE.Vector3(dx/L,dy/L,dz/L),x=Math.abs(y.y)>.95?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0).cross(y).normalize(),z=x.clone().cross(y).normalize();x.crossVectors(y,z).normalize();m.makeBasis(x,y,z);g.applyMatrix4(m);B.g(g,C.wd,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,0,0,0,1,1,1,[[1.34,1.3,1.3],[1.26,1.2,1.16],[1.4,1.36,1.38]][((i%3)+3)%3])};
+ function rohbau(B,V0,V1){const{nx,nz,c,F}=V1,neu=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),X=i=>F.x0+(i+.5)*c,Z=k=>F.z0+(k+.5)*c,G=[];
+  for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){const t=V1.T[i+nx*k];if(t>1.5&&t-V0.T[i+nx*k]>.55)neu[i+nx*k]=1}
+  // schmale Ränder weg (Dachüberstände, Rinnen), dann zusammenhängende Stücke suchen
+  const kern=(i,k)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const x=i+a,z=k+b;if(x<0||z<0||x>=nx||z>=nz||!neu[x+nx*z])return 0}return 1},K=new Uint8Array(nx*nz);for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)K[i+nx*k]=kern(i,k);
+  for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){if(!K[i+nx*k]||seen[i+nx*k])continue;const st=[[i,k]],q={i0:i,i1:i,k0:k,k1:k,n:0,M:new Set()};seen[i+nx*k]=1;while(st.length){const[a,b]=st.pop();q.n++;q.M.add(a+nx*b);q.i0=Math.min(q.i0,a);q.i1=Math.max(q.i1,a);q.k0=Math.min(q.k0,b);q.k1=Math.max(q.k1,b);for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=a+u,z=b+v;if(x>=0&&z>=0&&x<nx&&z<nz&&K[x+nx*z]&&!seen[x+nx*z]){seen[x+nx*z]=1;st.push([x,z])}}}if(q.n*c*c>.9&&(q.i1-q.i0)*c>.7&&(q.k1-q.k0)*c>.5)G.push(q)}
+  let pf=0;const hoch=[],E1=V1.mass(1.15,12),klein=E1.x1-E1.x0<5,dick=klein?.048:.07,eps=klein?.2:.34;
+  for(const q of G){const lin=(quer)=>{const a0=quer?q.k0:q.i0,a1=quer?q.k1:q.i1,L=(a1-a0)*c,n=Math.max(1,Math.round(L/1.5));
+     for(let m=0;m<=n;m++){const a=Math.round(a0+(a1-a0)*m/n),P=[];const b0=quer?q.i0:q.k0,b1=quer?q.i1:q.k1;let lauf=[];
+      const fertig=()=>{if(lauf.length*c>.5){// auf wenige gerade Balken vereinfachen
+        const R=[];const dp=(u,v)=>{let w=0,mm=-1;for(let e=u+1;e<v;e++){const t=(e-u)/(v-u),d=Math.abs(lauf[e][1]-(lauf[u][1]+(lauf[v][1]-lauf[u][1])*t));if(d>w){w=d;mm=e}}if(w>eps&&v-u>3){dp(u,mm);dp(mm,v)}else R.push([lauf[u],lauf[v]])};dp(0,lauf.length-1);R.forEach(([u,v],e)=>{const hz=Math.hypot(u[0]-v[0],u[2]-v[2]);if(hz>.2&&Math.abs(u[1]-v[1])<hz*1.9)balken(B,u,v,dick,m+e)});
+        for(const e of[lauf[0],lauf[lauf.length-1]])P.push(e);if(lauf.length*c>3.2)P.push(lauf[lauf.length>>1])}lauf=[]};
+      for(let b=b0;b<=b1;b++){const x=quer?b:a,z=quer?a:b;if(q.M.has(x+nx*z)){const y=V1.T[x+nx*z]-.12;lauf.push([X(x),y,Z(z)]);if(!hoch[0]||y>hoch[1])hoch.splice(0,3,X(x),y,Z(z))}else fertig()}fertig();
+      if(quer)for(const p of P){// Pfosten bis zum Boden oder bis auf das, was schon steht
+        const u=V0.top(p[0],p[2]);if(p[1]-u<(u>.4?1.1:.5)||pf>26)continue;balken(B,[p[0],Math.max(-.05,u-.05),p[2]],p,dick*1.1,pf++);if(p[1]-u>1.6&&m<n&&m%2===0){const w=Math.min(1.1,(a1-a0)*c/n*.8),yy=p[1]-.15;const x2=p[0],z2=p[2]+w;if(q.M.has(Math.round((x2-F.x0)/c-.5)+nx*Math.round((z2-F.z0)/c-.5)))balken(B,[p[0],yy-w,p[2]],[x2,yy,z2],.05,pf)}}}};lin(true);lin(false)}
+  return{n:G.length,hoch:hoch.length?hoch:null}}
+ // Richtkranz: grüner Kranz mit bunten Bändern auf einer Stange, weht über der höchsten Ausbaustufe
+ function richtkranz(B,x,y,z,s=1){stamm(B,x,y-.4,z,x,y+1.25*s,z,.045,1);const yy=y+.82*s;B.g(new THREE.TorusGeometry(.36*s,.1*s,7,16),C.lf,x,yy,z,Math.PI/2,0,0,1,1,1,[.72,.95,.7]);for(let i=0;i<8;i++){const a=i*Math.PI/4;B.orb(.06*s,[C.rd,C.st,C.wh][i%3],x+Math.cos(a)*.38*s,yy+.07*s,z+Math.sin(a)*.38*s,1,1,1,1.1,6);if(i%2===0)stamm(B,x+Math.cos(a)*.36*s,yy,z+Math.sin(a)*.36*s,x,y+1.2*s,z,.014,0);
+   B.boxC(.075*s,.62*s,.015,[C.rd,C.wh,C.gn,C.st][i%4],x+Math.cos(a)*.38*s,yy-.38*s,z+Math.sin(a)*.38*s,.12*Math.sin(a),-a,.1*Math.cos(a),1.08,.005)}B.orb(.07*s,C.st,x,y+1.3*s,z,1,1,1,[1.15,.92,.38],8)}
+ function holzVorrat(B,x,z,s=-1){// Rundhölzer mit Keil und Nageleimer
+  for(let i=0;i<6;i++){const e=i<3?0:i<5?1:2,u=(i<3?i:i<5?i-2.5:1)*.25;B.cylC(.12,.12,1.3,C.wd,x+s*.75,.12+e*.21,z-.2+u,0,0,Math.PI/2,9,RH[i%3]);for(const q of[-1,1])B.cylC(.095,.095,.02,C.wd,x+s*.75+q*.65,.12+e*.21,z-.2+u,0,0,Math.PI/2,9,[1.42,1.38,1.4])}
+  B.cyl(.17,.13,.26,C.sl,x+s*.35,0,z+.78,10,[.9,.95,1]);for(let i=0;i<4;i++)B.cylC(.012,.012,.2,C.dk,x+s*.35+(i-1.5)*.05,.3,z+.78+(i%2)*.06,.3*(i%2?1:-1),0,.2*(i-1.5),4,1.4)}
  // Material und Wimpelseil: steht nur, wo Platz ist
- function baustelle(B,V,E,gross){const z=E.z1+.55,plz=(x,w,d)=>frei(V,x-w/2,x+w/2,.3,1.3,z-d/2,z+d/2);if(plz(E.x1+1.3,1.9,.8))baustoff(B,E.x1+.1,E.z1+.35,1,gross);if(plz(E.x0-.9,1.4,.8))ziegelKuebel(B,E.x0-.2,E.z1+.2,-1);
+ function baustelle(B,V,E,gross,o={}){const z=E.z1+.55,plz=(x,w,d)=>frei(V,x-w/2,x+w/2,.3,1.3,z-d/2,z+d/2);if(plz(E.x1+1.3,1.9,.8))baustoff(B,E.x1+.1,E.z1+.35,1,gross);if(plz(E.x0-.9,1.4,.8))(o.holz?holzVorrat:ziegelKuebel)(B,E.x0-.2,E.z1+.2,-1);if((o.ziel||3)<3)return;
   const zz=E.z1+1.25,x0=E.x0-.3,x1=E.x1+.3;pflock(B,x0,zz);pflock(B,x1,zz);if(x1-x0>5.5){const m=(x0+x1)/2;pflock(B,m,zz);wimpelSeil(B,x0,zz,m,zz);wimpelSeil(B,m,zz,x1,zz,.72,1)}else wimpelSeil(B,x0,zz,x1,zz)}
  // B: Baustelle ohne Gerüst, nur Leitern an Wand und Dachkante
  function offeneBaustelle(B,V){const E=V.mass(1.15,12),gross=E.h>4.9;seed(42);for(const[u,ab]of[[.18,.4],[.82,.4],[.3,.4],[.7,.4],[.18,1.1],[.82,1.1],[.3,1.1],[.7,1.1]]){const x=E.x0+(E.x1-E.x0)*u;let y=0;for(let q=Math.min(4.2,E.h*.8);q>.9;q-=.12)if(!frei(V,x-.25,x+.25,q-.12,q,E.z1-.3,E.z1)){y=q;break}if(y<1.3)continue;if(!frei(V,x-.3,x+.3,ab,Math.max(ab,y-.3),E.z1+.05,E.z1+.9))continue;leiter(B,x,0,E.z1+.95,y+.1,E.z1+.1,.22);break}
@@ -1508,7 +1531,7 @@ diffuseColor.rgb*=col;`)};
 
  /* ---------- FESTE OBJEKTE OHNE ZUSTAND (Wald, Wegweiser, Brett, Deko aus LAYOUT) ---------- */
  // AUFTRAGSBRETT mit Zetteln
-/* AUFTRAGSBRETT IN STUFEN: Ruine · 1 Bretter an zwei Pfählen (2 Zettel) · 2 Brett mit Holzdach (3) · 3 Ziegeldach und Briefkasten (4) · 4 Klinkersockel mit Blumen (5) · 5 Auftragslaube mit Glocke (6) */
+ /* AUFTRAGSBRETT IN STUFEN: Ruine · 1 Bretter an zwei Pfählen (2 Zettel) · 2 Brett mit Holzdach (3) · 3 Ziegeldach und Briefkasten (4) · 4 Klinkersockel mit Blumen (5) · 5 Auftragslaube mit Glocke (6) */
  function zettel(b,x,y,z,i,k=1){const w=.5*k,h=.62*k,rz=((i*37)%7-3)*.022,t=[[1,.97,.86],[1,.99,.95],[.98,.92,.76]][i%3];
   b.boxC(w,h,.025,C.wh,x,y,z,-.03,0,rz,t);const D=[[C.rd,1],[C.st,[1.05,.6,.2]],[C.gn,1.15],[C.st,1.1],[C.rd,TI.pink],[C.gl,TI.blue]][i%6];
   b.orb(.085*k,D[0],x-.0*w,y+.1*k,z+.02,1,1,.35,D[1],9);for(let q=0;q<3;q++)b.boxC(w*(q===2?.4:.68),.028*k,.012,C.wd2,x-(q===2?.07:0),y-(.07+q*.075)*k,z+.017,0,0,rz,.9);b.orb(.045,i%2?C.st:C.rd,x,y+h*.42,z+.035,1,1,1,1,7)}
@@ -1560,7 +1583,7 @@ diffuseColor.rgb*=col;`)};
    if(L>=4){const z=L===5?.38:.2;for(const q of L===5?[-1,1]:[0]){const bw=L===5?1.05:2.2,x=q*.88;B.box(bw,.2,.24,C.gn,x,.54,z,0,1,.03);for(let i=0,m=Math.round(bw/.24);i<m;i++){const f=flor(i),xx=x-bw/2+.13+i*(bw-.26)/(m-1);B.orb(.12,C.lf,xx,.75,z,1,.75,1,SEA==='winter'?[.42,.68,.5]:LAUB(),7);B.orb(.07,f[0],xx+.02,.82+(i%2)*.04,z+.07,1,1,1,f[1],7)}}}
    // Laternen: 3 rechts, ab 4 beidseitig
    const LA=L===3?[1]:[-1,1];for(const q of LA){const x=q*(px+.3),y=ph-.75,z=L===5?.36:0;B.boxC(.34,.05,.05,C.dk,q*(px+.17),y+.68,z,0,0,0,1);lantern(B,x,y,z);X.fx.lamps.push({x,y:y+.2,z:z+.3})}
-   X.fx.pools.push({x:0,z:1.2,r:3});
+   xPool(X,0,1.2,3,.8);
    if(L===5){// Glockentürmchen auf dem First
     const y=ph+rise+.2,k=.68;B.box(.62*k,.14,.62*k,C.wd2,0,y,0,0,1,.02);for(const a of[-1,1])for(const c of[-1,1])B.box(.06,.52*k,.06,C.wh,a*.22*k,y+.12,c*.22*k);B.cone(.52*k,.42*k,C.rf,0,y+.66*k,0,4,1);B.cylC(.07*k,.17*k,.24*k,C.st,0,y+.44*k,0,0,0,0,12,[1.15,.92,.38]);B.orb(.06*k,C.st,0,y+1.12*k,0,1,1,1,[1.15,.92,.38],8);if(SEA==='winter')B.cone(.4*k,.3*k,C.wh,0,y+.84*k,0,4,[1.02,1.03,1.06])
     B.sub(px+.62,0,.3,0,b=>kuebel(b,0,0,3));if(SEA==='winter'||SEA==='herbst')for(const q of[-1,1])kranz(B,q*px,ph-1.15,.5,.2)}
@@ -1783,7 +1806,7 @@ diffuseColor.rgb*=col;`)};
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -1801,14 +1824,15 @@ diffuseColor.rgb*=col;`)};
  const hashId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
  const typeKey=o=>o.key||(o.type+(o.crop?':'+o.crop:''));
  function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
- function starsOf(o){try{const v=GAME.view(o.id);return(v&&v.stars)||1}catch(e){return 1}}
- const brettL=o=>globalThis.__BL??3;const geoKey=o=>(o.type==='brett'?'L'+brettL(o):'')+geoKey0(o)+'|'+SEA;
+ let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
+ function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
+ const geoKey=o=>geoKey0(o)+'|'+SEA;
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
   if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+'|v'+(hashId(o.id)%3);return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
-  switch(o.type){case'brett':bBrett(X,brettL(o));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
+  switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
    case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
@@ -1842,7 +1866,15 @@ diffuseColor.rgb*=col;`)};
  // Fertige Objekte werden je Kachel (30 m) und Material zu wenigen Meshes zusammengefasst (rebuildBatches);
  // eigene Meshes hat ein Objekt nur im Bau (Schnittebene + Gerüst).
  const vMass=(R,F)=>vermessen(['B','S','P'].map(k=>R.e.G[k]).filter(Boolean),F||{x0:-8.5,x1:8.5,z0:-7.5,z1:7.5});
- function geruestFuer(B,R,o){const ph=R.e.X.fx.pen&&R.e.X.fx.pen.house,F=ph&&{x0:ph.x-ph.w/2-1.4,x1:ph.x+ph.w/2+1.4,z0:ph.z-ph.d/2-1.2,z1:ph.z+ph.d/2+1.5},V=vMass(R,F),A=globalThis.__ART;if(A==='B')offeneBaustelle(B,V);else if(A==='Z')plane(B,V,{zaun:1,zelt:(o.state||'ok')==='bau',lager:ph?0:1});else if(A==='T')plane(B,V,{band:1});else massGeruest(B,V,{lager:ph?0:1});if(globalThis.__MESS){const g=B.geo(),W2=vermessen([g],V.F);let n=0,al=0;for(let j=5;j<V.ny;j++)for(let i=j*V.nx*V.nz;i<(j+1)*V.nx*V.nz;i++)if(W2.A8[i]){al++;if(V.A8[i]){n++;const w=V.nx*V.nz,q=i%w;(globalThis.__WO||(globalThis.__WO={}))[o.type+' '+[V.F.x0+(q%V.nx)*.12,j*.12,V.F.z0+(q/V.nx|0)*.12].map(v=>v.toFixed(0)).join()]=((globalThis.__WO||{})[o.type+' '+[V.F.x0+(q%V.nx)*.12,j*.12,V.F.z0+(q/V.nx|0)*.12].map(v=>v.toFixed(0)).join()]||0)+1}}globalThis.__MESS[o.type+' '+starsOf(o)]=[n,al];B.list.push(g)}}
+ const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3},STEIN={haus:3,lager:5,ofen:1,brett:3};
+ function geruestFuer(B,R,o){const up=imAusbau(o),da=R.e.X.fx.pen&&R.e.X.fx.pen.house,gs=e=>['B','S','P'].map(k=>e.G[k]).filter(Boolean);let N=null,S=starsOf(o);
+  if(up&&S<(VOLL[o.type]||0)){STPLUS=1;try{N=acquire(o)}finally{STPLUS=0}}
+  const H=[da,N&&N.X.fx.pen&&N.X.fx.pen.house].filter(Boolean),F=H.length?{x0:Math.min(...H.map(h=>h.x-h.w/2))-1.4,x1:Math.max(...H.map(h=>h.x+h.w/2))+1.4,z0:Math.min(...H.map(h=>h.z-h.d/2))-1.2,z1:Math.max(...H.map(h=>h.z+h.d/2))+1.5}:{x0:-9.5,x1:9.5,z0:-7.5,z1:7.5};
+  const V=vermessen(gs(R.e),F),ziel=up?S+1:1;let roh=null;if(N){const V1=vermessen(gs(N),F);roh=rohbau(B,V,V1);V.plus(V1)}
+  massGeruest(B,V,{lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
+  if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
+   const E=V.mass(1.15,12);let b=null;for(let x=E.x0+.4;x<E.x1-.4;x+=.12)for(let z=E.z0+.4;z<E.z1-.4;z+=.12){const t=V.top(x,z)-Math.abs(x-(E.x0+E.x1)/2)*.02-Math.abs(z-E.z1)*.45;if(!b||t>b[1])b=[x,t,z]}if(b)richtkranz(B,b[0],V.top(b[0],b[2]),b[2],da||o.type==='brett'||o.type==='stand'?.7:1.35)}
+  release(N)}
  const bauSteg=(B,o)=>{const br=o.type==='bruecke';if(br){bauWasser(B,-2.6,2.6,1.2,[.2,.02,2.7]);baustoff(B,2.6,2.6,1,1)}else{bauWasser(B,-1.7,1.2,.75,[-.75,.02,2.15]);baustoff(B,.9,1.5,1,1)}};
  const imAusbau=o=>{if((o.state||'ok')!=='ok')return false;try{const v=GAME.view(o.id);return!!(v&&v.upgrading)}catch(e){return false}};
  function updRec(R,o){const M=W.mats,st=o.state||'ok',key=geoKey(o);R.o=o;
@@ -2421,7 +2453,7 @@ diffuseColor.rgb*=col;`)};
     Unsichtbare Trefferkästen je Objekt (nicht in der Szene) + addPickable (Figuren). 'pick' {id} oder 'ground' {area,x,z}. */
  const HITS=[],PICK=[],ANCH={},HL={id:null,t:0,obj:null,sx:1,sz:1};
  // Trefferkästen + Anker aus der aktuellen Objektliste (bei jeder Objektänderung neu)
- function anchorY(o){return o.type==='haus'||o.type==='lager'?(o.state==='ruine'?o.h-1.2:o.h+.2):PEN[o.type]?3:o.type==='feld'?1.5:(o.h||1)+.5}
+ function anchorY(o){return o.type==='haus'||o.type==='lager'?(o.state==='ruine'?o.h-1.2:o.h+.2):o.type==='brett'?(o.state==='ruine'?2.7:[2.7,3.4,3.9,4,4.8][starsOf(o)-1]||3.9):PEN[o.type]?3:o.type==='feld'?1.5:(o.h||1)+.5}
  function rebuildHits(){for(const m of HITS)m.geometry.dispose();HITS.length=0;
   for(const o of objList()){if(!A[o.area])continue;let w=Math.max(o.w,1.6),d=Math.max(o.d,1.6),h=Math.max(o.h||1,1.2);if(o.type==='feld')h=1.3;if(o.type==='weg'){w=d=1.9;h=3}
    if(o.type==='angel'){w=3.2;d=1.8;h=1.2}const R=REC[o.id],pen=R&&R.fx&&R.fx.pen;if(pen)h=1.1;if(o.type==='haus'||o.type==='lager')h=o.state==='ruine'?Math.min(h,6):h;
@@ -2499,12 +2531,13 @@ diffuseColor.rgb*=col;`)};
  /* ---------- NACHBEARBEITUNG (nur „hoch“): dezentes Bloom + leichte Vignette, kein SSAO (AO steckt in Vertex-Farben + Bodenmaske) */
  const POST={comp:null,loading:false,bloom:null};
  const VIGN={uniforms:{tDiffuse:{value:null},uStr:{value:.3}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform sampler2D tDiffuse;uniform float uStr;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;c.rgb*=1.-uStr*smoothstep(.15,.8,dot(d,d)*2.);gl_FragColor=c;}'};
+  fragmentShader:'uniform sampler2D tDiffuse;uniform float uStr;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);if(any(isnan(c))||any(isinf(c)))c=vec4(0.,0.,0.,1.);vec2 d=vUv-.5;c.rgb*=1.-uStr*smoothstep(.15,.8,dot(d,d)*2.);gl_FragColor=c;}'};
  async function setPost(on){if(!on){if(POST.comp){POST.comp.passes.forEach(p=>p.dispose&&p.dispose());POST.comp.renderTarget1.dispose();POST.comp.renderTarget2.dispose();POST.comp=null}return}
   if(POST.comp||POST.loading)return;POST.loading=true;
   try{const[a,b,c,d,e]=await Promise.all(['EffectComposer','RenderPass','UnrealBloomPass','ShaderPass','OutputPass'].map(n=>import(`three/addons/postprocessing/${n}.js`)));
    if(QS[Q.lvl].post&&!POST.comp){const rt=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4});const cp=new a.EffectComposer(W.renderer,rt);
-    cp.addPass(new b.RenderPass(W.scene,W.camera));POST.bloom=new c.UnrealBloomPass(new THREE.Vector2(256,256),.22,.35,.86);cp.addPass(POST.bloom);cp.addPass(new d.ShaderPass(VIGN));cp.addPass(new e.OutputPass());POST.comp=cp;resize()}}
+    cp.addPass(new b.RenderPass(W.scene,W.camera));POST.bloom=new c.UnrealBloomPass(new THREE.Vector2(256,256),.22,.35,.86);{// Sicherheitsnetz: Ein kaputter Bildpunkt (keine Zahl) darf nicht ins Leuchten, sonst wird daraus ein großes dunkles Rechteck
+     const m=POST.bloom.materialHighPassFilter;m.fragmentShader=m.fragmentShader.replace('float v = luminance','if(any(isnan(texel))||any(isinf(texel)))texel=vec4(0.,0.,0.,1.);\nfloat v = luminance');m.needsUpdate=true}cp.addPass(POST.bloom);cp.addPass(new d.ShaderPass(VIGN));cp.addPass(new e.OutputPass());POST.comp=cp;resize()}}
   catch(err){console.warn('Nachbearbeitung nicht verfügbar',err)}POST.loading=false}
  function resize(){const r=W.renderer,cv=r.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;r.setSize(w,h,false);W.camera.aspect=w/h;W.camera.updateProjectionMatrix();
   if(POST.comp){POST.comp.setPixelRatio(Q.pr);POST.comp.setSize(w,h);if(POST.bloom)POST.bloom.resolution.set(w/2,h/2)}defaultInset();INS.cur=INS.want;applyOffset();camLimits();clampT();placeCam();fitShadow(true)}

@@ -5,7 +5,7 @@
 const LAYOUT=(()=>{
  const W=220,D=-220;   // Mitte des Waldgebiets bzw. des Dorfs in x
  const areas={
-  hof:{name:'Hof',bounds:[-60,60,-48,48],cam:[1.5,-5],spawn:[1.5,-5.8]},
+  hof:{name:'Hof',bounds:[-60,60,-48,48],cam:[1.5,-5],spawn:[3.6,-6.4]},
   wald:{name:'Wald',bounds:[W-36,W+36,-36,36],cam:[W,6],spawn:[W,29]},
   dorf:{name:'Hövelkamp',bounds:[D-50,D+50,-46,46],cam:[D,1],spawn:[D,2.6]}};
  const o=(id,type,area,x,z,w,d,h,stand,extra={})=>({id,type,area,x,z,rot:0,w,d,h,stand,lv:1,...extra});
@@ -13,7 +13,7 @@ const LAYOUT=(()=>{
   // Hof – feste Objekte, teils als Ruine (ruin:true → zuerst reparieren)
   o('haus','haus','hof',-6,-16,10,8,8,[-6,-10.6],{name:'Kotten',ruin:true}),
   o('lager','lager','hof',9,-16,9,8,8,[9,-10.8],{name:'Scheune',ruin:true}),
-  o('brett','brett','hof',2,-9.6,2.8,.8,2.8,[2,-7.6],{name:'Auftragsbrett'}),
+  o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-.7,-3.4],{name:'Auftragsbrett',ruin:true}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
@@ -45,12 +45,14 @@ const LAYOUT=(()=>{
  // Bauflächen (Rechtecke x0,x1,z0,z1); Feinprüfung über WORLD.buildable
  const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:18,x1:40,z0:-24,z1:-11}];
  // Hier wächst später etwas: links am Kotten der Anbau (Stufe 4), neben dem Angelsteg das Häuschen (Stufe 5)
- const frei=[{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'}];
+ const frei=[{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'},
+  {area:'hof',x0:-3.4,x1:2.5,z0:-6.5,z1:-2.5,why:'Hier steht das Auftragsbrett.'}];
  // Wege (Pättkes): Polylinien mit Breite
  const paths=[
   {area:'hof',w:3.2,pts:[[-5,40],[-5,-8]]},
   {area:'hof',w:4,pts:[[-12,-8.5],[15,-8.5]],kind:'hofplatz'},
   {area:'hof',w:2.6,pts:[[2,-10.5],[2,-24],[1.6,-36],[2,-48]]},
+  {area:'hof',w:2.2,pts:[[-4.2,-3.5],[1,-3.5]]},   // kleiner Vorplatz am Auftragsbrett
   {area:'hof',w:2.4,pts:[[-6.5,2.8],[-22,2.8],[-22,7]]},
   {area:'hof',w:2.4,pts:[[-3.5,14.2],[17,14.2],[17,-6.5]]},
   {area:'hof',w:2.2,pts:[[-3.5,35.4],[5,35.4]]},
@@ -72,7 +74,7 @@ const LAYOUT=(()=>{
  const ponds=[{area:'wald',x:W-12,z:-24,r:4.2},{area:'hof',x:-41,z:-12,r:5.2}];
  // Orte für Nachbarn und Deko (feste Namen, siehe TEAM_SPEC 12.3)
  const spots={
-  brett:{area:'hof',x:2,z:-7.4,face:Math.PI},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
+  brett:{area:'hof',x:-.7,z:-3.4,face:Math.PI},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
   kunde:{area:'hof',x:5,z:40.4,face:Math.PI},feld:{area:'hof',x:-2.8,z:6,face:-Math.PI/2},bach:{area:'hof',x:-21.5,z:1,face:-Math.PI/2},
   hof:{area:'hof',x:8,z:-8.6,face:0},bildstock:{area:'hof',x:-9,z:38.2,face:0},west:{area:'hof',x:-59,z:42},ost:{area:'hof',x:59,z:42},
   tuer_heinz:{area:'hof',x:47.6,z:-2.2,face:0},heinz_garten:{area:'hof',x:42,z:-12.5,face:Math.PI/2},

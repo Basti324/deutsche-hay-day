@@ -75,6 +75,9 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  ok(E.CHARS.log.includes('do bauen')&&G.view('haus').state==='bau'&&S.coins===c0-30&&S.energy===e0-3,"hämmert ('bauen'), Bau läuft, 30 Taler/3 Energie");
  adv(E,31);ok(G.view('haus').state==='ok','Kotten fertig');
  await wood(E,4);r=G.enqueue('lager','reparieren');ok(r.ok,'Scheune reparieren');await drain(E);G.dev.finishBuild();ok(G.cap().max===100,'Scheune fasst 100');
+ ok(G.view('brett').state==='ruine'&&G.orders().length===0,'Auftragsbrett ist eine Ruine, keine Aufträge');
+ await wood(E,2);r=G.enqueue('brett','reparieren');ok(r.ok,'Auftragsbrett reparieren');await drain(E);G.dev.finishBuild();
+ ok(G.view('brett').state==='ok'&&G.orders().length===2&&G.orders()[0].from==='heinz'&&!G.orders()[1].wait,'Brett steht: 2 Aufträge hängen');
 
  console.log('\n5) Schlafen');
  toH(E,15);ok(!G.canSleep().ok,'15 Uhr: '+G.canSleep().why);
@@ -162,6 +165,16 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  for(const x of G.project('kneipe').items)G.dev.give(x.item,x.need);r=G.projectGive('kneipe');G.dev.finishBuild();ok(G.project('kneipe').done,'„Linde“ wieder offen');
  check(E,'Tagespläne nach den Projekten');
 
+ console.log('\n14b) Ausbau: so lange keine Produktion');
+ {G.dev.setLevel(9);G.dev.coins(9000);G.dev.give('holz',60);toH(E,8);const kk=buyAt(E,'huehner');const id=(kk.ok?kk.id:G.objects().find(o=>o.type==='huehner').id),so=S.obj[id];if(!so.tiere)G.buyTier('t_huhn',id);so.n=99;so.stars=1;so.ready=0;so.acc=0;so.last=E.CORE.now();
+  r=G.upgrade(id);const dauer=r.time;ok(r.ok&&G.card(id).upgrade.busy&&/Pause/.test(G.card(id).status),'Hühnerhof im Ausbau: '+G.card(id).status);
+  adv(E,dauer-2);ok(so.up&&so.ready===0&&so.acc===0,'während des Ausbaus keine Eier ('+dauer+' s)');adv(E,3);ok(!so.up&&so.stars===2&&so.acc<=3000,'Ausbau fertig, Eier zählen erst ab jetzt');toH(E,9);so.ready=0;so.acc=0;so.last=E.CORE.now();adv(E,E.DATA.types.huehner.every+1);ok(G.view(id).ready>0,'danach legen sie wieder');
+  so.up=3;so.ub=E.CORE.now();so.ue=so.ub+60000;so.ready=1;G.update(.6);for(const k in S.inv)if(S.inv[k]>5)S.inv[k]=5;r=G.enqueue(id,G.card(id).actions[0].key);ok(r.ok,'fertige Eier kann man im Ausbau noch holen');await drain(E);G.dev.finishBuild();G.update(.6);
+  const of=G.objects().find(o=>o.type==='ofen'),oo=S.obj[of.id];if(oo.rec){oo.rec=null;oo.end=0}oo.stars=1;oo.n=99;G.dev.give('weizen',8);G.dev.give('holz',5);G.dev.energy(60);r=G.enqueue(of.id,'backen:brot');await drain(E);const rest=G.card(of.id).left;r=G.upgrade(of.id);adv(E,r.time-2);const r2=Math.round(oo.rest/1000);ok(Math.abs(r2-rest)<=2&&G.view(of.id).busy,'Backhaus: der Teig wartet ('+rest+' s, nach dem Ausbau noch '+r2+' s)');
+  adv(E,3);ok(oo.stars===2&&oo.end>E.CORE.now(),'danach backt er weiter');adv(E,rest+2);ok(G.view(of.id).ready,'und wird fertig');G.enqueue(of.id,'holen');await drain(E);
+  oo.up=3;oo.ub=E.CORE.now();oo.ue=oo.ub+60000;ok(!G.enqueue(of.id,'backen:brot',{silent:true}).ok&&!oo.rec,'im Ausbau kann man nicht backen');G.dev.finishBuild();G.update(.6);
+  const an=S.obj.angel;an.cd=0;if(an.st==='ok'){an.up=2;an.ub=E.CORE.now();an.ue=an.ub+60000;ok(!G.enqueue('angel','angeln',{silent:true}).ok,'im Ausbau kann man nicht angeln');G.dev.finishBuild();G.update(.6)}}
+
  console.log('\n15) Wahl, Bürgermeister, Investitionen, Gemeindekasse');
  for(const x of E.STORY.scenes)if(x.chapter<6)S.story.seen[x.id]=1;await scenesDone(E);
  ok(G.election().phase==='keine','Lv 9: noch keine Wahl');G.dev.setLevel(10);G.update(.6);
@@ -241,7 +254,10 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   ok(g.S.lv===T.DATA.maxLv&&g.S.placed.length===0&&g.objects().every(o=>o.state==='ok'),'Testhof: höchstes Level, leer, nichts kaputt');
   const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>(i.vieh||!i.locked)&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
   const r=[];for(const k of['huehner','kuehe','schweine','trueffel','ofen','trueffel']){const b=buyAt(T,k,r.length%4,false);r.push(b.ok)}g.update(.6);ok(r.every(Boolean)&&g.objects().every(o=>o.state==='ok'),'alle Ställe gekauft, auch zweimal');
-  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).upgrading&&g.view(k1.id).stars===1,'Ausbau: Baustelle läuft');g.dev.finishBuild();g.update(.6);ok(g.view(k1.id).stars===2,'Ausbau fertig');for(let i=0;i<3;i++)g.buyTier('t_kuh',k1.id);ok(g.view(k1.id).count===3,'3 Kühe auf Stufe 2');g.adminDo.stufe(k1.id,-1);ok(g.view(k1.id).stars===1&&g.view(k1.id).count===2,'Stufe runter: 2 Kühe passen noch');ok(g.stall().max===5,'Hofladen Stufe 1: 5 Plätze');for(let i=0;i<4;i++)g.adminDo.stufe('stand',1);ok(g.stall().max===9&&g.card('stand').stars===5,'Hofladen Stufe 5: 9 Plätze');const nO=g.objects().length;ok(g.remove(k1.id).ok&&g.objects().length===nO-1,'Entfernen geht im Testhof');
+  const k1=g.objects().find(o=>o.type==='kuehe'),up=g.upgrade(k1.id);g.update(.6);ok(up.ok&&g.view(k1.id).upgrading&&g.view(k1.id).stars===1,'Ausbau: Baustelle läuft');g.dev.finishBuild();g.update(.6);ok(g.view(k1.id).stars===2,'Ausbau fertig');for(let i=0;i<3;i++)g.buyTier('t_kuh',k1.id);ok(g.view(k1.id).count===3,'3 Kühe auf Stufe 2');g.adminDo.stufe(k1.id,-1);ok(g.view(k1.id).stars===1&&g.view(k1.id).count===2,'Stufe runter: 2 Kühe passen noch');ok(g.stall().max===5,'Hofladen Stufe 1: 5 Plätze');
+  ok(g.orders().length===2,'Auftragsbrett Stufe 1: 2 Aufträge');for(let i=0;i<4;i++)g.adminDo.stufe('brett',1);g.update(.6);ok(g.orders().filter(o=>!o.wait).length===6&&g.view('brett').stars===5,'Auftragsbrett Stufe 5: 6 Aufträge hängen');for(let i=0;i<5;i++)g.adminDo.stufe('brett',-1);ok(g.orders().length===0&&g.view('brett').state==='ruine','Brett als Ruine: keine Aufträge');g.adminDo.stufe('brett',1);
+  {const alt=JSON.parse(JSON.stringify(N.GAME.S));delete alt.brettNeu;alt.obj.brett={stars:1,n:0};alt.savedAt=1;alt.orders=[0,1,2,3].map(i=>({id:'x'+i,slot:i,from:'heinz',items:{weizen:1},coins:5,xp:2,hearts:1,note:''}));const sb=makeStore();sb.setItem('hof2-spielstand',JSON.stringify(alt));const B=boot(sb);await B.GAME.init(null,'normal');ok(B.GAME.card('brett').stars===3&&B.GAME.orders().map(o=>o.id).join()==='x0,x1,x2,x3','alter Spielstand: Brett Stufe 3, alle 4 Aufträge bleiben');
+   alt.placed=[{id:'p90',key:'feld',x:0,z:-4,rot:0},{id:'p91',key:'feld',x:12,z:2.5,rot:0}];alt.pseq=99;delete alt.platz4;const sc=makeStore();sc.setItem('hof2-spielstand',JSON.stringify(alt));const C2=boot(sc);await C2.GAME.init(null,'normal');C2.GAME.update(.6);const f=C2.GAME.objects().find(o=>o.id==='p90'),h=C2.GAME.objects().find(o=>o.id==='p91');ok(f&&(f.x!==0||f.z!==-4)&&C2.GAME.canPlace('p90',f.x,f.z,f.rot).ok&&h.x===12,'Feld auf dem neuen Platz vom Auftragsbrett rückt zur Seite ('+f.x+', '+f.z+')')}for(let i=0;i<4;i++)g.adminDo.stufe('stand',1);ok(g.stall().max===9&&g.card('stand').stars===5,'Hofladen Stufe 5: 9 Plätze');const nO=g.objects().length;ok(g.remove(k1.id).ok&&g.objects().length===nO-1,'Entfernen geht im Testhof');
   for(const z of['winter','sommer','fruehling','herbst']){const v=T.CORE.now();g.adminDo.season(z);if(T.CORE.time().season!==z||T.CORE.now()<v)ok(false,'Sprung '+z)}g.adminDo.hour(23);ok(Math.floor(T.CORE.time().h)===23&&T.CORE.time().season==='herbst','Jahreszeit und Uhrzeit springen');
   g.dev.save();ok(sa.getItem('hof2-spielstand')===vor&&!!sa.getItem('hof2-testhof'),'normaler Spielstand unberührt');
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}

@@ -514,6 +514,7 @@ body.win-open #toasts{top:auto;bottom:calc(var(--sb) + 14px)}
  #card{left:auto;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 12px);width:400px;border-radius:14px;max-height:calc(100vh - 112px - var(--st) - var(--sb));padding-bottom:14px}
  #card::after{bottom:6px;border-bottom:2px dashed rgba(163,38,43,.42);border-radius:9px}
  .board{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .board.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.board.b3,.board.b5,.board.b6{grid-template-columns:repeat(3,minmax(0,1fr))}
  .nbrs{grid-template-columns:repeat(3,minmax(0,1fr))}
  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
  .npcs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -526,6 +527,7 @@ body.win-open #toasts{top:auto;bottom:calc(var(--sb) + 14px)}
 }
 @media (min-width:700px) and (max-height:500px){
  .board{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .board.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.board.b3,.board.b5,.board.b6{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ord{min-height:170px}
  .fs-wrap{width:min(56vh,300px);top:54%}
  .dl-pt{width:170px}
