@@ -203,7 +203,7 @@ const LIFE=(()=>{
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
   if(snd.flock){snd.flock=0;for(let i=0;i<3;i++)tone(1900,1500,.12,.03,'sine',i*.3)}}
  function hooks(){addEventListener('pointerdown',()=>{audio();if(AC&&AC.state==='suspended')AC.resume()},{passive:true});
-  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
+  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',()=>play('pop'));CORE.on('job:done',()=>play('pop'));CORE.on('levelup',()=>play('level'));CORE.on('dialog',()=>play('talk'));CORE.on('scene',()=>play('talk'));CORE.on('sleep',()=>play('sleep'));
   CORE.on('coins',()=>{const n=performance.now();if(n-lastCoin>400){lastCoin=n;play('coin')}});CORE.on('objs',d=>{if(d&&d.added&&d.added.length&&d.added.length<3)play('build')});
   CORE.on('job:start',d=>{if(d&&/repar|bau/.test(d.kind||d.key||d.act||''))play('hammer')})}
  hooks();
