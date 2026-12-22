@@ -44,7 +44,7 @@ Noch nicht abgenommen:
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen)
+- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. weiter: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen. Liegt als Entwurf bereit
 - [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. „kannst du einbauen“, ist im Spiel, Urteil im Spiel steht aus)
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
@@ -155,7 +155,11 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Freundschaft und Herzen: wie man sie aufbaut, was jede Herzstufe freischaltet.
 
 ### Später
-15. **Mit anderen spielen** (Ideen von Bastian, 22.12.2026).
+15. **Klangkulisse und Musik** (22.12. gewünscht, bewusst weiter hinten).
+    - Klangkulisse: Vögel, Wind, Bach, Regen, Grillen bei Nacht, Tiere an ihren Gehegen, Geräusche bei Arbeit und Baustelle. Je nach Tageszeit, Wetter und Jahreszeit anders, näher dran lauter.
+    - Musik: ruhige eigene Stücke oder freie Lizenz, passend zu Tag, Nacht und Jahreszeit.
+    - Klang und Musik getrennt leiser stellen oder ausschalten.
+16. **Mit anderen spielen** (Ideen von Bastian, 22.12.2026).
     - Läden anderer Spieler: Jeder Spieler hat seinen Hofladen, andere auf der ganzen Welt können ihn durchstöbern und dort einkaufen.
     - Clans: Man gründet einen Clan oder tritt einem bei. Vorschläge: eigener Name und Wappen, gemeinsame Aufträge, sich gegenseitig mit Waren helfen.
     - Voraussetzungen: Konto für jeden Spieler, Spielstand auf einem Server im Internet (kostet laufend Geld), Schutz vor Schummeln, Regeln für Namen und Nachrichten, Datenschutz.
