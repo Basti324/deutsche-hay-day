@@ -37,7 +37,9 @@ Noch nicht abgenommen:
 - [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus
-- [ ] Gras, Blumenwiesen, Wege
+- [ ] Blumen in der Wildnis und Blumenwiesen (überarbeiten, passend zu den neuen Bäumen, je Jahreszeit)
+- [ ] Gras und Grasbüschel in der Wildnis (überarbeiten, je Jahreszeit)
+- [ ] Wege
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
 - [ ] Kühe, Schweine, Trüffelschweine
