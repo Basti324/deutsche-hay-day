@@ -74,7 +74,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
 | Backhaus | 1 | „schon mal sehr schön“, 22.12. abends mit Brottisch, Pflaster und Kräutern, Stufen noch zu bauen, 22.12. „sieht gut aus“ | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
-| Brücke, Angelsteg | 1 | Reparatur vorhanden | [ ] |
+| Brücke, Angelsteg | 1 | Reparatur vorhanden, Angelstelle soll mehrere Level bekommen (22.12.) | [ ] |
 
 ## Testhof
 Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Testhof hat einen eigenen Spielstand: Level 30, leerer Hof, alles im Shop kostet faktisch nichts und ist sofort fertig, Sprünge zu Jahreszeit, Tageszeit und Wetter, Uhr anhalten, Hof leeren. Nur im Testhof: Gebäude entfernen, Stufe rauf und runter, Tiere wegnehmen. Das ist ausdrücklich kein Feature des normalen Spiels. Neue Funktionen immer auch im Testhof ausprobierbar machen.
@@ -88,7 +88,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
-    - Mehr Stufen für die Scheune (22.12. gewünscht), Stufen für Kotten und Backhaus.
+    - Mehr Stufen für die Scheune (22.12. gewünscht), Stufen für die Angelstelle (22.12. gewünscht, Nutzen je Stufe zusammen mit Punkt 8), Stufen für Kotten und Backhaus.
     - Gebäudestufen fertig machen und besprechen: Ställe, Scheune und Hofladen haben jetzt sichtbare Stufen (siehe Gebäude-Abnahme). Gemeinsam festzulegen: endgültige Zahl der Stufen, Nutzen und Preis je Stufe (Ställe: Vorschlag 5 Stufen, 2 Tiere am Anfang und 1 mehr je Stufe; Trüffelschweinehof 3 Stufen, bewusst teuer: Gehege 2.500, erstes Tier 1.500 Taler, jedes weitere 1.000 mehr). Früheres Ziel war bis zu 20 Stufen mit kleinen Veränderungen und alle 5 Stufen einer großen. Offen: Stufen für Kotten und Backhaus, Aussehen beim Bauen und Verbessern.
     - Bauzeiten: festlegen, wie lange jedes Gebäude und jede Stufe dauert (am Anfang etwa 1 Minute, später immer länger), Abkürzen mit Diamanten, Anzeige am Gebäude.
     - Ausbaukosten: Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
@@ -111,7 +111,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
 8. **Brücke und Angeln** (22.12. gewünscht).
     - Brücke: was man mit ihr machen kann. Stand jetzt: Die Reparatur gibt Erfahrung und Freundschaft, sonst nichts. Bisherige Idee: Sie schaltet das Land hinter dem Bach frei (neue Baufläche, Teich). Generell jede Freischaltung so erklären, dass klar ist, was sie bringt.
-    - Angeln: wie es sich spielt und was man fängt. Stand jetzt: Angelsteg ab Level 3 reparieren, im richtigen Moment tippen, es gibt nur Forellen, danach kurze Pause. Vorschläge: mehrere Fischarten je Jahreszeit und Tageszeit, seltene Fänge, Stufen für den Steg, Fisch für Aufträge und Hofladen.
+    - Angeln: wie es sich spielt und was man fängt. Stand jetzt: Angelsteg ab Level 3 reparieren, im richtigen Moment tippen, es gibt nur Forellen, danach kurze Pause. Vorschläge: mehrere Fischarten je Jahreszeit und Tageszeit, seltene Fänge, Fisch für Aufträge und Hofladen. Fest gewünscht (22.12.): Die Angelstelle bekommt verschiedene Level, die man auch sieht. Vorschlag: morscher Steg, neuer Steg, längerer Steg mit Bank und Laterne, Angelhütte mit Boot; je Level mehr Fischarten, bessere Chancen und kürzere Pausen.
 9. **Neue Tiere und Haustiere.**
     - Weitere Nutztiere (Ideen am 22.12. bestätigt). Enten am Teich (Enteneier, Federn), Gänse (Federn, zu St. Martin gefragt), Schafe (Wolle, später Stricksachen), Ziegen (Ziegenmilch, Käse), Bienen (Honig, mehr Ertrag bei Blumen und Obstbäumen in der Nähe, Winterruhe), Kaninchen (Angorawolle), Truthahn, Esel oder Kaltblutpferd (zieht den Wagen, größere Lieferungen), Alpaka als Rarität. Mögliche Reihenfolge: Hühner, Kühe, Enten, Schweine, Schafe, Bienen, Ziegen, Gänse, Pferd, zuletzt Trüffelschweine. Trüffelschweine werden immer als letztes freigeschaltet (jetzt Level 20).
     - Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
