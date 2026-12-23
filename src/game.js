@@ -132,7 +132,10 @@ const GAME=(()=>{
  // TESTHOF (Admin): eigener Spielstand, höchstes Level, leerer Hof, alles kostet nichts und ist sofort fertig
  const KEYS={normal:'hof2-spielstand',admin:'hof2-testhof'};
  function peek(m){try{const s=JSON.parse(localStorage.getItem(KEYS[m]));return s&&s.v===VER&&s.obj&&s.played?{lv:s.lv,coins:s.coins,placed:(s.placed||[]).length,at:s.savedAt}:null}catch(e){return null}}
- function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st='ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ // „Wie am Anfang“ und „Alles aufgeräumt“ merken sich im Testhof getrennt, was gebaut wurde. So steht im verlassenen Hof nichts Gekauftes herum, und beim Zurückschalten ist alles wieder da
+ let WILD=false;
+ function ansicht(s){const k=WILD?'w':'n',a=s.ansicht||(s.ansicht={k:'n',w:[],n:[]});if(a.k!==k){a[a.k]=s.placed||[];s.placed=a[k]||[];a[k]=[];a.k=k}return s}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[]};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
  function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=eMax();S.eAt=now();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
@@ -158,11 +161,11 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[ADMIN?'admin':'normal'];if(ADMIN)d=null;
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[ADMIN?'admin':'normal'];if(ADMIN){d=null;try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}G.wild=WILD;
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
-  S=c[0]?fix(c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill()}
+  S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill()}
   CORE.setEpoch(S.epoch);buildObjs();
   const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
   tick(true);                                                     // Offline-Fortschritt nachrechnen
@@ -177,7 +180,7 @@ const GAME=(()=>{
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
   return S}
- function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
+ function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;if(ADMIN&&S&&S.ansicht){const L=S.ansicht[WILD?'n':'w']||[];s.ansicht[WILD?'n':'w']=L;s.pseq=S.pseq;for(const p of L)if(S.obj[p.id])s.obj[p.id]=S.obj[p.id]}adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
  // Gebiet der Spielfigur nach dem Laden wiederherstellen (erst im ersten update(), dann sind CHARS und WORLD bereit)
  function restoreArea(){restored=true;const a=S.area||'hof';if(!LAYOUT.areas[a])return;const p=apos();if(p&&p.area===a)return;
   const tr=LAYOUT.travel.find(x=>x.to===a),pt=tr?tr.arrive:(LAYOUT.areas[a].spawn||LAYOUT.areas[a].cam);
@@ -1186,6 +1189,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
   // Alles wie am ersten Tag (Ruinen) oder alles repariert; gekaufte Sachen und Stufen bleiben erhalten
   ruinen(an){if(!ADMIN)return;for(const o of OBJS)if(o.ruin){const s=S.obj[o.id];s.up=0;s.bs=s.be=0;s.st=an?'ruine':'ok';syncState(o)}markDirty();save()},
+  // Repariertes Beet auf der Startfläche: wird ein ganz normales Feld. false = wieder wegnehmen
+  beet(an,x,z){if(!ADMIN)return;const da=OBJS.find(o=>o.type==='feld'&&o.x===x&&o.z===z);if(!an){if(da)remove(da.id);return}if(da)return;const id='p'+(S.pseq++),p={id,key:'feld',x,z,rot:0};S.placed.push(p);const o=mkPlaced(p);OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,now(),true);so.st='ok';so.bs=so.be=0;syncState(o);refresh(id,true);emit('objs',{added:[id],removed:[],moved:[]});markDirty();save()},
   tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht

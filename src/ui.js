@@ -11,7 +11,9 @@ const UI=(()=>{
  /* ---------- HILFEN ---------- */
  const has=(o,f)=>!!o&&typeof o[f]==='function';
  function call(o,f,...a){if(!has(o,f))return undefined;try{return o[f](...a)}catch(e){console.error('UI →',f,e);return undefined}}
- const G=(f,...a)=>a[0]==='hundehuette'?(f==='card'?hhCard():f==='view'?{state:'ok'}:null):call(GAME,f,...a);
+ // Bauten, die es bisher nur im Testhof gibt: Hundehütte, Brunnen, kaputtes Beet
+ const TB={hundehuette:['Hundehütte','i-pfote'],brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={hundehuette:'huette',brunnen:'brunnen',beet:'beet'};
+ const G=(f,...a)=>TB[a[0]]?(f==='card'?tbCard(a[0]):f==='view'?{state:'ok'}:null):call(GAME,f,...a);
  const W=(f,...a)=>call(WORLD,f,...a);
  const pick=(...a)=>{for(const v of a)if(v!==undefined&&v!==null&&v!==''&&!(typeof v==='number'&&isNaN(v)))return v;return undefined};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,7 +40,7 @@ const UI=(()=>{
  const OB={map:null};
  function objList(){if(has(GAME,'objects')){const l=G('objects');if(Array.isArray(l))return l}return LAYOUT.objects}
  function objMap(){if(!OB.map){OB.map={};for(const o of objList())if(o&&o.id)OB.map[o.id]=o}return OB.map}
- const OBJ=id=>objMap()[id]||LAYOUT.byId[id]||(id==='hundehuette'?{id,type:'hundehuette',area:'hof',x:WORLD.huetteOrt[0],z:WORLD.huetteOrt[1],w:2.6,d:2.8,h:2.4,state:'ok'}:null);
+ const OBJ=id=>objMap()[id]||LAYOUT.byId[id]||(TB[id]?{id,type:id,area:'hof',state:'ok',...WORLD.bauOrt(id)}:null);
  function objState(id){const v=G('view',id);return(v&&v.state)||(OBJ(id)||{}).state||'ok'}
  const titleOf=id=>G('title',id)||(OBJ(id)||{}).name||id;
  function avatarArea(){const p=call(typeof CHARS!=='undefined'?CHARS:null,'avatarPos');return(p&&p.area)||WORLD.area||'hof'}
@@ -159,15 +161,17 @@ const UI=(()=>{
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="hund">Hund aussuchen</button><button type="button" class="btn-c" data-ad="hundalt">Alter Hofhund</button></div>`+row('Hundehütte','huette',[['1','Ruine'],['2','Baustelle'],['3','Fertig'],['0','Weg']],String(WORLD.huette()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="hund">Hund aussuchen</button><button type="button" class="btn-c" data-ad="hundalt">Alter Hofhund</button></div>`+row('Hundehütte','huette',[['1','Ruine'],['2','Baustelle'],['3','Fertig'],['0','Weg']],String(WORLD.huette()))+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
-  b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});hdSetz();
+  b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});hdSetz();
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
    if(k==='zu'){b.click();return}
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='huette'){store.set('hof2-testhuette',+v);WORLD.huette(+v);if(+v){const[x,z]=WORLD.huetteOrt;if(WORLD.area!=='hof')toast('Die Hundehütte steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(x,z)}else WORLD.focus(x-1,z+2)}if(!p.hidden)admRender();return}
-   if(k==='wild'){store.set('hof2-testwild',v==='1');store.set('hof2-testhuette',v==='1'?1:3);A.ruinen(v==='1');q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
+   if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
+   if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
+   if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z)}store.set('hof2-testwild',an);store.set('hof2-testhuette',an?1:3);store.set('hof2-testbrunnen',an?1:3);A.ruinen(an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
    if(k==='hundalt'){store.set(HDL,null);CHARS.setHund();return}
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
    if(k==='wahl'){GAME.save();location.href=location.pathname;return}
@@ -203,7 +207,7 @@ const UI=(()=>{
    return`<button type="button" class="flag ${x.claimed?'claimed':''}" data-i="${i}" aria-label="Tagesaufgabe: ${esc(x.label)}${claim?' – Belohnung abholen':done?' – erledigt':''}"><span class="fo"></span><span class="fi">${icon(x.icon||'flagge')}</span>${claim?'<b class="fnew">!</b>':done?`<span class="fchk">${ic('i-haken')}</span>`:''}</button>`}).join('')}
  // Warteschlange
  const RING='<svg class="ring" viewBox="0 0 52 52"><circle class="rb" cx="26" cy="26" r="23"/><circle class="rf" cx="26" cy="26" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg>';
- function objIcon(id){if(isNpc(id))return id;if(id==='hundehuette')return'i-pfote';const o=OBJ(id);if(!o)return'kiste';if(o.type==='feld')return o.crop||'weizen';return(DATA.icons&&DATA.icons[o.type])||shopSym(o.key,o.type,o.crop)}
+ function objIcon(id){if(isNpc(id))return id;if(TB[id])return TB[id][1];const o=OBJ(id);if(!o)return'kiste';if(o.type==='feld')return o.crop||'weizen';return(DATA.icons&&DATA.icons[o.type])||shopSym(o.key,o.type,o.crop)}
  function jobIcon(j){if(isNpc(j.id)&&j.action!=='schenken')return j.id;if(j.action==='schenken'&&j.item)return j.item;const k=j.icon;return k&&k!=='feld'?k:objIcon(j.id)}
  function renderQueue(){const q=GAME.queue||[],box=$('queue');if(!box)return;const n=Math.min(q.length,U.qMax);
   box.innerHTML=q.slice(0,n).map((j,i)=>{const st=i===0?(j.state==='work'?'work':j.state==='walk'?'walk':'wait'):'wait';
@@ -330,8 +334,11 @@ const UI=(()=>{
  let CD=null;
  const PANELS={orders:'orders',brett:'orders',auftraege:'orders',stall:'stall',stand:'stall',lager:'lager',speicher:'lager',shop:'shop',rathaus:'rathaus',invest:'rathaus',geschichte:'story',story:'story'};
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
-  if(id==='hund'){if(ED.on)return;const r=CHARS.hundStreicheln(),n=((store.get(HDL,null)||{}).n||'').trim()||'Dein Hund';if(r)toast(r==='schlaeft'?n+' schläft tief und fest.':n+' freut sich!','i-herz');return}
-  if(id==='hundehuette'&&ED.on){toast('Die Hundehütte bleibt neben dem Haus stehen.');return}
+  if(id==='hund'){if(ED.on)return;CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
+
+  if(id.startsWith('hi:')){if(!ED.on)rmAuf(id);return}rmZu();
+  if(TB[id]&&ED.on){toast(id==='hundehuette'?'Die Hundehütte bleibt neben dem Haus stehen.':'Das bleibt hier stehen.');return}
+  if(id==='brunnen'&&WORLD.brunnen()===3){closeCard();WORLD.brunnenTipp();return}   // reine Zierde: Der Eimer geht hinunter und kommt voll wieder hoch
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
   const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';
   if(ty==='brett'&&ok){openWin('orders');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
@@ -462,7 +469,7 @@ const UI=(()=>{
  // Nach dem Ausbauen alle Menüs zu und das Gebäude ins Bild holen
  function bauZeigen(id){if(CD)closeCard();if(WN)closeWin();const o=(G('objects')||[]).find(q=>q.id===id);if(o&&has(WORLD,'focus'))setTimeout(()=>W('focus',o.x,o.z),60)}
  function doAction(id,a){
-  if(id==='hundehuette'){hhDo(a.key);return}
+  if(TB[id]){tbDo(id,a.key);return}
   if(a.key==='schlafen'&&has(GAME,'sleep')){closeCard();sleepGo();return}
   if(a.choose==='crop'||a.key==='saeen'){openWin('seeds',{id});return}
   if(a.panel==='projekt'||a.panel==='project'){openWin('project',{id:a.project||id});return}
@@ -479,7 +486,7 @@ const UI=(()=>{
  // Öffnet der Spieler selbst ein Fenster (Dock, Menü …), während Level-up/Geschenk angezeigt wird, wird dieses zurückgestellt
  // und nach dem Schließen des Fensters wieder gezeigt (der Hintergrund des Level-up-Fensters blockiert Dock und HUD nicht).
  function popHold(){if(!POP.on||!POP.cur)return;POP.q.unshift(POP.cur);POP.cur=null;POP.on=false;const el=$('pop');el.hidden=true;el.innerHTML=''}
- function openWin(kind,arg){if(!WINS[kind])return;closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:{}};renderWin(true);$('wins').hidden=false;body().classList.add('win-open')}
+ function openWin(kind,arg){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:{}};renderWin(true);$('wins').hidden=false;body().classList.add('win-open')}
  function closeWin(){if(!WN)return;const k=WN.kind;WN=null;$('wins').hidden=true;body().classList.remove('win-open');clearTimeout(U.discT);CORE.emit('ui:close',{kind:k});if(POP.q.length)setTimeout(tryPop,250)}
  function renderWin(fresh){if(!WN)return;const o=WINS[WN.kind](WN.arg,WN.st);if(!o){closeWin();return}
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
@@ -519,22 +526,36 @@ const UI=(()=>{
   const ready=os.filter(o=>!o.wait&&o.can).length;
   return{title:'Auftragsbrett'+(bc.maxStars?` (Stufe ${bc.stars} von ${bc.maxStars})`:''),sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
    body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
- // Karte der Hundehütte (vorerst nur im Testhof): zeigt den Zustand, von hier aus geht es zum Hund-Aussuchen
- function hhCard(){const n=WORLD.huette();if(!GAME.admin||!n)return null;const d=store.get(HDL,null),da=d&&HD[d.k],na=(d&&d.n)||'Dein Hund',s=CHARS.hundNacht;
-  return{id:'hundehuette',state:'ok',title:'Hundehütte',status:n===1?'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.':n===2?'Hier wird gerade gebaut.':!da?'Noch steht sie leer.':s==='drin'?na+' schläft gerade.':na+' wohnt hier. Nachts schläft '+na+' in der Hütte.',
-   actions:[{key:'hh:hund',label:da?'Anderen Hund aussuchen':'Hund aussuchen',icon:'i-pfote'}].concat(n<3?[{key:'hh:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[])}}
- function hhDo(k){if(k==='hh:hund'){openWin('hund');return}const n=+k.slice(3);store.set('hof2-testhuette',n);WORLD.huette(n);if(!$('adm').hidden)admRender();cardDo()}
+ // Karten der neuen Bauten (vorerst nur im Testhof). Im richtigen Spiel steht hier nur der kleine Text; alles mit „(Test)“ gibt es nur im Testhof
+ function tbCard(id){const n=WORLD[TBF[id]]();if(!GAME.admin||!n)return null;let s;
+  if(id==='hundehuette'){const d=store.get(HDL,null),da=d&&HD[d.k],na=(d&&d.n)||'Dein Hund',w=CHARS.hundNacht;s=n===1?'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.':n===2?'Hier wird gerade gebaut.':!da?'Noch steht sie leer.':w==='drin'?na+' schläft gerade.':na+' wohnt hier. Nachts schläft '+na+' in der Hütte.'}
+  else if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':'Hier wird gerade gemauert.';
+  else s=n===1?'Der Rahmen ist zerbrochen, überall wächst Unkraut. Repariert wird daraus dein erstes Feld.':'Hier wird gerade repariert.';
+  return{id,state:'ok',title:TB[id][0],status:s,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='hundehuette'&&n===3?[{key:'tb:hund',label:store.get(HDL,null)?'Anderen Hund aussuchen (Test)':'Hund aussuchen (Test)',icon:'i-pfote'}]:[])}}
+ function tbDo(id,k){if(k==='tb:hund'){openWin('hund');return}tbSetz(id,+k.slice(3));if(WORLD[TBF[id]]()&&!(id==='brunnen'&&k==='tb:3'))cardDo();else closeCard()}
+ function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
+ // ---- Hindernisse auf dem verlassenen Hof antippen: Blase mit Name und Werkzeug (nur Testhof) ----
+ const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>+store.get('hof2-testlv',30)||30;
+ const zgN=z=>{const s=store.get('hof2-testzeugs',null);return s&&s[z]!=null?s[z]:ZGL()};
+ function rmAuf(id){const h=WORLD.hindernis(id);if(!h)return;if(WN)closeWin();closeCard();rmZu();W('highlight',id);const zu=TLV()<h.lv,n=h.zeug?zgN(h.zeug):1,e=RM.el=document.createElement('div');RM.id=id;RM.v=new THREE.Vector3(h.x,Math.min(h.h,2.4)+.35,h.z);
+  e.className='raeum'+(zu||!n?' fehlt':'');e.innerHTML=`<b>${esc(h.name)}</b><button type="button" class="rd" aria-label="${esc(h.name)} aufräumen">${ic(h.zeug?'i-'+h.zeug:'i-hand')}${zu?`<i>${ic('i-schloss')}</i>`:h.zeug?`<i>${n}</i>`:''}</button><div class="gw">${zu?'Ab Level '+h.lv:n?'Aufräumen':'Es fehlt 1 '+ZG[h.zeug]}</div>`;
+  e.querySelector('button').addEventListener('click',()=>{if(zu||!n){e.classList.remove('nein');void e.offsetWidth;e.classList.add('nein');return}rmWeg(id)});document.body.appendChild(e);rmPos()}
+ function rmZu(){if(!RM.el)return;RM.el.remove();RM.el=null;RM.id=null;if(!CD)W('highlight',null)}
+ function rmPos(){if(!RM.el)return;const p=WORLD.area==='hof'&&!ED.on?WORLD.project(RM.v,PO):null;if(!p){rmZu();return}const e=RM.el,w=e.offsetWidth/2+8,h=e.offsetHeight;if(p.x<-60||p.x>innerWidth+60||p.y<-40||p.y>innerHeight+90){rmZu();return}e.style.transform=`translate3d(${clamp(p.x,w,innerWidth-w).toFixed(1)}px,${clamp(p.y,h+8,innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`}
+ function rmWeg(id){const h=WORLD.hindernis(id);rmZu();if(!h)return;if(h.zeug){const s=store.get('hof2-testzeugs',null)||{};s[h.zeug]=zgN(h.zeug)-1;store.set('hof2-testzeugs',s)}const L=store.get('hof2-testweg',[]);L.push(id);store.set('hof2-testweg',L);WORLD.hindWeg(id);CHARS.staub(h.x,h.z,h.r,14+Math.round(h.r*6));if(typeof LIFE!=='undefined')LIFE.play(h.zeug?'hammer':'pop')}
  // ---- Hund aussuchen, vorerst nur im Testhof (Rasse, Geschlecht, Name) ----
  const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
  const HDN={m:['Bruno','Fiete','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
- const HDL='hof2-testhund',hdBild=(k,s,p)=>HDB[k+s+p]||(HDB[k+s+p]=CHARS.hundBild(k,s,p?460:200,p?520:200,p?{sitz:1}:{nah:1}));
+ const HDL='hof2-testhund',hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
  // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
- function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const[k,s]=i.dataset.hb.split(' ');i.removeAttribute('data-hb');i.src=hdBild(k,s,0);hdFuell()},16)}
- CORE.on('ui:close',e=>{if(e&&e.kind==='hund'){clearTimeout(U.hdT);CHARS.hundBildEnde()}});
+ function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const k=i.dataset.hb;i.removeAttribute('data-hb');i.src=hdBild(k);hdFuell()},30)}
+ // der gewählte Hund lebt in der Vorschau
+ function hdSchau(){cancelAnimationFrame(U.hdR);let t=0;const lauf=n=>{const c=$('hd-live');if(!c||!WN||WN.kind!=='hund')return;U.hdR=requestAnimationFrame(lauf);if(n-t<30)return;const dt=t?(n-t)/1000:0;t=n;try{CHARS.hundSchau(c,WN.st.k,WN.st.s,dt)}catch(e){cancelAnimationFrame(U.hdR);console.warn('Vorschau',e)}};U.hdR=requestAnimationFrame(lauf)}
+ CORE.on('ui:close',e=>{if(e&&e.kind==='hund'){clearTimeout(U.hdT);cancelAnimationFrame(U.hdR);CHARS.hundBildEnde()}});
  const hdSetz=()=>{const d=store.get(HDL,null);if(GAME.admin&&d&&CHARS.HUNDE[d.k])CHARS.setHund(d.k,d.s)};
- WINS.hund=(a,st)=>{if(!GAME.admin)return null;if(!st.k){const d=store.get(HDL,null)||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();const h=HD[st.k];
-  return{title:'Wer zieht in die Hundehütte?',sub:'Such dir deinen Hofhund aus',icon:ic('i-pfote'),cls:'',body:`<div class="hdw"><div class="hd-b"><img src="${hdBild(st.k,st.s,1)}" alt=""><div class="hd-n">${esc(h[0])}<small>${esc(h[1])}</small></div></div><div><div class="hd-g">`+
-   Object.keys(HD).map(k=>`<button type="button" class="hd-k ${k===st.k?'on':''}" data-a="hdk" data-id="${k}"><img ${HDB[k+st.s+0]?`src="${HDB[k+st.s+0]}"`:`data-hb="${k} ${st.s}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="`} alt="">${esc(HD[k][0]).replace('Golden Retriever','Golden<br>Retriever').replace('Münsterländer','Münster&shy;länder')}</button>`).join('')+
+ WINS.hund=(a,st)=>{if(!GAME.admin)return null;if(!st.k){const d=store.get(HDL,null)||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();hdSchau();const h=HD[st.k];
+  return{title:'Wer zieht in die Hundehütte?',sub:'Such dir deinen Hofhund aus',icon:ic('i-pfote'),cls:'',body:`<div class="hdw"><div class="hd-b"><canvas id="hd-live" width="560" height="560"></canvas><div class="hd-n">${esc(h[0])}<small>${esc(h[1])}</small></div></div><div><div class="hd-g">`+
+   Object.keys(HD).map(k=>`<button type="button" class="hd-k ${k===st.k?'on':''}" data-a="hdk" data-id="${k}"><img ${HDB[k]?`src="${HDB[k]}"`:`data-hb="${k}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="`} alt="">${esc(HD[k][0]).replace('Golden Retriever','Golden<br>Retriever').replace('Münsterländer','Münster&shy;länder')}</button>`).join('')+
    `</div><div class="hd-s"><button type="button" class="m ${st.s==='m'?'on':''}" data-a="hds" data-id="m">${ic('i-mann')}Männlich</button><button type="button" class="w ${st.s==='w'?'on':''}" data-a="hds" data-id="w">${ic('i-frau')}Weiblich</button></div>`+
    `<div class="hd-e"><input id="hdn" maxlength="14" value="${esc(st.n)}" aria-label="Name des Hundes" autocomplete="off" spellcheck="false"><button type="button" data-a="hdw" aria-label="Anderer Vorschlag">${ic('i-wuerfel')}</button></div></div></div>`,
    foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
@@ -1034,7 +1055,7 @@ const UI=(()=>{
   addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},150)});
   // Ereignisse
   const on=(e,f)=>CORE.on(e,f);
-  on('pick',onPick);on('ground',e=>{if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
+  on('pick',onPick);on('ground',e=>{rmZu();if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
   on('ghost:move',e=>{if(ED.P&&e)placeMoveTo(+e.x,+e.z)});
   on('objs',e=>{OB.map=null;U.ids=null;const rm=(e&&e.removed)||[];if(CD&&rm.includes(CD.id))closeCard();if(ED.P&&ED.P.id&&rm.includes(ED.P.id))placeEnd();markerData();refreshWin('shop','lager')});on('obj',d=>{if(CD&&d&&d.id===CD.id)cardRefresh()});
   on('queue',()=>{renderQueue();zoneRefresh();if(CD)cardRefresh()});on('job:start',d=>{const j=d&&d.job;if(j)U.job={uid:j.uid,t0:now()};renderQueue()});
@@ -1049,7 +1070,7 @@ const UI=(()=>{
   on('state',()=>{OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
  function update(){if(!U.ready)return;const n=now();
-  posMarkers();floatsTick(n);queueProg();if(ED.P)pbPos();
+  posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P)pbPos();
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh()}}

@@ -155,7 +155,7 @@ const HUND=(()=>{
     if(F)for(let i=0;i<6;i++){const u=(i-2.5)/2.5,y0=L[3][1]*(.72+.12*(i%2));E.c(b,oc,X(.27,y0+.1,.08+u*.24),X(.25,y0-.36-.1*(1-u*u),.06+u*.3),hr*.13,hr*.012,.014,.5)}
     netz(E,cell*.95,F?(x,y,z)=>.006*(rausch(x*60,y*14,z*60)-.4):null,(x,y,z,nx,ny,nz,_,c)=>{const u=(O[1]-y)/hr;mi(c,k==='muensterlaender'?ck:cf,sst(.15,-.1,u)*.7);if(k==='golden')mi(c,lin(Q.f),sst(.5,1.2,u)*.35);const w=1+ra(x,y,z,40)*.12;for(let e=0;e<3;e++)c[e]*=w;return F?1:0},bi,out)}}
 
-  // Kleine Teile: Augen mit Lidern, Nase, Maul, Zunge, Krallen, Halsband
+  // Kleine Teile: Augen mit Lidern, Nase, Maul, Zunge, Krallen (kein Halsband, Wunsch vom 23.12.2026)
   const fest=(g,b,col,ao)=>{if(!g.index){const n=g.attributes.position.count,a=new Uint32Array(n);for(let i=0;i<n;i++)a[i]=i;g.setIndex(new THREE.BufferAttribute(a,1))}for(const a of Object.keys(g.attributes))if(a!=='position'&&a!=='normal')g.deleteAttribute(a);const p=g.attributes.position,n=p.count,C=new Float32Array(n*3),S=new Uint16Array(n*4),W=new Float32Array(n*4),A=new Float32Array(n*4),c=typeof col==='string'?lin(col):col,q=[0,0,0];
     for(let i=0;i<n;i++){q[0]=c[0];q[1]=c[1];q[2]=c[2];if(typeof ao==='function')ao(p.getX(i),p.getY(i),p.getZ(i),q);C.set(q,i*3);S[i*4]=bi[b];W[i*4]=1;if(b==='hals'){S[i*4+1]=bi.chest;W[i*4]=.5;W[i*4+1]=.5}A[i*4+3]=-1}g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setAttribute('skinIndex',new THREE.BufferAttribute(S,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W,4));g.setAttribute('aF',new THREE.BufferAttribute(A,4));out.push(g)};
   const _m=new THREE.Matrix4(),kug=(r,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0,ws=20,hs=14,t0=0,t1=PI)=>new THREE.SphereGeometry(r,ws,hs,0,TAU,t0,t1).applyMatrix4(_m.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz)));
@@ -177,15 +177,6 @@ const HUND=(()=>{
   fest(kug(1,0,ky+m[1]*.17,kz+m[2]*.24,m[0]*.4,m[1]*.1,m[2]*.72,.12),'zunge','#e2737f',(x,y,z,c)=>{if(Math.abs(x)<m[0]*.05){c[0]*=.8;c[1]*=.7;c[2]*=.7}});
   // Krallen
   for(const[s,n]of[[1,'L'],[-1,'R']])for(const[q,w]of[['F',M.wF],['B',M.wB]])for(let i=0;i<4;i++){const u=(i-1.5)/1.5;fest(kug(lr*.13,w[0]*s+u*lr*.72*s,w[1]-lr*.62,w[2]+lr*(2.0-.26*u*u),.8,.75,1.5,.35,0,0,8,6),'paw'+q+n,'#3a302c')}
-  // Halsband: liegt eng am Hals an, blau für Rüden, rosa für Hündinnen
-  {const col=sex==='w'?'#e4608f':sex==='m'?'#3a7bcb':'#c83a32',hell=sex==='w'?'#f7a3c0':sex==='m'?'#8fbdf0':'#e88a80',A=new THREE.Vector3(0,by+R*(F>1?1.02:.86),zf*.9+(F>1?R*.06:0)),ax=new THREE.Vector3(0,hy-hr*.4-(by+R*.72),hz-hr*.42-zf*.86).normalize(),U=new THREE.Vector3(1,0,0),W=new THREE.Vector3().crossVectors(ax,U).normalize(),n=48,P=[],pts=[];
-   for(let i=0;i<n;i++){const a=i/n*TAU,d=U.clone().multiplyScalar(Math.cos(a)).addScaledVector(W,Math.sin(a));let r=.02;for(let j=0;j<80;j++){const v=f(A.x+d.x*r,A.y+d.y*r,A.z+d.z*r);if(v>.001)break;r+=.004}pts.push({d,r})}
-   for(let q=0;q<3;q++){const r0=pts.map(p=>p.r);pts.forEach((p,i)=>p.r=Math.max(r0[i]-.004,(r0[i]*2+r0[(i+1)%n]+r0[(i+n-1)%n])/4))}
-   const V=[],I=[],B=.021,D2=.011,prof=[[-B*.9,-.016],[-B*.85,D2],[0,D2*1.15],[B*.85,D2],[B*.9,-.016]];for(let i=0;i<=n;i++){const p=pts[i%n];for(const[a,o]of prof){const v=A.clone().addScaledVector(p.d,p.r+o-.003).addScaledVector(ax,a);V.push(v.x,v.y,v.z)}}for(let i=0;i<n;i++)for(let j=0;j<4;j++){const a=i*5+j;I.push(a,a+5,a+1,a+1,a+5,a+6)}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setIndex(I);g.computeVertexNormals();const nn=g.attributes.normal;if(nn.getX(2)*pts[0].d.x<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}g.setIndex(I);g.computeVertexNormals()}
-   const c2=lin(hell);let vi=0;fest(g,'hals',col,(x,y,z,c)=>{const j=vi++%5;if(j===2)for(let e=0;e<3;e++)c[e]=mix(c[e],c2[e],.35)});
-   let fi=0,best=-9;pts.forEach((p,i)=>{if(p.d.z>best){best=p.d.z;fi=i}});const p=pts[fi],T=A.clone().addScaledVector(p.d,p.r+.016).addScaledVector(ax,-.018);const mar=new THREE.CylinderGeometry(.027,.027,.009,20).rotateX(PI/2);mar.translate(T.x,T.y-.024,T.z+.002);fest(mar,'hals','#f2c43a');fest(new THREE.TorusGeometry(.026,.004,6,20).translate(T.x,T.y-.024,T.z+.007),'hals','#c98f1e');fest(new THREE.TorusGeometry(.009,.003,6,10).translate(T.x,T.y+.006,T.z),'hals','#d8dde2');
-   for(const[x,y,r]of[[0,-.005,.0085],[-.012,.005,.0048],[-.0045,.0105,.005],[.0045,.0105,.005],[.012,.005,.0048]])fest(kug(r,T.x+x,T.y-.024+y,T.z+.0065,1,1,.35,0,0,0,8,6),'hals','#a06a14')}
   const geo=mergeGeometries(out);out.forEach(g=>g.dispose());geo.computeBoundingSphere();return{geo,bones,M,Q,by}}
 
  /* ---------- Material: Lambert mit Randlicht wie bei den Figuren, dazu feine Haare nach der Ruhelage ---------- */

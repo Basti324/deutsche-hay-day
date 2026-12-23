@@ -194,7 +194,7 @@ const LIFE=(()=>{
  const moo=()=>{tone(150,118,1.1,.07,'sawtooth');tone(300,236,1.1,.025,'sine')};
  const oink=()=>{for(let i=0;i<2;i++){tone(190,120,.14,.06,'sawtooth',i*.2);thud(.05,500,.1,i*.2)}};
  const cricket=()=>{for(let i=0;i<5;i++)tone(4300,4300,.03,.02,'sine',i*.055)};
- const SFX={plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
+ const SFX={platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
   hammer:()=>{for(let i=0;i<3;i++)thud(.22,1400,.05,i*.24)},level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,.1,'triangle',i*.11)),talk:()=>{tone(300,380,.06,.05,'triangle');tone(380,330,.07,.05,'triangle',.07)},
   step:()=>thud(.05,300,.05),build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=n=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n]()};
@@ -206,7 +206,7 @@ const LIFE=(()=>{
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
   if(snd.flock){snd.flock=0;for(let i=0;i<3;i++)tone(1900,1500,.12,.03,'sine',i*.3)}}
  function hooks(){addEventListener('pointerdown',()=>{audio();if(AC&&AC.state==='suspended')AC.resume()},{passive:true});
-  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',e=>{play('pop');if(!MT||!e||!e.from)return;let n=0;const burst=(p,cnt,up,del)=>{for(let j=0;j<cnt&&n<NT;j++,n++){const q=tp[n],a=j/cnt*6.283+rnd(-.3,.3),r=rnd(.5,1.1);q.t=-del-rnd(0,.08);q.d=rnd(.45,.75);q.x=p[0]+Math.cos(a)*r*.4;q.z=p[1]+Math.sin(a)*r*.4;q.y=rnd(.2,1.6);q.vx=Math.cos(a)*r*1.6;q.vz=Math.sin(a)*r*1.6;q.vy=up*rnd(.8,2.2);q.s=rnd(.3,.6);q.c=j%3?0xffe08a:0xffffff}};burst(e.from,12,2.2,0);burst(e.to,18,1.2,.14)});CORE.on('job:done',()=>play('pop'));
+  let lastCoin=0;CORE.on('pick',()=>play('plop'));CORE.on('teleport',e=>{play('pop');if(!MT||!e||!e.from)return;let n=0;const burst=(p,cnt,up,del)=>{for(let j=0;j<cnt&&n<NT;j++,n++){const q=tp[n],a=j/cnt*6.283+rnd(-.3,.3),r=rnd(.5,1.1);q.t=-del-rnd(0,.08);q.d=rnd(.45,.75);q.x=p[0]+Math.cos(a)*r*.4;q.z=p[1]+Math.sin(a)*r*.4;q.y=rnd(.2,1.6);q.vx=Math.cos(a)*r*1.6;q.vz=Math.sin(a)*r*1.6;q.vy=up*rnd(.8,2.2);q.s=rnd(.3,.6);q.c=j%3?0xffe08a:0xffffff}};burst(e.from,12,2.2,0);burst(e.to,18,1.2,.14)});CORE.on('job:done',()=>play('pop'));CORE.on('platsch',e=>{play('platsch');if(CHARS.staub)CHARS.staub(e.x,e.z,.4,9,'wasser')});
   // Ausbau: Hämmern und Staubwolken am Gerüst, zum Schluss Funken
   CORE.on('ausbau',e=>{const o=(GAME.objects()||[]).find(q=>q.id===e.id);if(!o||!MT)return;const w=(o.w||4)*.4,d=(o.d||4)*.4,wolke=(cnt,up,fb)=>{for(let n=0;n<Math.min(cnt,NT);n++){const q=tp[n],a=n/cnt*6.283;q.t=-rnd(0,.25);q.d=rnd(.5,.9);q.x=o.x+Math.cos(a)*w;q.z=o.z+Math.sin(a)*d;q.y=rnd(.2,2.4);q.vx=Math.cos(a)*.9;q.vz=Math.sin(a)*.9;q.vy=up*rnd(.6,1.6);q.s=rnd(.35,.8);q.c=fb[n%fb.length]}};
    if(e.fertig){play('level');wolke(30,1.8,[0xffe08a,0xffffff,0xffc94a]);return}for(let k=0;k<5;k++)setTimeout(()=>{play('hammer');wolke(12,.7,[0xd8c3a0,0xc7ae88,0xefe2c8])},150+k*900)});

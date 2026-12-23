@@ -13,6 +13,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Alles Neue gleich für alle vier Jahreszeiten bauen. Jahreszeiten folgen den echten Monaten, Start am 1. März.
 - **Erst Testhof, dann normale Version** (Wunsch vom 23.12.2026): Neues kommt zuerst nur in den Testhof. Erst wenn Bastian es abnimmt, kommt es in die normale Version, und zwar vollständig (Übernahme-Liste im Fahrplan abarbeiten), und das Veraltete wird dabei gelöscht.
 - **Normale Version schützen:** Bastian spielt zurzeit nur den Testhof und sieht Fehler in der normalen Version nicht. Vor jedem Hochladen die normale Version mit dem vorigen Stand vergleichen (Bilder und Werte, Start mit neuem Spielstand).
+- **Kein Gras durch Gegenstände** (Wunsch vom 23.12.2026): `world.js` prüft Halme gegen alles Feste (`grasPruefen`). Neue Gras-Zeichnungen mit `halme()` markieren, nachgeladene Modelle mit `WORLD.festDazu()` anmelden.
 - Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
 - Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.
 - Stil: gemütlich, rund, detailreich, Querformat. Keine Kapitel, alles läuft über das Level. Beim Abgeben am Auftragsbrett kein Sprechtext.
