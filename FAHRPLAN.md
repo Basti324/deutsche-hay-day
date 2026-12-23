@@ -92,7 +92,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 ### Als Nächstes
 1. **Flüssig laufen und Fehler.**
     - Tempo (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Offen: auf dem iPad nachmessen; falls nötig Gebäude und Gehege vereinfachen. Grafik „Hoch“ leichter machen, ohne dass man viel davon sieht.
-    - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
+    - Kleinere Fehler: Platzieren am Bach geprüft (23.12.): erledigt, das Bauland endet 1,7 m vor dem Wasser. Kamera-Zurücksetzen: Kompass-Knopf unten links ist im Entwurf fertig, wartet auf Abnahme.
+    - Gasthaus und Schule standen im Dorf schief (Drehung falsch gelesen). Im Entwurf behoben.
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
     - Entschieden am 22.12.: Scheune 10 Stufen (später mehr, wenn alles größer wird). Backhaus 5 sichtbare Stufen, die Funktion wird noch besprochen. Angelstelle 5 sichtbare Stufen. Kotten 5 Stufen, jede erhöht die höchste Energie. Ställe und Trüffelschweinehof bleiben, wie sie sind.
@@ -105,9 +106,11 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - **Verbesserungskosten** (22.12. noch einmal gewünscht): Taler, Holz und Bedingungen je Gebäude und Stufe gemeinsam festlegen (Stand steht in src/data.js).
     - Bauanimation: Beim Ausbauen schließt sich das Menü und um das Gebäude steht ein Gerüst mit Staub und Hämmern (22.12. erste Fassung). Neues Holzgerüst am 22.12. eingebaut. Offen: arbeitende Figuren, Übergang von alter zu neuer Stufe.
 3. **Symbole und Wald** (22.12. gewünscht).
+    - **Entwurf vom 23.12. fertig, wartet auf Abnahme** (Symbole und Wald).
     - Symbole über den Gehegen und anderen Objekten überarbeiten (bereit zum Sammeln, Wartezeit, Schloss, Hammer usw.): schöner und einheitlich. Bilder vor dem Einbauen.
     - Waldabschnitt mit Holz, Pilzen, Brombeeren und Haselnüssen: Bastian schaut ihn sich noch einmal genauer an, danach überarbeiten.
 4. **Hofgelände: Ruinen, Freiräumen, eigene Wege.** Kommt direkt nach den Gebäuden. Der Hof soll am Anfang richtig verlassen aussehen (22.12.).
+    - **Entwurf vom 23.12.: 10 Hindernisse, die meisten in drei Größen, alle Jahreszeiten, wartet auf Abnahme.** Es fehlt noch das Freiräumen selbst (Werkzeug, Kosten, Zeit).
     - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
@@ -122,6 +125,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 ### Danach
 8. **Neue Gebäude, Mühle und Füttern** (neue Gebäude am 22.12. gewünscht).
     - Neue Gebäude: welche dazukommen, legen wir gemeinsam fest. Jedes bekommt eine eigene Aufgabe, sichtbare Stufen, Baukosten, Bauzeit, alle vier Jahreszeiten und ein eigenes, zu jeder Stufe passendes Baugerüst (22.12. fest vereinbart). Bilder vor dem Einbauen.
+    - **Entwurf vom 23.12.: Mühle (Ruine und 3 Stufen) und je ein Bild der sieben anderen Vorschläge, wartet auf Abnahme.** Weitere Stufen, Ruinen und Baugerüste kommen, wenn feststeht, welche Gebäude ins Spiel sollen.
     - Vorschläge von Claude (noch nicht entschieden): Mühle (Mehl und Futter), Molkerei (Butter und Käse aus Milch), Räucherkammer (Schinken und Räucherfisch), Einmachküche (Marmelade und Saft aus Obst), Gewächshaus (Gemüse auch im Winter), Imkerei (Honig), Webstube (Wolle), Schmiede (Nägel und besseres Werkzeug). Ställe für neue Tiere siehe Punkt 10.
     - Mühle als eigenes Gebäude mit Stufen: mahlt Mehl für das Backhaus und Futter für die Tiere. Muss vor dem Füttern fertig sein.
     - Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
@@ -168,6 +172,15 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 17. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 18. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
+## Beim Durchspielen aufgefallen (23.12.2026)
+Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 Stunden Spielzeit. Eine Stunde heißt hier eine echte Stunde ohne Pause. Nichts davon ist geändert, die Werte legen wir gemeinsam fest.
+- Sackgasse am Anfang: Ab Level 5 ist die Scheune (100 Plätze) schnell voll, der Hofstand kommt aber erst mit Level 7, und wegwerfen oder verschenken geht nicht. Wer die Scheune nicht früh ausbaut, sitzt fest. Vorschlag: Hofstand schon ab Level 4 oder 5, dazu ein Knopf „Verschenken“.
+- Die ersten Level gehen sehr schnell: Level 2 nach 1 Minute, Level 4 nach 7 Minuten, Level 6 nach knapp 30 Minuten.
+- Ab etwa Level 17 fehlt neues: Fast alles ist ausgebaut, Trüffelschweine kommen erst mit Level 20. Von Level 17 auf 18 dauert es dann 5 bis 12 Stunden, die Stufe davor nur etwa 3.
+- Zu viele Taler am Ende: Wer seinen Überschuss immer verkauft, hat mit Level 21 rund 89.000 Taler und nichts zu kaufen. Hier passen neue Gebäude, Freiräumen und Wege gut hinein.
+- Holz häuft sich stark an, sobald die Ausbauten fertig sind.
+- Bei vollem Lager lässt sich nichts mehr ernten, das Spiel sagt aber nicht, was man tun kann. Vorschlag: im Hinweis gleich „Scheune ausbauen“ und „Zum Hofstand“ anbieten.
+
 ## Namen zum Zustimmen (nur Bastian hakt ab)
 - [ ] Trüffelschweinehof (vorher Trüffelgehege; 22.12.: „Trüffelschweine“ soll komplett im Namen vorkommen)
 - [ ] Hofname: gibt es noch nicht, soll man selbst eingeben
@@ -195,6 +208,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, nachts (5): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (7): 5,10 MB (+31 KB)
+- Entwurf vom 23.12.2026 (noch nicht im Spiel): 5,17 MB (+69 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
