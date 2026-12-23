@@ -257,8 +257,8 @@ const UI=(()=>{
  /* ---------- HINWEISE ÜBER OBJEKTEN ---------- */
  const MK={},MKL=[];let MV=null;
  function mkGet(id){let m=MK[id];if(m)return m;const el=document.createElement('div');el.className='mk';el.style.display='none';
-  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></div><span class="mk-t" hidden></span></div>';
-  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),key:'',vis:false,d:null,cls:''};
+  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></div><b class="mk-n" hidden></b><span class="mk-t" hidden></span></div>';
+  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),n:el.querySelector('.mk-n'),key:'',vis:false,d:null,cls:''};
   // Tipp = click auf das Symbol; beginnt dort ein Ziehen, verschiebt WORLD die Karte (WORLD hört dafür auf pointerdown in #marks)
   el.firstElementChild.addEventListener('click',e=>{e.stopPropagation();if(now()-MT.up<400&&(MT.drag||MT.up-MT.t>650))return;markerTap(m)});MK[id]=m;MKL.push(m);return m}
  // Tipp-Regel wie in world.js: Ein click auf ein Symbol zählt nur, wenn der Finger sich höchstens 8 px bewegt hat und kürzer als
@@ -274,11 +274,11 @@ const UI=(()=>{
  function markerData(){if(!U.ids)U.ids=mkIds();SEEN.clear();
   for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('marker',id);
    let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;
-   const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0);if(key===m.key)continue;m.key=key;
-   m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;
-   const cls='mk'+(d.ready?' rdy':'')+(d.icon==='lock'?' lock':'')+(d.icon==='zzz'?' zzz':'')+(d.icon==='move'?' mv':'');if(cls!==m.cls){m.cls=cls;m.el.className=cls}}
+   const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0)+'|'+(d.p??'')+'|'+(d.n||'');if(key===m.key)continue;m.key=key;
+   m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;m.n.hidden=!d.n;if(d.n)m.n.textContent=d.n;m.el.style.setProperty('--p',(d.p??0)*360+'deg');
+   const cls='mk'+(d.ready?' rdy':'')+(d.icon==='lock'?' lock':'')+(d.icon==='zzz'?' zzz':'')+(d.icon==='move'?' mv':'')+(d.text?' tx':'')+(d.p!=null?' ring':'')+(d.bau?' bau':'')+(d.icon==='reden'?' red':'')+(d.icon==='lager'?' voll':'');if(cls!==m.cls){m.cls=cls;m.el.className=cls}}
   for(const m of MKL)if(!SEEN.has(m.id))m.d=null}
- function markSym(d){const i=d.icon;if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='warte')&&d.item&&i!=='warte')return symFor(d.item);
+ function markSym(d){const i=d.icon;if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='hand')&&d.item)return symFor(d.item);
   if(i==='hand'||i==='lock'||i==='zzz'||i==='warte'||i==='move')return{hand:'i-hand',lock:'i-schloss',zzz:'i-zzz',warte:'i-warte',move:'i-verschieben'}[i];return symFor(i||'hand')}
  // Größe folgt dem Zoom, Schlösser verschwinden beim Herauszoomen, Überlappungen werden nach Wichtigkeit aufgelöst
  // (bereit > Zeit/Warten > Schlaf > Schloss), nichts unter Dock und HUD. Keine neuen Objekte je Bild (außer transform-Text).
@@ -297,7 +297,7 @@ const UI=(()=>{
      if(!a){const x=Array.isArray(p)?p[0]:p.x,z=Array.isArray(p)?p[1]:p.z;if(typeof x==='number'){MV.set(x,typeof p.top==='number'?p.top:2.9*(+(CHARS.scale||1)),z);a=MV}}}}
    else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}}}
    if(!a)continue;const p=WORLD.project(a,PO);if(!p||!p.on||p.y<24||p.y>H0+30)continue;
-   const w=40*sc,h=(m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
+   const w=(m.d.text?78:m.d.ready?46:34)*sc,h=(m.d.ready?54:38)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
    for(const z of ZONES)if(x0<z.right&&x0+w>z.left&&y0<z.bottom&&p.y>z.top+6){hit=true;break}if(hit)continue;
    m.cand=true;m.px=p.x;m.py=p.y;m.w=w;m.h=h;m.pr=prio(m.d)}
   for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false;

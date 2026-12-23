@@ -264,7 +264,12 @@ const GAME=(()=>{
    if(Array.isArray(x)){if(!Array.isArray(y)||x.length!==y.length)return false;for(let i=0;i<x.length;i++)if(!same(x[i],y[i]))return false}
    else if(x&&typeof x==='object'){if(!same(x,y))return false}else if(x!==y)return false}
   for(const k in b)if(!(k in a))return false;return true}
- function mkMarker(id,t){
+ // Marker mit Fortschritt p (0..1) für den Ring und Anzahl n für das Zählschild
+ function mkMarker(id,t){const m=mkMark0(id,t);if(!m||isNpc(id))return m;const o=O(id),s=S.obj[id];if(!o||!s)return m;const T=TY(o),r=v=>Math.round(CORE.clamp(v,0,1)*100)/100;
+  if(o.state==='bau')m.p=r((t-s.bs)/Math.max(1,s.be-s.bs));else if(m.bau&&s.ue)m.p=r((t-s.ub)/Math.max(1,s.ue-s.ub));
+  else if(m.icon==='uhr'&&T.kind==='grow')m.p=r(prog(o,t));else if(m.icon==='uhr'&&T.kind==='tier')m.p=r(s.acc/(T.every*1000));
+  if(m.ready&&m.icon==='hand'&&T.kind==='tier'&&s.ready>1)m.n=s.ready;return m}
+ function mkMark0(id,t){
   const qi=G.queue.findIndex(j=>j.id===id);
   if(isNpc(id)){const nid=id.slice(4),n=S.npc[nid];if(!n)return null;const p=npcPlan(nid);if(p.act==='weg')return null;
    if(qi>=0)return{icon:'warte',text:String(qi+1),ready:false};
