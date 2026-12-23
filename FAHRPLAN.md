@@ -55,7 +55,11 @@ Noch nicht abgenommen:
 - [x] Bewegungen der Kühe (22.12. „Kühe sind gut“)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
 - [x] Gras und Farn in der Wildnis (23.12. abgenommen)
-- [x] Säen, Wachsen und Ernten auf dem Beet (23.12. „nehm ich so“, seitdem im normalen Spiel; reife Kartoffeln sollen noch schöner werden, siehe Übernahme-Liste)
+- [x] Säen, Wachsen und Ernten auf dem Beet (23.12. „nehm ich so“, seitdem im normalen Spiel)
+- [x] XP fliegen als Sterne in die Leiste (23.12. „sieht sehr gut aus“, seitdem im normalen Spiel)
+- [x] Wald mit Tieren je Jahreszeit, Pilze, Holz und Brombeeren sammeln (23.12., seitdem im normalen Spiel)
+- [x] Obst pflücken in den Korb, Glühwürmchen, Kartoffeln (23.12., seitdem im normalen Spiel)
+- [x] Aufräumen durch Antippen (23.12.; kommt zusammen mit dem verlassenen Hof ins normale Spiel)
 - [x] Hunde samt Bewegungen (23.12. „nehm ich erstmal so für die erste richtige Version“)
 - [x] Pfützen wegwischen (23.12. „sieht gut aus“)
 - [x] Eimer am Brunnen (23.12. „nehm ich auch so“)
@@ -208,7 +212,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - [ ] Hofname: gibt es noch nicht, soll man selbst eingeben
 - [ ] Hund: heißt bisher nur intern Bello, soll man selbst benennen
 - [ ] Dorf: Hövelkamp
-- [ ] Wald: Vorschläge vom 23.12.: Hövelbusch, Eulenbusch, Kiebitzholz, Alter Eichenkamp, Fuchsbusch
+- [ ] Wald: Vorschläge vom 23.12. mit „Busch“ gefallen Bastian nicht. Neue Vorschläge: Hövelholt, Kiebitzholt, Uhlenholt, Eichenkamp, Rehwinkel, Moosgrund
 - [ ] Gebäude: Kotten, Scheune, Hofstand (oder Hofladen), Hühnerhof, Kuhweide, Schweinestall, Backhaus, Angelsteg
 - [ ] Nachbarn: Heinz, Änne, Jupp, Marlies
 - [ ] Weitere Leute: Gisela Vornholt, Ludger Averbeck
@@ -222,13 +226,8 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - **Voller verlassener Hof** (gefällt Bastian „ganz gut“, 23.12.). Übernehmen: als Startzustand für neue Spielstände, Aufräumen mit Werkzeug; laufende Spielstände bleiben aufgeräumt. Vorher Tempo auf dem iPad prüfen. Weggeräumtes und Werkzeuge in den Spielstand. Löschen: Neuladen beim Umschalten, `hof2-testwild`, `hof2-testweg`, `hof2-testzeug`, `hof2-testlv`, getrennte Bauten (`ansicht()` in `game.js`).
 - **Brunnen und kaputtes Beet.** Übernehmen: als richtige Reparaturen mit Kosten, Bauzeit und Level; das Beet wird das erste der drei Startfelder. Löschen: fertiges Brunnen-Modell (`building_well_red`) und Eimer in `models.js`, `hof2-testbrunnen`, `hof2-testbeet`.
 - **Holzhammer beim Bauen** (am 23.12. noch einmal neu, wartet auf Abnahme): Die Figur schlägt auf einem Zimmerbock neben der Baustelle Holznägel ein, die Nägel sinken, Späne fliegen; erst wenn sie fertig ist, steht das Gerüst, danach klopft es dort weiter. Auch ein Ausbau ist jetzt eine Aufgabe in der Warteschlange. Übernehmen: `GAME.admin` in `avatarDo` und bei `bock` (`chars.js`), `ADMIN` in `upgrade`/`reparieren` (`game.js`), Baustellen-Klang in `life.js` entfernen, alte Haltung `bauen` und alten Hammer löschen.
-- **XP fliegen in die Leiste** (Wunsch vom 23.12., wartet auf Abnahme): Bei allem, was XP gibt, springen Sterne heraus und fliegen in die Level-Anzeige, die Stern für Stern wächst. Aufräumen gibt 1 bis 8 XP je nach Größe (`raeumXp` in `data.js`). Übernehmen: `ADMIN` in `addXp` (`game.js`) entfernen, alten Schwebetext löschen; im Testhof läuft die Leiste auf Level 30 in kleinen Runden (nur dort).
-- **Glühwürmchen** (Wunsch vom 23.12., wartet auf Abnahme): neu mit weichem Leuchten, Leuchtspur und Schein auf dem Boden, Sommernächte viele, Frühling wenige. Übernehmen: `GAME.admin` bei `gluehen` (`life.js`) entfernen, alte Glühwürmchen löschen.
 - **Blüten im Frühling** (Wunsch vom 23.12., wartet auf Abnahme): gewölbte Blütenblätter mit Farbverlauf, ab und zu eine ganze Blüte; sie lösen sich nur aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen. Blüten an Apfel, Kirsche, Hecke und Birken neu (mit Staubfäden, an den eigenen Obstbäumen auch Knospen und junge Blättchen), Blütenblätter unter dem Baum in echter Form. Übernehmen: `GAME.admin` bei `blueten` (`life.js`), `bluetenGeo` (`models.js`) und `bObst` (`world.js`) entfernen, alte Blüten löschen.
-- **Kartoffeln** (Wunsch vom 23.12., wartet auf Abnahme): buschiges Kraut mit weißen Blüten, Knollen schauen aus dem Damm. Übernehmen: `GAME.admin` bei `geoKartoffel` (`world.js`) entfernen, alten Zweig `kartoffel` in `geoCrop` löschen.
 - **Schönere Gegenstände auf dem verlassenen Hof** (am 23.12. abgenommen): Schuppen als eingestürzte Remise über dem alten Traktor, Büsche, Efeu und Unkraut aus einzelnen Blättern, Disteln, tote Bäume, Wurzeln, Pfützen, Vogelscheuche, Wäsche. Kommt mit dem verlassenen Hof; das Laub an den Ruinen gilt bisher nur dort (`WILD` in `world.js`).
-- **Neuer Wald** (Wunsch vom 23.12., wartet auf Abnahme): alte Eiche mit Waldkauz, Fuchsbau, Futterkrippe, Holzpolter, Ameisenhaufen, Insektenhotel, Bank und Steg am Waldsee, Farn, Moos, Laub und Blumen, Lichtstrahlen. **Überarbeitet nach dem ersten Urteil:** Eiche mit geschlossener Krone, echter Efeu, Brombeerhecke mit Ranken und Beerentrauben, Moos, Fuchsbau, Hochsitz mit Tür und richtiger Leiter. **Tiere je Jahreszeit:** Winterfell, Rehe an der Futterkrippe, Bock ohne Gehörn, Kitz wächst mit, Eichhörnchen vergräbt im Herbst Nüsse und ist im Winter selten, Igel und Frösche schlafen im Winter. Tiere: Rehe mit Kitz, Bock, Eichhörnchen, Hase, Fuchs, Buntspecht, Igel (abends), Frösche, Libellen, Ameisen. Vier Pilzsorten, die einzeln in den Korb fliegen; Stamm wird auf dem Hackklotz gespalten; Brombeeren einzeln. Umschalten im Testhof: „Wald: Neu / Wie vorher“. Übernehmen: `neu()` in `forst.js`, `WNEU` in `world.js` und die Haltung `pilzen` (`chars.js`) für alle einschalten. Löschen: `bPilze`, `bHolz`, alte Zeichnung in `syncDyn`, `hof2-testwald`.
-- **Obst pflücken auf dem Hof** (Wunsch vom 23.12., wartet auf Abnahme): Äpfel, Kirschen und Haselnüsse fliegen einzeln in einen Korb, der sich füllt; die Figur steht dabei neben dem Baum. Übernehmen: `GAME.admin` bei `sekunden` (`forst.js`), `stk` (`game.js`), `korb` (`chars.js`) und in `syncDyn` (`world.js`) entfernen. Löschen: alte Fruchtzeichnung.
 
 ## Größenverlauf
 - 22.12.2026, 17:30: 4,95 MB

@@ -3,12 +3,12 @@
 const LIFE=(()=>{
  const L={on:true,sound:true};
  try{L.on=localStorage.getItem('hof2-leben')!=='0';L.sound=localStorage.getItem('hof2-ton')!=='0'}catch(e){}
- const NB=4,NV=7,NS=3,NP=26,NF=26,NG=7;     // … NG = Gartenvögel am Boden (Spatz, Rotkehlchen, Amsel, Blaumeise)                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
+ const NB=4,NV=7,NS=3,NP=26,NG=7;     // … NG = Gartenvögel am Boden (Spatz, Rotkehlchen, Amsel, Blaumeise)                       // Schmetterlinge, Zugvögel, Schwalben, Blätter/Blüten/Hagel, Glühwürmchen
  let MVb=null,MVw=null,MSh=null;
  let MT=null;const NT=30,tp=[];
  let MG=null;const gb=[],flock={x:0,z:0,t:0};
- let MB=null,MV=null,MP=null,MF=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
- const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[],fly=[];
+ let MB=null,MV=null,MP=null,TX={},clouds=[],D=null,COL=null,T=0,area='',ready=false;
+ const bf=[],bird={t:99,x:0,z:0,dx:1,dz:0,y:15},sw=[],pet=[];
  const rnd=(a,b)=>a+Math.random()*(b-a);
  // Flügelmuster: [Grundfarbe, Saum, Fleckfarbe]
  const BPAT=[['#ffffff','#2a2a2a','#2a2a2a'],['#ffd23a','#3a2a10','#ff8a1c'],['#ff8a2a','#2a1a10','#ffffff'],['#6fb4ff','#16305a','#ffffff'],['#f59ac4','#5a2040','#ffffff'],['#fff2a8','#6a5a20','#ff9a3c'],['#b88cff','#33205a','#ffe07a'],['#ff5a4a','#3a1010','#ffe07a']];
@@ -94,7 +94,7 @@ const LIFE=(()=>{
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  function init(){if(ready||!WORLD.scene)return;ready=true;D=new THREE.Object3D();D.rotation.order='YXZ';COL=new THREE.Color();makeTex();
   MB=cloud(TX.bf,NB*2,BPAT.length);{const G=birdGeo();MVb=solid(G.body,NV+NS);MVw=solid(G.wing,(NV+NS)*2)}
-  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MF=cloud(TX.glow,NF,1,{add:true});MT=cloud(TX.glow,NT,1,{add:true});for(let i=0;i<NT;i++)tp.push({t:9,d:1,x:0,y:0,z:0,vx:0,vy:0,vz:0,s:.3,c:0xffffff});MG=cloud(TX.gb,NG,4);
+  MSh=cloud(TX.glow,NV+NS,1);MSh.material.color.set(0x000000);MSh.material.transparent=true;MSh.material.alphaTest=0;MSh.material.opacity=.28;MSh.material.depthWrite=false;MSh.renderOrder=2;MP=cloud(TX.pt,NP,4);MT=cloud(TX.glow,NT,1,{add:true});for(let i=0;i<NT;i++)tp.push({t:9,d:1,x:0,y:0,z:0,vx:0,vy:0,vz:0,s:.3,c:0xffffff});MG=cloud(TX.gb,NG,4);
   for(let i=0;i<NG;i++)gb.push({x:0,z:0,tx:0,tz:0,y:0,w:rnd(0,2),ph:rnd(0,6),k:i%4,air:0,face:1});
   for(let i=0;i<NB;i++){const pat=i%BPAT.length;MB.userData.cell[i*2]=MB.userData.cell[i*2+1]=pat}MB.geometry.attributes.aCell.needsUpdate=true;
   // Wolkenschatten
@@ -102,14 +102,13 @@ const LIFE=(()=>{
   for(let i=0;i<NB;i++)bf.push({x:0,y:1,z:0,h:rnd(0,6),ph:rnd(0,6),tx:0,tz:0,s:rnd(.5,.72),rest:0});
   for(let i=0;i<NS;i++)sw.push({a:rnd(0,6),r:rnd(9,16),w:rnd(.5,.8)*(i%2?1:-1),ph:rnd(0,6),cx:0,cz:0});
   for(let i=0;i<NP;i++)pet.push({x:0,y:-9,z:0,vy:0,ph:rnd(0,6),s:rnd(.2,.32)});
-  for(let i=0;i<NF;i++)fly.push({ph:rnd(0,6),bx:0,bz:0});
+
   respawn()}
  function respawn(){const c=center(),b=bounds();
   for(const f of bf){f.x=c.x+rnd(-18,18);f.z=c.z+rnd(-18,18);f.tx=f.x;f.tz=f.z;f.y=rnd(.7,1.6)}
   for(const s of sw){s.cx=c.x+rnd(-6,6);s.cz=c.z+rnd(-6,6)}
   flock.x=c.x+rnd(-8,8);flock.z=c.z+rnd(-4,10);for(const g of gb){g.x=g.tx=flock.x+rnd(-4,4);g.z=g.tz=flock.z+rnd(-3,3);g.air=0}
-  for(const p of pet){p.x=c.x+rnd(-26,26);p.z=c.z+rnd(-22,22);p.y=rnd(0,9)}
-  for(const f of fly){f.bx=CORE.clamp(c.x+rnd(-22,22),b.x0,b.x1);f.bz=CORE.clamp(c.z+rnd(-18,18),b.z0,b.z1)}}
+  for(const p of pet){p.x=c.x+rnd(-26,26);p.z=c.z+rnd(-22,22);p.y=rnd(0,9)}}
  // Was direkt vor der Kamera vorbeifliegt, würde das ganze Bild verdecken und wird deshalb ausgeblendet
  const vorCam=(x,y,z,r)=>{const c=WORLD.camera.position;return(x-c.x)**2+(y-c.y)**2+(z-c.z)**2<r*r};
  function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){if(M!==MSh&&vorCam(x,y,z,2.5)){hide(M,i);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
@@ -120,7 +119,7 @@ const LIFE=(()=>{
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
- function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MF,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
+ function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;
@@ -174,21 +173,14 @@ const LIFE=(()=>{
    if(p.y<.05||p.x-c.x>30){p.x=c.x+rnd(-30,22);p.z=c.z+rnd(-22,22);p.y=rnd(5,10)}
    put(MP,k,p.x,p.y,p.z,T*1.7+p.ph,Math.sin(T*2.4+p.ph)*1.2,p.s*1.05,p.s*.88,pc[k%3],kd,Math.sin(T*1.9+p.ph)*.8)}
   MP.instanceMatrix.needsUpdate=true;if(MP.instanceColor)MP.instanceColor.needsUpdate=true;
-  if(typeof GAME!=='undefined'&&GAME.admin){MF.visible=false;gluehen(dt,t,c,night&&!rain&&!windy&&wet!=='nebel')}else{
-  // Glühwürmchen: weich leuchtende Punkte, nur nachts
-  const fOn=night&&!rain&&!windy&&(t.season==='sommer'||t.season==='fruehling'),fN=t.season==='sommer'?NF:8;     // Hochsaison im Sommer
-  for(let k=0;k<NF;k++){const f=fly[k];if(!fOn||k>=fN){hide(MF,k);continue}
-   if(Math.hypot(f.bx-c.x,f.bz-c.z)>36){f.bx=c.x+rnd(-24,24);f.bz=c.z+rnd(-20,20)}
-   const gl=Math.max(0,Math.sin(T*1.6+f.ph)),sz=.25+.55*gl;put(MF,k,f.bx+Math.sin(T*.5+f.ph)*1.6-sz/2,1+Math.sin(T*.7+f.ph*2)*.6,f.bz+Math.cos(T*.4+f.ph)*1.6,0,0,sz,sz,0xffffff,.25+.75*gl,-1.1)}
-  MF.instanceMatrix.needsUpdate=true;if(MF.instanceColor)MF.instanceColor.needsUpdate=true;
-  }
+  gluehen(dt,t,c,night&&!rain&&!windy&&wet!=='nebel');
   // Wolkenschatten nur bei Sonne/Wolken/Wind am Tag
   const cOn=day&&(wet==='sonne'||wet==='wolken'||wet==='wind'),b=bounds(),span=(b.x1-b.x0)+160;
   // Der Schatten wird im Bodenmaterial gerechnet und läuft so auch über Hügel und Erdwälle
   if(WORLD.cloudShade){if(cOn)for(const u of clouds){u.ox+=u.v*(windy?4:1)*dt;if(u.ox>span/2)u.ox=-span/2;u.x=(b.x0+b.x1)/2+u.ox;u.z=(b.z0+b.z1)/2+u.oz}WORLD.cloudShade(cOn?clouds:null,(wet==='wolken'?.26:.19)*lit)}
   snd(dt,t);fx(dt)}
 
- /* ---------- GLÜHWÜRMCHEN (neu, vorerst nur im Testhof) ----------
+ /* ---------- GLÜHWÜRMCHEN ----------
     Jedes ist ein kleiner Käfer mit hellem Hinterleib, weichem Schein, Leuchtspur und Lichtfleck im Gras. Die Männchen fliegen in Schleifen und leuchten auf und ab,
     die Weibchen sitzen im Gras und glimmen ruhig vor sich hin. Sie fliegen an ihrem Platz in kleinen Gruppen, dicht über den Halmen. */
  const NW=24,WSP=7;let MW=null;const wurm=[],_qk=new THREE.Quaternion(),_qx=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2),_re=new THREE.Vector3(),weich=(a,b,x)=>{x=CORE.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};

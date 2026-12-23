@@ -1,11 +1,8 @@
-/* ===== FORST: der schönere Wald (vorerst nur im Testhof, wartet auf Abnahme) =====
-   Boden mit Moos, Laub, Farn und Heidelbeeren, besondere Orte, neue Sammelstellen und Waldtiere. world.js baut den Wald wie bisher und reicht seinen Baukasten (K) herein;
-   im normalen Spiel wird hier nichts aufgerufen. Abschnitte: HILFEN · PILZE · PFLANZEN · ORTE · AUFBAU · SAMMELN · TIERE · ABLAUF */
+/* ===== FORST: der Wald (am 23.12.2026 abgenommen) =====
+   Boden mit Moos, Laub, Farn und Heidelbeeren, besondere Orte, neue Sammelstellen und Waldtiere. world.js baut Gelände und Bäume und reicht seinen Baukasten (K) herein. Abschnitte: HILFEN · PILZE · PFLANZEN · ORTE · AUFBAU · SAMMELN · TIERE · ABLAUF */
 const FORST=(()=>{
- let K=null,D=null,C=null,AN=null;const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,rr=(a,b)=>a+Math.random()*(b-a);
+ let K=null,D=null,C=null;const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,rr=(a,b)=>a+Math.random()*(b-a);
  const LC={},lin=h=>{if(LC[h])return LC[h];const c=new THREE.Color(h);return LC[h]=[c.r,c.g,c.b]},mal3=(a,k)=>a.map(v=>v*k),mi3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
- // Neuer Wald an? Nur im Testhof; „Wald: Alt“ auf der Testhof-Tafel schaltet zum Vergleich zurück
- const neu=()=>{if(AN!==null)return AN;if(typeof GAME==='undefined'||!GAME.admin)return AN=false;let v=(/[?&]wald=(\d)/.exec(location.search)||[])[1];if(v===undefined)try{v=JSON.parse(localStorage.getItem('hof2-testwald')??'1')}catch(e){v=1}return AN=+v===1};
 
  /* ---------- HILFEN ---------- */
  // Form mit eigener Farbe je Ecke: farbe(x,y,z,nx,ny,nz) → [r,g,b]
@@ -190,7 +187,7 @@ const FORST=(()=>{
   K.jahr(D,b=>{const w=K.SEA==='winter';stumpf(b,o.x+.02,o.z-.12,.23,.3,nr);for(let i=0;i<6;i++){const a=i*1.05+nr;moos(b,o.x+Math.cos(a)*.62,.015,o.z+Math.sin(a)*.5,.36,i+nr)}streu(b,o.x,o.z+.1,1.35,w?10:22,nr*7);if(!w)schwaemmchen(b,o.x+.24,.02,o.z-.36,5,.13,nr);
    const f=K.tuff('farn',nr);for(const[u,v,s]of[[-.95,-.75,1.05],[.9,-.85,.9]])setz(b,f,o.x+u,o.z+v,u+nr,s);f.dispose();zapfen(b,o.x+1.05,o.z+.5,1);zapfen(b,o.x-1.1,o.z+.25,2.4)});
   K.erdeWeich(D,o.x,o.z,2,.7);K.blockC(D,o.x,o.z,.75)}
- function holzStelle(o){const s=seite(o);D.logs.push({id:o.id,x:o.x,z:o.z,ry:0});K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});
+ function holzStelle(o){const s=seite(o);K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});
   K.jahr(D,b=>{for(const u of[-1.25,.75])b.cylC(.1,.12,1.25,C.wd2,o.x-s*.35+u,.09,o.z,PI/2,0,0,8,RINDE);const x=o.x+s*2;for(const q of[-1,1]){b.cyl(.055,.07,.95,C.wd2,x+q*.64,0,o.z-.38,7,RINDE)}for(const q of[-1,1])b.boxC(1.25,.08,.09,C.wd2,x,.05,o.z+q*.24,0,0,0,RINDE);
    K.seed(o.x);for(let i=0;i<16;i++)b.boxC(.13,.025,.08,C.wd,o.x+(K.rnd()-.5)*3.4,.015,o.z+.75+K.rnd()*.8,0,K.rnd()*3,0,[1.15,1,.76]);moos(b,o.x-s*2,.02,o.z-.5,.4,o.z|0);streu(b,o.x,o.z+.6,2,8,o.x)})}
  // Brombeerhecke: lange, bogige Ranken in allen Höhen, dreiteilige gezähnte Blätter, Beeren in Trauben an den Ranken
@@ -212,8 +209,8 @@ const FORST=(()=>{
  const KART={pilze:'pilz',beeren:'beere',apfel:'apfel',kirsche:'kirsche',hasel:'nuss'};
  const korbArt=()=>{for(const id in ARB){const A=ARB[id];if(KART[A.type]&&performance.now()-A.t0<A.sek*1000)return KART[A.type]}return null};
  function korb(){const o=CHARS.korbOrt&&CHARS.korbOrt();if(o)return[o[0],o[1]+.12,o[2]];const h=CHARS.haltung(),c=Math.cos(h.yaw),s=Math.sin(h.yaw);return[h.x+s*.62+c*.42,1.28,h.z+c*.62-s*.42]}
- // Dauer einer Arbeit im Testhof (null = wie bisher)
- const sekunden=(o)=>o&&GAME.admin&&SEK[o.type]&&(o.area!=='wald'||neu())?SEK[o.type]:null;
+ // Dauer einer Sammelarbeit (null = nichts zum Sammeln)
+ const sekunden=(o)=>o&&SEK[o.type]||null;
  // Beim Obstpflücken steht die Figur seitlich vor dem Baum, damit man Hände, Früchte und Korb sieht
  function stehplatz(o){if(!/^(apfel|kirsche|hasel)$/.test(o.type))return null;const p=CHARS.ort(),b=o.type==='hasel'?1.95:1.55,q=o.type==='hasel'?.75:.95,W=K.W,s0=p[2]===o.area&&p[0]>o.x?1:-1;for(const s of[s0,-s0]){const x=o.x+s*b,z=o.z+q;if(!W.isBlocked(o.area,x,z)&&!W.isBlocked(o.area,x+s*.3,z+.3))return[x,z]}return null}
  function start(o,sek){if(!sekunden(o))return;const p=CHARS.ort();ARB[o.id]={t0:performance.now(),sek,da:{},av:[p[0],p[1]],type:o.type};K.wach(sek*1000+900)}
@@ -222,7 +219,7 @@ const FORST=(()=>{
  function flug(x,y,z,u,T,hoch){const w=u/T;if(w>=1)return null;const k=korb(),e=sst(0,1,w);return[mix(x,k[0],e),mix(y,k[1],e)+Math.sin(w*PI)*hoch,mix(z,k[2],e),1-.55*e*e]}
  const erst=(A,i,f)=>{if(!A.da[i]){A.da[i]=1;f()}},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
  // Zeichnet den Stand einer Sammelstelle; true = erledigt, world.js zeichnet nichts eigenes
- function zeig(o,v){if(!neu()||o.area!=='wald')return false;
+ function zeig(o,v){if(o.area!=='wald')return false;
   if(o.type==='pilze'){if(v.locked)return true;const a=v.ready?1:cl(v.amount??0,0,1),P=PLAETZE[o.id],L=lauf(o),so=SORTE[o.id]||'wpS';
    let da=0;P.forEach((p,i)=>{let[x,z,s,ry]=p,y=0,n=so,w=cl((a*1.12-i/NP*.4)/.72,0,1),rx=0,rz=0,g=.3+.7*w,sy=1;if(w<.04&&!L)return;if(so==='wpR'&&(w<.55||i%3===1))n='wpZ';
     if(L){const[A,t]=L;g=1;const rang=(i*5+2)%NP,ts=(.13+.82*rang/NP)*A.sek+.1,u=t-ts;if(u>0){erst(A,i,()=>{laut('pop');CHARS.staub(x,z,.12,4,'erde',.35);CHARS.staub(x,z,.2,2,'laub',.4)});const f=flug(x,.05,z,u,.5,.55);if(!f){da++;return}x=f[0];y=f[1];z=f[2];g=f[3];rz=u*2.4;rx=u*1.2}else if(u>-.24){const q=1+u/.24;rz=Math.sin(u*62)*.16*q;y=.05*q;sy=1+.1*q}}
@@ -448,7 +445,7 @@ const FORST=(()=>{
   haltung(T,Z,T.st==='sprung'?24:8,dt,O);stelleHin(T,x,y,z,y0,T.s)}
 
  // jeden Schritt, solange der Wald zu sehen ist
- function update(dt,t){if(!neu()||!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
+ function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
   const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
   if(TI.reh)rehLauf(TI.reh,dt,av);if(TI.kitz)rehLauf(TI.kitz,dt,av);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
@@ -462,4 +459,4 @@ const FORST=(()=>{
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
  function tipp(id){const T=TI[id.slice(3)];if(T)T.schreck=1}
- return{neu,korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,_dbg:{TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
+ return{korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,_dbg:{TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();

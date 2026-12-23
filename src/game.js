@@ -340,8 +340,8 @@ const GAME=(()=>{
  /* ---------- ERFAHRUNG & LEVEL ---------- */
  const xpNeed=lv=>ADMIN&&lv>=DATA.maxLv?120:   // Testhof: kleine Leiste, damit man sie wachsen sieht
   DATA.next[lv]||DATA.next[DATA.next.length-1];
- // ort = Objekt-Id oder [x,y,z]: Im Testhof (wartet auf Abnahme) fliegt die Erfahrung von dort als Sterne in die Leiste
- function addXp(n,ort){if(!n||!S)return;if(ADMIN){const p=typeof ort==='string'?fpos(ort):ort?{x:ort[0],y:ort[1],z:ort[2]}:{};emit('xpflug',{n,x:p.x,y:p.y,z:p.z})}S.xp+=n;emit('xp');
+ // ort = Objekt-Id oder [x,y,z]: Die Erfahrung fliegt von dort als Sterne in die Leiste
+ function addXp(n,ort){if(!n||!S)return;const p=typeof ort==='string'?fpos(ort):ort?{x:ort[0],y:ort[1],z:ort[2]}:{};emit('xpflug',{n,x:p.x,y:p.y,z:p.z});S.xp+=n;emit('xp');
   while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
   if(S.lv>=DATA.maxLv)S.xp=ADMIN?S.xp%xpNeed(S.lv):Math.min(S.xp,xpNeed(S.lv))}
  const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
@@ -461,8 +461,8 @@ const GAME=(()=>{
   else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
   // Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
   const rand=o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
-  // Testhof (wartet auf Abnahme): Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
-  const stk=G.admin&&o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
+  // Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
+  const stk=o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
@@ -512,7 +512,7 @@ const GAME=(()=>{
    case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
    case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);break}}
   if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
-  if(xp){if(!ADMIN)float(o.id,'+'+xp,'stern',.7);addXp(xp,o.id)}
+  if(xp)addXp(xp,o.id);
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
  /* ---------- AUSBAU ---------- */
@@ -657,7 +657,7 @@ const GAME=(()=>{
   const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
   take(r.items);S.coins+=r.coins;const n=NPC(r.from);
   S.orders[i]={slot:i,wait:now()+DATA.orderPause.deliver*1000*(invEff('orders')||1)};
-  float('brett','+'+r.coins,'taler');if(!ADMIN)float('brett','+'+r.xp,'stern',.7);
+  float('brett','+'+r.coins,'taler');
   toast(`${n.family} freut sich: +${r.hearts} Vertrauen`);
   count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');
   refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
