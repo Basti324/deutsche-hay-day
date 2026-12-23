@@ -608,7 +608,7 @@ const UI=(()=>{
  // Jäten: Büschel für Büschel über die Schulter, das letzte fliegt hoch. Jedes fünfte Mal sitzt es so fest, dass die Figur auf den Po plumpst
  async function jaeten(id,h,yaw,ux,uz){const J=CHARS.JAET,pl=(jaeten.n=(jaeten.n||0)+1)%5===3,E=pl?J.p.ende:J.ende,los=pl?J.p.los:J.los,wurf=pl?los+.04:J.wurf,y0=h.y,M=new THREE.Matrix4(),R=new THREE.Quaternion(),Q=new THREE.Quaternion(),X=new THREE.Vector3(uz,0,-ux),P=new THREE.Vector3(),S=new THREE.Vector3(),B=[],KL=[1,.84,.68,.52,.36];CHARS.plumps(pl);
   let fertig=false,ok=false,t0=0,k=1,kz=1,raus=false,wackel=0,vor=performance.now();const tun=CHARS.avatarDo('jaeten',E,{yaw}).then(r=>{fertig=true;ok=r});await warte(20);
-  const zeig=(i,x,y,z,s,q)=>{M.compose(P.set(x,y,z),q,S.setScalar(s));WORLD.bueschel(i,M)},fort=i=>{B[i]=null;WORLD.bueschel(i,null)};
+  const {zeig,flug}=bflug(X,y0,true);
   await new Promise(res=>{const bild=()=>{const n=performance.now(),dt=Math.min(.05,(n-vor)/1000);vor=n;if(fertig&&(!ok||B.every(b=>!b||b.weg))){for(let i=0;i<6;i++)WORLD.bueschel(i,null);res();return}requestAnimationFrame(bild);const H=CHARS.haende(),t=fertig?E+1:H.t;
    // die vier schnellen Büschel: greifen, rausrupfen, über die Schulter
    for(let i=0;i<4;i++){const u=(t-J.griff[i])/J.dau,a=i%2?H.l:H.r,w=i%2?1:-1;if(u>.36&&!B[i]&&t0<=i){t0=i+1;B[i]={s:.95+.1*(i%2),q:new THREE.Quaternion().setFromAxisAngle(X,-.3)};laut('rupf');kz=KL[i+1];wackel=1;CHARS.staub(a[0],a[2],.25,5,'laub',a[1]-y0);CHARS.staub(a[0],a[2],.2,4,'erde',Math.max(.05,a[1]-y0-.1))}
@@ -623,14 +623,24 @@ const UI=(()=>{
     else flug(4,b,dt)}
    if(pl&&t>J.p.po&&!jaeten.po){jaeten.po=1;const o=CHARS.ort();CHARS.staub(o[0]-ux*.35,o[1]-uz*.35,.6,14,'erde',.08);laut('pop')}if(t<J.p.los)jaeten.po=0;
    k+=(kz-k)*Math.min(1,dt*16);wackel*=Math.exp(-dt*7);const zt=t>J.big&&!raus?.07*Math.sin(t*40)*Math.min(1,(t-J.big)*3):0;WORLD.hindForm(id,{s:Math.max(.02,k),sy:1+(zt?.12:0),kipp:zt+.1*wackel*Math.sin(n/28),ax:uz,az:-ux})};
-   function flug(i,b,dt){if(b.weg)return;if(b.liegt!=null){b.liegt+=dt;const s=b.s*Math.max(0,1-Math.max(0,b.liegt-.35)/.3);if(s<=0){b.weg=true;WORLD.bueschel(i,null);return}zeig(i,...b.p,s,b.q);return}
-    b.v[1]-=8.5*dt;for(let a=0;a<3;a++)b.p[a]+=b.v[a]*dt;b.q.premultiply(Q.setFromAxisAngle(X,-dt*7));if(b.v[1]<0&&b.p[1]<y0+.12){b.p[1]=y0+.12;b.liegt=0;CHARS.staub(b.p[0],b.p[2],.25,b.s>1.5?12:6,'laub',.12);CHARS.staub(b.p[0],b.p[2],.2,4,'erde',.06)}zeig(i,...b.p,b.s,b.q)}
    bild()});await tun;return ok}
+ // Fliegende Büschel: zeig setzt eins hin, flug lässt es im Bogen fallen, kurz liegen und verschwinden
+ function bflug(X,y0,erde){const M=new THREE.Matrix4(),P=new THREE.Vector3(),S=new THREE.Vector3(),Q=new THREE.Quaternion();const zeig=(i,x,y,z,s,q)=>{M.compose(P.set(x,y,z),q,S.setScalar(s));WORLD.bueschel(i,M,!erde)};
+  return{zeig,flug(i,b,dt){if(b.weg)return;if(b.liegt!=null){b.liegt+=dt;const s=b.s*Math.max(0,1-Math.max(0,b.liegt-.35)/.3);if(s<=0){b.weg=true;WORLD.bueschel(i,null);return}zeig(i,...b.p,s,b.q);return}
+    b.v[1]-=8.5*dt;for(let a=0;a<3;a++)b.p[a]+=b.v[a]*dt;b.q.premultiply(Q.setFromAxisAngle(X,-dt*(b.dr||7)));if(b.v[1]<0&&b.p[1]<y0+.12){b.p[1]=y0+.12;b.liegt=0;CHARS.staub(b.p[0],b.p[2],.25,b.s>1.5?12:6,'laub',.12);if(erde)CHARS.staub(b.p[0],b.p[2],.2,4,'erde',.06)}zeig(i,...b.p,b.s,b.q)}}}
+ // Mit der großen Heckenschere: Schnitt für Schnitt kürzer, beim großen Schnitt fällt der Rest um
+ async function schneiden(id,h,yaw,ux,uz){const J=CHARS.SCHERE,y0=h.y,X=new THREE.Vector3(uz,0,-ux),B=[],HO=[.86,.66,.47,.3],{zeig,flug}=bflug(X,y0),hh=Math.max(.5,Math.min(1.1,h.h||.8));let fertig=false,ok=false,nr=0,k=1,kz=1,luft=0,vor=performance.now();const tun=CHARS.avatarDo('schneiden',J.ende,{yaw}).then(r=>{fertig=true;ok=r});await warte(20);
+  await new Promise(res=>{const bild=()=>{const n=performance.now(),dt=Math.min(.05,(n-vor)/1000);vor=n;if(fertig&&(!ok||B.every(b=>!b||b.weg))){for(let i=0;i<6;i++)WORLD.bueschel(i,null);CHARS.schere(null);res();return}requestAnimationFrame(bild);const t=fertig?J.ende+1:CHARS.haende().t,sm=(a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
+   if(fertig)CHARS.schere(null);else CHARS.schere([h.x,y0+hh*(nr<4?[.95,.72,.52,.34][nr]:.12),h.z],sm(.02,.2)*(1-sm(J.ende-.2,J.ende-.03)),sm(J.gross+.16,J.gross+.42)*(1-sm(J.ende-.2,J.ende)));
+   if(nr<4&&t>=J.s[nr]){const s=nr%2?1:-1;kz=HO[nr];laut('schnipp');CHARS.staub(h.x,h.z,h.r*.6,9,'laub',hh*k);B[nr]={s:.8+.1*(nr%2),q:new THREE.Quaternion(),p:[h.x,y0+hh*k*.8,h.z],v:[s*uz*1.25+ux*.5,2.7,-s*ux*1.25+uz*.5],dr:s*9};nr++}
+   else if(nr===4&&t>=J.gross){nr=5;kz=0;laut('schnapp');CHARS.staub(h.x,h.z,h.r*.7,20,'laub',.3);CHARS.staub(h.x,h.z,.35,6,'erde',.06);B[4]={s:1.7,q:new THREE.Quaternion(),p:[h.x,y0+.18,h.z],v:[ux*1.1,2.9,uz*1.1],dr:-4}}
+   if(luft<2&&t>=J.luft[luft]){luft++;laut('schnipp')}
+   B.forEach((b,i)=>b&&flug(i,b,dt));k+=(kz-k)*Math.min(1,dt*26);const zt=nr===4&&t>2?.05*Math.sin(t*38):0;WORLD.hindForm(id,{s:kz?.9+.1*k:Math.max(.02,k*3),sy:Math.max(.05,kz?k/(.9+.1*k):1),kipp:zt,ax:uz,az:-ux})};bild()});await tun;return ok}
  async function rmEins(id){const h=WORLD.hindernis(id);if(!h)return true;if(h.zeug&&zgN(h.zeug)<1)return false;const[anim,n,ton,art,ende,ab]=RA[h.art],r=h.art==='see'?h.r+1.1:ab;
   // hingehen; was ringsum zugewachsen ist, erreicht die Figur mit einem „Plopp“
   const von=CHARS.ort(),P=CHARS.arbeitsPlatz(h.x,h.z,r);if(P){if(P.sprung)CHARS.plopp(P.x,P.z,h.x,h.z);else await CHARS.avatarGo('hof',P.x,P.z);if(P.sprung)await warte(460)}const da=CHARS.ort();if(da[2]!=='hof'||!P||Math.hypot(da[0]-P.x,da[1]-P.z)>1.2)return false;
   const dx=h.x-da[0],dz=h.z-da[1],d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,yaw=Math.atan2(dx,dz),rand=Math.max(0,d-Math.min(h.r*.7,1.1)),hx=da[0]+ux*rand,hz=da[1]+uz*rand,klein=ende==='klein'||ende==='platt',hoch=/faellen|saegen/.test(anim)?.9:.35;let g=1,ruck=0;
-  const ok=ende==='zupf'?await zupfen(id,h,yaw,ux,uz):ende==='jaet'?await jaeten(id,h,yaw,ux,uz):await CHARS.avatarDo(anim,CHARS.taktDauer(anim,n),{yaw,hieb:i=>{laut(ton);const x=art==='wasser'?h.x:hx,z=art==='wasser'?h.z:hz;CHARS.staub(x,z,art==='wasser'?h.r*.8:.35,art==='wasser'?7:art==='saege'?4:7,art,art==='wasser'?.1:hoch);
+  const ok=ende==='zupf'?await zupfen(id,h,yaw,ux,uz):ende==='jaet'?await((RW.schnitt=!RW.schnitt)?schneiden:jaeten)(id,h,yaw,ux,uz):await CHARS.avatarDo(anim,CHARS.taktDauer(anim,n),{yaw,hieb:i=>{laut(ton);const x=art==='wasser'?h.x:hx,z=art==='wasser'?h.z:hz;CHARS.staub(x,z,art==='wasser'?h.r*.8:.35,art==='wasser'?7:art==='saege'?4:7,art,art==='wasser'?.1:hoch);
    if(anim==='schaufeln'){CHARS.staub(h.x-ux*h.r*.4,h.z-uz*h.r*.4,h.r*.6,8,'erde',.7);if(h.art==='see')WORLD.seeFuell(id,i/n)}
    const g0=g;g=ende==='weg'?1-i/n:klein?1-.62*i/n:1;const nr=++RW.nr,st=ende==='weg'||anim==='schaufeln'?0:anim==='saegen'?.012:.05;lauf(.3,u=>{if(RW.nr!==nr||RW.id!==id)return;const w=st*Math.sin(u*22)*(1-u),k=g0+(g-g0)*Math.min(1,u*2.5);WORLD.hindForm(id,ende==='platt'?{sy:k}:{s:Math.max(.02,k),kipp:w,ax:uz,az:-ux})})}});
   if(!ok)return false;if(h.art==='see')WORLD.seeFuell(id,1);
