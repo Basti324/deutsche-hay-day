@@ -15,6 +15,7 @@ const DATA=(()=>{
   haselnuss:{name:'Haselnüsse',one:'Haselnuss',many:'Haselnüsse',price:[5,8],xp:2,art:'die',src:'Haselnussstrauch'},
   pilze:{name:'Pilze',one:'Pilz',many:'Pilze',price:[6,10],xp:2,art:'der',src:'Geisterholz'},
   holz:{name:'Holz',one:'Holz',many:'Holz',price:[3,5],xp:1,art:'das',src:'Geisterholz'},
+  stein:{name:'Steine',one:'Stein',many:'Steine',price:[2,4],xp:1,art:'der',src:'Feld'},
   brombeeren:{name:'Brombeeren',one:'Brombeere',many:'Brombeeren',price:[5,8],xp:2,art:'die',src:'Geisterholz'},
   fisch:{name:'Forellen',one:'Forelle',many:'Forellen',price:[10,15],xp:3,art:'die',src:'Bach'},
   brot:{name:'Brot',one:'Brot',many:'Brote',price:[14,20],xp:4,art:'das',src:'Backhaus'},
@@ -98,6 +99,8 @@ const DATA=(()=>{
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
    up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
   hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
+  brunnen:{kind:'info',name:'Brunnen',sub:'Neben dem Kotten'},
+  beet:{kind:'info',name:'Altes Beet',sub:'Neben dem Auftragsbrett'},
   weg:{act:'reisen',kind:'weg',name:'Wegweiser',sub:'Pättken in die Nachbarschaft'},
   d_bank:{kind:'deko',name:'Gartenbank',sub:'Ein Plätzchen für eine Pause'},
   d_laterne:{kind:'deko',name:'Laterne',sub:'Leuchtet abends warm'},
@@ -127,6 +130,11 @@ const DATA=(()=>{
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
   hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
    ruin:'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.',bau:'Die Hundehütte wird gezimmert',done:'Die Hundehütte ist fertig!'},
+  // Nur auf dem verlassenen Hof (Kosten und Level sind ein Vorschlag vom 23.12.2026). Brunnen: nur Steine und Holz
+  beet:{lv:1,taler:5,items:{},energy:2,time:15,xp:4,
+   ruin:'Der Rahmen ist zerbrochen, überall wächst Unkraut. Repariert wird daraus dein erstes Feld.',bau:'Der Rahmen wird neu gezimmert',done:'Dein erstes Feld ist fertig!'},
+  brunnen:{lv:2,taler:0,items:{stein:5,holz:4},energy:3,time:45,xp:12,
+   ruin:'Eingestürzt. Mit Steinen und Holz wird er wieder heil.',bau:'Hier wird gerade gemauert',done:'Der Brunnen ist wieder heil!'},
   angel:{lv:3,taler:50,items:{holz:4},energy:3,time:60,xp:10,
    ruin:'Die Bretter vom Angelsteg sind weggefault. Repariert kannst du hier Forellen angeln.',bau:'Neue Bohlen für den Steg',done:'Der Angelsteg hält wieder – Petri Heil!'},
   bruecke:{lv:3,taler:80,items:{holz:6},energy:4,time:90,xp:12,
@@ -169,7 +177,7 @@ const DATA=(()=>{
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
  // Symbol für Objektkarten (Waren-id oder eigener Schlüssel)
  const icons={feld:null,apfel:'apfel',hasel:'haselnuss',pilze:'pilze',holz:'holz',beeren:'brombeeren',huehner:'ei',kuehe:'milch',angel:'fisch',ofen:'brot',
-  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote'};
+  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote',brunnen:'i-brunnen',beet:'weizen'};
 
  // ---------- Rezepte Backhaus ----------
  const recipes={
@@ -372,6 +380,11 @@ const DATA=(()=>{
  const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat am Hofstand oder bau die Scheune mit Holz aus.';
 
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr
+ // Was beim Wegräumen abfällt, was man beim Ernten findet und wie das Unkraut nachwächst (Vorschlag vom 23.12.2026)
+ const raeumFund={tot:{holz:1},baum:{holz:2},totgross:{holz:2},baumgross:{holz:4},stumpf:{holz:1},stamm:{holz:2},stammgross:{holz:4},zaun:{holz:1},schrott:{holz:2},schuppen:{holz:5},stein:{stein:1},fels:{stein:2},felsen:{stein:4}};
+ const zeug={axt:{lv:2,name:'Axt',many:'Äxte'},spitzhacke:{lv:5,name:'Spitzhacke',many:'Spitzhacken'},saege:{lv:8,name:'Säge',many:'Sägen'},schaufel:{lv:9,name:'Schaufel',many:'Schaufeln'}};
+ // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
+ const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachPause:480,nachMax:10};
  const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
- return{raeumXp,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
+ return{raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();

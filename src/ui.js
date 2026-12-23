@@ -13,7 +13,7 @@ const UI=(()=>{
  function call(o,f,...a){if(!has(o,f))return undefined;try{return o[f](...a)}catch(e){console.error('UI →',f,e);return undefined}}
  // Bauten, die es bisher nur im Testhof gibt: Brunnen, kaputtes Beet
  const TB={brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={brunnen:'brunnen',beet:'beet'};
- const G=(f,...a)=>TB[a[0]]?(f==='card'?tbCard(a[0]):f==='view'?{state:'ok'}:null):call(GAME,f,...a);
+ const G=(f,...a)=>GAME.admin&&TB[a[0]]?(f==='card'?tbCard(a[0]):f==='view'?{state:'ok'}:null):call(GAME,f,...a);
  const W=(f,...a)=>call(WORLD,f,...a);
  const pick=(...a)=>{for(const v of a)if(v!==undefined&&v!==null&&v!==''&&!(typeof v==='number'&&isNaN(v)))return v;return undefined};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,13 +155,13 @@ const UI=(()=>{
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Geisterholz gibt es Pilze, Holz und Brombeeren.'];
  // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
  function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
-  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  const n=GAME.peek&&GAME.peek('normal'),pr=GAME.peek&&GAME.peek('probe'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(pr)$('lw-p').textContent='Weiterspielen: Level '+pr.lv+', '+fmtN(pr.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
   w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="nach">Unkraut wachsen lassen</button></div>'+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;leisteInit();body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
   b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
@@ -169,6 +169,7 @@ const UI=(()=>{
    if(k==='zu'){b.click();return}
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
+   if(k==='nach'){A.nach();return}
    if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
    if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
@@ -497,7 +498,7 @@ const UI=(()=>{
  // Nach dem Ausbauen alle Menüs zu und das Gebäude ins Bild holen
  function bauZeigen(id){if(CD)closeCard();if(WN)closeWin();const o=(G('objects')||[]).find(q=>q.id===id);if(o&&has(WORLD,'focus'))setTimeout(()=>W('focus',o.x,o.z),60)}
  function doAction(id,a){
-  if(TB[id]){tbDo(id,a.key);return}
+  if(TB[id]&&GAME.admin){tbDo(id,a.key);return}
   if(a.key==='schlafen'&&has(GAME,'sleep')){closeCard();sleepGo();return}
   if(a.choose==='crop'||a.key==='saeen'){openWin('seeds',{id});return}
   if(a.panel==='projekt'||a.panel==='project'){openWin('project',{id:a.project||id});return}
@@ -571,8 +572,8 @@ const UI=(()=>{
   const ok=await CHARS.avatarDo('bauen',3.7);if(ok)await CHARS.hammerZurueck();return ok}
  function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
  // ---- Hindernisse auf dem verlassenen Hof antippen: Blase mit Name und Werkzeug (nur Testhof) ----
- const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>+store.get('hof2-testlv',30)||30;
- const zgN=z=>{const s=store.get('hof2-testzeugs',null);return s&&s[z]!=null?s[z]:ZGL()};
+ const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>GAME.admin?+store.get('hof2-testlv',30)||30:hud().lv;
+ const zgN=z=>{if(!GAME.admin)return G('zeugN',z)||0;const s=store.get('hof2-testzeugs',null);return s&&s[z]!=null?s[z]:ZGL()};
  function rmAuf(id){const h=WORLD.hindernis(id);if(!h||RW.L.includes(id)||RW.id===id)return;if(WN)closeWin();closeCard();rmZu();W('highlight',id);const zu=TLV()<h.lv,n=h.zeug?zgN(h.zeug):1,e=RM.el=document.createElement('div');RM.id=id;RM.v=new THREE.Vector3(h.x,Math.min(h.h,2.4)+.35,h.z);
   e.className='raeum'+(zu||!n?' fehlt':'');e.innerHTML=`<b>${esc(h.name)}</b><button type="button" class="rd" aria-label="${esc(h.name)}: ${h.tun}">${ic(h.zeug?'i-'+h.zeug:'i-hand')}${zu?`<i>${ic('i-schloss')}</i>`:h.zeug?`<i>${n}</i>`:''}</button><div class="gw">${zu?'Ab Level '+h.lv:n?h.tun:'Es fehlt 1 '+ZG[h.zeug]}</div>`;
   e.querySelector('button').addEventListener('click',()=>{if(zu||!n){e.classList.remove('nein');void e.offsetWidth;e.classList.add('nein');return}rmWeg(id)});document.body.appendChild(e);rmPos()}
@@ -585,8 +586,8 @@ const UI=(()=>{
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
  const lauf=(sek,fn)=>new Promise(res=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/sek/1000);fn(u);u<1?requestAnimationFrame(q):res()};requestAnimationFrame(q)});
- function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);if(!RW.id)rmLos()}
- async function rmLos(){while(RW.L.length){const id=RW.id=RW.L.shift();let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0}}
+ function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);if(!RW.id)rmLos()}
+ async function rmLos(){while(RW.L.length){const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length}}
  // Gestrüpp und Disteln: Die Figur packt zu und zieht. Das Gestrüpp folgt den Händen: Es dehnt sich, löst sich mit Wurzelballen, wird ausgeschüttelt und fliegt zur Seite.
  async function zupfen(id,h,yaw,ux,uz){const Z=CHARS.ZUPF,y0=h.y,klein=h.art==='distel',gy=klein?.4:.36,wr=klein?.34:.62,M=new THREE.Matrix4(),R=new THREE.Quaternion(),A=new THREE.Vector3(uz,0,-ux),E=new THREE.Vector3(1,1,1),P=new THREE.Vector3(),V=new THREE.Vector3(),H0=new THREE.Vector3(),hier=new THREE.Vector3(h.x,y0,h.z);
   // geworfen wird zu der Seite, auf der weniger herumsteht
@@ -644,8 +645,8 @@ const UI=(()=>{
    if(anim==='schaufeln'){CHARS.staub(h.x-ux*h.r*.4,h.z-uz*h.r*.4,h.r*.6,8,'erde',.7);if(h.art==='see')WORLD.seeFuell(id,i/n)}
    const g0=g;g=ende==='weg'?1-i/n:klein?1-.62*i/n:1;const nr=++RW.nr,st=ende==='weg'||anim==='schaufeln'?0:anim==='saegen'?.012:.05;lauf(.3,u=>{if(RW.nr!==nr||RW.id!==id)return;const w=st*Math.sin(u*22)*(1-u),k=g0+(g-g0)*Math.min(1,u*2.5);WORLD.hindForm(id,ende==='platt'?{sy:k}:{s:Math.max(.02,k),kipp:w,ax:uz,az:-ux})})}});
   if(!ok)return false;if(h.art==='see')WORLD.seeFuell(id,1);
-  if(h.zeug){const s=store.get('hof2-testzeugs',null)||{};s[h.zeug]=zgN(h.zeug)-1;store.set('hof2-testzeugs',s)}
-  RW.nr++;const F=f=>WORLD.hindForm(id,f),fest=()=>{GAME.adminDo.xp(DATA.raeumXp[h.art]||1,[h.x,.6,h.z]);const L=store.get('hof2-testweg',[]);L.push(id);store.set('hof2-testweg',L);WORLD.hindWeg(id);if(!/pfuetze|unkraut|distel|busch1/.test(h.art))WORLD.frischErde(h.x,h.z,Math.min(h.art==='see'?h.r+1:2.4,Math.max(.8,h.r*(ende==='fall'?.75:1))))};
+  if(h.zeug&&GAME.admin){const s=store.get('hof2-testzeugs',null)||{};s[h.zeug]=zgN(h.zeug)-1;store.set('hof2-testzeugs',s)}
+  RW.nr++;const F=f=>WORLD.hindForm(id,f),fest=()=>{WORLD.hindWeg(id);GAME.geraeumt(h);if(!/pfuetze|unkraut|distel|busch1/.test(h.art))WORLD.frischErde(h.x,h.z,Math.min(h.art==='see'?h.r+1:2.4,Math.max(.8,h.r*(ende==='fall'?.75:1))))};
   if(ende==='fall'){// kippt von der Figur weg, erst langsam, dann schnell
    laut('bruch');await lauf(1.15,u=>F({kipp:1.5*Math.pow(u,2.6),ax:uz,az:-ux}));laut('fall');const L=h.art.startsWith('tot')?2.4:h.art==='baumgross'?4.4:3;for(let i=1;i<4;i++)CHARS.staub(h.x+ux*L*i/3,h.z+uz*L*i/3,1,7,h.art.startsWith('tot')?'holz':'laub',.4);await lauf(.22,u=>F({kipp:1.5+.05*Math.sin(u*9)*(1-u),ax:uz,az:-ux}));await lauf(.45,u=>F({kipp:1.5,ax:uz,az:-ux,s:Math.max(.02,1-u*u)}))}
   else if(ende==='bruch'){laut('bruch');CHARS.staub(h.x,h.z,h.r*.8,16,'holz',.6);await lauf(.42,u=>F({s:1-.35*u,sy:Math.max(.04,1-u*.96),kipp:.12*u,ax:uz,az:-ux}))}
@@ -742,7 +743,9 @@ const UI=(()=>{
    body:rn+`<div class="capline">${ic('i-lager')}<span class="bar ${cls}"><i style="width:${(clamp(p,0,1)*100).toFixed(1)}%"></i></span><b>${fmtN(h.used)}/${fmtN(h.max)}</b></div>`+
     (keys.length?`<div class="grid">${keys.map(k=>`<div class="cell">${itemIc(k)}<b>${fmtN(inv[k])}</b><small>${esc(itemName(k))}</small></div>`).join('')}</div>`
      :`<div class="empty">Dein Speicher ist noch leer.<br>Ernte Felder, sammle Eier – alles landet hier.</div>`)+
-    (c&&c.upgrade?`<div style="margin-top:12px">${upHtml(c.upgrade,'lager')}</div>`:'')+admHtml('lager')}};
+    zeugHtml()+(c&&c.upgrade?`<div style="margin-top:12px">${upHtml(c.upgrade,'lager')}</div>`:'')+admHtml('lager')}};
+ // Werkzeug nimmt keinen Platz weg. Jedes hält einmal
+ const zeugHtml=()=>{const Z=G('zeugAlle')||[];return Z.length?`<h4 class="zg-h">Werkzeug</h4><div class="grid">${Z.map(([z,n])=>`<div class="cell">${itemIc(z)}<b>${fmtN(n)}</b><small>${esc(n===1?DATA.zeug[z].name:DATA.zeug[z].many)}</small></div>`).join('')}</div>`:''};
  // --- Nachbarn ---
  WINS.nachbarn=()=>{const ns=G('npcs')||(DATA.npcs||[]).map(n=>({...n,hearts:0}));
   return{title:'Nachbarn',sub:'Wer gerade was macht – tippe, um hinzugehen',icon:ic('i-herz'),cls:'',

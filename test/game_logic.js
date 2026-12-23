@@ -304,4 +304,17 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   G.hund({k:'dackel',s:'w',n:'Wilma'});G.hund({wo:'heim'});ok(!G.marker('hundehuette')&&!G.card('hundehuette').actions.length&&G.card('hundehuette').wahl.an==='heim','Auswahl nur einmal, Karte zeigt die drei Möglichkeiten');
   const E2=boot(st);await E2.GAME.init();const h=E2.GAME.S.hund;ok(h.n==='Wilma'&&h.k==='dackel'&&h.wo==='heim','Hund bleibt im Spielstand')}
 
+ // Neuer Anfang (Probe): verlassener Hof mit den echten Regeln, eigener Spielstand
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,S1=G.S;ok(G.wild&&!G.admin&&!S1.placed.length&&G.view('beet').state==='ruine'&&G.view('brunnen').state==='ruine'&&S1.lv===1,'Probe: keine Felder, Beet und Brunnen sind Ruinen');
+  G.update(.6);const auf=[];for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(!o)break;auf.push(o);G.sceneDone(o);await sleep(2)}ok(auf.includes('w_unkraut')&&!auf.includes('e_saeen')&&/Unkraut/.test(G.story().task.text),'Geschichte beginnt mit dem Unkraut: '+auf);
+  const x0=S1.xp;for(let i=0;i<5;i++)G.geraeumt({id:'hi:unkraut:'+i,art:'unkraut',x:i,z:9});ok(S1.xp===x0+5&&S1.wild.weg.length===5,'fünf Büschel weg: 5 XP, gemerkt');for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}ok(G.story().task.scene==='w_beet','danach kommt das Beet');
+  const r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
+  for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}ok(G.story().task.scene==='e_saeen','dann wird gesät');
+  G.dev.setLevel(1);G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===2,'Level 2 bringt zwei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
+  S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');
+  G.dev.give('holz',4);const b=G.enqueue('brunnen','reparieren');await drain(E1);G.dev.finishBuild();ok(b.ok&&G.view('brunnen').state==='ok'&&!G.card('brunnen').actions.length,'Brunnen aus Steinen und Holz repariert');
+  let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});for(let i=0;i<14;i++){E1.CORE.offset+=481e3;G.update(.6)}ok(S1.nach.L.length===10,'Unkraut wächst nach, höchstens 10');const n0=S1.wild.weg.length;G.geraeumt({...S1.nach.L[0]});ok(S1.nach.L.length===9&&S1.wild.weg.length===n0,'Nachgewachsenes verschwindet wieder');
+  G.dev.save();const E2=boot(st);await E2.GAME.init(null,'probe');ok(E2.GAME.wild&&E2.GAME.S.wild.weg.length===n0&&E2.GAME.objects().filter(o=>o.type==='feld').length===1&&!E2.GAME.view('beet'),'Probe bleibt gespeichert');
+  const E3=boot(st);await E3.GAME.init();ok(!E3.GAME.wild&&E3.GAME.objects().filter(o=>o.type==='feld').length===3&&!E3.GAME.view('beet')&&!E3.GAME.view('brunnen'),'normales Spiel unberührt: drei Felder, kein Beet, kein Brunnen')}
+
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

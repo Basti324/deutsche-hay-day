@@ -34,7 +34,21 @@ const STORY=(()=>{
     B('Ein Taler für den Kotten, so war et abgemacht. Und die Bedingung kennst du: Bring wieder Leben nach Hövelkamp.'),
     D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
     B('Jau, so reden hier die Richtigen. Hier is der Schlüssel. Er klemmt – wie alles in Hövelkamp.','lacht')]},
-  {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},once:true,lines:[
+  // Nur auf dem verlassenen Hof (nurWild). whenWild und linesWild ersetzen dort when und lines
+  {id:'w_unkraut',nurWild:true,chapter:1,when:{after:'k1_ankunft'},once:true,lines:[
+    H('Moin! Heinz Brüning, der Hof nebenan. Ich bin in Rente, also hab ich Zeit, dir im Weg zu stehen.','froh'),
+    H('Kiek dir dat an. Vor lauter Unkraut findest du ja deinen eigenen Hof nicht.'),
+    H('Fang klein an: Tipp ’n Büschel Unkraut an und dann auf die Hand. Dafür brauchst du kein Werkzeug.')],
+   task:{text:'Mach fünf Büschel Unkraut weg',goal:{count:{unkraut:5}}}},
+  {id:'w_beet',nurWild:true,chapter:1,when:{after:'w_unkraut',count:{unkraut:5}},once:true,lines:[
+    H('Sauber! Man sieht schon wieder, wo der Hof aufhört und der Urwald anfängt.','lacht'),
+    H('Neben dem Auftragsbrett liegt noch Opas altes Beet. Der Rahmen is hin, aber die Erde, die is gut.'),
+    H('Tipp et an und dann auf „Reparieren“. Dat wird dein erstes Feld.')],
+   task:{text:'Repariere das alte Beet',goal:{repaired:'beet'}}},
+  {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},whenWild:{after:'w_beet',repaired:'beet'},linesWild:[
+    H('Kiek an, dein erstes Feld! Getz muss nur noch wat rein.','froh'),
+    H('Tipp et an und such dir ’ne Sorte aus.'),
+    H('Weizen-Saat kost nix, davon hab ich Säcke voll. Für die anderen Sorten zahlst du ein paar Taler.')],once:true,lines:[
     H('Moin! Heinz Brüning, der Hof nebenan. Ich bin in Rente, also hab ich Zeit, dir im Weg zu stehen.','froh'),
     H('Erstmal brauchst du wat auf dem Acker. Tipp ein leeres Feld an und such dir ’ne Sorte aus.'),
     H('Weizen-Saat kost nix, davon hab ich Säcke voll. Für die anderen Sorten zahlst du ein paar Taler.')],
@@ -69,6 +83,19 @@ const STORY=(()=>{
     B('Mach weiter so. Im Dorf reden se schon über dich. Bislang nur Gutes, dat is hier selten.','lacht'),
     H('Eins noch: Vorm Kotten liegt dat alte Auftragsbrett im Dreck. Zwei Stück Holz und ’n paar Taler, dann steht et wieder.')],
    task:{text:'Repariere das Auftragsbrett vor dem Kotten',goal:{repaired:'brett'}},reward:{taler:15,energie:5}},
+  {id:'w_brunnen',nurWild:true,chapter:1,side:true,when:{after:'e_ernten',level:2},once:true,lines:[
+    H('Siehst du die ollen Steine links neben dem Kotten? Dat war mal der Brunnen.'),
+    H('Da hat Opa jeden Morgen den ersten Eimer hochgeholt. Vor dem Kaffee, bei jedem Wetter.'),
+    H('Für die Mauer brauchst du Steine und Holz. Steine kommen beim Ernten aus dem Acker, die wachsen hier praktisch mit.','lacht')]},
+  {id:'w_brunnen_da',nurWild:true,chapter:1,side:true,when:{repaired:'brunnen'},once:true,lines:[
+    E('Die Kurbel quietscht, der Eimer sinkt. Dann, ganz unten, ein Platschen.'),
+    H('Hörst du dat? So hat hier früher jeder Morgen angefangen.','froh'),
+    D('Dann hol ich mal den ersten Eimer hoch.')],reward:{taler:15}},
+  {id:'w_axt',nurWild:true,chapter:1,side:true,when:{after:'e_saeen',level:2},once:true,lines:[
+    H('Ich hab dir zwei olle Äxte mitgebracht. Damit kriegst du kleine Bäume und Stümpfe weg.'),
+    H('Auf der Wiese unter deinem Feld steht so ’n Stumpf im Weg. Fang da an, dann passt da bald wat Größeres hin.'),
+    H('Nach einmal Benutzen is so ’n Ding aber hin. Neues Werkzeug gibt’s bei jedem Level.'),
+    H('Und wenn du Glück hast, findest du beim Ernten mal wat im Dreck.')]},
   {id:'e_schlafen',chapter:1,side:true,when:{repaired:'haus',hour:21},once:true,lines:[
     H('Neun Uhr durch! Um die Zeit lieg ich sonst längst in der Kiste.'),
     H('Ab getz kannst du dich im Kotten hinlegen. Tipp den Kotten an oder den Mond da oben.'),
