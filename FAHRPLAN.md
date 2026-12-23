@@ -112,17 +112,19 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - **Verlassener Hof, Urteil vom 23.12.:** Grundidee gut, die Ruinen reichen. Später kann ein weiteres Gebäude als Ruine starten, zum Beispiel eine Clanhalle (weit in der Zukunft).
         - Gewünscht: mehr Bäume, Steine und Seen wie bei Hay Day, die man mit Werkzeug wegräumt. Aufräumen immer durch Antippen. Bilder vor dem Einbauen.
         - **Werkzeug, entschieden am 23.12. (passt fürs Erste, beim Durchspielen prüfen):** jedes Werkzeug ist nach einmal Benutzen weg. Ohne Werkzeug ab Level 1: Unkraut, Pfützen, kleines Gestrüpp. Axt ab 2: kleine Bäume, Baumstümpfe. Spitzhacke ab 5: Steine. Säge ab 8: große Bäume. Schaufel ab 9: Tümpel und Seen.
-        - **Holz vom Aufräumen** (23.12., Idee von Bastian, noch offen): Bäume auf dem Hof geben beim Fällen Holz. Vorschlag zur Trennung: Der Wald gehört dem Förster und ist nicht fällbar, nur einzelne Bäume mit Farbpunkt darf man mit Axt oder Säge fällen, danach wächst dort ein neuer. Der Holzstapel bleibt ohne Werkzeug.
-        - **Werkzeuge nach dem Aufräumen** (23.12., noch offen): Vorschlag: neues Land ist immer wieder zugewachsen, markierte Bäume im Wald, nach Sturm liegt selten ein Ast oder Baum auf dem Hof, übrige Werkzeuge kann man verkaufen.
-        - **Katzen** (23.12., noch offen): Vorschlag: keine Hütte, sondern ein Katzenplatz an der Scheune; eine Katze läuft irgendwann zu und bleibt, wenn man sie füttert. Fell, Geschlecht und Name wählbar wie beim Hund.
-        - **Hunderassen** (23.12., Entwurf liegt vor, wartet auf Abnahme): Labrador (schwarz, so gewünscht), Golden Retriever, Dackel, Münsterländer, Schäferhund, Hovawart, Spitz, Rottweiler.
+        - **Holz und Wald** (23.12., NICHT entschieden, Bastian ist noch nicht ganz zufrieden): Bäume auf dem Hof geben beim Fällen Holz. Vorschlag war: Der Wald gehört dem Förster, nur Bäume mit Farbpunkt darf man fällen, danach wächst ein neuer; der Holzstapel bleibt. **Wenn der Wald dran ist, das Thema mit den Werkzeugen und Waren aus dem Wald unbedingt nochmal ansprechen.**
+        - **Werkzeuge nach dem Aufräumen** (23.12., noch offen, erst erklären): Gemeint ist: Der Hof wächst später durch gekaufte Grundstücke am Rand (Wiese am Bach, Feld hinter der Wallhecke, Stück zum Wald). Jedes neue Stück ist beim Kauf so zugewachsen wie der Hof am Anfang.
+        - **Katzen** (23.12., noch offen, eher ein späteres Level, soll zur Story passen): Zulaufende Katze mit Fell, Geschlecht und Name wie beim Hund. Zu klären: was sie mitbringt und wovon es abhängt, wann sie kommt.
+        - **Hunderassen** (23.12.): Labrador (schwarz, so gewünscht), Golden Retriever, Dackel, Münsterländer, Schäferhund, Hovawart, Spitz, Rottweiler. Das Auswahlmenü ist im **Testhof** eingebaut (Testhof-Tafel, „Hund aussuchen“) zum Anschauen, im normalen Hof noch nicht.
+        - ✅ **Hundehütte: Ruine, Baustelle und fertig** am 23.12. von Bastian abgenommen (Aussehen).
+        - ✅ **Voller verlassener Hof** (viele Bäume, Steine, Seen) am 23.12. vom Aussehen abgenommen, soll noch im Testhof angeschaut werden.
         - Woher: **recht selten** zufällig beim Ernten und Einsammeln, sicher bei jedem Levelaufstieg und als Belohnung bei manchen, etwas schwereren Aufträgen. Diese Aufträge hängen als **leicht goldene Zettel** am Brett.
         - Heinz: vielleicht einmal am Tag zufällig in seinem Laden, festgelegt wird das erst mit seinem Hof. Selbst machen in der Schmiede: eher nicht, später entscheiden.
         - Hundehütte: Wer sie repariert, bekommt einen Hund. Level 4 bis 5 (Vorschlag Claude: 5). Auswahl aus deutschen Hofhunderassen, dazu fest gewünscht **Labrador und Golden Retriever**, danach **Geschlecht wählen (blaues Zeichen männlich, rosa Zeichen weiblich)** und selbst einen Namen geben. Übrige Rassen, 23.12. „kannst du gerne so mal machen“: Dackel, Kleiner Münsterländer, Schäferhund, Hovawart, Großspitz, Rottweiler. Wie das in die Geschichte passt, klären wir später.
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
-    - **Aufträge neu regeln** (22.12. gewünscht, kommt später): besprechen, wie die Aufträge ablaufen. Stand jetzt: 2 bis 6 Aufträge je nach Stufe des Auftragsbretts, nach dem Liefern kommt nach 30 Sekunden ein neuer, nach dem Ablehnen je nach Platz von links nach rechts nach 1, 3, 5, 7, 9 oder 11 Minuten (23.12. gewünscht), ohne Frist. Offen: wer was bestellt (es gibt nur 5 Nachbarn, bei 6 Zetteln hängt einer zwei auf), Menge und Schwierigkeit je Level, Belohnung, Wartezeiten, besondere Aufträge. Durch die nur noch 2 Aufträge am Anfang steigt man etwas langsamer auf.
+    - **Aufträge neu regeln** (22.12. gewünscht, kommt später): besprechen, wie die Aufträge ablaufen. Stand jetzt: 2 bis 6 Aufträge je nach Stufe des Auftragsbretts, nach dem Liefern kommt nach 30 Sekunden ein neuer, nach dem Ablehnen je nach Platz von links nach rechts nach 1, 3, 5, 7, 9 oder 11 Minuten (23.12. gewünscht), ohne Frist. Goldener Zettel und Auftragsfenster gefallen Bastian (23.12.); **was gefordert wird und wann ein Auftrag golden ist, wird später festgelegt.** Offen: wer was bestellt (es gibt nur 5 Nachbarn, bei 6 Zetteln hängt einer zwei auf), Menge und Schwierigkeit je Level, Belohnung, Wartezeiten, besondere Aufträge. Durch die nur noch 2 Aufträge am Anfang steigt man etwas langsamer auf.
     - Diamanten: fehlende Waren direkt kaufen.
 6. **Namen.** Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
 7. **Level, Sorten und Balance.**
@@ -213,6 +215,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 23.12.2026 (2): 5,10 MB (+1 KB)
 - 23.12.2026 (3): 5,10 MB (+1 KB)
 - 23.12.2026 (4): 5,10 MB (+1 KB)
+- 23.12.2026 (5): 5,12 MB (+22 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -232,6 +235,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12. (5): Testhof: Hund aussuchen (acht Rassen, Geschlecht, Name), der Hund läuft dann über den Testhof.
 - 23.12. (4): Abgelehnte Aufträge: Der neue Zettel braucht je Platz von links nach rechts länger (1, 3, 5, 7, 9, 11 Minuten).
 - 23.12. (3): Bäume und Sträucher (Apfel, Kirsche, Haselnuss, Brombeere) kann man nicht mehr ausbauen. Wer es schon getan hatte, bekommt die Taler zurück.
 - 23.12. (2): Im Menü von allem, was man verschieben kann, gibt es jetzt den Knopf „Verschieben“. Danach geht es ohne Umweg normal weiter.

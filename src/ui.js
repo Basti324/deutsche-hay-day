@@ -160,11 +160,13 @@ const UI=(()=>{
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
-   `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
+   `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="hund">Hund aussuchen</button><button type="button" class="btn-c" data-ad="hundalt">Alter Hofhund</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
-  b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
+  b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});hdSetz();
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
    if(k==='zu'){b.click();return}
+   if(k==='hund'){b.click();openWin('hund');return}
+   if(k==='hundalt'){store.set(HDL,null);CHARS.setHund();return}
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
    if(k==='wahl'){GAME.save();location.href=location.pathname;return}
    if(k.startsWith('tier:')){if(!CHARS.vorfuehren(k.slice(5),v))q.textContent='Keine wachen Tiere hier';return}
@@ -512,6 +514,23 @@ const UI=(()=>{
   const ready=os.filter(o=>!o.wait&&o.can).length;
   return{title:'Auftragsbrett'+(bc.maxStars?` (Stufe ${bc.stars} von ${bc.maxStars})`:''),sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
    body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
+ // ---- Hund aussuchen, vorerst nur im Testhof (Rasse, Geschlecht, Name) ----
+ const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
+ const HDN={m:['Bruno','Fiete','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
+ const HDL='hof2-testhund',hdBild=(k,s,p)=>HDB[k+s+p]||(HDB[k+s+p]=CHARS.hundBild(k,s,p?460:200,p?520:200,p?{sitz:1}:{nah:1}));
+ // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
+ function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const[k,s]=i.dataset.hb.split(' ');i.removeAttribute('data-hb');i.src=hdBild(k,s,0);hdFuell()},16)}
+ CORE.on('ui:close',e=>{if(e&&e.kind==='hund'){clearTimeout(U.hdT);CHARS.hundBildEnde()}});
+ const hdSetz=()=>{const d=store.get(HDL,null);if(GAME.admin&&d&&CHARS.HUNDE[d.k])CHARS.setHund(d.k,d.s)};
+ WINS.hund=(a,st)=>{if(!GAME.admin)return null;if(!st.k){const d=store.get(HDL,null)||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();const h=HD[st.k];
+  return{title:'Wer zieht in die Hundehütte?',sub:'Such dir deinen Hofhund aus',icon:ic('i-pfote'),cls:'',body:`<div class="hdw"><div class="hd-b"><img src="${hdBild(st.k,st.s,1)}" alt=""><div class="hd-n">${esc(h[0])}<small>${esc(h[1])}</small></div></div><div><div class="hd-g">`+
+   Object.keys(HD).map(k=>`<button type="button" class="hd-k ${k===st.k?'on':''}" data-a="hdk" data-id="${k}"><img ${HDB[k+st.s+0]?`src="${HDB[k+st.s+0]}"`:`data-hb="${k} ${st.s}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="`} alt="">${esc(HD[k][0]).replace('Golden Retriever','Golden<br>Retriever').replace('Münsterländer','Münster&shy;länder')}</button>`).join('')+
+   `</div><div class="hd-s"><button type="button" class="m ${st.s==='m'?'on':''}" data-a="hds" data-id="m">${ic('i-mann')}Männlich</button><button type="button" class="w ${st.s==='w'?'on':''}" data-a="hds" data-id="w">${ic('i-frau')}Weiblich</button></div>`+
+   `<div class="hd-e"><input id="hdn" maxlength="14" value="${esc(st.n)}" aria-label="Name des Hundes" autocomplete="off" spellcheck="false"><button type="button" data-a="hdw" aria-label="Anderer Vorschlag">${ic('i-wuerfel')}</button></div></div></div>`,
+   foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
+ const hdN=()=>{const i=$('hdn');if(i)WN.st.n=i.value};
+ ACT.hdk=d=>{hdN();WN.st.k=d.id;renderWin(false)};ACT.hds=d=>{hdN();const st=WN.st,alt=HDN[st.s].includes(st.n.trim());st.s=d.id;if(alt||!st.n.trim())st.n=HDN[st.s][0];renderWin(false)};
+ ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';store.set(HDL,{k:st.k,s:st.s,n:st.n.trim()});closeWin();CHARS.setHund(st.k,st.s);toast(n+' ist jetzt dein Hofhund!','i-pfote')};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
