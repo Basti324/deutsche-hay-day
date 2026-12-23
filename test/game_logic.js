@@ -311,10 +311,19 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   const r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
   for(let i=0;i<4;i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}ok(G.story().task.scene==='e_saeen','dann wird gesät');
   G.dev.setLevel(1);G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===2,'Level 2 bringt zwei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
-  S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');
+  S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;S1.inv.weizen=0;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');
   G.dev.give('holz',4);const b=G.enqueue('brunnen','reparieren');await drain(E1);G.dev.finishBuild();ok(b.ok&&G.view('brunnen').state==='ok'&&!G.card('brunnen').actions.length,'Brunnen aus Steinen und Holz repariert');
-  let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});for(let i=0;i<14;i++){E1.CORE.offset+=481e3;G.update(.6)}ok(S1.nach.L.length===10,'Unkraut wächst nach, höchstens 10');const n0=S1.wild.weg.length;G.geraeumt({...S1.nach.L[0]});ok(S1.nach.L.length===9&&S1.wild.weg.length===n0,'Nachgewachsenes verschwindet wieder');
+  // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
+  let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
+  S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=600e3;G.update(.6);ok(S1.nach.L.length===0,'nach 10 Minuten wächst noch nichts');
+  const w1=wie(1),w3=wie(3),w7=wie(7),w60=wie(60);ok(w1>=1&&w1<=3&&w3>w1&&w3<=9&&w7>=12&&w7<=21&&w60===45,`Unkraut nach 1, 3, 7 und 60 Tagen: ${w1}, ${w3}, ${w7}, ${w60}`);
+  {const L=S1.nach.L;ok(L.every((q,i)=>!i||q.t>L[i-1].t)&&L.every(q=>E1.CORE.time(q.t).season!=='winter'),'im Winter ist nichts gewachsen')}
+  const n0=S1.wild.weg.length;G.geraeumt({...S1.nach.L[0]});ok(S1.nach.L.length===44&&S1.wild.weg.length===n0,'Nachgewachsenes verschwindet wieder');
   G.dev.save();const E2=boot(st);await E2.GAME.init(null,'probe');ok(E2.GAME.wild&&E2.GAME.S.wild.weg.length===n0&&E2.GAME.objects().filter(o=>o.type==='feld').length===1&&!E2.GAME.view('beet'),'Probe bleibt gespeichert');
   const E3=boot(st);await E3.GAME.init();ok(!E3.GAME.wild&&E3.GAME.objects().filter(o=>o.type==='feld').length===3&&!E3.GAME.view('beet')&&!E3.GAME.view('brunnen'),'normales Spiel unberührt: drei Felder, kein Beet, kein Brunnen')}
 
+ // Pilzstelle und Holzstapel ohne Stufen: alter Spielstand bekommt die Taler zurück
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init();E1.GAME.dev.setLevel(9);const S1=E1.GAME.S,id=t=>E1.LAYOUT.objects.find(o=>o.type===t).id;S1.obj[id('holz')].stars=3;S1.obj[id('pilze')].up=2;S1.obj[id('pilze')].ue=E1.CORE.now()+9e6;delete S1.waldNeu;const c0=S1.coins;E1.GAME.dev.save();
+  const E2=boot(st);await E2.GAME.init();const S2=E2.GAME.S;ok(S2.coins-c0===40+120+40&&S2.obj[id('holz')].stars===1&&!S2.obj[id('pilze')].up&&!E2.GAME.card(id('holz')).upgrade&&!E2.GAME.card(id('pilze')).upgrade,'Pilze und Holz ohne Ausbau: '+(S2.coins-c0)+' Taler erstattet');
+  let n=0;for(let l=1;l<=30;l++)for(const x of E2.GAME.levelNeu(l))if(x.art==='stufe'&&/Pilzstelle|Holzstapel/.test(x.titel))n++;ok(n===0,'kein Ausbau von Pilzen oder Holz in der Level-Übersicht')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

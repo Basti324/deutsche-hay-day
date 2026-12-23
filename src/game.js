@@ -113,6 +113,7 @@ const GAME=(()=>{
   // Umstellung 22.12.2026: Auftragsbrett hat Ruine und 5 Stufen. Wer schon spielt, behält seine 4 Aufträge (Stufe 3)
   if(!s.brettNeu){s.brettNeu=1;const a=s.obj.brett;if(a&&!a.st){a.st='ok';a.stars=3}}
   if(!s.nach)s.nach={L:[],n:0,t:0};   // nachgewachsenes Unkraut: L = Liste, n = laufende Nummer, t = wann das nächste kommt
+  for(const q of s.nach.L)if(!q.t)q.t=t;
   for(const o of feste(s)){const x=mkFixed(o);if(!s.obj[o.id])s.obj[o.id]=objInit(x,t,false);if(x.ruin&&!s.obj[o.id].st)s.obj[o.id].st='ruine'}
   for(const p of s.placed)if(!s.obj[p.id])s.obj[p.id]=objInit(mkPlaced(p),t,false);
   // Umstellung 22.12.2026: Tiere werden einzeln gekauft (vorhandene Tiere bleiben), Trüffelschweinehof hat 3 Stufen, Hofstand ist ausbaubar
@@ -123,8 +124,8 @@ const GAME=(()=>{
   if(!s.lagerNeu){s.lagerNeu=1;const a=s.obj.lager;if(a&&a.st==='ok')a.stars=[1,1,3,4,5,8][a.stars||1]||a.stars}
   // Kotten hat 5 Stufen: Wer ihn schon repariert hatte, behält das große Haus (Stufe 3)
   if(!s.kottenNeu){s.kottenNeu=1;const a=s.obj.haus;if(a&&a.st==='ok')a.stars=Math.max(3,a.stars||1)}
-  // Umstellung 23.12.2026: Bäume und Sträucher haben keine Stufen mehr. Wer schon ausgebaut hat, bekommt seine Taler zurück
-  if(!s.baumNeu){s.baumNeu=1;const ty={};for(const o of LAYOUT.objects)ty[o.id]=o.type;for(const p of s.placed)ty[p.id]=SHOP[p.key].type;
+  // Umstellung 23.12.2026: Bäume, Sträucher, Pilzstellen und Holzstapel haben keine Stufen mehr. Wer schon ausgebaut hat, bekommt seine Taler zurück
+  if(!s.baumNeu||!s.waldNeu){s.baumNeu=s.waldNeu=1;const ty={};for(const o of LAYOUT.objects)ty[o.id]=o.type;for(const p of s.placed)ty[p.id]=SHOP[p.key].type;
    for(const id in ty){const B=DATA.baumStufen[ty[id]],a=s.obj[id];if(!B||!a)continue;const st=Math.max(a.stars||1,a.up||1);for(let i=1;i<st;i++)s.coins+=B[i-1]||0;a.stars=1;a.up=0;delete a.ub;delete a.ue}}
   // Hund: {k:Rasse, s:'m'|'w', n:Name, wo:'' mitkommen | 'heim' | 'frei'}. waldV = Vertrauen der Waldtiere (0..1)
   if(s.hund===undefined)s.hund=null;if(s.waldV==null)s.waldV=0;
@@ -365,10 +366,16 @@ const GAME=(()=>{
  // Beim Ernten tauchen Feldsteine auf (Quelle für den Brunnen), recht selten auch ein Werkzeug
  function fund(o){if(!S.wild)return;const W=DATA.wild,w=S.wild,p=[o.x,1,o.z];if(o.type==='feld'){if(Math.random()<W.steinFund||(w.pech||0)>=2){w.pech=0;bekommt({stein:1},[o.x+.8,1,o.z])}else w.pech=(w.pech||0)+1}
   const L=Object.keys(DATA.zeug).filter(z=>zeugLv(z)<=S.lv);if(L.length&&Math.random()<W.zeugFund){const z=pick(L);zeugDazu(z,1);emit('float',{x:p[0]-.8,y:1.6,z:p[2],text:'+1',icon:z});toast('Gefunden: '+DATA.zeug[z].name+'!',z)}}
- // Unkraut wächst nach: Frühling bis Herbst, nur auf freier Wiese, höchstens nachMax. War das Spiel zu, wird es Stück für Stück nachgeholt
- function nachTick(t){const N=S.nach,W=DATA.wild,P=W.nachPause*1000;if(!N||!(ADMIN||S.wild)||typeof WORLD==='undefined'||!WORLD.nachPlatz)return;if(CORE.time(t).season==='winter'||N.L.length>=W.nachMax||!N.t){N.t=t+P;return}
-  if(t<N.t)return;N.t=Math.max(N.t+P,t-P*(W.nachMax-1));nachHer()}
- function nachHer(){const N=S.nach,p=WORLD.nachPlatz();if(!p)return false;const w=Math.random(),art=w<.7?'unkraut':w<.82?'distel':'busch1';N.L.push({id:'hi:'+art+':n'+(++N.n),art,x:p.x,z:p.z});markDirty();emit('nach',{id:N.L[N.L.length-1].id});return true}
+ // Unkraut wächst nach wie die Hindernisse in Clash of Clans: alle nachStunden echte Stunden eins, auch wenn das Spiel zu ist, höchstens nachMax auf dem ganzen Hof (altes Unkraut zählt mit).
+ // Im Winter wächst nichts, das nächste kommt dann am ersten Frühlingstag.
+ const KRAUT=/^(unkraut|distel|busch1)$/,TAG=1440e3;
+ function krautN(){let n=S.nach.L.length;if(WORLD.hindernisse)for(const id of WORLD.hindernisse()){const h=WORLD.hindernis(id);if(h&&!h.nach&&KRAUT.test(h.art))n++}return n}
+ function nachTick(t){const N=S.nach,P=DATA.wild.nachStunden*36e5;if(!N||!(ADMIN||S.wild)||typeof WORLD==='undefined'||!WORLD.nachPlatz||WORLD.nachBereit&&!WORLD.nachBereit())return;if(!N.t||N.t>t+P*20){N.t=t+P;return}if(t>=N.t)nachWachsen(t)}
+ // holt alles nach, was seit N.t gewachsen wäre
+ function nachWachsen(t){const N=S.nach,W=DATA.wild,P=W.nachStunden*36e5;let z=N.t,voll=krautN(),neu=0;const heute=CORE.time(t).dayIndex,winter=z=>CORE.seasonOf(heute-Math.round((t-z)/TAG))==='winter';while(z<=t){if(voll>=W.nachMax){z=t+P;break}if(winter(z)){z+=TAG;continue}if(nachHer(z)){voll++;neu++}z+=P}
+  N.t=z;markDirty();if(neu)emit('nach',{id:N.L[N.L.length-1].id,n:neu});return neu}
+ // Fast die Hälfte wächst neben vorhandenem Unkraut, so entstehen mit der Zeit zugewucherte Ecken
+ function nachHer(t){const N=S.nach,p=WORLD.nachPlatz(N.L.length&&Math.random()<.45?pick(N.L):null);if(!p)return false;const w=Math.random(),art=w<.66?'unkraut':w<.8?'distel':'busch1';N.L.push({id:'hi:'+art+':n'+(++N.n),art,x:p.x,z:p.z,t});return true}
 
  /* ---------- ERFAHRUNG & LEVEL ---------- */
  const xpNeed=lv=>ADMIN&&lv>=DATA.maxLv?120:   // Testhof: kleine Leiste, damit man sie wachsen sieht
@@ -1236,10 +1243,11 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
 
  /* ---------- TESTHILFEN ---------- */
  // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
- function jump(ms){CORE.offset+=ms;markDirty();tick(false);emit('state')}
+ function jump(ms){CORE.offset+=ms;if(S.nach){if(S.nach.t)S.nach.t+=ms;for(const q of S.nach.L)q.t+=ms}markDirty();tick(false);emit('state')}
  const admin={
   xp(n,ort){if(ADMIN)addXp(n,ort)},
-  nach(){for(let i=0;i<3&&S.nach.L.length<DATA.wild.nachMax;i++)if(!nachHer())break;save()},   // sofort drei Büschel nachwachsen lassen
+  // zeigt, wie der aufgeräumte Hof nach so vielen Tagen ohne Spielen aussieht (0 = frisch aufgeräumt)
+  nachSim(tage){const t=now();S.nach.L=[];S.nach.t=t+(1/3-tage)*864e5;const n=tage?nachWachsen(t):0;if(!n){S.nach.t=t+288e5;emit('nach',{n:0})}save();return n},
   season(z){const t=CORE.time();if(t.season===z)return;let d=t.dayIndex+1;while(CORE.seasonOf(d)!==z)d++;jump((d+12-t.dayIndex)*1440*1000)},
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},

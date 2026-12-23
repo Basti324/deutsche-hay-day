@@ -42,10 +42,9 @@ const DATA=(()=>{
  // ---------- Ausbaustufen ----------
  // up[i] = Bedingungen für ★(i+2): lv = Level, n = Anzahl Ernten am Objekt, taler, items = Material, eff = Wirkung in Worten
  const upFeld=[{lv:2,n:3,taler:30,eff:'+1 Ertrag'},{lv:4,n:10,taler:90,eff:'15 % schneller'},{lv:7,n:25,taler:250,eff:'+1 Ertrag'},{lv:10,n:45,taler:500,eff:'+1 Ertrag, 15 % schneller'}];
- // Bäume und Sträucher haben seit 23.12.2026 keine Stufen mehr. baumStufen = frühere Preise in Talern, nur noch für die Erstattung in alten Spielständen
- const baumStufen={apfel:[50,140,320,600],hasel:[50,140,320,600],kirsche:[50,140,320,600],beeren:[40,120,280,520]};
- const upWald=[{lv:3,n:4,taler:40,eff:'+1 Ertrag'},{lv:5,n:12,taler:120,eff:'15 % schneller'},{lv:8,n:25,taler:280,eff:'+1 Ertrag'},{lv:11,n:40,taler:520,eff:'+1 Ertrag, 15 % schneller'}];
- const ADD=[0,1,1,2,3],MUL=[1,1,.85,.85,.7];           // Ertrag-Zuschlag und Zeitfaktor je Stufe (Felder, Pilze, Holz)
+ // Bäume, Sträucher, Pilzstellen und Holzstapel haben seit 23.12.2026 keine Stufen mehr. baumStufen = frühere Preise in Talern, nur noch für die Erstattung in alten Spielständen
+ const baumStufen={apfel:[50,140,320,600],hasel:[50,140,320,600],kirsche:[50,140,320,600],beeren:[40,120,280,520],pilze:[40,120,280,520],holz:[40,120,280,520]};
+ const ADD=[0,1,1,2,3],MUL=[1,1,.85,.85,.7];           // Ertrag-Zuschlag und Zeitfaktor je Stufe (nur noch Felder)
 
  // ---------- Objekttypen (Schlüssel = type aus LAYOUT bzw. Shop) ----------
  // kind: grow (wächst nach), tier (Tiere, nur tagsüber), ofen, angel, lager, info, weg, deko (kein Ertrag)
@@ -56,9 +55,9 @@ const DATA=(()=>{
    sub:'Ein alter Boskoop mit knorrigen Ästen',ripe:'Die Äpfel sind reif',grows:'Die Äpfel wachsen'},
   hasel:{act:'ernten',kind:'grow',name:'Haselnussstrauch',item:'haselnuss',grow:360,yield:3,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],
    sub:'Steht seit Ewigkeiten an der Wallhecke',ripe:'Die Haselnüsse sind reif',grows:'Die Haselnüsse reifen'},
-  pilze:{act:'ernten',kind:'grow',name:'Pilzstelle',item:'pilze',grow:180,yield:2,energy:2,xp:3,verb:'sammeln',done:'gesammelt',anim:'buecken',sec:2,add:ADD,mul:MUL,up:upWald,
+  pilze:{act:'ernten',kind:'grow',name:'Pilzstelle',item:'pilze',grow:180,yield:2,energy:2,xp:3,verb:'sammeln',done:'gesammelt',anim:'buecken',sec:2,add:[0],mul:[1],
    sub:'Unter dem Laub riecht es nach Wald',ripe:'Frische Pilze unter dem Laub',grows:'Hier wachsen bald neue Pilze'},
-  holz:{act:'ernten',kind:'grow',name:'Holzstapel',item:'holz',grow:240,yield:2,energy:3,xp:3,verb:'hacken',done:'gehackt',anim:'hacken',sec:2.8,add:ADD,mul:MUL,up:upWald,
+  holz:{act:'ernten',kind:'grow',name:'Holzstapel',item:'holz',grow:240,yield:2,energy:3,xp:3,verb:'hacken',done:'gehackt',anim:'hacken',sec:2.8,add:[0],mul:[1],
    sub:'Bruchholz vom letzten Sturm',ripe:'Ein Stamm liegt bereit zum Hacken',grows:'Hier sammelt sich neues Bruchholz'},
   beeren:{act:'ernten',kind:'grow',name:'Brombeerhecke',item:'brombeeren',grow:180,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.2,add:[0],mul:[1],
    sub:'Vorsicht, die Ranken pieksen',ripe:'Die Brombeeren sind reif',grows:'Die Brombeeren reifen'},
@@ -384,7 +383,7 @@ const DATA=(()=>{
  const raeumFund={tot:{holz:1},baum:{holz:2},totgross:{holz:2},baumgross:{holz:4},stumpf:{holz:1},stamm:{holz:2},stammgross:{holz:4},zaun:{holz:1},schrott:{holz:2},schuppen:{holz:5},stein:{stein:1},fels:{stein:2},felsen:{stein:4}};
  const zeug={axt:{lv:2,name:'Axt',many:'Äxte'},spitzhacke:{lv:5,name:'Spitzhacke',many:'Spitzhacken'},saege:{lv:8,name:'Säge',many:'Sägen'},schaufel:{lv:9,name:'Schaufel',many:'Schaufeln'}};
  // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
- const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachPause:480,nachMax:10};
+ const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
  const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
  return{raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();
