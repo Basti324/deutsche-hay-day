@@ -12,7 +12,7 @@ const CORE=(()=>{
  // Echte Jahreszeiten: Mär–Mai Frühling, Jun–Aug Sommer, Sep–Nov Herbst, Dez–Feb Winter. Ein neues Spiel beginnt am 1. März (VORLAUF = 20 Spieltage)
  const SEASON=['winter','winter','fruehling','fruehling','fruehling','sommer','sommer','sommer','herbst','herbst','herbst','winter'],VORLAUF=20*1440*1000;
  const SEASON_NAME={winter:'Winter',fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst'};
- const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel',wind:'Windig',hagel:'Hagelschauer'};
+ const WEATHER_NAME={sonne:'Sonnig',wolken:'Bewölkt',schnee:'Schnee',regen:'Regen',nebel:'Nebel',wind:'Windig',hagel:'Hagelschauer',gewitter:'Gewitter'};
  // Tageslicht je Jahreszeit (Aufgang, Untergang, max. Sonnenhöhe in Grad) – fürs Spiel etwas freundlicher als echt
  const DAY={winter:[7.5,17.5,16],fruehling:[6.25,19.75,42],sommer:[5.25,21.5,60],herbst:[6.75,18.75,32]};
  const YEAR=YDAYS*1440,START=9*60;                   // Nullpunkt: 1. Januar, Jahr 1, 09:00
@@ -38,8 +38,10 @@ const CORE=(()=>{
    if(q.w==='nebel'){R();const da=R()<.5,ab=R()<.28,von=ab?18.2+R()*1.6:5+R()*1.6;q.w=R()<.55?'sonne':'wolken';if(da)q.neb=[von,von+3+R()]}}
   // Hagel ist ein kurzer Schauer am Nachmittag, etwa zwei- bis dreimal im Jahr: vorher ziehen Wolken auf, danach scheint wieder die Sonne (hag = [von, bis])
   if(q.w==='hagel'){const R=rng(dayIndex*6151+5),von=13+R()*3.6;q.hag=[von,von+1.1+R()*.4]}
+  // Sommergewitter am Nachmittag oder Abend, etwa drei- bis viermal im Jahr an einem sonnigen Tag (gew = [von, bis])
+  if(q.w==='sonne'&&dayIndex!==20&&seasonOf(dayIndex)==='sommer'){const R=rng(dayIndex*4483+29);R();if(R()<.2){const von=15+R()*4;q.gew=[von,von+1.4+R()*.7]}}
   if(TW.size>400)TW.clear();TW.set(dayIndex,q);return q}
  // h = Uhrzeit in Stunden; ohne h kommt das Wetter des Tages ohne Nebel
- function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(C.hagelNeu&&q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
+ function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(C.hagelNeu&&q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}if(C.gewitterNeu&&q.gew&&h!=null){const[a,b]=q.gew;if(h>=a&&h<b)return'gewitter';if(h>=a-1.6&&h<b+.4)return'wolken'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
  function fmt(sec){sec=Math.max(0,Math.ceil(sec));if(sec<60)return sec+' s';const m=Math.ceil(sec/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
- return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,hagelNeu:false,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
+ return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,hagelNeu:false,gewitterNeu:false,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();

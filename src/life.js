@@ -133,8 +133,8 @@ const LIFE=(()=>{
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
-  const windy=wet==='wind',hNeu=CORE.hagelNeu,hail=!hNeu&&wet==='hagel'&&t.h>=13&&t.h<15.5;if(hNeu)HAGEL.update(dt,wet==='hagel',c,SI);L.hail=hail||hNeu&&HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
+  const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  const windy=wet==='wind',hNeu=CORE.hagelNeu,hail=!hNeu&&wet==='hagel'&&t.h>=13&&t.h<15.5;if(hNeu)HAGEL.update(dt,wet==='hagel',c,SI);if(CORE.gewitterNeu){GEWITTER.update(dt,wet==='gewitter',c,SI);HAGEL.schirme(dt,HAGEL.an())}L.hail=hail||hNeu&&HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
   bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
@@ -249,6 +249,9 @@ const LIFE=(()=>{
   const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.98+(Math.random()*2-1)*.02;d[i]=l*6}
   noise=buf;const src=AC.createBufferSource();src.buffer=buf;src.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;windG=AC.createGain();windG.gain.value=0;
   src.connect(f);f.connect(windG);windG.connect(master);src.start()}
+ // Donner: kurzer Knall, dann langes tiefes Grollen
+ function donner(wann,v){if(!AC||!L.sound||!noise)return;const t0=AC.currentTime+wann;const g0=(f,vol,an,ab,st)=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise;s.loop=true;q.type='lowpass';q.frequency.setValueAtTime(f,t0+st);q.frequency.exponentialRampToValueAtTime(Math.max(50,f*.3),t0+st+ab);g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol*v,t0+st+an);g.gain.exponentialRampToValueAtTime(.0001,t0+st+ab);s.connect(q);q.connect(g);g.connect(AC.destination);s.start(t0+st);s.stop(t0+st+ab+.1)};
+  if(v>.8)g0(1400,.3,.02,.5,0);g0(190,.6,.12,2.6,.05);g0(110,.5,.5,3.4,.7);g0(150,.28,.3,1.8,1.5)}
  function tone(f0,f1,dur,vol=.12,type='sine',when=0){if(!AC||!L.sound)return;const t0=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;
   o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.012);
   g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.03)}
@@ -270,7 +273,7 @@ const LIFE=(()=>{
   axt:()=>{thud(.3,620,.07);thud(.12,1900,.03)},pick:()=>{thud(.2,2400,.04);tone(2100,1700,.09,.045,'triangle');thud(.14,700,.06,.02)},saege:()=>thud(.13,1500,.16),schaufel:()=>{thud(.14,1100,.12);thud(.16,380,.12,.16)},tipp:()=>{thud(.12,1100,.04)},klopf:()=>{thud(.26,820,.06);tone(210,150,.08,.07,'triangle')},wisch:()=>{thud(.11,2300,.2);thud(.07,1300,.16,.08)},schnipp:()=>{thud(.1,3400,.05);tone(2600,1900,.06,.03,'triangle');thud(.12,2500,.05,.05)},schnapp:()=>{thud(.2,2700,.07);tone(2200,1300,.12,.05,'triangle');thud(.2,1100,.1,.05);thud(.12,2600,.14,.09)},rupf:()=>{thud(.12,2600,.09);thud(.08,1500,.06,.05)},fall:()=>{thud(.42,190,.28);thud(.22,900,.16,.03);thud(.12,2300,.2,.06)},bruch:()=>{thud(.26,520,.12);thud(.2,1200,.08,.07);thud(.16,760,.1,.15)},heben:()=>{thud(.1,500,.07);tone(330,520,.12,.05,'sine',.05)},build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=(n,v)=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n](v)};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
-  const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
+  const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='gewitter'?.3+.05*Math.sin(T*.6):wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
   if(L.hail&&L.on&&CORE.hagelNeu){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.035,.1);const k=HAGEL.staerke();if(Math.random()<.22)tone(rnd(1900,2900),rnd(1500,1800),.035,.028*k,'triangle');else if(Math.random()<.3)thud(rnd(.05,.11)*k,rnd(500,800),.045);else thud(rnd(.04,.12)*k,rnd(2400,4800),.022)}}   // Klackern auf Holz, Ziegeln und Boden
   else if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=t.season==='fruehling'?rnd(.8,3):t.season==='sommer'?rnd(1.2,5):t.season==='herbst'?rnd(3,8):rnd(5,12)}}
@@ -286,4 +289,4 @@ const LIFE=(()=>{
   CORE.on('coins',()=>{const n=performance.now();if(n-lastCoin>400){lastCoin=n;play('coin')}});CORE.on('objs',d=>{if(d&&d.added&&d.added.length&&d.added.length<3)play('build')});}
  hooks();
  const set=(k,key,v)=>{if(v===undefined)return L[k];L[k]=!!v;try{localStorage.setItem(key,v?'1':'0')}catch(e){}if(k==='sound'&&v)audio();return L[k]};
- return{_dbg:{get blt(){return blt},bf,pet,SI,flock,gb,sw,bird,wurm},update,play,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();
+ return{_dbg:{get blt(){return blt},bf,pet,SI,flock,gb,sw,bird,wurm},update,play,donner,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();

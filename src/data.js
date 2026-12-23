@@ -278,7 +278,7 @@ const DATA=(()=>{
  const talkAgain=['Wir haben doch vorhin schon geplaudert! Aber ich red immer gern.','Schon wieder da? Na, dat freut mich.'];
  const weatherLine={schnee:'Bei dem Schnee bleib ich am liebsten am Ofen. Aber die Tiere wollen ja versorgt sein.',
   regen:'Regen is gut für die Felder. Für mein Knie nich.',nebel:'Nebel wie Milchsuppe heute. Pass auf, dat du dich nicht verläufst.',
-  sonne:'Herrlich, die Sonne! Da wird man direkt wieder jung.',wind:'Dat pustet heute! Halt bloß deine Mütze fest.',hagel:'Hagel is angesagt. Wenn et losgeht, stell dich lieber unter.',wolken:'Grau in grau – typisch Münsterland. Dat wird schon wieder.'};
+  sonne:'Herrlich, die Sonne! Da wird man direkt wieder jung.',wind:'Dat pustet heute! Halt bloß deine Mütze fest.',gewitter:'Dat grummelt schon. Bei Gewitter bleib ich lieber drin.',hagel:'Hagel is angesagt. Wenn et losgeht, stell dich lieber unter.',wolken:'Grau in grau – typisch Münsterland. Dat wird schon wieder.'};
  const heartUp='Ich glaub, wir werden richtig gute Freunde. Hier, dat is für dich!';
 
  // ---------- Aufträge ----------

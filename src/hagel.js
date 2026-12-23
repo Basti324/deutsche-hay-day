@@ -35,7 +35,7 @@ const HAGEL=(()=>{
  function spritz(x,y,z,s){const q=sp[nSp];nSp=(nSp+1)%NS;q.t=0;q.x=x;q.y=y;q.z=z;q.s=s;q.r=Math.random()*3}
  function lege(q,x,y,z,r){q.x=x;q.y=y;q.z=z;q.r=r;q.k=0;q.n=1}
  // an = es hagelt gerade; c = Bildmitte, si = halbe Breite und Tiefe des sichtbaren Bodens
- function update(dt,an,c,si){if(!M){if(!an)return;bau()}schirme(dt,an);da+=((an?1:0)-da)*Math.min(1,dt*(an?.8:1.6));const viel=Math.min(1,Math.max(.55,si.k*.8));
+ function update(dt,an,c,si){if(!M){if(!an)return;bau()}da+=((an?1:0)-da)*Math.min(1,dt*(an?.8:1.6));const viel=Math.min(1,Math.max(.55,si.k*.8));
   if(!an&&da<.01&&liegt===0){if(M.visible)M.visible=S.visible=Z.visible=L.visible=false;KA=null;return}M.visible=S.visible=Z.visible=L.visible=true;
   if(an&&(KA!==WORLD.area||Math.abs(c.x-K.x)>si.w*.35||Math.abs(c.z-K.z)>si.t*.35||Math.abs(K.w-si.w*1.5)>si.w*.3)){if(KA!==WORLD.area)for(const q of li)q.r=0;KA=WORLD.area;karte(c,si)}
   const nF=an||da>.05?Math.round(NF*viel*da):0,g=.09*Math.max(1,Math.sqrt(si.k)*1.25);   // weiter weg etwas größer, damit man sie sieht
@@ -63,4 +63,4 @@ const HAGEL=(()=>{
   if(!an)ziel=0;
   for(let i=0;i<NS;i++){const q=sp[i];q.t+=dt;const u=q.t/.2;if(u>=1){weg(Z,i);continue}D.position.set(q.x,q.y,q.z);D.rotation.set(0,q.r,0);D.scale.setScalar(q.s*(.45+.75*u)*(1-u*u*.5));D.updateMatrix();Z.setMatrixAt(i,D.matrix)}
   for(const q of[M,L,S,Z])q.instanceMatrix.needsUpdate=true}
- return{update,an:()=>da>.3,staerke:()=>da,_dbg:{fl,li,hoehe:(x,z)=>hoehe(x,z),k:()=>K}}})();
+ return{update,schirme,an:()=>da>.3||GEWITTER.an(),staerke:()=>da,_dbg:{fl,li,hoehe:(x,z)=>hoehe(x,z),k:()=>K}}})();

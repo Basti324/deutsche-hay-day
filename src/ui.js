@@ -158,7 +158,7 @@ const UI=(()=>{
   const n=GAME.peek&&GAME.peek('normal'),pr=GAME.peek&&GAME.peek('probe'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(pr)$('lw-p').textContent='Weiterspielen: Level '+pr.lv+', '+fmtN(pr.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
   w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
- const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0,AN=-1;
+ const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel'],['gewitter','Gewitter']];let admAsk=0,AN=-1;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
@@ -251,7 +251,7 @@ const UI=(()=>{
   return{ch,task,pr:pr==null?null:clamp(pr,0,1),raw:d}}
  function storyTick(force){const el=$('story');if(!el)return;const d=storyData();if(!d||!d.task.text){if(!el.hidden){el.hidden=true;zoneRefresh();fitQueue()}return}
   const k=JSON.stringify([d.task.text,d.task.done,d.pr]);if(k===H.story&&!force)return;H.story=k;
-  $('st-chap').textContent='Aufgabe';$('st-task').textContent=d.task.text;
+  const pg=d.task.progress;$('st-chap').textContent='Aufgabe'+(pg&&pg.need>1&&!pg.item?` ${Math.min(pg.have,pg.need)}/${pg.need}`:'');$('st-task').textContent=d.task.text;
   const f=$('st-fill');f.parentNode.hidden=d.pr==null;if(d.pr!=null)f.style.width=(d.pr*100).toFixed(0)+'%';el.classList.toggle('done',!!d.task.done);
   if(el.hidden){el.hidden=false;setTimeout(()=>{zoneRefresh();fitQueue()},30)}}
  // Schlafen: Mond-Knopf ab 21 Uhr (bis 5:59), wenn GAME.canSleep es erlaubt; 'sleep' → Abblende „Gute Nacht“ / „Guten Morgen“
@@ -280,7 +280,7 @@ const UI=(()=>{
  function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);return a}
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
  function markerData(){if(!U.ids)U.ids=mkIds();SEEN.clear();
-  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('marker',id);
+  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);
    let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;
    const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0);if(key===m.key)continue;m.key=key;
    m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;
@@ -360,15 +360,35 @@ const UI=(()=>{
   if(id==='hund'){if(ED.on)return;CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
-  if(id.startsWith('hi:')){if(!ED.on)rmAuf(id);return}rmZu();
+  if(id.startsWith('hi:')){if(ED.on)return;const h=WORLD.hindernis(id);if(h&&!GAME.tutDarf(/^(unkraut|distel|busch1)$/.test(h.art)?'kraut':'hi')){tutNein();return}rmAuf(id);return}rmZu();
   if(TB[id]&&ED.on){toast('Das bleibt hier stehen.');return}
   if(id==='brunnen'&&WORLD.brunnen()===3)WORLD.brunnenTipp();   // der Eimer geht hinunter und kommt voll wieder hoch, dazu öffnet sich die Karte
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
-  const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';
+  const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';if(G('tut')&&!(ty&&GAME.tutDarf(ty))){tutNein();return}
   if(ty==='brett'&&ok){openWin('orders');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
   if((id==='baeckerei'||id==='kneipe')&&has(GAME,'project')){const pj=G('project',id);if(pj&&!pj.done&&pj.state!=='done'){openWin('project',{id});return}}
   if(id==='rathaus'&&has(GAME,'mayor')&&(G('mayor')||{}).is){openWin('rathaus');return}
   openCard(id)}
+ /* ---------- PFEIL UND EINFÜHRUNG ----------
+    Ein Pfeil hüpft über dem, was Heinz meint (GAME.pfeil), oder zeigt auf den Knopf, der dafür gedrückt werden muss. Liegt das Ziel außerhalb des Bildes, zeigt er vom Rand aus dorthin. */
+ const PFL={el:null,z:null,t:0,v:null,L:[]};
+ function tutNein(){toast(G('tutHilfe'));const z=PFL.el;if(z){z.classList.remove('nein');void z.offsetWidth;z.classList.add('nein')}}
+ function pfeilWahl(){const q=DL||POP.on||FS||ED.on||body().classList.contains('reise')?null:G('pfeil');PFL.z=null;if(!q||!q.ziel)return;const z=q.ziel;
+  if(WN){const b=WN.kind==='orders'?document.querySelector('#wins [data-a="deliver"]:not(.off)'):null;if(b)PFL.z={dom:b};return}
+  if(CD){if(CD.id===z){const b=document.querySelector('#card-in .cd-acts .btn-g:not(.off),#card-in .seeds .sd:not(.off)');if(b)PFL.z={dom:b}}return}
+  if(z.startsWith('dock:')){PFL.z={dom:document.querySelector(`#dock [data-dock="${z.slice(5)}"]`)};return}
+  if(z==='kraut'){if(RM.el&&/^hi:(unkraut|distel|busch1)/.test(RM.id)){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const a=CHARS.ort();let b=null,bd=1e9;for(const id of WORLD.hindernisse()){const h=WORLD.hindernis(id);if(!h||!/^(unkraut|distel|busch1)$/.test(h.art)||RW.id===id||RW.L.includes(id))continue;const d=Math.hypot(h.x-a[0],h.z-a[1]);if(d<bd){bd=d;b=h}}if(b)PFL.z={x:b.x,y:Math.min(b.h||1,2)+.5,z:b.z,area:'hof'};return}
+  if(z.startsWith('hi:')){if(RM.id===z){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const h=WORLD.hindernis(z);if(h)PFL.z={x:h.x,y:Math.min(h.h||1,2.5)+.5,z:h.z,area:'hof'};return}
+  const o=OBJ(z);if(o)PFL.z={x:o.x,y:o.state==='ok'&&o.type==='feld'?1.4:Math.min(o.h||2,6)+.6,z:o.z,area:o.area}}
+ function pfeilTick(n){if(!GAME.neu)return;if(n-PFL.t>200){PFL.t=n;body().classList.toggle('tut',!!G('tut'));pfeilWahl()}let e=PFL.el;const Z=PFL.z;if(!Z||Z.area&&Z.area!==WORLD.area||Z.dom&&!Z.dom.isConnected){if(e)e.hidden=true;return}
+  if(!e){e=PFL.el=document.createElement('div');e.id='pfeil';e.setAttribute('aria-hidden','true');e.innerHTML='<i><svg viewBox="0 0 60 70"><path d="M20 5h20a4 4 0 0 1 4 4v22h9c4 0 6 4 3 7L33 64a4 4 0 0 1-6 0L4 38c-3-3-1-7 3-7h9V9a4 4 0 0 1 4-4z" fill="#e8402c" stroke="#fff6e2" stroke-width="5" stroke-linejoin="round"/><path d="M22 11h9v26" fill="none" stroke="#ff8d6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg></i>';document.body.appendChild(e)}
+  let x,y,r=0;if(Z.dom){const b=Z.dom.getBoundingClientRect();x=b.left+b.width/2;y=b.top-4-(Z.auf||0);if(y<74){y=b.bottom+4;r=180}}
+  else{const v=PFL.v||(PFL.v=new THREE.Vector3()),p=WORLD.project(v.set(Z.x,Z.y,Z.z),PO);x=p.x;y=p.y;const m=54,W=innerWidth,H=innerHeight;if(x<m||x>W-m||y<90||y>H-70){const cx=W/2,cy=H/2,dx=x-cx,dy=y-cy,k=Math.min((W/2-m)/Math.max(1,Math.abs(dx)),(H/2-96)/Math.max(1,Math.abs(dy)));x=cx+dx*k;y=cy+dy*k;r=Math.atan2(dy,dx)*180/Math.PI-90}}
+  e.hidden=false;e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${r.toFixed(0)}deg)`}
+ // Material von Heinz fliegt sichtbar ein; Heinz wartet neben dem, worum es gerade geht
+ function onTut(d){if(!d)return;if(d.gib)for(const[k,n]of Object.entries(d.gib))toast('+'+n+' '+(k==='taler'?'Taler':itemName(k)),k==='taler'?'i-taler':k);
+  if(d.ende)CHARS.begleite('heinz',null)}
+ function tutBild(){const t=G('tut'),k=t&&t.tun?t.schritt:'';if(U.tutK===k)return;U.tutK=k;const q=k&&G('pfeil');if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+.4,Math.min(o.w||2,4)]);if(WORLD.area==='hof')WORLD.focus(o.x+1,o.z+3)}}}
  function openCard(id){let c=G('card',id);if(!c&&isNpc(id))c=npcFallback(id);if(!c)return;if(WN)closeWin();
   CD={id,key:'',upOpen:false};const el=$('card');el.hidden=false;body().classList.add('card-open');W('highlight',id);renderCard(c);toastPlace();
   requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id,insetApply())},60))}
@@ -784,7 +804,7 @@ const UI=(()=>{
    (band?`<path d="M9 60l-5 6 4 7h12V60zM71 60l5 6-4 7H60V60z" fill="#c9892a" stroke="#3a1a16" stroke-width="2" stroke-linejoin="round"/><path d="M13 57.5c17 5.5 37 5.5 54 0v15.500c-17 5.5-37 5.5-54 0z" fill="#fff1cd" stroke="#3a1a16" stroke-width="2.2" stroke-linejoin="round"/><text x="40" y="73.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7d2a1c" letter-spacing=".8">LEVEL</text>`:'')+'</svg>'}
  function leisteInit(){$('hx-m').innerHTML=medaille('1','an',true,'lv-txt');$('hb-lv').addEventListener('click',()=>openWin('level'));$('hb-en').addEventListener('click',()=>openWin('energie'));$('hb-uh').addEventListener('click',()=>openWin('uhr'))}
  // Himmel und Wiese je nach Tageszeit, Wetter und Jahreszeit (Uhr und Fenster)
- const himmel=(t,w)=>t.isNight?['#141f45','#33487f']:/regen|schnee|hagel|nebel/.test(w)?['#7f95a8','#c9d4da']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ffa873']:['#4fb0ea','#c9ecf7'];
+ const himmel=(t,w)=>t.isNight?['#141f45','#33487f']:/regen|schnee|hagel|nebel|gewitter/.test(w)?['#7f95a8','#c9d4da']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ffa873']:['#4fb0ea','#c9ecf7'];
  const wiese=t=>t.isNight?{winter:['#6f86b5','#8ba0c8']}[t.season]||['#24406b','#1a3156']:{winter:['#dce8f2','#f6fafd'],fruehling:['#8fd05f','#66b040'],sommer:['#7fbf56','#5da23f'],herbst:['#d0a146','#a9772f']}[t.season];
  const JF={winter:'#9fc6e6',fruehling:'#8fce5a',sommer:'#f7c331',herbst:'#e0853a'},SEAS=['winter','fruehling','sommer','herbst'];
  function leisteTick(t,w){const h=himmel(t,w),q=wiese(t),k=h.join()+q.join();if(H.hi!==k){H.hi=k;const u=$('hb-uh');u.style.background=`linear-gradient(${h[0]},${h[1]})`;u.classList.toggle('nacht',!!t.isNight);$('uh-l1').style.fill=q[0];$('uh-l2').style.fill=q[1]}
@@ -845,16 +865,16 @@ const UI=(()=>{
  const SZ={winter:[7.5,17.5],fruehling:[6.25,19.75],sommer:[5.25,21.5],herbst:[6.75,18.75]},uhrz=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
  // Sonne bzw. Mond auf ihrem Bogen
  function bogen(t){const[a,b]=SZ[t.season],tag=t.h>=a&&t.h<=b,q=tag?(t.h-a)/(b-a):((t.h-b+24)%24)/(24-b+a);return[(150+q*300).toFixed(1),(140-Math.sin(q*Math.PI)*108).toFixed(1),tag]}
- function uwBild(t,w){const[x,y,tag]=bogen(t),h=himmel(t,w),q=wiese(t),[a,b]=SZ[t.season],N=t.isNight,grau=/regen|schnee|hagel|nebel/.test(w),wol=grau||w==='wolken'||w==='wind',win=t.season==='winter';let s='';
+ function uwBild(t,w){const[x,y,tag]=bogen(t),h=himmel(t,w),q=wiese(t),[a,b]=SZ[t.season],N=t.isNight,grau=/regen|schnee|hagel|nebel|gewitter/.test(w),wol=grau||w==='wolken'||w==='wind',win=t.season==='winter';let s='';
   if(N)for(let k=0;k<34;k++)s+=`<circle cx="${8+k*97%470}" cy="${6+k*37%96}" r="${k%3?.9:1.7}" fill="#fff" opacity=".85"/>`;
   const wk=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="${N?'#5b6786':grau?'#e6ebee':'#fff'}" opacity="${grau?1:.93}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/><circle r="9" cx="25" cy="2"/></g>`,baum=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 2h6v-14h-6z" fill="${N?'#1f2338':'#7d5130'}"/>${win&&!N?'<path d="M0-12l-10-14M0-14l9-16M0-10l0-22" stroke="#7d5130" stroke-width="3" stroke-linecap="round"/>':`<circle cy="-24" r="15" fill="${N?'#1c3350':t.season==='herbst'?'#d9762e':t.season==='fruehling'?'#ffc4d6':'#4f9a3a'}"/><circle cx="-9" cy="-17" r="10" fill="${N?'#203a59':t.season==='herbst'?'#e69a3c':t.season==='fruehling'?'#ffd9e4':'#5dab44'}"/><circle cx="10" cy="-18" r="10" fill="${N?'#182c47':t.season==='herbst'?'#c4611f':t.season==='fruehling'?'#ffb2c9':'#458b33'}"/>`}</g>`;
   return`<svg viewBox="0 0 480 190" preserveAspectRatio="${innerWidth<521?'none':'xMaxYMid slice'}" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="480" height="190" fill="url(#uw-g)"/>${s}<path d="M150 140C190-4 410-4 450 140" fill="none"/><path d="${Array.from({length:25},(_,i)=>`${i?'L':'M'}${150+i*12.5} ${(140-Math.sin(i/24*Math.PI)*108).toFixed(1)}`).join('')}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>`+
    `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".45"':''}>${tag?'<circle r="25" fill="#fff3b8" opacity=".5"/><circle r="16" fill="#ffd23f" stroke="#fff6cf" stroke-width="2.5"/>':'<circle r="22" fill="#fff" opacity=".16"/><path d="M5-14a15 15 0 1 0 9 21A12.5 12.5 0 0 1 5-14z" fill="#fbe7a1"/>'}</g>`+
-   (wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:w==='hagel'&&CORE.hagelNeu?(k%2?'':`<path d="M${x-7} ${y-17}l7 17" stroke="#e8f4fb" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M${x-4.5} ${y-2}l3-3.6 4.6.4 2 4-2.6 3.8-5 .2z" fill="#f2faff" stroke="#7fa3bd" stroke-width="1.2" stroke-linejoin="round"/>`):`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
+   (w==='gewitter'?'<path d="M262 66l-20 34h15l-10 30 34-42h-17l12-22z" fill="#ffd84a" stroke="#fff6cf" stroke-width="3" stroke-linejoin="round"/>':'')+(wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee|gewitter/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'||w==='gewitter'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:w==='hagel'&&CORE.hagelNeu?(k%2?'':`<path d="M${x-7} ${y-17}l7 17" stroke="#e8f4fb" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M${x-4.5} ${y-2}l3-3.6 4.6.4 2 4-2.6 3.8-5 .2z" fill="#f2faff" stroke="#7fa3bd" stroke-width="1.2" stroke-linejoin="round"/>`):`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
    `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="150" y="160">${uhrz(tag?a:b)}</text><text x="450" y="160">${uhrz(tag?b:a)}</text></g></svg>`}
  WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
-  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||q.w,nb=!CORE.wetter&&q.neb,hg=!CORE.wetter&&CORE.hagelNeu&&q.hag;return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic(wetIc(v))}<small>${esc(N[v])}</small>${hg?`<em>gegen ${Math.round(hg[0])} Uhr</em>`:''}${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
+  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||(CORE.gewitterNeu&&q.gew?'gewitter':q.w),nb=!CORE.wetter&&q.neb,hg=!CORE.wetter&&(CORE.hagelNeu&&q.hag||CORE.gewitterNeu&&q.gew);return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic(wetIc(v))}<small>${esc(N[v])}</small>${hg?`<em>gegen ${Math.round(hg[0])} Uhr</em>`:''}${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
    body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
     `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
@@ -906,8 +926,10 @@ const UI=(()=>{
     `<div class="mn-sec"><h4>Kamera</h4><button type="button" class="tgl ${W('camFree')!==false?'on':''}" data-a="camfree"><span>Winkel selbst verstellen</span><i></i></button><p style="margin-top:6px">Aus: fester Blickwinkel, zwei Finger zoomen nur noch.</p></div>`+
     `<div class="mn-sec"><h4>Hinweise</h4><button type="button" class="tgl ${U.tipsOn?'on':''}" data-a="tips"><span>Tipps von Heinz</span><i></i></button></div>`+
     `<div class="mn-sec"><h4>So geht’s</h4><p>Ziehen: Karte verschieben. Zwei Finger oder Mausrad: zoomen. Zwei Finger drehen oder hoch- und runterschieben: Blickwinkel ändern.</p><p>Am PC: Strg und Mausrad dreht den Blick, mit Umschalt dazu kippt er. Oder mit der rechten Maustaste ziehen.</p><p>Tippen: Feld, Tier oder Nachbarn auswählen und die Arbeit in die Warteschlange legen. Antippen eines Symbols in der Warteschlange bricht die Aufgabe ab.</p></div>`+
+    (G('tut')?`<div class="mn-sec"><h4>Einführung</h4><p>Du kennst das alles schon? Heinz repariert dir Kotten, Beet und Brett, und es geht sofort richtig los.</p><button type="button" class="btn-c" data-a="tutweg" style="margin-top:8px">Einführung überspringen</button></div>`:'')+
     `<div class="mn-sec"><h4>Spielstand</h4><p>Dein Hof wird automatisch gespeichert – <span id="st-sync">${esc(GAME.sync||'auf diesem Gerät')}</span>.</p></div>`}};
  ACT.quali=d=>{W('setQuality',d.q);const s=W('stats');if(!s||s.pick===undefined)store.set('hof2-quali',d.q);renderWin(false)};
+ ACT.tutweg=()=>{closeWin();GAME.tutWeg()};
  ACT.snd=()=>{if(typeof LIFE!=='undefined'){LIFE.sound(!LIFE.sound());if(LIFE.sound())LIFE.play('plop')}renderWin(false)};
  ACT.life=()=>{if(typeof LIFE!=='undefined')LIFE.enabled(!LIFE.enabled());renderWin(false)};
  ACT.camfree=()=>{W('camFree',W('camFree')===false);renderWin(false)};
@@ -1142,14 +1164,29 @@ const UI=(()=>{
   return out}
  function onDialog(d){if(!d||!(d.lines||d.text))return;U.dlgN=(U.dlgN||0)+1;DQ.push(d);if(!DL&&!POP.on)nextDialog()}
  function onScene(sc){if(!sc||!sc.lines||!sc.lines.length)return;onDialog(Object.assign({},sc,{scene:sc.id||true}))}
- function nextDialog(){clearInterval(U.typeT);const d=DQ.shift(),el=$('dlg');if(!d){DL=null;el.hidden=true;body().classList.remove('dlg-open');setTimeout(tryPop,120);return}
+ /* Neues Gesprächsbild (Probe und Testhof, seit 23.12.2026): Die Kamera geht nah heran, beide Figuren stehen sich gegenüber, der Text steht als Sprechblase über dem Kopf.
+    Erzähltext läuft unten als schmaler Streifen. Wer keine Figur im Spiel hat, bekommt das alte Feld. */
+ const GE={v:null,raf:0,t0:0,da:false,x:0,y:0};
+ const geOk=L=>!!(GAME.neu&&CHARS.gespraech&&L.every(l=>l.gift||l.chapter||l.who==='erzaehler'||l.who==='du'||l.who==='zimmerer'||CHARS.spricht(l.who)));
+ function geAn(L){if(WN)closeWin();rmZu();const ids=[...new Set(L.map(l=>l.who).filter(w=>w&&CHARS.spricht(w)))];if(!DL.ge)return;GE.ids=ids;GE.los=false;GE.t0=performance.now();GE.da=false;$('dlg').classList.add('wart');cancelAnimationFrame(GE.raf);GE.raf=requestAnimationFrame(geLauf)}
+ function geAus(){cancelAnimationFrame(GE.raf);GE.raf=0;CHARS.gespraech(null);WORLD.nah(null);$('dlg').classList.remove('ge','wart')}
+ function geLauf(){if(!DL||!DL.ge)return;GE.raf=requestAnimationFrame(geLauf);const L=DL.lines[DL.i]||{},v=GE.v||(GE.v=new THREE.Vector3()),A=CHARS.kopfOrt('du',v);let n=1,x=v.x,z=v.z;if(!A)return;const ax=x,az=z;
+  // erst die laufende Arbeit zu Ende machen lassen, dann kommt der Nachbar dazu
+  if(!GE.los){if((RW.id||GAME.queue.length||CHARS.beschaeftigt())&&performance.now()-GE.t0<25000)return;GE.los=true;GE.t0=performance.now();CHARS.gespraech(GE.ids)}
+  if(L.who==='zimmerer'&&CHARS.kopfOrt('zimmerer',v)){const e=Math.hypot(v.x-ax,v.z-az);if(e<10){x=(v.x+ax)/2;z=(v.z+az)/2;n=1+e/14}else{x=v.x;z=v.z}}else{for(const id of new Set(DL.lines.map(l=>l.who)))if(id&&CHARS.spricht(id)&&CHARS.kopfOrt(id,v)&&Math.hypot(v.x-ax,v.z-az)<5){x+=v.x;z+=v.z;n++}x/=n;z/=n}
+  WORLD.nah({x,z:z-(innerHeight<560?3.1:1),d:n>2?16:n>1&&n<2?14+(n-1)*11:14,el:33});
+  if(!GE.da){const s=performance.now()-GE.t0;if(s>500&&(CHARS.allesDa()||s>3500)){GE.da=true;$('dlg').classList.remove('wart');showLine()}else return}
+  const b=$('dl-box'),w=L.who&&L.who!=='erzaehler'?L.who:null,p=w&&CHARS.kopfOrt(w,v)&&WORLD.project(v,PO);if(!b)return;
+  if(!p){b.style.transform='';b.style.setProperty('--sp','50%');b.classList.add('ohne');return}b.classList.remove('ohne');
+  const bw=b.offsetWidth,bh=b.offsetHeight,X=clamp(p.x-bw/2,10,innerWidth-bw-10),Y=clamp(p.y-bh-30,16,innerHeight-bh-20);b.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;b.style.setProperty('--sp',clamp(p.x-X,30,bw-30).toFixed(1)+'px')}
+ function nextDialog(){clearInterval(U.typeT);const d=DQ.shift(),el=$('dlg');if(!d){if(DL&&DL.ge)geAus();DL=null;el.hidden=true;body().classList.remove('dlg-open');setTimeout(tryPop,120);return}
   closeCard();if(ED.P)placeCancel(true);const lines=normLines(d);if(!lines.length){nextDialog();return}
-  DL={d,lines,i:0,typing:false,pid:null};body().classList.add('dlg-open');
+  if(DL&&DL.ge)geAus();DL={d,lines,i:0,typing:false,pid:null,ge:geOk(lines)};body().classList.add('dlg-open');el.classList.toggle('ge',DL.ge);
   el.innerHTML=`<svg class="dl-pt" id="dl-pt" viewBox="0 0 200 230" aria-hidden="true"><use href="#pf-heinz" width="200" height="230"/></svg><img class="dl-pt dl-img" id="dl-img" alt="" hidden>`+
-   `<div class="dl-box paper" role="dialog" aria-live="polite"><span class="dl-name" id="dl-name"></span><span class="dl-hearts pchip" id="dl-hearts" hidden></span>`+
+   `<div class="dl-box paper" id="dl-box" role="dialog" aria-live="polite"><span class="dl-name" id="dl-name"></span><span class="dl-hearts pchip" id="dl-hearts" hidden></span>`+
    `<p class="dl-txt" id="dl-txt"></p><span class="dl-hint">Tippen zum Weiterlesen</span><svg class="ic dl-more" id="dl-more" aria-hidden="true"><use href="#i-runter"/></svg></div>`;
-  el.hidden=false;showLine()}
- function speaker(L){const el=$('dlg'),nar=L.who==='erzaehler'||L.chapter,pid=nar?null:pfId(L.who);el.classList.toggle('nar',!!nar);
+  el.hidden=false;if(DL.ge)geAn(lines);else showLine()}
+ function speaker(L){if(DL.ge)CHARS.sagt(L.who);const el=$('dlg'),nar=L.who==='erzaehler'||L.chapter,pid=nar?null:pfId(L.who);el.classList.toggle('nar',!!nar);
   if(pid&&pid!==DL.pid){const pt=$('dl-pt'),im=$('dl-img');let url=null;if(typeof CHARS!=='undefined'&&pid!=='gast'){const u=call(CHARS,'portrait',pid,256);if(typeof u==='string'&&u.startsWith('data:'))url=u}
    pt.firstElementChild.setAttribute('href','#pf-'+pid);pt.hidden=!!url;im.hidden=!url;if(url&&im.src!==url)im.src=url;const cur=url?im:pt;cur.classList.remove('swap');void cur.getBoundingClientRect();cur.classList.add('swap')}DL.pid=pid;
   const nm=$('dl-name');nm.hidden=!!nar||!L.name;nm.textContent=L.name||'';
@@ -1161,8 +1198,8 @@ const UI=(()=>{
    t.innerHTML=`<span class="dl-gift"><span class="dl-gic">${ic('i-geschenk')}</span><span class="dl-gt"><b>${esc(g.title||'Ein Geschenk für dich!')}</b>${g.text?`<small>${esc(g.text)}</small>`:''}${rw?`<span class="rw">${rw}</span>`:''}</span></span>`;
    more.classList.remove('hide');const hc=$('dl-hearts'),n=NPCN(DL.pid);if(n&&n.hearts!=null){hc.hidden=false;hc.innerHTML=ic('i-herz')+n.hearts}return}
   speaker(L);const s=L.text;let k=0;DL.typing=true;t.textContent='';more.classList.add('hide');
-  U.typeT=setInterval(()=>{k+=2;t.textContent=s.slice(0,k);if(k>=s.length){clearInterval(U.typeT);DL.typing=false;more.classList.remove('hide')}},22)}
- function dlgTap(){if(!DL)return;if(DL.typing){clearInterval(U.typeT);$('dl-txt').textContent=DL.lines[DL.i].text;DL.typing=false;$('dl-more').classList.remove('hide');return}
+  U.typeT=setInterval(()=>{k+=2;if(DL&&DL.ge){t.innerHTML=esc(s.slice(0,k))+`<i class="nochn">${esc(s.slice(k))}</i>`}else t.textContent=s.slice(0,k);if(k>=s.length){clearInterval(U.typeT);DL.typing=false;more.classList.remove('hide')}},22)}
+ function dlgTap(){if(!DL)return;if(DL.ge&&!GE.da)return;if(DL.typing){clearInterval(U.typeT);$('dl-txt').textContent=DL.lines[DL.i].text;DL.typing=false;$('dl-more').classList.remove('hide');return}
   DL.i++;if(DL.i<DL.lines.length)showLine();else{const d=DL.d;nextDialog();if(d.scene&&d.scene!==true)G('sceneDone',d.scene);storyTick(true);CORE.emit('dialog:end',{name:d.name,portrait:d.portrait,scene:d.scene||null})}}
 
  /* ---------- ANGELN ---------- */
@@ -1267,11 +1304,11 @@ const UI=(()=>{
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
   on('float',onFloat);on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('xpflug',xpFlug);addEventListener('pointerup',e=>{U.tx=e.clientX;U.ty=e.clientY},{capture:true,passive:true});on('levelup',d=>{nachXp(()=>popup('levelup',d));refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
-  on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
+  on('tut',onTut);on('story',tutBild);on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});
   on('state',()=>{OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
- function update(){if(!U.ready)return;const n=now();
+ function update(){if(!U.ready)return;const n=now();pfeilTick(performance.now());
   posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P)pbPos();
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}

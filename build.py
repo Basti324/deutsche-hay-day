@@ -6,7 +6,7 @@
 import os, sys, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, STUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'stubs')
-ORDER = ['core', 'layout', 'data', 'story', 'meshes', 'world', 'hunde', 'forst', 'chars', 'game', 'ui', 'hagel', 'life', 'models', 'main']
+ORDER = ['core', 'layout', 'data', 'story', 'meshes', 'world', 'hunde', 'forst', 'chars', 'game', 'ui', 'hagel', 'gewitter', 'life', 'models', 'main']
 FIXED = {'core', 'layout', 'main'}
 args = sys.argv[1:]
 real = None
