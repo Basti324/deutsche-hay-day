@@ -155,7 +155,7 @@ const UI=(()=>{
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Geisterholz gibt es Pilze, Holz und Brombeeren.'];
  // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
  function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
-  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lp-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
   w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
