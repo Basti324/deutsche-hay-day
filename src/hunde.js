@@ -277,4 +277,4 @@ float hn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
     up.rotation.set(a,0,rz*ik+(1-ik)*s*.35);lo.rotation.x=b;pa.rotation.x=cl(c,-1.6,1.7)}}
   // Sofort in eine Haltung springen (für Bilder)
   bild(e){this.erst=true;this.hoch=e.hechel?1:0;this.zw=9;this.zt=9;this.ot=9;this.oz=9;this.gg=0;this.schritt(.016,e)}}
- return{RASSEN,masse,baue,material,Rig}})();
+ return{RASSEN,masse,baue,material,Rig,Guss,netz,rausch}})();

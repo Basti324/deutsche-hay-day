@@ -198,11 +198,14 @@ const shell=(pr,y0,y1,d)=>pr.filter(p=>p[0]>0&&p[1]>=y0&&p[1]<=y1).map(p=>[p[0]+
 /* ---------- MENSCHEN ----------
    Kopf ~45 % der Höhe (Figur ≈ 1,8 m). Gesicht: vordere Kopfhälfte mit planarer Atlas-Projektion, Lider als eigener Knochen (Blinzeln). */
 const HIP=.46,SHY=.86,NECK=.97,HR=.4,HSX=1.04,HSY=.97,EYE_Y=-.04;
+// Sammelkorb, der sich sichtbar füllt (vorerst nur im Testhof): je Ernte ein eigener Inhalt
+const KORBART=['pilz','beere','apfel','kirsche','nuss'];
 function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-.37;
  const D=[['root',null,0,0,0],['hips','root',0,HIP,0],['torso','hips',0,HIP+.04,0],['head','torso',0,NECK,0],['lids','head',0,hy+EYE_Y*HR*HSY,0],
   ['armL','torso',shX,SHY,0],['armR','torso',-shX,SHY,0],['legL','hips',.1,HIP,0],['legR','hips',-.1,HIP,0]];
  for(const p of props){
   if(p==='basket')D.push(['basket','armL',hx,hY,0]);
+  else if(p==='korb'){D.push(['korb','armL',hx,hY,0]);for(const k of KORBART)D.push(['in_'+k,'korb',hx,hY-.22,0])}
   else if(/^(axe|peel|hammer|pick|saw|spade|mallet|flitsche)$/.test(p))D.push([p,'armR',-hx,hY,0]);
   else if(p==='rod'){D.push(['rod','armR',-hx,hY,0]);const t=ROD.tip(-hx,hY);D.push(['rodTip','rod',t.x,t.y,t.z])}
   else if(p==='bucket')D.push(['bucket','root',0,0,.62]);
@@ -247,10 +250,11 @@ function headParts(P,L,bi){const hy=NECK+HR*.93,hb=bi.head,fc={cell:L.cell,x:0,y
  if(L.mous)for(const s of[-1,1])P.add(SPH(HR*.2,s*.13*HR*HSX,hy-.31*HR,.92*HR,1,.45,.52,10,8,0,0,-s*.3),L.mous,hb);
  if(L.beard){P.add(SPH(HR*.5,0,hy-.52*HR,.48*HR,1.1,.82,.86,14,10),L.beard,hb);for(const s of[-1,1])P.add(SPH(HR*.17,s*.12*HR,hy-.3*HR,.93*HR,1,.45,.5,8,6,0,0,-s*.25),L.beard,hb)}
  hairParts(P,L,hy,hb)}
-function basketParts(P,b,x,y,z,big=1){const B=big;
+function basketParts(P,b,x,y,z,big=1,leer){const B=big;
  P.add(TOR(.13*B,.016,x,y-.13*B,z,0,PI/2,0,PI,14,6),'#a8743a',b);
- P.add(CYL(.17*B,.13*B,.17*B,x,y-.22*B,z,0,0,0,14),'#c08a4a',b);P.add(CYL(.155*B,.155*B,.012,x,y-.14*B,z,0,0,0,14),'#6e4a28',b,{ao:false});
+ P.add(CYL(.17*B,.13*B,.17*B,x,y-.22*B,z,0,0,0,14),'#c08a4a',b);P.add(CYL(.155*B,.155*B,.012,x,y-(leer?.131:.14)*B,z,0,0,0,14),'#6e4a28',b,{ao:false});
  for(const yy of[-.19,-.25])P.add(TOR((.13+.04*(yy+.305)/.17)*B+.004,.012,x,y+yy*B,z,PI/2,0,0,TAU,18,5),'#a06a34',b);
+ if(leer)return;
  P.add(SPH(.06*B,x+.05*B,y-.12*B,z+.03*B,1,1,1,8,6),'#d9483b',b);P.add(SPH(.055*B,x-.05*B,y-.12*B,z-.03*B,1,1,1,8,6),'#e8902e',b);P.add(SPH(.05*B,x,y-.11*B,z+.07*B,1,1,1,8,6),'#7ab24f',b)}
 // Requisiten in Arbeitshaltung bauen und in die Bindungspose zurückdrehen: Q_bind = Hand + R⁻¹ · q
 function workXf(g,ex,ey,ez,hx,hy){_MI.makeRotationFromEuler(_E.set(ex,ey,ez)).invert();g.applyMatrix4(_MI);g.translate(hx,hy,0);return g}
@@ -258,6 +262,11 @@ const ROD={eul:[-1.05,0,.25],len:2.05,tip(hx,hy){_V.set(0,Math.cos(1),Math.sin(1
 const FLL=1.08;
 function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
  if(bi.basket!==undefined)basketParts(P,bi.basket,hx,hY,0);
+ if(bi.korb!==undefined){basketParts(P,bi.korb,hx,hY,0,1.2,1);const yo=hY-.158;
+  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']]};
+  for(const k of KORBART){const[r,n,F]=L[k],b=bi['in_'+k];for(let i=0;i<n;i++){const oben=i>=n*.72,u=oben?.35:Math.sqrt((i+.5)/(n*.72)),q=(.165-r*.7)*u,a=i*2.4,X=hx+Math.cos(a)*q,Zz=Math.sin(a)*q,Y=yo+(oben?r*1.15:r*.25);
+   if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
+   else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
  if(bi.axe!==undefined){const b=bi.axe;P.add(CYL(.026,.03,.68,-hx,hY-.26,0),'#9a6a3a',b);P.add(BOX(.07,.16,.2,-hx,hY-.56,.08,0,0,0,.02),'#8d959c',b);P.add(BOX(.074,.16,.04,-hx,hY-.56,.19),'#dfe3e6',b)}
  if(bi.hammer!==undefined){const b=bi.hammer;P.add(CYL(.022,.026,.42,-hx,hY-.15,0),'#9a6a3a',b);P.add(BOX(.08,.08,.21,-hx,hY-.37,.03,0,0,0,.015),'#6f777e',b);P.add(BOX(.082,.082,.03,-hx,hY-.37,.14),'#aeb6bd',b)}
  if(bi.pick!==undefined){const b=bi.pick,y=hY-.62,R=.44;P.add(CYL(.026,.032,.76,-hx,hY-.28,0),'#9a6a3a',b);P.add(TOR(R,.034,-hx,y+R,0,0,PI/2,-PI/2-.62,1.24,14,6),'#7d868e',b);P.add(BOX(.085,.1,.12,-hx,y,0,0,0,0,.02),'#8d959c',b);for(const q of[1,-1])P.add(CYL(.004,.036,.13,-hx,y+R-R*Math.cos(.76),q*R*Math.sin(.76),q*(PI/2-.7),0,0,7),'#dfe3e6',b)}
@@ -536,7 +545,9 @@ const PROPS={saeen:['basket'],bauen:['hammer'],fuettern:['basket'],ernten:['bask
  // Hindernisse abbauen (verlassener Hof)
  faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],reissen:[],tragen:[],wischen:['flitsche'],
  // Bauen mit dem Holzhammer (vorerst nur im Testhof, siehe avatarDo)
- zimmern:['mallet']};
+ zimmern:['mallet'],
+ // Pilze sammeln, einer nach dem anderen (vorerst nur im Testhof)
+ pilzen:['basket']};
 // Takt beim Abbauen: Schläge je Sekunde und in welchem Moment des Schwungs getroffen wird
 const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],jaeten:[1.9,.6],reissen:[1.5,.62],tragen:[.9,.55],wischen:[1.5,.5],zimmern:[1.5,.69]};
 const taktDauer=(a,n)=>(n-1+TAKT[a][1])/TAKT[a][0]+({wischen:.1,saegen:.1}[a]??.22);
@@ -554,6 +565,9 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
+  case'pilzen':{const c=((t-.1)*2.03)%1,r=c<.3?sst(0,.3,c):c<.5?1:1-sst(.5,.82,c);   // greifen, drehen, in den Korb legen
+   if(on){bt[TP]=.82;bt[HY]=-.13;bt[HZ]=-.06;bt[NP]=-.12;bt[LLP]=.42;bt[LRP]=-.34;bt[LLA]=.12;bt[LRA]=.1;bt[ALP]=.75;bt[ALA]=.2}
+   ov[ARP]+=lerp(.55,1.42,r)*w;ov[ARA]+=lerp(-.55,.06,r)*w;ov[TP]+=.13*r*w;ov[TR]+=.07*Math.sin(t*3.1)*w;ov[NY]+=lerp(-.3,.16,r)*w;ov[NP]+=.1*r*w;break}
   case'hacken':{const c=(t*1.15)%1,k=c<.62?sst(0,.62,c):1-sst(.62,.76,c),hit=c>.72&&c<.84?1:0,armP=lerp(1.0,2.95,k);
    if(on){bt[LLA]=.13;bt[LRA]=.13;bt[LLP]=.14;bt[LRP]=-.1;bt[HY]=-.03}
    ov[ARP]+=armP*w;ov[ALP]+=armP*.82*w;ov[ALA]-=.32*w;ov[ARA]-=.22*w;ov[TP]+=lerp(.3,-.14,k)*w;ov[NP]+=lerp(.05,-.2,k)*w;ov[HY]-=.035*hit*w;break}
@@ -690,8 +704,12 @@ const ANIM_ALIAS={saen:'saeen',saat:'saeen',einsaeen:'saeen',aussaat:'saeen',rep
 // Weiteres (nur beim Abbauen): yaw = Blickrichtung, hieb(i) = bei jedem Treffer
 function avatarDo(anim,sek,mehr){if(!ready)return Promise.resolve(false);wake();const m=AV.H.m;
  return new Promise(res=>{if(AV.doRes){const r=AV.doRes;AV.doRes=null;r(false)}if(AV.res){const r=AV.res;AV.res=null;r(false)}
-  m.moving=false;const al=ANIM_ALIAS[anim]||anim,a=al==='bauen'&&GAME.admin?'zimmern':PROPS[al]?al:'ernten';if(a==='zimmern'&&!mehr)mehr={hieb:hammerSchlag};const same=AV.lastAnim===a&&AV.gap<.5;
-  AV.anim=a;AV.lastAnim=a;AV.animT=0;AV.animDur=Math.max(.2,+sek||1.5);if(!same)AV.ringT=0;AV.doRes=res;AV.faceYaw=mehr&&mehr.yaw!=null?mehr.yaw:faceFor(m,a);AV.mehr=mehr||null;if(mehr){AV.hz=0;AV.H.actT=0;AV.H.lastAct=a}setProps(AV.H,PROPS[a])})}
+  m.moving=false;const al=ANIM_ALIAS[anim]||anim,a=al==='bauen'&&GAME.admin?'zimmern':al==='buecken'&&GAME.admin&&FORST.neu()&&m.area==='wald'?'pilzen':PROPS[al]?al:'ernten';if(a==='zimmern'&&!mehr)mehr={hieb:hammerSchlag};const same=AV.lastAnim===a&&AV.gap<.5;
+  AV.anim=a;AV.lastAnim=a;AV.animT=0;AV.animDur=Math.max(.2,+sek||1.5);if(!same)AV.ringT=0;AV.doRes=res;AV.faceYaw=mehr&&mehr.yaw!=null?mehr.yaw:faceFor(m,a);AV.mehr=mehr||null;if(mehr){AV.hz=0;AV.H.actT=0;AV.H.lastAct=a}{const kb=GAME.admin&&PROPS[a].includes('basket')&&FORST.korbArt();setProps(AV.H,kb?['korb']:PROPS[a]);if(kb)korbFuell(kb,0)}})}
+// Sammelkorb: Inhalt wächst mit der Ernte (n = 0…1); korbOrt = Öffnung des Korbs in der Welt
+function korbFuell(art,n){const B=AV.H.B;if(!B.korb)return;for(const k of KORBART)B['in_'+k].scale.setScalar(k===art&&n>.02?.62+.38*Math.min(1,n):.001)}
+function korbOrt(){const b=AV.H.B.korb;return b&&AV.H.propS.korb>.05?_V.set(AV.H.L.shX||.29,SHY-.37-.12,0).sub(_Vk.set(AV.H.L.shX||.29,SHY-.37,0)).applyMatrix4(b.matrixWorld).toArray():null}
+const _Vk=new THREE.Vector3();
 // Holzhammer trifft: Klopfen und ein paar Späne vor der Figur
 function hammerSchlag(){const m=AV.H.m;if(typeof LIFE!=='undefined')LIFE.play('klopf');CHARS.staub(m.x+Math.sin(m.yaw)*.95,m.z+Math.cos(m.yaw)*.95,.3,5,'holz',.55)}
 async function avatarTravel(to){if(!ready)return false;const m=AV.H.m;if(m.area===to)return true;
@@ -1218,7 +1236,7 @@ function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden
 function init(){try{
  mkMaterials();initMarks();
  // Spielfigur + Hund
- AV.H=mkHuman('du',['basket','axe','hammer','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
+ AV.H=mkHuman('du',['basket','axe','hammer','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche',...(GAME.admin?['korb']:[])]);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
  const d=buildDog(),dm=mkSkinned(d.geo,d.bones,1.2,.4),dg=new THREE.Group();dg.add(dm);dg.scale.setScalar(CFG.scale);WORLD.scene.add(dg);d.bones.B.head.rotation.order='YXZ';d.bones.B.tail.rotation.order='YXZ';
  DOG.H={grp:dg,mesh:dm,m:mkMover('hof',0,0,5)};DOG.B=d.bones.B;
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
@@ -1295,5 +1313,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

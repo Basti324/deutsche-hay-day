@@ -199,6 +199,8 @@ const LIFE=(()=>{
  const SFX={platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
   hammer:()=>{for(let i=0;i<3;i++)thud(.22,1400,.05,i*.24)},level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,.1,'triangle',i*.11)),talk:()=>{tone(300,380,.06,.05,'triangle');tone(380,330,.07,.05,'triangle',.07)},
   step:()=>thud(.05,300,.05),
+  // Waldtiere (nur im neuen Wald): Specht, Waldkauz, Frosch
+  specht:()=>{for(let i=0;i<9;i++)thud(.055,1250,.022,i*.058)},uhu:()=>{tone(392,370,.34,.05);tone(372,366,.12,.035,'sine',.72);tone(400,352,.62,.055,'sine',.9)},quak:()=>{for(let i=0;i<2;i++)tone(168,128,.13,.035,'sawtooth',i*.2)},
   // Abbauen: Axt, Spitzhacke, Säge, Schaufel, Rupfen, Umfallen, Aufheben
   axt:()=>{thud(.3,620,.07);thud(.12,1900,.03)},pick:()=>{thud(.2,2400,.04);tone(2100,1700,.09,.045,'triangle');thud(.14,700,.06,.02)},saege:()=>thud(.13,1500,.16),schaufel:()=>{thud(.14,1100,.12);thud(.16,380,.12,.16)},klopf:()=>{thud(.26,820,.06);tone(210,150,.08,.07,'triangle')},wisch:()=>{thud(.11,2300,.2);thud(.07,1300,.16,.08)},rupf:()=>{thud(.12,2600,.09);thud(.08,1500,.06,.05)},fall:()=>{thud(.42,190,.28);thud(.22,900,.16,.03);thud(.12,2300,.2,.06)},bruch:()=>{thud(.26,520,.12);thud(.2,1200,.08,.07);thud(.16,760,.1,.15)},heben:()=>{thud(.1,500,.07);tone(330,520,.12,.05,'sine',.05)},build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=n=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n]()};

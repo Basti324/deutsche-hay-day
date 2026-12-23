@@ -459,6 +459,8 @@ const GAME=(()=>{
   else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
   // Testhof (wartet auf Abnahme): Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
   const rand=G.admin&&o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
+  // Testhof (wartet auf Abnahme): Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
+  const stk=G.admin&&o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
@@ -468,7 +470,7 @@ const GAME=(()=>{
   if(j.kind==='backen'){take(DATA.recipes[j.rec].in);emit('inv')}
   if(j.kind==='reparieren'){const R=REP(o);S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){S.coins-=j.taler;emit('coins')}
-  j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);
+  j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
   await within(CHARS.avatarDo(j.anim,j.sec),(j.sec+8)*1000);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);

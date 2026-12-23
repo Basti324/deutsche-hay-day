@@ -168,4 +168,6 @@ const MODELS=(()=>{
  function init(){if(ready||!on||typeof WORLD==='undefined'||!WORLD.scene)return;ready=true;L=new GLTFLoader();
   for(const ev of['objs','obj','repair','built','job:done'])CORE.on(ev,()=>setTimeout(()=>{sync();syncTrees()},60));CORE.on('area',()=>setTimeout(vis,0));sync();syncTrees();deco();loadKram();setInterval(syncKram,400);setInterval(vis,700);setInterval(weite,200);setInterval(tickTrees,250)}
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
- return{LITE,init,sync:()=>sync(),get on(){return on}}})();
+ // Beim Pflücken wackelt der Baum ein wenig (w = Neigung)
+ const wackeln=(id,w)=>{const t=trees[id];if(t&&t.g)t.g.rotation.z=w};
+ return{wackeln,LITE,init,sync:()=>sync(),get on(){return on}}})();

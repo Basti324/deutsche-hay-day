@@ -299,8 +299,9 @@ col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
 if(uClA>0.)for(int i=0;i<3;i++){float cd=length((q-uCl[i].xy)/uCl[i].zw)+(n1-.5)*.7+(n2-.5)*.2;col*=1.-uClA*smoothstep(1.,.25,cd);}
-diffuseColor.rgb*=col;`)};
-  m.customProgramCacheKey=()=>'hofw-ground';return m}
+diffuseColor.rgb*=col;`);
+   if(WNEU&&a==='wald')sh.fragmentShader=sh.fragmentShader.replace('float gw=1.-smoothstep(.018,.045,gpx);','{float wi=1.-fern,mo=smoothstep(.3,.72,n2*.6+n1*.4),na=smoothstep(.5,.78,vn2(q*.31+11.)*.7+n3*.3);gc=mix(gc,gc*vec3(.74,.84,.62),wi*.75);gc=mix(gc,vec3(.13,.2,.035)*(.8+.5*hb),wi*mo*.45);gc=mix(gc,uD1*vec3(1.05,.98,.8)*(.7+.6*hb),wi*na*.38*(1.-uSnow));}\nfloat gw=(1.-smoothstep(.018,.045,gpx))*(.25+.75*step(.5,uWiese.y));')};
+  m.customProgramCacheKey=()=>WNEU&&a==='wald'?'hofw-wald':'hofw-ground';return m}
 
  /* ---------- BAUKASTEN ----------
     Bd sammelt Teile (Paletten-UV + Vertex-Farbe = Tönung × gebackene AO: unten und an Unterseiten dunkler) und fasst sie
@@ -2506,6 +2507,7 @@ diffuseColor.rgb*=col;`)};
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);dyn('beere',geoBerry(),M.base,40,'wald',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');dyn('brot',geoLoaf(),M.base,4,'hof');dyn('pilz',geoMush(),M.world,8,'wald');
+  if(WNEU||typeof GAME!=='undefined'&&GAME.admin)FORST.kit(WKIT());if(WNEU)FORST.buildDyn();
   dyn('logR',geoLogR(),M.world,6,'wald').m.castShadow=true;dyn('logS',geoLogS(),M.world,6,'wald').m.castShadow=true;dyn('kiste',geoCrate(),M.base,12,'hof');dyn('ware',geoHeap(),M.base,12,'hof',true)}
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};
@@ -2538,12 +2540,13 @@ diffuseColor.rgb*=col;`)};
    const q=st===0?.42+.3*cl(p/.12,0,1):st===1?.72+.33*cl((p-.12)/.43,0,1):st===2?.84+.2*cl((p-.55)/.45,0,1):1,e=(M?st<2?FJUNG[k]||1.4:st===2&&k==='moehre'?1.8:1:st===3?1:st===2?.75:.46)*s*q*g;dPush(k+(st===3?'1':M?(st<2?'a':'0'):'0'),X,y,Z,R,e,e*sy)}}
  function syncDyn(){for(const k in DYN)DYN[k].n=0;ST.busy=false;ST.ovenReady=false;const spring=ENV.season==='fruehling';
   for(const o of objList()){const v=view(o.id)||{},D=A[o.area],R=REC[o.id];if(!D||R&&R.hidden)continue;if(R&&R.st==='bau'&&o.type!=='bruecke'&&o.type!=='angel')continue;const fx=R&&R.fx;
+   if(WNEU&&FORST.zeig(o,v))continue;   // neuer Wald (Testhof)
    if(o.type==='feld'){if(!R)continue;const a=angOf(o),c=Math.cos(a),sn=Math.sin(a),[w0,d0]=dims0(o),kx=w0/4.4,kz=d0/4.4;
     if(v.locked){seed(hashId(o.id));for(let i=0;i<7;i++){const lx=(rnd()-.5)*(w0-1),lz=(rnd()-.5)*(d0-1);dPush('weeds',o.x+lx*c+lz*sn,.3,o.z-lx*sn+lz*c,rnd()*6,.8+rnd()*.5)}continue}
     if(GAME.admin){feldBild(o,v,a,c,sn,kx,kz);continue}
     const st=v.stage|0,k=v.crop||o.crop||(o.key||'').split(':')[1];if(!st||!CROPS.includes(k))continue;const ripe=st>=3,sc=ripe?1:st===2?.75:.42;
     for(const[dx,dz,ry,s]of cropLayout(k)){const lx=dx*kx,lz=dz*kz;dPush(k+(ripe?'1':CROP_M[k]?(st===1?'a':'0'):'0'),o.x+lx*c+lz*sn,.36,o.z-lx*sn+lz*c,ry+a,(CROP_M[k]?1:sc)*s)}}
-   else if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'||o.type==='beeren'){const F=(fx&&fx.fruit)||D.fruit[o.id];if(!F||v.locked&&o.type!=='beeren')continue;
+   else if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'||o.type==='beeren'){const F=(fx&&fx.fruit)||D.fruit[o.id];if(!F||v.locked&&o.type!=='beeren')continue;if(GAME.admin&&o.type!=='beeren'&&FORST.laeuft(o.id)){FORST.obst(o,v,F);continue}
     const f=o.type==='beeren'?(v.ready?1:cl(v.amount??0,0,1)):cl(v.fruit??(v.ripe?1:0),0,1);
     if(spring&&!OBST_ON&&(o.type==='apfel'||o.type==='kirsche')&&f<.5)F.pts.forEach((p,i)=>dPush('bluete',p[0],p[1]+.05,p[2],i*1.3,.8+(i%3)*.15,undefined,i%3?_blW:_blP));
     if(f<.15)continue;const kind=F.kind==='apfel'?'apfel':F.kind==='nuss'?'nuss':F.kind==='kirsche'?'kirsche':'beere',n=Math.round(F.pts.length*(.5+.5*f));
@@ -2558,6 +2561,11 @@ diffuseColor.rgb*=col;`)};
    else if(o.type==='pilze'){if(v.locked)continue;const a=v.ready?1:cl(v.amount??0,0,1);if(a>.35)dPush('pilz',o.x,0,o.z,o.x,.5+.5*a)}
    else if(o.type==='holz'){const L=D.logs.find(l=>l.id===o.id);if(!L)continue;if(v.ready&&!v.locked)dPush('logR',o.x,0,o.z,L.ry,1);else dPush('logS',o.x,0,o.z,L.ry,1)}}
   for(const k in DYN){const d=DYN[k];d.m.count=d.n;d.m.visible=d.n>0;d.m.instanceMatrix.needsUpdate=true;if(d.m.instanceColor)d.m.instanceColor.needsUpdate=true;if(d.n){d.m.computeBoundingSphere();d.m.frustumCulled=true}}W.shDirty=true}
+
+ /* NEUER WALD (forst.js, vorerst nur im Testhof): bekommt den Baukasten gereicht */
+ let WNEU=false;const _sm=new THREE.Matrix4(),_sq=new THREE.Quaternion(),_se=new THREE.Euler(0,0,0,'YXZ');let WK0=null;
+ const stell=(kind,x,y,z,rx,ry,rz,sx,sy,sz,hex)=>{const d=DYN[kind];if(!d)return;dPush(kind,x,y,z,0,1,1,hex);_sm.compose(_P.set(x,y,z),_sq.setFromEuler(_se.set(rx,ry,rz)),_S.set(sx,sy,sz));d.m.setMatrixAt(d.n-1,_sm)};
+ function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
 
  /* ---------- WELT ZUSAMMENSETZEN ---------- */
  function newArea(a){const g=new THREE.Group();g.name='gebiet-'+a;W.scene.add(g);
@@ -2575,10 +2583,10 @@ diffuseColor.rgb*=col;`)};
  function geoPost(){const B=new Bd();B.box(.15,1,.15,C.wd2,0,0,0,0,1.1,.03);B.orb(.09,C.wd2,0,1,0,1,.55,1,1.1,6);return B.geo()}
  function geoPicket(){const B=new Bd();B.box(.08,.82,.035,C.wd,0,0,0,0,[1.15,1.05,.9]);B.g(new THREE.ConeGeometry(.057,.14,4,1,true),C.wd,0,.89,0,0,Math.PI/4,0,1,1,.45,[1.15,1.05,.9]);return B.geo()}
  const TREE_GEO={};
- function buildWorld(){testLaden();setupBrook();for(const a of AREAS)newArea(a);
+ function buildWorld(){testLaden();setupBrook();for(const a of AREAS)newArea(a);if(WNEU=typeof FORST!=='undefined'&&FORST.neu())FORST.bau(WKIT(),1);
   // feste Objekte ohne Zustand gleich in die Kacheln; alles mit Zustand oder Ort aus GAME kommt später über das Objektsystem
-  for(const o of LAYOUT.objects){const D=A[o.area];switch(o.type){case'weg':bWeg(o,D);break;case'pilze':bPilze(o,D);break;
-   case'holz':bHolz(o,D);break;case'beeren':bBeeren(o,D);break;case'angel':angelReeds(o,D);break}}
+  for(const o of LAYOUT.objects){const D=A[o.area];switch(o.type){case'weg':bWeg(o,D);break;case'pilze':(WNEU?FORST.pilzStelle:bPilze)(o,D);break;
+   case'holz':(WNEU?FORST.holzStelle:bHolz)(o,D);break;case'beeren':bBeeren(o,D);if(WNEU)FORST.beerenStelle(o);break;case'angel':angelReeds(o,D);break}}
   bridgePaths(A.hof);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
@@ -2590,7 +2598,7 @@ diffuseColor.rgb*=col;`)};
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
-  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}if(WILD)wildDazu(A.hof);obstwiese('hof');blumenwiesen('hof');
+  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}if(WILD)wildDazu(A.hof);if(WNEU)FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
@@ -2612,6 +2620,7 @@ diffuseColor.rgb*=col;`)};
     const b0=LAYOUT.areas[a].bounds,inn=p=>p.x>b0[0]-26&&p.x<b0[1]+26&&p.z>b0[2]-26&&p.z<b0[3]+26;
     for(const q of['fruehling','sommer','herbst','winter']){SEA=q;const fw=new Bd(),TG={},tg=(art,v)=>TG[art+v]||(TG[art+v]=tuff(art,v));for(const p of wo)if(inn(p))put(fw,tg('farn',1),p);
      for(const p of D.flowerPts){const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];put(fw,tg(art,1+Math.floor(h2*97)%2),{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5})}
+     if(WNEU&&a==='wald')FORST.stauden(fw);
      D.flowS[q]=finishMesh(D,fw,M.plant,false,'blumen-'+q+'-'+a);for(const k in TG)TG[k].dispose()}SEA='sommer'}
    umland(a);for(const p of T.fichteF)D.fernB.push({x:p.x,z:p.z,y:0,s:p.s*.95,k:rnd()<.5?'fichte':'fichte1'});D.fernB.sort((p,q)=>q.z-p.z);
    D.fest=finishMesh(D,D.base,M.world,true,'bauten-'+a);finishMesh(D,D.soft,M.tree,true,'gehoelz-'+a);D.fest.push(...finishMesh(D,D.plant,M.plant,false,'stauden-'+a));
@@ -2985,7 +2994,7 @@ diffuseColor.rgb*=col;`)};
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
   const gv=CAM.cd<CAM.def*1.5;if(gv!==W.grassOn||nowMs-grasT>180){W.grassOn=gv;grasT=nowMs;const weit=Q.lvl==='niedrig'?62:Q.lvl==='mittel'?84:135,nah=m=>{if(!m.boundingSphere&&m.geometry.boundingSphere===null)m.geometry.computeBoundingSphere();const b=m.boundingSphere||m.geometry.boundingSphere;return _V.copy(b.center).distanceTo(W.camera.position)-b.radius<weit},D=A[W.area];
    for(const m of D.tufts||[])m.visible=gv&&m.count>0&&nah(m);for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=gv&&q===ENV.season&&nah(m)}
-  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);if(FE.L.length)erdeLauf(dt);updAnchors()}
+  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);if(WNEU)FORST.update(dt,t);if(FE.L.length)erdeLauf(dt);updAnchors()}
  const PS={calls:0,tris:0,shCalls:0,shTris:0,shAt:0};
  // perf() zuerst: Es kann die Auflösung ändern, und das leert das Bild. Danach muss gezeichnet werden, sonst blitzt es hell auf
  function render(){perf(performance.now());const r=W.renderer;r.info.reset();const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;
