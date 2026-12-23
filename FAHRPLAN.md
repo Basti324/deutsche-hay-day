@@ -113,11 +113,13 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
         - Gewünscht: mehr Bäume, Steine und Seen wie bei Hay Day, die man mit Werkzeug wegräumt. Aufräumen immer durch Antippen. Bilder vor dem Einbauen.
         - **Werkzeug, entschieden am 23.12. (passt fürs Erste, beim Durchspielen prüfen):** jedes Werkzeug ist nach einmal Benutzen weg. Ohne Werkzeug ab Level 1: Unkraut, Pfützen, kleines Gestrüpp. Axt ab 2: kleine Bäume, Baumstümpfe. Spitzhacke ab 5: Steine. Säge ab 8: große Bäume. Schaufel ab 9: Tümpel und Seen.
         - **Holz und Wald** (23.12., NICHT entschieden, Bastian ist noch nicht ganz zufrieden): Bäume auf dem Hof geben beim Fällen Holz. Vorschlag war: Der Wald gehört dem Förster, nur Bäume mit Farbpunkt darf man fällen, danach wächst ein neuer; der Holzstapel bleibt. **Wenn der Wald dran ist, das Thema mit den Werkzeugen und Waren aus dem Wald unbedingt nochmal ansprechen.**
-        - **Werkzeuge nach dem Aufräumen** (23.12., noch offen, erst erklären): Gemeint ist: Der Hof wächst später durch gekaufte Grundstücke am Rand (Wiese am Bach, Feld hinter der Wallhecke, Stück zum Wald). Jedes neue Stück ist beim Kauf so zugewachsen wie der Hof am Anfang.
-        - **Katzen** (23.12., noch offen, eher ein späteres Level, soll zur Story passen): Zulaufende Katze mit Fell, Geschlecht und Name wie beim Hund. Zu klären: was sie mitbringt und wovon es abhängt, wann sie kommt.
+        - **Neues zugewachsenes Land** (23.12.: Idee für später): Der Hof wächst später durch gekaufte Grundstücke am Rand (Wiese am Bach, Feld hinter der Wallhecke, Stück zum Wald). Jedes neue Stück ist beim Kauf so zugewachsen wie der Hof am Anfang, dort braucht man die Werkzeuge wieder. Gibt es jetzt noch nicht.
+        - **Katzen** (23.12.: Ideen gefallen Bastian, muss noch genau festgelegt und gezeichnet werden): Kommt spät, etwa ab Level 15, über die Geschichte: erst Pfotenspuren, dann eine Streunerin; ist die Scheune repariert und steht drei Abende Milch bereit, bleibt sie. Fell, Geschlecht und Name wie beim Hund. Bringt ab und zu Feder, Wollknäuel, Taler oder selten einen Nagel mit. Offen: genaues Level, was sie wie oft bringt, Aussehen der Katzen, Schlafplatz mit Gerüst, Bewegungen.
         - **Hunderassen** (23.12.): Labrador (schwarz, so gewünscht), Golden Retriever, Dackel, Münsterländer, Schäferhund, Hovawart, Spitz, Rottweiler. Das Auswahlmenü ist im **Testhof** eingebaut (Testhof-Tafel, „Hund aussuchen“) zum Anschauen, im normalen Hof noch nicht.
+        - **Hunde schöner und lebendiger** (23.12., im Testhof, wartet auf Abnahme): Alle acht Rassen neu modelliert (eine glatte Form, weiche Fellfarben, Augenlider, Kiefer, Knie). Bewegungen neu: Schritt, Trab, Galopp, Sitzen, Liegen, Schnüffeln, Kratzen, Schütteln, Spielaufforderung, Schwanz jagen, dazu neu Strecken, Gähnen, Bellen, Buddeln, Wälzen, Pfote geben, Kopf schief legen, Freuen, Hecheln, Schlafen. Antippen: Herzen und ein Kunststück. Nachts schläft der Hund in der Hütte, morgens kommt er heraus, streckt sich und begrüßt dich.
+        - **Platz der Hundehütte** (23.12., im Testhof, wartet auf Abnahme): links neben dem Kotten, der Holzstapel steht dafür rechts an der Scheune. Die Hütte lässt sich antippen (Karte mit „Hund aussuchen“).
         - ✅ **Hundehütte: Ruine, Baustelle und fertig** am 23.12. von Bastian abgenommen (Aussehen).
-        - **Brunnen** (23.12., noch offen, erst erklärt): Vorschlag: Der Brunnen am Kotten ist am Anfang eingefallen und wird repariert, danach neues Aussehen; Antippen lässt den Eimer runter. Ob Wasser später eine Aufgabe bekommt, entscheidet Bastian.
+        - **Brunnen** (23.12.: Vorschlag passt): Am Anfang eingefallen, wird etwa mit Level 4 bis 7 repariert, danach neues Aussehen; Antippen lässt den Eimer runter. Nur Deko, keine Aufgabe. Werkzeug noch offen, Vorschlag: Level 5 mit einer Spitzhacke (Steine wegräumen) und Holz (neues Dach). Noch zu zeichnen: Ruine, Baustelle mit Gerüst, fertig.
     - ✅ **Voller verlassener Hof** (viele Bäume, Steine, Seen) am 23.12. vom Aussehen abgenommen, im Testhof zum Anschauen eingebaut (Testhof-Tafel, „Verlassener Hof“). Beim richtigen Einbauen: Leistung auf dem iPad prüfen (rund 45 % mehr zu zeichnen).
         - Woher: **recht selten** zufällig beim Ernten und Einsammeln, sicher bei jedem Levelaufstieg und als Belohnung bei manchen, etwas schwereren Aufträgen. Diese Aufträge hängen als **leicht goldene Zettel** am Brett.
         - Heinz: vielleicht einmal am Tag zufällig in seinem Laden, festgelegt wird das erst mit seinem Hof. Selbst machen in der Schmiede: eher nicht, später entscheiden.
@@ -195,6 +197,13 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - [ ] Weitere Leute: Gisela Vornholt, Ludger Averbeck
 - [ ] Orte im Dorf: Bäckerei Hölscher, Gasthaus „Zur Linde“, Haus Tenbrink, Schützenplatz
 
+## Übernahme-Liste: nur im Testhof, wartet auf Abnahme
+Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollständig in die normale Version übernehmen und das Alte löschen.
+
+- **Neue Hunde und Auswahl.** Übernehmen: Auswahl beim Einzug, Name im Spielstand statt im Testspeicher (`hof2-testhund`), Streicheln, Nachtschlaf. Löschen: alter Hofhund (`buildDog`, alte Haltungen in `updDog`), Knopf „Alter Hofhund“.
+- **Hundehütte neben dem Haus.** Übernehmen: als richtiges Gebäude mit Reparatur, Kosten, Bauzeit und Level; Holzstapel, Fässer und Kiste an die neuen Plätze (`layout.js`, `models.js`). Löschen: `hof2-testhuette`, die Umräum-Zeilen für den Testhof.
+- **Voller verlassener Hof.** Übernehmen: als Startzustand für neue Spielstände, Aufräumen mit Werkzeug; laufende Spielstände bleiben aufgeräumt. Vorher Tempo auf dem iPad prüfen. Löschen: Neuladen beim Umschalten, `hof2-testwild`.
+
 ## Größenverlauf
 - 22.12.2026, 17:30: 4,95 MB
 - 22.12.2026, 18:30: 4,97 MB (+20 KB)
@@ -238,6 +247,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12. (8): **5,19 MB** (+0,04 MB). Testhof: acht Hunde neu modelliert mit neuen Bewegungen, Streicheln, Schlafen in der Hütte; Hundehütte neben dem Haus und antippbar; Knopf „Wie am Anfang“ (zugewachsen, alle Gebäude als Ruine). Normale Version unverändert (verglichen).
 - 23.12. (7): Regenfass an der Scheune (ab Stufe 5) flackert nicht mehr, ebenso Eimer am Angelsteg, Blumenkübel und Schweinesuhle. Testhof: Hund, Hundehütte und verlassener Hof stehen oben in der Tafel, die Hütte steht von Anfang an da, die Kamera fährt hin.
 - 23.12. (6): Testhof: Hundehütte (Ruine, Baustelle, fertig) und verlassener Hof zum Anschauen, an- und ausschaltbar; schon Gebautes bleibt frei.
 - 23.12. (5): Testhof: Hund aussuchen (acht Rassen, Geschlecht, Name), der Hund läuft dann über den Testhof.

@@ -1184,6 +1184,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o))return{ok:false};const s=S.obj[id];
    if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
    if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
+  // Alles wie am ersten Tag (Ruinen) oder alles repariert; gekaufte Sachen und Stufen bleiben erhalten
+  ruinen(an){if(!ADMIN)return;for(const o of OBJS)if(o.ruin){const s=S.obj[o.id];s.up=0;s.bs=s.be=0;s.st=an?'ruine':'ok';syncState(o)}markDirty();save()},
   tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht

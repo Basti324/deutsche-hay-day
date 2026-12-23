@@ -333,92 +333,20 @@ function buildDog(){const bones=mkBones([['root',null,0,0,0],['body','root',0,.4
  P.add(TOR(.125,.024,0,.52,.2,1.15,0,0,TAU,18,6),'#c83a32',bi.head);P.add(SPH(.03,0,.43,.29,1,1,.5,6,4),'#e8c23a',bi.head);
  return{geo:P.build(),bones}}
 
-/* ---------- HUNDERASSEN (vorerst nur im Testhof wählbar, später an der Hundehütte) ----------
-   R Rumpfradius, L Rumpflänge, H Beinlänge, lr Beindicke, hr Kopfradius, hb Kopfbreite, m Schnauze [Breite, Höhe, Länge], ohr/rute/fell = Form, c = Farben, g = Größe */
-const HUNDE={
- labrador:{name:'Labrador',R:.178,L:.34,H:.17,lr:.058,hr:.172,hb:1.06,m:[.095,.075,.115],ohr:'kipp',rute:'otter',c:{f:'#34323a',o:'#27252b',h:'#4a4750',s:'#3f3c45'},hell:1,zunge:1,g:1.02},
- golden:{name:'Golden Retriever',R:.176,L:.35,H:.18,lr:.058,hr:.17,hb:1.03,m:[.09,.072,.12],ohr:'haeng',rute:'fahne',fell:1,c:{f:'#d8943f',o:'#b8742c',h:'#f0c884',s:'#e6b063'},zunge:1,g:1.05},
- dackel:{name:'Dackel',R:.135,L:.47,H:.055,lr:.046,hr:.142,hb:.95,m:[.066,.058,.15],ohr:'lang',rute:'duenn',c:{f:'#9a4f27',o:'#6f3418',h:'#c47a45',s:'#b0683a'},g:.92},
- muensterlaender:{name:'Kleiner Münsterländer',R:.165,L:.35,H:.18,lr:.052,hr:.158,hb:1,m:[.076,.066,.125],ohr:'feder',rute:'fahne',fell:.6,c:{f:'#f4efe6',o:'#6b3a20',h:'#ffffff',s:'#f4efe6',k:'#7c4526',rute:'#7c4526',spitze:'#f6f2ea'},platten:1,g:.98},
- schaeferhund:{name:'Deutscher Schäferhund',R:.17,L:.38,H:.19,lr:.053,hr:.16,hb:1,m:[.074,.064,.14],ohr:'steh',rute:'busch',fell:.35,c:{f:'#c78d4b',o:'#3a2a22',h:'#e2b87e',s:'#2e2521',k:'#c78d4b',rute:'#3a2d26'},sattel:1,g:1.08},
- hovawart:{name:'Hovawart',R:.18,L:.37,H:.18,lr:.06,hr:.17,hb:1.05,m:[.086,.072,.12],ohr:'haeng',rute:'fahne',fell:1,c:{f:'#2b2726',o:'#231f1e',h:'#c98a48',s:'#c07f3f',k:'#2b2726'},marken:1,g:1.1},
- spitz:{name:'Großspitz',R:.182,L:.27,H:.14,lr:.046,hr:.158,hb:1.05,m:[.062,.054,.095],ohr:'stehklein',rute:'ring',fell:1.6,c:{f:'#f7f2e8',o:'#efe5d6',h:'#ffffff',s:'#ffffff'},zunge:1,g:.94},
- rottweiler:{name:'Rottweiler',R:.198,L:.35,H:.17,lr:.066,hr:.18,hb:1.12,m:[.102,.08,.1],ohr:'kipp',rute:'duenn',c:{f:'#262221',o:'#1f1b1a',h:'#b06a34',s:'#b06a34',k:'#262221'},marken:1,g:1.08}};
-function buildHund(k,sex){const Q=HUNDE[k]||HUNDE.labrador,{R,L,H,lr,hr,hb,m,c}=Q,by=H+R*.92,zf=L*.5,zb=-L*.5,lx=R*.56,F=Q.fell||0,kf=c.k||c.f;
- const hy=by+R*.72+hr*.92,hz=zf+hr*.62,W=(r,x,y,z,sx,sy,sz,rx,ry,rz)=>SPH(r,x,y,z,sx,sy,sz,20,14,rx,ry,rz);
- const bones=mkBones([['root',null,0,0,0],['body','root',0,by,zb*.55],['head','body',0,by+R*.55,zf*.75],['earL','head',hr*.75*hb,hy+hr*.5,hz-hr*.1],['earR','head',-hr*.75*hb,hy+hr*.5,hz-hr*.1],
-  ['tail','body',0,by+R*.5,zb-R*.55],['legFL','body',lx,by-R*.25,zf*.82],['legFR','body',-lx,by-R*.25,zf*.82],['legBL','body',lx,by-R*.2,zb*.82],['legBR','body',-lx,by-R*.2,zb*.82]]);
- const bi=bones.idx,P=new PB({lo:0,hi:.4}),D='#241c1a';
- // Rumpf: Brust, Bauch, Kruppe
- P.add(W(R*1.06,0,by+R*.04,zf*.55,.98,1.04,1.05),c.f,bi.body);P.add(CAP(R*.93,L*.62,0,by,0,PI/2,0,0,20,6),c.f,bi.body);P.add(W(R*1.0,0,by,zb*.62,.97,.98,1.05),c.f,bi.body);
- P.add(W(R*.8,0,by-R*.05,zf*.55+R*.45,.86,1.02,.72),c.s,bi.body);P.add(W(R*.72,0,by-R*.5,0,.82,.6,1.5),Q.marken?c.f:c.h,bi.body);
- // Hals
- P.add(CAP(R*.66,R*.55,0,by+R*.75,zf*.88,.55,0,0,18,5),kf,bi.head);
- // Zeichnungen
- if(Q.sattel){P.add(W(R*1.02,0,by+R*.2,zb*.5,.98,.94,1.1),c.s,bi.body);P.add(CAP(R*.9,L*.5,0,by+R*.13,.01,PI/2,0,0,20,6),c.s,bi.body);P.add(W(R*.9,0,by+R*.34,zf*.5,.92,.88,.95),c.s,bi.body);P.add(W(R*.6,0,by-R*.05,zf*.6+R*.55,.95,1.1,.7),c.h,bi.body)}
- if(Q.platten){for(const[x,y,z,r,sx,sy,sz]of[[.42,.38,.35,.72,.8,.8,1],[-.5,.3,-.25,.78,.75,.85,1.1],[.35,.42,-.85,.72,.85,.75,.95]])P.add(W(R*r,x*R,by+y*R,z*L*.6,sx,sy,sz),kf,bi.body);
-  for(let i=0;i<26;i++){const a=i*2.4,q=(i%13)/12-.5,s=Math.sin(a)*.95,co=Math.cos(a);if(co>.55)continue;P.add(SPH(.011+(i%3)*.004,s*R*.97,by+co*R*.93,q*L*1.05,1,1,1,6,4),c.k,bi.body,{ao:false})}}
- // Langes Fell: Brustlatz, Hosen, Bauchfransen
- if(F){const n=F>1?11:7;for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*2.5,r=R*(F>1?.62:.46);P.add(F>1?W(r,Math.sin(a)*R*(.62+.1*F),by-R*.06-Math.cos(a)*R*.3+R*.12,zf*.66+R*(.5+.12*F)*Math.cos(a*.7),.62,1.12+.15*F,.62,.25,0,-a*.3):W(R*.5,Math.sin(a)*R*.5,by-R*.05-Math.cos(a)*R*.22-(i%2)*R*.05,zf*.62+R*(.5+.06*F)*Math.cos(a*.7),.95,1.02+.1*F,.72,.22,0,-a*.22),Q.marken||Q.sattel?c.f:c.s,bi.body)}
-  if(F>1){for(let i=0;i<14;i++){const a=i*.449;P.add(W(R*.66,Math.cos(a)*R*.74,by+R*.42+Math.sin(a)*R*.68,zf*.72,.85,.9,.75),i%2?c.f:c.h,i%2?bi.body:bi.body)}for(let i=0;i<12;i++){const a=i*2.4;P.add(W(R*.74,Math.cos(a)*R*.5,by+R*.12+Math.sin(a)*R*.42,(i/11-.6)*L*1.05,.95,.95,1),c.f,bi.body)}}
-  else for(let i=0;i<5;i++)P.add(W(R*.34,(i%2?1:-1)*R*.2,by-R*(.92+.08*F),(i/4-.5)*L*.75,.6,.7+.3*F,1),Q.marken?c.f:c.h,bi.body);
-  for(const s of[-1,1])for(let i=0;i<3;i++)P.add(W(R*.4,s*lx*1.02,by-R*(.35+i*.3),zb*.82-R*(.52-i*.1),.62,1,.7,-.3),Q.marken&&i>1?c.h:c.k?(Q.platten?c.f:i?c.h:c.k):c.h,s>0?bi.legBL:bi.legBR)}
- if(Q.marken)for(const s of[-1,1])P.add(W(R*.3,s*R*.36,by-R*.1,zf*.55+R*(F?1.08:.93),1.15,.62,.3,-.1,s*.35,s*.35),c.h,bi.body);
- // Beine mit Schenkel und Pfoten
- for(const n of['legFL','legFR','legBL','legBR']){const s=n[4]==='L'?1:-1,hi=n[3]==='B',z=hi?zb*.82:zf*.82,top=by-R*.15,len=Math.max(.02,top-lr*1.7),lc=Q.sattel?c.f:Q.marken||Q.platten?c.f:c.f;
-  P.add(CAP(lr,len,s*lx,lr*.9+len/2,z,0,0,0,14,4),lc,bi[n]);P.add(W(R*(hi?.6:.48),s*lx*1.06,by-R*.18,z-(hi?.0:.0),.72,1.12,hi?1.1:.92),Q.sattel&&hi?c.f:c.f,bi[n]);
-  if(Q.marken)P.add(CAP(lr*1.05,len*.42,s*lx,lr*.9+len*.24,z,0,0,0,14,4),c.h,bi[n]);
-  P.add(W(lr*1.3,s*lx,lr*.62,z+lr*.45,1.02,.62,1.3),Q.marken||Q.platten||Q.sattel?c.h:c.h,bi[n]);for(const q of[-1,1])P.add(BOX(.006,.012,.02,s*lx+q*lr*.42,lr*.75,z+lr*1.95,0,0,0,.002),D,bi[n],{ao:false,k:1.6})}
- // Kopf
- const hc=kf;P.add(W(hr,0,hy,hz,hb,.95,1),hc,bi.head);for(const s of[-1,1])P.add(W(hr*.62,s*hr*.42*hb,hy-hr*.28,hz+hr*.32,1,.85,.95),Q.marken?c.h:Q.platten?c.k:Q.sattel?c.f:c.f,bi.head);
- const mz=hz+hr*.72+m[2]*.45,my=hy-hr*.3;P.add(W(1,0,my,mz,m[0],m[1],m[2]),Q.sattel?c.o:Q.marken?c.h:c.h,bi.head);P.add(W(1,0,my-m[1]*.5,mz-m[2]*.1,m[0]*.78,m[1]*.55,m[2]*.82),Q.sattel?c.o:Q.marken?c.h:c.h,bi.head);
- P.add(W(1,0,my+m[1]*.52,mz-m[2]*.42,m[0]*.68,m[1]*.75,m[2]*.85),Q.platten?c.h:Q.sattel?c.o:hc,bi.head);
- if(Q.platten)P.add(W(hr*.5,0,hy+hr*.52,hz+hr*.5,.36,.9,.55,-.55),c.h,bi.head);
- const nz=mz+m[2]*.93;P.add(W(m[0]*.4,0,my+m[1]*.5,nz,1.25,.85,.8),D,bi.head,{ao:false});P.add(SPH(m[0]*.1,m[0]*.12,my+m[1]*.78,nz+m[0]*.2,1.5,.7,.6,6,4),'#8d827d',bi.head,{ao:false});
- P.add(BOX(.008,m[1]*.45,.01,0,my-m[1]*.02,mz+m[2]*.965,.15,0,0,.003),D,bi.head,{ao:false});for(const s of[-1,1])P.add(TOR(m[0]*.32,.0065,s*m[0]*.32,my-m[1]*.12,mz+m[2]*.8,-.25,s*.5,PI,PI,10,5),D,bi.head,{ao:false});
- if(Q.zunge)P.add(W(m[0]*.3,0,my-m[1]*.72,mz+m[2]*.72,.85,1.15,.35,-.35),'#e8808a',bi.head,{ao:false});
- for(const s of[-1,1]){const ex=s*hr*.42*hb,ey=hy+hr*.1,ez=hz+hr*.83;P.add(W(hr*.2,ex,ey,ez,.95,1.12,.62,0,s*.35),'#1c1412',bi.head,{ao:false});P.add(W(hr*.14,ex,ey-hr*.02,ez+hr*.06,.95,1.05,.5,0,s*.35),Q.platten||k==='labrador'||k==='golden'?'#5a3015':'#3c2010',bi.head,{ao:false});P.add(W(hr*.095,ex,ey-hr*.01,ez+hr*.1,1,1.05,.45,0,s*.35),'#120c0a',bi.head,{ao:false});
-  P.add(SPH(hr*.055,ex+hr*.055,ey+hr*.085,ez+hr*.13,1,1,.6,8,6),'#ffffff',bi.head,{ao:false});P.add(SPH(hr*.026,ex-hr*.05,ey-hr*.06,ez+hr*.13,1,1,.6,6,4),'#ffffff',bi.head,{ao:false});
-  P.add(W(hr*.13,ex*.92,ey+hr*.36,ez-hr*.1,1.2,.6,.7,0,s*.3,s*.1),Q.marken?c.h:Q.sattel?c.h:Q.platten?c.k:c.f,bi.head,{k:Q.marken||Q.sattel?1:1.06});
-  // Ohren
-  const e=s>0?bi.earL:bi.earR,x0=s*hr*.78*hb,y0=hy+hr*.42,z0=hz-hr*.08,oc=c.o;
-  if(Q.ohr==='kipp'){P.add(W(hr*.44,x0+s*hr*.16,y0-hr*.12,z0+hr*.12,.4,1,.82,.1,0,s*.42),oc,e);P.add(W(hr*.26,x0-s*hr*.02,y0+hr*.16,z0,1,.6,1),oc,e)}
-  else if(Q.ohr==='haeng'){P.add(W(hr*.5,x0+s*hr*.17,y0-hr*.26,z0+hr*.05,.36,1.18,.8,.05,0,s*.28),oc,e);P.add(W(hr*.26,x0-s*hr*.03,y0+hr*.14,z0,1,.6,1),oc,e)}
-  else if(Q.ohr==='lang'){P.add(W(hr*.56,x0+s*hr*.18,y0-hr*.42,z0+hr*.08,.32,1.32,.76,.06,0,s*.2),oc,e);P.add(W(hr*.26,x0-s*hr*.02,y0+hr*.12,z0,1,.6,1),oc,e)}
-  else if(Q.ohr==='feder'){P.add(W(hr*.52,x0+s*hr*.17,y0-hr*.34,z0+hr*.04,.34,1.25,.8,.05,0,s*.24),oc,e);for(let i=0;i<4;i++)P.add(W(hr*.2,x0+s*hr*(.3-.02*i),y0-hr*(.72+.13*(i%2)),z0+hr*(-.26+i*.2),.45,1.25,.55),oc,e,{k:1.1});P.add(W(hr*.26,x0-s*hr*.03,y0+hr*.14,z0,1,.6,1),oc,e)}
-  else{const g=Q.ohr==='steh'?1:.78,ex2=s*hr*.52*hb;const G=(q,col,dz,kk)=>P.add(xf(new THREE.LatheGeometry([[.42,-.5],[.45,-.36],[.41,-.1],[.31,.18],[.18,.38],[.07,.48],[0,.5]].map(([a,b])=>new THREE.Vector2(a*hr*g*q,b*hr*(Q.ohr==='steh'?1.12:.95)*g*q)),18),ex2,y0+hr*(.34+.3*g),z0+dz,-.06,s*.15,-s*.16,1,1,.52),col,e,{k:kk});G(1,Q.sattel?c.o:c.f,0,1);G(.68,Q.sattel?'#c99a72':'#f0b9ae',hr*.115*g,1);P.add(W(hr*.36*g,ex2,y0+hr*.12,z0,1.15,.7,.8),c.f,e)}}
- if(F>1)for(const s of[-1,1])for(let i=0;i<4;i++)P.add(W(hr*.34,s*hr*(.86-.08*i),hy-hr*(.1+.24*i),hz-hr*.02+hr*.08*i,.62,1,.8,0,0,s*.35),i%2?c.h:c.f,bi.head);
- // Rute
- const ty=by+R*.5,tz=zb-R*.55,tc=c.rute||c.f,T=(r,x,y,z,sx,sy,sz,rx,col=tc)=>P.add(W(r,x,y,z,sx,sy,sz,rx),col,bi.tail);
- // Rute als glatter Schlauch entlang einer Linie [y, z, Dicke]; x = seitlicher Schwung
- const schlauch=(L,col,sp=1,x=0)=>{const n=26,rs=12,pos=[],ix=[];for(let i=0;i<=n;i++){const u=i/n*(L.length-1),k=Math.min(L.length-2,u|0),f=u-k,g=(j,o)=>{const p0=L[Math.max(0,j-1)][o],p1=L[j][o],p2=L[j+1][o],p3=L[Math.min(L.length-1,j+2)][o];return .5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f*f*f)};
-   const y=g(k,0),z=g(k,1),r=Math.max(.0004,g(k,2)*(i===n?.02:i===n-1?.7:1)),e=.02,h=(o)=>{const a=L[k][o],b=L[k+1][o];return b-a},d=Math.hypot(h(0),h(1))||1,ny=-h(1)/d,nz=h(0)/d;for(let j=0;j<rs;j++){const a=j/rs*TAU;pos.push(Math.cos(a)*r*sp+x*u,y+Math.sin(a)*r*ny,z+Math.sin(a)*r*nz)}}
-  for(let i=0;i<n;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs;ix.push(a,b,a+rs,b,b+rs,a+rs)}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setIndex(ix);G.computeVertexNormals();
-  /* Normalen müssen nach außen zeigen */const N=G.attributes.normal,q=G.attributes.position,c0=[0,0,0];for(let j=0;j<rs;j++)for(let o=0;o<3;o++)c0[o]+=pos[(rs*8+j)*3+o]/rs;const v=rs*8;if((q.getX(v)-c0[0])*N.getX(v)+(q.getY(v)-c0[1])*N.getY(v)+(q.getZ(v)-c0[2])*N.getZ(v)<0){for(let i=0;i<ix.length;i+=3){const s=ix[i];ix[i]=ix[i+1];ix[i+1]=s}G.setIndex(ix);G.computeVertexNormals()}
-  P.add(G,col,bi.tail)};
- const Y=(a,s=1)=>a.map(([y,z,r])=>[ty+y*s,tz+z*s,r*s]);
- if(Q.rute==='otter')schlauch(Y([[-.02,.05,.06],[.03,-.05,.055],[.1,-.14,.043],[.2,-.2,.024]]),tc);
- if(Q.rute==='duenn')schlauch(Y([[-.02,.05,.042],[.05,-.03,.034],[.15,-.09,.024],[.26,-.11,.01]],k==='dackel'?.85:1),tc);
- if(Q.rute==='busch'){schlauch(Y([[0,.06,.05],[-.05,-.05,.072],[-.15,-.13,.08],[-.24,-.19,.055],[-.26,-.25,.02]]),tc);schlauch(Y([[-.05,-.02,.03],[-.11,-.07,.06],[-.2,-.14,.055],[-.27,-.2,.012]]),c.k,1.05)}
- if(Q.rute==='fahne'){const w=c.rute||c.f,u=Q.marken?c.f:c.rute||c.s;schlauch(Y([[-.02,.06,.05],[.03,-.06,.066],[.1,-.16,.074],[.19,-.235,.058],[.29,-.28,.014]]),u,.62);schlauch(Y([[0,.05,.045],[.065,-.05,.046],[.145,-.145,.044],[.225,-.21,.034],[.3,-.265,.012]]),w,.9);if(c.spitze)schlauch(Y([[.17,-.2,.05],[.22,-.235,.064],[.275,-.268,.045],[.31,-.285,.01]]),c.spitze,.78)}
- if(Q.rute==='ring'){schlauch(Y([[-.04,.02,.06],[.06,-.05,.085],[.17,-.02,.095],[.22,.09,.09],[.15,.17,.07],[.08,.13,.03]]),c.f,.95,.012);schlauch(Y([[.02,.0,.04],[.1,.01,.06],[.15,.07,.06],[.12,.12,.03]]),c.h,1.25,.012)}
- // Halsband mit Marke: blau für Rüden, rosa für Hündinnen
- const hc2=sex==='w'?'#e86a9a':sex==='m'?'#3d7fd0':'#c83a32',q=R*(F>1?.98:F?.86:.8),hy2=by+R*(F>1?1.2:.98);P.add(TOR(q,.024,0,hy2,zf*.92+(F>1?R*.12:0),PI/2+.42,0,0,TAU,24,8,1,1,1),hc2,bi.head);P.add(W(.034,0,hy2-q*.42-.02,zf*.92+(F>1?R*.12:0)+q*.93+.012,1,1,.45),'#f0c53a',bi.head);
- return{geo:P.build(),bones,by,Q}}
-
+/* ---------- HUNDERASSEN (vorerst nur im Testhof wählbar, später an der Hundehütte) ---------- Form, Farben und Bewegung stehen in hunde.js */
+const HUNDE=HUND.RASSEN;
 // Bild eines Hundes für das Auswahlfenster. Ein einziger kleiner Zeichner für alle Bilder, hundBildEnde() räumt ihn weg
 let HBR=null;
-function hundBild(k,sex,w,h,o={}){const r=HBR||(HBR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}));r.setPixelRatio(1);r.setSize(w,h,false);r.toneMapping=THREE.NoToneMapping;const s=new THREE.Scene(),d=buildHund(k,sex),B=d.bones.B,mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82}),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);
- m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;const g=new THREE.Group();g.add(m);s.add(g);g.rotation.y=.6;const q=d.by/.36;
- if(o.sitz){const w=sitzMass(d.Q);B.body.position.y-=.12*q*w;B.body.rotation.x=-.55*w;B.legFL.rotation.x=B.legFR.rotation.x=.55*w;B.legBL.rotation.x=B.legBR.rotation.x=-1;B.head.rotation.x=.42}B.head.rotation.y=-.18;B.head.rotation.z=.06;B.tail.rotation.y=.35;
+function hundBild(k,sex,w,h,o={}){const r=HBR||(HBR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}));r.setPixelRatio(1);r.setSize(w,h,false);r.toneMapping=THREE.NoToneMapping;const s=new THREE.Scene(),d=HUND.baue(k,sex,!o.sitz),mt=HUND.material(),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);
+ m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);m.rotation.y=.62;new HUND.Rig(d).bild({art:o.sitz?'sitz':'steh',hechel:o.sitz?1:0,blick:-.32});
  s.add(new THREE.HemisphereLight(0xfff6e8,0xb79a7a,2.1));const l=new THREE.DirectionalLight(0xfff1da,2.6);l.position.set(-1.6,2.6,2.4);s.add(l);const l2=new THREE.DirectionalLight(0xcfe0ff,.9);l2.position.set(2,1,-1.5);s.add(l2);
- const c=new THREE.PerspectiveCamera(21,w/h,.1,20),z=o.nah?[d.by+.27,.16]:[.37,.03];c.position.set(0,z[0]+.28,o.nah?1.7:3);c.lookAt(z[1]*Math.sin(.6)*2,z[0],0);r.render(s,c);const u=r.domElement.toDataURL('image/png');d.geo.dispose();mt.dispose();sk.dispose();return u}
+ m.updateMatrixWorld(true);const c=new THREE.PerspectiveCamera(21,w/h,.1,20),q=new THREE.Vector3().setFromMatrixPosition(d.bones.B.head.matrixWorld);if(o.nah){q.y+=d.M.hr*.35;c.position.set(q.x+.02,q.y+.2,q.z+1.75);c.lookAt(q.x+.03,q.y-.03,q.z)}else{const y=(q.y+d.M.hr*(d.Q.ohr[0]==='s'?2:1.05))*.5,z=Math.max(2.55,y*7.6);c.position.set(0,y+.5,z);c.lookAt(.02,y-.05,0)}
+ r.render(s,c);const u=r.domElement.toDataURL('image/png');d.geo.dispose();mt.dispose();sk.dispose();return u}
 function hundBildEnde(){if(!HBR)return;HBR.dispose();HBR.forceContextLoss();HBR=null}
-// kurze Beine: sitzt und liegt flacher
-const sitzMass=Q=>Math.min(1,.28+Q.H*4.2);
 // Hund auf dem Hof austauschen; ohne Rasse kommt der gewohnte Hofhund zurück
-function setHund(k,sex){const H=DOG.H;if(!H)return false;const d=HUNDE[k]?buildHund(k,sex):buildDog(),n=mkSkinned(d.geo,d.bones,1.2,.4),alt=H.mesh;H.grp.add(n);H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose();H.mesh=n;DOG.B=d.bones.B;DOG.B.head.rotation.order=DOG.B.tail.rotation.order='YXZ';
- DOG.q=d.by?d.by/.42:1;DOG.w=d.Q?sitzMass(d.Q):1;DOG.g=d.Q?d.Q.g*1.12:1;H.grp.scale.setScalar(CFG.scale*DOG.g);return true}
+function setHund(k,sex){const H=DOG.H;if(!H)return false;const neu=!!HUNDE[k],d=neu?HUND.baue(k,sex):buildDog(),n=mkSkinned(d.geo,d.bones,1.4,.4),alt=H.mesh;if(neu)n.material=MAT.hund||(MAT.hund=HUND.material(MAT.uRim,MAT.uNight));H.grp.add(n);H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose();H.mesh=n;DOG.B=d.bones.B;if(!neu)DOG.B.head.rotation.order=DOG.B.tail.rotation.order='YXZ';
+ DOG.rig=neu?new HUND.Rig(d):null;DOG.akt=null;DOG.g=neu?d.Q.g*1.12:1;H.grp.scale.setScalar(CFG.scale*DOG.g);H.grp.visible=true;if(NA.m){NA.m=null;DOG.state='back'}
+ if(neu&&!DOG.hit){const h=DOG.hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.85,10),MAT.hit);h.position.y=.42;H.grp.add(h);try{WORLD.addPickable(h,'hund')}catch(e){}}if(DOG.hit)DOG.hit.position.y=neu?.42:-50;return true}
 
 /* ---------- TIERE (InstancedMesh-Teile; Figur schaut nach +z, Boden y = 0) ---------- */
 function henGeos(){const W='#f6f1e6',RD='#d9382e';
@@ -738,16 +666,56 @@ function updAvatar(dt){const H=AV.H,m=H.m;
  blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- HUND ---------- */
-const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1,q:1,w:1,g:1};
+const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1,g:1};
 const D_BY=0,D_BP=1,D_BR=2,D_HP=3,D_HY=4,D_HR=5,D_EL=6,D_ER=7,D_TW=8,D_TP=9,D_FL=10,D_FR=11,D_BL=12,D_BRL=13;
-function updDog(dt){const m=DOG.H.m,A=AV.H.m,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
+// Herzen beim Streicheln, Erde beim Buddeln
+const FXH={h:null,e:null,L:[]};
+function fxHund(art,n){if(!FXH.h){const mk=(f)=>{const c=document.createElement('canvas');c.width=c.height=64;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),24);m.frustumCulled=false;m.renderOrder=34;m.raycast=()=>{};m.count=0;WORLD.scene.add(m);return m};
+  FXH.h=mk(g=>{g.beginPath();g.moveTo(32,56);g.bezierCurveTo(-6,30,8,6,24,10);g.quadraticCurveTo(30,12,32,20);g.quadraticCurveTo(34,12,40,10);g.bezierCurveTo(56,6,70,30,32,56);g.fillStyle='#ee4a62';g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke()});
+  FXH.e=mk(g=>{g.beginPath();g.ellipse(32,32,24,19,.4,0,TAU);g.fillStyle='#7a5230';g.fill();g.beginPath();g.ellipse(26,26,9,6,.4,0,TAU);g.fillStyle='#96693f';g.fill()})}
+ const m=DOG.H.m,g=CFG.scale*DOG.g,y=DOG.H.grp.position.y,fx=Math.sin(m.yaw),fz=Math.cos(m.yaw);for(let i=0;i<n&&FXH.L.length<40;i++)FXH.L.push(art==='h'?{h:1,x:m.x+fx*.35*g+rr(-.3,.3)*g,y:y+.72*g,z:m.z+fz*.35*g+rr(-.2,.2)*g,vx:rr(-.15,.15),vy:rr(.55,.95),vz:0,t:-i*.13,d:1.5,s:rr(.2,.32)*g}:{x:m.x+fx*.1*g,y:y+.08*g,z:m.z+fz*.1*g,vx:-fx*rr(1,2)+rr(-.5,.5),vy:rr(1.6,2.8),vz:-fz*rr(1,2)+rr(-.5,.5),t:0,d:.75,s:rr(.06,.13)*g})}
+function fxLauf(dt){if(!FXH.h)return;let a=0,b=0;const L=FXH.L,q=WORLD.camera.quaternion;for(let i=L.length-1;i>=0;i--){const p=L[i];p.t+=dt;if(p.t<0)continue;if(p.t>p.d){L.splice(i,1);continue}const k=p.t/p.d;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(!p.h)p.vy-=7*dt;const s=p.s*(p.h?Math.min(1,k*6)*(1-sst(.7,1,k)):1-sst(.7,1,k));_M.compose(_P.set(p.x+(p.h?.08*Math.sin(p.t*5+i):0),p.y,p.z),q,_S.set(s,s,s));if(p.h){if(a<24)FXH.h.setMatrixAt(a++,_M)}else if(b<24)FXH.e.setMatrixAt(b++,_M)}
+ for(const[m,n]of[[FXH.h,a],[FXH.e,b]]){m.count=n;m.visible=n>0;m.instanceMatrix.needsUpdate=true}}
+// Nachts in die Hundehütte: hinlaufen, hineingehen, umdrehen, mit dem Kopf in der Tür schlafen. Morgens herauskommen, strecken, gähnen, begrüßen.
+// In der Ruine und auf der Baustelle rollt er sich davor zusammen.
+const NA={m:null,t:0,min:0,wach:0};
+const bettPlatz=s=>{const[x,z,r]=WORLD.huetteOrt;return[x+Math.sin(r)*s,z+Math.cos(r)*s,r]};
+function nachtHund(dt){const n=WORLD.huette?WORLD.huette():0,m=DOG.H.m,A=AV.H.m;NA.wach-=dt;
+ if(!NA.m){if(!n||NA.wach>0||A.area!=='hof'||m.area!=='hof')return false;const h=CORE.time().h;if(h>=6&&h<21)return false;let q=false;try{q=(GAME.queue||[]).some(j=>j.kind==='schlafen')}catch(e){}
+  if(!q&&!((h>=22||h<5)&&AV.idleT>7&&!AV.anim))return false;NA.m='hin';NA.t=0;DOG.akt=null;const p=bettPlatz(2.35);moverGo(m,p[0],p[1],false)}
+ if(!n){NA.m=null;DOG.state='back';return false}
+ NA.t+=dt;const R=DOG.rig,g=CFG.scale*DOG.g,fertig=n===3,e={v:0,art:'steh',freude:.35};let s=null,y=0;
+ if(NA.m==='hin'){m.vmax=2.7;const x=m.x,z=m.z;moverStep(m,dt);e.v=Math.hypot(m.x-x,m.z-z)/dt/g;m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(!m.moving||NA.t>16){NA.m=fertig?'rein':'drin';NA.t=0;NA.x=m.x;NA.z=m.z;if(!fertig){const p=bettPlatz(2.1);NA.x=p[0];NA.z=p[1]}}}
+ if(NA.m==='rein'){const k=clamp(NA.t/1.5,0,1),a=bettPlatz(2.2),b=bettPlatz(.1),u=clamp(NA.t/.35,0,1);m.x=lerp(lerp(NA.x,a[0],u),b[0],k*k*(3-2*k));m.z=lerp(lerp(NA.z,a[1],u),b[1],k*k*(3-2*k));m.tyaw=a[2]+PI;m.yaw=dampA(m.yaw,m.tyaw,12,dt);e.v=k<1?1.1:0;s=lerp(2.2,.1,k);
+  if(NA.t>1.5){e.dreh=4;m.yaw=m.tyaw=a[2]+PI*(1-sst(1.5,2.4,NA.t))}if(NA.t>2.5){NA.m='drin';NA.t=0}}
+ else if(NA.m==='drin'){const k=fertig?sst(0,1.2,NA.t):sst(0,.6,NA.t),p=bettPlatz(fertig?lerp(.1,DOG.tief||.62,k):2.1);m.x=fertig?p[0]:lerp(m.x,p[0],k);m.z=fertig?p[1]:lerp(m.z,p[1],k);if(!fertig)m.tyaw=p[2]+.55;else m.tyaw=p[2];m.yaw=dampA(m.yaw,m.tyaw,fertig?20:4,dt);s=fertig?.5:null;e.v=k<.9&&fertig?.5:0;e.art=k<.9?'steh':fertig?'schlaf':'roll';m.v=0;
+  const h=CORE.time().h;if(NA.t>2.5&&!NA.kurz){const w=fertig?.62:.4;zzz(m.x+Math.sin(m.yaw)*w*g,DOG.H.grp.position.y+.42*g,m.z+Math.cos(m.yaw)*w*g,3,.2*g)}
+  if(NA.t>(NA.min||2)&&(h>=6&&h<21||NA.wecken)){NA.m='raus';NA.t=0;NA.wecken=false;NA.x=m.x;NA.z=m.z}}
+ else if(NA.m==='raus'){const a=bettPlatz(2.5),d=fertig?1.7:.6,k=clamp((NA.t-.5)/d,0,1);if(fertig){m.x=lerp(NA.x,a[0],k);m.z=lerp(NA.z,a[1],k);s=lerp(DOG.tief||.62,2.5,k)}e.v=k>0&&k<1&&fertig?.9:0;m.tyaw=a[2];const u=NA.t-.5-d;if(u>0){const g1=4.2,g2=2;if(u<g1){e.akt='strecken';e.u=u;e.d=g1}else if(u<g1+g2){e.akt='gaehnen';e.u=u-g1;e.d=g2}else{NA.m=null;NA.min=0;DOG.state='back';DOG.fern=1;DOG.st=0;trailReset()}}}
+ if(s!=null)y=fertig?.14*(1-sst(1.35,1.75,s)):0;DOG.v=e.v;R.schritt(dt,e);const G=DOG.H.grp,gy=gY(m.area,m.x,m.z);G.visible=m.area===(WORLD.area||'hof');G.position.set(m.x,gy+y,m.z);G.rotation.y=m.yaw;if(!(fertig&&s!=null&&s<1.4))blob(m.x,m.z,.5*g,.85*g,m.yaw,gy);return true}
+// Der Spieler geht schlafen: Der Hund liegt dann auf jeden Fall schon im Bett
+function hundBett(){if(!DOG.rig||!WORLD.huette||!WORLD.huette()||AV.H.m.area!=='hof')return;const n=WORLD.huette(),m=DOG.H.m,p=bettPlatz(n===3?.62:2.1);if(NA.m!=='drin'){m.area='hof';m.x=p[0];m.z=p[1];m.yaw=m.tyaw=p[2];m.moving=false;DOG.akt=null;NA.m='drin'}NA.t=2.5;NA.min=7;NA.wach=0}
+// Antippen: streicheln, dann zeigt er etwas
+const TRICKS=['freuen','pfote','waelzen','kopfschief','spielen','bellen'];
+function hundStreicheln(){if(!DOG.rig)return null;fxHund('h',NA.m==='drin'?3:6);if(NA.m)return NA.m==='drin'?'schlaeft':'geht';if(AV.H.m.moving||DOG.state==='follow')return'laeuft';const a=TRICKS[DOG.trick++%TRICKS.length];DOG.state=a==='pfote'?'sit':'idle';DOG.st=0;hundAkt(a);return a}
+const AD={schuetteln:1.3,spielen:3.2,schwanz:2.8,strecken:4.2,gaehnen:2,bellen:1.6,waelzen:4.6,buddeln:3.4,kopfschief:2.2,kratzen:3,pfote:3,freuen:2.1};
+function hundAkt(a){DOG.akt=a;DOG.at=0;DOG.ad=AD[a];DOG.seite=Math.random()<.5?-1:1}
+function poseHund(dt,yaw0){const m=DOG.H.m,A=AV.H.m,R=DOG.rig,g=CFG.scale*DOG.g,st=DOG.state,ruhig=(st==='idle'||st==='sit'||st==='lie')&&m.v<.2;
+ if(!ruhig)DOG.akt=null;else if(DOG.akt){DOG.at+=dt;if(DOG.at>DOG.ad){DOG.akt=null;DOG.na=rr(3.5,9);m.tyaw=m.yaw;DOG.st=Math.min(DOG.st,1.5)}}
+ else if(DOG.fern>0&&st==='idle'){DOG.fern=0;hundAkt('freuen')}
+ else if((DOG.na-=dt)<0){const L=st==='sit'?['kratzen','pfote','kopfschief','gaehnen','bellen','kratzen']:st==='lie'?['gaehnen','kopfschief']:['schuetteln','spielen','schwanz','strecken','gaehnen','bellen','waelzen','buddeln','kopfschief'];let a;do a=L[Math.random()*L.length|0];while(a===DOG.letzt&&L.length>2);DOG.letzt=a;hundAkt(a)}
+ const a=DOG.akt,E=a?huell(DOG.at,DOG.ad,.35):0;if(a==='schwanz'){m.yaw+=6.2*E*dt*DOG.seite;m.tyaw=m.yaw}else if(a&&(a==='freuen'||a==='pfote'||a==='spielen'))m.tyaw=dampA(m.tyaw,Math.atan2(A.x-m.x,A.z-m.z),4,dt);
+ if(a==='buddeln'&&E>.7&&Math.random()<dt*16)fxHund('e',1);
+ const dy=wrapA(m.yaw-yaw0)/Math.max(dt,1e-3),e={v:m.v/g,dreh:dy,art:st==='sit'?'sitz':st==='lie'?'lieg':st==='sniff'?'schnupper':'steh',akt:a,u:DOG.at,d:DOG.ad,seite:DOG.seite,blick:st==='sniff'?0:wrapA(Math.atan2(A.x-m.x,A.z-m.z)-m.yaw),freude:A.moving||AV.anim?1:st==='lie'?.15:.55,hechel:st==='sit'&&Math.sin(clk*.23)>.2?.8:0};
+ R.schritt(dt,e);const gy=gY(m.area,m.x,m.z);DOG.H.grp.visible=true;DOG.H.grp.position.set(m.x,gy,m.z);DOG.H.grp.rotation.y=m.yaw;blob(m.x,m.z,.5*g,.85*g,m.yaw,gy)}
+function updDog(dt){if(DOG.rig){fxLauf(dt);if(nachtHund(dt))return}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
  let rem=Math.hypot(A.x-AV.tlx,A.z-AV.tlz),px=m.x,pz=m.z;for(let i=DOG.ti;i<AV.tn;i++){const j=(i%512)*2;rem+=Math.hypot(AV.trail[j]-px,AV.trail[j+1]-pz);px=AV.trail[j];pz=AV.trail[j+1]}
  const dA=Math.hypot(A.x-m.x,A.z-m.z),S=CFG.scale;
  if(DOG.state==='sniff'){if(dA>3.2*S||A.moving)DOG.state='back';}
- if((DOG.state!=='sniff'&&DOG.state!=='back')&&(rem>2.2*S||dA>2.6*S))DOG.state='follow';
+ if((DOG.state!=='sniff'&&DOG.state!=='back')&&(rem>2.2*S||dA>2.6*S))DOG.state='follow';if(rem>9*S)DOG.fern=1;
  let want=0,tx=m.x,tz=m.z;
  if(DOG.state==='follow'){
   while(DOG.ti<AV.tn){const j=(DOG.ti%512)*2;if(Math.hypot(AV.trail[j]-m.x,AV.trail[j+1]-m.z)>.25*S)break;DOG.ti++}
@@ -764,6 +732,7 @@ function updDog(dt){const m=DOG.H.m,A=AV.H.m,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DO
    if(inGrid(G,sx,sz)&&lineCost(G,m.x,m.z,sx,sz,true)>=0){DOG.state='sniff';DOG.sx=sx;DOG.sz=sz;DOG.st=0}}}
  if(DOG.state==='sniff'){DOG.st+=dt;if(DOG.st>5)DOG.state='back'}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);
+ if(DOG.rig){poseHund(dt,yaw0);return}
  // Pose
  const sp=m.v,t=clk;DOG.ph+=sp*dt/((sp>3.8?1.1:.62)*S)*TAU;const w=clamp(sp/1.6,0,1),run=sst(3.6,5,sp),s=Math.sin(DOG.ph),c=Math.cos(DOG.ph);
  if(DOG.state==='sit'){bt[D_BY]=-.2;bt[D_BP]=-.6;bt[D_FL]=-.6;bt[D_FR]=-.6;bt[D_BL]=1.35;bt[D_BRL]=1.35;bt[D_HP]=.35;bt[D_TP]=.5}
@@ -784,7 +753,6 @@ function updDog(dt){const m=DOG.H.m,A=AV.H.m,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DO
  if(!sniff&&w<.5){const rel=wrapA(Math.atan2(A.x-m.x,A.z-m.z)-m.yaw);ov[D_HY]+=clamp(rel,-.8,.8)*(1-w);ov[D_HR]+=.12*Math.sin(t*.7)*(1-w)}
  DOG.wag=damp(DOG.wag,(A.moving||AV.anim?1:.45)+(DOG.state==='lie'?-.35:0),2,dt);ov[D_TW]+=Math.sin(t*(9+4*DOG.wag))*.55*DOG.wag;bt[D_TP]+=-.2*DOG.wag;
  ov[D_EL]+=.08*Math.sin(t*1.3);ov[D_ER]+=.08*Math.sin(t*1.1+1);
- if(DOG.w<1&&(DOG.state==='sit'||DOG.state==='lie')){bt[D_BP]*=DOG.w;if(DOG.state==='sit'){bt[D_FL]*=DOG.w;bt[D_FR]*=DOG.w}}bt[D_BY]*=DOG.q*DOG.w;
  const k=1-Math.exp(-6*dt),f=DOG.fin;for(let i=0;i<14;i++){b[i]+=(bt[i]-b[i])*k;f[i]=b[i]+ov[i]}const R=B.body.userData.rest;
  B.body.position.set(R.x,R.y+f[D_BY],R.z);B.body.rotation.set(f[D_BP],0,f[D_BR]);B.head.rotation.set(f[D_HP],f[D_HY],f[D_HR]);
  B.earL.rotation.z=-f[D_EL];B.earR.rotation.z=f[D_ER];B.tail.rotation.set(f[D_TP],f[D_TW],0);
@@ -1201,7 +1169,7 @@ function init(){try{
  CORE.on('pick',e=>{const id=e&&e.id;if(!id||id.indexOf('npc:')!==0)return;const N=NPCID[id.slice(4)];if(!N||N.mode==='gone')return;
   const c=WORLD.camera.position,m=N.H.m;N.hold=Math.max(N.hold,3.5);N.holdYaw=Math.atan2(c.x-m.x,c.z-m.z);N.wave=1.6;N.camLook=true});
  CORE.on('dialog',d=>{const N=d&&NPCID[d.portrait];if(!N||N.mode==='gone')return;const a=AV.H.m,m=N.H.m;N.hold=Math.max(N.hold,7);N.holdYaw=Math.atan2(a.x-m.x,a.z-m.z);N.talk=6;N.camLook=false});
- CORE.on('stall:sold',()=>kundeKommt());CORE.on('sleep',()=>startSleep());
+ CORE.on('stall:sold',()=>kundeKommt());CORE.on('sleep',()=>{startSleep();hundBett()});
  // Runde 4: Objekte gekauft/verschoben/entfernt → Ställe abgleichen, Raster neu einlesen; Ruinen-Zustand (Brücke!) → Raster neu
  CORE.on('objs',e=>{penDirty=true;penT=.15;let any=false;const ids=[].concat(e&&e.added||[],e&&e.moved||[]);
   for(const id of ids){const o=objById(id);if(o){markGrid(o.area);any=true}}if(!any||(e&&e.removed&&e.removed.length))markGrid('hof')});
@@ -1257,5 +1225,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{HUNDE,setHund,hundBild,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

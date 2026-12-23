@@ -11,6 +11,8 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).
 - Zu jedem neuen Gebäude gehört das Baugerüst von Anfang an dazu: für den Neubau und für jeden Ausbau mitentwerfen, an die nächste Stufe anpassen, im gleichen Holzstil, und zusammen mit den Stufen als Bild zeigen.
 - Alles Neue gleich für alle vier Jahreszeiten bauen. Jahreszeiten folgen den echten Monaten, Start am 1. März.
+- **Erst Testhof, dann normale Version** (Wunsch vom 23.12.2026): Neues kommt zuerst nur in den Testhof. Erst wenn Bastian es abnimmt, kommt es in die normale Version, und zwar vollständig (Übernahme-Liste im Fahrplan abarbeiten), und das Veraltete wird dabei gelöscht.
+- **Normale Version schützen:** Bastian spielt zurzeit nur den Testhof und sieht Fehler in der normalen Version nicht. Vor jedem Hochladen die normale Version mit dem vorigen Stand vergleichen (Bilder und Werte, Start mit neuem Spielstand).
 - Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
 - Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.
 - Stil: gemütlich, rund, detailreich, Querformat. Keine Kapitel, alles läuft über das Level. Beim Abgeben am Auftragsbrett kein Sprechtext.
@@ -18,7 +20,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Größe höchstens 200 MB.
 
 ## Aufbau
-- `src/` Module als IIFE mit globalen Namen: core, layout, data (alle Werte, Preise, Stufen), story, meshes, world (Welt, Gebäude, Boden), chars (Figuren, Tiere), game (Regeln, Spielstand), ui, life (Töne, Funken), models (Paketmodelle), main.
+- `src/` Module als IIFE mit globalen Namen: core, layout, data (alle Werte, Preise, Stufen), story, meshes, world (Welt, Gebäude, Boden), hunde (Hunderassen: Form, Farben, Bewegung), chars (Figuren, Tiere), game (Regeln, Spielstand), ui, life (Töne, Funken), models (Paketmodelle), main.
 - `python3 build.py` baut `dist/index.html` und `docs/index.html`. Danach `node --check dist/_module.mjs`.
 - `node test/game_logic.js` muss 0 Fehler melden.
 - Nach Änderungen an `src/models.js` die Datei nach `stubs/models.js` kopieren.
