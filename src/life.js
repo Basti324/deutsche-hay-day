@@ -60,6 +60,32 @@ const LIFE=(()=>{
   return{body,wing}}
  function solid(geo,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
+ /* Blüten im Frühling (vorerst nur im Testhof, wartet auf Abnahme): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
+    Sie lösen sich nur aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen und vergehen. */
+ const NBL=8,NBG=2;let ML=null,MGB=null;const blt=[];
+ function blattGeo(){const U=7,V=6,P=[],F=[],I=[],a=new THREE.Color(0xe8769f),b=new THREE.Color(0xffd9e6),w=new THREE.Color(0xffffff),k=new THREE.Color();
+  for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){const u=i/U,v=j/V*2-1,br=.05+.36*Math.pow(Math.sin(Math.min(1,u*.62+.03)*Math.PI),.8)*(u>.8?1-(u-.8)*1.5:1),z=u*(1-.055*Math.exp(-v*v*14)*u*u*u*u)-.17*v*v*u*u;P.push(v*br,.30*v*v*br+.26*u*u-.1*u,z);
+   k.copy(a).lerp(b,Math.min(1,u*2.1)).lerp(w,Math.max(0,u-.45)*1.1);k.multiplyScalar(1-.09*Math.exp(-v*v*60)*(1-u*.7));F.push(k.r,k.g,k.b)}
+  for(let i=0;i<U;i++)for(let j=0;j<V;j++){const q=i*(V+1)+j;I.push(q,q+V+1,q+1,q+1,q+V+1,q+V+2)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(F,3));g.setIndex(I);g.computeVertexNormals();return g}
+ function blueteGeo(){const L=[],gelb=(g,c)=>{g.deleteAttribute('uv');const n=g.attributes.position.count,k=new THREE.Color(c),f=new Float32Array(n*3);for(let i=0;i<n;i++)f.set([k.r,k.g,k.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(f,3));L.push(g)};
+  for(let i=0;i<5;i++){const g=blattGeo();g.scale(.62,.62,.56);g.translate(0,0,.03);g.rotateY(i*1.2566);L.push(g)}
+  gelb(new THREE.SphereGeometry(.075,8,6).scale(1,.6,1).translate(0,.02,0),0xc4d65a);for(let i=0;i<8;i++){const w=i*.785,r=.13+.03*(i%2);gelb(new THREE.CylinderGeometry(.008,.008,.13,4).rotateX(.6).rotateY(w).translate(Math.sin(w)*r*.6,.07,Math.cos(w)*r*.6),0xfff0d8);gelb(new THREE.SphereGeometry(.026,6,4).translate(Math.sin(w)*r,.13,Math.cos(w)*r),0xf2b52e)}
+  return mergeGeometries(L)}
+ function bluetenWolke(g,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x6a5058}),q=new THREE.InstancedMesh(g,m,n);q.frustumCulled=false;q.name='blueten';q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);for(let i=0;i<n;i++){hide(q,i);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
+ // Blühende Bäume in der Nähe: eigene Apfel- und Kirschbäume zuerst, dazu die blühenden Bäume am Rand
+ function bluetenBaum(c){const A=WORLD._dbg.A.hof,L=[];for(const o of GAME.objects())if((o.type==='apfel'||o.type==='kirsche')&&o.area==='hof'&&o.state==='ok'&&Math.hypot(o.x-c.x,o.z-c.z)<30)for(let i=0;i<3;i++)L.push(()=>{const w=rnd(-.5,3.6);return[o.x+Math.cos(w)*1.25,rnd(1.9,3.3),o.z+Math.sin(w)*1.15,o.type==='kirsche']})
+  ;
+  for(const p of A.packTrees||[])if(p.k==='birke'&&Math.abs(Math.sin(p.x*3.7+p.z*9.1)*1571.3)%1<.45&&Math.hypot(p.x-c.x,p.z-c.z)<34)L.push(()=>{const w=rnd(0,6.28),r=1.5*p.s;return[p.x+Math.cos(w)*r,rnd(3,5)*p.s,p.z+Math.abs(Math.sin(w))*r]});return L}
+ function blueten(dt,t,c,an){if(!ML){if(!an)return;ML=bluetenWolke(blattGeo(),NBL);MGB=bluetenWolke(blueteGeo(),NBG);for(let i=0;i<NBL+NBG;i++)blt.push({da:0,w:rnd(0,7)})}
+  let L=null;const FA=[0xffffff,0xffeaf1,0xffc4d8];blt.forEach((p,i)=>{const ganz=i>=NBL,M=ganz?MGB:ML,n=ganz?i-NBL:i;
+   if(!p.da){hide(M,n);p.w-=dt;if(!an||p.w>0)return;L=L||bluetenBaum(c);p.w=rnd(1,5);if(!L.length||blt.reduce((a,q)=>a+q.da,0)>=L.length*2)return;const q=L[Math.random()*L.length|0]();Object.assign(p,{da:1,x:q[0],y:q[1],z:q[2],ph:rnd(0,6.28),h:rnd(0,6.28),dr:rnd(-.7,.7),s:ganz?rnd(.36,.42):rnd(.24,.3),t:0,li:0,ld:rnd(4,8),f:q[3]?FA[2]:FA[Math.random()*2|0]})}
+   p.t+=dt;let roll,pit,sk=Math.min(1,p.t*3);
+   if(p.y>.05){// schaukeln: an den Umkehrpunkten fast stehen, dazwischen gleiten
+    p.ph+=dt*2.1;const g=Math.cos(p.ph);p.y=Math.max(.05,p.y-(ganz?.8:.34+.5*g*g)*dt);const a=ganz?.25:.95*g;p.x+=(.38+Math.cos(p.h)*a)*dt;p.z+=(.1-Math.sin(p.h)*a)*dt;p.h+=p.dr*dt*(ganz?2.6:.6);roll=(ganz?.18:.75)*Math.sin(p.ph);pit=.15+.25*Math.sin(p.ph*.7);p.r0=roll;p.p0=pit}
+   else{p.li+=dt;const e=Math.min(1,p.li*3);roll=p.r0*(1-e);pit=p.p0*(1-e);sk=Math.min(1,Math.max(0,(p.ld-p.li)/1.2));if(p.li>p.ld){p.da=0;p.w=rnd(1,6);hide(M,n);return}}
+   if(vorCam(p.x,p.y,p.z,2.5)){hide(M,n);return}D.position.set(p.x,p.y,p.z);D.rotation.set(pit,p.h,roll);D.scale.setScalar(p.s*sk);D.updateMatrix();M.setMatrixAt(n,D.matrix);M.setColorAt(n,COL.set(p.f))});
+  for(const M of[ML,MGB]){M.instanceMatrix.needsUpdate=true;M.instanceColor.needsUpdate=true}}
  // Instanz-Wolke mit Bildausschnitt je Instanz (aCell = Spalte, Spaltenzahl)
  function cloud(t,n,cols,o={}){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(.5,0,0);const cell=new Float32Array(n);g.setAttribute('aCell',new THREE.InstancedBufferAttribute(cell,1));
   const m=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,fog:true,toneMapped:false,alphaTest:o.add?0:.35,transparent:!!o.add,depthWrite:!o.add,blending:o.add?THREE.AdditiveBlending:THREE.NormalBlending});
@@ -133,6 +159,7 @@ const LIFE=(()=>{
     D.position.set(g.x-rx*sz/2*g.face,y+.02+sz*.5*Math.cos(el),g.z-rz*sz/2*g.face);D.rotation.set(Math.PI/2-el,yw,0);D.scale.set(sz*g.face,1,sz*(1-tilt*.3));D.updateMatrix();MG.setMatrixAt(n,D.matrix);MG.setColorAt(n,COL.set(0xffffff).multiplyScalar(kd))});
    MG.instanceMatrix.needsUpdate=true;if(MG.instanceColor)MG.instanceColor.needsUpdate=true}
   MB.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;for(const m of[MVb,MVw,MSh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+  if(GAME.admin)blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling'&&area==='hof');
   // Einzelne Blütenblätter (Frühling), Laub (Herbst), im Sommer und Winter nichts; an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
   const cellOf=hail?3:windy?0:t.season==='fruehling'?1:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
   if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
@@ -142,7 +169,7 @@ const LIFE=(()=>{
    if(windy&&day){const wc=t.season==='winter'?[0xffffff,0xe8eef6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:[0x6fb23e,0x9fd058,0xe6d27a];
     p.y+=Math.sin(T*3+p.ph)*1.2*dt-.25*dt;p.x+=(9+Math.sin(T*.7+p.ph)*4)*dt;p.z+=Math.cos(T*1.3+p.ph)*1.5*dt;if(p.y<.1||p.y>9||p.x-c.x>32){p.x=c.x-rnd(20,34);p.z=c.z+rnd(-24,24);p.y=rnd(.5,7)}
     put(MP,k,p.x,p.y,p.z,T*5+p.ph,Math.sin(T*6+p.ph)*1.4,p.s*1.5,p.s,wc[k%3],kd,Math.sin(T*4+p.ph));continue}
-   if(!pc||rain||!day){hide(MP,k);continue}
+   if(!pc||rain||!day||GAME.admin&&t.season==='fruehling'){hide(MP,k);continue}
    p.y-=.75*dt;p.x+=(wind+Math.sin(T*1.1+p.ph)*.9)*dt;p.z+=Math.cos(T*.9+p.ph)*.6*dt;
    if(p.y<.05||p.x-c.x>30){p.x=c.x+rnd(-30,22);p.z=c.z+rnd(-22,22);p.y=rnd(5,10)}
    put(MP,k,p.x,p.y,p.z,T*1.7+p.ph,Math.sin(T*2.4+p.ph)*1.2,p.s*1.05,p.s*.88,pc[k%3],kd,Math.sin(T*1.9+p.ph)*.8)}
@@ -252,4 +279,4 @@ const LIFE=(()=>{
   CORE.on('job:start',d=>{if(d&&!GAME.admin&&/repar|bau/.test(d.kind||d.key||d.act||''))play('hammer')})}
  hooks();
  const set=(k,key,v)=>{if(v===undefined)return L[k];L[k]=!!v;try{localStorage.setItem(key,v?'1':'0')}catch(e){}if(k==='sound'&&v)audio();return L[k]};
- return{_dbg:{flock,gb,sw,bird,wurm},update,play,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();
+ return{_dbg:{get blt(){return blt},flock,gb,sw,bird,wurm},update,play,enabled:v=>set('on','hof2-leben',v),sound:v=>set('sound','hof2-ton',v)}})();
