@@ -344,16 +344,19 @@ const GAME=(()=>{
  function addXp(n,ort){if(!n||!S)return;const p=typeof ort==='string'?fpos(ort):ort?{x:ort[0],y:ort[1],z:ort[2]}:{};emit('xpflug',{n,x:p.x,y:p.y,z:p.z});S.xp+=n;emit('xp');
   while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
   if(S.lv>=DATA.maxLv)S.xp=ADMIN?S.xp%xpNeed(S.lv):Math.min(S.xp,xpNeed(S.lv))}
- const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
- function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
-  for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
-   if(T.kind==='grow')s.t0=0;add(o.area==='wald'?'Im Geisterholz: '+TY(o).name:title(o));refresh(o.id,false)}
-  for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv&&lv>1&&o.state==='ruine'){add('Reparieren: '+title(o));refresh(o.id,false)}}
-  for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('Im Laden: '+it.name);else if(lv>it.lv&&maxOf(it,lv)>maxOf(it,lv-1))add(`Im Laden: ${it.name} (jetzt bis zu ${maxOf(it,lv)})`)}
-  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv)add('Rezept: '+DATA.recipes[k].name);
-  for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv)add(`Ausbau: ${T.name} ★${i+2}`)})}
-  for(const x of(DATA.levelExtra[lv]||[]))add(x);
-  return a}
+ const maxRoh=(it,lv)=>{let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m},maxOf=(it,lv)=>ADMIN?99:maxRoh(it,lv);
+ // Was ein Level bringt, ohne etwas zu verändern: art = neu (Beet, Baum, Wald), rep (Ruine), laden, mehr, rezept, stufe, extra
+ function levelNeu(lv){const L=[],add=(art,name,m)=>{if(!L.some(x=>x.art===art&&x.name===name))L.push({art,name,...m})};
+  for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv)add('neu',o.area==='wald'?'Im Geisterholz: '+TY(o).name:title(o),{typ:o.type,crop:o.crop});
+  for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv)add('rep',title(o),{typ:o.type,ruine:o.state==='ruine'})}
+  for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('laden',it.name,{key:k,typ:it.type});else if(lv>it.lv&&maxRoh(it,lv)>maxRoh(it,lv-1))add('mehr',it.name,{key:k,typ:it.type,n:maxRoh(it,lv)})}
+  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv)add('rezept',DATA.recipes[k].name,{item:DATA.recipes[k].item});
+  for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv)add('stufe',T.name+' ★'+(i+2),{typ:k,titel:T.name,n:i+2,eff:u.eff})})}
+  for(const x of(DATA.levelExtra[lv]||[]))add('extra',x);
+  return L}
+ const NEUTXT={neu:x=>x.name,rep:x=>'Reparieren: '+x.name,laden:x=>'Im Laden: '+x.name,mehr:x=>`Im Laden: ${x.name} (jetzt bis zu ${x.n})`,rezept:x=>'Rezept: '+x.name,stufe:x=>'Ausbau: '+x.name,extra:x=>x.name};
+ function unlock(lv){for(const o of OBJS){if(!o.movable&&!o.ruin&&(o.lv||1)===lv){if(TY(o).kind==='grow')S.obj[o.id].t0=0;refresh(o.id,false)}else if(REP(o)&&REP(o).lv===lv&&o.state==='ruine')refresh(o.id,false)}
+  return levelNeu(lv).filter(x=>x.art!=='rep'||lv>1&&x.ruine).map(x=>NEUTXT[x.art](x))}
  function levelUp(lv){const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;gems();S.gems+=2;emit('gems');
   const un=unlock(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,energie:r.energie}});markDirty()}
 
@@ -727,7 +730,7 @@ const GAME=(()=>{
   if(!first)lines.push(pick(DATA.talkAgain));
   else{const r=S.orders.find(x=>x&&x.from===id),tier=s.hearts<=1?0:s.hearts<=3?1:2;
    if(r&&missing(r.items)&&Math.random()<.5)lines.push(pick(n.order).replace('{items}',list(r.items)));
-   else if(Math.random()<.3)lines.push(DATA.weatherLine[CORE.weather(t.dayIndex)]);
+   else if(Math.random()<.3)lines.push(DATA.weatherLine[CORE.weather(t.dayIndex,t.h)]);
    lines.push(pick(n.lines[tier]));
    s.talk=t.dayIndex;dailyMet(id);count('gespraech',1);
    if(addPts(id,1))lines.push(DATA.heartUp)}
@@ -1243,5 +1246,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
+  stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,levelNeu,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

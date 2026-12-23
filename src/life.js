@@ -61,8 +61,8 @@ const LIFE=(()=>{
  function solid(geo,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
  /* Blüten im Frühling (vorerst nur im Testhof, wartet auf Abnahme): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
-    Sie lösen sich nur aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen und vergehen. */
- const NBL=8,NBG=2;let ML=null,MGB=null;const blt=[];
+    Sie lösen sich aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen und vergehen. Dazu treiben höchstens drei einzelne Blätter mit dem Wind vorbei (NWI). */
+ const NWI=3,NBL=8+NWI,NBG=2;let ML=null,MGB=null;const blt=[];
  function blattGeo(){const U=7,V=6,P=[],F=[],I=[],a=new THREE.Color(0xe8769f),b=new THREE.Color(0xffd9e6),w=new THREE.Color(0xffffff),k=new THREE.Color();
   for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){const u=i/U,v=j/V*2-1,br=.05+.36*Math.pow(Math.sin(Math.min(1,u*.62+.03)*Math.PI),.8)*(u>.8?1-(u-.8)*1.5:1),z=u*(1-.055*Math.exp(-v*v*14)*u*u*u*u)-.17*v*v*u*u;P.push(v*br,.30*v*v*br+.26*u*u-.1*u,z);
    k.copy(a).lerp(b,Math.min(1,u*2.1)).lerp(w,Math.max(0,u-.45)*1.1);k.multiplyScalar(1-.09*Math.exp(-v*v*60)*(1-u*.7));F.push(k.r,k.g,k.b)}
@@ -77,10 +77,16 @@ const LIFE=(()=>{
  function bluetenBaum(c){const A=WORLD._dbg.A.hof,L=[];for(const o of GAME.objects())if((o.type==='apfel'||o.type==='kirsche')&&o.area==='hof'&&o.state==='ok'&&Math.hypot(o.x-c.x,o.z-c.z)<30)for(let i=0;i<3;i++)L.push(()=>{const w=rnd(-.5,3.6);return[o.x+Math.cos(w)*1.25,rnd(1.9,3.3),o.z+Math.sin(w)*1.15,o.type==='kirsche']})
   ;
   for(const p of A.packTrees||[])if(p.k==='birke'&&Math.abs(Math.sin(p.x*3.7+p.z*9.1)*1571.3)%1<.45&&Math.hypot(p.x-c.x,p.z-c.z)<34)L.push(()=>{const w=rnd(0,6.28),r=1.5*p.s;return[p.x+Math.cos(w)*r,rnd(3,5)*p.s,p.z+Math.abs(Math.sin(w))*r]});return L}
- function blueten(dt,t,c,an){if(!ML){if(!an)return;ML=bluetenWolke(blattGeo(),NBL);MGB=bluetenWolke(blueteGeo(),NBG);for(let i=0;i<NBL+NBG;i++)blt.push({da:0,w:rnd(0,7)})}
+ function blueten(dt,t,c,an,area){if(!ML){if(!an)return;ML=bluetenWolke(blattGeo(),NBL);MGB=bluetenWolke(blueteGeo(),NBG);for(let i=0;i<NBL+NBG;i++)blt.push({da:0,w:rnd(0,7),wi:i<NWI})}
+  if(blt.area!==area){blt.area=area;for(const p of blt)if(p.da){p.da=0;p.w=rnd(0,3);p.t=0}}
   let L=null;const FA=[0xffffff,0xffeaf1,0xffc4d8];blt.forEach((p,i)=>{const ganz=i>=NBL,M=ganz?MGB:ML,n=ganz?i-NBL:i;
-   if(!p.da){hide(M,n);p.w-=dt;if(!an||p.w>0)return;L=L||bluetenBaum(c);p.w=rnd(1,5);if(!L.length||blt.reduce((a,q)=>a+q.da,0)>=L.length*2)return;const q=L[Math.random()*L.length|0]();Object.assign(p,{da:1,x:q[0],y:q[1],z:q[2],ph:rnd(0,6.28),h:rnd(0,6.28),dr:rnd(-.7,.7),s:ganz?rnd(.36,.42):rnd(.24,.3),t:0,li:0,ld:rnd(4,8),f:q[3]?FA[2]:FA[Math.random()*2|0]})}
+   if(!p.da){hide(M,n);p.w-=dt;if(!an||p.w>0)return;
+    if(p.wi){Object.assign(p,{da:1,x:c.x-rnd(6,11),z:c.z+rnd(-6,5),y0:rnd(1.4,3.4),y:3,ph:rnd(0,6.28),h:rnd(0,6.28),dr:rnd(-.8,.8),s:rnd(.26,.34),t:0,dau:rnd(10,15),v:rnd(.9,1.4),f:FA[Math.random()*3|0]});return}
+    if(area!=='hof')return;L=L||bluetenBaum(c);p.w=rnd(1,5);if(!L.length||blt.reduce((a,q)=>a+(q.wi?0:q.da),0)>=L.length*2)return;const q=L[Math.random()*L.length|0]();Object.assign(p,{da:1,x:q[0],y:q[1],z:q[2],ph:rnd(0,6.28),h:rnd(0,6.28),dr:rnd(-.7,.7),s:ganz?rnd(.36,.42):rnd(.24,.3),t:0,li:0,ld:rnd(4,8),f:q[3]?FA[2]:FA[Math.random()*2|0]})}
    p.t+=dt;let roll,pit,sk=Math.min(1,p.t*3);
+   if(p.wi){// mit dem Wind: in weiten Bögen auf und ab, dabei dreht es sich langsam
+    if(p.t>p.dau){p.da=0;p.w=rnd(3,11);hide(M,n);return}const b=p.t*.8+p.ph,bo=.5+.5*Math.sin(p.t*.45+p.ph);p.x+=p.v*(.6+.7*bo)*dt;p.z+=.34*Math.sin(b*.7)*dt;p.y=p.y0+.55*Math.sin(b)+.16*Math.sin(b*2.7)-p.t*.05;p.h+=p.dr*dt*(.5+bo);roll=.7*Math.sin(b*1.6);pit=.35+.5*Math.sin(b*1.1);sk=Math.min(1,p.t*1.2,(p.dau-p.t)*1.2)}
+   else 
    if(p.y>.05){// schaukeln: an den Umkehrpunkten fast stehen, dazwischen gleiten
     p.ph+=dt*2.1;const g=Math.cos(p.ph);p.y=Math.max(.05,p.y-(ganz?.8:.34+.5*g*g)*dt);const a=ganz?.25:.95*g;p.x+=(.38+Math.cos(p.h)*a)*dt;p.z+=(.1-Math.sin(p.h)*a)*dt;p.h+=p.dr*dt*(ganz?2.6:.6);roll=(ganz?.18:.75)*Math.sin(p.ph);pit=.15+.25*Math.sin(p.ph*.7);p.r0=roll;p.p0=pit}
    else{p.li+=dt;const e=Math.min(1,p.li*3);roll=p.r0*(1-e);pit=p.p0*(1-e);sk=Math.min(1,Math.max(0,(p.ld-p.li)/1.2));if(p.li>p.ld){p.da=0;p.w=rnd(1,6);hide(M,n);return}}
@@ -121,8 +127,8 @@ const LIFE=(()=>{
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
-  const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;const nebel=wet==='nebel'&&GAME.admin;   // im neuen Nebel fliegt niemand (vorerst nur im Testhof)
+  const c=center(),lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
   bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
@@ -158,7 +164,7 @@ const LIFE=(()=>{
     D.position.set(g.x-rx*sz/2*g.face,y+.02+sz*.5*Math.cos(el),g.z-rz*sz/2*g.face);D.rotation.set(Math.PI/2-el,yw,0);D.scale.set(sz*g.face,1,sz*(1-tilt*.3));D.updateMatrix();MG.setMatrixAt(n,D.matrix);MG.setColorAt(n,COL.set(0xffffff).multiplyScalar(kd))});
    MG.instanceMatrix.needsUpdate=true;if(MG.instanceColor)MG.instanceColor.needsUpdate=true}
   MB.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;for(const m of[MVb,MVw,MSh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
-  if(GAME.admin)blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling'&&area==='hof');
+  if(GAME.admin)blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling',area);
   // Einzelne Blütenblätter (Frühling), Laub (Herbst), im Sommer und Winter nichts; an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
   const cellOf=hail?3:windy?0:t.season==='fruehling'?1:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
   if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
@@ -255,7 +261,7 @@ const LIFE=(()=>{
   axt:()=>{thud(.3,620,.07);thud(.12,1900,.03)},pick:()=>{thud(.2,2400,.04);tone(2100,1700,.09,.045,'triangle');thud(.14,700,.06,.02)},saege:()=>thud(.13,1500,.16),schaufel:()=>{thud(.14,1100,.12);thud(.16,380,.12,.16)},tipp:()=>{thud(.12,1100,.04)},klopf:()=>{thud(.26,820,.06);tone(210,150,.08,.07,'triangle')},wisch:()=>{thud(.11,2300,.2);thud(.07,1300,.16,.08)},rupf:()=>{thud(.12,2600,.09);thud(.08,1500,.06,.05)},fall:()=>{thud(.42,190,.28);thud(.22,900,.16,.03);thud(.12,2300,.2,.06)},bruch:()=>{thud(.26,520,.12);thud(.2,1200,.08,.07);thud(.16,760,.1,.15)},heben:()=>{thud(.1,500,.07);tone(330,520,.12,.05,'sine',.05)},build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=(n,v)=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n](v)};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
-  const wet=CORE.weather(t.dayIndex);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
+  const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
   if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=t.season==='fruehling'?rnd(.8,3):t.season==='sommer'?rnd(1.2,5):t.season==='herbst'?rnd(3,8):rnd(5,12)}}
   nextAnimal-=dt;if(nextAnimal<=0){nextAnimal=rnd(9,22);if(!t.isNight&&WORLD.area==='hof'&&typeof GAME!=='undefined'&&GAME.objects){const o=GAME.objects().filter(x=>x.state==='ok'&&['huehner','kuehe','schweine','trueffel'].includes(x.type));

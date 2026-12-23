@@ -1886,6 +1886,17 @@ diffuseColor.rgb*=col;`);
    for(let i=0;i<11;i++){const a=i*2.4,q=.12+.3*((i*7%5)/5),c=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.cos(a)*q,-.2,Math.sin(a)*q),new THREE.Vector3(Math.cos(a)*(q+.12),-.42,Math.sin(a)*(q+.12)),new THREE.Vector3(Math.cos(a+.5)*(q+.16),-.58-.05*(i%3),Math.sin(a+.5)*(q+.16))]),g=new THREE.TubeGeometry(c,5,.022,5).toNonIndexed();L.push(farbe(g,0xc9a26e))}
    WB.m=new THREE.Mesh(mergeGeometries(L),new THREE.MeshLambertMaterial({vertexColors:true}));WB.m.matrixAutoUpdate=false;WB.m.castShadow=true;WB.m.frustumCulled=false;WB.m.raycast=()=>{};A.hof.grp.add(WB.m)}
   WB.m.visible=true;WB.m.matrix.copy(M).multiply(HFA.makeScale(r,r,r));WB.m.matrixWorldNeedsUpdate=true}
+ // Ausgerupfte Büschel beim Jäten: Halme und Blätter in der Farbe der Jahreszeit mit Erde an den Wurzeln, im Frühling und Sommer mal mit Löwenzahn. i = Nummer, M = Lage oder null
+ const BU={m:null,sea:''},BUN=6;
+ function bueschel(i,M){if(BU.sea!==SEA){if(BU.m){A.hof.grp.remove(BU.m);BU.m.geometry.dispose();BU.m.material.dispose()}BU.sea=SEA;const P=[],F=[],I=[],k=new THREE.Color(),FA={fruehling:[0x3f7d2a,0x8fc84a],sommer:[0x3a7426,0x86bb42],herbst:[0x6d6a2c,0xc2a64c],winter:[0x7d7350,0xcfc49a]}[SEA],u=new THREE.Color(FA[0]),o=new THREE.Color(FA[1]);
+   const halm=(a,l,br,neig,wd)=>{const n=P.length/3,S=5;for(let s=0;s<=S;s++){const v=s/S,r=.05+neig*v*v,y=l*v*(1-.18*neig*v),b=br*(wd?Math.sin(Math.min(1,v*.85+.12)*Math.PI):1-v*.92);for(const q of[-1,1]){P.push(Math.cos(a)*r-Math.sin(a)*b*q,y,Math.sin(a)*r+Math.cos(a)*b*q);k.copy(u).lerp(o,v).multiplyScalar(q>0?1:.86);F.push(k.r,k.g,k.b)}}for(let s=0;s<S;s++){const e=n+s*2;I.push(e,e+1,e+2,e+2,e+1,e+3)}};
+   for(let q=0;q<17;q++)halm(q*2.4,.42+.2*((q*7%5)/5),.017,.12+.2*((q*3%7)/7),0);for(let q=0;q<6;q++)halm(q*1.05+.4,.3,.055,.3,1);
+   const kugel=(x,y,z,r,c,sy=1)=>{const g=new THREE.IcosahedronGeometry(r,1),p=g.attributes.position;for(let q=0;q<p.count;q++){I.push(P.length/3);const d=1+.16*Math.sin(p.getX(q)*70+p.getZ(q)*53);P.push(x+p.getX(q)*d,y+p.getY(q)*sy*d,z+p.getZ(q)*d);k.set(c).multiplyScalar(.85+.3*((q*37%11)/11));F.push(k.r,k.g,k.b)}};
+   kugel(0,-.05,0,.115,0x6d4a2c,.8);kugel(.06,-.12,.04,.06,0x5d3e24);kugel(-.05,-.13,-.03,.05,0x7a5534);for(let q=0;q<6;q++){const n=P.length/3,a=q*1.05;for(const[r,y,b]of[[.05,-.1,.012],[.1,-.2,.008],[.09,-.29,.002]])for(const e of[-1,1]){P.push(Math.cos(a)*r-Math.sin(a)*b*e,y,Math.sin(a)*r+Math.cos(a)*b*e);k.set(0xd8bb8a);F.push(k.r,k.g,k.b)}for(let s=0;s<2;s++){const e=n+s*2;I.push(e,e+1,e+2,e+2,e+1,e+3)}}
+   if(SEA==='fruehling'||SEA==='sommer')for(const[x,y,z]of[[.1,.47,.05],[-.08,.4,.1]])kugel(x,y,z,.05,0xf4c52e,.6);
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(F,3));g.setIndex(I);g.computeVertexNormals();
+   const m=BU.m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),BUN);m.name='dyn-bueschel';m.castShadow=true;m.frustumCulled=false;m.raycast=()=>{};for(let q=0;q<BUN;q++)m.setMatrixAt(q,HFA.makeScale(0,0,0));A.hof.grp.add(m)}
+  BU.m.setMatrixAt(i,M||HFA.makeScale(0,0,0));BU.m.instanceMatrix.needsUpdate=true}
  // Tümpel und Seen zuschütten: Der Boden kommt Schaufel für Schaufel hoch, bis das Wasser verschwunden ist (k 0..1)
  function seeFuell(id,k){const h=HI[id],D=A.hof;if(!h||h.weg||h.art!=='see')return;const g=D.ground.geometry,p=g.attributes.position;if(!h.bod){h.bod=[];const alle=LAYOUT.ponds.slice(),i=LAYOUT.ponds.findIndex(q=>q.x===h.x&&q.z===h.z&&q.wild);for(let j=0;j<p.count;j++)if(Math.hypot(p.getX(j)-h.x,p.getZ(j)-h.z)<h.r+3)h.bod.push([j,p.getY(j),0]);if(i>=0)LAYOUT.ponds.splice(i,1);for(const q of h.bod)q[2]=hoehe('hof',p.getX(q[0]),p.getZ(q[0]))-depth('hof',p.getX(q[0]),p.getZ(q[0]));LAYOUT.ponds.length=0;LAYOUT.ponds.push(...alle)}
   for(const[j,a,b]of h.bod)p.setY(j,a+(b-a)*k);p.needsUpdate=true;g.computeVertexNormals();W.shDirty=true}
@@ -2736,12 +2747,11 @@ diffuseColor.rgb*=col;`);
   W.mats.crown.color.copy(s==='winter'?WINT:s==='fruehling'?SPRG:_C.setRGB(1,1,1));
   W.mats.crownOrch.color.setRGB(...(s==='winter'?[.75,.85,.8]:s==='herbst'?[1.6,1.02,.55]:S.crown));W.shDirty=true;W.mats.water.uniforms.uIce.value=win?1:0;
   if(SEA!==s){SEA=s;try{syncObjects(true)}catch(e){console.warn('Jahreszeit',e)}for(const T of BAUT)if(T.n)teilBau(T)}}
- /* NEBEL (vorerst nur im Testhof): Er liegt am Boden und zieht in Schwaden, Dächer und Baumkronen schauen heraus, hinten verschwindet alles im Weiß.
+ /* NEBEL (am 23.12.2026 abgenommen): Er liegt am Boden und zieht in Schwaden, Dächer und Baumkronen schauen heraus, hinten verschwindet alles im Weiß.
     Gerechnet wird direkt in jeder Oberfläche statt in durchsichtigen Ebenen darüber, das kostet auf dem iPad kaum etwas. Drei Schichten (0,5 / 1,9 / 4,6 m)
     werden dort abgetastet, wo der Blick sie durchstößt; dadurch schweben die Schwaden wirklich über dem Boden.
     Stärke und Zeit reisen in fogNear/fogFar mit: negatives fogNear = Nebelwetter, Nachkommateil = Stärke bzw. Zeit (läuft in 150 s einmal rund). */
- const NEB_AN=()=>typeof GAME!=='undefined'&&GAME.admin;
- function nebelBau(){const S=THREE.ShaderChunk;if(!NEB_AN()||S.nebelDa)return;S.nebelDa='1';
+ function nebelBau(){const S=THREE.ShaderChunk;if(S.nebelDa)return;S.nebelDa='1';
   S.fog_pars_vertex=S.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;\nvarying vec3 vNebP;');
   S.fog_vertex=S.fog_vertex.replace('vFogDepth = - mvPosition.z;','vFogDepth = - mvPosition.z;\n vNebP = mvPosition.xyz * mat3( viewMatrix );');
   S.fog_pars_fragment=S.fog_pars_fragment.replace('varying float vFogDepth;',`varying float vFogDepth;
@@ -2758,16 +2768,15 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  }else fogFactor=smoothstep( fogNear, fogFar, vFogDepth );`).replace('mix( gl_FragColor.rgb, fogColor, fogFactor )','mix( gl_FragColor.rgb, nebC, fogFactor )')}
  function nebelTakt(){const f=W.scene.fog,n=ENV.neb||0;if(n<.004){if(f.near<0)placeCam();return}const fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));
   f.near=-(Math.round(CAM.cd*lerp(1.08*ENV.fogK*fk,.84,n))+Math.min(1,n)*.98);f.far=Math.round(CAM.cd*lerp((1.75+.5*ENV.fogK)*fk*1.15,1.62*fk,n))+(W.uTime.value/150%1)*.98}
- function weatherParams(wx){ENV.nebT=wx==='nebel'&&NEB_AN()?1:0;ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
+ function weatherParams(wx){ENV.nebT=wx==='nebel'?1:0;ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
   if(wx==='hagel'){ENV.precipT=1;ENV.mode=1;ENV.wetT=1}
-  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
-  if(ENV.nebT)ENV.sunKT=.14;
+  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
-  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day||ENV.wf!==CORE.wetter){ENV.day=t.dayIndex;ENV.wf=CORE.wetter;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
+  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);ENV.day=t.dayIndex;{const wx=CORE.weather(t.dayIndex,t.h);if(wx!==ENV.wx)weatherParams(wx)}
   if(dt===0){ENV.neb=ENV.nebT;ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
-  ENV.neb=(ENV.neb||0)+((ENV.nebT||0)-(ENV.neb||0))*k;ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
+  ENV.neb=(ENV.neb||0)+((ENV.nebT||0)-(ENV.neb||0))*Math.min(1,dt*.22);/* zieht langsam auf und wieder ab */ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
   GU.snow.value=ENV.snow;GU.wet.value=ENV.wet;
   // Windstärke: alle wiegenden Materialien (Bäume, Kronen, Felder, Gras) schwanken an windigen Tagen stärker, in Böen
   {ENV.wind=(ENV.wind||1)+((ENV.windT||1)-(ENV.wind||1))*k;const gust=ENV.wind>1.2?1+.35*Math.sin(W.uTime.value*.7)*Math.sin(W.uTime.value*.23+1):1;
@@ -2780,7 +2789,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
   H.intensity=lerp(1.0+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
   // Nebel/Hintergrund
-  const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
+  const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);if(ENV.neb>.004)fc.lerp(COL.tmp.copy(ENV.snow>.5?COL.nebWin:COL.nebTag).lerp(COL.fogDusk,gold*.3).lerp(COL.nebNacht,night),ENV.neb);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
   if(LT.sky){const u=LT.sky.material.uniforms,grey=1-ENV.sunK;SKY.top.copy(SKY.tDay).lerp(SKY.tDusk,gold*.75).lerp(SKY.tGrey,grey*.8).lerp(SKY.tNight,night);u.uTop.value.copy(SKY.top);u.uHor.value.copy(fc);
    u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
@@ -3067,4 +3076,4 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3))L.push(R.o)}return L};
  return Object.assign(W,{teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
