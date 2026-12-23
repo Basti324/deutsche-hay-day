@@ -820,6 +820,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 .vh-p{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.vh-p i{width:36px;height:36px;border-radius:9px;border:2px dashed #c9b28a;display:grid;place-items:center}
 .vh-p i.on{border:2px solid var(--greenD);background:#fffaf0}.vh-p .ic{width:30px;height:30px}
 .cd-vieh .btn-g{width:100%}.cd-vieh .why{margin-top:5px;font:800 13px var(--font);color:#a3262b;text-align:center}
+.cd-mv{width:100%;margin-top:12px}.cd-mv .ic{width:20px;height:20px}
 .cd-adm{margin-top:12px;padding-top:9px;border-top:2px dashed var(--line)}.cd-adm small{display:block;font:900 12px var(--font);color:var(--mute);margin-bottom:6px}
 .cd-adm .btn-c.off{opacity:.45}.cd-adm .rot{background:var(--red2);color:#fff;box-shadow:0 0 0 2px var(--redD),0 3px 0 2px var(--redD)}
 @media (min-width:600px){.shop-win .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.shop-win .tab span{font-size:12.5px}}
