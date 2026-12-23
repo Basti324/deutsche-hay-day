@@ -108,10 +108,11 @@ const LIFE=(()=>{
   for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
   MT.instanceMatrix.needsUpdate=true;if(MT.instanceColor)MT.instanceColor.needsUpdate=true;
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
-  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900||k>4){hideBird(k);continue}
+  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain&&t.season!=='winter'){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
+  for(let k=0;k<NV;k++){if(bird.t>-900||k>4||t.season==='winter'){hideBird(k);continue}   // im Winter sind keine Zugvögel unterwegs
+  
    const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
-   const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,t.season==='winter'?0x55555c:0xd8d2c4,kd,0,0)}
+   const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,0xd8d2c4,kd,0,0)}
   if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(25,45):t.season==='fruehling'?rnd(40,70):rnd(80,140)}
   // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
   sw.forEach((s,n)=>{const k=NV+n;if(n>1||!day||rain||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste

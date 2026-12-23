@@ -44,8 +44,8 @@ Noch nicht abgenommen:
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
 - [ ] Grünkohl
-- [ ] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. eingebaut, wartet auf Abnahme im Spiel: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen; beim Neubau steht zuerst das Balkenwerk und das Haus wächst darin hoch
-- [ ] Auftragsbrett: Ruine und 5 Stufen (22.12. „kannst du einbauen“, ist im Spiel, Urteil im Spiel steht aus)
+- [x] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. eingebaut, Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen; beim Neubau steht zuerst das Balkenwerk und das Haus wächst darin hoch. 23.12. „Gerüst und Baustellen, dazu die geschlossenen Tore ist abgenommen“
+- [x] Auftragsbrett: Ruine und 5 Stufen (22.12. eingebaut, 23.12. abgenommen)
 - [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
 - [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
@@ -53,9 +53,9 @@ Noch nicht abgenommen:
 - [x] Bewegungen der Hühner (22.12. „auch gut“)
 - [x] Bewegungen der Schweine (22.12. „sehen cool aus“)
 - [x] Bewegungen der Kühe (22.12. „Kühe sind gut“)
-- [ ] Bewegungen des Hundes (22.12. neu, Urteil steht aus)
+- [ ] Bewegungen des Hundes (22.12. neu, 23.12. auf die Liste gepackt, siehe Reihenfolge Punkt 10)
 - [x] Oberflächen aller Gebäude (22.12. „bis auf den Rasen bin ich mit allem zufrieden“)
-- [ ] Gras und Farn in der Wildnis
+- [x] Gras und Farn in der Wildnis (23.12. abgenommen)
 - [x] Wege (22.12. „sehen gut aus“, selbst bauen und verschieben steht in der Reihenfolge)
 - [ ] Bach, Teich, Brücke, Angelsteg
 - [ ] Figuren und Hund
@@ -77,7 +77,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Kuhweide | 5 | Kühe gut, Weide 22.12. auf Wunsch noch einmal schöner: Kuhschild, Kopfweide, Blühsaum am Zaun, ausgetretener Pfad, Tor steckt nicht mehr in der Tränke; „sieht gut aus“ | [x] |
 | Schweinestall | 5 | 22.12. „cool fürs Erste“ | [x] |
 | Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
-| Auftragsbrett | 5 | 22.12. neu: Ruine und 5 Stufen, 2, 3, 4, 5, 6 Aufträge gleichzeitig; Kosten vorläufig | [ ] |
+| Auftragsbrett | 5 | 22.12. neu: Ruine und 5 Stufen, 2, 3, 4, 5, 6 Aufträge gleichzeitig; Kosten vorläufig | [x] |
 | Backhaus | 5 | 22.12. fünf sichtbare Stufen, „Das Backhaus passt“; die Funktion wird noch besprochen | [x] |
 | Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
 | Angelstelle | 5 | 22.12. Steg bleibt kurz, dazu Angel, Bank, Ruderboot, kleines Häuschen; „sieht gut aus“ | [x] |
@@ -130,6 +130,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Angeln: wie es sich spielt und was man fängt. Stand jetzt: Angelsteg ab Level 3 reparieren, im richtigen Moment tippen, es gibt nur Forellen, danach kurze Pause. Vorschläge: mehrere Fischarten je Jahreszeit und Tageszeit, seltene Fänge, Fisch für Aufträge und Hofladen. Fest gewünscht (22.12.): Die Angelstelle bekommt verschiedene Level, die man auch sieht. Vorschlag: morscher Steg, neuer Steg, längerer Steg mit Bank und Laterne, Angelhütte mit Boot; je Level mehr Fischarten, bessere Chancen und kürzere Pausen.
 10. **Neue Tiere und Haustiere.**
     - Weitere Nutztiere (Ideen am 22.12. bestätigt). Enten am Teich (Enteneier, Federn), Gänse (Federn, zu St. Martin gefragt), Schafe (Wolle, später Stricksachen), Ziegen (Ziegenmilch, Käse), Bienen (Honig, mehr Ertrag bei Blumen und Obstbäumen in der Nähe, Winterruhe), Kaninchen (Angorawolle), Truthahn, Esel oder Kaltblutpferd (zieht den Wagen, größere Lieferungen), Alpaka als Rarität. Mögliche Reihenfolge: Hühner, Kühe, Enten, Schweine, Schafe, Bienen, Ziegen, Gänse, Pferd, zuletzt Trüffelschweine. Trüffelschweine werden immer als letztes freigeschaltet (jetzt Level 20).
+    - **Hund** (23.12. auf die Liste gepackt): Aussehen und Bewegungen des Hofhunds noch einmal zusammen anschauen und überarbeiten. Bilder vor dem Einbauen.
     - Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
 11. **Start ins Spiel und Geschichte.**
     - Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
@@ -195,6 +196,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, nachts (5): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (7): 5,10 MB (+31 KB)
+- 23.12.2026: 5,10 MB (+1 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -214,6 +216,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12.: Nachbarn stehen zum Lesen links und rechts neben dem Auftragsbrett statt davor, Zettel und Tippfläche bleiben frei. Deko aus dem Shop steht sofort, ohne Baustelle. Im Winter ziehen keine Zugvögel mehr.
 - 22.12. nachts (7): Neues Baugerüst aus Holz für alle Gebäude und Gehege, passend zu jeder Stufe: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten, kleine Baustellen für neue Dinge im Gehege, Tiere laufen darum herum. Alle Gehegetore sind geschlossen.
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.
 - 22.12. spät abends: Scheune mit 10 Stufen, Backhaus mit 5 sichtbaren Stufen (alte Spielstände werden umgerechnet, Trecker und Kisten stehen weiter rechts). Tiere haben feste Körper und stecken nicht mehr ineinander, nachts hat jedes seinen eigenen Schlafplatz.

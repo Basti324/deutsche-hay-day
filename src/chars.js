@@ -709,7 +709,9 @@ function npcFace(p){const sp=p.spot,act=p.act;
  if(act==='arbeiten'||sp==='feld'){let best=null,bd=6;for(const o of objList()){if(o.area!==p.area||o.type==='weg')continue;const d=Math.hypot(o.x-p.x,o.z-p.z)-Math.max(o.w,o.d)/2;if(d<bd){bd=d;best=o}}
   if(best)return Math.atan2(best.x-p.x,best.z-p.z)}
  if(p.face!=null)return p.face;const s=LAYOUT.spots[sp];return s&&s.face!=null?s.face:null}
-function npcSpread(N,face){let k=0;for(const O of NPCS){if(O===N||O.mode==='gone'||O.mode==='exit1'||O.mode==='exit2')continue;if(O.idx<N.idx&&O.tarea===N.tarea&&Math.hypot(O.tx-N.tx,O.tz-N.tz)<.8*CFG.scale)k++}
+function npcSpread(N,face){const P=LAYOUT.spots[N.plan&&N.plan.spot],L=P&&P.plaetze;
+ if(L){const q=L.find(q=>!NPCS.some(O=>O!==N&&O.mode!=='gone'&&O.mode!=='exit1'&&O.mode!=='exit2'&&O.tarea===N.tarea&&Math.hypot(O.tx-q[0],O.tz-q[1])<.8*CFG.scale))||L[0];N.tx=q[0];N.tz=q[1];N.faceYaw=q[2];return}
+ let k=0;for(const O of NPCS){if(O===N||O.mode==='gone'||O.mode==='exit1'||O.mode==='exit2')continue;if(O.idx<N.idx&&O.tarea===N.tarea&&Math.hypot(O.tx-N.tx,O.tz-N.tz)<.8*CFG.scale)k++}
  if(!k)return;const side=(k%2?1:-1)*Math.ceil(k/2)*.8*CFG.scale,f=face||0;N.tx+=Math.cos(f)*side;N.tz-=Math.sin(f)*side}
 // Tätigkeiten, bei denen die Figur nicht zu sehen ist (zu Hause): zur Haustür tuer_<id> gehen und im Haus verschwinden
 const AWAY={weg:1,zuhause:1,schlafen:1,drinnen:1,daheim:1,haus:1};

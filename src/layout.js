@@ -13,7 +13,7 @@ const LAYOUT=(()=>{
   // Hof – feste Objekte, teils als Ruine (ruin:true → zuerst reparieren)
   o('haus','haus','hof',-6,-16,10,8,8,[-6,-10.6],{name:'Kotten',ruin:true}),
   o('lager','lager','hof',9,-16,9,8,8,[9,-10.8],{name:'Scheune',ruin:true}),
-  o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-.7,-3.4],{name:'Auftragsbrett',ruin:true}),
+  o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-3.1,-4.1],{name:'Auftragsbrett',ruin:true}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
@@ -74,7 +74,8 @@ const LAYOUT=(()=>{
  const ponds=[{area:'wald',x:W-12,z:-24,r:4.2},{area:'hof',x:-41,z:-12,r:5.2}];
  // Orte für Nachbarn und Deko (feste Namen, siehe TEAM_SPEC 12.3)
  const spots={
-  brett:{area:'hof',x:-.7,z:-3.4,face:Math.PI},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
+  // Leseplätze neben dem Auftragsbrett (x, z, Blickrichtung): Niemand steht davor, Zettel und Tippfläche bleiben frei
+  brett:{area:'hof',x:-4.3,z:-5,face:1.69,plaetze:[[-4.3,-5,1.69],[2.7,-4.9,-1.69],[-6.2,-4.7,1.72],[4.6,-4.6,-1.72]]},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
   kunde:{area:'hof',x:5,z:40.4,face:Math.PI},feld:{area:'hof',x:-2.8,z:6,face:-Math.PI/2},bach:{area:'hof',x:-21.5,z:1,face:-Math.PI/2},
   hof:{area:'hof',x:8,z:-8.6,face:0},bildstock:{area:'hof',x:-9,z:38.2,face:0},west:{area:'hof',x:-59,z:42},ost:{area:'hof',x:59,z:42},
   tuer_heinz:{area:'hof',x:47.6,z:-2.2,face:0},heinz_garten:{area:'hof',x:42,z:-12.5,face:Math.PI/2},

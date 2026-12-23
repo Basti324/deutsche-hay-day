@@ -1111,7 +1111,7 @@ const LAYOUT=(()=>{
   // Hof – feste Objekte, teils als Ruine (ruin:true → zuerst reparieren)
   o('haus','haus','hof',-6,-16,10,8,8,[-6,-10.6],{name:'Kotten',ruin:true}),
   o('lager','lager','hof',9,-16,9,8,8,[9,-10.8],{name:'Scheune',ruin:true}),
-  o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-.7,-3.4],{name:'Auftragsbrett',ruin:true}),
+  o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-3.1,-4.1],{name:'Auftragsbrett',ruin:true}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
@@ -1172,7 +1172,8 @@ const LAYOUT=(()=>{
  const ponds=[{area:'wald',x:W-12,z:-24,r:4.2},{area:'hof',x:-41,z:-12,r:5.2}];
  // Orte für Nachbarn und Deko (feste Namen, siehe TEAM_SPEC 12.3)
  const spots={
-  brett:{area:'hof',x:-.7,z:-3.4,face:Math.PI},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
+  // Leseplätze neben dem Auftragsbrett (x, z, Blickrichtung): Niemand steht davor, Zettel und Tippfläche bleiben frei
+  brett:{area:'hof',x:-4.3,z:-5,face:1.69,plaetze:[[-4.3,-5,1.69],[2.7,-4.9,-1.69],[-6.2,-4.7,1.72],[4.6,-4.6,-1.72]]},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
   kunde:{area:'hof',x:5,z:40.4,face:Math.PI},feld:{area:'hof',x:-2.8,z:6,face:-Math.PI/2},bach:{area:'hof',x:-21.5,z:1,face:-Math.PI/2},
   hof:{area:'hof',x:8,z:-8.6,face:0},bildstock:{area:'hof',x:-9,z:38.2,face:0},west:{area:'hof',x:-59,z:42},ost:{area:'hof',x:59,z:42},
   tuer_heinz:{area:'hof',x:47.6,z:-2.2,face:0},heinz_garten:{area:'hof',x:42,z:-12.5,face:Math.PI/2},
@@ -1354,16 +1355,16 @@ const DATA=(()=>{
   {cat:'gebaeude',name:'Gebäude',items:[
    {key:'ofen',type:'ofen',name:'Backhaus',price:300,step:0,lv:4,time:300,max:[[4,1]],xp:20,desc:'Ein Backhaus mit Steinofen. Hier backst du Brot und Kuchen.'}]},
   {cat:'deko',name:'Deko',items:[
-   {key:'d_kuebel',type:'d_kuebel',time:10,name:'Blumenkübel',price:15,step:0,lv:1,max:[[1,10]],xp:1,desc:'Bunte Blumen im Holzkübel.'},
-   {key:'d_zaun',type:'d_zaun',time:10,name:'Zaunstück',price:8,step:0,lv:1,max:[[1,30]],xp:1,desc:'Weißer Lattenzaun, 3 m lang.'},
-   {key:'d_bank',type:'d_bank',time:10,name:'Gartenbank',price:30,step:0,lv:2,max:[[2,4]],xp:2,desc:'Ein Plätzchen für eine Pause.'},
-   {key:'d_heu',type:'d_heu',time:10,name:'Heuballen',price:20,step:0,lv:2,max:[[2,6]],xp:1,desc:'Riecht nach Sommer.'},
-   {key:'d_laterne',type:'d_laterne',time:10,name:'Laterne',price:45,step:0,lv:3,max:[[3,8]],xp:2,desc:'Leuchtet abends warm.'},
-   {key:'d_vogelhaus',type:'d_vogelhaus',time:10,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:2,desc:'Für Meisen und Spatzen.'},
-   {key:'d_lavendel',type:'d_lavendel',time:10,name:'Lavendeltöpfe',price:25,step:0,lv:2,max:[[2,6]],xp:1,desc:'Drei Tontöpfe mit Lavendel und Klee.'},
-   {key:'d_geraet',type:'d_geraet',time:10,name:'Gerätezaun',price:40,step:0,lv:3,max:[[3,3]],xp:2,desc:'Schaufel, Harke und Hacke griffbereit.'},
-   {key:'d_sitz',type:'d_sitz',time:10,name:'Hockerrunde',price:60,step:0,lv:5,max:[[5,3]],xp:2,desc:'Drei Hocker um eine Kiste, für den Kaffee mit Nachbarn.'},
-   {key:'d_karre',type:'d_karre',time:10,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:3,desc:'Jede Jahreszeit anders beladen.'}]}];
+   {key:'d_kuebel',type:'d_kuebel',time:0,name:'Blumenkübel',price:15,step:0,lv:1,max:[[1,10]],xp:1,desc:'Bunte Blumen im Holzkübel.'},
+   {key:'d_zaun',type:'d_zaun',time:0,name:'Zaunstück',price:8,step:0,lv:1,max:[[1,30]],xp:1,desc:'Weißer Lattenzaun, 3 m lang.'},
+   {key:'d_bank',type:'d_bank',time:0,name:'Gartenbank',price:30,step:0,lv:2,max:[[2,4]],xp:2,desc:'Ein Plätzchen für eine Pause.'},
+   {key:'d_heu',type:'d_heu',time:0,name:'Heuballen',price:20,step:0,lv:2,max:[[2,6]],xp:1,desc:'Riecht nach Sommer.'},
+   {key:'d_laterne',type:'d_laterne',time:0,name:'Laterne',price:45,step:0,lv:3,max:[[3,8]],xp:2,desc:'Leuchtet abends warm.'},
+   {key:'d_vogelhaus',type:'d_vogelhaus',time:0,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:2,desc:'Für Meisen und Spatzen.'},
+   {key:'d_lavendel',type:'d_lavendel',time:0,name:'Lavendeltöpfe',price:25,step:0,lv:2,max:[[2,6]],xp:1,desc:'Drei Tontöpfe mit Lavendel und Klee.'},
+   {key:'d_geraet',type:'d_geraet',time:0,name:'Gerätezaun',price:40,step:0,lv:3,max:[[3,3]],xp:2,desc:'Schaufel, Harke und Hacke griffbereit.'},
+   {key:'d_sitz',type:'d_sitz',time:0,name:'Hockerrunde',price:60,step:0,lv:5,max:[[5,3]],xp:2,desc:'Drei Hocker um eine Kiste, für den Kaffee mit Nachbarn.'},
+   {key:'d_karre',type:'d_karre',time:0,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:3,desc:'Jede Jahreszeit anders beladen.'}]}];
  const placeGap=.4;
  // Bauzeit für Ausbaustufen in s (★2, ★3, ★4, ★5) – das Objekt bleibt währenddessen nutzbar
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
@@ -5587,7 +5588,9 @@ function npcFace(p){const sp=p.spot,act=p.act;
  if(act==='arbeiten'||sp==='feld'){let best=null,bd=6;for(const o of objList()){if(o.area!==p.area||o.type==='weg')continue;const d=Math.hypot(o.x-p.x,o.z-p.z)-Math.max(o.w,o.d)/2;if(d<bd){bd=d;best=o}}
   if(best)return Math.atan2(best.x-p.x,best.z-p.z)}
  if(p.face!=null)return p.face;const s=LAYOUT.spots[sp];return s&&s.face!=null?s.face:null}
-function npcSpread(N,face){let k=0;for(const O of NPCS){if(O===N||O.mode==='gone'||O.mode==='exit1'||O.mode==='exit2')continue;if(O.idx<N.idx&&O.tarea===N.tarea&&Math.hypot(O.tx-N.tx,O.tz-N.tz)<.8*CFG.scale)k++}
+function npcSpread(N,face){const P=LAYOUT.spots[N.plan&&N.plan.spot],L=P&&P.plaetze;
+ if(L){const q=L.find(q=>!NPCS.some(O=>O!==N&&O.mode!=='gone'&&O.mode!=='exit1'&&O.mode!=='exit2'&&O.tarea===N.tarea&&Math.hypot(O.tx-q[0],O.tz-q[1])<.8*CFG.scale))||L[0];N.tx=q[0];N.tz=q[1];N.faceYaw=q[2];return}
+ let k=0;for(const O of NPCS){if(O===N||O.mode==='gone'||O.mode==='exit1'||O.mode==='exit2')continue;if(O.idx<N.idx&&O.tarea===N.tarea&&Math.hypot(O.tx-N.tx,O.tz-N.tz)<.8*CFG.scale)k++}
  if(!k)return;const side=(k%2?1:-1)*Math.ceil(k/2)*.8*CFG.scale,f=face||0;N.tx+=Math.cos(f)*side;N.tz-=Math.sin(f)*side}
 // Tätigkeiten, bei denen die Figur nicht zu sehen ist (zu Hause): zur Haustür tuer_<id> gehen und im Haus verschwinden
 const AWAY={weg:1,zuhause:1,schlafen:1,drinnen:1,daheim:1,haus:1};
@@ -6634,7 +6637,9 @@ const GAME=(()=>{
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
   rot=ROT(rot);const c=canPlace(key,x,z,rot);if(!c.ok)return{ok:false,msg:c.why};
   S.coins-=e.price;const id='p'+(S.pseq++),p={id,key,x:r1(+x),z:r1(+z),rot};S.placed.push(p);
-  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);syncState(o);refresh(id,true);
+  const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);
+  if(key.slice(0,2)==='d_'){so.st='ok';so.bs=so.be=0;count('gebaut',1)}   // Deko steht sofort, ohne Baustelle
+  syncState(o);refresh(id,true);
   count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0);
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
@@ -8404,10 +8409,11 @@ const LIFE=(()=>{
   for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
   MT.instanceMatrix.needsUpdate=true;if(MT.instanceColor)MT.instanceColor.needsUpdate=true;
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
-  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900||k>4){hideBird(k);continue}
+  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain&&t.season!=='winter'){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
+  for(let k=0;k<NV;k++){if(bird.t>-900||k>4||t.season==='winter'){hideBird(k);continue}   // im Winter sind keine Zugvögel unterwegs
+  
    const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
-   const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,t.season==='winter'?0x55555c:0xd8d2c4,kd,0,0)}
+   const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,0xd8d2c4,kd,0,0)}
   if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(25,45):t.season==='fruehling'?rnd(40,70):rnd(80,140)}
   // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
   sw.forEach((s,n)=>{const k=NV+n;if(n>1||!day||rain||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
