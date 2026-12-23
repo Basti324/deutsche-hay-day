@@ -181,11 +181,9 @@
  <div id="floats" aria-hidden="true"></div>
 
  <header id="hudL" class="hud">
-  <div class="tile t-en" title="Energie"><svg class="ic t-bolt"><use href="#i-energie"/></svg><span class="bar en-bar"><i id="en-fill"></i><b id="en-txt">70/70</b></span></div>
-  <div class="hrow">
-   <div class="tile t-clock" title="Uhrzeit und Wetter"><svg class="ic t-wx" id="wx-ic"><use href="#w-schnee"/></svg><span class="clk"><b id="clk-time">07:00</b><small id="clk-year">Jahr 1</small></span><small class="clk-date" id="clk-date">1. Dezember · Schnee</small></div>
-   <div class="tile t-lv" title="Level"><span class="lv-top"><svg class="ic"><use href="#i-stern"/></svg><b id="lv-txt">Lv 1</b></span><span class="bar xp-bar"><i id="xp-fill"></i></span></div>
-  </div>
+  <div class="hx"><button type="button" class="hx-l t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="ic hx-m" id="hx-m"></span><span class="hx-b xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b><em>XP</em></span></button>
+   <button type="button" class="hx-e" id="hb-en" aria-label="Energie"><span class="hx-b en-bar"><i id="en-fill"></i><svg class="ic"><use href="#i-blitz"/></svg><b id="en-txt"></b></span><span class="hx-p" aria-hidden="true">+</span></button>
+   <button type="button" class="hx-u" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><svg class="hx-la" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true"><path id="uh-l1" d="M0 31c30-9 62-8 96-3s78 5 124-5v17H0z"/><path id="uh-l2" d="M0 36c44-7 92-4 130-1s62 0 90-4v9H0z"/></svg><svg class="ic hx-w" id="wx-ic"><use href="#w-sonne"/></svg><b id="clk-time"></b><small id="clk-date"></small></button></div>
   <div class="flags" id="flags" role="group" aria-label="Tagesaufgaben"></div>
   <button type="button" class="tile t-adm" id="btn-adm" hidden aria-expanded="false"><svg class="ic"><use href="#i-hammer"/></svg><b>Testhof</b></button>
   <button type="button" class="tile t-story" id="story" hidden aria-label="Geschichte: aktuelle Aufgabe"><svg class="ic"><use href="#i-buch"/></svg><span class="st-in"><small id="st-chap"></small><b id="st-task"></b><span class="bar st-bar"><i id="st-fill"></i></span></span></button>

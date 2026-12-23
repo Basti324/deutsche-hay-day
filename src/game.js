@@ -370,10 +370,11 @@ const GAME=(()=>{
  // Im Winter wächst nichts, das nächste kommt dann am ersten Frühlingstag.
  const KRAUT=/^(unkraut|distel|busch1)$/,TAG=1440e3;
  function krautN(){let n=S.nach.L.length;if(WORLD.hindernisse)for(const id of WORLD.hindernisse()){const h=WORLD.hindernis(id);if(h&&!h.nach&&KRAUT.test(h.art))n++}return n}
- function nachTick(t){const N=S.nach,P=DATA.wild.nachStunden*36e5;if(!N||!(ADMIN||S.wild)||typeof WORLD==='undefined'||!WORLD.nachPlatz||WORLD.nachBereit&&!WORLD.nachBereit())return;if(!N.t||N.t>t+P*20){N.t=t+P;return}if(t>=N.t)nachWachsen(t)}
- // holt alles nach, was seit N.t gewachsen wäre
- function nachWachsen(t){const N=S.nach,W=DATA.wild,P=W.nachStunden*36e5;let z=N.t,voll=krautN(),neu=0;const heute=CORE.time(t).dayIndex,winter=z=>CORE.seasonOf(heute-Math.round((t-z)/TAG))==='winter';while(z<=t){if(voll>=W.nachMax){z=t+P;break}if(winter(z)){z+=TAG;continue}if(nachHer(z)){voll++;neu++}z+=P}
-  N.t=z;markDirty();if(neu)emit('nach',{id:N.L[N.L.length-1].id,n:neu});return neu}
+ function nachTick(t){const N=S.nach,P=DATA.wild.nachStunden*36e5;if(!N||typeof WORLD==='undefined'||!WORLD.nachPlatz||WORLD.nachBereit&&!WORLD.nachBereit())return;if(!N.t||N.t>t+P*20){N.t=t+P;return}if(t>=N.t)nachWachsen(t)}
+ // holt alles nach, was seit N.t gewachsen wäre. Was in den Winter fällt, wartet auf den ersten Frühlingstag
+ function nachWachsen(t){const N=S.nach,W=DATA.wild,P=W.nachStunden*36e5,heute=CORE.time(t).dayIndex;let z=N.t,voll=-1,neu=0;
+  while(z<=t){let ab=z;while(ab<=t&&CORE.seasonOf(heute-Math.round((t-ab)/TAG))==='winter')ab+=TAG;if(ab>t)break;if(voll<0)voll=krautN();if(voll>=W.nachMax){z=t+P;break}if(nachHer(ab)){voll++;neu++}z+=P}
+  if(z!==N.t){N.t=z;markDirty()}if(neu)emit('nach',{id:N.L[N.L.length-1].id,n:neu});return neu}
  // Fast die Hälfte wächst neben vorhandenem Unkraut, so entstehen mit der Zeit zugewucherte Ecken
  function nachHer(t){const N=S.nach,p=WORLD.nachPlatz(N.L.length&&Math.random()<.45?pick(N.L):null);if(!p)return false;const w=Math.random(),art=w<.66?'unkraut':w<.8?'distel':'busch1';N.L.push({id:'hi:'+art+':n'+(++N.n),art,x:p.x,z:p.z,t});return true}
 
@@ -1247,7 +1248,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  const admin={
   xp(n,ort){if(ADMIN)addXp(n,ort)},
   // zeigt, wie der aufgeräumte Hof nach so vielen Tagen ohne Spielen aussieht (0 = frisch aufgeräumt)
-  nachSim(tage){const t=now();S.nach.L=[];S.nach.t=t+(1/3-tage)*864e5;const n=tage?nachWachsen(t):0;if(!n){S.nach.t=t+288e5;emit('nach',{n:0})}save();return n},
+  nachSim(tage){const t=now();S.nach.L=[];S.nach.t=t-(tage*3-1)*288e5;const n=tage?nachWachsen(t):0;if(!n){S.nach.t=t+288e5;emit('nach',{n:0})}save();return n},
   season(z){const t=CORE.time();if(t.season===z)return;let d=t.dayIndex+1;while(CORE.seasonOf(d)!==z)d++;jump((d+12-t.dayIndex)*1440*1000)},
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},

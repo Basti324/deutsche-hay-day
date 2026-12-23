@@ -316,8 +316,8 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
   S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=600e3;G.update(.6);ok(S1.nach.L.length===0,'nach 10 Minuten wächst noch nichts');
-  const w1=wie(1),w3=wie(3),w7=wie(7),w60=wie(60);ok(w1>=1&&w1<=3&&w3>w1&&w3<=9&&w7>=12&&w7<=21&&w60===45,`Unkraut nach 1, 3, 7 und 60 Tagen: ${w1}, ${w3}, ${w7}, ${w60}`);
-  {const L=S1.nach.L;ok(L.every((q,i)=>!i||q.t>L[i-1].t)&&L.every(q=>E1.CORE.time(q.t).season!=='winter'),'im Winter ist nichts gewachsen')}
+  const w1=wie(1),w3=wie(3),w7=wie(7),w60=wie(60);ok(w1===3&&w3===9&&w7===21&&w60===45,`Unkraut nach 1, 3, 7 und 60 Tagen: ${w1}, ${w3}, ${w7}, ${w60}`);
+  {const L=S1.nach.L;ok(L.every((q,i)=>!i||q.t>L[i-1].t-1440e3*2)&&L.every(q=>E1.CORE.time(q.t).season!=='winter'),'im Winter ist nichts gewachsen')}
   const n0=S1.wild.weg.length;G.geraeumt({...S1.nach.L[0]});ok(S1.nach.L.length===44&&S1.wild.weg.length===n0,'Nachgewachsenes verschwindet wieder');
   G.dev.save();const E2=boot(st);await E2.GAME.init(null,'probe');ok(E2.GAME.wild&&E2.GAME.S.wild.weg.length===n0&&E2.GAME.objects().filter(o=>o.type==='feld').length===1&&!E2.GAME.view('beet'),'Probe bleibt gespeichert');
   const E3=boot(st);await E3.GAME.init();ok(!E3.GAME.wild&&E3.GAME.objects().filter(o=>o.type==='feld').length===3&&!E3.GAME.view('beet')&&!E3.GAME.view('brunnen'),'normales Spiel unberührt: drei Felder, kein Beet, kein Brunnen')}

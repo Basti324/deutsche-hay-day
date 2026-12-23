@@ -163,13 +163,13 @@ const UI=(()=>{
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
- function admInit(){if(!GAME.admin)return;leisteInit();body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
+ function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
   b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
    if(k==='zu'){b.click();return}
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
-   if(k==='nach'){rmZu();AN=+v;const n=A.nachSim(AN);WORLD.ueberblick();if(innerWidth<700)b.click();else admRender();toast(AN?`Nach ${AN===1?'1 Tag':AN+' Tagen'} ohne Spielen: ${n} neue Büschel`:'Frisch aufgeräumt: alles Nachgewachsene ist weg');return}
+   if(k==='nach'){rmZu();AN=+v;const n=A.nachSim(AN);WORLD.ueberblick();if(innerWidth<700)b.click();else admRender();toast(AN?`Nach ${AN===1?'1 Tag':AN+' Tagen'} ohne Spielen: ${n} neue Büschel${CORE.time().season==='winter'?'. Im Winter wächst nichts dazu.':''}`:'Frisch aufgeräumt: alles Nachgewachsene ist weg');return}
    if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
    if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
@@ -193,12 +193,11 @@ const UI=(()=>{
  function setW(id,p){const v=(clamp(p,0,1)*100).toFixed(1)+'%';if(H[id+'%']===v)return;H[id+'%']=v;const e=$(id);if(e)e.style.width=v}
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();
-  setTxt('en-txt',fmtN(d.en)+(LEI?' / ':'/')+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',(LEI?'':'Lv ')+q.lv);if(LEI)setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',LEI&&voll(q.lv)?1:q.xp/Math.max(1,q.need))}
+  setTxt('en-txt',fmtN(d.en)+' / '+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
+  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',q.lv);setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',voll(q.lv)?1:q.xp/Math.max(1,q.need))}
   setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
-  const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);if(LEI)leisteTick(t,w);else setTxt('clk-year','Jahr '+t.year);
-  setTxt('clk-date',LEI?t.dateLabel:t.dateLabel+' · '+((CORE.WEATHER_NAME&&CORE.WEATHER_NAME[w])||w));
+  const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);setTxt('clk-date',t.dateLabel);
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
  const wetIc=(w,t)=>t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
  // Tagesaufgaben-Fähnchen
@@ -774,8 +773,8 @@ const UI=(()=>{
   if(r.ok!==false){closeWin();toast(d.to==='wald'?'Auf geht’s ins Geisterholz!':d.to==='dorf'?'Auf nach Hövelkamp!':'Auf geht’s zurück zum Hof!','i-weg')}};
  // --- Tagesaufgaben ---
  /* ---------- OBEN LINKS: LEVEL, ENERGIE, UHR ----------
-    Medaille mit zwei Leisten, darunter die Uhr als kleiner Himmel (vorerst nur im Testhof, wartet auf Abnahme). Jede öffnet ihr eigenes Fenster. */
- let LEI=false;const voll=lv=>!GAME.admin&&lv>=DATA.maxLv;
+    Medaille mit zwei Leisten, darunter die Uhr als kleiner Himmel. Jede öffnet ihr eigenes Fenster. */
+ const voll=lv=>!GAME.admin&&lv>=DATA.maxLv;
  // Level-Medaille: st = 'an' (rot, erreicht) oder 'zu' (grau); band = mit Schriftband „LEVEL“
  let mdNr=0;function medaille(n,st='an',band=true,id=''){const P=st==='zu'?['#cdbfb4','#9d8c84','#746267','#574650']:['#f0665a','#b52c2f','#7d161c','#5a0f14'],g=st==='zu'?['#f1e9da','#cbbda3','#96876f']:['#fff0ae','#f0b63c','#a8650f'],k='md'+(++mdNr);let p='';
   for(let i=0;i<20;i++){const a=i*Math.PI/10;p+=`<circle cx="${(40+33.2*Math.cos(a)).toFixed(1)}" cy="${(40+33.2*Math.sin(a)).toFixed(1)}" r="1.5"/>`}
@@ -783,11 +782,7 @@ const UI=(()=>{
    `<circle cx="40" cy="42.5" r="38" fill="#22121d" opacity=".35"/><circle cx="40" cy="40" r="37.5" fill="url(#${k}g)" stroke="#3a1a16" stroke-width="2.4"/><g fill="#fff" opacity=".55">${p}</g><circle cx="40" cy="40" r="28.8" fill="${P[3]}"/><circle cx="40" cy="40.8" r="26.8" fill="url(#${k}r)"/><path d="M15.5 36a25 25 0 0 1 49 0c-7-7.5-15-10.5-24.5-10.500S22.5 28.5 15.5 36z" fill="#fff" opacity=".2"/>`+
    `<text ${id?`id="${id}" `:''}x="40" y="${band?48.5:51.5}" text-anchor="middle" font-size="${band?31:33}" font-weight="900" fill="#fff" stroke="${P[3]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke" letter-spacing="-.5">${n}</text>`+
    (band?`<path d="M9 60l-5 6 4 7h12V60zM71 60l5 6-4 7H60V60z" fill="#c9892a" stroke="#3a1a16" stroke-width="2" stroke-linejoin="round"/><path d="M13 57.5c17 5.5 37 5.5 54 0v15.500c-17 5.5-37 5.5-54 0z" fill="#fff1cd" stroke="#3a1a16" stroke-width="2.2" stroke-linejoin="round"/><text x="40" y="73.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7d2a1c" letter-spacing=".8">LEVEL</text>`:'')+'</svg>'}
- function leisteInit(){const L=$('hudL');LEI=true;body().classList.add('lei');L.querySelector('.t-en').remove();L.querySelector('.hrow').remove();for(const k in H)delete H[k];
-  L.insertAdjacentHTML('afterbegin',`<div class="hx"><button type="button" class="hx-l t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="ic hx-m">${medaille('1','an',true,'lv-txt')}</span><span class="hx-b xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b><em>XP</em></span></button>`+
-   `<button type="button" class="hx-e" id="hb-en" aria-label="Energie"><span class="hx-b en-bar"><i id="en-fill"></i>${ic('i-blitz')}<b id="en-txt"></b></span><span class="hx-p" aria-hidden="true">+</span></button>`+
-   `<button type="button" class="hx-u" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><svg class="hx-la" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true"><path id="uh-l1" d="M0 31c30-9 62-8 96-3s78 5 124-5v17H0z"/><path id="uh-l2" d="M0 36c44-7 92-4 130-1s62 0 90-4v9H0z"/></svg><svg class="ic hx-w" id="wx-ic"><use href="#w-sonne"/></svg><b id="clk-time"></b><small id="clk-date"></small></button></div>`);
-  $('hb-lv').addEventListener('click',()=>openWin('level'));$('hb-en').addEventListener('click',()=>openWin('energie'));$('hb-uh').addEventListener('click',()=>openWin('uhr'))}
+ function leisteInit(){$('hx-m').innerHTML=medaille('1','an',true,'lv-txt');$('hb-lv').addEventListener('click',()=>openWin('level'));$('hb-en').addEventListener('click',()=>openWin('energie'));$('hb-uh').addEventListener('click',()=>openWin('uhr'))}
  // Himmel und Wiese je nach Tageszeit, Wetter und Jahreszeit (Uhr und Fenster)
  const himmel=(t,w)=>t.isNight?['#141f45','#33487f']:/regen|schnee|hagel|nebel/.test(w)?['#7f95a8','#c9d4da']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ffa873']:['#4fb0ea','#c9ecf7'];
  const wiese=t=>t.isNight?{winter:['#6f86b5','#8ba0c8']}[t.season]||['#24406b','#1a3156']:{winter:['#dce8f2','#f6fafd'],fruehling:['#8fd05f','#66b040'],sommer:['#7fbf56','#5da23f'],herbst:['#d0a146','#a9772f']}[t.season];
@@ -818,25 +813,23 @@ const UI=(()=>{
    (K.length?`<div class="lv-g">${K.map(x=>`<div class="${x.t[1]}"><span class="lv-bi">${ic(x.i)}</span><b>${esc(x.n)}</b>${x.t[0]?`<small>${esc(x.t[0])}</small>`:''}</div>`).join('')}</div>`:'<div class="lv-leer">Für dieses Level denken wir uns noch etwas aus.</div>')+
    (st.length?`<div class="lv-u"><span>Neue Ausbaustufen</span>${st.map(x=>`<i title="${esc(x.titel)}, Stufe ${x.n}">${ic(x.i)}<b>${x.n}</b></i>`).join('')}</div>`:'')+
    (n>1?`<div class="lv-r"><span>Belohnung</span><b>${ic('i-taler')}${r.taler}</b><b>${ic('i-blitz')}${r.energie}</b><b>${ic('i-diamant')}2</b></div>`:'')+'</div>'}
- function lvStand(st){const h=hud();if(!GAME.admin)return{lv:h.lv,xp:Math.floor(h.xp),need:h.need};const lv=st.lv||(st.lv=7),need=G('xpBedarf',lv);return{lv,need,xp:Math.floor(need*.62)}}
- WINS.level=(a,st)=>{const{lv,xp,need}=lvStand(st),ende=lv>=DATA.maxLv;if(!st.n)st.n=Math.min(lv+1,DATA.maxLv);if(st.sicht!==lv){st.sicht=lv;st.neu=1}setTimeout(lvSchau,0);
+ function lvStand(){const h=hud();return{lv:h.lv,xp:Math.floor(h.xp),need:h.need}}
+ WINS.level=(a,st)=>{const{lv,xp,need}=lvStand(),ende=lv>=DATA.maxLv;if(!st.n)st.n=Math.min(lv+1,DATA.maxLv);if(st.sicht!==lv){st.sicht=lv;st.neu=1}setTimeout(lvSchau,0);
   return{title:'Dein Level',icon:ic('i-stern'),cls:'mid lvw',
    body:`<div class="lv-k">${medaille(lv)}<div>${ende?'<p>Du hast das höchste Level erreicht!</p>':`<p>Noch <b>${fmtN(need-xp)} XP</b> bis Level ${lv+1}</p>`}<span class="gb xp"><i style="width:${ende?100:(clamp(xp/need,0,1)*100).toFixed(1)}%"></i><b>${ende?'Geschafft':`${fmtN(xp)} / ${fmtN(need)}`}</b></span></div></div>`+
-    lvWeg(lv,st.n)+`<div id="lv-info">${lvInfo(st.n,lv,need-xp)}</div>`+
-    (GAME.admin?`<div class="lv-tst"><small>Testhof: so tun, als wäre ich auf Level</small><button type="button" class="btn-c" data-a="lvt" data-d="-1" aria-label="Ein Level weniger">−</button><b>${lv}</b><button type="button" class="btn-c" data-a="lvt" data-d="1" aria-label="Ein Level mehr">+</button></div>`:'')}};
+    lvWeg(lv,st.n)+`<div id="lv-info">${lvInfo(st.n,lv,need-xp)}</div>`}};
  // Beim Öffnen steht das eigene Level in der Mitte; am PC kann man den Weg mit der Maus ziehen
  function lvSchau(){const b=$('lw');if(!b||!WN||WN.kind!=='level')return;const st=WN.st;if(st.neu){st.neu=0;st.sx=LX(Math.min(st.sicht+.5,DATA.maxLv))-b.clientWidth/2}b.scrollLeft=st.sx||0;b.onscroll=()=>{if(WN)WN.st.sx=b.scrollLeft};
   b.onpointerdown=e=>{if(e.pointerType!=='mouse')return;const x0=e.clientX,s0=b.scrollLeft;let z=0;const mv=q=>{const d=q.clientX-x0;if(Math.abs(d)>5)z=1;if(z)b.scrollLeft=s0-d},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(z){U.lwZug=1;setTimeout(()=>{U.lwZug=0},60)}};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
   b.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){b.scrollLeft+=e.deltaY;e.preventDefault()}}}
- ACT.lvsel=d=>{if(U.lwZug)return;const st=WN.st,{lv,xp,need}=lvStand(st);st.n=+d.n;for(const e of document.querySelectorAll('.lp-n'))e.classList.toggle('an',+e.dataset.n===st.n);$('lv-info').innerHTML=lvInfo(st.n,lv,need-xp)};
+ ACT.lvsel=d=>{if(U.lwZug)return;const st=WN.st,{lv,xp,need}=lvStand();st.n=+d.n;for(const e of document.querySelectorAll('.lp-n'))e.classList.toggle('an',+e.dataset.n===st.n);$('lv-info').innerHTML=lvInfo(st.n,lv,need-xp)};
  ACT.lvschub=d=>{const b=$('lw');if(b)b.scrollBy({left:d.d*b.clientWidth*.7,behavior:'smooth'})};
- ACT.lvt=d=>{WN.st.lv=clamp(WN.st.lv+(+d.d),1,DATA.maxLv);WN.st.n=0;renderWin(false)};
 
  // --- Energie: großer Balken, darunter vier Wege als Bildkarten und wie viel hineinpasst ---
  const EB={schlaf:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#1d2b5c"/><circle cx="118" cy="24" r="22" fill="#fff" opacity=".1"/><path d="M122 10a14 14 0 1 0 9 19.500A12 12 0 0 1 122 10z" fill="#ffe9a0"/><g fill="#fff"><circle cx="24" cy="14" r="1.5"/><circle cx="52" cy="24" r="1.1"/><circle cx="78" cy="10" r="1.5"/><circle cx="148" cy="46" r="1.2"/><circle cx="14" cy="38" r="1"/></g><path d="M0 60c30-10 60-8 90-3s50 2 70-3v22H0z" fill="#2c4a5e"/><path d="M34 62V44l19-14 19 14v18z" fill="#5b3a34"/><path d="M29 47l24-19 24 19-4 4-20-15-20 15z" fill="#8f3330"/><path d="M47 62V50h12v12z" fill="#ffd36b"/><text x="80" y="38" font-size="15" font-weight="900" fill="#fff">z</text><text x="90" y="29" font-size="11" font-weight="900" fill="#fff" opacity=".8">z</text></svg>',
   gem:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#bfe6f7"/><g stroke="#fff" stroke-width="9" opacity=".5"><path d="M80 40L10-20M80 40L50-30M80 40L110-30M80 40L150-20M80 40L-20 30M80 40L180 30M80 40L-10 90M80 40L170 90"/></g><use href="#i-diamant" x="54" y="11" width="52" height="52"/><use href="#i-diamant" x="33" y="37" width="28" height="28"/><use href="#i-diamant" x="100" y="36" width="29" height="29"/></svg>',
   werb:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#e3d3ef"/><ellipse cx="80" cy="69" rx="50" ry="5" fill="#000" opacity=".12"/><path d="M68 9l12 11L95 7" fill="none" stroke="#4b2a1c" stroke-width="3" stroke-linecap="round"/><rect x="44" y="18" width="72" height="47" rx="9" fill="#b7793f" stroke="#4b2a1c" stroke-width="2.5"/><rect x="51" y="24" width="46" height="35" rx="7" fill="#fdf6e4" stroke="#4b2a1c" stroke-width="2"/><path d="M68 32.500v18l15-9z" fill="#c23b32" stroke="#4b2a1c" stroke-width="2" stroke-linejoin="round"/><circle cx="106.5" cy="32" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="106.5" cy="43" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><path d="M103 53h7" stroke="#4b2a1c" stroke-width="2.2" stroke-linecap="round"/></svg>'};
- WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},E=DATA.types.haus.energie,s=((GAME.S||{}).obj||{}).haus||{},stufe=objState('haus')==='ok'?s.stars||1:0,lv=lvStand({}).lv;
+ WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},E=DATA.types.haus.energie,s=((GAME.S||{}).obj||{}).haus||{},stufe=objState('haus')==='ok'?s.stars||1:0,lv=hud().lv;
   const k=(b,t,s,f,x='')=>`<div class="ew-c ${x}"><span class="ew-b">${b}</span><b>${t}</b><small>${s}</small>${f}</div>`;
   return{title:'Energie',icon:ic('i-energie'),cls:'mid',
    body:`<div class="lv-k en">${ic('i-blitz','ew-z')}<div><p>${vo?'Alles aufgeladen!':`Dir fehlen <b>${fmtN(e.max-e.cur)}</b>`}</p><span class="gb en"><i style="width:${(clamp(e.cur/Math.max(1,e.max),0,1)*100).toFixed(1)}%"></i><b>${fmtN(e.cur)} / ${fmtN(e.max)}</b></span></div></div>`+
@@ -1246,10 +1239,9 @@ const UI=(()=>{
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
-  admInit();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
+  leisteInit();admInit();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
-  if(!LEI)document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':'Wenn du schläfst, ist deine Energie morgens wieder voll.','i-energie')});
   $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
   $('dock').addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(!b)return;const k=b.dataset.dock;openWin({nachbarn:'nachbarn',karte:'karte',auftraege:'orders',stand:'stall',lager:'lager',shop:'shop'}[k])});
