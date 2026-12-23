@@ -5,7 +5,7 @@
    Objekte: feste aus LAYOUT.objects (teils Ruinen) + vom Spieler platzierte (Startfelder, Shop). GAME.objects() liefert alle.
    view()/marker()/tip() liefern zwischengespeicherte Objekte (2× pro Sekunde neu berechnet, neues Objekt nur bei Änderung). */
 const GAME=(()=>{
- let KEY='hof2-spielstand',ADMIN=false;const DOC='hof2',VER=3,QMAX=6,TICK=.5;
+ let KEY='hof2-spielstand',ADMIN=false;const DOC='hof2',VER=3,QMAX=5,TICK=.5;
  const G={queue:[],sync:'nur auf diesem Gerät'};
  let S=null,acc=0,dirty=false,lastSave=0,ref=null,dbOk=false,dbt=0,writing=false,again=false,running=false,gen=0,fishWait=null,uid=1,tipC=null,
   tipUntil=0,tipPid=null,restored=false,areaHold=false,sOpen=null;
@@ -327,7 +327,7 @@ const GAME=(()=>{
  function repairTick(t){for(const o of OBJS.slice()){const s=S.obj[o.id];if(!s)continue;
   if(s.up&&(ADMIN?!(ADM_UP[o.id]>Date.now()):t>=s.ue))upDone(o,s,t);
   if(o.state!=='bau'||t<s.be)continue;
-  s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');
+  s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');if(TY(o).kind!=='grow')emit('ausbau',{id:o.id,fertig:true});
   if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');if(o.type==='brett')ordersTick(t,false);
    if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp)}
   else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Jetzt fehlen noch ${T.animal} – die gibt es im Shop.`:''));count('gebaut',1);
@@ -429,7 +429,7 @@ const GAME=(()=>{
    a=a||acts.find(x=>x.kind&&check(mkJob(id,x,opts),false).ok)||acts[0];
    if(a.panel){emit('panel',{name:a.panel,id});return{ok:true,panel:a.panel}}
    if(a.kind!=='reparieren'&&locked(o))return fail(`Das wird erst ab Level ${o.lv} freigeschaltet.`)}
-  if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 6 Aufgaben auf einmal.');
+  if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');
   if(G.queue.some(j=>j.id===id))return fail('Das steht schon in der Warteschlange.');
   const j=mkJob(id,a,opts),c=check(j,false);if(!c.ok)return fail(c.msg);
   G.queue.push(j);markDirty();emit('queue');refresh(id,true);run();
@@ -457,6 +457,8 @@ const GAME=(()=>{
    const q=npcXZ(id)||[pl.x,pl.z],a=apos()||{x:q[0],z:q[1]+2};let dx=a.x-q[0],dz=a.z-q[1];const d=Math.hypot(dx,dz);if(d<.01){dx=0;dz=1}else{dx/=d;dz/=d}
    x=q[0]+dx*1.3;z=q[1]+dz*1.3}
   else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
+  // Testhof (wartet auf Abnahme): Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
+  const rand=G.admin&&o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
@@ -466,7 +468,7 @@ const GAME=(()=>{
   if(j.kind==='backen'){take(DATA.recipes[j.rec].in);emit('inv')}
   if(j.kind==='reparieren'){const R=REP(o);S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){S.coins-=j.taler;emit('coins')}
-  j.state='work';emit('queue');emit('job:start',{job:j});markDirty();
+  j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);
   await within(CHARS.avatarDo(j.anim,j.sec),(j.sec+8)*1000);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);
@@ -1164,7 +1166,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function gemCost(id){const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?Math.max(1,Math.ceil(w[1]/60*GEM.perMin)):0}
  function gemSkip(id){const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
   if(gems()<n){toast(`Dafür brauchst du ${n} Diamanten – du hast ${S.gems}.`);return{ok:false,msg:'Zu wenig Diamanten'}}
-  const s=S.obj[o.id];S.gems-=n;if(w[0]==='bau')s.be=t;else if(w[0]==='grow')s.t0=t-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=t;else if(w[0]==='up')s.ue=t;
+  const s=S.obj[o.id],v=t-1000;S.gems-=n;/* eine Sekunde Vorsprung: Bei angehaltener Uhr (Testhof) springt die Zeit je Bild ein paar Tausendstel zurück, sonst blieb es bei „1 s“ stehen */if(w[0]==='bau')s.be=v;else if(w[0]==='grow')s.t0=v-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=v;else if(w[0]==='up')s.ue=v;
   emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
  function gemEnergy(){if(!S)return{ok:false};const M=eMax();if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
   S.gems-=GEM.energy;S.energy=M;S.eAt=now();emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
@@ -1205,10 +1207,10 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
-  ripeAll(){const t=now();for(const o of OBJS){const T=TY(o),s=S.obj[o.id];if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=tierMax(o);s.acc=0;s.last=t}if(T.kind==='ofen'&&s.rec)s.end=t}
+  ripeAll(){const t=now();for(const o of OBJS){const T=TY(o),s=S.obj[o.id];if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=tierMax(o);s.acc=0;s.last=t}if(T.kind==='ofen'&&s.rec)s.end=t-1000}
    refreshAll(false)},
-  repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-1;s.be=t}tick(false)},
-  finishBuild(){const t=now();for(const k in ADM_UP)delete ADM_UP[k];for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
+  repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-2000;s.be=t-1000}tick(false)},
+  finishBuild(){const t=now()-1000;for(const k in ADM_UP)delete ADM_UP[k];for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
   sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
   noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
   visitNow(){if(!S.visit)S.visit={next:0,cur:null};S.visit.cur=null;S.visit.next=0;visitTick(now());return visitor()},
@@ -1227,7 +1229,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

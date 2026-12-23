@@ -176,7 +176,7 @@ const UI=(()=>{
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
    if(k==='wahl'){GAME.save();location.href=location.pathname;return}
    if(k.startsWith('tier:')){if(!CHARS.vorfuehren(k.slice(5),v))q.textContent='Keine wachen Tiere hier';return}
-   if(k==='hour')A.hour(+v);else if(k==='hold')A.hold(!GAME.halt);else{if(k==='leer'&&ED.on)editSet(false);A[k](v)}
+   if(k==='hour')A.hour(+v);else if(k==='hold'){A.hold(!GAME.halt);$('btn-adm').querySelector('b').textContent=GAME.halt?'Uhr steht':'Testhof'}else{if(k==='leer'&&ED.on)editSet(false);A[k](v)}
    admAsk=0;setTimeout(admRender,60)})}
  function boot(){injectPortraits();U.ldP=6;setLd(U.ldP);let ti=Math.floor(Math.random()*TIPS.length);const tt=$('ld-tiptext');if(tt)tt.textContent=TIPS[ti];
   U.ldT=setInterval(()=>{U.ldP+=(93-U.ldP)*.05;setLd(U.ldP)},140);
@@ -532,7 +532,14 @@ const UI=(()=>{
   else if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
   else s=n===1?'Der Rahmen ist zerbrochen, überall wächst Unkraut. Repariert wird daraus dein erstes Feld.':'Hier wird gerade repariert.';
   return{id,state:'ok',title:TB[id][0],status:s,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='hundehuette'&&n===3?[{key:'tb:hund',label:store.get(HDL,null)?'Anderen Hund aussuchen (Test)':'Hund aussuchen (Test)',icon:'i-pfote'}]:[]).concat(id==='brunnen'&&n===3?[{key:'tb:eimer',label:'Eimer hochholen',icon:'i-hand'}]:[])}}
- function tbDo(id,k){if(k==='tb:hund'){openWin('hund');return}if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbSetz(id,+k.slice(3));if(WORLD[TBF[id]]())cardDo();else closeCard();if(id==='hundehuette'&&k==='tb:3'&&!store.get(HDL,null))openWin('hund')}
+ function tbDo(id,k){if(k==='tb:hund'){openWin('hund');return}if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbBau(id,+k.slice(3))}
+ // Reparieren stellt die Baustelle hin, dann kommt die Figur mit dem Holzhammer; „Fertig bauen“: erst hämmern, dann steht es in einer Staubwolke da
+ async function tbBau(id,n){closeCard();if(n===2)tbSetz(id,2);const o=WORLD.bauOrt(id);await hammern('hof',o.x,o.z,Math.max(o.w,o.d)/2+.45,n===3?3.3:2.6);
+  if(n===3&&WORLD[TBF[id]]()===2){tbSetz(id,3);CORE.emit('ausbau',{id,fertig:true,ort:o});if(id==='hundehuette'&&!store.get(HDL,null))setTimeout(()=>{if(!WN)openWin('hund')},1100)}}
+ // hingehen und mit dem Holzhammer arbeiten (nur Testhof, wartet auf Abnahme)
+ async function hammern(area,x,z,r,sek,platz){if(!GAME.admin||RW.id||(GAME.queue&&GAME.queue.length)||CHARS.ort()[2]!==area)return false;const P=platz?{x:platz[0],z:platz[1]}:CHARS.arbeitsPlatz(x,z,r);if(!P)return false;
+  if(P.sprung){CHARS.plopp(P.x,P.z,x,z);await warte(460)}else await CHARS.avatarGo(area,P.x,P.z);const d=CHARS.ort();if(d[2]!==area||Math.hypot(d[0]-P.x,d[1]-P.z)>1.2)return false;
+  return CHARS.avatarDo('bauen',sek,{yaw:Math.atan2(x-d[0],z-d[1])+(platz?1.15:0),hieb:CHARS.hammerSchlag})}
  function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(id==='hundehuette')hdSetz();if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
  // ---- Hindernisse auf dem verlassenen Hof antippen: Blase mit Name und Werkzeug (nur Testhof) ----
  const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>+store.get('hof2-testlv',30)||30;
@@ -545,18 +552,17 @@ const UI=(()=>{
  // Abbauen: Die Figur geht hin, arbeitet mit dem passenden Werkzeug, das Hindernis wackelt bei jedem Treffer und verschwindet dann passend (fällt um, zerbricht, wird herausgezogen …). Mehrere Teile kommen der Reihe nach dran.
  // Art: [Bewegung, Treffer, Geräusch, Krümel, Ende, Abstand der Figur]
  const RA={unkraut:['jaeten',3,'rupf','laub','klein',.95],distel:['reissen',2,'rupf','laub','raus',.85],busch1:['reissen',3,'rupf','laub','raus',1.05],busch:['spalten',3,'axt','laub','klein',1.5],hecke:['spalten',3,'axt','laub','klein',1.5],stumpf:['spalten',3,'axt','holz','klein',1.35],tot:['faellen',3,'axt','holz','fall',1.25],baum:['faellen',3,'axt','holz','fall',1.25],totgross:['saegen',8,'saege','saege','fall',1.3],baumgross:['saegen',8,'saege','saege','fall',1.3],stamm:['spalten',3,'axt','holz','bruch',1.4],stammgross:['saegen',9,'saege','saege','bruch',1.5],
-  stein:['picken',2,'pick','stein','klein',1.2],fels:['picken',3,'pick','stein','klein',1.45],felsen:['picken',4,'pick','stein','klein',1.8],zaun:['spalten',3,'axt','holz','bruch',1.3],schuppen:['saegen',9,'saege','saege','bruch',2.5],schrott:['spalten',3,'axt','holz','bruch',1.6],tuempel:['schaufeln',4,'schaufel','erde','platt',2.2],see:['schaufeln',6,'schaufel','erde','platt',0],tor:['tragen',1,'heben','holz','heben',1.2],schild:['tragen',1,'heben','holz','heben',1.1],leine:['tragen',1,'heben','holz','heben',1.1],pflug:['tragen',1,'heben','erde','heben',1.2],scheuche:['tragen',1,'heben','laub','heben',1.1],pfuetze:['huepfen',2,'platsch','wasser','weg',1.5]};
+  stein:['picken',2,'pick','stein','klein',1.2],fels:['picken',3,'pick','stein','klein',1.45],felsen:['picken',4,'pick','stein','klein',1.8],zaun:['spalten',3,'axt','holz','bruch',1.3],schuppen:['saegen',9,'saege','saege','bruch',2.5],schrott:['spalten',3,'axt','holz','bruch',1.6],tuempel:['schaufeln',4,'schaufel','erde','platt',2.2],see:['schaufeln',6,'schaufel','erde','platt',0],tor:['tragen',1,'heben','holz','heben',1.2],schild:['tragen',1,'heben','holz','heben',1.1],leine:['tragen',1,'heben','holz','heben',1.1],pflug:['tragen',1,'heben','erde','heben',1.2],scheuche:['tragen',1,'heben','laub','heben',1.1],pfuetze:['wischen',5,'wisch','wasser','weg',1.15]};
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
  const lauf=(sek,fn)=>new Promise(res=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/sek/1000);fn(u);u<1?requestAnimationFrame(q):res()};requestAnimationFrame(q)});
- function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;RW.L.push(id);if(!RW.id)rmLos()}
+ function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);if(!RW.id)rmLos()}
  async function rmLos(){while(RW.L.length){const id=RW.id=RW.L.shift();let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0}}
  async function rmEins(id){const h=WORLD.hindernis(id);if(!h)return true;if(h.zeug&&zgN(h.zeug)<1)return false;const[anim,n,ton,art,ende,ab]=RA[h.art],r=h.art==='see'?h.r+1.1:ab;
   // hingehen; was ringsum zugewachsen ist, erreicht die Figur mit einem „Plopp“
   const von=CHARS.ort(),P=CHARS.arbeitsPlatz(h.x,h.z,r);if(P){if(P.sprung)CHARS.plopp(P.x,P.z,h.x,h.z);else await CHARS.avatarGo('hof',P.x,P.z);if(P.sprung)await warte(460)}const da=CHARS.ort();if(da[2]!=='hof'||!P||Math.hypot(da[0]-P.x,da[1]-P.z)>1.2)return false;
   const dx=h.x-da[0],dz=h.z-da[1],d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,yaw=Math.atan2(dx,dz),rand=Math.max(0,d-Math.min(h.r*.7,1.1)),hx=da[0]+ux*rand,hz=da[1]+uz*rand,klein=ende==='klein'||ende==='platt',hoch=/faellen|saegen/.test(anim)?.9:.35;let g=1,ruck=0;
-  const zu=anim==='huepfen'?[h.x,h.z]:null;
-  const ok=await CHARS.avatarDo(anim,CHARS.taktDauer(anim,n),{yaw,zu,hieb:i=>{laut(ton);const x=art==='wasser'?h.x:hx,z=art==='wasser'?h.z:hz;CHARS.staub(x,z,art==='wasser'?h.r*.8:.35,art==='wasser'?18:art==='saege'?4:7,art,art==='wasser'?.1:hoch);
+  const ok=await CHARS.avatarDo(anim,CHARS.taktDauer(anim,n),{yaw,hieb:i=>{laut(ton);const x=art==='wasser'?h.x:hx,z=art==='wasser'?h.z:hz;CHARS.staub(x,z,art==='wasser'?h.r*.8:.35,art==='wasser'?7:art==='saege'?4:7,art,art==='wasser'?.1:hoch);
    if(anim==='schaufeln'){CHARS.staub(h.x-ux*h.r*.4,h.z-uz*h.r*.4,h.r*.6,8,'erde',.7);if(h.art==='see')WORLD.seeFuell(id,i/n)}
    const g0=g;g=ende==='weg'?1-i/n:klein?1-.62*i/n:1;const nr=++RW.nr,st=ende==='weg'||anim==='schaufeln'?0:anim==='saegen'?.012:.05;lauf(.3,u=>{if(RW.nr!==nr||RW.id!==id)return;const w=st*Math.sin(u*22)*(1-u),k=g0+(g-g0)*Math.min(1,u*2.5);WORLD.hindForm(id,ende==='platt'?{sy:k}:{s:Math.max(.02,k),kipp:w,ax:uz,az:-ux})})}});
   if(!ok)return false;if(h.art==='see')WORLD.seeFuell(id,1);
@@ -1085,7 +1091,7 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   on('pick',onPick);on('ground',e=>{rmZu();if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
   on('ghost:move',e=>{if(ED.P&&e)placeMoveTo(+e.x,+e.z)});
   on('objs',e=>{OB.map=null;U.ids=null;const rm=(e&&e.removed)||[];if(CD&&rm.includes(CD.id))closeCard();if(ED.P&&ED.P.id&&rm.includes(ED.P.id))placeEnd();markerData();refreshWin('shop','lager')});on('obj',d=>{if(CD&&d&&d.id===CD.id)cardRefresh()});
-  on('queue',()=>{renderQueue();zoneRefresh();if(CD)cardRefresh()});on('job:start',d=>{const j=d&&d.job;if(j)U.job={uid:j.uid,t0:now()};renderQueue()});
+  on('queue',()=>{renderQueue();zoneRefresh();if(CD)cardRefresh()});on('ausbau',e=>{if(!e||!GAME.admin)return;if(e.fertig){if(U.ham===e.id){U.ham=null;CHARS.avatarStop()}return}const o=GAME.objects().find(q=>q.id===e.id);if(!o)return;const s=o.stand||[o.x,o.z+o.d/2+.8];U.ham=e.id;hammern(o.area,o.x,o.z,0,6,s).then(()=>{if(U.ham===e.id)U.ham=null})});on('job:start',d=>{const j=d&&d.job;if(j)U.job={uid:j.uid,t0:now()};renderQueue()});
   on('job:done',()=>{U.job=null});
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
