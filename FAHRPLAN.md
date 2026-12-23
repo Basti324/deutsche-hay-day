@@ -224,6 +224,9 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 17. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 18. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
 
+## Wenn Bastian weg ist (erst anfangen, wenn Bastian sagt, dass jetzt Zeit dafür ist)
+- [ ] **Hagel neu gestalten** (23.12.): Aussehen und Animation komplett neu. Bastian überlegt sich dazu noch etwas, vorher danach fragen. Bis dahin bleibt der Hagel, wie er ist.
+
 ## Namen zum Zustimmen (nur Bastian hakt ab)
 - [ ] Trüffelschweinehof (vorher Trüffelgehege; 22.12.: „Trüffelschweine“ soll komplett im Namen vorkommen)
 - [ ] Hofname: gibt es noch nicht, soll man selbst eingeben
