@@ -329,19 +329,21 @@ const GAME=(()=>{
   if(o.state!=='bau'||t<s.be)continue;
   s.st='ok';syncState(o);float(o.id,'Fertig!','hammer');if(TY(o).kind!=='grow')emit('ausbau',{id:o.id,fertig:true});
   if(o.ruin){const R=REP(o);toast(R.done);count('repariert',1);if(o.type==='lager')emit('inv');if(o.type==='brett')ordersTick(t,false);
-   if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp)}
+   if(o.type==='bruecke')for(const id of NPCIDS())addPts(id,1);addXp(R.xp,o.id)}
   else{const T=TY(o);toast(`${title(o)} ist fertig!`+(T.kind==='tier'?` Jetzt fehlen noch ${T.animal} – die gibt es im Shop.`:''));count('gebaut',1);
    if(T.kind==='tier'){s.ready=0;s.acc=0;s.last=t}if(T.kind==='grow'&&o.type!=='feld')s.t0=t}
   refresh(o.id,false);markDirty();save()}}
  function upDone(o,s,t){const T=TY(o);weiter(o,s,t);s.stars=s.up;s.up=0;s.ub=s.ue=0;
   if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(t,false);
-  toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(5*s.stars);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
+  toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(5*s.stars,o.id);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
 
  /* ---------- ERFAHRUNG & LEVEL ---------- */
- const xpNeed=lv=>DATA.next[lv]||DATA.next[DATA.next.length-1];
- function addXp(n){if(!n||!S)return;S.xp+=n;emit('xp');
+ const xpNeed=lv=>ADMIN&&lv>=DATA.maxLv?120:   // Testhof: kleine Leiste, damit man sie wachsen sieht
+  DATA.next[lv]||DATA.next[DATA.next.length-1];
+ // ort = Objekt-Id oder [x,y,z]: Im Testhof (wartet auf Abnahme) fliegt die Erfahrung von dort als Sterne in die Leiste
+ function addXp(n,ort){if(!n||!S)return;if(ADMIN){const p=typeof ort==='string'?fpos(ort):ort?{x:ort[0],y:ort[1],z:ort[2]}:{};emit('xpflug',{n,x:p.x,y:p.y,z:p.z})}S.xp+=n;emit('xp');
   while(S.lv<DATA.maxLv&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;levelUp(S.lv)}
-  if(S.lv>=DATA.maxLv)S.xp=Math.min(S.xp,xpNeed(S.lv))}
+  if(S.lv>=DATA.maxLv)S.xp=ADMIN?S.xp%xpNeed(S.lv):Math.min(S.xp,xpNeed(S.lv))}
  const maxOf=(it,lv)=>{if(ADMIN)return 99;let m=0;for(const[l,n]of it.max)if(lv>=l)m=n;return m};
  function unlock(lv){const t=now(),a=[],add=x=>{if(!a.includes(x))a.push(x)};
   for(const o of OBJS)if(!o.movable&&!o.ruin&&(o.lv||1)===lv){const s=S.obj[o.id],T=TY(o);
@@ -364,9 +366,9 @@ const GAME=(()=>{
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
     const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
-    return[{key:T.act||'ernten',label:'Zur Warteschlange',job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
-   case'tier':return[{key:T.act||'sammeln',label:'Zur Warteschlange',job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
-   case'angel':return[{key:T.act||'angeln',label:'Zur Warteschlange',job:'Angeln',kind:'angeln',anim:T.anim,sec:T.sec,energy:T.energy,item:'fisch',n:1,icon:'fisch'}];
+    return[{key:T.act||'ernten',label:T.verb[0].toUpperCase()+T.verb.slice(1),job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
+   case'tier':return[{key:T.act||'sammeln',label:T.job,job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
+   case'angel':return[{key:T.act||'angeln',label:'Angeln',job:'Angeln',kind:'angeln',anim:T.anim,sec:T.sec,energy:T.energy,item:'fisch',n:1,icon:'fisch'}];
    case'ofen':{if(s.rec){const r=DATA.recipes[s.rec];return[{key:'holen',label:'Herausholen',job:r.name+' herausholen',kind:'holen',anim:'backen',sec:1.4,energy:0,item:r.item,n:r.out+T.add[s.stars-1],icon:r.item,rec:s.rec}]}
     return Object.keys(DATA.recipes).map(k=>{const r=DATA.recipes[k];
      return{key:'backen:'+k,label:r.name+' backen',job:r.name+' backen',kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
@@ -457,8 +459,8 @@ const GAME=(()=>{
    const q=npcXZ(id)||[pl.x,pl.z],a=apos()||{x:q[0],z:q[1]+2};let dx=a.x-q[0],dz=a.z-q[1];const d=Math.hypot(dx,dz);if(d<.01){dx=0;dz=1}else{dx/=d;dz/=d}
    x=q[0]+dx*1.3;z=q[1]+dz*1.3}
   else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
-  // Testhof (wartet auf Abnahme): Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
-  const rand=G.admin&&o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
+  // Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
+  const rand=o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
   // Testhof (wartet auf Abnahme): Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
   const stk=G.admin&&o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
@@ -466,12 +468,13 @@ const GAME=(()=>{
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
   if(ok===false){toast('Da komme ich gerade nicht hin.');return}
   const c=check(j,true);if(!c.ok){toast(c.msg);return}
+  if(ADMIN&&j.kind==='reparieren')j.sec=HAMMER;
   spend(j.energy);j.paid=true;
   if(j.kind==='backen'){take(DATA.recipes[j.rec].in);emit('inv')}
   if(j.kind==='reparieren'){const R=REP(o);S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){S.coins-=j.taler;emit('coins')}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
-  await within(CHARS.avatarDo(j.anim,j.sec),(j.sec+8)*1000);
+  await within(CHARS.avatarDo(j.anim,j.sec,null,stk?[o.x,o.z]:null),(j.sec+8)*1000);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);
   if(g!==gen)return;
@@ -495,8 +498,9 @@ const GAME=(()=>{
   const o=O(j.id);if(!o)return;const s=S.obj[o.id],T=TY(o);let item=j.item,n=0,xp=0;
   switch(j.kind){
    case'reparieren':repairStart(o);return;
+   case'ausbau':upgrade(o.id,true);return;
    case'schlafen':doSleep();return;
-   case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1);refresh(o.id,false);markDirty();return;
+   case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free());s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
     if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
     else if(o.area==='wald'){count('wald',1);if(o.type==='holz')count('holz',1)}else count('obst',1);break;
@@ -508,7 +512,7 @@ const GAME=(()=>{
    case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
    case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);break}}
   if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
-  if(xp){float(o.id,'+'+xp,'stern',.7);addXp(xp)}
+  if(xp){if(!ADMIN)float(o.id,'+'+xp,'stern',.7);addXp(xp,o.id)}
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
  /* ---------- AUSBAU ---------- */
@@ -520,11 +524,15 @@ const GAME=(()=>{
   for(const k in(u.items||{}))reqs.push({label:`${qty(k,u.items[k])} (${Math.min(have(k),u.items[k])}/${u.items[k]})`,done:have(k)>=u.items[k]});
   return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:DATA.upTime[s.stars-1]||60,cost:u.taler,items:Object.assign({},u.items||{}),effect:u.eff,reqs,
    can:reqs.every(r=>r.done)&&S.coins>=u.taler,why:reqs.every(r=>r.done)?(S.coins>=u.taler?null:'Dir fehlen '+(u.taler-S.coins)+' Taler'):'Bedingungen fehlen'}}
+ const HAMMER=3.7;   // zwei Holznägel lang
  const ADM_UP={};   // Testhof: Ausbau dauert immer 5 echte Sekunden, auch bei angehaltener Uhr
- function upgrade(id){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
+ // Testhof (wartet auf Abnahme): Der Ausbau ist eine Aufgabe. Die Figur hämmert zuerst, danach steht das Gerüst (los = es geht wirklich los)
+ function upgrade(id,los){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
+  if(ADMIN&&!los){const fail=m=>{toast(m);return{ok:false,msg:m}};if(G.queue.some(j=>j.id===id))return fail('Das steht schon in der Warteschlange.');if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');
+   G.queue.push(mkJob(id,{key:'ausbau',icon:'hammer',label:title(o)+' ausbauen',kind:'ausbau',anim:'bauen',sec:HAMMER},{}));emit('queue');refresh(id,true);run();return{ok:true,wartet:true}}
   S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();if(TY(o).kind==='tier')tierTick(o,t);if(TY(o).kind==='ofen'&&s.rec&&s.end>t)s.rest=s.end-t;s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+5000;emit('ausbau',{id});
   count('ausbau',1);emit('coins');emit('inv');markDirty();
   toast(ADMIN?`${title(o)} wird ausgebaut …`:`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
@@ -547,7 +555,7 @@ const GAME=(()=>{
   let o=id?O(id):null;if(o&&(o.type!==it.stall||o.state!=='ok'))o=null;if(!o)o=staelle(it).find(q=>tierN(q)<tierPl(q));
   if(S.lv<it.lv||!o)return{ok:false,msg:e.why||'Dafür fehlt ein Stall.'};if(tierN(o)>=tierPl(o))return{ok:false,msg:'In diesem Stall ist kein Platz mehr. Bau ihn aus.'};
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
-  const s=S.obj[o.id];S.coins-=e.price;if(!s.tiere){s.acc=0;s.ready=0;s.last=now()}s.tiere=tierN(o)+1;count('tierkauf',1);emit('coins');float(o.id,'+1 '+it.name,'herz');toast(`${it.name} ist eingezogen: ${TY(o).name}, ${s.tiere} von ${tierPl(o)} Plätzen belegt.`);addXp(it.xp||0);refresh(o.id,false);markDirty();save();return{ok:true,id:o.id,tiere:s.tiere}}
+  const s=S.obj[o.id];S.coins-=e.price;if(!s.tiere){s.acc=0;s.ready=0;s.last=now()}s.tiere=tierN(o)+1;count('tierkauf',1);emit('coins');float(o.id,'+1 '+it.name,'herz');toast(`${it.name} ist eingezogen: ${TY(o).name}, ${s.tiere} von ${tierPl(o)} Plätzen belegt.`);addXp(it.xp||0,o.id);refresh(o.id,false);markDirty();save();return{ok:true,id:o.id,tiere:s.tiere}}
  function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
  function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
  function footprint(k,rot){const t=typeOfKey(k);if(!t)return null;const o=O(k);return footOf(t,rot==null&&o?o.rot:ROT(rot))}
@@ -601,7 +609,7 @@ const GAME=(()=>{
   const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);
   if(key.slice(0,2)==='d_'){so.st='ok';so.bs=so.be=0;count('gebaut',1)}   // Deko steht sofort, ohne Baustelle
   syncState(o);refresh(id,true);
-  count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0);
+  count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);addXp(it.xp||0,id);
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
   if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
@@ -649,9 +657,9 @@ const GAME=(()=>{
   const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
   take(r.items);S.coins+=r.coins;const n=NPC(r.from);
   S.orders[i]={slot:i,wait:now()+DATA.orderPause.deliver*1000*(invEff('orders')||1)};
-  float('brett','+'+r.coins,'taler');float('brett','+'+r.xp,'stern',.7);
+  float('brett','+'+r.coins,'taler');if(!ADMIN)float('brett','+'+r.xp,'stern',.7);
   toast(`${n.family} freut sich: +${r.hearts} Vertrauen`);
-  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp);
+  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');
   refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
  function discard(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const D=DATA.orderPause.discard,sek=D[Math.min(i,D.length-1)];S.orders[i]={slot:i,wait:now()+sek*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true,sek}}
@@ -1185,6 +1193,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
  function jump(ms){CORE.offset+=ms;markDirty();tick(false);emit('state')}
  const admin={
+  xp(n,ort){if(ADMIN)addXp(n,ort)},   // XP fürs Aufräumen, fliegen vom Ort in die Leiste
   season(z){const t=CORE.time();if(t.season===z)return;let d=t.dayIndex+1;while(CORE.seasonOf(d)!==z)d++;jump((d+12-t.dayIndex)*1440*1000)},
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},
@@ -1222,7 +1231,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   termEnd(){const e=elS();if(e.phase==='amt')e.term=dayNow()-EL().term;if(e.phase==='fremd')e.fremd.until=dayNow();tick(false)},
   energy(n){S.energy=n;S.eAt=now();emit('energy')},
   coins(n){S.coins=n;emit('coins')},
-  xp(n){addXp(n)},
+  xp(n,ort){addXp(n,ort)},
   sellAll(){for(const x of S.stall)if(x&&!x.sold)x.sell=0;tick(false)},
   newOrders(){for(const r of S.orders)if(r&&!r.from)r.wait=0;tick(false)},
   hearts(id,p){addPts(id,p)},
