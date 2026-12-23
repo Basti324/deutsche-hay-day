@@ -279,7 +279,7 @@ const DATA=(()=>{
  const orderQty={weizen:[3,6],moehre:[2,5],kartoffel:[2,5],gruenkohl:[2,4],ei:[2,5],milch:[1,3],apfel:[2,5],haselnuss:[2,4],pilze:[2,4],holz:[2,5],
   brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5]};
  const orderFirst=[{from:'heinz',items:{weizen:4}},{from:'marlies',items:{moehre:3}},{from:'aenne',items:{weizen:3}},{from:'jupp',items:{moehre:2,weizen:2}}];
- const orderPause={deliver:30,discard:60};      // Sekunden bis ein neuer Auftrag nachrückt
+ const orderPause={deliver:30,discard:[60,180,300,420,540,660]};      // Sekunden bis ein neuer Auftrag nachrückt; nach dem Ablehnen je Platz von links nach rechts länger
 
  // ---------- Verkaufsstand ----------
  const stall={slots:6,maxQty:10,fast:[35,80],slow:[240,420]};   // Wartezeit in s bei billigstem/teuerstem Preis

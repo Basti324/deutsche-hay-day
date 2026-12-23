@@ -516,7 +516,7 @@ const UI=(()=>{
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
  ACT.discard=d=>{const st=WN.st;if(st.confirm!==d.id){st.confirm=d.id;clearTimeout(U.discT);U.discT=setTimeout(()=>{if(WN&&WN.st===st){st.confirm=null;refreshWin('orders')}},2600);refreshWin('orders');return}
-  st.confirm=null;act(()=>G('discard',d.id));toast('Auftrag abgelehnt – bald kommt ein neuer.');refreshWin('orders')};
+  st.confirm=null;const r=act(()=>G('discard',d.id));if(r&&r.ok)toast('Auftrag abgelehnt. Ein neuer kommt in '+fmtT(r.sek)+'.');refreshWin('orders')};
  // --- Verkaufsstand ---
  const AWN=`<div class="awn"><svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M${i*20} 0h20v18a10 10 0 0 1-20 0z" fill="${i%2?'#fbf3e3':'#b9322f'}" stroke="#6f1519" stroke-width="1.2"/>`).join('')}</svg></div>`;
  function stallData(){const s=G('stall')||{},arr=s.slots||[],n=Math.max(+pick(s.max,6),arr.length);const out=[];
