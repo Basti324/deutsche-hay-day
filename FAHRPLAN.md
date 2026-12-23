@@ -117,7 +117,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
         - **Katzen** (23.12., noch offen, eher ein späteres Level, soll zur Story passen): Zulaufende Katze mit Fell, Geschlecht und Name wie beim Hund. Zu klären: was sie mitbringt und wovon es abhängt, wann sie kommt.
         - **Hunderassen** (23.12.): Labrador (schwarz, so gewünscht), Golden Retriever, Dackel, Münsterländer, Schäferhund, Hovawart, Spitz, Rottweiler. Das Auswahlmenü ist im **Testhof** eingebaut (Testhof-Tafel, „Hund aussuchen“) zum Anschauen, im normalen Hof noch nicht.
         - ✅ **Hundehütte: Ruine, Baustelle und fertig** am 23.12. von Bastian abgenommen (Aussehen).
-        - ✅ **Voller verlassener Hof** (viele Bäume, Steine, Seen) am 23.12. vom Aussehen abgenommen, soll noch im Testhof angeschaut werden.
+        - ✅ **Voller verlassener Hof** (viele Bäume, Steine, Seen) am 23.12. vom Aussehen abgenommen, im Testhof zum Anschauen eingebaut (Testhof-Tafel, „Verlassener Hof“). Beim richtigen Einbauen: Leistung auf dem iPad prüfen (rund 45 % mehr zu zeichnen).
         - Woher: **recht selten** zufällig beim Ernten und Einsammeln, sicher bei jedem Levelaufstieg und als Belohnung bei manchen, etwas schwereren Aufträgen. Diese Aufträge hängen als **leicht goldene Zettel** am Brett.
         - Heinz: vielleicht einmal am Tag zufällig in seinem Laden, festgelegt wird das erst mit seinem Hof. Selbst machen in der Schmiede: eher nicht, später entscheiden.
         - Hundehütte: Wer sie repariert, bekommt einen Hund. Level 4 bis 5 (Vorschlag Claude: 5). Auswahl aus deutschen Hofhunderassen, dazu fest gewünscht **Labrador und Golden Retriever**, danach **Geschlecht wählen (blaues Zeichen männlich, rosa Zeichen weiblich)** und selbst einen Namen geben. Übrige Rassen, 23.12. „kannst du gerne so mal machen“: Dackel, Kleiner Münsterländer, Schäferhund, Hovawart, Großspitz, Rottweiler. Wie das in die Geschichte passt, klären wir später.
@@ -216,6 +216,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 23.12.2026 (3): 5,10 MB (+1 KB)
 - 23.12.2026 (4): 5,10 MB (+1 KB)
 - 23.12.2026 (5): 5,12 MB (+22 KB)
+- 23.12.2026 (6): 5,15 MB (+25 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -235,6 +236,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12. (6): Testhof: Hundehütte (Ruine, Baustelle, fertig) und verlassener Hof zum Anschauen, an- und ausschaltbar; schon Gebautes bleibt frei.
 - 23.12. (5): Testhof: Hund aussuchen (acht Rassen, Geschlecht, Name), der Hund läuft dann über den Testhof.
 - 23.12. (4): Abgelehnte Aufträge: Der neue Zettel braucht je Platz von links nach rechts länger (1, 3, 5, 7, 9, 11 Minuten).
 - 23.12. (3): Bäume und Sträucher (Apfel, Kirsche, Haselnuss, Brombeere) kann man nicht mehr ausbauen. Wer es schon getan hatte, bekommt die Taler zurück.
