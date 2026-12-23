@@ -175,6 +175,19 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 ## Ideenmappe (23.12.2026)
 Bastian wünscht sich zu jedem Punkt der Liste Ideen, Grafiken und Konzepte, die wir gemeinsam durchgehen. Stand: Zu den Punkten 1, 2 und 4 bis 18 gibt es Vorschläge, dazu Bilder von neuen Tieren, Haustierhäuschen, Feldfrüchten, Wegen, Festen und Hochzeit. Punkt 3 liegt als fertiger Entwurf bei. Alles sind Vorschläge, nichts ist entschieden. Die Bilder lassen sich im Entwurf mit `?start=admin&konzept=name` ansehen (Namen in `KONZ`, src/world.js).
 
+## Plan bis Level 50 (Entwurf 23.12.2026, wartet auf Bastian)
+Alles steht mit Bildern, Zahlen und Fragen in der Ideenmappe. Nichts davon ist im Spiel. Die Zahlen und Texte liegen im Ordner `ideen`.
+- [ ] Verfallener Hof beim Ankommen in 5 Zuständen (ansehen mit `?start=normal&verfall=4` bis `0`)
+- [ ] Plan Level 1 bis 50: in jedem Level etwas Neues, danach „Meisterjahre“
+- [ ] Kosten, Baustoffe, Bauzeit und Ertrag für jede Stufe von Gebäuden, Ställen, Feldern und Dorfprojekten (`ideen/plan`, gerechnet mit `node lauf.js 1`)
+- [ ] Sieben neue Gebäude mit je 3 Stufen: Molkerei, Räucherkammer, Einmachküche, Gewächshaus, Imkerei, Webstube, Schmiede; Baugerüste passen (`&geruest`)
+- [ ] 13 Orte ab Level 27: Sägewerk, Ziegelei, Hofcafé, Badesee, Mosterei, Heuhotel, Tannenschonung, Moor, Kleinbahnhof, Wasserschloss, Kirmes, Heimatstube, Wildpferde. Es fehlen noch Ruinen und Zwischenstufen.
+- [ ] 62 Rezepte und eigene Symbole für alle neuen Waren (`ideen/waren.py`, `ideen/waren2.py`)
+- [ ] 7 neue Figuren und Winterkleidung für die 6 bisherigen (`?figuren=1` und `?figuren=2`)
+- [ ] Fahrzeuge (Kutsche, Lieferwagen, Erntewagen, Boote) und drei Deko-Reihen (Garten, Familie, Jahreszeiten)
+- [ ] Geschichte von Level 6 bis 50 mit 30 Szenen, 12 Herz-Szenen und 7 Festen (`ideen/geschichte.js`), ausgelöst nur über das Level, keine Kapitel
+- [ ] Überraschungen, kleine Spiele und Sammlungen
+
 ## Beim Durchspielen aufgefallen (23.12.2026)
 Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 Stunden Spielzeit. Eine Stunde heißt hier eine echte Stunde ohne Pause. Nichts davon ist geändert, die Werte legen wir gemeinsam fest.
 - Sackgasse am Anfang: Ab Level 5 ist die Scheune (100 Plätze) schnell voll, der Hofstand kommt aber erst mit Level 7, und wegwerfen oder verschenken geht nicht. Wer die Scheune nicht früh ausbaut, sitzt fest. Vorschlag: Hofstand schon ab Level 4 oder 5, dazu ein Knopf „Verschenken“.
@@ -212,6 +225,7 @@ Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 St
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (7): 5,10 MB (+31 KB)
 - Entwurf vom 23.12.2026 (noch nicht im Spiel): 5,20 MB (+97 KB, darin rund 30 KB für die Konzeptszenen, die später nicht mitkommen)
+- Entwurf vom 23.12.2026, zweiter Teil (noch nicht im Spiel): 5,26 MB (+65 KB zum ersten Teil, +162 KB zum heutigen Spiel; ein Teil davon sind nur Szenen für die Bilder)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
