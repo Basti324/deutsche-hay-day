@@ -1545,7 +1545,7 @@ const DATA=(()=>{
  const orderQty={weizen:[3,6],moehre:[2,5],kartoffel:[2,5],gruenkohl:[2,4],ei:[2,5],milch:[1,3],apfel:[2,5],haselnuss:[2,4],pilze:[2,4],holz:[2,5],
   brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5]};
  const orderFirst=[{from:'heinz',items:{weizen:4}},{from:'marlies',items:{moehre:3}},{from:'aenne',items:{weizen:3}},{from:'jupp',items:{moehre:2,weizen:2}}];
- const orderPause={deliver:30,discard:60};      // Sekunden bis ein neuer Auftrag nachrückt
+ const orderPause={deliver:30,discard:[60,180,300,420,540,660]};      // Sekunden bis ein neuer Auftrag nachrückt; nach dem Ablehnen je Platz von links nach rechts länger
 
  // ---------- Verkaufsstand ----------
  const stall={slots:6,maxQty:10,fast:[35,80],slow:[240,420]};   // Wartezeit in s bei billigstem/teuerstem Preis
@@ -7414,7 +7414,7 @@ const GAME=(()=>{
   count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp);
   refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
  function discard(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
-  S.orders[i]={slot:i,wait:now()+DATA.orderPause.discard*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true}}
+  const D=DATA.orderPause.discard,sek=D[Math.min(i,D.length-1)];S.orders[i]={slot:i,wait:now()+sek*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true,sek}}
 
  /* ---------- VERKAUFSSTAND ---------- */
  const priceRange=k=>{const p=I(k).price,m=invEff('price')||1;return[p[0],Math.round(p[1]*m)]};
@@ -8528,7 +8528,7 @@ const UI=(()=>{
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
  ACT.discard=d=>{const st=WN.st;if(st.confirm!==d.id){st.confirm=d.id;clearTimeout(U.discT);U.discT=setTimeout(()=>{if(WN&&WN.st===st){st.confirm=null;refreshWin('orders')}},2600);refreshWin('orders');return}
-  st.confirm=null;act(()=>G('discard',d.id));toast('Auftrag abgelehnt – bald kommt ein neuer.');refreshWin('orders')};
+  st.confirm=null;const r=act(()=>G('discard',d.id));if(r&&r.ok)toast('Auftrag abgelehnt. Ein neuer kommt in '+fmtT(r.sek)+'.');refreshWin('orders')};
  // --- Verkaufsstand ---
  const AWN=`<div class="awn"><svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M${i*20} 0h20v18a10 10 0 0 1-20 0z" fill="${i%2?'#fbf3e3':'#b9322f'}" stroke="#6f1519" stroke-width="1.2"/>`).join('')}</svg></div>`;
  function stallData(){const s=G('stall')||{},arr=s.slots||[],n=Math.max(+pick(s.max,6),arr.length);const out=[];

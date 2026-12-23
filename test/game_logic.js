@@ -282,6 +282,8 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   console.log(`      repariert: ${Gb.objects().filter(o=>o.ruin&&o.state==='ok').map(o=>o.id)} | besitzt: ${Gb.objects().filter(o=>o.movable).map(o=>o.key)}`);
   if(mins===10)ok(Gb.S.lv>=3,'in den ersten 10 Minuten Level 3 erreicht')}
 
+ {const E1=boot(makeStore());await E1.GAME.init();const S1=E1.GAME.S;S1.obj.brett.st='ok';S1.obj.brett.stars=5;E1.GAME.dev.setLevel(12);adv(E1,2);adv(E1,2);
+  const w=[0,1,2,3,4,5].map(i=>{const o=E1.GAME.orders()[i];E1.GAME.discard(o.id);return Math.round(E1.GAME.orders()[i].in/60)});ok(w.join()==='1,3,5,7,9,11','abgelehnte Aufträge: Wartezeit je Platz '+w.join(', ')+' Minuten')}
  // Bäume und Sträucher ohne Stufen: alter Spielstand mit ausgebautem Apfelbaum (Stufe 3) und Brombeerhecke (wird gerade Stufe 2)
  {const st=makeStore(),E1=boot(st);await E1.GAME.init();E1.GAME.dev.setLevel(5);E1.GAME.dev.coins(500);const sp=E1.GAME.findSpot('apfel'),b=E1.GAME.buy('apfel',sp.x,sp.z,0),S1=E1.GAME.S;adv(E1,120);
   S1.obj[b.id].stars=3;const be=E1.LAYOUT.objects.find(o=>o.type==='beeren').id;S1.obj[be].up=2;S1.obj[be].ue=E1.CORE.now()+9e6;delete S1.baumNeu;const c0=S1.coins;E1.GAME.dev.save();
