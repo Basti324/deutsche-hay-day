@@ -247,6 +247,8 @@ const UI=(()=>{
   const f=$('st-fill');f.parentNode.hidden=d.pr==null;if(d.pr!=null)f.style.width=(d.pr*100).toFixed(0)+'%';el.classList.toggle('done',!!d.task.done);
   if(el.hidden){el.hidden=false;setTimeout(()=>{zoneRefresh();fitQueue()},30)}}
  // Schlafen: Mond-Knopf ab 21 Uhr (bis 5:59), wenn GAME.canSleep es erlaubt; 'sleep' → Abblende „Gute Nacht“ / „Guten Morgen“
+ function kamTick(){const b=$('btn-kam');if(!b||!WORLD.camAngles)return;const c=WORLD.camAngles(),on=Math.abs(c.yaw)>2.5||Math.abs(c.el-48)>2.5;if(!kamTick.an){kamTick.an=1;b.addEventListener('click',()=>WORLD.camAngle())}
+  if(b.hidden===on)b.hidden=!on;if(on){const y=Math.round(c.yaw);if(y!==kamTick.y){kamTick.y=y;$('kam-nadel').style.transform='rotate('+y+'deg)'}}}
  function sleepTick(){const b=$('btn-sleep');if(!b)return;const t=CORE.time(),night=t.hour>=21||t.hour<6,c=night&&has(GAME,'canSleep')?G('canSleep'):null,show=!!(c&&(c.ok||c.show));
   if(b.hidden===show){b.hidden=!show;setTimeout(zoneRefresh,30)}b.classList.toggle('off',!!(c&&!c.ok))}
  function sleepGo(){const c=G('canSleep');if(c&&!c.ok){toast(c.why||'Schlafen geht gerade nicht.','w-mond');return}const r=act(()=>G('sleep'));if(r.ok!==false&&!r.msg&&r.ok)toast('Ab ins Bett …','w-mond')}
@@ -1015,7 +1017,7 @@ const UI=(()=>{
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});
   on('state',()=>{OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
- function update(){if(!U.ready)return;const n=now();
+ function update(){if(!U.ready)return;const n=now();kamTick();
   posMarkers();floatsTick(n);queueProg();if(ED.P)pbPos();
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
