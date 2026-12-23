@@ -39,7 +39,7 @@ const CORE=(()=>{
   // Hagel ist ein kurzer Schauer am Nachmittag, etwa zwei- bis dreimal im Jahr: vorher ziehen Wolken auf, danach scheint wieder die Sonne (hag = [von, bis])
   if(q.w==='hagel'){const R=rng(dayIndex*6151+5),von=13+R()*3.6;q.hag=[von,von+1.1+R()*.4]}
   // Sommergewitter am Nachmittag oder Abend, etwa drei- bis viermal im Jahr an einem sonnigen Tag (gew = [von, bis])
-  if(q.w==='sonne'&&dayIndex!==20&&seasonOf(dayIndex)==='sommer'){const R=rng(dayIndex*4483+29);R();if(R()<.2){const von=15+R()*4;q.gew=[von,von+1.4+R()*.7]}}
+  if(q.w==='sonne'&&dayIndex!==20&&seasonOf(dayIndex)==='sommer'){const R=rng(dayIndex*4483+29);R();if(R()<.2){const von=15+R()*4;q.gew=[von,von+.75+R()*.35]}}
   if(TW.size>400)TW.clear();TW.set(dayIndex,q);return q}
  // h = Uhrzeit in Stunden; ohne h kommt das Wetter des Tages ohne Nebel
  function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(C.hagelNeu&&q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}if(C.gewitterNeu&&q.gew&&h!=null){const[a,b]=q.gew;if(h>=a&&h<b)return'gewitter';if(h>=a-1.6&&h<b+.4)return'wolken'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}

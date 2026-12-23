@@ -678,53 +678,88 @@ const STORY=(()=>{
     H('Ein Jahr rum, et wird wieder gewählt. Na? Juckt et dich nicht in den Fingern?'),
     B('Die Liste liegt im Rathaus. Dat Dorf hat getz den Vergleich – dat muss kein Nachteil für dich sein.')]}}};
 
- /* ===== EINFÜHRUNG auf dem verlassenen Hof (seit 23.12.2026) =====
-    Fester Ablauf, einer nach dem anderen. Solange er läuft, geht nur das, was gerade dran ist, und die Uhr steht: uhr = Uhrzeit, auf die sie bei diesem Schritt vorrückt.
-    gib = Material, das Heinz mitbringt; ziel = wann der Schritt geschafft ist; darf = erlaubte Handgriffe (Art:Aktion); pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
-    kosten = Preis und Erfahrung während der Einführung (Material kommt von Heinz, deshalb keine Taler). */
- const anfang={start:{taler:20,inv:{}},
-  kosten:{haus:{taler:0,items:{holz:6},xp:1,time:25},beet:{taler:0,items:{holz:2},xp:0,time:8},brett:{taler:0,items:{holz:2},xp:0,time:12}},
+ /* ===== EINFÜHRUNG auf dem verlassenen Hof (seit 23.12.2026, zweite Fassung mit Scheune, Nacht und Ausbau) =====
+    Der erste Tag und der Morgen danach, einer nach dem anderen. Gehört zur Geschichte und lässt sich nicht überspringen. Solange sie läuft, geht nur das, was gerade dran ist,
+    und die Uhr folgt der Geschichte: uhr = Uhrzeit, auf die sie bei diesem Schritt vorrückt.
+    gib = Material, das Heinz mitbringt; mind = wird nur aufgefüllt, wenn etwas fehlt; reward = Geschenk; ziel = wann der Schritt geschafft ist; darf = erlaubte Handgriffe (Art:Aktion);
+    pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
+    kosten = Preis und Erfahrung während der Einführung. Den Lohn der Zimmerleute zahlt hier Heinz, deshalb keine Taler. */
+ const Z=(text,mood)=>({who:'zimmerer',text,mood});
+ const anfang={start:{taler:0,energie:25,inv:{}},
+  kosten:{haus:{taler:0,items:{holz:6},xp:1,time:25},beet:{taler:0,items:{holz:2},xp:0,time:8},lager:{taler:0,items:{holz:4},xp:1,time:20},brett:{taler:0,items:{holz:2},xp:0,time:12}},
   auftrag:{from:'aenne',items:{weizen:3}},
   schritte:[
   {id:'ankunft',uhr:8,lines:[
-    B('Da bist du ja! Alfons Tenbrink, Bürgermeister. Hier, der Schlüssel für deinen Kotten.','froh'),
+    B('Da bist du ja! Alfons Tenbrink, Bürgermeister. Hier, der Schlüssel für den Kotten von deinem Opa.','froh'),
     D('Ein Schlüssel? Da fehlt doch das halbe Dach.'),
     B('Darum hab ich den Heinz geholt. Der wohnt nebenan und weiß, wo man anfängt.','lacht')]},
   {id:'dach',uhr:8.25,lines:[
     H('Moin! Heinz Brüning. Erst brauchst du wat Festes über dem Kopf, dann sehen wir weiter.','froh'),
-    H('Ich hab dir Balken mitgebracht, die lagen bei mir nur rum. Tipp den Kotten an und dann auf „Reparieren“.')],
+    H('Ich hab dir Balken mitgebracht. Tipp den Kotten an und dann auf „Reparieren“.')],
    gib:{holz:6},ziel:{bau:'haus'},darf:['haus:reparieren'],pfeil:'haus',aufgabe:'Repariere den Kotten',hilfe:'Erst der Kotten, dann der Rest!'},
   {id:'kraut',uhr:8.75,lines:[
     H('Kiek, da sind Hannes und Fiete! Zimmerleute auf Wanderschaft.'),
-    {who:'zimmerer',text:'Moin! Drei Jahre ziehen wir durchs Land. Wir packen an, dafür kriegen wir ein Bett und warmes Essen.',mood:'froh'},
-    H('Meine Frau kocht, die zwei bauen. Darum helfen se dir ab getz bei jeder Baustelle.','lacht'),
-    H('Und wir machen solang die Wiese frei. Tipp ’n Büschel Unkraut an und dann auf die Hand.')],
+    Z('Moin! Wir bauen auf, wo wat kaputt is. Für ehrlichen Lohn, versteht sich.','froh'),
+    D('Lohn? Ich hab keinen einzigen Taler.','ernst'),
+    H('Den Wiederaufbau zahl ich. Dein Opa hat mir nach dem großen Sturm dat Dach gedeckt und nie wat dafür genommen.'),
+    H('Komm, wir machen solang die Wiese frei. Tipp ’n Büschel Unkraut an und dann auf die Hand.','lacht')],
    ziel:{kraut:3},darf:['kraut'],pfeil:'kraut',aufgabe:'Zieh drei Büschel Unkraut',hilfe:'Erst das Unkraut! Der Pfeil zeigt dir eins.'},
   {id:'fertig',uhr:9.5,ziel:{repaired:'haus'},darf:[],pfeil:'haus',aufgabe:'Warte, bis das Dach dicht ist',hilfe:'Hannes und Fiete sind gleich fertig.'},
   {id:'beet',uhr:10,lines:[
     H('Kiek an, dat Dach is dicht. Getz wohnst du hier wirklich!','froh'),
     H('Dann brauchst du wat zu ernten. Da vorne liegt ’n altes Beet, der Rahmen is hin. Hier is Holz dafür.')],
    gib:{holz:2},ziel:{repaired:'beet'},darf:['beet:reparieren'],pfeil:'beet',aufgabe:'Repariere das alte Beet',hilfe:'Erst das alte Beet vor dem Kotten!'},
-  {id:'saat',uhr:10.5,lines:[
+  {id:'saat',uhr:10.75,lines:[
     H('Dein erstes Feld! Tipp et an und säe Weizen. Die Saat kriegst du von mir umsonst.','froh')],
    ziel:{feld:1},darf:['feld:saeen:weizen'],pfeil:'feld',aufgabe:'Säe Weizen aufs Feld',hilfe:'Erst muss Weizen aufs Feld!'},
-  {id:'brett',uhr:11,lines:[
-    H('Der Weizen braucht ’ne Minute. Solang richten wir dat Auftragsbrett wieder auf.'),
-    H('Da hängen die Nachbarn dran, wat se brauchen. Und se zahlen gut.')],
+  {id:'wald',uhr:11.5,lines:[
+    H('Und wohin mit der Ernte? In die kaputte Scheune regnet et rein, da kannst du nix lagern.','ernst'),
+    H('Meine Balken sind alle. Aber im Geisterholz liegt genug: Folg dem Wegweiser und hack zwei Stapel.'),
+    H('Dat kostet Kraft. Wie viel du noch hast, siehst du oben links am Blitz.')],
+   ziel:{hab:{holz:4}},darf:['weg:hof-wald:reisen','holz:ernten'],pfeil:'holz',aufgabe:'Hol vier Holz aus dem Geisterholz',hilfe:'Erst brauchen wir vier Holz aus dem Geisterholz.'},
+  {id:'heim',uhr:12.75,ziel:{ort:'hof'},darf:['weg:wald-hof:reisen'],pfeil:'weg:wald-hof',aufgabe:'Bring das Holz zurück zum Hof',hilfe:'Das reicht! Der Wegweiser bringt dich zurück zum Hof.'},
+  {id:'scheune',uhr:13,lines:[
+    H('Guter Stapel! Ich hab dir auch noch ’n Arm voll gehackt, den Rest legst du dir weg.','froh'),
+    H('Getz die Scheune: antippen, reparieren. Hannes und Fiete warten schon.')],
+   gib:{holz:4},ziel:{repaired:'lager'},darf:['lager:reparieren'],pfeil:'lager',aufgabe:'Repariere die Scheune',hilfe:'Erst die Scheune, sonst wird die Ernte nass!'},
+  {id:'ernte',uhr:14.5,lines:[
+    H('Trocken bis in die letzte Ecke! Ab getz landet hier alles, wat du erntest.','froh'),
+    H('Und kiek, dein Weizen is goldgelb. Tipp dat Feld an und ernte.')],
+   ziel:{ernte:1},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den reifen Weizen',hilfe:'Schau aufs Feld, der Weizen ist gleich so weit.'},
+  {id:'brett',uhr:15.5,lines:[
+    H('Deine erste Ernte! Taler gibt’s dafür am Auftragsbrett. Da hängen die Nachbarn dran, wat se brauchen.','froh'),
+    H('Dat is auch umgekippt. Zwei Bretter hab ich noch gefunden.')],
    gib:{holz:2},ziel:{repaired:'brett'},darf:['brett:reparieren'],pfeil:'brett',aufgabe:'Repariere das Auftragsbrett',hilfe:'Erst das Auftragsbrett neben dem Beet!'},
-  {id:'ernte',uhr:11.5,lines:[
-    H('Dat Brett steht. Und wenn der Weizen goldgelb is, tippst du dat Feld an und erntest.')],
-   ziel:{ernte:1},darf:['feld:ernten','brett:oeffnen'],pfeil:'feld',aufgabe:'Ernte den reifen Weizen',hilfe:'Schau aufs Feld, der Weizen ist gleich so weit.'},
-  {id:'auftrag',uhr:12,lines:[
-    H('Deine erste Ernte! Änne braucht drei Weizen für ihr Brot. Tipp aufs Brett und liefer se ihr.','froh')],
-   ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern','feld:saeen:weizen','feld:ernten'],pfeil:'brett',aufgabe:'Liefere Änne den Weizen',hilfe:'Erst Ännes Auftrag am Brett!'},
-  {id:'ende',uhr:12.5,lines:[
-    H('Dach, Acker, Kundschaft: Mehr braucht ’n Hof nicht zum Leben. Dat hast du gut gemacht.','froh'),
-    H('Als Nächstes würd ich die Scheune flicken. Holz dafür liegt im Geisterholz, oben am Wegweiser.'),
-    H('Ab getz machst du dat in deinem Tempo. Und wenn wat is: Ich wohn gleich nebenan.','lacht')],
+  {id:'auftrag',uhr:16.5,lines:[
+    H('Steht wie ’ne Eins. Änne braucht drei Weizen für ihr Brot. Tipp aufs Brett und liefer se ihr.')],
+   ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Änne den Weizen',hilfe:'Erst Ännes Auftrag am Brett!'},
+  {id:'saat2',uhr:17.5,lines:[
+    H('Dein erstes verdientes Geld! Säe gleich nochmal, der Weizen wächst auch, wenn du schläfst.','froh')],
+   ziel:{feld:1},darf:['feld:saeen:weizen'],pfeil:'feld',aufgabe:'Säe noch einmal Weizen',hilfe:'Erst noch einmal Weizen säen!'},
+  {id:'abend',uhr:19.75,lines:[
+    E('Die Sonne geht unter. Heinz’ Frau hat einen großen Topf Eintopf herübergeschickt.'),
+    H('Und Änne hat im Dorf den Hut rumgehen lassen. Für den Anfang, sacht se.','froh'),
+    Z('Dat Nötigste steht, dat war Heinz seine Rechnung. Ab morgen arbeiten wir für dich: Taler für uns, Holz für den Bau.'),
+    D('Abgemacht. Handschlag drauf!','froh')],
+   reward:{taler:15},aufgabe:null},
+  {id:'schlafen',uhr:21.5,lines:[
+    H('Halb zehn, und du gähnst schon. Arbeit kostet Kraft, und die kommt erst im Schlaf zurück.'),
+    H('Tipp deinen Kotten an und geh schlafen. Dat geht jeden Abend ab neun, um sechs bist du wieder wach.')],
+   ziel:{schlafen:1},darf:['haus:schlafen'],pfeil:'haus',aufgabe:'Geh in deinem Kotten schlafen',hilfe:'Für heute ist Schluss. Dein Bett steht im Kotten.'},
+  {id:'morgen',uhr:6.25,lines:[
+    E('Sechs Uhr. Irgendwo kräht ein Hahn, der Tau glitzert auf der Wiese.'),
+    H('Moin! Ausgeschlafen? Dann is die Kraft ja wieder voll. Und dein Weizen is über Nacht reif geworden!','froh')],
+   ziel:{ernte:2},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den Weizen von gestern',hilfe:'Erst den reifen Weizen ernten!'},
+  {id:'ausbau',uhr:7,lines:[
+    H('An dein Brett passen nur zwei Zettel. Lass et ausbauen, dann sind et drei, und du verdienst mehr.'),
+    Z('Vierzig Taler Lohn und vier Holz, dann legen wir los!','froh')],
+   mind:{taler:40,holz:4},ziel:{ausbau:'brett'},darf:['brett:oeffnen','brett:ausbau'],pfeil:'brett',aufgabe:'Lass das Auftragsbrett ausbauen',hilfe:'Erst das Brett ausbauen!'},
+  {id:'ende',uhr:7.5,lines:[
+    H('So läuft dat ab getz bei jedem Ausbau: Taler für die zwei, Holz für den Bau.'),
+    H('Mehr musst du nicht wissen. Mach in deinem Tempo weiter, und wenn wat is: Ich wohn gleich nebenan.','lacht')],
    reward:{taler:15},aufgabe:null}]};
- // Diese Szenen hat die Einführung schon erzählt; danach geht es mit der Scheune weiter
- const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett'],anfangDanach='e_wald';
+ // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
+ const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau'],anfangDanach='k1_scheune';
 
  who.zimmerer='Hannes';
  return{who,chapters,scenes,projects,invests,pledges,rivals,election,npcs,npcPatch,anfang,anfangWeg,anfangDanach}})();

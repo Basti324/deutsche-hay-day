@@ -2208,6 +2208,10 @@ diffuseColor.rgb*=col;`);
   if(!FALLBACK){FALLBACK=LAYOUT.objects.map(o=>({...o,state:o.ruin?'ruine':'ok'}));(LAYOUT.start||[]).forEach((s,i)=>{const[type,crop]=s.key.split(':'),fp=DEF_FP[type]||[2,2];
    FALLBACK.push({id:'s'+i,key:s.key,type,crop,area:'hof',x:s.x,z:s.z,rot:s.rot||0,w:fp[0],d:fp[1],h:1,stand:[s.x,s.z+3],lv:1,movable:true,ruin:false,state:'ok'})})}
   return FALLBACK}
+ // Vom Blitz getroffen: gespaltener Stamm mit hellem Holz, angekohlt, ein Ast liegt daneben
+ function bTot(X){const B=X.B;HIND.baum(B,2);for(let i=0;i<7;i++){const y=.35+i*.3,w=.2-.018*i;B.boxC(w,.34,.05,C.wd,.03+.05*Math.sin(i*1.9),y,.25-.022*i,-.06,0,.14*Math.sin(i*2.3),[1.5,1.22,.86],.015);B.boxC(.05,.36,.06,C.dk,.03+.05*Math.sin(i*1.9)+w*.58,y,.235-.022*i,-.06,0,.16*Math.sin(i*2.3),.5,.01);B.boxC(.05,.36,.06,C.dk,.03+.05*Math.sin(i*1.9)-w*.58,y,.235-.022*i,-.06,0,.12*Math.sin(i*2.3),.5,.01)}
+  B.sub(1.15,.1,.75,.7,q=>{q.cylC(.09,.12,1.5,C.wd2,0,.06,0,0,0,1.52,9,[.7,.62,.56]);q.cylC(.04,.06,.7,C.wd2,.35,.12,.25,1.2,0,1.1,7,[.7,.62,.56]);q.cone(.09,.22,C.wd,-.84,.07,0,7,[1.4,1.15,.82],0,1.57)});
+  for(let i=0;i<9;i++){const a=i*2.4,q=.5+.13*i;B.boxC(.05,.03,.2,C.wd,Math.cos(a)*q,.03,Math.sin(a)*q,0,a*1.7,0,[1.35,1.1,.8],.008)}for(let i=0;i<8;i++){const a=i*.8;B.orb(.09,C.dk,Math.cos(a)*.42,.02,Math.sin(a)*.42,1.4,.3,1.2,.4,6)}X.h=3;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:1.6,amt:.5})}
  const objById=id=>OBJ_BY[id]||LAYOUT.byId[id]||null;
  const isFixed=o=>!!LAYOUT.byId[o.id];
  function angOf(o){if(!isFixed(o))return((o.rot|0)%4)*Math.PI/2;if(o.type==='ofen'&&o.stand)return Math.atan2(o.stand[0]-o.x,o.stand[1]-o.z);return o.rot||0}
@@ -2217,12 +2221,14 @@ diffuseColor.rgb*=col;`);
  function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&EIGEN[o.type]?'bau':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
  let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
  function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
+ const istTot=o=>{try{const v=GAME.view(o.id);return!!(v&&v.tot)}catch(e){return false}};   // Obstbaum, den der Blitz getroffen hat
  const geoKey=o=>geoKey0(o)+'|'+SEA;
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+'|v'+(hashId(o.id)%3);return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
+  if((o.type==='apfel'||o.type==='kirsche')&&istTot(o)){bTot(X);return X}
   switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
@@ -2602,7 +2608,7 @@ diffuseColor.rgb*=col;`);
    if(o.type==='feld'){if(!R)continue;const a=angOf(o),c=Math.cos(a),sn=Math.sin(a),[w0,d0]=dims0(o),kx=w0/4.4,kz=d0/4.4;
     if(v.locked){seed(hashId(o.id));for(let i=0;i<7;i++){const lx=(rnd()-.5)*(w0-1),lz=(rnd()-.5)*(d0-1);dPush('weeds',o.x+lx*c+lz*sn,.3,o.z-lx*sn+lz*c,rnd()*6,.8+rnd()*.5)}continue}
     feldBild(o,v,a,c,sn,kx,kz)}
-   else if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'){const F=fx&&fx.fruit;if(!F||v.locked)continue;if(FORST.laeuft(o.id)){FORST.obst(o,v,F);continue}
+   else if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'){const F=fx&&fx.fruit;if(!F||v.locked||v.tot)continue;if(FORST.laeuft(o.id)){FORST.obst(o,v,F);continue}
     const f=cl(v.fruit??(v.ripe?1:0),0,1);
     if(spring&&!OBST_ON&&(o.type==='apfel'||o.type==='kirsche')&&f<.5)F.pts.forEach((p,i)=>dPush('bluete',p[0],p[1]+.05,p[2],i*1.3,.8+(i%3)*.15,undefined,i%3?_blW:_blP));
     if(f<.15)continue;const kind=F.kind==='apfel'?'apfel':F.kind==='nuss'?'nuss':'kirsche',n=Math.round(F.pts.length*(.5+.5*f));
@@ -3106,6 +3112,6 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const teile=(id,mit)=>{const R=REC[id],L=[];if(R&&R.e&&R.grp){R.grp.updateMatrixWorld(true);for(const k in R.e.G)if(R.e.G[k])L.push([R.e.G[k],R.grp.matrixWorld]);if(mit&&R.scaf)L.push([R.scaf,R.grp.matrixWorld])}else W.scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.name.startsWith(id)&&m.visible)L.push([m.geometry,m.matrixWorld])});return L};
  // Gebäude, an denen gerade ein fertiges Gerüst steht
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}for(const T of BAUT)if(T.n===2)L.push({id:T.id,type:T.id,area:'hof',x:T.x,z:T.z,w:T.w,d:T.d,h:T.h});return L};   // auch an Brunnen und Beet arbeiten die Zimmerleute
- return Object.assign(W,{teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{mitte:()=>({x:CAM.cx,z:CAM.cz}),teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

@@ -308,20 +308,35 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,S1=G.S;ok(G.wild&&!G.admin&&!S1.placed.length&&G.view('beet').state==='ruine'&&G.view('brunnen').state==='ruine'&&S1.lv===1,'Probe: keine Felder, Beet und Brunnen sind Ruinen');
   // Einführung: bindend, Uhr steht, Heinz bringt das Material
   const wo=()=>(G.tut()||{}).schritt,weiter=async(s)=>{for(let i=0;i<14&&!(wo()===s&&G.tut().tun)&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}G.update(.6);return wo()===s};
-  ok(S1.coins===20&&!(S1.inv.holz>0),'Start mit 20 Talern und ohne Holz');
+  const uhr=()=>E1.CORE.time().h,reise=a=>{E1.CHARS&&(E1.CHARS.ort_=a)},laeuft=async()=>{for(let i=0;i<14&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}};
+  ok(S1.coins===0&&S1.energy===25&&!(S1.inv.holz>0),'Start ohne Taler und ohne Holz');ok(G.tutWeg===undefined,'Einführung lässt sich nicht überspringen');
   ok(await weiter('dach')&&S1.inv.holz===6&&G.pfeil().ziel==='haus','erst der Kotten: Heinz bringt 6 Holz, der Pfeil zeigt auf den Kotten');
-  ok(!G.enqueue('beet','reparieren',{silent:true}).ok&&!G.enqueue('weg:hof-wald','reisen',{silent:true}).ok&&!G.tutDarf('kraut'),'anderes geht noch nicht');
-  const h0=E1.CORE.time().h;adv(E1,240);ok(Math.abs(E1.CORE.time().h-h0)<.35,'vier Minuten später ist es noch '+E1.CORE.time().label);
-  let r=G.enqueue('haus','reparieren');await drain(E1);ok(r.ok&&await weiter('kraut')&&G.pfeil().ziel==='kraut','dann das Unkraut');
+  ok(!G.enqueue('beet','reparieren',{silent:true}).ok&&!G.enqueue('weg:hof-wald','reisen',{silent:true}).ok&&!G.tutDarf('kraut')&&!G.enqueue('lager','reparieren',{silent:true}).ok,'anderes geht noch nicht');
+  const h0=uhr();adv(E1,240);ok(Math.abs(uhr()-h0)<.35,'vier Minuten später ist es noch '+E1.CORE.time().label);
+  let r=G.enqueue('haus','reparieren');await drain(E1);ok(r.ok&&await weiter('kraut')&&G.pfeil().ziel==='kraut'&&S1.coins===0,'dann das Unkraut, der Kotten kostet keinen Taler');
   const x0=S1.xp;for(let i=0;i<3;i++)G.geraeumt({id:'hi:unkraut:'+i,art:'unkraut',x:i,z:9});ok(S1.xp===x0+3&&S1.wild.weg.length===3,'drei Büschel weg: 3 XP, gemerkt');
-  G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
+  S1.inv={};S1.coins=0;G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
   r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
   ok(await weiter('saat')&&!/moehre|kartoffel/.test(JSON.stringify(G.card(F[0].id).actions)),'dann wird gesät, nur Weizen');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
-  ok(await weiter('brett'),'dann das Auftragsbrett');G.enqueue('brett','reparieren');await drain(E1);G.dev.finishBuild();ok(await weiter('ernte'),'dann die Ernte');G.dev.ripeAll();G.enqueue(F[0].id,'ernten');await drain(E1);
+  ok(await weiter('wald')&&G.pfeil().ziel==='weg:hof-wald'&&!G.enqueue('weg:hof-dorf','reisen',{silent:true}).ok&&!G.tutDarf('feld','ernten'),'dann Holz holen: Pfeil auf den Wegweiser, das Dorf bleibt zu');
+  G.enqueue('weg:hof-wald','reisen');await drain(E1);G.update(.6);ok(G.S.area==='wald'&&/^holz/.test(G.pfeil().ziel),'im Wald zeigt der Pfeil auf einen Holzstapel');
+  for(const h of['holz1','holz2'])G.enqueue(h,'ernten',{silent:true});await drain(E1);ok(await weiter('heim')&&S1.inv.holz===4&&G.pfeil().ziel==='weg:wald-hof','vier Holz, zurück zum Hof');
+  G.enqueue('weg:wald-hof','reisen');await drain(E1);G.update(.6);ok(await weiter('scheune')&&S1.inv.holz===8&&G.view('lager').state==='ruine','jetzt die Scheune, noch vor der Ernte');
+  r=G.enqueue('lager','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&await weiter('ernte')&&G.view('lager').state==='ok'&&S1.inv.holz===4,'Scheune steht, vier Holz bleiben liegen');
+  G.dev.ripeAll();G.enqueue(F[0].id,'ernten');await drain(E1);ok(await weiter('brett'),'dann das Auftragsbrett');S1.inv.holz=6;G.enqueue('brett','reparieren');await drain(E1);G.dev.finishBuild();
   ok(await weiter('auftrag')&&S1.lv===1&&S1.inv.weizen>=3,'Weizen reicht für Änne, noch Level 1 ('+S1.xp+' XP)');const A1=G.orders().filter(o=>!o.wait);ok(A1.length===1&&A1[0].can,'genau ein Zettel hängt, er geht auf');G.deliver(A1[0].id);
-  for(let i=0;i<14&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}ok(!G.tut()&&S1.lv===2&&/Scheune/.test(G.story().task.text),'Einführung vorbei: Level 2, nächste Aufgabe Scheune');
-  const h1=E1.CORE.time().h;adv(E1,60);ok(E1.CORE.time().h-h1>.8,'jetzt läuft die Uhr');
-  {const Ex=boot(makeStore());await Ex.GAME.init(null,'probe');Ex.GAME.update(.6);Ex.GAME.tutWeg();Ex.GAME.update(.6);ok(!Ex.GAME.tut()&&Ex.GAME.view('haus').state==='ok'&&Ex.GAME.objects().filter(o=>o.type==='feld').length===1,'Einführung überspringen: Kotten steht, ein Feld da')}
+  ok(await weiter('saat2')&&S1.lv===2,'nach Ännes Auftrag Level 2 ('+S1.coins+' Taler)');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
+  ok(await weiter('schlafen')&&G.pfeil().ziel==='haus','abends geht es ins Bett');adv(E1,30);ok(uhr()>21.3&&uhr()<21.7&&G.canSleep().ok,'es ist '+E1.CORE.time().label+', Energie '+S1.energy);
+  const T0=E1.CORE.time().dayIndex;G.sleep();await drain(E1);G.update(.6);ok(E1.CORE.time().dayIndex===T0+1&&uhr()>=5.9&&uhr()<6.4&&S1.energy>=70,'am nächsten Morgen um '+E1.CORE.time().label+' ausgeschlafen');
+  ok(await weiter('morgen')&&G.card(F[0].id).progress>=1,'der Weizen ist über Nacht reif');G.enqueue(F[0].id,'ernten');await drain(E1);
+  const c1=S1.coins;ok(await weiter('ausbau')&&c1>=40&&S1.coins===c1&&S1.inv.holz===4,'erster Ausbau: genug Taler ('+c1+') und Holz aus eigener Arbeit');
+  ok(/Lohn/.test(JSON.stringify(G.card('brett').upgrade.reqs))&&!G.upgrade('lager').ok,'Ausbau nennt den Lohn, anderes geht noch nicht');G.upgrade('brett');await drain(E1);ok(S1.coins===c1-40&&!(S1.inv.holz>0),'Ausbau bezahlt: 40 Taler und 4 Holz');
+  await laeuft();ok(!G.tut()&&/zwei Aufträge/.test(G.story().task.text),'Einführung vorbei, nächste Aufgabe: '+G.story().task.text);G.dev.finishBuild();
+  const h1=uhr();adv(E1,60);ok(uhr()-h1>.8,'jetzt läuft die Uhr');for(let i=0;i<6;i++){G.update(.6);await sleep(2)}ok(!G.story().open,'Scheune, Schlafen und Ausbau werden nicht noch einmal erklärt');
+  // Jeder Ausbau kostet Taler und Holz; normale Version unverändert
+  {const T=E1.DATA.types,alle=Object.keys(T).filter(k=>T[k].up);ok(alle.every(k=>T[k].up.every(u=>u.taler>0&&u.items&&u.items.holz>0)),'Probe: alle '+alle.reduce((n,k)=>n+T[k].up.length,0)+' Ausbauten kosten Taler und Holz');ok(E1.DATA.crops.moehre.lv===3&&E1.DATA.crops.kartoffel.lv===5,'Probe: Möhren ab Level 3');
+   const En=boot(makeStore());await En.GAME.init();ok(!En.DATA.types.feld.up[0].items&&En.DATA.crops.moehre.lv===1,'normales Spiel: Kosten wie bisher');
+   const sa=makeStore(),Ea=boot(sa);await Ea.GAME.init(null,'probe');Ea.GAME.S.tut={i:6,p:'tun'};Ea.GAME.dev.save();const Eb=boot(sa);await Eb.GAME.init(null,'probe');ok(Eb.GAME.tut().schritt==='wald','alte Einführung mittendrin: weiter beim Holzholen')}
   S1.inv.holz=0;S1.wild.weg.length=0;S1.wild.zeug&&(S1.wild.zeug.axt=0);
   G.dev.setLevel(1);S1.xp=0;G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===2,'Level 2 bringt zwei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
   S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;S1.inv.weizen=0;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');
