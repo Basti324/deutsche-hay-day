@@ -8656,7 +8656,7 @@ const GAME=(()=>{
  function wegObj(o){const id=o.id;S.placed=S.placed.filter(q=>q.id!==id);delete S.obj[id];OBJS.splice(OBJS.indexOf(o),1);delete OBJ[id];delete views[id];delete marks[id];emit('objs',{added:[],removed:[id],moved:[]})}
  /* Blitz in einen Obstbaum: Er trägt nicht mehr, bis er gefällt ist */
  const blitzBar=id=>{const o=O(id);return!!(o&&/^(apfel|kirsche)$/.test(o.type)&&o.movable&&o.state==='ok'&&!S.obj[id].tot&&!G.queue.some(j=>j.id===id))};
- function blitzBaum(id){if(!S||!blitzBar(id))return false;S.obj[id].tot=now();refresh(id,false);toast(`Der Blitz hat ${O(id).type==='apfel'?'den Apfelbaum':'den Kirschbaum'} getroffen! Er trägt nicht mehr und muss gefällt werden.`);markDirty();save();return true}
+ function blitzBaum(id){if(!S||!blitzBar(id))return false;S.obj[id].tot=now();refresh(id,false);markDirty();save();return true}
  function remove(id){if(!S)return{ok:false};const o=O(id);if(o&&!canRemove(id))return{ok:false,msg:'Gebäude lassen sich nicht abbauen, nur verschieben.'};if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
   const it=SHOP[o.key],back=Math.floor((it?it.price:0)/2);
@@ -9286,7 +9286,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},
   // Obstbaum zum Zeigen: vorhandener, sonst wird einer hingestellt
-  obstbaum(){let o=OBJS.find(q=>blitzBar(q.id));if(!o){const p=findSpot('apfel'),b=p&&buy('apfel',p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
+  obstbaum(){const frei=q=>!CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-q.x,g.position.z-q.z)<3);let o=OBJS.find(q=>blitzBar(q.id)&&frei(q))||OBJS.find(q=>blitzBar(q.id));if(!o){const p=findSpot('apfel'),b=p&&buy('apfel',p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
   hold(on){G.halt=on?Date.now():0},
   reif(){dev.ripeAll();tick(false)},leer(){reset()},
   // Stufe eines Gebäudes rauf oder runter, Tier wieder wegnehmen (nur Testhof)
@@ -10754,11 +10754,12 @@ const GEWITTER=(()=>{
   HI.querySelector('g').innerHTML=L.join('');HI.style.setProperty('--x',(x0/10).toFixed(1)+'%')}
  function blitz(c,si){t=0;dauer=rnd(.45,.65);himmel();FL=[false,rnd(.55,.85)];if(typeof LIFE!=='undefined')LIFE.donner(rnd(.9,2.6),rnd(.45,.75))}
  /* Einschlag: ort = 'wiese' oder 'baum'. Nie näher als 6 m an einer Person, nie näher als 3 m an einem Gebäude */
- const leute=(x,z)=>CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-x,g.position.z-z)<6);
+ const leute=(x,z,r=6)=>CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-x,g.position.z-z)<r);
  const obst=()=>GAME.objects().filter(o=>GAME.blitzBar(o.id)&&!leute(o.x,o.z));
  const wieseOk=(x,z)=>!WORLD.isBlocked('hof',x,z)&&![[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]].some(d=>WORLD.isBlocked('hof',x+d[0],z+d[1])||WORLD.wegBei('hof',x+d[0],z+d[1]))&&!WORLD.wegBei('hof',x,z)&&Math.abs(z-LAYOUT.road.z)>4.5&&!GAME.objects().some(o=>o.area==='hof'&&o.w&&Math.abs(o.x-x)<o.w/2+3&&Math.abs(o.z-z)<o.d/2+3)&&!WORLD.hindernisse().some(i=>{const h=WORLD.hindernis(i);return h&&Math.hypot(h.x-x,h.z-z)<(h.r||1)+1.3})&&!leute(x,z);
  function wiese(c,si){for(let i=0;i<60;i++){const x=c.x+rnd(-.8,.8)*si.w,z=c.z+rnd(-.9,.45)*si.t;if(wieseOk(x,z))return[x,z]}return null}
- function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=L[Math.floor(Math.random()*L.length)];if(o)p=[o.x,o.z]}else if(p&&ort==='baum')o=obst().find(q=>q.x===p[0]&&q.z===p[1]);if(!p)p=wiese(c,si);if(!p)return false;
+ function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=L[Math.floor(Math.random()*L.length)];if(o)p=[o.x,o.z]}else if(p&&ort==='baum'){o=GAME.objects().find(q=>q.x===p[0]&&q.z===p[1]&&GAME.blitzBar(q.id));if(!o||leute(p[0],p[1],2.4))return false}   // bestimmter Baum: trifft ihn wirklich oder gar nicht
+  if(!p)p=wiese(c,si);if(!p)return false;
   himmel(true);t=0;dauer=.75;zack(p[0],p[1],30);G.position.set(p[0],.12,p[1]);G.scale.setScalar(9);FL=[true,1];if(typeof LIFE!=='undefined')LIFE.donner(.12,1);
   if(o){GAME.blitzBaum(o.id);CHARS.staub(o.x,o.z,.8,22,'holz',1.6);CHARS.staub(o.x,o.z,.6,14,'reif',1.2)}else{WORLD.frischErde(p[0],p[1],1.5);CHARS.staub(p[0],p[1],.7,24,'erde',.5);CHARS.staub(p[0],p[1],.5,10,'laub',.4)}return p}
  // Der getroffene Baum kippt um (dx, dz = Richtung) und verschwindet; danach nimmt GAME ihn vom Hof

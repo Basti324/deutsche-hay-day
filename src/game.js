@@ -679,7 +679,7 @@ const GAME=(()=>{
  function wegObj(o){const id=o.id;S.placed=S.placed.filter(q=>q.id!==id);delete S.obj[id];OBJS.splice(OBJS.indexOf(o),1);delete OBJ[id];delete views[id];delete marks[id];emit('objs',{added:[],removed:[id],moved:[]})}
  /* Blitz in einen Obstbaum: Er trägt nicht mehr, bis er gefällt ist */
  const blitzBar=id=>{const o=O(id);return!!(o&&/^(apfel|kirsche)$/.test(o.type)&&o.movable&&o.state==='ok'&&!S.obj[id].tot&&!G.queue.some(j=>j.id===id))};
- function blitzBaum(id){if(!S||!blitzBar(id))return false;S.obj[id].tot=now();refresh(id,false);toast(`Der Blitz hat ${O(id).type==='apfel'?'den Apfelbaum':'den Kirschbaum'} getroffen! Er trägt nicht mehr und muss gefällt werden.`);markDirty();save();return true}
+ function blitzBaum(id){if(!S||!blitzBar(id))return false;S.obj[id].tot=now();refresh(id,false);markDirty();save();return true}
  function remove(id){if(!S)return{ok:false};const o=O(id);if(o&&!canRemove(id))return{ok:false,msg:'Gebäude lassen sich nicht abbauen, nur verschieben.'};if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
   const it=SHOP[o.key],back=Math.floor((it?it.price:0)/2);
@@ -1309,7 +1309,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},
   // Obstbaum zum Zeigen: vorhandener, sonst wird einer hingestellt
-  obstbaum(){let o=OBJS.find(q=>blitzBar(q.id));if(!o){const p=findSpot('apfel'),b=p&&buy('apfel',p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
+  obstbaum(){const frei=q=>!CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-q.x,g.position.z-q.z)<3);let o=OBJS.find(q=>blitzBar(q.id)&&frei(q))||OBJS.find(q=>blitzBar(q.id));if(!o){const p=findSpot('apfel'),b=p&&buy('apfel',p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
   hold(on){G.halt=on?Date.now():0},
   reif(){dev.ripeAll();tick(false)},leer(){reset()},
   // Stufe eines Gebäudes rauf oder runter, Tier wieder wegnehmen (nur Testhof)

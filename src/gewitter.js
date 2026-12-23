@@ -26,11 +26,12 @@ const GEWITTER=(()=>{
   HI.querySelector('g').innerHTML=L.join('');HI.style.setProperty('--x',(x0/10).toFixed(1)+'%')}
  function blitz(c,si){t=0;dauer=rnd(.45,.65);himmel();FL=[false,rnd(.55,.85)];if(typeof LIFE!=='undefined')LIFE.donner(rnd(.9,2.6),rnd(.45,.75))}
  /* Einschlag: ort = 'wiese' oder 'baum'. Nie näher als 6 m an einer Person, nie näher als 3 m an einem Gebäude */
- const leute=(x,z)=>CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-x,g.position.z-z)<6);
+ const leute=(x,z,r=6)=>CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-x,g.position.z-z)<r);
  const obst=()=>GAME.objects().filter(o=>GAME.blitzBar(o.id)&&!leute(o.x,o.z));
  const wieseOk=(x,z)=>!WORLD.isBlocked('hof',x,z)&&![[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]].some(d=>WORLD.isBlocked('hof',x+d[0],z+d[1])||WORLD.wegBei('hof',x+d[0],z+d[1]))&&!WORLD.wegBei('hof',x,z)&&Math.abs(z-LAYOUT.road.z)>4.5&&!GAME.objects().some(o=>o.area==='hof'&&o.w&&Math.abs(o.x-x)<o.w/2+3&&Math.abs(o.z-z)<o.d/2+3)&&!WORLD.hindernisse().some(i=>{const h=WORLD.hindernis(i);return h&&Math.hypot(h.x-x,h.z-z)<(h.r||1)+1.3})&&!leute(x,z);
  function wiese(c,si){for(let i=0;i<60;i++){const x=c.x+rnd(-.8,.8)*si.w,z=c.z+rnd(-.9,.45)*si.t;if(wieseOk(x,z))return[x,z]}return null}
- function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=L[Math.floor(Math.random()*L.length)];if(o)p=[o.x,o.z]}else if(p&&ort==='baum')o=obst().find(q=>q.x===p[0]&&q.z===p[1]);if(!p)p=wiese(c,si);if(!p)return false;
+ function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=L[Math.floor(Math.random()*L.length)];if(o)p=[o.x,o.z]}else if(p&&ort==='baum'){o=GAME.objects().find(q=>q.x===p[0]&&q.z===p[1]&&GAME.blitzBar(q.id));if(!o||leute(p[0],p[1],2.4))return false}   // bestimmter Baum: trifft ihn wirklich oder gar nicht
+  if(!p)p=wiese(c,si);if(!p)return false;
   himmel(true);t=0;dauer=.75;zack(p[0],p[1],30);G.position.set(p[0],.12,p[1]);G.scale.setScalar(9);FL=[true,1];if(typeof LIFE!=='undefined')LIFE.donner(.12,1);
   if(o){GAME.blitzBaum(o.id);CHARS.staub(o.x,o.z,.8,22,'holz',1.6);CHARS.staub(o.x,o.z,.6,14,'reif',1.2)}else{WORLD.frischErde(p[0],p[1],1.5);CHARS.staub(p[0],p[1],.7,24,'erde',.5);CHARS.staub(p[0],p[1],.5,10,'laub',.4)}return p}
  // Der getroffene Baum kippt um (dx, dz = Richtung) und verschwindet; danach nimmt GAME ihn vom Hof
