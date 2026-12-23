@@ -2798,8 +2798,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function nebelTakt(){const f=W.scene.fog,n=ENV.neb||0;if(n<.004){if(f.near<0)placeCam();return}const fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));
   f.near=-(Math.round(CAM.cd*lerp(1.08*ENV.fogK*fk,.84,n))+Math.min(1,n)*.98);f.far=Math.round(CAM.cd*lerp((1.75+.5*ENV.fogK)*fk*1.15,1.62*fk,n))+(W.uTime.value/150%1)*.98}
  function weatherParams(wx){ENV.nebT=wx==='nebel'?1:0;ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
-  if(wx==='hagel'){ENV.precipT=1;ENV.mode=1;ENV.wetT=1}
-  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
+  if(wx==='hagel'){ENV.precipT=CORE.hagelNeu?.3:1;ENV.mode=1;ENV.wetT=1}
+  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?(CORE.hagelNeu?.06:.32):.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
   const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);ENV.day=t.dayIndex;{const wx=CORE.weather(t.dayIndex,t.h);if(wx!==ENV.wx)weatherParams(wx)}
@@ -2825,7 +2825,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
   GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
-  W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night);
+  {const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);

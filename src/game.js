@@ -174,7 +174,7 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen

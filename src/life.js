@@ -134,7 +134,7 @@ const LIFE=(()=>{
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
-  const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
+  const windy=wet==='wind',hNeu=CORE.hagelNeu,hail=!hNeu&&wet==='hagel'&&t.h>=13&&t.h<15.5;if(hNeu)HAGEL.update(dt,wet==='hagel',c,SI);L.hail=hail||hNeu&&HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
   bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
@@ -271,7 +271,8 @@ const LIFE=(()=>{
  const play=(n,v)=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n](v)};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
   const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
-  if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
+  if(L.hail&&L.on&&CORE.hagelNeu){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.035,.1);const k=HAGEL.staerke();if(Math.random()<.22)tone(rnd(1900,2900),rnd(1500,1800),.035,.028*k,'triangle');else if(Math.random()<.3)thud(rnd(.05,.11)*k,rnd(500,800),.045);else thud(rnd(.04,.12)*k,rnd(2400,4800),.022)}}   // Klackern auf Holz, Ziegeln und Boden
+  else if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=t.season==='fruehling'?rnd(.8,3):t.season==='sommer'?rnd(1.2,5):t.season==='herbst'?rnd(3,8):rnd(5,12)}}
   nextAnimal-=dt;if(nextAnimal<=0){nextAnimal=rnd(9,22);if(!t.isNight&&WORLD.area==='hof'&&typeof GAME!=='undefined'&&GAME.objects){const o=GAME.objects().filter(x=>x.state==='ok'&&['huehner','kuehe','schweine','trueffel'].includes(x.type));
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}

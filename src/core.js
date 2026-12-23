@@ -36,8 +36,10 @@ const CORE=(()=>{
  function tagWetter(dayIndex){let q=TW.get(dayIndex);if(q)return q;q={w:'wolken',neb:null};if(dayIndex===20)q.w='sonne';   // erster Spieltag: immer Sonne
   else{const R=rng(dayIndex*7919+13),r=R();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a){q.w=k;break}}
    if(q.w==='nebel'){R();const da=R()<.5,ab=R()<.28,von=ab?18.2+R()*1.6:5+R()*1.6;q.w=R()<.55?'sonne':'wolken';if(da)q.neb=[von,von+3+R()]}}
+  // Hagel ist ein kurzer Schauer am Nachmittag, etwa zwei- bis dreimal im Jahr: vorher ziehen Wolken auf, danach scheint wieder die Sonne (hag = [von, bis])
+  if(q.w==='hagel'){const R=rng(dayIndex*6151+5),von=13+R()*3.6;q.hag=[von,von+1.1+R()*.4]}
   if(TW.size>400)TW.clear();TW.set(dayIndex,q);return q}
  // h = Uhrzeit in Stunden; ohne h kommt das Wetter des Tages ohne Nebel
- function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
+ function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(C.hagelNeu&&q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
  function fmt(sec){sec=Math.max(0,Math.ceil(sec));if(sec<60)return sec+' s';const m=Math.ceil(sec/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
- return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
+ return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,hagelNeu:false,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();

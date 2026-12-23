@@ -1127,6 +1127,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 <symbol id="w-schnee" viewBox="0 0 40 40"><path d="M10.6 24.4c-4 0-7-2.8-7-6.2s3-6.2 6.6-6.2c.8-4.4 4.6-7.6 9.4-7.6 4.4 0 8 2.6 9.2 6.4 4.2.2 7.6 3.2 7.6 7 0 3.6-3.2 6.6-7.4 6.6z" fill="#f4f1ec" stroke="#4b2a1c" stroke-width="1.6"/><g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M11 29v7M7.8 30.8l6.4 3.4M14.2 30.8l-6.4 3.4M27 29v7M23.8 30.8l6.4 3.4M30.2 30.8l-6.4 3.4M19 31.4v5"/></g></symbol>
 <symbol id="w-regen" viewBox="0 0 40 40"><path d="M10.6 24.4c-4 0-7-2.8-7-6.2s3-6.2 6.6-6.2c.8-4.4 4.6-7.6 9.4-7.6 4.4 0 8 2.6 9.2 6.4 4.2.2 7.6 3.2 7.6 7 0 3.6-3.2 6.6-7.4 6.6z" fill="#dde3e8" stroke="#4b2a1c" stroke-width="1.6"/><g stroke="#7fc3ef" stroke-width="2.4" stroke-linecap="round"><path d="M12 28.6l-2 5.4M20 28.6l-2 5.4M28 28.6l-2 5.4"/></g></symbol>
 <symbol id="w-wind" viewBox="0 0 40 40"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h19c4 0 6-2.2 6-5s-2.4-4.6-5-4.2-4 2.6-3.4 4.6M4 22h27c3.4 0 5.4 2 5.4 4.6s-2.2 4.6-4.8 4.2-3.6-2.4-3-4.2M8 29h11c3 0 4.6 1.8 4.4 4" stroke="#4b2a1c" stroke-width="5"/><path d="M4 15h19c4 0 6-2.2 6-5s-2.4-4.6-5-4.2-4 2.6-3.4 4.6M4 22h27c3.4 0 5.4 2 5.4 4.6s-2.2 4.6-4.8 4.2-3.6-2.4-3-4.2M8 29h11c3 0 4.6 1.8 4.4 4" stroke="#dcebf2" stroke-width="2.6"/></g></symbol>
+<symbol id="w-hagelneu" viewBox="0 0 40 40"><path d="M10.6 22.4c-4 0-7-2.8-7-6.2s3-6.2 6.6-6.2c.8-4.4 4.6-7.6 9.4-7.6 4.4 0 8 2.6 9.2 6.4 4.2.2 7.6 3.2 7.6 7 0 3.6-3.2 6.6-7.4 6.6z" fill="#8fa3b1" stroke="#4b2a1c" stroke-width="1.6"/><path d="M7 25l2 4M18 25l2.4 5M28.6 24.6l2 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><g fill="#e3f4fd" stroke="#4b2a1c" stroke-width="1.3" stroke-linejoin="round"><path d="M8.2 30.4l3.4-1.6 3.2 2 .2 3.6-3.2 2-3.4-1.8z"/><path d="M19.4 31.6l3.8-1.8 3.6 2.2.2 4-3.6 2.2-3.8-2z"/><path d="M29.4 29.6l3-1.4 2.8 1.8.2 3-2.8 1.8-3-1.6z"/></g><path d="M10.4 31.8l1.6-.8M21.8 33.2l1.8-.9M31.4 30.8l1.4-.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></symbol>
 <symbol id="w-hagel" viewBox="0 0 40 40"><path d="M10.6 24.4c-4 0-7-2.8-7-6.2s3-6.2 6.6-6.2c.8-4.4 4.6-7.6 9.4-7.6 4.4 0 8 2.6 9.2 6.4 4.2.2 7.6 3.2 7.6 7 0 3.6-3.2 6.6-7.4 6.6z" fill="#c9d3da" stroke="#4b2a1c" stroke-width="1.6"/><g fill="#fff" stroke="#4b2a1c" stroke-width="1.2"><circle cx="11" cy="30" r="2.5"/><circle cx="20" cy="33.4" r="2.8"/><circle cx="29" cy="29.8" r="2.5"/></g></symbol>
 <symbol id="w-nebel" viewBox="0 0 40 40"><g stroke="#f4f1ec" stroke-width="3" stroke-linecap="round" fill="none"><path d="M5 12c4-2.4 8 2.4 12 0s8 2.4 12 0 5-1 6-.6M5 20c4-2.4 8 2.4 12 0s8 2.4 12 0 5-1 6-.6M5 28c4-2.4 8 2.4 12 0s8 2.4 12 0 5-1 6-.6"/></g></symbol>
 </svg>
@@ -1241,11 +1242,13 @@ const CORE=(()=>{
  function tagWetter(dayIndex){let q=TW.get(dayIndex);if(q)return q;q={w:'wolken',neb:null};if(dayIndex===20)q.w='sonne';   // erster Spieltag: immer Sonne
   else{const R=rng(dayIndex*7919+13),r=R();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a){q.w=k;break}}
    if(q.w==='nebel'){R();const da=R()<.5,ab=R()<.28,von=ab?18.2+R()*1.6:5+R()*1.6;q.w=R()<.55?'sonne':'wolken';if(da)q.neb=[von,von+3+R()]}}
+  // Hagel ist ein kurzer Schauer am Nachmittag, etwa zwei- bis dreimal im Jahr: vorher ziehen Wolken auf, danach scheint wieder die Sonne (hag = [von, bis])
+  if(q.w==='hagel'){const R=rng(dayIndex*6151+5),von=13+R()*3.6;q.hag=[von,von+1.1+R()*.4]}
   if(TW.size>400)TW.clear();TW.set(dayIndex,q);return q}
  // h = Uhrzeit in Stunden; ohne h kommt das Wetter des Tages ohne Nebel
- function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
+ function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(C.hagelNeu&&q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}
  function fmt(sec){sec=Math.max(0,Math.ceil(sec));if(sec<60)return sec+' s';const m=Math.ceil(sec/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
- return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
+ return Object.assign(C,{on,off,emit,now,time,weather,tagWetter,wetter:null,hagelNeu:false,seasonOf,setEpoch:ms=>{C.epoch=ms},VORLAUF,fmt,rng,clamp,lerp,smooth,MONTHS,MDAYS,YDAYS,SEASON_NAME,WEATHER_NAME})})();
 
 /* ==== src/layout.js ==== */
 /* ===== LAYOUT: Lageplan von Hof, Wald und Dorf (Runde 5: Welt & Licht) =====
@@ -5247,8 +5250,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function nebelTakt(){const f=W.scene.fog,n=ENV.neb||0;if(n<.004){if(f.near<0)placeCam();return}const fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));
   f.near=-(Math.round(CAM.cd*lerp(1.08*ENV.fogK*fk,.84,n))+Math.min(1,n)*.98);f.far=Math.round(CAM.cd*lerp((1.75+.5*ENV.fogK)*fk*1.15,1.62*fk,n))+(W.uTime.value/150%1)*.98}
  function weatherParams(wx){ENV.nebT=wx==='nebel'?1:0;ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
-  if(wx==='hagel'){ENV.precipT=1;ENV.mode=1;ENV.wetT=1}
-  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
+  if(wx==='hagel'){ENV.precipT=CORE.hagelNeu?.3:1;ENV.mode=1;ENV.wetT=1}
+  ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?(CORE.hagelNeu?.06:.32):.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
   const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);ENV.day=t.dayIndex;{const wx=CORE.weather(t.dayIndex,t.h);if(wx!==ENV.wx)weatherParams(wx)}
@@ -5274,7 +5277,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
   GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
-  W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night);
+  {const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);
@@ -6983,6 +6986,8 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'pfluecken':{const c=Math.sin(t*5.5);
    if(on){bt[NP]=-.38;bt[ALP]=.35;bt[ALA]=.12;bt[HY]=.03}
    ov[ARP]+=(2.55+.3*c)*w;ov[ARA]+=.12*w;ov[HY]+=.028*Math.abs(c)*w;ov[TR]+=.04*Math.sin(t*2.75)*w;break}
+  // Hagel: Schirm vor dem Körper halten, ein bisschen federn
+  case'schutz':{if(on){bt[ARP]=1.15;bt[ARA]=-.5;bt[ALP]=1.05;bt[ALA]=-.5;bt[NP]=-.04}ov[HY]-=.012*(.5+.5*Math.sin(t*9))*w;ov[TR]+=.025*Math.sin(t*2.3)*w;break}
   case'reden':{if(on){bt[ALP]=.1;bt[ALA]=.15}
    ov[ARP]+=2.75*w;ov[ARA]+=(.25+.32*Math.sin(t*9))*w;ov[NR]+=.12*Math.sin(t*2.2)*w;ov[HY]+=.015*Math.abs(Math.sin(t*4))*w;ov[NP]+=.06*Math.sin(t*4.4)*w;break}
   case'plaudern':{const g=Math.max(0,Math.sin(t*.9));ov[ARP]+=(.35+.3*Math.sin(t*3.3))*g*w;ov[ARA]+=.12*g*w;ov[ALP]+=(.2+.2*Math.sin(t*2.7+1))*g*w;ov[NP]+=.07*Math.sin(t*4.1)*w;ov[NR]+=.06*Math.sin(t*1.7)*w;break}
@@ -7153,7 +7158,7 @@ function updAvatar(dt){const H=AV.H,m=H.m;
   else if(AV.mehr&&TAKT[AV.anim]){const T=TAKT[AV.anim],M=AV.mehr,u=H.actT*T[0];while(u>AV.hz+T[1]){AV.hz++;M.hieb&&M.hieb(AV.hz)}}
   if(AV.animT>=AV.animDur){const r=AV.doRes;AV.doRes=null;AV.anim=null;r&&r(true)}}
  else{AV.gap=(AV.gap||0)+dt;if(AV.gap>.45||HM[AV.lastAnim])setProps(H,null)}
- H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]?AV.lastAnim:null);
+ H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]?AV.lastAnim:HAGEL.an()&&!m.moving?'schutz':null);
  if(!m.moving&&!H.act){AV.idleT+=dt}else AV.idleT=0;
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?11:7,dt);
  if(Math.hypot(m.x-AV.tlx,m.z-AV.tlz)>.3*CFG.scale)trailPush(m.x,m.z);
@@ -7182,16 +7187,16 @@ function fxLauf(dt){if(!FXH.h)return;let a=0,b=0;const L=FXH.L,q=WORLD.camera.qu
 const NA={m:null,t:0,min:0,wach:0,heim:false,wo:''};
 const bettPlatz=s=>{const[x,z,r]=WORLD.huetteOrt;return[x+Math.sin(r)*s,z+Math.cos(r)*s,r]};
 function nachtHund(dt){const n=WORLD.huette?WORLD.huette():0,m=DOG.H.m,A=AV.H.m;NA.wach-=dt;
- if(!NA.m){if(!n||NA.wach>0||!NA.heim&&A.area!=='hof'||m.area!=='hof')return false;const h=CORE.time().h;if(h>=6&&h<21)return false;let q=false;try{q=(GAME.queue||[]).some(j=>j.kind==='schlafen')}catch(e){}
+ if(!NA.m){if(!n||NA.wach>0||!NA.heim&&A.area!=='hof'||m.area!=='hof')return false;const h=CORE.time().h,ha=HAGEL.an()&&n===3;if(!ha&&h>=6&&h<21)return false;let q=ha;try{q=(GAME.queue||[]).some(j=>j.kind==='schlafen')}catch(e){}
   if(!q&&!NA.heim&&!((h>=22||h<5)&&AV.idleT>7&&!AV.anim))return false;NA.m='hin';NA.t=0;DOG.akt=null;const p=bettPlatz(2.35);moverGo(m,p[0],p[1],false)}
  if(!n){NA.m=null;DOG.state='back';return false}
  NA.t+=dt;const R=DOG.rig,g=CFG.scale*DOG.g,fertig=n===3,e={v:0,art:'steh',freude:.35};let s=null,y=0;
  if(NA.m==='hin'){m.vmax=NA.wo==='frei'?4.6:2.7;const x=m.x,z=m.z;moverStep(m,dt);e.v=Math.hypot(m.x-x,m.z-z)/dt/g;m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(!m.moving||NA.t>16){NA.m=fertig?'rein':'drin';NA.t=0;NA.x=m.x;NA.z=m.z;if(!fertig){const p=bettPlatz(2.1);NA.x=p[0];NA.z=p[1]}}}
  if(NA.m==='rein'){const k=clamp(NA.t/1.5,0,1),a=bettPlatz(2.2),b=bettPlatz(.1),u=clamp(NA.t/.35,0,1);m.x=lerp(lerp(NA.x,a[0],u),b[0],k*k*(3-2*k));m.z=lerp(lerp(NA.z,a[1],u),b[1],k*k*(3-2*k));m.tyaw=a[2]+PI;m.yaw=dampA(m.yaw,m.tyaw,12,dt);e.v=k<1?1.1:0;s=lerp(2.2,.1,k);
   if(NA.t>1.5){e.dreh=4;m.yaw=m.tyaw=a[2]+PI*(1-sst(1.5,2.4,NA.t))}if(NA.t>2.5){NA.m='drin';NA.t=0}}
- else if(NA.m==='drin'){const k=fertig?sst(0,1.2,NA.t):sst(0,.6,NA.t),p=bettPlatz(fertig?lerp(.1,DOG.tief||.62,k):2.1);m.x=fertig?p[0]:lerp(m.x,p[0],k);m.z=fertig?p[1]:lerp(m.z,p[1],k);if(!fertig)m.tyaw=p[2]+.55;else m.tyaw=p[2];m.yaw=dampA(m.yaw,m.tyaw,fertig?20:4,dt);s=fertig?.5:null;e.v=k<.9&&fertig?.5:0;e.art=k<.9?'steh':fertig?'schlaf':'roll';m.v=0;
-  const h=CORE.time().h;if(NA.t>2.5&&!NA.kurz){const w=fertig?.62:.4;zzz(m.x+Math.sin(m.yaw)*w*g,DOG.H.grp.position.y+.42*g,m.z+Math.cos(m.yaw)*w*g,3,.2*g)}
-  if(NA.t>(NA.min||2)&&(h>=6&&h<21||NA.wecken)){NA.m='raus';NA.t=0;NA.wecken=false;NA.x=m.x;NA.z=m.z}}
+ else if(NA.m==='drin'){const k=fertig?sst(0,1.2,NA.t):sst(0,.6,NA.t),p=bettPlatz(fertig?lerp(.1,DOG.tief||.62,k):2.1);m.x=fertig?p[0]:lerp(m.x,p[0],k);m.z=fertig?p[1]:lerp(m.z,p[1],k);if(!fertig)m.tyaw=p[2]+.55;else m.tyaw=p[2];m.yaw=dampA(m.yaw,m.tyaw,fertig?20:4,dt);s=fertig?.5:null;e.v=k<.9&&fertig?.5:0;e.art=k<.9?'steh':fertig?(HAGEL.an()?'lieg':'schlaf'):'roll';m.v=0;
+  const h=CORE.time().h;if(NA.t>2.5&&!NA.kurz&&!HAGEL.an()){const w=fertig?.62:.4;zzz(m.x+Math.sin(m.yaw)*w*g,DOG.H.grp.position.y+.42*g,m.z+Math.cos(m.yaw)*w*g,3,.2*g)}
+  if(NA.t>(NA.min||2)&&!HAGEL.an()&&(h>=6&&h<21||NA.wecken)){NA.m='raus';NA.t=0;NA.wecken=false;NA.x=m.x;NA.z=m.z}}
  else if(NA.m==='raus'){const a=bettPlatz(2.5),d=fertig?1.7:.6,k=clamp((NA.t-.5)/d,0,1);if(fertig){m.x=lerp(NA.x,a[0],k);m.z=lerp(NA.z,a[1],k);s=lerp(DOG.tief||.62,2.5,k)}e.v=k>0&&k<1&&fertig?.9:0;m.tyaw=a[2];const u=NA.t-.5-d;if(u>0){const g1=4.2,g2=2;if(u<g1){e.akt='strecken';e.u=u;e.d=g1}else if(u<g1+g2){e.akt='gaehnen';e.u=u-g1;e.d=g2}else{NA.m=null;NA.min=0;DOG.state='back';DOG.fern=1;DOG.st=0;trailReset()}}}
  if(s!=null)y=fertig?.14*(1-sst(1.35,1.75,s)):0;DOG.v=e.v;R.schritt(dt,e);const G=DOG.H.grp,gy=gY(m.area,m.x,m.z);G.visible=m.area===(WORLD.area||'hof');G.position.set(m.x,gy+y,m.z);G.rotation.y=m.yaw;if(!(fertig&&s!=null&&s<1.4))blob(m.x,m.z,.5*g,.85*g,m.yaw,gy);return true}
 // Der Spieler geht schlafen: Der Hund liegt dann auf jeden Fall schon im Bett
@@ -7330,7 +7335,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;
    if(dx*dx+dz*dz<6.5*CFG.scale*CFG.scale){m.tyaw=dampA(m.tyaw,Math.atan2(dx,dz),2,dt);act='plaudern';break}}}
  if(act==='stehen')act=null;
  if(N.hold>0&&N.camLook){const c=WORLD.camera.position;H.lookAt=clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-m.yaw),-.9,.9)}
- H.act=act;poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
+ H.act=HAGEL.an()&&act!=='sitzen'&&!m.moving?'schutz':act;poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- ZIMMERLEUTE ----------
    Solange an einem Gebäude gebaut wird, arbeiten zwei Zimmerleute aus dem Dorf am Gerüst (am 23.12.2026 abgenommen): einer schlägt Holznägel ein,
@@ -7783,7 +7788,7 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
 
 /* ==== src/game.js ==== */
@@ -7963,7 +7968,7 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
@@ -9291,7 +9296,7 @@ const UI=(()=>{
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);setTxt('clk-date',t.dateLabel);
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
- const wetIc=(w,t)=>t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
+ const wetIc=(w,t)=>w==='hagel'&&CORE.hagelNeu?'w-hagelneu':t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
  // Tagesaufgaben-Fähnchen
  function renderFlags(){const d=(G('daily')||[]).slice(0,4);const key=JSON.stringify(d.map(x=>[x.icon,x.done,x.claimed]));if(key===H.flags)return;H.flags=key;
   const el=$('flags');el.hidden=!d.length;
@@ -9942,11 +9947,11 @@ const UI=(()=>{
   const wk=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="${N?'#5b6786':grau?'#e6ebee':'#fff'}" opacity="${grau?1:.93}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/><circle r="9" cx="25" cy="2"/></g>`,baum=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 2h6v-14h-6z" fill="${N?'#1f2338':'#7d5130'}"/>${win&&!N?'<path d="M0-12l-10-14M0-14l9-16M0-10l0-22" stroke="#7d5130" stroke-width="3" stroke-linecap="round"/>':`<circle cy="-24" r="15" fill="${N?'#1c3350':t.season==='herbst'?'#d9762e':t.season==='fruehling'?'#ffc4d6':'#4f9a3a'}"/><circle cx="-9" cy="-17" r="10" fill="${N?'#203a59':t.season==='herbst'?'#e69a3c':t.season==='fruehling'?'#ffd9e4':'#5dab44'}"/><circle cx="10" cy="-18" r="10" fill="${N?'#182c47':t.season==='herbst'?'#c4611f':t.season==='fruehling'?'#ffb2c9':'#458b33'}"/>`}</g>`;
   return`<svg viewBox="0 0 480 190" preserveAspectRatio="${innerWidth<521?'none':'xMaxYMid slice'}" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="480" height="190" fill="url(#uw-g)"/>${s}<path d="M150 140C190-4 410-4 450 140" fill="none"/><path d="${Array.from({length:25},(_,i)=>`${i?'L':'M'}${150+i*12.5} ${(140-Math.sin(i/24*Math.PI)*108).toFixed(1)}`).join('')}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>`+
    `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".45"':''}>${tag?'<circle r="25" fill="#fff3b8" opacity=".5"/><circle r="16" fill="#ffd23f" stroke="#fff6cf" stroke-width="2.5"/>':'<circle r="22" fill="#fff" opacity=".16"/><path d="M5-14a15 15 0 1 0 9 21A12.5 12.5 0 0 1 5-14z" fill="#fbe7a1"/>'}</g>`+
-   (wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
+   (wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:w==='hagel'&&CORE.hagelNeu?(k%2?'':`<path d="M${x-7} ${y-17}l7 17" stroke="#e8f4fb" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M${x-4.5} ${y-2}l3-3.6 4.6.4 2 4-2.6 3.8-5 .2z" fill="#f2faff" stroke="#7fa3bd" stroke-width="1.2" stroke-linejoin="round"/>`):`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
    `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="150" y="160">${uhrz(tag?a:b)}</text><text x="450" y="160">${uhrz(tag?b:a)}</text></g></svg>`}
  WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
-  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||q.w,nb=!CORE.wetter&&q.neb;return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic('w-'+v)}<small>${esc(N[v])}</small>${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
+  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||q.w,nb=!CORE.wetter&&q.neb,hg=!CORE.wetter&&CORE.hagelNeu&&q.hag;return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic(wetIc(v))}<small>${esc(N[v])}</small>${hg?`<em>gegen ${Math.round(hg[0])} Uhr</em>`:''}${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
    body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
     `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
@@ -10372,6 +10377,74 @@ const UI=(()=>{
  return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();
 
+/* ==== src/hagel.js ==== */
+/* ===== HAGEL: Eiskörner, die auf Dächer und Boden prasseln, abspringen, liegen bleiben und schmelzen (23.12.2026, vorerst nur im Testhof, wartet auf Abnahme) =====
+   Damit man ihn nicht mit Schnee verwechselt: runde, glänzende Eiskugeln statt Flocken, schneller schräger Fall mit Leuchtspur, Springen, Kullern, Liegenbleiben.
+   Die Höhe von Dächern und Bäumen kommt aus einem kleinen Tiefenbild von oben (karte), das nur beim Beginn und nach Kamerafahrten neu gezeichnet wird. */
+const HAGEL=(()=>{
+ const NF=150,NL=1000,NS=40,R=96,HOCH=16;   // fallende Körner, liegende Körner, Spritzer, Auflösung der Höhenkarte
+ let K=null,M=null,L=null,S=null,Z=null,D=null,C=null,da=0,liegt=0,ziel=0,naechst=0,nSp=0,KA=null;const fl=[],li=[],sp=[];
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function bau(){D=new THREE.Object3D();C=new THREE.Color();const sc=WORLD.scene,eis=new THREE.MeshPhongMaterial({color:0xe4f2fb,emissive:0x4a6478,specular:0xffffff,shininess:90,flatShading:true});
+  const kugel=new THREE.IcosahedronGeometry(1,1),mk=(g,m,n,o)=>{const q=new THREE.InstancedMesh(g,m,n);q.frustumCulled=false;q.name='hagel';q.renderOrder=o;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);for(let i=0;i<n;i++)weg(q,i);sc.add(q);return q};
+  M=mk(kugel,eis,NF,0);L=mk(new THREE.IcosahedronGeometry(1,0).scale(1,.86,1),eis,NL,0);
+  // Leuchtspur: schmal, oben durchsichtig
+  const g=new THREE.CylinderGeometry(.18,.9,1,5,1,true).translate(0,.5,0),n=g.attributes.position.count,f=new Float32Array(n*4);for(let i=0;i<n;i++)f.set([1,1,1,g.attributes.position.getY(i)>.5?0:.62],i*4);g.setAttribute('color',new THREE.BufferAttribute(f,4));
+  S=mk(g,new THREE.MeshBasicMaterial({color:0xdcefff,vertexColors:true,transparent:true,depthWrite:false,toneMapped:false}),NF,5);
+  // Aufprall: kleiner Kranz aus Splittern
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.strokeStyle='#fff';x.lineCap='round';for(let i=0;i<8;i++){const a=i/8*6.283+.2,r=i%2?26:19;x.lineWidth=i%2?3.4:5;x.beginPath();x.moveTo(32+Math.cos(a)*12,32+Math.sin(a)*12);x.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r);x.stroke()}
+  const t=new THREE.CanvasTexture(cv);Z=mk(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false,opacity:.85}),NS,4);
+  for(let i=0;i<NF;i++)fl.push({an:0});for(let i=0;i<NL;i++)li.push({r:0,x:0,y:0,z:0,k:0,ph:Math.random()});for(let i=0;i<NS;i++)sp.push({t:9});
+  K={rt:new THREE.WebGLRenderTarget(R,R),cam:new THREE.OrthographicCamera(-1,1,1,-1,.1,HOCH+2),mat:new THREE.MeshDepthMaterial({side:THREE.DoubleSide}),d:new Uint8Array(R*R*4),x:1e9,z:1e9,w:1,t:1};
+  K.mat.blending=THREE.NoBlending;K.cam.up.set(0,0,-1)}
+ // Regenschirme: Während des Schauers spannt jeder seinen auf, beim Arbeiten bleibt er zu
+ const FARBE=[0xc8352f,0x2f6fb0,0xe2a72e,0x4b8f4a,0x8a5aa8,0xd9773a,0x3b9a98];let SG=null;const SM=[];
+ function schirm(H,i){if(!SG){const n=8,r=.6,p=[],f=[],z=(a,v)=>{const q=r*Math.sin(v)/Math.sin(1.1)*(v>1?1-.07*Math.pow(Math.abs(Math.sin(a*n/2)),.8):1);return[Math.cos(a)*q,.36*(Math.cos(v)-Math.cos(1.1))/(1-Math.cos(1.1)),Math.sin(a)*q]};
+   for(let s=0;s<n;s++)for(let u=0;u<4;u++)for(let v=0;v<4;v++){const a=(s+u/4)/n*6.2832,b=(s+(u+1)/4)/n*6.2832,c=v/4*1.1,d=(v+1)/4*1.1,h=s%2?1:.8;for(const q of[z(a,c),z(b,d),z(a,d),z(a,c),z(b,c),z(b,d)]){p.push(...q);f.push(h,h,h)}}
+   SG=new THREE.BufferGeometry();SG.setAttribute('position',new THREE.Float32BufferAttribute(p,3));SG.setAttribute('color',new THREE.Float32BufferAttribute(f,3));SG.computeVertexNormals()}
+  const g=new THREE.Group(),d=new THREE.Mesh(SG,new THREE.MeshLambertMaterial({color:FARBE[i%FARBE.length],vertexColors:true,side:THREE.DoubleSide})),st=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1,6).translate(0,-.1,0),new THREE.MeshLambertMaterial({color:0x6b4a2e})),k=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6).translate(0,.4,0),st.material);d.castShadow=true;g.add(d,st,k);g.position.set(0,1.6,.02);g.rotation.x=-.12;g.visible=false;H.grp.add(g);return{g,s:0,H}}
+ function schirme(dt,an){const L=CHARS.menschen();L.forEach((H,i)=>{if(!H)return;let q=SM[i];if(!q||q.H!==H){if(!an)return;q=SM[i]=schirm(H,i)}const auf=an&&(!H.act||H.act==='schutz');if(!auf&&q.s<.01){q.g.visible=false;return}q.s+=((auf?1:0)-q.s)*Math.min(1,dt*7);q.g.visible=true;const k=q.s;q.g.scale.set(.15+.85*k,.6+.4*k,.15+.85*k);q.g.rotation.z=.05*Math.sin(performance.now()/420+i)})}
+ const weg=(q,i)=>{D.position.set(0,-60,0);D.scale.setScalar(0);D.updateMatrix();q.setMatrixAt(i,D.matrix)};
+ // Höhenkarte der sichtbaren Gegend
+ function karte(c,si){const r=WORLD.renderer,sc=WORLD.scene,cam=K.cam,aus=[];K.x=c.x;K.z=c.z;K.w=si.w*1.5;K.t=si.t*1.5;cam.left=-K.w;cam.right=K.w;cam.top=K.t;cam.bottom=-K.t;cam.position.set(c.x,HOCH,c.z);cam.lookAt(c.x,0,c.z);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  sc.traverse(o=>{if(o.visible&&(o.isPoints||o.name==='hagel'||o.name==='blueten'||o.material&&o.material.transparent)){aus.push(o);o.visible=false}});for(const g of CHARS.gruppen())if(g.visible){aus.push(g);g.visible=false}
+  const sh=r.shadowMap.autoUpdate,bg=sc.background,rt=r.getRenderTarget(),cc=r.getClearColor(new THREE.Color()),ca=r.getClearAlpha(),ac=r.autoClear;r.shadowMap.autoUpdate=false;r.autoClear=true;sc.background=null;sc.overrideMaterial=K.mat;r.setClearColor(0,1);
+  try{r.setRenderTarget(K.rt);r.clear();r.render(sc,cam);r.readRenderTargetPixels(K.rt,0,0,R,R,K.d);K.ok=1}catch(e){K.ok=0}
+  sc.overrideMaterial=null;sc.background=bg;r.setRenderTarget(rt);r.setClearColor(cc,ca);r.shadowMap.autoUpdate=sh;r.autoClear=ac;for(const o of aus)o.visible=true}
+ function hoehe(x,z){if(!K.ok)return 0;const u=Math.floor((x-K.x+K.w)/(2*K.w)*R),v=Math.floor((K.z-z+K.t)/(2*K.t)*R);if(u<0||v<0||u>=R||v>=R)return 0;const d=K.d[(v*R+u)*4];if(!d)return 0;const h=HOCH-.1-(1-d/255)*(HOCH+1.9);return h<.32&&h>-.32?0:h}
+ function spritz(x,y,z,s){const q=sp[nSp];nSp=(nSp+1)%NS;q.t=0;q.x=x;q.y=y;q.z=z;q.s=s;q.r=Math.random()*3}
+ function lege(q,x,y,z,r){q.x=x;q.y=y;q.z=z;q.r=r;q.k=0;q.n=1}
+ // an = es hagelt gerade; c = Bildmitte, si = halbe Breite und Tiefe des sichtbaren Bodens
+ function update(dt,an,c,si){if(!M){if(!an)return;bau()}schirme(dt,an);da+=((an?1:0)-da)*Math.min(1,dt*(an?.8:1.6));const viel=Math.min(1,Math.max(.55,si.k*.8));
+  if(!an&&da<.01&&liegt===0){if(M.visible)M.visible=S.visible=Z.visible=L.visible=false;KA=null;return}M.visible=S.visible=Z.visible=L.visible=true;
+  if(an&&(KA!==WORLD.area||Math.abs(c.x-K.x)>si.w*.35||Math.abs(c.z-K.z)>si.t*.35||Math.abs(K.w-si.w*1.5)>si.w*.3)){if(KA!==WORLD.area)for(const q of li)q.r=0;KA=WORLD.area;karte(c,si)}
+  const nF=an||da>.05?Math.round(NF*viel*da):0,g=.09*Math.max(1,Math.sqrt(si.k)*1.25);   // weiter weg etwas größer, damit man sie sieht
+  for(let i=0;i<NF;i++){const p=fl[i];
+   if(!p.an){if(i>=nF||Math.random()>dt*5){weg(M,i);weg(S,i);continue}Object.assign(p,{an:1,x:c.x+rnd(-1.15,1)*si.w,z:c.z+rnd(-1.1,1)*si.t,y:rnd(9,15),vx:rnd(2.4,4.2),vy:-rnd(20,26),vz:rnd(-.6,.9),r:g*rnd(.75,1.5)*(Math.random()<.07?1.7:1),n:0,t:0,ro:rnd(0,6)})}
+   p.t+=dt;p.vy-=(p.n?21:6)*dt;const y0=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.ro+=dt*(p.n?14:4);const h=hoehe(p.x,p.z);
+   if(p.y<h+p.r&&p.vy<0){
+    if(h<-.32){p.an=0;spritz(p.x,-.02,p.z,.7);weg(M,i);weg(S,i);continue}   // ins Wasser
+    if(y0<h-.8){p.vx*=-.5;p.vz*=-.5;p.x+=p.vx*dt*2}   // seitlich gegen eine Wand
+    else{const e=.5,gx=(hoehe(p.x+e,p.z)-hoehe(p.x-e,p.z))/(2*e),gz=(hoehe(p.x,p.z+e)-hoehe(p.x,p.z-e))/(2*e),dach=h>.35;p.y=h+p.r;if(!p.n)spritz(p.x,p.y+.03,p.z,p.r*6.5);p.n++;
+     const v=Math.min(13,-p.vy)*rnd(.24,.42)/(p.n*.5+.5);p.vy=Math.max(v,dach?1.6:0);const s=dach?2.3:.5,f=p.n===1?1:.72;p.vx=(p.vx*.35+rnd(-1.6,1.6)*(p.n<3?1:.4))*f-Math.max(-1.4,Math.min(1.4,gx))*s;p.vz=(p.vz*.35+rnd(-1.6,1.6)*(p.n<3?1:.4))*f-Math.max(-1.4,Math.min(1.4,gz))*s;
+     if(!dach&&p.n>=3||p.n>9){p.an=0;if(!dach&&Math.random()<.55){lege(li[naechst],p.x,p.r*.62,p.z,p.r);li[naechst].k=1;naechst=(naechst+1)%Math.round(NL*viel)}weg(M,i);weg(S,i);continue}}}
+   if(p.t>5){p.an=0;weg(M,i);weg(S,i);continue}
+   if(p.y>WORLD.camera.position.y-6){weg(M,i);weg(S,i);continue}   // nicht direkt vor der Linse
+   D.position.set(p.x,p.y,p.z);D.rotation.set(p.ro,p.ro*.7,0);D.scale.setScalar(p.r);D.updateMatrix();M.setMatrixAt(i,D.matrix);
+   if(p.n)weg(S,i);else{const l=1.5;D.rotation.set(0,0,Math.atan2(p.vx,-p.vy));D.scale.set(p.r*.8,l,p.r*.8);D.updateMatrix();S.setMatrixAt(i,D.matrix)}}
+  // liegende Körner: füllen sich langsam auf, wandern mit dem Bild mit und schmelzen am Ende
+  const nL=Math.round(NL*viel);ziel=an?Math.min(nL,ziel+dt*nL/16):Math.max(0,ziel);liegt=0;const bx=si.w*1.3,bz=si.t*1.25;
+  for(let i=0;i<NL;i++){const q=li[i];if(i>=nL&&an){q.r=0}
+   if(an&&!q.r&&i<ziel&&i<nL){const x=c.x+rnd(-1,1)*bx,z=c.z+rnd(-1,1)*bz;if(hoehe(x,z)===0)lege(q,x,0,z,g*rnd(.65,1.35));else continue;q.y=q.r*.62}
+   if(!q.r){weg(L,i);continue}
+   if(an){let w=0;while(q.x<c.x-bx){q.x+=2*bx;w=1}while(q.x>c.x+bx){q.x-=2*bx;w=1}while(q.z<c.z-bz){q.z+=2*bz;w=1}while(q.z>c.z+bz){q.z-=2*bz;w=1}if(w&&hoehe(q.x,q.z)!==0){q.r=0;weg(L,i);continue}q.k=Math.min(1,q.k+dt*3)}
+   else{q.k-=dt*(.028+.05*q.ph);if(q.k<=0){q.r=0;weg(L,i);continue}}
+   liegt++;const k=q.k<1?Math.pow(q.k,.6):1;D.position.set(q.x,q.y*k,q.z);D.rotation.set(q.ph*6,q.ph*11,0);D.scale.set(q.r*k,q.r*k*(an?1:.55+.45*k),q.r*k);D.updateMatrix();L.setMatrixAt(i,D.matrix)}
+  if(!an)ziel=0;
+  for(let i=0;i<NS;i++){const q=sp[i];q.t+=dt;const u=q.t/.2;if(u>=1){weg(Z,i);continue}D.position.set(q.x,q.y,q.z);D.rotation.set(0,q.r,0);D.scale.setScalar(q.s*(.45+.75*u)*(1-u*u*.5));D.updateMatrix();Z.setMatrixAt(i,D.matrix)}
+  for(const q of[M,L,S,Z])q.instanceMatrix.needsUpdate=true}
+ return{update,an:()=>da>.3,staerke:()=>da,_dbg:{fl,li,hoehe:(x,z)=>hoehe(x,z),k:()=>K}}})();
+
 /* ==== src/life.js ==== */
 /* ===== LIFE: Leben in der Welt – Schmetterlinge, Vögel, Blüten/Laub, Glühwürmchen, Wolkenschatten, Geräusche =====
    Eigenständiges Modul: liest nur WORLD.scene/camera/area, LAYOUT, CORE. Vier Draw Calls für alle Flieger, Wolkenschatten liegen im Bodenmaterial. */
@@ -10509,7 +10582,7 @@ const LIFE=(()=>{
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
   const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
-  const windy=wet==='wind',hail=wet==='hagel'&&t.h>=13&&t.h<15.5;L.hail=hail;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
+  const windy=wet==='wind',hNeu=CORE.hagelNeu,hail=!hNeu&&wet==='hagel'&&t.h>=13&&t.h<15.5;if(hNeu)HAGEL.update(dt,wet==='hagel',c,SI);L.hail=hail||hNeu&&HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
   bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
@@ -10646,7 +10719,8 @@ const LIFE=(()=>{
  const play=(n,v)=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n](v)};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
   const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
-  if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
+  if(L.hail&&L.on&&CORE.hagelNeu){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.035,.1);const k=HAGEL.staerke();if(Math.random()<.22)tone(rnd(1900,2900),rnd(1500,1800),.035,.028*k,'triangle');else if(Math.random()<.3)thud(rnd(.05,.11)*k,rnd(500,800),.045);else thud(rnd(.04,.12)*k,rnd(2400,4800),.022)}}   // Klackern auf Holz, Ziegeln und Boden
+  else if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.03,.09);thud(rnd(.04,.1),rnd(1800,4200),.03)}}
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=t.season==='fruehling'?rnd(.8,3):t.season==='sommer'?rnd(1.2,5):t.season==='herbst'?rnd(3,8):rnd(5,12)}}
   nextAnimal-=dt;if(nextAnimal<=0){nextAnimal=rnd(9,22);if(!t.isNight&&WORLD.area==='hof'&&typeof GAME!=='undefined'&&GAME.objects){const o=GAME.objects().filter(x=>x.state==='ok'&&['huehner','kuehe','schweine','trueffel'].includes(x.type));
     if(o.length){const k=o[Math.random()*o.length|0].type;k==='huehner'?cluck():k==='kuehe'?moo():oink()}}}
@@ -10860,7 +10934,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={HAGEL,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;
