@@ -109,6 +109,10 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Waldabschnitt mit Holz, Pilzen, Brombeeren und Haselnüssen: Bastian schaut ihn sich noch einmal genauer an, danach überarbeiten.
 4. **Hofgelände: Ruinen, Freiräumen, eigene Wege.** Kommt direkt nach den Gebäuden. Der Hof soll am Anfang richtig verlassen aussehen (22.12.).
     - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
+    - **Verlassener Hof, Urteil vom 23.12.:** Grundidee gut, die Ruinen reichen. Später kann ein weiteres Gebäude als Ruine starten, zum Beispiel eine Clanhalle (weit in der Zukunft).
+        - Gewünscht: mehr Bäume, Steine und Seen wie bei Hay Day, die man mit Werkzeug wegräumt. Aufräumen immer durch Antippen. Bilder vor dem Einbauen.
+        - Offen: Woher das Werkzeug kommt. Vorschlag Claude: vier Werkzeuge (Axt, Säge, Spitzhacke, Schaufel), die man beim Ernten, bei Aufträgen und beim Levelaufstieg bekommt, bei Heinz kauft und später in der Schmiede selbst macht.
+        - Hundehütte: Wer sie repariert, bekommt einen Hund. Level 4 bis 5 (Vorschlag Claude: 5). Auswahl aus deutschen Hofhunderassen, dazu fest gewünscht **Labrador und Golden Retriever**, danach selbst einen Namen geben. Vorschlag für die übrigen: Dackel, Kleiner Münsterländer, Schäferhund, Hovawart, Großspitz, Rottweiler. Wie das in die Geschichte passt, klären wir später.
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
@@ -146,6 +150,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Fenster und Leisten, Querformat-Layout.
 13. **Dorf und Nachbarn.**
     - Dorf insgesamt besprechen und überarbeiten: Aussehen von Hövelkamp (Häuser, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Plätze und Wege in derselben Qualität wie der Hof), was man dort tun kann, was sich im Dorf mit der Zeit verändert. Die folgenden Punkte bauen darauf auf.
+    - **Idee für später (23.12.):** Läden aus anderen Ländern im Dorf, zum Beispiel ein türkischer Supermarkt, oder als neue Nachbarn. Erst mal nur Idee.
     - Heinz' Hof: von Anfang an groß und schön gestaltet, entwickelt sich mit der Zeit weiter, vom eigenen Hof aus sichtbar.
     - Heinz: Hofladen mit täglich wechselnden Waren und „Abgucken“ (ab welchem Level bekomme ich das Gebäude). Kein Helfen, kein Tauschen.
     - Häuser der anderen Figuren: jedes passend zum Charakter und besuchbar (erst nur außen).
@@ -197,6 +202,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (7): 5,10 MB (+31 KB)
 - 23.12.2026: 5,10 MB (+1 KB)
+- 23.12.2026 (2): 5,10 MB (+1 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -216,6 +222,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12. (2): Im Menü von allem, was man verschieben kann, gibt es jetzt den Knopf „Verschieben“. Danach geht es ohne Umweg normal weiter.
 - 23.12.: Nachbarn stehen zum Lesen links und rechts neben dem Auftragsbrett statt davor, Zettel und Tippfläche bleiben frei. Deko aus dem Shop steht sofort, ohne Baustelle. Im Winter ziehen keine Zugvögel mehr.
 - 22.12. nachts (7): Neues Baugerüst aus Holz für alle Gebäude und Gehege, passend zu jeder Stufe: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten, kleine Baustellen für neue Dinge im Gehege, Tiere laufen darum herum. Alle Gehegetore sind geschlossen.
 - 22.12. nachts: Kotten mit 5 Stufen (jede erhöht die höchste Energie, alte Spielstände behalten das große Haus), Angelstelle mit 5 Stufen, Speicher 100 Waren und je Stufe 50 mehr. Platz für Anbau und Angelhäuschen wird freigehalten.

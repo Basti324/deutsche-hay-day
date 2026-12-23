@@ -805,6 +805,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 .vh-p{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.vh-p i{width:36px;height:36px;border-radius:9px;border:2px dashed #c9b28a;display:grid;place-items:center}
 .vh-p i.on{border:2px solid var(--greenD);background:#fffaf0}.vh-p .ic{width:30px;height:30px}
 .cd-vieh .btn-g{width:100%}.cd-vieh .why{margin-top:5px;font:800 13px var(--font);color:#a3262b;text-align:center}
+.cd-mv{width:100%;margin-top:12px}.cd-mv .ic{width:20px;height:20px}
 .cd-adm{margin-top:12px;padding-top:9px;border-top:2px dashed var(--line)}.cd-adm small{display:block;font:900 12px var(--font);color:var(--mute);margin-bottom:6px}
 .cd-adm .btn-c.off{opacity:.45}.cd-adm .rot{background:var(--red2);color:#fff;box-shadow:0 0 0 2px var(--redD),0 3px 0 2px var(--redD)}
 @media (min-width:600px){.shop-win .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.shop-win .tab span{font-size:12.5px}}
@@ -7704,12 +7705,14 @@ const UI=(()=>{
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
+  if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
   if(!npc)h+=admHtml(CD.id);
   el.innerHTML=h}
  const chipsNeedMini=need=>need?toList(need.items).map(([k,n])=>`<span class="sub">${itemIc(k)}${n}</span>`).join(''):'';
  const chipsGetMini=get=>toList(get).map(([k,n])=>/^(herz|vertrauen)$/.test(k)?`<span class="sub">+${n} Vertrauen</span>`:`<span class="sub">→ ${itemIc(k)}${n}</span>`).join('');
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
+  if(b.dataset.a==='verschieben'){moveFromCard(CD.id);return}
   if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
   if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
   if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id,insetApply())},40);return}
@@ -8083,6 +8086,8 @@ const UI=(()=>{
   const was=ED.on;closeWin();editSet(true);if(!ED.on)return;if(!was)ED.fromShop=true;
   const P={mode:'buy',ref:it.key,key:it.key,type:it.type,crop:it.crop,name:it.name||it.key,price:+it.price||0,time:+it.time||0,rot:0,rot0b:0,w0:+it.w||2,d0:+it.d||2};
   const f=fpOf(P,0);P.w=f.w;P.d=f.d;startSpot(P);ED.P=P;placeBegin()}
+ // Aus der Karte heraus verschieben: Bauen-Modus nur für dieses eine Stück, danach geht es normal weiter
+ function moveFromCard(id){const was=ED.on;closeCard();editSet(true);if(!ED.on)return;if(!was)ED.fromShop=true;startMove(id);if(!ED.P&&!was)editSet(false)}
  function startMove(id){const o=OBJ(id);if(!o)return;
   if(!o.movable){toast(o.ruin||o.state==='ruine'?'Ruinen bleiben, wo sie sind – reparier sie lieber!':'Das steht fest und lässt sich nicht verschieben.');return}
   if(ED.P)placeCancel(true);
@@ -8106,7 +8111,7 @@ const UI=(()=>{
   if(P.mode==='buy'){if(!has(GAME,'buy')){toast('Kaufen geht gerade noch nicht.');return}const r=act(()=>G('buy',P.key,P.x,P.z,P.rot));if(r.ok===false)return;
    if(U.toastN===n)toast(r.msg||P.name+' steht jetzt auf deinem Hof!',shopSym(P.key,P.type,P.crop));const back=ED.fromShop;placeEnd();if(back)editSet(false);return}
   if(!has(GAME,'move')){toast('Verschieben geht gerade noch nicht.');return}const r=act(()=>G('move',P.id,P.x,P.z,P.rot));if(r.ok===false)return;
-  hideOrig(P.id,false);placeEnd()}
+  hideOrig(P.id,false);const back=ED.fromShop;placeEnd();if(back)editSet(false)}
  function placeCancel(silent){const P=ED.P;if(!P)return;if(P.mode==='move')hideOrig(P.id,false);const back=ED.fromShop&&!silent;placeEnd();if(back)editSet(false)}
  function placeEnd(){ED.P=null;W('setGhost',null);$('placebar').hidden=true;body().classList.remove('placing');ebHint();for(const m of MKL)m.key='';markerData()}
  function pbRender(){const P=ED.P;if(!P)return;const k=[P.mode,P.name,P.price,P.valid,P.why,hud().coins>=P.price].join('|');if(k===ED.pbKey)return;ED.pbKey=k;ED.delAsk=0;$('pb-why').classList.remove('ask');
@@ -8133,7 +8138,7 @@ const UI=(()=>{
  function placeRemove(){const P=ED.P;if(!P||P.mode!=='move'||!has(GAME,'remove'))return;
   if(!ED.delAsk||now()-ED.delAsk>3000){ED.delAsk=now();const w=$('pb-why');w.hidden=false;w.textContent='Nochmal tippen: '+P.name+' abbauen (halber Preis zurück)';w.classList.add('ask');return}
   ED.delAsk=0;const n=U.toastN,id=P.id,r=act(()=>G('remove',id));if(r.ok===false)return;if(U.toastN===n)toast((r.msg||P.name+' abgebaut')+(r.coins?' (+'+r.coins+' Taler)':''),'i-taler');
-  hideOrig(id,false);placeEnd()}
+  hideOrig(id,false);const back=ED.fromShop;placeEnd();if(back)editSet(false)}
 
  /* ---------- GESPRÄCH & SZENEN ----------
     Jede Äußerung einer Figur läuft hier durch: 'dialog' {name, portrait, lines:[text]} (ein Sprecher) und 'scene' {id, chapter?, lines:[{who,name,text,mood}]}
