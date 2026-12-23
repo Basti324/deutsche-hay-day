@@ -13,9 +13,9 @@ const DATA=(()=>{
   milch:{name:'Milch',one:'Milch',many:'Milch',price:[6,9],xp:2,art:'die',src:'Kuhweide'},
   apfel:{name:'Äpfel',one:'Apfel',many:'Äpfel',price:[4,7],xp:1,art:'der',src:'Apfelbaum'},
   haselnuss:{name:'Haselnüsse',one:'Haselnuss',many:'Haselnüsse',price:[5,8],xp:2,art:'die',src:'Haselnussstrauch'},
-  pilze:{name:'Pilze',one:'Pilz',many:'Pilze',price:[6,10],xp:2,art:'der',src:'Wald'},
-  holz:{name:'Holz',one:'Holz',many:'Holz',price:[3,5],xp:1,art:'das',src:'Wald'},
-  brombeeren:{name:'Brombeeren',one:'Brombeere',many:'Brombeeren',price:[5,8],xp:2,art:'die',src:'Wald'},
+  pilze:{name:'Pilze',one:'Pilz',many:'Pilze',price:[6,10],xp:2,art:'der',src:'Geisterholz'},
+  holz:{name:'Holz',one:'Holz',many:'Holz',price:[3,5],xp:1,art:'das',src:'Geisterholz'},
+  brombeeren:{name:'Brombeeren',one:'Brombeere',many:'Brombeeren',price:[5,8],xp:2,art:'die',src:'Geisterholz'},
   fisch:{name:'Forellen',one:'Forelle',many:'Forellen',price:[10,15],xp:3,art:'die',src:'Bach'},
   brot:{name:'Brot',one:'Brot',many:'Brote',price:[14,20],xp:4,art:'das',src:'Backhaus'},
   apfelkuchen:{name:'Apfelkuchen',one:'Apfelkuchen',many:'Apfelkuchen',price:[30,42],xp:8,art:'der',src:'Backhaus'},
@@ -113,12 +113,13 @@ const DATA=(()=>{
  // ---------- Ruinen (feste Objekte mit ruin:true) ----------
  // lv = ab Level, taler + items + energy = Kosten (bezahlt beim Arbeitsbeginn), time = Bauzeit in s, xp = Belohnung
  // Die Figur hämmert dabei: CHARS.avatarDo(repairAnim, repairSec)
- const repairAnim='bauen',repairSec=3;
+ const repairAnim='bauen',repairSec=3.7;   // zwei Holznägel lang
+
  const repair={
   haus:{lv:1,taler:30,items:{},energy:3,time:30,xp:6,
    ruin:'Das Dach ist eingestürzt, die Fenster sind blind. Reparier den Kotten – dann hast du wieder ein Zuhause.',bau:'Heinz hilft beim Dachdecken',done:'Der Kotten ist wieder bewohnbar!'},
   lager:{lv:1,taler:20,items:{holz:4},energy:3,time:45,xp:8,
-   ruin:'Die Scheune ist morsch – viel passt nicht hinein. Mit Holz aus dem Wald lässt sie sich flicken.',bau:'Neue Bretter für die Scheune',done:'Die Scheune steht wieder – jetzt passt viel mehr hinein!'},
+   ruin:'Die Scheune ist morsch – viel passt nicht hinein. Mit Holz aus dem Geisterholz lässt sie sich flicken.',bau:'Neue Bretter für die Scheune',done:'Die Scheune steht wieder – jetzt passt viel mehr hinein!'},
   brett:{lv:1,taler:10,items:{holz:2},energy:2,time:20,xp:5,
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
@@ -205,7 +206,7 @@ const DATA=(()=>{
    lines:[
     ['Schön, dat auf dem Kotten wieder Licht brennt. Der stand ja lange leer.','Wenn du wat brauchst – ich bin nebenan. Musst nur rufen.',
      'Fang mal mit dem Weizen an. Der wächst fix, dat wird schon.','Die Hühner sind treue Seelen. Morgens legen se, abends wollen se ihre Ruhe.'],
-    ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Wald liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
+    ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Geisterholz liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
      'Früher hatten wir hier zwölf Kühe. Getz hab ich nur noch meine Katzen.','Am Bildstock hab ich schon als Junge gesessen und Kastanien sortiert.'],
     ['Aus dir is ’n richtiger Münsterländer geworden. Wat mutt, dat mutt!','Ohne dich wär et hier ganz schön still. Dat mein ich ernst.',
      'Meine Frau sacht immer: Heinz, du redest zu viel. Aber mit dir red ich gern.','Der Kotten sieht wieder aus wie früher. Nee – schöner!']],
@@ -252,7 +253,7 @@ const DATA=(()=>{
    greet:['Hallo! Schön, dich zu sehen.','Guten Tag! Na, wie isses?','Moin! Ich hab grad Pause.'],
    lines:[
     ['Ich unterrichte drüben an der Grundschule. Die Kinder fragen schon, ob sie deine Hühner sehen dürfen.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
-     'Brombeeren im Wald – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
+     'Brombeeren im Geisterholz – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
     ['Die Kopfweiden am Bach werden alle paar Jahre geschnitten. Sonst brechen sie auseinander.','In der Pause les ich gern auf der Bank. Hier ist es so ruhig.',
      'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Jupp meint, er hätte zugehört. Er hat geschnarcht.'],
     ['Darf ich mit der Klasse mal einen Ausflug zu deinem Hof machen? Das wär so schön!','Du hast aus dem alten Kotten etwas ganz Besonderes gemacht.',
@@ -300,7 +301,7 @@ const DATA=(()=>{
   [{c:'auftrag',icon:'auftrag',text:'Erfülle {n} Aufträge',goal:lv=>2+Math.floor(lv/5),lv:1},
    {c:'reden',icon:'reden',text:'Sprich mit {n} Nachbarn',goal:()=>2,lv:1},
    {c:'schenken',icon:'geschenk',text:'Mach einem Nachbarn ein Geschenk',goal:()=>1,lv:2}],
-  [{c:'wald',icon:'pilze',text:'Sammle {n}-mal im Wald',goal:lv=>3+Math.floor(lv/4),lv:1},
+  [{c:'wald',icon:'pilze',text:'Sammle {n}-mal im Geisterholz',goal:lv=>3+Math.floor(lv/4),lv:1},
    {c:'stand',icon:'stand',text:'Verkaufe {n}-mal am Hofstand',goal:lv=>2+Math.floor(lv/5),lv:7,need:'stand'},
    {c:'holz',icon:'holz',text:'Hacke {n}-mal Holz',goal:lv=>2+Math.floor(lv/4),lv:2},
    {c:'backen',icon:'brot',text:'Backe {n}-mal im Backhaus',goal:lv=>1+Math.floor(lv/6),lv:4,need:'brot'},
@@ -357,7 +358,7 @@ const DATA=(()=>{
   {id:'saat',text:'Moin! Ich bin Heinz von nebenan. Tipp ein leeres Feld an und säe Weizen – die Saat ist umsonst.'},
   {id:'ernte',text:'Der Weizen ist reif! Tipp das Feld an und ernte ihn. Danach ist das Feld leer und du säst neu.'},
   {id:'kotten',text:'Der alte Kotten hat ein Loch im Dach. Tipp ihn an und reparier ihn – dann hast du wieder ein Zuhause.'},
-  {id:'holz',text:'Für die Scheune brauchst du Holz. Oben am Wegweiser geht’s in den Wald – da liegt genug Bruchholz.'},
+  {id:'holz',text:'Für die Scheune brauchst du Holz. Oben am Wegweiser geht’s ins Geisterholz – da liegt genug Bruchholz.'},
   {id:'scheune',text:'Mit dem Holz kannst du die Scheune flicken. Dann passt auch viel mehr hinein.'},
   {id:'auftrag',text:'Am Auftragsbrett vorm Kotten hängen die Wünsche der Nachbarn. Liefer was ab – dat gibt Taler und Erfahrung.'},
   {id:'shop',text:'Im Laden gibt’s Ställe, Felder und Bäume – die stellst du selbst auf. Wie wär’s mit einem Hühnerhof und zwei Hühnern?'},

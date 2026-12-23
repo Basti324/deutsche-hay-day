@@ -59,10 +59,10 @@ const STORY=(()=>{
     D('Ich mag alles, wofür ich nicht selbst kochen muss.')],
    reward:{taler:10}},
   {id:'e_wald',chapter:1,when:{after:'k1_kotten'},once:true,lines:[
-    H('Die Scheune is als Nächstes dran. Dafür brauchst du Holz, und dat liegt im Wald.'),
+    H('Die Scheune is als Nächstes dran. Dafür brauchst du Holz, und dat liegt im Geisterholz.'),
     H('Oben am Wegweiser geht dat Pättken rein. Tipp ihn an, dann läufst du rüber.'),
-    H('Bruchholz, Pilze, Brombeeren – im Wald wächst alles von selbst nach. Du musst bloß öfter mal gucken gehen.')],
-   task:{text:'Sammle Holz im Wald und repariere die Scheune',goal:{repaired:'lager'}}},
+    H('Bruchholz, Pilze, Brombeeren – im Geisterholz wächst alles von selbst nach. Du musst bloß öfter mal gucken gehen.')],
+   task:{text:'Sammle Holz im Geisterholz und repariere die Scheune',goal:{repaired:'lager'}}},
   {id:'k1_scheune',chapter:1,when:{repaired:'lager',after:'k1_kotten'},once:true,lines:[
     H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),
     B('Ich komm grad vorbei und trau meinen Augen nicht. Licht im Kotten, Bretter an der Scheune!'),
@@ -406,7 +406,7 @@ const STORY=(()=>{
     lines:[
      ['Schön, dat auf dem Kotten wieder Licht brennt. Der stand ja lange leer.','Wenn du wat brauchst – ich bin nebenan. Musst nur rufen.',
       'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.'],
-     ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Wald liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
+     ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Geisterholz liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
       'Früher hatten wir hier zwölf Kühe. Getz hab ich nur noch meine Katzen.','Am Bildstock hab ich schon als Junge gesessen und Kastanien sortiert.'],
      ['Aus dir is ’n richtiger Münsterländer geworden. Wat mutt, dat mutt!','Ohne dich wär et hier ganz schön still. Dat mein ich ernst.',
       'Meine Frau sacht immer: Heinz, du redest zu viel. Aber mit dir red ich gern.','Der Kotten sieht wieder aus wie früher. Nee – schöner!']]},
@@ -485,7 +485,7 @@ const STORY=(()=>{
      [22,'tuer_marlies','weg','Schläft']],
     lines:[
      ['Ich unterrichte an der Dorfschule. Zwölf Kinder, alle in einem Raum. Wird es eins weniger, macht das Schulamt zu.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
-      'Brombeeren im Wald – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
+      'Brombeeren im Geisterholz – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
      ['Die Kopfweiden am Bach werden alle paar Jahre geschnitten. Sonst brechen sie auseinander.','Die Kinder fragen jeden Tag, was es bei dir Neues gibt. Du bist Unterrichtsstoff.',
       'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Jupp meint, er hätte bei meinen Gedichten zugehört. Er hat geschnarcht.'],
      ['Darf ich mit der Klasse mal einen Ausflug zu deinem Hof machen? Das wär so schön!','Du hast aus dem alten Kotten etwas ganz Besonderes gemacht.',

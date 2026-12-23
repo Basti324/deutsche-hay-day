@@ -12,6 +12,7 @@ const CHARS=(()=>{const C={area:'hof',x:-4,z:-7.5,virt:true,goes:0,dos:0,log:[]}
  C.avatarGo=async(a,x,z)=>{C.goes++;const d=Math.hypot(x-C.x,z-C.z);if(C.virt)CORE.offset+=d/3.5*1000;C.x=x;C.z=z;C.log.push('go '+a+' '+x.toFixed(1)+','+z.toFixed(1));await tick();return true};
  C.avatarTravel=async to=>{const t=LAYOUT.travel.find(t=>t.from===C.area&&t.to===to);if(!t)return false;await C.avatarGo(C.area,t.at[0],t.at[1]);
   CORE.emit('travel',{to});if(C.virt)CORE.offset+=800;C.area=to;C.x=t.arrive[0];C.z=t.arrive[1];C.log.push('reise '+to);await tick();return true};
+ C.hammerPlatz=()=>null;C.hammerZurueck=async()=>true;
  C.avatarDo=async(anim,s)=>{C.dos++;if(C.virt)CORE.offset+=s*1000;C.log.push('do '+anim);await tick();return true};
  C.avatarPos=()=>({area:C.area,x:C.x,z:C.z});C.npcPos=()=>null;return C})();`;
 function makeStore(){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},_m:m}}
@@ -113,7 +114,8 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n8) Ausbau mit Bauzeit');
  G.dev.coins(500);for(let i=0;i<3;i++){G.dev.sowAll('weizen');G.dev.ripeAll();G.enqueue('p1','ernten');await drain(E)}
- r=G.upgrade('p1');ok(r.ok&&G.card('p1').stars===1&&G.view('p1').upgrading&&r.time===30,'Ausbau bezahlt, ★2 in 30 s');
+ const m0=S.coins;r=G.upgrade('p1');ok(r.ok&&r.wartet&&S.coins===m0&&G.queue.some(j=>j.kind==='ausbau'),'Ausbau: erst geht die Figur hin und hämmert, bezahlt wird beim Baubeginn');ok(G.upgrade('p1').ok===false,'Derselbe Ausbau steht nicht doppelt in der Warteschlange');
+ await drain(E);r={ok:G.view('p1').upgrading,time:Math.round((S.obj.p1.ue-S.obj.p1.ub)/1000)};ok(E.CHARS.log.includes('do bauen')&&S.coins<m0&&r.ok&&G.card('p1').stars===1&&G.view('p1').upgrading&&r.time===30,'Ausbau bezahlt, ★2 in 30 s');
  ok(G.card('p1').upgrade.busy,'Karte: wird ausgebaut');adv(E,31);ok(G.card('p1').stars===2,'★2 nach der Bauzeit');
 
  console.log('\n9) Dorf, Nachbarn, Alfons');
@@ -168,10 +170,10 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n14b) Ausbau: so lange keine Produktion');
  {G.dev.setLevel(9);G.dev.coins(9000);G.dev.give('holz',60);toH(E,8);const kk=buyAt(E,'huehner');const id=(kk.ok?kk.id:G.objects().find(o=>o.type==='huehner').id),so=S.obj[id];if(!so.tiere)G.buyTier('t_huhn',id);so.n=99;so.stars=1;so.ready=0;so.acc=0;so.last=E.CORE.now();
-  r=G.upgrade(id);const dauer=r.time;ok(r.ok&&G.card(id).upgrade.busy&&/Pause/.test(G.card(id).status),'Hühnerhof im Ausbau: '+G.card(id).status);
+  r=G.upgrade(id,true);const dauer=r.time;ok(r.ok&&G.card(id).upgrade.busy&&/Pause/.test(G.card(id).status),'Hühnerhof im Ausbau: '+G.card(id).status);
   adv(E,dauer-2);ok(so.up&&so.ready===0&&so.acc===0,'während des Ausbaus keine Eier ('+dauer+' s)');adv(E,3);ok(!so.up&&so.stars===2&&so.acc<=3000,'Ausbau fertig, Eier zählen erst ab jetzt');toH(E,9);so.ready=0;so.acc=0;so.last=E.CORE.now();adv(E,E.DATA.types.huehner.every+1);ok(G.view(id).ready>0,'danach legen sie wieder');
   so.up=3;so.ub=E.CORE.now();so.ue=so.ub+60000;so.ready=1;G.update(.6);for(const k in S.inv)if(S.inv[k]>5)S.inv[k]=5;r=G.enqueue(id,G.card(id).actions[0].key);ok(r.ok,'fertige Eier kann man im Ausbau noch holen');await drain(E);G.dev.finishBuild();G.update(.6);
-  const of=G.objects().find(o=>o.type==='ofen'),oo=S.obj[of.id];if(oo.rec){oo.rec=null;oo.end=0}oo.stars=1;oo.n=99;G.dev.give('weizen',8);G.dev.give('holz',5);G.dev.energy(60);r=G.enqueue(of.id,'backen:brot');await drain(E);const rest=G.card(of.id).left;r=G.upgrade(of.id);adv(E,r.time-2);const r2=Math.round(oo.rest/1000);ok(Math.abs(r2-rest)<=2&&G.view(of.id).busy,'Backhaus: der Teig wartet ('+rest+' s, nach dem Ausbau noch '+r2+' s)');
+  const of=G.objects().find(o=>o.type==='ofen'),oo=S.obj[of.id];if(oo.rec){oo.rec=null;oo.end=0}oo.stars=1;oo.n=99;G.dev.give('weizen',8);G.dev.give('holz',5);G.dev.energy(60);r=G.enqueue(of.id,'backen:brot');await drain(E);const rest=G.card(of.id).left;r=G.upgrade(of.id,true);adv(E,r.time-2);const r2=Math.round(oo.rest/1000);ok(Math.abs(r2-rest)<=2&&G.view(of.id).busy,'Backhaus: der Teig wartet ('+rest+' s, nach dem Ausbau noch '+r2+' s)');
   adv(E,3);ok(oo.stars===2&&oo.end>E.CORE.now(),'danach backt er weiter');adv(E,rest+2);ok(G.view(of.id).ready,'und wird fertig');G.enqueue(of.id,'holen');await drain(E);
   oo.up=3;oo.ub=E.CORE.now();oo.ue=oo.ub+60000;ok(!G.enqueue(of.id,'backen:brot',{silent:true}).ok&&!oo.rec,'im Ausbau kann man nicht backen');G.dev.finishBuild();G.update(.6);
   const an=S.obj.angel;an.cd=0;if(an.st==='ok'){an.up=2;an.ub=E.CORE.now();an.ue=an.ub+60000;ok(!G.enqueue('angel','angeln',{silent:true}).ok,'im Ausbau kann man nicht angeln');G.dev.finishBuild();G.update(.6)}}

@@ -211,7 +211,7 @@ function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-
  for(const p of props){
   if(p==='basket')D.push(['basket','armL',hx,hY,0]);
   else if(p==='korb'){D.push(['korb','armL',hx,hY,0]);for(const k of KORBART)D.push(['in_'+k,'korb',hx,hY-.22,0])}
-  else if(/^(axe|peel|hammer|pick|saw|spade|mallet|flitsche)$/.test(p))D.push([p,'armR',-hx,hY,0]);
+  else if(/^(axe|peel|pick|saw|spade|mallet|flitsche)$/.test(p))D.push([p,'armR',-hx,hY,0]);
   else if(p==='bohle')D.push(['bohle','torso',-shX-.13,.56,.06]);
   else if(p==='rod'){D.push(['rod','armR',-hx,hY,0]);const t=ROD.tip(-hx,hY);D.push(['rodTip','rod',t.x,t.y,t.z])}
   else if(p==='bucket')D.push(['bucket','root',0,0,.62]);
@@ -276,7 +276,6 @@ function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
    if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
    else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
  if(bi.axe!==undefined){const b=bi.axe;P.add(CYL(.026,.03,.68,-hx,hY-.26,0),'#9a6a3a',b);P.add(BOX(.07,.16,.2,-hx,hY-.56,.08,0,0,0,.02),'#8d959c',b);P.add(BOX(.074,.16,.04,-hx,hY-.56,.19),'#dfe3e6',b)}
- if(bi.hammer!==undefined){const b=bi.hammer;P.add(CYL(.022,.026,.42,-hx,hY-.15,0),'#9a6a3a',b);P.add(BOX(.08,.08,.21,-hx,hY-.37,.03,0,0,0,.015),'#6f777e',b);P.add(BOX(.082,.082,.03,-hx,hY-.37,.14),'#aeb6bd',b)}
  if(bi.pick!==undefined){const b=bi.pick,y=hY-.62,R=.44;P.add(CYL(.026,.032,.76,-hx,hY-.28,0),'#9a6a3a',b);P.add(TOR(R,.034,-hx,y+R,0,0,PI/2,-PI/2-.62,1.24,14,6),'#7d868e',b);P.add(BOX(.085,.1,.12,-hx,y,0,0,0,0,.02),'#8d959c',b);for(const q of[1,-1])P.add(CYL(.004,.036,.13,-hx,y+R-R*Math.cos(.76),q*R*Math.sin(.76),q*(PI/2-.7),0,0,7),'#dfe3e6',b)}
  if(bi.saw!==undefined){const b=bi.saw,e=[-1,0,.2],W=(g,c)=>P.add(workXf(g,...e,-hx,hY),c,b);let g=new THREE.TorusGeometry(.4,.026,7,20,PI);g.rotateY(PI/2);g.scale(1,.72,1);g.translate(0,-.04,.38);W(g,'#d2453a');g=new THREE.BoxGeometry(.014,.07,.8);g.translate(0,-.05,.38);W(g,'#c9d0d6');for(let i=0;i<9;i++){g=new THREE.ConeGeometry(.034,.05,4);g.rotateX(PI);g.scale(.35,1,1);g.translate(0,-.105,.06+i*.08);W(g,'#eef1f3')}g=new THREE.CylinderGeometry(.034,.034,.2,8);g.translate(0,0,0);W(g,'#9a6a3a')}
  if(bi.spade!==undefined){const b=bi.spade,e=[-.95,0,.15],W=(g,t,c)=>{g.rotateX(-.62);g.translate(0,-t*.814,t*.581);P.add(workXf(g,...e,-hx,hY),c,b)};W(new THREE.CylinderGeometry(.024,.024,1.02,7),.18,'#b07a44');let g=new THREE.CylinderGeometry(.024,.024,.24,7);g.rotateZ(PI/2);W(g,-.34,'#8a5a32');W(new RoundedBoxGeometry(.25,.33,.03,2,.014),.84,'#7d868e');W(new THREE.BoxGeometry(.2,.05,.032),1.01,'#dfe3e6')}
@@ -550,16 +549,16 @@ function sidestep(m,dt){if(!m.moving||m.v<.2)return;const fx=Math.sin(m.tyaw),fz
 /* ---------- POSEN ----------
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
-const PROPS={saeen:['basket'],bauen:['hammer'],fuettern:['basket'],ernten:['basket'],buecken:['basket'],sammeln:['basket'],pfluecken:['basket'],hacken:['axe','block'],melken:['bucket','stool'],
+const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['basket'],sammeln:['basket'],pfluecken:['basket'],hacken:['axe','block'],melken:['bucket','stool'],
  angeln:['rod','line','bobber','ripple'],backen:['peel'],reden:[],
  // Hindernisse abbauen (verlassener Hof)
- faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],reissen:[],tragen:[],wischen:['flitsche'],
- // Bauen mit dem Holzhammer (vorerst nur im Testhof, siehe avatarDo)
+ faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],zupfen:[],tragen:[],wischen:['flitsche'],
+ // Bauen mit dem Holzhammer (siehe avatarDo)
  nageln:['mallet'],klopfen:['mallet'],schleppen:['bohle'],heben:['bohle'],
  // Pilze sammeln, einer nach dem anderen
  pilzen:['basket']};
 // Takt beim Abbauen: Schläge je Sekunde und in welchem Moment des Schwungs getroffen wird
-const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],jaeten:[1.9,.6],reissen:[1.5,.62],tragen:[.9,.55],wischen:[1.5,.5]};
+const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],jaeten:[1.9,.6],tragen:[.9,.55],wischen:[1.5,.5]};
 // Zimmern: Dauer je Holznagel und Zeitpunkt der drei Schläge
 const ZIM={T:1.85,s:[.42,.9,1.38]},zimHieb=i=>Math.floor(i/3)*ZIM.T+ZIM.s[i%3];
 // Schwung eines Schlags: Zeit im Takt, Ausholen 0…1 (0 = Treffer), Nachfedern, Nagel
@@ -567,6 +566,9 @@ function schwung(t){const n=Math.floor(t/ZIM.T),c=t-n*ZIM.T;let k=.16,pr=0;for(l
 // So weit (m) schaut der Holznagel noch heraus: vor dem ersten, zweiten, dritten Schlag und danach
 const NAGEL=[.24,.19,.13,.09],nagelRest=c=>{let i=0;for(const s of ZIM.s)if(c>=s+.015)i++;return i>=3?NAGEL[3]:NAGEL[Math.min(3,i+1)]};
 const nagelSitz=c=>{let y=NAGEL[0];for(let i=0;i<3;i++)y=lerp(y,NAGEL[i+1],sst(ZIM.s[i]-.005,ZIM.s[i]+.03,c));return y};
+// Herausziehen: Zeitpunkte in Sekunden. zug = die drei Rucke, los = es löst sich, sch = Erde abschütteln, wurf = loslassen
+const ZUPF={zug:[[.38,1.0,.5],[1.02,1.66,.78],[1.68,2.32,1]],los:2.2,sch:[2.62,3.3],wurf:3.62,ende:4.05};
+const zupfZug=t=>{let g=0;ZUPF.zug.forEach(([a,b,k],i)=>{const u=(t-a)/(b-a);if(u>0&&u<1)g=Math.max(g,k*(i===2?sst(0,.8,u):sst(0,.55,u)*(1-sst(.72,1,u))))});return g};
 const taktDauer=(a,n)=>(n-1+TAKT[a][1])/TAKT[a][0]+({wischen:.1,saegen:.1}[a]??.22);
 function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props.includes('rod')?4.2:2.4;
  const mesh=mkSkinned(geo,bones,rad,1),grp=new THREE.Group();grp.add(mesh);grp.scale.setScalar(CFG.scale);WORLD.scene.add(grp);
@@ -603,9 +605,13 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'jaeten':{const c=(t*TAKT[a][0])%2,q=x=>{const u=x-Math.floor(x);return sst(0,.3,u)*(1-sst(.42,.72,u))},l=c<1?q(c):0,re=c>=1?q(c):0;
    if(on){bt[HY]=-.13;bt[TP]=.86;bt[NP]=-.34;bt[LLP]=.62;bt[LRP]=.35;bt[LLA]=.22;bt[LRA]=.22}
    ov[ARP]+=lerp(1.35,.35,1-re)*w;ov[ALP]+=lerp(1.35,.35,1-l)*w;ov[ARA]-=.1*w;ov[ALA]-=.1*w;ov[TR]+=.07*(l-re)*w;ov[TP]+=.08*(l+re)*w;ov[NY]+=.12*(l-re)*w;break}
-  case'reissen':{const c=(t*TAKT[a][0])%1,z=sst(.3,.62,c)*(1-sst(.78,1,c)),r=.02*Math.sin(t*42)*sst(.2,.5,c)*(1-sst(.6,.7,c));
-   if(on){bt[HY]=-.1;bt[TP]=.62;bt[NP]=-.2;bt[LLP]=.42;bt[LRP]=.1;bt[LLA]=.2;bt[LRA]=.2}
-   ov[ARP]+=(.95+.35*z+r)*w;ov[ALP]+=(.95+.35*z-r)*w;ov[ARA]-=.26*w;ov[ALA]-=.26*w;ov[TP]-=.78*z*w;ov[HZ]-=.07*z*w;ov[HY]+=.05*z*w;break}
+  // Gestrüpp und Disteln: mit beiden Händen packen, dreimal ziehen, beim dritten Mal kommt es mit Wurzelballen heraus; Erde abschütteln, zur Seite werfen
+  case'zupfen':{const Z=ZUPF,g=zupfZug(t),los=sst(Z.los-.03,Z.los+.16,t),auf=sst(Z.los+.1,Z.los+.42,t),ru=Math.exp(-Math.max(0,t-Z.los)*5)*(t>Z.los?1:0),sch=t>Z.sch[0]&&t<Z.sch[1]?Math.sin((t-Z.sch[0])/(Z.sch[1]-Z.sch[0])*TAU*3):0,
+    hol=sst(Z.wurf-.34,Z.wurf-.1,t)*(1-sst(Z.wurf-.1,Z.wurf+.06,t)),wu=sst(Z.wurf-.1,Z.wurf+.08,t)*(1-sst(Z.wurf+.25,Z.ende-.05,t)),ab=1-sst(Z.wurf+.22,Z.ende-.05,t),gr=sst(0,.3,t)*(1-los),z=t<Z.los?g:0,zi=.018*Math.sin(t*46)*g*(1-los),q=H.zupfSeite||1;
+   if(on){bt[LLA]=.17;bt[LRA]=.17;bt[LLP]=.3;bt[LRP]=-.16}
+   ov[TP]+=((.86-.5*z)*gr-.3*ru+(.1+.05*sch)*auf*ab-.1*hol+.16*wu)*w;ov[HY]+=((-.15+.07*z)*gr+.05*ru-.03*auf*ab)*w;ov[HZ]+=((-.02-.13*z)*gr-.2*ru)*w;
+   const ap=(1.02+.2*z)*gr+(1.5+.26*sch+.22*hol)*auf*ab*(1-wu)+1.75*wu+.9*(1-gr)*(1-auf)*(t>.3?1:0);ov[ARP]+=(ap+zi)*w;ov[ALP]+=(ap-zi)*w;
+   ov[ARA]-=.3*Math.max(gr,(1-wu)*ab*(t>.3?1:0))*w;ov[ALA]-=.3*Math.max(gr,(1-wu)*ab*(t>.3?1:0))*w;ov[TY]+=q*(-.5*hol+.75*wu)*w;ov[NP]+=(-.3*gr+.12*auf*ab)*w;ov[NY]+=q*.3*wu*w;ov[LLP]+=(.12*z-.35*ru)*w;ov[LRP]+=.3*ru*w;break}
   case'tragen':{const c=t*TAKT[a][0],b=sst(0,.3,c)*(1-sst(.42,.8,c)),h=sst(.42,.9,c);
    if(on){bt[LLA]=.14;bt[LRA]=.14}
    ov[TP]+=(.72*b-.12*h)*w;ov[HY]-=.13*b*w;ov[LLP]+=.3*b*w;ov[LRP]+=.3*b*w;ov[ARP]+=(.75*b+1.35*h)*w;ov[ALP]+=(.75*b+1.35*h)*w;ov[ARA]-=.12*w;ov[ALA]-=.12*w;break}
@@ -624,9 +630,6 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'klopfen':{const[c,k,pr]=schwung(t),e=nagelRest(c)/H.s/.9;
    if(on){bt[LLP]=.3;bt[LRP]=-.26;bt[LLA]=.13;bt[LRA]=.13}
    ov[ARP]+=lerp(1.35+e,2.62,k)*w;ov[ARA]+=lerp(-.02,.16,k)*w;ov[ALP]+=lerp(.75,.95,k)*w;ov[ALA]+=.1*w;ov[TP]+=lerp(.3,-.06,k)*w;ov[TY]-=.2*k*w;ov[NP]+=.1*w;ov[NY]+=.16*k*w;ov[HY]+=.03*k*w;H.hamK=lerp(-.6,-.72,k);break}
-  case'bauen':{const c=(t*2.1)%1,k=c<.55?sst(0,.55,c):1-sst(.55,.68,c),hit=c>.66&&c<.76?1:0;
-   if(on){bt[HY]=-.05;bt[TP]=.22;bt[LLP]=.12;bt[LRP]=-.06;bt[LLA]=.1;bt[LRA]=.1;bt[ALP]=.75;bt[ALA]=-.18;bt[NP]=.15}
-   ov[ARP]+=lerp(.85,2.1,k)*w;ov[ARA]-=.15*w;ov[TP]+=lerp(.08,-.05,k)*w;ov[HY]-=.02*hit*w;ov[ALP]+=.05*hit*w;break}
   case'fuettern':{const c=(t*1.5)%1,k=c<.4?sst(0,.4,c):1-sst(.5,1,c);
    if(on){bt[ALP]=.45;bt[ALA]=.1;bt[TP]=.08;bt[NP]=.1}
    ov[ARP]+=lerp(.35,1.55,k)*w;ov[ARA]+=lerp(-.25,.35,k)*w;ov[TY]+=lerp(.12,-.12,k)*w;ov[TP]+=.04*k*w;break}
@@ -697,7 +700,7 @@ function trailReset(){AV.tn=0;trailPush(AV.H.m.x,AV.H.m.z);DOG.ti=0}
 function trailPush(x,z){const i=(AV.tn%512)*2;AV.trail[i]=x;AV.trail[i+1]=z;AV.tn++;AV.tlx=x;AV.tlz=z}
 function place(area,x,z,yaw){const m=AV.H.m;m.area=area;m.x=x;m.z=z;m.moving=false;m.v=0;grid(area);
  const c=LAYOUT.areas[area].cam||[x,z];m.yaw=m.tyaw=yaw??Math.atan2(c[0]-x,c[1]-z);
- const D=DOG.H.m,k=1.1*CFG.scale;D.area=area;D.x=x+Math.cos(m.yaw)*k;D.z=z-Math.sin(m.yaw)*k;D.yaw=m.yaw;D.moving=false;trailReset()}
+ if(NA.heim){trailReset();return}const D=DOG.H.m,k=1.1*CFG.scale;D.area=area;D.x=x+Math.cos(m.yaw)*k;D.z=z-Math.sin(m.yaw)*k;D.yaw=m.yaw;D.moving=false;trailReset()}
 function faceFor(m,anim){if(anim==='reden'){let best=null,bd=4*CFG.scale;for(const N of NPCS){if(N.mode==='gone'||N.H.m.area!==m.area)continue;const d=Math.hypot(N.H.m.x-m.x,N.H.m.z-m.z);if(d<bd){bd=d;best=N}}
   if(best){best.hold=Math.max(best.hold,(AV.animDur||2)+1.5);best.holdYaw=Math.atan2(m.x-best.H.m.x,m.z-best.H.m.z);best.talk=AV.animDur+1;return Math.atan2(best.H.m.x-m.x,best.H.m.z-m.z)}return null}
  let best=null,bd=1.3;const OL=objList();for(const o of OL){if(o.area!==m.area||!o.stand)continue;const d=Math.hypot(o.stand[0]-m.x,o.stand[1]-m.z);if(d<bd){bd=d;best=o}}
@@ -730,13 +733,15 @@ const ANIM_ALIAS={saen:'saeen',saat:'saeen',einsaeen:'saeen',aussaat:'saeen',rep
 // Weiteres (nur beim Abbauen): yaw = Blickrichtung, hieb(i) = bei jedem Treffer
 function avatarDo(anim,sek,mehr,ziel){if(!ready)return Promise.resolve(false);wake();const m=AV.H.m;
  return new Promise(res=>{if(AV.doRes){const r=AV.doRes;AV.doRes=null;r(false)}if(AV.res){const r=AV.res;AV.res=null;r(false)}
-  m.moving=false;const al=ANIM_ALIAS[anim]||anim,hz=al==='bauen'&&GAME.admin?hammerStelle():null,a=hz?hz.art:al==='buecken'&&m.area==='wald'?'pilzen':PROPS[al]?al:'ernten';if(hz)mehr={hieb:hammerSchlag,yaw:hz.yaw};const same=AV.lastAnim===a&&AV.gap<.5;
+  m.moving=false;const al=ANIM_ALIAS[anim]||anim,hz=al==='bauen'?hammerStelle():null,a=hz?hz.art:al==='buecken'&&m.area==='wald'?'pilzen':PROPS[al]?al:'ernten';if(hz)mehr={hieb:hammerSchlag,yaw:hz.yaw};const same=AV.lastAnim===a&&AV.gap<.5;
   AV.anim=a;AV.lastAnim=a;AV.animT=0;AV.animDur=Math.max(.2,+sek||1.5);if(!same)AV.ringT=0;AV.doRes=res;AV.faceYaw=mehr&&mehr.yaw!=null?mehr.yaw:ziel?Math.atan2(ziel[0]-m.x,ziel[1]-m.z):faceFor(m,a);AV.mehr=mehr||null;if(mehr){AV.hz=0;AV.H.actT=0;AV.H.lastAct=a}{const kb=PROPS[a].includes('basket')&&FORST.korbArt();setProps(AV.H,kb?['korb']:PROPS[a]);if(kb)korbFuell(kb,0)}})}
 // Sammelkorb: Inhalt wächst mit der Ernte (n = 0…1); korbOrt = Öffnung des Korbs in der Welt
 function korbFuell(art,n){const B=AV.H.B;if(!B.korb)return;for(const k of KORBART)B['in_'+k].scale.setScalar(k===art&&n>.02?.62+.38*Math.min(1,n):.001)}
 function korbOrt(){const b=AV.H.B.korb;return b&&AV.H.propS.korb>.05?_V.set(AV.H.L.shX||.29,SHY-.37-.12,0).sub(_Vk.set(AV.H.L.shX||.29,SHY-.37,0)).applyMatrix4(b.matrixWorld).toArray():null}
 const _Vk=new THREE.Vector3();
-/* HÄMMERN AM GEBÄUDE (vorerst nur im Testhof): Die Figur sucht sich ein glattes, freies Stück Wand, stellt sich im richtigen Abstand davor
+// Mitte zwischen beiden Händen in der Welt und Zeit seit Arbeitsbeginn (fürs Herausziehen)
+function haende(){const H=AV.H;H.grp.updateMatrixWorld(true);_V.set(0,-.4,0).applyMatrix4(H.B.armR.matrixWorld);_V2.set(0,-.4,0).applyMatrix4(H.B.armL.matrixWorld).add(_V).multiplyScalar(.5);return{x:_V2.x,y:_V2.y,z:_V2.z,t:H.actT,yaw:H.m.yaw}}
+/* HÄMMERN AM GEBÄUDE (am 23.12.2026 abgenommen): Die Figur sucht sich ein glattes, freies Stück Wand, stellt sich im richtigen Abstand davor
    und schlägt Holznägel hinein. Ohne passende Wand (Beet, Gehege, leerer Bauplatz) wird daneben ein Pfahl in den Boden geschlagen */
 const HM={nageln:1,klopfen:1},HMASS={nageln:[-.32,1.84,1.56],klopfen:[-.525,.78,1.44]};   // Treffpunkt in Metern: seitlich, hoch, nach vorn
 let HST=null,HPL=null;
@@ -831,11 +836,11 @@ function fxLauf(dt){if(!FXH.h)return;let a=0,b=0;const L=FXH.L,q=WORLD.camera.qu
  for(const[m,n]of[[FXH.h,a],[FXH.e,b]]){m.count=n;m.visible=n>0;m.instanceMatrix.needsUpdate=true}}
 // Nachts in die Hundehütte: hinlaufen, hineingehen, umdrehen, mit dem Kopf in der Tür schlafen. Morgens herauskommen, strecken, gähnen, begrüßen.
 // In der Ruine und auf der Baustelle rollt er sich davor zusammen.
-const NA={m:null,t:0,min:0,wach:0};
+const NA={m:null,t:0,min:0,wach:0,heim:false};
 const bettPlatz=s=>{const[x,z,r]=WORLD.huetteOrt;return[x+Math.sin(r)*s,z+Math.cos(r)*s,r]};
 function nachtHund(dt){const n=WORLD.huette?WORLD.huette():0,m=DOG.H.m,A=AV.H.m;NA.wach-=dt;
- if(!NA.m){if(!n||NA.wach>0||A.area!=='hof'||m.area!=='hof')return false;const h=CORE.time().h;if(h>=6&&h<21)return false;let q=false;try{q=(GAME.queue||[]).some(j=>j.kind==='schlafen')}catch(e){}
-  if(!q&&!((h>=22||h<5)&&AV.idleT>7&&!AV.anim))return false;NA.m='hin';NA.t=0;DOG.akt=null;const p=bettPlatz(2.35);moverGo(m,p[0],p[1],false)}
+ if(!NA.m){if(!n||NA.wach>0||!NA.heim&&A.area!=='hof'||m.area!=='hof')return false;const h=CORE.time().h;if(h>=6&&h<21)return false;let q=false;try{q=(GAME.queue||[]).some(j=>j.kind==='schlafen')}catch(e){}
+  if(!q&&!NA.heim&&!((h>=22||h<5)&&AV.idleT>7&&!AV.anim))return false;NA.m='hin';NA.t=0;DOG.akt=null;const p=bettPlatz(2.35);moverGo(m,p[0],p[1],false)}
  if(!n){NA.m=null;DOG.state='back';return false}
  NA.t+=dt;const R=DOG.rig,g=CFG.scale*DOG.g,fertig=n===3,e={v:0,art:'steh',freude:.35};let s=null,y=0;
  if(NA.m==='hin'){m.vmax=2.7;const x=m.x,z=m.z;moverStep(m,dt);e.v=Math.hypot(m.x-x,m.z-z)/dt/g;m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(!m.moving||NA.t>16){NA.m=fertig?'rein':'drin';NA.t=0;NA.x=m.x;NA.z=m.z;if(!fertig){const p=bettPlatz(2.1);NA.x=p[0];NA.z=p[1]}}}
@@ -861,7 +866,22 @@ function poseHund(dt,yaw0){const m=DOG.H.m,A=AV.H.m,R=DOG.rig,g=CFG.scale*DOG.g,
  if(a==='buddeln'&&E>.7&&Math.random()<dt*16)fxHund('e',1);
  const dy=wrapA(m.yaw-yaw0)/Math.max(dt,1e-3),e={v:m.v/g,dreh:dy,art:st==='sit'?'sitz':st==='lie'?'lieg':st==='sniff'?'schnupper':'steh',akt:a,u:DOG.at,d:DOG.ad,seite:DOG.seite,blick:st==='sniff'?0:wrapA(Math.atan2(A.x-m.x,A.z-m.z)-m.yaw),freude:A.moving||AV.anim?1:st==='lie'?.15:.55,hechel:st==='sit'&&Math.sin(clk*.23)>.2?.8:0};
  R.schritt(dt,e);const gy=gY(m.area,m.x,m.z);DOG.H.grp.visible=true;DOG.H.grp.position.set(m.x,gy,m.z);DOG.H.grp.rotation.y=m.yaw;blob(m.x,m.z,.5*g,.85*g,m.yaw,gy)}
-function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLauf(dt);if(nachtHund(dt))return}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
+/* Der Hund bleibt zu Hause (an der Hundehütte einstellbar): Er läuft zur Hütte, sitzt und liegt davor, schnuppert ab und zu in der Nähe herum und schaut der Figur nach.
+   Nachts schläft er wie immer in der Hütte. Er kommt erst wieder mit, wenn man ihn dort abholt. */
+const HE={t:0,ziel:null,w:0};
+function hundHeim(an,sofort){const m=DOG.H&&DOG.H.m;if(NA.heim===!!an||!m)return;NA.heim=!!an;HE.ziel=null;HE.w=0;HE.t=0;DOG.akt=null;
+ if(an){if(m.area!=='hof'||sofort){const p=bettPlatz(2.6);m.area='hof';m.x=p[0]+.5;m.z=p[1];m.yaw=m.tyaw=p[2];m.moving=false}DOG.state='idle';DOG.st=0}
+ else{m.moving=false;if(NA.m){NA.wach=60;if(NA.m==='drin'){NA.wecken=true;NA.min=0}else if(NA.m!=='raus')NA.m=null}DOG.state='back';DOG.fern=1;DOG.st=0;trailReset()}}
+function heimHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,p=bettPlatz(2.6),px=p[0]+.5,pz=p[1],weit=Math.hypot(m.x-px,m.z-pz);HE.t-=dt;
+ if(HE.ziel){m.vmax=HE.ziel==='heim'?(weit>7?5.2:2.8):1.1;if(moverStep(m,dt)||!m.moving){const h=HE.ziel;HE.ziel=null;DOG.st=0;HE.t=h==='heim'?rr(16,30):rr(3,5);DOG.state=h==='heim'?'idle':'sniff';if(h==='heim')m.tyaw=p[2]}}
+ else if(DOG.state==='sniff'){m.v=damp(m.v,0,9,dt);if(HE.t<0)DOG.state='back'}
+ else if(weit>1.1||DOG.state==='back'){if(moverGo(m,px,pz,false)){HE.ziel='heim';DOG.state='follow'}else{m.x=px;m.z=pz;DOG.state='idle';DOG.st=0}}
+ else{m.v=damp(m.v,0,9,dt);DOG.st+=dt;const nah=A.area==='hof'&&Math.hypot(A.x-m.x,A.z-m.z)<7;if(!DOG.akt)m.tyaw=dampA(m.tyaw,nah?Math.atan2(A.x-m.x,A.z-m.z):p[2],1.6,dt);
+  if(nah&&!HE.nah&&HE.w<=0&&!DOG.akt){HE.w=25;DOG.state='idle';DOG.st=0;DOG.fern=1}HE.nah=nah;HE.w-=dt;
+  if(DOG.state==='idle'&&DOG.st>3&&!DOG.akt){DOG.state='sit';DOG.st=0}else if(DOG.state==='sit'&&DOG.st>12&&!DOG.akt){DOG.state='lie';DOG.st=0}
+  if(HE.t<0&&!DOG.akt){HE.t=rr(4,8);const a=p[2]+rr(-1.2,1.2),r=rr(1.6,3),G=grid('hof'),x=px+Math.sin(a)*r,z=pz+Math.cos(a)*r;if(inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&moverGo(m,x,z,false)){HE.ziel='schnuppern';DOG.state='follow'}}}
+ m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false}
+function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){heimHund(dt);return}}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
@@ -981,7 +1001,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;
  H.act=act;poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- ZIMMERLEUTE ----------
-   Solange an einem Gebäude gebaut wird, arbeiten zwei Zimmerleute aus dem Dorf am Gerüst (vorerst nur im Testhof): einer schlägt Holznägel ein,
+   Solange an einem Gebäude gebaut wird, arbeiten zwei Zimmerleute aus dem Dorf am Gerüst (am 23.12.2026 abgenommen): einer schlägt Holznägel ein,
    der andere trägt Bretter vom Stapel ans Gerüst. Ist der Bau fertig, winken sie und gehen. */
 const ZL={L:[],id:null,chk:0,nagel:null,pfahl:null};
 function zlFrei(o,area){// belegte Stellen aus Gebäude und Gerüst, Raster 25 cm, alles zwischen Knie und Hut (Kopf reicht bis 2,6 m)
@@ -1012,7 +1032,7 @@ function zlStart(o){const area=o.area||'hof',A=AV.H.m,raum=zlFrei(o,area),weg=[]
  if(!ZL.nagel){const mt=new THREE.MeshLambertMaterial({color:'#e2b67c'});ZL.nagel=new THREE.Mesh(new THREE.CylinderGeometry(.055,.04,.36,9).rotateX(PI/2).translate(0,0,-.18),mt);ZL.pfahl=new THREE.Mesh(new THREE.CylinderGeometry(.09,.08,1.1,9).translate(0,-.55,0),mt);for(const q of[ZL.nagel,ZL.pfahl]){q.raycast=()=>{};q.castShadow=true;WORLD.scene.add(q)}}
  ZL.nagel.visible=ZL.pfahl.visible=false}
 function zlEnde(){for(const X of ZL.L)if(X.da&&X.mode==='arbeit'){X.mode='winken';X.t=0;X.H.m.moving=false;setProps(X.H,null);const c=WORLD.camera.position;X.H.m.tyaw=Math.atan2(c.x-X.H.m.x,c.z-X.H.m.z)}ZL.id=null;if(ZL.nagel)ZL.nagel.visible=ZL.pfahl.visible=false}
-function updZimmer(dt){if(!GAME.admin)return;ZL.chk-=dt;
+function updZimmer(dt){ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;
  if(ZL.chk<=0){ZL.chk=.25;const L=WORLD.geruestDa?WORLD.geruestDa():[],area=AV.H.m.area,o=L.find(q=>q.id===ZL.id)||L.find(q=>(q.area||'hof')===area);if(ZL.id&&(!o||o.id!==ZL.id))zlEnde();else if(o&&!ZL.id&&!ZL.L.some(X=>X.da))try{zlStart(o)}catch(e){console.error(e)}}
  for(const X of ZL.L){if(!X.da)continue;const H=X.H,m=H.m,Z=X===ZL.L[0];X.t+=dt;const auf=X.mode==='winken'?1-sst(1.7,2.05,X.t):X.mode==='arbeit'&&X.da<2?sst(0,.32,X.t):1;if(X.t>.4&&X.mode==='arbeit')X.da=2;
   H.act=null;
@@ -1021,13 +1041,13 @@ function updZimmer(dt){if(!GAME.admin)return;ZL.chk-=dt;
    const T=ZIM.T*3+1.6,u=Math.max(0,X.t)%T,ruh=u>ZIM.T*3;H.act=ruh?null:X.P.art;H.festNagel=false;const n=Math.floor(u/ZIM.T),c=u-n*ZIM.T,W=X.P.art==='nageln',ny=HMASS[X.P.art][1],q=W?ZL.nagel:ZL.pfahl;if(!ruh&&H.act&&H.lastAct===X.P.art)H.prevAct=X.P.art;
    if(!ruh)H.actT=u-dt;q.visible=!ruh&&X.t>.1;if(q.visible){const r=nagelSitz(c),s=Math.sin(X.P.yaw),k=Math.cos(X.P.yaw);if(W){q.position.set(X.P.w[0]-s*r,ny,X.P.w[1]-k*r);q.rotation.y=X.P.yaw+PI}else q.position.set(X.P.w[0],ny+r,X.P.w[1]);q.scale.setScalar(Math.max(.001,sst(0,.15,c)))}
    H.lookAt=ruh?.45*Math.sin((u-ZIM.T*3)*3):null;m.tyaw=X.P.yaw;m.v=damp(m.v,0,12,dt);
-   if(!ruh&&X.lu!==undefined)for(let i=1;i<3;i++){const h=ZIM.s[i];if(X.lc<h&&c>=h&&X.ln===n){CHARS.staub(X.P.w[0]-Math.sin(X.P.yaw)*.12,X.P.w[1]-Math.cos(X.P.yaw)*.12,.1,3,'saege',ny-.05);if(zlNah(m)&&typeof LIFE!=='undefined')LIFE.play('tipp')}}X.lu=u;X.lc=c;X.ln=n}
+   if(!ruh&&X.lu!==undefined)for(let i=1;i<3;i++){const h=ZIM.s[i];if(X.lc<h&&c>=h&&X.ln===n){CHARS.staub(X.P.w[0]-Math.sin(X.P.yaw)*.12,X.P.w[1]-Math.cos(X.P.yaw)*.12,.1,3,'saege',ny-.05);if(ZL.zeit<25&&zlNah(m)&&typeof LIFE!=='undefined')LIFE.play('tipp')}}X.lu=u;X.lc=c;X.ln=n}
   else{// 0 aufheben, 1 hintragen, 2 ablegen, 3 zurück
    const st=X.schritt;if(st===0||st===2){X.st=(X.st||0)+dt;m.tyaw=X.yaw;H.act='heben';const auf1=X.st>.45;setProps(H,(st===0)===auf1?['bohle']:null);m.v=damp(m.v,0,12,dt);if(X.st>1.05){X.st=0;X.schritt=st+1;const z=X.P[st===0?1:0];moverLine(m,z[0],z[1])}}
    else{if(st===1)H.act='schleppen';const A=AV.H.m,D=DOG.H.m,vx=Math.sin(m.tyaw),vz=Math.cos(m.tyaw),im=q=>{const dx=q.x-m.x,dz=q.z-m.z;return q.area===m.area&&dx*vx+dz*vz>0&&Math.hypot(dx,dz)<1.7};
     if(im(A)||im(D))m.v=damp(m.v,0,14,dt);else if(moverStep(m,dt)){X.schritt=(st+1)%4;X.st=0}}}
   m.yaw=dampA(m.yaw,m.tyaw,7,dt);poseHuman(H,dt);H.grp.scale.setScalar(Math.max(.001,H.s*auf*(1+.12*Math.sin(auf*PI))));blob(m.x,m.z,.95*H.s*auf,.8*H.s*auf,m.yaw,H.gy)}}
-// Klopfen hört man nur, wenn man hinschaut
+// Klopfen hört man nur, wenn man hinschaut, und nur am Anfang (im normalen Spiel dauert ein Bau Stunden)
 function zlNah(m){try{const c=WORLD.camera.position;return Math.hypot(c.x-m.x,c.y,c.z-m.z)<34}catch(e){return false}}
 
 /* ---------- REISENDE (Landstraße) ---------- */
@@ -1355,7 +1375,7 @@ function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden
 function init(){try{
  mkMaterials();initMarks();
  // Spielfigur + Hund
- AV.H=mkHuman('du',['basket','axe','hammer','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
+ AV.H=mkHuman('du',['basket','axe','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
  const d=buildDog(),dm=mkSkinned(d.geo,d.bones,1.2,.4),dg=new THREE.Group();dg.add(dm);dg.scale.setScalar(CFG.scale);WORLD.scene.add(dg);d.bones.B.head.rotation.order='YXZ';d.bones.B.tail.rotation.order='YXZ';
  DOG.H={grp:dg,mesh:dm,m:mkMover('hof',0,0,5)};DOG.B=d.bones.B;
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
@@ -1432,5 +1452,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{hammerPlatz,hammerZurueck,_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{haende,hundHeim,hundIstHeim:()=>NA.heim,ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

@@ -69,7 +69,7 @@ float isGlass=0.;
 #endif
  diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol*(.7+.3*ao),k);}`;
  const F_GLOW=`#include <emissivemap_fragment>
-totalEmissiveRadiance+=isGlass*uWin*vec3(1.,.48,.11)*.95;`;
+totalEmissiveRadiance+=isGlass*uWin*step(vSnN.y,.6)*vec3(1.,.48,.11)*.95;`;   // nur senkrechte Scheiben leuchten, Wasser im selben Farbton nicht
  /* Oberflächen: feine Maserung, Ziegel, Putz, Stein, Stroh je Palettenfarbe, in Metern gerechnet und darum in jeder Nähe scharf.
     aG = (längs, quer, Kennzahl) in Millimetern je Bauteil; Kennzahl ab 1000 = große Fläche. Blendet mit der Entfernung aus, damit nichts flimmert. */
  const F_DET=`#include <color_fragment>
@@ -452,7 +452,7 @@ diffuseColor.rgb*=col;`);
  function tufts(B,x0,x1,z0,z1,n,sd=1,hmin=.3,hmax=.7){seed(sd);const P=[];for(let i=0;i<n;i++)P.push([x0+rnd()*(x1-x0),z0+rnd()*(z1-z0),(hmin+rnd()*(hmax-hmin))*.8,rnd()]);const t=GRAST();
   P.forEach(([x,z,h,q],i)=>{const g=tinted(grasGeo(6,h,.09,sd*3+i,true),t.map(v=>v*(.92+q*.16)));g.translate(x,0,z);B.list.push(g)})}
  // Text-Atlas für Schilder (Wegweiser, Hofladen, Backhaus) – eine Textur, ein Material
- const SIGNS=['Wald','Zum Hof','Hofladen','Backhaus','Tafel','Hövelkamp','Bäckerei','Zur Linde','Rathaus','Schule','Geschlossen','Zum Dorf'];
+ const SIGNS=['Geisterholz','Zum Hof','Hofladen','Backhaus','Tafel','Hövelkamp','Bäckerei','Zur Linde','Rathaus','Schule','Geschlossen','Zum Dorf'];
  function signAtlas(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
   SIGNS.forEach((s,i)=>{const x=(i%4)*256,y=Math.floor(i/4)*128;
    if(s==='Tafel'){g.fillStyle='#8a5a32';g.fillRect(x,y,256,128);g.fillStyle='#2f3a34';g.fillRect(x+12,y+10,232,108);g.fillStyle='#f2efe6';g.textAlign='center';g.textBaseline='middle';
@@ -1875,10 +1875,17 @@ diffuseColor.rgb*=col;`);
  function hindTeile(id){const h=HI[id],D=A.hof,F={seg:[],inst:[]};for(const m of[...D.fest,...Object.values(D.jahrM).flat()]){if(!m.visible)continue;const g=m.geometry,t=g.userData.teil,p=g.attributes.position;if(!t)continue;for(let i=0;i<t.length;i+=3)if(t[i]===h.nr)F.seg.push({p,s:t[i+1],n:t[i+2],o:p.array.slice(t[i+1]*3,(t[i+1]+t[i+2])*3)})}
   if(/^baum|hecke/.test(h.art))D.grp.traverse(m=>{if(!m.isInstancedMesh)return;const a=m.instanceMatrix.array;for(let i=0;i<m.count;i++)if(Math.abs(a[i*16+12]-h.x)<.01&&Math.abs(a[i*16+14]-h.z)<.01){const o=new THREE.Matrix4();m.getMatrixAt(i,o);F.inst.push({m,i,o})}});return F}
  function hindForm(id,f){const h=HI[id];if(!h||h.weg||!f&&!HF[id])return false;const F=HF[id]||(HF[id]=hindTeile(id)),y=hoehe('hof',h.x,h.z)||0;
-  if(f){const k=f.s??1;HFM.makeTranslation(h.x+(f.dx||0),y+(f.dy||0),h.z+(f.dz||0)).multiply(HFA.makeRotationFromQuaternion(HFQ.setFromAxisAngle(HFV.set(f.ax||0,0,f.az||0).normalize(),f.kipp||0))).multiply(HFA.makeScale(k,k*(f.sy??1),k)).multiply(HFA.makeTranslation(-h.x,-y,-h.z))}else HFM.identity();
+  if(f&&f.frei){HFM.copy(f.frei).multiply(HFA.makeTranslation(-h.x,-y,-h.z));if(f.wurzel)wurzelBallen(f.frei,f.wurzel);else if(WB.m)WB.m.visible=false}else if(f){const k=f.s??1;HFM.makeTranslation(h.x+(f.dx||0),y+(f.dy||0),h.z+(f.dz||0)).multiply(HFA.makeRotationFromQuaternion(HFQ.setFromAxisAngle(HFV.set(f.ax||0,0,f.az||0).normalize(),f.kipp||0))).multiply(HFA.makeScale(k,k*(f.sy??1),k)).multiply(HFA.makeTranslation(-h.x,-y,-h.z))}else HFM.identity();
   const e=HFM.elements;for(const q of F.seg){const P=q.p.array,o=q.o;for(let i=0,j=q.s*3;i<o.length;i+=3,j+=3){const x=o[i],Y0=o[i+1],z=o[i+2];P[j]=e[0]*x+e[4]*Y0+e[8]*z+e[12];P[j+1]=e[1]*x+e[5]*Y0+e[9]*z+e[13];P[j+2]=e[2]*x+e[6]*Y0+e[10]*z+e[14]}q.p.addUpdateRange(q.s*3,q.n*3);q.p.needsUpdate=true}
   for(const q of F.inst){q.m.setMatrixAt(q.i,HFA.multiplyMatrices(HFM,q.o));q.m.instanceMatrix.needsUpdate=true}
-  if(!f)delete HF[id];W.shDirty=true;return true}
+  if(!f){delete HF[id];if(WB.m)WB.m.visible=false}W.shDirty=true;return true}
+ // Wurzelballen unter herausgezogenem Gestrüpp: Erdklumpen mit ein paar dünnen Wurzeln, hängt an derselben Lage wie das Gestrüpp
+ const WB={m:null};
+ function wurzelBallen(M,r){if(!WB.m){const L=[],farbe=(g,c)=>{const n=g.attributes.position.count,a=new Float32Array(n*3),q=new THREE.Color();for(let i=0;i<n;i++){q.set(c).multiplyScalar(.82+.36*(Math.sin(i*12.9)*.5+.5));a.set([q.r,q.g,q.b],i*3)}g.deleteAttribute('uv');g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
+   const k=new THREE.IcosahedronGeometry(.5,2),p=k.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=1+.13*Math.sin(x*9+z*5)+.1*Math.sin(y*11-x*7);p.setXYZ(i,x*d,(y>0?y*.35:y*.72)*d-.06,z*d)}k.computeVertexNormals();L.push(farbe(k,0x6d4a2c));
+   for(let i=0;i<11;i++){const a=i*2.4,q=.12+.3*((i*7%5)/5),c=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.cos(a)*q,-.2,Math.sin(a)*q),new THREE.Vector3(Math.cos(a)*(q+.12),-.42,Math.sin(a)*(q+.12)),new THREE.Vector3(Math.cos(a+.5)*(q+.16),-.58-.05*(i%3),Math.sin(a+.5)*(q+.16))]),g=new THREE.TubeGeometry(c,5,.022,5).toNonIndexed();L.push(farbe(g,0xc9a26e))}
+   WB.m=new THREE.Mesh(mergeGeometries(L),new THREE.MeshLambertMaterial({vertexColors:true}));WB.m.matrixAutoUpdate=false;WB.m.castShadow=true;WB.m.frustumCulled=false;WB.m.raycast=()=>{};A.hof.grp.add(WB.m)}
+  WB.m.visible=true;WB.m.matrix.copy(M).multiply(HFA.makeScale(r,r,r));WB.m.matrixWorldNeedsUpdate=true}
  // Tümpel und Seen zuschütten: Der Boden kommt Schaufel für Schaufel hoch, bis das Wasser verschwunden ist (k 0..1)
  function seeFuell(id,k){const h=HI[id],D=A.hof;if(!h||h.weg||h.art!=='see')return;const g=D.ground.geometry,p=g.attributes.position;if(!h.bod){h.bod=[];const alle=LAYOUT.ponds.slice(),i=LAYOUT.ponds.findIndex(q=>q.x===h.x&&q.z===h.z&&q.wild);for(let j=0;j<p.count;j++)if(Math.hypot(p.getX(j)-h.x,p.getZ(j)-h.z)<h.r+3)h.bod.push([j,p.getY(j),0]);if(i>=0)LAYOUT.ponds.splice(i,1);for(const q of h.bod)q[2]=hoehe('hof',p.getX(q[0]),p.getZ(q[0]))-depth('hof',p.getX(q[0]),p.getZ(q[0]));LAYOUT.ponds.length=0;LAYOUT.ponds.push(...alle)}
   for(const[j,a,b]of h.bod)p.setY(j,a+(b-a)*k);p.needsUpdate=true;g.computeVertexNormals();W.shDirty=true}
@@ -2688,7 +2695,7 @@ diffuseColor.rgb*=col;`);
   herbst:{g1:0x8c9a4c,g2:0xb2a457,tuft:[2.1,1.02,.5],crown:null,fl:false},winter:{g1:0x8a9a6a,g2:0x9ba77a,tuft:[2.6,1.5,1.3],crown:'w',fl:false}};
  const LEAF=new THREE.Color(PAL[9]),tint=h=>{const c=new THREE.Color(h);c.r/=LEAF.r;c.g/=LEAF.g;c.b/=LEAF.b;return c};
  const AUT=[0xe08a2c,0xe3b53a,0xc8502e,0xb08a3a,0xd9a43c,0x9fae48].map(tint),WINT=tint(0x8a7c70),SPRG=tint(0x7cc25a);
- const COL={fogDay:new THREE.Color(0x9fd0f2),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xffb880),fogNight:new THREE.Color(0x1b2347),
+ const COL={nebTag:new THREE.Color(0xdbe2e4),nebWin:new THREE.Color(0xe2e8ef),nebNacht:new THREE.Color(0x8e9ab8),fogDay:new THREE.Color(0x9fd0f2),fogWin:new THREE.Color(0xbccbdb),fogGrey:new THREE.Color(0xb4bfc6),fogRain:new THREE.Color(0xa3adb4),fogDusk:new THREE.Color(0xffb880),fogNight:new THREE.Color(0x1b2347),
   skyDay:new THREE.Color(0xa9c8ff),skyDusk:new THREE.Color(0x9a9fe0),skyNight:new THREE.Color(0x6577bd),gGreen:new THREE.Color(0x7f9a5c),gSnow:new THREE.Color(0x8e9cb6),gNight:new THREE.Color(0x27346a),
   sunDay:new THREE.Color(0xffe6bf),sunGold:new THREE.Color(0xff9a48),moon:new THREE.Color(0xa6b8ff),wNight:new THREE.Color(.28,.34,.6),fog:new THREE.Color(),tmp:new THREE.Color()};
  const sunDir=new THREE.Vector3(0,1,0),moonDir=new THREE.Vector3(-.35,.8,.45).normalize();
@@ -2729,15 +2736,38 @@ diffuseColor.rgb*=col;`);
   W.mats.crown.color.copy(s==='winter'?WINT:s==='fruehling'?SPRG:_C.setRGB(1,1,1));
   W.mats.crownOrch.color.setRGB(...(s==='winter'?[.75,.85,.8]:s==='herbst'?[1.6,1.02,.55]:S.crown));W.shDirty=true;W.mats.water.uniforms.uIce.value=win?1:0;
   if(SEA!==s){SEA=s;try{syncObjects(true)}catch(e){console.warn('Jahreszeit',e)}for(const T of BAUT)if(T.n)teilBau(T)}}
- function weatherParams(wx){ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
+ /* NEBEL (vorerst nur im Testhof): Er liegt am Boden und zieht in Schwaden, Dächer und Baumkronen schauen heraus, hinten verschwindet alles im Weiß.
+    Gerechnet wird direkt in jeder Oberfläche statt in durchsichtigen Ebenen darüber, das kostet auf dem iPad kaum etwas. Drei Schichten (0,5 / 1,9 / 4,6 m)
+    werden dort abgetastet, wo der Blick sie durchstößt; dadurch schweben die Schwaden wirklich über dem Boden.
+    Stärke und Zeit reisen in fogNear/fogFar mit: negatives fogNear = Nebelwetter, Nachkommateil = Stärke bzw. Zeit (läuft in 150 s einmal rund). */
+ const NEB_AN=()=>typeof GAME!=='undefined'&&GAME.admin;
+ function nebelBau(){const S=THREE.ShaderChunk;if(!NEB_AN()||S.nebelDa)return;S.nebelDa='1';
+  S.fog_pars_vertex=S.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;\nvarying vec3 vNebP;');
+  S.fog_vertex=S.fog_vertex.replace('vFogDepth = - mvPosition.z;','vFogDepth = - mvPosition.z;\n vNebP = mvPosition.xyz * mat3( viewMatrix );');
+  S.fog_pars_fragment=S.fog_pars_fragment.replace('varying float vFogDepth;',`varying float vFogDepth;
+varying vec3 vNebP;
+float nebR(vec2 p,float T){vec2 q=p+vec2(1.3*sin(p.y*.7+T)+.6*sin(p.y*1.9-p.x*.8),1.3*cos(p.x*.75-T)+.6*cos(p.x*1.7+p.y*.9));q.x+=T*2.;
+ float n=sin(q.x)*cos(q.y);vec2 r=vec2(q.x*.6+q.y*.8,q.y*.6-q.x*.8);r+=.8*sin(r.yx*1.3+T*2.);n+=.6*sin(r.x*1.9)*cos(r.y*2.1);r=vec2(r.x*.28-r.y*.96,r.y*.28+r.x*.96);r+=.5*sin(r.yx*2.3-T*3.);n+=.32*sin(r.x*3.8)*cos(r.y*4.1);return .5+.36*n;}
+float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick,h-dick,P.y);if(w<=0.)return 0.;
+ vec2 q=cameraPosition.xz+vNebP.xz*min(1.,(cameraPosition.y-h)/max(.5,cameraPosition.y-P.y));return w*smoothstep(.22,.95,nebR(q*gr+h*3.7,T));}`);
+  S.fog_fragment=S.fog_fragment.replace('float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );',`float fogFactor;vec3 nebC=fogColor;
+ if(fogNear<0.){float am=fract(-fogNear)/.98,T=fract(fogFar)/.98*6.2831853,n0=floor(-fogNear),f0=floor(fogFar);vec3 P=cameraPosition+vNebP;
+  float a=nebS(.5,.75,.105,P,T),b=nebS(1.9,1.3,.075,P,T),c=nebS(4.6,2.6,.045,P,T),d=smoothstep(n0,f0,vFogDepth);
+  float g=smoothstep(3.2,-.3,P.y);
+  fogFactor=am*(1.-(1.-.5*a)*(1.-.36*b)*(1.-.2*c)*(1.-.13*g)*(1.-d*(.72+.2*c)));nebC*=.93+.1*max(a,b);
+ }else fogFactor=smoothstep( fogNear, fogFar, vFogDepth );`).replace('mix( gl_FragColor.rgb, fogColor, fogFactor )','mix( gl_FragColor.rgb, nebC, fogFactor )')}
+ function nebelTakt(){const f=W.scene.fog,n=ENV.neb||0;if(n<.004){if(f.near<0)placeCam();return}const fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));
+  f.near=-(Math.round(CAM.cd*lerp(1.08*ENV.fogK*fk,.84,n))+Math.min(1,n)*.98);f.far=Math.round(CAM.cd*lerp((1.75+.5*ENV.fogK)*fk*1.15,1.62*fk,n))+(W.uTime.value/150%1)*.98}
+ function weatherParams(wx){ENV.nebT=wx==='nebel'&&NEB_AN()?1:0;ENV.wx=wx;ENV.precipT=wx==='schnee'||wx==='regen'?1:0;ENV.mode=wx==='regen'?1:0;ENV.wetT=wx==='regen'?1:0;
   if(wx==='hagel'){ENV.precipT=1;ENV.mode=1;ENV.wetT=1}
   ENV.sunKT=wx==='sonne'?1:wx==='wolken'?.5:wx==='nebel'?.4:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.32:.42;ENV.fogKT=wx==='nebel'?.5:wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
+  if(ENV.nebT)ENV.sunKT=.14;
   ENV.windT=wx==='wind'?3.4:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
   const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);if(t.dayIndex!==ENV.day||ENV.wf!==CORE.wetter){ENV.day=t.dayIndex;ENV.wf=CORE.wetter;let wx='wolken';try{wx=CORE.weather(t.dayIndex)}catch(e){}weatherParams(wx)}
-  if(dt===0){ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
+  if(dt===0){ENV.neb=ENV.nebT;ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
-  ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
+  ENV.neb=(ENV.neb||0)+((ENV.nebT||0)-(ENV.neb||0))*k;ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
   GU.snow.value=ENV.snow;GU.wet.value=ENV.wet;
   // Windstärke: alle wiegenden Materialien (Bäume, Kronen, Felder, Gras) schwanken an windigen Tagen stärker, in Böen
   {ENV.wind=(ENV.wind||1)+((ENV.windT||1)-(ENV.wind||1))*k;const gust=ENV.wind>1.2?1+.35*Math.sin(W.uTime.value*.7)*Math.sin(W.uTime.value*.23+1):1;
@@ -2751,7 +2781,7 @@ diffuseColor.rgb*=col;`);
   H.intensity=lerp(1.0+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='nebel'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,ENV.wx==='nebel'?.35:.25);if(ENV.wx==='regen'||ENV.wx==='hagel')fc.lerp(COL.fogRain,ENV.wx==='hagel'?.85:.7);
-  fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
+  fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);if(ENV.neb>.004)fc.lerp(COL.tmp.copy(ENV.snow>.5?COL.nebWin:COL.nebTag).lerp(COL.fogDusk,gold*.3).lerp(COL.nebNacht,night),ENV.neb);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
   if(LT.sky){const u=LT.sky.material.uniforms,grey=1-ENV.sunK;SKY.top.copy(SKY.tDay).lerp(SKY.tDusk,gold*.75).lerp(SKY.tGrey,grey*.8).lerp(SKY.tNight,night);u.uTop.value.copy(SKY.top);u.uHor.value.copy(fc);
    u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
   ENV.gold=gold;
@@ -2806,7 +2836,7 @@ diffuseColor.rgb*=col;`);
   if(Math.abs(INS.cur)<.5&&Math.abs(INS.want)<.5){if(c.view&&c.view.enabled)c.clearViewOffset();return}c.setViewOffset(w,h,0,-INS.cur,w,h)}
  function placeCam(){const c=W.camera;CAM.px=CAM.cx;CAM.pz=CAM.cz;CAM.pd=CAM.cd;ANG.pel=ANG.el;ANG.pyaw=ANG.yaw;const ce=Math.cos(ANG.el);c.position.set(CAM.cx+CAM.cd*ce*Math.sin(ANG.yaw),CAM.cd*Math.sin(ANG.el),CAM.cz+CAM.cd*ce*Math.cos(ANG.yaw));c.lookAt(CAM.cx,0,CAM.cz);c.updateMatrixWorld();{const nn=Math.max(1,Math.min(30,CAM.cd*.15));if(Math.abs(c.near-nn)>nn*.1){c.near=nn;c.updateProjectionMatrix()}}   // nahe Schnittebene wandert mit: genauere Tiefe, weniger Flackern
   
-  const f=W.scene.fog,fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));f.near=CAM.cd*1.08*ENV.fogK*fk;f.far=CAM.cd*(1.75+.5*ENV.fogK)*fk*1.15;   // flacher Blick: Dunst rückt weiter wegfitShadow();
+  const f=W.scene.fog,fk=Math.max(1,Math.pow(Math.sin(EL0)/Math.max(.24,Math.sin(ANG.el)),1.25));f.near=CAM.cd*1.08*ENV.fogK*fk;f.far=CAM.cd*(1.75+.5*ENV.fogK)*fk*1.15;if(ENV.neb>.004)nebelTakt();   // flacher Blick: Dunst rückt weiter wegfitShadow();
   const u=W.mats.weather.uniforms;u.uCenter.value.set(CAM.cx,0,CAM.cz-6);u.uScale.value=W.renderer.domElement.height/(2*Math.tan(FOV/2*Math.PI/180))}
  function camStep(dt){ghostEdgePan(dt);if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
   if(!CAM.drag&&Math.abs(CAM.vx)+Math.abs(CAM.vz)>.05){CAM.tx+=CAM.vx*dt;CAM.tz+=CAM.vz*dt;const f=Math.exp(-dt*4.2);CAM.vx*=f;CAM.vz*=f;CORE.emit('input')}
@@ -2995,7 +3025,7 @@ diffuseColor.rgb*=col;`);
  /* ---------- SCHLEIFE ---------- */
  let grasT=0,dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
  function update(dt,t,idle){Q.idle=!!idle;t=t||CORE.time();W.uTime.value+=dt;W.mats.water.uniforms.uTime.value=W.uTime.value;W.mats.weather.uniforms.uTime.value=W.uTime.value;
-  camStep(dt);applyTime(t,dt);sonneWandert();stepShadow();
+  camStep(dt);applyTime(t,dt);nebelTakt();sonneWandert();stepShadow();
   const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}else gwSchritt();stepBau(dt,rd);
   if(nowMs<FBis&&nowMs-dynT>15){dynT=nowMs;syncDyn();if(nowMs-(W.fbS||0)>180){W.fbS=nowMs;W.shDirty=true}}else if(dynDirty||nowMs-dynT>1000){dynT=nowMs;dynDirty=false;checkDyn(false)}if(rd&&ENV.night>.05)placePointLights();
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
@@ -3017,7 +3047,7 @@ diffuseColor.rgb*=col;`);
   {const sm=r.shadowMap,orig=sm.render.bind(sm);sm.render=(l,sc,cam)=>{const run=sm.enabled&&(sm.autoUpdate||sm.needsUpdate);if(run){PS.c0=r.info.render.calls;PS.t0=r.info.render.triangles}orig(l,sc,cam);if(run){PS.c1=r.info.render.calls;PS.t1=r.info.render.triangles}}}
   const sc=W.scene=new THREE.Scene();sc.background=new THREE.Color(0xcfe0e6);sc.fog=new THREE.Fog(0xcfe0e6,80,200);W.camera=new THREE.PerspectiveCamera(FOV,1,1,1100);
   try{const p=localStorage.getItem('hof2-grafik');if(p&&(QS[p]||p==='auto')){Q.pick=p;if(p!=='auto')Q.lvl=p}}catch(e){}
-  r.localClippingEnabled=true;const t0=performance.now();makeMaterials();buildWorld();for(const T of BAUT)if(T.n)teilBau(T);setupLights();buildDyn();buildBlocked();buildBuildable();syncObjects(true);buildInvest();
+  r.localClippingEnabled=true;const t0=performance.now();nebelBau();makeMaterials();buildWorld();for(const T of BAUT)if(T.n)teilBau(T);setupLights();buildDyn();buildBlocked();buildBuildable();syncObjects(true);buildInvest();
   W.ring=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),W.mats.ring);W.ring.visible=false;W.ring.renderOrder=8;W.ring.frustumCulled=false;sc.add(W.ring);
   const t=CORE.time();applyTime(t,0);lastSun.copy(sunDir);applyQuality();if(Q.pick==='auto')try{Q.basis=stufeJetzt();const i=parseInt(localStorage.getItem(LKEY),10);if(i>=0&&i<LEITER.length&&i>stufeJetzt())stufeAuf(i)}catch(e){}const s=LAYOUT.areas.hof.cam,port=innerWidth<innerHeight;
   // Startbild: auf dem Handy hochkant den Kotten ganz zeigen (unter dem HUD), sonst der Kamerapunkt aus LAYOUT
@@ -3037,4 +3067,4 @@ diffuseColor.rgb*=col;`);
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3))L.push(R.o)}return L};
  return Object.assign(W,{teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

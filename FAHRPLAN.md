@@ -37,17 +37,17 @@ Abgenommen:
 - [x] Ställe drehen (22.12. „ebenfalls sehr gut“)
 
 Noch nicht abgenommen:
-- [ ] Haselstrauch, Brombeerhecke (Urteil steht aus)
+- [x] Haselstrauch (23.12. „kann auch erstmal rein“)
 - [x] Büsche und Hecken in der Wildnis (22.12. „die Büsche passen“, 22.12. „im Winter noch bisschen komisch“, danach Winter neu: braunes Buchenlaub mit Schnee statt Schneekappen; Bäume und Büsche stehen nicht mehr ineinander)
-- [ ] Tannen mit gemalten Nadeln (22.12. überarbeitet, Urteil steht aus)
-- [ ] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume
+- [x] Tannen mit gemalten Nadeln (23.12. „kann auch erstmal rein“)
+- [x] Winter: Schneedecke am Boden, verschneite Wege, Schnee auf Dächern und Kleinkram, Eisrand am Bach, kahle Bäume (23.12. „kann auch erstmal rein“)
 - [x] Steine und Felsen (22.12. „sehen gut aus“, beim Umbau des Hofgeländes noch einmal Thema)
 - [ ] Hindernisse zum Freiräumen: tote Bäume, Baumstümpfe, Felsen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen, zugewachsene Tümpel
-- [ ] Grünkohl
+- [x] Grünkohl (23.12. „kann auch erstmal rein“)
 - [x] Baustellen und Gerüst, Aussehen beim Bauen und Verbessern (22.12. Bastian mag Version A, das Maßgerüst aus Holz, am liebsten; es soll sich noch besser an die Ausbaustufen anpassen und trotzdem überall gleich wirken; erst Bild, dann einbauen). 22.12. eingebaut, Dachstuhl der nächsten Stufe, Richtkranz bei der letzten; bei Gehegen auch kleine Baustellen für neue Dinge und den Zaun; Gehegetore geschlossen; beim Neubau steht zuerst das Balkenwerk und das Haus wächst darin hoch. 23.12. „Gerüst und Baustellen, dazu die geschlossenen Tore ist abgenommen“
 - [x] Auftragsbrett: Ruine und 5 Stufen (22.12. eingebaut, 23.12. abgenommen)
-- [ ] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel
-- [ ] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun
+- [x] Kleinkram: Brunnen, Fässer, Kisten, Schubkarre, Traktor, Holzstapel (23.12. „kann auch erstmal rein“)
+- [x] Deko aus dem Shop: Blumenkübel, Zaun, Bank, Heuballen, Laterne, Vogelhaus, neu dazu Handkarren, Lavendeltöpfe, Hockerrunde, Gerätezaun (23.12. „kann auch erstmal rein“)
 - [x] Wiese und Weide (22.12. „der Rasen sieht noch nicht gut aus“, danach ganz neu: gemalte Grashalme, mehr Büschel am Wegrand, 22.12. „mag die Grafik sehr gerne“)
 - [x] Hintergrund (22.12. „nicht schön“, danach neu: Felder, Wallhecken, Waldstücke, Hügel, Kirchdorf, Höfe, Windmühle, dazu neue ferne Bäume, 22.12. „sieht sehr gut aus“)
 - [x] Bewegungen der Hühner (22.12. „auch gut“)
@@ -66,13 +66,15 @@ Noch nicht abgenommen:
 - [x] Schönere Gegenstände auf dem verlassenen Hof (23.12. „nehm ich so“)
 - [x] Gebäude wachsen nicht mehr hoch, Sternenwolke am Ende (23.12. „find ich gut“)
 - [x] Wege (22.12. „sehen gut aus“, selbst bauen und verschieben steht in der Reihenfolge)
-- [ ] Bach, Teich, Brücke, Angelsteg
-- [ ] Figuren und Hund
-- [ ] Schweine, Trüffelschweine
-- [ ] Laufwege der Tiere im Stall (22.12. neu, weichen einander aus, Gehege größer; danach feste Körper: Tiere stecken nicht mehr ineinander, auch nachts nicht)
-- [ ] Dorf: Häuser der Figuren, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Mühle
-- [ ] Heinz' Hof
-- [ ] Fenster, Knöpfe und Leisten
+- [x] Bach, Teich, Brücke, Angelsteg (23.12. „kann auch erstmal rein“)
+- [x] Figuren (23.12. „kann auch erstmal rein“, vorläufig, ändern sich noch)
+- [x] Schweine, Trüffelschweine (23.12. „kann auch erstmal rein“)
+- [x] Laufwege der Tiere im Stall (22.12. neu, weichen einander aus, Gehege größer; danach feste Körper: Tiere stecken nicht mehr ineinander, auch nachts nicht) (23.12. „kann auch erstmal rein“)
+- [x] Dorf: Häuser der Figuren, Bäckerei, Kneipe, Rathaus, Schule, Kirche, Mühle (23.12. nur vorläufig: „wird sich noch komplett ändern“)
+- [x] Heinz' Hof (23.12. nur vorläufig: „wird sich noch komplett ändern“)
+- [x] Fenster, Knöpfe und Leisten (23.12. „kann auch erstmal rein“)
+- [x] Hämmern am Gebäude und zwei Zimmerleute (23.12. „sehen fürs Erste gut aus“, seitdem im normalen Spiel)
+- [x] Name des Waldes: **Geisterholz** (23.12. von Bastian, wie ein Wald im Münsterland)
 
 ## Gebäude-Abnahme (nur Bastian hakt ab)
 Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtbar verschiedenen Ausbaustufen.
@@ -88,7 +90,7 @@ Alle Gebäude, die man bauen oder reparieren kann. „Stufen“ sind die sichtba
 | Trüffelschweinehof | 3 | 22.12. mehr je Stufe: Eiche wächst mit, Torbogen, Trockengestell, Hexenring, Suhle, Trüffelstand; „sieht gut aus“ bis auf Erdhügel und Namen, Erdhügel danach neu: „sehen gut aus“ | [x] |
 | Auftragsbrett | 5 | 22.12. neu: Ruine und 5 Stufen, 2, 3, 4, 5, 6 Aufträge gleichzeitig; Kosten vorläufig | [x] |
 | Backhaus | 5 | 22.12. fünf sichtbare Stufen, „Das Backhaus passt“; die Funktion wird noch besprochen | [x] |
-| Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), siehe Reihenfolge | [ ] |
+| Mühle | – | gibt es noch nicht als eigenes Gebäude (nur als Kulisse im Dorf), Wunsch von Bastian vom 23.12., siehe Reihenfolge | [ ] |
 | Angelstelle | 5 | 22.12. Steg bleibt kurz, dazu Angel, Bank, Ruderboot, kleines Häuschen; „sieht gut aus“ | [x] |
 | Brücke | 1 | Reparatur vorhanden, was sie bringt wird noch besprochen | [ ] |
 
@@ -145,7 +147,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
     - **Aufträge neu regeln** (22.12. gewünscht, kommt später): besprechen, wie die Aufträge ablaufen. Stand jetzt: 2 bis 6 Aufträge je nach Stufe des Auftragsbretts, nach dem Liefern kommt nach 30 Sekunden ein neuer, nach dem Ablehnen je nach Platz von links nach rechts nach 1, 3, 5, 7, 9 oder 11 Minuten (23.12. gewünscht), ohne Frist. Goldener Zettel und Auftragsfenster gefallen Bastian (23.12.); **was gefordert wird und wann ein Auftrag golden ist, wird später festgelegt.** Offen: wer was bestellt (es gibt nur 5 Nachbarn, bei 6 Zetteln hängt einer zwei auf), Menge und Schwierigkeit je Level, Belohnung, Wartezeiten, besondere Aufträge. Durch die nur noch 2 Aufträge am Anfang steigt man etwas langsamer auf.
     - Diamanten: fehlende Waren direkt kaufen.
-6. **Namen.** **Eigenen Hof benennen** (23.12. noch einmal gewünscht) und **Name für den Wald** (Vorschläge liegen bei Bastian). Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
+6. **Namen.** **Eigenen Hof benennen** (23.12. noch einmal gewünscht) (der Wald heißt seit 23.12. **Geisterholz**). Alle Namen durchgehen und zustimmen oder ändern, siehe „Namen zum Zustimmen“. Dazu im Spiel: dem Hof und dem Hund am Anfang einen Namen geben und später ändern können.
 7. **Level, Sorten und Balance.**
     - **Level für Level durchgehen** (23.12. gewünscht): gemeinsam festlegen, was man auf jedem Level bekommt, damit es immer etwas Neues gibt. Als Tabelle Level 1 bis 50: Gebäude, Tiere, Sorten, Werkzeuge, Leute, Geschichte, Deko.
     - **Obstbäume und Sträucher werden alt** (23.12. entschieden, noch nicht gebaut): Selbst gekaufte Obstbäume und Sträucher gehen nach 12 Ernten ein und sehen schon vorher sichtbar älter aus. Bäume mit der Säge, Sträucher mit der Axt weg. Dabei gibt es Holz, **keine Taler**. Die Farbpunkt-Idee im Wald ist gestrichen.
@@ -155,7 +157,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 ### Danach
 8. **Neue Gebäude, Mühle und Füttern** (neue Gebäude am 22.12. gewünscht).
     - Neue Gebäude: welche dazukommen, legen wir gemeinsam fest. Jedes bekommt eine eigene Aufgabe, sichtbare Stufen, Baukosten, Bauzeit, alle vier Jahreszeiten und ein eigenes, zu jeder Stufe passendes Baugerüst (22.12. fest vereinbart). Bilder vor dem Einbauen.
-    - Vorschläge von Claude (noch nicht entschieden): Mühle (Mehl und Futter), Molkerei (Butter und Käse aus Milch), Räucherkammer (Schinken und Räucherfisch), Einmachküche (Marmelade und Saft aus Obst), Gewächshaus (Gemüse auch im Winter), Imkerei (Honig), Webstube (Wolle), Schmiede (Nägel und besseres Werkzeug). Ställe für neue Tiere siehe Punkt 10.
+    - **Mühle** (Mehl und Futter): Wunsch von Bastian vom 23.12.
+    - Weitere Vorschläge von Claude (noch nicht entschieden): Molkerei (Butter und Käse aus Milch), Räucherkammer (Schinken und Räucherfisch), Einmachküche (Marmelade und Saft aus Obst), Gewächshaus (Gemüse auch im Winter), Imkerei (Honig), Webstube (Wolle), Schmiede (Nägel und besseres Werkzeug). Ställe für neue Tiere siehe Punkt 10.
     - **Backhaus: Funktion und Waren** (23.12. gewünscht): besprechen, wie das Backen abläuft und was das Backhaus alles herstellt (Rezepte, Zutaten, Backzeit, Preis, ab welchem Level, was jede Stufe bringt). Stand jetzt: Brot, Apfelkuchen, Butterkuchen und Bratkartoffeln, ein Blech nach dem anderen.
     - Mühle als eigenes Gebäude mit Stufen: mahlt Mehl für das Backhaus und Futter für die Tiere. Muss vor dem Füttern fertig sein.
     - Tiere füttern: Futter entsteht in der Mühle aus der eigenen Ernte (Hühnerfutter aus Weizen, Kuhfutter aus Weizen und Möhren), ohne Futter keine Eier, Milch usw.; hungrige Tiere zeigen das an. Erledigt ist: Ställe kommen leer, jedes Tier wird einzeln im Shop oder am Stall gekauft, die Höchstzahl steigt mit der Stallstufe.
@@ -226,9 +229,11 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - **Hundehütte neben dem Haus** (Aussehen und Platz abgenommen). **Fehlt noch fürs normale Spiel (Bastian, 23.12.: auf die Liste): Kosten, eine kleine Geschichte und ab welchem Spielerlevel man sie reparieren kann (Vorschlag: ab Level 5).** Die Hütte selbst hat **keine** Stufen. **Kein Hund, solange die Hütte nicht fertig ist** (Wunsch vom 23.12., im Testhof schon so). Übernehmen: Karte nur mit Text, ohne Knöpfe; als richtiges Gebäude mit Reparatur, Kosten, Bauzeit und Level; Holzstapel, Fässer und Kiste an die neuen Plätze (`layout.js`, `models.js`). Löschen: `hof2-testhuette`, die Umräum-Zeilen für den Testhof.
 - **Voller verlassener Hof** (gefällt Bastian „ganz gut“, 23.12.). Übernehmen: als Startzustand für neue Spielstände, Aufräumen mit Werkzeug; laufende Spielstände bleiben aufgeräumt. Vorher Tempo auf dem iPad prüfen. Weggeräumtes und Werkzeuge in den Spielstand. Löschen: Neuladen beim Umschalten, `hof2-testwild`, `hof2-testweg`, `hof2-testzeug`, `hof2-testlv`, getrennte Bauten (`ansicht()` in `game.js`).
 - **Brunnen und kaputtes Beet.** Übernehmen: als richtige Reparaturen mit Kosten, Bauzeit und Level; das Beet wird das erste der drei Startfelder. Löschen: fertiges Brunnen-Modell (`building_well_red`) und Eimer in `models.js`, `hof2-testbrunnen`, `hof2-testbeet`.
-- **Hämmern direkt am Gebäude** (23.12. nach Bastians Rückmeldung neu, wartet auf Abnahme): Die Figur sucht sich ein glattes Stück Wand ohne Fenster, stellt sich im passenden Abstand davor und schlägt Holznägel hinein; der Hammer geht nicht durch die Wand. Ohne passende Wand kommt ein Pfahl in den Boden. Danach tritt sie zurück, dann steht das Gerüst. Der Zimmerbock ist gelöscht. Übernehmen: `GAME.admin` in `avatarDo` (`chars.js`), `ADMIN` in `run`, `upgrade` und `reparieren` (`game.js`), `hammern` (`ui.js`). Löschen: Haltung `bauen` und der kleine Hammer.
-- **Zwei Zimmerleute aus dem Dorf** (23.12., wartet auf Abnahme): Solange ein Gerüst steht, hämmert einer und der andere trägt Bretter; am Ende winken sie und gehen. Im Testhof dauert ein Ausbau dafür 12 statt 5 Sekunden. Übernehmen: `GAME.admin` in `updZimmer` (`chars.js`). Noch offen: Hundehütte, Brunnen und Beet haben noch keine Zimmerleute.
-- **Scheue Waldtiere mit Vertrauen** (23.12., wartet auf Abnahme): erst hochschauen, dann ein paar Schritte weg, Flucht nur beim Rennen, mit Hund oder ganz nah. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas. Schalter „Tiere im Wald“ im Testhof. Übernehmen: `GAME.admin` in `forst.js`, Vertrauen in den Spielstand statt `hof2-testvertrauen`, Schalter löschen.
+- **Nebel** (23.12. neu, wartet auf Abnahme): Bodennebel in drei Schichten, der in Schwaden zieht; Dächer, Baumkronen und Laternen schauen heraus, in der Ferne wird es blass, nachts dunkler. Bei Nebel fliegen keine Schmetterlinge, Schwalben und Zugvögel. Übernehmen: `NEB_AN` in `world.js` und `nebel` in `life.js`, alten Nebel löschen.
+- **Kleines Gestrüpp und Disteln ausreißen** (23.12. neu, wartet auf Abnahme): zupacken, ziehen, mit Ruck samt Wurzel und Erde heraus, ausschütteln, zur Seite werfen. Kommt mit dem verlassenen Hof (`zupfen` in `ui.js` und `chars.js`).
+- **Hund bleibt zu Hause** (Idee von Bastian, 23.12., wartet auf Abnahme): In der Karte der fertigen Hundehütte „Bruno bleibt zu Hause“ und „Bruno wieder mitnehmen“. Er bleibt vor der Hütte, schnuppert herum, schläft nachts drinnen und kommt nicht mit in Wald und Dorf. Kommt mit der Hundehütte (`hundHeim` in `chars.js`, `heim` in `hof2-testhund` gehört dann in den Spielstand).
+- **Zimmerleute an Hundehütte, Brunnen und Beet** fehlen noch (an allen anderen Gebäuden seit 23.12. auch im normalen Spiel).
+- **Scheue Waldtiere mit Vertrauen** (23.12. „find ich gut“, aber der Hund ist immer dabei; darum erst zusammen mit „Hund bleibt zu Hause“ übernehmen): erst hochschauen, dann ein paar Schritte weg, Flucht nur beim Rennen, mit Hund oder ganz nah. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas. Schalter „Tiere im Wald“ im Testhof. Übernehmen: `GAME.admin` in `forst.js`, Vertrauen in den Spielstand statt `hof2-testvertrauen`, Schalter löschen.
 - **Blüten im Frühling** (Wunsch vom 23.12., wartet auf Abnahme): gewölbte Blütenblätter mit Farbverlauf, ab und zu eine ganze Blüte; sie lösen sich nur aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen. Blüten an Apfel, Kirsche, Hecke und Birken neu (mit Staubfäden, an den eigenen Obstbäumen auch Knospen und junge Blättchen), Blütenblätter unter dem Baum in echter Form. Übernehmen: `GAME.admin` bei `blueten` (`life.js`), `bluetenGeo` (`models.js`) und `bObst` (`world.js`) entfernen, alte Blüten löschen.
 - **Schönere Gegenstände auf dem verlassenen Hof** (am 23.12. abgenommen): Schuppen als eingestürzte Remise über dem alten Traktor, Büsche, Efeu und Unkraut aus einzelnen Blättern, Disteln, tote Bäume, Wurzeln, Pfützen, Vogelscheuche, Wäsche. Kommt mit dem verlassenen Hof; das Laub an den Ruinen gilt bisher nur dort (`WILD` in `world.js`).
 
@@ -277,6 +282,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 23.12. (17): **5,44 MB** (+0,01 MB). Normales Spiel: Figur hämmert am Gebäude, zwei Zimmerleute, Ausbauen läuft jetzt über die Warteschlange; Altes gelöscht. Beide Versionen: Wald heißt Geisterholz. Testhof: neuer Nebel, neue Bewegung beim Ausreißen, Hund bleibt zu Hause, Brunnenwasser leuchtet nachts nicht mehr.
 - 23.12. (16): **5,43 MB** (+0,01 MB). Normales Spiel: neuer Wald mit Tieren, Pilze, Holz und Brombeeren sammeln, Obst pflücken in den Korb, XP-Flug, Glühwürmchen, Kartoffeln; Altes gelöscht. Testhof: Hämmern direkt am Gebäude, zwei Zimmerleute, scheue Waldtiere mit Vertrauen.
 - 23.12. (15): **5,42 MB** (+0,01 MB). Testhof: neue Blüten im Frühling (fallende Blütenblätter, Blüten an Bäumen und Hecke, Blätter unter dem Baum). Normales Spiel unverändert.
 - 23.12. (14): **5,41 MB** (+0,03 MB). Beide Versionen: Säen, Wachsen und Ernten jetzt auch im normalen Spiel; viel weniger Blüten und Schmetterlinge (im Sommer keine Blüten); Gras bleibt beim Rauszoomen stehen; Knopf nennt die Arbeit (Ernten, Pflücken, Angeln), „Zur Warteschlange“ nur, wenn die Figur beschäftigt ist; Hochsitz mit Tür und richtiger Leiter; schwarze Punkte im Holz, verpixeltes Laub und Punktreihen im Schnee behoben. Testhof: XP fliegen in die Leiste, auch fürs Aufräumen; neue Hammer-Bewegung am Zimmerbock, Gerüst erst danach; neue Glühwürmchen; schönere Kartoffeln; Wald überarbeitet (Eiche, Efeu, Brombeerhecke, Fuchsbau, Moos), Tiere richten sich nach der Jahreszeit und rutschen beim Laufen nicht mehr; Figur schaut beim Pflücken zum Strauch.

@@ -6,7 +6,7 @@ const LAYOUT=(()=>{
  const W=220,D=-220;   // Mitte des Waldgebiets bzw. des Dorfs in x
  const areas={
   hof:{name:'Hof',bounds:[-60,60,-48,48],cam:[1.5,-5],spawn:[3.6,-6.4]},
-  wald:{name:'Wald',bounds:[W-36,W+36,-36,36],cam:[W,6],spawn:[W,29]},
+  wald:{name:'Geisterholz',bounds:[W-36,W+36,-36,36],cam:[W,6],spawn:[W,29]},
   dorf:{name:'Hövelkamp',bounds:[D-50,D+50,-46,46],cam:[D,1],spawn:[D,2.6]}};
  const o=(id,type,area,x,z,w,d,h,stand,extra={})=>({id,type,area,x,z,rot:0,w,d,h,stand,lv:1,...extra});
  const objects=[
