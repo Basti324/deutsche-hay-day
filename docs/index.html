@@ -1274,24 +1274,25 @@ const DATA=(()=>{
  // ---------- Ausbaustufen ----------
  // up[i] = Bedingungen für ★(i+2): lv = Level, n = Anzahl Ernten am Objekt, taler, items = Material, eff = Wirkung in Worten
  const upFeld=[{lv:2,n:3,taler:30,eff:'+1 Ertrag'},{lv:4,n:10,taler:90,eff:'15 % schneller'},{lv:7,n:25,taler:250,eff:'+1 Ertrag'},{lv:10,n:45,taler:500,eff:'+1 Ertrag, 15 % schneller'}];
- const upBaum=[{lv:3,n:4,taler:50,eff:'+1 Ertrag'},{lv:5,n:12,taler:140,eff:'15 % schneller'},{lv:8,n:25,taler:320,eff:'+1 Ertrag'},{lv:11,n:40,taler:600,eff:'+1 Ertrag, 15 % schneller'}];
+ // Bäume und Sträucher haben seit 23.12.2026 keine Stufen mehr. baumStufen = frühere Preise in Talern, nur noch für die Erstattung in alten Spielständen
+ const baumStufen={apfel:[50,140,320,600],hasel:[50,140,320,600],kirsche:[50,140,320,600],beeren:[40,120,280,520]};
  const upWald=[{lv:3,n:4,taler:40,eff:'+1 Ertrag'},{lv:5,n:12,taler:120,eff:'15 % schneller'},{lv:8,n:25,taler:280,eff:'+1 Ertrag'},{lv:11,n:40,taler:520,eff:'+1 Ertrag, 15 % schneller'}];
- const ADD=[0,1,1,2,3],MUL=[1,1,.85,.85,.7];           // Ertrag-Zuschlag und Zeitfaktor je Stufe (Felder, Bäume, Wald)
+ const ADD=[0,1,1,2,3],MUL=[1,1,.85,.85,.7];           // Ertrag-Zuschlag und Zeitfaktor je Stufe (Felder, Pilze, Holz)
 
  // ---------- Objekttypen (Schlüssel = type aus LAYOUT bzw. Shop) ----------
  // kind: grow (wächst nach), tier (Tiere, nur tagsüber), ofen, angel, lager, info, weg, deko (kein Ertrag)
  // act = Aktionsschlüssel für GAME.enqueue(id, act): ernten, sammeln, angeln, backen:<rezept>, holen, oeffnen (öffnet ein Fenster), reisen
  const types={
   feld:{act:'ernten',kind:'grow',name:'Feld',sub:'Nach jeder Ernte ist das Feld leer – du entscheidest, was wächst',verb:'ernten',done:'geerntet',anim:'ernten',sec:2.2,add:ADD,mul:MUL,up:upFeld},
-  apfel:{act:'ernten',kind:'grow',name:'Apfelbaum',item:'apfel',grow:240,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
+  apfel:{act:'ernten',kind:'grow',name:'Apfelbaum',item:'apfel',grow:240,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],
    sub:'Ein alter Boskoop mit knorrigen Ästen',ripe:'Die Äpfel sind reif',grows:'Die Äpfel wachsen'},
-  hasel:{act:'ernten',kind:'grow',name:'Haselnussstrauch',item:'haselnuss',grow:360,yield:3,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
+  hasel:{act:'ernten',kind:'grow',name:'Haselnussstrauch',item:'haselnuss',grow:360,yield:3,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],
    sub:'Steht seit Ewigkeiten an der Wallhecke',ripe:'Die Haselnüsse sind reif',grows:'Die Haselnüsse reifen'},
   pilze:{act:'ernten',kind:'grow',name:'Pilzstelle',item:'pilze',grow:180,yield:2,energy:2,xp:3,verb:'sammeln',done:'gesammelt',anim:'buecken',sec:2,add:ADD,mul:MUL,up:upWald,
    sub:'Unter dem Laub riecht es nach Wald',ripe:'Frische Pilze unter dem Laub',grows:'Hier wachsen bald neue Pilze'},
   holz:{act:'ernten',kind:'grow',name:'Holzstapel',item:'holz',grow:240,yield:2,energy:3,xp:3,verb:'hacken',done:'gehackt',anim:'hacken',sec:2.8,add:ADD,mul:MUL,up:upWald,
    sub:'Bruchholz vom letzten Sturm',ripe:'Ein Stamm liegt bereit zum Hacken',grows:'Hier sammelt sich neues Bruchholz'},
-  beeren:{act:'ernten',kind:'grow',name:'Brombeerhecke',item:'brombeeren',grow:180,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.2,add:ADD,mul:MUL,up:upWald,
+  beeren:{act:'ernten',kind:'grow',name:'Brombeerhecke',item:'brombeeren',grow:180,yield:3,energy:2,xp:3,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.2,add:[0],mul:[1],
    sub:'Vorsicht, die Ranken pieksen',ripe:'Die Brombeeren sind reif',grows:'Die Brombeeren reifen'},
   huehner:{act:'sammeln',kind:'tier',night:true,name:'Hühnerhof',job:'Eier sammeln',item:'ei',animal:'Hühner',one:'Huhn',cap:[2,3,4,5,6],every:120,perAnimal:2,energy:1,xp:2,verb:'Eier sammeln',done:'gesammelt',anim:'sammeln',sec:2,
    sub:'Braune und weiße Hühner mit rotem Kamm',
@@ -1305,7 +1306,7 @@ const DATA=(()=>{
   trueffel:{act:'sammeln',kind:'tier',night:false,name:'Trüffelschweinehof',job:'Trüffel suchen',item:'trueffel',animal:'Trüffelschweine',one:'Trüffelschwein',cap:[1,2,3],every:420,perAnimal:2,chance:.6,energy:3,xp:8,verb:'suchen',done:'gesucht',anim:'buecken',sec:2.6,
    sub:'Braun und borstig – die Nase immer am Boden',
    up:[{lv:23,n:10,taler:2000,eff:'Platz für 2 Trüffelschweine, öfter fündig'},{lv:27,n:30,taler:4000,eff:'Platz für 3 Trüffelschweine, noch öfter fündig'}],chanceUp:[.6,.75,.9]},
-  kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:ADD,mul:MUL,up:upBaum,
+  kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],
    sub:'Im Frühling blüht er schneeweiß',ripe:'Die Kirschen sind reif',grows:'Die Kirschen reifen'},
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
   hof_heinz:{kind:'info',name:'Heinz’ Hof',sub:'Hier wohnt Heinz mit seinen Katzen'},
@@ -1599,7 +1600,7 @@ const DATA=(()=>{
  const tipEnergy='Du bist ganz schön geschafft. Deine Energie lädt langsam nach – Aufträge und Level-ups geben auch welche.';
  const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat am Hofstand oder bau die Scheune mit Holz aus.';
 
- return{village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
+ return{baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();
 
 /* ==== src/story.js ==== */
@@ -6735,6 +6736,9 @@ const GAME=(()=>{
   if(!s.lagerNeu){s.lagerNeu=1;const a=s.obj.lager;if(a&&a.st==='ok')a.stars=[1,1,3,4,5,8][a.stars||1]||a.stars}
   // Kotten hat 5 Stufen: Wer ihn schon repariert hatte, behält das große Haus (Stufe 3)
   if(!s.kottenNeu){s.kottenNeu=1;const a=s.obj.haus;if(a&&a.st==='ok')a.stars=Math.max(3,a.stars||1)}
+  // Umstellung 23.12.2026: Bäume und Sträucher haben keine Stufen mehr. Wer schon ausgebaut hat, bekommt seine Taler zurück
+  if(!s.baumNeu){s.baumNeu=1;const ty={};for(const o of LAYOUT.objects)ty[o.id]=o.type;for(const p of s.placed)ty[p.id]=SHOP[p.key].type;
+   for(const id in ty){const B=DATA.baumStufen[ty[id]],a=s.obj[id];if(!B||!a)continue;const st=Math.max(a.stars||1,a.up||1);for(let i=1;i<st;i++)s.coins+=B[i-1]||0;a.stars=1;a.up=0;delete a.ub;delete a.ue}}
   while(s.stall.length<DATA.types.stand.slots[0])s.stall.push(null);
   if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
   brettSync(s,t);

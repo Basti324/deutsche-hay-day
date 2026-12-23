@@ -282,4 +282,11 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   console.log(`      repariert: ${Gb.objects().filter(o=>o.ruin&&o.state==='ok').map(o=>o.id)} | besitzt: ${Gb.objects().filter(o=>o.movable).map(o=>o.key)}`);
   if(mins===10)ok(Gb.S.lv>=3,'in den ersten 10 Minuten Level 3 erreicht')}
 
+ // Bäume und Sträucher ohne Stufen: alter Spielstand mit ausgebautem Apfelbaum (Stufe 3) und Brombeerhecke (wird gerade Stufe 2)
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init();E1.GAME.dev.setLevel(5);E1.GAME.dev.coins(500);const sp=E1.GAME.findSpot('apfel'),b=E1.GAME.buy('apfel',sp.x,sp.z,0),S1=E1.GAME.S;adv(E1,120);
+  S1.obj[b.id].stars=3;const be=E1.LAYOUT.objects.find(o=>o.type==='beeren').id;S1.obj[be].up=2;S1.obj[be].ue=E1.CORE.now()+9e6;delete S1.baumNeu;const c0=S1.coins;E1.GAME.dev.save();
+  const E2=boot(st);await E2.GAME.init();const S2=E2.GAME.S,k=E2.GAME.card(b.id);
+  ok(S2.coins-c0===50+140+40&&S2.obj[b.id].stars===1&&!S2.obj[be].up,'alte Baumstufen: '+(S2.coins-c0)+' Taler erstattet');
+  ok(!k.upgrade&&!k.maxed&&!k.maxStars&&k.get.apfel===3&&E2.GAME.upgrade(b.id).ok===false&&!E2.GAME.card(be).upgrade,'Apfelbaum und Brombeerhecke ohne Ausbau, 3 Äpfel je Ernte')}
+
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

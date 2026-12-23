@@ -120,6 +120,9 @@ const GAME=(()=>{
   if(!s.lagerNeu){s.lagerNeu=1;const a=s.obj.lager;if(a&&a.st==='ok')a.stars=[1,1,3,4,5,8][a.stars||1]||a.stars}
   // Kotten hat 5 Stufen: Wer ihn schon repariert hatte, behält das große Haus (Stufe 3)
   if(!s.kottenNeu){s.kottenNeu=1;const a=s.obj.haus;if(a&&a.st==='ok')a.stars=Math.max(3,a.stars||1)}
+  // Umstellung 23.12.2026: Bäume und Sträucher haben keine Stufen mehr. Wer schon ausgebaut hat, bekommt seine Taler zurück
+  if(!s.baumNeu){s.baumNeu=1;const ty={};for(const o of LAYOUT.objects)ty[o.id]=o.type;for(const p of s.placed)ty[p.id]=SHOP[p.key].type;
+   for(const id in ty){const B=DATA.baumStufen[ty[id]],a=s.obj[id];if(!B||!a)continue;const st=Math.max(a.stars||1,a.up||1);for(let i=1;i<st;i++)s.coins+=B[i-1]||0;a.stars=1;a.up=0;delete a.ub;delete a.ue}}
   while(s.stall.length<DATA.types.stand.slots[0])s.stall.push(null);
   if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
   brettSync(s,t);

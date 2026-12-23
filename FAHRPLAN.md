@@ -114,8 +114,10 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
     - **Verlassener Hof, Urteil vom 23.12.:** Grundidee gut, die Ruinen reichen. Später kann ein weiteres Gebäude als Ruine starten, zum Beispiel eine Clanhalle (weit in der Zukunft).
         - Gewünscht: mehr Bäume, Steine und Seen wie bei Hay Day, die man mit Werkzeug wegräumt. Aufräumen immer durch Antippen. Bilder vor dem Einbauen.
-        - Offen: Woher das Werkzeug kommt. Vorschlag Claude: vier Werkzeuge (Axt, Säge, Spitzhacke, Schaufel), die man beim Ernten, bei Aufträgen und beim Levelaufstieg bekommt, bei Heinz kauft und später in der Schmiede selbst macht.
-        - Hundehütte: Wer sie repariert, bekommt einen Hund. Level 4 bis 5 (Vorschlag Claude: 5). Auswahl aus deutschen Hofhunderassen, dazu fest gewünscht **Labrador und Golden Retriever**, danach selbst einen Namen geben. Vorschlag für die übrigen: Dackel, Kleiner Münsterländer, Schäferhund, Hovawart, Großspitz, Rottweiler. Wie das in die Geschichte passt, klären wir später.
+        - **Werkzeug, entschieden am 23.12. (passt fürs Erste, beim Durchspielen prüfen):** jedes Werkzeug ist nach einmal Benutzen weg. Ohne Werkzeug ab Level 1: Unkraut, Pfützen, kleines Gestrüpp. Axt ab 2: kleine Bäume, Baumstümpfe. Spitzhacke ab 5: Steine. Säge ab 8: große Bäume. Schaufel ab 9: Tümpel und Seen.
+        - Woher: **recht selten** zufällig beim Ernten und Einsammeln, sicher bei jedem Levelaufstieg und als Belohnung bei manchen, etwas schwereren Aufträgen. Diese Aufträge hängen als **leicht goldene Zettel** am Brett.
+        - Heinz: vielleicht einmal am Tag zufällig in seinem Laden, festgelegt wird das erst mit seinem Hof. Selbst machen in der Schmiede: eher nicht, später entscheiden.
+        - Hundehütte: Wer sie repariert, bekommt einen Hund. Level 4 bis 5 (Vorschlag Claude: 5). Auswahl aus deutschen Hofhunderassen, dazu fest gewünscht **Labrador und Golden Retriever**, danach **Geschlecht wählen (blaues Zeichen männlich, rosa Zeichen weiblich)** und selbst einen Namen geben. Übrige Rassen, 23.12. „kannst du gerne so mal machen“: Dackel, Kleiner Münsterländer, Schäferhund, Hovawart, Großspitz, Rottweiler. Wie das in die Geschichte passt, klären wir später.
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
     - Hofladen-System im Detail besprechen: Zahl der Plätze (vorläufig höchstens 9 auf Stufe 5; der Wochenmarkt im Dorf bringt zurzeit 3 zusätzliche), Preise, Wartezeiten der Käufer.
@@ -142,7 +144,12 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
 11. **Start ins Spiel und Geschichte.**
     - Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
+<<<<<<< HEAD
     - Story und Dialoge. **Feste Regel (23.12.): Es gibt keine Kapitel, alles läuft über das Level.** Spieler sehen schon keine Kapitel mehr, nur im Code heißen die Abschnitte noch so (beim Überarbeiten umbenennen). Der Aufgabenplan endet bisher bei Level 15. Ideen für Level 16 bis 30, für die Nachbarn und für Feste stehen in der Ideenmappe (wartet auf Entscheidung).
+=======
+    - **Eigener Charakter** (23.12. gewünscht): beim Start und auch später im Spiel in einem Auswahlmenü gestalten.
+    - Story und Dialoge.
+>>>>>>> origin/main
 12. **Aussehen fertig machen.**
     - Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall und Schweinestall sind neu, alle Ställe zeigen jetzt mit der Vorderseite zur Kamera. Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
     - Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Trüffelschweinehof, Backhaus, Hofstand, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit dem saisonalen Anbau), Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
@@ -234,6 +241,7 @@ Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 St
 - Entwurf vom 23.12.2026, zweiter Teil (noch nicht im Spiel): 5,26 MB (+65 KB zum ersten Teil, +162 KB zum heutigen Spiel; ein Teil davon sind nur Szenen für die Bilder)
 - 23.12.2026: 5,10 MB (+1 KB)
 - 23.12.2026 (2): 5,10 MB (+1 KB)
+- 23.12.2026 (3): 5,10 MB (+1 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -253,6 +261,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (4): Dunkles Rechteck bei Nacht behoben (Lichtfleck am Auftragsbrett ohne Helligkeit, dazu ein Schutz gegen kaputte Bildpunkte); Auftragsbrett steht nicht mehr auf dem Weg, sondern auf der Wiese am Hauptweg mit kleinem Vorplatz; während eines Ausbaus produzieren Ställe, Backhaus und Angelstelle nichts, Fertiges kann man abholen, Teig im Ofen wartet.
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
+- 23.12. (3): Bäume und Sträucher (Apfel, Kirsche, Haselnuss, Brombeere) kann man nicht mehr ausbauen. Wer es schon getan hatte, bekommt die Taler zurück.
 - 23.12. (2): Im Menü von allem, was man verschieben kann, gibt es jetzt den Knopf „Verschieben“. Danach geht es ohne Umweg normal weiter.
 - 23.12.: Nachbarn stehen zum Lesen links und rechts neben dem Auftragsbrett statt davor, Zettel und Tippfläche bleiben frei. Deko aus dem Shop steht sofort, ohne Baustelle. Im Winter ziehen keine Zugvögel mehr.
 - 22.12. nachts (7): Neues Baugerüst aus Holz für alle Gebäude und Gehege, passend zu jeder Stufe: Dachstuhl der nächsten Stufe, Richtkranz bei der letzten, kleine Baustellen für neue Dinge im Gehege, Tiere laufen darum herum. Alle Gehegetore sind geschlossen.
