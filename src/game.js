@@ -134,8 +134,13 @@ const GAME=(()=>{
  function peek(m){try{const s=JSON.parse(localStorage.getItem(KEYS[m]));return s&&s.v===VER&&s.obj&&s.played?{lv:s.lv,coins:s.coins,placed:(s.placed||[]).length,at:s.savedAt}:null}catch(e){return null}}
  // „Wie am Anfang“ und „Alles aufgeräumt“ merken sich im Testhof getrennt, was gebaut wurde. So steht im verlassenen Hof nichts Gekauftes herum, und beim Zurückschalten ist alles wieder da
  let WILD=false;
- function ansicht(s){const k=WILD?'w':'n',a=s.ansicht||(s.ansicht={k:'n',w:[],n:[]});if(a.k!==k){a[a.k]=s.placed||[];s.placed=a[k]||[];a[k]=[];a.k=k}return s}
- function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[]};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function ansicht(s){const k=WILD?'w':'n',a=s.ansicht||(s.ansicht={k:'n',w:[],n:[]});if(a.k!==k){a[a.k]=s.placed||[];s.placed=a[k]||[];a[k]=[]}
+  // Auch Kotten, Scheune, Brett … merken sich je Ansicht ihren Zustand: im verlassenen Hof Ruine und nach der Reparatur Stufe 1
+  const R=LAYOUT.objects.filter(o=>o.ruin&&s.obj[o.id]),lies=()=>{const m={};for(const o of R)m[o.id]={st:s.obj[o.id].st,stars:s.obj[o.id].stars};return m},setz=(m,st)=>{for(const o of R){const q=s.obj[o.id];q.up=0;q.bs=q.be=0;q.st=m&&m[o.id]?m[o.id].st:st;if(q.st==='bau')q.st='ok';q.stars=m&&m[o.id]?m[o.id].stars:1}};
+  if(!a.b){a.b={};const m=lies();for(const i in m)m[i].st='ok';a.b.n=m;if(k==='w')setz(null,'ruine')}else if(a.k!==k){a.b[a.k]=lies();setz(a.b[k],k==='w'?'ruine':'ok')}
+  a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
+  return s}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
  function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=eMax();S.eAt=now();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
@@ -1187,8 +1192,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o))return{ok:false};const s=S.obj[id];
    if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
    if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
-  // Alles wie am ersten Tag (Ruinen) oder alles repariert; gekaufte Sachen und Stufen bleiben erhalten
-  ruinen(an){if(!ADMIN)return;for(const o of OBJS)if(o.ruin){const s=S.obj[o.id];s.up=0;s.bs=s.be=0;s.st=an?'ruine':'ok';syncState(o)}markDirty();save()},
+  // Im verlassenen Hof wieder alles wie am ersten Tag: Ruinen, Stufe 1
+  ruinen(){if(!ADMIN)return;if(!WILD){if(S.ansicht&&S.ansicht.b)delete S.ansicht.b.w;save();return}for(const o of OBJS)if(o.ruin){const s=S.obj[o.id];s.up=0;s.bs=s.be=0;s.st='ruine';s.stars=1;syncState(o)}markDirty();save()},
   // Repariertes Beet auf der Startfläche: wird ein ganz normales Feld. false = wieder wegnehmen
   beet(an,x,z){if(!ADMIN)return;const da=OBJS.find(o=>o.type==='feld'&&o.x===x&&o.z===z);if(!an){if(da)remove(da.id);return}if(da)return;const id='p'+(S.pseq++),p={id,key:'feld',x,z,rot:0};S.placed.push(p);const o=mkPlaced(p);OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,now(),true);so.st='ok';so.bs=so.be=0;syncState(o);refresh(id,true);emit('objs',{added:[id],removed:[],moved:[]});markDirty();save()},
   tierWeg(id){const o=O(id);if(!ADMIN||!o||!tierN(o))return{ok:false};S.obj[id].tiere--;S.obj[id].ready=Math.min(S.obj[id].ready,tierMax(o));refresh(id,false);markDirty();save();return{ok:true}}};

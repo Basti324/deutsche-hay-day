@@ -173,8 +173,12 @@ const HUND=(()=>{
   {const L=[];for(let i=-14;i<=14;i++){const u=i/14,x=u*m[0]*.78,y=my-m[1]*(.2+.34*Math.sin(Math.min(1,Math.abs(u)*1.5)*PI/2)-.3*sst(.55,1,Math.abs(u)));L.push(new THREE.Vector3(x,y,vorn(x,y,mz+m[2]+.12)+.0006))}fest(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L),40,.0036,6),'head','#1a1212');const y0=my-m[1]*.2,Z=[0,1,2,3].map(i=>{const y=mix(my+m[1]*.18,y0,i/3);return new THREE.Vector3(0,y,vorn(0,y,mz+m[2]+.12)+.0006)});fest(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Z),8,.0032,6),'head','#1a1212')}
   // Unterkiefer mit Maulhöhle und Zunge
   const kc=Q.marken?tan:k==='schaeferhund'?cs:k==='muensterlaender'||k==='spitz'?ch:cf.map((v,i)=>mix(v,ch[i],.6)),ky=my-m[1]*.62,kz=mz-m[2]*.02;
-  fest(kug(1,0,ky-m[1]*.02,kz,m[0]*.52,m[1]*.4,m[2]*.86),'jaw',kc,(x,y,z,c)=>{if(y>ky+m[1]*.14){c[0]=.16;c[1]=.03;c[2]=.03}});fest(kug(1,0,ky+m[1]*.2,kz-m[2]*.05,m[0]*.6,m[1]*.24,m[2]*.78),'head','#3a1414');
-  fest(kug(1,0,ky+m[1]*.17,kz+m[2]*.24,m[0]*.4,m[1]*.1,m[2]*.72,.12),'zunge','#e2737f',(x,y,z,c)=>{if(Math.abs(x)<m[0]*.05){c[0]*=.8;c[1]*=.7;c[2]*=.7}});
+  fest(kug(1,0,ky-m[1]*.02,kz-m[2]*.05,m[0]*.52,m[1]*.4,m[2]*.82),'jaw',kc,(x,y,z,c)=>{if(y>ky+m[1]*.14){c[0]=.16;c[1]=.03;c[2]=.03}});fest(kug(1,0,ky+m[1]*.2,kz-m[2]*.05,m[0]*.6,m[1]*.24,m[2]*.78),'head','#3a1414');
+  // Zunge: liegt flach auf dem Unterkiefer, biegt sich über die Lippe und hängt vorn rund herunter. Eine Rinne in der Mitte, zur Spitze hin schmaler
+  {const N=18,Q0=12,pts=[],zh=ky+m[1]*.4,L=[[-.35,.0],[.1,.03],[.55,.04],[.82,.0],[.97,-.2],[1.02,-.5],[1.0,-.82],[.97,-1.02]].map(q=>new THREE.Vector3(0,zh+q[1]*m[1]*.8,kz+q[0]*m[2])),cu=new THREE.CatmullRomCurve3(L),P=[],I=[],bw=m[0]*.31,di=m[1]*.085;
+   for(let i=0;i<=N;i++){const u=i/N,c=cu.getPoint(u),t=cu.getTangent(u),ny=t.z,nz=-t.y,e=u>.66?Math.sqrt(Math.max(0,1-((u-.66)/.34)**2)):1,b=bw*(.86+.14*Math.sin(u*PI))*e;for(let k=0;k<Q0;k++){const a=k/Q0*TAU,x=Math.cos(a),o=Math.sin(a)*di*(.35+.65*e)*(a<PI?1-.75*Math.exp(-(x*x)/.05):1);P.push(x*b,c.y+ny*o,c.z+nz*o)}}
+   for(let i=0;i<N;i++)for(let k=0;k<Q0;k++){const a=i*Q0+k,b=i*Q0+(k+1)%Q0,c=a+Q0,d=b+Q0;I.push(a,b,c,b,d,c)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();fest(g,'zunge','#e8808b',(x,y,z,c)=>{const q=Math.exp(-(x*x)/(bw*bw*.03))*.22;c[0]*=1-q*.6;c[1]*=1-q;c[2]*=1-q})}
   // Krallen
   for(const[s,n]of[[1,'L'],[-1,'R']])for(const[q,w]of[['F',M.wF],['B',M.wB]])for(let i=0;i<4;i++){const u=(i-1.5)/1.5;fest(kug(lr*.13,w[0]*s+u*lr*.72*s,w[1]-lr*.62,w[2]+lr*(2.0-.26*u*u),.8,.75,1.5,.35,0,0,8,6),'paw'+q+n,'#3a302c')}
   const geo=mergeGeometries(out);out.forEach(g=>g.dispose());geo.computeBoundingSphere();return{geo,bones,M,Q,by}}
@@ -260,7 +264,7 @@ float hn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
    this.stelle()}
   stelle(){const B=this.B,f=this.f,M=this.M,Q=this.Q,R=n=>B[n].userData.rest,st=Q.ohr[0]==='s'&&Q.ohr!=='lang';
    B.body.position.set(R('body').x+f[K.dx],Math.max(M.R*.55,R('body').y+f[K.dy]),R('body').z+f[K.dz]);B.body.rotation.set(f[K.bp],f[K.bw],f[K.br]);B.chest.rotation.set(f[K.cp],f[K.cw],0);B.hals.rotation.set(f[K.np],f[K.nw],f[K.nr]);B.head.rotation.set(f[K.hp],f[K.hw],f[K.hr]);
-   const ja=cl(f[K.jaw],0,.95),zu=cl(f[K.zu],0,1);B.jaw.rotation.x=ja*.62;B.zunge.scale.set(1,1,.62+.5*zu);B.zunge.position.z=R('zunge').z+M.Q.m[2]*(-.22+.42*zu);B.zunge.rotation.x=.42*zu*sst(.1,.4,ja);
+   const ja=cl(f[K.jaw],0,.95),zu=cl(f[K.zu],0,1);B.jaw.rotation.x=ja*.62;{/* eingezogen liegt sie ganz im Maul */const q=sst(.05,.7,zu);B.zunge.scale.set(.8+.2*q,.35+.6*q+.06*zu,.5+.5*q);B.zunge.position.z=R('zunge').z;B.zunge.rotation.x=0}
    for(const n of['lidL','lidR']){const q=cl(f[K.lid],0,1);B[n].rotation.x=2.15*q;B[n].scale.setScalar(1+.05*Math.min(1,q*2.5));B[n].position.z=R(n).z-M.hr*.05*q;B[n.replace('lid','aug')].scale.set(1-.12*q,1-.12*q,1-.55*q)};
    const ol=cl(f[K.oL],-.7,1.3),or=cl(f[K.oR],-.7,1.3),oz=f[K.oz];if(st){B.earL.rotation.set(-oz*1.5,0,ol*-.35-.2*oz);B.earR.rotation.set(-oz*1.5,0,or*.35+.2*oz)}else{B.earL.rotation.set(oz*.7,0,Math.max(0,ol)*1.1+Math.min(0,ol)*.2);B.earR.rotation.set(oz*.7,0,-(Math.max(0,or)*1.1+Math.min(0,or)*.2))}
    const tw=f[K.tw],tv=f[K.tv],ring=Q.rute==='ring'?.35:1;B.tail.rotation.set(f[K.tp]*ring,tw*.62*ring,0);B.tail2.rotation.set(f[K.tc]+f[K.tp]*.16*ring,(tw*.26+tv*.3)*ring,0);B.tail3.rotation.set(f[K.tc],(tw*.2+tv*.45)*ring,0);B.tail4.rotation.set(f[K.tc],(tw*.15+tv*.5)*ring,0);
