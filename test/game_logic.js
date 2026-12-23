@@ -294,4 +294,14 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   ok(S2.coins-c0===50+140+40&&S2.obj[b.id].stars===1&&!S2.obj[be].up,'alte Baumstufen: '+(S2.coins-c0)+' Taler erstattet');
   ok(!k.upgrade&&!k.maxed&&!k.maxStars&&k.get.apfel===3&&E2.GAME.upgrade(b.id).ok===false&&!E2.GAME.card(be).upgrade,'Apfelbaum und Brombeerhecke ohne Ausbau, 3 Äpfel je Ernte')}
 
+ // Energie kommt nur durch Schlafen, Level und Diamanten zurück (Wunsch vom 23.12.2026), nicht von selbst
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init();const S1=E1.GAME.S,h=E1.CORE.time().h;E1.CORE.offset+=((9-h+24)%24)*60e3;E1.GAME.update(.6);S1.energy=10;adv(E1,300);ok(S1.energy===10,'Energie bleibt nach 5 Minuten bei 10');
+  E1.GAME.dev.save();const E2=boot(st);E2.CORE.offset=E1.CORE.offset+3*60e3;await E2.GAME.init();ok(E2.GAME.S.energy===10,'kurz weg ohne Nacht: nichts dazu');
+  E2.GAME.S.energy=10;E2.GAME.dev.save();const E3=boot(st);E3.CORE.offset=E2.CORE.offset+24*60e3;await E3.GAME.init();ok(E3.GAME.S.energy===E3.GAME.hud().energyMax||E3.GAME.S.energy>=70,'eine Nacht weg: ausgeschlafen ('+E3.GAME.S.energy+')')}
+ // Hundehütte: Ruine bis Level 5, danach reparieren, dann zieht der Hund ein und bleibt im Spielstand
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init();const G=E1.GAME;ok(G.view('hundehuette').state==='ruine'&&!G.S.hund&&!G.repairInfo?.('hundehuette')?.ok,'neues Spiel: Hundehütte ist Ruine, kein Hund');
+  G.dev.setLevel(4);G.dev.coins(500);G.dev.give('holz',8);ok(!G.enqueue('hundehuette','reparieren',{silent:true}).ok,'Level 4: Hundehütte noch nicht');G.dev.setLevel(5);const r=G.enqueue('hundehuette','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&G.view('hundehuette').state==='ok'&&G.marker('hundehuette').icon==='pfote'&&G.card('hundehuette').actions[0].panel==='hund','fertige Hütte wartet auf die Auswahl');
+  G.hund({k:'dackel',s:'w',n:'Wilma'});G.hund({wo:'heim'});ok(!G.marker('hundehuette')&&!G.card('hundehuette').actions.length&&G.card('hundehuette').wahl.an==='heim','Auswahl nur einmal, Karte zeigt die drei Möglichkeiten');
+  const E2=boot(st);await E2.GAME.init();const h=E2.GAME.S.hund;ok(h.n==='Wilma'&&h.k==='dackel'&&h.wo==='heim','Hund bleibt im Spielstand')}
+
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

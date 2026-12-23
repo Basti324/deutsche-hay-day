@@ -60,7 +60,7 @@ const LIFE=(()=>{
   return{body,wing}}
  function solid(geo,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
- /* Blüten im Frühling (vorerst nur im Testhof, wartet auf Abnahme): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
+ /* Blüten im Frühling (abgenommen am 23.12.2026): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
     Sie lösen sich aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen und vergehen. Dazu treiben höchstens drei einzelne Blätter mit dem Wind vorbei (NWI). */
  const NWI=3,NBL=8+NWI,NBG=2;let ML=null,MGB=null;const blt=[];
  function blattGeo(){const U=7,V=6,P=[],F=[],I=[],a=new THREE.Color(0xe8769f),b=new THREE.Color(0xffd9e6),w=new THREE.Color(0xffffff),k=new THREE.Color();
@@ -164,9 +164,9 @@ const LIFE=(()=>{
     D.position.set(g.x-rx*sz/2*g.face,y+.02+sz*.5*Math.cos(el),g.z-rz*sz/2*g.face);D.rotation.set(Math.PI/2-el,yw,0);D.scale.set(sz*g.face,1,sz*(1-tilt*.3));D.updateMatrix();MG.setMatrixAt(n,D.matrix);MG.setColorAt(n,COL.set(0xffffff).multiplyScalar(kd))});
    MG.instanceMatrix.needsUpdate=true;if(MG.instanceColor)MG.instanceColor.needsUpdate=true}
   MB.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;for(const m of[MVb,MVw,MSh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
-  if(GAME.admin)blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling',area);
-  // Einzelne Blütenblätter (Frühling), Laub (Herbst), im Sommer und Winter nichts; an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
-  const cellOf=hail?3:windy?0:t.season==='fruehling'?1:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
+  blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling',area);
+  // Laub im Herbst, sonst nichts (Blütenblätter im Frühling: siehe blueten); an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
+  const cellOf=hail?3:0,pc=t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
   if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
   for(let k=0;k<NP;k++){const p=pet[k];if(k>=pN){hide(MP,k);continue}
    if(hail){p.vy=(p.vy||0)-38*dt;p.y+=p.vy*dt;p.x+=3*dt;if(p.y<.08){if(p.b){p.x=c.x+rnd(-24,24);p.z=c.z+rnd(-20,20);p.y=rnd(8,16);p.vy=-rnd(10,16);p.b=0}else{p.y=.08;p.vy=rnd(3,6);p.b=1}}
@@ -174,7 +174,7 @@ const LIFE=(()=>{
    if(windy&&day){const wc=t.season==='winter'?[0xffffff,0xe8eef6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:[0x6fb23e,0x9fd058,0xe6d27a];
     p.y+=Math.sin(T*3+p.ph)*1.2*dt-.25*dt;p.x+=(9+Math.sin(T*.7+p.ph)*4)*dt;p.z+=Math.cos(T*1.3+p.ph)*1.5*dt;if(p.y<.1||p.y>9||p.x-c.x>32){p.x=c.x-rnd(20,34);p.z=c.z+rnd(-24,24);p.y=rnd(.5,7)}
     put(MP,k,p.x,p.y,p.z,T*5+p.ph,Math.sin(T*6+p.ph)*1.4,p.s*1.5,p.s,wc[k%3],kd,Math.sin(T*4+p.ph));continue}
-   if(!pc||rain||!day||GAME.admin&&t.season==='fruehling'){hide(MP,k);continue}
+   if(!pc||rain||!day){hide(MP,k);continue}
    p.y-=.75*dt;p.x+=(wind+Math.sin(T*1.1+p.ph)*.9)*dt;p.z+=Math.cos(T*.9+p.ph)*.6*dt;
    if(p.y<.05||p.x-c.x>30){p.x=c.x+rnd(-30,22);p.z=c.z+rnd(-22,22);p.y=rnd(5,10)}
    put(MP,k,p.x,p.y,p.z,T*1.7+p.ph,Math.sin(T*2.4+p.ph)*1.2,p.s*1.05,p.s*.88,pc[k%3],kd,Math.sin(T*1.9+p.ph)*.8)}

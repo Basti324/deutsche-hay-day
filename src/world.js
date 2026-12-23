@@ -1496,8 +1496,7 @@ diffuseColor.rgb*=col;`);
  const OBST_ON=!/[?&]modelle=0/.test(location.search),OBST={apfel:[{"f":"CommonTree_1","s":0.62,"pts":[[-0.79,2.74,-0.48],[0.69,2.19,0.71],[0.91,3.51,-0.25],[-0.74,2.08,0.75],[0.36,2.1,-0.61],[-0.56,3.34,0.58],[0.48,3.15,0.62],[0.05,3.29,-0.49],[-0.16,2.67,1.06],[-0.42,2.05,-0.64],[-0.08,2.7,-0.92],[-0.09,2.82,0.13],[-1.0,3.03,0.12],[-0.74,2.48,0.11],[0.67,1.85,-0.11],[-0.18,2.0,0.76],[0.59,3.09,-0.06]],"c":[-0.03,3.0,0.06],"h":4.35},{"f":"CommonTree_2","s":0.6,"pts":[[0.47,2.51,0.79],[-0.97,2.8,-0.33],[0.5,3.59,-0.62],[0.78,2.22,-0.66],[0.31,3.8,0.54],[-0.58,2.2,0.96],[-0.23,2.31,-0.67],[-0.54,2.97,0.53],[0.86,3.0,-0.04],[-0.66,2.16,0.12],[-0.16,3.43,-0.04],[0.12,3.07,0.61],[0.12,3.0,-0.43],[-0.36,2.94,-0.55],[0.61,3.52,0.15],[0.3,2.62,0.17],[0.6,2.19,-0.15]],"c":[-0.07,3.19,0.17],"h":4.44}],hasel:[{"f":"Busch","s":1.6,"y":0.55,"pts":[[0.31,1.59,0.74],[1.08,1.96,-0.83],[0.04,0.78,-0.74],[1.35,1.63,0.28],[-0.6,1.57,1.2],[-0.69,1.47,-0.49],[-0.21,0.97,0.75],[-0.19,1.39,-1.18],[0.69,1.29,-0.69],[0.17,1.89,-0.78],[0.58,2.14,0.72],[-0.07,1.32,1.18],[-1.25,2.15,-0.01],[0.15,1.36,-0.7],[0.6,1.96,-0.23],[0.1,2.25,0.31]],"c":[0.03,0.64,-0.02],"h":2.9}],kirsche:[{"f":"CommonTree_5","s":0.64,"pts":[[0.61,2.52,0.52],[-0.21,3.54,-0.99],[-0.52,1.88,-0.6],[-0.7,3.02,0.16],[-0.26,2.09,0.62],[-0.2,2.62,-0.64],[0.37,3.24,-0.35],[-0.11,3.17,0.61],[-0.53,2.72,0.82],[-0.77,2.08,-0.05],[-0.56,3.18,-0.63],[0.76,2.95,0.11],[-0.66,2.19,0.38],[0.73,2.47,0.07],[-0.17,3.14,-0.81],[0.58,2.93,0.54],[-0.8,3.27,-0.01],[-0.77,2.03,-0.38]],"c":[-0.02,2.93,-0.06],"h":4.33}]};
  const obstVar=(type,sd)=>OBST_ON&&OBST[type]?OBST[type][sd%OBST[type].length]:null;
  function bObst(X,type,sd,kind,ground){const m=obstVar(type,sd),T=XT(X);T.blob(.42,C.so,0,.01,0,1.25,.14,1.25,[.8,.68,.58],.1,sd+2,1);seed(sd*7+3);if(SEA==='herbst')for(let i=0;i<26;i++){const a=rnd()*6.28,r=.5+rnd()*1.7;T.boxC(.17,.015,.11,C.st,Math.cos(a)*r,.03,Math.sin(a)*r,0,rnd()*3,0,[[1.15,.68,.32],[1.1,.85,.3],[.95,.45,.25]][i%3])}
-  else if(SEA==='fruehling'&&typeof GAME!=='undefined'&&GAME.admin)for(let i=0;i<14;i++){const a=rnd()*6.28,r=.55+rnd()*1.4,h=new THREE.Shape();h.moveTo(0,0);h.bezierCurveTo(-.5,.25,-.5,.85,-.17,1);h.quadraticCurveTo(-.05,1,0,.86);h.quadraticCurveTo(.05,1,.17,1);h.bezierCurveTo(.5,.85,.5,.25,0,0);T.g(new THREE.ShapeGeometry(h,3).rotateX(-Math.PI/2),C.wh,Math.cos(a)*r,.035,Math.sin(a)*r,0,rnd()*6,0,.17,1,.17,type==='kirsche'?(i%3?[1.45,.86,1.06]:[1.5,1.1,1.25]):(i%3?[1.5,1.3,1.36]:[1.5,1.1,1.22]))}
-  else if(SEA==='fruehling')for(let i=0;i<18;i++){const a=rnd()*6.28,r=.5+rnd()*1.5;T.boxC(.08,.012,.06,C.wh,Math.cos(a)*r,.03,Math.sin(a)*r,0,rnd()*3,0,i%2?TI.pink:1)}
+  else if(SEA==='fruehling')for(let i=0;i<14;i++){const a=rnd()*6.28,r=.55+rnd()*1.4,h=new THREE.Shape();h.moveTo(0,0);h.bezierCurveTo(-.5,.25,-.5,.85,-.17,1);h.quadraticCurveTo(-.05,1,0,.86);h.quadraticCurveTo(.05,1,.17,1);h.bezierCurveTo(.5,.85,.5,.25,0,0);T.g(new THREE.ShapeGeometry(h,3).rotateX(-Math.PI/2),C.wh,Math.cos(a)*r,.035,Math.sin(a)*r,0,rnd()*6,0,.17,1,.17,type==='kirsche'?(i%3?[1.45,.86,1.06]:[1.5,1.1,1.25]):(i%3?[1.5,1.3,1.36]:[1.5,1.1,1.22]))}
   X.fx.fruit={kind,pts:m.pts,ground};X.h=m.h;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // ASTBAUM: Stamm teilt sich in Hauptäste, diese in Zweige. An den Zweigenden sitzen einzelne Laubbüschel, dazwischen bleibt Astwerk sichtbar
  const _AY=new THREE.Vector3(0,1,0),_AD=new THREE.Vector3(),_AQ=new THREE.Quaternion();
@@ -1702,7 +1701,7 @@ diffuseColor.rgb*=col;`);
   B.boxC(1.7,.36,.07,C.wd,0,.72,-.25,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,0,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.24,0,1)}
   D.base.put(B.geo(),sp.x,sp.z-.05,sp.face||0);blockR(D,sp.x,sp.z-.1,1.8,.6)}
  // Laterne auf Pfahl, Briefkasten, Büsche (feste Deko außerhalb der Bauflächen); im Wald Hochsitz + Laterne
- // ===== VERLASSENER HOF und HUNDEHÜTTE (vom Aussehen abgenommen am 23.12.2026; bisher nur im Testhof zum Anschauen) =====
+ // ===== VERLASSENER HOF und HUNDEHÜTTE (abgenommen am 23.12.2026). Die Hütte ist ein festes Gebäude in layout.js, der verlassene Hof bisher nur im Testhof =====
  // Rundholz mit Rinde, hellen Schnittflächen und Jahresringen; birke = weiße Rinde mit dunklen Strichen
  function rundholz(B,x,y,z,L,r,birke,ry=0,sd=1){B.sub(x,y,z,ry,b=>{b.cylC(r*.96,r,L,birke?C.wh:C.wd2,0,0,0,0,0,Math.PI/2,12,birke?[1.02,1,.95]:[1.12,.98,.86]);
   for(const s of[-1,1]){b.cylC(r*.86,r*.86,.03,C.wd,s*L/2,0,0,0,0,Math.PI/2,12,[1.22,1.1,.84]);b.cylC(r*.55,r*.55,.035,C.wd,s*L/2,0,0,0,0,Math.PI/2,10,[1.02,.86,.6]);b.cylC(r*.46,r*.46,.04,C.wd,s*L/2,0,0,0,0,Math.PI/2,10,[1.26,1.14,.88]);b.cylC(r*.12,r*.12,.045,C.wd2,s*L/2,0,0,0,0,Math.PI/2,6,1)}
@@ -1822,7 +1821,7 @@ diffuseColor.rgb*=col;`);
  for(const[x,z,R,n]of[[-5.8,34,1.2,26],[-4,26.5,1.3,28],[-6,15.5,1.2,24],[-4.2,9,1.3,26],[-5.8,3,1.2,22],[-9.5,-8.2,1.5,30],[-1.5,-9,1.6,30],[4.5,-8.2,1.9,36],[11,-8.4,1.8,34],[8,14,1.4,24],[14,14.4,1.3,22],[-13,2.8,1.4,24],[2,-20,1.2,22],[17,4,1.3,22],[0,9,1.7,34],[5,10,1.7,34],[10,18,1.7,34],[-10.5,28,1.7,34],[18.5,9.5,1.7,34],[1.5,29,1.7,34],[-16,17,1.7,34]])VERFALL.push(['unkraut',x,z,R*.8,.8,b=>hohesGras(b,x,z,R,n,x*3+z)]);
  for(const[x,z]of[[-10.6,-7.4],[2.2,-7.4],[7.4,-9.4],[13,-7.2],[-6.4,12],[-3.8,28.6],[10.6,13.2],[-16,3.6],[3.2,16.6],[-8.4,5.4],[14.6,8],[-1.4,18.6]])VERFALL.push(['distel',x,z,.55,1.2,b=>distel(b,x,z,.85+Math.abs(x%1)*.4)]);
  for(const[x,z,R,i]of[[-5,-4.6,.85,1],[7.8,-7.2,1.05,2],[-4.7,17.6,.8,3],[-5.4,24.4,.65,4]])VERFALL.push(['pfuetze',x,z,R*1.4,.3,b=>pfuetze(b,x,z,R,i)]);
- const nahBau=(x,z,r)=>BAUT.some(t=>(t.id!=='beet'||WILD)&&Math.hypot(x-t.x,z-t.z)<t.frei+r);
+ const nahBau=(x,z,r)=>ORTE.some(t=>(t.id!=='beet'||WILD)&&Math.hypot(x-t.x,z-t.z)<t.frei+r);
  // Der Wildwuchs wird mit dem ersten Platz des Beets (0/2.5) ausgewürfelt, damit er überall sonst bleibt, wie er ist. Danach wird der neue Platz neben der Tafel frei gemacht und der alte zugewuchert
  const BEE0={id:'beet',x:0,z:2.5,frei:3.4},ALT=[];
  function verfall(D){for(const v of VERFALL){if(nahBau(v[1],v[2],.2))continue;const[art,x,z,r,h,fn]=v;if(/unkraut|distel/.test(art)&&pathDist('hof',x,z)<.35)continue;if(hiNeu(art,x,z,r,h)==null)continue;v.an=1;if(art==='pfuetze')(D.pfuetzen||(D.pfuetzen=[])).push({x,z,r:r*.95,hi:hiKey(art,x,z)});if(!/unkraut|distel|pfuetze/.test(art))D.dirtC.push({x,z,r:Math.min(3,r+1.1),amt:.55});
@@ -1836,7 +1835,7 @@ diffuseColor.rgb*=col;`);
  const gebaut=(x,z,r)=>GAME.objects().some(o=>o.area==='hof'&&o.w&&Math.abs(x-o.x)<Math.max(o.w,o.d)/2+r&&Math.abs(z-o.z)<Math.max(o.w,o.d)/2+r);
  // Erst die großen Teile (nach außen dichter), danach werden alle kahlen Stellen mit kleinem Zeug gefüllt
  // Vor Beet, Hütte und Brunnen (Blick von Süden) steht kein großer Baum, und keiner steht im Wasser
- const sichtBau=(x,z,L=BAUT)=>L.some(t=>Math.abs(x-t.x)<4.6&&z>t.z-2&&z<t.z+9.5)||LAYOUT.ponds.some(p=>p.area==='hof'&&Math.hypot(x-p.x,z-p.z)<p.r+1.2)||Math.hypot(x-18,z-25)<3.4;
+ const sichtBau=(x,z,L=ORTE)=>L.some(t=>Math.abs(x-t.x)<4.6&&z>t.z-2&&z<t.z+9.5)||LAYOUT.ponds.some(p=>p.area==='hof'&&Math.hypot(x-p.x,z-p.z)<p.r+1.2)||Math.hypot(x-18,z-25)<3.4;
  function vollWild(D){seed(4711);const P=[],T=D.trees,R0={stumpf:1.1,baum:1.5,fels:1.4,gestruepp:1.5,stamm:1.9,tuempel:1.6,zaun:2,schuppen:3,schrott:2,echt:1.9};
   if(!ALT.length)ALT.push(HU,BRU,BEE0);const nah0=(x,z,r)=>ALT.some(t=>Math.hypot(x-t.x,z-t.z)<t.frei+r),frei=(x,z,r)=>!nah0(x,z,r)&&!gebaut(x,z,r*.7)&&free('hof',x,z,.35+r*.45,true)&&P.every(p=>Math.hypot(p.x-x,p.z-z)>(p.r+r)*.82);
   for(const v of VERFALL)if(!/distel|pfuetze/.test(v[0]))P.push(v[0]==='schuppen'?{x:22,z:-9.4,r:1.84,da:1}:{x:v[1],z:v[2],r:v[3]*.8,da:1});   // der Schuppen ist umgezogen, ausgewürfelt wird weiter mit seinem ersten Platz
@@ -1962,12 +1961,11 @@ diffuseColor.rgb*=col;`);
    /* Schubkarre mit Erde, Eimer, Saatsäckchen */B.sub(3.0,0,-.35,-1.9,b=>{b.g(new THREE.TorusGeometry(.19,.055,8,18),C.dk,0,.22,.78,0,Math.PI/2,0,1,1,1,.8);b.cylC(.05,.05,.12,C.sl,0,.22,.78,0,0,Math.PI/2,8,1.3);for(const q of[-1,1]){b.boxC(.06,.06,1.75,C.wd,q*.25,.36,-.05,-.1,q*.09,0,N2,.015);b.boxC(.05,.4,.05,C.wd2,q*.27,.18,-.42,0,0,0,[1.2,1,.8],.01)}b.boxC(.62,.05,.78,C.gn,0,.44,.08,-.1,0,0,[.9,1.2,.95],.02);for(const q of[-1,1])b.boxC(.05,.28,.84,C.gn,q*.34,.57,.08,-.1,0,q*-.28,[.9,1.2,.95],.02);b.boxC(.7,.28,.05,C.gn,0,.62,.52,.35,0,0,[.9,1.2,.95],.02);b.boxC(.66,.26,.05,C.gn,0,.53,-.33,-.25,0,0,[.9,1.2,.95],.02);b.blob(.32,C.so,0,.58,.08,1,.62,1.2,so,.15,3,2)});
    B.sub(-2.75,0,1.5,.4,b=>{b.cyl(.2,.155,.3,C.sl,0,0,0,16,[1.6,1.65,1.7]);b.cyl(.205,.2,.03,C.sl,0,.29,0,16,[1.9,1.9,1.95]);b.cyl(.175,.175,.02,C.gl,0,.27,0,14,1)});for(const[x,z,k,t]of[[-2.8,.75,1,[1.1,.95,.68]],[-2.95,.35,.85,[1.05,.9,.62]]]){B.blob(.2*k,C.st,x,.17*k,z,1,1.05,.85,t,.08,x*9|0,2);B.cylC(.05*k,.09*k,.1*k,C.st,x,.4*k,z,.1,0,.1,8,t);B.g(new THREE.TorusGeometry(.055*k,.016,5,10),C.rd,x,.37*k,z,Math.PI/2,0,0,1,1,1,1)}}};
  // Hütte links neben dem Kotten; der Holzstapel rückt dafür an die Scheune
- const HU={id:'hundehuette',x:-12.4,z:-11.5,r:.1,n:0,m:[],S:HUETTE,w:2.7,h:2.3,d:2.8,dz:.1,ring:2,frei:3.2},BRU={id:'brunnen',x:-13.5,z:-6.5,r:0,n:0,m:[],S:BRUNNEN,w:2.9,h:3.5,d:2.6,dz:0,ring:1.7,frei:2.4},BEE={id:'beet',x:6.4,z:-2.9,r:0,n:0,m:[],S:BEET,w:4.8,h:1.2,d:4.8,dz:0,ring:3.1,frei:3.4},BAUT=[HU,BRU,BEE];
- function testLaden(){const g=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};if(typeof GAME==='undefined'||!GAME.admin)return;const u=k=>(new RegExp('[?&]'+k+'=(\\d)').exec(location.search)||[])[1];WILD=!!GAME.wild;HU.n=+(u('huette')??g('hof2-testhuette',WILD?1:3))||0;BRU.n=+(u('brunnen')??g('hof2-testbrunnen',WILD?1:3))||0;BEE.n=WILD&&!GAME.objects().some(o=>o.type==='feld'&&o.x===BEE.x&&o.z===BEE.z)?+(u('beet')??g('hof2-testbeet',1)):0;if(BEE.n>2)BEE.n=1;
-  const hs=LAYOUT.deco.find(d=>d.type==='holzstapel');if(hs){hs.x=16.4;hs.z=-11.4}if(WILD){VERF=4;for(const k of g('hof2-testweg',[]))HWEG.add(k);/* frisch gestapeltes Holz und blanke Milchkannen passen nicht auf einen verlassenen Hof */for(let i=LAYOUT.deco.length-1;i>=0;i--)if(/^(holzstapel|milchkannen)$/.test(LAYOUT.deco[i].type))LAYOUT.deco.splice(i,1);for(const[x,z,r]of SEEN)if(!gebaut(x,z,r+1)&&hiNeu('see',x,z,r,.8)!=null)LAYOUT.ponds.push({area:'hof',x,z,r,wild:1,nr:HI[hiKey('see',x,z)].nr})}}
+ const HU={id:'hundehuette',x:-12.4,z:-11.5,r:.1,frei:3.2},BRU={id:'brunnen',x:-13.5,z:-6.5,r:0,n:0,m:[],S:BRUNNEN,w:2.9,h:3.5,d:2.6,dz:0,ring:1.7,frei:2.4},BEE={id:'beet',x:6.4,z:-2.9,r:0,n:0,m:[],S:BEET,w:4.8,h:1.2,d:4.8,dz:0,ring:3.1,frei:3.4},BAUT=[BRU,BEE],ORTE=[HU,...BAUT];   // ORTE: hier darf nichts anderes stehen; BAUT: bisher nur im Testhof
+ function testLaden(){const g=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};if(typeof GAME==='undefined'||!GAME.admin)return;const u=k=>(new RegExp('[?&]'+k+'=(\\d)').exec(location.search)||[])[1];WILD=!!GAME.wild;BRU.n=+(u('brunnen')??g('hof2-testbrunnen',WILD?1:3))||0;BEE.n=WILD&&!GAME.objects().some(o=>o.type==='feld'&&o.x===BEE.x&&o.z===BEE.z)?+(u('beet')??g('hof2-testbeet',1)):0;if(BEE.n>2)BEE.n=1;
+  if(WILD){VERF=4;for(const k of g('hof2-testweg',[]))HWEG.add(k);/* frisch gestapeltes Holz und blanke Milchkannen passen nicht auf einen verlassenen Hof */for(let i=LAYOUT.deco.length-1;i>=0;i--)if(/^(holzstapel|milchkannen)$/.test(LAYOUT.deco[i].type))LAYOUT.deco.splice(i,1);for(const[x,z,r]of SEEN)if(!gebaut(x,z,r+1)&&hiNeu('see',x,z,r,.8)!=null)LAYOUT.ponds.push({area:'hof',x,z,r,wild:1,nr:HI[hiKey('see',x,z)].nr})}}
  function teilBau(T,n){if(n!=null)T.n=n;for(const m of T.m){A.hof.grp.remove(m);m.geometry.dispose()}T.m=[];if(T===BRU)eimerBau();if(T.n&&T.S[T.n]){const b=new Bd();b.sp=1;b.sub(T.x,0,T.z,T.r,q=>T.S[T.n](q));T.m=finishMesh(A.hof,b,W.mats.world,true,T.id)}W.shDirty=true;rebuildHits();grasNeu('hof');if(T===BEE&&!T.n&&RA.hof){const D=A.hof;D.blk=D.blk.filter(b=>b.hi!=='beet');rasterNeu()}}
  const rasterNeu=()=>{buildBlocked();buildBuildable();CORE.emit('raster')};
- const huetteBau=n=>teilBau(HU,n);
  // Eimer, Seil und Kurbel sind eigene Teile, damit sie sich bewegen können
  const EI={g:null,t:-1,v:0};   // v = Füllung 0..1
  function eimerBau(){if(EI.g){A.hof.grp.remove(EI.g);EI.g.traverse(m=>m.geometry&&m.geometry.dispose());EI.g=null}EI.t=-1;EI.v=0;if(BRU.n!==3)return;const G=new THREE.Group(),mk=fn=>{const b=new Bd();b.sp=1;fn(b);const m=new THREE.Mesh(b.geo(),W.mats.world);m.castShadow=m.receiveShadow=true;G.add(m);return m},H=[1.12,.94,.72];
@@ -1987,7 +1985,7 @@ diffuseColor.rgb*=col;`);
   EI.v=q(1.45,2.4);const k=q(0,1.5)-q(2.6,4.6),sch=.06*Math.sin(t*5)*(1-k)*(t<4.6?1:Math.max(0,1-(t-4.6)/1.2)),tief=.5*(q(1.35,1.7)-q(1.9,2.4));eimerStell(k,sch+tief);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
- function bExtras(D,a){if(a==='hof'&&GAME.admin){blockC(D,HU.x,HU.z,1.35);blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,12.8,2.6,-11.2,true);D.lamps.push({x:12.8,y:2.8,z:-11.2,pole:1});pool(D,12.8,-10.6,3.4,1);blockC(D,12.8,-11.2,.3);
+ function bExtras(D,a){if(a==='hof'&&GAME.admin){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,12.8,2.6,-11.2,true);D.lamps.push({x:12.8,y:2.8,z:-11.2,pole:1});pool(D,12.8,-10.6,3.4,1);blockC(D,12.8,-11.2,.3);
    B.cyl(.06,.06,1.1,C.wd2,-7.6,0,38.4,6);B.box(.42,.36,.55,C.gn,-7.6,1.05,38.4,0,.85,.06);B.box(.06,.25,.05,C.rd,-7.36,1.2,38.2);blockC(D,-7.6,38.4,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
@@ -2169,7 +2167,7 @@ diffuseColor.rgb*=col;`);
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1},EIGEN={hundehuette:HUETTE},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -2186,7 +2184,7 @@ diffuseColor.rgb*=col;`);
  function dims0(o){if(isFixed(o))return[o.w,o.d];const fp=DEF_FP[o.key]||DEF_FP[o.type]||[2,2],odd=((o.rot|0)%2)===1,w=o.w||(odd?fp[1]:fp[0]),d=o.d||(odd?fp[0]:fp[1]);return odd?[d,w]:[w,d]}
  const hashId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
  const typeKey=o=>o.key||(o.type+(o.crop?':'+o.crop:''));
- function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
+ function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&EIGEN[o.type]?'bau':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
  let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
  function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
  const geoKey=o=>geoKey0(o)+'|'+SEA;
@@ -2196,6 +2194,7 @@ diffuseColor.rgb*=col;`);
   if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+'|v'+(hashId(o.id)%3);return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
+   case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
    case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
@@ -2236,7 +2235,7 @@ diffuseColor.rgb*=col;`);
   const V=vermessen(gs(R.e),F),ziel=up?S+1:1;let roh=null;if(N){yield;const V1=vermessen(gs(N),F);yield;roh=rohbau(B,V,V1);V.plus(V1);yield}
   // Neubau: das ganze Balkenwerk steht schon auf der Bodenplatte
   if(!up)rohbau(B,vermessen([],F),V);
-  if(o.type==='haus'&&HU.n){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),x=HU.x-o.x,z=HU.z-o.z,u=x*c+z*n,v=-x*n+z*c;V.sperr=[[u-1.95,u+1.85,v-1.75,v+3.1]]}
+  if(o.type==='haus'){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),x=HU.x-o.x,z=HU.z-o.z,u=x*c+z*n,v=-x*n+z*c;V.sperr=[[u-1.95,u+1.85,v-1.75,v+3.1]]}
   massGeruest(B,V,{dach:up?1:0,lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
   if(up&&da&&N){yield;gehegeBau(B,R,N,o,F,ziel)}
   if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
@@ -2252,7 +2251,7 @@ diffuseColor.rgb*=col;`);
   if(R.area!==o.area){A[R.area].grp.remove(R.grp);A[o.area].grp.add(R.grp);R.area=o.area}
   if(!R.e||R.e.key!==key){release(R.e);R.e=acquire(o)}
   const bau=st==='bau',up=!bau&&imAusbau(o);
-  if(bau&&!R.scaf){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
+  if(bau&&!R.scaf&&!EIGEN[o.type]){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
   if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
@@ -3073,7 +3072,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Dreiecke eines Gebäudes in Weltlage, für Hammer und Zimmerleute: [Geometrie, Lage]; mit = auch das Gerüst
  const teile=(id,mit)=>{const R=REC[id],L=[];if(R&&R.e&&R.grp){R.grp.updateMatrixWorld(true);for(const k in R.e.G)if(R.e.G[k])L.push([R.e.G[k],R.grp.matrixWorld]);if(mit&&R.scaf)L.push([R.scaf,R.grp.matrixWorld])}else W.scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.name.startsWith(id)&&m.visible)L.push([m.geometry,m.matrixWorld])});return L};
  // Gebäude, an denen gerade ein fertiges Gerüst steht
- const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3))L.push(R.o)}return L};
+ const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}return L};
  return Object.assign(W,{teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

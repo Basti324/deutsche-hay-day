@@ -202,6 +202,14 @@ const STORY=(()=>{
     B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
     J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
    task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
+  {id:'e_hund',chapter:3,side:true,when:{level:5},once:true,lines:[
+    H('Hömma, hast du dat gehört heut Nacht? Da hat wat gejault, hinten am Kotten.'),
+    H('Dat is ’n Hund. Der streunt hier rum, seit der Hof leer steht. Richtig gesehen hat den noch keiner.'),
+    H('Neben dem Kotten steht noch die alte Hundehütte. Mach die ma heile, dann bleibt er vielleicht.')]},
+  {id:'e_hund_da',chapter:3,side:true,when:{first:'hund'},once:true,lines:[
+    H('Na kiek an! Der weicht dir ja nich mehr von der Seite.','froh'),
+    H('Wenn er ma nich mitsoll: Tipp auf die Hütte und sag ihm Bescheid. Nachts pennt er da sowieso.'),
+    H('Und wenn du im Geisterholz die Rehe sehen willst, lass ihn zu Hause. Vor dem haben se Angst.')]},
   {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
     H('Bentheimer! Rosa mit schwarzen Flecken, die kommen hier aus der Nachbarschaft.','froh'),
     H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),

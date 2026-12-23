@@ -373,11 +373,11 @@ const FORST=(()=>{
  // Kürzester freier Weg: direkt oder über einen Punkt neben der Krippe. Liefert das nächste Ziel oder null
  const ueber=(T,x,z)=>{if(wegFrei(T.x,T.z,x,z,.2))return[x,z];for(const[a,b]of[[3.1,2.3],[3,-.6],[2.6,-2.6]]){const u=KR.x+a,v=KR.z+b;if(wegFrei(T.x,T.z,u,v,.2)&&wegFrei(u,v,x,z,.2))return[u,v]}return null};
  const FRESS=[[-.55,1.7,PI],[.6,1.7,PI],[-.5,-1.7,0],[.6,-1.7,0]];
- /* SCHEU UND VERTRAUEN (vorerst nur im Testhof): Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
+ /* SCHEU UND VERTRAUEN: Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
     wenn jemand rennt, der Hund dabei ist oder man ihnen fast auf die Füße tritt. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas davon. */
  const SU={v:null,lauf:0,x:0,z:0,hund:null,sp:0,s:0};
- const vertrauen=()=>{if(SU.v===null){SU.v=0;try{SU.v=cl(+localStorage.getItem('hof2-testvertrauen')||0,0,1)}catch(e){}}return SU.v};
- const vSetz=v=>{SU.v=cl(v,0,1);try{localStorage.setItem('hof2-testvertrauen',SU.v.toFixed(3))}catch(e){}};
+ const vertrauen=()=>SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v;
+ const vSetz=v=>{SU.v=cl(v,0,1);GAME.waldV(+SU.v.toFixed(3))};
  function scheuTakt(dt,av){// rennt die Figur (länger als eine gute Sekunde am Stück unterwegs)? Ist der Hund mit im Wald? War es ruhig?
   const q=Math.hypot(av[0]-SU.x,av[1]-SU.z);SU.x=av[0];SU.z=av[1];const v=q<3&&dt>0?q/dt:0;SU.s=v>2.6?SU.s+dt:Math.max(0,SU.s-dt*2.5);SU.lauf=SU.s>1.15;
   const h=CHARS.dog;SU.hund=h&&h.grp.visible&&h.m.area==='wald'?[h.m.x,h.m.z]:null;
@@ -386,20 +386,19 @@ const FORST=(()=>{
  function scheu(x,z,av,k=1){let d=Math.hypot(av[0]-x,av[1]-z),p=av;const V=vertrauen();let c=mix(2.1,1.05,V);if(SU.lauf)c=mix(5.6,3.2,V);if(SU.hund){const e=Math.hypot(SU.hund[0]-x,SU.hund[1]-z);if(e<d+1.5){c=mix(6.4,3.8,V);if(e<d){d=e;p=SU.hund}}}
   return{d,p,a:Math.max(mix(8.4,5,V)*k,c*k),b:mix(4.8,2.2,V)*k,c:c*k,V}}
  // Eichhörnchen, Fuchs, Specht und Frosch: gleiche Regel, nur mit einem Abstand
- const nahe=r=>!GAME.admin?r:r*(SU.lauf||SU.hund?1.3:mix(.9,.45,vertrauen()));
+ const nahe=r=>r*(SU.lauf||SU.hund?1.3:mix(.9,.45,vertrauen()));
  const weggelaufen=()=>vSetz(vertrauen()-.04);
  // Rehe: grasen, schauen, gehen, bei Annäherung in Sprüngen davon
  function rehLauf(T,dt,av){const d=Math.hypot(av[0]-T.x,av[1]-T.z);T.t+=dt;const flucht=()=>{T.fr=T.nach=null;let best=null,bs=-1;for(let i=0;i<46;i++){const h=HEIM[i%2],a=rr(0,TAU),q=Math.sqrt(Math.random())*h[2]*.85,x=h[0]+Math.cos(a)*q,z=h[1]+Math.sin(a)*q,e=Math.hypot(x-av[0],z-av[1]),w=Math.abs(winkel(Math.atan2(av[0]-T.x,av[1]-T.z),Math.atan2(x-T.x,z-T.z)));if(e<6.5||w<.7||Math.hypot(x-KR.x,z-KR.z)<2.9||!wegFrei(T.x,T.z,x,z))continue;if(e+w*2>bs){bs=e+w*2;best=[x,z,i%2]}}if(best){T.tx=best[0];T.tz=best[1];T.hz=best[2];T.st='flieh';T.t=0;T.ph=0;return true}return false};
-  if(GAME.admin){const A=scheu(T.x,T.z,av);T.sch_a=A.a;av=A.p;
+  {const A=scheu(T.x,T.z,av);T.sch_a=A.a;av=A.p;
    if(T.st!=='flieh'&&(A.d<A.c||T.schreck)){T.schreck=0;if(flucht())weggelaufen();else if(T.st!=='schau'){T.st='schau';T.t=0;T.dau=1.2}}
    else if(A.d<A.b&&(T.st==='schau'&&T.t>.75||T.st==='fressen'&&T.t>1.2)){// ein paar Schritte von der Figur weg, nicht hastig
     const w=Math.atan2(T.x-av[0],T.z-av[1]);for(let i=0;i<16;i++){const a=w+rr(-1,1)*(.3+i*.08),q=rr(2.4,3.8),x=T.x+Math.sin(a)*q,z=T.z+Math.cos(a)*q;if(!wegFrei(T.x,T.z,x,z)||Math.hypot(x-KR.x,z-KR.z)<2.9||Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.2))continue;T.tx=x;T.tz=z;T.fr=T.nach=null;T.st='geh';T.t=0;T.weg=1;break}}
    else if(T.st==='grasen'&&A.d<A.a&&uhr>(T.duld||0)){T.st='schau';T.t=0;T.dau=mix(5,1.8,A.V)}
    else if(T.st==='schau'&&A.d<A.a&&A.d>=A.b&&T.t>T.dau){T.duld=uhr+rr(5,9)+8*A.V;T.st='grasen';T.t=0;T.dau=rr(6,13)}}
-  else if(T.st!=='flieh'&&(d<3.6||T.schreck)){T.schreck=0;if(!flucht()&&T.st!=='schau'){T.st='schau';T.t=0;T.dau=1.2}}
-  if(T.st==='grasen'&&(!GAME.admin&&d<7||T.t>T.dau)){T.st='schau';T.t=0;T.dau=d<7?1.5:rr(1.6,3.6)}
+  if(T.st==='grasen'&&T.t>T.dau){T.st='schau';T.t=0;T.dau=d<7?1.5:rr(1.6,3.6)}
   else if(T.st==='fressen'&&T.t>T.dau){T.fr=null;T.st='schau';T.t=0;T.dau=rr(1.5,3)}
-  else if(T.st==='schau'&&T.t>T.dau&&d>(GAME.admin?T.sch_a:6.2)){if(JZ==='winter'&&T.hz===0&&Math.random()<.7){for(const i of[0,1,2,3].sort(()=>Math.random()-.5)){const[a,b,y]=FRESS[i],x=KR.x+a,z=KR.z+b,ok=ueber(T,x,z);if(ok&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot((o.fr!=null?o.zu[0]:o.x)-x,(o.fr!=null?o.zu[1]:o.z)-z)<.9)){[T.tx,T.tz]=ok;T.nach=ok[0]===x?null:[x,z];T.zu=[x,z];T.fr=y;T.st='geh';T.t=0;break}}}if(T.st==='schau'&&Math.random()<.5){for(let i=0;i<14;i++){const h=HEIM[T.hz],mu=T.kitz&&TI.reh&&TI.reh.hz===T.hz?TI.reh:null,a=rr(0,TAU),x=mu?mu.x+Math.cos(a)*1.7:h[0]+Math.cos(a)*rr(.5,h[2]*.8),z=mu?mu.z+Math.sin(a)*1.7:h[1]+Math.sin(a)*rr(.5,h[2]*.8);if(wegFrei(T.x,T.z,x,z)&&Math.hypot(x-KR.x,z-KR.z)>2.9&&Math.hypot(x-T.x,z-T.z)>1&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.3)){T.tx=x;T.tz=z;T.st='geh';T.t=0;break}}if(T.st==='schau'&&Math.hypot(T.x-KR.x,T.z-KR.z)<2.9){const h=HEIM[0],ok=ueber(T,h[0],h[1]);if(ok){[T.tx,T.tz]=ok;T.nach=ok[0]===h[0]?null:[h[0],h[1]];T.st='geh'}}if(T.st==='schau')T.st='grasen'}else if(T.st==='schau')T.st='grasen';T.t=0;T.dau=rr(6,13)}
+  else if(T.st==='schau'&&T.t>T.dau&&d>T.sch_a){if(JZ==='winter'&&T.hz===0&&Math.random()<.7){for(const i of[0,1,2,3].sort(()=>Math.random()-.5)){const[a,b,y]=FRESS[i],x=KR.x+a,z=KR.z+b,ok=ueber(T,x,z);if(ok&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot((o.fr!=null?o.zu[0]:o.x)-x,(o.fr!=null?o.zu[1]:o.z)-z)<.9)){[T.tx,T.tz]=ok;T.nach=ok[0]===x?null:[x,z];T.zu=[x,z];T.fr=y;T.st='geh';T.t=0;break}}}if(T.st==='schau'&&Math.random()<.5){for(let i=0;i<14;i++){const h=HEIM[T.hz],mu=T.kitz&&TI.reh&&TI.reh.hz===T.hz?TI.reh:null,a=rr(0,TAU),x=mu?mu.x+Math.cos(a)*1.7:h[0]+Math.cos(a)*rr(.5,h[2]*.8),z=mu?mu.z+Math.sin(a)*1.7:h[1]+Math.sin(a)*rr(.5,h[2]*.8);if(wegFrei(T.x,T.z,x,z)&&Math.hypot(x-KR.x,z-KR.z)>2.9&&Math.hypot(x-T.x,z-T.z)>1&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.3)){T.tx=x;T.tz=z;T.st='geh';T.t=0;break}}if(T.st==='schau'&&Math.hypot(T.x-KR.x,T.z-KR.z)<2.9){const h=HEIM[0],ok=ueber(T,h[0],h[1]);if(ok){[T.tx,T.tz]=ok;T.nach=ok[0]===h[0]?null:[h[0],h[1]];T.st='geh'}}if(T.st==='schau')T.st='grasen'}else if(T.st==='schau')T.st='grasen';T.t=0;T.dau=rr(6,13)}
   if(T.kitz&&TI.reh&&TI.reh.hz!==T.hz&&T.st!=='flieh'&&T.t>.5&&wegFrei(T.x,T.z,TI.reh.tx??TI.reh.x,TI.reh.tz??TI.reh.z)){T.tx=(TI.reh.tx??TI.reh.x)+.9;T.tz=(TI.reh.tz??TI.reh.z)+.7;T.hz=TI.reh.hz;T.st='flieh';T.t=0}
   const Z={},O={};let y=0;const rueck=()=>{T.v=0;T.t=0;T.weg=0;if(T.st==='geh'&&T.fr!=null){T.st='fressen';T.dau=rr(9,18)}else{T.st='schau';T.dau=rr(1,2.4)}};
   if(T.st==='geh'||T.st==='flieh'){const fl=T.st==='flieh',dx=T.tx-T.x,dz=T.tz-T.z,l=Math.hypot(dx,dz),vm=fl?(T.kitz?6.3:7.2):T.weg?1.75:T.kitz?1.35:1.25,al=gerade(T,dx,dz,fl?.35:0);T.v+=((l<.8&&!fl?.5:vm)-T.v)*Math.min(1,dt*(fl?6:3));T.yaw+=winkel(T.yaw,Math.atan2(dx,dz))*Math.min(1,dt*(fl?9:3.4));const st=Math.min(l,T.v*dt*al);if(l>.01){T.x+=dx/l*st;T.z+=dz/l*st}if(l<(T.nach?.5:.12)){if(T.nach&&!fl){[T.tx,T.tz]=T.nach;T.nach=null}else rueck()}
@@ -407,7 +406,7 @@ const FORST=(()=>{
    else{T.ph+=dt*Math.max(.35,T.v*al)*(T.kitz?.85:.56);const g=(n,o)=>{const u=((T.ph+o)%1)*TAU;return[Math.sin(u)*.42,Math.max(0,Math.cos(u))]};for(const[n,o]of[['BL',0],['FL',.22],['BR',.5],['FR',.72]]){const[a,h]=g(n,o);Z['leg'+n]=[a,0,0];Z['low'+n]=[n[0]==='F'?h*.75:-h*.5,0,0];if(n[0]==='B')Z['leg'+n][0]+=h*.15}Z.hals=[.22+.05*Math.sin(T.ph*TAU*2),0,0];Z.head=[-.12,0,0];Z._y=.012*Math.sin(T.ph*TAU*2)}}
   else if(T.st==='fressen'){T.yaw+=winkel(T.yaw,T.fr)*Math.min(1,dt*3);const k=Math.sin(uhr*.55+T.s*9)>-.5;Z.hals=[k?(T.kitz?.35:.95):.25,.12*Math.sin(uhr*.4+T.s*7),0];Z.head=[k?-.45:-.1,k?0:.4*Math.sin(uhr*.7),0];Z.legFL=[-.14,0,0];Z.legBR=[-.12,0,0];O.head=[.05*Math.sin(uhr*8+T.s*7),.04*Math.sin(uhr*3.9),0]}
   else if(T.st==='grasen'){Z._y=-.035;Z.body=[.13,0,0];Z.chest=[.12,0,0];Z.hals=[1.62,.18*Math.sin(uhr*.32+T.s*9),0];Z.head=[-.62,0,0];Z.legFL=[-.5,0,0];Z.legFR=[.12,0,0];Z.lowFL=[.1,0,0];Z.legBL=[-.02,0,0];Z.legBR=[-.24,0,0];Z.lowBL=[-.06,0,0];O.head=[.05*Math.sin(uhr*9+T.s*7)*(Math.sin(uhr*1.1+T.s)>-.4?1:0),.05*Math.sin(uhr*4.4),0]}
-  else{const w=d<(GAME.admin?T.sch_a+1:7.5)?cl(winkel(T.yaw,Math.atan2(av[0]-T.x,av[1]-T.z)),-1.25,1.25):.6*Math.sin(uhr*.8+T.s*5);Z.hals=[-.06,w*.55,0];Z.head=[.02,w*.45,0];O.head=[Math.sin(uhr*7)*.012,0,0]}
+  else{const w=d<T.sch_a+1?cl(winkel(T.yaw,Math.atan2(av[0]-T.x,av[1]-T.z)),-1.25,1.25):.6*Math.sin(uhr*.8+T.s*5);Z.hals=[-.06,w*.55,0];Z.head=[.02,w*.45,0];O.head=[Math.sin(uhr*7)*.012,0,0]}
   // Ohren und Schwänzchen zucken
   T.ohrT-=dt;if(T.ohrT<0){T.ohrT=rr(1.2,4);T.ohr=[Math.random()<.5?'L':'R',uhr]}if(T.ohr&&uhr-T.ohr[1]<.4)O['ear'+T.ohr[0]]=[0,.7*Math.sin((uhr-T.ohr[1])*31),0];if(T.st!=='flieh')O.tail=[0,.5*Math.sin(uhr*17)*sst(.6,.9,Math.sin(uhr*.9+T.s*4)),0];O._y=.004*Math.sin(uhr*2.1+T.s);
   haltung(T,Z,T.st==='flieh'?22:T.st==='geh'?14:5,dt,O);stelleHin(T,T.x,y,T.z,T.yaw,T.s)}
@@ -433,10 +432,9 @@ const FORST=(()=>{
 
  // Hase: hoppelt, macht Männchen, flitzt weg
  function haseLauf(T,dt,av){T.t+=dt;const d=Math.hypot(av[0]-T.x,av[1]-T.z),Z={},O={};let y=0;const ziel=(fl)=>{for(let i=0;i<24;i++){const a=rr(0,TAU),q=fl?rr(6,10):rr(1.2,4),x=T.x+Math.cos(a)*q,z=T.z+Math.sin(a)*q;if(x<203||x>238||z<-20||z>30||K.pathDist('wald',x,z)<.6&&!fl||Math.hypot(x-av[0],z-av[1])<(fl?d+2:4)||!offen(x,z)||!wegFrei(T.x,T.z,x,z,.3))continue;T.tx=x;T.tz=z;T.st=fl?'flitz':'hoppel';T.ph=0;T.t=0;return true}return false};
-  if(GAME.admin){const A=scheu(T.x,T.z,av,.85);av=A.p;if(T.st!=='flitz'&&(A.d<A.c||T.schreck)){T.schreck=0;if(ziel(true))weggelaufen()}
+  {const A=scheu(T.x,T.z,av,.85);av=A.p;if(T.st!=='flitz'&&(A.d<A.c||T.schreck)){T.schreck=0;if(ziel(true))weggelaufen()}
    else if(T.st==='sitz'&&A.d<A.b&&T.t>.7){const w=Math.atan2(T.x-av[0],T.z-av[1]);for(let i=0;i<12;i++){const a=w+rr(-1,1)*(.3+i*.09),q=rr(1.4,2.6),x=T.x+Math.sin(a)*q,z=T.z+Math.cos(a)*q;if(x<203||x>238||z<-20||z>30||!offen(x,z)||!wegFrei(T.x,T.z,x,z,.3))continue;T.tx=x;T.tz=z;T.st='hoppel';T.ph=0;T.t=0;break}}
    else if(T.st==='sitz'&&A.d<A.a&&!T.maenn&&T.t<T.dau-1.6){T.maenn=1;T.t=Math.min(T.t,.3)}}
-  else if(T.st!=='flitz'&&(d<2.9||T.schreck)){T.schreck=0;ziel(true)}
   if(T.st==='hoppel'||T.st==='flitz'){const fl=T.st==='flitz',dx=T.tx-T.x,dz=T.tz-T.z,l=Math.hypot(dx,dz);T.yaw+=winkel(T.yaw,Math.atan2(dx,dz))*Math.min(1,dt*11);T.ph+=dt*(fl?3.3:1.75);const u=T.ph%1,an=fl?.86:.52,b=u<an;if(b&&l>.01){const q=Math.min(l,(fl?7.4:2.7)*dt*gerade(T,dx,dz,.25));T.x+=dx/l*q;T.z+=dz/l*q}const w=b?u/an:1,g=Math.cos(w*PI);y=b?Math.sin(w*PI)*(fl?.34:.24):0;Z.body=[b?-.3*g+.05:0,0,0];Z.head=[b?.2*g:0,0,0];for(const n of['L','R']){Z['legF'+n]=[b?-1*g-.2:0,0,0];Z['legB'+n]=[b?1.1*g+.35:0,0,0];Z['ear'+n]=[fl?-.95:-.35-.15*g,0,0]}if(l<.1){T.st='sitz';T.t=0;T.dau=JZ==='winter'?rr(6,13):rr(3,7);T.maenn=Math.random()<(JZ==='fruehling'?.7:.45)}}
   else{if(T.t>T.dau&&!ziel(false)){T.t=0;T.dau=2}const m=T.maenn&&T.t>.6&&T.t<T.dau-.8;if(m){Z.body=[-.95,0,0];Z.head=[.85,.6*Math.sin(uhr*1.2),0];Z.legBL=[.95,0,0];Z.legBR=[.95,0,0];Z.legFL=[.5,0,0];Z.legFR=[.5,0,0];Z._y=.07}else{Z.head=[.12+.12*Math.sin(uhr*.7),.3*Math.sin(uhr*.5),0];O.head=[.03*Math.sin(uhr*24)*sst(-.2,.3,Math.sin(uhr*1.3)),0,0]}for(const[n,q]of[['L',0],['R',2]])Z['ear'+n]=[.08*Math.sin(uhr*1.1+q)-(d<5?0:.25),(n==='L'?.25:-.25)*Math.sin(uhr*.6+q),0]}
   haltung(T,Z,T.st==='sitz'?7:22,dt,O);stelleHin(T,T.x,y,T.z,T.yaw,T.s)}
@@ -470,7 +468,7 @@ const FORST=(()=>{
 
  // jeden Schritt, solange der Wald zu sehen ist
  function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
-  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;if(GAME.admin)scheuTakt(dt,av);uN.value=E.night||0;
+  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;scheuTakt(dt,av);uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
   if(TI.reh)rehLauf(TI.reh,dt,av);if(TI.kitz)rehLauf(TI.kitz,dt,av);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
   if(!LS)return;

@@ -21,7 +21,7 @@ Bedienung
   Symbol, Name, Sterne (Ausbaustufe), Zustand („Der Mais ist reif“), „Du brauchst ⚡ 1“, „Du bekommst 🌽 11“, grüner Knopf „Zur Warteschlange“.
   Optional „Ausbauen auf Stufe 2“ mit Bedingungen (Level, Anzahl Ernten) und Münzpreis.
 - Die Figur läuft selbst hin und arbeitet die Warteschlange ab (Arbeitsanimation, kleine Uhr/Fortschritt über dem Kopf, „+11“ fliegt hoch).
-- Energie ⚡ wird pro Aktion verbraucht, lädt langsam nach, kann über das Maximum steigen (z. B. 149/70 durch Geschenke).
+- Energie ⚡ wird pro Aktion verbraucht, ist nach dem Schlafen (morgens um 6 Uhr) wieder voll und lädt nicht von selbst nach, kann über das Maximum steigen (z. B. 149/70 durch Geschenke).
 - Felder/Sträucher sind fest einer Sorte zugeordnet (Weizenfeld, Haselnussstrauch …) und wachsen nach der Ernte von selbst nach.
 - Gesperrte Stellen zeigen Schloss + „Lv 15“. Bereite Objekte zeigen ein rundes Hand-Symbol, laufende eine Zeit („4 min“).
 - Gebiete (Hof, Wald, später Stadt) über Wegweiser; Wechsel mit Wolken-Überblendung.

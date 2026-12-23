@@ -11,8 +11,8 @@ const UI=(()=>{
  /* ---------- HILFEN ---------- */
  const has=(o,f)=>!!o&&typeof o[f]==='function';
  function call(o,f,...a){if(!has(o,f))return undefined;try{return o[f](...a)}catch(e){console.error('UI →',f,e);return undefined}}
- // Bauten, die es bisher nur im Testhof gibt: Hundehütte, Brunnen, kaputtes Beet
- const TB={hundehuette:['Hundehütte','i-pfote'],brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={hundehuette:'huette',brunnen:'brunnen',beet:'beet'};
+ // Bauten, die es bisher nur im Testhof gibt: Brunnen, kaputtes Beet
+ const TB={brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={brunnen:'brunnen',beet:'beet'};
  const G=(f,...a)=>TB[a[0]]?(f==='card'?tbCard(a[0]):f==='view'?{state:'ok'}:null):call(GAME,f,...a);
  const W=(f,...a)=>call(WORLD,f,...a);
  const pick=(...a)=>{for(const v of a)if(v!==undefined&&v!==null&&v!==''&&!(typeof v==='number'&&isNaN(v)))return v;return undefined};
@@ -34,7 +34,7 @@ const UI=(()=>{
  function itemName(k,n){const it=DATA.items&&DATA.items[k];if(it){if(n===1&&it.one)return it.one;return it.name||k}
   const S={taler:'Taler',energie:'Energie',xp:'Erfahrung',herz:'Herz'};return S[k]||(k?k[0].toUpperCase()+k.slice(1):'')}
  const NPCN=id=>{const n=(G('npcs')||[]).find(x=>x.id===id)||(DATA.npcs||[]).find(x=>x.id===id);return n};
- function hud(){const h=G('hud');if(h)return{en:+h.energy||0,enMax:+h.energyMax||70,coins:+h.coins||0,lv:+h.lv||1,xp:+h.xp||0,need:+h.xpNeed||1,used:+pick(h.used,0),max:+pick(h.max,100),next:h.energyNext};
+ function hud(){const h=G('hud');if(h)return{en:+h.energy||0,enMax:+h.energyMax||70,coins:+h.coins||0,lv:+h.lv||1,xp:+h.xp||0,need:+h.xpNeed||1,used:+pick(h.used,0),max:+pick(h.max,100)};
   const s=GAME.S||{},c=G('cap')||{used:0,max:100};return{en:+pick(s.energy,0),enMax:70,coins:+pick(s.coins,0),lv:+pick(s.lv,1),xp:+pick(s.xp,0),need:+pick(G('xpNeed',s.lv),10),used:c.used,max:c.max}}
  // Objekte: Runde 4 liefert GAME.objects() (feste + platzierte, stabile JS-Objekte); sonst LAYOUT.objects
  const OB={map:null};
@@ -151,29 +151,27 @@ const UI=(()=>{
  /* ---------- LADEBILDSCHIRM ---------- */
  const TIPS=['Felder wachsen nach der Ernte von selbst wieder nach.','Nachts schlafen Hühner und Kühe – morgens geht’s weiter.',
   'Ein Pättken ist im Münsterland ein schmaler Sandweg.','Tippe auf ein Objekt und leg die Arbeit in die Warteschlange.',
-  'Energie lädt langsam von selbst wieder auf.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
+  'Nach einer Nacht im Bett ist deine Energie wieder voll.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Geisterholz gibt es Pilze, Holz und Brombeeren.'];
  // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
  function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
-  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lp-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
   w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="hund">Hund aussuchen</button><button type="button" class="btn-c" data-ad="hundalt">Kein Hund</button></div>`+row('Hundehütte','huette',[['1','Ruine'],['2','Baustelle'],['3','Fertig'],['0','Weg']],String(WORLD.huette()))+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;leisteInit();body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
-  b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});hdSetz();
+  b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
    if(k==='zu'){b.click();return}
    if(k==='hund'){b.click();openWin('hund');return}
-   if(k==='huette'){store.set('hof2-testhuette',+v);WORLD.huette(+v);hdSetz();if(+v){const[x,z]=WORLD.huetteOrt;if(WORLD.area!=='hof')toast('Die Hundehütte steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(x,z)}else WORLD.focus(x-1,z+2)}if(!p.hidden)admRender();return}
    if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
    if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
-   if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testhuette',1);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testhuette','hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
-   if(k==='hundalt'){store.set(HDL,null);hdSetz();return}
+   if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
    if(k==='wahl'){GAME.save();location.href=location.pathname;return}
    if(k.startsWith('tier:')){if(!CHARS.vorfuehren(k.slice(5),v))q.textContent='Keine wachen Tiere hier';return}
@@ -194,12 +192,12 @@ const UI=(()=>{
  function setW(id,p){const v=(clamp(p,0,1)*100).toFixed(1)+'%';if(H[id+'%']===v)return;H[id+'%']=v;const e=$(id);if(e)e.style.width=v}
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();
-  setTxt('en-txt',fmtN(d.en)+'/'+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',(LEI?'':'Lv ')+q.lv);if(LEI)setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+'/'+fmtN(q.need)+' XP');setW('xp-fill',LEI&&voll(q.lv)?1:q.xp/Math.max(1,q.need))}
+  setTxt('en-txt',fmtN(d.en)+(LEI?' / ':'/')+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
+  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',(LEI?'':'Lv ')+q.lv);if(LEI)setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',LEI&&voll(q.lv)?1:q.xp/Math.max(1,q.need))}
   setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);if(LEI)leisteTick(t,w);else setTxt('clk-year','Jahr '+t.year);
-  setTxt('clk-date',LEI&&innerWidth<481?t.dateLabel:t.dateLabel+' · '+((CORE.WEATHER_NAME&&CORE.WEATHER_NAME[w])||w));
+  setTxt('clk-date',LEI?t.dateLabel:t.dateLabel+' · '+((CORE.WEATHER_NAME&&CORE.WEATHER_NAME[w])||w));
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
  const wetIc=(w,t)=>t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
  // Tagesaufgaben-Fähnchen
@@ -363,7 +361,7 @@ const UI=(()=>{
 
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
   if(id.startsWith('hi:')){if(!ED.on)rmAuf(id);return}rmZu();
-  if(TB[id]&&ED.on){toast(id==='hundehuette'?'Die Hundehütte bleibt neben dem Haus stehen.':'Das bleibt hier stehen.');return}
+  if(TB[id]&&ED.on){toast('Das bleibt hier stehen.');return}
   if(id==='brunnen'&&WORLD.brunnen()===3)WORLD.brunnenTipp();   // der Eimer geht hinunter und kommt voll wieder hoch, dazu öffnet sich die Karte
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
   const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';
@@ -558,23 +556,20 @@ const UI=(()=>{
    body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
  // Karten der neuen Bauten (vorerst nur im Testhof). Im richtigen Spiel steht hier nur der kleine Text; alles mit „(Test)“ gibt es nur im Testhof
  function tbCard(id){const n=WORLD[TBF[id]]();if(!GAME.admin||!n)return null;let s;
-  if(id==='hundehuette'){const d=store.get(HDL,null),da=d&&HD[d.k],na=(d&&d.n)||'Dein Hund',w=CHARS.hundNacht;s=n===1?'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.':n===2?'Hier wird gerade gebaut.':!da?'Noch steht sie leer.':w==='drin'?na+' schläft gerade.':HWO(d)==='heim'?na+' ist zu Hause und passt auf den Hof auf.':HWO(d)==='frei'?na+' streift über den Hof und kommt abends von selbst nach Hause.':na+' begleitet dich überallhin. Nachts schläft '+na+' in der Hütte.'}
-  else if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
+  if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
   else s=n===1?'Der Rahmen ist zerbrochen, überall wächst Unkraut. Repariert wird daraus dein erstes Feld.':'Hier wird gerade repariert.';
-  const hd=id==='hundehuette'&&n===3&&store.get(HDL,null);
-  return{id,state:'ok',title:TB[id][0],status:s,wahl:hd?{titel:`Was soll ${hd.n} machen?`,an:HWO(hd),L:[['','Mitkommen','i-fuss'],['heim','Zu Hause bleiben','i-haus'],['frei','Frei herumlaufen','i-pfote']]}:null,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='hundehuette'&&n===3?[{key:'tb:hund',label:store.get(HDL,null)?'Anderen Hund aussuchen (Test)':'Hund aussuchen (Test)',icon:'i-pfote'}]:[]).concat(id==='brunnen'&&n===3?[{key:'tb:eimer',label:'Eimer hochholen',icon:'i-hand'}]:[])}}
- function hundWahl(wo){const d=store.get(HDL,null);if(!d||HWO(d)===wo)return;const{heim,...r}=d;store.set(HDL,{...r,wo});CHARS.hundWo(wo);
+  return{id,state:'ok',title:TB[id][0],status:s,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='brunnen'&&n===3?[{key:'tb:eimer',label:'Eimer hochholen',icon:'i-hand'}]:[])}}
+ function hundWahl(wo){const d=G('hund');if(!d||(d.wo||'')===wo)return;GAME.hund({wo});CHARS.hundWo(wo);
   toast(wo==='heim'?d.n+' bleibt zu Hause.':wo==='frei'?d.n+' läuft jetzt frei auf dem Hof herum.':d.n+' kommt wieder mit!','i-pfote')}
- function tbDo(id,k){if(k==='tb:hund'){openWin('hund');return}
-  if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbBau(id,+k.slice(3))}
+ function tbDo(id,k){if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbBau(id,+k.slice(3))}
  // Reparieren: erst hämmert die Figur, dann steht die Baustelle. „Fertig bauen“: steht in einer Sternenwolke da
  async function tbBau(id,n){closeCard();const o=WORLD.bauOrt(id);if(n===2){if(await hammern('hof',{...o,id})||WORLD[TBF[id]]()===1)tbSetz(id,2);return}
-  if(WORLD[TBF[id]]()===2){tbSetz(id,3);CORE.emit('ausbau',{id,fertig:true,ort:o});GAME.adminDo.xp(10,[o.x,1.6,o.z]);if(id==='hundehuette'&&!store.get(HDL,null))setTimeout(()=>{if(!WN)openWin('hund')},1100)}}
- // hingehen und mit dem Holzhammer arbeiten: für Hundehütte, Brunnen und Beet, die es bisher nur im Testhof gibt
+  if(WORLD[TBF[id]]()===2){tbSetz(id,3);CORE.emit('ausbau',{id,fertig:true,ort:o});GAME.adminDo.xp(10,[o.x,1.6,o.z]);}}
+ // hingehen und mit dem Holzhammer arbeiten: für Brunnen und Beet, die es bisher nur im Testhof gibt
  async function hammern(area,o){if(!GAME.admin||RW.id||(GAME.queue&&GAME.queue.length)||CHARS.ort()[2]!==area)return false;const P=CHARS.hammerPlatz(o);if(!P)return false;
   if(P.sprung){CHARS.plopp(P.x,P.z,o.x,o.z);await warte(460)}else await CHARS.avatarGo(area,P.x,P.z);const d=CHARS.ort();if(d[2]!==area||Math.hypot(d[0]-P.x,d[1]-P.z)>1.2)return false;
   const ok=await CHARS.avatarDo('bauen',3.7);if(ok)await CHARS.hammerZurueck();return ok}
- function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(id==='hundehuette')hdSetz();if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
+ function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
  // ---- Hindernisse auf dem verlassenen Hof antippen: Blase mit Name und Werkzeug (nur Testhof) ----
  const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>+store.get('hof2-testlv',30)||30;
  const zgN=z=>{const s=store.get('hof2-testzeugs',null);return s&&s[z]!=null?s[z]:ZGL()};
@@ -647,20 +642,21 @@ const UI=(()=>{
   else if(ende==='heben'){await lauf(.4,u=>F({dx:-ux*d*.55*u,dz:-uz*d*.55*u,dy:1.5*u,s:Math.max(.02,1-u*.97)}))}
   else if(klein){CHARS.staub(h.x,h.z,h.r*.8,14,art==='saege'?'holz':art,.35);if(ende==='klein'){laut(art==='stein'?'bruch':'pop');await lauf(.2,u=>F({s:Math.max(.02,g*(1-u))}))}}
   fest();const jetzt=CHARS.ort();if(P.sprung&&!RW.L.length&&von[2]==='hof'&&!CHARS.erreicht(jetzt[0],jetzt[1],von[0],von[1]))CHARS.plopp(von[0],von[1],h.x,h.z);return true}
- // ---- Hund aussuchen, vorerst nur im Testhof (Rasse, Geschlecht, Name) ----
+ // ---- Hund aussuchen: einmal, sobald die Hundehütte fertig ist (Rasse, Geschlecht, Name) ----
  const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
  const HDN={m:['Bruno','Fiete','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
- const HDL='hof2-testhund',hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
+ const hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
  // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
  function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const k=i.dataset.hb;i.removeAttribute('data-hb');i.src=hdBild(k);hdFuell()},30)}
  // der gewählte Hund lebt in der Vorschau
  function hdSchau(){cancelAnimationFrame(U.hdR);let t=0;const lauf=n=>{const c=$('hd-live');if(!c||!WN||WN.kind!=='hund')return;U.hdR=requestAnimationFrame(lauf);if(n-t<30)return;const dt=t?(n-t)/1000:0;t=n;try{CHARS.hundSchau(c,WN.st.k,WN.st.s,dt)}catch(e){cancelAnimationFrame(U.hdR);console.warn('Vorschau',e)}};U.hdR=requestAnimationFrame(lauf)}
  CORE.on('ui:close',e=>{if(e&&e.kind==='hund'){clearTimeout(U.hdT);cancelAnimationFrame(U.hdR);CHARS.hundBildEnde()}});
  // Einen Hund gibt es erst, wenn die Hütte fertig ist und einer ausgesucht wurde
-const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.huette()===3&&d&&CHARS.HUNDE[d.k];if(da&&hdSetz.da!==d.k+d.s)CHARS.setHund(d.k,d.s);if(da)hdSetz.da=d.k+d.s;CHARS.hundDa(!!da);CHARS.hundWo(da?HWO(d):'',true)};
- // Wo der Hund ist: '' kommt mit, 'heim' bleibt an der Hütte, 'frei' läuft auf dem Hof herum
- const HWO=d=>d?d.wo!=null?d.wo:d.heim?'heim':'':'';
- WINS.hund=(a,st)=>{if(!GAME.admin)return null;if(!st.k){const d=store.get(HDL,null)||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();hdSchau();const h=HD[st.k];
+// Gleicht einmal je Sekunde ab, ob und welcher Hund da ist
+ const hdSetz=()=>{const d=G('hund'),da=!!(d&&CHARS.HUNDE[d.k]&&WORLD.huette()===3),k=da?d.k+d.s:'';if(hdSetz.da===k)return;hdSetz.da=k;if(da)CHARS.setHund(d.k,d.s);CHARS.hundDa(da);CHARS.hundWo(da?d.wo||'':'',true)};
+ // Die Hütte ist fertig und noch leer: Das Auswahlfenster geht von selbst auf, sobald nichts anderes offen ist. Weggeklickt bleibt der Knopf in der Karte
+ function hdTakt(){hdSetz();if(U.hdGefragt||WORLD.huette()!==3||G('hund')||WN||CD||ED.on||POP.q.length||/\b(dlg|fish|card)-open\b/.test(body().className)||WORLD.area!=='hof')return;if((U.hdW=(U.hdW||0)+1)<3)return;U.hdGefragt=1;openWin('hund')}
+ WINS.hund=(a,st)=>{if(!st.k){const d=G('hund')||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();hdSchau();const h=HD[st.k];
   return{title:'Wer zieht in die Hundehütte?',sub:'Such dir deinen Hofhund aus',icon:ic('i-pfote'),cls:'',body:`<div class="hdw"><div class="hd-b"><canvas id="hd-live" width="560" height="560"></canvas><div class="hd-n">${esc(h[0])}<small>${esc(h[1])}</small></div></div><div><div class="hd-g">`+
    Object.keys(HD).map(k=>`<button type="button" class="hd-k ${k===st.k?'on':''}" data-a="hdk" data-id="${k}"><img ${HDB[k]?`src="${HDB[k]}"`:`data-hb="${k}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="`} alt="">${esc(HD[k][0]).replace('Golden Retriever','Golden<br>Retriever').replace('Münsterländer','Münster&shy;länder')}</button>`).join('')+
    `</div><div class="hd-s"><button type="button" class="m ${st.s==='m'?'on':''}" data-a="hds" data-id="m">${ic('i-mann')}Männlich</button><button type="button" class="w ${st.s==='w'?'on':''}" data-a="hds" data-id="w">${ic('i-frau')}Weiblich</button></div>`+
@@ -668,7 +664,7 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
    foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
  const hdN=()=>{const i=$('hdn');if(i)WN.st.n=i.value};
  ACT.hdk=d=>{hdN();WN.st.k=d.id;renderWin(false)};ACT.hds=d=>{hdN();const st=WN.st,alt=HDN[st.s].includes(st.n.trim());st.s=d.id;if(alt||!st.n.trim())st.n=HDN[st.s][0];renderWin(false)};
- ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';store.set(HDL,{k:st.k,s:st.s,n:st.n.trim()||'Dein Hund',wo:HWO(store.get(HDL,null))});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
+ ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
@@ -765,72 +761,99 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   if(r.ok!==false){closeWin();toast(d.to==='wald'?'Auf geht’s ins Geisterholz!':d.to==='dorf'?'Auf nach Hövelkamp!':'Auf geht’s zurück zum Hof!','i-weg')}};
  // --- Tagesaufgaben ---
  /* ---------- OBEN LINKS: LEVEL, ENERGIE, UHR ----------
-    Drei antippbare Leisten mit rundem Abzeichen (vorerst nur im Testhof, wartet auf Abnahme). Jede öffnet ihr eigenes Fenster. */
+    Medaille mit zwei Leisten, darunter die Uhr als kleiner Himmel (vorerst nur im Testhof, wartet auf Abnahme). Jede öffnet ihr eigenes Fenster. */
  let LEI=false;const voll=lv=>!GAME.admin&&lv>=DATA.maxLv;
- function leisteInit(){const L=$('hudL');LEI=true;L.querySelector('.t-en').remove();L.querySelector('.hrow').remove();for(const k in H)delete H[k];
-  L.insertAdjacentHTML('afterbegin',`<div class="lst"><button type="button" class="hb t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="hb-e hb-st">${ic('i-stern')}<b id="lv-txt">1</b></span><span class="bar xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b></span></button>`+
-   `<button type="button" class="hb hb-en" id="hb-en" aria-label="Energie"><span class="hb-e hb-ru">${ic('i-energie')}</span><span class="bar en-bar"><i id="en-fill"></i><b id="en-txt"></b></span><span class="hb-p" aria-hidden="true">+</span></button>`+
-   `<button type="button" class="hb hb-uh" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><span class="hb-e hb-hi" id="uh-hi"><svg class="ic" id="wx-ic"><use href="#w-sonne"/></svg></span><span class="uh-t"><b id="clk-time"></b><small id="clk-date"></small></span><span class="uh-j" id="uh-j" aria-hidden="true"></span></button></div>`);
+ // Level-Medaille: st = 'an' (rot, erreicht) oder 'zu' (grau); band = mit Schriftband „LEVEL“
+ let mdNr=0;function medaille(n,st='an',band=true,id=''){const P=st==='zu'?['#cdbfb4','#9d8c84','#746267','#574650']:['#f0665a','#b52c2f','#7d161c','#5a0f14'],g=st==='zu'?['#f1e9da','#cbbda3','#96876f']:['#fff0ae','#f0b63c','#a8650f'],k='md'+(++mdNr);let p='';
+  for(let i=0;i<20;i++){const a=i*Math.PI/10;p+=`<circle cx="${(40+33.2*Math.cos(a)).toFixed(1)}" cy="${(40+33.2*Math.sin(a)).toFixed(1)}" r="1.5"/>`}
+  return`<svg class="md" viewBox="0 0 80 ${band?86:82}" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".45" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient><radialGradient id="${k}r" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="${P[0]}"/><stop offset=".6" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></radialGradient></defs>`+
+   `<circle cx="40" cy="42.5" r="38" fill="#22121d" opacity=".35"/><circle cx="40" cy="40" r="37.5" fill="url(#${k}g)" stroke="#3a1a16" stroke-width="2.4"/><g fill="#fff" opacity=".55">${p}</g><circle cx="40" cy="40" r="28.8" fill="${P[3]}"/><circle cx="40" cy="40.8" r="26.8" fill="url(#${k}r)"/><path d="M15.5 36a25 25 0 0 1 49 0c-7-7.5-15-10.5-24.5-10.500S22.5 28.5 15.5 36z" fill="#fff" opacity=".2"/>`+
+   `<text ${id?`id="${id}" `:''}x="40" y="${band?48.5:51.5}" text-anchor="middle" font-size="${band?31:33}" font-weight="900" fill="#fff" stroke="${P[3]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke" letter-spacing="-.5">${n}</text>`+
+   (band?`<path d="M9 60l-5 6 4 7h12V60zM71 60l5 6-4 7H60V60z" fill="#c9892a" stroke="#3a1a16" stroke-width="2" stroke-linejoin="round"/><path d="M13 57.5c17 5.5 37 5.5 54 0v15.500c-17 5.5-37 5.5-54 0z" fill="#fff1cd" stroke="#3a1a16" stroke-width="2.2" stroke-linejoin="round"/><text x="40" y="73.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7d2a1c" letter-spacing=".8">LEVEL</text>`:'')+'</svg>'}
+ function leisteInit(){const L=$('hudL');LEI=true;body().classList.add('lei');L.querySelector('.t-en').remove();L.querySelector('.hrow').remove();for(const k in H)delete H[k];
+  L.insertAdjacentHTML('afterbegin',`<div class="hx"><button type="button" class="hx-l t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="ic hx-m">${medaille('1','an',true,'lv-txt')}</span><span class="hx-b xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b><em>XP</em></span></button>`+
+   `<button type="button" class="hx-e" id="hb-en" aria-label="Energie"><span class="hx-b en-bar"><i id="en-fill"></i>${ic('i-blitz')}<b id="en-txt"></b></span><span class="hx-p" aria-hidden="true">+</span></button>`+
+   `<button type="button" class="hx-u" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><svg class="hx-la" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true"><path id="uh-l1" d="M0 31c30-9 62-8 96-3s78 5 124-5v17H0z"/><path id="uh-l2" d="M0 36c44-7 92-4 130-1s62 0 90-4v9H0z"/></svg><svg class="ic hx-w" id="wx-ic"><use href="#w-sonne"/></svg><b id="clk-time"></b><small id="clk-date"></small></button></div>`);
   $('hb-lv').addEventListener('click',()=>openWin('level'));$('hb-en').addEventListener('click',()=>openWin('energie'));$('hb-uh').addEventListener('click',()=>openWin('uhr'))}
- // Himmelsfarben im Abzeichen und im Fenster, je nach Tageszeit
- const himmel=t=>t.isNight?['#1d2a52','#3a4a80']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ff9d6a']:['#58b2e8','#bfe6f7'];
- const JF={winter:'#9fc6e6',fruehling:'#8fce5a',sommer:'#f2b632',herbst:'#d9762e'},SEAS=['winter','fruehling','sommer','herbst'];
- function leisteTick(t,w){const h=himmel(t),k=h.join()+t.season;if(H.hi!==k){H.hi=k;$('uh-hi').style.background=`linear-gradient(${h[0]},${h[1]})`;$('uh-j').style.background=JF[t.season]}
-  if(!WN)return;if(WN.kind==='energie'){const e=G('energyInfo');if(e){setTxt('ew-t',fmtN(e.cur)+' / '+fmtN(e.max));setW('ew-f',e.cur/Math.max(1,e.max));setTxt('ew-n',enText(e))}}
+ // Himmel und Wiese je nach Tageszeit, Wetter und Jahreszeit (Uhr und Fenster)
+ const himmel=(t,w)=>t.isNight?['#141f45','#33487f']:/regen|schnee|hagel|nebel/.test(w)?['#7f95a8','#c9d4da']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ffa873']:['#4fb0ea','#c9ecf7'];
+ const wiese=t=>t.isNight?{winter:['#6f86b5','#8ba0c8']}[t.season]||['#24406b','#1a3156']:{winter:['#dce8f2','#f6fafd'],fruehling:['#8fd05f','#66b040'],sommer:['#7fbf56','#5da23f'],herbst:['#d0a146','#a9772f']}[t.season];
+ const JF={winter:'#9fc6e6',fruehling:'#8fce5a',sommer:'#f7c331',herbst:'#e0853a'},SEAS=['winter','fruehling','sommer','herbst'];
+ function leisteTick(t,w){const h=himmel(t,w),q=wiese(t),k=h.join()+q.join();if(H.hi!==k){H.hi=k;const u=$('hb-uh');u.style.background=`linear-gradient(${h[0]},${h[1]})`;u.classList.toggle('nacht',!!t.isNight);$('uh-l1').style.fill=q[0];$('uh-l2').style.fill=q[1]}
+  if(!WN)return;if(WN.kind==='energie'){const e=G('energyInfo');if(e&&H.ewn!==e.cur+'/'+e.max+(G('canSleep')||{}).ok){const neu=H.ewn!==undefined;H.ewn=e.cur+'/'+e.max+(G('canSleep')||{}).ok;if(neu)refreshWin('energie')}}
   else if(WN.kind==='uhr'){setTxt('uw-t',t.label);const m=t.dayIndex+wetIc(w,t);if(H.uwm!==m){H.uwm=m;refreshWin('uhr')}else{const s=$('uw-s');if(s){const[x,y]=bogen(t);s.setAttribute('transform',`translate(${x} ${y})`)}}}}
- // --- Level ---
- const ARTT={neu:'Neu',rep:'Reparieren',laden:'Im Laden',mehr:'Mehr davon',rezept:'Rezept',extra:'Neu'};
- function lvNeu(lv){const s={};return(G('levelNeu',lv)||[]).map(x=>{if(x.art==='neu'&&lv===1)return null;
-   let n=x.name,i=x.art==='extra'?'i-auftrag':x.art==='rezept'?symFor(x.item):x.art==='laden'||x.art==='mehr'?shopSym(x.key,x.typ):x.typ==='feld'?'s-feldbeet':symOk('s-'+x.typ)?'s-'+x.typ:symFor((DATA.icons||{})[x.typ]||x.typ);
-   if(x.art==='mehr')n+=` (bis zu ${x.n})`;if(x.art==='neu')n=n.replace('Im Geisterholz: ','')+' im Geisterholz';return{...x,name:n,i}}).filter(Boolean)}
- const lvTxt=lv=>(LVPLAN.find(x=>x[0]===lv)||[])[1];
- const lvLohn=lv=>{const r=DATA.levelReward(lv);return`<div class="lv-lo"><span>${ic('i-taler')}${r.taler}</span><span>${ic('i-energie')}${r.energie}</span><span>${ic('i-diamant')}2</span></div>`};
- function lvStufen(L){const S=L.filter(x=>x.art==='stufe');return S.length?`<div class="lv-up"><small>Weiter ausbauen</small><div>${S.map(x=>`<span title="${esc(x.eff||'')}">${ic(x.i)}${esc(x.titel)} <b>Stufe ${x.n}</b></span>`).join('')}</div></div>`:''}
- const stern=(n,c='')=>`<span class="lv-st ${c}">${ic('i-stern')}<b>${n}</b></span>`;
- WINS.level=(a,st)=>{const h=hud(),T=GAME.admin;let lv=h.lv,xp=Math.floor(h.xp),need=h.need;if(T){lv=st.lv||(st.lv=7);need=G('xpBedarf',lv);xp=Math.floor(need*.62)}const ende=lv>=DATA.maxLv,N=ende?[]:lvNeu(lv+1),neu=N.filter(x=>x.art!=='stufe'),tab=st.tab||'da';
-  const zeile=n=>{const L=lvNeu(n),e=L.filter(x=>x.art!=='stufe'),S=L.length-e.length,t=lvTxt(n),da=n<=lv;return`<li class="${n===lv?'jetzt':da?'da':'nein'}">${stern(n)}<div><b>${n===lv?'Dein Level':'Level '+n}</b>${t?`<p>${esc(t)}</p>`:''}${e.length?`<div class="lv-ch">${e.map(x=>`<span>${ic(x.i)}${esc(x.name)}</span>`).join('')}</div>`:''}${S?`<small>${ic('i-hammer')}${S===1?'Ein Ausbau':S+' Ausbauten'} möglich</small>`:''}${!L.length&&!t?'<small>Belohnung: Taler, Energie und Diamanten</small>':''}</div>${da&&n<lv?`<span class="done">${ic('i-haken')}</span>`:''}</li>`};
-  const da=[],fern=[];for(let n=lv;n>=1;n--)da.push(zeile(n));for(let n=lv+1;n<=DATA.maxLv;n++)fern.push(zeile(n));
+
+ // --- Level: oben die Leiste, darunter der Levelweg zum Schieben, darunter, was das angetippte Level bringt ---
+ const ARTT={neu:['Neu','n'],rep:['Zum Reparieren','r'],laden:['Neu im Shop','n'],mehr:['','m'],rezept:['Neues Rezept','n'],extra:['Neu','n']};
+ function lvNeu(lv){return(G('levelNeu',lv)||[]).map(x=>{if(x.art==='neu'&&lv===1)return null;
+   const i=x.art==='extra'?'i-auftrag':x.art==='rezept'?symFor(x.item):x.art==='laden'||x.art==='mehr'?shopSym(x.key,x.typ):x.typ==='feld'?'s-feldbeet':symOk('s-'+x.typ)?'s-'+x.typ:symFor((DATA.icons||{})[x.typ]||x.typ);
+   let n=x.name,tag=ARTT[x.art]||['',''];if(x.art==='mehr')tag=['Jetzt bis zu '+x.n,'m'];if(x.art==='neu'&&/^Im Geisterholz: /.test(n)){n=n.slice(16);tag=['Im Geisterholz','n']}return{...x,name:n,i,tag}}).filter(Boolean)}
+ // Meilensteine als eigene große Kachel
+ const LVBILD={3:['Das Dorf','i-rathaus'],5:['Bäckerei im Dorf','i-brot'],8:['Gasthaus im Dorf','i-bratkartoffeln'],10:['Bürgermeisterwahl','i-wahl'],12:['Große Pläne im Rathaus','i-rathaus'],15:['Schützenfest','i-fest']};
+ function lvKacheln(n){const L=lvNeu(n),m=LVBILD[n],K=L.filter(x=>x.art!=='stufe').map(x=>({n:x.name,i:x.i,t:x.tag}));if(m)K.unshift({n:m[0],i:symOk(m[1])?m[1]:'i-stern',t:['Meilenstein','g']});return{K,st:L.filter(x=>x.art==='stufe')}}
+ const LX=i=>70+(i-1)*98,LY=i=>104+Math.sin(i*1.15)*17;
+ function lvWeg(lv,sel){const M=DATA.maxLv,W=LX(M)+70,P=[];for(let i=1;i<=M;i++)P.push([LX(i),LY(i)]);
+  const weg=a=>a.reduce((s,[x,y],i)=>i?s+`C${a[i-1][0]+49} ${a[i-1][1].toFixed(1)} ${x-49} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`:`M${x} ${y.toFixed(1)}`,'');
+  const alle=[[-30,P[0][1]],...P,[W+30,P[M-1][1]]],da=[[-30,P[0][1]],...P.slice(0,lv)];let deko='';
+  for(let i=0;i<M;i++){const x=LX(i+1)+49,h=LY(i+1)>104?-1:1;deko+=i%3===0?`<g transform="translate(${x} ${h>0?168:74}) scale(.9)"><path d="M-3 0h6v-10h-6z" fill="#8a5a34"/><circle cy="-19" r="12" fill="#4f9a3a"/><circle cx="-7" cy="-13" r="8" fill="#5dab44"/><circle cx="7" cy="-14" r="8" fill="#468c33"/></g>`:i%3===1?`<g transform="translate(${x} ${h>0?166:72})" fill="#fff"><circle r="2.4"/><circle cx="9" cy="4" r="2" fill="#ffe27a"/><circle cx="-10" cy="3" r="2" fill="#ffb3c4"/><circle cx="17" cy="-2" r="1.8"/></g>`:`<g transform="translate(${x} ${h>0?168:74})"><ellipse rx="12" ry="7" fill="#58a53f"/><ellipse cx="9" cy="2" rx="8" ry="5" fill="#4b9636"/></g>`}
+  return`<div class="lp-r"><button type="button" class="lp-p l" data-a="lvschub" data-d="-1" aria-label="Zurück">${ic('i-zurueck')}</button><div class="lp" id="lw"><div class="lp-i" style="width:${W}px"><svg viewBox="0 0 ${W} 178" width="${W}" height="178" aria-hidden="true"><defs><linearGradient id="lwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd4f2"/><stop offset="1" stop-color="#dff4ee"/></linearGradient></defs><rect width="${W}" height="178" fill="url(#lwg)"/><path d="M0 62${Array.from({length:Math.ceil(W/160)},(_,i)=>`q40 -${20+i%3*8} 80 0t80 0`).join('')}V178H0z" fill="#a9d88a"/><path d="M0 78${Array.from({length:Math.ceil(W/220)},(_,i)=>`q55 -${12+i%2*8} 110 0t110 0`).join('')}V178H0z" fill="#86c564"/>${deko}`+
+   `<path d="${weg(alle)}" fill="none" stroke="#b98f56" stroke-width="25" stroke-linecap="round"/><path d="${weg(alle)}" fill="none" stroke="#e3c692" stroke-width="20" stroke-linecap="round"/><path d="${weg(da)}" fill="none" stroke="#ffe08a" stroke-width="20" stroke-linecap="round"/><path d="${weg(alle)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/></svg>`+
+   P.map(([x,y],k)=>{const n=k+1,q=lvKacheln(n),b=q.K[0];return`<button type="button" class="lp-n${n===lv?' ich':n<lv?' da':' zu'}${n===sel?' an':''}" data-a="lvsel" data-n="${n}" style="left:${x}px;top:${y.toFixed(1)}px" aria-label="Level ${n}">${b?`<span class="lp-b">${ic(b.i)}</span>`:''}${medaille(n,n<=lv?'an':'zu',false)}${n<lv?`<span class="lp-h">${ic('i-haken')}</span>`:n===lv?'<span class="lp-d">Du</span>':''}</button>`}).join('')+
+   `</div></div><button type="button" class="lp-p r" data-a="lvschub" data-d="1" aria-label="Weiter">${ic('i-zurueck')}</button></div>`}
+ function lvInfo(n,lv,fehlt){const{K,st}=lvKacheln(n),r=DATA.levelReward(n);
+  return`<div class="lv-c"><div class="lv-t"><h3>Level ${n}</h3><span class="lv-s ${n<lv?'da':n===lv?'ich':'zu'}">${n<lv?ic('i-haken')+'Geschafft':n===lv?'Hier bist du':n===lv+1?`Noch ${fmtN(fehlt)} XP`:`Noch ${n-lv} Level`}</span></div>`+
+   (K.length?`<div class="lv-g">${K.map(x=>`<div class="${x.t[1]}"><span class="lv-bi">${ic(x.i)}</span><b>${esc(x.n)}</b>${x.t[0]?`<small>${esc(x.t[0])}</small>`:''}</div>`).join('')}</div>`:'<div class="lv-leer">Für dieses Level denken wir uns noch etwas aus.</div>')+
+   (st.length?`<div class="lv-u"><span>Neue Ausbaustufen</span>${st.map(x=>`<i title="${esc(x.titel)}, Stufe ${x.n}">${ic(x.i)}<b>${x.n}</b></i>`).join('')}</div>`:'')+
+   (n>1?`<div class="lv-r"><span>Belohnung</span><b>${ic('i-taler')}${r.taler}</b><b>${ic('i-blitz')}${r.energie}</b><b>${ic('i-diamant')}2</b></div>`:'')+'</div>'}
+ function lvStand(st){const h=hud();if(!GAME.admin)return{lv:h.lv,xp:Math.floor(h.xp),need:h.need};const lv=st.lv||(st.lv=7),need=G('xpBedarf',lv);return{lv,need,xp:Math.floor(need*.62)}}
+ WINS.level=(a,st)=>{const{lv,xp,need}=lvStand(st),ende=lv>=DATA.maxLv;if(!st.n)st.n=Math.min(lv+1,DATA.maxLv);if(st.sicht!==lv){st.sicht=lv;st.neu=1}setTimeout(lvSchau,0);
   return{title:'Dein Level',icon:ic('i-stern'),cls:'mid lvw',
-   body:(T?`<div class="lv-tst"><small>Nur im Testhof: Ansicht wie bei Level</small><button type="button" class="btn-c" data-a="lvt" data-d="-1" aria-label="Ein Level weniger">−</button><b>${lv}</b><button type="button" class="btn-c" data-a="lvt" data-d="1" aria-label="Ein Level mehr">+</button></div>`:'')+
-    `<div class="lv-k">${stern(lv,'gr')}<div class="lv-m">${ende?'<b class="lv-f">Du hast das höchste Level erreicht!</b>':`<b class="lv-f">Noch ${fmtN(need-xp)} XP bis Level ${lv+1}</b>`}<span class="bar"><i style="width:${ende?100:(clamp(xp/need,0,1)*100).toFixed(1)}%"></i></span>${ende?'':`<small>Du hast <b>${fmtN(xp)}</b> von <b>${fmtN(need)}</b> XP</small>`}</div>${ende?'':stern(lv+1,'kl')}</div>`+
-    (ende?'':`<h4 class="lv-h">Das kommt mit Level ${lv+1}</h4>${lvTxt(lv+1)?`<p class="lv-p">${esc(lvTxt(lv+1))}</p>`:''}${neu.length?`<div class="lv-g">${neu.map(x=>`<div>${ic(x.i)}<b>${esc(x.name)}</b><small>${ARTT[x.art]}</small></div>`).join('')}</div>`:''}${lvStufen(N)}<div class="lv-be"><small>Belohnung</small>${lvLohn(lv+1)}</div>`)+
-    `<div class="lv-tab"><button type="button" class="btn-c${tab==='da'?' on':''}" data-a="lvtab" data-t="da">Geschafft</button><button type="button" class="btn-c${tab==='fern'?' on':''}" data-a="lvtab" data-t="fern">Kommt noch</button></div>`+
-    `<ol class="lv-l">${(tab==='da'?da:fern).join('')||'<li class="nein"><div><b>Mehr Level gibt es noch nicht.</b></div></li>'}</ol>`}};
- ACT.lvt=d=>{WN.st.lv=clamp(WN.st.lv+(+d.d),1,DATA.maxLv);renderWin(false)};ACT.lvtab=d=>{WN.st.tab=d.t;renderWin(false)};
- // --- Energie ---
- const enText=e=>{if(e.cur>=e.max)return'Deine Energie ist voll.';const alle=(e.next||0)+(e.max-e.cur-1)*DATA.energy.regen;return`+1 in ${fmtT(e.next||0)}, ganz voll in ${fmtT(alle)}`};
- WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70,next:0},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},hs=G('card','haus')||{},u=hs.upgrade;for(const k of['ew-t','ew-f%','ew-n'])delete H[k];
-  const z=(i,t,s,b='',k='')=>`<div class="dli ${k}">${ic(i)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`;
+   body:`<div class="lv-k">${medaille(lv)}<div>${ende?'<p>Du hast das höchste Level erreicht!</p>':`<p>Noch <b>${fmtN(need-xp)} XP</b> bis Level ${lv+1}</p>`}<span class="gb xp"><i style="width:${ende?100:(clamp(xp/need,0,1)*100).toFixed(1)}%"></i><b>${ende?'Geschafft':`${fmtN(xp)} / ${fmtN(need)}`}</b></span></div></div>`+
+    lvWeg(lv,st.n)+`<div id="lv-info">${lvInfo(st.n,lv,need-xp)}</div>`+
+    (GAME.admin?`<div class="lv-tst"><small>Testhof: so tun, als wäre ich auf Level</small><button type="button" class="btn-c" data-a="lvt" data-d="-1" aria-label="Ein Level weniger">−</button><b>${lv}</b><button type="button" class="btn-c" data-a="lvt" data-d="1" aria-label="Ein Level mehr">+</button></div>`:'')}};
+ // Beim Öffnen steht das eigene Level in der Mitte; am PC kann man den Weg mit der Maus ziehen
+ function lvSchau(){const b=$('lw');if(!b||!WN||WN.kind!=='level')return;const st=WN.st;if(st.neu){st.neu=0;st.sx=LX(Math.min(st.sicht+.5,DATA.maxLv))-b.clientWidth/2}b.scrollLeft=st.sx||0;b.onscroll=()=>{if(WN)WN.st.sx=b.scrollLeft};
+  b.onpointerdown=e=>{if(e.pointerType!=='mouse')return;const x0=e.clientX,s0=b.scrollLeft;let z=0;const mv=q=>{const d=q.clientX-x0;if(Math.abs(d)>5)z=1;if(z)b.scrollLeft=s0-d},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(z){U.lwZug=1;setTimeout(()=>{U.lwZug=0},60)}};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+  b.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){b.scrollLeft+=e.deltaY;e.preventDefault()}}}
+ ACT.lvsel=d=>{if(U.lwZug)return;const st=WN.st,{lv,xp,need}=lvStand(st);st.n=+d.n;for(const e of document.querySelectorAll('.lp-n'))e.classList.toggle('an',+e.dataset.n===st.n);$('lv-info').innerHTML=lvInfo(st.n,lv,need-xp)};
+ ACT.lvschub=d=>{const b=$('lw');if(b)b.scrollBy({left:d.d*b.clientWidth*.7,behavior:'smooth'})};
+ ACT.lvt=d=>{WN.st.lv=clamp(WN.st.lv+(+d.d),1,DATA.maxLv);WN.st.n=0;renderWin(false)};
+
+ // --- Energie: großer Balken, darunter vier Wege als Bildkarten und wie viel hineinpasst ---
+ const EB={schlaf:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#1d2b5c"/><circle cx="118" cy="24" r="22" fill="#fff" opacity=".1"/><path d="M122 10a14 14 0 1 0 9 19.500A12 12 0 0 1 122 10z" fill="#ffe9a0"/><g fill="#fff"><circle cx="24" cy="14" r="1.5"/><circle cx="52" cy="24" r="1.1"/><circle cx="78" cy="10" r="1.5"/><circle cx="148" cy="46" r="1.2"/><circle cx="14" cy="38" r="1"/></g><path d="M0 60c30-10 60-8 90-3s50 2 70-3v22H0z" fill="#2c4a5e"/><path d="M34 62V44l19-14 19 14v18z" fill="#5b3a34"/><path d="M29 47l24-19 24 19-4 4-20-15-20 15z" fill="#8f3330"/><path d="M47 62V50h12v12z" fill="#ffd36b"/><text x="80" y="38" font-size="15" font-weight="900" fill="#fff">z</text><text x="90" y="29" font-size="11" font-weight="900" fill="#fff" opacity=".8">z</text></svg>',
+  gem:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#bfe6f7"/><g stroke="#fff" stroke-width="9" opacity=".5"><path d="M80 40L10-20M80 40L50-30M80 40L110-30M80 40L150-20M80 40L-20 30M80 40L180 30M80 40L-10 90M80 40L170 90"/></g><use href="#i-diamant" x="54" y="11" width="52" height="52"/><use href="#i-diamant" x="33" y="37" width="28" height="28"/><use href="#i-diamant" x="100" y="36" width="29" height="29"/></svg>',
+  werb:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#e3d3ef"/><ellipse cx="80" cy="69" rx="50" ry="5" fill="#000" opacity=".12"/><path d="M68 9l12 11L95 7" fill="none" stroke="#4b2a1c" stroke-width="3" stroke-linecap="round"/><rect x="44" y="18" width="72" height="47" rx="9" fill="#b7793f" stroke="#4b2a1c" stroke-width="2.5"/><rect x="51" y="24" width="46" height="35" rx="7" fill="#fdf6e4" stroke="#4b2a1c" stroke-width="2"/><path d="M68 32.500v18l15-9z" fill="#c23b32" stroke="#4b2a1c" stroke-width="2" stroke-linejoin="round"/><circle cx="106.5" cy="32" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="106.5" cy="43" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><path d="M103 53h7" stroke="#4b2a1c" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+ WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},E=DATA.types.haus.energie,s=((GAME.S||{}).obj||{}).haus||{},stufe=objState('haus')==='ok'?s.stars||1:0,lv=lvStand({}).lv;
+  const k=(b,t,s,f,x='')=>`<div class="ew-c ${x}"><span class="ew-b">${b}</span><b>${t}</b><small>${s}</small>${f}</div>`;
   return{title:'Energie',icon:ic('i-energie'),cls:'mid',
-   body:`<div class="lv-k en-k"><span class="en-b">${ic('i-energie')}</span><div class="lv-m"><b class="lv-f" id="ew-t">${fmtN(e.cur)} / ${fmtN(e.max)}</b><span class="bar"><i id="ew-f" style="width:${(clamp(e.cur/Math.max(1,e.max),0,1)*100).toFixed(1)}%"></i></span><small id="ew-n">${enText(e)}</small></div></div>`+
-    `<h4 class="lv-h">So bekommst du Energie</h4><div class="dl">`+
-    z('i-uhr','Von selbst',`Alle ${DATA.energy.regen} Sekunden kommt 1 Energie dazu, auch wenn das Spiel zu ist.`)+
-    z('w-mond','Schlafen gehen',c.ok?'Danach ist es Morgen und die Energie ist voll.':esc(c.why||'Von 21 bis 6 Uhr im Kotten, danach ist sie voll.'),`<button type="button" class="btn-g ${c.ok?'':'off'}" data-a="enschlaf">Schlafen</button>`)+
-    z('i-diamant','Auffüllen','Sofort wieder volle Energie',`<button type="button" class="btn-g ${vo||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button>`)+
-    z('i-stern','Level aufsteigen',`Jedes neue Level bringt ${DATA.levelReward(1).energie} Energie.`)+
-    z('i-haus','Kotten ausbauen',u&&u.eff?`Nächste Stufe: ${esc(u.eff)}`:'Mit jeder Stufe passt mehr Energie hinein.')+
-    z('i-geschenk','Werbung ansehen','Ein kurzes Video für ein paar Energie.','<span class="bald">Kommt später</span>','spaeter')+'</div>'}};
- ACT.enschlaf=()=>{const c=G('canSleep');if(c&&!c.ok){toast(c.why||'Schlafen geht gerade nicht.','w-mond');return}closeWin();sleepGo()};
+   body:`<div class="lv-k en">${ic('i-blitz','ew-z')}<div><p>${vo?'Alles aufgeladen!':`Dir fehlen <b>${fmtN(e.max-e.cur)}</b>`}</p><span class="gb en"><i style="width:${(clamp(e.cur/Math.max(1,e.max),0,1)*100).toFixed(1)}%"></i><b>${fmtN(e.cur)} / ${fmtN(e.max)}</b></span></div></div>`+
+    `<div class="ew-g">`+
+    k(EB.schlaf,'Schlafen','Am Morgen ist sie voll',c.ok?'<button type="button" class="btn-g" data-a="enschlaf">Schlafen</button>':`<span class="ew-n">${/erst ab/.test(c.why||'')?`Ab ${DATA.village.sleep.from} Uhr`:'Erst fertig arbeiten'}</span>`)+
+    k(EB.gem,'Diamanten','Sofort voll',vo?'<span class="ew-n">Schon voll</span>':`<button type="button" class="btn-g ${g.have<g.energy?'off':''}" data-a="gemen">${ic('i-diamant')}${g.energy}</button>`)+
+    k(`<span class="ew-m">${medaille(Math.min(lv+1,DATA.maxLv))}</span>`,'Nächstes Level',`+${DATA.levelReward(1).energie} Energie`,'<button type="button" class="btn-c" data-a="enlevel">Ansehen</button>')+
+    k(EB.werb,'Werbung','Ein Video ansehen','<span class="ew-n">Kommt später</span>','sp')+'</div>'+
+    `<div class="ew-h"><div class="ew-ht">${ic('i-haus')}<span><b>Mehr Platz für Energie</b><small>Bau deinen Kotten aus.</small></span></div><div class="ew-s">${E.map((n,i)=>`<span class="${i+1<stufe?'da':i+1===stufe?'an':''}"><small>Stufe ${i+1}</small><b>${n}</b></span>`).join('')}</div></div>`}};
+ ACT.enschlaf=()=>{closeWin();sleepGo()};ACT.enlevel=()=>openWin('level');
+
  // --- Uhr, Jahreszeit und Wetter ---
- const SZ={winter:[7.5,17.5],fruehling:[6.25,19.75],sommer:[5.25,21.5],herbst:[6.75,18.75]},uhrz=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')} Uhr`;
+ const SZ={winter:[7.5,17.5],fruehling:[6.25,19.75],sommer:[5.25,21.5],herbst:[6.75,18.75]},uhrz=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
  // Sonne bzw. Mond auf ihrem Bogen
- function bogen(t){const[a,b]=SZ[t.season],tag=t.h>=a&&t.h<=b,q=tag?(t.h-a)/(b-a):((t.h-b+24)%24)/(24-b+a);return[(30+q*260).toFixed(1),(104-Math.sin(q*Math.PI)*76).toFixed(1),tag]}
- const WTXT={sonne:'Ein schöner, klarer Tag.',wolken:'Ein paar Wolken ziehen vorbei.',regen:'Es regnet, überall stehen Pfützen.',schnee:'Es schneit.',wind:'Es weht kräftig.',nebel:'Nebel zieht über den Hof. In ein paar Stunden ist er weg.',hagel:'Am Nachmittag kann es hageln.'};
- WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,[a,b]=SZ[t.season],[x,y,tag]=bogen(t),h=himmel(t),mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1);delete H['uw-t'];
-  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=d?CORE.wetter||q.w:CORE.wetter||q.w,nb=!CORE.wetter&&q.neb;return`<div>${`<small>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</small>`}${ic('w-'+v)}<b>${esc(N[v])}</b>${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
-  const grau=/regen|schnee|hagel|nebel/.test(w),wol=grau?1:w==='wolken'||w==='wind'?.92:0;if(grau&&!t.isNight){h[0]='#7f95a8';h[1]='#c3cfd6'}
-  let st='';if(t.isNight&&!grau)for(let k=0;k<14;k++)st+=`<circle cx="${12+k*61%300}" cy="${8+k*37%70}" r="${k%3?.9:1.5}" fill="#fff" opacity=".85"/>`;
+ function bogen(t){const[a,b]=SZ[t.season],tag=t.h>=a&&t.h<=b,q=tag?(t.h-a)/(b-a):((t.h-b+24)%24)/(24-b+a);return[(150+q*300).toFixed(1),(140-Math.sin(q*Math.PI)*108).toFixed(1),tag]}
+ function uwBild(t,w){const[x,y,tag]=bogen(t),h=himmel(t,w),q=wiese(t),[a,b]=SZ[t.season],N=t.isNight,grau=/regen|schnee|hagel|nebel/.test(w),wol=grau||w==='wolken'||w==='wind',win=t.season==='winter';let s='';
+  if(N)for(let k=0;k<34;k++)s+=`<circle cx="${8+k*97%470}" cy="${6+k*37%96}" r="${k%3?.9:1.7}" fill="#fff" opacity=".85"/>`;
+  const wk=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="${N?'#5b6786':grau?'#e6ebee':'#fff'}" opacity="${grau?1:.93}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/><circle r="9" cx="25" cy="2"/></g>`,baum=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 2h6v-14h-6z" fill="${N?'#1f2338':'#7d5130'}"/>${win&&!N?'<path d="M0-12l-10-14M0-14l9-16M0-10l0-22" stroke="#7d5130" stroke-width="3" stroke-linecap="round"/>':`<circle cy="-24" r="15" fill="${N?'#1c3350':t.season==='herbst'?'#d9762e':t.season==='fruehling'?'#ffc4d6':'#4f9a3a'}"/><circle cx="-9" cy="-17" r="10" fill="${N?'#203a59':t.season==='herbst'?'#e69a3c':t.season==='fruehling'?'#ffd9e4':'#5dab44'}"/><circle cx="10" cy="-18" r="10" fill="${N?'#182c47':t.season==='herbst'?'#c4611f':t.season==='fruehling'?'#ffb2c9':'#458b33'}"/>`}</g>`;
+  return`<svg viewBox="0 0 480 190" preserveAspectRatio="${innerWidth<521?'none':'xMaxYMid slice'}" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="480" height="190" fill="url(#uw-g)"/>${s}<path d="M150 140C190-4 410-4 450 140" fill="none"/><path d="${Array.from({length:25},(_,i)=>`${i?'L':'M'}${150+i*12.5} ${(140-Math.sin(i/24*Math.PI)*108).toFixed(1)}`).join('')}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>`+
+   `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".45"':''}>${tag?'<circle r="25" fill="#fff3b8" opacity=".5"/><circle r="16" fill="#ffd23f" stroke="#fff6cf" stroke-width="2.5"/>':'<circle r="22" fill="#fff" opacity=".16"/><path d="M5-14a15 15 0 1 0 9 21A12.5 12.5 0 0 1 5-14z" fill="#fbe7a1"/>'}</g>`+
+   (wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
+   `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
+   (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="150" y="160">${uhrz(tag?a:b)}</text><text x="450" y="160">${uhrz(tag?b:a)}</text></g></svg>`}
+ WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
+  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||q.w,nb=!CORE.wetter&&q.neb;return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic('w-'+v)}<small>${esc(N[v])}</small>${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
-   body:`<div class="uw"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="320" height="130" fill="url(#uw-g)"/>${st}<path d="M30 104A130 76 0 0 1 290 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`+
-     `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".4"':''}>${tag?'<circle r="17" fill="#fff3b8" opacity=".55"/><circle r="11" fill="#ffd23f" stroke="#fff6cf" stroke-width="2"/>':'<circle r="15" fill="#fff" opacity=".18"/><path d="M4-10a11 11 0 1 0 6 15A9 9 0 0 1 4-10z" fill="#fbe7a1"/>'}</g>`+
-     (wol?[[60,34,1],[150,26,1.25],[238,38,1.05],[300,24,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${t.isNight?'#5b6786':grau?'#e3e8ec':'#fff'}" opacity="${wol}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/></g>`).join(''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:26},(_,k)=>{const x=(k*53)%320,y=48+(k*29)%62;return w==='regen'?`<path d="M${x} ${y}l-3 9" stroke="#dff0fb" stroke-width="1.8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="${w==='hagel'?2.4:1.9}" fill="#fff"/>`}).join(''):'')+(w==='nebel'?'<g fill="#eef2f4" opacity=".75"><ellipse cx="70" cy="98" rx="110" ry="11"/><ellipse cx="230" cy="88" rx="120" ry="10"/><ellipse cx="160" cy="114" rx="170" ry="9"/></g>':'')+
-     `<path d="M0 106c40-12 80-10 120-4s90 6 130-2 50-6 70-3v33H0z" fill="${t.season==='winter'?'#e6eef5':t.season==='herbst'?'#a68a3f':'#6fa848'}"${t.isNight?' style="filter:brightness(.45)"':''}/></svg>`+
-     `<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}, Jahr ${t.year}</span></div><div class="uw-w">${ic(wetIc(w,t))}<b>${esc(N[w])}</b></div></div>`+
-    `<p class="uw-p">${esc(WTXT[w]||'')} Sonnenaufgang ${uhrz(a)}, Sonnenuntergang ${uhrz(b)}.</p>`+
-    `<h4 class="lv-h">Die nächsten Tage</h4><div class="uw-d">${tage}</div>`+
-    `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?'Letzter Tag, morgen beginnt '+'der '+CORE.SEASON_NAME[SEAS[(i+1)%4]]:`noch ${noch} ${noch===1?'Tag':'Tage'}, dann kommt der ${CORE.SEASON_NAME[SEAS[(i+1)%4]]}`}</small></h4>`+
-    `<div class="uw-j">${SEAS.map((s,k)=>`<span style="background:${JF[s]}"${k===i?' class="an"':''}>${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`+
-    `<p class="uw-p">Ein Tag auf dem Hof dauert 24 Minuten. Von 21 bis 6 Uhr kannst du schlafen, um 6 Uhr wachen die Tiere auf.</p>`}};
+   body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
+    `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
+    `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?`morgen beginnt der ${nx}`:`noch ${noch} ${noch===1?'Tag':'Tage'} bis zum ${nx}`}</small></h4>`+
+    `<div class="uw-j">${SEAS.map((s,k)=>`<span class="${s}${k===i?' an':''}">${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`}};
  WINS.daily=()=>{const d=G('daily')||[];
   return{title:'Tagesaufgaben',sub:'Jeden Tag gibt es vier neue Aufgaben',icon:ic('i-flagge'),cls:'mid',
    body:d.length?`<div class="dl">${d.map((x,i)=>{const g=+pick(x.goal,0),p=+pick(x.prog,x.have,0),claim=x.done&&x.claimed===false;const rw=toList(x.reward);
@@ -1210,10 +1233,10 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
-  admInit();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
+  admInit();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
-  if(!LEI)document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':`Energie lädt nach${h.next?' – +1 in '+fmtT(h.next):''}.`,'i-energie')});
+  if(!LEI)document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':'Wenn du schläfst, ist deine Energie morgens wieder voll.','i-energie')});
   $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
   $('dock').addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(!b)return;const k=b.dataset.dock;openWin({nachbarn:'nachbarn',karte:'karte',auftraege:'orders',stand:'stall',lager:'lager',shop:'shop'}[k])});
@@ -1247,7 +1270,7 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P)pbPos();
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
-  if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh()}}
+  if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}
  function liveTimers(){if(!WN)return;for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
  return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();

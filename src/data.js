@@ -97,6 +97,7 @@ const DATA=(()=>{
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
    up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
+  hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
   weg:{act:'reisen',kind:'weg',name:'Wegweiser',sub:'Pättken in die Nachbarschaft'},
   d_bank:{kind:'deko',name:'Gartenbank',sub:'Ein Plätzchen für eine Pause'},
   d_laterne:{kind:'deko',name:'Laterne',sub:'Leuchtet abends warm'},
@@ -124,6 +125,8 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
+  hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
+   ruin:'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.',bau:'Die Hundehütte wird gezimmert',done:'Die Hundehütte ist fertig!'},
   angel:{lv:3,taler:50,items:{holz:4},energy:3,time:60,xp:10,
    ruin:'Die Bretter vom Angelsteg sind weggefault. Repariert kannst du hier Forellen angeln.',bau:'Neue Bohlen für den Steg',done:'Der Angelsteg hält wieder – Petri Heil!'},
   bruecke:{lv:3,taler:80,items:{holz:6},energy:4,time:90,xp:12,
@@ -166,7 +169,7 @@ const DATA=(()=>{
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
  // Symbol für Objektkarten (Waren-id oder eigener Schlüssel)
  const icons={feld:null,apfel:'apfel',hasel:'haselnuss',pilze:'pilze',holz:'holz',beeren:'brombeeren',huehner:'ei',kuehe:'milch',angel:'fisch',ofen:'brot',
-  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg'};
+  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote'};
 
  // ---------- Rezepte Backhaus ----------
  const recipes={
@@ -190,7 +193,7 @@ const DATA=(()=>{
  const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:20};
 
  // ---------- Energie & Start ----------
- const energy={max:70,regen:90,start:70};
+ const energy={max:70,start:70};
  const start={coins:120,lv:1,inv:{weizen:2,moehre:1}};
 
  // ---------- Nachbarn ----------
@@ -365,7 +368,7 @@ const DATA=(()=>{
   {id:'reden',text:'Sprich ruhig mal mit den Nachbarn – tipp sie einfach an. Einmal am Tag freuen se sich besonders.'},
   {id:'stand',text:'Der Hofstand an der Straße ist umgekippt. Reparier ihn, dann kaufen Reisende deine Waren.'},
   {id:'ausbau',text:'Felder und Ställe kannst du ausbauen. Dann gibt’s mehr Ertrag. Schau mal auf die Sterne in der Karte.'}];
- const tipEnergy='Du bist ganz schön geschafft. Deine Energie lädt langsam nach – Aufträge und Level-ups geben auch welche.';
+ const tipEnergy='Du bist ganz schön geschafft. Schlaf eine Nacht, dann ist deine Energie wieder voll. Ein neues Level gibt auch welche.';
  const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat am Hofstand oder bau die Scheune mit Holz aus.';
 
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr

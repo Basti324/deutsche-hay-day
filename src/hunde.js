@@ -1,4 +1,4 @@
-/* ===== HUNDE: acht Rassen aus einem Guss, mit Knien, Lidern und Kiefer (vorerst nur im Testhof) =====
+/* ===== HUNDE: acht Rassen aus einem Guss, mit Knien, Lidern und Kiefer (abgenommen am 23.12.2026) =====
    Jeder Hund wird beim Aussuchen einmal modelliert: weiche Grundkörper verschmelzen zu EINER Oberfläche, Farben und Knochen gehen fließend
    ineinander über. Netz-Raum in Metern, Blick nach +z. Bewegung: Pfoten stehen fest auf dem Boden, die Beine rechnen sich daraus selbst. */
 const HUND=(()=>{
@@ -142,7 +142,7 @@ const HUND=(()=>{
     if(/^(low|paw)/.test(b))mi(c,ch,sst(M.eF[1],0,y)*t*.8)}
    // Unterwolle: leichter Farbwechsel
    const w=1+ra(x,y,z,16)*.09+ra(x,y,z,48)*.07;for(let e=0;e<3;e++)c[e]*=w;return kopf||!F?0:1};
-  const cell=(grob?1.55:1)*(k==='dackel'?.0106:.0124),f=netz(G,cell,fl,mal,bi,out);
+  const cell=(grob||1)*(k==='dackel'?.0106:.0124),f=netz(G,cell,fl,mal,bi,out);
   M.f=f;const vorn=(x,y,z0)=>{let z=z0;for(let i=0;i<90;i++){const d=f(x,y,z);if(d<.0004)break;z-=cl(d*.8,.0006,.012)}return z};
 
   // Ohren (eigener Guss, damit sie frei schlackern)

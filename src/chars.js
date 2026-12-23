@@ -343,26 +343,11 @@ function buildPerson(key,props=[]){const L=LOOKS[key],shX=L.shX||.29,bones=perso
  propParts(P,bi,shX);
  return{geo:P.build(),bones}}
 
-/* ---------- HUND (Bello, braun-weißer Mischling) ---------- */
-function buildDog(){const bones=mkBones([['root',null,0,0,0],['body','root',0,.4,-.16],['head','body',0,.52,.2],['earL','head',.13,.7,.3],['earR','head',-.13,.7,.3],
-  ['tail','body',0,.47,-.33],['legFL','body',.085,.34,.17],['legFR','body',-.085,.34,.17],['legBL','body',.085,.34,-.17],['legBR','body',-.085,.34,-.17]]);
- const bi=bones.idx,P=new PB({lo:0,hi:.4}),BR='#9a6a3e',WH='#f4efe6',DK='#6e4a2a';
- P.add(CAP(.17,.32,0,.42,0,PI/2,0,0,12,4),BR,bi.body);P.add(SPH(.14,0,.37,.25,.95,1,.75,12,8),WH,bi.body);P.add(SPH(.12,0,.29,.02,.9,.5,1.55,12,8),WH,bi.body);
- P.add(SPH(.13,.06,.5,-.1,.9,.8,1.2,10,8),DK,bi.body,{k:1.05});
- P.add(SPH(.12,0,.53,.22,1,1.1,1,12,8),BR,bi.head);P.add(SPH(.17,0,.65,.3,1,.92,1,18,12),BR,bi.head);
- P.add(SPH(.09,0,.585,.45,1,.8,1.15,12,8),WH,bi.head);P.add(SPH(.034,0,.615,.555,1.25,.9,1,8,6),'#2a2220',bi.head);
- for(const s of[-1,1]){P.add(SPH(.03,s*.075,.675,.44,1,1.1,.7,8,6),'#1c1614',bi.head,{ao:false});P.add(SPH(.01,s*.075+.01,.688,.464,1,1,1,6,4),'#ffffff',bi.head,{ao:false});
-  P.add(SPH(.12,s*.155,.6,.3,.42,1,.65,10,8,0,0,s*.35),DK,s>0?bi.earL:bi.earR)}
- P.add(CAP(.035,.18,0,.55,-.4,-.75,0,0,6,3),BR,bi.tail);P.add(SPH(.043,0,.63,-.47,1,1,1,8,6),WH,bi.tail);
- for(const n of['legFL','legFR','legBL','legBR']){const b=bones.B[n].userData.w;P.add(CAP(.052,.2,b[0],.2,b[2],0,0,0,8,3),n==='legBL'?DK:BR,bi[n]);P.add(SPH(.062,b[0],.045,b[2]+.025,1,.65,1.25,8,6),WH,bi[n])}
- P.add(TOR(.125,.024,0,.52,.2,1.15,0,0,TAU,18,6),'#c83a32',bi.head);P.add(SPH(.03,0,.43,.29,1,1,.5,6,4),'#e8c23a',bi.head);
- return{geo:P.build(),bones}}
-
-/* ---------- HUNDERASSEN (vorerst nur im Testhof wählbar, später an der Hundehütte) ---------- Form, Farben und Bewegung stehen in hunde.js */
+/* ---------- HUNDERASSEN (Auswahl, sobald die Hundehütte fertig ist) ---------- Form, Farben und Bewegung stehen in hunde.js */
 const HUNDE=HUND.RASSEN;
 // HUNDE IM AUSWAHLFENSTER: ein einziger kleiner Zeichner für alles. hundSchau zeigt den gewählten Hund lebendig, hundBild liefert die kleinen Bilder, hundBildEnde räumt auf
 const HB={r:null,S:null,N:560};
-function hbSzene(k,sex,grob){const s=new THREE.Scene(),d=HUND.baue(k,sex,grob),mt=HUND.material(),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);m.rotation.y=.78;
+function hbSzene(k,sex,grob){const s=new THREE.Scene(),d=HUND.baue(k,sex,grob?1.55:1),mt=HUND.material(),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);m.rotation.y=.78;
  s.add(new THREE.HemisphereLight(0xfff6e8,0xb79a7a,2.1));const l=new THREE.DirectionalLight(0xfff1da,2.6);l.position.set(-1.6,2.6,2.4);s.add(l);const l2=new THREE.DirectionalLight(0xcfe0ff,.9);l2.position.set(2,1,-1.5);s.add(l2);
  return{key:k+sex,s,m,d,rig:new HUND.Rig(d),c:new THREE.PerspectiveCamera(17,1,.1,30),t:0,akt:null,weg(){d.geo.dispose();mt.dispose();sk.dispose()}}}
 // Kamera so stellen, dass der ganze Hund im Bild ist: rand = Anteil Luft, unten = Höhe der Pfoten im Bild (0..1)
@@ -376,12 +361,13 @@ function hundSchau(ziel,k,sex,dt){let S=HB.S;if(!S||S.key!==k+sex){if(S)S.weg();
  S.t+=dt;if(!S.akt&&S.t>4.2){S.t=0;S.n=((S.n==null?-1:S.n)+1)%4;S.akt=['kopfschief','pfote','kopfschief','strecken'][S.n];S.d2=AD[S.akt]||2.4;S.seite=S.n?-1:1}if(S.akt&&S.t>S.d2){S.akt=null;S.t=0}
  S.rig.schritt(Math.min(dt,.05),{art:'steh',blick:-.5,hechel:S.akt?0:1,freude:.55,akt:S.akt,u:S.akt?S.t:0,d:S.d2||1,seite:S.seite});hbMal(S,ziel,HB.N)}
 function hundBildEnde(){if(HB.S){HB.S.weg();HB.S=null}if(HB.r){HB.r.dispose();HB.r.forceContextLoss();HB.r=null}}
-// Hund auf dem Hof austauschen; ohne Rasse kommt der gewohnte Hofhund zurück
-// Ohne fertige Hundehütte gibt es im Testhof keinen Hund
-function hundDa(an){DOG.weg=!an;if(!DOG.H)return;DOG.H.grp.visible=!!an;if(DOG.hit)DOG.hit.position.y=an&&DOG.rig?.42:-50;if(!an){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
-function setHund(k,sex){DOG.weg=false;const H=DOG.H;if(!H)return false;const neu=!!HUNDE[k],d=neu?HUND.baue(k,sex):buildDog(),n=mkSkinned(d.geo,d.bones,1.4,.4),alt=H.mesh;if(neu)n.material=MAT.hund||(MAT.hund=HUND.material(MAT.uRim,MAT.uNight));H.grp.add(n);H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose();H.mesh=n;DOG.B=d.bones.B;if(!neu)DOG.B.head.rotation.order=DOG.B.tail.rotation.order='YXZ';
- DOG.rig=neu?new HUND.Rig(d):null;DOG.akt=null;DOG.g=neu?d.Q.g*1.12:1;DOG.tief=neu?clamp(1.5-(d.M.zb*.6+DOG.rig.sz+DOG.rig.lf*.86)*CFG.scale*DOG.g,.45,1.05):0;H.grp.scale.setScalar(CFG.scale*DOG.g);H.grp.visible=true;if(NA.m){NA.m=null;DOG.state='back'}
- if(neu&&!DOG.hit){const h=DOG.hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.85,10),MAT.hit);h.position.y=.42;H.grp.add(h);try{WORLD.addPickable(h,'hund')}catch(e){}}if(DOG.hit)DOG.hit.position.y=neu?.42:-50;return true}
+// Ohne fertige Hundehütte gibt es keinen Hund
+function hundDa(an){DOG.weg=!an||!DOG.rig;if(!DOG.H)return;DOG.H.grp.visible=!DOG.weg;if(DOG.hit)DOG.hit.position.y=DOG.weg?-50:.42;if(DOG.weg){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
+// Hund auf den Hof holen oder austauschen. HFEIN: im Spiel etwas gröberes Netz als im Auswahlfenster (gut ein Drittel weniger Dreiecke, aus Spielentfernung kein Unterschied)
+let HFEIN=1.42;
+function setHund(k,sex){const H=DOG.H;if(!H||!HUNDE[k])return false;DOG.weg=false;const d=HUND.baue(k,sex,HFEIN),n=mkSkinned(d.geo,d.bones,1.4,.4),alt=H.mesh;n.material=MAT.hund||(MAT.hund=HUND.material(MAT.uRim,MAT.uNight));H.grp.add(n);if(alt){H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose()}H.mesh=n;
+ DOG.rig=new HUND.Rig(d);DOG.akt=null;DOG.g=d.Q.g*1.12;DOG.tief=clamp(1.5-(d.M.zb*.6+DOG.rig.sz+DOG.rig.lf*.86)*CFG.scale*DOG.g,.45,1.05);H.grp.scale.setScalar(CFG.scale*DOG.g);H.grp.visible=true;if(NA.m){NA.m=null;DOG.state='back'}
+ if(!DOG.hit){const h=DOG.hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.85,10),MAT.hit);H.grp.add(h);try{WORLD.addPickable(h,'hund')}catch(e){}}DOG.hit.position.y=.42;return true}
 
 /* ---------- TIERE (InstancedMesh-Teile; Figur schaut nach +z, Boden y = 0) ---------- */
 function henGeos(){const W='#f6f1e6',RD='#d9382e';
@@ -833,8 +819,7 @@ function updAvatar(dt){const H=AV.H,m=H.m;
  blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- HUND ---------- */
-const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1,g:1};
-const D_BY=0,D_BP=1,D_BR=2,D_HP=3,D_HY=4,D_HR=5,D_EL=6,D_ER=7,D_TW=8,D_TP=9,D_FL=10,D_FR=11,D_BL=12,D_BRL=13;
+const DOG={H:null,weg:true,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,g:1};
 // Herzen beim Streicheln, Erde beim Buddeln
 const FXH={h:null,e:null,L:[]};
 function fxHund(art,n){if(!FXH.h){const mk=(f)=>{const c=document.createElement('canvas');c.width=c.height=64;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),24);m.frustumCulled=false;m.renderOrder=34;m.raycast=()=>{};m.count=0;WORLD.scene.add(m);return m};
@@ -904,7 +889,7 @@ function heimHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,p=bettPlatz(2.6),px=p[
   if(DOG.state==='idle'&&DOG.st>3&&!DOG.akt){DOG.state='sit';DOG.st=0}else if(DOG.state==='sit'&&DOG.st>12&&!DOG.akt){DOG.state='lie';DOG.st=0}
   if(HE.t<0&&!DOG.akt){HE.t=rr(4,8);const a=p[2]+rr(-1.2,1.2),r=rr(1.6,3),G=grid('hof'),x=px+Math.sin(a)*r,z=pz+Math.cos(a)*r;if(inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&moverGo(m,x,z,false)){HE.ziel='schnuppern';DOG.state='follow'}}}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false}
-function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
+function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw;
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
@@ -930,32 +915,7 @@ function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLau
    if(inGrid(G,sx,sz)&&lineCost(G,m.x,m.z,sx,sz,true)>=0){DOG.state='sniff';DOG.sx=sx;DOG.sz=sz;DOG.st=0}}}
  if(DOG.state==='sniff'){DOG.st+=dt;if(DOG.st>5)DOG.state='back'}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);
- if(DOG.rig){poseHund(dt,yaw0);return}
- // Pose
- const sp=m.v,t=clk;DOG.ph+=sp*dt/((sp>3.8?1.1:.62)*S)*TAU;const w=clamp(sp/1.6,0,1),run=sst(3.6,5,sp),s=Math.sin(DOG.ph),c=Math.cos(DOG.ph);
- if(DOG.state==='sit'){bt[D_BY]=-.2;bt[D_BP]=-.6;bt[D_FL]=-.6;bt[D_FR]=-.6;bt[D_BL]=1.35;bt[D_BRL]=1.35;bt[D_HP]=.35;bt[D_TP]=.5}
- if(DOG.state==='lie'){bt[D_BY]=-.25;bt[D_FL]=1.45;bt[D_FR]=1.45;bt[D_BL]=1.3;bt[D_BRL]=1.3;bt[D_HP]=.25;bt[D_HR]=.15;bt[D_TP]=.9}
- // Kleine Einlagen, wenn er wartet: schütteln, zum Spielen auffordern, Schwanz jagen, im Sitzen kratzen
- const ruhig=(DOG.state==='idle'||DOG.state==='sit')&&sp<.2;if(!ruhig)DOG.akt=null;else if(DOG.akt){DOG.at+=dt;if(DOG.at>DOG.ad){DOG.akt=null;DOG.na=rr(4,10);m.tyaw=m.yaw}}
- else if((DOG.na-=dt)<0){DOG.akt=DOG.state==='sit'?'kratzen':['schuetteln','spielen','schwanz'][Math.random()*3|0];DOG.at=0;DOG.ad={kratzen:2.8,schuetteln:1.2,spielen:2.8,schwanz:2.2}[DOG.akt]}
- if(DOG.akt){const u=DOG.at,e=huell(u,DOG.ad,.3);
-  if(DOG.akt==='schuetteln'){ov[D_BR]+=.26*Math.sin(u*32)*e;ov[D_HR]+=.4*Math.sin(u*32+.8)*e;ov[D_EL]+=.9*Math.abs(Math.sin(u*32))*e;ov[D_ER]+=.9*Math.abs(Math.cos(u*32))*e}
-  else if(DOG.akt==='spielen'){bt[D_BP]=.42;bt[D_BY]=-.06;bt[D_FL]=bt[D_FR]=1.35;bt[D_BL]=bt[D_BRL]=.4;bt[D_HP]=-.55;bt[D_TP]=-.5;ov[D_TW]+=.7*Math.sin(u*20)*e;ov[D_BY]+=.03*Math.abs(Math.sin(u*10))*e}
-  else if(DOG.akt==='schwanz'){const d=7.5*e*dt;m.yaw+=d;m.tyaw=m.yaw;DOG.ph+=9*e*dt;const q=Math.sin(DOG.ph);ov[D_FL]+=.5*q*e;ov[D_BRL]+=.5*q*e;ov[D_FR]-=.5*q*e;ov[D_BL]-=.5*q*e;ov[D_HY]+=.9*e;ov[D_BY]+=.05*Math.abs(q)*e;ov[D_TW]-=.6*e}
-  else{ov[D_BL]+=(.35+.32*Math.sin(u*26))*e;ov[D_HR]-=.4*e;ov[D_HP]+=.15*e+.05*Math.sin(u*26)*e;ov[D_BR]+=.1*e}}
- const sniff=DOG.state==='sniff'?1:0;if(sniff){bt[D_HP]=.75;ov[D_HY]+=.25*Math.sin(t*9);ov[D_HP]+=.05*Math.sin(t*23)}
- const trot=w*(1-run),gal=w*run;
- ov[D_FL]+=(s*.6*trot+s*.8*gal);ov[D_BRL]+=(s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);ov[D_FR]+=(-s*.6*trot+s*.8*gal);ov[D_BL]+=(-s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);
- ov[D_BY]+=Math.abs(c)*.03*trot+Math.abs(c)*.06*gal;ov[D_BP]+=.1*Math.sin(DOG.ph+PI/2)*gal;ov[D_HP]+=.05*c*w;ov[D_EL]+=.25*Math.abs(s)*w;ov[D_ER]+=.25*Math.abs(c)*w;
- // Kopf zur Spielfigur, Schwanz wedeln
- if(!sniff&&w<.5){const rel=wrapA(Math.atan2(A.x-m.x,A.z-m.z)-m.yaw);ov[D_HY]+=clamp(rel,-.8,.8)*(1-w);ov[D_HR]+=.12*Math.sin(t*.7)*(1-w)}
- DOG.wag=damp(DOG.wag,(A.moving||AV.anim?1:.45)+(DOG.state==='lie'?-.35:0),2,dt);ov[D_TW]+=Math.sin(t*(9+4*DOG.wag))*.55*DOG.wag;bt[D_TP]+=-.2*DOG.wag;
- ov[D_EL]+=.08*Math.sin(t*1.3);ov[D_ER]+=.08*Math.sin(t*1.1+1);
- const k=1-Math.exp(-6*dt),f=DOG.fin;for(let i=0;i<14;i++){b[i]+=(bt[i]-b[i])*k;f[i]=b[i]+ov[i]}const R=B.body.userData.rest;
- B.body.position.set(R.x,R.y+f[D_BY],R.z);B.body.rotation.set(f[D_BP],0,f[D_BR]);B.head.rotation.set(f[D_HP],f[D_HY],f[D_HR]);
- B.earL.rotation.z=-f[D_EL];B.earR.rotation.z=f[D_ER];B.tail.rotation.set(f[D_TP],f[D_TW],0);
- B.legFL.rotation.x=-f[D_FL];B.legFR.rotation.x=-f[D_FR];B.legBL.rotation.x=-f[D_BL];B.legBR.rotation.x=-f[D_BRL];
- const gy=gY(m.area,m.x,m.z);DOG.H.grp.position.set(m.x,gy,m.z);DOG.H.grp.rotation.y=m.yaw;blob(m.x,m.z,.5*S*DOG.g,.85*S*DOG.g,m.yaw,gy)}
+ poseHund(dt,yaw0)}
 
 /* ---------- NACHBARN ---------- */
 const NPCS=[],NPCID={};
@@ -1399,8 +1359,7 @@ function init(){try{
  mkMaterials();initMarks();
  // Spielfigur + Hund
  AV.H=mkHuman('du',['basket','axe','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
- const d=buildDog(),dm=mkSkinned(d.geo,d.bones,1.2,.4),dg=new THREE.Group();dg.add(dm);dg.scale.setScalar(CFG.scale);WORLD.scene.add(dg);d.bones.B.head.rotation.order='YXZ';d.bones.B.tail.rotation.order='YXZ';
- DOG.H={grp:dg,mesh:dm,m:mkMover('hof',0,0,5)};DOG.B=d.bones.B;
+ const dg=new THREE.Group();dg.scale.setScalar(CFG.scale);dg.visible=false;WORLD.scene.add(dg);DOG.H={grp:dg,mesh:null,m:mkMover('hof',0,0,5)};   // der Hund kommt mit der Hundehütte (setHund)
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
  // Nachbarn
  const list=(DATA.npcs||[]).map(n=>n.id).filter(id=>LOOKS[id]&&!LOOKS[id].bike);for(const id of['alfons','gisela','ludger'])if(list.indexOf(id)<0)list.push(id);
@@ -1475,5 +1434,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{haende,hundWo,hundIst:()=>NA.wo,JAET,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{haende,hundWo,hundIst:()=>NA.wo,JAET,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

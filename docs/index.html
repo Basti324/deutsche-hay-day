@@ -864,74 +864,98 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 .wahl3 .btn-c{flex-direction:column;gap:3px;min-height:66px;padding:7px 4px;font-size:13.5px;line-height:1.15;text-align:center}
 .wahl3 .btn-c .ic{width:26px;height:26px}
 
-/* ---------- Oben links: Level, Energie, Uhr als Leisten mit rundem Abzeichen ---------- */
-.lst{display:flex;flex-direction:column;gap:12px;padding:5px 0 5px 10px}
-.hb{position:relative;display:flex;align-items:center;width:206px;height:32px;padding:0 6px 0 32px;border-radius:16px;text-align:left;color:#fbeee0;background:linear-gradient(#573750,#33202e);box-shadow:0 0 0 2px #22121d,0 0 0 3.5px #d8a752,0 0 0 5px #22121d,0 5px 0 4px rgba(34,18,29,.35)}
-.hb::before{content:'';position:absolute;inset:-9px -6px}
-.hb:active{transform:translateY(2px)}
-.hb-e{position:absolute;left:-12px;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;z-index:2}
-.hb-ru,.hb-hi{width:42px;height:42px;margin-top:-21px;left:-9px;border-radius:50%;box-shadow:0 0 0 2px #22121d,0 0 0 4px #d8a752,0 0 0 5.5px #22121d,inset 0 3px 5px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.2)}
-.hb-ru{background:radial-gradient(circle at 50% 35%,#8a5a80,#4a2c43)}
-.hb-ru .ic{width:34px;height:34px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
-.hb-st .ic{width:58px;height:58px;margin:-5px;filter:drop-shadow(0 2px 0 rgba(34,18,29,.55))}
-.hb-st b{position:absolute;left:0;right:0;top:16px;text-align:center;font:900 18px/20px var(--font);color:#5b2f12;text-shadow:0 1px 0 #ffe9a0}
-.hb .bar{flex:1;height:20px;border-radius:10px;background:#1d0f19}
-.hb .bar>i{border-radius:10px}
-.hb .bar>i::after{content:'';position:absolute;left:5px;right:5px;top:3px;height:5px;border-radius:3px;background:rgba(255,255,255,.42)}
-.hb .xp-bar{height:20px}.hb .xp-bar>i{background:linear-gradient(#a9e06f,#54a336)}
-.hb .bar b{position:absolute;inset:0;display:grid;place-items:center;font:900 13px var(--font);color:#fff;text-shadow:0 1px 0 #2a1420,0 0 3px #2a1420,0 0 2px #2a1420;white-space:nowrap}
-.hb-p{flex:none;width:24px;height:24px;margin:0 -2px 0 5px;border-radius:50%;display:grid;place-items:center;font:900 20px/1 var(--font);color:#fff;background:linear-gradient(#79c455,#4a9334);box-shadow:0 0 0 1.5px #23501a,inset 0 1.5px 0 rgba(255,255,255,.45);padding-bottom:2px}
-.hb-uh{height:40px;border-radius:20px;padding-left:44px}
-.hb-hi{width:48px;height:48px;margin-top:-24px;left:-12px;overflow:hidden}
-.hb-hi .ic{width:36px;height:36px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.uh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.uh-t b{font:900 19px/1 var(--font);letter-spacing:.4px}
-.uh-t small{font:800 11.5px/1.15 var(--font);color:#f3dccd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.uh-j{flex:none;width:9px;height:26px;border-radius:5px;margin:0 5px 0 4px;box-shadow:0 0 0 1.5px #22121d,inset 0 2px 1px rgba(255,255,255,.45)}
-.admin #hudL{gap:9px}.admin #hudL .t-adm{margin-left:2px}
-@media (max-width:480px) and (orientation:portrait){.hb{width:137px}.hb .bar b{font-size:11.5px}.uh-t small{font-size:10.5px}.uh-j{margin-right:2px}.admin .t-coin{font-size:14px;height:36px;gap:3px;padding:0 8px 0 4px}.admin .t-coin .ic{width:21px;height:21px}.uw-d b{font-size:11px}}
-@media (max-width:372px) and (orientation:portrait){.hb{width:122px}.hb .bar b{font-size:10.5px}.hb-p{display:none}}
-@media (max-height:500px){.lst{display:grid;grid-template-columns:auto auto;gap:11px 24px}.hb{width:176px}}
-/* Fenster Level, Energie, Uhr */
-.lv-k{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#fbeee0;background:radial-gradient(circle at 12% 40%,rgba(255,210,90,.28),transparent 45%),linear-gradient(#5b3a54,#36212f);box-shadow:0 0 0 2px var(--plumD),0 3px 0 2px rgba(34,18,29,.3);margin:3px 2px 14px}
-.lv-k::after{content:'';position:absolute;inset:4px;border:1.5px dashed rgba(255,222,180,.32);border-radius:11px;pointer-events:none}
-.lv-m{flex:1;min-width:0}.lv-f{display:block;font:900 18px/1.2 var(--font);margin-bottom:7px}
-.lv-m .bar{height:20px;border-radius:10px;background:#1d0f19}.lv-m .bar>i{border-radius:10px;background:linear-gradient(#a9e06f,#54a336);transition:none}
-.lv-m .bar>i::after{content:'';position:absolute;left:6px;right:6px;top:3px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
-.lv-m small{display:block;margin-top:7px;font:800 13.5px var(--font);color:#f3dccd}.lv-m small b{color:#fff}
-.en-k .lv-m .bar>i{background:linear-gradient(#ffd65c,#f0a020)}.en-b .ic{width:62px;height:62px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
-.lv-st{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px}
-.lv-st .ic{width:50px;height:50px;margin:-3px}.lv-st b{position:absolute;inset:3px 0 0;display:grid;place-items:center;font:900 15px/1 var(--font);color:#5b2f12;text-shadow:0 1px 0 #ffe9a0}
-.lv-st.gr{width:76px;height:76px}.lv-st.gr .ic{width:88px;height:88px;margin:-6px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}.lv-st.gr b{font-size:26px}
-.lv-st.kl .ic{filter:grayscale(.75) brightness(.95)}.lv-st.kl b{text-shadow:none}
-.lv-h{font:900 17px/1.2 var(--font);margin:14px 2px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}.lv-h small{font:800 13px var(--font);color:var(--mute)}
-.lv-p{font:800 14px/1.35 var(--font);color:var(--ink2);margin:-3px 2px 9px}
-.lv-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.lv-g>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 5px 8px;border-radius:11px;background:var(--paper2);box-shadow:inset 0 0 0 1.5px var(--line);text-align:center}
-.lv-g .ic{width:46px;height:46px}.lv-g b{font:900 13px/1.15 var(--font)}.lv-g small{font:800 11.5px var(--font);color:var(--green)}
-.lv-up{margin-top:10px}.lv-up>small,.lv-be>small{display:block;font:900 13px var(--font);color:var(--mute);margin:0 2px 5px}
-.lv-up>div{display:flex;flex-wrap:wrap;gap:6px}.lv-up span,.lv-ch span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:14px;background:var(--paper2);box-shadow:inset 0 0 0 1.5px var(--line);font:800 12.5px var(--font)}
-.lv-up .ic,.lv-ch .ic{width:22px;height:22px}
-.lv-be{margin-top:11px}.lv-lo{display:flex;gap:8px}.lv-lo span{display:flex;align-items:center;gap:5px;padding:4px 12px 4px 6px;border-radius:16px;background:#fff4cf;box-shadow:inset 0 0 0 1.5px #e3bd62;font:900 15px var(--font)}.lv-lo .ic{width:25px;height:25px}
-.lv-tab{position:sticky;top:-6px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px;padding:6px 2px 7px;background:var(--paper)}
-.lv-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.lv-l li{display:flex;align-items:flex-start;gap:11px;padding:9px 11px;border-radius:12px;background:var(--paper2);box-shadow:inset 0 0 0 1.5px var(--line)}
-.lv-l li>div{flex:1;min-width:0}.lv-l b{font:900 15px var(--font)}.lv-l p{font:800 13px/1.3 var(--font);color:var(--ink2);margin:1px 0 0}
-.lv-l small{display:flex;align-items:center;gap:4px;margin-top:5px;font:800 12.5px var(--font);color:var(--mute)}.lv-l small .ic{width:18px;height:18px}
-.lv-ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.lv-ch span{background:var(--paper)}
-.lv-l li.jetzt{box-shadow:inset 0 0 0 2.5px var(--gold),0 3px 0 #d9c399;background:#fff4d6}.lv-l li.nein .lv-st .ic{filter:grayscale(.8)}
-.lv-l .done{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.lv-l .done .ic{width:18px;height:18px}
-.lv-tst{display:flex;align-items:center;gap:9px;margin:2px 2px 12px;padding:7px 10px;border:2px dashed var(--line);border-radius:10px}.lv-tst small{flex:1;font:900 12px var(--font);color:var(--mute)}.lv-tst .btn-c{min-height:36px;width:42px;padding:0;font-size:20px}.lv-tst b{min-width:22px;text-align:center;font:900 17px var(--font)}
-.dli.spaeter{opacity:.72}.bald{flex:none;padding:6px 11px;border-radius:14px;background:#e6d3ad;font:900 12.5px var(--font);color:var(--ink2)}
-.uw{position:relative;height:168px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--plumD),0 3px 0 2px rgba(34,18,29,.3);margin:3px 2px 10px}.uw>svg{position:absolute;inset:0;width:100%;height:100%}
-.uw-t{position:absolute;left:16px;bottom:9px;color:#fff;text-shadow:0 2px 0 rgba(40,20,30,.55),0 0 6px rgba(40,20,30,.55)}.uw-t b{display:block;font:900 40px/1 var(--font);letter-spacing:1px}.uw-t span{font:900 14px var(--font)}
-.uw-w{position:absolute;right:14px;bottom:10px;display:flex;align-items:center;gap:6px;padding:4px 13px 4px 7px;border-radius:20px;background:rgba(44,24,38,.72);color:#fff;font:900 15px var(--font)}.uw-w .ic{width:32px;height:32px}
-.uw-p{font:800 13.5px/1.4 var(--font);color:var(--ink2);margin:0 3px}
-.uw-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.uw-d>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px;border-radius:11px;background:linear-gradient(#a9d8ef,#dcecf0);box-shadow:inset 0 0 0 1.5px #86b6cf;text-align:center}.uw-d .ic{width:42px;height:42px}.uw-d small{font:900 11.5px var(--font)}.uw-d b{font:900 13px/1.1 var(--font)}.uw-d em{font:800 11px var(--font);font-style:normal;color:#48606e}
-.uw-j{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-radius:9px;overflow:visible;margin:12px 2px 12px}.uw-j span{height:26px;display:grid;place-items:center;font:900 12px var(--font);color:#3b2219;opacity:.62}.uw-j span:first-child{border-radius:9px 0 0 9px}.uw-j span:nth-child(4){border-radius:0 9px 9px 0}.uw-j .an{opacity:1;box-shadow:inset 0 0 0 2px rgba(59,34,25,.5)}
-.uw-j{margin-top:16px}.uw-j i{position:absolute;top:-10px;width:16px;height:12px;margin-left:-8px;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%)}
-@media (max-width:480px){.uw-d{gap:5px}.uw-d>div{padding:8px 1px}.uw-d b{font-size:11px;letter-spacing:-.2px}}
+/* ---------- Oben links ---------- */
 .wahl3 .on:not([data-wahl="heim"]) .ic{filter:brightness(0) invert(.93) sepia(.25)}
+/* Medaille mit zwei Leisten, darunter die Uhr. Maße über Variablen, damit das Handy nur andere Zahlen braucht */
+.hx{--b:236px;--m:76px;--h:30px;--l:56px;--f:15px;position:relative;width:var(--b);height:calc(var(--h)*2 + 78px)}
+.hx button{position:absolute;display:block;text-align:left}
+.hx button:active{transform:translateY(2px)}
+.hx-l{left:0;top:0;width:var(--b);height:calc(var(--h) + 10px);z-index:3}
+.hx-e{left:var(--l);top:calc(var(--h) + 13px);width:calc(var(--b) - var(--l));height:calc(var(--h) + 8px);z-index:2}
+.hx-u{left:6px;right:4px;top:calc(var(--h)*2 + 32px);height:38px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16,0 5px 0 3px rgba(34,18,29,.4)}
+.hx .hx-m{position:absolute;z-index:2;left:0;top:0;width:var(--m);height:calc(var(--m)*1.075);filter:drop-shadow(0 2px 2px rgba(30,12,20,.35))}
+.hx-m .md{display:block;width:100%;height:100%}.md text{font-family:var(--font)}
+.hx-b{position:absolute;display:block;height:var(--h);border-radius:4px 15px 15px 4px;background:linear-gradient(#24121e,#3a2233);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16,0 5px 0 3px rgba(34,18,29,.4),inset 0 3px 4px rgba(0,0,0,.55);overflow:hidden}
+.hx-l .hx-b{left:var(--l);right:4px;top:5px;width:auto}.hx-e .hx-b{left:0;right:16px;top:4px}
+.hx-b>i{position:absolute;left:0;top:0;bottom:0;border-radius:0 12px 12px 0;transition:width .4s ease;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset -2px 0 0 rgba(255,255,255,.35)}
+.hx-b>i::after,.gb>i::after{content:'';position:absolute;left:0;right:5px;top:4px;height:20%;border-radius:4px;background:rgba(255,255,255,.42)}
+.hx-b.xp-bar>i,.gb.xp>i{background:linear-gradient(#b6ea6d,#57ab35)}.hx-b.en-bar>i,.gb.en>i{background:linear-gradient(#ffe06a,#f39a1d)}
+.hx .hx-b b{position:absolute;left:18px;right:0;top:0;display:block;text-align:center;font:900 var(--f)/var(--h) var(--font);color:#fff;white-space:nowrap;text-shadow:0 1.5px 0 #3a1a16,0 0 3px #3a1a16,0 0 3px #3a1a16}
+.hx-b em{position:absolute;right:11px;top:0;font:900 11px/calc(var(--h) + 1px) var(--font);font-style:normal;color:#ffe9b0;text-shadow:0 1px 0 #3a1a16}
+.hx-e .hx-b b{left:24px;right:14px}
+.hx-e .hx-b .ic{position:absolute;left:21px;top:2px;width:calc(var(--h) - 4px);height:calc(var(--h) - 4px)}
+.hx-p{position:absolute;right:1px;top:2px;width:calc(var(--h) + 4px);height:calc(var(--h) + 4px);border-radius:50%;display:grid;place-items:center;font:900 26px/1 var(--font);color:#fff;padding-bottom:4px;background:radial-gradient(circle at 50% 25%,#a3e06c,#4b9a33 75%);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16;text-shadow:0 1.5px 0 #2a5a1a}
+.hx-la{position:absolute;inset:0;width:100%;height:100%}
+.hx .hx-w{position:absolute;left:8px;top:3px;width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.hx-u b{position:absolute;left:48px;top:0;font:900 22px/38px var(--font);color:#fff;text-shadow:0 2px 0 rgba(40,20,30,.6),0 0 4px rgba(40,20,30,.5)}
+.hx-u small{position:absolute;right:12px;top:0;font:900 13px/38px var(--font);color:#fff;text-shadow:0 1.5px 0 rgba(40,20,30,.65),0 0 4px rgba(40,20,30,.6)}
+.hx-u.nacht::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 34% 24%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 60% 34%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 82% 18%,#fff 0 1.1px,transparent 1.6px),radial-gradient(circle at 52% 14%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 93% 40%,#fff 0 .8px,transparent 1.3px)}
+/* rechts im selben Stil */
+.lei .t-coin,.lei .t-cap{border-radius:14px;background:linear-gradient(#4a2d41,#2c1a28);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16,0 5px 0 3px rgba(34,18,29,.4)}
+.lei .t-coin::after,.lei .t-cap::after{display:none}.lei #hudR{gap:13px;padding:4px 4px 0 0}.lei #hudR .hrow{gap:13px}.lei #hudL{gap:11px;padding:3px 0 0 3px}
+.lei .t-coin{height:34px;padding:0 11px 0 5px}.lei .t-coin b,.lei .cap-in b{text-shadow:0 1.5px 0 #22121d}
+@media (max-width:480px) and (orientation:portrait){.hx{--b:148px;--m:56px;--h:24px;--l:41px;--f:12px;height:calc(var(--h)*2 + 66px)}.hx-b em{display:none}.hx .hx-b b{left:12px}.hx-e .hx-b b{left:33px;right:12px}.hx-e .hx-b .ic{left:13px}.hx-e .hx-b b{font-size:11.5px;letter-spacing:-.2px}.hx-p{font-size:20px;padding-bottom:3px}
+ .hx-u{height:31px}.hx .hx-w{left:5px;width:25px;height:25px}.hx-u b{left:33px;font-size:17px;line-height:31px}.hx-u small{right:7px;font-size:11px;line-height:31px}
+ .lei #hudR{gap:12px}.lei #hudR .hrow{gap:11px}.lei .t-coin{height:30px;font-size:13.5px;gap:3px;padding:0 8px 0 4px}.lei .t-coin .ic{width:21px;height:21px}}
+@media (max-width:372px) and (orientation:portrait){.hx{--b:130px;--m:50px;--l:36px;--f:11px}.hx-e .hx-b .ic{display:none}.hx-e .hx-b b{left:12px}.hx-u small{display:none}}
+@media (max-height:500px){.hx{--b:206px;--m:66px;--h:25px;--l:48px;--f:13px;height:calc(var(--h)*2 + 66px)}.hx-u{height:31px}.hx .hx-w{top:1px;width:28px;height:28px}.hx-u b{font-size:18px;line-height:31px}.hx-u small{line-height:31px;font-size:12px}}
+/* Bildlaufleisten schmal und in Papierfarbe */
+.wb,.sell-list,.lp{scrollbar-width:thin;scrollbar-color:#cfae78 transparent}
+/* ---------- Fenster Level, Energie, Uhr ---------- */
+.lv-k{display:flex;align-items:center;gap:15px;margin:2px 2px 14px;padding:10px 18px 10px 12px;border-radius:16px;color:#fbeee0;background:radial-gradient(circle at 9% 45%,rgba(255,205,90,.38),transparent 42%),linear-gradient(#5b3a54,#36212f);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16}
+.lv-k .md{flex:none;width:92px;height:99px;margin:-6px 0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.lv-k .ew-z{flex:none;width:84px;height:84px;margin:-4px 0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.lv-k>div{flex:1;min-width:0}.lv-k p{font:800 17px/1.25 var(--font);margin:0 0 8px;color:#f7dfcd}.lv-k p b{font-weight:900;color:#fff}
+.gb{position:relative;display:block;height:32px;border-radius:16px;overflow:hidden;background:linear-gradient(#1d0f19,#33202e);box-shadow:0 0 0 2px #22121d,inset 0 3px 4px rgba(0,0,0,.5)}
+.gb>i{position:absolute;left:0;top:0;bottom:0;border-radius:16px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.13)}
+.gb>i::after{left:9px;right:9px}
+.gb b{position:absolute;inset:0;text-align:center;font:900 17px/32px var(--font);color:#fff;text-shadow:0 1.5px 0 #3a1a16,0 0 3px #3a1a16,0 0 3px #3a1a16}
+.lv-h{font:900 18px/1.2 var(--font);margin:16px 3px 9px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.lv-h small{font:800 14px var(--font);color:var(--mute)}
+/* Levelweg */
+.lp-r{position:relative;margin:0 2px}.lp-r .lp{position:relative;width:auto;max-width:none;margin:0;padding:0;overflow-x:auto;overflow-y:hidden;height:178px;border-radius:16px;box-shadow:0 0 0 2px #c69a5c;touch-action:pan-x pan-y;cursor:grab;scrollbar-width:none}.lp::-webkit-scrollbar{display:none}
+.lp-i{position:relative;height:178px}.lp-i>svg{position:absolute;left:0;top:0;display:block}
+.lp-n{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;transition:transform .15s}
+.lp-n .md{width:58px;height:60px;display:block}.lp-n.ich{width:70px;height:70px;margin:-35px 0 0 -35px}.lp-n.ich .md{width:70px;height:72px}
+.lp-n.an{transform:scale(1.1);z-index:2}.lp-n.an .md{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #ffe9a0)}
+.lp-b{position:absolute;left:50%;bottom:calc(100% + 3px);width:44px;height:44px;margin-left:-22px;border-radius:13px;background:#fffaf0;display:grid;place-items:center;box-shadow:0 0 0 2px #a9834b,0 3px 0 2px rgba(70,50,20,.25)}
+.lp-b::after{content:'';position:absolute;left:50%;bottom:-6px;width:9px;height:9px;margin-left:-4.5px;background:#fffaf0;transform:rotate(45deg);box-shadow:2px 2px 0 0 #a9834b}
+.lp-b .ic{width:34px;height:34px}.lp-n.an .lp-b{background:#ffeebb;box-shadow:0 0 0 2.5px #d8962a,0 3px 0 2px rgba(70,50,20,.25)}.lp-n.an .lp-b::after{background:#ffeebb;box-shadow:2.5px 2.5px 0 0 #d8962a}.lp-n.da .lp-b{opacity:.82}
+.lp-h{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}.lp-h .ic{width:14px;height:14px}
+.lp-d{position:absolute;left:50%;top:calc(100% - 9px);transform:translateX(-50%);padding:1px 11px 2px;border-radius:10px;background:var(--gold);color:var(--ink);font:900 14px var(--font);box-shadow:0 0 0 2px #3a1a16}
+.lp-p{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;z-index:3;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--red),0 3px 0 2.5px rgba(34,18,29,.4)}.lp-p .ic{width:22px;height:22px}.lp-p.l{left:-6px}.lp-p.r{right:-6px}.lp-p.r .ic{transform:scaleX(-1)}
+/* was das gewählte Level bringt */
+.lv-c{margin:14px 2px 2px;border-radius:16px;overflow:hidden;background:#fffaf0;box-shadow:0 0 0 2px #dcc093}
+.lv-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px 8px;background:linear-gradient(#ffeec2,#fbe1a3);border-bottom:2px solid #ecd09a}.lv-t h3{margin:0;font:900 22px/1.1 var(--font)}
+.lv-s{display:inline-flex;align-items:center;gap:5px;padding:4px 13px;border-radius:15px;font:900 14px var(--font);background:#e8d7bb;color:var(--ink2)}.lv-s.da{background:var(--green);color:#fff}.lv-s.ich{background:var(--plum);color:#ffe9b0}.lv-s .ic{width:16px;height:16px}
+.lv-g{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 12px 12px}
+.lv-g>div{display:flex;flex-direction:column;align-items:center;width:118px;text-align:center}
+.lv-bi{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff,#e6f3d4 70%,#cfe6b4);box-shadow:inset 0 0 0 2.5px #b4d492}.lv-bi .ic{width:62px;height:62px}
+.lv-g .m .lv-bi{background:radial-gradient(circle at 50% 35%,#fff,#e2effa 70%,#c8dff0);box-shadow:inset 0 0 0 2.5px #a9c9e0}.lv-g .g .lv-bi{background:radial-gradient(circle at 50% 35%,#fff,#ffeab0 70%,#ffd873);box-shadow:inset 0 0 0 2.5px #e3ae45}.lv-g .r .lv-bi{background:radial-gradient(circle at 50% 35%,#fff,#f6e0c8 70%,#e9c69c);box-shadow:inset 0 0 0 2.5px #d2a572}
+.lv-g b{margin-top:7px;font:900 15px/1.15 var(--font)}.lv-g small{margin-top:3px;font:800 12.5px/1.2 var(--font);color:#5b8a2f}.lv-g .m small{color:#3f7196}.lv-g .g small{color:#a86c10}.lv-g .r small{color:#985d28}
+.lv-leer{padding:20px 14px 16px;text-align:center;font:800 15px var(--font);color:var(--mute)}
+.lv-u{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 15px;padding:10px 0;border-top:2px dotted #e2cba2}.lv-u span,.lv-r span{flex:1;min-width:120px;font:900 14.5px var(--font);color:var(--ink2)}
+.lv-u i{position:relative;font-style:normal}.lv-u .ic{display:block;width:36px;height:36px}.lv-u i b{position:absolute;right:-6px;bottom:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--plum);color:#ffe9b0;font:900 12px/18px var(--font);text-align:center;box-shadow:0 0 0 1.5px #fffaf0}
+.lv-r{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;padding:9px 15px 10px;background:#f6ecd4;border-top:2px solid #ecdcb8}.lv-r b{display:inline-flex;align-items:center;gap:5px;font:900 17px var(--font)}.lv-r .ic{width:27px;height:27px}
+.lv-tst{display:flex;align-items:center;gap:9px;margin:16px 2px 2px;padding:7px 11px;border:2px dashed var(--line);border-radius:12px}.lv-tst small{flex:1;font:800 12.5px/1.2 var(--font);color:var(--mute)}.lv-tst .btn-c{min-height:34px;width:40px;padding:0;font-size:20px}.lv-tst b{min-width:22px;text-align:center;font:900 17px var(--font)}
+/* Energie */
+.ew-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 2px}
+.ew-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:12px;border-radius:15px;overflow:hidden;background:#fffaf0;box-shadow:0 0 0 2px #dcc093}
+.ew-b{display:block;width:100%;height:84px;overflow:hidden;margin-bottom:9px;border-bottom:2px solid #dcc093}.ew-b>svg{display:block;width:100%;height:100%}.ew-m{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#fff3c4,#ffd36e)}.ew-m .md{width:70px;height:75px}
+.ew-c>b{font:900 16px/1.15 var(--font);padding:0 5px}.ew-c>small{font:800 13px/1.25 var(--font);color:var(--mute);margin:2px 0 10px;padding:0 6px;flex:1}
+.ew-c .btn-g,.ew-c .btn-c{min-height:38px;padding:0 13px;font-size:15px}.ew-c .btn-g .ic{width:22px;height:22px}
+.ew-n{display:grid;place-items:center;min-height:38px;margin-bottom:4px;padding:0 6px;font:900 13.5px/1.1 var(--font);color:#8a7355}.ew-c.sp .ew-b{filter:grayscale(.55);opacity:.75}.ew-c.sp>b{color:var(--mute)}
+.ew-h{margin:16px 2px 2px;padding:12px 14px 13px;border-radius:15px;background:#fffaf0;box-shadow:0 0 0 2px #dcc093}
+.ew-ht{display:flex;align-items:center;gap:10px;margin-bottom:11px}.ew-ht .ic{width:42px;height:42px}.ew-ht b{display:block;font:900 16px var(--font)}.ew-ht small{font:800 13px var(--font);color:var(--mute)}
+.ew-s{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.ew-s span{padding:5px 2px 6px;border-radius:10px;text-align:center;background:#efe3c9;color:#9a8768}.ew-s small{display:block;font:800 11.5px var(--font)}.ew-s b{font:900 18px/1.1 var(--font)}.ew-s .da{background:#ffe9a8;color:#8a6212}.ew-s .an{background:linear-gradient(#ffd95e,#f5a928);color:#4b2a1c;box-shadow:0 0 0 2.5px #a8650f}
+/* Uhr und Wetter */
+.uw{position:relative;height:214px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16;margin:4px 4px 0}.uw>svg{position:absolute;inset:0;width:100%;height:100%}
+.uw-t{position:absolute;z-index:1;left:18px;top:14px;color:#fff;text-shadow:0 2px 0 rgba(40,20,30,.55),0 0 7px rgba(40,20,30,.5)}.uw-t b{display:block;font:900 46px/1 var(--font);letter-spacing:.5px}.uw-t span{display:block;font:900 18px/1.25 var(--font);margin-top:3px}.uw-t small{font:900 14px var(--font)}
+.uw-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 3px}.uw-d>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;border-radius:14px;text-align:center;color:#24485c;background:linear-gradient(#7cc8ee,#def2f7);box-shadow:0 0 0 2px #7fb4d0}
+.uw-d .wolken,.uw-d .wind{background:linear-gradient(#a7cbdc,#e6eff2)}.uw-d .regen,.uw-d .hagel{background:linear-gradient(#8fa6b8,#d6e0e6);box-shadow:0 0 0 2px #8ba2b2}.uw-d .schnee{background:linear-gradient(#b7cbe0,#fafcfe)}
+.uw-d b{font:900 13.5px/1.15 var(--font)}.uw-d .ic{width:52px;height:52px}.uw-d small{font:900 14px/1.1 var(--font)}.uw-d em{font:800 12px/1.1 var(--font);font-style:normal}
+.uw-j{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 3px 6px}.uw-j span{height:38px;display:grid;place-items:center;font:900 14.5px var(--font);color:#3b2219;opacity:.6;background:#9fc6e6}.uw-j span:first-child{border-radius:12px 3px 3px 12px}.uw-j span:nth-child(4){border-radius:3px 12px 12px 3px}.uw-j .fruehling{background:#9ad96a}.uw-j .sommer{background:#f9cc48}.uw-j .herbst{background:#e8964c}.uw-j .an{opacity:1;box-shadow:0 0 0 2.5px #3a1a16;z-index:1}
+.uw-j i{position:absolute;top:-13px;width:20px;height:15px;margin-left:-10px;z-index:2;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media (max-width:520px){.lv-r{flex-wrap:nowrap;gap:12px}.ew-g{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-k{gap:11px;padding:9px 13px 9px 8px}.lv-k .md{width:76px;height:82px}.lv-k .ew-z{width:64px;height:64px}.lv-k p{font-size:15.5px}.lv-g{gap:12px 6px;padding:13px 6px 11px}.lv-g>div{width:102px}.lv-bi{width:74px;height:74px}.lv-bi .ic{width:54px;height:54px}.lv-g b{font-size:14px}
+ .uw{height:190px}.uw-t{left:14px;top:11px}.uw-t b{font-size:37px}.uw-t span{font-size:15.5px}.uw-d{gap:6px}.uw-d>div{padding:8px 0 9px}.uw-d b{font-size:12px}.uw-d .ic{width:42px;height:42px}.uw-d small{font-size:12.5px;letter-spacing:-.2px}.uw-j span{font-size:13px}.ew-s{gap:5px}.lv-u{gap:8px 11px}.lv-u span{flex-basis:100%}}
 
 </style>
 </head>
@@ -1022,6 +1046,9 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 <symbol id="i-taler" viewBox="0 0 40 40"><circle cx="20" cy="21.8" r="15" fill="#c98a14" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="14.2" fill="#f5bf3c" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="20" cy="19.6" r="9.8" fill="none" stroke="#d99a1e" stroke-width="2"/><path d="M20 12.6c-3.6 2.4-3.8 8.4 0 12.4 3.8-4 3.6-10 0-12.4zM20 25v2.6" fill="#d99a1e" stroke="#b07812" stroke-width="1"/><ellipse cx="13.6" cy="14.6" rx="2.2" ry="3.4" fill="#fff" opacity=".45" transform="rotate(35 13.6 14.6)"/></symbol>
 <symbol id="i-stern" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#ffcf3f" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 16.6l3.4-.6 2-4" stroke="#fff3b0" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-stern0" viewBox="0 0 40 40"><path d="M20 3.6l5.1 10.4 11.4 1.6-8.3 8 2 11.3L20 29.5 9.8 34.9l2-11.3-8.3-8 11.4-1.6z" fill="#d8cbb2" stroke="#8a775e" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-blitz" viewBox="0 0 40 40"><path d="M24.5 1.8L6.6 22.6c-.6.7-.1 1.8.8 1.8h9.200l-3.700 12.600c-.4 1.200 1.100 2 1.900 1.100L33.300 16.700c.6-.7.1-1.800-.8-1.800h-9.300l3.400-12c.3-1.200-1.300-2-2.100-1.100z" fill="#ffc21f" stroke="#4b2a1c" stroke-width="2.200" stroke-linejoin="round"/><path d="M22.800 6.800L11.400 20.200h9.100z" fill="#fff3a6"/></symbol>
+<symbol id="i-wahl" viewBox="0 0 40 40"><path d="M5 20h30v14.5H5z" fill="#c98f4e" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 20l4-6h22l4 6z" fill="#e5b574" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 17.2h14" stroke="#4b2a1c" stroke-width="2.6" stroke-linecap="round"/><path d="M14 3.5h12v13.2H14z" fill="#fffaf0" stroke="#4b2a1c" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9.600l2.300 2.400 4-5" stroke="#4a9334" stroke-width="2.300" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="27.300" r="3.400" fill="#c23b32" stroke="#4b2a1c" stroke-width="1.400"/></symbol>
+<symbol id="i-fest" viewBox="0 0 40 40"><path d="M5 19h30l-2.500 16h-25z" fill="#fff6e2" stroke="#4b2a1c" stroke-width="1.800" stroke-linejoin="round"/><path d="M11.400 19h5.700l-.8 16h-3.900zM22.900 19h5.700l-1 16h-3.900z" fill="#4a9a3f"/><path d="M20 7L3.500 19.500c1.700 2 3.900 2 5.500 0 1.700 2 3.900 2 5.500 0 1.700 2 3.900 2 5.500 0 1.700 2 3.900 2 5.500 0 1.700 2 3.900 2 5.500 0 1.700 2 3.900 2 5.500 0z" fill="#4a9a3f" stroke="#4b2a1c" stroke-width="1.800" stroke-linejoin="round"/><path d="M20 7L14.500 20c1.800 1.800 3.700 1.800 5.500 0 1.700 1.800 3.700 1.800 5.500 0z" fill="#fff6e2"/><path d="M20 7V1.800l7 2.300-7 2.400" fill="#c23b32" stroke="#4b2a1c" stroke-width="1.500" stroke-linejoin="round"/><path d="M5 19h30l-2.500 16h-25z" fill="none" stroke="#4b2a1c" stroke-width="1.800" stroke-linejoin="round"/></symbol>
 <symbol id="i-energie" viewBox="0 0 40 40"><path d="M23.6 2.6L7.4 23h10.4l-3.4 14.4L32.6 15.8H22l4-13.2z" fill="#ffd23f" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M21.4 7.6l-8.6 11" stroke="#fff6c0" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-herz" viewBox="0 0 40 40"><path d="M20 35S5 25.6 5 15.6C5 10.2 9 6.6 13.6 6.6c3 0 5 1.6 6.4 4 1.4-2.4 3.4-4 6.4-4C31 6.6 35 10.2 35 15.6 35 25.6 20 35 20 35z" fill="#e2546e" stroke="#4b2a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.4 13.6c.6-2.4 2.6-3.4 4.4-3.2" stroke="#ffb3c1" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-herz0" viewBox="0 0 40 40"><path d="M20 35S5 25.6 5 15.6C5 10.2 9 6.6 13.6 6.6c3 0 5 1.6 6.4 4 1.4-2.4 3.4-4 6.4-4C31 6.6 35 10.2 35 15.6 35 25.6 20 35 20 35z" fill="#dccdb4" stroke="#8a775e" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -1244,6 +1271,7 @@ const LAYOUT=(()=>{
   o('haus','haus','hof',-6,-16,10,8,8,[-6,-10.6],{name:'Kotten',ruin:true}),
   o('lager','lager','hof',9,-16,9,8,8,[9,-10.8],{name:'Scheune',ruin:true}),
   o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-3.1,-4.1],{name:'Auftragsbrett',ruin:true}),
+  o('hundehuette','hundehuette','hof',-12.4,-11.5,2.7,2.8,2.3,[-11.9,-8.9],{name:'Hundehütte',ruin:true,rot:.1}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
@@ -1276,7 +1304,7 @@ const LAYOUT=(()=>{
  const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:18,x1:40,z0:-24,z1:-11}];
  // Hier wächst später etwas: links am Kotten der Anbau (Stufe 4), neben dem Angelsteg das Häuschen (Stufe 5)
  const frei=[{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'},
-  {area:'hof',x0:-3.4,x1:2.5,z0:-6.5,z1:-2.5,why:'Hier steht das Auftragsbrett.'}];
+  {area:'hof',x0:-3.4,x1:2.5,z0:-6.5,z1:-2.5,why:'Hier steht das Auftragsbrett.'},{area:'hof',x0:-15.3,x1:-10.4,z0:-13.4,z1:-8.2,why:'Hier steht die Hundehütte.'}];
  // Wege (Pättkes): Polylinien mit Breite
  const paths=[
   {area:'hof',w:3.2,pts:[[-5,40],[-5,-8]]},
@@ -1316,7 +1344,7 @@ const LAYOUT=(()=>{
   tuer_alfons:{area:'dorf',x:D-24,z:-6,face:Math.PI},west_dorf:{area:'dorf',x:D-48,z:0},ost_dorf:{area:'dorf',x:D+48,z:0}};
  // feste Deko (blockiert, kein Bauplatz)
  const deco=[{type:'bulldog',area:'hof',x:21.2,z:-11.2,rot:-.6},{type:'bildstock',area:'hof',x:-9,z:37},{type:'pumpe',area:'hof',x:-1.5,z:-11.6},
-  {type:'holzstapel',area:'hof',x:-12.5,z:-12,rot:0},{type:'milchkannen',area:'hof',x:-14.9,z:-17.2,rot:Math.PI/2},
+  {type:'holzstapel',area:'hof',x:16.4,z:-11.4,rot:0},{type:'milchkannen',area:'hof',x:-14.9,z:-17.2,rot:Math.PI/2},
   {type:'windmuehle',area:'hof',x:44,z:74},
   {type:'kirche',area:'dorf',x:D,z:-33},{type:'linde',area:'dorf',x:D-2.7,z:-1.5},{type:'brunnen',area:'dorf',x:D+3,z:2.2},
   {type:'dorfhaus',area:'dorf',x:D-24,z:9.5,rot:Math.PI,v:0},{type:'dorfhaus',area:'dorf',x:D+24,z:-10.5,v:1},{type:'dorfhaus',area:'dorf',x:D+24,z:9.5,rot:Math.PI,v:2},
@@ -1435,6 +1463,7 @@ const DATA=(()=>{
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
    up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
+  hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
   weg:{act:'reisen',kind:'weg',name:'Wegweiser',sub:'Pättken in die Nachbarschaft'},
   d_bank:{kind:'deko',name:'Gartenbank',sub:'Ein Plätzchen für eine Pause'},
   d_laterne:{kind:'deko',name:'Laterne',sub:'Leuchtet abends warm'},
@@ -1462,6 +1491,8 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
+  hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
+   ruin:'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.',bau:'Die Hundehütte wird gezimmert',done:'Die Hundehütte ist fertig!'},
   angel:{lv:3,taler:50,items:{holz:4},energy:3,time:60,xp:10,
    ruin:'Die Bretter vom Angelsteg sind weggefault. Repariert kannst du hier Forellen angeln.',bau:'Neue Bohlen für den Steg',done:'Der Angelsteg hält wieder – Petri Heil!'},
   bruecke:{lv:3,taler:80,items:{holz:6},energy:4,time:90,xp:12,
@@ -1504,7 +1535,7 @@ const DATA=(()=>{
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
  // Symbol für Objektkarten (Waren-id oder eigener Schlüssel)
  const icons={feld:null,apfel:'apfel',hasel:'haselnuss',pilze:'pilze',holz:'holz',beeren:'brombeeren',huehner:'ei',kuehe:'milch',angel:'fisch',ofen:'brot',
-  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg'};
+  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote'};
 
  // ---------- Rezepte Backhaus ----------
  const recipes={
@@ -1528,7 +1559,7 @@ const DATA=(()=>{
  const orderMinLv={pilze:2,holz:2,brombeeren:2,fisch:3,trueffel:20};
 
  // ---------- Energie & Start ----------
- const energy={max:70,regen:90,start:70};
+ const energy={max:70,start:70};
  const start={coins:120,lv:1,inv:{weizen:2,moehre:1}};
 
  // ---------- Nachbarn ----------
@@ -1703,7 +1734,7 @@ const DATA=(()=>{
   {id:'reden',text:'Sprich ruhig mal mit den Nachbarn – tipp sie einfach an. Einmal am Tag freuen se sich besonders.'},
   {id:'stand',text:'Der Hofstand an der Straße ist umgekippt. Reparier ihn, dann kaufen Reisende deine Waren.'},
   {id:'ausbau',text:'Felder und Ställe kannst du ausbauen. Dann gibt’s mehr Ertrag. Schau mal auf die Sterne in der Karte.'}];
- const tipEnergy='Du bist ganz schön geschafft. Deine Energie lädt langsam nach – Aufträge und Level-ups geben auch welche.';
+ const tipEnergy='Du bist ganz schön geschafft. Schlaf eine Nacht, dann ist deine Energie wieder voll. Ein neues Level gibt auch welche.';
  const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat am Hofstand oder bau die Scheune mit Holz aus.';
 
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr
@@ -1916,6 +1947,14 @@ const STORY=(()=>{
     B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
     J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
    task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
+  {id:'e_hund',chapter:3,side:true,when:{level:5},once:true,lines:[
+    H('Hömma, hast du dat gehört heut Nacht? Da hat wat gejault, hinten am Kotten.'),
+    H('Dat is ’n Hund. Der streunt hier rum, seit der Hof leer steht. Richtig gesehen hat den noch keiner.'),
+    H('Neben dem Kotten steht noch die alte Hundehütte. Mach die ma heile, dann bleibt er vielleicht.')]},
+  {id:'e_hund_da',chapter:3,side:true,when:{first:'hund'},once:true,lines:[
+    H('Na kiek an! Der weicht dir ja nich mehr von der Seite.','froh'),
+    H('Wenn er ma nich mitsoll: Tipp auf die Hütte und sag ihm Bescheid. Nachts pennt er da sowieso.'),
+    H('Und wenn du im Geisterholz die Rehe sehen willst, lass ihn zu Hause. Vor dem haben se Angst.')]},
   {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
     H('Bentheimer! Rosa mit schwarzen Flecken, die kommen hier aus der Nachbarschaft.','froh'),
     H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),
@@ -3874,8 +3913,7 @@ diffuseColor.rgb*=col;`);
  const OBST_ON=!/[?&]modelle=0/.test(location.search),OBST={apfel:[{"f":"CommonTree_1","s":0.62,"pts":[[-0.79,2.74,-0.48],[0.69,2.19,0.71],[0.91,3.51,-0.25],[-0.74,2.08,0.75],[0.36,2.1,-0.61],[-0.56,3.34,0.58],[0.48,3.15,0.62],[0.05,3.29,-0.49],[-0.16,2.67,1.06],[-0.42,2.05,-0.64],[-0.08,2.7,-0.92],[-0.09,2.82,0.13],[-1.0,3.03,0.12],[-0.74,2.48,0.11],[0.67,1.85,-0.11],[-0.18,2.0,0.76],[0.59,3.09,-0.06]],"c":[-0.03,3.0,0.06],"h":4.35},{"f":"CommonTree_2","s":0.6,"pts":[[0.47,2.51,0.79],[-0.97,2.8,-0.33],[0.5,3.59,-0.62],[0.78,2.22,-0.66],[0.31,3.8,0.54],[-0.58,2.2,0.96],[-0.23,2.31,-0.67],[-0.54,2.97,0.53],[0.86,3.0,-0.04],[-0.66,2.16,0.12],[-0.16,3.43,-0.04],[0.12,3.07,0.61],[0.12,3.0,-0.43],[-0.36,2.94,-0.55],[0.61,3.52,0.15],[0.3,2.62,0.17],[0.6,2.19,-0.15]],"c":[-0.07,3.19,0.17],"h":4.44}],hasel:[{"f":"Busch","s":1.6,"y":0.55,"pts":[[0.31,1.59,0.74],[1.08,1.96,-0.83],[0.04,0.78,-0.74],[1.35,1.63,0.28],[-0.6,1.57,1.2],[-0.69,1.47,-0.49],[-0.21,0.97,0.75],[-0.19,1.39,-1.18],[0.69,1.29,-0.69],[0.17,1.89,-0.78],[0.58,2.14,0.72],[-0.07,1.32,1.18],[-1.25,2.15,-0.01],[0.15,1.36,-0.7],[0.6,1.96,-0.23],[0.1,2.25,0.31]],"c":[0.03,0.64,-0.02],"h":2.9}],kirsche:[{"f":"CommonTree_5","s":0.64,"pts":[[0.61,2.52,0.52],[-0.21,3.54,-0.99],[-0.52,1.88,-0.6],[-0.7,3.02,0.16],[-0.26,2.09,0.62],[-0.2,2.62,-0.64],[0.37,3.24,-0.35],[-0.11,3.17,0.61],[-0.53,2.72,0.82],[-0.77,2.08,-0.05],[-0.56,3.18,-0.63],[0.76,2.95,0.11],[-0.66,2.19,0.38],[0.73,2.47,0.07],[-0.17,3.14,-0.81],[0.58,2.93,0.54],[-0.8,3.27,-0.01],[-0.77,2.03,-0.38]],"c":[-0.02,2.93,-0.06],"h":4.33}]};
  const obstVar=(type,sd)=>OBST_ON&&OBST[type]?OBST[type][sd%OBST[type].length]:null;
  function bObst(X,type,sd,kind,ground){const m=obstVar(type,sd),T=XT(X);T.blob(.42,C.so,0,.01,0,1.25,.14,1.25,[.8,.68,.58],.1,sd+2,1);seed(sd*7+3);if(SEA==='herbst')for(let i=0;i<26;i++){const a=rnd()*6.28,r=.5+rnd()*1.7;T.boxC(.17,.015,.11,C.st,Math.cos(a)*r,.03,Math.sin(a)*r,0,rnd()*3,0,[[1.15,.68,.32],[1.1,.85,.3],[.95,.45,.25]][i%3])}
-  else if(SEA==='fruehling'&&typeof GAME!=='undefined'&&GAME.admin)for(let i=0;i<14;i++){const a=rnd()*6.28,r=.55+rnd()*1.4,h=new THREE.Shape();h.moveTo(0,0);h.bezierCurveTo(-.5,.25,-.5,.85,-.17,1);h.quadraticCurveTo(-.05,1,0,.86);h.quadraticCurveTo(.05,1,.17,1);h.bezierCurveTo(.5,.85,.5,.25,0,0);T.g(new THREE.ShapeGeometry(h,3).rotateX(-Math.PI/2),C.wh,Math.cos(a)*r,.035,Math.sin(a)*r,0,rnd()*6,0,.17,1,.17,type==='kirsche'?(i%3?[1.45,.86,1.06]:[1.5,1.1,1.25]):(i%3?[1.5,1.3,1.36]:[1.5,1.1,1.22]))}
-  else if(SEA==='fruehling')for(let i=0;i<18;i++){const a=rnd()*6.28,r=.5+rnd()*1.5;T.boxC(.08,.012,.06,C.wh,Math.cos(a)*r,.03,Math.sin(a)*r,0,rnd()*3,0,i%2?TI.pink:1)}
+  else if(SEA==='fruehling')for(let i=0;i<14;i++){const a=rnd()*6.28,r=.55+rnd()*1.4,h=new THREE.Shape();h.moveTo(0,0);h.bezierCurveTo(-.5,.25,-.5,.85,-.17,1);h.quadraticCurveTo(-.05,1,0,.86);h.quadraticCurveTo(.05,1,.17,1);h.bezierCurveTo(.5,.85,.5,.25,0,0);T.g(new THREE.ShapeGeometry(h,3).rotateX(-Math.PI/2),C.wh,Math.cos(a)*r,.035,Math.sin(a)*r,0,rnd()*6,0,.17,1,.17,type==='kirsche'?(i%3?[1.45,.86,1.06]:[1.5,1.1,1.25]):(i%3?[1.5,1.3,1.36]:[1.5,1.1,1.22]))}
   X.fx.fruit={kind,pts:m.pts,ground};X.h=m.h;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // ASTBAUM: Stamm teilt sich in Hauptäste, diese in Zweige. An den Zweigenden sitzen einzelne Laubbüschel, dazwischen bleibt Astwerk sichtbar
  const _AY=new THREE.Vector3(0,1,0),_AD=new THREE.Vector3(),_AQ=new THREE.Quaternion();
@@ -4080,7 +4118,7 @@ diffuseColor.rgb*=col;`);
   B.boxC(1.7,.36,.07,C.wd,0,.72,-.25,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,0,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.24,0,1)}
   D.base.put(B.geo(),sp.x,sp.z-.05,sp.face||0);blockR(D,sp.x,sp.z-.1,1.8,.6)}
  // Laterne auf Pfahl, Briefkasten, Büsche (feste Deko außerhalb der Bauflächen); im Wald Hochsitz + Laterne
- // ===== VERLASSENER HOF und HUNDEHÜTTE (vom Aussehen abgenommen am 23.12.2026; bisher nur im Testhof zum Anschauen) =====
+ // ===== VERLASSENER HOF und HUNDEHÜTTE (abgenommen am 23.12.2026). Die Hütte ist ein festes Gebäude in layout.js, der verlassene Hof bisher nur im Testhof =====
  // Rundholz mit Rinde, hellen Schnittflächen und Jahresringen; birke = weiße Rinde mit dunklen Strichen
  function rundholz(B,x,y,z,L,r,birke,ry=0,sd=1){B.sub(x,y,z,ry,b=>{b.cylC(r*.96,r,L,birke?C.wh:C.wd2,0,0,0,0,0,Math.PI/2,12,birke?[1.02,1,.95]:[1.12,.98,.86]);
   for(const s of[-1,1]){b.cylC(r*.86,r*.86,.03,C.wd,s*L/2,0,0,0,0,Math.PI/2,12,[1.22,1.1,.84]);b.cylC(r*.55,r*.55,.035,C.wd,s*L/2,0,0,0,0,Math.PI/2,10,[1.02,.86,.6]);b.cylC(r*.46,r*.46,.04,C.wd,s*L/2,0,0,0,0,Math.PI/2,10,[1.26,1.14,.88]);b.cylC(r*.12,r*.12,.045,C.wd2,s*L/2,0,0,0,0,Math.PI/2,6,1)}
@@ -4200,7 +4238,7 @@ diffuseColor.rgb*=col;`);
  for(const[x,z,R,n]of[[-5.8,34,1.2,26],[-4,26.5,1.3,28],[-6,15.5,1.2,24],[-4.2,9,1.3,26],[-5.8,3,1.2,22],[-9.5,-8.2,1.5,30],[-1.5,-9,1.6,30],[4.5,-8.2,1.9,36],[11,-8.4,1.8,34],[8,14,1.4,24],[14,14.4,1.3,22],[-13,2.8,1.4,24],[2,-20,1.2,22],[17,4,1.3,22],[0,9,1.7,34],[5,10,1.7,34],[10,18,1.7,34],[-10.5,28,1.7,34],[18.5,9.5,1.7,34],[1.5,29,1.7,34],[-16,17,1.7,34]])VERFALL.push(['unkraut',x,z,R*.8,.8,b=>hohesGras(b,x,z,R,n,x*3+z)]);
  for(const[x,z]of[[-10.6,-7.4],[2.2,-7.4],[7.4,-9.4],[13,-7.2],[-6.4,12],[-3.8,28.6],[10.6,13.2],[-16,3.6],[3.2,16.6],[-8.4,5.4],[14.6,8],[-1.4,18.6]])VERFALL.push(['distel',x,z,.55,1.2,b=>distel(b,x,z,.85+Math.abs(x%1)*.4)]);
  for(const[x,z,R,i]of[[-5,-4.6,.85,1],[7.8,-7.2,1.05,2],[-4.7,17.6,.8,3],[-5.4,24.4,.65,4]])VERFALL.push(['pfuetze',x,z,R*1.4,.3,b=>pfuetze(b,x,z,R,i)]);
- const nahBau=(x,z,r)=>BAUT.some(t=>(t.id!=='beet'||WILD)&&Math.hypot(x-t.x,z-t.z)<t.frei+r);
+ const nahBau=(x,z,r)=>ORTE.some(t=>(t.id!=='beet'||WILD)&&Math.hypot(x-t.x,z-t.z)<t.frei+r);
  // Der Wildwuchs wird mit dem ersten Platz des Beets (0/2.5) ausgewürfelt, damit er überall sonst bleibt, wie er ist. Danach wird der neue Platz neben der Tafel frei gemacht und der alte zugewuchert
  const BEE0={id:'beet',x:0,z:2.5,frei:3.4},ALT=[];
  function verfall(D){for(const v of VERFALL){if(nahBau(v[1],v[2],.2))continue;const[art,x,z,r,h,fn]=v;if(/unkraut|distel/.test(art)&&pathDist('hof',x,z)<.35)continue;if(hiNeu(art,x,z,r,h)==null)continue;v.an=1;if(art==='pfuetze')(D.pfuetzen||(D.pfuetzen=[])).push({x,z,r:r*.95,hi:hiKey(art,x,z)});if(!/unkraut|distel|pfuetze/.test(art))D.dirtC.push({x,z,r:Math.min(3,r+1.1),amt:.55});
@@ -4214,7 +4252,7 @@ diffuseColor.rgb*=col;`);
  const gebaut=(x,z,r)=>GAME.objects().some(o=>o.area==='hof'&&o.w&&Math.abs(x-o.x)<Math.max(o.w,o.d)/2+r&&Math.abs(z-o.z)<Math.max(o.w,o.d)/2+r);
  // Erst die großen Teile (nach außen dichter), danach werden alle kahlen Stellen mit kleinem Zeug gefüllt
  // Vor Beet, Hütte und Brunnen (Blick von Süden) steht kein großer Baum, und keiner steht im Wasser
- const sichtBau=(x,z,L=BAUT)=>L.some(t=>Math.abs(x-t.x)<4.6&&z>t.z-2&&z<t.z+9.5)||LAYOUT.ponds.some(p=>p.area==='hof'&&Math.hypot(x-p.x,z-p.z)<p.r+1.2)||Math.hypot(x-18,z-25)<3.4;
+ const sichtBau=(x,z,L=ORTE)=>L.some(t=>Math.abs(x-t.x)<4.6&&z>t.z-2&&z<t.z+9.5)||LAYOUT.ponds.some(p=>p.area==='hof'&&Math.hypot(x-p.x,z-p.z)<p.r+1.2)||Math.hypot(x-18,z-25)<3.4;
  function vollWild(D){seed(4711);const P=[],T=D.trees,R0={stumpf:1.1,baum:1.5,fels:1.4,gestruepp:1.5,stamm:1.9,tuempel:1.6,zaun:2,schuppen:3,schrott:2,echt:1.9};
   if(!ALT.length)ALT.push(HU,BRU,BEE0);const nah0=(x,z,r)=>ALT.some(t=>Math.hypot(x-t.x,z-t.z)<t.frei+r),frei=(x,z,r)=>!nah0(x,z,r)&&!gebaut(x,z,r*.7)&&free('hof',x,z,.35+r*.45,true)&&P.every(p=>Math.hypot(p.x-x,p.z-z)>(p.r+r)*.82);
   for(const v of VERFALL)if(!/distel|pfuetze/.test(v[0]))P.push(v[0]==='schuppen'?{x:22,z:-9.4,r:1.84,da:1}:{x:v[1],z:v[2],r:v[3]*.8,da:1});   // der Schuppen ist umgezogen, ausgewürfelt wird weiter mit seinem ersten Platz
@@ -4340,12 +4378,11 @@ diffuseColor.rgb*=col;`);
    /* Schubkarre mit Erde, Eimer, Saatsäckchen */B.sub(3.0,0,-.35,-1.9,b=>{b.g(new THREE.TorusGeometry(.19,.055,8,18),C.dk,0,.22,.78,0,Math.PI/2,0,1,1,1,.8);b.cylC(.05,.05,.12,C.sl,0,.22,.78,0,0,Math.PI/2,8,1.3);for(const q of[-1,1]){b.boxC(.06,.06,1.75,C.wd,q*.25,.36,-.05,-.1,q*.09,0,N2,.015);b.boxC(.05,.4,.05,C.wd2,q*.27,.18,-.42,0,0,0,[1.2,1,.8],.01)}b.boxC(.62,.05,.78,C.gn,0,.44,.08,-.1,0,0,[.9,1.2,.95],.02);for(const q of[-1,1])b.boxC(.05,.28,.84,C.gn,q*.34,.57,.08,-.1,0,q*-.28,[.9,1.2,.95],.02);b.boxC(.7,.28,.05,C.gn,0,.62,.52,.35,0,0,[.9,1.2,.95],.02);b.boxC(.66,.26,.05,C.gn,0,.53,-.33,-.25,0,0,[.9,1.2,.95],.02);b.blob(.32,C.so,0,.58,.08,1,.62,1.2,so,.15,3,2)});
    B.sub(-2.75,0,1.5,.4,b=>{b.cyl(.2,.155,.3,C.sl,0,0,0,16,[1.6,1.65,1.7]);b.cyl(.205,.2,.03,C.sl,0,.29,0,16,[1.9,1.9,1.95]);b.cyl(.175,.175,.02,C.gl,0,.27,0,14,1)});for(const[x,z,k,t]of[[-2.8,.75,1,[1.1,.95,.68]],[-2.95,.35,.85,[1.05,.9,.62]]]){B.blob(.2*k,C.st,x,.17*k,z,1,1.05,.85,t,.08,x*9|0,2);B.cylC(.05*k,.09*k,.1*k,C.st,x,.4*k,z,.1,0,.1,8,t);B.g(new THREE.TorusGeometry(.055*k,.016,5,10),C.rd,x,.37*k,z,Math.PI/2,0,0,1,1,1,1)}}};
  // Hütte links neben dem Kotten; der Holzstapel rückt dafür an die Scheune
- const HU={id:'hundehuette',x:-12.4,z:-11.5,r:.1,n:0,m:[],S:HUETTE,w:2.7,h:2.3,d:2.8,dz:.1,ring:2,frei:3.2},BRU={id:'brunnen',x:-13.5,z:-6.5,r:0,n:0,m:[],S:BRUNNEN,w:2.9,h:3.5,d:2.6,dz:0,ring:1.7,frei:2.4},BEE={id:'beet',x:6.4,z:-2.9,r:0,n:0,m:[],S:BEET,w:4.8,h:1.2,d:4.8,dz:0,ring:3.1,frei:3.4},BAUT=[HU,BRU,BEE];
- function testLaden(){const g=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};if(typeof GAME==='undefined'||!GAME.admin)return;const u=k=>(new RegExp('[?&]'+k+'=(\\d)').exec(location.search)||[])[1];WILD=!!GAME.wild;HU.n=+(u('huette')??g('hof2-testhuette',WILD?1:3))||0;BRU.n=+(u('brunnen')??g('hof2-testbrunnen',WILD?1:3))||0;BEE.n=WILD&&!GAME.objects().some(o=>o.type==='feld'&&o.x===BEE.x&&o.z===BEE.z)?+(u('beet')??g('hof2-testbeet',1)):0;if(BEE.n>2)BEE.n=1;
-  const hs=LAYOUT.deco.find(d=>d.type==='holzstapel');if(hs){hs.x=16.4;hs.z=-11.4}if(WILD){VERF=4;for(const k of g('hof2-testweg',[]))HWEG.add(k);/* frisch gestapeltes Holz und blanke Milchkannen passen nicht auf einen verlassenen Hof */for(let i=LAYOUT.deco.length-1;i>=0;i--)if(/^(holzstapel|milchkannen)$/.test(LAYOUT.deco[i].type))LAYOUT.deco.splice(i,1);for(const[x,z,r]of SEEN)if(!gebaut(x,z,r+1)&&hiNeu('see',x,z,r,.8)!=null)LAYOUT.ponds.push({area:'hof',x,z,r,wild:1,nr:HI[hiKey('see',x,z)].nr})}}
+ const HU={id:'hundehuette',x:-12.4,z:-11.5,r:.1,frei:3.2},BRU={id:'brunnen',x:-13.5,z:-6.5,r:0,n:0,m:[],S:BRUNNEN,w:2.9,h:3.5,d:2.6,dz:0,ring:1.7,frei:2.4},BEE={id:'beet',x:6.4,z:-2.9,r:0,n:0,m:[],S:BEET,w:4.8,h:1.2,d:4.8,dz:0,ring:3.1,frei:3.4},BAUT=[BRU,BEE],ORTE=[HU,...BAUT];   // ORTE: hier darf nichts anderes stehen; BAUT: bisher nur im Testhof
+ function testLaden(){const g=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};if(typeof GAME==='undefined'||!GAME.admin)return;const u=k=>(new RegExp('[?&]'+k+'=(\\d)').exec(location.search)||[])[1];WILD=!!GAME.wild;BRU.n=+(u('brunnen')??g('hof2-testbrunnen',WILD?1:3))||0;BEE.n=WILD&&!GAME.objects().some(o=>o.type==='feld'&&o.x===BEE.x&&o.z===BEE.z)?+(u('beet')??g('hof2-testbeet',1)):0;if(BEE.n>2)BEE.n=1;
+  if(WILD){VERF=4;for(const k of g('hof2-testweg',[]))HWEG.add(k);/* frisch gestapeltes Holz und blanke Milchkannen passen nicht auf einen verlassenen Hof */for(let i=LAYOUT.deco.length-1;i>=0;i--)if(/^(holzstapel|milchkannen)$/.test(LAYOUT.deco[i].type))LAYOUT.deco.splice(i,1);for(const[x,z,r]of SEEN)if(!gebaut(x,z,r+1)&&hiNeu('see',x,z,r,.8)!=null)LAYOUT.ponds.push({area:'hof',x,z,r,wild:1,nr:HI[hiKey('see',x,z)].nr})}}
  function teilBau(T,n){if(n!=null)T.n=n;for(const m of T.m){A.hof.grp.remove(m);m.geometry.dispose()}T.m=[];if(T===BRU)eimerBau();if(T.n&&T.S[T.n]){const b=new Bd();b.sp=1;b.sub(T.x,0,T.z,T.r,q=>T.S[T.n](q));T.m=finishMesh(A.hof,b,W.mats.world,true,T.id)}W.shDirty=true;rebuildHits();grasNeu('hof');if(T===BEE&&!T.n&&RA.hof){const D=A.hof;D.blk=D.blk.filter(b=>b.hi!=='beet');rasterNeu()}}
  const rasterNeu=()=>{buildBlocked();buildBuildable();CORE.emit('raster')};
- const huetteBau=n=>teilBau(HU,n);
  // Eimer, Seil und Kurbel sind eigene Teile, damit sie sich bewegen können
  const EI={g:null,t:-1,v:0};   // v = Füllung 0..1
  function eimerBau(){if(EI.g){A.hof.grp.remove(EI.g);EI.g.traverse(m=>m.geometry&&m.geometry.dispose());EI.g=null}EI.t=-1;EI.v=0;if(BRU.n!==3)return;const G=new THREE.Group(),mk=fn=>{const b=new Bd();b.sp=1;fn(b);const m=new THREE.Mesh(b.geo(),W.mats.world);m.castShadow=m.receiveShadow=true;G.add(m);return m},H=[1.12,.94,.72];
@@ -4365,7 +4402,7 @@ diffuseColor.rgb*=col;`);
   EI.v=q(1.45,2.4);const k=q(0,1.5)-q(2.6,4.6),sch=.06*Math.sin(t*5)*(1-k)*(t<4.6?1:Math.max(0,1-(t-4.6)/1.2)),tief=.5*(q(1.35,1.7)-q(1.9,2.4));eimerStell(k,sch+tief);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
- function bExtras(D,a){if(a==='hof'&&GAME.admin){blockC(D,HU.x,HU.z,1.35);blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,12.8,2.6,-11.2,true);D.lamps.push({x:12.8,y:2.8,z:-11.2,pole:1});pool(D,12.8,-10.6,3.4,1);blockC(D,12.8,-11.2,.3);
+ function bExtras(D,a){if(a==='hof'&&GAME.admin){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,12.8,2.6,-11.2,true);D.lamps.push({x:12.8,y:2.8,z:-11.2,pole:1});pool(D,12.8,-10.6,3.4,1);blockC(D,12.8,-11.2,.3);
    B.cyl(.06,.06,1.1,C.wd2,-7.6,0,38.4,6);B.box(.42,.36,.55,C.gn,-7.6,1.05,38.4,0,.85,.06);B.box(.06,.25,.05,C.rd,-7.36,1.2,38.2);blockC(D,-7.6,38.4,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
@@ -4547,7 +4584,7 @@ diffuseColor.rgb*=col;`);
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
   ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1},EIGEN={hundehuette:HUETTE},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -4564,7 +4601,7 @@ diffuseColor.rgb*=col;`);
  function dims0(o){if(isFixed(o))return[o.w,o.d];const fp=DEF_FP[o.key]||DEF_FP[o.type]||[2,2],odd=((o.rot|0)%2)===1,w=o.w||(odd?fp[1]:fp[0]),d=o.d||(odd?fp[0]:fp[1]);return odd?[d,w]:[w,d]}
  const hashId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
  const typeKey=o=>o.key||(o.type+(o.crop?':'+o.crop:''));
- function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
+ function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&EIGEN[o.type]?'bau':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
  let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
  function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
  const geoKey=o=>geoKey0(o)+'|'+SEA;
@@ -4574,6 +4611,7 @@ diffuseColor.rgb*=col;`);
   if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+'|v'+(hashId(o.id)%3);return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
+   case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
    case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
@@ -4614,7 +4652,7 @@ diffuseColor.rgb*=col;`);
   const V=vermessen(gs(R.e),F),ziel=up?S+1:1;let roh=null;if(N){yield;const V1=vermessen(gs(N),F);yield;roh=rohbau(B,V,V1);V.plus(V1);yield}
   // Neubau: das ganze Balkenwerk steht schon auf der Bodenplatte
   if(!up)rohbau(B,vermessen([],F),V);
-  if(o.type==='haus'&&HU.n){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),x=HU.x-o.x,z=HU.z-o.z,u=x*c+z*n,v=-x*n+z*c;V.sperr=[[u-1.95,u+1.85,v-1.75,v+3.1]]}
+  if(o.type==='haus'){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),x=HU.x-o.x,z=HU.z-o.z,u=x*c+z*n,v=-x*n+z*c;V.sperr=[[u-1.95,u+1.85,v-1.75,v+3.1]]}
   massGeruest(B,V,{dach:up?1:0,lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
   if(up&&da&&N){yield;gehegeBau(B,R,N,o,F,ziel)}
   if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
@@ -4630,7 +4668,7 @@ diffuseColor.rgb*=col;`);
   if(R.area!==o.area){A[R.area].grp.remove(R.grp);A[o.area].grp.add(R.grp);R.area=o.area}
   if(!R.e||R.e.key!==key){release(R.e);R.e=acquire(o)}
   const bau=st==='bau',up=!bau&&imAusbau(o);
-  if(bau&&!R.scaf){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
+  if(bau&&!R.scaf&&!EIGEN[o.type]){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
   if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
@@ -5451,13 +5489,13 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Dreiecke eines Gebäudes in Weltlage, für Hammer und Zimmerleute: [Geometrie, Lage]; mit = auch das Gerüst
  const teile=(id,mit)=>{const R=REC[id],L=[];if(R&&R.e&&R.grp){R.grp.updateMatrixWorld(true);for(const k in R.e.G)if(R.e.G[k])L.push([R.e.G[k],R.grp.matrixWorld]);if(mit&&R.scaf)L.push([R.scaf,R.grp.matrixWorld])}else W.scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.name.startsWith(id)&&m.visible)L.push([m.geometry,m.matrixWorld])});return L};
  // Gebäude, an denen gerade ein fertiges Gerüst steht
- const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3))L.push(R.o)}return L};
+ const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}return L};
  return Object.assign(W,{teile,geruestDa,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:n=>n===undefined?HU.n:huetteBau(n),brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:a[0],zeug:a[1],lv:a[2],tun:a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),hindWeg,bueschel,hindForm,seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,treeOf:o=>obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
 
 /* ==== src/hunde.js ==== */
-/* ===== HUNDE: acht Rassen aus einem Guss, mit Knien, Lidern und Kiefer (vorerst nur im Testhof) =====
+/* ===== HUNDE: acht Rassen aus einem Guss, mit Knien, Lidern und Kiefer (abgenommen am 23.12.2026) =====
    Jeder Hund wird beim Aussuchen einmal modelliert: weiche Grundkörper verschmelzen zu EINER Oberfläche, Farben und Knochen gehen fließend
    ineinander über. Netz-Raum in Metern, Blick nach +z. Bewegung: Pfoten stehen fest auf dem Boden, die Beine rechnen sich daraus selbst. */
 const HUND=(()=>{
@@ -5601,7 +5639,7 @@ const HUND=(()=>{
     if(/^(low|paw)/.test(b))mi(c,ch,sst(M.eF[1],0,y)*t*.8)}
    // Unterwolle: leichter Farbwechsel
    const w=1+ra(x,y,z,16)*.09+ra(x,y,z,48)*.07;for(let e=0;e<3;e++)c[e]*=w;return kopf||!F?0:1};
-  const cell=(grob?1.55:1)*(k==='dackel'?.0106:.0124),f=netz(G,cell,fl,mal,bi,out);
+  const cell=(grob||1)*(k==='dackel'?.0106:.0124),f=netz(G,cell,fl,mal,bi,out);
   M.f=f;const vorn=(x,y,z0)=>{let z=z0;for(let i=0;i<90;i++){const d=f(x,y,z);if(d<.0004)break;z-=cl(d*.8,.0006,.012)}return z};
 
   // Ohren (eigener Guss, damit sie frei schlackern)
@@ -6114,11 +6152,11 @@ const FORST=(()=>{
  // Kürzester freier Weg: direkt oder über einen Punkt neben der Krippe. Liefert das nächste Ziel oder null
  const ueber=(T,x,z)=>{if(wegFrei(T.x,T.z,x,z,.2))return[x,z];for(const[a,b]of[[3.1,2.3],[3,-.6],[2.6,-2.6]]){const u=KR.x+a,v=KR.z+b;if(wegFrei(T.x,T.z,u,v,.2)&&wegFrei(u,v,x,z,.2))return[u,v]}return null};
  const FRESS=[[-.55,1.7,PI],[.6,1.7,PI],[-.5,-1.7,0],[.6,-1.7,0]];
- /* SCHEU UND VERTRAUEN (vorerst nur im Testhof): Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
+ /* SCHEU UND VERTRAUEN: Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
     wenn jemand rennt, der Hund dabei ist oder man ihnen fast auf die Füße tritt. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas davon. */
  const SU={v:null,lauf:0,x:0,z:0,hund:null,sp:0,s:0};
- const vertrauen=()=>{if(SU.v===null){SU.v=0;try{SU.v=cl(+localStorage.getItem('hof2-testvertrauen')||0,0,1)}catch(e){}}return SU.v};
- const vSetz=v=>{SU.v=cl(v,0,1);try{localStorage.setItem('hof2-testvertrauen',SU.v.toFixed(3))}catch(e){}};
+ const vertrauen=()=>SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v;
+ const vSetz=v=>{SU.v=cl(v,0,1);GAME.waldV(+SU.v.toFixed(3))};
  function scheuTakt(dt,av){// rennt die Figur (länger als eine gute Sekunde am Stück unterwegs)? Ist der Hund mit im Wald? War es ruhig?
   const q=Math.hypot(av[0]-SU.x,av[1]-SU.z);SU.x=av[0];SU.z=av[1];const v=q<3&&dt>0?q/dt:0;SU.s=v>2.6?SU.s+dt:Math.max(0,SU.s-dt*2.5);SU.lauf=SU.s>1.15;
   const h=CHARS.dog;SU.hund=h&&h.grp.visible&&h.m.area==='wald'?[h.m.x,h.m.z]:null;
@@ -6127,20 +6165,19 @@ const FORST=(()=>{
  function scheu(x,z,av,k=1){let d=Math.hypot(av[0]-x,av[1]-z),p=av;const V=vertrauen();let c=mix(2.1,1.05,V);if(SU.lauf)c=mix(5.6,3.2,V);if(SU.hund){const e=Math.hypot(SU.hund[0]-x,SU.hund[1]-z);if(e<d+1.5){c=mix(6.4,3.8,V);if(e<d){d=e;p=SU.hund}}}
   return{d,p,a:Math.max(mix(8.4,5,V)*k,c*k),b:mix(4.8,2.2,V)*k,c:c*k,V}}
  // Eichhörnchen, Fuchs, Specht und Frosch: gleiche Regel, nur mit einem Abstand
- const nahe=r=>!GAME.admin?r:r*(SU.lauf||SU.hund?1.3:mix(.9,.45,vertrauen()));
+ const nahe=r=>r*(SU.lauf||SU.hund?1.3:mix(.9,.45,vertrauen()));
  const weggelaufen=()=>vSetz(vertrauen()-.04);
  // Rehe: grasen, schauen, gehen, bei Annäherung in Sprüngen davon
  function rehLauf(T,dt,av){const d=Math.hypot(av[0]-T.x,av[1]-T.z);T.t+=dt;const flucht=()=>{T.fr=T.nach=null;let best=null,bs=-1;for(let i=0;i<46;i++){const h=HEIM[i%2],a=rr(0,TAU),q=Math.sqrt(Math.random())*h[2]*.85,x=h[0]+Math.cos(a)*q,z=h[1]+Math.sin(a)*q,e=Math.hypot(x-av[0],z-av[1]),w=Math.abs(winkel(Math.atan2(av[0]-T.x,av[1]-T.z),Math.atan2(x-T.x,z-T.z)));if(e<6.5||w<.7||Math.hypot(x-KR.x,z-KR.z)<2.9||!wegFrei(T.x,T.z,x,z))continue;if(e+w*2>bs){bs=e+w*2;best=[x,z,i%2]}}if(best){T.tx=best[0];T.tz=best[1];T.hz=best[2];T.st='flieh';T.t=0;T.ph=0;return true}return false};
-  if(GAME.admin){const A=scheu(T.x,T.z,av);T.sch_a=A.a;av=A.p;
+  {const A=scheu(T.x,T.z,av);T.sch_a=A.a;av=A.p;
    if(T.st!=='flieh'&&(A.d<A.c||T.schreck)){T.schreck=0;if(flucht())weggelaufen();else if(T.st!=='schau'){T.st='schau';T.t=0;T.dau=1.2}}
    else if(A.d<A.b&&(T.st==='schau'&&T.t>.75||T.st==='fressen'&&T.t>1.2)){// ein paar Schritte von der Figur weg, nicht hastig
     const w=Math.atan2(T.x-av[0],T.z-av[1]);for(let i=0;i<16;i++){const a=w+rr(-1,1)*(.3+i*.08),q=rr(2.4,3.8),x=T.x+Math.sin(a)*q,z=T.z+Math.cos(a)*q;if(!wegFrei(T.x,T.z,x,z)||Math.hypot(x-KR.x,z-KR.z)<2.9||Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.2))continue;T.tx=x;T.tz=z;T.fr=T.nach=null;T.st='geh';T.t=0;T.weg=1;break}}
    else if(T.st==='grasen'&&A.d<A.a&&uhr>(T.duld||0)){T.st='schau';T.t=0;T.dau=mix(5,1.8,A.V)}
    else if(T.st==='schau'&&A.d<A.a&&A.d>=A.b&&T.t>T.dau){T.duld=uhr+rr(5,9)+8*A.V;T.st='grasen';T.t=0;T.dau=rr(6,13)}}
-  else if(T.st!=='flieh'&&(d<3.6||T.schreck)){T.schreck=0;if(!flucht()&&T.st!=='schau'){T.st='schau';T.t=0;T.dau=1.2}}
-  if(T.st==='grasen'&&(!GAME.admin&&d<7||T.t>T.dau)){T.st='schau';T.t=0;T.dau=d<7?1.5:rr(1.6,3.6)}
+  if(T.st==='grasen'&&T.t>T.dau){T.st='schau';T.t=0;T.dau=d<7?1.5:rr(1.6,3.6)}
   else if(T.st==='fressen'&&T.t>T.dau){T.fr=null;T.st='schau';T.t=0;T.dau=rr(1.5,3)}
-  else if(T.st==='schau'&&T.t>T.dau&&d>(GAME.admin?T.sch_a:6.2)){if(JZ==='winter'&&T.hz===0&&Math.random()<.7){for(const i of[0,1,2,3].sort(()=>Math.random()-.5)){const[a,b,y]=FRESS[i],x=KR.x+a,z=KR.z+b,ok=ueber(T,x,z);if(ok&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot((o.fr!=null?o.zu[0]:o.x)-x,(o.fr!=null?o.zu[1]:o.z)-z)<.9)){[T.tx,T.tz]=ok;T.nach=ok[0]===x?null:[x,z];T.zu=[x,z];T.fr=y;T.st='geh';T.t=0;break}}}if(T.st==='schau'&&Math.random()<.5){for(let i=0;i<14;i++){const h=HEIM[T.hz],mu=T.kitz&&TI.reh&&TI.reh.hz===T.hz?TI.reh:null,a=rr(0,TAU),x=mu?mu.x+Math.cos(a)*1.7:h[0]+Math.cos(a)*rr(.5,h[2]*.8),z=mu?mu.z+Math.sin(a)*1.7:h[1]+Math.sin(a)*rr(.5,h[2]*.8);if(wegFrei(T.x,T.z,x,z)&&Math.hypot(x-KR.x,z-KR.z)>2.9&&Math.hypot(x-T.x,z-T.z)>1&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.3)){T.tx=x;T.tz=z;T.st='geh';T.t=0;break}}if(T.st==='schau'&&Math.hypot(T.x-KR.x,T.z-KR.z)<2.9){const h=HEIM[0],ok=ueber(T,h[0],h[1]);if(ok){[T.tx,T.tz]=ok;T.nach=ok[0]===h[0]?null:[h[0],h[1]];T.st='geh'}}if(T.st==='schau')T.st='grasen'}else if(T.st==='schau')T.st='grasen';T.t=0;T.dau=rr(6,13)}
+  else if(T.st==='schau'&&T.t>T.dau&&d>T.sch_a){if(JZ==='winter'&&T.hz===0&&Math.random()<.7){for(const i of[0,1,2,3].sort(()=>Math.random()-.5)){const[a,b,y]=FRESS[i],x=KR.x+a,z=KR.z+b,ok=ueber(T,x,z);if(ok&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot((o.fr!=null?o.zu[0]:o.x)-x,(o.fr!=null?o.zu[1]:o.z)-z)<.9)){[T.tx,T.tz]=ok;T.nach=ok[0]===x?null:[x,z];T.zu=[x,z];T.fr=y;T.st='geh';T.t=0;break}}}if(T.st==='schau'&&Math.random()<.5){for(let i=0;i<14;i++){const h=HEIM[T.hz],mu=T.kitz&&TI.reh&&TI.reh.hz===T.hz?TI.reh:null,a=rr(0,TAU),x=mu?mu.x+Math.cos(a)*1.7:h[0]+Math.cos(a)*rr(.5,h[2]*.8),z=mu?mu.z+Math.sin(a)*1.7:h[1]+Math.sin(a)*rr(.5,h[2]*.8);if(wegFrei(T.x,T.z,x,z)&&Math.hypot(x-KR.x,z-KR.z)>2.9&&Math.hypot(x-T.x,z-T.z)>1&&!Object.values(TI).some(o=>o!==T&&o.kitz!==undefined&&Math.hypot(o.x-x,o.z-z)<1.3)){T.tx=x;T.tz=z;T.st='geh';T.t=0;break}}if(T.st==='schau'&&Math.hypot(T.x-KR.x,T.z-KR.z)<2.9){const h=HEIM[0],ok=ueber(T,h[0],h[1]);if(ok){[T.tx,T.tz]=ok;T.nach=ok[0]===h[0]?null:[h[0],h[1]];T.st='geh'}}if(T.st==='schau')T.st='grasen'}else if(T.st==='schau')T.st='grasen';T.t=0;T.dau=rr(6,13)}
   if(T.kitz&&TI.reh&&TI.reh.hz!==T.hz&&T.st!=='flieh'&&T.t>.5&&wegFrei(T.x,T.z,TI.reh.tx??TI.reh.x,TI.reh.tz??TI.reh.z)){T.tx=(TI.reh.tx??TI.reh.x)+.9;T.tz=(TI.reh.tz??TI.reh.z)+.7;T.hz=TI.reh.hz;T.st='flieh';T.t=0}
   const Z={},O={};let y=0;const rueck=()=>{T.v=0;T.t=0;T.weg=0;if(T.st==='geh'&&T.fr!=null){T.st='fressen';T.dau=rr(9,18)}else{T.st='schau';T.dau=rr(1,2.4)}};
   if(T.st==='geh'||T.st==='flieh'){const fl=T.st==='flieh',dx=T.tx-T.x,dz=T.tz-T.z,l=Math.hypot(dx,dz),vm=fl?(T.kitz?6.3:7.2):T.weg?1.75:T.kitz?1.35:1.25,al=gerade(T,dx,dz,fl?.35:0);T.v+=((l<.8&&!fl?.5:vm)-T.v)*Math.min(1,dt*(fl?6:3));T.yaw+=winkel(T.yaw,Math.atan2(dx,dz))*Math.min(1,dt*(fl?9:3.4));const st=Math.min(l,T.v*dt*al);if(l>.01){T.x+=dx/l*st;T.z+=dz/l*st}if(l<(T.nach?.5:.12)){if(T.nach&&!fl){[T.tx,T.tz]=T.nach;T.nach=null}else rueck()}
@@ -6148,7 +6185,7 @@ const FORST=(()=>{
    else{T.ph+=dt*Math.max(.35,T.v*al)*(T.kitz?.85:.56);const g=(n,o)=>{const u=((T.ph+o)%1)*TAU;return[Math.sin(u)*.42,Math.max(0,Math.cos(u))]};for(const[n,o]of[['BL',0],['FL',.22],['BR',.5],['FR',.72]]){const[a,h]=g(n,o);Z['leg'+n]=[a,0,0];Z['low'+n]=[n[0]==='F'?h*.75:-h*.5,0,0];if(n[0]==='B')Z['leg'+n][0]+=h*.15}Z.hals=[.22+.05*Math.sin(T.ph*TAU*2),0,0];Z.head=[-.12,0,0];Z._y=.012*Math.sin(T.ph*TAU*2)}}
   else if(T.st==='fressen'){T.yaw+=winkel(T.yaw,T.fr)*Math.min(1,dt*3);const k=Math.sin(uhr*.55+T.s*9)>-.5;Z.hals=[k?(T.kitz?.35:.95):.25,.12*Math.sin(uhr*.4+T.s*7),0];Z.head=[k?-.45:-.1,k?0:.4*Math.sin(uhr*.7),0];Z.legFL=[-.14,0,0];Z.legBR=[-.12,0,0];O.head=[.05*Math.sin(uhr*8+T.s*7),.04*Math.sin(uhr*3.9),0]}
   else if(T.st==='grasen'){Z._y=-.035;Z.body=[.13,0,0];Z.chest=[.12,0,0];Z.hals=[1.62,.18*Math.sin(uhr*.32+T.s*9),0];Z.head=[-.62,0,0];Z.legFL=[-.5,0,0];Z.legFR=[.12,0,0];Z.lowFL=[.1,0,0];Z.legBL=[-.02,0,0];Z.legBR=[-.24,0,0];Z.lowBL=[-.06,0,0];O.head=[.05*Math.sin(uhr*9+T.s*7)*(Math.sin(uhr*1.1+T.s)>-.4?1:0),.05*Math.sin(uhr*4.4),0]}
-  else{const w=d<(GAME.admin?T.sch_a+1:7.5)?cl(winkel(T.yaw,Math.atan2(av[0]-T.x,av[1]-T.z)),-1.25,1.25):.6*Math.sin(uhr*.8+T.s*5);Z.hals=[-.06,w*.55,0];Z.head=[.02,w*.45,0];O.head=[Math.sin(uhr*7)*.012,0,0]}
+  else{const w=d<T.sch_a+1?cl(winkel(T.yaw,Math.atan2(av[0]-T.x,av[1]-T.z)),-1.25,1.25):.6*Math.sin(uhr*.8+T.s*5);Z.hals=[-.06,w*.55,0];Z.head=[.02,w*.45,0];O.head=[Math.sin(uhr*7)*.012,0,0]}
   // Ohren und Schwänzchen zucken
   T.ohrT-=dt;if(T.ohrT<0){T.ohrT=rr(1.2,4);T.ohr=[Math.random()<.5?'L':'R',uhr]}if(T.ohr&&uhr-T.ohr[1]<.4)O['ear'+T.ohr[0]]=[0,.7*Math.sin((uhr-T.ohr[1])*31),0];if(T.st!=='flieh')O.tail=[0,.5*Math.sin(uhr*17)*sst(.6,.9,Math.sin(uhr*.9+T.s*4)),0];O._y=.004*Math.sin(uhr*2.1+T.s);
   haltung(T,Z,T.st==='flieh'?22:T.st==='geh'?14:5,dt,O);stelleHin(T,T.x,y,T.z,T.yaw,T.s)}
@@ -6174,10 +6211,9 @@ const FORST=(()=>{
 
  // Hase: hoppelt, macht Männchen, flitzt weg
  function haseLauf(T,dt,av){T.t+=dt;const d=Math.hypot(av[0]-T.x,av[1]-T.z),Z={},O={};let y=0;const ziel=(fl)=>{for(let i=0;i<24;i++){const a=rr(0,TAU),q=fl?rr(6,10):rr(1.2,4),x=T.x+Math.cos(a)*q,z=T.z+Math.sin(a)*q;if(x<203||x>238||z<-20||z>30||K.pathDist('wald',x,z)<.6&&!fl||Math.hypot(x-av[0],z-av[1])<(fl?d+2:4)||!offen(x,z)||!wegFrei(T.x,T.z,x,z,.3))continue;T.tx=x;T.tz=z;T.st=fl?'flitz':'hoppel';T.ph=0;T.t=0;return true}return false};
-  if(GAME.admin){const A=scheu(T.x,T.z,av,.85);av=A.p;if(T.st!=='flitz'&&(A.d<A.c||T.schreck)){T.schreck=0;if(ziel(true))weggelaufen()}
+  {const A=scheu(T.x,T.z,av,.85);av=A.p;if(T.st!=='flitz'&&(A.d<A.c||T.schreck)){T.schreck=0;if(ziel(true))weggelaufen()}
    else if(T.st==='sitz'&&A.d<A.b&&T.t>.7){const w=Math.atan2(T.x-av[0],T.z-av[1]);for(let i=0;i<12;i++){const a=w+rr(-1,1)*(.3+i*.09),q=rr(1.4,2.6),x=T.x+Math.sin(a)*q,z=T.z+Math.cos(a)*q;if(x<203||x>238||z<-20||z>30||!offen(x,z)||!wegFrei(T.x,T.z,x,z,.3))continue;T.tx=x;T.tz=z;T.st='hoppel';T.ph=0;T.t=0;break}}
    else if(T.st==='sitz'&&A.d<A.a&&!T.maenn&&T.t<T.dau-1.6){T.maenn=1;T.t=Math.min(T.t,.3)}}
-  else if(T.st!=='flitz'&&(d<2.9||T.schreck)){T.schreck=0;ziel(true)}
   if(T.st==='hoppel'||T.st==='flitz'){const fl=T.st==='flitz',dx=T.tx-T.x,dz=T.tz-T.z,l=Math.hypot(dx,dz);T.yaw+=winkel(T.yaw,Math.atan2(dx,dz))*Math.min(1,dt*11);T.ph+=dt*(fl?3.3:1.75);const u=T.ph%1,an=fl?.86:.52,b=u<an;if(b&&l>.01){const q=Math.min(l,(fl?7.4:2.7)*dt*gerade(T,dx,dz,.25));T.x+=dx/l*q;T.z+=dz/l*q}const w=b?u/an:1,g=Math.cos(w*PI);y=b?Math.sin(w*PI)*(fl?.34:.24):0;Z.body=[b?-.3*g+.05:0,0,0];Z.head=[b?.2*g:0,0,0];for(const n of['L','R']){Z['legF'+n]=[b?-1*g-.2:0,0,0];Z['legB'+n]=[b?1.1*g+.35:0,0,0];Z['ear'+n]=[fl?-.95:-.35-.15*g,0,0]}if(l<.1){T.st='sitz';T.t=0;T.dau=JZ==='winter'?rr(6,13):rr(3,7);T.maenn=Math.random()<(JZ==='fruehling'?.7:.45)}}
   else{if(T.t>T.dau&&!ziel(false)){T.t=0;T.dau=2}const m=T.maenn&&T.t>.6&&T.t<T.dau-.8;if(m){Z.body=[-.95,0,0];Z.head=[.85,.6*Math.sin(uhr*1.2),0];Z.legBL=[.95,0,0];Z.legBR=[.95,0,0];Z.legFL=[.5,0,0];Z.legFR=[.5,0,0];Z._y=.07}else{Z.head=[.12+.12*Math.sin(uhr*.7),.3*Math.sin(uhr*.5),0];O.head=[.03*Math.sin(uhr*24)*sst(-.2,.3,Math.sin(uhr*1.3)),0,0]}for(const[n,q]of[['L',0],['R',2]])Z['ear'+n]=[.08*Math.sin(uhr*1.1+q)-(d<5?0:.25),(n==='L'?.25:-.25)*Math.sin(uhr*.6+q),0]}
   haltung(T,Z,T.st==='sitz'?7:22,dt,O);stelleHin(T,T.x,y,T.z,T.yaw,T.s)}
@@ -6211,7 +6247,7 @@ const FORST=(()=>{
 
  // jeden Schritt, solange der Wald zu sehen ist
  function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
-  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;if(GAME.admin)scheuTakt(dt,av);uN.value=E.night||0;
+  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;scheuTakt(dt,av);uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
   if(TI.reh)rehLauf(TI.reh,dt,av);if(TI.kitz)rehLauf(TI.kitz,dt,av);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
   if(!LS)return;
@@ -6572,26 +6608,11 @@ function buildPerson(key,props=[]){const L=LOOKS[key],shX=L.shX||.29,bones=perso
  propParts(P,bi,shX);
  return{geo:P.build(),bones}}
 
-/* ---------- HUND (Bello, braun-weißer Mischling) ---------- */
-function buildDog(){const bones=mkBones([['root',null,0,0,0],['body','root',0,.4,-.16],['head','body',0,.52,.2],['earL','head',.13,.7,.3],['earR','head',-.13,.7,.3],
-  ['tail','body',0,.47,-.33],['legFL','body',.085,.34,.17],['legFR','body',-.085,.34,.17],['legBL','body',.085,.34,-.17],['legBR','body',-.085,.34,-.17]]);
- const bi=bones.idx,P=new PB({lo:0,hi:.4}),BR='#9a6a3e',WH='#f4efe6',DK='#6e4a2a';
- P.add(CAP(.17,.32,0,.42,0,PI/2,0,0,12,4),BR,bi.body);P.add(SPH(.14,0,.37,.25,.95,1,.75,12,8),WH,bi.body);P.add(SPH(.12,0,.29,.02,.9,.5,1.55,12,8),WH,bi.body);
- P.add(SPH(.13,.06,.5,-.1,.9,.8,1.2,10,8),DK,bi.body,{k:1.05});
- P.add(SPH(.12,0,.53,.22,1,1.1,1,12,8),BR,bi.head);P.add(SPH(.17,0,.65,.3,1,.92,1,18,12),BR,bi.head);
- P.add(SPH(.09,0,.585,.45,1,.8,1.15,12,8),WH,bi.head);P.add(SPH(.034,0,.615,.555,1.25,.9,1,8,6),'#2a2220',bi.head);
- for(const s of[-1,1]){P.add(SPH(.03,s*.075,.675,.44,1,1.1,.7,8,6),'#1c1614',bi.head,{ao:false});P.add(SPH(.01,s*.075+.01,.688,.464,1,1,1,6,4),'#ffffff',bi.head,{ao:false});
-  P.add(SPH(.12,s*.155,.6,.3,.42,1,.65,10,8,0,0,s*.35),DK,s>0?bi.earL:bi.earR)}
- P.add(CAP(.035,.18,0,.55,-.4,-.75,0,0,6,3),BR,bi.tail);P.add(SPH(.043,0,.63,-.47,1,1,1,8,6),WH,bi.tail);
- for(const n of['legFL','legFR','legBL','legBR']){const b=bones.B[n].userData.w;P.add(CAP(.052,.2,b[0],.2,b[2],0,0,0,8,3),n==='legBL'?DK:BR,bi[n]);P.add(SPH(.062,b[0],.045,b[2]+.025,1,.65,1.25,8,6),WH,bi[n])}
- P.add(TOR(.125,.024,0,.52,.2,1.15,0,0,TAU,18,6),'#c83a32',bi.head);P.add(SPH(.03,0,.43,.29,1,1,.5,6,4),'#e8c23a',bi.head);
- return{geo:P.build(),bones}}
-
-/* ---------- HUNDERASSEN (vorerst nur im Testhof wählbar, später an der Hundehütte) ---------- Form, Farben und Bewegung stehen in hunde.js */
+/* ---------- HUNDERASSEN (Auswahl, sobald die Hundehütte fertig ist) ---------- Form, Farben und Bewegung stehen in hunde.js */
 const HUNDE=HUND.RASSEN;
 // HUNDE IM AUSWAHLFENSTER: ein einziger kleiner Zeichner für alles. hundSchau zeigt den gewählten Hund lebendig, hundBild liefert die kleinen Bilder, hundBildEnde räumt auf
 const HB={r:null,S:null,N:560};
-function hbSzene(k,sex,grob){const s=new THREE.Scene(),d=HUND.baue(k,sex,grob),mt=HUND.material(),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);m.rotation.y=.78;
+function hbSzene(k,sex,grob){const s=new THREE.Scene(),d=HUND.baue(k,sex,grob?1.55:1),mt=HUND.material(),m=new THREE.SkinnedMesh(d.geo,mt),sk=new THREE.Skeleton(d.bones.list);m.add(d.bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);m.rotation.y=.78;
  s.add(new THREE.HemisphereLight(0xfff6e8,0xb79a7a,2.1));const l=new THREE.DirectionalLight(0xfff1da,2.6);l.position.set(-1.6,2.6,2.4);s.add(l);const l2=new THREE.DirectionalLight(0xcfe0ff,.9);l2.position.set(2,1,-1.5);s.add(l2);
  return{key:k+sex,s,m,d,rig:new HUND.Rig(d),c:new THREE.PerspectiveCamera(17,1,.1,30),t:0,akt:null,weg(){d.geo.dispose();mt.dispose();sk.dispose()}}}
 // Kamera so stellen, dass der ganze Hund im Bild ist: rand = Anteil Luft, unten = Höhe der Pfoten im Bild (0..1)
@@ -6605,12 +6626,13 @@ function hundSchau(ziel,k,sex,dt){let S=HB.S;if(!S||S.key!==k+sex){if(S)S.weg();
  S.t+=dt;if(!S.akt&&S.t>4.2){S.t=0;S.n=((S.n==null?-1:S.n)+1)%4;S.akt=['kopfschief','pfote','kopfschief','strecken'][S.n];S.d2=AD[S.akt]||2.4;S.seite=S.n?-1:1}if(S.akt&&S.t>S.d2){S.akt=null;S.t=0}
  S.rig.schritt(Math.min(dt,.05),{art:'steh',blick:-.5,hechel:S.akt?0:1,freude:.55,akt:S.akt,u:S.akt?S.t:0,d:S.d2||1,seite:S.seite});hbMal(S,ziel,HB.N)}
 function hundBildEnde(){if(HB.S){HB.S.weg();HB.S=null}if(HB.r){HB.r.dispose();HB.r.forceContextLoss();HB.r=null}}
-// Hund auf dem Hof austauschen; ohne Rasse kommt der gewohnte Hofhund zurück
-// Ohne fertige Hundehütte gibt es im Testhof keinen Hund
-function hundDa(an){DOG.weg=!an;if(!DOG.H)return;DOG.H.grp.visible=!!an;if(DOG.hit)DOG.hit.position.y=an&&DOG.rig?.42:-50;if(!an){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
-function setHund(k,sex){DOG.weg=false;const H=DOG.H;if(!H)return false;const neu=!!HUNDE[k],d=neu?HUND.baue(k,sex):buildDog(),n=mkSkinned(d.geo,d.bones,1.4,.4),alt=H.mesh;if(neu)n.material=MAT.hund||(MAT.hund=HUND.material(MAT.uRim,MAT.uNight));H.grp.add(n);H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose();H.mesh=n;DOG.B=d.bones.B;if(!neu)DOG.B.head.rotation.order=DOG.B.tail.rotation.order='YXZ';
- DOG.rig=neu?new HUND.Rig(d):null;DOG.akt=null;DOG.g=neu?d.Q.g*1.12:1;DOG.tief=neu?clamp(1.5-(d.M.zb*.6+DOG.rig.sz+DOG.rig.lf*.86)*CFG.scale*DOG.g,.45,1.05):0;H.grp.scale.setScalar(CFG.scale*DOG.g);H.grp.visible=true;if(NA.m){NA.m=null;DOG.state='back'}
- if(neu&&!DOG.hit){const h=DOG.hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.85,10),MAT.hit);h.position.y=.42;H.grp.add(h);try{WORLD.addPickable(h,'hund')}catch(e){}}if(DOG.hit)DOG.hit.position.y=neu?.42:-50;return true}
+// Ohne fertige Hundehütte gibt es keinen Hund
+function hundDa(an){DOG.weg=!an||!DOG.rig;if(!DOG.H)return;DOG.H.grp.visible=!DOG.weg;if(DOG.hit)DOG.hit.position.y=DOG.weg?-50:.42;if(DOG.weg){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
+// Hund auf den Hof holen oder austauschen. HFEIN: im Spiel etwas gröberes Netz als im Auswahlfenster (gut ein Drittel weniger Dreiecke, aus Spielentfernung kein Unterschied)
+let HFEIN=1.42;
+function setHund(k,sex){const H=DOG.H;if(!H||!HUNDE[k])return false;DOG.weg=false;const d=HUND.baue(k,sex,HFEIN),n=mkSkinned(d.geo,d.bones,1.4,.4),alt=H.mesh;n.material=MAT.hund||(MAT.hund=HUND.material(MAT.uRim,MAT.uNight));H.grp.add(n);if(alt){H.grp.remove(alt);alt.geometry.dispose();alt.skeleton.dispose()}H.mesh=n;
+ DOG.rig=new HUND.Rig(d);DOG.akt=null;DOG.g=d.Q.g*1.12;DOG.tief=clamp(1.5-(d.M.zb*.6+DOG.rig.sz+DOG.rig.lf*.86)*CFG.scale*DOG.g,.45,1.05);H.grp.scale.setScalar(CFG.scale*DOG.g);H.grp.visible=true;if(NA.m){NA.m=null;DOG.state='back'}
+ if(!DOG.hit){const h=DOG.hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.85,10),MAT.hit);H.grp.add(h);try{WORLD.addPickable(h,'hund')}catch(e){}}DOG.hit.position.y=.42;return true}
 
 /* ---------- TIERE (InstancedMesh-Teile; Figur schaut nach +z, Boden y = 0) ---------- */
 function henGeos(){const W='#f6f1e6',RD='#d9382e';
@@ -7062,8 +7084,7 @@ function updAvatar(dt){const H=AV.H,m=H.m;
  blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- HUND ---------- */
-const DOG={H:null,B:null,fin:new Float32Array(14),base:new Float32Array(14),bt:new Float32Array(14),ov:new Float32Array(14),ph:0,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,wag:1,g:1};
-const D_BY=0,D_BP=1,D_BR=2,D_HP=3,D_HY=4,D_HR=5,D_EL=6,D_ER=7,D_TW=8,D_TP=9,D_FL=10,D_FR=11,D_BL=12,D_BRL=13;
+const DOG={H:null,weg:true,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,g:1};
 // Herzen beim Streicheln, Erde beim Buddeln
 const FXH={h:null,e:null,L:[]};
 function fxHund(art,n){if(!FXH.h){const mk=(f)=>{const c=document.createElement('canvas');c.width=c.height=64;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),24);m.frustumCulled=false;m.renderOrder=34;m.raycast=()=>{};m.count=0;WORLD.scene.add(m);return m};
@@ -7133,7 +7154,7 @@ function heimHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,p=bettPlatz(2.6),px=p[
   if(DOG.state==='idle'&&DOG.st>3&&!DOG.akt){DOG.state='sit';DOG.st=0}else if(DOG.state==='sit'&&DOG.st>12&&!DOG.akt){DOG.state='lie';DOG.st=0}
   if(HE.t<0&&!DOG.akt){HE.t=rr(4,8);const a=p[2]+rr(-1.2,1.2),r=rr(1.6,3),G=grid('hof'),x=px+Math.sin(a)*r,z=pz+Math.cos(a)*r;if(inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&moverGo(m,x,z,false)){HE.ziel='schnuppern';DOG.state='follow'}}}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false}
-function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,bt=DOG.bt,ov=DOG.ov,b=DOG.base,B=DOG.B;bt.fill(0);ov.fill(0);
+function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw;
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
@@ -7159,32 +7180,7 @@ function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}if(DOG.rig){fxLau
    if(inGrid(G,sx,sz)&&lineCost(G,m.x,m.z,sx,sz,true)>=0){DOG.state='sniff';DOG.sx=sx;DOG.sz=sz;DOG.st=0}}}
  if(DOG.state==='sniff'){DOG.st+=dt;if(DOG.st>5)DOG.state='back'}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);
- if(DOG.rig){poseHund(dt,yaw0);return}
- // Pose
- const sp=m.v,t=clk;DOG.ph+=sp*dt/((sp>3.8?1.1:.62)*S)*TAU;const w=clamp(sp/1.6,0,1),run=sst(3.6,5,sp),s=Math.sin(DOG.ph),c=Math.cos(DOG.ph);
- if(DOG.state==='sit'){bt[D_BY]=-.2;bt[D_BP]=-.6;bt[D_FL]=-.6;bt[D_FR]=-.6;bt[D_BL]=1.35;bt[D_BRL]=1.35;bt[D_HP]=.35;bt[D_TP]=.5}
- if(DOG.state==='lie'){bt[D_BY]=-.25;bt[D_FL]=1.45;bt[D_FR]=1.45;bt[D_BL]=1.3;bt[D_BRL]=1.3;bt[D_HP]=.25;bt[D_HR]=.15;bt[D_TP]=.9}
- // Kleine Einlagen, wenn er wartet: schütteln, zum Spielen auffordern, Schwanz jagen, im Sitzen kratzen
- const ruhig=(DOG.state==='idle'||DOG.state==='sit')&&sp<.2;if(!ruhig)DOG.akt=null;else if(DOG.akt){DOG.at+=dt;if(DOG.at>DOG.ad){DOG.akt=null;DOG.na=rr(4,10);m.tyaw=m.yaw}}
- else if((DOG.na-=dt)<0){DOG.akt=DOG.state==='sit'?'kratzen':['schuetteln','spielen','schwanz'][Math.random()*3|0];DOG.at=0;DOG.ad={kratzen:2.8,schuetteln:1.2,spielen:2.8,schwanz:2.2}[DOG.akt]}
- if(DOG.akt){const u=DOG.at,e=huell(u,DOG.ad,.3);
-  if(DOG.akt==='schuetteln'){ov[D_BR]+=.26*Math.sin(u*32)*e;ov[D_HR]+=.4*Math.sin(u*32+.8)*e;ov[D_EL]+=.9*Math.abs(Math.sin(u*32))*e;ov[D_ER]+=.9*Math.abs(Math.cos(u*32))*e}
-  else if(DOG.akt==='spielen'){bt[D_BP]=.42;bt[D_BY]=-.06;bt[D_FL]=bt[D_FR]=1.35;bt[D_BL]=bt[D_BRL]=.4;bt[D_HP]=-.55;bt[D_TP]=-.5;ov[D_TW]+=.7*Math.sin(u*20)*e;ov[D_BY]+=.03*Math.abs(Math.sin(u*10))*e}
-  else if(DOG.akt==='schwanz'){const d=7.5*e*dt;m.yaw+=d;m.tyaw=m.yaw;DOG.ph+=9*e*dt;const q=Math.sin(DOG.ph);ov[D_FL]+=.5*q*e;ov[D_BRL]+=.5*q*e;ov[D_FR]-=.5*q*e;ov[D_BL]-=.5*q*e;ov[D_HY]+=.9*e;ov[D_BY]+=.05*Math.abs(q)*e;ov[D_TW]-=.6*e}
-  else{ov[D_BL]+=(.35+.32*Math.sin(u*26))*e;ov[D_HR]-=.4*e;ov[D_HP]+=.15*e+.05*Math.sin(u*26)*e;ov[D_BR]+=.1*e}}
- const sniff=DOG.state==='sniff'?1:0;if(sniff){bt[D_HP]=.75;ov[D_HY]+=.25*Math.sin(t*9);ov[D_HP]+=.05*Math.sin(t*23)}
- const trot=w*(1-run),gal=w*run;
- ov[D_FL]+=(s*.6*trot+s*.8*gal);ov[D_BRL]+=(s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);ov[D_FR]+=(-s*.6*trot+s*.8*gal);ov[D_BL]+=(-s*.6*trot+Math.sin(DOG.ph+PI)*.8*gal);
- ov[D_BY]+=Math.abs(c)*.03*trot+Math.abs(c)*.06*gal;ov[D_BP]+=.1*Math.sin(DOG.ph+PI/2)*gal;ov[D_HP]+=.05*c*w;ov[D_EL]+=.25*Math.abs(s)*w;ov[D_ER]+=.25*Math.abs(c)*w;
- // Kopf zur Spielfigur, Schwanz wedeln
- if(!sniff&&w<.5){const rel=wrapA(Math.atan2(A.x-m.x,A.z-m.z)-m.yaw);ov[D_HY]+=clamp(rel,-.8,.8)*(1-w);ov[D_HR]+=.12*Math.sin(t*.7)*(1-w)}
- DOG.wag=damp(DOG.wag,(A.moving||AV.anim?1:.45)+(DOG.state==='lie'?-.35:0),2,dt);ov[D_TW]+=Math.sin(t*(9+4*DOG.wag))*.55*DOG.wag;bt[D_TP]+=-.2*DOG.wag;
- ov[D_EL]+=.08*Math.sin(t*1.3);ov[D_ER]+=.08*Math.sin(t*1.1+1);
- const k=1-Math.exp(-6*dt),f=DOG.fin;for(let i=0;i<14;i++){b[i]+=(bt[i]-b[i])*k;f[i]=b[i]+ov[i]}const R=B.body.userData.rest;
- B.body.position.set(R.x,R.y+f[D_BY],R.z);B.body.rotation.set(f[D_BP],0,f[D_BR]);B.head.rotation.set(f[D_HP],f[D_HY],f[D_HR]);
- B.earL.rotation.z=-f[D_EL];B.earR.rotation.z=f[D_ER];B.tail.rotation.set(f[D_TP],f[D_TW],0);
- B.legFL.rotation.x=-f[D_FL];B.legFR.rotation.x=-f[D_FR];B.legBL.rotation.x=-f[D_BL];B.legBR.rotation.x=-f[D_BRL];
- const gy=gY(m.area,m.x,m.z);DOG.H.grp.position.set(m.x,gy,m.z);DOG.H.grp.rotation.y=m.yaw;blob(m.x,m.z,.5*S*DOG.g,.85*S*DOG.g,m.yaw,gy)}
+ poseHund(dt,yaw0)}
 
 /* ---------- NACHBARN ---------- */
 const NPCS=[],NPCID={};
@@ -7628,8 +7624,7 @@ function init(){try{
  mkMaterials();initMarks();
  // Spielfigur + Hund
  AV.H=mkHuman('du',['basket','axe','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
- const d=buildDog(),dm=mkSkinned(d.geo,d.bones,1.2,.4),dg=new THREE.Group();dg.add(dm);dg.scale.setScalar(CFG.scale);WORLD.scene.add(dg);d.bones.B.head.rotation.order='YXZ';d.bones.B.tail.rotation.order='YXZ';
- DOG.H={grp:dg,mesh:dm,m:mkMover('hof',0,0,5)};DOG.B=d.bones.B;
+ const dg=new THREE.Group();dg.scale.setScalar(CFG.scale);dg.visible=false;WORLD.scene.add(dg);DOG.H={grp:dg,mesh:null,m:mkMover('hof',0,0,5)};   // der Hund kommt mit der Hundehütte (setHund)
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
  // Nachbarn
  const list=(DATA.npcs||[]).map(n=>n.id).filter(id=>LOOKS[id]&&!LOOKS[id].bike);for(const id of['alfons','gisela','ludger'])if(list.indexOf(id)<0)list.push(id);
@@ -7704,7 +7699,7 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{haende,hundWo,hundIst:()=>NA.wo,JAET,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{haende,hundWo,hundIst:()=>NA.wo,JAET,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
 
 /* ==== src/game.js ==== */
@@ -7809,12 +7804,12 @@ const GAME=(()=>{
   return{coins:Math.round(c*1.6)+2,xp:Math.round(x*1.2)+1,hearts:k>1?2:1}}
  function makeOrder(s,slot,from,items){const r=reward(items),n=NPC(from);if(S&&s===S){const f=(invEff('pay')||1)*(fremdEff('orderTaler')||1)*((from==='aenne'&&projDone('baeckerei'))||(from==='jupp'&&projDone('kneipe'))?1.25:1);r.coins=Math.round(r.coins*f)}
   return{id:'a'+(s.seq++),slot,from,items,coins:r.coins,xp:r.xp,hearts:r.hearts,note:pick(n.notes)}}
- function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t-CORE.VORLAUF,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,eAt:t,
+ function newGame(t){const s={v:VER,savedAt:0,played:false,epoch:t-CORE.VORLAUF,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,
    inv:Object.assign({},DATA.start.inv),obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},daily:null,stats:{},tips:{},tipOff:false,area:'hof',seq:1};
   for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
   return fix(s)}
  function fix(s){const t=now();
-  const d={lv:1,xp:0,coins:0,energy:0,eAt:t,inv:{},obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},stats:{},tips:{},tipOff:false,area:'hof',seq:1,played:false,savedAt:0,epoch:t,last:t};
+  const d={lv:1,xp:0,coins:0,energy:0,inv:{},obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},stats:{},tips:{},tipOff:false,area:'hof',seq:1,played:false,savedAt:0,epoch:t,last:t};
   for(const k in d)if(s[k]===undefined||s[k]===null)s[k]=d[k];
   if(s.daily===undefined)s.daily=null;
   s.placed=s.placed.filter(p=>p&&SHOP[p.key]);for(const p of s.placed){p.rot=ROT(p.rot);const n=+String(p.id).slice(1);if(n>=s.pseq)s.pseq=n+1}
@@ -7833,6 +7828,10 @@ const GAME=(()=>{
   // Umstellung 23.12.2026: Bäume und Sträucher haben keine Stufen mehr. Wer schon ausgebaut hat, bekommt seine Taler zurück
   if(!s.baumNeu){s.baumNeu=1;const ty={};for(const o of LAYOUT.objects)ty[o.id]=o.type;for(const p of s.placed)ty[p.id]=SHOP[p.key].type;
    for(const id in ty){const B=DATA.baumStufen[ty[id]],a=s.obj[id];if(!B||!a)continue;const st=Math.max(a.stars||1,a.up||1);for(let i=1;i<st;i++)s.coins+=B[i-1]||0;a.stars=1;a.up=0;delete a.ub;delete a.ue}}
+  // Hund: {k:Rasse, s:'m'|'w', n:Name, wo:'' mitkommen | 'heim' | 'frei'}. waldV = Vertrauen der Waldtiere (0..1)
+  if(s.hund===undefined)s.hund=null;if(s.waldV==null)s.waldV=0;
+  // Umstellung 23.12.2026: Die Hundehütte ist ein festes Gebäude. Im Testhof ist sie auf dem aufgeräumten Hof schon fertig
+  if(!s.huetteNeu){s.huetteNeu=1;if(s.ansicht&&s.ansicht.k!=='w')s.obj.hundehuette.st='ok'}
   while(s.stall.length<DATA.types.stand.slots[0])s.stall.push(null);
   if(!s.story)s.story={seen:{},task:null,chapter:null};if(!s.proj)s.proj={};if(!s.invest)s.invest={};if(s.mayor===undefined)s.mayor=null;
   brettSync(s,t);
@@ -7851,7 +7850,7 @@ const GAME=(()=>{
   a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
   return s}
  function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
- function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=eMax();S.eAt=now();S.gems=9999}
+ function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=eMax();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
@@ -7880,7 +7879,7 @@ const GAME=(()=>{
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
-  S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill()}
+  S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now());if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
   CORE.setEpoch(S.epoch);buildObjs();
   const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
   tick(true);                                                     // Offline-Fortschritt nachrechnen
@@ -7895,7 +7894,7 @@ const GAME=(()=>{
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
   return S}
- function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;if(ADMIN&&S&&S.ansicht){const L=S.ansicht[WILD?'n':'w']||[];s.ansicht[WILD?'n':'w']=L;s.pseq=S.pseq;for(const p of L)if(S.obj[p.id])s.obj[p.id]=S.obj[p.id]}adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
+ function reset(){const s=ADMIN?adminGame(now()):newGame(now());s.played=true;if(ADMIN&&S)s.hund=S.hund;if(ADMIN&&S&&S.ansicht){const L=S.ansicht[WILD?'n':'w']||[];s.ansicht[WILD?'n':'w']=L;s.pseq=S.pseq;for(const p of L)if(S.obj[p.id])s.obj[p.id]=S.obj[p.id]}adopt(s);if(ADMIN)adminFill();save();toast(ADMIN?'Der Testhof ist wieder leer.':'Neues Spiel gestartet. Viel Freude auf dem Hof!')}
  // Gebiet der Spielfigur nach dem Laden wiederherstellen (erst im ersten update(), dann sind CHARS und WORLD bereit)
  function restoreArea(){restored=true;const a=S.area||'hof';if(!LAYOUT.areas[a])return;const p=apos();if(p&&p.area===a)return;
   const tr=LAYOUT.travel.find(x=>x.to===a),pt=tr?tr.arrive:(LAYOUT.areas[a].spawn||LAYOUT.areas[a].cam);
@@ -7909,17 +7908,16 @@ const GAME=(()=>{
  function isDay(t){const h=CORE.time(t).h;return h>=6&&h<22}
  // Höchste Energie: steigt mit jeder Stufe vom Kotten
  function eMax(){const a=S&&S.obj&&S.obj.haus,E=DATA.types.haus.energie;return a&&a.st==='ok'?E[CORE.clamp((a.stars||1),1,E.length)-1]:DATA.energy.max}
- function regen(t){const R=DATA.energy.regen*1000,M=eMax();
-  if(S.energy>=M){S.eAt=t;return false}
-  const n=Math.floor((t-S.eAt)/R);if(n<=0)return false;
-  S.energy=Math.min(M,S.energy+n);S.eAt=S.energy>=M?t:S.eAt+n*R;return true}
- function spend(e){if(!e)return;const M=eMax(),was=S.energy>=M;S.energy-=e;if(was&&S.energy<M)S.eAt=now();emit('energy')}
+ // Von selbst lädt nichts nach (Wunsch vom 23.12.2026). Nur wer weg war und dabei eine Nacht verpasst hat (6 Uhr früh), ist ausgeschlafen
+ function ausgeschlafen(t){const M=eMax(),tag=q=>Math.floor((CORE.time(q).abs-DATA.village.sleep.to*60)/1440);
+  if(!S.last||t-S.last<6e4||S.energy>=M||tag(t)<=tag(S.last))return false;S.energy=M;return true}
+ function spend(e){if(!e)return;S.energy-=e;emit('energy')}
  function tick(quiet){if(!S)return;const t=now();adminFill();
   if(CORE.time(t).season==='winter')for(const o of OBJS)if(RUHT[o.type]&&o.state==='ok'&&S.obj[o.id])S.obj[o.id].t0=t;
   // Wunsch von Bastian: Während das Spiel zu ist (Lücke > 15 min), vergehen Wahlkampf und Amtszeit nur mit Viertel-Tempo.
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
-  if(regen(t)&&!quiet)emit('energy');
+  if(ausgeschlafen(t)&&!quiet)emit('energy');
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
   if(!quiet){repairTick(t);villageTick(t);visitTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
@@ -8010,6 +8008,7 @@ const GAME=(()=>{
    case'lager':{const c=cap();return c.used>=c.max?{icon:'lager',text:'voll',ready:false}:null}
    default:
     if(o.type==='brett')return S.orders.some(r=>r&&r.from&&!missing(r.items))?{icon:'auftrag',text:null,ready:true}:null;
+    if(o.type==='hundehuette')return S.hund?null:{icon:'pfote',text:null,ready:true};
     if(o.type==='stand')return S.stall.some(x=>x&&x.sold)?{icon:'taler',text:null,ready:true}:null;
     return null}}
  function refresh(id,quiet){if(!S)return;const t=now();
@@ -8026,7 +8025,7 @@ const GAME=(()=>{
   if(S.lv<R.lv)return{ok:false,msg:`${title(o)} kannst du ab Level ${R.lv} reparieren.`,why:'Ab Level '+R.lv};
   if(S.coins<R.taler)return{ok:false,msg:`Dafür fehlen dir ${R.taler-S.coins} Taler.`,why:'Zu wenig Taler'};
   const m=missing(R.items);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Material fehlt'};
-  const pe=pending?pendE():0;if(R.energy&&S.energy-pe<R.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Sie lädt alle 90 Sekunden um 1 nach.',why:'Zu wenig Energie'};
+  const pe=pending?pendE():0;if(R.energy&&S.energy-pe<R.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Wenn du schläfst, ist sie morgens wieder voll.',why:'Zu wenig Energie'};
   return{ok:true}}
  function repairInfo(o){const R=REP(o);if(!R)return null;const reqs=[{label:'Level '+R.lv,done:S.lv>=R.lv}];
   for(const k in R.items)reqs.push({label:`${qty(k,R.items[k])} (${Math.min(have(k),R.items[k])}/${R.items[k]})`,done:have(k)>=R.items[k]});
@@ -8086,7 +8085,7 @@ const GAME=(()=>{
     return Object.keys(DATA.recipes).map(k=>{const r=DATA.recipes[k];
      return{key:'backen:'+k,label:r.name+' backen',job:r.name+' backen',kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
    case'lager':return[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}];
-   case'info':{const xa=extActions(o);if(xa)return xa;return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':'Stand öffnen',panel:T.panel}]:[]}
+   case'info':{const xa=extActions(o);if(xa)return xa;if(o.type==='hundehuette')return S.hund?[]:[{key:'hund',label:'Hund aussuchen',panel:'hund'}];return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':'Stand öffnen',panel:T.panel}]:[]}
    case'weg':return[{key:'reisen',label:o.to==='wald'?'Ins Geisterholz gehen':'Zurück zum Hof',job:o.to==='wald'?'Ins Geisterholz':'Zurück zum Hof',kind:'reisen',energy:0,n:0,icon:'weg'}];
    default:return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':'Stand öffnen',panel:T.panel}]:[]}}
  function npcActions(id){const n=NPC(id);return[
@@ -8125,7 +8124,7 @@ const GAME=(()=>{
     const m=missing(r.in);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Zutaten fehlen'};break}
    case'holen':if(ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};break}
   const pe=atWork?0:pendE(),py=atWork?0:pendY();
-  if(j.energy&&S.energy-pe<j.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Sie lädt alle 90 Sekunden um 1 nach.',why:'Zu wenig Energie'};
+  if(j.energy&&S.energy-pe<j.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Wenn du schläfst, ist sie morgens wieder voll.',why:'Zu wenig Energie'};
   const need=j.kind==='tier'?1:(j.n||0);
   if(need&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
   return{ok:true}}
@@ -8600,12 +8599,13 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(S.mayor){const di=CORE.time(t).dayIndex;if(S.kasseDay==null)S.kasseDay=di;if(di>S.kasseDay){const K=DATA.village.kasse,days=Math.min(7,di-S.kasseDay),pay=(K.base+K.per*investCount())*days;
    S.kasseDay=di;S.coins+=pay;emit('coins');toast(`Gemeindekasse: +${pay} Taler für Hövelkamp-Arbeit.`);markDirty()}}}
  // Schlafen (21–6 Uhr) – Sprung über CORE.offset, die Zeit zählt für alles mit
- function canSleep(j){if(!S)return{ok:false,why:'Einen Moment noch …'};const h=OBJ.haus;if(!h||h.state!=='ok')return{ok:false,why:'Der Kotten muss erst repariert werden.'};
-  const c=CORE.time(),V=DATA.village.sleep;if(!(c.h>=V.from||c.h<V.to))return{ok:false,why:`Schlafen geht erst ab ${V.from} Uhr.`};
+ function canSleep(j){if(!S)return{ok:false,why:'Einen Moment noch …'};const c=CORE.time(),V=DATA.village.sleep;if(!(c.h>=V.from||c.h<V.to))return{ok:false,why:`Schlafen geht erst ab ${V.from} Uhr.`};
   if(G.queue.some(q=>q!==j&&q.kind!=='schlafen'))return{ok:false,why:'Erst die Warteschlange abarbeiten.'};return{ok:true,why:null}}
- function goSleep(){const c=canSleep(null);if(!c.ok)return{ok:false,msg:c.why};if(G.queue.some(q=>q.kind==='schlafen'))return{ok:true,msg:'Unterwegs ins Bett'};return enqueue('haus','schlafen')}
+ function goSleep(){const c=canSleep(null);if(!c.ok)return{ok:false,msg:c.why};if(G.queue.some(q=>q.kind==='schlafen'))return{ok:true,msg:'Unterwegs ins Bett'};
+  if(!okState(OBJ.haus)){doSleep();return{ok:true,msg:'Gute Nacht'}}   // solange der Kotten kaputt ist, geht es ohne Umweg
+  return enqueue('haus','schlafen')}
  function doSleep(){const from=now(),t=CORE.time(),to6=DATA.village.sleep.to*60;let d=((to6-t.abs%1440)%1440+1440)%1440;if(d<1)d=1440;
-  CORE.offset+=d/CORE.SPEED*1000;S.off=CORE.offset;S.energy=Math.max(S.energy,eMax());S.eAt=now();count('schlafen',1);
+  CORE.offset+=d/CORE.SPEED*1000;S.off=CORE.offset;S.energy=Math.max(S.energy,eMax());count('schlafen',1);
   emit('sleep',{from,to:now()});emit('energy');tick(false);toast('Guten Morgen! Du hast gut geschlafen – die Energie ist voll.');markDirty();save()}
  // Feste Dorf-Objekte: zusätzliche Felder für view(), Marker, Aktionen
  function extView(o){switch(o.type){case'baeckerei':case'kneipe':{const p=project(o.type);return p?{project:p.state,open:p.done}:null}
@@ -8850,6 +8850,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='stand'){const sl=S.stall,u=sl.filter(Boolean).length,v=sl.filter(x=>x&&x.sold).length;
      c.status=v?(v===1?'Etwas wurde verkauft – hol dir die Taler ab!':`${v}-mal verkauft – hol dir die Taler ab!`):u?`${u} von ${sl.length} Plätzen belegt`:'Der Stand ist leer. Stell etwas zum Verkauf hin!'}
     else if(o.type==='haus'){const night=CORE.time(t).isNight;c.sleep=canSleep(null);c.status=night?'Die Fenster leuchten warm. Drinnen knistert der Ofen.':['Klein, aber dein: eine schlichte Holzkate.','Ein gemütliches Holzhaus mit rotem Dach.','Dein Kotten mit grünem Deelentor – wieder wie neu.','Mit Anbau und Gauben ist jetzt richtig Platz.','Der schönste Kotten weit und breit.'][(s.stars||1)-1]+` Höchste Energie: ${eMax()}.`}
+    else if(o.type==='hundehuette'){const h=S.hund;if(!h)c.status='Noch steht sie leer. Wer soll hier einziehen?';else{const w=h.wo||'';c.status=typeof CHARS!=='undefined'&&CHARS.hundNacht==='drin'?h.n+' schläft gerade.':w==='heim'?h.n+' ist zu Hause und passt auf den Hof auf.':w==='frei'?h.n+' streift über den Hof und kommt abends von selbst nach Hause.':h.n+' begleitet dich überallhin. Nachts schläft '+h.n+' in der Hütte.';
+      c.wahl={titel:`Was soll ${h.n} machen?`,an:w,L:[['','Mitkommen','i-fuss'],['heim','Zu Hause bleiben','i-haus'],['frei','Frei herumlaufen','i-pfote']]}}}
     else if(o.type==='bruecke')c.status='Die Brücke trägt wieder – hier kommst du trockenen Fußes über den Bach.';
     else if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);c.project=p;c.sub=p.text||c.sub;
      c.status=p.done?(p.text||'Wieder geöffnet!'):p.state==='bau'?`${p.text} – noch ${fmt(p.left)}`:p.locked?`Dorfprojekt: ${p.why}.`:'Dorfprojekt: '+(p.desc||'Hilf beim Wiederaufbau.');
@@ -8893,15 +8895,18 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const s=S.obj[o.id],v=t-1000;S.gems-=n;/* eine Sekunde Vorsprung: Bei angehaltener Uhr (Testhof) springt die Zeit je Bild ein paar Tausendstel zurück, sonst blieb es bei „1 s“ stehen */if(w[0]==='bau')s.be=v;else if(w[0]==='grow')s.t0=v-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=v;else if(w[0]==='up')s.ue=v;
   emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
  function gemEnergy(){if(!S)return{ok:false};const M=eMax();if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
-  S.gems-=GEM.energy;S.energy=M;S.eAt=now();emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
+  S.gems-=GEM.energy;S.energy=M;emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
  function gemPrice(k,n){const it=DATA.items[k];if(!it)return 0;return Math.max(1,Math.ceil((it.price?it.price[1]:10)*(n||1)/GEM.talerPerGem))}
  function gemBuy(k,n){n=Math.max(1,n|0);if(!S||!DATA.items[k])return{ok:false};const c=gemPrice(k,n),cp=cap();if(cp.used+n>cp.max)return{ok:false,msg:'Dafür ist in der Scheune kein Platz.'};
   if(gems()<c)return{ok:false,msg:`Dafür brauchst du ${c} Diamanten.`};S.gems-=c;S.inv[k]=(S.inv[k]||0)+n;emit('gems');emit('inv');refreshAll(false);markDirty();save();return{ok:true,msg:'Gekauft!',gems:c}}
  // Karte um die Diamanten-Aktion ergänzen
  function cardG(id){const c=card(id);if(!c||isNpc(id))return c;const n=gemCost(id);if(n>0){c.actions=(c.actions||[]).concat([{key:'gem:skip',label:'Sofort fertig',gem:n,kind:'gem',icon:'diamant',enabled:gems()>=n,why:gems()>=n?'':'Zu wenig Diamanten',need:{energy:0,items:{}},get:null}])}return c}
  function hud(){if(!S)return null;const c=cap(),M=eMax();
-  return{energy:S.energy,energyMax:M,energyNext:S.energy>=M?0:Math.max(0,Math.ceil((DATA.energy.regen*1000-(now()-S.eAt))/1000)),coins:S.coins,gems:gems(),lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
- function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax,next:h.energyNext}:null}
+  return{energy:S.energy,energyMax:M,coins:S.coins,gems:gems(),lv:S.lv,xp:S.xp,xpNeed:xpNeed(S.lv),used:c.used,max:c.max}}
+ // Hund: ohne Angabe lesen, sonst einziehen lassen bzw. ändern (beim ersten Mal zählt es für die Geschichte)
+ function hund(d){if(d&&S){const neu=!S.hund;S.hund=Object.assign({wo:''},S.hund,d);if(neu)count('hund',1);refresh('hundehuette',false);markDirty();save()}return S&&S.hund}
+ const waldV=v=>{if(v!=null&&S){S.waldV=CORE.clamp(v,0,1);markDirty()}return S?S.waldV:0};
+ function energyInfo(){const h=hud();return h?{cur:h.energy,max:h.energyMax}:null}
 
  /* ---------- TESTHILFEN ---------- */
  // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
@@ -8915,8 +8920,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reif(){dev.ripeAll();tick(false)},leer(){reset()},
   // Stufe eines Gebäudes rauf oder runter, Tier wieder wegnehmen (nur Testhof)
   // Unter Stufe 1 liegt bei Kotten, Scheune, Hofstand und Angelsteg die Ruine
-  ruinBar(id){const o=O(id);return!!(ADMIN&&o&&o.ruin&&maxSt(o))},
-  stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o))return{ok:false};const s=S.obj[id];
+  ruinBar(id){const o=O(id);return!!(ADMIN&&o&&o.ruin&&(maxSt(o)||o.type==='hundehuette'))},
+  stufe(id,d){const o=O(id);if(!ADMIN||!o||!maxSt(o)&&o.type!=='hundehuette')return{ok:false};const s=S.obj[id];
    if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
    if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
   // Im verlassenen Hof wieder alles wie am ersten Tag: Ruinen, Stufe 1
@@ -8927,14 +8932,14 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht
  const FREI=[[13.5,18,-20.5,-13.8],[19.4,26.8,-13,-9]].concat(LAYOUT.frei.map(r=>[r.x0,r.x1,r.z0,r.z1])),inFrei=o=>o.area==='hof'&&FREI.some(r=>o.x+o.w/2>r[0]&&o.x-o.w/2<r[1]&&o.z+o.d/2>r[2]&&o.z-o.d/2<r[3]);
- function rueck(){if(S.fuss2&&S.platz4)return;const tier=!S.fuss2;S.fuss2=S.platz4=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
+ function rueck(){if(S.fuss2&&S.platz5)return;const tier=!S.fuss2;S.fuss2=S.platz5=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
   if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Die Gebäude brauchen jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
   setLevel(n){n=CORE.clamp(Math.floor(n),1,DATA.maxLv);while(S.lv<n){S.lv++;unlock(S.lv)}if(n<S.lv)S.lv=n;S.xp=0;emit('xp');emit('orders');refreshAll(false);markDirty()},
   ripeAll(){const t=now();for(const o of OBJS){const T=TY(o),s=S.obj[o.id];if(T.kind==='grow')s.t0=0;if(T.kind==='tier'){s.ready=tierMax(o);s.acc=0;s.last=t}if(T.kind==='ofen'&&s.rec)s.end=t-1000}
    refreshAll(false)},
-  repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-2000;s.be=t-1000}tick(false)},
+  repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-2000;s.be=t-1000;syncState(o)}tick(false)},
   finishBuild(){const t=now()-1000;for(const k in ADM_UP)delete ADM_UP[k];for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
   sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
   noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
@@ -8943,7 +8948,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   mayor(){becomeMayor()},
   campaignEnd(){const e=elS();if(e.phase==='wahlkampf')e.camp=dayNow()-EL().campaign;tick(false)},
   termEnd(){const e=elS();if(e.phase==='amt')e.term=dayNow()-EL().term;if(e.phase==='fremd')e.fremd.until=dayNow();tick(false)},
-  energy(n){S.energy=n;S.eAt=now();emit('energy')},
+  energy(n){S.energy=n;emit('energy')},
   coins(n){S.coins=n;emit('coins')},
   xp(n,ort){addXp(n,ort)},
   sellAll(){for(const x of S.stall)if(x&&!x.sold)x.sell=0;tick(false)},
@@ -8956,7 +8961,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,footprint,canPlace,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,energyInfo,xpNeed,levelNeu,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/ui.js ==== */
@@ -8973,8 +8978,8 @@ const UI=(()=>{
  /* ---------- HILFEN ---------- */
  const has=(o,f)=>!!o&&typeof o[f]==='function';
  function call(o,f,...a){if(!has(o,f))return undefined;try{return o[f](...a)}catch(e){console.error('UI →',f,e);return undefined}}
- // Bauten, die es bisher nur im Testhof gibt: Hundehütte, Brunnen, kaputtes Beet
- const TB={hundehuette:['Hundehütte','i-pfote'],brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={hundehuette:'huette',brunnen:'brunnen',beet:'beet'};
+ // Bauten, die es bisher nur im Testhof gibt: Brunnen, kaputtes Beet
+ const TB={brunnen:['Brunnen','i-brunnen'],beet:['Altes Beet','feld']},TBF={brunnen:'brunnen',beet:'beet'};
  const G=(f,...a)=>TB[a[0]]?(f==='card'?tbCard(a[0]):f==='view'?{state:'ok'}:null):call(GAME,f,...a);
  const W=(f,...a)=>call(WORLD,f,...a);
  const pick=(...a)=>{for(const v of a)if(v!==undefined&&v!==null&&v!==''&&!(typeof v==='number'&&isNaN(v)))return v;return undefined};
@@ -8996,7 +9001,7 @@ const UI=(()=>{
  function itemName(k,n){const it=DATA.items&&DATA.items[k];if(it){if(n===1&&it.one)return it.one;return it.name||k}
   const S={taler:'Taler',energie:'Energie',xp:'Erfahrung',herz:'Herz'};return S[k]||(k?k[0].toUpperCase()+k.slice(1):'')}
  const NPCN=id=>{const n=(G('npcs')||[]).find(x=>x.id===id)||(DATA.npcs||[]).find(x=>x.id===id);return n};
- function hud(){const h=G('hud');if(h)return{en:+h.energy||0,enMax:+h.energyMax||70,coins:+h.coins||0,lv:+h.lv||1,xp:+h.xp||0,need:+h.xpNeed||1,used:+pick(h.used,0),max:+pick(h.max,100),next:h.energyNext};
+ function hud(){const h=G('hud');if(h)return{en:+h.energy||0,enMax:+h.energyMax||70,coins:+h.coins||0,lv:+h.lv||1,xp:+h.xp||0,need:+h.xpNeed||1,used:+pick(h.used,0),max:+pick(h.max,100)};
   const s=GAME.S||{},c=G('cap')||{used:0,max:100};return{en:+pick(s.energy,0),enMax:70,coins:+pick(s.coins,0),lv:+pick(s.lv,1),xp:+pick(s.xp,0),need:+pick(G('xpNeed',s.lv),10),used:c.used,max:c.max}}
  // Objekte: Runde 4 liefert GAME.objects() (feste + platzierte, stabile JS-Objekte); sonst LAYOUT.objects
  const OB={map:null};
@@ -9113,29 +9118,27 @@ const UI=(()=>{
  /* ---------- LADEBILDSCHIRM ---------- */
  const TIPS=['Felder wachsen nach der Ernte von selbst wieder nach.','Nachts schlafen Hühner und Kühe – morgens geht’s weiter.',
   'Ein Pättken ist im Münsterland ein schmaler Sandweg.','Tippe auf ein Objekt und leg die Arbeit in die Warteschlange.',
-  'Energie lädt langsam von selbst wieder auf.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
+  'Nach einer Nacht im Bett ist deine Energie wieder voll.','Deine Nachbarn freuen sich über Geschenke – vor allem über ihre Lieblingswaren.',
   'Am Hofstand an der Landstraße halten Reisende und kaufen ein.','Im Geisterholz gibt es Pilze, Holz und Brombeeren.'];
  // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
  function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
-  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
+  const n=GAME.peek&&GAME.peek('normal'),a=GAME.peek&&GAME.peek('admin');if(n)$('lp-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
   w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel']];let admAsk=0;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="hund">Hund aussuchen</button><button type="button" class="btn-c" data-ad="hundalt">Kein Hund</button></div>`+row('Hundehütte','huette',[['1','Ruine'],['2','Baustelle'],['3','Fertig'],['0','Weg']],String(WORLD.huette()))+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
+  $('adm').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;leisteInit();body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
-  b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});hdSetz();
+  b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
    if(k==='zu'){b.click();return}
    if(k==='hund'){b.click();openWin('hund');return}
-   if(k==='huette'){store.set('hof2-testhuette',+v);WORLD.huette(+v);hdSetz();if(+v){const[x,z]=WORLD.huetteOrt;if(WORLD.area!=='hof')toast('Die Hundehütte steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(x,z)}else WORLD.focus(x-1,z+2)}if(!p.hidden)admRender();return}
    if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
    if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
-   if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testhuette',1);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testhuette','hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
-   if(k==='hundalt'){store.set(HDL,null);hdSetz();return}
+   if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
    if(k==='wahl'){GAME.save();location.href=location.pathname;return}
    if(k.startsWith('tier:')){if(!CHARS.vorfuehren(k.slice(5),v))q.textContent='Keine wachen Tiere hier';return}
@@ -9156,12 +9159,12 @@ const UI=(()=>{
  function setW(id,p){const v=(clamp(p,0,1)*100).toFixed(1)+'%';if(H[id+'%']===v)return;H[id+'%']=v;const e=$(id);if(e)e.style.width=v}
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();
-  setTxt('en-txt',fmtN(d.en)+'/'+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',(LEI?'':'Lv ')+q.lv);if(LEI)setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+'/'+fmtN(q.need)+' XP');setW('xp-fill',LEI&&voll(q.lv)?1:q.xp/Math.max(1,q.need))}
+  setTxt('en-txt',fmtN(d.en)+(LEI?' / ':'/')+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
+  setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',(LEI?'':'Lv ')+q.lv);if(LEI)setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',LEI&&voll(q.lv)?1:q.xp/Math.max(1,q.need))}
   setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);if(LEI)leisteTick(t,w);else setTxt('clk-year','Jahr '+t.year);
-  setTxt('clk-date',LEI&&innerWidth<481?t.dateLabel:t.dateLabel+' · '+((CORE.WEATHER_NAME&&CORE.WEATHER_NAME[w])||w));
+  setTxt('clk-date',LEI?t.dateLabel:t.dateLabel+' · '+((CORE.WEATHER_NAME&&CORE.WEATHER_NAME[w])||w));
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
  const wetIc=(w,t)=>t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
  // Tagesaufgaben-Fähnchen
@@ -9325,7 +9328,7 @@ const UI=(()=>{
 
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
   if(id.startsWith('hi:')){if(!ED.on)rmAuf(id);return}rmZu();
-  if(TB[id]&&ED.on){toast(id==='hundehuette'?'Die Hundehütte bleibt neben dem Haus stehen.':'Das bleibt hier stehen.');return}
+  if(TB[id]&&ED.on){toast('Das bleibt hier stehen.');return}
   if(id==='brunnen'&&WORLD.brunnen()===3)WORLD.brunnenTipp();   // der Eimer geht hinunter und kommt voll wieder hoch, dazu öffnet sich die Karte
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
   const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';
@@ -9520,23 +9523,20 @@ const UI=(()=>{
    body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
  // Karten der neuen Bauten (vorerst nur im Testhof). Im richtigen Spiel steht hier nur der kleine Text; alles mit „(Test)“ gibt es nur im Testhof
  function tbCard(id){const n=WORLD[TBF[id]]();if(!GAME.admin||!n)return null;let s;
-  if(id==='hundehuette'){const d=store.get(HDL,null),da=d&&HD[d.k],na=(d&&d.n)||'Dein Hund',w=CHARS.hundNacht;s=n===1?'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.':n===2?'Hier wird gerade gebaut.':!da?'Noch steht sie leer.':w==='drin'?na+' schläft gerade.':HWO(d)==='heim'?na+' ist zu Hause und passt auf den Hof auf.':HWO(d)==='frei'?na+' streift über den Hof und kommt abends von selbst nach Hause.':na+' begleitet dich überallhin. Nachts schläft '+na+' in der Hütte.'}
-  else if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
+  if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
   else s=n===1?'Der Rahmen ist zerbrochen, überall wächst Unkraut. Repariert wird daraus dein erstes Feld.':'Hier wird gerade repariert.';
-  const hd=id==='hundehuette'&&n===3&&store.get(HDL,null);
-  return{id,state:'ok',title:TB[id][0],status:s,wahl:hd?{titel:`Was soll ${hd.n} machen?`,an:HWO(hd),L:[['','Mitkommen','i-fuss'],['heim','Zu Hause bleiben','i-haus'],['frei','Frei herumlaufen','i-pfote']]}:null,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='hundehuette'&&n===3?[{key:'tb:hund',label:store.get(HDL,null)?'Anderen Hund aussuchen (Test)':'Hund aussuchen (Test)',icon:'i-pfote'}]:[]).concat(id==='brunnen'&&n===3?[{key:'tb:eimer',label:'Eimer hochholen',icon:'i-hand'}]:[])}}
- function hundWahl(wo){const d=store.get(HDL,null);if(!d||HWO(d)===wo)return;const{heim,...r}=d;store.set(HDL,{...r,wo});CHARS.hundWo(wo);
+  return{id,state:'ok',title:TB[id][0],status:s,actions:(n<3?[{key:'tb:'+(n+1),label:n===1?'Reparieren (Test)':'Fertig bauen (Test)',icon:'i-hammer'}]:[]).concat(id==='brunnen'&&n===3?[{key:'tb:eimer',label:'Eimer hochholen',icon:'i-hand'}]:[])}}
+ function hundWahl(wo){const d=G('hund');if(!d||(d.wo||'')===wo)return;GAME.hund({wo});CHARS.hundWo(wo);
   toast(wo==='heim'?d.n+' bleibt zu Hause.':wo==='frei'?d.n+' läuft jetzt frei auf dem Hof herum.':d.n+' kommt wieder mit!','i-pfote')}
- function tbDo(id,k){if(k==='tb:hund'){openWin('hund');return}
-  if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbBau(id,+k.slice(3))}
+ function tbDo(id,k){if(k==='tb:eimer'){WORLD.brunnenTipp();return}tbBau(id,+k.slice(3))}
  // Reparieren: erst hämmert die Figur, dann steht die Baustelle. „Fertig bauen“: steht in einer Sternenwolke da
  async function tbBau(id,n){closeCard();const o=WORLD.bauOrt(id);if(n===2){if(await hammern('hof',{...o,id})||WORLD[TBF[id]]()===1)tbSetz(id,2);return}
-  if(WORLD[TBF[id]]()===2){tbSetz(id,3);CORE.emit('ausbau',{id,fertig:true,ort:o});GAME.adminDo.xp(10,[o.x,1.6,o.z]);if(id==='hundehuette'&&!store.get(HDL,null))setTimeout(()=>{if(!WN)openWin('hund')},1100)}}
- // hingehen und mit dem Holzhammer arbeiten: für Hundehütte, Brunnen und Beet, die es bisher nur im Testhof gibt
+  if(WORLD[TBF[id]]()===2){tbSetz(id,3);CORE.emit('ausbau',{id,fertig:true,ort:o});GAME.adminDo.xp(10,[o.x,1.6,o.z]);}}
+ // hingehen und mit dem Holzhammer arbeiten: für Brunnen und Beet, die es bisher nur im Testhof gibt
  async function hammern(area,o){if(!GAME.admin||RW.id||(GAME.queue&&GAME.queue.length)||CHARS.ort()[2]!==area)return false;const P=CHARS.hammerPlatz(o);if(!P)return false;
   if(P.sprung){CHARS.plopp(P.x,P.z,o.x,o.z);await warte(460)}else await CHARS.avatarGo(area,P.x,P.z);const d=CHARS.ort();if(d[2]!==area||Math.hypot(d[0]-P.x,d[1]-P.z)>1.2)return false;
   const ok=await CHARS.avatarDo('bauen',3.7);if(ok)await CHARS.hammerZurueck();return ok}
- function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(id==='hundehuette')hdSetz();if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
+ function tbSetz(id,n){store.set('hof2-test'+TBF[id],n);const o=WORLD.bauOrt(id);if(id==='beet'){WORLD.beet(n===3?0:n);GAME.adminDo.beet(n===3,o.x,o.z)}else WORLD[TBF[id]](n);if(typeof LIFE!=='undefined')LIFE.play('build');if(!$('adm').hidden)admRender()}
  // ---- Hindernisse auf dem verlassenen Hof antippen: Blase mit Name und Werkzeug (nur Testhof) ----
  const ZG={axt:'Axt',spitzhacke:'Spitzhacke',saege:'Säge',schaufel:'Schaufel'},RM={id:null,el:null,v:null},ZGL=()=>store.get('hof2-testzeug',20),TLV=()=>+store.get('hof2-testlv',30)||30;
  const zgN=z=>{const s=store.get('hof2-testzeugs',null);return s&&s[z]!=null?s[z]:ZGL()};
@@ -9609,20 +9609,21 @@ const UI=(()=>{
   else if(ende==='heben'){await lauf(.4,u=>F({dx:-ux*d*.55*u,dz:-uz*d*.55*u,dy:1.5*u,s:Math.max(.02,1-u*.97)}))}
   else if(klein){CHARS.staub(h.x,h.z,h.r*.8,14,art==='saege'?'holz':art,.35);if(ende==='klein'){laut(art==='stein'?'bruch':'pop');await lauf(.2,u=>F({s:Math.max(.02,g*(1-u))}))}}
   fest();const jetzt=CHARS.ort();if(P.sprung&&!RW.L.length&&von[2]==='hof'&&!CHARS.erreicht(jetzt[0],jetzt[1],von[0],von[1]))CHARS.plopp(von[0],von[1],h.x,h.z);return true}
- // ---- Hund aussuchen, vorerst nur im Testhof (Rasse, Geschlecht, Name) ----
+ // ---- Hund aussuchen: einmal, sobald die Hundehütte fertig ist (Rasse, Geschlecht, Name) ----
  const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
  const HDN={m:['Bruno','Fiete','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
- const HDL='hof2-testhund',hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
+ const hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
  // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
  function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const k=i.dataset.hb;i.removeAttribute('data-hb');i.src=hdBild(k);hdFuell()},30)}
  // der gewählte Hund lebt in der Vorschau
  function hdSchau(){cancelAnimationFrame(U.hdR);let t=0;const lauf=n=>{const c=$('hd-live');if(!c||!WN||WN.kind!=='hund')return;U.hdR=requestAnimationFrame(lauf);if(n-t<30)return;const dt=t?(n-t)/1000:0;t=n;try{CHARS.hundSchau(c,WN.st.k,WN.st.s,dt)}catch(e){cancelAnimationFrame(U.hdR);console.warn('Vorschau',e)}};U.hdR=requestAnimationFrame(lauf)}
  CORE.on('ui:close',e=>{if(e&&e.kind==='hund'){clearTimeout(U.hdT);cancelAnimationFrame(U.hdR);CHARS.hundBildEnde()}});
  // Einen Hund gibt es erst, wenn die Hütte fertig ist und einer ausgesucht wurde
-const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.huette()===3&&d&&CHARS.HUNDE[d.k];if(da&&hdSetz.da!==d.k+d.s)CHARS.setHund(d.k,d.s);if(da)hdSetz.da=d.k+d.s;CHARS.hundDa(!!da);CHARS.hundWo(da?HWO(d):'',true)};
- // Wo der Hund ist: '' kommt mit, 'heim' bleibt an der Hütte, 'frei' läuft auf dem Hof herum
- const HWO=d=>d?d.wo!=null?d.wo:d.heim?'heim':'':'';
- WINS.hund=(a,st)=>{if(!GAME.admin)return null;if(!st.k){const d=store.get(HDL,null)||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();hdSchau();const h=HD[st.k];
+// Gleicht einmal je Sekunde ab, ob und welcher Hund da ist
+ const hdSetz=()=>{const d=G('hund'),da=!!(d&&CHARS.HUNDE[d.k]&&WORLD.huette()===3),k=da?d.k+d.s:'';if(hdSetz.da===k)return;hdSetz.da=k;if(da)CHARS.setHund(d.k,d.s);CHARS.hundDa(da);CHARS.hundWo(da?d.wo||'':'',true)};
+ // Die Hütte ist fertig und noch leer: Das Auswahlfenster geht von selbst auf, sobald nichts anderes offen ist. Weggeklickt bleibt der Knopf in der Karte
+ function hdTakt(){hdSetz();if(U.hdGefragt||WORLD.huette()!==3||G('hund')||WN||CD||ED.on||POP.q.length||/\b(dlg|fish|card)-open\b/.test(body().className)||WORLD.area!=='hof')return;if((U.hdW=(U.hdW||0)+1)<3)return;U.hdGefragt=1;openWin('hund')}
+ WINS.hund=(a,st)=>{if(!st.k){const d=G('hund')||{};st.k=HD[d.k]?d.k:'labrador';st.s=d.s==='w'?'w':'m';st.n=d.n||HDN[st.s][0]}hdFuell();hdSchau();const h=HD[st.k];
   return{title:'Wer zieht in die Hundehütte?',sub:'Such dir deinen Hofhund aus',icon:ic('i-pfote'),cls:'',body:`<div class="hdw"><div class="hd-b"><canvas id="hd-live" width="560" height="560"></canvas><div class="hd-n">${esc(h[0])}<small>${esc(h[1])}</small></div></div><div><div class="hd-g">`+
    Object.keys(HD).map(k=>`<button type="button" class="hd-k ${k===st.k?'on':''}" data-a="hdk" data-id="${k}"><img ${HDB[k]?`src="${HDB[k]}"`:`data-hb="${k}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="`} alt="">${esc(HD[k][0]).replace('Golden Retriever','Golden<br>Retriever').replace('Münsterländer','Münster&shy;länder')}</button>`).join('')+
    `</div><div class="hd-s"><button type="button" class="m ${st.s==='m'?'on':''}" data-a="hds" data-id="m">${ic('i-mann')}Männlich</button><button type="button" class="w ${st.s==='w'?'on':''}" data-a="hds" data-id="w">${ic('i-frau')}Weiblich</button></div>`+
@@ -9630,7 +9631,7 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
    foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
  const hdN=()=>{const i=$('hdn');if(i)WN.st.n=i.value};
  ACT.hdk=d=>{hdN();WN.st.k=d.id;renderWin(false)};ACT.hds=d=>{hdN();const st=WN.st,alt=HDN[st.s].includes(st.n.trim());st.s=d.id;if(alt||!st.n.trim())st.n=HDN[st.s][0];renderWin(false)};
- ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';store.set(HDL,{k:st.k,s:st.s,n:st.n.trim()||'Dein Hund',wo:HWO(store.get(HDL,null))});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
+ ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
@@ -9727,72 +9728,99 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   if(r.ok!==false){closeWin();toast(d.to==='wald'?'Auf geht’s ins Geisterholz!':d.to==='dorf'?'Auf nach Hövelkamp!':'Auf geht’s zurück zum Hof!','i-weg')}};
  // --- Tagesaufgaben ---
  /* ---------- OBEN LINKS: LEVEL, ENERGIE, UHR ----------
-    Drei antippbare Leisten mit rundem Abzeichen (vorerst nur im Testhof, wartet auf Abnahme). Jede öffnet ihr eigenes Fenster. */
+    Medaille mit zwei Leisten, darunter die Uhr als kleiner Himmel (vorerst nur im Testhof, wartet auf Abnahme). Jede öffnet ihr eigenes Fenster. */
  let LEI=false;const voll=lv=>!GAME.admin&&lv>=DATA.maxLv;
- function leisteInit(){const L=$('hudL');LEI=true;L.querySelector('.t-en').remove();L.querySelector('.hrow').remove();for(const k in H)delete H[k];
-  L.insertAdjacentHTML('afterbegin',`<div class="lst"><button type="button" class="hb t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="hb-e hb-st">${ic('i-stern')}<b id="lv-txt">1</b></span><span class="bar xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b></span></button>`+
-   `<button type="button" class="hb hb-en" id="hb-en" aria-label="Energie"><span class="hb-e hb-ru">${ic('i-energie')}</span><span class="bar en-bar"><i id="en-fill"></i><b id="en-txt"></b></span><span class="hb-p" aria-hidden="true">+</span></button>`+
-   `<button type="button" class="hb hb-uh" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><span class="hb-e hb-hi" id="uh-hi"><svg class="ic" id="wx-ic"><use href="#w-sonne"/></svg></span><span class="uh-t"><b id="clk-time"></b><small id="clk-date"></small></span><span class="uh-j" id="uh-j" aria-hidden="true"></span></button></div>`);
+ // Level-Medaille: st = 'an' (rot, erreicht) oder 'zu' (grau); band = mit Schriftband „LEVEL“
+ let mdNr=0;function medaille(n,st='an',band=true,id=''){const P=st==='zu'?['#cdbfb4','#9d8c84','#746267','#574650']:['#f0665a','#b52c2f','#7d161c','#5a0f14'],g=st==='zu'?['#f1e9da','#cbbda3','#96876f']:['#fff0ae','#f0b63c','#a8650f'],k='md'+(++mdNr);let p='';
+  for(let i=0;i<20;i++){const a=i*Math.PI/10;p+=`<circle cx="${(40+33.2*Math.cos(a)).toFixed(1)}" cy="${(40+33.2*Math.sin(a)).toFixed(1)}" r="1.5"/>`}
+  return`<svg class="md" viewBox="0 0 80 ${band?86:82}" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".45" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient><radialGradient id="${k}r" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="${P[0]}"/><stop offset=".6" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></radialGradient></defs>`+
+   `<circle cx="40" cy="42.5" r="38" fill="#22121d" opacity=".35"/><circle cx="40" cy="40" r="37.5" fill="url(#${k}g)" stroke="#3a1a16" stroke-width="2.4"/><g fill="#fff" opacity=".55">${p}</g><circle cx="40" cy="40" r="28.8" fill="${P[3]}"/><circle cx="40" cy="40.8" r="26.8" fill="url(#${k}r)"/><path d="M15.5 36a25 25 0 0 1 49 0c-7-7.5-15-10.5-24.5-10.500S22.5 28.5 15.5 36z" fill="#fff" opacity=".2"/>`+
+   `<text ${id?`id="${id}" `:''}x="40" y="${band?48.5:51.5}" text-anchor="middle" font-size="${band?31:33}" font-weight="900" fill="#fff" stroke="${P[3]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke" letter-spacing="-.5">${n}</text>`+
+   (band?`<path d="M9 60l-5 6 4 7h12V60zM71 60l5 6-4 7H60V60z" fill="#c9892a" stroke="#3a1a16" stroke-width="2" stroke-linejoin="round"/><path d="M13 57.5c17 5.5 37 5.5 54 0v15.500c-17 5.5-37 5.5-54 0z" fill="#fff1cd" stroke="#3a1a16" stroke-width="2.2" stroke-linejoin="round"/><text x="40" y="73.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7d2a1c" letter-spacing=".8">LEVEL</text>`:'')+'</svg>'}
+ function leisteInit(){const L=$('hudL');LEI=true;body().classList.add('lei');L.querySelector('.t-en').remove();L.querySelector('.hrow').remove();for(const k in H)delete H[k];
+  L.insertAdjacentHTML('afterbegin',`<div class="hx"><button type="button" class="hx-l t-lv" id="hb-lv" aria-label="Level und Erfahrung"><span class="ic hx-m">${medaille('1','an',true,'lv-txt')}</span><span class="hx-b xp-bar"><i id="xp-fill"></i><b id="xp-txt"></b><em>XP</em></span></button>`+
+   `<button type="button" class="hx-e" id="hb-en" aria-label="Energie"><span class="hx-b en-bar"><i id="en-fill"></i>${ic('i-blitz')}<b id="en-txt"></b></span><span class="hx-p" aria-hidden="true">+</span></button>`+
+   `<button type="button" class="hx-u" id="hb-uh" aria-label="Uhrzeit, Jahreszeit und Wetter"><svg class="hx-la" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true"><path id="uh-l1" d="M0 31c30-9 62-8 96-3s78 5 124-5v17H0z"/><path id="uh-l2" d="M0 36c44-7 92-4 130-1s62 0 90-4v9H0z"/></svg><svg class="ic hx-w" id="wx-ic"><use href="#w-sonne"/></svg><b id="clk-time"></b><small id="clk-date"></small></button></div>`);
   $('hb-lv').addEventListener('click',()=>openWin('level'));$('hb-en').addEventListener('click',()=>openWin('energie'));$('hb-uh').addEventListener('click',()=>openWin('uhr'))}
- // Himmelsfarben im Abzeichen und im Fenster, je nach Tageszeit
- const himmel=t=>t.isNight?['#1d2a52','#3a4a80']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ff9d6a']:['#58b2e8','#bfe6f7'];
- const JF={winter:'#9fc6e6',fruehling:'#8fce5a',sommer:'#f2b632',herbst:'#d9762e'},SEAS=['winter','fruehling','sommer','herbst'];
- function leisteTick(t,w){const h=himmel(t),k=h.join()+t.season;if(H.hi!==k){H.hi=k;$('uh-hi').style.background=`linear-gradient(${h[0]},${h[1]})`;$('uh-j').style.background=JF[t.season]}
-  if(!WN)return;if(WN.kind==='energie'){const e=G('energyInfo');if(e){setTxt('ew-t',fmtN(e.cur)+' / '+fmtN(e.max));setW('ew-f',e.cur/Math.max(1,e.max));setTxt('ew-n',enText(e))}}
+ // Himmel und Wiese je nach Tageszeit, Wetter und Jahreszeit (Uhr und Fenster)
+ const himmel=(t,w)=>t.isNight?['#141f45','#33487f']:/regen|schnee|hagel|nebel/.test(w)?['#7f95a8','#c9d4da']:t.h<8&&t.light<1?['#7fa3d8','#ffd0a0']:t.h>16&&t.light<1?['#6d7fc0','#ffa873']:['#4fb0ea','#c9ecf7'];
+ const wiese=t=>t.isNight?{winter:['#6f86b5','#8ba0c8']}[t.season]||['#24406b','#1a3156']:{winter:['#dce8f2','#f6fafd'],fruehling:['#8fd05f','#66b040'],sommer:['#7fbf56','#5da23f'],herbst:['#d0a146','#a9772f']}[t.season];
+ const JF={winter:'#9fc6e6',fruehling:'#8fce5a',sommer:'#f7c331',herbst:'#e0853a'},SEAS=['winter','fruehling','sommer','herbst'];
+ function leisteTick(t,w){const h=himmel(t,w),q=wiese(t),k=h.join()+q.join();if(H.hi!==k){H.hi=k;const u=$('hb-uh');u.style.background=`linear-gradient(${h[0]},${h[1]})`;u.classList.toggle('nacht',!!t.isNight);$('uh-l1').style.fill=q[0];$('uh-l2').style.fill=q[1]}
+  if(!WN)return;if(WN.kind==='energie'){const e=G('energyInfo');if(e&&H.ewn!==e.cur+'/'+e.max+(G('canSleep')||{}).ok){const neu=H.ewn!==undefined;H.ewn=e.cur+'/'+e.max+(G('canSleep')||{}).ok;if(neu)refreshWin('energie')}}
   else if(WN.kind==='uhr'){setTxt('uw-t',t.label);const m=t.dayIndex+wetIc(w,t);if(H.uwm!==m){H.uwm=m;refreshWin('uhr')}else{const s=$('uw-s');if(s){const[x,y]=bogen(t);s.setAttribute('transform',`translate(${x} ${y})`)}}}}
- // --- Level ---
- const ARTT={neu:'Neu',rep:'Reparieren',laden:'Im Laden',mehr:'Mehr davon',rezept:'Rezept',extra:'Neu'};
- function lvNeu(lv){const s={};return(G('levelNeu',lv)||[]).map(x=>{if(x.art==='neu'&&lv===1)return null;
-   let n=x.name,i=x.art==='extra'?'i-auftrag':x.art==='rezept'?symFor(x.item):x.art==='laden'||x.art==='mehr'?shopSym(x.key,x.typ):x.typ==='feld'?'s-feldbeet':symOk('s-'+x.typ)?'s-'+x.typ:symFor((DATA.icons||{})[x.typ]||x.typ);
-   if(x.art==='mehr')n+=` (bis zu ${x.n})`;if(x.art==='neu')n=n.replace('Im Geisterholz: ','')+' im Geisterholz';return{...x,name:n,i}}).filter(Boolean)}
- const lvTxt=lv=>(LVPLAN.find(x=>x[0]===lv)||[])[1];
- const lvLohn=lv=>{const r=DATA.levelReward(lv);return`<div class="lv-lo"><span>${ic('i-taler')}${r.taler}</span><span>${ic('i-energie')}${r.energie}</span><span>${ic('i-diamant')}2</span></div>`};
- function lvStufen(L){const S=L.filter(x=>x.art==='stufe');return S.length?`<div class="lv-up"><small>Weiter ausbauen</small><div>${S.map(x=>`<span title="${esc(x.eff||'')}">${ic(x.i)}${esc(x.titel)} <b>Stufe ${x.n}</b></span>`).join('')}</div></div>`:''}
- const stern=(n,c='')=>`<span class="lv-st ${c}">${ic('i-stern')}<b>${n}</b></span>`;
- WINS.level=(a,st)=>{const h=hud(),T=GAME.admin;let lv=h.lv,xp=Math.floor(h.xp),need=h.need;if(T){lv=st.lv||(st.lv=7);need=G('xpBedarf',lv);xp=Math.floor(need*.62)}const ende=lv>=DATA.maxLv,N=ende?[]:lvNeu(lv+1),neu=N.filter(x=>x.art!=='stufe'),tab=st.tab||'da';
-  const zeile=n=>{const L=lvNeu(n),e=L.filter(x=>x.art!=='stufe'),S=L.length-e.length,t=lvTxt(n),da=n<=lv;return`<li class="${n===lv?'jetzt':da?'da':'nein'}">${stern(n)}<div><b>${n===lv?'Dein Level':'Level '+n}</b>${t?`<p>${esc(t)}</p>`:''}${e.length?`<div class="lv-ch">${e.map(x=>`<span>${ic(x.i)}${esc(x.name)}</span>`).join('')}</div>`:''}${S?`<small>${ic('i-hammer')}${S===1?'Ein Ausbau':S+' Ausbauten'} möglich</small>`:''}${!L.length&&!t?'<small>Belohnung: Taler, Energie und Diamanten</small>':''}</div>${da&&n<lv?`<span class="done">${ic('i-haken')}</span>`:''}</li>`};
-  const da=[],fern=[];for(let n=lv;n>=1;n--)da.push(zeile(n));for(let n=lv+1;n<=DATA.maxLv;n++)fern.push(zeile(n));
+
+ // --- Level: oben die Leiste, darunter der Levelweg zum Schieben, darunter, was das angetippte Level bringt ---
+ const ARTT={neu:['Neu','n'],rep:['Zum Reparieren','r'],laden:['Neu im Shop','n'],mehr:['','m'],rezept:['Neues Rezept','n'],extra:['Neu','n']};
+ function lvNeu(lv){return(G('levelNeu',lv)||[]).map(x=>{if(x.art==='neu'&&lv===1)return null;
+   const i=x.art==='extra'?'i-auftrag':x.art==='rezept'?symFor(x.item):x.art==='laden'||x.art==='mehr'?shopSym(x.key,x.typ):x.typ==='feld'?'s-feldbeet':symOk('s-'+x.typ)?'s-'+x.typ:symFor((DATA.icons||{})[x.typ]||x.typ);
+   let n=x.name,tag=ARTT[x.art]||['',''];if(x.art==='mehr')tag=['Jetzt bis zu '+x.n,'m'];if(x.art==='neu'&&/^Im Geisterholz: /.test(n)){n=n.slice(16);tag=['Im Geisterholz','n']}return{...x,name:n,i,tag}}).filter(Boolean)}
+ // Meilensteine als eigene große Kachel
+ const LVBILD={3:['Das Dorf','i-rathaus'],5:['Bäckerei im Dorf','i-brot'],8:['Gasthaus im Dorf','i-bratkartoffeln'],10:['Bürgermeisterwahl','i-wahl'],12:['Große Pläne im Rathaus','i-rathaus'],15:['Schützenfest','i-fest']};
+ function lvKacheln(n){const L=lvNeu(n),m=LVBILD[n],K=L.filter(x=>x.art!=='stufe').map(x=>({n:x.name,i:x.i,t:x.tag}));if(m)K.unshift({n:m[0],i:symOk(m[1])?m[1]:'i-stern',t:['Meilenstein','g']});return{K,st:L.filter(x=>x.art==='stufe')}}
+ const LX=i=>70+(i-1)*98,LY=i=>104+Math.sin(i*1.15)*17;
+ function lvWeg(lv,sel){const M=DATA.maxLv,W=LX(M)+70,P=[];for(let i=1;i<=M;i++)P.push([LX(i),LY(i)]);
+  const weg=a=>a.reduce((s,[x,y],i)=>i?s+`C${a[i-1][0]+49} ${a[i-1][1].toFixed(1)} ${x-49} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`:`M${x} ${y.toFixed(1)}`,'');
+  const alle=[[-30,P[0][1]],...P,[W+30,P[M-1][1]]],da=[[-30,P[0][1]],...P.slice(0,lv)];let deko='';
+  for(let i=0;i<M;i++){const x=LX(i+1)+49,h=LY(i+1)>104?-1:1;deko+=i%3===0?`<g transform="translate(${x} ${h>0?168:74}) scale(.9)"><path d="M-3 0h6v-10h-6z" fill="#8a5a34"/><circle cy="-19" r="12" fill="#4f9a3a"/><circle cx="-7" cy="-13" r="8" fill="#5dab44"/><circle cx="7" cy="-14" r="8" fill="#468c33"/></g>`:i%3===1?`<g transform="translate(${x} ${h>0?166:72})" fill="#fff"><circle r="2.4"/><circle cx="9" cy="4" r="2" fill="#ffe27a"/><circle cx="-10" cy="3" r="2" fill="#ffb3c4"/><circle cx="17" cy="-2" r="1.8"/></g>`:`<g transform="translate(${x} ${h>0?168:74})"><ellipse rx="12" ry="7" fill="#58a53f"/><ellipse cx="9" cy="2" rx="8" ry="5" fill="#4b9636"/></g>`}
+  return`<div class="lp-r"><button type="button" class="lp-p l" data-a="lvschub" data-d="-1" aria-label="Zurück">${ic('i-zurueck')}</button><div class="lp" id="lw"><div class="lp-i" style="width:${W}px"><svg viewBox="0 0 ${W} 178" width="${W}" height="178" aria-hidden="true"><defs><linearGradient id="lwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd4f2"/><stop offset="1" stop-color="#dff4ee"/></linearGradient></defs><rect width="${W}" height="178" fill="url(#lwg)"/><path d="M0 62${Array.from({length:Math.ceil(W/160)},(_,i)=>`q40 -${20+i%3*8} 80 0t80 0`).join('')}V178H0z" fill="#a9d88a"/><path d="M0 78${Array.from({length:Math.ceil(W/220)},(_,i)=>`q55 -${12+i%2*8} 110 0t110 0`).join('')}V178H0z" fill="#86c564"/>${deko}`+
+   `<path d="${weg(alle)}" fill="none" stroke="#b98f56" stroke-width="25" stroke-linecap="round"/><path d="${weg(alle)}" fill="none" stroke="#e3c692" stroke-width="20" stroke-linecap="round"/><path d="${weg(da)}" fill="none" stroke="#ffe08a" stroke-width="20" stroke-linecap="round"/><path d="${weg(alle)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/></svg>`+
+   P.map(([x,y],k)=>{const n=k+1,q=lvKacheln(n),b=q.K[0];return`<button type="button" class="lp-n${n===lv?' ich':n<lv?' da':' zu'}${n===sel?' an':''}" data-a="lvsel" data-n="${n}" style="left:${x}px;top:${y.toFixed(1)}px" aria-label="Level ${n}">${b?`<span class="lp-b">${ic(b.i)}</span>`:''}${medaille(n,n<=lv?'an':'zu',false)}${n<lv?`<span class="lp-h">${ic('i-haken')}</span>`:n===lv?'<span class="lp-d">Du</span>':''}</button>`}).join('')+
+   `</div></div><button type="button" class="lp-p r" data-a="lvschub" data-d="1" aria-label="Weiter">${ic('i-zurueck')}</button></div>`}
+ function lvInfo(n,lv,fehlt){const{K,st}=lvKacheln(n),r=DATA.levelReward(n);
+  return`<div class="lv-c"><div class="lv-t"><h3>Level ${n}</h3><span class="lv-s ${n<lv?'da':n===lv?'ich':'zu'}">${n<lv?ic('i-haken')+'Geschafft':n===lv?'Hier bist du':n===lv+1?`Noch ${fmtN(fehlt)} XP`:`Noch ${n-lv} Level`}</span></div>`+
+   (K.length?`<div class="lv-g">${K.map(x=>`<div class="${x.t[1]}"><span class="lv-bi">${ic(x.i)}</span><b>${esc(x.n)}</b>${x.t[0]?`<small>${esc(x.t[0])}</small>`:''}</div>`).join('')}</div>`:'<div class="lv-leer">Für dieses Level denken wir uns noch etwas aus.</div>')+
+   (st.length?`<div class="lv-u"><span>Neue Ausbaustufen</span>${st.map(x=>`<i title="${esc(x.titel)}, Stufe ${x.n}">${ic(x.i)}<b>${x.n}</b></i>`).join('')}</div>`:'')+
+   (n>1?`<div class="lv-r"><span>Belohnung</span><b>${ic('i-taler')}${r.taler}</b><b>${ic('i-blitz')}${r.energie}</b><b>${ic('i-diamant')}2</b></div>`:'')+'</div>'}
+ function lvStand(st){const h=hud();if(!GAME.admin)return{lv:h.lv,xp:Math.floor(h.xp),need:h.need};const lv=st.lv||(st.lv=7),need=G('xpBedarf',lv);return{lv,need,xp:Math.floor(need*.62)}}
+ WINS.level=(a,st)=>{const{lv,xp,need}=lvStand(st),ende=lv>=DATA.maxLv;if(!st.n)st.n=Math.min(lv+1,DATA.maxLv);if(st.sicht!==lv){st.sicht=lv;st.neu=1}setTimeout(lvSchau,0);
   return{title:'Dein Level',icon:ic('i-stern'),cls:'mid lvw',
-   body:(T?`<div class="lv-tst"><small>Nur im Testhof: Ansicht wie bei Level</small><button type="button" class="btn-c" data-a="lvt" data-d="-1" aria-label="Ein Level weniger">−</button><b>${lv}</b><button type="button" class="btn-c" data-a="lvt" data-d="1" aria-label="Ein Level mehr">+</button></div>`:'')+
-    `<div class="lv-k">${stern(lv,'gr')}<div class="lv-m">${ende?'<b class="lv-f">Du hast das höchste Level erreicht!</b>':`<b class="lv-f">Noch ${fmtN(need-xp)} XP bis Level ${lv+1}</b>`}<span class="bar"><i style="width:${ende?100:(clamp(xp/need,0,1)*100).toFixed(1)}%"></i></span>${ende?'':`<small>Du hast <b>${fmtN(xp)}</b> von <b>${fmtN(need)}</b> XP</small>`}</div>${ende?'':stern(lv+1,'kl')}</div>`+
-    (ende?'':`<h4 class="lv-h">Das kommt mit Level ${lv+1}</h4>${lvTxt(lv+1)?`<p class="lv-p">${esc(lvTxt(lv+1))}</p>`:''}${neu.length?`<div class="lv-g">${neu.map(x=>`<div>${ic(x.i)}<b>${esc(x.name)}</b><small>${ARTT[x.art]}</small></div>`).join('')}</div>`:''}${lvStufen(N)}<div class="lv-be"><small>Belohnung</small>${lvLohn(lv+1)}</div>`)+
-    `<div class="lv-tab"><button type="button" class="btn-c${tab==='da'?' on':''}" data-a="lvtab" data-t="da">Geschafft</button><button type="button" class="btn-c${tab==='fern'?' on':''}" data-a="lvtab" data-t="fern">Kommt noch</button></div>`+
-    `<ol class="lv-l">${(tab==='da'?da:fern).join('')||'<li class="nein"><div><b>Mehr Level gibt es noch nicht.</b></div></li>'}</ol>`}};
- ACT.lvt=d=>{WN.st.lv=clamp(WN.st.lv+(+d.d),1,DATA.maxLv);renderWin(false)};ACT.lvtab=d=>{WN.st.tab=d.t;renderWin(false)};
- // --- Energie ---
- const enText=e=>{if(e.cur>=e.max)return'Deine Energie ist voll.';const alle=(e.next||0)+(e.max-e.cur-1)*DATA.energy.regen;return`+1 in ${fmtT(e.next||0)}, ganz voll in ${fmtT(alle)}`};
- WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70,next:0},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},hs=G('card','haus')||{},u=hs.upgrade;for(const k of['ew-t','ew-f%','ew-n'])delete H[k];
-  const z=(i,t,s,b='',k='')=>`<div class="dli ${k}">${ic(i)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`;
+   body:`<div class="lv-k">${medaille(lv)}<div>${ende?'<p>Du hast das höchste Level erreicht!</p>':`<p>Noch <b>${fmtN(need-xp)} XP</b> bis Level ${lv+1}</p>`}<span class="gb xp"><i style="width:${ende?100:(clamp(xp/need,0,1)*100).toFixed(1)}%"></i><b>${ende?'Geschafft':`${fmtN(xp)} / ${fmtN(need)}`}</b></span></div></div>`+
+    lvWeg(lv,st.n)+`<div id="lv-info">${lvInfo(st.n,lv,need-xp)}</div>`+
+    (GAME.admin?`<div class="lv-tst"><small>Testhof: so tun, als wäre ich auf Level</small><button type="button" class="btn-c" data-a="lvt" data-d="-1" aria-label="Ein Level weniger">−</button><b>${lv}</b><button type="button" class="btn-c" data-a="lvt" data-d="1" aria-label="Ein Level mehr">+</button></div>`:'')}};
+ // Beim Öffnen steht das eigene Level in der Mitte; am PC kann man den Weg mit der Maus ziehen
+ function lvSchau(){const b=$('lw');if(!b||!WN||WN.kind!=='level')return;const st=WN.st;if(st.neu){st.neu=0;st.sx=LX(Math.min(st.sicht+.5,DATA.maxLv))-b.clientWidth/2}b.scrollLeft=st.sx||0;b.onscroll=()=>{if(WN)WN.st.sx=b.scrollLeft};
+  b.onpointerdown=e=>{if(e.pointerType!=='mouse')return;const x0=e.clientX,s0=b.scrollLeft;let z=0;const mv=q=>{const d=q.clientX-x0;if(Math.abs(d)>5)z=1;if(z)b.scrollLeft=s0-d},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(z){U.lwZug=1;setTimeout(()=>{U.lwZug=0},60)}};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+  b.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){b.scrollLeft+=e.deltaY;e.preventDefault()}}}
+ ACT.lvsel=d=>{if(U.lwZug)return;const st=WN.st,{lv,xp,need}=lvStand(st);st.n=+d.n;for(const e of document.querySelectorAll('.lp-n'))e.classList.toggle('an',+e.dataset.n===st.n);$('lv-info').innerHTML=lvInfo(st.n,lv,need-xp)};
+ ACT.lvschub=d=>{const b=$('lw');if(b)b.scrollBy({left:d.d*b.clientWidth*.7,behavior:'smooth'})};
+ ACT.lvt=d=>{WN.st.lv=clamp(WN.st.lv+(+d.d),1,DATA.maxLv);WN.st.n=0;renderWin(false)};
+
+ // --- Energie: großer Balken, darunter vier Wege als Bildkarten und wie viel hineinpasst ---
+ const EB={schlaf:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#1d2b5c"/><circle cx="118" cy="24" r="22" fill="#fff" opacity=".1"/><path d="M122 10a14 14 0 1 0 9 19.500A12 12 0 0 1 122 10z" fill="#ffe9a0"/><g fill="#fff"><circle cx="24" cy="14" r="1.5"/><circle cx="52" cy="24" r="1.1"/><circle cx="78" cy="10" r="1.5"/><circle cx="148" cy="46" r="1.2"/><circle cx="14" cy="38" r="1"/></g><path d="M0 60c30-10 60-8 90-3s50 2 70-3v22H0z" fill="#2c4a5e"/><path d="M34 62V44l19-14 19 14v18z" fill="#5b3a34"/><path d="M29 47l24-19 24 19-4 4-20-15-20 15z" fill="#8f3330"/><path d="M47 62V50h12v12z" fill="#ffd36b"/><text x="80" y="38" font-size="15" font-weight="900" fill="#fff">z</text><text x="90" y="29" font-size="11" font-weight="900" fill="#fff" opacity=".8">z</text></svg>',
+  gem:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#bfe6f7"/><g stroke="#fff" stroke-width="9" opacity=".5"><path d="M80 40L10-20M80 40L50-30M80 40L110-30M80 40L150-20M80 40L-20 30M80 40L180 30M80 40L-10 90M80 40L170 90"/></g><use href="#i-diamant" x="54" y="11" width="52" height="52"/><use href="#i-diamant" x="33" y="37" width="28" height="28"/><use href="#i-diamant" x="100" y="36" width="29" height="29"/></svg>',
+  werb:'<svg viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice"><rect width="160" height="76" fill="#e3d3ef"/><ellipse cx="80" cy="69" rx="50" ry="5" fill="#000" opacity=".12"/><path d="M68 9l12 11L95 7" fill="none" stroke="#4b2a1c" stroke-width="3" stroke-linecap="round"/><rect x="44" y="18" width="72" height="47" rx="9" fill="#b7793f" stroke="#4b2a1c" stroke-width="2.5"/><rect x="51" y="24" width="46" height="35" rx="7" fill="#fdf6e4" stroke="#4b2a1c" stroke-width="2"/><path d="M68 32.500v18l15-9z" fill="#c23b32" stroke="#4b2a1c" stroke-width="2" stroke-linejoin="round"/><circle cx="106.5" cy="32" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><circle cx="106.5" cy="43" r="3.6" fill="#ffe08a" stroke="#4b2a1c" stroke-width="1.6"/><path d="M103 53h7" stroke="#4b2a1c" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+ WINS.energie=()=>{const e=G('energyInfo')||{cur:0,max:70},g=G('gemInfo')||{have:0,energy:5},vo=e.cur>=e.max,c=G('canSleep')||{},E=DATA.types.haus.energie,s=((GAME.S||{}).obj||{}).haus||{},stufe=objState('haus')==='ok'?s.stars||1:0,lv=lvStand({}).lv;
+  const k=(b,t,s,f,x='')=>`<div class="ew-c ${x}"><span class="ew-b">${b}</span><b>${t}</b><small>${s}</small>${f}</div>`;
   return{title:'Energie',icon:ic('i-energie'),cls:'mid',
-   body:`<div class="lv-k en-k"><span class="en-b">${ic('i-energie')}</span><div class="lv-m"><b class="lv-f" id="ew-t">${fmtN(e.cur)} / ${fmtN(e.max)}</b><span class="bar"><i id="ew-f" style="width:${(clamp(e.cur/Math.max(1,e.max),0,1)*100).toFixed(1)}%"></i></span><small id="ew-n">${enText(e)}</small></div></div>`+
-    `<h4 class="lv-h">So bekommst du Energie</h4><div class="dl">`+
-    z('i-uhr','Von selbst',`Alle ${DATA.energy.regen} Sekunden kommt 1 Energie dazu, auch wenn das Spiel zu ist.`)+
-    z('w-mond','Schlafen gehen',c.ok?'Danach ist es Morgen und die Energie ist voll.':esc(c.why||'Von 21 bis 6 Uhr im Kotten, danach ist sie voll.'),`<button type="button" class="btn-g ${c.ok?'':'off'}" data-a="enschlaf">Schlafen</button>`)+
-    z('i-diamant','Auffüllen','Sofort wieder volle Energie',`<button type="button" class="btn-g ${vo||g.have<g.energy?'off':''}" data-a="gemen"><span class="gem">${ic('i-diamant')}${g.energy}</span></button>`)+
-    z('i-stern','Level aufsteigen',`Jedes neue Level bringt ${DATA.levelReward(1).energie} Energie.`)+
-    z('i-haus','Kotten ausbauen',u&&u.eff?`Nächste Stufe: ${esc(u.eff)}`:'Mit jeder Stufe passt mehr Energie hinein.')+
-    z('i-geschenk','Werbung ansehen','Ein kurzes Video für ein paar Energie.','<span class="bald">Kommt später</span>','spaeter')+'</div>'}};
- ACT.enschlaf=()=>{const c=G('canSleep');if(c&&!c.ok){toast(c.why||'Schlafen geht gerade nicht.','w-mond');return}closeWin();sleepGo()};
+   body:`<div class="lv-k en">${ic('i-blitz','ew-z')}<div><p>${vo?'Alles aufgeladen!':`Dir fehlen <b>${fmtN(e.max-e.cur)}</b>`}</p><span class="gb en"><i style="width:${(clamp(e.cur/Math.max(1,e.max),0,1)*100).toFixed(1)}%"></i><b>${fmtN(e.cur)} / ${fmtN(e.max)}</b></span></div></div>`+
+    `<div class="ew-g">`+
+    k(EB.schlaf,'Schlafen','Am Morgen ist sie voll',c.ok?'<button type="button" class="btn-g" data-a="enschlaf">Schlafen</button>':`<span class="ew-n">${/erst ab/.test(c.why||'')?`Ab ${DATA.village.sleep.from} Uhr`:'Erst fertig arbeiten'}</span>`)+
+    k(EB.gem,'Diamanten','Sofort voll',vo?'<span class="ew-n">Schon voll</span>':`<button type="button" class="btn-g ${g.have<g.energy?'off':''}" data-a="gemen">${ic('i-diamant')}${g.energy}</button>`)+
+    k(`<span class="ew-m">${medaille(Math.min(lv+1,DATA.maxLv))}</span>`,'Nächstes Level',`+${DATA.levelReward(1).energie} Energie`,'<button type="button" class="btn-c" data-a="enlevel">Ansehen</button>')+
+    k(EB.werb,'Werbung','Ein Video ansehen','<span class="ew-n">Kommt später</span>','sp')+'</div>'+
+    `<div class="ew-h"><div class="ew-ht">${ic('i-haus')}<span><b>Mehr Platz für Energie</b><small>Bau deinen Kotten aus.</small></span></div><div class="ew-s">${E.map((n,i)=>`<span class="${i+1<stufe?'da':i+1===stufe?'an':''}"><small>Stufe ${i+1}</small><b>${n}</b></span>`).join('')}</div></div>`}};
+ ACT.enschlaf=()=>{closeWin();sleepGo()};ACT.enlevel=()=>openWin('level');
+
  // --- Uhr, Jahreszeit und Wetter ---
- const SZ={winter:[7.5,17.5],fruehling:[6.25,19.75],sommer:[5.25,21.5],herbst:[6.75,18.75]},uhrz=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')} Uhr`;
+ const SZ={winter:[7.5,17.5],fruehling:[6.25,19.75],sommer:[5.25,21.5],herbst:[6.75,18.75]},uhrz=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
  // Sonne bzw. Mond auf ihrem Bogen
- function bogen(t){const[a,b]=SZ[t.season],tag=t.h>=a&&t.h<=b,q=tag?(t.h-a)/(b-a):((t.h-b+24)%24)/(24-b+a);return[(30+q*260).toFixed(1),(104-Math.sin(q*Math.PI)*76).toFixed(1),tag]}
- const WTXT={sonne:'Ein schöner, klarer Tag.',wolken:'Ein paar Wolken ziehen vorbei.',regen:'Es regnet, überall stehen Pfützen.',schnee:'Es schneit.',wind:'Es weht kräftig.',nebel:'Nebel zieht über den Hof. In ein paar Stunden ist er weg.',hagel:'Am Nachmittag kann es hageln.'};
- WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,[a,b]=SZ[t.season],[x,y,tag]=bogen(t),h=himmel(t),mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1);delete H['uw-t'];
-  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=d?CORE.wetter||q.w:CORE.wetter||q.w,nb=!CORE.wetter&&q.neb;return`<div>${`<small>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</small>`}${ic('w-'+v)}<b>${esc(N[v])}</b>${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
-  const grau=/regen|schnee|hagel|nebel/.test(w),wol=grau?1:w==='wolken'||w==='wind'?.92:0;if(grau&&!t.isNight){h[0]='#7f95a8';h[1]='#c3cfd6'}
-  let st='';if(t.isNight&&!grau)for(let k=0;k<14;k++)st+=`<circle cx="${12+k*61%300}" cy="${8+k*37%70}" r="${k%3?.9:1.5}" fill="#fff" opacity=".85"/>`;
+ function bogen(t){const[a,b]=SZ[t.season],tag=t.h>=a&&t.h<=b,q=tag?(t.h-a)/(b-a):((t.h-b+24)%24)/(24-b+a);return[(150+q*300).toFixed(1),(140-Math.sin(q*Math.PI)*108).toFixed(1),tag]}
+ function uwBild(t,w){const[x,y,tag]=bogen(t),h=himmel(t,w),q=wiese(t),[a,b]=SZ[t.season],N=t.isNight,grau=/regen|schnee|hagel|nebel/.test(w),wol=grau||w==='wolken'||w==='wind',win=t.season==='winter';let s='';
+  if(N)for(let k=0;k<34;k++)s+=`<circle cx="${8+k*97%470}" cy="${6+k*37%96}" r="${k%3?.9:1.7}" fill="#fff" opacity=".85"/>`;
+  const wk=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="${N?'#5b6786':grau?'#e6ebee':'#fff'}" opacity="${grau?1:.93}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/><circle r="9" cx="25" cy="2"/></g>`,baum=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 2h6v-14h-6z" fill="${N?'#1f2338':'#7d5130'}"/>${win&&!N?'<path d="M0-12l-10-14M0-14l9-16M0-10l0-22" stroke="#7d5130" stroke-width="3" stroke-linecap="round"/>':`<circle cy="-24" r="15" fill="${N?'#1c3350':t.season==='herbst'?'#d9762e':t.season==='fruehling'?'#ffc4d6':'#4f9a3a'}"/><circle cx="-9" cy="-17" r="10" fill="${N?'#203a59':t.season==='herbst'?'#e69a3c':t.season==='fruehling'?'#ffd9e4':'#5dab44'}"/><circle cx="10" cy="-18" r="10" fill="${N?'#182c47':t.season==='herbst'?'#c4611f':t.season==='fruehling'?'#ffb2c9':'#458b33'}"/>`}</g>`;
+  return`<svg viewBox="0 0 480 190" preserveAspectRatio="${innerWidth<521?'none':'xMaxYMid slice'}" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="480" height="190" fill="url(#uw-g)"/>${s}<path d="M150 140C190-4 410-4 450 140" fill="none"/><path d="${Array.from({length:25},(_,i)=>`${i?'L':'M'}${150+i*12.5} ${(140-Math.sin(i/24*Math.PI)*108).toFixed(1)}`).join('')}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>`+
+   `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".45"':''}>${tag?'<circle r="25" fill="#fff3b8" opacity=".5"/><circle r="16" fill="#ffd23f" stroke="#fff6cf" stroke-width="2.5"/>':'<circle r="22" fill="#fff" opacity=".16"/><path d="M5-14a15 15 0 1 0 9 21A12.5 12.5 0 0 1 5-14z" fill="#fbe7a1"/>'}</g>`+
+   (wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
+   `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
+   (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="150" y="160">${uhrz(tag?a:b)}</text><text x="450" y="160">${uhrz(tag?b:a)}</text></g></svg>`}
+ WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
+  const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||q.w,nb=!CORE.wetter&&q.neb;return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic('w-'+v)}<small>${esc(N[v])}</small>${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
-   body:`<div class="uw"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset="1" stop-color="${h[1]}"/></linearGradient></defs><rect width="320" height="130" fill="url(#uw-g)"/>${st}<path d="M30 104A130 76 0 0 1 290 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`+
-     `<g id="uw-s" transform="translate(${x} ${y})"${grau?' opacity=".4"':''}>${tag?'<circle r="17" fill="#fff3b8" opacity=".55"/><circle r="11" fill="#ffd23f" stroke="#fff6cf" stroke-width="2"/>':'<circle r="15" fill="#fff" opacity=".18"/><path d="M4-10a11 11 0 1 0 6 15A9 9 0 0 1 4-10z" fill="#fbe7a1"/>'}</g>`+
-     (wol?[[60,34,1],[150,26,1.25],[238,38,1.05],[300,24,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${t.isNight?'#5b6786':grau?'#e3e8ec':'#fff'}" opacity="${wol}"><ellipse rx="34" ry="11" cy="6"/><circle r="14" cx="-9"/><circle r="17" cx="9" cy="-4"/></g>`).join(''):'')+(/regen|hagel|schnee/.test(w)?Array.from({length:26},(_,k)=>{const x=(k*53)%320,y=48+(k*29)%62;return w==='regen'?`<path d="M${x} ${y}l-3 9" stroke="#dff0fb" stroke-width="1.8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="${w==='hagel'?2.4:1.9}" fill="#fff"/>`}).join(''):'')+(w==='nebel'?'<g fill="#eef2f4" opacity=".75"><ellipse cx="70" cy="98" rx="110" ry="11"/><ellipse cx="230" cy="88" rx="120" ry="10"/><ellipse cx="160" cy="114" rx="170" ry="9"/></g>':'')+
-     `<path d="M0 106c40-12 80-10 120-4s90 6 130-2 50-6 70-3v33H0z" fill="${t.season==='winter'?'#e6eef5':t.season==='herbst'?'#a68a3f':'#6fa848'}"${t.isNight?' style="filter:brightness(.45)"':''}/></svg>`+
-     `<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}, Jahr ${t.year}</span></div><div class="uw-w">${ic(wetIc(w,t))}<b>${esc(N[w])}</b></div></div>`+
-    `<p class="uw-p">${esc(WTXT[w]||'')} Sonnenaufgang ${uhrz(a)}, Sonnenuntergang ${uhrz(b)}.</p>`+
-    `<h4 class="lv-h">Die nächsten Tage</h4><div class="uw-d">${tage}</div>`+
-    `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?'Letzter Tag, morgen beginnt '+'der '+CORE.SEASON_NAME[SEAS[(i+1)%4]]:`noch ${noch} ${noch===1?'Tag':'Tage'}, dann kommt der ${CORE.SEASON_NAME[SEAS[(i+1)%4]]}`}</small></h4>`+
-    `<div class="uw-j">${SEAS.map((s,k)=>`<span style="background:${JF[s]}"${k===i?' class="an"':''}>${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`+
-    `<p class="uw-p">Ein Tag auf dem Hof dauert 24 Minuten. Von 21 bis 6 Uhr kannst du schlafen, um 6 Uhr wachen die Tiere auf.</p>`}};
+   body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
+    `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
+    `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?`morgen beginnt der ${nx}`:`noch ${noch} ${noch===1?'Tag':'Tage'} bis zum ${nx}`}</small></h4>`+
+    `<div class="uw-j">${SEAS.map((s,k)=>`<span class="${s}${k===i?' an':''}">${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`}};
  WINS.daily=()=>{const d=G('daily')||[];
   return{title:'Tagesaufgaben',sub:'Jeden Tag gibt es vier neue Aufgaben',icon:ic('i-flagge'),cls:'mid',
    body:d.length?`<div class="dl">${d.map((x,i)=>{const g=+pick(x.goal,0),p=+pick(x.prog,x.have,0),claim=x.done&&x.claimed===false;const rw=toList(x.reward);
@@ -10172,10 +10200,10 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
-  admInit();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
+  admInit();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
-  if(!LEI)document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':`Energie lädt nach${h.next?' – +1 in '+fmtT(h.next):''}.`,'i-energie')});
+  if(!LEI)document.querySelector('.t-en').addEventListener('click',()=>{const h=hud();toast(h.en>=h.enMax?'Deine Energie ist voll – ab an die Arbeit!':'Wenn du schläfst, ist deine Energie morgens wieder voll.','i-energie')});
   $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
   $('dock').addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(!b)return;const k=b.dataset.dock;openWin({nachbarn:'nachbarn',karte:'karte',auftraege:'orders',stand:'stall',lager:'lager',shop:'shop'}[k])});
@@ -10209,7 +10237,7 @@ const hdSetz=()=>{if(!GAME.admin)return;const d=store.get(HDL,null),da=WORLD.hue
   posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P)pbPos();
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
-  if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh()}}
+  if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}
  function liveTimers(){if(!WN)return;for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
  return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();
@@ -10277,7 +10305,7 @@ const LIFE=(()=>{
   return{body,wing}}
  function solid(geo,n){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<n;i++){D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();q.setMatrixAt(i,D.matrix);q.setColorAt(i,COL.set(0xffffff))}WORLD.scene.add(q);return q}
- /* Blüten im Frühling (vorerst nur im Testhof, wartet auf Abnahme): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
+ /* Blüten im Frühling (abgenommen am 23.12.2026): gewölbte Blütenblätter mit Kerbe und Farbverlauf, ab und zu eine ganze Blüte.
     Sie lösen sich aus blühenden Bäumen, schaukeln zu Boden, bleiben kurz liegen und vergehen. Dazu treiben höchstens drei einzelne Blätter mit dem Wind vorbei (NWI). */
  const NWI=3,NBL=8+NWI,NBG=2;let ML=null,MGB=null;const blt=[];
  function blattGeo(){const U=7,V=6,P=[],F=[],I=[],a=new THREE.Color(0xe8769f),b=new THREE.Color(0xffd9e6),w=new THREE.Color(0xffffff),k=new THREE.Color();
@@ -10381,9 +10409,9 @@ const LIFE=(()=>{
     D.position.set(g.x-rx*sz/2*g.face,y+.02+sz*.5*Math.cos(el),g.z-rz*sz/2*g.face);D.rotation.set(Math.PI/2-el,yw,0);D.scale.set(sz*g.face,1,sz*(1-tilt*.3));D.updateMatrix();MG.setMatrixAt(n,D.matrix);MG.setColorAt(n,COL.set(0xffffff).multiplyScalar(kd))});
    MG.instanceMatrix.needsUpdate=true;if(MG.instanceColor)MG.instanceColor.needsUpdate=true}
   MB.instanceMatrix.needsUpdate=true;if(MB.instanceColor)MB.instanceColor.needsUpdate=true;for(const m of[MVb,MVw,MSh]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
-  if(GAME.admin)blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling',area);
-  // Einzelne Blütenblätter (Frühling), Laub (Herbst), im Sommer und Winter nichts; an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
-  const cellOf=hail?3:windy?0:t.season==='fruehling'?1:0,pc=t.season==='fruehling'?[0xffe3ee,0xffffff,0xffc7dc]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
+  blueten(dt,t,c,day&&!rain&&!hail&&!windy&&t.season==='fruehling',area);
+  // Laub im Herbst, sonst nichts (Blütenblätter im Frühling: siehe blueten); an windigen Tagen fegen Blätter quer durchs Bild; Hagelkörner springen vom Boden ab
+  const cellOf=hail?3:0,pc=t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:null,pN=hail?NP:windy?18:t.season==='herbst'?16:area==='wald'?0:9,wind=wet==='nebel'?.5:1.6;
   if(MP.userData.c!==cellOf){MP.userData.c=cellOf;MP.userData.cell.fill(cellOf);MP.geometry.attributes.aCell.needsUpdate=true}
   for(let k=0;k<NP;k++){const p=pet[k];if(k>=pN){hide(MP,k);continue}
    if(hail){p.vy=(p.vy||0)-38*dt;p.y+=p.vy*dt;p.x+=3*dt;if(p.y<.08){if(p.b){p.x=c.x+rnd(-24,24);p.z=c.z+rnd(-20,20);p.y=rnd(8,16);p.vy=-rnd(10,16);p.b=0}else{p.y=.08;p.vy=rnd(3,6);p.b=1}}
@@ -10391,7 +10419,7 @@ const LIFE=(()=>{
    if(windy&&day){const wc=t.season==='winter'?[0xffffff,0xe8eef6,0xffffff]:t.season==='herbst'?[0xe08a2c,0xc8502e,0xe3b53a]:[0x6fb23e,0x9fd058,0xe6d27a];
     p.y+=Math.sin(T*3+p.ph)*1.2*dt-.25*dt;p.x+=(9+Math.sin(T*.7+p.ph)*4)*dt;p.z+=Math.cos(T*1.3+p.ph)*1.5*dt;if(p.y<.1||p.y>9||p.x-c.x>32){p.x=c.x-rnd(20,34);p.z=c.z+rnd(-24,24);p.y=rnd(.5,7)}
     put(MP,k,p.x,p.y,p.z,T*5+p.ph,Math.sin(T*6+p.ph)*1.4,p.s*1.5,p.s,wc[k%3],kd,Math.sin(T*4+p.ph));continue}
-   if(!pc||rain||!day||GAME.admin&&t.season==='fruehling'){hide(MP,k);continue}
+   if(!pc||rain||!day){hide(MP,k);continue}
    p.y-=.75*dt;p.x+=(wind+Math.sin(T*1.1+p.ph)*.9)*dt;p.z+=Math.cos(T*.9+p.ph)*.6*dt;
    if(p.y<.05||p.x-c.x>30){p.x=c.x+rnd(-30,22);p.z=c.z+rnd(-22,22);p.y=rnd(5,10)}
    put(MP,k,p.x,p.y,p.z,T*1.7+p.ph,Math.sin(T*2.4+p.ph)*1.2,p.s*1.05,p.s*.88,pc[k%3],kd,Math.sin(T*1.9+p.ph)*.8)}
@@ -10501,8 +10529,8 @@ const LIFE=(()=>{
 const MODELS=(()=>{
  const DIR='models/kaykit/',on=!/[?&]modelle=0/.test(location.search);
  const MAP={};   // Gebäude bleiben im eigenen Fachwerk (Probelauf mit Paket-Häusern gefiel weniger)
- const DECO=[['building_well_red',-13.5,-6.5,2.8,0],['barrel',-15.3,-9.9,1.3,0],['barrel',-14.2,-10.4,1.3,1],['crate_A_big',24.4,-11.5,1.7,.3],['crate_B_small',25.7,-10.7,1.1,-.4],
-  ['wheelbarrow',-1.5,-7.2,2.3,2.4],['resource_lumber',24.6,-9.2,2.4,.2],['bucket_water',-12.2,-5.2,1,0],['crate_open',-11.6,-8.2,1.5,.5]];
+ const DECO=[['building_well_red',-13.5,-6.5,2.8,0],['barrel',-17,-10.7,1.3,0],['barrel',-16.3,-12,1.3,1],['crate_A_big',24.4,-11.5,1.7,.3],['crate_B_small',25.7,-10.7,1.1,-.4],
+  ['wheelbarrow',-1.5,-7.2,2.3,2.4],['resource_lumber',24.6,-9.2,2.4,.2],['bucket_water',-12.2,-5.2,1,0],['crate_open',-15.7,-8.2,1.5,.5]];
  // Schnee wie in der übrigen Welt: liegt auf allem, was nach oben zeigt, und taut mit der Jahreszeit
  // Waldkronen, die zwischen Kamera und Bildmitte stehen, werden durchscheinend (gilt nur für Instanzen = Wald, nicht für die eigenen Obstbäume)
  const ZIEL={get value(){return WORLD._dbg.CAM.cd||30}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';
@@ -10529,7 +10557,7 @@ const MODELS=(()=>{
   for(const[f,x,z,w]of DECO){const r=w*.5+.1;for(let j=Math.floor((z-r-R.b[2])/RS);j<=Math.floor((z+r-R.b[2])/RS);j++)for(let i=Math.floor((x-r-R.b[0])/RS);i<=Math.floor((x+r-R.b[0])/RS);i++){
     if(i<0||j<0||i>=R.nx||j>=R.nz)continue;const cx=R.b[0]+(i+.5)*RS,cz=R.b[2]+(j+.5)*RS;if(Math.hypot(cx-x,cz-z)<=r){R.g0[j*R.nx+i]=1;R.g[j*R.nx+i]=1}}}
   try{CORE.emit('objs',{added:[],removed:[],moved:[]})}catch(e){}return true}
- function deco(){if(decoDone)return;decoDone=true;if(GAME.admin){DECO[1][1]=-17;DECO[1][2]=-10.7;DECO[2][1]=-16.3;DECO[2][2]=-12;DECO[8][1]=-15.7;DECO[8][2]=-8.2;/* Testhof: Platz für die Hundehütte am Kotten; der Brunnen ist hier ein eigener Bau, und auf dem verlassenen Hof steht kein heiler Kleinkram */DECO.splice(0,GAME.wild?DECO.length:1)}let n=0;const tb=setInterval(()=>{if(block()||++n>20)clearInterval(tb)},500);for(const[f,x,z,w,r]of DECO)load(f).then(src=>{const g=fit(src,w);g.position.set(x,0,z);g.rotation.y=r;g.userData.hof=1;WORLD.scene.add(g);live['deco:'+f+x]={g,area:'hof',deco:1};WORLD.festDazu(g,'hof');WORLD.shDirty=true}).catch(()=>{})}
+ function deco(){if(decoDone)return;decoDone=true;if(GAME.admin)/* Testhof: Der Brunnen ist hier ein eigener Bau, und auf dem verlassenen Hof steht kein heiler Kleinkram */DECO.splice(0,GAME.wild?DECO.length:1);let n=0;const tb=setInterval(()=>{if(block()||++n>20)clearInterval(tb)},500);for(const[f,x,z,w,r]of DECO)load(f).then(src=>{const g=fit(src,w);g.position.set(x,0,z);g.rotation.y=r;g.userData.hof=1;WORLD.scene.add(g);live['deco:'+f+x]={g,area:'hof',deco:1};WORLD.festDazu(g,'hof');WORLD.shDirty=true}).catch(()=>{})}
  // ---- Obstbäume aus dem Stylized Nature MegaKit (Quaternius, CC0): echter Stamm mit Ästen, Krone aus gemalten Blättern ----
  const NDIR='models/natur/',tcache={},trees={},leafMs={};let leafM=null;
  const LEAF={fruehling:[1.05,1.62,.95],sommer:[.9,1.45,.9],herbst:[6.4,1.35,.3],winter:[.62,.95,.85]};
@@ -10556,16 +10584,8 @@ const MODELS=(()=>{
  // Frühlingsblüten: kleine Büschel aus zwei bis drei fünfblättrigen Blüten. Die Stellen (Ort + Richtung nach außen) sind vorberechnet: gleichmäßig verteilt, außen auf dem Laub und mit Abstand zu den Früchten
  const BLP={"Busch":[[-0.291,0.934,-0.719,-0.39,0.36,-0.85],[-0.68,0.908,0.307,-0.86,0.33,0.39],[-0.441,0.203,0.114,-0.72,-0.66,0.2],[0.095,1.055,-0.13,0.15,0.95,-0.25],[0.372,0.295,-0.031,0.71,-0.7,-0.03],[-0.221,1.09,0.347,-0.39,0.72,0.58],[0.363,0.71,-0.805,0.39,0.09,-0.92],[-0.341,1.019,-0.219,-0.65,0.67,-0.35],[0.645,1.031,0.158,0.82,0.52,0.23],[-0.443,0.764,0.047,-0.96,0.26,0.13],[0.696,0.661,-0.224,0.96,0.04,-0.29],[0.307,0.349,0.318,0.53,-0.55,0.64],[-0.406,0.481,0.269,-0.8,-0.29,0.53],[0.479,0.599,-0.02,1.0,-0.08,-0.0],[-0.122,0.687,0.494,-0.28,0.1,0.96],[-0.354,0.308,-0.156,-0.73,-0.63,-0.26],[-0.484,0.87,-0.516,-0.68,0.31,-0.66],[-0.27,1.018,0.084,-0.6,0.77,0.21],[0.71,0.955,0.4,0.79,0.37,0.49],[0.194,0.278,-0.326,0.33,-0.72,-0.62],[-0.581,1.057,0.121,-0.81,0.56,0.19],[0.537,0.673,-0.387,0.81,0.06,-0.59],[0.264,0.767,-0.328,0.58,0.32,-0.75]],"CommonTree_1":[[-0.36,5.35,-1.14,-0.06,0.62,-0.78],[0.64,3.56,1.53,0.36,-0.66,0.66],[0.81,2.96,-0.74,0.35,-0.87,-0.35],[1.53,5.32,0.01,0.97,-0.1,0.23],[-1.24,4.71,0.84,-0.78,-0.09,0.62],[-1.28,3.41,-0.85,-0.53,-0.76,-0.38],[-0.1,6.62,0.24,-0.3,0.83,0.47],[0.1,5.61,1.12,0.06,0.8,0.59],[-0.86,3.62,1.65,-0.48,-0.54,0.69],[0.7,6.17,-0.79,0.24,0.72,-0.64],[-1.0,5.92,0.38,-0.38,0.92,0.12],[1.14,4.21,0.59,0.98,-0.17,-0.14],[0.63,4.75,1.32,0.57,0.33,0.75],[0.29,4.78,-0.39,0.92,-0.35,0.17],[0.5,5.89,0.17,0.22,0.78,0.59],[1.14,3.84,-0.4,0.99,-0.03,-0.1],[-0.8,4.58,-1.27,-0.36,-0.02,-0.93],[-0.08,6.51,-0.65,-0.36,0.83,-0.43],[-0.78,4.35,1.4,-0.67,0.02,0.74],[-0.46,5.8,-0.64,-0.52,0.71,-0.48],[-0.98,5.22,-0.83,-0.55,0.63,-0.54],[1.11,6.11,-0.02,0.69,0.67,0.27],[0.49,3.68,0.89,0.43,-0.9,0.05],[-1.21,3.72,-0.3,-0.66,-0.75,0.06],[0.76,5.5,-0.84,0.55,0.06,-0.83],[-0.52,6.51,-0.31,-0.62,0.77,-0.15]],"CommonTree_2":[[0.8,5.27,0.55,0.83,0.42,0.35],[-1.01,3.7,-0.68,-0.23,-0.85,-0.46],[-0.34,3.75,1.88,0.2,-0.62,0.76],[-0.35,7.04,0.11,-0.5,0.85,-0.14],[0.75,3.79,-0.89,0.08,-0.85,-0.52],[1.1,3.63,0.78,0.5,-0.85,0.18],[-1.21,5.05,0.41,-0.61,0.5,0.62],[1.14,6.23,-0.58,0.61,0.72,-0.34],[-0.2,5.54,-0.55,-0.74,0.47,-0.49],[1.21,4.94,-0.84,0.74,-0.13,-0.66],[-0.01,4.38,1.06,-0.08,-0.72,0.68],[-1.16,5.11,-0.77,-0.47,0.48,-0.74],[0.66,6.95,0.27,0.47,0.87,0.15],[1.21,4.59,0.95,0.89,-0.26,0.38],[-0.97,4.08,0.61,-0.32,-0.76,0.56],[0.31,6.66,-0.5,-0.17,0.92,-0.35],[1.5,4.13,-0.48,0.83,-0.55,-0.09],[-1.56,4.31,-0.03,-0.9,-0.45,0.01],[-0.06,6.06,-0.47,-0.82,0.45,-0.36],[1.11,4.37,-0.96,0.53,-0.42,-0.73],[0.68,5.27,-0.95,0.05,-0.25,-0.97],[-1.24,4.24,-0.55,-0.64,-0.56,-0.53],[0.02,6.85,-0.17,-0.19,0.9,-0.39],[0.77,6.8,-0.08,0.36,0.93,0.05],[1.39,4.21,0.85,0.87,-0.46,0.2],[-0.92,4.0,-0.98,-0.19,-0.65,-0.74]],"CommonTree_5":[[0.58,5.59,0.61,0.45,0.85,0.28],[-0.78,5.8,-1.43,-0.54,0.58,-0.61],[-1.21,4.21,0.99,-0.78,0.02,0.62],[-0.88,4.31,-0.92,-0.7,-0.44,-0.56],[0.64,6.13,-0.78,0.45,0.87,-0.21],[-1.07,5.41,0.31,-0.74,0.67,0.11],[0.23,5.08,-1.05,0.62,0.09,-0.78],[-0.26,3.81,1.2,0.27,-0.36,0.89],[-0.05,5.49,0.95,-0.01,0.7,0.72],[0.02,4.5,-1.25,0.21,-0.53,-0.82],[0.19,6.16,-1.06,0.16,0.91,-0.39],[-0.8,3.81,0.94,-0.42,-0.52,0.74],[-0.92,5.61,-1.1,-0.69,0.59,-0.43]]};
  let blM=null;
- function bluetenGeo(f,r0,rosa,reich){if(typeof GAME!=='undefined'&&GAME.admin)return bluetenNeu(f,r0,rosa,reich);const pos=[],nor=[],col=[],v=new THREE.Vector3(),p=new THREE.Vector3(),t=new THREE.Vector3(),b=new THREE.Vector3(),A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3();
-  const put=(q,cl)=>{pos.push(q.x,q.y,q.z);nor.push(v.x,v.y,v.z);col.push(cl[0],cl[1],cl[2])},aus=rosa?[1,.66,.79]:[1,.91,.94],inn=rosa?[1,.45,.62]:[1,.66,.77],mit=[1,.82,.3];
-  (BLP[f]||BLP.CommonTree_5).forEach((e,k)=>{v.set(e[3],e[4]+.15,e[5]).normalize();t.set(-v.z,.01,v.x).normalize();b.crossVectors(v,t);const n=2+(k%3?1:0);
-   for(let u=0;u<n;u++){const w=k*2.1+u*6.283/n,r=r0*(u===0?1:.78),of=r0*(u===0?.55:1.05);p.set(e[0],e[1],e[2]).addScaledVector(t,Math.cos(w)*of).addScaledVector(b,Math.sin(w)*of).addScaledVector(v,.13+u*.015);
-    for(let q=0;q<5;q++){const a=w+q*1.2566,dir=(an,ra,h,o)=>o.copy(p).addScaledVector(t,Math.cos(an)*ra).addScaledVector(b,Math.sin(an)*ra).addScaledVector(v,h);
-     dir(a-.5,r*.72,r*.16,A);dir(a+.5,r*.72,r*.16,B);dir(a,r,r*.2,D);put(p,inn);put(A,aus);put(B,aus);put(A,aus);put(D,aus);put(B,aus)}
-    for(let q=0;q<3;q++){const a=w+q*2.094;A.copy(p).addScaledVector(v,r*.12).addScaledVector(t,Math.cos(a)*r*.24).addScaledVector(b,Math.sin(a)*r*.24);put(A,mit)}}});
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g}
-  // Neue Blüte (vorerst nur im Testhof, wartet auf Abnahme): Kelch aus runden, gekerbten Blättern, innen kräftig rosa, außen zart, Staubfäden; reich = dazu Knospen und junge Blättchen (nur eigene Obstbäume)
- function bluetenNeu(f,r0,rosa,reich){const pos=[],nor=[],col=[],V=()=>new THREE.Vector3(),v=V(),t=V(),b=V(),p=V(),n=V(),fein=reich;
+  // Blüte: Kelch aus runden, gekerbten Blättern, innen kräftig rosa, außen zart, Staubfäden; reich = dazu Knospen und junge Blättchen (nur eigene Obstbäume)
+ function bluetenGeo(f,r0,rosa,reich){const pos=[],nor=[],col=[],V=()=>new THREE.Vector3(),v=V(),t=V(),b=V(),p=V(),n=V(),fein=reich;
   const put=(q,N,c)=>{pos.push(q.x,q.y,q.z);nor.push(N.x,N.y,N.z);col.push(...c)},mi=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),aus=rosa?[.93,.42,.58]:[.9,.68,.75],spitz=rosa?[.98,.62,.74]:[.95,.84,.87],inn=rosa?[.8,.1,.28]:[.84,.24,.4];
   const RAND=fein?[[-.6,.5],[-.52,.84],[-.24,1.02],[0,.9],[.24,1.02],[.52,.84],[.6,.5]]:[[-.56,.62],[-.24,1],[.24,1],[.56,.62]];
   (BLP[f]||BLP.CommonTree_5).forEach((e,k)=>{v.set(e[3],e[4]+.15,e[5]).normalize();t.set(-v.z,.01,v.x).normalize();b.crossVectors(v,t);const m=2+(k%3?1:0);
@@ -10580,7 +10600,7 @@ const MODELS=(()=>{
    if(reich){const w=k*1.7+1;for(let q=0;q<2;q++){const a=w+q*2.6,X=O(a,r0*1.75,r0*.3,V()),c=rosa?[.62,.04,.16]:[.7,.1,.22],g=new THREE.OctahedronGeometry(r0*.25,1).attributes.position;for(let i=0;i<g.count;i++){const d=V().fromBufferAttribute(g,i),N=d.clone().normalize();put(X.clone().add(d),N,mi(c,[.9,.5,.62],Math.max(0,N.dot(v))*.45))}}
     for(let q=0;q<3;q++){const a=w+1.2+q*2.09,d=V().copy(t).multiplyScalar(Math.cos(a)).addScaledVector(b,Math.sin(a)),s=V().crossVectors(d,v),l=r0*1.15,o=O(a,r0*1.1,r0*-.1,V()),P=(x,y,h)=>o.clone().addScaledVector(d,x*l).addScaledVector(s,y*l).addScaledVector(v,h*l),A0=P(0,0,0),A1=P(.3,.2,.14),A2=P(.3,-.2,.14),B1=P(.68,.19,.16),B2=P(.68,-.19,.16),A3=P(1,0,.1),AM=P(.5,0,.06),g1=[.05,.2,.005],g2=[.09,.29,.015];for(const T of[[A0,AM,A1,g1],[A0,A2,AM,g2],[AM,B1,A1,g1],[AM,A2,B2,g2],[AM,A3,B1,g1],[AM,B2,A3,g2]])for(let i=0;i<3;i++)put(T[i],v,T[3])}}});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g}
- function blMat(){return blM||(blM=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x3a2c30}),blM.onBeforeCompile=sh=>{sh.uniforms.uZiel=ZIEL;sh.vertexShader='varying vec4 vCP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vCP=gl_Position;');sh.fragmentShader='uniform float uZiel;varying vec4 vCP;\n'+sh.fragmentShader.replace('#include <map_fragment>',FADE+'\n#include <map_fragment>').replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');if(typeof GAME!=='undefined'&&GAME.admin)sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\n reflectedLight.indirectDiffuse+=diffuseColor.rgb*directionalLights[0].color*.07;\n#endif')},blM)}   // Testhof: Blüten scheinen durch, auch im Schatten nicht grau
+ function blMat(){return blM||(blM=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x3a2c30}),blM.onBeforeCompile=sh=>{sh.uniforms.uZiel=ZIEL;sh.vertexShader='varying vec4 vCP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vCP=gl_Position;');sh.fragmentShader='uniform float uZiel;varying vec4 vCP;\n'+sh.fragmentShader.replace('#include <map_fragment>',FADE+'\n#include <map_fragment>').replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\n reflectedLight.indirectDiffuse+=diffuseColor.rgb*directionalLights[0].color*.07;\n#endif')},blM)}   // Blüten scheinen durch, auch im Schatten nicht grau
  function blueten(sc,f){let leaf=null;sc.traverse(m=>{if(m.isMesh&&m.userData.leaf)leaf=m});if(!leaf)return;const m=new THREE.Mesh(bluetenGeo(f,.185,f==='CommonTree_5',true),blMat());m.userData.blossom=1;m.visible=false;m.position.copy(leaf.position);m.quaternion.copy(leaf.quaternion);m.scale.copy(leaf.scale);leaf.parent.add(m)}
  // Busch: kahle Ruten im Winter, Weißdornblüten im Frühling, rote Beeren im Herbst, Kätzchen für den Haselstrauch
  function buschRuten(){const gs=[],Y=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),D=new THREE.Vector3(),seg=(a,b,r0,r1)=>{D.subVectors(b,a);const l=D.length(),g=new THREE.CylinderGeometry(r1,r0,l,4,1,true);q.setFromUnitVectors(Y,D.normalize());g.applyQuaternion(q);g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);gs.push(g)};
