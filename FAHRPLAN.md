@@ -110,7 +110,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Symbole über den Gehegen und anderen Objekten überarbeiten (bereit zum Sammeln, Wartezeit, Schloss, Hammer usw.): schöner und einheitlich. Bilder vor dem Einbauen.
     - Waldabschnitt mit Holz, Pilzen, Brombeeren und Haselnüssen: Bastian schaut ihn sich noch einmal genauer an, danach überarbeiten.
 4. **Hofgelände: Ruinen, Freiräumen, eigene Wege.** Kommt direkt nach den Gebäuden. Der Hof soll am Anfang richtig verlassen aussehen (22.12.).
-    - **Entwurf vom 23.12.: 10 Hindernisse, die meisten in drei Größen, alle Jahreszeiten, wartet auf Abnahme.** Es fehlt noch das Freiräumen selbst (Werkzeug, Kosten, Zeit).
+    - **Entwurf vom 23.12.: 9 Hindernisse, die meisten in drei Größen, alle Jahreszeiten, wartet auf Abnahme.** Es fehlt noch das Freiräumen selbst (Werkzeug, Kosten, Zeit).
     - Verlassener Hof zum Freiräumen (wie bei Hay Day): Tote Bäume, Baumstümpfe, Steine und Felsen in mehreren Größen, Gestrüpp, umgefallene Stämme, kaputte Zäune, alte Schuppen und zugewachsene Tümpel stehen auf dem Land und müssen mit Werkzeug, Talern und etwas Zeit entfernt werden, um Platz zu schaffen. Dabei mehr Ruinen einbauen und die Steine noch einmal ansehen (22.12. gewünscht).
     - Wege selbst platzieren und verschieben: Wegstücke aus dem Shop (Sand, Pflaster, Holzsteg), frei setzbar und im Bauen-Modus verschiebbar; die festen Hofwege werden dafür aufgelöst.
 5. **Hofladen, Aufträge und Verkauf.** Der Hofladen sieht gut aus, die Mechanik fehlt noch (22.12.).
@@ -137,7 +137,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Haustiere und ihre Häuschen aus dem Shop: Hund mit Hundehütte, Katze mit Körbchen oder Kratzbaum, dazu als Ideen Kaninchenstall, Igelhaus und Storchennest. Verschiedene Rassen und Farben (Dackel, Schäferhund, Münsterländer; getigert, schwarz, dreifarbig), Name selbst vergeben, streicheln und füttern, sie laufen frei über den Hof. Kleiner Nutzen möglich (Hund meldet Besucher, Katze hält Mäuse vom Lager fern), noch zu entscheiden.
 11. **Start ins Spiel und Geschichte.**
     - Tutorial und Quests: Ein Tutorial führt neue Spieler Schritt für Schritt durch die ersten Handgriffe (säen, ernten, reparieren, Shop, Aufträge). Dazu Quests mit Zielen und Belohnungen, die durch das Spiel leiten. Am Anfang gibt man dem eigenen Hund einen Namen (Idee vom 22.12.), der danach im Spiel verwendet wird.
-    - Story und Dialoge.
+    - Story und Dialoge. **Feste Regel (23.12.): Es gibt keine Kapitel, alles läuft über das Level.** Spieler sehen schon keine Kapitel mehr, nur im Code heißen die Abschnitte noch so (beim Überarbeiten umbenennen). Der Aufgabenplan endet bisher bei Level 15. Ideen für Level 16 bis 30, für die Nachbarn und für Feste stehen in der Ideenmappe (wartet auf Entscheidung).
 12. **Aussehen fertig machen.**
     - Grafik insgesamt: Alles soll gemütlicher („cozy“) aussehen. Eigenes Fachwerk bleibt, Gebäude gezielt verschönern (rundere Formen, warme Farben, mehr liebevolle Details, weiches Licht). Tiere bleiben unsere eigenen (Paket-Tiere sind kantiger, Hühner und Kühe gefallen so). Feldfrüchte: Weizen, Möhren und die neuen Kartoffeln gefallen sehr gut, Kohl ist okay. Obstbäume und Beerenstrauch sind neu und selbst gebaut (Paket-Bäume gefielen nicht; Haselstrauch noch der alte). Noch zu besprechen: welche Sorten man anbaut und ab welchem Level jede freigeschaltet wird. Flackern an Gebäuden beobachten. Offen: Sträucher (Haselstrauch, Waldbeeren, Hecken) noch einmal gemeinsam ansehen. Kuhstall und Schweinestall sind neu, alle Ställe zeigen jetzt mit der Vorderseite zur Kamera. Bäume: selbst gebaute gefallen nicht, Apfel- und Kirschbaum kommen probeweise aus dem Stylized Nature MegaKit (CC0), Urteil steht aus; Waldbäume in Hofnähe kommen jetzt auch aus dem Paket, weit entfernte Bäume und die Obstwiese im Hintergrund sind noch die alten. Schweinestall: Türbogen sitzt jetzt in der Wand, die Hütte selbst ist noch schlicht. Obstbäume haben jetzt echtes Astwerk mit Laubbüscheln (Urteil steht aus).
     - Jahreszeiten an allen Modellen: Nachgerüstet sind Kotten, Scheune (Stufen 1 bis 5), Hühnerhof, Kuhweide, Schweinestall, Trüffelschweinehof, Backhaus, Hofstand, Obstbäume, Blumenkübel, Fensterkästen, Dorfbeete, Kleinkram und Bach (Eisrand). Offen: Winterkleidung der Figuren, Feldfrüchte je Jahreszeit (zusammen mit dem saisonalen Anbau), Dorfhäuser mit eigenem Jahreszeiten-Schmuck.
@@ -171,6 +171,9 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 16. Partner finden und heiraten wie bei Stardew Valley (für die Zukunft, umfangreich): wer infrage kommt, Kennenlernen über Herzstufen, Antrag, Hochzeit, Zusammenleben auf dem Hof. Kommt erst, wenn Freundschaft und Herzen fertig sind.
 17. Sprachen (später): Münsterländisch wie jetzt als Standard, dazu Hochdeutsch, normales Englisch und Türkisch. Nur im Deutschen zusätzlich weitere Dialekte zur Auswahl, als Witz (z. B. Kölsch, Bairisch, Schwäbisch, Sächsisch, Berlinerisch, Norddeutsch). Alle Texte dafür in Sprachtabellen auslagern, Auswahl im Menü.
 18. Battle Pass (ganz am Ende, wenn Quests und Diamanten stehen): Saison mit Stufen, die man durch Spielen und Quests freischaltet, dazu Belohnungen je Stufe. Umfang, Dauer und was kostenlos oder bezahlt ist, wird noch besprochen.
+
+## Ideenmappe (23.12.2026)
+Bastian wünscht sich zu jedem Punkt der Liste Ideen, Grafiken und Konzepte, die wir gemeinsam durchgehen. Stand: Zu den Punkten 1, 2 und 4 bis 18 gibt es Vorschläge, dazu Bilder von neuen Tieren, Haustierhäuschen, Feldfrüchten, Wegen, Festen und Hochzeit. Punkt 3 liegt als fertiger Entwurf bei. Alles sind Vorschläge, nichts ist entschieden. Die Bilder lassen sich im Entwurf mit `?start=admin&konzept=name` ansehen (Namen in `KONZ`, src/world.js).
 
 ## Beim Durchspielen aufgefallen (23.12.2026)
 Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 Stunden Spielzeit. Eine Stunde heißt hier eine echte Stunde ohne Pause. Nichts davon ist geändert, die Werte legen wir gemeinsam fest.
@@ -208,7 +211,7 @@ Ein Testspieler hat das normale Spiel mehrmals durchgespielt, jeweils etwa 45 St
 - 22.12.2026, nachts (5): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (6): 5,07 MB (+1 KB)
 - 22.12.2026, nachts (7): 5,10 MB (+31 KB)
-- Entwurf vom 23.12.2026 (noch nicht im Spiel): 5,17 MB (+69 KB)
+- Entwurf vom 23.12.2026 (noch nicht im Spiel): 5,20 MB (+97 KB, darin rund 30 KB für die Konzeptszenen, die später nicht mitkommen)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
