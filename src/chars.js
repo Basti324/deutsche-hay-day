@@ -715,8 +715,8 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'pfluecken':{const c=Math.sin(t*5.5);
    if(on){bt[NP]=-.38;bt[ALP]=.35;bt[ALA]=.12;bt[HY]=.03}
    ov[ARP]+=(2.55+.3*c)*w;ov[ARA]+=.12*w;ov[HY]+=.028*Math.abs(c)*w;ov[TR]+=.04*Math.sin(t*2.75)*w;break}
-  // Hagel: Schirm vor dem Körper halten, ein bisschen federn
-  case'schutz':{if(on){bt[ARP]=1.15;bt[ARA]=-.5;bt[ALP]=1.05;bt[ALA]=-.5;bt[NP]=-.04}ov[HY]-=.012*(.5+.5*Math.sin(t*9))*w;ov[TR]+=.025*Math.sin(t*2.3)*w;break}
+  // Hagel und Gewitter: Schultern hoch, von einem Bein aufs andere, ab und zu ein Blick nach oben. Der rechte Arm hält den Schirm (schirm.js)
+  case'schutz':{const s=Math.sin(t*1.1),o=sst(.55,.9,Math.sin(t*.7+1));if(on){bt[TP]=.03;bt[ALP]=.22;bt[ALA]=-.02;bt[LLA]=.05;bt[LRA]=.05}ov[HY]-=.01*(1+Math.sin(t*2.2))*w;ov[TR]+=.03*s*w;ov[LLP]+=.05*s*w;ov[LRP]-=.05*s*w;ov[ALP]+=.05*Math.sin(t*2.2)*w;ov[NP]-=.24*o*w;ov[NY]+=.2*s*(1-o)*w;break}
   case'reden':{if(on){bt[ALP]=.1;bt[ALA]=.15}
    ov[ARP]+=2.75*w;ov[ARA]+=(.25+.32*Math.sin(t*9))*w;ov[NR]+=.12*Math.sin(t*2.2)*w;ov[HY]+=.015*Math.abs(Math.sin(t*4))*w;ov[NP]+=.06*Math.sin(t*4.4)*w;break}
   case'plaudern':{const g=Math.max(0,Math.sin(t*.9));ov[ARP]+=(.35+.3*Math.sin(t*3.3))*g*w;ov[ARA]+=.12*g*w;ov[ALP]+=(.2+.2*Math.sin(t*2.7+1))*g*w;ov[NP]+=.07*Math.sin(t*4.1)*w;ov[NR]+=.06*Math.sin(t*1.7)*w;break}

@@ -501,8 +501,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).filter(k=>!S.tut||k==='weizen').map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
-    if(s.tot&&s.alter){const z=altZeug(o);return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+' fällen',kind:'faellen',anim:z==='saege'?'saegen':'faellen',sec:4,energy:2,n:0,icon:z}]}
-    if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+(o.type==='hasel'?' ausgraben':' fällen'),kind:'faellen',anim:o.type==='hasel'?'faellen':'saegen',sec:4,energy:2,n:0,icon:altZeug(o)}];
+    if(s.tot&&s.alter){const z=altZeug(o);return[{key:'faellen',label:o.type==='hasel'?'Abhacken':'Fällen',job:title(o)+(o.type==='hasel'?' abhacken':' fällen'),kind:'faellen',anim:z==='saege'?'saegen':'faellen',sec:4,energy:2,n:0,icon:z}]}
+    if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Abhacken':'Fällen',job:title(o)+(o.type==='hasel'?' abhacken':' fällen'),kind:'faellen',anim:o.type==='hasel'?'faellen':'saegen',sec:4,energy:2,n:0,icon:altZeug(o)}];
     const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
     return[{key:T.act||'ernten',label:T.verb[0].toUpperCase()+T.verb.slice(1),job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
    case'tier':return[{key:T.act||'sammeln',label:T.job,job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
@@ -659,7 +659,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free(itemOf(o)));s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
     if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
-    else if(o.area==='wald'){count('wald',1);if(o.type==='holz')count('holz',1);if(S.tut&&!ADMIN)xp=1}else{count('obst',1);if(altBaum(o)){const A=DATA.alt,L=title(o);if(s.n>=A.ernten){s.tot=t;s.alter=1;toast(`${L}: Das war die letzte Ernte. Fäll ihn, dann ist Platz für einen neuen.`)}else if(s.n===A.grau)toast(`${L}: Die Blätter werden dünner. Noch ${A.ernten-A.grau} Ernten, dann ist er zu alt.`)}}break;
+    else if(o.area==='wald'){count('wald',1);if(o.type==='holz')count('holz',1);if(S.tut&&!ADMIN)xp=1}else{count('obst',1);if(altBaum(o)){const A=DATA.alt,L=title(o);if(s.n>=A.ernten){s.tot=t;s.alter=1;toast(`${L}: Das war die letzte Ernte. ${o.type==='hasel'?'Hack ihn ab':'Fäll ihn'}, dann ist Platz für einen neuen.`)}else if(s.n===A.grau)toast(`${L}: Die Blätter werden dünner. Noch ${A.ernten-A.grau} Ernten, dann ist er zu alt.`)}}break;
    case'tier':tierTick(o,t);n=Math.min(s.ready,free());s.ready-=n;s.n++;xp=T.xp;count(tierCount[T.item]||T.item,n);
     if(!n&&T.chance)toast('Heute hat das Trüffelschwein nichts gefunden.');break;
    case'angeln':s.cd=t+DATA.village.angelPause*1000;count('angeln',1);if(res==null){toast('Der Fisch ist weggeschwommen. Versuch’s gleich nochmal!');return}
@@ -1385,7 +1385,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l));c.actions=[];c.need={energy:0,items:{}};c.get={};c.stars=c.maxStars=0;return c}
   if(L)c.status='Gesperrt – ab Level '+o.lv;
   if(s.tot&&s.alter){c.sub='Alt geworden';c.status=`${DATA.alt.ernten} Ernten sind geschafft, hier wächst nichts mehr. Mit ${altZeug(o)==='axt'?'der Axt':'der Säge'} kommt er weg, das Holz behältst du.`;return c}
-  if(s.tot){c.sub='Vom Blitz getroffen';c.status=o.type==='hasel'?'Der Strauch ist auseinandergebrochen, hier wächst nichts mehr. Grab ihn aus, dann ist wieder Platz.':'Der Stamm ist gespalten, hier wächst nichts mehr. Fäll den Baum, dann ist wieder Platz.';return c}
+  if(s.tot){c.sub='Vom Blitz getroffen';c.status=o.type==='hasel'?'Der Strauch ist auseinandergebrochen, hier wächst nichts mehr. Hack ihn ab, dann ist wieder Platz.':'Der Stamm ist gespalten, hier wächst nichts mehr. Fäll den Baum, dann ist wieder Platz.';return c}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop){c.sub=T.sub;c.status='Das Feld ist leer – was möchtest du säen?';c.icon='saat';
      c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}

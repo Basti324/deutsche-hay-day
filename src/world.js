@@ -2560,7 +2560,7 @@ diffuseColor.rgb*=col;`);
     sobald sich der Zustand eines Objekts ändert (Ereignis 'obj' + Prüfung etwa jede Sekunde). */
  const CROPS=['weizen','moehre','kartoffel','gruenkohl','mais'],CROP_M={};
  // Modelle aus MESHES (Quaternius): Stufe 0 jung, 1 halb, 2 reif. Maßstab je Sorte, damit die reife Pflanze gut aufs Feld passt
- const CROP_SC={weizen:.0108,moehre:.0085,gruenkohl:.0115},CROP_DY={weizen:0,moehre:.02,gruenkohl:.05};
+ const CROP_SC={weizen:.0108,moehre:.0085},CROP_DY={weizen:0,moehre:.02};
  function meshGeos(name,st=0){const M0=typeof MESHES!=='undefined'&&MESHES[name]&&MESHES[name][st];if(!M0)return null;return M0.map(([pal,tint,b64])=>{const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);
    for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|bin.charCodeAt(i*2+1)<<8;if(v>32767)v-=65536;pos[i]=v}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();return[pal,tint,g]})}
  // Baum oder Strauch aus MESHES: Holz in Bd „T“, Laub in Bd „K“ (wiegt sich im Wind). Liefert die Fruchtstellen passend gedreht und skaliert
@@ -2583,19 +2583,19 @@ diffuseColor.rgb*=col;`);
    B.blob(.18*s,C.lf,0,.62*s,0,1,.9,1,t.map(v=>v*1.2),.35,9,0)}
   return B.geo()}
  /* Kartoffel: st 0 Triebe, 1 junges Kraut, 2 reif mit Blüten und Knollen, die aus dem Damm schauen */
- function geoKartoffel(st){const B=new Bd(),V=(x,y,z)=>new THREE.Vector3(x,y,z),reif=st===2,g=[.55,.8,1][st],soil=[.98,.96,.94];
-  // Damm: weicher Hügel mit Krümeln
-  B.orb(.37,C.so,0,-.01,0,1.12,.44,1.12,soil,12);for(let i=0;i<7;i++){const a=i*2.4,r=.3+.07*(i%3);B.orb(.045+.018*(i%3),C.so,Math.cos(a)*r,.07-.015*(i%2),Math.sin(a)*r,1.2,.7,1,[1.12,1.08,1.04],6)}
+ function geoKartoffel(st,ohne){const B=new Bd(),V=(x,y,z)=>new THREE.Vector3(x,y,z),reif=st===2,g=[.55,.8,1][st],soil=[.98,.96,.94];
+  // Damm: weicher Hügel mit Krümeln (ohne: 1 = nur das Kraut, 2 = nur der Damm, für die Ernte)
+  if(ohne!==1)B.orb(.37,C.so,0,-.01,0,1.12,.44,1.12,soil,12);for(let i=0;i<(ohne===1?0:7);i++){const a=i*2.4,r=.3+.07*(i%3);B.orb(.045+.018*(i%3),C.so,Math.cos(a)*r,.07-.015*(i%2),Math.sin(a)*r,1.2,.7,1,[1.12,1.08,1.04],6)}
   // Kraut: Stängel im Kreis, daran gefiederte Blätter
-  const L=[],n=reif?9:st?7:4,hell=reif?[.8,.95,.62]:[.84,1.05,.7];for(let q=0;q<n;q++){const a=q*2.39996,innen=q<n/3,sp=(innen?.1:.25)*g,h=(innen?.46:.33+.05*(q%3))*g,x=Math.cos(a),z=Math.sin(a);
+  const L=[],n=ohne===2?0:reif?9:st?7:4,hell=reif?[.8,.95,.62]:[.84,1.05,.7];for(let q=0;q<n;q++){const a=q*2.39996,innen=q<n/3,sp=(innen?.1:.25)*g,h=(innen?.46:.33+.05*(q%3))*g,x=Math.cos(a),z=Math.sin(a);
    ast(B,[[x*.04,.08,z*.04],[x*sp*.5,.1+h*.62,z*sp*.5],[x*sp,.12+h,z*sp]],.017*g+.004,.009,C.lf,[.72,.86,.55],5);
    for(let k=0;k<(st?3:2);k++){const b=a+(k-1)*1.15+.3*(q%2),u=k===1?1:.72,p=V(x*sp*u,.12+h*u,z*sp*u),d=V(Math.cos(b),k===1?.12:-.08,Math.sin(b)).normalize(),l=.23*g*(k===1?1.1:.95),o=V(0,1,0).addScaledVector(d,-.1).normalize(),qd=V(-d.z,0,d.x),t=.86+.07*((q*3+k)%5);
     L.push([p.clone().addScaledVector(d,l*.52),d,o,l*.62,l*.24,t*1.06]);for(const s of[-1,1])for(const[e,gr]of[[.2,.72],[.48,.9]])L.push([p.clone().addScaledVector(d,l*e),d.clone().multiplyScalar(.5).addScaledVector(qd,s).normalize(),o,l*.5*gr,l*.2*gr,t])}}
-  blaetter(B,L,C.lf,hell,.6);
+  if(L.length)blaetter(B,L,C.lf,hell,.6);
   if(reif){// Blüten in kleinen Dolden, weiß mit gelber Mitte
-   for(const[a,r,h]of[[.5,.1,.66],[2.7,.2,.58],[4.6,.17,.61]]){const X=Math.cos(a)*r,Z=Math.sin(a)*r;for(let i=0;i<3;i++){const w=i*2.1+a,x=X+Math.cos(w)*.05,z=Z+Math.sin(w)*.05,y=h+.012*i;for(let k=0;k<5;k++){const v=k*1.2566+i;B.orb(.021,C.wh,x+Math.cos(v)*.021,y,z+Math.sin(v)*.021,1.15,.4,1.15,k%2?[1,.97,1]:[.96,.92,1],5)}B.cone(.011,.034,C.st,x,y+.012,z,5,[1.15,.98,.4])}}
+   for(const[a,r,h]of ohne===2?[]:[[.5,.1,.66],[2.7,.2,.58],[4.6,.17,.61]]){const X=Math.cos(a)*r,Z=Math.sin(a)*r;for(let i=0;i<3;i++){const w=i*2.1+a,x=X+Math.cos(w)*.05,z=Z+Math.sin(w)*.05,y=h+.012*i;for(let k=0;k<5;k++){const v=k*1.2566+i;B.orb(.021,C.wh,x+Math.cos(v)*.021,y,z+Math.sin(v)*.021,1.15,.4,1.15,k%2?[1,.97,1]:[.96,.92,1],5)}B.cone(.011,.034,C.st,x,y+.012,z,5,[1.15,.98,.4])}}
    // Knollen: gelbbraun, länglich, mit kleinen Augen, halb in der Erde
-   for(const[a,r,y,s,k]of[[.35,.37,.075,.098,1.32],[1.05,.43,.045,.07,1.2],[2.5,.39,.07,.088,1.4],[3.75,.41,.055,.094,1.25],[4.35,.45,.04,.062,1.15],[5.4,.38,.075,.08,1.35]]){const x=Math.cos(a)*r,z=Math.sin(a)*r,c=1+.06*Math.sin(a*5);B.g(new THREE.SphereGeometry(s,12,9),C.wh,x,y,z,.25*Math.sin(a*3),-a+1.2,.2*Math.cos(a*2),k,.86,1,[.8*c,.54*c,.25*c]);
+   for(const[a,r,y,s,k]of ohne===1?[]:[[.35,.37,.075,.098,1.32],[1.05,.43,.045,.07,1.2],[2.5,.39,.07,.088,1.4],[3.75,.41,.055,.094,1.25],[4.35,.45,.04,.062,1.15],[5.4,.38,.075,.08,1.35]]){const x=Math.cos(a)*r,z=Math.sin(a)*r,c=1+.06*Math.sin(a*5);B.g(new THREE.SphereGeometry(s,12,9),C.wh,x,y,z,.25*Math.sin(a*3),-a+1.2,.2*Math.cos(a*2),k,.86,1,[.8*c,.54*c,.25*c]);
     for(let i=0;i<3;i++){const w=a*3+i*2.1,e=.35+.3*(i%2);B.orb(s*.085,C.wh,x+Math.cos(w)*s*Math.cos(e)*1.02,y+Math.sin(e)*s*.86,z+Math.sin(w)*s*Math.cos(e)*1.0,1.4,.5,1.4,[.5,.32,.15],4)}}}
   return B.geo()}
  /* Mais: st 0 junge Pflanze, 1 hoher Halm mit grünen Kolben, 2 reif: gelbe Kolben schauen aus den Hüllblättern, oben die Fahne */
@@ -2643,7 +2643,7 @@ diffuseColor.rgb*=col;`);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function dynM(kind,M){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);d.m.setMatrixAt(d.n++,M)}
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());if(FUTTER.an())FUTTER.welt(WKIT());
@@ -2658,7 +2658,7 @@ diffuseColor.rgb*=col;`);
   _kG=new THREE.Color(0xc8d65a),_kR=new THREE.Color(0xb0101e),_blW=new THREE.Color(0xfff2f4),_blP=new THREE.Color(0xf7c6d4);
  /* SÄEN, WACHSEN, ERNTEN
     FB[id] = laufende Arbeit am Beet, FW[id] = je Pflanze die gezeigte Größe und wann sie gewechselt hat */
- const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26,mais:0xf0c040},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.7,mais:1.25},_fk=new THREE.Color();let FBis=0;
+ const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26,mais:0xf0c040},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.05,mais:1.25},_fk=new THREE.Color();let FBis=0;
  // Rand des Beets, an dem die Figur entlanggehen kann: vom näheren zum weiteren freien Ende, Blick zum Beet
  function feldRand(id){const o=objById(id);if(!o)return null;const s=o.stand||[o.x,o.z+o.d/2+.8],a=angOf(o),X=[Math.cos(a),-Math.sin(a)],Z=[Math.sin(a),Math.cos(a)],dx=s[0]-o.x,dz=s[1]-o.z,qx=dx*X[0]+dz*X[1],qz=dx*Z[0]+dz*Z[1],[w0,d0]=dims0(o),quer=Math.abs(qz)/d0>=Math.abs(qx)/w0,T=quer?X:Z,h=(quer?w0:d0)/2-.45,m=quer?qx:qz,fest=[s[0]-T[0]*m,s[1]-T[1]*m],P=u=>[fest[0]+T[0]*u,fest[1]+T[1]*u];
   let lo=m,hi=m;while(lo-.2>-h&&!isBlocked(o.area,...P(lo-.2)))lo-=.2;while(hi+.2<h&&!isBlocked(o.area,...P(hi+.2)))hi+=.2;const p=CHARS.ort(),A0=P(lo),B0=P(hi),um=Math.hypot(p[0]-A0[0],p[1]-A0[1])>Math.hypot(p[0]-B0[0],p[1]-B0[1]);
@@ -2700,7 +2700,7 @@ diffuseColor.rgb*=col;`);
  /* WALD (forst.js): bekommt den Baukasten gereicht */
  const _sm=new THREE.Matrix4(),_sq=new THREE.Quaternion(),_se=new THREE.Euler(0,0,0,'YXZ');let WK0=null;
  const stell=(kind,x,y,z,rx,ry,rz,sx,sy,sz,hex)=>{const d=DYN[kind];if(!d)return;dPush(kind,x,y,z,0,1,1,hex);_sm.compose(_P.set(x,y,z),_sq.setFromEuler(_se.set(rx,ry,rz)),_S.set(sx,sy,sz));d.m.setMatrixAt(d.n-1,_sm)};
- function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,geoMais,maisKolben,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
+ function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,geoMais,geoKartoffel,maisKolben,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
 
  /* ---------- WELT ZUSAMMENSETZEN ---------- */
  function newArea(a){const g=new THREE.Group();g.name='gebiet-'+a;W.scene.add(g);
@@ -2856,7 +2856,7 @@ diffuseColor.rgb*=col;`);
   const cu=W.mats.crown.userData.U;cu.uAut.value=s==='herbst'?1:0;AUT.slice(0,4).forEach((c,i)=>GU.autC.value[i].copy(c));
   W.mats.crown.color.copy(s==='winter'?WINT:s==='fruehling'?SPRG:_C.setRGB(1,1,1));
   W.mats.crownOrch.color.setRGB(...(s==='winter'?[.75,.85,.8]:s==='herbst'?[1.6,1.02,.55]:S.crown));W.shDirty=true;W.mats.water.uniforms.uIce.value=win?1:0;
-  if(SEA!==s){SEA=s;try{syncObjects(true)}catch(e){console.warn('Jahreszeit',e)}for(const T of BAUT)if(T.n)teilBau(T);if(GAME.nachL().length)nachBau()}}
+  if(SEA!==s){SEA=s;KOHL.jahr(WKIT(),DYN);try{syncObjects(true)}catch(e){console.warn('Jahreszeit',e)}for(const T of BAUT)if(T.n)teilBau(T);if(GAME.nachL().length)nachBau()}}
  /* NEBEL (am 23.12.2026 abgenommen): Er liegt am Boden und zieht in Schwaden, Dächer und Baumkronen schauen heraus, hinten verschwindet alles im Weiß.
     Gerechnet wird direkt in jeder Oberfläche statt in durchsichtigen Ebenen darüber, das kostet auf dem iPad kaum etwas. Drei Schichten (0,5 / 1,9 / 4,6 m)
     werden dort abgetastet, wo der Blick sie durchstößt; dadurch schweben die Schwaden wirklich über dem Boden.
