@@ -1,0 +1,18 @@
+.sk{background:var(--mat) 0 0!important;box-shadow:0 0 0 3px #3a2130,0 12px 30px rgba(30,10,20,.45)!important;border-radius:10px!important;overflow:visible!important}
+.sk::before,.sk::after{display:none!important}
+.sk>.sk-in{position:absolute;inset:11px;border-radius:9px;background:var(--innenb,none) var(--innen);box-shadow:0 0 0 3px #3a2130,inset 0 3px 8px rgba(60,30,10,.28);z-index:0}
+.sk>.sk-top{position:absolute;left:-7px;right:-7px;bottom:calc(100% - 13px);height:auto;z-index:3;pointer-events:none;line-height:0;filter:drop-shadow(0 4px 3px rgba(40,16,20,.3))}
+.sk>.sk-top svg{display:block;width:100%;height:auto;overflow:visible}.sk>.sk-top .sk-vor{position:absolute;inset:0;z-index:0}.sk>.sk-top svg:last-child{position:relative}
+.win.sk{margin-top:calc(var(--sh) - 4px);max-height:calc(100% - var(--sh) - 2px)}.win.sk .wh{padding:20px 18px 6px 20px}.win.sk .wb{margin:0 16px 14px}.win.sk .wf{margin:0 14px 12px;padding-bottom:8px}
+#card.sk{border-radius:12px 12px 0 0!important;padding:18px 14px 0;overflow:visible!important}#card.sk>.sk-in{bottom:0;border-radius:9px 9px 0 0}
+.sk .cd-ic,.sk .wic{box-shadow:0 0 0 3px #3a2130,inset 0 0 0 3px #ffe08a}
+/* Auftragsbrett: die Zettel hängen direkt auf den Brettern */
+.sk-orders .ords,.sk-orders .brett,.sk-orders .board{background:none!important;box-shadow:none!important;border:0!important}
+.sk-orders h2,.sk-orders h2 small{color:#fff4dc!important;text-shadow:0 2px 0 #5f2f1a,0 0 6px rgba(60,25,8,.7)}
+/* Scheune: je drei Waren stehen auf einem Regalbrett */
+.sk-lager .cell{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-bottom:9px solid #a9682f!important;position:relative;padding-bottom:5px!important}.sk-lager .cell::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:3px;background:#d99a56}.sk-lager .grid{column-gap:0!important;row-gap:9px!important}
+/* Backhaus: warme Glut */
+.sk-glut>.sk-in{background:radial-gradient(120% 60% at 50% 0,#ffcf7a 0,#ffe9bf 60%,#fff2d8 100%);box-shadow:0 0 0 3px #3a2130,inset 0 0 22px rgba(240,120,30,.55)}
+/* Kotten: Fachwerk */
+.sk-balken>.sk-in{box-shadow:0 0 0 9px #5b3822,0 0 0 12px #3a2130,inset 0 0 0 2px #3a2130,inset 0 3px 8px rgba(60,30,10,.22)}
+.sk .awn{display:none}
