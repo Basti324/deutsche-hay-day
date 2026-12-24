@@ -295,6 +295,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 23.12.2026 (7): 5,15 MB (+1 KB)
 - danach siehe „Erledigt“; 23.12.2026 (12): 5,29 MB (+26 KB)
 - 24.12.2026, nachts: 5,67 MB (+87 KB)
+- 24.12.2026, nachts (29): 5,68 MB (+10 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -315,6 +316,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 24.12. (29), Nachtarbeit: **Probe:** Mais ab Level 14 (im Testhof sofort), fünf eigene Freundschaftssätze je Nachbar, Szenen zeigen zuerst den Ort, um den es geht, Nachfrage vor dem Ausgeben von Diamanten, überarbeitete Sätze in der Einführung. **Alle Versionen:** reife Beeren an der wilden Brombeerhecke sind jetzt zu sehen (wurden nie gezeichnet), Türen im Dorf stehen vor dem Fachwerk, Schild „Geschlossen“ ganz lesbar, kein hohes Gras mehr durch Treppen und Platten, Turmfenster der Scheune (Stufe 10) nicht mehr im Dach, kein Farn im Stammstapel, „Blick zurücksetzen“ im Menü. Zahlen im normalen Spiel unverändert. Größe 5,68 MB (+10 KB).
 - 24.12. (28), Nachtarbeit: **5,67 MB** (87 KB mehr).
   - **Normale Version, nur Korrekturen:** Wird das Spiel mitten in der Arbeit geschlossen, geht kein Material mehr verloren. Keine doppelten Tagesaufgaben. Keine Besucher mehr in der Nacht. Bestellt wird nur, was gerade wächst. Die Hundeauswahl lässt sich wieder öffnen. Schatten auch nachts, Schilf richtig herum, kein Gras in der Schlammsuhle, Hundehütte 50 cm weiter links, Laterne und Fußmatte frei, Kranzschleife passt zur Jahreszeit, Schild am Feld zeigt die Pflanze, Figuren stehen nicht mehr ineinander. Handy: Energie ganz lesbar, Uhr-Fenster und Karte passen, Ladentexte und Kartentexte vollständig, Ernteknopf im Querformat sofort sichtbar.
   - **Probe:** rund 50 neue Szenen von Level 2 bis 19, neue Preise, Bauzeiten, XP und Diamantenpreise, Aufträge in drei Größen, goldene Zettel ab Level 6, Werkzeug, Holz und Steine im Laden, 14 Gerichte, fünf Fische nach Jahreszeit und Uhrzeit, alternde Obstbäume, Nachwahl nach zehn Tagen, Gewitter.
