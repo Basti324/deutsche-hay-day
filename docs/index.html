@@ -178,6 +178,11 @@ body.card-open #dock button{pointer-events:none}
 .mk.rdy .mk-in{animation:bob 1.1s ease-in-out infinite}
 .mk.lock .mk-c{background:#ebe2d0}
 .mk.zzz .mk-c{background:#dfe6f2}
+.symA .mk-c{position:relative;width:48px;height:46px;border-radius:17px;background:#fffaf0;box-shadow:0 0 0 2.5px #4b2338,0 4px 0 2.5px rgba(34,18,29,.25);margin-bottom:9px}
+.symA .mk-c::after{content:"";position:absolute;left:50%;bottom:-8px;width:13px;height:13px;background:#fffaf0;border:solid #4b2338;border-width:0 2.5px 2.5px 0;transform:translateX(-50%) rotate(45deg)}
+.symA .mk-c .ic{width:35px;height:35px;z-index:1}
+.symA .mk.rdy .mk-c{background:#fffaf0;box-shadow:0 0 0 2.5px #4b2338,inset 0 0 0 3px #f4b92f,0 4px 0 2.5px rgba(34,18,29,.25)}
+.mk-n{position:absolute;right:-9px;top:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c8362c;color:#fff;font:900 13px/22px var(--font);text-align:center;box-shadow:0 0 0 2px #fffaf0;z-index:2}.mk-n[hidden]{display:none}
 .mk-t{margin-top:5px;background:var(--plum);color:#fbeee0;font:900 11.5px/1 var(--font);padding:3px 7px 4px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .fl{position:absolute;left:0;top:0;will-change:transform}
 .fl-in{position:absolute;left:0;top:0;display:flex;align-items:center;gap:3px;background:var(--plum);color:#fff;padding:3px 10px 3px 4px;border-radius:10px;font:900 17px var(--font);white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:0}
@@ -241,6 +246,10 @@ body.card-open #dock button{pointer-events:none}
 .req.ok{color:var(--greenD)}.req.no{color:var(--ink2)}
 .req .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9a37a;flex:none}
 .cd-up .btn-g{width:100%;margin-top:8px}
+.up-nz{display:flex;align-items:center;gap:9px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px #dcc07a}.up-nz .nz-i .ic{width:32px;height:32px;display:block}.up-nz>div{flex:1;min-width:0}
+.up-nz b{display:flex;justify-content:space-between;gap:8px;font:900 14px var(--font);margin-bottom:5px}.up-nz em{font-style:normal;color:var(--mute)}.up-nz .bar{display:block;height:13px;border-radius:7px;background:#e4d3ae;box-shadow:0 0 0 2px var(--out);overflow:hidden}.up-nz .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ffd45e,#ee9f1f)}
+.up-nz.ok .bar i{background:linear-gradient(#8fce55,#4f9a2c)}.up-nz.ok em{color:var(--greenD)}.nz-h{width:24px;height:24px;color:#2e6a22;flex:none}
+.up-ko{display:flex;align-items:center;gap:8px;font:900 13.5px var(--font);color:var(--ink2);flex-wrap:wrap}.up-ko .chips{margin:0;flex:1}.up-ko small{display:inline-flex;align-items:center;gap:3px;font:800 13px var(--font)}.up-ko small .ic{width:17px;height:17px}
 .cd-x{position:absolute;right:4px;top:4px;z-index:2}
 #card .cd-head{padding-right:48px}
 #card.npc .cd-ic{background:#cfe3b8}
@@ -1014,6 +1023,9 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .si-own{display:inline-flex;align-items:center;white-space:nowrap}
 @media (max-height:500px){#card-in{display:flex;flex-direction:column}#card-in>.cd-vieh{order:2}#card-in>.cd-up,#card-in>.cd-uprow,#card-in>.cd-upbtn,#card-in>.cd-adm{order:3}}
 #card .cd-acts .btn-g.frage{background:linear-gradient(#f4c04a,#dd9a24);color:#3a1a16;box-shadow:0 0 0 2px #3a1a16,0 4px 0 #a86c12}
+.cd-we{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 11px 3px 5px;border-radius:12px;background:#dcecf6;box-shadow:inset 0 0 0 2px #9dc0d6;font:900 13px var(--font);color:#254a63}.cd-we .ic{width:22px;height:22px}
+.schn{font-style:normal;margin-left:5px;padding:1px 7px 1px 3px;border-radius:9px;background:#dcecf6;color:#254a63;display:inline-flex;align-items:center;gap:2px}.schn .ic{width:16px;height:16px}
+.uw-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.uw-h>div{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1.3 var(--font)}.uw-h b{display:block;font-weight:900;font-size:14.5px}.uw-h .ic{width:44px;height:44px;flex:none;padding:4px;border-radius:50%;background:linear-gradient(#6fb3d6,#bfe0ec);box-shadow:0 0 0 2px #5d94b3}.uw-h .an{background:#fff0bd;box-shadow:inset 0 0 0 3px var(--gold)}.uw-h em{font-style:normal;margin-left:7px;padding:1px 8px;border-radius:8px;background:var(--plum);color:#fff;font-size:11.5px}
 
 </style>
 </head>
@@ -1180,6 +1192,7 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 <symbol id="i-bus" viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="21" rx="4" fill="#f2b632" stroke="#4b2a1c" stroke-width="1.6"/><path d="M4 21h32" stroke="#4b2a1c" stroke-width="1.2"/><g fill="#cfe6f2" stroke="#4b2a1c" stroke-width="1.1"><rect x="7" y="12" width="7" height="6.4" rx="1"/><rect x="16.4" y="12" width="7" height="6.4" rx="1"/><rect x="25.8" y="12" width="7" height="6.4" rx="1"/></g><g fill="#3a3a40" stroke="#4b2a1c" stroke-width="1.2"><circle cx="11" cy="31" r="3.6"/><circle cx="29" cy="31" r="3.6"/></g><circle cx="11" cy="31" r="1.3" fill="#a9b2ba"/><circle cx="29" cy="31" r="1.3" fill="#a9b2ba"/></symbol>
 <symbol id="i-kette" viewBox="0 0 40 40"><path d="M7 6c2 16 24 16 26 0" fill="none" stroke="#4b2a1c" stroke-width="4.6" stroke-dasharray="5 2.4" stroke-linecap="round"/><path d="M7 6c2 16 24 16 26 0" fill="none" stroke="#f2c94a" stroke-width="2.6" stroke-dasharray="5 2.4" stroke-linecap="round"/><circle cx="20" cy="27" r="9" fill="#f2c94a" stroke="#4b2a1c" stroke-width="1.8"/><circle cx="20" cy="27" r="5.6" fill="none" stroke="#b07812" stroke-width="1.4"/><path d="M20 23v8M16 27h8" stroke="#b07812" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-buch" viewBox="0 0 40 40"><path d="M20 9c-4-3-10-4-15-3v25c5-1 11 0 15 3 4-3 10-4 15-3V6c-5-1-11 0-15 3z" fill="#fbf3e3" stroke="#4b2a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 9v25" stroke="#4b2a1c" stroke-width="1.4"/><path d="M8.6 12c3-.4 6 .2 8 1.4M8.6 17c3-.4 6 .2 8 1.4M8.6 22c3-.4 6 .2 8 1.4M23.4 13.4c2-1.2 5-1.8 8-1.4M23.4 18.4c2-1.2 5-1.8 8-1.4" stroke="#b9a37a" stroke-width="1.4" stroke-linecap="round"/><path d="M28 5v11l2.4-2 2.4 2V5" fill="#d8402f" stroke="#4b2a1c" stroke-width="1.1"/></symbol>
+<symbol id="i-stiefel" viewBox="0 0 48 48"><path d="M14 6h17c1 9 0 16 1 21 5 1 11 3 11 9v4H14z" fill="#5f8a4a" stroke="#2c2418" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 5.500h19v6H13z" rx="2" fill="#7fae60" stroke="#2c2418" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 38h31v4.500H31V41h-4v2.500H13z" fill="#4a3826" stroke="#2c2418" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 15c.6 5 .4 11 0 17" fill="none" stroke="#a9d088" stroke-width="2.600" stroke-linecap="round"/><path d="M24 23l6 5m0-5l-6 5" stroke="#e8d9b0" stroke-width="2.400" stroke-linecap="round"/><path d="M35 32c3 .5 4.500 1.500 5 3" fill="none" stroke="#a9d088" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-stein" viewBox="0 0 40 40"><ellipse cx="20" cy="35.4" rx="16" ry="2.4" fill="#000" opacity=".14"/><g stroke="#4b3a30" stroke-width="1.6" stroke-linejoin="round"><path d="M12.4 21.4c1.200-6 5.400-10.400 10.800-10.400 5.200 0 8.600 4 9 9.600l-3 5.400H14z" fill="#b9b4ab"/><path d="M4.200 29.600c0-5.200 3.800-9.200 9-9.200 5 0 8.200 3.600 8.200 8.600 0 4-2.600 6-8.400 6-5.800 0-8.800-1.600-8.800-5.400z" fill="#a19b91"/><path d="M20.600 30c0-4.600 3.200-8 7.800-8 4.400 0 7.400 3.200 7.400 7.400 0 3.800-2.400 5.600-7.400 5.600-5.200 0-7.800-1.600-7.800-5z" fill="#cac5bc"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M16.600 17c1-2 2.800-3.400 5-3.600"/><path d="M7.600 27c.6-1.800 2-3 3.800-3.400"/><path d="M24 27.600c.6-1.400 1.800-2.400 3.200-2.600"/></g><path d="M26.400 15.600l2.200 3M14.600 28.200l2.400 1.600" stroke="#7d766c" stroke-width="1.300" stroke-linecap="round"/></symbol>
 <symbol id="i-pfote" viewBox="0 0 40 40"><g fill="#6b3a20" stroke="#4b2a1c" stroke-width="1.4"><ellipse cx="8.6" cy="19" rx="3.8" ry="5" transform="rotate(-24 8.600 19)"/><ellipse cx="15.200" cy="10.600" rx="4" ry="5.600" transform="rotate(-8 15.200 10.600)"/><ellipse cx="24.800" cy="10.600" rx="4" ry="5.600" transform="rotate(8 24.800 10.600)"/><ellipse cx="31.400" cy="19" rx="3.800" ry="5" transform="rotate(24 31.400 19)"/><path d="M20 18.600c5 0 9.600 6.400 9.600 10.800 0 3.400-2.400 5-5 5-2 0-3-.8-4.600-.8s-2.600.8-4.600.8c-2.600 0-5-1.600-5-5 0-4.400 4.600-10.800 9.600-10.800z"/></g></symbol>
 <symbol id="i-brunnen" viewBox="0 0 40 40"><ellipse cx="20" cy="37" rx="14" ry="2" fill="#000" opacity=".14"/><path d="M10 14v14M30 14v14" stroke="#4b2a1c" stroke-width="5"/><path d="M10 14v14M30 14v14" stroke="#c98a4b" stroke-width="2.600"/><path d="M4.500 14.500 20 4l15.500 10.500z" fill="#c8452f" stroke="#4b2a1c" stroke-width="1.700" stroke-linejoin="round"/><path d="M20 14v6" stroke="#4b2a1c" stroke-width="1.600"/><path d="M16.500 19.500h7l-1 5h-5z" fill="#c98a4b" stroke="#4b2a1c" stroke-width="1.400" stroke-linejoin="round"/><path d="M6.500 25.500h27l-1.800 9.500a2 2 0 0 1-2 1.500H10.300a2 2 0 0 1-2-1.500z" fill="#b9bfc4" stroke="#4b2a1c" stroke-width="1.700" stroke-linejoin="round"/><path d="M7.300 30h25.400M15 26v4M25 26v4M11.500 30v6M20 30v6M28.500 30v6" stroke="#7d8890" stroke-width="1.300"/></symbol>
@@ -1847,6 +1860,24 @@ const DATA=(()=>{
 const MAIS=(D,lv=14)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Maiskolben',many:'Mais',price:[9,13],xp:2,art:'der',src:'Feld'};D.order.splice(4,0,'mais');
  D.crops.mais={item:'mais',title:'Maisfeld',seed:8,lv,grow:480,yield:3,energy:2,xp:7,stages:['Frisch eingesät','Der Mais schießt in die Höhe','Die Kolben setzen an'],ripe:'Der Mais ist reif',color:0xf0bd35};D.orderQty.mais=[2,3];
  for(const[k,n]of[['heinz',2],['jupp',2],['marlies',1]])D.orderWants[k].mais=n};
+/* ---------- AUSBAU: erst benutzen, dann bauen (24.12.2026, von Bastian zum Ausprobieren in den Testhof gewünscht) ----------
+   [Level, Taler, Holz, Steine, Bauzeit in Minuten, wie oft vorher benutzt (insgesamt)]. Jedes Gebäude kostet anders, je nachdem woraus es gebaut ist,
+   und schon Stufe 2 braucht Holz und Steine. Kotten und Scheune muss man nicht benutzen: Die baut man, weil Platz oder Energie fehlt. */
+const AUSBAU=D=>{const T={
+  feld:    [[3,30,3,2,1,8],[6,130,5,3,4,20],[10,420,8,6,15,45],[15,1200,12,12,45,80]],                      // Bretterrahmen, wenig Material
+  huehner: [[4,80,6,2,2,6],[7,260,11,4,8,16],[11,850,18,8,30,35],[15,2400,28,12,90,60]],                    // Holzstall
+  kuehe:   [[6,190,9,4,5,6],[9,560,15,8,15,16],[13,1800,24,14,60,35],[17,4600,36,22,150,60]],                // großer Holzstall auf Steinsockel
+  schweine:[[8,260,6,7,8,5],[11,800,10,14,30,12],[15,2300,16,24,90,25],[19,6000,24,38,240,45]],              // gemauert, darum mehr Steine
+  trueffel:[[23,6000,26,24,360,10],[27,12000,38,40,600,30]],
+  angel:   [[5,70,7,2,3,5],[8,230,13,3,10,15],[12,780,21,5,40,35],[16,2300,32,8,120,60]],                    // Steg, fast nur Holz
+  ofen:    [[6,210,3,8,5,5],[9,620,6,15,15,14],[12,1750,11,25,45,30],[16,4900,18,40,120,55]],                // Ofen aus Stein
+  futtermuehle:[[5,150,7,5,5,8],[8,450,14,9,20,20],[11,1200,24,15,60,45],[15,3000,38,24,120,80]],                // Turm und Flügel aus Holz, Mühlstein
+  brett:   [[2,30,4,1,1,5],[6,150,8,2,5,20],[10,620,14,4,20,50],[14,2300,24,7,60,100]],
+  stand:   [[6,150,6,3,5,10],[9,480,11,5,15,30],[12,1600,18,9,45,70],[16,4400,28,16,120,140]],
+  lager:   [[3,60,5,2,1],[5,160,9,3,4],[8,430,15,6,12],[11,1050,23,10,30],[14,2300,32,14,60],[17,4600,44,20,150],[20,7600,56,28,240],[23,12500,72,38,360],[26,19000,92,50,600]],
+  haus:    [[5,220,6,6,4],[9,780,11,12,20],[13,2700,18,22,90],[18,8200,28,36,240]]};
+ for(const k in T){const U=(D.types[k]||{}).up;if(U)D.types[k].up=T[k].slice(0,Math.max(U.length,1)).map(([lv,taler,holz,stein,m,n],i)=>({...(U[i]||U[U.length-1]),lv,taler,items:{holz,stein},zeit:m*60,n:n||0}))}
+ D.ausbauNeu=true};
 const PROBE=D=>{
  const min=60,std=3600,up=(k,L)=>{D.types[k].up=L.map((u,i)=>({eff:(D.types[k].up[i]||{}).eff,...u}))};
  // ---------- Ausbau: [Level, Taler, Holz, Steine, Bauzeit, wie oft vorher benutzt] ----------
@@ -4829,7 +4860,7 @@ diffuseColor.rgb*=col;`);
   for(let i=0;i<6;i++){const a=i*1.13+sd;b.blob(.05+(i%3)*.025,C.sn,x+Math.cos(a)*r*1.55,.03,z+Math.sin(a)*r*1.06,1.2,.7,1,[1,.96,.9],.15,i,1)}}
 /* ---------- HINDERNISSE ----------
     Jedes Teil, das auf dem verlassenen Hof herumliegt, bekommt eine Kennung (hi:Art:x:z). So lässt es sich antippen und einzeln wegräumen.
-    Art: [Name, Werkzeug, ab Level, was man tut]. Entschieden am 23.12.2026: Unkraut, Pfützen und kleines Gestrüpp ohne Werkzeug, Axt ab 2, Spitzhacke ab 5, Säge ab 8, Schaufel ab 9; die Zuordnung der übrigen Teile ist ein Vorschlag. */
+    Art: [Name, Werkzeug, ab Level, was man tut]. Entschieden am 23.12.2026: Unkraut, Pfützen und kleines Gestrüpp ohne Werkzeug, Axt ab 2, Säge ab 4 (seit 24.12.: jeder stehende Baum braucht die Säge), Spitzhacke ab 5, Schaufel ab 9; die Zuordnung der übrigen Teile ist ein Vorschlag. */
  const HART={unkraut:['Unkraut',null,1,'Jäten'],distel:['Distel',null,1,'Ausreißen'],pfuetze:['Pfütze',null,1,'Wegwischen'],busch1:['Kleines Gestrüpp',null,1,'Ausreißen'],busch:['Dichtes Gestrüpp','axt',2,'Abhacken'],hecke:['Wilder Busch','axt',2,'Abhacken'],stumpf:['Baumstumpf','axt',2,'Zerhacken'],tot:['Toter Baum','saege',4,'Absägen'],totgross:['Großer toter Baum','saege',8,'Absägen'],baum:['Kleiner Baum','saege',4,'Absägen'],baumgross:['Großer Baum','saege',8,'Absägen'],
   stamm:['Umgefallener Stamm','axt',2,'Zerhacken'],stammgross:['Dicker Baumstamm','axt',6,'Zerhacken'],stein:['Stein','spitzhacke',5,'Zerschlagen'],fels:['Großer Stein','spitzhacke',5,'Zerschlagen'],felsen:['Felsen','spitzhacke',5,'Zerschlagen'],zaun:['Kaputter Zaun','axt',2,'Abreißen'],schuppen:['Alter Schuppen','saege',8,'Abreißen'],schrott:['Kaputter Leiterwagen','axt',2,'Zerlegen'],tuempel:['Tümpel','schaufel',9,'Zuschütten'],see:['Zugewachsener See','schaufel',9,'Zuschütten'],
   tor:['Kaputtes Hoftor',null,1,'Abbauen'],schild:['Altes Schild',null,1,'Abbauen'],leine:['Alte Wäscheleine',null,1,'Abbauen'],pflug:['Rostiger Pflug',null,1,'Wegtragen'],scheuche:['Umgefallene Vogelscheuche',null,1,'Wegtragen']};
@@ -8220,7 +8251,20 @@ function heimHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,p=bettPlatz(2.6),px=p[
   if(DOG.state==='idle'&&DOG.st>3&&!DOG.akt){DOG.state='sit';DOG.st=0}else if(DOG.state==='sit'&&DOG.st>12&&!DOG.akt){DOG.state='lie';DOG.st=0}
   if(HE.t<0&&!DOG.akt){HE.t=rr(4,8);const a=p[2]+rr(-1.2,1.2),r=rr(1.6,3),G=grid('hof'),x=px+Math.sin(a)*r,z=pz+Math.cos(a)*r;if(inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&moverGo(m,x,z,false)){HE.ziel='schnuppern';DOG.state='follow'}}}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false}
-function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=TUN.hund(AV.H.m),yaw0=m.yaw;
+/* Der Hund findet etwas: Er läuft ein Stück weg, schnuppert, buddelt und bellt. Dann ruft er da() auf (game.js legt den Fund fest) und bringt ihn zur Figur.
+   Nur draußen am Tag und nicht, wenn er zu Hause bleiben soll. Gibt true zurück, wenn er losläuft. */
+let SU=null;
+function hundSucht(da){if(SU||!DOG.rig||DOG.weg||NA.m||NA.wo==='heim'||DOG.akt)return false;const m=DOG.H.m,A=AV.H.m;if(m.area!==(WORLD.area||'hof')||m.area!==A.area||!/^(hof|wald)$/.test(m.area)||A.moving&&NA.wo!=='frei'||GS.an)return false;const G=grid(m.area);
+ for(let i=0;i<24;i++){const w=rr(0,TAU),r=rr(3.2,8.5),x=m.x+Math.sin(w)*r,z=m.z+Math.cos(w)*r;let frei=inGrid(G,x,z);for(let k=0;frei&&k<8;k++){const u=k*TAU/8,X=x+Math.sin(u)*.9,Z=z+Math.cos(u)*.9;frei=inGrid(G,X,Z)&&!G.blk[cellAt(G,X,Z)]}if(!frei||objList().some(o=>o.area===m.area&&(o.type==='weg'||o.type==='feld')&&Math.abs(o.x-x)<o.w/2+.5&&Math.abs(o.z-z)<o.d/2+.5))continue;
+  if(moverGo(m,x,z,false)){SU={ph:'hin',t:0,x,z,da};DOG.akt=null;DOG.state='follow';return true}}return false}
+function suchHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw;SU.t+=dt;if(m.area!==A.area||SU.t>30){SU=null;DOG.state='back';trailReset();return}
+ if(SU.ph==='hin'||SU.ph==='bring'){m.vmax=SU.ph==='hin'?4.4:3.4;const an=moverStep(m,dt)||!m.moving||SU.ph==='bring'&&Math.hypot(A.x-m.x,A.z-m.z)<1.7;if(an){m.moving=false;m.v=0;DOG.st=0;if(SU.ph==='bring'){SU=null;DOG.state='sit';DOG.akt=null;HE.t=14;HE.g=14;trailReset()}else{SU.ph='schnupper';SU.t=0;DOG.state='sniff'}}}
+ else{m.v=damp(m.v,0,9,dt);DOG.st+=dt;if(SU.ph==='schnupper'&&SU.t>1.7){SU.ph='buddel';SU.t=0;DOG.state='idle';hundAkt('buddeln')}
+  else if(SU.ph==='buddel'){if(SU.t>1.2&&!SU.loch){SU.loch=1;if(m.area==='hof')WORLD.frischErde(m.x+Math.sin(m.yaw)*.3,m.z+Math.cos(m.yaw)*.3,.62)}if(SU.t>3.5){SU.ph='bell';SU.t=0;hundAkt('bellen');SU.da()}}
+  else if(SU.ph==='bell'){m.tyaw=Math.atan2(A.x-m.x,A.z-m.z);if(SU.t>1.7){SU.t=0;const w=Math.atan2(m.x-A.x,m.z-A.z);DOG.akt=null;if(NA.wo!=='frei'&&Math.hypot(A.x-m.x,A.z-m.z)>2&&moverGo(m,A.x+Math.sin(w)*1.4,A.z+Math.cos(w)*1.4,false)){SU.ph='bring';DOG.state='follow'}else{SU=null;DOG.state='sit';DOG.st=0;HE.t=14;trailReset()}}}}
+ m.yaw=dampA(m.yaw,m.tyaw,8,dt);poseHund(dt,yaw0)}
+const hundOrt=()=>!DOG.H||DOG.weg||!DOG.rig||NA.m==='drin'?null:{area:DOG.H.m.area,x:DOG.H.m.x,y:DOG.H.grp.position.y+1.02*CFG.scale*DOG.g,z:DOG.H.m.z};
+function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(SU){suchHund(dt);return}if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=TUN.hund(AV.H.m),yaw0=m.yaw;
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
@@ -8850,7 +8894,7 @@ function stehtDa(x,z,w,d){if(!AV.H||WORLD.area!=='hof')return null;const drin=m=
  for(const N of NPCS){const m=N.H.m;if(N.mode==='gone'||!drin(m))continue;wer=N.id;if(N.mode==='idle'&&!N.gast)zur(m,p=>npcGoto(N,'hof',p[0],p[1],false,'idle'))}
  for(const X of ZL.L)if(X.da&&X.H.grp.visible&&drin(X.H.m))wer='zimmerer';
  return wer}
-return{stehtDa,halt:avatarStop,_tun:{AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{stehtDa,halt:avatarStop,_tun:{AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundSucht,hundOrt,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
 
 /* ==== src/tun.js ==== */
@@ -10416,7 +10460,7 @@ const GAME=(()=>{
   a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
   return s}
  function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
- function adminFill(){if(!ADMIN||!S)return;S.coins=999999;S.energy=eMax();S.gems=9999}
+ function adminFill(){if(!ADMIN||!S)return;S.coins=999999;if(DATA.ausbauNeu)for(const k of['holz','stein'])if((S.inv[k]||0)<60)S.inv[k]=99;S.energy=eMax();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
@@ -10443,7 +10487,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu)return;T.neu=1;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task&&!STORY.scenes.some(s=>s.id===T.task.scene))T.task=null}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;CORE.gewitterNeu=ADMIN||mode==='probe';if(ADMIN&&typeof MAIS!=='undefined')MAIS(DATA);if(FU()){FUTTER.daten(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')})}if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY);shopInit()}KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;CORE.gewitterNeu=ADMIN||mode==='probe';if(ADMIN&&typeof MAIS!=='undefined')MAIS(DATA);if(FU())FUTTER.daten(DATA);if(ADMIN&&typeof AUSBAU!=='undefined')AUSBAU(DATA);if(FU()){shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')})}if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY);shopInit()}KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
@@ -10487,6 +10531,7 @@ const GAME=(()=>{
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
   if(ausgeschlafen(t)&&!quiet)emit('energy');
+  if(!quiet&&hundNase())hundTick(t);if(wetterAn())wetterTick(t,quiet);
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
   if(!quiet){repairTick(t);villageTick(t);visitTick(t);nachTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
@@ -10505,7 +10550,7 @@ const GAME=(()=>{
  const altBaum=o=>!!(DATA.alt&&o.movable&&/^(apfel|kirsche|hasel)$/.test(o.type));
  const altZeug=o=>o.type==='hasel'?'axt':'saege';   // Bäume immer mit der Säge, Sträucher mit der Axt
  const baumHolz=(o,s)=>s.alter?(o.type==='hasel'?2:5):(o.type==='hasel'?1:2);   // vom Blitz verkohlt: das meiste Holz ist verbrannt
- function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
+ function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='pilze'&&wetterJetzt()==='nebel'?1:0)+(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
  // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
  const RUHT={apfel:1,kirsche:1,hasel:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
@@ -10592,7 +10637,42 @@ const GAME=(()=>{
   const m=mkMarker(id,t);if(!same(m,marks[id]))marks[id]=m}
  function refreshAll(quiet){for(const o of OBJS)refresh(o.id,quiet);for(const id of NPCIDS())refresh('npc:'+id,quiet)}
  function view(id){if(!S)return null;if(!views[id]&&O(id))refresh(id,true);return views[id]||null}
- function marker(id){if(!S)return null;if(marks[id]===undefined)refresh(id,true);return marks[id]||null}
+
+ /* ---------- DAS WETTER HILFT MIT (Idee vom 24.12.2026, von Bastian für den Testhof gewünscht) ----------
+    Es hilft nur, es nimmt nie etwas weg. Regen: Felder wachsen ein Zehntel schneller, den ganzen Tag. Sonne scheint oft, darum hilft sie nur mittags
+    von 11 bis 17 Uhr und nur dem Obst. So bringt beides übers Jahr etwa gleich viel. Läuft das Spiel nicht, wirkt nichts. */
+ const wetterAn=()=>ADMIN,WETTER=[
+  {k:'regen',icon:'w-regen',titel:'Regen',kurz:'Felder wachsen schneller',text:'Alle Felder wachsen ein Zehntel schneller, solange es regnet.',heinz:'Regen! Da freut sich der Acker. Solange es regnet, wächst auf deinen Feldern alles ein bisschen schneller.'},
+  {k:'sonne',icon:'w-sonne',titel:'Mittagssonne',kurz:'Obst reift schneller',text:'Obst und Beeren reifen ein Zehntel schneller, aber nur von 11 bis 17 Uhr.',heinz:'Merkst du die Mittagssonne? Zwischen elf und fünf reifen Obst und Beeren damit etwas schneller.'},
+  {k:'nebel',icon:'w-nebel',titel:'Nebel',kurz:'Ein Pilz mehr',text:'An jeder Pilzstelle im Geisterholz findest du einen Pilz mehr.',heinz:'Nebel hält sich nur ein paar Stunden. Lauf schnell ins Geisterholz, bei dem Wetter steht an jeder Stelle ein Pilz mehr.'},
+  {k:'wind',icon:'w-wind',titel:'Wind',kurz:'Die Mühle mahlt schneller',text:'Die Futtermühle mahlt ein Viertel schneller.',heinz:'Ordentlich Wind heute! Gut für die Futtermühle, die mahlt jetzt ein Viertel schneller.'},
+  {k:'schnee',icon:'w-schnee',titel:'Schnee',kurz:'Warmes Essen bringt mehr',text:'Für Aufträge mit Essen aus dem Ofen gibt es ein Fünftel mehr Taler.',heinz:'Bei Schnee wollen alle was Warmes. Lieferst du jetzt Sachen aus dem Backhaus, zahlen die Nachbarn mehr.'}];
+ const wetterJetzt=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);return wetterAn()&&(w!=='sonne'||t.h>=11&&t.h<17)?w:''};
+ const OBSTIG={apfel:1,kirsche:1,hasel:1,beeren:1},warm=k=>!!DATA.recipes[k]||Object.keys(DATA.recipes).some(r=>DATA.recipes[r].item===k);
+ function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&OBSTIG[o.type]||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
+ function wetterTick(t,quiet){const d=Math.min(2000,Math.max(0,t-(S.wt||t)));S.wt=t;if(quiet||!d)return;const w=wetterJetzt();if(!w)return;
+  if(w==='regen'||w==='sonne')for(const o of OBJS){const s=S.obj[o.id];if(s&&o.state==='ok'&&!s.tot&&(w==='regen'?o.type==='feld'&&o.crop:OBSTIG[o.type])&&prog(o,t)<1)s.t0-=d*.1}
+  if(w==='wind')for(const o of OBJS){const s=S.obj[o.id];if(o.type==='futtermuehle'&&s&&s.rec&&s.end>t&&!s.up)s.end-=d*.25}
+  const G0=S.wetterGes||(S.wetterGes={}),W=WETTER.find(x=>x.k===w);if(W&&!G0[w]&&!(S.wetterZuletzt>Date.now()-9e4)&&(w!=='wind'||OBJS.some(o=>o.type==='futtermuehle'))){G0[w]=1;S.wetterZuletzt=Date.now();markDirty();emit('dialog',{who:'heinz',name:'Heinz',lines:[W.heinz]})}}
+ const schneeTaler=r=>wetterJetzt()==='schnee'&&Object.keys(r.items).some(warm)?Math.max(1,Math.round(r.coins*.2)):0;
+
+ /* ---------- DER HUND FINDET ETWAS (Idee vom 24.12.2026, von Bastian für den Testhof gewünscht) ----------
+    Tagsüber buddelt er ab und zu etwas aus und wartet mit einer Sprechblase, bis man ihn antippt. Nicht, wenn er zu Hause bleiben soll.
+    FUNDE: [was, Menge von, bis, Gewicht, ab Level]. „stiefel“ bringt nur einen Lacher und etwas Erfahrung. */
+ const hundNase=()=>ADMIN,FUNDE=[['holz',1,2,20,1],['stein',1,1,16,1],['taler',8,20,18,1],['pilze',1,2,14,4],['haselnuss',2,3,14,4],['stiefel',1,1,9,1],['trueffel',1,1,3,12],['diamant',1,1,2,1]];
+ // Im Testhof kommt der erste Fund nach einer halben Minute und danach etwa alle drei Minuten, sonst alle 10 bis 16 Minuten
+ const fundPause=erst=>ADMIN?(erst?25e3:150e3+6e4*Math.random()):erst?6e4:6e5+36e4*Math.random();
+ function hundTick(){const h=S.hund;if(!h||typeof CHARS==='undefined'||!CHARS.hundSucht||(OBJ.hundehuette||{}).state!=='ok')return;const n=Date.now();if(!h.fz){h.fz=n+fundPause(!h.funde);return}
+  if(h.fund||n<h.fz||h.wo==='heim'||CORE.time().isNight||S.tut&&!ADMIN)return;if(!CHARS.hundSucht(hundFand)){h.fz=n+3000;return}h.fz=n+4e4}
+ function hundFand(){const h=S&&S.hund;if(!h||h.fund)return;const L=FUNDE.filter(f=>S.lv>=f[4]);let w=Math.random()*L.reduce((a,f)=>a+f[3],0),f=L[0];for(const q of L){f=q;if((w-=q[3])<0)break}
+  h.fund={k:f[0],n:f[1]+Math.floor(Math.random()*(f[2]-f[1]+1))};emit('fund',h.fund);markDirty()}
+ // Antippen: Der Fund wandert in die Scheune. Gibt null zurück, wenn gerade nichts da ist
+ function hundFund(){const h=S&&S.hund,f=h&&h.fund;if(!f)return null;const p=(CHARS.hundOrt&&CHARS.hundOrt())||{x:0,y:1,z:0},P=[p.x,p.y+.4,p.z],zeig=(text,icon)=>emit('float',{x:P[0],y:P[1],z:P[2],text,icon});
+  if(DATA.items[f.k]&&free()<f.n)return{ok:false,msg:'Deine Scheune ist voll. Mach erst Platz für den Fund.'};
+  if(f.k==='taler'){S.coins+=f.n;zeig('+'+f.n,'taler');emit('coins')}else if(f.k==='diamant'){S.gems=(S.gems||0)+f.n;zeig('+'+f.n,'diamant');emit('gems')}else if(f.k==='stiefel'){zeig('Ein alter Stiefel!','stiefel');addXp(5,P)}else{give({[f.k]:f.n});zeig('+'+f.n,f.k);emit('inv');addXp(2,P)}
+  h.funde=(h.funde||0)+1;h.fund=null;h.fz=Date.now()+fundPause();count('hundfund',1);markDirty();save();return{ok:true,k:f.k,n:f.n}}
+
+ function marker(id){if(!S)return null;if(id==='hund'){const f=S.hund&&S.hund.fund;return f?{icon:'hand',item:f.k,text:null,ready:true}:null}if(marks[id]===undefined)refresh(id,true);return marks[id]||null}
 
  /* ---------- RUINEN ---------- */
  function repairCheck(o,pending){const R=REP(o);if(!R)return{ok:false,msg:'Hier gibt es nichts zu reparieren.'};
@@ -10859,8 +10939,13 @@ const GAME=(()=>{
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
  /* ---------- AUSBAU ---------- */
+ // Erst benutzen, dann ausbauen: was je Gebäude gezählt wird (Zähler läuft immer mit, auch vor dem Einschalten)
+ const NUTZ={feld:['Geerntet'],huehner:['Eier gesammelt','ei'],kuehe:['Gemolken','milch'],schweine:['Speck geholt','speck'],trueffel:['Trüffel gesucht','trueffel'],angel:['Geangelt','fisch'],ofen:['Gebacken','brot'],muehle:['Futter gemahlen','huehnerfutter'],brett:['Aufträge geliefert','auftrag'],stand:['Waren verkauft','taler']};
+ const nutzN=(o,s)=>o.type==='brett'?S.stats.auftrag||0:o.type==='stand'?S.stats.waren||0:s.n||0;
  function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;
-  if(ADMIN&&!s.up)return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:0,cost:0,items:{},effect:T.up[s.stars-1].eff,reqs:[{label:'Im Testhof in 12 Sekunden fertig',done:true}],can:true,why:null};
+  if(DATA.ausbauNeu&&!s.up){const u=T.up[s.stars-1],n=nutzN(o,s),N=NUTZ[o.type]||['Benutzt','hand'],reqs=ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],da=n>=(u.n||0),mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
+   return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit,cost:u.taler,items:{...u.items},effect:u.eff,reqs,nutz:u.n?{text:N[0],icon:N[1]||itemOf(o)||'hand',have:Math.min(n,u.n),need:u.n,done:da}:null,kosten:true,can:lv&&da&&mat&&tal,
+    why:!lv?'Ab Level '+u.lv:!da?`Erst noch benutzen: ${N[0]} ${n} von ${u.n}`:!mat?'Dir fehlt noch Baustoff':!tal?`Dir fehlen ${u.taler-S.coins} Taler`:null}}
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
   reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
   if(u.n)reqs.push({label:`${u.n}-mal ${T.done} (${Math.min(s.n,u.n)}/${u.n})`,done:s.n>=u.n});
@@ -10874,7 +10959,7 @@ const GAME=(()=>{
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
   if(u.busy){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}
   if(S.tut&&!ADMIN&&!los&&!tutDarf(o.type,'ausbau')){toast(tutHilfe());return{ok:false,msg:tutHilfe()}}
-  if(!u.can){const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
+  if(!u.can){if(u.nutz||u.kosten){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
   if(!los){const fail=m=>{toast(m);return{ok:false,msg:m}};if(G.queue.some(j=>j.id===id))return fail('Das steht schon in der Warteschlange.');if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');
    G.queue.push(mkJob(id,{key:'ausbau',icon:'hammer',label:title(o)+' ausbauen',kind:'ausbau',anim:'bauen',sec:DATA.repairSec},{}));emit('queue');refresh(id,true);run();return{ok:true,wartet:true}}
   S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();if(TY(o).kind==='tier')tierTick(o,t);if((TY(o).kind==='ofen'||TY(o).kind==='muehle')&&s.rec&&s.end>t)s.rest=s.end-t;s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+12000;emit('ausbau',{id});
@@ -11032,10 +11117,10 @@ const GAME=(()=>{
  function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{
   if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,gem:sofortNeu()&&sec>1&&!S.tut?gemZeit(sec):0,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
   const n=NPC(r.from),its=Object.keys(r.items).map(k=>({item:k,name:I(k).name,need:r.items[k],have:have(k),ok:have(k)>=r.items[k]}));
-  return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts,gold:!!r.gold,gems:r.gems||0,zeug:r.zeug||null,zeugN:r.zeugN||1,can:its.every(x=>x.ok)}})}
+  return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,mehr:schneeTaler(r),xp:r.xp,vertrauen:r.hearts,hearts:r.hearts,gold:!!r.gold,gems:r.gems||0,zeug:r.zeug||null,zeugN:r.zeugN||1,can:its.every(x=>x.ok)}})}
  function deliver(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
-  take(r.items);S.coins+=r.coins;const n=NPC(r.from);
+  const mehr=schneeTaler(r);if(mehr)r.coins+=mehr;take(r.items);S.coins+=r.coins;const n=NPC(r.from);
   S.orders[i]={slot:i,wait:now()+(sofortNeu()?0:DATA.orderPause.deliver*1000*(invEff('orders')||1))};
   float('brett','+'+r.coins,'taler');if(r.zeug&&S.wild){zeugDazu(r.zeug,r.zeugN||1);const b=OBJ.brett;emit('float',{x:b.x+.9,y:2.6,z:b.z,text:'+'+(r.zeugN||1),icon:r.zeug})}if(r.gold)count('gold',1);if(r.gems){gems();S.gems+=r.gems;emit('gems')}
   toast(`${n.name} freut sich: +${r.hearts} Vertrauen`);
@@ -11594,7 +11679,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='stand'){const sl=S.stall,u=sl.filter(Boolean).length,v=sl.filter(x=>x&&x.sold).length;
      c.status=v?(v===1?'Etwas wurde verkauft – hol dir die Taler ab!':`${v}-mal verkauft – hol dir die Taler ab!`):u?`${u} von ${sl.length} Plätzen belegt`:'Der Stand ist leer. Stell etwas zum Verkauf hin!'}
     else if(o.type==='haus'){const night=CORE.time(t).isNight;c.sleep=canSleep(null);c.status=night?'Die Fenster leuchten warm. Drinnen knistert der Ofen.':['Klein, aber dein: eine schlichte Holzkate.','Ein gemütliches Holzhaus mit rotem Dach.','Dein Kotten mit grünem Deelentor – wieder wie neu.','Mit Anbau und Gauben ist jetzt richtig Platz.','Der schönste Kotten weit und breit.'][(s.stars||1)-1]+` Höchste Energie: ${eMax()}.`}
-    else if(o.type==='hundehuette'){const h=S.hund;if(!h)c.status='Noch steht sie leer. Wer soll hier einziehen?';else{const w=h.wo||'';c.status=typeof CHARS!=='undefined'&&CHARS.hundNacht==='drin'?h.n+' schläft gerade.':w==='heim'?h.n+' ist zu Hause und passt auf den Hof auf.':w==='frei'?h.n+' streift über den Hof und kommt abends von selbst nach Hause.':h.n+' begleitet dich überallhin. Nachts schläft '+h.n+' in der Hütte.';
+    else if(o.type==='hundehuette'){const h=S.hund;if(!h)c.status='Noch steht sie leer. Wer soll hier einziehen?';else{const w=h.wo||'';c.status=typeof CHARS!=='undefined'&&CHARS.hundNacht==='drin'?h.n+' schläft gerade.':w==='heim'?h.n+' ist zu Hause und passt auf den Hof auf.':w==='frei'?h.n+' streift über den Hof und kommt abends von selbst nach Hause.':h.n+' begleitet dich überallhin. Nachts schläft '+h.n+' in der Hütte.';if(hundNase())c.status+=w==='heim'?` Zu Hause buddelt ${h.n} nichts aus.`:` Hängt eine Sprechblase über ${h.n}, tipp darauf: Dann gibt es einen Fund für dich.`;
       c.wahl={titel:`Was soll ${h.n} machen?`,an:w,L:[['','Mitkommen','i-fuss'],['heim','Zu Hause bleiben','i-haus'],['frei','Frei herumlaufen','i-pfote']]}}}
     else if(o.type==='brunnen')c.status='Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
     else if(o.type==='bruecke')c.status='Die Brücke trägt wieder – hier kommst du trockenen Fußes über den Bach.';
@@ -11609,6 +11694,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(FU())FUTTER.card(c,o,s,t);
   if(steht(o)&&T.kind!=='muehle'){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange bleibt der Ofen kalt.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
    c.status='Wird gerade ausgebaut. '+W+(da?' Was fertig ist, kannst du noch abholen.':'');c.progress=c.left=null}
+  if(!L){const W=wetterFuer(o);if(W)c.wetter={icon:W.icon,text:W.kurz}}
   if(star&&!L){c.upgrade=upInfo(o);if(c.upgrade&&!c.upgrade.busy&&STEHT[T.kind])c.upgrade.pause='Während des Ausbaus steht hier alles still.';if(!c.upgrade&&s.stars>=maxSt(o))c.maxed=true}
   return c}
  function npcCard(id){const n=NPC(id);if(!n)return rivalCard(id);const s=S.npc[id],t=CORE.time(),p=npcPlan(id,t),here=p.act!=='weg',info=npcs().find(x=>x.id===id);
@@ -11713,7 +11799,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,hundFund,wetterListe:()=>wetterAn()?{L:WETTER,jetzt:wetterJetzt()}:null,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/ui.js ==== */
@@ -11988,8 +12074,8 @@ const UI=(()=>{
  /* ---------- HINWEISE ÜBER OBJEKTEN ---------- */
  const MK={},MKL=[];let MV=null;
  function mkGet(id){let m=MK[id];if(m)return m;const el=document.createElement('div');el.className='mk';el.style.display='none';
-  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></div><span class="mk-t" hidden></span></div>';
-  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),key:'',vis:false,d:null,cls:''};
+  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><b class="mk-n" hidden></b></div><span class="mk-t" hidden></span></div>';
+  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),n:el.querySelector('.mk-n'),zahl:1,L:[],key:'',vis:false,d:null,cls:''};
   // Tipp = click auf das Symbol; beginnt dort ein Ziehen, verschiebt WORLD die Karte (WORLD hört dafür auf pointerdown in #marks)
   el.firstElementChild.addEventListener('click',e=>{e.stopPropagation();if(now()-MT.up<400&&(MT.drag||MT.up-MT.t>650))return;markerTap(m)});MK[id]=m;MKL.push(m);return m}
  // Tipp-Regel wie in world.js: Ein click auf ein Symbol zählt nur, wenn der Finger sich höchstens 8 px bewegt hat und kürzer als
@@ -12000,16 +12086,20 @@ const UI=(()=>{
   addEventListener('pointermove',e=>{if(MT.id===null||e.pointerId!==MT.id||MT.drag)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true},true);
   addEventListener('pointerup',e=>{if(e.pointerId!==MT.id)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true;MT.up=now();MT.id=null},true);
   addEventListener('pointercancel',()=>{MT.drag=true;MT.up=now();MT.id=null},true)}
- function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);return a}
+ function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);if(GAME.hundFund)a.push('hund');return a}
+ /* SYMBOLE A (Entwurf vom 24.12.2026, von Bastian ausgesucht; erst Probe und Testhof): Sprechblase mit der Ware, nur wenn etwas fertig ist.
+    Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
+ const symA=()=>!!(GAME.wild||GAME.admin),SYMJA=/^(hand|taler|auftrag|reden|pfote|warte)$/;
+ const symZeigt=d=>d.icon==='warte'||d.ready&&SYMJA.test(d.icon);
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
  function markerData(){if(!U.ids)U.ids=mkIds();SEEN.clear();
-  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);
+  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);if(d&&d!==EDMK&&symA()&&!symZeigt(d))d=null;
    let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;
    const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0);if(key===m.key)continue;m.key=key;
    m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;
    const cls='mk'+(d.ready?' rdy':'')+(d.icon==='lock'?' lock':'')+(d.icon==='zzz'?' zzz':'')+(d.icon==='move'?' mv':'');if(cls!==m.cls){m.cls=cls;m.el.className=cls}}
   for(const m of MKL)if(!SEEN.has(m.id))m.d=null}
- function markSym(d){const i=d.icon;if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='warte')&&d.item&&i!=='warte')return symFor(d.item);
+ function markSym(d){const i=d.icon;if(i==='hand'&&d.item&&symA())return symFor(d.item);if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='warte')&&d.item&&i!=='warte')return symFor(d.item);
   if(i==='hand'||i==='lock'||i==='zzz'||i==='warte'||i==='move')return{hand:'i-hand',lock:'i-schloss',zzz:'i-zzz',warte:'i-warte',move:'i-verschieben'}[i];return symFor(i||'hand')}
  // Größe folgt dem Zoom, Schlösser verschwinden beim Herauszoomen, Überlappungen werden nach Wichtigkeit aufgelöst
  // (bereit > Zeit/Warten > Schlaf > Schloss), nichts unter Dock und HUD. Keine neuen Objekte je Bild (außer transform-Text).
@@ -12026,20 +12116,22 @@ const UI=(()=>{
    if(isNpc(m.id)){const p=typeof CHARS!=='undefined'&&CHARS.npcPos?CHARS.npcPos(m.id.slice(4)):null;
     if(p&&(!p.area||p.area===area)){a=WORLD.anchor?WORLD.anchor(m.id):null;
      if(!a){const x=Array.isArray(p)?p[0]:p.x,z=Array.isArray(p)?p[1]:p.z;if(typeof x==='number'){MV.set(x,typeof p.top==='number'?p.top:2.9*(+(CHARS.scale||1)),z);a=MV}}}}
+   else if(m.id==='hund'){const p=CHARS.hundOrt();if(p&&p.area===area){MV.set(p.x,p.y,p.z);a=MV}}
    else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}}}
    if(!a)continue;const p=WORLD.project(a,PO);if(!p||!p.on||p.y<24||p.y>H0+30)continue;
    const w=40*sc,h=(m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
    for(const z of ZONES)if(x0<z.right&&x0+w>z.left&&y0<z.bottom&&p.y>z.top+6){hit=true;break}if(hit)continue;
    m.cand=true;m.px=p.x;m.py=p.y;m.w=w;m.h=h;m.pr=prio(m.d)}
-  for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false;
-   for(let i=0;i<na;i++){const o=ACC[i];if(Math.abs(o.px-m.px)<(o.w+m.w)*.45&&m.py-m.h<o.py-4&&o.py-o.h<m.py-4){hit=true;break}}
-   if(hit){m.cand=false;continue}ACC[na++]=m}
+  for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false,hitM=null;
+   for(let i=0;i<na;i++){const o=ACC[i];if(Math.abs(o.px-m.px)<(o.w+m.w)*.45&&m.py-m.h<o.py-4&&o.py-o.h<m.py-4){hit=true;hitM=o;break}}
+   if(hit){m.cand=false;if(hitM&&hitM.key===m.key&&!isNpc(m.id)&&symA())hitM.L.push(m.id);continue}m.L.length=0;ACC[na++]=m}
   for(const m of MKL){const show=m.cand;
    if(show){const x=Math.round(m.px*2)/2,y=Math.round(m.py*2)/2;if(x!==m.lx||y!==m.ly||sc!==m.ls){m.lx=x;m.ly=y;m.ls=sc;m.el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+sc.toFixed(3)+')'}}
+   const zz=show?m.L.length+1:1;if(zz!==m.zahl){m.zahl=zz;m.n.hidden=zz<2;m.n.textContent=zz}
    if(show!==m.vis){m.vis=show;m.el.style.display=show?'':'none'}}}
  function markerTap(m){const d=m.d||{};if(ED.on){if(!ED.P&&!isNpc(m.id))startMove(m.id);return}
   if(d.ready&&(d.icon==='hand'||d.icon==='fisch'||d.icon==='reden')){const c=G('card',m.id),a=c&&(c.actions||[]).find(x=>x.enabled!==false&&!x.panel&&!x.choose);
-   if(a){act(()=>G('enqueue',m.id,a.key));return}}
+   if(a){act(()=>G('enqueue',m.id,a.key));for(const id of m.L.slice(0,4)){const k=G('card',id),b=k&&(k.actions||[]).find(x=>x.key===a.key&&x.enabled!==false);if(b)G('enqueue',id,b.key,{silent:true})}return}}
   CORE.emit('pick',{id:m.id})}
 
  /* ---------- SCHWEBENDE ZAHLEN ---------- */
@@ -12096,7 +12188,7 @@ const UI=(()=>{
  let CD=null;
  const PANELS={orders:'orders',brett:'orders',auftraege:'orders',stall:'stall',stand:'stall',lager:'lager',speicher:'lager',shop:'shop',rathaus:'rathaus',invest:'rathaus',geschichte:'story',story:'story'};
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
-  if(id==='hund'){if(ED.on)return;CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
+  if(id==='hund'){if(ED.on)return;const f=G('hundFund');if(f&&!f.ok)toast(f.msg);CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
   if(id.startsWith('hi:')){if(ED.on)return;const h=WORLD.hindernis(id);if(h&&!GAME.tutDarf(/^(unkraut|distel|busch1)$/.test(h.art)?'kraut':'hi')){tutNein();return}rmAuf(id);return}rmZu();
@@ -12190,15 +12282,17 @@ const UI=(()=>{
  function bauProg(c){const v=G('view',CD.id)||{};return clamp(+pick(c.progress,v.progress,0),0,1)}
  const bauLeft=c=>c.left!=null?'Fertig in '+fmtT(c.left):'Wird gebaut …';
  function bauHtml(c){return`<div class="cd-bau">${ic('i-hammer')}<span class="bar"><i id="cd-prog" style="width:${(bauProg(c)*100).toFixed(1)}%"></i></span><small id="cd-left">${esc(bauLeft(c))}</small></div>`}
+ // Balken „erst benutzen, dann ausbauen“
+ const nutzHtml=n=>n?`<div class="up-nz ${n.done?'ok':''}"><span class="nz-i">${ic(symFor(n.icon))}</span><div><b>${esc(n.text)}<em>${n.have} von ${n.need}</em></b><span class="bar"><i style="width:${(100*n.have/n.need).toFixed(1)}%"></i></span></div>${n.done?ic('i-haken','nz-h'):''}</div>`:'';
  function upHtml(u,id,fold){if(!u)return'';
   if(u.state==='bau'||u.building||u.busy){const p=clamp(+pick(u.progress,0),0,1);return`<div class="cd-bau">${ic('i-stern')}<span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><small>${esc((u.label||'Ausbau')+' · ')}${u.left!=null?'noch '+fmtT(u.left):'läuft'}</small></div>`}const cost=typeof u.cost==='object'?+pick(u.cost.taler,u.cost.coins,0):+u.cost||0;
   const lab=esc(u.label||('Ausbauen auf Stufe '+u.toStars)),stars=(u.toStars||2)>5?'':`<span class="upst">${'★'.repeat(Math.max(0,(u.toStars||2)-1))}<b>★</b></span>`;
   if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${u.toStars?'Stufe '+u.toStars:lab}</span>${ic('i-runter','chev')}</button>`+
     `<button type="button" class="btn-g" data-up="${esc(id)}">Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button></div>`
-   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
+   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${u.nutz&&!u.nutz.done?`<span class="pchip nz">${ic(symFor(u.nutz.icon))}${u.nutz.have}/${u.nutz.need}</span>`:cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}${u.pause?`<div class="req">${ic('i-uhr')}<span>${esc(u.pause)}</span></div>`:''}`+
-   (u.reqs||[]).map(reqRow).join('')+
-   `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
+   nutzHtml(u.nutz)+(u.reqs||[]).map(reqRow).join('')+(u.kosten?`<div class="up-ko"><span>Kostet</span><div class="chips">${chipsNeed({items:u.items,coins:cost})}</div><small>${ic('i-uhr')}${fmtT(GAME.admin?12:u.time)}</small></div>`:'')+
+   `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost&&!u.kosten?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
  const stufe=(st,ms)=>ms>0?`<span class="rbadge stf">Stufe ${st} von ${ms}</span>`:'';
  // Tiere im Stall: belegte Plätze und Kauf direkt an der Karte
  function vieHtml(c){const t=c.tiere;if(!t)return'';let p='';for(let i=0;i<t.max;i++)p+=`<i class="${i<t.n?'on':''}">${i<t.n?ic(shopSym(t.key)):''}</i>`;
@@ -12219,7 +12313,7 @@ const UI=(()=>{
   const title=npc&&String(c.title).includes(':')?((NPCN(CD.id.slice(4))||{}).name||c.title):c.title;
   let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>`+
    `<div class="cd-head"><div class="cd-ic ${rs==='ruine'?'ruin':''}">${npc?pt(c.portrait||CD.id):icon(c.icon||objIcon(CD.id))}</div><div class="cd-t"><h3 id="cd-title">${esc(title)}${rs==='ruine'?'<span class="rbadge">Ruine</span>':rs==='bau'?'<span class="rbadge bau">Im Bau</span>':stars}</h3>`+
-   `${c.sub?`<p class="cd-st mute" style="font-size:12.5px">${esc(c.sub)}</p>`:''}<p class="cd-st" id="cd-status">${esc(c.status||'')}</p></div></div>`;
+   `${c.sub?`<p class="cd-st mute" style="font-size:12.5px">${esc(c.sub)}</p>`:''}<p class="cd-st" id="cd-status">${esc(c.status||'')}</p>${c.wetter?`<p class="cd-we">${ic(c.wetter.icon)}${esc(c.wetter.text)}</p>`:''}</div></div>`;
   if(npc){const hs=+pick(c.hearts,0),mh=+pick(c.maxHearts,5);let hh='';for(let i=0;i<mh;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
    const V=c.vertrauen||{},pn=+pick(V.need,c.ptsNeed,0),pp=+pick(V.pts,c.pts,0);
    h+=`<div class="cd-rows"><div class="cd-row"><span>Freundschaft</span><div class="frd"><div class="hearts">${hh}</div>`+
@@ -12303,7 +12397,7 @@ const UI=(()=>{
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
   const items=toList(o.items),who=pick(o.from,o.npc);
   return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,zeugN:o.zeugN,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
-   coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
+   mehr:o.mehr||0,coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
    left:pick(o.left,o.until?Math.max(0,(o.until-CORE.now())/1000):undefined),can:pick(o.can,items.length&&items.every(([k,n])=>(inv[k]||0)>=n))}}
  WINS.orders=(a,st)=>{if(objState('brett')!=='ok'){const bau=objState('brett')==='bau';
    return{title:'Auftragsbrett',icon:ic('i-auftrag'),cls:'mid',body:ruinNote('brett',bau?'Das Auftragsbrett wird gerade gebaut.':'Das Auftragsbrett ist noch eine Ruine.',
@@ -12314,7 +12408,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
@@ -12444,7 +12538,7 @@ const UI=(()=>{
    foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
  const hdN=()=>{const i=$('hdn');if(i)WN.st.n=i.value};
  ACT.hdk=d=>{hdN();WN.st.k=d.id;renderWin(false)};ACT.hds=d=>{hdN();const st=WN.st,alt=HDN[st.s].includes(st.n.trim());st.s=d.id;if(alt||!st.n.trim())st.n=HDN[st.s][0];renderWin(false)};
- ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
+ ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();if(GAME.admin&&WORLD.huette()===3){const er=st.s==='w'?['eine feine Nase','sie','ihr']:['eine feine Nase','er','ihm'];setTimeout(()=>onDialog({who:'heinz',name:whoName('heinz'),lines:[`Na, ${n}! Willkommen auf dem Hof. Guck dir die Nase an, die taugt was.`,`Unterwegs bleibt ${n} schon mal stehen und buddelt. Hängt danach eine Sprechblase über ${er[2]}, tipp drauf. Dann legt ${er[1]} dir den Fund hin.`,`Mal ist es Holz oder ein paar Pilze, mal nur ein alter Stiefel. Soll ${n} lieber zu Hause bleiben, stell das an der Hundehütte ein. Dann gibt es aber auch keine Funde.`]}),2600);return}toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
 
  /* ---------- FIGUR GESTALTEN (Entwurf im Testhof, später auch vor dem Start) ---------- */
  const IT=[['haar','Haare'],['gesicht','Gesicht'],['kleid','Kleidung'],['hut','Mütze']],IBC={};let ibN=0;
@@ -12467,7 +12561,7 @@ const UI=(()=>{
    `<div class="ih-t" role="tablist">${IT.map(([k,n])=>`<button type="button" role="tab" aria-selected="${st.t===k}" class="${st.t===k?'on':''}" data-a="iht" data-id="${k}">${n}</button>`).join('')}</div><div class="ih-l">${T[st.t]()}</div></div></div>`,
    foot:`<button type="button" class="btn-g wide" data-a="ihok">So sehe ich aus!</button>`}};
  /* Männlich oder weiblich: Wer noch nichts geändert hat, bekommt gleich eine passende Frisur dazu; alles lässt sich danach frei mischen */
- const IHG=[{f:0,w:0,k:0,kf:0},{f:7,w:1,k:1,kf:2}];
+ const IHG=[{f:0,w:0,k:0,kf:0},{f:6,w:1,k:1,kf:2}];
  ACT.ihg=d=>{const st=ihL(),c=st.c,v=+d.v,A=IHG[c.g|0],B=IHG[v];if((c.g|0)===v)return;if(Object.keys(A).every(k=>c[k]===A[k]))Object.assign(c,B);else{c.w=B.w;if(v&&c.f<3)c.f=B.f;else if(!v&&c.f>4)c.f=B.f;if(!v&&c.k===4)c.k=0}if(v)c.ba=0;c.g=v;renderWin(false)};
  const ihL=()=>{const st=WN.st,n=$('ihn'),h=$('ihh');if(n)st.n=n.value;if(h)st.hof=h.value;return st};
  ACT.iht=d=>{ihL().t=d.id;renderWin(false)};ACT.ihs=d=>{ihL().c[d.f]=+d.v;renderWin(false)};
@@ -12662,6 +12756,7 @@ const UI=(()=>{
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
    body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
     `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
+    (W=>W?`<h4 class="lv-h">Das Wetter hilft mit</h4><div class="uw-h">${W.L.map(x=>`<div class="${x.k===W.jetzt?'an':''}">${ic(x.icon)}<span><b>${esc(x.titel)}${x.k===W.jetzt?'<em>jetzt</em>':''}</b>${esc(x.text)}</span></div>`).join('')}</div>`:'')(G('wetterListe'))+
     `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?`morgen beginnt der ${nx}`:`noch ${noch} ${noch===1?'Tag':'Tage'} bis zum ${nx}`}</small></h4>`+
     `<div class="uw-j">${SEAS.map((s,k)=>`<span class="${s}${k===i?' an':''}">${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`}};
  WINS.daily=()=>{const d=G('daily')||[];
@@ -13072,7 +13167,7 @@ const UI=(()=>{
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(U.clT);U.clT=setTimeout(()=>el.classList.remove('go'),1700)}
 
  /* ---------- START & SCHLEIFE ---------- */
- function init(){injectPortraits();hideLoading();buildFloats();buildClouds();markTrack();
+ function init(){injectPortraits();hideLoading();buildFloats();if(symA())body().classList.add('symA');buildClouds();markTrack();
   dbgSet(!!store.get('hof2-dbg',false));U.tipsOn=has(GAME,'tipsOff')?!G('tipsOff'):store.get('hof2-tipps',true)!==false;
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
