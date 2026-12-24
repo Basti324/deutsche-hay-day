@@ -6259,7 +6259,10 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Blütenköpfe der Wiesenblumen je Jahreszeit [x,y,z]: höchster Punkt jedes Büschels
  function bluete(D,q,g,p,ry,s){let k=g.userData.kopf;if(!k){const P=g.attributes.position;k=[0,-1,0];for(let i=0;i<P.count;i++)if(P.getY(i)>k[1])k=[P.getX(i),P.getY(i),P.getZ(i)];g.userData.kopf=k}const c=Math.cos(ry),e=Math.sin(ry);((D.blu||(D.blu={}))[q]||(D.blu[q]=[])).push([p.x+s*(k[0]*c+k[2]*e),s*k[1],p.z+s*(k[2]*c-k[0]*e)])}
  // Blüten, auf denen ein Falter Platz hat: nichts Festes daneben, nicht vom Weg oder einem Gebäude verdrängt
- function blueten(a){const G=flugRaster(a),D=A[a];if(!G||!D.blu)return[];const q=ENV.season||'sommer';return G.bl[q]||(G.bl[q]=(D.blu[q]||[]).filter(b=>{const i=Math.floor((b[0]-G.x0)/FLR),j=Math.floor((b[2]-G.z0)/FLR);return i>=0&&j>=0&&i<G.nx&&j<G.nz&&G.d[j*G.nx+i]<.6&&grasGrund(a,b[0],b[2])}))}
+ function blueten(a){const G=flugRaster(a),D=A[a];if(!G||!D.blu)return[];const q=ENV.season||'sommer';if(G.bl[q])return G.bl[q];
+  // eingeklappte Büschel (halmPruefen) sind unsichtbar: ihre Köpfe zählen nicht
+  const k=(x,z)=>Math.round(x*50)+'|'+Math.round(z*50),W0=new Set();for(const m of(D.flowS&&D.flowS[q])||[])for(const P of(m.geometry.userData.weg||new Map()).values()){let t=1;for(let i=1;i<P.length;i+=3)if(P[i]>P[t])t=i;for(const u of[-.01,.01])for(const v of[-.01,.01])W0.add(k(P[t-1]+u,P[t+1]+v))}
+  return(G.bl[q]=(D.blu[q]||[]).filter(b=>{if(W0.has(k(b[0],b[2])))return false;const i=Math.floor((b[0]-G.x0)/FLR),j=Math.floor((b[2]-G.z0)/FLR);return i>=0&&j>=0&&i<G.nx&&j<G.nz&&G.d[j*G.nx+i]<.6&&grasGrund(a,b[0],b[2])}))}
  function groundY(area,x,z){const L=STEGS[area];if(!L)return 0;for(const s of L)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1){if(s.arc){const c=s.x1-s.x0>s.z1-s.z0,u=c?(x-(s.x0+s.x1)/2):(z-(s.z0+s.z1)/2);return .16+.22*Math.cos(u/s.arc*Math.PI)}return s.y}return 0}
 
  /* ---------- QUALITÄT ----------
