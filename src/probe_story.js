@@ -51,7 +51,7 @@ const PROBE_STORY=ST=>{
    {statt:'k2_bruecke',task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
   N('n3_haelt',{fertig:'n3_bruecke'},[
     E('Auf der Brücke steht einer mit einer Angel unterm Arm und wippt.'),
-    J('Hält. Dat ich dat noch erleb! Jupp mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
+    J('Hält. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
     J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
     D('Das ist doch Opas Steg.'),
     J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann zeig ich dir, wie dat geht.','lacht')],
@@ -69,14 +69,14 @@ const PROBE_STORY=ST=>{
     J('Dat da is meine. Die „Linde“. Samstags hat man die früher bis zu eurem Hof gehört.','nachdenklich'),
     D('Und warum ist sie zu?'),
     J('Weil keiner mehr kam. Und wo keiner kommt, da geht keiner hin.'),
-    J('Wenn du hier wat heile machen willst: Dat muss der Alfons unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
+    J('Wenn du hier wat heile machen willst: Dat muss der Werner unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
    {statt:'n3_platz',reward:{taler:15}}),
 
   // ---------- Level 4: Der Duft ----------
   N('n4_weizen',{level:4,after:'n3_bruecke'},[
     E('Am Feldrand steht eine Frau mit Mehl an der Schürze und hat die Augen zu.'),
     A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
-    A('Änne Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
+    A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
     A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
    {statt:'k3_start',task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
   N('n4_klappe',{fertig:'n4_weizen'},[
@@ -120,11 +120,11 @@ const PROBE_STORY=ST=>{
     H('Der Mäher zieht halt nach links.','nachdenklich')],
    {side:true}),
   N('n5_mauern',{level:5,after:'n5_bleibt'},[
-    H('Änne redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
-    H('Der Alfons hat schon unterschrieben. Ungelesen. Hauptsache, et kostet die Gemeinde nix.','lacht'),
+    H('Martina redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
+    H('Der Werner hat schon unterschrieben. Ungelesen. Hauptsache, et kostet die Gemeinde nix.','lacht'),
     H('An der Bäckerei im Dorf steht, wat fehlt. Bring einfach, wat du grad hast.'),
     Z('Mauern können wir auch. Also ich. Benno kann den Mörtel angucken.','lacht')],
-   {statt:'e_projekte',task:T('Bring alles zusammen, was Ännes Bäckerei braucht',{project:'baeckerei'})}),
+   {statt:'e_projekte',task:T('Bring alles zusammen, was Martinas Bäckerei braucht',{project:'baeckerei'})}),
   N('n5_ueber',{count:{projektTeil:1},level:5},[
     Z('Hier, ’ne Spitzhacke. Damit gehen die dicken Steine auf deiner Wiese weg. Benno sacht, die is über.'),
     Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches.')],
@@ -136,7 +136,7 @@ const PROBE_STORY=ST=>{
   // ---------- Level 6: Vier Brötchen ----------
   N('n6_broetchen',{project:'baeckerei'},[
     E('Zum ersten Mal seit sechs Jahren brennt in der Bäckerei Licht. Es duftet bis zur Kirche.'),
-    H('Ein Brötchen, Änne. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','lacht'),
+    H('Ein Brötchen, Martina. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','lacht'),
     A('Du musst warten, Heinz. Dat erste gehört dem Kind vom Kotten.','stolz')],
    {ort:'baeckerei',statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
 
@@ -188,7 +188,7 @@ const PROBE_STORY=ST=>{
   N('n8_angezapft',{project:'kneipe'},[
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
-    H('Dat hab ich gehört, Jupp.')],
+    H('Dat hab ich gehört, Willi.')],
    {ort:'kneipe',statt:'k5_linde',task:T('Geh ins Dorf und tipp die „Linde“ an',{count:{linde:1}}),reward:{taler:100,xp:25}}),
   N('n8_stuhl',{fertig:'n8_angezapft'},[
     D('Es ist rappelvoll. Warum setzt sich denn da in der Ecke keiner hin?'),
@@ -235,7 +235,7 @@ const PROBE_STORY=ST=>{
    {side:true,nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
   N('n14_mus',{level:14},[
     H('Reibekuchen ohne Apfelmus, dat is wie Trecker ohne Räder.'),
-    H('Der Jupp will dat nich einsehen. Koch du wat, ich überzeug ihn.')],
+    H('Der Willi will dat nich einsehen. Koch du wat, ich überzeug ihn.')],
    {task:T('Koch im Backhaus ein Glas Apfelmus',{seit:{r_apfelmus:1}})}),
   N('n14_recht',{fertig:'n14_mus'},[
     J('Na gut. Der Heinz hat recht. Sach ihm dat bloß nich.'),
@@ -266,7 +266,7 @@ const PROBE_STORY=ST=>{
    {side:true,reward:{taler:250,xp:60}}),
   N('n19_decke',{level:19},[
     J('Einmal will ich ’ne Festtafel in der „Linde“. Mit Tischdecke. Mit ’ner weißen!'),
-    J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Alfons still.')],
+    J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Werner still.')],
    {task:T('Richte im Backhaus eine Festtafel an',{seit:{r_festtafel:1}})}),
   N('n19_tische',{fertig:'n19_decke'},[
     E('An dem Abend stehen in der „Linde“ alle Tische zusammen. Abgesprochen hat das keiner.'),
@@ -303,7 +303,7 @@ const PROBE_STORY=ST=>{
   ['Hier, der Schlüssel zum Rathaus. Der klemmt übrigens auch.','Hier, der Schlüssel zum Rathaus. Der klemmt, dat muss so.'],
   ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!'],
   ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus neunzehn Haushaltsplänen.'],
-  ['Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
+  ['Der Werner hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
   ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in neunzehn Jahren war die Zweiundfünfzig auf dem Schild.'],
   // Verlorene Wahl: zehn Tage Probezeit statt ein ganzes Jahr
   ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Renate baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Renate baut bis dahin garantiert nix.'],

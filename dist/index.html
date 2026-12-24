@@ -1608,10 +1608,10 @@ const DATA=(()=>{
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
   hof_heinz:{kind:'info',name:'Heinz’ Hof',sub:'Hier wohnt Heinz mit seinen Katzen'},
   rathaus:{kind:'info',name:'Rathaus',sub:'Backstein, Uhrturm und viele Akten'},
-  baeckerei:{kind:'info',name:'Bäckerei Hölscher',sub:'Änne wohnt über der Backstube',panel:'projekt'},
-  kneipe:{kind:'info',name:'Gasthaus „Zur Linde“',sub:'Jupps Dorfkneipe unter der alten Linde',panel:'projekt'},
+  baeckerei:{kind:'info',name:'Bäckerei Hölscher',sub:'Martina wohnt über der Backstube',panel:'projekt'},
+  kneipe:{kind:'info',name:'Gasthaus „Zur Linde“',sub:'Willis Dorfkneipe unter der alten Linde',panel:'projekt'},
   schule:{kind:'info',name:'Schule',sub:'Grundschule mit Lehrerwohnung – hier wohnt Sabine'},
-  haus_alfons:{kind:'info',name:'Haus Tenbrink',sub:'Hier wohnt Alfons – mit Tomaten am Haus'},
+  haus_alfons:{kind:'info',name:'Haus Tenbrink',sub:'Hier wohnt Werner – mit Tomaten am Haus'},
   schuetzenplatz:{kind:'info',name:'Schützenplatz',sub:'Hier stand früher das Festzelt'},
   angel:{act:'angeln',kind:'angel',name:'Angelsteg',item:'fisch',energy:2,xp:4,verb:'angeln',done:'geangelt',anim:'angeln',sec:1.6,double:[0,.1,.2,.3,.45],
    sub:'Im klaren Bach stehen Forellen',
@@ -1719,9 +1719,9 @@ const DATA=(()=>{
   apfelkuchen:{item:'apfelkuchen',name:'Apfelkuchen',lv:6,in:{apfel:2,weizen:2,ei:2},out:1,time:480,energy:2,xp:12,
    busy:'Der Apfelkuchen ist im Ofen',ready:'Der Apfelkuchen ist fertig – noch warm!'},
   butterkuchen:{item:'butterkuchen',name:'Butterkuchen',lv:5,project:'baeckerei',in:{weizen:2,milch:2,ei:1},out:1,time:360,energy:2,xp:12,
-   busy:'Ännes Butterkuchen ist im Ofen',ready:'Der Butterkuchen ist fertig – nach Ännes Rezept!'},
+   busy:'Martinas Butterkuchen ist im Ofen',ready:'Der Butterkuchen ist fertig – nach Martinas Rezept!'},
   bratkartoffeln:{item:'bratkartoffeln',name:'Bratkartoffeln mit Speck',lv:8,project:'kneipe',in:{kartoffel:3,speck:1},out:1,time:300,energy:2,xp:10,
-   busy:'Die Bratkartoffeln brutzeln',ready:'Die Bratkartoffeln sind fertig – Jupp wär stolz!'}};
+   busy:'Die Bratkartoffeln brutzeln',ready:'Die Bratkartoffeln sind fertig – Willi wär stolz!'}};
 
  // ---------- Level ----------
  // next[lv] = Erfahrung bis zum nächsten Level. Lv 2 nach ~4 Aktionen, Lv 3 nach ~5–8 min, danach spürbar langsamer.
@@ -1757,14 +1757,14 @@ const DATA=(()=>{
    order:['Ich hab wat ans Brett gehängt. {items} könnt ich gut gebrauchen.'],
    gift:{liked:['Och, {item}! Da hast du genau ins Schwarze getroffen. Danke dir!','{item}! Woher weißt du dat? Dankeschön!'],ok:['Dat is aber lieb von dir. Dankeschön!','Für mich? Na, da sach ich nicht nein.']},
    notes:['Für Bratkartoffeln am Sonntag','Mein Ofen braucht Futter','Für die Enkel, die kommen zu Besuch','Fürs Frühstück mit den Nachbarn']},
-  {id:'aenne',name:'Änne',full:'Änne Hölscher',role:'Bäckerin',family:'Familie Hölscher',home:'west',
+  {id:'aenne',name:'Martina',full:'Martina Hölscher',role:'Bäckerin',family:'Familie Hölscher',home:'west',
    about:'Hat die Bäckerei im Dorf und ein großes Herz.',likes:['weizen','ei','kirschen','milch'],thanks:{weizen:3},
    plan:[[0,'west','weg','Schläft'],[4,'west','weg','Backt in der Backstube'],[8,'kunde','stehen','Schaut am Hofstand vorbei'],[9,'brett','lesen','Liest das Auftragsbrett'],
     [10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'west','weg','Verkauft in der Bäckerei'],[14,'bank','sitzen','Strickt auf der Bank'],
     [16,'feld','stehen','Schaut, ob der Weizen gut steht'],[17,'west','weg','Ist zu Hause'],[21,'west','weg','Schläft']],
    greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Ich riech noch nach Hefeteig, oder?'],
    lines:[
-    ['Ich bin die Änne, mir gehört die Bäckerei im Dorf. Frischer Weizen ist bei mir immer gern gesehen.','Eier vom Hof schmecken doch ganz anders als die aus’m Laden.',
+    ['Ich bin die Martina, mir gehört die Bäckerei im Dorf. Frischer Weizen ist bei mir immer gern gesehen.','Eier vom Hof schmecken doch ganz anders als die aus’m Laden.',
      'Wenn du Fragen zum Backen hast, frag mich ruhig.','Um vier Uhr früh steh ich schon in der Backstube. Dafür bin ich mittags auch mal müde.'],
     ['Für Apfelkuchen nimm säuerliche Äpfel. Dann wird er schön saftig.','Mein Rosinenstuten ist bekannt bis nach Warendorf!',
      'Heinz kommt jeden Morgen auf ein Brötchen vorbei. Und auf ein Schwätzchen.','Ein Ofen ist wie ein Haustier. Den musst du kennen.'],
@@ -1773,14 +1773,14 @@ const DATA=(()=>{
    order:['Für die Backstube bräuchte ich {items}. Hängt am Brett!'],
    gift:{liked:['{item}! Damit back ich dir wat Feines. Danke, Schätzken!','Och, wie lieb! {item} kann ich immer gebrauchen.'],ok:['Danke dir! Dat find ich aber nett.','Wie aufmerksam von dir. Dankeschön!']},
    notes:['Für die Backstube','Für den Sonntagsstuten','Für die Kaffeetafel im Pfarrheim','Für ein neues Rezept']},
-  {id:'jupp',name:'Jupp',full:'Jupp Wewer',role:'Wirt',family:'Familie Wewer',home:'ost',
+  {id:'jupp',name:'Willi',full:'Willi Wewer',role:'Wirt',family:'Familie Wewer',home:'ost',
    about:'Führt die Dorfkneipe „Zur Linde“ und hat immer einen Spruch parat.',likes:['gruenkohl','pilze','fisch','trueffel'],thanks:{pilze:2},
    plan:[[0,'ost','weg','Macht die Kneipe zu'],[2,'ost','weg','Schläft aus'],[10,'bach','stehen','Steht am Bach und denkt ans Angeln'],[12,'kunde','stehen','Holt Ware am Hofstand'],
     [13,'brett','lesen','Liest das Auftragsbrett'],[14,'bank2','sitzen','Macht ein Nickerchen auf der Bank'],[16,'bildstock','stehen','Spaziert zum Bildstock'],
     [17,'ost','weg','Zapft in der Kneipe']],
    greet:['Moin! Auch ’n Pils?','Na, wie isses? Durst?','Tach! Die Kneipe macht erst abends auf, ich hab Zeit.'],
    lines:[
-    ['Ich bin der Jupp. Mir gehört die Dorfkneipe „Zur Linde“.','Grünkohl mit Mettwurst – dafür kommen die Leute von weit her.',
+    ['Ich bin der Willi. Mir gehört die Dorfkneipe „Zur Linde“.','Grünkohl mit Mettwurst – dafür kommen die Leute von weit her.',
      'Wenn du Forellen fängst, sach Bescheid. Die brat ich in Butter.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
     ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
      'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
@@ -1799,7 +1799,7 @@ const DATA=(()=>{
     ['Ich unterrichte drüben an der Grundschule. Die Kinder fragen schon, ob sie deine Hühner sehen dürfen.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
      'Brombeeren im Geisterholz – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
     ['Die Kopfweiden am Bach werden alle paar Jahre geschnitten. Sonst brechen sie auseinander.','In der Pause les ich gern auf der Bank. Hier ist es so ruhig.',
-     'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Jupp meint, er hätte zugehört. Er hat geschnarcht.'],
+     'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Willi meint, er hätte zugehört. Er hat geschnarcht.'],
     ['Darf ich mit der Klasse mal einen Ausflug zu deinem Hof machen? Das wär so schön!','Du hast aus dem alten Kotten etwas ganz Besonderes gemacht.',
      'Die Kinder haben dich gemalt – mit Hühnern und allem. Es hängt im Klassenzimmer.','Weißt du was? Du bist meine liebste Nachbarschaft.']],
    order:['Ich hab einen Zettel ans Brett gehängt: {items}. Das wäre toll!'],
@@ -2055,7 +2055,7 @@ const PROBE=D=>{
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],8:['Im Bach: Aale (abends und nachts)'],10:['Bürgermeisterwahl im Dorf','Im Bach: Hechte (nur frühmorgens)']};
 
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Ännes Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Bürgermeisterwahl, Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Mais, Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Bürgermeisterwahl, Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Mais, Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
@@ -2087,16 +2087,16 @@ const STORY=(()=>{
  const H=say('heinz'),A=say('aenne'),J=say('jupp'),M=say('marlies'),B=say('alfons'),D=say('du'),E=say('erzaehler'),G=say('gisela'),L=say('ludger');
 
  // ---------- Sprecher ----------
- const who={heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Sabine',alfons:'Alfons',du:'Du',erzaehler:'',gisela:'Renate',ludger:'Jürgen'};
+ const who={heinz:'Heinz',aenne:'Martina',jupp:'Willi',marlies:'Sabine',alfons:'Werner',du:'Du',erzaehler:'',gisela:'Renate',ludger:'Jürgen'};
 
  // ---------- Kapitel ----------
  const chapters=[
   {id:1,title:'Ankommen',intro:'Ein Kotten für einen einzigen Taler – und ein Dorf, das schon lange auf jemanden wartet.'},
   {id:2,title:'Der Hof lebt',intro:'Die ersten Hühner gackern, am Brett hängen Zettel. Auf dem alten Hof tut sich wat.'},
-  {id:3,title:'Brot für Hövelkamp',intro:'Seit sechs Jahren ist Ännes Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
+  {id:3,title:'Brot für Hövelkamp',intro:'Seit sechs Jahren ist Martinas Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
   {id:4,title:'Der Hofstand',intro:'An der Landstraße kommen wieder Leute vorbei. Zeit, ihnen etwas anzubieten.'},
-  {id:5,title:'Licht in der „Linde“',intro:'Ein Dorf ohne Kneipe ist wie ein Stammtisch ohne Tisch. Jupp hat einen Plan – und kein Geld.'},
-  {id:6,title:'Die Wahl',intro:'Alfons Tenbrink legt die Amtskette ab. Wer sie als Nächstes trägt, entscheidet das Dorf – und drei wollen sie haben.'},
+  {id:5,title:'Licht in der „Linde“',intro:'Ein Dorf ohne Kneipe ist wie ein Stammtisch ohne Tisch. Willi hat einen Plan – und kein Geld.'},
+  {id:6,title:'Die Wahl',intro:'Werner Tenbrink legt die Amtskette ab. Wer sie als Nächstes trägt, entscheidet das Dorf – und drei wollen sie haben.'},
   {id:7,title:'Hövelkamp blüht auf',intro:'Der Schlüssel zum Rathaus liegt jetzt bei dir. Ein Jahr Amtszeit, zwei Versprechen – und ein Dorf, das mitzählt.'},
   {id:8,title:'Schützenfest',intro:'Neun Jahre hing die Vogelstange leer. Dieses Jahr wird in Hövelkamp wieder gefeiert.'}];
 
@@ -2105,7 +2105,7 @@ const STORY=(()=>{
   // ===== Kapitel 1 – Ankommen (Level 1) =====
   {id:'k1_ankunft',chapter:1,when:{start:true},once:true,lines:[
     E('Hövelkamp, Münsterland. Der Dorfladen ist zu, in der Kneipe brennt kein Licht. Und du stehst vor einem Kotten mit Loch im Dach.'),
-    B('Da sind Sie ja! Tenbrink, Bürgermeister. Ach wat – ich bin der Alfons. Hier duzt sich alles.','froh'),
+    B('Da sind Sie ja! Tenbrink, Bürgermeister. Ach wat – ich bin der Werner. Hier duzt sich alles.','froh'),
     B('Ein Taler für den Kotten, so war et abgemacht. Und die Bedingung kennst du: Bring wieder Leben nach Hövelkamp.'),
     D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
     B('Jau, so reden hier die Richtigen. Hier is der Schlüssel. Er klemmt – wie alles in Hövelkamp.','lacht')]},
@@ -2179,7 +2179,7 @@ const STORY=(()=>{
     M('Hallo! Du lieferst wirklich? In der Schule hat sich das in zehn Minuten rumgesprochen.','froh'),
     M('In Hövelkamp gibt es zwölf Schulkinder und keinen Laden. Ein Hof, der etwas hergibt, ist da eine Sensation.'),
     D('Zehn Minuten? Das ging ja schnell.'),
-    M('Das war langsam. Früher hätte Änne es über die Brottheke erledigt.','lacht')],
+    M('Das war langsam. Früher hätte Martina es über die Brottheke erledigt.','lacht')],
    reward:{taler:10}},
   {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
     H('Sauber, da passt getz ’n Hühnerhof hin! Den gibt’s im Shop.','froh'),
@@ -2198,7 +2198,7 @@ const STORY=(()=>{
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
     H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Hövelkamp.'),
-    H('Da wohnen se alle: Änne, Jupp, Sabine, der Alfons. Jeder hat sein Haus, abends findest du se da.'),
+    H('Da wohnen se alle: Martina, Willi, Sabine, der Werner. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
    task:{text:'Besuche das Dorf Hövelkamp',goal:{first:'dorf'}}},
   {id:'k2_dorf',chapter:2,when:{first:'dorf'},once:true,lines:[
@@ -2251,22 +2251,22 @@ const STORY=(()=>{
   {id:'e_kuehe',chapter:3,side:true,when:{bought:'kuehe'},once:true,lines:[
     H('Schwarzbunte! Da geht mir dat Herz auf. Zwölf Stück hatten wir früher.','froh'),
     H('Melken kannst du tagsüber, ab sechs Uhr morgens. Nachts schlafen die Damen, da läuft nix.'),
-    H('Milch is gutes Geld. Und die Änne wird se dir aus den Händen reißen.')]},
+    H('Milch is gutes Geld. Und die Martina wird se dir aus den Händen reißen.')]},
   {id:'k3_brot',chapter:3,when:{first:'backen'},once:true,lines:[
     A('Darf ich? … Kruste gut. Krume gut. Schätzken, dat is ein Brot!','froh'),
     A('Sechs Jahre hab ich dat nicht mehr gerochen. Getz hab ich wat im Auge. Mehl wahrscheinlich.','verlegen'),
-    H('Wenn die Änne wieder backen könnt … ich würd jeden Morgen um sechs vor der Tür stehen.')],
+    H('Wenn die Martina wieder backen könnt … ich würd jeden Morgen um sechs vor der Tür stehen.')],
    task:{text:'Erreiche Level 5',goal:{level:5}},reward:{taler:20,xp:5}},
   {id:'e_projekte',chapter:3,when:{level:5},once:true,lines:[
-    B('Ich hab mit Änne geredet. Die Gemeindekasse is leer, aber wenn alle anpacken, kriegen wir den Ofen neu gemauert.'),
+    B('Ich hab mit Martina geredet. Die Gemeindekasse is leer, aber wenn alle anpacken, kriegen wir den Ofen neu gemauert.'),
     B('Dat nennen wir ein Dorfprojekt. Geh zur Bäckerei im Dorf, da steht, wat gebraucht wird.'),
     B('Du lieferst Waren und Taler ab, so viel du grad hast. Wenn alles da is, wird gebaut. Dat dauert ’n Weilchen.'),
     A('Und wenn die Backstube wieder aufmacht, kriegst du dat erste Brötchen. Und alle meine Rezepte.','froh')],
-   task:{text:'Dorfprojekt: Bring Ännes Bäckerei wieder zum Laufen',goal:{project:'baeckerei'}}},
+   task:{text:'Dorfprojekt: Bring Martinas Bäckerei wieder zum Laufen',goal:{project:'baeckerei'}}},
   {id:'k3_baeckerei',chapter:3,when:{project:'baeckerei'},once:true,lines:[
     E('Vier Uhr früh. Zum ersten Mal seit sechs Jahren brennt Licht in der Bäckerei Hölscher. Es duftet bis zur Kirche.'),
     A('Auf! Wir haben auf! Dat Schild hab ich dreimal poliert.','stolz'),
-    H('Ein Brötchen, Änne. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','froh'),
+    H('Ein Brötchen, Martina. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','froh'),
     B('Der erste Ort is zurück. Siehst du dat, Hövelkamp? Et geht doch!'),
     A('Für dich gibt’s ab getz neue Rezepte, Schätzken. Und ich häng dir öfter mal wat ans Brett.')],
    task:{text:'Erreiche Level 7',goal:{level:7}},reward:{taler:60,xp:15,energie:10}},
@@ -2314,9 +2314,9 @@ const STORY=(()=>{
   {id:'k5_linde',chapter:5,when:{project:'kneipe'},once:true,lines:[
     E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
-    H('Dat hab ich gehört, Jupp! … Na gut. Aber nur heute.'),
+    H('Dat hab ich gehört, Willi! … Na gut. Aber nur heute.'),
     A('Brot vom Dorf, Bier vom Dorf. Getz fehlt bloß noch einer, der dat alles zusammenhält.'),
-    B('Darüber, Änne, muss demnächst mal dat ganze Dorf reden.','nachdenklich')],
+    B('Darüber, Martina, muss demnächst mal dat ganze Dorf reden.','nachdenklich')],
    task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
 
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
@@ -2330,7 +2330,7 @@ const STORY=(()=>{
   {id:'e_wahlprogramm',chapter:6,when:{unlocked:'kandidatur'},once:true,lines:[
     B('Du stehst auf der Liste! Getz brauchst du ein Programm. Ich hab dir sechs Vorhaben rausgelegt.'),
     B('Such dir zwei davon aus. Dat sind deine Wahlversprechen – die stehen dann auf deinem Plakat.'),
-    B('Guck genau hin: Jeder im Dorf hat seine Lieblinge. Änne will wat anderes als Jupp, und Heinz sowieso.'),
+    B('Guck genau hin: Jeder im Dorf hat seine Lieblinge. Martina will wat anderes als Willi, und Heinz sowieso.'),
     B('Und nimm nix, wat du nicht schaffst. Wirst du gewählt, müssen beide in deiner Amtszeit fertig sein. Versprochen is versprochen.','ernst')],
    task:{text:'Wähle 2 von 6 Vorhaben als deine Wahlversprechen',goal:{unlocked:'wahlkampf'}}},
   {id:'k6_gegner',chapter:6,when:{unlocked:'wahlkampf'},once:true,lines:[
@@ -2372,7 +2372,7 @@ const STORY=(()=>{
    task:{text:'Starte im Rathaus dein erstes Wahlversprechen und bring es zu Ende',goal:{invests:1}}},
   {id:'k7_plan',chapter:7,when:{mayor:true,level:12},once:true,lines:[
     M('Herr Bürgermeister, die Kinder haben eine Frage. Was ist ein Schützenfest? Sie kennen es nur von Fotos.'),
-    H('Neun Jahre is dat letzte her. Da war Alfons noch König und Jupp hat dat Zelt fast abgefackelt.'),
+    H('Neun Jahre is dat letzte her. Da war Werner noch König und Willi hat dat Zelt fast abgefackelt.'),
     J('Dat war die Fritteuse! … Aber der Platz hinterm Dorf, der wär noch da. Zugewachsen, aber da.'),
     D('Dann richten wir ihn her. Hövelkamp kriegt sein Schützenfest zurück.')],
    task:{text:'Richte als Bürgermeister den Schützenplatz her',goal:{invest:'schuetzenplatz'}}},
@@ -2396,20 +2396,20 @@ const STORY=(()=>{
  // suggest = unverbindlicher Vorschlag des Autors für Level, Kosten (Taler + Waren) und Bauzeit in s; GAME entscheidet.
  const projects={
   baeckerei:{id:'baeckerei',name:'Bäckerei Hölscher',npc:'aenne',spot:'d_baeckerei',scene:'k3_baeckerei',
-   desc:'Ännes Ofen ist vor sechs Jahren gerissen. Mit Material und Talern wird er neu gemauert – dann gibt es wieder Brot im Dorf.',
+   desc:'Martinas Ofen ist vor sechs Jahren gerissen. Mit Material und Talern wird er neu gemauert – dann gibt es wieder Brot im Dorf.',
    closed:'Die Läden sind zu, im Schaufenster liegt Staub. „Vorübergehend geschlossen“ steht da – seit sechs Jahren.',
-   bau:'Der Ofen wird neu gemauert, Änne putzt schon die Theke',
+   bau:'Der Ofen wird neu gemauert, Martina putzt schon die Theke',
    done:'Die Bäckerei Hölscher hat wieder geöffnet!',
-   open:'Es duftet nach frischem Brot. Änne steht hinter der Theke.',
-   effect:'Neue Rezepte von Änne, mehr Aufträge und morgens Kundschaft im Dorf',
+   open:'Es duftet nach frischem Brot. Martina steht hinter der Theke.',
+   effect:'Neue Rezepte von Martina, mehr Aufträge und morgens Kundschaft im Dorf',
    suggest:{lv:5,taler:200,items:{weizen:20,holz:10,ei:6,milch:4},time:300}},
   kneipe:{id:'kneipe',name:'Gasthaus „Zur Linde“',npc:'jupp',spot:'d_kneipe',scene:'k5_linde',
-   desc:'Seit dem letzten Schützenfest ist die „Linde“ dunkel. Jupp braucht eine neue Zapfanlage und eine Küche, die nicht qualmt.',
+   desc:'Seit dem letzten Schützenfest ist die „Linde“ dunkel. Willi braucht eine neue Zapfanlage und eine Küche, die nicht qualmt.',
    closed:'Die Fenster sind dunkel, die Stühle stehen auf den Tischen. An der Tür hängt noch das Plakat vom letzten Schützenfest.',
-   bau:'In der „Linde“ wird gehämmert, Jupp probiert schon Sprüche für die Theke',
+   bau:'In der „Linde“ wird gehämmert, Willi probiert schon Sprüche für die Theke',
    done:'In der „Linde“ brennt wieder Licht!',
    open:'Aus der Gaststube kommen Stimmen und Gelächter. Es riecht nach Bratkartoffeln.',
-   effect:'Neue Aufträge aus Jupps Küche, abends Leben auf dem Dorfplatz',
+   effect:'Neue Aufträge aus Willis Küche, abends Leben auf dem Dorfplatz',
    suggest:{lv:8,taler:450,items:{holz:20,kartoffel:12,gruenkohl:8,fisch:4,speck:6},time:480}}};
 
  // ---------- Investitionen des Bürgermeisters ----------
@@ -2470,10 +2470,10 @@ const STORY=(()=>{
     task:{text:'Erreiche Level 15 – dann beginnt das Schützenfest',goal:{unlocked:'schuetzenfest'}}},
    suggest:{lv:14,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
 
- // ---------- Neuer Nachbar: Alfons (Aufbau wie DATA.npcs) ----------
+ // ---------- Neuer Nachbar: Werner (Aufbau wie DATA.npcs) ----------
  // plan: [Stunde ab, Ort, Tätigkeit, Text]. Ort 'tuer_<id>' mit 'weg' = im eigenen Haus; anderer Ort mit 'weg' = dort im Gebäude.
  const npcs={
-  alfons:{id:'alfons',name:'Alfons',full:'Alfons Tenbrink',role:'Bürgermeister',family:'Familie Tenbrink',home:'tuer_alfons',
+  alfons:{id:'alfons',name:'Werner',full:'Werner Tenbrink',role:'Bürgermeister',family:'Familie Tenbrink',home:'tuer_alfons',
    about:'Seit dreißig Jahren Bürgermeister von Hövelkamp. Müde vom Amt, aber nicht vom Dorf.',
    likes:['apfelkuchen','fisch','kirschen','haselnuss'],thanks:{apfel:3},
    orderWants:{apfel:2,kartoffel:2,brot:2,fisch:1,ei:1,kirschen:1,apfelkuchen:1},
@@ -2506,14 +2506,14 @@ const STORY=(()=>{
      [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']],
     lines:[
      ['Schön, dat auf dem Kotten wieder Licht brennt. Der stand ja lange leer.','Wenn du wat brauchst – ich bin nebenan. Musst nur rufen.',
-      'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.'],
+      'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Der Werner hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.'],
      ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Geisterholz liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
       'Früher hatten wir hier zwölf Kühe. Getz hab ich nur noch meine Katzen.','Am Bildstock hab ich schon als Junge gesessen und Kastanien sortiert.'],
      ['Aus dir is ’n richtiger Münsterländer geworden. Wat mutt, dat mutt!','Ohne dich wär et hier ganz schön still. Dat mein ich ernst.',
       'Meine Frau sacht immer: Heinz, du redest zu viel. Aber mit dir red ich gern.','Der Kotten sieht wieder aus wie früher. Nee – schöner!']]},
    after:{lines:[
      ['Moin, Herr Bürgermeister! … Nee, dat krieg ich nicht ernst über die Lippen.','Dat du getz im Rathaus sitzt, ändert nix: Der Weizen sät sich nicht von allein.',
-      'Der Alfons zählt seit der Wahl seine Tomaten. Er sacht, dat is entspannter als der Haushalt.'],
+      'Der Werner zählt seit der Wahl seine Tomaten. Er sacht, dat is entspannter als der Haushalt.'],
      ['Wenn du Straßen baust, denk an mein Knie. Kopfsteinpflaster is wat für junge Leute.','Früher hab ich über die Gemeinde geschimpft. Getz bist du die Gemeinde. Dat is unpraktisch.',
       'Bratkartoffeln mit Speck gehen auch für Bürgermeister. Ich lad dich ein.'],
      ['Mein Nachbar regiert dat Dorf, und ich hab ihm dat Säen beigebracht. Dat steht mal auf meinem Grabstein.','Hövelkamp war noch nie so lebendig. Und ich wohn hier seit fünfundsechzig Jahren.',
@@ -2526,7 +2526,7 @@ const STORY=(()=>{
      [17,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],[18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']],
     greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Schön, dat mal einer vorbeikommt.'],
     lines:[
-     ['Ich bin die Änne. Die Bäckerei im Dorf gehört mir – nur backen kann ich da nicht mehr.','Eier vom Hof schmecken doch ganz anders als die aus’m Laden.',
+     ['Ich bin die Martina. Die Bäckerei im Dorf gehört mir – nur backen kann ich da nicht mehr.','Eier vom Hof schmecken doch ganz anders als die aus’m Laden.',
       'Um vier Uhr früh bin ich immer noch wach. Sechs Jahre ohne Backstube, aber der Wecker im Kopf bleibt.','Wenn der Ofen reißt, reißt dat halbe Dorf mit. Hab ich gelernt.'],
      ['Für Apfelkuchen nimm säuerliche Äpfel. Dann wird er schön saftig.','Mein Rosinenstuten war bekannt bis nach Warendorf! War, Schätzken. War.',
       'Früher kam Heinz jeden Morgen auf ein Brötchen. Getz kommt er auf ein Schwätzchen. Dat Brötchen fehlt uns beiden.','Ein Ofen is wie ein Haustier. Den musst du kennen.'],
@@ -2556,7 +2556,7 @@ const STORY=(()=>{
      [20,'tuer_jupp','weg','Sitzt allein in der dunklen Gaststube'],[23,'tuer_jupp','weg','Schläft']],
     greet:['Moin! Ich würd dir ja ’n Pils anbieten …','Na, wie isses? Durst? Ich auch.','Tach! Ich hab Zeit. Dat is ja dat Problem.'],
     lines:[
-     ['Ich bin der Jupp. Mir gehört die „Linde“ im Dorf. Also dat Gebäude. Der Betrieb macht grad Pause. Seit neun Jahren.','Grünkohl mit Mettwurst – dafür kamen die Leute früher von weit her.',
+     ['Ich bin der Willi. Mir gehört die „Linde“ im Dorf. Also dat Gebäude. Der Betrieb macht grad Pause. Seit neun Jahren.','Grünkohl mit Mettwurst – dafür kamen die Leute früher von weit her.',
       'Ein Wirt ohne Kneipe is wie ’n Angler ohne Bach. Wobei, Bach hätten wir ja.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
      ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Doppelkopf spielen wir getz bei Heinz in der Küche. Der schummelt, sach ich dir.',
       'Die Theke polier ich jeden Freitag. Kommt keiner, aber se soll nicht denken, ich hätt se vergessen.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
@@ -2588,17 +2588,17 @@ const STORY=(()=>{
      ['Ich unterrichte an der Dorfschule. Zwölf Kinder, alle in einem Raum. Wird es eins weniger, macht das Schulamt zu.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
       'Brombeeren im Geisterholz – da hab ich als Kind immer genascht.','Der Bildstock am Weg ist älter als alle Häuser hier.'],
      ['Die Kopfweiden am Bach werden alle paar Jahre geschnitten. Sonst brechen sie auseinander.','Die Kinder fragen jeden Tag, was es bei dir Neues gibt. Du bist Unterrichtsstoff.',
-      'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Jupp meint, er hätte bei meinen Gedichten zugehört. Er hat geschnarcht.'],
+      'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer.','Willi meint, er hätte bei meinen Gedichten zugehört. Er hat geschnarcht.'],
      ['Darf ich mit der Klasse mal einen Ausflug zu deinem Hof machen? Das wär so schön!','Du hast aus dem alten Kotten etwas ganz Besonderes gemacht.',
       'Die Kinder haben dich gemalt – mit Feldern und allem. Es hängt im Klassenzimmer.','Ich hatte schon Bewerbungen für die Stadt geschrieben. Die liegen jetzt ganz unten in der Schublade.']],
     notes:['Für das Schulfest','Für den Kuchenbasar','Für den Sachkundeunterricht','Für den Ausflug mit der Klasse']},
    after:{lines:[
      ['Guten Tag, Herr Bürgermeister! Die Kinder üben schon, wie man das schreibt. Es hat sehr viele Buchstaben.','Wusstest du, dass Wallhecken über hundert Jahre alt sein können?',
       'Das Schulamt hat geschrieben. Zum ersten Mal ging es nicht ums Schließen.'],
-     ['Ich habe eine Liste mit Vorschlägen fürs Rathaus. Sie ist alphabetisch sortiert und elf Seiten lang.','Die Kinder spielen in der Pause Dorfversammlung. Jupp wird immer überstimmt.',
+     ['Ich habe eine Liste mit Vorschlägen fürs Rathaus. Sie ist alphabetisch sortiert und elf Seiten lang.','Die Kinder spielen in der Pause Dorfversammlung. Willi wird immer überstimmt.',
       'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer. Auch für Bürgermeister.'],
      ['Die Bewerbungen für die Stadt hab ich weggeworfen. Ich bleibe.','Die Kinder haben dich gemalt – mit Amtskette und Hühnern. Es hängt im Klassenzimmer.',
-      'Weißt du was? Du bist meine liebste Nachbarschaft. Und mein liebster Bürgermeister, aber sag das Alfons nicht.']]}},
+      'Weißt du was? Du bist meine liebste Nachbarschaft. Und mein liebster Bürgermeister, aber sag das Werner nicht.']]}},
   alfons:{cond:{unlocked:'wahl'},
    before:{},
    after:{role:'Altbürgermeister',about:'Dreißig Jahre Bürgermeister, jetzt glücklich im Ruhestand. Hilft dir mit Rat, Tomaten und alten Geschichten.',
@@ -2690,7 +2690,7 @@ const STORY=(()=>{
  // ---------- Wahl: wiederkehrende Szenen und Texte ----------
  // Diese Szenen sind NICHT einmalig – GAME spielt sie bei jeder Wahl bzw. am Ende jeder Amtszeit (Ereignis 'election').
  // Die einmaligen Szenen der ersten Wahl stehen oben in scenes (k6_…). {du},{g},{l} in ui-Texten = Stimmenzahlen, {tage} = z. B. „2 Tage“, {zeit} = z. B. „3 Monate“ oder „4 Tage“.
- // season = Zwischenstand von Alfons zu Beginn jeder Jahreszeit im Amtsjahr: [alle Versprechen fertig, noch offen].
+ // season = Zwischenstand von Werner zu Beginn jeder Jahreszeit im Amtsjahr: [alle Versprechen fertig, noch offen].
  const election={
   days:2,term:120,termText:'ein Spieljahr (120 Spieltage, alle vier Jahreszeiten)',votes:40,
   ui:{offen:'Hövelkamp wählt! Im Rathaus kannst du dich aufstellen lassen.',
@@ -2715,7 +2715,7 @@ const STORY=(()=>{
    sieg:{id:'w_sieg',lines:[
     M('Das Ergebnis ist eindeutig. Der Kotten stellt den Bürgermeister!','froh'),
     B('Die Kette steht dir. Ein Jahr, vier Jahreszeiten, zwei Versprechen. Du weißt ja, wie dat läuft.'),
-    H('Hab ich doch gesacht! Jupp, eine Runde. Auf den Bürgermeister. Der zahlt.','lacht')]},
+    H('Hab ich doch gesacht! Willi, eine Runde. Auf den Bürgermeister. Der zahlt.','lacht')]},
    wiederwahl:{id:'w_wiederwahl',lines:[
     M('Wiedergewählt! Hövelkamp weiß, was es an dir hat.','froh'),
     A('Wer Wort hält, kriegt auch wieder ’n Kreuzken. So einfach is dat, Schätzken.'),
@@ -2821,10 +2821,10 @@ const STORY=(()=>{
     H('Dat is auch umgekippt. Zwei Bretter hab ich noch gefunden.')],
    gib:{holz:2},ziel:{repaired:'brett'},darf:['brett:reparieren'],pfeil:'brett',aufgabe:'Repariere das Auftragsbrett',hilfe:'Erst das Auftragsbrett neben dem Beet!'},
   {id:'auftrag',uhr:16.5,lines:[
-    H('Steht wie ’ne Eins. Und kiek, da hängt schon ’n Zettel dran! Von der Änne aus’m Dorf, drei Weizen.','froh'),
+    H('Steht wie ’ne Eins. Und kiek, da hängt schon ’n Zettel dran! Von der Martina aus’m Dorf, drei Weizen.','froh'),
     D('Woher weiß die denn, dass ich hier bin?'),
     H('Dat is ’n Dorf. Die wusste dat vor dir. Tipp aufs Brett und liefer ihr den Weizen.','lacht')],
-   ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Änne den Weizen',hilfe:'Erst Ännes Auftrag am Brett!'},
+   ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Martina den Weizen',hilfe:'Erst Martinas Auftrag am Brett!'},
   {id:'saat2',uhr:17.5,lines:[
     H('Dein erstes verdientes Geld! Säe gleich nochmal, der Weizen wächst auch, wenn du schläfst.','froh'),
     D('Und wer erntet den dann?'),
@@ -2916,7 +2916,7 @@ const PROBE_STORY=ST=>{
    {statt:'k2_bruecke',task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
   N('n3_haelt',{fertig:'n3_bruecke'},[
     E('Auf der Brücke steht einer mit einer Angel unterm Arm und wippt.'),
-    J('Hält. Dat ich dat noch erleb! Jupp mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
+    J('Hält. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
     J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
     D('Das ist doch Opas Steg.'),
     J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann zeig ich dir, wie dat geht.','lacht')],
@@ -2934,14 +2934,14 @@ const PROBE_STORY=ST=>{
     J('Dat da is meine. Die „Linde“. Samstags hat man die früher bis zu eurem Hof gehört.','nachdenklich'),
     D('Und warum ist sie zu?'),
     J('Weil keiner mehr kam. Und wo keiner kommt, da geht keiner hin.'),
-    J('Wenn du hier wat heile machen willst: Dat muss der Alfons unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
+    J('Wenn du hier wat heile machen willst: Dat muss der Werner unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
    {statt:'n3_platz',reward:{taler:15}}),
 
   // ---------- Level 4: Der Duft ----------
   N('n4_weizen',{level:4,after:'n3_bruecke'},[
     E('Am Feldrand steht eine Frau mit Mehl an der Schürze und hat die Augen zu.'),
     A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
-    A('Änne Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
+    A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
     A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
    {statt:'k3_start',task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
   N('n4_klappe',{fertig:'n4_weizen'},[
@@ -2985,11 +2985,11 @@ const PROBE_STORY=ST=>{
     H('Der Mäher zieht halt nach links.','nachdenklich')],
    {side:true}),
   N('n5_mauern',{level:5,after:'n5_bleibt'},[
-    H('Änne redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
-    H('Der Alfons hat schon unterschrieben. Ungelesen. Hauptsache, et kostet die Gemeinde nix.','lacht'),
+    H('Martina redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
+    H('Der Werner hat schon unterschrieben. Ungelesen. Hauptsache, et kostet die Gemeinde nix.','lacht'),
     H('An der Bäckerei im Dorf steht, wat fehlt. Bring einfach, wat du grad hast.'),
     Z('Mauern können wir auch. Also ich. Benno kann den Mörtel angucken.','lacht')],
-   {statt:'e_projekte',task:T('Bring alles zusammen, was Ännes Bäckerei braucht',{project:'baeckerei'})}),
+   {statt:'e_projekte',task:T('Bring alles zusammen, was Martinas Bäckerei braucht',{project:'baeckerei'})}),
   N('n5_ueber',{count:{projektTeil:1},level:5},[
     Z('Hier, ’ne Spitzhacke. Damit gehen die dicken Steine auf deiner Wiese weg. Benno sacht, die is über.'),
     Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches.')],
@@ -3001,7 +3001,7 @@ const PROBE_STORY=ST=>{
   // ---------- Level 6: Vier Brötchen ----------
   N('n6_broetchen',{project:'baeckerei'},[
     E('Zum ersten Mal seit sechs Jahren brennt in der Bäckerei Licht. Es duftet bis zur Kirche.'),
-    H('Ein Brötchen, Änne. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','lacht'),
+    H('Ein Brötchen, Martina. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','lacht'),
     A('Du musst warten, Heinz. Dat erste gehört dem Kind vom Kotten.','stolz')],
    {ort:'baeckerei',statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
 
@@ -3053,7 +3053,7 @@ const PROBE_STORY=ST=>{
   N('n8_angezapft',{project:'kneipe'},[
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
-    H('Dat hab ich gehört, Jupp.')],
+    H('Dat hab ich gehört, Willi.')],
    {ort:'kneipe',statt:'k5_linde',task:T('Geh ins Dorf und tipp die „Linde“ an',{count:{linde:1}}),reward:{taler:100,xp:25}}),
   N('n8_stuhl',{fertig:'n8_angezapft'},[
     D('Es ist rappelvoll. Warum setzt sich denn da in der Ecke keiner hin?'),
@@ -3100,7 +3100,7 @@ const PROBE_STORY=ST=>{
    {side:true,nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
   N('n14_mus',{level:14},[
     H('Reibekuchen ohne Apfelmus, dat is wie Trecker ohne Räder.'),
-    H('Der Jupp will dat nich einsehen. Koch du wat, ich überzeug ihn.')],
+    H('Der Willi will dat nich einsehen. Koch du wat, ich überzeug ihn.')],
    {task:T('Koch im Backhaus ein Glas Apfelmus',{seit:{r_apfelmus:1}})}),
   N('n14_recht',{fertig:'n14_mus'},[
     J('Na gut. Der Heinz hat recht. Sach ihm dat bloß nich.'),
@@ -3131,7 +3131,7 @@ const PROBE_STORY=ST=>{
    {side:true,reward:{taler:250,xp:60}}),
   N('n19_decke',{level:19},[
     J('Einmal will ich ’ne Festtafel in der „Linde“. Mit Tischdecke. Mit ’ner weißen!'),
-    J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Alfons still.')],
+    J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Werner still.')],
    {task:T('Richte im Backhaus eine Festtafel an',{seit:{r_festtafel:1}})}),
   N('n19_tische',{fertig:'n19_decke'},[
     E('An dem Abend stehen in der „Linde“ alle Tische zusammen. Abgesprochen hat das keiner.'),
@@ -3168,7 +3168,7 @@ const PROBE_STORY=ST=>{
   ['Hier, der Schlüssel zum Rathaus. Der klemmt übrigens auch.','Hier, der Schlüssel zum Rathaus. Der klemmt, dat muss so.'],
   ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!'],
   ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus neunzehn Haushaltsplänen.'],
-  ['Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
+  ['Der Werner hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
   ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in neunzehn Jahren war die Zweiundfünfzig auf dem Schild.'],
   // Verlorene Wahl: zehn Tage Probezeit statt ein ganzes Jahr
   ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Renate baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Renate baut bis dahin garantiert nix.'],
@@ -11369,7 +11369,7 @@ const GAME=(()=>{
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
-  S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now(),mode==='probe');if(!ADMIN)WILD=!!S.wild;G.wild=WILD;G.neu=ADMIN||WILD;if(WILD&&!ADMIN)storyNeu();/* Probe von vor dem 23.12.2026, in der noch nicht einmal der Kotten steht: neue Einführung */if(WILD&&!ADMIN&&!S.tut&&S.lv<3&&S.obj.haus&&S.obj.haus.st==='ruine'){S.tut={i:0,v:2};S.story.seen={}}if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
+  S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now(),mode==='probe');if(!ADMIN)WILD=!!S.wild;G.wild=WILD;G.neu=ADMIN||WILD;if(WILD&&!ADMIN)storyNeu();{const T=S.story&&S.story.task,sc=T&&sceneById(T.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(ta&&JSON.stringify(ta.goal)===JSON.stringify(T.goal))T.text=ta.text}/* gemerkte Aufgabe: alter Wortlaut (Namen vom 24.12.2026) wird erneuert *//* Probe von vor dem 23.12.2026, in der noch nicht einmal der Kotten steht: neue Einführung */if(WILD&&!ADMIN&&!S.tut&&S.lv<3&&S.obj.haus&&S.obj.haus.st==='ruine'){S.tut={i:0,v:2};S.story.seen={}}if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
   CORE.setEpoch(S.epoch);buildObjs();
   const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
   tick(true);                                                     // Offline-Fortschritt nachrechnen
@@ -12610,10 +12610,10 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);c.project=p;c.sub=p.text||c.sub;
      c.status=p.done?(p.text||'Wieder geöffnet!'):p.state==='bau'?`${p.text} – noch ${fmt(p.left)}`:p.locked?`Dorfprojekt: ${p.why}.`:'Dorfprojekt: '+(p.desc||'Hilf beim Wiederaufbau.');
      if(p.state==='bau'){c.progress=p.progress;c.left=p.left}if(p.locked)c.actions.forEach(a=>{a.enabled=false;a.why=p.why})}
-    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Alfons hat sein Amt niedergelegt – Hövelkamp wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Hövelkamp als Nächstes bekommt.':'Bürgermeister Alfons Tenbrink sitzt hier über den Akten.'}
+    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Werner hat sein Amt niedergelegt – Hövelkamp wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Hövelkamp als Nächstes bekommt.':'Bürgermeister Werner Tenbrink sitzt hier über den Akten.'}
     else if(o.type==='hof_heinz')c.status='Heinz’ Hof. Der Kater liegt auf der Fensterbank, im Garten wachsen Bohnen.';
     else if(o.type==='schule')c.status='Die Dorfschule. Sabine unterrichtet hier und wohnt oben unterm Dach.';
-    else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Alfons’ Tomaten.';
+    else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Werners Tomaten.';
     else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
   FUTTER.card(c,o,s,t);
   if(steht(o)&&T.kind!=='muehle'){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange bleibt der Ofen kalt.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
@@ -12823,9 +12823,9 @@ const HOFBUCH=(()=>{
  /* ---------- SEITEN ----------
     [Name im Stand, Anzeige, Symbol, Seltenheit 1–4, Tipp solange unbekannt, [kleinstes, größtes Gewicht in Gramm]] */
  const SEITEN=[
-  {k:'fische',t:'Fische',u:'Jupps Seite. Er trägt auch das Gewicht ein.',i:'i-fisch',L:[
-   ['fisch','Forelle','i-fisch',1,'Beißt immer am Steg',[250,1600]],['barsch','Barsch','i-barsch',1,'Im Sommer, am Tag',[180,900]],['karpfen','Karpfen','i-karpfen',2,'Wenn es kühler wird',[1400,8000]],['aal','Aal','i-aal',3,'Nur nachts',[350,1800]],['hecht','Hecht','i-hecht',3,'Nur frühmorgens',[1200,6500]],['wels','Wels','b-wels',4,'Jupp sagt, es gibt ihn',[6000,24000]]]},
-  {k:'feld',t:'Feld',u:'Änne misst nach. Mit dem Maßband.',i:'i-moehre',L:[
+  {k:'fische',t:'Fische',u:'Willis Seite. Er trägt auch das Gewicht ein.',i:'i-fisch',L:[
+   ['fisch','Forelle','i-fisch',1,'Beißt immer am Steg',[250,1600]],['barsch','Barsch','i-barsch',1,'Im Sommer, am Tag',[180,900]],['karpfen','Karpfen','i-karpfen',2,'Wenn es kühler wird',[1400,8000]],['aal','Aal','i-aal',3,'Nur nachts',[350,1800]],['hecht','Hecht','i-hecht',3,'Nur frühmorgens',[1200,6500]],['wels','Wels','b-wels',4,'Willi sagt, es gibt ihn',[6000,24000]]]},
+  {k:'feld',t:'Feld',u:'Martina misst nach. Mit dem Maßband.',i:'i-moehre',L:[
    ['weizen','Weizen','i-weizen',1,'Wächst auf dem Feld',[70,118]],['moehre','Möhre','i-moehre',1,'Wächst auf dem Feld',[60,230]],['kartoffel','Kartoffel','i-kartoffel',1,'Wächst auf dem Feld',[80,460]],['mais','Mais','i-mais',1,'Wächst auf dem Feld',[180,420]],['gruenkohl','Grünkohl','i-gruenkohl',1,'Wächst auf dem Feld',[500,2200]],
    ['moehre2','Möhre mit zwei Beinen','b-moehre2',3,'Selten zwischen den Möhren',[120,320]],['herzkartoffel','Herzkartoffel','b-herzkartoffel',3,'Selten zwischen den Kartoffeln',[180,520]],['riesenkohl','Riesenkohl','b-riesenkohl',4,'Sehr selten beim Grünkohl',[4000,11000]]]},
   {k:'wald',t:'Obst und Wald',u:'Was die Bäume und das Geisterholz hergeben.',i:'i-pilze',L:[
@@ -12884,7 +12884,7 @@ const HOFBUCH=(()=>{
  const reihe4=n=>`<span class="hb-s" title="${['Häufig','Ab und zu','Selten','Sehr selten'][n-1]}">${[0,1,2,3].map(i=>`<i class="${i<n?'an':''}"></i>`).join('')}</span>`;
  function seite(i,note){const p=SEITEN[i],L=felder(p),b=st(),n=L.filter(f=>b.e[f[0]]).length;return`<section class="hb-p"><h3>${p.t}<small>${p.u}</small></h3>${note?`<p class="hb-no">${note}</p>`:''}<div class="hb-g">${L.map(fach).join('')}</div><div class="hb-l"><span class="bar"><i style="width:${n/L.length*100}%"></i></span><b>${n} von ${L.length}</b></div></section>`}
  const vonFeld=k=>Math.max(0,SEITEN.findIndex(p=>felder(p).some(f=>f[0]===k)));
- const NOTE='<b>Jupp:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
+ const NOTE='<b>Willi:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
  function fenster(a,s){const b=st();if(!b)return null;if(s.i==null){s.i=a&&a.k?vonFeld(a.k):(()=>{const i=SEITEN.findIndex(p=>felder(p).some(f=>b.e[f[0]]&&b.e[f[0]].neu));return i<0?0:i})();s.note=!b.auf;b.auf=1;GAME.buchNeu()}
   const z=zwei(),l=z?s.i-s.i%2:s.i,P=z?[l,l+1]:[l],hat=p=>felder(p).filter(f=>b.e[f[0]]&&b.e[f[0]].neu).length;
   const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`};
@@ -14026,7 +14026,7 @@ const UI=(()=>{
  function promHtml(e){const P=e.promises||[],O2=e.options||[];return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
    return`<div class="prom${x.done?' ok':''}">${x.done?ic('i-haken'):icon(invIc(x.id))}<span>${esc(x.name||o.name||x.id)}</span>${x.done?'':x.progress!=null?`<span class="bar"><i style="width:${(clamp(+x.progress,0,1)*100).toFixed(0)}%"></i></span>`:''}</div>`}).join('')}</div>`:''}
  function electionBody(e,st){const ph=e.phase,days=e.days!=null?+e.days:null;
-  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Alfons legt sein Amt nieder. Hövelkamp wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
+  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Hövelkamp wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
    (e.rivals||[]).map(rivCard).join('')+`<button type="button" class="btn-g wide" data-a="elrun">${ic('i-kette')}Kandidieren</button>`;
   if((ph==='offen'||ph==='wahlkampf')&&(e.picked||[]).length<2&&(e.options||[]).length){const sel=st.pick||(st.pick=(e.picked||[]).slice());if(e.running===false&&ph==='offen'&&!(e.picked||[]).length&&!e.options.length)return null;
    return`<p class="sec">Wähle 2 Vorhaben für dein Wahlprogramm</p><div class="opts">${e.options.map(o=>{const on=sel.includes(o.id),fans=o.fans||o.likes||[];
@@ -14056,7 +14056,7 @@ const UI=(()=>{
   if(e&&e.phase&&e.phase!=='keine'&&e.phase!=='amt'){const b=electionBody(e,WN.st);if(b)return{title:'Rathaus',sub:PHN[e.phase]||'Wahl',icon:ic('i-kette'),cls:'mid',body:b}}
   WN.st.amt=e&&e.phase==='amt'?electionBody(e,WN.st):'';
   if(!m.is)return{title:'Rathaus',sub:'Gemeinde Hövelkamp',icon:ic('i-rathaus'),cls:'mid',
-   body:`<div class="pj-h">${ptImg('alfons')}<p>${esc((e&&e.why)||m.why||'Noch ist Alfons Tenbrink Bürgermeister. Bring erst wieder Leben ins Dorf – dann reden wir weiter.')}</p></div>`+(m.reqs||[]).map(reqRow).join('')};
+   body:`<div class="pj-h">${ptImg('alfons')}<p>${esc((e&&e.why)||m.why||'Noch ist Werner Tenbrink Bürgermeister. Bring erst wieder Leben ins Dorf – dann reden wir weiter.')}</p></div>`+(m.reqs||[]).map(reqRow).join('')};
   const h=hud(),inv=invMap();
   return{title:'Rathaus',sub:'Investitionen für Hövelkamp',icon:ic('i-kette'),extra:coinChip(),
    body:(WN.st.amt||'')+`<p class="sec">Investitionen</p><div class="invs">${L.map(x=>{const c=x.cost||{},co=+pick(c.taler,c.coins,0),st=x.state==='done'?'fertig':x.state||'offen',lock=st==='gesperrt'||(x.locked&&st!=='fertig');
@@ -14184,7 +14184,7 @@ const UI=(()=>{
     Jede Äußerung einer Figur läuft hier durch: 'dialog' {name, portrait, lines:[text]} (ein Sprecher) und 'scene' {id, chapter?, lines:[{who,name,text,mood}]}
     (mehrere Sprecher, Erzähler ohne Porträt, Kapitel-Titel vorweg). Großes Porträt, Namensschild, Sprechblase, Tippen = weiter. Szenen → GAME.sceneDone(id). */
  const DQ=[];let DL=null;
- const WHO={du:'Du',erzaehler:'',heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Sabine',alfons:'Alfons'};
+ const WHO={du:'Du',erzaehler:'',heinz:'Heinz',aenne:'Martina',jupp:'Willi',marlies:'Sabine',alfons:'Werner'};
  function whoName(w){const n=NPCN(w);return(n&&n.name)||(typeof STORY!=='undefined'&&STORY.npcs&&STORY.npcs[w]&&STORY.npcs[w].name)||WHO[w]||(w?w[0].toUpperCase()+w.slice(1):'')}
  function chapterOf(c){if(c==null)return null;const L=(typeof STORY!=='undefined'&&STORY.chapters)||[];if(typeof c==='object'){let n=c.index||c.n;if(!n){const i=L.findIndex(x=>x.id===c.id);if(i>=0)n=i+1}return Object.assign({},c,{n})}const i=L.findIndex(x=>x.id===c||x.n===c);return i>=0?Object.assign({n:i+1},L[i]):{id:c,title:String(c)}}
  // Einträge vereinheitlichen: {who, name, text} | {gift} | {chapter}

@@ -24,9 +24,9 @@ const HOFBUCH=(()=>{
  /* ---------- SEITEN ----------
     [Name im Stand, Anzeige, Symbol, Seltenheit 1–4, Tipp solange unbekannt, [kleinstes, größtes Gewicht in Gramm]] */
  const SEITEN=[
-  {k:'fische',t:'Fische',u:'Jupps Seite. Er trägt auch das Gewicht ein.',i:'i-fisch',L:[
-   ['fisch','Forelle','i-fisch',1,'Beißt immer am Steg',[250,1600]],['barsch','Barsch','i-barsch',1,'Im Sommer, am Tag',[180,900]],['karpfen','Karpfen','i-karpfen',2,'Wenn es kühler wird',[1400,8000]],['aal','Aal','i-aal',3,'Nur nachts',[350,1800]],['hecht','Hecht','i-hecht',3,'Nur frühmorgens',[1200,6500]],['wels','Wels','b-wels',4,'Jupp sagt, es gibt ihn',[6000,24000]]]},
-  {k:'feld',t:'Feld',u:'Änne misst nach. Mit dem Maßband.',i:'i-moehre',L:[
+  {k:'fische',t:'Fische',u:'Willis Seite. Er trägt auch das Gewicht ein.',i:'i-fisch',L:[
+   ['fisch','Forelle','i-fisch',1,'Beißt immer am Steg',[250,1600]],['barsch','Barsch','i-barsch',1,'Im Sommer, am Tag',[180,900]],['karpfen','Karpfen','i-karpfen',2,'Wenn es kühler wird',[1400,8000]],['aal','Aal','i-aal',3,'Nur nachts',[350,1800]],['hecht','Hecht','i-hecht',3,'Nur frühmorgens',[1200,6500]],['wels','Wels','b-wels',4,'Willi sagt, es gibt ihn',[6000,24000]]]},
+  {k:'feld',t:'Feld',u:'Martina misst nach. Mit dem Maßband.',i:'i-moehre',L:[
    ['weizen','Weizen','i-weizen',1,'Wächst auf dem Feld',[70,118]],['moehre','Möhre','i-moehre',1,'Wächst auf dem Feld',[60,230]],['kartoffel','Kartoffel','i-kartoffel',1,'Wächst auf dem Feld',[80,460]],['mais','Mais','i-mais',1,'Wächst auf dem Feld',[180,420]],['gruenkohl','Grünkohl','i-gruenkohl',1,'Wächst auf dem Feld',[500,2200]],
    ['moehre2','Möhre mit zwei Beinen','b-moehre2',3,'Selten zwischen den Möhren',[120,320]],['herzkartoffel','Herzkartoffel','b-herzkartoffel',3,'Selten zwischen den Kartoffeln',[180,520]],['riesenkohl','Riesenkohl','b-riesenkohl',4,'Sehr selten beim Grünkohl',[4000,11000]]]},
   {k:'wald',t:'Obst und Wald',u:'Was die Bäume und das Geisterholz hergeben.',i:'i-pilze',L:[
@@ -85,7 +85,7 @@ const HOFBUCH=(()=>{
  const reihe4=n=>`<span class="hb-s" title="${['Häufig','Ab und zu','Selten','Sehr selten'][n-1]}">${[0,1,2,3].map(i=>`<i class="${i<n?'an':''}"></i>`).join('')}</span>`;
  function seite(i,note){const p=SEITEN[i],L=felder(p),b=st(),n=L.filter(f=>b.e[f[0]]).length;return`<section class="hb-p"><h3>${p.t}<small>${p.u}</small></h3>${note?`<p class="hb-no">${note}</p>`:''}<div class="hb-g">${L.map(fach).join('')}</div><div class="hb-l"><span class="bar"><i style="width:${n/L.length*100}%"></i></span><b>${n} von ${L.length}</b></div></section>`}
  const vonFeld=k=>Math.max(0,SEITEN.findIndex(p=>felder(p).some(f=>f[0]===k)));
- const NOTE='<b>Jupp:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
+ const NOTE='<b>Willi:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
  function fenster(a,s){const b=st();if(!b)return null;if(s.i==null){s.i=a&&a.k?vonFeld(a.k):(()=>{const i=SEITEN.findIndex(p=>felder(p).some(f=>b.e[f[0]]&&b.e[f[0]].neu));return i<0?0:i})();s.note=!b.auf;b.auf=1;GAME.buchNeu()}
   const z=zwei(),l=z?s.i-s.i%2:s.i,P=z?[l,l+1]:[l],hat=p=>felder(p).filter(f=>b.e[f[0]]&&b.e[f[0]].neu).length;
   const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`};

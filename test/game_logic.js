@@ -56,7 +56,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n2) Geschichte: erste Szenen');
  G.update(.6);let sc=(ev.scene||[])[0];ok(sc&&sc.id==='k1_ankunft'&&!sc.chapter&&sc.lines.length>=2,"'scene' k1_ankunft ohne Kapitel");
- ok(sc.lines.some(l=>l.who==='erzaehler'&&l.name==='')&&sc.lines.some(l=>l.who==='alfons'&&l.name==='Alfons'),'Sprecher-Namen (Erzähler leer, Alfons)');
+ ok(sc.lines.some(l=>l.who==='erzaehler'&&l.name==='')&&sc.lines.some(l=>l.who==='alfons'&&l.name==='Werner'),'Sprecher-Namen (Erzähler leer, Werner)');
  G.update(.6);ok((ev.scene||[]).length===1,'nie zwei Szenen zugleich (wartet auf sceneDone)');
  G.sceneDone('k1_ankunft');await sleep(5);G.update(.6);sc=ev.scene[ev.scene.length-1];ok(sc.id==='e_saeen'&&sc.task,'nächste Szene e_saeen mit Aufgabe: '+(sc.task&&sc.task.text));
  G.sceneDone('e_saeen');ok(G.story().task&&G.story().task.text===sc.task.text&&G.tip().task,'story().task und tip() zeigen die Aufgabe');
@@ -121,14 +121,14 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  await drain(E);r={ok:G.view('p1').upgrading,time:Math.round((S.obj.p1.ue-S.obj.p1.ub)/1000)};ok(E.CHARS.log.includes('do bauen')&&S.coins<m0&&r.ok&&G.card('p1').stars===1&&G.view('p1').upgrading&&r.time===60,'Ausbau bezahlt, ★2 in 60 s');
  ok(G.card('p1').upgrade.busy,'Karte: wird ausgebaut');adv(E,61);ok(G.card('p1').stars===2,'★2 nach der Bauzeit');
 
- console.log('\n9) Dorf, Nachbarn, Alfons');
+ console.log('\n9) Dorf, Nachbarn, Werner');
  if(S.lv<3)ok(!G.enqueue('weg:hof-dorf','reisen',{silent:true}).ok,'Lv '+S.lv+': noch nicht ins Dorf');G.dev.setLevel(3);
  r=G.enqueue('weg:hof-dorf','reisen');await drain(E);ok(E.CHARS.area==='dorf'&&S.stats.dorf===1&&S.area==='dorf','ins Dorf gereist');
  r=G.enqueue('weg:dorf-hof','reisen');await drain(E);G.enqueue('weg:hof-wald','reisen');await drain(E);
- toH(E,11.2);const pa=G.npcPlan('alfons');ok(pa&&pa.area==='dorf','Alfons hat einen Tagesplan ('+pa.label+')');
+ toH(E,11.2);const pa=G.npcPlan('alfons');ok(pa&&pa.area==='dorf','Werner hat einen Tagesplan ('+pa.label+')');
  const ach=E.CHARS.log.length;r=G.enqueue('npc:alfons','sprechen');await drain(E);
- ok(E.CHARS.area==='dorf'&&E.CHARS.log.slice(ach).filter(x=>x.startsWith('reise')).join()==='reise hof,reise dorf','vom Wald zu Alfons: Umstieg über den Hof');
- const dlg=(ev.dialog||[]).slice(-1)[0];ok(dlg&&dlg.name==='Alfons','Gespräch mit Alfons: '+(dlg?dlg.lines.join(' / '):'-'));
+ ok(E.CHARS.area==='dorf'&&E.CHARS.log.slice(ach).filter(x=>x.startsWith('reise')).join()==='reise hof,reise dorf','vom Wald zu Werner: Umstieg über den Hof');
+ const dlg=(ev.dialog||[]).slice(-1)[0];ok(dlg&&dlg.name==='Werner','Gespräch mit Werner: '+(dlg?dlg.lines.join(' / '):'-'));
  const na=G.npc('alfons');ok(na&&na.area==='dorf'&&na.home==='tuer_alfons','npc(alfons): area dorf, home tuer_alfons');
  toH(E,3);ok(G.npcs().every(n=>n.act==='weg'&&G.npc(n.id).spot===G.npc(n.id).home),'nachts alle zu Hause (tuer_<id>)');
  const check=(E2,label)=>{let clash=[],hops={};for(const id of E2.GAME.npcs().map(n=>n.id)){let last=null,h=0;for(let x=0;x<24;x+=.5){const a=E2.GAME.npcPlan(id,{h:x}).area;if(last&&a!==last)h++;last=a}hops[id]=h}
@@ -154,7 +154,7 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  for(const x of pj.items)G.dev.give(x.item,Math.ceil(x.need/2));G.dev.coins(100);r=G.projectGive('baeckerei');ok(r.ok&&!r.full,'teilweise abgegeben: '+JSON.stringify(r.given));
  for(const x of G.project('baeckerei').items)G.dev.give(x.item,x.need);G.dev.coins(1000);r=G.projectGive('baeckerei');ok(r.ok&&r.full&&G.project('baeckerei').state==='bau','alles da → Bau');
  const jp=G.npcPlan('aenne',{h:8}).label;adv(E,G.project('baeckerei').left+1);ok(G.project('baeckerei').done&&(ev.town||[]).some(x=>x.id==='baeckerei')&&G.view('baeckerei').open,"fertig: 'town', view.open");
- ok(G.npcPlan('aenne',{h:8}).label!==jp,'Ännes Tagesplan wechselt: '+G.npcPlan('aenne',{h:8}).label);
+ ok(G.npcPlan('aenne',{h:8}).label!==jp,'Martinas Tagesplan wechselt: '+G.npcPlan('aenne',{h:8}).label);
  G.dev.give('weizen',2);G.dev.give('milch',2);G.dev.give('ei',1);ok(G.card(ov.id).actions.find(a=>a.key==='backen:butterkuchen').enabled,'neues Rezept Butterkuchen');
  ok(G.project('kneipe').why==='Ab Level 8','„Linde“ ab Level 8');
 
@@ -214,7 +214,7 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  ok(G.stall().max===(G.card('stand').stars===1?8:9)&&G.priceRange('weizen')[1]===5,'Wochenmarkt: 3 Plätze mehr, Weizen bis 5 Taler');
  r=G.kasseGive(100);ok(r.ok&&S.stats.kasse===100,'kasseGive: '+r.msg);
  const k0=S.coins;adv(E,1441);ok(S.coins>k0,'Gemeindekasse zahlt: +'+(S.coins-k0)+' Taler');
- const sz0=(ev.scene||[]).length;adv(E,31*1440);await scenesDone(E,true);ok((ev.scene||[]).slice(sz0).some(x=>/^w_zwischen_/.test(x.id)&&x.lines[0].who==='alfons'),'Zwischenstand von Alfons zur neuen Jahreszeit');
+ const sz0=(ev.scene||[]).length;adv(E,31*1440);await scenesDone(E,true);ok((ev.scene||[]).slice(sz0).some(x=>/^w_zwischen_/.test(x.id)&&x.lines[0].who==='alfons'),'Zwischenstand von Werner zur neuen Jahreszeit');
  const tr0=G.election().trust,h0=G.npcs().map(n=>n.hearts),allKept=G.election().promises.every(x=>x.done);G.dev.termEnd();el=G.election();
  if(!allKept)ok(el.trust<tr0&&G.npcs().every((n,i)=>n.hearts===Math.max(0,h0[i]-1))&&el.record.broken>=1,'Versprechen gebrochen: Dorfvertrauen '+tr0+' → '+el.trust+', −1 Herz');
  else ok(el.trust>=tr0&&el.record.kept===2,'beide Versprechen gehalten: Vertrauen '+tr0+' → '+el.trust);
@@ -356,8 +356,8 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   G.enqueue('weg:wald-hof','reisen');await drain(E1);G.update(.6);ok(await weiter('scheune')&&S1.inv.holz===10&&G.view('lager').state==='ruine','jetzt die Scheune, noch vor der Ernte');
   r=G.enqueue('lager','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&await weiter('ernte')&&G.view('lager').state==='ok'&&S1.inv.holz===6,'Scheune steht, sechs Holz bleiben liegen');
   G.dev.ripeAll();G.enqueue(F[0].id,'ernten');await drain(E1);ok(await weiter('brett'),'dann das Auftragsbrett');S1.inv.holz=6;G.enqueue('brett','reparieren');await drain(E1);G.dev.finishBuild();
-  ok(await weiter('auftrag')&&S1.lv===1&&S1.inv.weizen>=3,'Weizen reicht für Änne, noch Level 1 ('+S1.xp+' XP)');const A1=G.orders().filter(o=>!o.wait);ok(A1.length===1&&A1[0].can,'genau ein Zettel hängt, er geht auf');G.deliver(A1[0].id);
-  ok(await weiter('saat2')&&S1.lv===2,'nach Ännes Auftrag Level 2 ('+S1.coins+' Taler)');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
+  ok(await weiter('auftrag')&&S1.lv===1&&S1.inv.weizen>=3,'Weizen reicht für Martina, noch Level 1 ('+S1.xp+' XP)');const A1=G.orders().filter(o=>!o.wait);ok(A1.length===1&&A1[0].can,'genau ein Zettel hängt, er geht auf');G.deliver(A1[0].id);
+  ok(await weiter('saat2')&&S1.lv===2,'nach Martinas Auftrag Level 2 ('+S1.coins+' Taler)');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
   ok(await weiter('schlafen')&&G.pfeil().ziel==='haus','abends geht es ins Bett');adv(E1,30);ok(uhr()>21.3&&uhr()<21.7&&G.canSleep().ok,'es ist '+E1.CORE.time().label+', Energie '+S1.energy);
   const T0=E1.CORE.time().dayIndex;G.sleep();await drain(E1);G.update(.6);ok(E1.CORE.time().dayIndex===T0+1&&uhr()>=5.9&&uhr()<6.4&&S1.energy>=70,'am nächsten Morgen um '+E1.CORE.time().label+' ausgeschlafen');
   ok(await weiter('morgen')&&G.card(F[0].id).progress>=1,'der Weizen ist über Nacht reif');G.enqueue(F[0].id,'ernten');await drain(E1);

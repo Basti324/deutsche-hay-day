@@ -1127,7 +1127,7 @@ const UI=(()=>{
  function promHtml(e){const P=e.promises||[],O2=e.options||[];return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
    return`<div class="prom${x.done?' ok':''}">${x.done?ic('i-haken'):icon(invIc(x.id))}<span>${esc(x.name||o.name||x.id)}</span>${x.done?'':x.progress!=null?`<span class="bar"><i style="width:${(clamp(+x.progress,0,1)*100).toFixed(0)}%"></i></span>`:''}</div>`}).join('')}</div>`:''}
  function electionBody(e,st){const ph=e.phase,days=e.days!=null?+e.days:null;
-  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Alfons legt sein Amt nieder. Hövelkamp wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
+  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Hövelkamp wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
    (e.rivals||[]).map(rivCard).join('')+`<button type="button" class="btn-g wide" data-a="elrun">${ic('i-kette')}Kandidieren</button>`;
   if((ph==='offen'||ph==='wahlkampf')&&(e.picked||[]).length<2&&(e.options||[]).length){const sel=st.pick||(st.pick=(e.picked||[]).slice());if(e.running===false&&ph==='offen'&&!(e.picked||[]).length&&!e.options.length)return null;
    return`<p class="sec">Wähle 2 Vorhaben für dein Wahlprogramm</p><div class="opts">${e.options.map(o=>{const on=sel.includes(o.id),fans=o.fans||o.likes||[];
@@ -1157,7 +1157,7 @@ const UI=(()=>{
   if(e&&e.phase&&e.phase!=='keine'&&e.phase!=='amt'){const b=electionBody(e,WN.st);if(b)return{title:'Rathaus',sub:PHN[e.phase]||'Wahl',icon:ic('i-kette'),cls:'mid',body:b}}
   WN.st.amt=e&&e.phase==='amt'?electionBody(e,WN.st):'';
   if(!m.is)return{title:'Rathaus',sub:'Gemeinde Hövelkamp',icon:ic('i-rathaus'),cls:'mid',
-   body:`<div class="pj-h">${ptImg('alfons')}<p>${esc((e&&e.why)||m.why||'Noch ist Alfons Tenbrink Bürgermeister. Bring erst wieder Leben ins Dorf – dann reden wir weiter.')}</p></div>`+(m.reqs||[]).map(reqRow).join('')};
+   body:`<div class="pj-h">${ptImg('alfons')}<p>${esc((e&&e.why)||m.why||'Noch ist Werner Tenbrink Bürgermeister. Bring erst wieder Leben ins Dorf – dann reden wir weiter.')}</p></div>`+(m.reqs||[]).map(reqRow).join('')};
   const h=hud(),inv=invMap();
   return{title:'Rathaus',sub:'Investitionen für Hövelkamp',icon:ic('i-kette'),extra:coinChip(),
    body:(WN.st.amt||'')+`<p class="sec">Investitionen</p><div class="invs">${L.map(x=>{const c=x.cost||{},co=+pick(c.taler,c.coins,0),st=x.state==='done'?'fertig':x.state||'offen',lock=st==='gesperrt'||(x.locked&&st!=='fertig');
@@ -1285,7 +1285,7 @@ const UI=(()=>{
     Jede Äußerung einer Figur läuft hier durch: 'dialog' {name, portrait, lines:[text]} (ein Sprecher) und 'scene' {id, chapter?, lines:[{who,name,text,mood}]}
     (mehrere Sprecher, Erzähler ohne Porträt, Kapitel-Titel vorweg). Großes Porträt, Namensschild, Sprechblase, Tippen = weiter. Szenen → GAME.sceneDone(id). */
  const DQ=[];let DL=null;
- const WHO={du:'Du',erzaehler:'',heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Sabine',alfons:'Alfons'};
+ const WHO={du:'Du',erzaehler:'',heinz:'Heinz',aenne:'Martina',jupp:'Willi',marlies:'Sabine',alfons:'Werner'};
  function whoName(w){const n=NPCN(w);return(n&&n.name)||(typeof STORY!=='undefined'&&STORY.npcs&&STORY.npcs[w]&&STORY.npcs[w].name)||WHO[w]||(w?w[0].toUpperCase()+w.slice(1):'')}
  function chapterOf(c){if(c==null)return null;const L=(typeof STORY!=='undefined'&&STORY.chapters)||[];if(typeof c==='object'){let n=c.index||c.n;if(!n){const i=L.findIndex(x=>x.id===c.id);if(i>=0)n=i+1}return Object.assign({},c,{n})}const i=L.findIndex(x=>x.id===c||x.n===c);return i>=0?Object.assign({n:i+1},L[i]):{id:c,title:String(c)}}
  // Einträge vereinheitlichen: {who, name, text} | {gift} | {chapter}
