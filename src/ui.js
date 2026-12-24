@@ -269,8 +269,8 @@ const UI=(()=>{
  /* ---------- HINWEISE ÜBER OBJEKTEN ---------- */
  const MK={},MKL=[];let MV=null;
  function mkGet(id){let m=MK[id];if(m)return m;const el=document.createElement('div');el.className='mk';el.style.display='none';
-  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></div><span class="mk-t" hidden></span></div>';
-  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),key:'',vis:false,d:null,cls:''};
+  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><b class="mk-n" hidden></b></div><span class="mk-t" hidden></span></div>';
+  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),n:el.querySelector('.mk-n'),zahl:1,L:[],key:'',vis:false,d:null,cls:''};
   // Tipp = click auf das Symbol; beginnt dort ein Ziehen, verschiebt WORLD die Karte (WORLD hört dafür auf pointerdown in #marks)
   el.firstElementChild.addEventListener('click',e=>{e.stopPropagation();if(now()-MT.up<400&&(MT.drag||MT.up-MT.t>650))return;markerTap(m)});MK[id]=m;MKL.push(m);return m}
  // Tipp-Regel wie in world.js: Ein click auf ein Symbol zählt nur, wenn der Finger sich höchstens 8 px bewegt hat und kürzer als
@@ -282,15 +282,19 @@ const UI=(()=>{
   addEventListener('pointerup',e=>{if(e.pointerId!==MT.id)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true;MT.up=now();MT.id=null},true);
   addEventListener('pointercancel',()=>{MT.drag=true;MT.up=now();MT.id=null},true)}
  function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);return a}
+ /* SYMBOLE A (Entwurf vom 24.12.2026, von Bastian ausgesucht; erst Probe und Testhof): Sprechblase mit der Ware, nur wenn etwas fertig ist.
+    Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
+ const symA=()=>!!(GAME.wild||GAME.admin),SYMJA=/^(hand|taler|auftrag|reden|pfote|warte)$/;
+ const symZeigt=d=>d.icon==='warte'||d.ready&&SYMJA.test(d.icon);
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
  function markerData(){if(!U.ids)U.ids=mkIds();SEEN.clear();
-  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);
+  for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);if(d&&d!==EDMK&&symA()&&!symZeigt(d))d=null;
    let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;
    const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0);if(key===m.key)continue;m.key=key;
    m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;
    const cls='mk'+(d.ready?' rdy':'')+(d.icon==='lock'?' lock':'')+(d.icon==='zzz'?' zzz':'')+(d.icon==='move'?' mv':'');if(cls!==m.cls){m.cls=cls;m.el.className=cls}}
   for(const m of MKL)if(!SEEN.has(m.id))m.d=null}
- function markSym(d){const i=d.icon;if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='warte')&&d.item&&i!=='warte')return symFor(d.item);
+ function markSym(d){const i=d.icon;if(i==='hand'&&d.item&&symA())return symFor(d.item);if(d.bau)return'i-uhr';if((i==='uhr'||i==='ofen'||i==='warte')&&d.item&&i!=='warte')return symFor(d.item);
   if(i==='hand'||i==='lock'||i==='zzz'||i==='warte'||i==='move')return{hand:'i-hand',lock:'i-schloss',zzz:'i-zzz',warte:'i-warte',move:'i-verschieben'}[i];return symFor(i||'hand')}
  // Größe folgt dem Zoom, Schlösser verschwinden beim Herauszoomen, Überlappungen werden nach Wichtigkeit aufgelöst
  // (bereit > Zeit/Warten > Schlaf > Schloss), nichts unter Dock und HUD. Keine neuen Objekte je Bild (außer transform-Text).
@@ -312,15 +316,16 @@ const UI=(()=>{
    const w=40*sc,h=(m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
    for(const z of ZONES)if(x0<z.right&&x0+w>z.left&&y0<z.bottom&&p.y>z.top+6){hit=true;break}if(hit)continue;
    m.cand=true;m.px=p.x;m.py=p.y;m.w=w;m.h=h;m.pr=prio(m.d)}
-  for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false;
-   for(let i=0;i<na;i++){const o=ACC[i];if(Math.abs(o.px-m.px)<(o.w+m.w)*.45&&m.py-m.h<o.py-4&&o.py-o.h<m.py-4){hit=true;break}}
-   if(hit){m.cand=false;continue}ACC[na++]=m}
+  for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false,hitM=null;
+   for(let i=0;i<na;i++){const o=ACC[i];if(Math.abs(o.px-m.px)<(o.w+m.w)*.45&&m.py-m.h<o.py-4&&o.py-o.h<m.py-4){hit=true;hitM=o;break}}
+   if(hit){m.cand=false;if(hitM&&hitM.key===m.key&&!isNpc(m.id)&&symA())hitM.L.push(m.id);continue}m.L.length=0;ACC[na++]=m}
   for(const m of MKL){const show=m.cand;
    if(show){const x=Math.round(m.px*2)/2,y=Math.round(m.py*2)/2;if(x!==m.lx||y!==m.ly||sc!==m.ls){m.lx=x;m.ly=y;m.ls=sc;m.el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+sc.toFixed(3)+')'}}
+   const zz=show?m.L.length+1:1;if(zz!==m.zahl){m.zahl=zz;m.n.hidden=zz<2;m.n.textContent=zz}
    if(show!==m.vis){m.vis=show;m.el.style.display=show?'':'none'}}}
  function markerTap(m){const d=m.d||{};if(ED.on){if(!ED.P&&!isNpc(m.id))startMove(m.id);return}
   if(d.ready&&(d.icon==='hand'||d.icon==='fisch'||d.icon==='reden')){const c=G('card',m.id),a=c&&(c.actions||[]).find(x=>x.enabled!==false&&!x.panel&&!x.choose);
-   if(a){act(()=>G('enqueue',m.id,a.key));return}}
+   if(a){act(()=>G('enqueue',m.id,a.key));for(const id of m.L.slice(0,4)){const k=G('card',id),b=k&&(k.actions||[]).find(x=>x.key===a.key&&x.enabled!==false);if(b)G('enqueue',id,b.key,{silent:true})}return}}
   CORE.emit('pick',{id:m.id})}
 
  /* ---------- SCHWEBENDE ZAHLEN ---------- */
@@ -1353,7 +1358,7 @@ const UI=(()=>{
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(U.clT);U.clT=setTimeout(()=>el.classList.remove('go'),1700)}
 
  /* ---------- START & SCHLEIFE ---------- */
- function init(){injectPortraits();hideLoading();buildFloats();buildClouds();markTrack();
+ function init(){injectPortraits();hideLoading();buildFloats();if(symA())body().classList.add('symA');buildClouds();markTrack();
   dbgSet(!!store.get('hof2-dbg',false));U.tipsOn=has(GAME,'tipsOff')?!G('tipsOff'):store.get('hof2-tipps',true)!==false;
   {const s=W('stats'),q=store.get('hof2-quali',null);if((!s||s.pick===undefined)&&q&&q!=='auto')W('setQuality',q)}
   // HUD-Bedienung
