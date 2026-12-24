@@ -13,7 +13,7 @@ const WORLD=(()=>{
  const nz=(x,y,z)=>Math.sin(x*1.7+y*3.1+z*2.3)*Math.sin(x*2.9-z*1.3+y*.7);
  const _M=new THREE.Matrix4(),_M2=new THREE.Matrix4(),_P=new THREE.Vector3(),_Q=new THREE.Quaternion(),_E=new THREE.Euler(),
   _S=new THREE.Vector3(),_Y=new THREE.Vector3(0,1,0),_V=new THREE.Vector3(),_V2=new THREE.Vector3(),_V3=new THREE.Vector3(),_C=new THREE.Color(),_C2=new THREE.Color();
- const AREAS=['hof','wald','dorf'];
+ const AREAS=['hof','wald','dorf'].concat(KONZEPT.gebiet);   // KONZEPT: nur mit ?konzept=… in der Adresse
  const MOBILE=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;
 
  /* ---------- PALETTE & MATERIAL ----------
@@ -228,10 +228,10 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
     Hinter dem Waldrand liegt die Parklandschaft: Felder mit Wallhecken, Waldstücke, sanfte Höhen, ein Kirchdorf, Höfe und eine Mühle.
     zelle() teilt das Land in unregelmäßige Felder; Karte (Farben je Jahreszeit), Bäume und Höhen rechnen alle damit. */
  const kante=(a,x,z)=>{const b=LAYOUT.areas[a].bounds;return Math.max(Math.abs(x-(b[0]+b[1])/2)-(b[1]-b[0])/2,Math.abs(z-(b[2]+b[3])/2)-(b[3]-b[2])/2)};
- function hoehe(a,x,z){const e=kante(a,x,z);if(e<85)return 0;const n=.5+.5*nz(x*.009+3,1.7,z*.009),m=.5+.5*nz(x*.021,5.2,z*.021);return sst(85,270,e)*(7+30*n+8*m)}
+ function hoehe(a,x,z){const e=kante(a,x,z);if(a==='mine'&&e<85)return KONZEPT.hoehe(x,z);if(e<85)return 0;const n=.5+.5*nz(x*.009+3,1.7,z*.009),m=.5+.5*nz(x*.021,5.2,z*.021);return sst(85,270,e)*(7+30*n+8*m)}
  const h01=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453;return v-Math.floor(v)};
  const ZL={k:0,h:0,e:0,hk:0};
- function zelle(a,x,z){const wx=x+5*nz(x*.02,2.2,z*.02),wz=z+5*nz(x*.02+9,4.1,z*.02),u=wx*.94+wz*.34,v=-wx*.34+wz*.94,H=52,j=Math.floor(v/H),W0=54+h01(j,3,1)*34,uu=u+h01(j,7,2)*90,i=Math.floor(uu/W0),fu=uu-i*W0,fv=v-j*H,t=h01(i,j,a.length),wa=a==='wald'?.62:.2;
+ function zelle(a,x,z){const wx=x+5*nz(x*.02,2.2,z*.02),wz=z+5*nz(x*.02+9,4.1,z*.02),u=wx*.94+wz*.34,v=-wx*.34+wz*.94,H=52,j=Math.floor(v/H),W0=54+h01(j,3,1)*34,uu=u+h01(j,7,2)*90,i=Math.floor(uu/W0),fu=uu-i*W0,fv=v-j*H,t=h01(i,j,a.length),wa=a==='wald'||a==='mine'?.62:.2;
   ZL.h=h01(i,j,5);ZL.e=Math.min(fu,W0-fu,fv,H-fv);ZL.hk=fu<4||W0-fu<4?h01(i+(fu<4?0:1),j,8):h01(Math.floor(uu/W0),j+(fv<4?0:1),9);
   ZL.k=t<wa?5:t<wa+.3*(1-wa)?0:t<wa+.52*(1-wa)?1:t<wa+.68*(1-wa)?2:t<wa+.83*(1-wa)?3:4;return ZL}
  const FLUR={fruehling:['#72b04c','#7dbb52','#96744e','#8d6b48','#e6cf42','#4f8040'],sommer:['#6ba646','#dcb75c','#528f3c','#639a45','#a7b257','#41733a'],herbst:['#a2a052','#c9aa66','#a98b4c','#7f5d42','#8ba354','#806b3c'],winter:['#8f9a6c','#a59a70','#8a7355','#7a5f48','#8c9a68','#5f6a4a']};
@@ -301,8 +301,9 @@ col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
 if(uClA>0.)for(int i=0;i<3;i++){float cd=length((q-uCl[i].xy)/uCl[i].zw)+(n1-.5)*.7+(n2-.5)*.2;col*=1.-uClA*smoothstep(1.,.25,cd);}
 diffuseColor.rgb*=col;`);
-   if(a==='wald')sh.fragmentShader=sh.fragmentShader.replace('float gw=1.-smoothstep(.018,.045,gpx);','{float wi=1.-fern,mo=smoothstep(.3,.72,n2*.6+n1*.4),na=smoothstep(.5,.78,vn2(q*.31+11.)*.7+n3*.3);gc=mix(gc,gc*vec3(.74,.84,.62),wi*.75);gc=mix(gc,vec3(.13,.2,.035)*(.8+.5*hb),wi*mo*.45);gc=mix(gc,uD1*vec3(1.05,.98,.8)*(.7+.6*hb),wi*na*.38*(1.-uSnow));}\nfloat gw=(1.-smoothstep(.018,.045,gpx))*(.25+.75*step(.5,uWiese.y));')};
-  m.customProgramCacheKey=()=>a==='wald'?'hofw-wald':'hofw-ground';return m}
+   if(a==='mine')sh.fragmentShader=sh.fragmentShader.replace('smoothstep(.8,.96,vSnN.y)','smoothstep(.35,.6,vSnN.y)');
+   if(a==='wald'||a==='mine')sh.fragmentShader=sh.fragmentShader.replace('float gw=1.-smoothstep(.018,.045,gpx);','{float wi=1.-fern,mo=smoothstep(.3,.72,n2*.6+n1*.4),na=smoothstep(.5,.78,vn2(q*.31+11.)*.7+n3*.3);gc=mix(gc,gc*vec3(.74,.84,.62),wi*.75);gc=mix(gc,vec3(.13,.2,.035)*(.8+.5*hb),wi*mo*.45);gc=mix(gc,uD1*vec3(1.05,.98,.8)*(.7+.6*hb),wi*na*.38*(1.-uSnow));}\nfloat gw=(1.-smoothstep(.018,.045,gpx))*(.25+.75*step(.5,uWiese.y));')};
+  m.customProgramCacheKey=()=>a==='wald'?'hofw-wald':a==='mine'?'hofw-mine':'hofw-ground';return m}
 
  /* ---------- BAUKASTEN ----------
     Bd sammelt Teile (Paletten-UV + Vertex-Farbe = Tönung × gebackene AO: unten und an Unterseiten dunkler) und fasst sie
@@ -497,6 +498,7 @@ diffuseColor.rgb*=col;`);
  function buildGround(a){const[cx,cz]=areaC(a),D=A[a];let xs,zs;
   if(a==='hof'){xs=axis(cx-460,cx+460,WILD?[[-48,56]]:[[-48,-35],[-34,-18]],.5,cx,70,3,14);zs=axis(cz-440,cz+440,WILD?[[-30,36]]:[[-150,70]],WILD?.6:1.6,cz,60,3,14)}
   else{const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
+  if(a==='mine'){xs=axis(cx-460,cx+460,[[cx-34,cx+38]],.6,cx,75,2,14);zs=axis(cz-440,cz+440,[[cz-36,cz+12]],.6,cz,75,2,14)}
   const nx=xs.length,nzz=zs.length,pos=new Float32Array(nx*nzz*3),uv=new Float32Array(nx*nzz*2),M=MS(a),x0=cx-M/2,z0=cz-M/2;
   for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=xs[i],z=zs[j];pos[k*3]=x;pos[k*3+1]=hoehe(a,x,z)-depth(a,x,z);pos[k*3+2]=z;uv[k*2]=(x-x0)/M;uv[k*2+1]=1-(z-z0)/M}
   const idx=[];for(let j=0;j<nzz-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i;idx.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
@@ -2026,7 +2028,7 @@ diffuseColor.rgb*=col;`);
   EI.v=q(1.45,2.4);const k=q(0,1.5)-q(2.6,4.6),sch=.06*Math.sin(t*5)*(1-k)*(t<4.6?1:Math.max(0,1-(t-4.6)/1.2)),tief=.5*(q(1.35,1.7)-q(1.9,2.4));eimerStell(k,sch+tief);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
- function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
+ function bExtras(D,a){if(KONZEPT.an)KONZEPT.bau(D,a,Object.assign(WKIT(),{newX,townHouse,win,planks,lantern,tanne,kranz,kuebel,flowers,fahrrad,stumpf,pilzE,farnBusch,rundholz,moosAuf,efeu,sack,kanne,hackklotz:null,signQuad,vermessen,rohbau,massGeruest,richtkranz,klinker,rinne,feldsteine,pool,finishMesh,bench:bBench,fenceL,steinGeo,LAUB,flor,rubble,boards,pflaster,TI,schief,HINDbaum:null}));if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
    B.cyl(.06,.06,1.1,C.wd2,-7.6,0,38.4,6);B.box(.42,.36,.55,C.gn,-7.6,1.05,38.4,0,.85,.06);B.box(.06,.25,.05,C.rd,-7.36,1.2,38.2);blockC(D,-7.6,38.4,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
@@ -2734,7 +2736,7 @@ diffuseColor.rgb*=col;`);
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
-  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
+  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a);KONZEPT.pflanzen(A[a],a)}if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
@@ -2806,7 +2808,7 @@ diffuseColor.rgb*=col;`);
   const rs=[];for(const id in REC){const R=REC[id];if(R.area===a&&!isFixed(R.o))rs.push(R.o)}if(a==='hof'&&BEE.n)rs.push({x:BEE.x,z:BEE.z,w:4.4,d:4.4});
   // je Büschel drei Höhen an fünf Stellen gegen alles Feste prüfen
   const F=FEST[a],zu=(p,h)=>{const s=p.s*(.8+p.q*.5)*h,r=.2*p.s;for(let i=0;i<5;i++){const x=p.x+(i&&(i<3?i*2-3:0))*r,z=p.z+(i>2?i*2-7:0)*r;for(let k=1;k<4;k++)if(festTreffer(F,x,s*k/3,z)||h>.5&&festTreffer(F,x,.08*k,z))return true}return false};
-  for(const m of D.tufts){const ho=m.name.endsWith('|h')?.85:.36;let c=0;for(const p of m.userData.pts){if(p.i>=n)continue;if(p.gv!==D.grundV){p.gv=D.grundV;const r=.22*p.s;p.x0??=p.x;p.z0??=p.z;p.x=p.x0;p.z=p.z0;p.ok=grasGrund(a,p.x,p.z,r);/* am Wegrand ein Stück zurück ins Gras rücken */for(let k=0;k<16&&!p.ok;k++){const w=k*.785,q=k<8?.3:.6;if(grasGrund(a,p.x0+Math.cos(w)*q,p.z0+Math.sin(w)*q,r)){p.x=p.x0+Math.cos(w)*q;p.z=p.z0+Math.sin(w)*q;p.ok=true}}}let hit=!p.ok||!!F&&zu(p,ho);if(hit)continue;for(const o of rs)if(Math.abs(p.x-o.x)<o.w/2+.15&&Math.abs(p.z-o.z)<o.d/2+.15){hit=true;break}if(hit)continue;m.setMatrixAt(c++,_M.compose(_P.set(p.x,0,p.z),_Q.setFromAxisAngle(_Y,p.ry),_S.set(p.s,p.s*(.8+p.q*.5),p.s)))}
+  for(const m of D.tufts){const ho=m.name.endsWith('|h')?.85:.36;let c=0;for(const p of m.userData.pts){if(p.i>=n)continue;if(p.gv!==D.grundV){p.gv=D.grundV;const r=.22*p.s;p.x0??=p.x;p.z0??=p.z;p.x=p.x0;p.z=p.z0;p.ok=grasGrund(a,p.x,p.z,r);/* am Wegrand ein Stück zurück ins Gras rücken */for(let k=0;k<16&&!p.ok;k++){const w=k*.785,q=k<8?.3:.6;if(grasGrund(a,p.x0+Math.cos(w)*q,p.z0+Math.sin(w)*q,r)){p.x=p.x0+Math.cos(w)*q;p.z=p.z0+Math.sin(w)*q;p.ok=true}}}let hit=!p.ok||!!F&&zu(p,ho);if(hit)continue;for(const o of rs)if(Math.abs(p.x-o.x)<o.w/2+.15&&Math.abs(p.z-o.z)<o.d/2+.15){hit=true;break}if(hit)continue;m.setMatrixAt(c++,_M.compose(_P.set(p.x,p.y||0,p.z),_Q.setFromAxisAngle(_Y,p.ry),_S.set(p.s,p.s*(.8+p.q*.5),p.s)))}
    m.count=c;m.visible=c>0;m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere()}}
 
  /* ---------- LICHT, ZEIT & WETTER ----------
@@ -3110,7 +3112,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   for(let i=0;i<n.length;i++)if(n[i]>1)g[i]=1}
  function belegen(){stampBlocked();for(const a of AREAS){festSperren(a);const R=RA[a];if(!R)continue;let h=7;for(let i=0;i<R.g.length;i++)h=Math.imul(h,31)+R.g[i]|0;if(R.gh!==h){R.gh=h;CORE.emit('gehweg',{area:a})}}}
  function isBlocked(area,x,z){const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
- const STEGS={hof:[],wald:[],dorf:[]};
+ const STEGS={hof:[],wald:[],dorf:[],mine:[]};
  function groundY(area,x,z){const L=STEGS[area];if(!L)return 0;for(const s of L)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1){if(s.arc){const c=s.x1-s.x0>s.z1-s.z0,u=c?(x-(s.x0+s.x1)/2):(z-(s.z0+s.z1)/2);return .16+.22*Math.cos(u/s.arc*Math.PI)}return s.y}return 0}
 
  /* ---------- QUALITÄT ----------
@@ -3163,7 +3165,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
   if(nowMs-grasT>180){grasT=nowMs;const weit=CAM.cd+(Q.lvl==='niedrig'?25:Q.lvl==='mittel'?45:80),nah=m=>{if(!m.boundingSphere&&m.geometry.boundingSphere===null)m.geometry.computeBoundingSphere();const b=m.boundingSphere||m.geometry.boundingSphere;return _V.copy(b.center).distanceTo(W.camera.position)-b.radius<weit},D=A[W.area];
    for(const m of D.tufts||[])m.visible=m.count>0&&nah(m);for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=q===ENV.season&&nah(m)}
-  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);nachLauf(dt);FORST.update(dt,t);if(FE.L.length)erdeLauf(dt);updAnchors()}
+  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();if(KONZEPT.an)KONZEPT.takt(dt,t);brunnenLauf(dt);nachLauf(dt);FORST.update(dt,t);if(FE.L.length)erdeLauf(dt);updAnchors()}
  const PS={calls:0,tris:0,shCalls:0,shTris:0,shAt:0};
  // perf() zuerst: Es kann die Auflösung ändern, und das leert das Bild. Danach muss gezeichnet werden, sonst blitzt es hell auf
  function render(){perf(performance.now());const r=W.renderer;r.info.reset();const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;
