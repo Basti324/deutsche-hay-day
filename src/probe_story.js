@@ -142,7 +142,7 @@ const PROBE_STORY=ST=>{
     M('Morgen kommt das Schulamt. Wird es bei mir auch nur ein Kind weniger, machen die zu.','ernst'),
     M('Ich habe gelesen, dass man mit Kuchen im Mund schlecht Nein sagen kann.'),
     D('Dann back ich besser einen großen.')],
-   {statt:'k5_start',task:T('Back einen Apfelkuchen oder Butterkuchen für die Schule',{seit:{kuchen:1}})}),
+   {statt:'k5_start',task:T('Back einen Butterkuchen für die Schule (Backhaus Stufe 2)',{seit:{kuchen:1}})}),
   N('n7_vorerst',{fertig:'n7_schulamt'},[
     M('Der Herr vom Schulamt hat zwei Stücke gegessen und „vorerst“ gesagt.'),
     M('„Vorerst“ ist das schönste Wort, das ich von denen je gehört habe.','froh')],
@@ -233,6 +233,13 @@ const PROBE_STORY=ST=>{
     E('An dem Abend stehen in der „Linde“ alle Tische zusammen. Abgesprochen hat das keiner.'),
     J('Schön war dat. Aber dat mit der weißen Decke mach ich nich nochmal.','lacht')],
    {side:true,nimm:['festtafel'],reward:{taler:450,xp:70}})];
+ // Was einfach passiert: einmal wird erzählt, was es mit Blitz und goldenem Zettel auf sich hat
+ const knall=[H('Hömma, hat dat geknallt! Der Blitz is bei dir eingeschlagen. Da, guck, et qualmt noch.','ernst')],selten=H('Dat passiert ganz selten. Der Blitz sucht sich dat Höchste, dat draußen steht. Uns und den Häusern tut er nix, da kannst du ruhig schlafen.');
+ neu.push(N('n0_blitzbaum',{blitz:'baum'},[...knall,D('Mein schöner Baum …'),selten,H('Obst trägt der keins mehr. Fäll ihn mit der Axt, dat Holz is noch gut. Und dann pflanzt du ’n neuen hin.')],{ort:'blitz',side:true}),
+  N('n0_blitzstrauch',{blitz:'strauch'},[...knall,D('Mein Haselnussstrauch!'),selten,H('Nüsse trägt der keine mehr. Grab ihn aus, dann is wieder Platz für ’n neuen.')],{ort:'blitz',side:true}),
+  N('n0_gold',{gold:1},[B('Oh, da hängt ja wat Goldenes am Brett! Dat gute Papier aus’m Rathaus. Dat geb ich nur raus, wenn et fürs ganze Dorf is.','froh'),D('Und was springt dabei raus?'),B('Mehr Taler als sonst, und immer wat Wertvolles aus meinem Keller. Dafür is et auch ’n bisken mehr Arbeit. Einfach kann jeder.','lacht')],{ort:'brett',side:true}));
+ // Geschichten bringen keine Erfahrung mehr, nur Taler und Sachen. Level kommen vom Arbeiten auf dem Hof
+ for(const s of neu)if(s.reward&&s.reward.xp){const r=s.reward={...s.reward};r.taler=(r.taler||0)+2*r.xp;delete r.xp}
  for(const s of neu)if(!s.side)s.warte=1;
  // Die Wahl wartet, bis die Dorfgeschichte so weit ist. Sonst schickt sie einen ins Rathaus, wo man noch gar nicht antreten darf
  const k6=alt.find(s=>s.id==='k6_ruecktritt');k6.whenWild={level:10,after:'n8_stuhl'};k6.warte=1;

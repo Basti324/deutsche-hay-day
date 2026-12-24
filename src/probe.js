@@ -9,6 +9,8 @@ const PROBE=D=>{
  const min=60,std=3600,up=(k,L)=>{D.types[k].up=L.map((u,i)=>({eff:(D.types[k].up[i]||{}).eff,...u}))};
  // ---------- Ausbau: [Level, Taler, Holz, Steine, Bauzeit, wie oft vorher benutzt] ----------
  const S=(k,L)=>up(k,L.map(([lv,taler,holz,stein,zeit,n])=>({lv,taler,items:{holz,...(stein?{stein}:{})},zeit,...(n?{n}:{})})));
+ // Weniger Felder, dafür bringt jede Stufe deutlich mehr (Weizen je Ernte: 4, 6, 7, 8, 10)
+ D.types.feld.add=[0,2,3,4,6];['+2 Ertrag','+1 Ertrag, 15 % schneller','+1 Ertrag','+2 Ertrag, 30 % schneller'].forEach((e,i)=>{D.types.feld.up[i]={...D.types.feld.up[i],eff:e}});
  S('feld',    [[3,40,2,0,1*min,3],[6,140,5,0,4*min,10],[10,450,9,3,15*min,25],[15,1300,14,8,45*min,45]]);
  S('huehner', [[4,90,4,0,2*min,5],[7,280,8,0,8*min,15],[11,900,14,6,30*min,30],[15,2600,22,12,1.5*std,50]]);
  S('kuehe',   [[6,180,6,0,5*min,5],[9,520,11,4,15*min,15],[13,1700,18,10,1*std,30],[17,4500,28,18,2.5*std,50]]);
@@ -16,6 +18,7 @@ const PROBE=D=>{
  S('trueffel',[[23,6000,30,20,6*std,10],[27,12000,42,36,10*std,30]]);
  S('angel',   [[5,90,4,0,3*min,3],[8,280,8,0,10*min,10],[12,900,13,0,40*min,25],[16,2600,20,0,2*std,40]]);
  S('ofen',    [[6,200,5,2,5*min,3],[9,600,9,6,15*min,10],[12,1700,16,12,45*min,20],[16,4800,26,20,2*std,35]]);
+ ['Neu: Butterkuchen, 10 % schneller','Neu: Apfelkuchen, 20 % schneller','Neu: Nuss-Stuten, +1 Stück je Backgang','Neu: Kaffeetafel, 40 % schneller'].forEach((e,i)=>{D.types.ofen.up[i].eff=e});
  S('lager',   [[3,60,4,0,45],[5,160,6,0,4*min],[8,450,10,4,12*min],[11,1100,16,8,30*min],[14,2400,22,12,1*std],[17,4800,30,18,2.5*std],[20,8000,38,26,4*std],[23,13000,48,34,6*std],[26,20000,60,44,10*std]]);
  S('brett',   [[2,40,4,0,45],[6,180,6,0,5*min],[10,750,11,4,20*min],[14,2800,20,10,1*std]]);
  S('stand',   [[6,160,5,0,5*min],[9,520,9,0,15*min],[12,1700,15,8,45*min],[16,4800,24,16,2*std]]);
@@ -38,26 +41,26 @@ const PROBE=D=>{
  L('schweine',{lv:7,price:450,step:1750,max:[[7,1],[15,2]],xp:30,time:8*min});
  L('trueffel',{lv:20,price:5000,max:[[20,1]],xp:120,time:4*std});
  L('t_huhn',{price:15,step:12});L('t_kuh',{lv:5,price:70,step:45});L('t_schwein',{lv:7,price:120,step:75});L('t_trueffel',{price:2500,step:1500,xp:50});
- L('feld',{price:35,step:0,wachs:1.42,max:[[1,2],[2,3],[4,4],[6,5],[8,6],[11,8],[14,10],[18,12]],xp:3,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu.'});
+ L('feld',{price:35,step:0,wachs:1.42,max:[[1,2],[2,3],[5,4],[9,5],[14,6]],xp:3,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu. Ein ausgebautes Feld bringt viel mehr als ein zweites.'});
  L('apfel',{lv:4,price:80,step:70,max:[[4,1],[8,2],[12,3],[16,4]],xp:6});
  L('hasel',{lv:9,price:180,step:140,max:[[9,1],[13,2],[17,3]],xp:9});
  L('kirsche',{lv:11,price:300,step:220,max:[[11,1],[14,2],[18,3]],xp:12});
  L('ofen',{lv:4,price:220,step:1400,max:[[4,1],[12,2]],xp:20,time:3*min});
  L('d_bank',{lv:2});L('d_heu',{lv:3});L('d_lavendel',{lv:4});L('d_laterne',{lv:5});L('d_vogelhaus',{lv:6});L('d_geraet',{lv:8});L('d_sitz',{lv:10});L('d_karre',{lv:14});
- // Werkzeug und Holz gegen Taler: jeden Spieltag begrenzt, damit Finden und Verdienen wichtig bleiben
- D.shop.push({cat:'zeug',name:'Werkzeug und Holz',items:[
-  {key:'w_axt',zeug:'axt',name:'Axt',price:20,lv:2,max:[[2,4]],desc:'Für Baumstümpfe, kleine Bäume und dichtes Gestrüpp. Hält einmal.'},
-  {key:'w_holz',ware:'holz',n:5,zeug:'holz',name:'5 Holz',price:30,lv:3,max:[[3,3],[10,5],[15,8]],desc:'Heinz’ trockener Vorrat, wenn es im Wald mal nicht reicht.'},
-  {key:'w_spitzhacke',zeug:'spitzhacke',name:'Spitzhacke',price:35,lv:5,max:[[5,3]],desc:'Zerschlägt Steine und Felsen. Du bekommst Steine zum Bauen.'},
-  {key:'w_stein',ware:'stein',n:3,zeug:'stein',name:'3 Steine',price:45,lv:7,max:[[7,3],[15,5]],desc:'Behauene Steine, fertig zum Mauern.'},
-  {key:'w_saege',zeug:'saege',name:'Säge',price:55,lv:8,max:[[8,3]],desc:'Für große Bäume, dicke Stämme und den alten Schuppen.'},
-  {key:'w_schaufel',zeug:'schaufel',name:'Schaufel',price:80,lv:9,max:[[9,2]],desc:'Schüttet Tümpel und zugewachsene Seen zu.'}]});
+ // Werkzeug ist teuer und knapp: höchstens drei Stück am echten Tag, alle Sorten zusammen (D.wild.zeugTag).
+ // Holz und Steine gibt es im Shop nicht. Sie kommen vom Fällen, aus dem Wald und vom Acker, später aus der Mine und dem Fachgeschäft im Dorf
+ D.shop.push({cat:'zeug',name:'Werkzeug',items:[
+  {key:'w_axt',zeug:'axt',name:'Axt',price:60,lv:2,max:[[2,3]],desc:'Für Baumstümpfe, kleine Bäume und dichtes Gestrüpp. Hält einmal.'},
+  {key:'w_spitzhacke',zeug:'spitzhacke',name:'Spitzhacke',price:110,lv:5,max:[[5,3]],desc:'Zerschlägt Steine und Felsen. Du bekommst Steine zum Bauen.'},
+  {key:'w_saege',zeug:'saege',name:'Säge',price:170,lv:8,max:[[8,3]],desc:'Für große Bäume, dicke Stämme und den alten Schuppen.'},
+  {key:'w_schaufel',zeug:'schaufel',name:'Schaufel',price:240,lv:9,max:[[9,3]],desc:'Schüttet Tümpel und zugewachsene Seen zu.'}]});
 
  // ---------- Felder, Wald, Werkzeugfunde ----------
  D.ohnePlatz={holz:1,stein:1};   // Baumaterial liegt neben der Scheune. Sonst sperrt eine volle Scheune ihren eigenen Ausbau
  Object.assign(D.crops.moehre,{lv:3});Object.assign(D.crops.kartoffel,{lv:5});Object.assign(D.crops.gruenkohl,{lv:7});
- D.types.holz.yield=3;D.types.holz.energy=2;D.types.holz.mehr=[7,11,16];   // ab diesen Leveln je 1 Holz mehr
- Object.assign(D.wild,{zeugLevel:3,zeugFund:.09,zeugPech:12,zeugVoll:6});
+ D.types.holz.yield=3;D.types.holz.energy=2;D.types.holz.mehr=[2,3,5,8,11,14,17,20];   // ab diesen Leveln je 1 Holz mehr. Seit es im Shop kein Holz mehr gibt, muss der Wald reichen
+ // Neues Level: eine neue Werkzeugsorte bringt gleich zwei davon, sonst gibt es eins, jedes fünfte Level drei. Funde beim Ernten: etwa jede zwanzigste Ernte, spätestens die achtzehnte
+ Object.assign(D.wild,{zeugLevel:(lv,neu)=>neu?2:lv%5===0?3:1,zeugFund:.05,zeugPech:18,zeugVoll:6,zeugTag:3});
 
  // ---------- Neue Rezepte aus Waren, die es schon gibt ----------
  const W=(k,name,one,many,art,price,xp)=>{D.items[k]={name,one,many,price,xp,art,src:'Backhaus'};D.order.push(k)};
@@ -90,7 +93,8 @@ const PROBE=D=>{
  D.nachwahl=10;    // Wahl verloren: nach 10 Spieltagen (4 echte Stunden) wird noch einmal gewählt, nicht erst nach einem Spieljahr
  D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};
- D.recipes.apfelkuchen.lv=7;D.recipes.butterkuchen.lv=6;
+ // Gebäck hängt an der Stufe des Backhauses (st). Alles aus Pfanne, Topf und Rauch hängt nur am Level und zieht später in die Sommerküche um
+ Object.assign(D.recipes.brot,{st:1});Object.assign(D.recipes.butterkuchen,{lv:6,st:2});Object.assign(D.recipes.apfelkuchen,{lv:9,st:3});
  R('marmelade','Brombeermarmelade',6,{brombeeren:4},5*min,1,9,'Die Marmelade köchelt','Die Marmelade ist fertig – im ganzen Hof riecht es nach Sommer!');
  R('pickert','Reibekuchen',9,{kartoffel:4,ei:1},5*min,1,10,'Die Reibekuchen brutzeln','Die Reibekuchen sind goldbraun!');
  R('raeucherfisch','Räucherforelle',10,{fisch:2,holz:1},10*min,1,14,'Die Forellen hängen im Rauch','Die Räucherforelle ist fertig!');
@@ -102,18 +106,23 @@ const PROBE=D=>{
  R('kaffeetafel','Kaffeetafel',17,{butterkuchen:1,apfelkuchen:1,milch:2},25*min,3,38,'Die Kaffeetafel wird gedeckt','Die Kaffeetafel ist fertig!');
  R('festtafel','Festtafel',19,{bratkartoffeln:1,raeucherfisch:1,rotegruetze:1},40*min,3,55,'Die Festtafel wird angerichtet','Die Festtafel ist fertig!');
 
+ Object.assign(D.recipes.stuten,{lv:12,st:4});Object.assign(D.recipes.kaffeetafel,{lv:16,st:5});
+
  // ---------- Level: Belohnung und Erfahrung ----------
  D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
- D.levelExtra={2:['Im Laden: Werkzeug von Heinz'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],7:['Im Laden: Steine'],8:['Im Bach: Aale (abends und nachts)'],10:['Bürgermeisterwahl im Dorf','Im Bach: Hechte (nur frühmorgens)']};
+ D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],8:['Im Bach: Aale (abends und nachts)'],10:['Bürgermeisterwahl im Dorf','Im Bach: Hechte (nur frühmorgens)']};
 
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus, Hofstand und Apfelbaum'],[5,'Kartoffeln, Kuhweide, Hund und Ännes Bäckerei'],[6,'Marmelade und Butterkuchen'],[7,'Grünkohl, Schweinestall und Apfelkuchen'],[8,'Säge und das Gasthaus „Zur Linde“'],[9,'Haselnuss, Reibekuchen und Schaufel'],[10,'Bürgermeisterwahl, Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum und Nuss-Stuten'],[12,'Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Apfelmus und mehr Felder'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[17,'Kaffeetafel'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus, Hofstand und Apfelbaum'],[5,'Kartoffeln, Kuhweide, Hund und Ännes Bäckerei'],[6,'Marmelade und Butterkuchen (Backhaus Stufe 2)'],[7,'Grünkohl und Schweinestall'],[8,'Säge und das Gasthaus „Zur Linde“'],[9,'Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen und Schaufel'],[10,'Bürgermeisterwahl, Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Mais, Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge ----------
  D.auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
-  gold:{ab:6,chance:.07,f:2.2,gems:1},                       // goldener Zettel: doppelter Lohn und ein Diamant, höchstens einer am Brett
-  zeug:.22,                                                   // so oft legt der Nachbar ein Werkzeug dazu
+  // Goldener Zettel: höchstens einer am Brett, spätestens jeder 16. Mehr Arbeit als sonst, dafür besserer Lohn, ein Diamant und immer etwas Wertvolles.
+  // schatz = was dabei sein kann (lv = ab Level, w = wie oft, n = wie viele). Später kommen hier Erze, Nägel, Saatgut und Seltenes dazu
+  gold:{ab:6,chance:.06,spaet:16,f:1.7,gems:1,schatz:[{zeug:'axt',n:3,lv:1,w:3},{zeug:'spitzhacke',n:2,lv:5,w:4},{zeug:'saege',n:2,lv:8,w:4},{zeug:'schaufel',n:1,lv:9,w:3},{zeug:'schaufel',n:2,lv:12,w:2}]},
+  backArten:(art,lv)=>art==='gross'?(lv<12?2:3):art==='normal'&&lv>=9?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
+  zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
   back:lv=>1+Math.floor(lv/9)};                               // so viele Backwaren je Zettel höchstens
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};

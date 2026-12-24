@@ -563,7 +563,7 @@ const UI=(()=>{
  function normOrder(o,i){if(!o)return{wait:true,id:'w'+i};const inv=invMap();
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in};
   const items=toList(o.items),who=pick(o.from,o.npc);
-  return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
+  return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,zeugN:o.zeugN,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
    coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
    left:pick(o.left,o.until?Math.max(0,(o.until-CORE.now())/1000):undefined),can:pick(o.can,items.length&&items.every(([k,n])=>(inv[k]||0)>=n))}}
  WINS.orders=(a,st)=>{if(objState('brett')!=='ok'){const bau=objState('brett')==='bau';
@@ -575,7 +575,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+1</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
@@ -980,7 +980,7 @@ const UI=(()=>{
  function shopCard(it,h){const s=shopState(it,h),sym=shopSym(it.key,it.type,it.crop);
   return`<div class="si${s.lock?' lock':''}${s.can?'':' off'}"><div class="si-ic">${ic(sym)}${s.lock?`<span class="si-lv">${ic('i-schloss')}Lv ${s.lv}</span>`:''}</div>`+
    `<b class="si-n">${esc(it.name||it.key)}</b>${it.desc?`<small class="si-d">${esc(it.desc)}</small>`:''}`+
-   `<span class="si-meta">${it.zeug?`<span class="si-own">Du hast ${it.habe}</span><span class="si-own">Heute noch ${it.max-it.owned}</span>`:s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
+   `<span class="si-meta">${it.zeug?`<span class="si-own">Du hast ${it.habe}</span><span class="si-own">Heute noch ${it.max-it.owned}${it.echt?' von '+it.max:''}</span>`:s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
    `<button type="button" class="btn-g si-b${s.can?'':' off'}" data-a="shopbuy" data-k="${esc(it.key)}" aria-label="${esc((it.name||it.key)+(s.can?' kaufen für '+s.price+' Taler':' – '+(s.why||'nicht verfügbar')))}">${s.lock?ic('i-schloss')+'<span>Lv '+s.lv+'</span>':s.full?`<span>${it.zeug?'Morgen wieder':it.vieh?(s.max?'Kein Platz':'Kein Stall'):'Alle da'}</span>`:ic('i-taler')+'<span>'+fmtN(s.price)+'</span>'}</button>`+
    (!s.can&&s.why&&!s.lock?`<small class="si-why">${esc(s.why)}</small>`:'')+`</div>`}
  WINS.shop=(a,st)=>{const cats=shopData(),h=hud(),base={title:'Shop',sub:'Kaufen und selbst auf dem Hof aufstellen',icon:ic('i-shop'),extra:coinChip(),cls:'shop-win'};
@@ -1118,6 +1118,7 @@ const UI=(()=>{
   if(has(WORLD,'buildable')){for(let x=x0+.25;x<x1;x+=.5)for(let z=z0+.25;z<z1;z+=.5)if(!WORLD.buildable('hof',x,z))return{ok:false,why:'Hier ist kein Platz zum Bauen.'}}
   return{ok:true}}
  function placeCheck(){const P=ED.P;if(!P)return;let r=has(GAME,'canPlace')?G('canPlace',P.ref,P.x,P.z,P.rot):localCanPlace(P);r=r||{ok:false};
+  if(r.ok&&typeof CHARS!=='undefined'&&has(CHARS,'stehtDa')){const w=CHARS.stehtDa(P.x,P.z,P.w,P.d);if(w)r={ok:false,why:w==='du'?'Da stehst du gerade selbst. Du gehst gleich zur Seite.':w==='hund'?(((GAME.hund&&G('hund'))||{}).name||'Dein Hund')+' ist im Weg und geht gleich zur Seite.':(w==='zimmerer'?'Da arbeiten gerade die Zimmerleute.':whoName(w)+' steht gerade da und macht gleich Platz.'),wer:1}}P.wer=!!r.wer;
   P.valid=!!r.ok;P.im=!r.ok&&r.im||null;W('zeigImWeg',P.im);P.why=r.ok?null:(r.why||r.msg||'Hier ist kein Platz.');W('setGhost',{key:P.key,id:P.id||null,type:P.type,crop:P.crop,w:P.w,d:P.d,rot:P.rot,x:P.x,z:P.z,valid:P.valid});pbRender()}
  function startSpot(P){const hb=$('hudL').getBoundingClientRect().bottom,g=groundPt(innerWidth/2,(hb+innerHeight-110)/2)||{x:0,z:0},bx=snapC(g.x,P.w),bz=snapC(g.z,P.d);
   if(has(GAME,'findSpot')){const f=G('findSpot',P.ref,bx,bz,P.rot);if(f&&typeof f.x==='number'){P.x=f.x;P.z=f.z;if(f.rot!=null&&+f.rot!==P.rot){P.rot=+f.rot;const q=fpOf(P,P.rot);P.w=q.w;P.d=q.d}return}}
@@ -1358,7 +1359,7 @@ const UI=(()=>{
   on('state',()=>{OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
  function update(){if(!U.ready)return;const n=now();pfeilTick(performance.now());
-  posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P)pbPos();
+  posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}

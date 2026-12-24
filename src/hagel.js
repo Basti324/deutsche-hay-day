@@ -39,7 +39,7 @@ const HAGEL=(()=>{
  function update(dt,an,c,si){if(!M){if(!an)return;bau()}da+=((an?1:0)-da)*Math.min(1,dt*(an?.8:1.6));const viel=Math.min(1,Math.max(.55,si.k*.8));
   if(!an&&da<.01&&liegt===0){if(M.visible)M.visible=S.visible=Z.visible=L.visible=false;KA=null;return}M.visible=S.visible=Z.visible=L.visible=true;
   if(an&&(KA!==WORLD.area||Math.abs(c.x-K.x)>si.w*.35||Math.abs(c.z-K.z)>si.t*.35||Math.abs(K.w-si.w*1.5)>si.w*.3)){if(KA!==WORLD.area)for(const q of li)q.r=0;KA=WORLD.area;karte(c,si)}
-  const nF=an||da>.05?Math.round(NF*viel*da):0,g=.09*Math.max(1,Math.sqrt(si.k)*1.25);   // weiter weg etwas größer, damit man sie sieht
+  const nF=an||da>.05?Math.round(NF*viel*da):0,g=.05*Math.max(1,Math.sqrt(si.k)*1.12);   // kirschgroß; weiter weg etwas größer, damit man sie sieht
   for(let i=0;i<NF;i++){const p=fl[i];
    if(!p.an){if(i>=nF||Math.random()>dt*5){weg(M,i);weg(S,i);continue}Object.assign(p,{an:1,x:c.x+rnd(-1.15,1)*si.w,z:c.z+rnd(-1.1,1)*si.t,y:rnd(9,15),vx:rnd(2.4,4.2),vy:-rnd(20,26),vz:rnd(-.6,.9),r:g*rnd(.75,1.5)*(Math.random()<.07?1.7:1),n:0,t:0,ro:rnd(0,6)})}
    p.t+=dt;p.vy-=(p.n?21:6)*dt;const y0=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.ro+=dt*(p.n?14:4);const h=hoehe(p.x,p.z);

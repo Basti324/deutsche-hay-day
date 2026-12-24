@@ -106,13 +106,44 @@ Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Tes
 ## Reihenfolge
 Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ein Punkt. Was andere Punkte brauchen, kommt zuerst (Mühle vor Füttern, Füttern vor neuen Tieren). **Gerade geht es hauptsächlich um die Optik, die Funktionen kommen danach (22.12.).** Bei jeder neuen Idee wird neu einsortiert und zusammengefasst. Neu geordnet am 22.12.2026, spät abends.
 
+### Auf einen Blick (neu sortiert am 24.12.)
+**Jetzt (läuft oder wartet auf Bastian)**
+A. Neue Werte in der Probe testen: Aufträge, goldene Zettel, Werkzeug, Felder, Rezepte nach Backhaus-Stufe, Ausbaupreise, Diamanten.
+B. Geschichte: neuer Rahmen (siehe N1), Bastian sucht aus.
+C. Futtermühle und Füttern (N2), Entwurf im Testhof.
+D. Eigene Ernte-Bewegung je Feldfrucht, schönere eigene Figur (N3), in Probe und Testhof.
+
+**Nächste Projekte, in dieser Reihenfolge**
+1. Angeln mit Fischbuch (N4)
+2. Sommerküche für Pfanne, Topf und Rauch (N5)
+3. Mine hinter dem Geisterholz, Erze, Schmelzofen (N6)
+4. Fachgeschäft für Holz, Steine und Werkzeug im Dorf (N7)
+5. Seltene Baustoffe für hohe Ausbaustufen, „vorher benutzen“ (N8)
+
+**Danach (Punkte 1 bis 12 weiter unten)**
+Symbole, Hofgelände und Wege, Hofladen, Namen, Level für Level, Energie, neue Tiere, Brücke, Aussehen. Kleine Ideen aus N9 kommen dazwischen, wenn Bastian eine aussucht.
+
+**Großprojekte für die Zukunft**
+Bürgermeisterwahl und wachsendes Dorf (13), Freundschaft, Herzen und Heiraten (14, 16b).
+
+**Ganz am Ende**
+Klang und Musik (15), mit anderen spielen (16), Sprachen (17), Battle Pass (18).
+
+### Neu seit dem Bericht vom 24.12.
+- **N1. Geschichte, neuer Rahmen** (24.12.): Keines der sechs Konzepte gefällt zu 100 %, am ehesten das zweite. Vorgaben von Bastian: Es ist **mehr Grind-Game als Story-Game**, wie Hay Day und Ninem. Die Geschichte passt sich dem Spiel an, nicht umgekehrt, sie soll aber sinnig sein. Es braucht eine Erklärung, warum man den Hof hat, und persönliche Geschichten mit den Figuren. Am Anfang kennt man die meisten nicht, also laufen sie auch nicht alle gleich über den Hof. Ziel beim Bürgermeisteramt: das Dorf attraktiver machen, damit mehr Leute herziehen und es wächst. Jede neue Sache (Amt, Freischaltungen, Mine, Mühle, Angeln, goldene Zettel, Blitz) wird in der Geschichte erklärt, und es muss jederzeit Neues dazupassen. Später Beziehungen, vielleicht Heiraten. **Geschichten geben keine XP** (24.12., in der Probe umgesetzt, dafür Taler).
+- **N2. Futtermühle und Füttern** (24.12.): Nutztiere bekommen erst Futter, dann geben sie Eier, Milch und so weiter. Konzept, Gebäude mit Stufen und Gerüst, Bewegungen beim Mahlen und Füttern. Erst Testhof.
+- **N3. Ernte-Bewegung je Feldfrucht und schönere eigene Figur** (24.12.): Mais „sieht cool aus“, jedes Gemüse bekommt beim Ernten eine eigene Bewegung. Eigene Figur: „Finde ich cool, ist gut gemacht“, grafisch noch einmal darübergehen. Speck holen: „geht so, aber auch schwierig“, bessere Idee gesucht.
+- **N4. Angeln** (24.12.: „Konzept finde ich cool, sollte eines der nächsten Projekte sein“): mit **Buch wie bei Hay Day**, in dem man die Fischarten sammelt.
+- **N5. Sommerküche** (24.12.: „Coole Idee“): kommt mit dem Angeln als Nächstes, wenn die oberen Punkte abgehakt sind. Bratkartoffeln, Reibekuchen, Räucherfisch und Co. ziehen aus dem Backhaus dorthin um.
+- **N6. Mine** (24.12., Idee von Bastian): Bereich hinter dem Wald an einem Berg. Steine dauerhaft abbauen, später Erze, dazu ein Schmelzofen oder Ähnliches. Konzept und Bilder zeigen, in die Geschichte einbauen.
+- **N7. Fachgeschäft im Dorf** (24.12., Idee von Bastian): Holz und Steine gibt es nicht im normalen Shop, sondern dort, vielleicht auch Werkzeug. Werkzeug mit niedrigem Limit (3 am echten Tag) und hohem Preis. Preise und Limits für Holz und Steine noch gemeinsam anschauen.
+- **N8. Ausbau mit besonderen Dingen** (24.12.): Ab einem gewissen Level kosten Ausbauten auch seltenere Sachen, zum Beispiel aus der Mine. **Vorher benutzen** („gute Idee, muss man mal ausprobieren“): Ein Ausbau geht erst, wenn man das Gebäude oft genug benutzt hat. Tabelle je Gebäude als Konzept. Höchstzahlen nicht zu groß werden lassen.
+- **N9. Kleine Ideen, erst als Konzept und Bild zeigen** (24.12.): Überraschungen im Geisterholz („Find ich cool“), Wetter, das etwas bewirkt (auch der Hagel, der bisher nur Schmuck ist), Pättkestour, Bruno findet etwas (nicht zu oft, nicht zu stark), Münsterland-Album, Unser Dorf hat Zukunft (muss nicht), Lieblingsgericht, Foto vom Hof, Großlieferung. Alles muss in der Geschichte erklärbar sein.
+- **N10. Fenster mit eigenem Rahmen** (24.12.: „Verstehe ich noch nicht ganz, zeig mal“): Bilder zeigen.
+- **N11. Unabhängiger Prüfer** (24.12.): soll öfter laufen, aber **nur, wenn Bastian Bescheid sagt**. Immer dieselben Kriterien, dann die Entwicklung vergleichen.
+- **N12. Level-Tabelle** (24.12.): ist ein Konzept und wird nach und nach gefüllt. Taler ab Level 16 und Ziel nach dem Schützenfest lösen sich mit neuen Inhalten und der neuen Geschichte.
+
 ### Als Nächstes
-0. **Nachtaufträge vom 23.12.** (Bastian: freie Hand in der Probe, morgens Bericht). Alles gebaut oder ausgewertet, steht im Morgenbericht vom 24.12.; bleibt hier, bis Bastian die Fragen daraus beantwortet hat.
-    - **Animationen für alle Gehege** (23.12. nachts: „Animationen für das Einsammeln von Hühnereiern und auch bei den anderen Gehegen, generell überall, wo noch welche fehlen“): Eier Stück für Stück einsammeln, melken mit Schemel und Eimer, Speck holen, Trüffel suchen; danach neues Tier zieht ein, backen, angeln, Auftrag abliefern, Hofstand, Geschenk, Levelaufstieg. In Arbeit.
-    - Einführung und Geschichte unabhängig bewerten lassen, Spiel einmal ganz durchspielen, Bericht über Logik-, Grafik- und sonstige Fehler, gefundene Probleme gleich in der Probe lösen.
-    - Inhalt je Level beurteilen (Bastian: am Anfang viel, später nichts), Vorschläge für alle Kosten, XP, Höchstzahlen, Level, Bauzeiten und Diamantenpreise.
-    - Arten der Aufträge überarbeiten; prüfen, ob man gut an Äxte, Spitzhacken, Sägen und Schaufeln kommt.
-    - Story-Konzepte und Ideen für spätere Inhalte zum Aussuchen.
 1. **Flüssig laufen und Fehler.**
     - Tempo (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Falls Bastian wieder Ruckeln meldet: Gebäude und Gehege vereinfachen. Grafik „Hoch“ leichter machen, ohne dass man viel davon sieht.
     - Kleinere Fehler: Platzieren am Bach nachgeprüft (90 cm Abstand zum Ufer, passt), „Blick zurücksetzen“ steht seit 24.12. im Menü unter Kamera.
@@ -176,7 +207,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Sorten und saisonaler Anbau (später, zusammen mit den Level-Freischaltungen): Grundsorten wachsen ganzjährig (Weizen, Möhren, Kartoffeln), Saisonsorten nur in ihrer Jahreszeit und bringen mehr (z. B. Spargel und Erdbeeren im Frühling, Mais und Tomaten im Sommer, Kürbis im Herbst, Grünkohl im Winter). Jede Sorte wird weiterhin ab einem bestimmten Level freigeschaltet. Fertige Modelle aus dem Quaternius-Paket: Mais, Kürbis, Tomate, Rote Bete, Salat, Beerenstrauch, Apfelbaum, Pilze. Idee für später: Süßkartoffeln als Feldfrucht. Stand: Obstbäume und Haselstrauch halten Winterruhe (kahl, kein Obst), tragen von Frühling bis Herbst. Dazu noch nötig: Aufträge und Besucher dürfen im Winter kein frisches Obst verlangen, das nicht aus dem Vorrat zu schaffen ist.
     - **Mais als neue Feldfrucht** (Idee von Bastian, 23.12.): seit 24.12. in Probe und Testhof gebaut, eigenes Modell. Level, Wachstumszeit und Preis sind ein Vorschlag, Zahlen in der Übernahme-Liste. Am 24.12. neu modelliert (Bastian: „schon gut, aber den kriegst du auch besser modelliert“).
     - **Reihenfolge, in der man die Feldfrüchte freischaltet** (24.12.): muss mit Bastian noch einmal besprochen werden.
-    - **Werkzeug und Aufträge im Shop** (24.12.): Bastian ist noch nicht ganz überzeugt, Einzelheiten kommen noch.
+    - **Werkzeug im Shop** (24.12. entschieden, in der Probe): höchstens drei Stück am echten Tag, alle Sorten zusammen, recht teuer (Axt 60, Spitzhacke 110, Säge 170, Schaufel 240 Taler). Holz und Steine gibt es dort nicht mehr.
+    - **Felder** (24.12.: „zwölf Felder??“): in der Probe höchstens sechs, dafür bringt jede Ausbaustufe deutlich mehr (4, 6, 7, 8, 10 Weizen je Ernte).
 
 ### Danach
 8. **Neue Gebäude, Mühle und Füttern** (neue Gebäude am 22.12. gewünscht).
@@ -260,8 +292,9 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollständig in die normale Version übernehmen und das Alte löschen.
 
 - **Nachtarbeit in der Probe** (seit 24.12., (28), noch nicht abgenommen). Alles Vorschläge, Werte in `src/probe.js`, Texte in `src/probe_story.js`: Preise, Bauzeiten, XP, Diamanten, Ausbau ab Level, Höchstzahlen; Aufträge in drei Größen und goldene Zettel; Werkzeug und Holz im Laden; 14 Gerichte; Szenen Level 2 bis 19 (Zwischenlösung, bis Bastian eine der sechs Geschichten aussucht); Schützenfest ohne Bürgermeisteramt; Geld aus der Gemeindekasse nur mit gewonnener Wahl; Nachwahl nach zehn Tagen.
+- **Aufträge und Werkzeug, neue Regeln** (Probe seit 24.12. (34), nach Bastians Antworten zum Bericht): Zettel werden mit dem Level größer, keine doppelten Waren („find ich gut“); Gebäck auch in Kombination (ab Level 9 zwei Sorten, große Zettel ab Level 12 drei). Goldener Zettel ab Level 6 („find ich gut“), spätestens jeder 16., etwas mehr Arbeit, 1,7-facher Lohn, ein Diamant und immer etwas Wertvolles (Liste `A.gold.schatz`, später Erze und Seltenes). Neues Level: neue Werkzeugsorte 2 Stück, sonst 1, jedes fünfte Level 3. Funde beim Ernten etwa jede 20. Ernte. Ein Waldgang bringt 4 Holz ab Level 2, später bis 11.
+- **Rezepte nach Backhaus-Stufe** (Probe seit 24.12. (34), Wunsch von Bastian): Brot Stufe 1, Butterkuchen 2, Apfelkuchen 3, Nuss-Stuten 4, Kaffeetafel 5, dazu das passende Level. Rezepte kosten nichts.
 - **Alternde Obstbäume** (Probe seit 24.12.; Wunsch von Bastian, wie Hay Day, „Holz ja, Taler nein“): ab der 8. Ernte dünnes Laub, nach der 12. kahl, dann fällen mit der Säge: 5 Holz, 2 Haselnüsse. Zahlen sind ein Vorschlag.
-- **Szenen in den Gehegen** (Wunsch vom 23.12., Probe und Testhof seit 24.12.): Eier einsammeln, melken, Speck holen, Trüffel ausgraben; seit (31) auch: neues Tier kommt durchs Tor, Lieferung am Auftragsbrett. Backen und Herausholen sind abgenommen und seit (33) im normalen Spiel. Bei der Übernahme der Gehege in `src/tun.js` den Schalter `an()` entfernen und in `world.js` das alte feste Tor, die losen Eier und die alten Plätze von Kuhtränke und Heuballen löschen.
 - **Mais** (Idee von Bastian, 23.12.; in der Probe ab Level 14, im Testhof sofort, seit 24.12.): eigenes Modell in drei Stufen, Symbol, Schild, Bestellungen. Vorschlag: Saat 8 Taler, 8 Minuten, 3 Stück, 7 XP, Verkauf 9 bis 13 Taler (`MAIS` in `src/probe.js`).
 - **Freundschaftssätze, Szenen am Ort, Nachfrage bei Diamanten** (Probe seit 24.12., nach der unabhängigen Bewertung): jeder Nachbar hat fünf eigene Sätze (`DATA.herzSatz`), die Kamera zeigt zuerst das Gebäude, um das es geht (`ort` in den Szenen), „Sofort fertig“ fragt vorher nach.
 - **Fünf Fische** (Probe seit 24.12.): Forelle immer, dazu Barsch, Karpfen, Aal, Hecht nach Jahreszeit und Uhrzeit, selten ein Gummistiefel (`DATA.fische`).
@@ -309,6 +342,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026, nachts (31): 5,75 MB (+9 KB)
 - 24.12.2026 (32): 5,77 MB (+19 KB)
 - 24.12.2026 (33): 5,78 MB (+12 KB)
+- 24.12.2026 (34): 5,79 MB (+7 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -329,6 +363,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 24.12. (34): **Alle Versionen:** Gehege-Szenen (Tor, Einziehen, Eier, Melken, Speck, Trüffel) und Lieferung am Auftragsbrett am 24.12. von Bastian abgenommen („coole Animation, nehm ich“, „finde ich cool“; Speck „geht so“) und komplett ins normale Spiel übernommen, die alten festen Tore und losen Eier sind gelöscht. Gespräche warten, bis eine Lieferung zu Ende ist. Beim Hinstellen und Verschieben wird der Platz rot, wenn du, ein Nachbar oder der Hund dort steht; sie gehen gleich zur Seite. Hagelkörner sind nur noch etwa halb so groß. Vom Blitz getroffene Bäume und Sträucher sind richtig verkohlt, mit Asche am Boden. **Probe:** neue Regeln für Aufträge, goldene Zettel, Werkzeug, Holz, Felder und Rezepte (siehe Übernahme-Liste); Geschichten geben Taler statt XP; einmalige Gespräche nach dem ersten Blitzeinschlag und beim ersten goldenen Zettel.
 - 24.12. (33): **Alle Versionen:** Beim Antippen bleibt die Kamera stehen, solange man das Angetippte gut sieht. Verdeckt die Karte es, rutscht das Bild nur so weit wie nötig, auch bei gedrehtem Blick (`reveal` in `src/ui.js`; geprüft an 26 Arten von Dingen, je sieben Stellen im Bild, zwei Blickrichtungen, Handy, Tablet und PC). Backhaus-Bewegungen im normalen Spiel, alte Bewegung, fester Schieber und feste Brote gelöscht. **Probe:** einmaliger Neustart, der alte Stand liegt als `hof2-probe-alt` daneben (`PSTART` in `src/game.js`). **Probe und Testhof:** vom Blitz getroffene Obstbäume neu modelliert (`BLITZ` in `src/world.js`), Einschlag und Fällen als Bewegung (`brechen`, `umfallen` in `src/gewitter.js`), Blitz auch in Haselnusssträucher, Mais neu modelliert. Größe 5,78 MB (+12 KB).
 - 24.12. (32): **Probe und Testhof:** Szenen am Backhaus in `src/tun.js` (Wunsch vom 24.12.): Teig rühren, Schüssel auf die Ofenbank, mit dem Brotschieber in den Ofen, Mehl von den Händen klatschen; beim Holen mit dem Schieber von der Ofenbank nehmen, heißes Brot von Hand zu Hand, daran riechen, in den Korb. Alle 14 Gerichte haben eine eigene Form, Brot und Stuten werden beim Backen sichtbar brauner, Fertiges dampft auf der Ofenbank. Backen dauert als Bewegung 4,7 statt 2,2 Sekunden, Holen 4,2 statt 1,4; Backzeit, Kosten und Ertrag gleich. Normales Spiel unverändert (75 Werte verglichen). Größe 5,77 MB (+19 KB).
 - 24.12. (31), Nachtarbeit: **Probe und Testhof:** Zwei weitere Szenen in `src/tun.js`: Neue Tiere kommen durchs Tor herein, und beim Liefern am Auftragsbrett stellt die Figur eine Kiste ab und nimmt den Zettel vom Brett (nicht in der Einführung; wartet, bis Fenster und Gespräche zu sind; Ereignis `geliefert`). Kühe machen am Tor Platz, die Vorschau beim Hinstellen zeigt Tor und Räucherkammer. Normales Spiel unverändert (75 Werte und Bild verglichen). Größe 5,75 MB (+9 KB).
