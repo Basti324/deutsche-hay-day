@@ -523,7 +523,7 @@ function markGrid(area){if(area&&LAYOUT.areas[area])GRT[area]=.3}
 function cellXZ(G,c){_V2.set(G.x0+(c%G.nx+.5)*G.cs,0,G.z0+(((c/G.nx)|0)+.5)*G.cs);return _V2}
 function unstick(m,G,isAv){if(m.area!==G.area)return;
  if(m.moving&&!m.line){const ok=moverGo(m,m.gx,m.gz,m.gex);if(!ok&&isAv&&AV.res){const r=AV.res;AV.res=null;r(true)}return}
- if(m.moving||!inGrid(G,m.x,m.z)||!G.raw[cellAt(G,m.x,m.z)])return;if(isAv&&AV.anim)return;
+ if(m.moving||!inGrid(G,m.x,m.z)||!G.raw[cellAt(G,m.x,m.z)])return;if(isAv&&(AV.anim||TUN.innen(m)))return;
  const p=cellXZ(G,nearestFree(G,m.x,m.z));moverLine(m,p.x,p.z)}
 function regrid(area){const G=GR[area];if(!G)return;buildGrid(area,G);
  unstick(AV.H.m,G,true);for(let i=0;i<NPCS.length;i++){const N=NPCS[i];if(N.mode!=='gone')unstick(N.H.m,G,false)}
@@ -570,7 +570,7 @@ function findPath(area,sx,sz,gx,gz,exact,out){const G=grid(area),nx=G.nx,cs=G.cs
 
 /* ---------- BEWEGUNG ---------- */
 function mkMover(area,x,z,vmax){return{area,x,z,yaw:0,tyaw:0,v:0,vmax,path:new Float32Array(1024),pn:0,pi:0,moving:false,dist:0}}
-function moverGo(m,x,z,exact){m.gx=x;m.gz=z;m.gex=!!exact;m.line=false;m.pn=findPath(m.area,m.x,m.z,x,z,exact,m.path);m.pi=1;m.moving=m.pn>1&&Math.hypot(m.path[m.pn*2-2]-m.x,m.path[m.pn*2-1]-m.z)>.03;return m.moving}
+function moverGo(m,x,z,exact){m.gx=x;m.gz=z;m.gex=!!exact;m.line=false;m.pn=m===(AV.H&&AV.H.m)&&TUN.weg(m,x,z)||findPath(m.area,m.x,m.z,x,z,exact,m.path);m.pi=1;m.moving=m.pn>1&&Math.hypot(m.path[m.pn*2-2]-m.x,m.path[m.pn*2-1]-m.z)>.03;return m.moving}
 function moverLine(m,x,z){m.line=true;m.path[0]=m.x;m.path[1]=m.z;m.path[2]=x;m.path[3]=z;m.pn=2;m.pi=1;m.moving=true}
 function moverStep(m,dt){if(!m.moving){m.v=damp(m.v,0,12,dt);return false}
  let tx=m.path[m.pi*2],tz=m.path[m.pi*2+1],dx=tx-m.x,dz=tz-m.z,d=Math.hypot(dx,dz);
@@ -598,7 +598,9 @@ const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['ba
  // Bauen mit dem Holzhammer (siehe avatarDo)
  nageln:['mallet'],klopfen:['mallet'],schleppen:['bohle'],heben:['bohle'],
  // Pilze sammeln, einer nach dem anderen
- pilzen:['basket']};
+ pilzen:['basket'],
+ // Auftritte im Gehege, am Ofen, am Teich … (tun.js)
+ tun:[]};
 // Takt beim Abbauen: Schläge je Sekunde und in welchem Moment des Schwungs getroffen wird
 const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],tragen:[.9,.55],wischen:[1.5,.5]};
 // Zimmern: Dauer je Holznagel und Zeitpunkt der drei Schläge
@@ -630,6 +632,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -785,7 +788,7 @@ function avatarGo(area,x,z){if(!ready)return Promise.resolve(false);wake();const
   if(!moverGo(m,x,z,false)){res(true);return}
   // Weite Wege: Die Figur springt mit einem „Plopp“ bis kurz vors Ziel und läuft nur die letzten Schritte.
   {const P=m.path,n=m.pn;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);
-   if(L>TELE_MIN*CFG.scale){let rest=TELE_REST*CFG.scale,jx=P[0],jz=P[1];for(let i=n-1;i>0;i--){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d>=rest){const k=rest/(d||1);jx=bx+(ax-bx)*k;jz=bz+(az-bz)*k;break}rest-=d;jx=ax;jz=az}
+   if(L>TELE_MIN*CFG.scale&&!TUN.zuFuss(m)){let rest=TELE_REST*CFG.scale,jx=P[0],jz=P[1];for(let i=n-1;i>0;i--){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d>=rest){const k=rest/(d||1);jx=bx+(ax-bx)*k;jz=bz+(az-bz)*k;break}rest-=d;jx=ax;jz=az}
     plopp(jx,jz,x,z);
     if(!moverGo(m,x,z,false)){res(true);return}}}
   AV.res=res})}
@@ -876,7 +879,7 @@ function updSleep(dt){const H=AV.H,m=H.m;SL.t+=dt;
  else if(SL.t>2.5)SL.mode=null}
 function updAvatar(dt){const H=AV.H,m=H.m;
  if(SL.mode){updSleep(dt);m.yaw=dampA(m.yaw,m.tyaw,9,dt);H.act=SL.mode==='stretch'?'strecken':null;if(SL.mode!=='zz'){poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}return}
- if(moverStep(m,dt)&&AV.res){const r=AV.res;AV.res=null;r(true)}sidestep(m,dt);
+ if(moverStep(m,dt)&&AV.res){const r=AV.res;AV.res=null;r(true)}sidestep(m,dt);TUN.schritt(m,dt);
  if(HM[AV.anim])hammerLauf(H,dt);else if(HST)hammerWeg();
  if(AV.gang){const g=AV.gang;if(!AV.anim||m.moving)AV.gang=null;else{g.t+=dt;const u=Math.min(1,g.t/g.sek),v=u*u*(3-2*u)*.35+u*.65;m.x=g.von[0]+(g.nach[0]-g.von[0])*v;m.z=g.von[1]+(g.nach[1]-g.von[1])*v;AV.faceYaw=g.yaw}}
  if(AV.anim){AV.animT+=dt;AV.ringT=(AV.ringT||0)+dt;AV.gap=0;if(AV.faceYaw!=null)m.tyaw=AV.faceYaw;
@@ -884,12 +887,12 @@ function updAvatar(dt){const H=AV.H,m=H.m;
   else if(AV.mehr&&TAKT[AV.anim]){const T=TAKT[AV.anim],M=AV.mehr,u=H.actT*T[0];while(u>AV.hz+T[1]){AV.hz++;M.hieb&&M.hieb(AV.hz)}}
   if(AV.animT>=AV.animDur){const r=AV.doRes;AV.doRes=null;AV.anim=null;r&&r(true)}}
  else{AV.gap=(AV.gap||0)+dt;if(AV.gap>.45||HM[AV.lastAnim])setProps(H,null)}
- H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
+ H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]&&AV.lastAnim!=='tun'?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
  if(GS.an&&!AV.anim&&!m.moving){const N=GS.wer==='zimmerer'&&ZL.L[0]&&ZL.L[0].da?ZL.L[0]:GS.L.find(q=>q.id===GS.wer)||GS.L[GS.L.length-1];if(N){m.tyaw=zugewandt(m,N.H.m.x,N.H.m.z);H.lookAt=0}else H.lookAt=null;GS.war=1}else if(GS.war){GS.war=0;H.lookAt=null}
  if(!m.moving&&!H.act){AV.idleT+=dt}else AV.idleT=0;
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?11:7,dt);
- if(Math.hypot(m.x-AV.tlx,m.z-AV.tlz)>.3*CFG.scale)trailPush(m.x,m.z);
- poseHuman(H,dt);
+ if(Math.hypot(m.x-AV.tlx,m.z-AV.tlz)>.3*CFG.scale&&!TUN.innen(m))trailPush(m.x,m.z);
+ poseHuman(H,dt);TUN.nach(H,dt);
  if(H.propS.flitsche>.01){const b=H.B.flitsche;H.grp.updateMatrixWorld(true);_V.setFromMatrixPosition(b.matrixWorld);const L=FLL*H.s,y=Math.max(.02,_V.y-H.gy-.02),f=Math.sqrt(Math.max(.04,L*L-y*y)),a=m.yaw+.24+.22*Math.sin(H.actT*TAKT.wischen[0]*PI);
   _V.set(Math.cos(a),0,-Math.sin(a));_V2.set(-Math.sin(a)*f,y,-Math.cos(a)*f).normalize();_M.makeBasis(_V,_V2,_V3.crossVectors(_V,_V2));b.parent.getWorldQuaternion(_Q).invert();b.quaternion.setFromRotationMatrix(_M).premultiply(_Q)}
  // Angel: Schnur von der Rutenspitze zur Pose
@@ -970,7 +973,7 @@ function heimHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw,p=bettPlatz(2.6),px=p[
   if(DOG.state==='idle'&&DOG.st>3&&!DOG.akt){DOG.state='sit';DOG.st=0}else if(DOG.state==='sit'&&DOG.st>12&&!DOG.akt){DOG.state='lie';DOG.st=0}
   if(HE.t<0&&!DOG.akt){HE.t=rr(4,8);const a=p[2]+rr(-1.2,1.2),r=rr(1.6,3),G=grid('hof'),x=px+Math.sin(a)*r,z=pz+Math.cos(a)*r;if(inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&moverGo(m,x,z,false)){HE.ziel='schnuppern';DOG.state='follow'}}}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false}
-function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw;
+function updDog(dt){if(DOG.weg){DOG.H.grp.visible=false;return}fxLauf(dt);if(nachtHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=TUN.hund(AV.H.m),yaw0=m.yaw;
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;
@@ -1280,18 +1283,20 @@ function nah(ax,az,bx,bz,cx,cz,dx,dz){   // kleinster Abstand zweier Strecken; N
  const ux=bx-ax,uz=bz-az,wx=dx-cx,wz=dz-cz,q=ux*wz-uz*wx,ex=cx-ax,ez=cz-az;if(Math.abs(q)>1e-6){const t=(ex*wz-ez*wx)/q,k=(ex*uz-ez*ux)/q;if(t>=0&&t<=1&&k>=0&&k<=1){NV[0]=NV[1]=0;return 0}}
  let m=1e9;const p=(px,pz,x0,z0,x1,z1,v)=>{const lx=x1-x0,lz=z1-z0,l=lx*lx+lz*lz,t=l>1e-9?clamp(((px-x0)*lx+(pz-z0)*lz)/l,0,1):0,vx=(x0+lx*t-px)*v,vz=(z0+lz*t-pz)*v,d=Math.hypot(vx,vz);if(d<m){m=d;NV[0]=vx;NV[1]=vz}};
  p(ax,az,cx,cz,dx,dz,1);p(bx,bz,cx,cz,dx,dz,1);p(cx,cz,ax,az,bx,bz,-1);p(dx,dz,ax,az,bx,bz,-1);return m}
+const fest=a=>a.halt?a.halt.da?1:a.halt.frei?2:0:0;   // 1 = hält still (wird nicht geschoben), 2 = kommt gerade durchs Tor
 function loese(A,n,kind,pen,runden,luft=1.03,B=pen){const K=KO[kind],S=kapS(kind),h=K.h*S,v=K.v*S,L=KAP[kind].L*S;let rest=0;
- for(let r=0;r<runden;r++){rest=0;for(let i=0;i<n;i++){const a=A[i],as=Math.sin(a.yaw),ac=Math.cos(a.yaw),Ra=lerp(K.R,K.S,clamp(a.side||0,0,1))*S,la=liegt(a);
-   for(let j=i+1;j<n;j++){const b=A[j],Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
+ for(let r=0;r<runden;r++){rest=0;for(let i=0;i<n;i++){const a=A[i],as=Math.sin(a.yaw),ac=Math.cos(a.yaw),Ra=lerp(K.R,K.S,clamp(a.side||0,0,1))*S,la=liegt(a),fa=fest(a);if(fa===2)continue;
+   for(let j=i+1;j<n;j++){const b=A[j],fb=fest(b);if(fb===2||fa&&fb)continue;const Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
     let d=nah(a.x+as*h,a.z+ac*h,a.x+as*v,a.z+ac*v,b.x+bs*h,b.z+bc*h,b.x+bs*v,b.z+bc*v);if(d>=w)continue;let mx=NV[0],mz=NV[1];if(d<.03){mx=b.x-a.x+(i-j)*.013;mz=b.z-a.z+.011;const q=Math.hypot(mx,mz);mx/=q;mz/=q;d=0}else{mx/=d;mz/=d}
-    const o=w-d,lb=liegt(b),ka=la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
+    const o=w-d,lb=liegt(b),ka=fa?0:fb?1:la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
+   if(fa)continue;const G=pen.gast;if(G&&!la)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-G[0],dz=a.z+ac*l-G[1],d=Math.hypot(dx,dz)||.01,o=G[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
    if(pen.hin&&(!la||a.platz))for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
    const hx=Math.abs(as)*L*.8,hz=Math.abs(ac)*L*.8,x0=B.x0+hx,x1=B.x1-hx,z0=B.z0+hz,z1=B.z1-hz;a.x=x0<x1?clamp(a.x,x0,x1):(x0+x1)/2;a.z=z0<z1?clamp(a.z,z0,z1):(z0+z1)/2}
   if(rest<.004)break}
  return rest}
 function platz(P,n,dt){const A=P.A,S=kapS(P.kind),B=P.asleep&&P.bettB||P.info;if(P.neu||P.nl!==n||P.li!==P.info){P.neu=false;P.nl=n;P.li=P.info;loese(A,n,P.kind,P.info,80,1.03,B);for(let i=0;i<n;i++)A[i].lx=undefined;return}
  for(let i=0;i<n;i++){A[i].px=A[i].x;A[i].pz=A[i].z}loese(A,n,P.kind,P.info,8,1.03,B);
- for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
+ for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:P.info.gast?2:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
 // Schlafplätze für die Nacht: so weit auseinandergezogen, dass alle nebeneinander passen; jedes Tier bekommt den nächsten freien
 function betten(P,n){if(P.bn===n&&P.bi===P.info)return;P.bn=n;P.bi=P.info;const I=P.info,L=[],B={x0:I.x0,x1:I.x1,z0:I.z0,z1:I.z1};
  for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1,platz:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
@@ -1321,7 +1326,7 @@ function pollPens(){const lv=(GAME.S&&GAME.S.lv)||1;let re=false;
  for(let k=0;k<PENS.length;k++){const P=PENS[k],o=P.o;let v=null;try{v=GAME.view(P.id)}catch(e){}
   const ok=!!v&&!v.locked&&(!v.state||v.state==='ok')&&(o.lv||1)<=lv;P.n=ok?Math.min(PCFG[P.kind].max,v.count|0):0;P.asleep=!!(v&&v.asleep);
   P.np=0;   // nur gekaufte Tiere, keine Ferkel dazu
-  while(P.A.length<P.n+P.np){P.A.push(newAnimal(P,P.A.length));P.neu=true}
+  while(P.A.length<P.n+P.np){P.A.push(newAnimal(P,P.A.length));if(!(P.da&&TUN.einzug(P,P.A[P.A.length-1])))P.neu=true}if(ok)P.da=true;
   let wi=null;try{wi=WORLD.penInfo?WORLD.penInfo(P.id):null}catch(e){}if(wi!==P.wi){if(P.wi!==undefined){P.key='';re=true}P.wi=wi}}
  if(re)syncPens()}
 /* ---------- BEWEGUNGEN ----------
@@ -1339,6 +1344,7 @@ function starte(a,kind,name){const B=BEW[kind];if(!B[name])return;a.akt=name;a.a
 function waehle(P,a){const B=BEW[P.kind];let s=0;for(const k in B)if(k!==a.vor)s+=B[k][0];let r=Math.random()*s;for(const k in B){if(k===a.vor)continue;r-=B[k][0];if(r<=0&&B[k][0]){a.vor=k;return starte(a,P.kind,k)}}}
 // Tagesablauf: ein paar Bewegungen, dann ein neuer Platz. Liefert true, solange das Tier läuft
 function lebe(P,a,n,dt,v,turn){
+ {const q=TUN.tier(P,a,n,dt,v,turn);if(q!==null)return q}   // Besuch im Gehege, Einzug durchs Tor
  if(a.akt){a.at+=dt;if(a.at>=a.ad){const w=a.akt;a.akt=null;a.q--;a.wait=rr(.1,.6);if(P.kind==='pigT'&&w==='wuehlen'&&Math.random()<.3)starte(a,P.kind,'hopsen')}return false}
  if(a.wait>0){a.wait-=dt;return false}
  if(a.q>0){waehle(P,a);return false}
@@ -1391,6 +1397,7 @@ function poseHuhn(P,h,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=h.at,e=h.akt?hu
   case'flattern':{const f=huell(t,h.ad,.25,.45);ZI[0]=-.42*e;ZI[9]=.06*e;OV[3]=OV[4]=(.95+.85*Math.sin(t*30))*f;OV[2]=.13*Math.abs(Math.sin(t*5.2))*f;ZI[5]=.2*e;for(const l of[11,12])OV[l]=-.35*f*Math.abs(Math.sin(t*5.2));if(t>.4&&!h.tk){h.tk=1;spritz(h,sc,4,F_FEDER,.05,.7,.35,null,.2,2);spritz(h,sc,5,F_STAUB,.06,.8,.05,null,.25,1)}break}
   case'staubbad':{const f=huell(t,h.ad,.7,1.2),b=bruch(t*.45)<.62?1:.15;ZI[10]=f;ZI[13]=.12*f;ZI[1]=.28*h.dir*f;OV[1]=.2*Math.sin(t*9)*f*b;OV[3]=(.35+.35*Math.sin(t*21))*f*b;OV[4]=(.35+.35*Math.sin(t*21+1.5))*f*b;ZI[6]=.8*h.dir*f;ZI[7]=.4*h.dir*f;OV[11]=.35*Math.sin(t*14)*f*b;zu=zu||f>.8;if(b===1&&f>.5&&t-h.tk>.16){h.tk=t;spritz(h,sc,2,F_STAUB,.075,.75,.08,null,.25,1)}break}
   case'schuetteln':{ZI[13]=.14*e;OV[1]=.22*Math.sin(t*36)*e;OV[6]=.3*Math.sin(t*36+.8)*e;OV[3]=OV[4]=.3*e;if(t>.35&&!h.tk){h.tk=1;spritz(h,sc,3,F_STAUB,.05,.7,.3,null,.2,1);spritz(h,sc,1,F_FEDER,.045,.5,.35,null,.2,2)}break}}
+ {const b=kopfZu(h,dt);if(b&&!h.akt)ZI[6]=lerp(ZI[6],clamp(h.bv,-1.3,1.3),b)}
  gleite(h,rate,dt);h.sit=PF[10];const B=HEN,p=PF,pf=1+p[13],hk=h.sit;
  rumpf(h,sc,.2,p[2]-.135*hk,p[0],p[1],pf,1+p[13]*.6,1+p[13]*.5);B.body.setMatrixAt(i,_M2);
  const c=HT[h.tint];_C.setRGB(c[0],c[1],c[2]);B.body.setColorAt(i,_C);B.head.setColorAt(i,_C);B.lid.setColorAt(i,_C);
@@ -1419,6 +1426,7 @@ function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?hue
   case'muhen':{const m=sst(.5,.95,t)*(1-sst(2,2.5,t));ZI[3]=lerp(-.62,-.38,m);ZI[5]=lerp(.16,-.5,m);OV[5]=.022*Math.sin(t*38)*m;OV[16]=.05*m;ZI[15]=.35*m;zu=zu||m>.7;rate=6;break}
   case'liegen':{const f=sst(.1,1.1,t)*(1-sst(c.ad-1.1,c.ad-.1,t)),h=sst(.8,1.9,t)*(1-sst(c.ad-2.1,c.ad-1.1,t));ZI[12]=f;ZI[13]=h;const r=f*h;ZI[3]=lerp(-.62,-.42,r)+.35*(f-r);ZI[4]=.35*Math.sin(t*.3+c.zufall)*r;kau=r;zu=zu||r>.9&&bruch(t*.12)<.55;rate=9;break}
   case'hopsen':{const k=bruch(t/.8),u=clamp((k-.2)/.62,0,1),l=Math.sin(u*PI),d=1-sst(0,.2,Math.min(Math.abs(k-.1),Math.abs(k-.92))*2),f=huell(t,c.ad,.25);OV[0]=(.3*l-.07*d)*f;OV[1]=-.13*Math.cos(u*PI)*l*1.6*f;OV[2]=.05*Math.sin(t*3.9)*l*f;OV[8]=.5*l*f;OV[9]=.34*l*f;OV[18]=3.2*l*f+.8*d*f;OV[19]=2.6*l*f+.8*d*f;const h=sst(.3,.65,u)*(1-sst(.72,1,u));OV[10]=-.5*h*f;OV[11]=-.38*h*f;OV[20]=OV[21]=(1.6*l*(1-h)+.8*d)*f;OV[16]+=.035*d*f;ZI[15]=.95*f;OV[14]+=.35*Math.sin(t*7)*f;OV[7]=.07*Math.sin(t*7.8)*f;OV[3]=-.1*l*f;ZI[3]=-.68;break}}
+ {const b=kopfZu(c,dt);if(b&&c.akt!=='liegen'){ZI[4]=lerp(ZI[4],clamp(c.bv*.55,-.8,.8),b);ZI[6]=lerp(ZI[6],clamp(c.bv*.45,-.75,.75),b);if(!c.akt)ZI[3]=lerp(ZI[3],-.7,b)}if(c.wedel){OV[14]+=c.wedel*Math.sin(clk*3.3+c.ph0);ZI[15]=.18*c.wedel;ZI[2]+=c.neig||0}}
  if(c.akt!=='grasen')c.lauf=0;if(kau){const k=t*6.2;OV[7]+=.05*Math.sin(k)*kau;OV[6]+=.045*Math.cos(k)*kau;OV[5]+=.022*Math.sin(k*2)*kau}
  gleite(c,rate,dt);const p=PF,B=COW,f=clamp(p[12],0,1),h=clamp(p[13],0,1);c.lie=Math.max(f,h);
  rumpf(c,cs,.8,p[0]-.215*(f+h),p[1]+.4*(f-h),p[2]+.07*f*h*c.rs,1+p[16],1+p[16],1);
@@ -1429,6 +1437,7 @@ function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?hue
  _MN.makeRotationFromEuler(_E.set(p[5]-p[3],p[6],p[7],'YXZ'));_MN.setPosition(0,.05,.45);_MN.premultiply(_M);B.head.setMatrixAt(i,_MN);B.lid.setMatrixAt(i,zu?_MN:M_NULL);
  if(asleep&&h>.8)zzz(c.x+Math.sin(c.yaw+.5*c.rs)*1.25*cs,1.1*cs,c.z+Math.cos(c.yaw+.5*c.rs)*1.25*cs,i,.34*cs);
  blob(c.x,c.z,1.05*cs,1.9*cs,c.yaw)}
+function kopfZu(a,dt){if(a.blick==null&&!a.bw)return 0;a.bw=damp(a.bw||0,a.blick==null?0:1,5,dt);if(a.blick!=null)a.bv=a.blick;if(a.bw<.01)a.bw=0;return a.bw}   // Blick zur Figur (tun.js)
 function updCowPen(P,dt,base){const n=Math.min(P.n,ACAP.cow-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
  for(let i=0;i<n;i++){const c=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,c,n,.75,4,dt,c.lie>.25)?'da':null;
   else if(c.lie>.15&&!c.akt){c.wait=.2}else{ein=lebe(P,c,n,dt,.62,2.2);if(c.lauf&&!voraus(P,c,n,Math.sin(c.yaw),Math.cos(c.yaw))){c.x+=Math.sin(c.yaw)*c.lauf*dt;c.z+=Math.cos(c.yaw)*c.lauf*dt}}
@@ -1456,6 +1465,7 @@ function poseSchwein(P,g,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=g.at,e=g.akt
    for(let q=0;q<4;q++)OV[6+q]=ob*(.6*Math.sin(t*8.5+[0,PI,PI*.6,PI*1.6][q]))+(1-ob)*reib*.3*Math.sin(t*5+q*1.7);
    ZI[3]=.25*l-.45*ob;OV[4]=.28*Math.sin(t*4.6+.8)*reib;OV[5]=.12*Math.sin(t*4.6)*reib;zu=zu||reib>.6;wedel=13;wa=.6;OV[2]+=.22*Math.sin(t*34)*sh;OV[5]+=.35*Math.sin(t*34+.9)*sh;
    if((reib>.5&&t-g.tk>.17)||(sh>.4&&t-g.tk>.08)){g.tk=t;spritz(g,sc,sh>.4?3:2,F_MATSCH,.045,sh>.4?1.8:1.25,sh>.4?.6:.12,null,.45)}rate=9;break}}
+ {const b=kopfZu(g,dt);if(b&&(!g.akt||g.akt==='sitzen')){ZI[4]=lerp(ZI[4],clamp(g.bv,-.95,.95),b);ZI[3]=lerp(ZI[3],-.22,b);wedel=lerp(wedel,8,b)}}
  g.mud=matsch?Math.min(1,g.mud+dt*.2):Math.max(0,g.mud-dt*(asleep?.01:.012));
  gleite(g,rate,dt);const p=PF,v=clamp(p[10],0,1),h=clamp(p[11],0,1);g.side=matsch&&t>.3&&t<9.8?1:Math.max(v*h,Math.min(1,Math.abs(p[2])/1.2));
  const nied=.065*(v+(g.akt==='sitzen'||g.akt==='kratzen'?0:h)),sl=p[13]*sc,gx=g.x,gz=g.z;if(sl){g.x+=Math.cos(g.yaw)*sl;g.z-=Math.sin(g.yaw)*sl}
@@ -1541,7 +1551,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);
+ updAnimals(dt,area);TUN.update(dt,area);
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
@@ -1582,5 +1592,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{halt:avatarStop,_tun:{AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();

@@ -1,0 +1,360 @@
+/* TUN: Auftritte. Die Figur geht wirklich ins Gehege (durch das Tor, das sich öffnet), sammelt Eier, melkt, holt Speck aus der
+   Räucherkammer und gräbt mit dem Schwein Trüffel aus. Ein Auftritt (SZ) gehört zu genau einer Aufgabe aus der Warteschlange.
+   game.js:  plan() beim Losgehen, rein() am Tor, danach avatarDo('tun', SZ.sek). Endet die Aufgabe (oder wird sie abgebrochen),
+   merkt takt() das selbst, räumt alles auf, und die Figur geht durchs Tor wieder hinaus.
+   chars.js: weg() Wege im Gehege, pose()/nach() Haltung und Hände, tier() Tiere während eines Besuchs, einzug() neues Tier.
+   world.js: zeig() Tor, Nest und Räucherkammer; legenest() Stroh im Hühnerhof. */
+const TUN=(()=>{
+ const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},rr=(a,b)=>a+Math.random()*(b-a),
+  damp=(a,b,l,dt)=>a+(b-a)*(1-Math.exp(-l*dt)),wi=d=>Math.atan2(Math.sin(d),Math.cos(d)),berg=(a,b,c,d,t)=>sst(a,b,t)*(1-sst(c,d,t));
+ const HY=0,HZ=1,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17;
+ const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
+ let I=null,K=null,SZ=null,T0=0,uhr=0;const inn=()=>I||(I=CHARS._tun);
+ const KAMMER=[0,-3.05];
+
+ /* ---------- GEHEGE ALS RAUM ---------- */
+ // Rahmen: örtliche Achsen des Geheges, Tor, Platz davor (vor) und dahinter (drin)
+ function rahmen(P){return rahmenJ(P&&P.info)}
+ function rahmenJ(J){if(!J||!J.tor)return null;if(J.R)return J.R;const a=J.yaw,c=Math.cos(a),s=Math.sin(a),odd=Math.abs(s)>.5,A=J.torA,ax=Math.cos(A),az=-Math.sin(A);
+  const R=J.R={yaw:a,c,s,ox:J.ox,oz:J.oz,hw:(odd?J.od:J.ow)/2,hd:(odd?J.ow:J.od)/2,tor:J.tor,ax,az,vor:[J.tor[0]+ax*1.05,J.tor[1]+az*1.05],drin:[J.tor[0]-ax*1.1,J.tor[1]-az*1.1]};
+  R.sp=(R.tor[0]-R.ox)*c-(R.tor[1]-R.oz)*s<0?-1:1;R.welt=(x,z)=>[R.ox+x*c+z*s,R.oz-x*s+z*c];R.hier=(x,z)=>[(x-R.ox)*c-(z-R.oz)*s,(x-R.ox)*s+(z-R.oz)*c];return R}
+ // In welchem Gehege steht die Figur?
+ // Nur in der Probe und im Testhof. Sonst bleibt alles beim Alten, samt festem Tor
+ const an=()=>typeof GAME!=='undefined'&&!!(GAME.wild||GAME.admin);
+ function innen(m){if(!an())return null;const L=inn().PENS;for(let i=0;i<L.length;i++){const P=L[i],R=P.area===m.area&&!P.hidden&&rahmen(P);if(!R)continue;const dx=m.x-R.ox,dz=m.z-R.oz;if(Math.abs(dx*R.c-dz*R.s)<R.hw+.04&&Math.abs(dx*R.s+dz*R.c)<R.hd+.04)return P}return null}
+ // Darf dort die Mitte der Figur sein? tiere: auch Tiere sperren (außer ohne)
+ function gesperrt(P,x,z,tiere,ohne,luft=.34){const J=P.info,R=rahmen(P),dx=x-R.tor[0],dz=z-R.tor[1],a=dx*R.ax+dz*R.az,q=Math.abs(dz*R.ax-dx*R.az);
+  if(a>-1.25&&a<1.3&&q<.42){if(a>-.4)return false}
+  else{const e=.16;let ok=x>J.x0-e&&x<J.x1+e&&z>J.z0-e&&z<J.z1+e;if(!ok&&P.kind==='pigB'){const lx=(x-R.ox)*R.c-(z-R.oz)*R.s,lz=(x-R.ox)*R.s+(z-R.oz)*R.c,k=lx*R.sp;ok=k>-1&&k<1.75&&lz>-R.hd+.55&&lz<0}
+   if(!ok)return true;const h=J.house;if(h&&Math.abs(x-h.x)<h.w/2+.3&&Math.abs(z-h.z)<h.d/2+.3)return true}
+  if(J.hin)for(const h of J.hin){if(h[2]===.45&&Math.hypot(h[0]-R.tor[0],h[1]-R.tor[1])<1.1)continue;if(Math.hypot(x-h[0],z-h[1])<h[2]+luft)return true}
+  if(tiere&&P.kind!=='hen'){const Kk=I.KO[P.kind],S=I.kapS(P.kind);for(let i=0;i<P.n;i++){const b=P.A[i];if(!b||b===ohne||tiere===2&&!(b.halt&&b.halt.yaw!=null))continue;const o=b.halt&&b.halt.yaw!=null?b.halt:b,s=Math.sin(o.yaw)*S,c=Math.cos(o.yaw)*S;if(I.segD(x,z,o.x+s*Kk.h,o.z+c*Kk.h,o.x+s*Kk.v,o.z+c*Kk.v)<Kk.R*S+luft+.06)return true}}
+  return false}
+ // Kleine Wegsuche im Gehege (25-cm-Raster), schreibt Punkte ab n in out. Liefert die neue Anzahl
+ let PFV=0;const ZC=.25,NM=56,G={sp:new Uint8Array(NM*NM),d:new Float32Array(NM*NM),v:new Int32Array(NM*NM),zu:new Uint8Array(NM*NM),q:new Int32Array(NM*NM)},WP=new Float32Array(NM*NM*2);
+ function pfad(P,x0,z0,x1,z1,out,n){const R=rahmen(P),nx=Math.min(NM,Math.ceil((R.hw+1.1)*2/ZC)),nz=Math.min(NM,Math.ceil((R.hd+1.1)*2/ZC)),zu=(x,z)=>{const h=R.hier(x,z);return[cl(Math.floor((h[0]+nx*ZC/2)/ZC),0,nx-1),cl(Math.floor((h[1]+nz*ZC/2)/ZC),0,nz-1)]},ort=c=>R.welt((c%nx+.5)*ZC-nx*ZC/2,((c/nx|0)+.5)*ZC-nz*ZC/2);
+  /* erst um alle Tiere herum, dann nur um das, das stillhält, zuletzt geradeaus */PFV=3;for(let versuch=0;versuch<3;versuch++){const mitT=versuch===0?1:versuch===1?2:0;for(let c=0;c<nx*nz;c++){const p=ort(c);G.sp[c]=gesperrt(P,p[0],p[1],mitT)?1:0;G.d[c]=1e9;G.zu[c]=0;G.v[c]=-1}
+   const sicht=(x,z,u,v)=>{for(let q=0;q<=6;q++)if(gesperrt(P,x+(u-x)*q/6,z+(v-z)*q/6,mitT,null,.0))return false;return true},nahe=(x,z)=>{const[i,j]=zu(x,z);let b=-1,bd=1e9;for(let v=-5;v<=5;v++)for(let u=-5;u<=5;u++){const ii=i+u,jj=j+v;if(ii<0||jj<0||ii>=nx||jj>=nz||G.sp[jj*nx+ii])continue;const p=ort(jj*nx+ii),d=Math.hypot(p[0]-x,p[1]-z);if(d<bd&&(versuch>1||sicht(x,z,p[0],p[1]))){bd=d;b=jj*nx+ii}}return b};
+   const a=nahe(x0,z0),b=nahe(x1,z1);if(a<0||b<0)continue;G.d[a]=0;let m=0;G.q[m++]=a;let da=false;
+   while(m){let bi=0;for(let i=1;i<m;i++)if(G.d[G.q[i]]<G.d[G.q[bi]])bi=i;const c=G.q[bi];G.q[bi]=G.q[--m];if(G.zu[c])continue;G.zu[c]=1;if(c===b){da=true;break}const ci=c%nx,cj=c/nx|0;
+    for(let k=0;k<8;k++){const u=[1,-1,0,0,1,1,-1,-1][k],v=[0,0,1,-1,1,-1,1,-1][k],ii=ci+u,jj=cj+v;if(ii<0||jj<0||ii>=nx||jj>=nz)continue;const o=jj*nx+ii;if(G.sp[o]||G.zu[o])continue;if(k>3&&(G.sp[cj*nx+ii]||G.sp[jj*nx+ci]))continue;const w=G.d[c]+(k>3?1.414:1);if(w<G.d[o]){if(G.d[o]>1e8&&m<G.q.length)G.q[m++]=o;G.d[o]=w;G.v[o]=c}}}
+   if(!da)continue;
+   let L=0;for(let c=b;c!==-1;c=G.v[c])L++;let i=L;for(let c=b;c!==-1;c=G.v[c]){i--;const p=ort(c);WP[i*2]=p[0];WP[i*2+1]=p[1]}
+   // glätten: so weit geradeaus wie möglich
+   const frei=(ax,az,bx,bz)=>{const d=Math.hypot(bx-ax,bz-az),k=Math.ceil(d/.12);for(let q=1;q<k;q++)if(gesperrt(P,ax+(bx-ax)*q/k,az+(bz-az)*q/k,mitT))return false;return true};
+   let cx=x0,cz=z0,s=0;while(s<L){let w=s;while(w+1<L&&frei(cx,cz,WP[(w+1)*2],WP[(w+1)*2+1]))w++;if(w===L-1&&frei(cx,cz,x1,z1))break;cx=WP[w*2];cz=WP[w*2+1];if(n*2+3<out.length&&Math.hypot(cx-out[n*2-2],cz-out[n*2-1])>.1){out[n*2]=cx;out[n*2+1]=cz;n++}s=w+1}
+   PFV=versuch;break}
+  out[n*2]=x1;out[n*2+1]=z1;return n+1}
+ // Unter den Plätzen den besten nehmen, zu dem die Figur vom Tor aus auch frei hinkommt
+ function wahl(P,L){L.sort((a,b)=>a.w-b.w);const v=rahmen(P).vor;for(let i=0;i<L.length&&i<12;i++){const b=L[i],h=b.a.halt;b.a.halt={x:b.px===undefined?b.x:b.px,z:b.pz===undefined?b.z:b.pz,yaw:b.yaw};WT[0]=v[0];WT[1]=v[1];pfad(P,v[0],v[1],b.ex,b.ez,WT,1);b.a.halt=h;if(PFV<2)return b}
+  // kein freier Weg: die Kuh, die dem Tor am nächsten steht; die anderen weichen aus
+  const T=rahmen(P).tor;L.sort((a,b)=>Math.hypot(a.ex-T[0],a.ez-T[1])-Math.hypot(b.ex-T[0],b.ez-T[1]));return L[0]||null}
+ // Weg der Figur, wenn Start oder Ziel in einem Gehege liegt (sonst 0 = ganz normal). Hinaus und hinein immer durchs Tor
+ const WT=new Float32Array(1024);
+ function weg(m,x,z){if(!I&&typeof CHARS==='undefined')return 0;const A=innen(m),T=SZ&&SZ.zielAn&&Math.hypot(x-SZ.ziel.x,z-SZ.ziel.z)<.05?SZ.P:null;if(!A&&!T)return 0;const out=m.path;let n=1;out[0]=m.x;out[1]=m.z;
+  if(A&&A===T)return pfad(A,m.x,m.z,x,z,out,n);let ex=m.x,ez=m.z;
+  if(A){const v=rahmen(A).vor;n=pfad(A,m.x,m.z,v[0],v[1],out,n);ex=v[0];ez=v[1];if(Math.hypot(x-ex,z-ez)<.1)return n}
+  const v=T?rahmen(T).vor:null,zx=v?v[0]:x,zz=v?v[1]:z;if(Math.hypot(zx-ex,zz-ez)>.25){const k=I.findPath(m.area,ex,ez,zx,zz,false,WT);for(let i=1;i<k&&n*2+1<out.length;i++){out[n*2]=WT[i*2];out[n*2+1]=WT[i*2+1];n++}}
+  if(T)n=pfad(T,zx,zz,x,z,out,n);return n}
+
+ // Im Gehege geht die Figur ruhiger und gleitet an den Tieren entlang, nie durch sie hindurch. Kommt sie nicht weiter, sucht sie neu
+ const SR={x:0,z:0,P:null,st:0,neu:0,frei:0,b:0,bg:0,gx:0};
+ function schritt(m,dt){const P=innen(m);if(!P||!m.moving){SR.P=null;return}if(SR.P!==P){SR.P=P;SR.x=m.x;SR.z=m.z;SR.st=SR.neu=SR.frei=0;SR.b=SR.bg=1e9;SR.gx=m.gx}if(SR.gx!==m.gx){SR.gx=m.gx;SR.b=SR.bg=1e9;SR.st=SR.neu=0}if(m.v>3)m.v=3;
+  if(SR.frei>0){SR.frei-=dt;SR.x=m.x;SR.z=m.z;return}
+  if(P.kind!=='hen'){const Q=I.KO[P.kind],S=I.kapS(P.kind),R=Q.R*S+.36,l=Math.min(m.pi,m.pn-1),zx=m.path[l*2]-m.x,zz=m.path[l*2+1]-m.z,zd=Math.hypot(zx,zz)||1;let nx=m.x,nz=m.z,an=false;
+   for(let i=0;i<P.n;i++){const a=P.A[i];if(!a)continue;const s=Math.sin(a.yaw)*S,c=Math.cos(a.yaw)*S,t=cl(((nx-a.x)*s+(nz-a.z)*c)/(S*S),Q.h,Q.v),dx=nx-a.x-s*t,dz=nz-a.z-c*t,d=Math.hypot(dx,dz)||.01,o=R-d;if(o<=0||SZ&&SZ.tierA===a&&Math.hypot(m.gx-nx,m.gz-nz)<.45)continue;
+    const ux=dx/d,uz=dz/d,p=Math.min(o,3.4*dt+.01);nx+=ux*p;nz+=uz*p;an=true;if((zx*ux+zz*uz)/zd<-.55){const w=zx*uz-zz*ux>0?1:-1;nx+=uz*w*2.1*dt;nz-=ux*w*2.1*dt}}
+   let zu=false;if(gesperrt(P,nx,nz,0,null,an?.04:-.12)&&!gesperrt(P,SR.x,SR.z,0,null,an?.04:-.12)){const l=an?.04:-.12;zu=true;if(Math.abs(nx-SR.x)>.004&&!gesperrt(P,nx,SR.z,0,null,l))nz=SR.z;else if(Math.abs(nz-SR.z)>.004&&!gesperrt(P,SR.x,nz,0,null,l))nx=SR.x;else{nx=SR.x;nz=SR.z}}
+   m.x=nx;m.z=nz;if(an&&l<m.pn-1&&Math.hypot(m.path[l*2]-nx,m.path[l*2+1]-nz)<.7)m.pi=l+1;
+   let w=0;for(let i=m.pi,x=nx,z=nz;i<m.pn;i++){w+=Math.hypot(m.path[i*2]-x,m.path[i*2+1]-z);x=m.path[i*2];z=m.path[i*2+1]}
+   SR.neu+=zu?dt*2:dt;SR.st+=dt;if(w<SR.b-.12){SR.b=w;SR.neu=0}if(w<SR.bg-.12){SR.bg=w;SR.st=0}
+   if(SR.neu>.8){SR.neu=0;SR.b=1e9;I.moverGo(m,m.gx,m.gz,m.gex)}if(SR.st>3.4){SR.st=0;SR.bg=1e9;SR.frei=.9;SR.n=(SR.n||0)+1}}
+  SR.x=m.x;SR.z=m.z}
+
+ /* ---------- TOR ---------- */
+ let TOR=null,torMesh=null;   // das eine Tor, das sich gerade bewegt
+ const torHoehe=(o,v)=>o.type==='trueffel'?.98:o.type==='kuehe'&&(v.stars||v.stufe||1)>=5?1.2:1;
+ function torNimm(P){if(TOR&&TOR.P===P)return TOR;if(TOR)return null;TOR={P,v:0,an:0,soll:0};K&&K.wach(60);return TOR}
+ function torLauf(dt){if(!TOR)return;const P=TOR.P,R=rahmen(P),D=K&&K.dtor;if(!R||!D||P.hidden){TOR=null;if(torMesh)torMesh.visible=false;K&&K.wach(60);return}
+  const a0=TOR.v;TOR.v+=cl(TOR.soll-TOR.v,-dt*3.6,dt*4.6);if(a0<.04&&TOR.v>=.04)laut('klopf');if(a0>.03&&TOR.v<=.03)laut('tipp');
+  if(TOR.soll===0&&TOR.v<=0){TOR.zu=(TOR.zu||0)+dt;if(TOR.zu>.1){TOR=null;torMesh.visible=false;K.wach(60);return}}else TOR.zu=0;
+  if(!torMesh){torMesh=new THREE.Mesh(D.geometry,D.material);torMesh.castShadow=false;torMesh.receiveShadow=true;torMesh.raycast=()=>{};WORLD.scene.add(torMesh)}
+  if(torMesh.geometry!==D.geometry)torMesh.geometry=D.geometry;torMesh.visible=true;const J=P.info,e=sst(0,1,TOR.v);
+  torAn(torMesh,R,J,e);torMesh.scale.set(1,TOR.h||1,1)}
+ // Angel des Tors: 80 cm neben der Mitte; offen steht es nach innen am Zaun
+ const torAngel=(R,A)=>[R.tor[0]-Math.sin(A)*.8,R.tor[1]-Math.cos(A)*.8];
+ function torAn(m,R,J,e){const p=torAngel(R,J.torA);m.position.set(p[0],0,p[1]);m.rotation.set(0,J.torA-1.72*e,0)}
+
+ /* ---------- WAS IN DER WELT STEHT (world.js) ---------- */
+ // Legenest: flacher Strohkranz im Hühnerhof, sechs Eier haben Platz
+ function legenest(B,x,z){const st=[1.1,.96,.62];B.cyl(.4,.44,.05,C.st,x,0,z,18,[.92,.78,.5]);
+  for(let i=0;i<34;i++){const a=i/34*TAU,q=.39+.045*Math.sin(i*2.3);B.boxC(.36,.045,.05,C.st,x+Math.cos(a)*q,.075+.035*(i%3),z+Math.sin(a)*q,0,-a+PI/2+.28*Math.sin(i*1.7),.14*Math.sin(i*3.1),i%2?st:[.95,.8,.48],.015)}
+  for(let i=0;i<12;i++){const a=i*2.4,q=.08+.022*i;B.boxC(.26,.02,.025,C.st,x+Math.cos(a)*q,.058,z+Math.sin(a)*q,0,a*1.7,0,i%2?[1.1,.98,.66]:[.98,.84,.52])}
+  for(let i=0;i<9;i++){const a=i*.7+.3;B.boxC(.3,.016,.02,C.st,x+Math.cos(a)*(.56+.05*(i%3)),.014,z+Math.sin(a)*(.54+.05*(i%2)),0,a+.8*(i%2),0,[1.05,.92,.58])}
+  return[0,1,2,3,4,5].map(i=>i?[x+Math.cos(i*TAU/5+.3)*.21,.075,z+Math.sin(i*TAU/5+.3)*.21]:[x,.075,z])}
+ const C_={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15},C=C_;
+ function eiForm(b,braun){const g=new THREE.SphereGeometry(.088,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>0){p.setY(i,y*1.42);const k=1-.16*sst(0,.088,y);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}}g.computeVertexNormals();b.g(g,C.wh,0,.085,0,0,0,0,1,1,1,braun?[.98,.72,.5]:[1.02,.97,.88])}
+ // Speckseite: Schwarte, Fett und Fleisch in Streifen, oben eine Schnur. Ursprung = Schnur oben
+ function speckForm(b){const q=(w,h,d,z,p,t,y=0)=>b.boxC(w,h,d,p,0,-.36+y,z,0,0,0,t,.03);q(.34,.5,.05,-.045,C.st,[.82,.5,.22]);q(.335,.495,.035,-.008,C.wh,[1,.9,.8]);q(.33,.49,.045,.025,C.wh,[.86,.36,.3]);
+  for(const[y,h]of[[.15,.05],[.02,.045],[-.12,.06]])b.boxC(.3,h,.012,C.wh,.0,-.36+y,.05,0,0,.05*Math.sin(y*40),[1,.86,.76],.005);b.g(new THREE.TorusGeometry(.055,.01,6,14),C.st,0,-.055,0,0,0,0,1,1,1,[1,.9,.7])}
+ // Räucherkammer: gemauerter Sockel, Bretter, kleines Ziegeldach und Ofenrohr. Vorderseite zeigt nach +z
+ const KB={w:1.12,d:.86,h:1.52,hy:1.34,hz:.24};
+ function kammerForm(b){const w=KB.w,d=KB.d,h=KB.h,t=[1,.84,.64],in_=[.34,.25,.19];b.box(w+.1,.26,d+.08,C.br,0,0,0,0,[.98,.92,.88],.03);for(let r=0;r<2;r++)for(let i=0;i<5;i++)b.boxC(.2,.09,.02,C.br,-w/2+.13+i*.22-(r%2)*.05,.07+r*.12,d/2+.045,0,0,0,i%2?[1.1,1,.95]:[.86,.8,.76],.01);
+  b.box(w,h-.26,.06,C.wd,0,.26,-d/2+.03,0,t);b.box(w-.1,h-.3,.03,C.dk,0,.27,-d/2+.075,0,in_);for(const q of[-1,1]){b.box(.06,h-.26,d,C.wd,q*(w/2-.03),.26,0,0,t);b.box(.03,h-.3,d-.1,C.dk,q*(w/2-.075),.27,0,0,in_);for(let i=0;i<3;i++)b.box(.025,h-.28,.02,C.wd2,q*(w/2+.004),.27,-d/4+i*d/4,0,.75)}
+  b.box(w-.1,.03,d-.08,C.dk,0,.26,0,0,[.5,.38,.3]);for(let i=0;i<5;i++)b.cylC(.045,.05,.5,C.wd2,-.2+i*.1,.33+(i%2)*.06,-.12,0,1.35+.1*i,PI/2,7,[.9,.75,.6]);
+  b.box(w,.1,.08,C.wd2,0,h-.1,d/2-.04,0,1.05,.01);b.cylC(.022,.022,w-.14,C.dk,0,KB.hy+.02,KB.hz,0,0,PI/2,8,.8);for(let i=0;i<3;i++)b.g(new THREE.TorusGeometry(.03,.009,5,10,PI*1.4),C.dk,(i-1)*.33,KB.hy-.02,KB.hz,0,PI/2,.4,1,1,1,1.2);
+  K.gableZ(b,0,h,0,w,d,.34,C.wd,t,C.rf,[.95,.9,.88],.07,{step:.28,fk:.5});b.cyl(.07,.07,.6,C.dk,.26,h+.12,-.16,10,1.1);b.cone(.13,.1,C.dk,.26,h+.76,-.16,10,1.2)}
+ // Tür; q = Seite der Angel (+1 rechts, −1 links): sie öffnet sich immer von der Kamera weg
+ function kammerTuer(b,q=-1){const w=KB.w-.1,h=KB.h-.36;for(let i=0;i<5;i++)b.box(w/5-.012,h,.05,C.wd,-q*(w/10+i*w/5),0,0,0,i%2?[1.08,.9,.68]:[.98,.82,.62],.01);for(const y of[.18,h-.28])b.box(w-.08,.09,.03,C.wd2,-q*w/2,y,.035,0,1,.01);b.boxC(.09,w*1.02,.03,C.wd2,-q*w/2,h/2,.034,0,0,q*.82,1,.01);b.g(new THREE.TorusGeometry(.055,.014,6,14),C.dk,-q*(w-.1),h/2,.07,0,0,0,1,1,1,1.2);
+  b.boxC(.17,.1,.02,C.wh,-q*w/2,h-.36,.07,0,0,0,[.98,.62,.56],.01)}
+ let D={};
+ function welt(kit){K=Object.assign({},kit);Object.defineProperty(K,'SEA',{get:()=>kit.SEA});const M=kit.W.mats,mk=(n,f,m,cap)=>{const b=new kit.Bd();f(b);const g=b.geo();if(m===M.world)kit.mitAG(g);const d=kit.dyn(n,g,m,cap,'hof');d.m.castShadow=true;D[n]={geometry:g,material:m}};
+  mk('tor',b=>{b.boxC(.05,.06,.3,C.dk,.07,.75,1.5,0,0,0,1.2,.01);b.box(.07,.95,.08,C.wd2,0,.06,.06,0,1.05,.01);b.box(.07,.95,.08,C.wd2,0,.06,1.5,0,1.05,.01);for(const y of[.2,.5,.8])b.boxC(.05,.12,1.56,C.wd,.01,y,.78,0,0,0,y===.5?1.1:1,.015);b.boxC(.045,.09,1.62,C.wd2,.045,.5,.78,-.44,0,0,1.12,.01)},M.world,8);
+  mk('torF',b=>{const wv=[1.1,.92,.68];for(let k=0;k<5;k++)b.boxC(.05,.1,1.55,C.wd,(k%2-.5)*.03,.2+k*.15,.8,0,0,0,k%2?wv:wv.map(v=>v*.88),.02);for(const z of[.04,.8,1.55])b.box(.08,.92,.08,C.wd2,0,0,z,0,1)},M.world,4);
+  mk('eiA',b=>eiForm(b,0),M.base,8);mk('eiB',b=>eiForm(b,1),M.base,8);mk('speckS',speckForm,M.base,8);mk('kammer',kammerForm,M.world,4);mk('kammerT',b=>kammerTuer(b,-1),M.world,4);mk('kammerU',b=>kammerTuer(b,1),M.world,4)}
+ const eiArt=i=>i%3===1?'eiB':'eiA';
+ // Räucherkammer eines Schweinestalls: Tür zeigt zur Seite, damit man Figur, Haken und Tür von vorn wie von hinten sieht
+ function kammer(P){return kammerR(rahmen(P))}
+ function kammerR(R){if(!R)return null;if(R.k)return R.k;const p=R.welt(KAMMER[0],KAMMER[1]),quer=Math.abs(R.s)>.5,yaw=quer?R.yaw:R.yaw+R.sp*PI/2;const s=Math.sin(yaw);return R.k={x:p[0],z:p[1],yaw,s,c:Math.cos(yaw),h:s>=-.1?1:-1}}
+ const kOrt=(k,x,z)=>[k.x+x*k.c+z*k.s,k.z-x*k.s+z*k.c];
+ function zeig(o,v,fx){const J=fx.pen;if(!J||!J.tor)return;if(!J.ow){J.ow=o.w;J.od=o.d;J.ox=o.x;J.oz=o.z;J.yaw=(o.rot||0)*PI/2}const R=rahmenJ(J);
+  if(!(TOR&&TOR.P.id===o.id)){const p=torAngel(R,J.torA);K.stell(o.type==='trueffel'?'torF':'tor',p[0],0,p[1],0,J.torA,0,1,torHoehe(o,v),1)}
+  const mein=SZ&&SZ.o.id===o.id&&SZ.an;
+  if(o.type==='huehner'&&fx.eggs&&!mein){const n=Math.min(6,v.ready|0);for(let i=0;i<n;i++){const e=fx.eggs[i];K.stell(eiArt(i),e[0],e[1],e[2],.5*Math.sin(i*2),i*1.3,.45*Math.cos(i*3),1,1,1)}}
+  if(o.type==='schweine'){const k=kammerR(R);K.stell('kammer',k.x,0,k.z,0,k.yaw,0,1,1,1);if(!mein){const t=kOrt(k,k.h*(KB.w/2-.05),KB.d/2+.01);K.stell(k.h>0?'kammerU':'kammerT',t[0],.29,t[1],0,k.yaw,0,1,1,1)}}}
+
+ /* ---------- REQUISITEN (einmal gebaut, danach nur bewegt) ---------- */
+ const RQ={};
+ const RB={korb(b){b.cyl(.27,.2,.24,C.wd,0,0,0,18,[1.12,.86,.58]);b.cyl(.235,.235,.012,C.dk,0,.236,0,18,[.9,.6,.4]);for(const[y,r]of[[.06,.222],[.13,.245],[.235,.272]])b.g(new THREE.TorusGeometry(r,.018,6,26),C.wd2,0,y,0,PI/2,0,0,1,1,1,[1.15,.92,.68]);b.g(new THREE.TorusGeometry(.25,.018,7,22,PI),C.wd2,0,.235,0,0,0,0,1,1,1,[1.1,.88,.62])},
+  eimer(b){const g=new THREE.CylinderGeometry(.215,.165,.3,20,1,true);b.g(g,C.sn,0,.15,0,0,0,0,1,1,1,[.86,.93,1]);const h=new THREE.CylinderGeometry(.205,.158,.29,20,1,true);h.scale(-1,1,1);b.g(h,C.sn,0,.152,0,0,0,0,1,1,1,[.6,.66,.72]);b.cyl(.165,.165,.02,C.sn,0,0,0,20,[.62,.68,.74]);for(const[y,r]of[[.3,.215],[.1,.186]])b.g(new THREE.TorusGeometry(r,.012,6,26),C.sn,0,y,0,PI/2,0,0,1,1,1,[.72,.78,.84])},
+  buegel(b){b.g(new THREE.TorusGeometry(.212,.01,6,22,PI),C.dk,0,0,0,0,0,0,1,1,1,1.6);b.cylC(.022,.022,.12,C.wd,0,.212,0,0,0,PI/2,8,1.1)},
+  milch(b){b.cyl(.198,.198,.012,C.wh,0,0,0,20,[1.05,1.04,1]);for(let i=0;i<5;i++)b.orb(.028,C.wh,Math.cos(i*1.3)*.1,.012,Math.sin(i*1.3)*.1,1,.4,1,1.1,6)},
+  strahl(b){b.cyl(.011,.008,1,C.wh,0,0,0,6,1.12)},
+  schemel(b){b.cyl(.23,.22,.055,C.wd,0,.33,0,18,[1.15,.95,.7]);for(let k=0;k<3;k++){const a=k*TAU/3+.5;b.cylC(.026,.034,.36,C.wd2,Math.cos(a)*.15,.17,Math.sin(a)*.15,Math.sin(a)*.2,0,-Math.cos(a)*.2,7,1)}},
+  ei0:b=>eiForm(b,0),ei1:b=>eiForm(b,1),speck:speckForm,
+  schippe(b){b.cylC(.026,.03,.2,C.wd2,0,.02,0,0,0,0,8,[1.2,.95,.7]);b.cylC(.012,.012,.12,C.dk,0,-.13,0,0,0,0,6,1.2);const s=new THREE.Shape();s.moveTo(-.065,0);s.lineTo(.065,0);s.lineTo(.06,-.14);s.quadraticCurveTo(0,-.27,-.06,-.14);b.g(new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),C.sn,0,-.17,-.006,0,0,0,1,1,1,[.82,.88,.95])},
+  trueffel(b){b.blob(.1,C.dk,0,0,0,1.15,.92,1.05,[1.9,1.45,1.15],.16,3,3);for(let i=0;i<12;i++){const y=1-2*(i+.5)/12,q=Math.sqrt(1-y*y),a=i*2.4;b.orb(.022,C.dk,Math.cos(a)*q*.105,y*.085,Math.sin(a)*q*.098,1,.8,1,[1.2,.9,.72],5)}},
+  loch(b){b.cyl(.27,.27,.012,C.dk,0,.004,0,20,[.75,.5,.36]);for(let i=0;i<14;i++){const a=i/14*TAU;b.blob(.09+.03*(i%3),C.so,Math.cos(a)*.31,.02,Math.sin(a)*.29,1.2,.7,1.1,i%2?[.66,.5,.38]:[.55,.41,.31],.3,i,1)}}};
+ // rq(art, nr): Netz holen, beim ersten Mal bauen
+ function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=false;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
+ function stell(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const m=rq(n,i);m.visible=s>.01;m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(s);return m}
+ const weg_=(n,von=0,bis=9)=>{for(let i=von;i<bis;i++){const m=RQ[n+i];if(m)m.visible=false}};
+ function allesWeg(){for(const k in RQ)if(RQ[k].isMesh)RQ[k].visible=false}
+
+ /* ---------- HÄNDE ---------- */
+ const _v=new THREE.Vector3(),_q=new THREE.Quaternion(),_u=new THREE.Vector3(0,-1,0),HAND=.375;
+ // Hand (1 = rechts, −1 = links) greift nach einem Punkt in der Welt; w = 0…1. Der Arm dreht sich in der Schulter und streckt sich ein wenig
+ function greif(H,s,x,y,z,w){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);const k=mix(1,cl(L/HAND,.72,1.6),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
+ const hand=(H,s)=>_v.set(0,-HAND,0).applyMatrix4((s>0?H.B.armR:H.B.armL).matrixWorld);
+ // Punkt vor der Figur: r = zur Seite der Arbeitshand (q, der Kamera zugewandt), f = nach vorn (Rahmen des Standplatzes, nicht der gerade drehenden Figur)
+ const vor=(Z,r,f)=>[Z.x-Math.cos(Z.yaw)*r*Z.q+Math.sin(Z.yaw)*f,Z.z+Math.sin(Z.yaw)*r*Z.q+Math.cos(Z.yaw)*f];
+ const wolke=(x,y,z,n,col,s,v,art,life=.7)=>{for(let i=0;i<n;i++){const a=rr(0,TAU),q=rr(.3,1)*v;I.kruemel(x+Math.sin(a)*.06,y,z+Math.cos(a)*.06,Math.sin(a)*q,rr(.5,1.4)*v,Math.cos(a)*q,s*rr(.7,1.3),col,life*rr(.7,1.2),art)}};
+ const F={erde:new THREE.Color('#6b4a30'),erd2:new THREE.Color('#8a6544'),milch:new THREE.Color('#ffffff'),rauch:new THREE.Color('#d9d6d0'),stroh:new THREE.Color('#e3c778'),gold:new THREE.Color('#ffd65a'),gold2:new THREE.Color('#fff4c4'),herz:new THREE.Color('#f0607a')};
+
+ /* ---------- AUFTRITTE ---------- */
+ const kam=()=>{const a=(WORLD.camAngles?WORLD.camAngles().yaw:0)*PI/180;return[Math.sin(a),Math.cos(a)]};   // Richtung zur Kamera
+ // Knien und Bücken (k = 0…1), Schemel
+ const knie=(ov,k,w)=>{ov[HY]-=.335*k*w;ov[LLP]-=1.36*k*w;ov[LRP]-=1.36*k*w;ov[LLA]+=.08*k*w;ov[LRA]+=.08*k*w};
+ const rand=(J,x,z,k,w)=>{const u=x+k[0]*w,v=z+k[1]*w;return u<J.x0||u>J.x1||v<J.z0||v>J.z1?1.6:0};   // nicht dicht hinter dem Zaun (Schild und Latten verdecken sonst)
+ // Steht das Stallgebäude zwischen dieser Stelle und der Kamera?
+ const HOCH={hen:2.1,cow:4.6,pigB:2.5,pigT:4.4};function verdeckt(P,x,z,k){const h=P.info.house;if(!h)return 0;const H=HOCH[P.kind],w=h.w/2+(P.kind==='cow'?1.1:P.kind==='pigT'?.9:.35),d=h.d/2+(P.kind==='hen'?.35:.9);for(let s=.3;s<H/1.1;s+=.35){const u=x+k[0]*s,v=z+k[1]*s;if(Math.abs(u-h.x)<w&&Math.abs(v-h.z)<d&&.7+1.11*s<H)return 7}
+  // Baum im Trüffelhof, Silo, Anbau
+  const B=P.info.hin;if(B)for(const b of B)if(b[2]>=.9){const Hb=P.kind==='cow'?6:P.kind==='pigT'?4.2:H,r=b[2]+(P.kind==='pigT'?.85:.3);for(let s=.3;.7+1.11*s<Hb;s+=.35)if(Math.hypot(x+k[0]*s-b[0],z+k[1]*s-b[1])<r)return 6}return 0}
+ const SITZ=1.2;   // so weit neben der Mitte der Kuh sitzt die Figur
+ const ART={huehner:{
+   // Platz neben dem Nest, von der Kamera aus möglichst von der Seite zu sehen
+   plan(S){const L=S.fx.eggs;let x=0,z=0;for(const e of L){x+=e[0]/L.length;z+=e[2]/L.length}S.nest=[x,z];return platzAn(S.P,x,z,.98)},
+   sek:S=>{S.n=cl(S.n,1,6);S.je=cl(2.75/S.n,.42,.85);return .5+S.n*S.je+.5},
+   pose(S,t,w,ov){const k=berg(0,.42,S.sek-.45,S.sek,t),g=S.griff||0;knie(ov,k,w);ov[TP]+=(.5+.2*g)*k*w;ov[TY]-=S.q*.16*(1-g)*k*w;ov[NP]-=.3*k*w;ov[NY]-=S.q*.35*(1-g)*k*w;ov[TR]-=S.q*.03*g*k*w},
+   nach(S,H,t){const Z=S.ziel,L=S.fx.eggs,k=berg(0,.42,S.sek-.45,S.sek,t),kb=vor(Z,.66,.42),kw=Z.yaw+.5;tragAb(S,H,'korb',kb,0,kw,k,S.q);
+    // Reihenfolge: das nächste Ei zuerst
+    if(!S.ord){const p=vor(Z,.3,.2);S.ord=[...Array(S.n).keys()].sort((a,b)=>Math.hypot(L[a][0]-p[0],L[a][2]-p[1])-Math.hypot(L[b][0]-p[0],L[b][2]-p[1]));S.da=0}
+    let hx=kb[0],hy=.42,hz=kb[1],hw=0;S.griff=0;const korb=rq('korb');
+    for(let i=0;i<L.length;i++){const r=S.ord.indexOf(i);if(r<0){stellEi(i,L[i][0],L[i][1],L[i][2]);if(i>=S.da0)rqEi(i).visible=false;continue}
+     const u=(t-.44-r*S.je)/S.je,sl=korbEi(r,korb);if(u<.36)stellEi(i,L[i][0],L[i][1],L[i][2]);else if(u<.86){const e=sst(.36,.86,u);stellEi(i,mix(L[i][0],sl[0],e),mix(L[i][1],sl[1]+.1*(1-e),e)+.34*Math.sin(e*PI),mix(L[i][2],sl[2],e),1.5*e)}else{stellEi(i,sl[0],sl[1],sl[2]);if(S.da<=r){S.da=r+1;laut('plop')}}
+     if(u>=0&&u<1){const g=u<.36?sst(0,.33,u):1-sst(.36,.86,u),e=rqEi(i).position,b=[kb[0],.5,kb[1]];if(u<.36){hx=mix(b[0],L[i][0],g);hz=mix(b[2],L[i][2],g);hy=mix(b[1],L[i][1]+.2,g)+.12*Math.sin(g*PI)}else if(u<.86){hx=e.x;hy=e.y+.19;hz=e.z}else{hx=b[0];hz=b[2];hy=b[1]}S.griff=g;hw=1;if(u>.3&&S.st!==r){S.st=r;laut('rupf');wolke(L[i][0],.12,L[i][2],2,F.stroh,.03,.7,0,.5)}}}
+    const w1=k*(S.ab>=1?1:0);if(hw&&w1>.01)greif(H,S.q,hx,hy,hz,w1);{const p=S.nest,a=vor(Z,-.32,.62);greif(H,-S.q,a[0],.1,a[1],sst(.25,.5,t)*(1-sst(S.sek-.5,S.sek-.25,t)))}}},
+
+  kuehe:{
+   plan(S){const P=S.P,A=P.A,k=kam(),J=P.info,ky=Math.atan2(k[0],k[1]);const L=[];
+    // Die Kuh zeigt der Kamera die hintere Seite, die Figur sitzt an der Seite: so sind Euter, Eimer und Hände frei zu sehen
+    for(let i=0;i<220;i++){const x=rr(J.x0+.5,J.x1-.5),z=rr(J.z0+.3,J.z1-.3),lx=i%2?1:-1,yaw=ky+PI+lx*rr(-.05,.75),c=Math.cos(yaw),s=Math.sin(yaw),sicht=Math.abs((k[0]*c-k[1]*s)*lx-.24)*1.6+rand(J,x,z,k,1.7)+verdeckt(P,x,z,k);
+     for(let j=0;j<P.n;j++){const a=A[j];if(!a||a.halt)continue;const g=a.sc*I.CFG.cowScale,wg=Math.hypot(a.x-x,a.z-z)*.8+Math.abs(wi(a.yaw-yaw))*.5+(a.lie>.2?4:0)+sicht;if(!tierFrei(P,x,z,yaw,a))continue;
+      const ex=x+c*lx*SITZ-s*.33*g,ez=z-s*lx*SITZ-c*.33*g;if(gesperrt(P,ex,ez,false,a,.42)||P.A.some((b,q)=>q<P.n&&b!==a&&I.segD(ex,ez,b.x-Math.sin(b.yaw)*.4,b.z-Math.cos(b.yaw)*.4,b.x+Math.sin(b.yaw)*1.3,b.z+Math.cos(b.yaw)*1.3)<1.05))continue;L.push({w:wg,a,x,z,yaw,lx,ex,ez})}}
+    const best=wahl(P,L);
+    if(!best)return null;S.tierA=best.a;S.lx=best.lx;best.a.halt={x:best.x,z:best.z,yaw:best.yaw,v:1.15,t:0};S.platz=[(best.x+best.ex)/2,(best.z+best.ez)/2,1.7];return{x:best.ex,z:best.ez,yaw:Math.atan2(best.x-best.ex-Math.sin(best.yaw)*.33,best.z-best.ez-Math.cos(best.yaw)*.33)}},
+   sek:()=>4.5,
+   pose(S,t,w,ov){const k=berg(.25,.7,4.05,4.45,t),m=berg(.75,.95,3.3,3.5,t),p=berg(3.35,3.6,3.95,4.15,t),c=Math.sin(t*TAU*2.1);
+    ov[HY]-=.15*k*w;ov[HZ]-=.05*k*w;ov[LLP]+=1.12*k*w;ov[LRP]+=1.12*k*w;ov[LLA]+=.36*k*w;ov[LRA]+=.36*k*w;ov[TP]+=(.42*k-.1*p)*w;ov[NP]+=(-.2*k)*w;ov[TR]+=.035*c*m*w;ov[HY]+=.006*Math.abs(c)*m*w;ov[NY]+=(-.14*k+.5*p*-S.lx)*w;ov[NR]+=.06*Math.sin(t*4)*m*w;ov[TP]+=.4*berg(0,.2,.25,.5,t)*w},
+   nach(S,H,t,dt){const Z=S.ziel,a=S.tierA,c=a.sc*I.CFG.cowScale,s=S.lx,sy=Math.sin(a.yaw),cy=Math.cos(a.yaw),P=(x,z)=>[a.x+(x*cy+z*sy)*c,a.z+(-x*sy+z*cy)*c];
+    const ab=berg(0,.4,4.1,4.5,t),be=P(s*.6,-.35),yb=S.ziel.yaw+PI/2;tragAb(S,H,'eimer',be,0,yb,ab,S.q);tragAb(S,H,'schemel',[Z.x-Math.sin(Z.yaw)*.05,Z.z-Math.cos(Z.yaw)*.05],0,Z.yaw,ab,-S.q);
+    const voll=cl((t-.85)/2.5,0,1),ey=RQ.eimer0?RQ.eimer0.position.y:0;S.voll=Math.max(S.voll||0,voll);
+    a.neig=(a.neig||0)+((t>.6&&t<4?-s*.05:0)-(a.neig||0))*Math.min(1,dt*3);a.wedel=t<4.2?.42:0;
+    const an=berg(.72,.95,3.3,3.5,t);for(const q of[1,-1]){const ph=t*2.1+(q>0?0:.5),u=ph-Math.floor(ph),zug=u<.55?sst(0,.5,u):1-sst(.55,1,u),lz=-.35+(q*s>0?-.1:.1)*1.05,p=P(s*.27,lz),y=(.53-.09*zug)*c;
+     // Streicheln zum Schluss: rechte Hand klopft den Bauch
+     greif(H,q,p[0],y,p[1],an);
+     if(q===S.q){const pt=berg(3.4,3.62,3.95,4.15,t),h=P(s*.47,-.05);greif(H,q,h[0],(.95+.06*Math.sin(t*15))*c,h[1],pt)}
+     const m=rq('strahl',q>0?0:1),spr=an>.9&&u>.12&&u<.5;m.visible=spr;if(spr){const zy=.05+.2*S.voll,g=be[0]+(p[0]-be[0])*.2,gz=be[1]+(p[1]-be[1])*.2,hy=y-.1;_v.set(p[0]-g,hy-zy,p[1]-gz);const L=_v.length();m.position.set(g,zy,gz);m.quaternion.setFromUnitVectors(_o,_v.divideScalar(L));m.scale.set(2.3,L,2.3);
+      if(S['z'+q]!==Math.floor(ph)){S['z'+q]=Math.floor(ph);laut(S.voll>.3?'plop':'tipp')}if(Math.random()<dt*26)I.kruemel(g,zy+.02,gz,rr(-.4,.4),rr(.5,1.1),rr(-.4,.4),.018,F.milch,.35,0)}}
+    if(t>3.5&&!S.hz){S.hz=1;herz(a.x+sy*.5,1.55,a.z+cy*.5,3)}}},
+
+  schweine:{
+   plan(S){const k=kammer(S.P),p=kOrt(k,.02,1.2);S.k=k;{const c=kam();S.by=Math.atan2(c[0],c[1])+.35}zuschauer(S,k,p);return{x:p[0],z:p[1],yaw:Math.atan2(k.x-p[0],k.z-p[1])}},
+   sek:S=>{S.m=S.n>1?2:1;return S.m>1?3.6:3},
+   pose(S,t,w,ov){const E=S.sek,b=S.beug||0,k=Math.min(1,berg(0,.16,.28,.5,t)+berg(E-.5,E-.3,E-.2,E,t)),d=Math.max(b,k);   // zum Korb dreht sich die Figur zur Seite, weg von der Kammer
+    ov[TY]-=S.q*1.12*d*w;ov[TP]+=.5*d*w;ov[HY]-=.09*d*w;ov[NP]-=.16*d*w;ov[LLP]+=.14*d*w;ov[LRP]-=.12*d*w;ov[LLA]+=.08*w;ov[LRA]+=.08*w;ov[HY]+=.045*(S.reck||0)*(1-d)*w;ov[NP]-=.05*w},
+   nach(S,H,t,dt){const E=S.sek,Z=S.ziel,k=S.k,kb=vor(Z,.74,.06);tragAb(S,H,'korb',kb,0,Z.yaw+.5,berg(0,.32,E-.35,E,t),S.q);
+    // Tür: auf .4–.8, zu am Ende
+    const auf=berg(.4,.85,E-.85,E-.45,t),th=k.h*auf*2.0,an=kOrt(k,k.h*(KB.w/2-.05),KB.d/2+.01),tb=tuer(k.h);tb.visible=true;tb.position.set(an[0],.29,an[1]);tb.rotation.set(0,k.yaw+th,0);S.offen=auf;
+    if(auf>.1&&!S.q1){S.q1=1;laut('klopf')}if(auf>.4&&t<1.5&&(S.rt=(S.rt||0)-dt)<=0){S.rt=.09;const p=kOrt(k,rr(-.3,.3),.45);I.kruemel(p[0],rr(.8,1.35),p[1],k.s*.35,.45,k.c*.35,rr(.12,.2),F.rauch,1.1,1)}
+    const gw=(KB.w-.1)*.9,gx=an[0]-k.h*Math.cos(k.yaw+th)*gw+Math.sin(k.yaw+th)*.1,gz=an[1]+k.h*Math.sin(k.yaw+th)*gw+Math.cos(k.yaw+th)*.1;
+    greif(H,-S.q,gx,.88,gz,Math.max(berg(.25,.42,.8,1,t),berg(E-.98,E-.85,E-.5,E-.35,t)));
+    // Speckseiten: abnehmen, in den Korb legen
+    S.beug=0;S.reck=0;const korb=rq('korb'),t0=.92,dT=(E-.95-t0)/S.m;for(let i=0;i<3;i++){const nr=i===1?0:i===2?1:2,hx=(i-1)*.33,p=kOrt(k,hx,KB.hz),da=nr<S.m||nr<S.da0;if(!da){weg_('speck',i,i+1);continue}
+     const u=nr<S.m?(t-t0-nr*dT)/dT:-1,zp=[korb.position.x,korb.position.y+.62-.02*nr,korb.position.z];
+     if(u<.3){const r=u>.12?sst(.12,.3,u):0;stell('speck',i,p[0]+k.s*.14*r,KB.hy+.07*r+(t>.8&&u<.12?0:0),p[1]+k.c*.14*r,k.yaw,.06*Math.sin(t*5+i)*(t>.7&&t<2?1:0));if(u>0){const g=sst(0,.16,u),q=RQ['speck'+i].position;haltSpeck(S,H,q,k,g);S.reck=g}}
+     else if(u<.86){const e=sst(.3,.78,u),q=[mix(p[0]+k.s*.14,zp[0],e),mix(KB.hy+.07,zp[1],e)+.12*Math.sin(e*PI),mix(p[1]+k.c*.14,zp[2],e)];stell('speck',i,q[0],q[1],q[2],k.yaw+wi(S.by-k.yaw)*e,-.12*e,(nr?-.1:.1)*e,mix(1,.86,e));haltSpeck(S,H,RQ['speck'+i].position,k,1-sst(.78,.86,u));S.beug=sst(.3,.7,u);if(e>.95&&S.da!==nr+1){S.da=nr+1;laut('plop')}}
+     else{const d=korb.matrixWorld;_v.set((nr?-.07:.07),.62-.02*nr,0).applyMatrix4(korb.updateMatrixWorld()||korb.matrixWorld);stell('speck',i,_v.x,_v.y,_v.z,S.by+(korb.rotation.y-(Z.yaw+.5)),-.12,nr?-.1:.1,.86);if(u<1.2)S.beug=Math.max(S.beug,1-sst(.86,1.1,u))}}}},
+
+  trueffel:{
+   plan(S){const P=S.P,J=P.info,k=kam(),sc=I.CFG.pigScale,L=[];for(let i=0;i<170;i++){const x=rr(J.x0+.7,J.x1-.7),z=rr(J.z0+.5,J.z1-.5),s=i%2?1:-1,q=rr(-.35,.45),fx=k[1]*s*Math.cos(q)+k[0]*Math.sin(q),fz=-k[0]*s*Math.cos(q)+k[1]*Math.sin(q),ex=x+fx*.96,ez=z+fz*.96,rn=rand(J,x,z,k,1.6)+verdeckt(P,x,z,k);   // f = Loch → Figur
+     if(J.hin.some(h=>Math.hypot(h[0]-x,h[1]-z)<h[2]+.42))continue;for(const dr of[2.7,-2.7]){const w=Math.atan2(fx,fz)+dr,px=x+Math.sin(w)*1.02*sc,pz=z+Math.cos(w)*1.02*sc,yaw=w+PI;
+      for(let j=0;j<P.n;j++){const a=P.A[j];if(!a||a.halt)continue;const wg=Math.hypot(a.x-px,a.z-pz)+Math.abs(wi(a.yaw-yaw))*.4+(a.side>.2?3:0)+Math.max(0,Math.cos(w)*k[1]+Math.sin(w)*k[0]-.2)*2+rn+P.A.reduce((v,b,q)=>v+(q<P.n&&b!==a&&Math.hypot(b.x-x,b.z-z)<1.7?.9:0),0);if(!tierFrei(P,px,pz,yaw,a)||gesperrt(P,ex,ez,true,a,.42)||gesperrt(P,ex+fx*.62,ez+fz*.62,false,null,.12))continue;L.push({w:wg,a,x,z,px,pz,yaw,ex,ez})}}}
+    const best=wahl(P,L);
+    if(!best)return null;S.tierA=best.a;S.loch=[best.x,best.z];S.platz=[(best.x+best.ex)/2,(best.z+best.ez)/2,1.5];best.a.halt={x:best.px,z:best.pz,yaw:best.yaw,v:1.3,t:0,akt:'wuehlen'};return{x:best.ex,z:best.ez,yaw:Math.atan2(best.x-best.ex,best.z-best.ez)}},
+   sek:()=>4.5,
+   pose(S,t,w,ov){const k=berg(.05,.5,2.78,3.12,t),gr=berg(.45,.65,2.2,2.4,t),c=Math.sin((t-.5)*TAU*2.2),zi=berg(2.3,2.55,2.72,2.95,t),ho=berg(2.8,3.12,3.55,3.75,t),ko=berg(3.58,3.84,4.05,4.45,t);knie(ov,k,w);
+    ov[TP]+=(.42*k+.12*gr+.06*c*gr+.16*zi-.1*ho+.66*ko)*w;ov[TY]+=S.q*((-.04+.07*c*gr)*k-.22*ho-.75*ko)*w;ov[NP]+=(-.1*k-.3*ho-.12*ko)*w;ov[NY]-=S.q*(.55*ho+.15*ko)*w;ov[NR]+=.1*ho*Math.sin(t*7)*w;ov[HY]+=(.03*ho*Math.abs(Math.sin(t*8))-.1*ko)*w;ov[LLA]+=.07*(ho+ko)*w;ov[LRA]+=.07*(ho+ko)*w;ov[LLP]+=.14*ko*w;ov[LRP]-=.12*ko*w},
+   nach(S,H,t,dt){const Z=S.ziel,L=S.loch,kb=vor(Z,.72,.22);tragAb(S,H,'korb',kb,0,Z.yaw+.5,berg(0,.42,4.05,4.45,t),S.q);const gr=berg(.5,.7,2.15,2.35,t);
+    S.tief=Math.max(S.tief||0,cl((t-.5)/1.7,0,1));stell('loch',0,L[0],.012,L[1],.3,0,0,.35+.65*S.tief);
+    // Schippe: sticht, hebelt, wirft Erde zur Seite
+    const c=(t-.5)*2.2,u=c-Math.floor(c),st=u<.4?sst(0,.4,u):1-sst(.45,1,u),se=vor(Z,.3,.5),hx=L[0]+(se[0]-L[0])*.42,hz=L[1]+(se[1]-L[1])*.42,hy=.52-.17*st;
+    if(gr>.01)greif(H,S.q,hx,hy,hz,gr);if(t>.45&&t<4.2){if(t<2.25){const h=hand(H,S.q);const m=stell('schippe',0,h.x,h.y,h.z);_v.set(L[0]-h.x,-.42,L[1]-h.z).normalize();m.quaternion.setFromUnitVectors(_u,_v);m.scale.setScalar(sst(.45,.6,t))}else{const p=vor(Z,.42,.55),e=sst(2.25,2.4,t);stell('schippe',0,mix(hx,p[0],e),mix(.45,.21,e),mix(hz,p[1],e),Z.yaw,.35)}}else if(RQ.schippe0)RQ.schippe0.visible=false;
+    if(t>.5&&t<2.2&&S.sn!==Math.floor(c)&&u>.42){S.sn=Math.floor(c);laut('schaufel');const n=Math.atan2(se[0]-L[0],se[1]-L[1])+rr(.4,1.4);for(let i=0;i<7;i++){const a=n+rr(-.5,.5);I.kruemel(L[0],.12,L[1],Math.sin(a)*rr(.5,1.4),rr(1.2,2.3),Math.cos(a)*rr(.5,1.4),rr(.03,.06),i%2?F.erde:F.erd2,.7,0)}}
+    // Trüffel: herausziehen, hochhalten, in den Korb
+    const zi=sst(2.35,2.6,t),raus=sst(2.7,3.12,t),ab=sst(3.58,3.88,t),hq=vor(Z,.8,.34),hoch=[hq[0],1.86,hq[1]],ko=rq('korb'),q=[mix(mix(L[0],hoch[0],raus),kb[0],ab),mix(mix(.12,hoch[1],raus),.46,ab),mix(mix(L[1],hoch[2],raus),kb[1],ab)];
+    if(t<3.95)greif(H,S.q,q[0],q[1]-(raus>0?.02:0),q[2],zi*(1-sst(3.9,4,t)));greif(H,-S.q,...lin3(vor(Z,-.34,.5),.12),berg(.4,.6,2.62,2.8,t)*.96);
+    const fert=t>3.9,m=stell('trueffel',0,...(fert?korbOrt(ko,0,.3,0):[q[0],q[1]+(raus>0?.13:-.06),q[2]]),t*(raus>.9&&ab<.1?1.2:.2),.2,0,t<2.3?0:mix(1.05,1.5,raus)*(1-.15*ab));
+    if(t>2.68&&!S.p){S.p=1;laut('rupf');wolke(L[0],.15,L[1],9,F.erde,.05,1.5,0,.7)}if(raus>.95&&!S.j){S.j=1;laut('pop');for(let i=0;i<9;i++){const a=i/9*TAU;I.kruemel(q[0],q[1]+.13,q[2],Math.cos(a)*.9,Math.sin(a)*.9+.5,Math.sin(a)*.4,.045,i%2?F.gold:F.gold2,.8,2)}const p=S.tierA;if(p&&p.halt){p.halt.akt='hopsen'}}
+    if(fert&&!S.d){S.d=1;laut('plop')}if(t>2.15&&t<2.6&&S.tierA.halt)S.tierA.halt.akt=S.tierA.halt.akt==='hopsen'?'hopsen':'schauen'}}};
+ const _o=new THREE.Vector3(0,1,0),lin3=(p,y)=>[p[0],y,p[1]];
+ const korbOrt=(m,x,y,z)=>{m.updateMatrixWorld();_v.set(x,y,z).applyMatrix4(m.matrixWorld);return[_v.x,_v.y,_v.z]};
+ const rqEi=i=>rq(i%3===1?'ei1':'ei0',i),stellEi=(i,x,y,z,k=0)=>stell(i%3===1?'ei1':'ei0',i,x,y,z,i*1.3+k,.5*Math.sin(i*2),.45*Math.cos(i*3));
+ const korbEi=(r,m)=>korbOrt(m,r?Math.cos(r*TAU/5)*.13:0,.215+(r?0:.05),r?Math.sin(r*TAU/5)*.13:0);
+ let tuerM=null;const tuer=h=>{const g=D[h>0?'kammerU':'kammerT'].geometry;if(tuerM)tuerM.geometry=g;else{tuerM=new THREE.Mesh(g,D.kammerT.material);tuerM.receiveShadow=true;tuerM.raycast=()=>{};WORLD.scene.add(tuerM)}return tuerM};
+ function haltSpeck(S,H,p,k,w){const c=k.c*.15,s=k.s*.15;greif(H,1,p.x+c+k.s*.05,p.y-.2,p.z-s+k.c*.05,w);greif(H,-1,p.x-c+k.s*.05,p.y-.42,p.z+s+k.c*.05,w)}
+ function herz(x,y,z,n){laut('pop');for(let i=0;i<n;i++)HZ_.push({x:x+rr(-.25,.25),y,z:z+rr(-.2,.2),t:-i*.14})}
+ // Herzen (eigene kleine Bilder, immer zur Kamera)
+ const HZ_=[];let hzM=null;const _m=new THREE.Matrix4(),_s=new THREE.Vector3();
+ function herzen(dt){if(!HZ_.length){if(hzM)hzM.visible=false;return}if(!hzM){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.beginPath();g.moveTo(32,56);g.bezierCurveTo(-6,30,8,6,24,10);g.quadraticCurveTo(30,12,32,20);g.quadraticCurveTo(34,12,40,10);g.bezierCurveTo(56,6,70,30,32,56);g.fillStyle='#ee4a62';g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;hzM=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),16);hzM.frustumCulled=false;hzM.renderOrder=34;hzM.raycast=()=>{};WORLD.scene.add(hzM)}
+  let n=0;for(let i=HZ_.length-1;i>=0;i--){const p=HZ_[i];p.t+=dt;if(p.t<0)continue;if(p.t>1.5){HZ_.splice(i,1);continue}if(n>=16)continue;const k=p.t/1.5,s=.34*Math.min(1,k*6)*(1-sst(.7,1,k));_v.set(p.x+.1*Math.sin(p.t*5+i),p.y+p.t*.75,p.z);_m.compose(_v,WORLD.camera.quaternion,_s.set(s,s,s));hzM.setMatrixAt(n++,_m)}hzM.count=n;hzM.visible=n>0;hzM.instanceMatrix.needsUpdate=true}
+
+ // Freier Platz im Abstand r um einen Punkt, Blick dorthin; am liebsten seitlich zur Kamera
+ function platzAn(P,x,z,r){const k=kam(),R=rahmen(P);let b=null,bs=1e9;for(let i=0;i<24;i++){const a=i/24*TAU,sx=Math.sin(a),sz=Math.cos(a),px=x+sx*r,pz=z+sz*r,auf=sx*k[0]+sz*k[1],w=Math.abs(auf-.12)*1.6+Math.hypot(px-R.tor[0],pz-R.tor[1])*.06+(gesperrt(P,px+sx*.62,pz+sz*.62,false,null,.12)?1.2:0);if(w>=bs||gesperrt(P,px,pz,true,null,.38))continue;bs=w;b={x:px,z:pz,yaw:Math.atan2(-sx,-sz)}}return b}
+ // Passt ein Tier so an diese Stelle (Hindernisse, andere Tiere, Rand)?
+ function tierFrei(P,x,z,yaw,a){const Q=I.KO[P.kind],S=I.kapS(P.kind),s=Math.sin(yaw)*S,c=Math.cos(yaw)*S,J=P.info,ax=x+s*Q.h,az=z+c*Q.h,bx=x+s*Q.v,bz=z+c*Q.v,rd=Q.R*S*.8;if(Math.min(ax,bx)<J.x0-.1||Math.max(ax,bx)>J.x1+.1||Math.min(az,bz)<J.z0-.1||Math.max(az,bz)>J.z1+.1)return false;
+  if(J.hin)for(const h of J.hin)if(I.segD(h[0],h[1],ax,az,bx,bz)<h[2]+rd)return false;
+  for(let i=0;i<P.n;i++){const b=P.A[i];if(!b||b===a)continue;const u=Math.sin(b.yaw)*S,v=Math.cos(b.yaw)*S;if(I.nah(ax,az,bx,bz,b.x+u*Q.h,b.z+v*Q.h,b.x+u*Q.v,b.z+v*Q.v)<Q.R*S*2.12)return false}return true}
+ // Bis zu drei wache Schweine kommen näher und schauen zu
+ function zuschauer(S,k,fig){const P=S.P,J=P.info,L=P.A.slice(0,P.n).filter(a=>a.side<.2&&a.lie<.2).sort((a,b)=>Math.hypot(a.x-k.x,a.z-k.z)-Math.hypot(b.x-k.x,b.z-k.z)).slice(0,3),R=rahmen(P);S.zu=[];for(const a of L){let b=null,bs=1e9;for(let i=0;i<40;i++){const h=R.welt(R.sp*rr(-1.2,3),rr(-1.1,1.6)),x=h[0],z=h[1],d=Math.hypot(x-fig[0],z-fig[1]);if(d<1.75)continue;const yaw=Math.atan2(fig[0]-x,fig[1]-z),w=d*.7+Math.hypot(a.x-x,a.z-z)*.5;if(w>=bs||S.zu.some(q=>Math.hypot(q.halt.x-x,q.halt.z-z)<1.25)||!tierFrei(P,x,z,yaw,a))continue;bs=w;b={x,z,yaw}}if(b){a.halt={...b,v:1.15,t:0,sacht:1};S.zu.push(a)}}}
+
+ // Tragen: Hände halten Korb, Eimer oder Schemel. ab = 0 (in der Hand) … 1 (steht am Boden)
+ function tragAb(S,H,n,p,y,yaw,ab,s=1){S.ab=ab;const m=rq(n),h=trageOrt(H,n,s);const e=ab,w=1;
+  if(e<=.001){haengen(H,n,s);return}
+  const gh=GH[n],zx=p[0],zz=p[1];
+  // die Hand führt das Teil zum Boden und bleibt am Griff, bis es steht
+  const x=mix(h[0],zx,e),z=mix(h[2],zz,e),yy=mix(h[1]-gh,y,e)+.1*Math.sin(e*PI);m.visible=true;m.position.set(x,yy,z);m.rotation.set(0,H.m.yaw+wi(yaw-H.m.yaw)*e,0);m.scale.setScalar(1);m.updateMatrixWorld();if(n==='eimer')milch(S);
+  greif(H,s,x,yy+gh+.02,z,1-sst(.9,1,e))}
+ const GH={korb:.485,eimer:.52,schemel:.36},_h=[0,0,0];
+ // wo die Hand beim Tragen ist (Arm leicht abgespreizt)
+ function trageOrt(H,n,s){const y=H.m.yaw,r=(n==='schemel'?.66:.7)*s;_h[0]=H.m.x-Math.cos(y)*r+Math.sin(y)*.06;_h[1]=H.gy+(n==='eimer'?.86:.84);_h[2]=H.m.z+Math.sin(y)*r+Math.cos(y)*.06;return _h}
+ function haengen(H,n,s,g=1){const h=trageOrt(H,n,s),sw=.05*Math.sin(H.ph)*H.walkW;greif(H,s,h[0]+Math.sin(H.m.yaw)*sw,h[1],h[2]+Math.cos(H.m.yaw)*sw,1);const o=hand(H,s),m=rq(n);m.visible=g>.02;m.position.set(o.x,o.y-GH[n]*g+.02,o.z);m.rotation.set(sw*1.6,H.m.yaw+(n==='korb'?.5:PI/2),0);m.scale.setScalar(g);m.updateMatrixWorld()}
+ function milch(S){const m=rq('eimer');const v=(S&&S.voll)||0;const mi=rq('milch'),b=rq('buegel');mi.visible=m.visible&&v>.02;const s=m.scale.x;_v.set(0,.03+.22*v,0).applyMatrix4(m.matrixWorld);mi.position.copy(_v);mi.rotation.copy(m.rotation);mi.scale.setScalar(s*(.82+.16*v));b.visible=m.visible;_v.set(0,.3,0).applyMatrix4(m.matrixWorld);b.position.copy(_v);const ab=S&&S.ab!=null?S.ab:0;b.rotation.set(m.rotation.x+1.35*sst(.85,1,ab),m.rotation.y,0);b.scale.setScalar(s)}
+
+ /* ---------- ABLAUF ---------- */
+ let TRG=null;   // was die Figur nach dem Auftritt noch hinausträgt
+ const da=j=>{const q=GAME.queue;return!!(q&&q.includes(j)&&!j.cancel)};
+ // Aufgabe beginnt: Platz suchen, Tier rufen. Liefert den Platz vor dem Tor (oder null = wie früher von außen)
+ function plan(o,j){aus();const P=inn().PENS.find(q=>q.id===o.id),A=ART[o.type];if(!P||!A||!K||P.asleep||P.hidden||!P.info||!rahmen(P)||P.area!==WORLD.area)return null;const v=GAME.view(o.id)||{};
+  const S={o,j,P,A,t:0,phase:'hin',n:Math.max(1,v.ready|0),da0:Math.min(6,v.ready|0),fx:{eggs:WORLD.nest(o.id)}};if(o.type==='huehner'&&!S.fx.eggs)return null;
+  if(o.type!=='schweine'&&o.type!=='huehner'&&!P.n)return null;S.ziel=A.plan(S);if(!S.ziel){loslassen(S);return null}S.sek=A.sek(S);{const k=kam(),y=S.ziel.yaw;S.q=S.ziel.q=-Math.cos(y)*k[0]+Math.sin(y)*k[1]<0?-1:1}SZ=S;return rahmen(P).vor}
+ // Vor dem Tor angekommen: hineingehen, auf das Tier warten. false = abgebrochen
+ async function rein(o,j,frei){const S=SZ;if(!S||S.j!==j)return true;const m=CHARS.avatar.m,R=rahmen(S.P);if(!R){aus();return true}
+  if(Math.hypot(m.x-R.vor[0],m.z-R.vor[1])>1.3&&innen(m)!==S.P)sprung(R.drin[0],R.drin[1]);   // Tor zugestellt: mit einem Plopp hinein
+  S.phase='rein';S.zielAn=true;S.uh=uhr;const ok=await CHARS.avatarGo(o.area,S.ziel.x,S.ziel.z);if(SZ!==S||!da(j)||ok===false){if(SZ===S)aus();return false}
+  await new Promise(r=>{S.warte=r});if(SZ!==S||!da(j)){if(SZ===S)aus();return false}
+  const v=GAME.view(o.id)||{};S.n=Math.max(1,Math.min(v.ready|0,frei||99));S.da0=Math.min(6,Math.max(S.n>6?6:0,v.ready|0));S.sek=S.A.sek(S);j.sec=S.sek;j.anim='tun';S.phase='arbeit';S.t=0;S.an=true;K.wach(80);return true}
+ const dreh=()=>SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null;
+ function sprung(x,z){const D=I.DOG.H.m,p=[D.x,D.z],A=I.AV,s=[A.H.m.x,A.H.m.z];CHARS.plopp(x,z,x-(x-s[0]),z);D.x=p[0];D.z=p[1]}
+ function loslassen(S){for(const a of S.P.A){if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
+ // Auftritt beenden: Tiere frei, Teile weg; was in den Händen ist, trägt die Figur noch hinaus
+ function aus(){const S=SZ;if(!S)return;SZ=null;loslassen(S);const an=S.phase==='rein'||S.phase==='arbeit';if(S.warte){const r=S.warte;S.warte=null;r()}
+  if(S.lochAus==null&&RQ.loch0&&RQ.loch0.visible)LOCH=2.5;
+  TRG=an?{art:S.o.type,S,g:1}:null;if(!TRG)teileWeg();if(tuerM)tuerM.visible=false;weg_('strahl',0,2);weg_('schippe',0,1);K.wach(120)}
+ let LOCH=0;
+ function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0')RQ[k].visible=false}
+
+ function pose(H,t,w,on,bt,ov){const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ let EX=null;
+ // nach der Haltung: Hände an die Dinge legen, Teile mitführen
+ function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
+  if(SZ&&SZ.phase==='arbeit'&&I.AV.anim==='tun'){H.grp.updateMatrixWorld(true);SZ.t=H.actT;SZ.A.nach(SZ,H,Math.min(H.actT,SZ.sek),dt);return}
+  if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);trage(SZ.o.type,H,null);return}
+  if(TRG){H.grp.updateMatrixWorld(true);if(!innen(H.m)&&Math.hypot(H.m.x-TRA(TRG)[0],H.m.z-TRA(TRG)[1])>.7||I.wohnt())TRG.g-=dt*4;if(TRG.g<=0){TRG=null;teileWeg();return}trage(TRG.art,H,TRG.S,TRG.g)}}
+ const TRA=T=>{const R=rahmen(T.S.P);return R?R.tor:[1e9,1e9]};
+ function trage(art,H,S,g=1){const q=(S||SZ).q;if(art==='kuehe'){haengen(H,'eimer',q,g);if(S)S.ab=0;milch(S);haengen(H,'schemel',-q,g);return}
+  haengen(H,'korb',q,g);const k=rq('korb');if(!S)return;
+  if(art==='huehner'){const n=S.da||0;for(let r=0;r<S.n&&S.ord;r++){const i=S.ord[r];if(r<n){const p=korbEi(r,k);const m=stellEi(i,p[0],p[1],p[2]);m.scale.setScalar(g)}else rqEi(i).visible=false}for(let i=0;i<6;i++)if(!S.ord||S.ord.indexOf(i)<0){if(RQ['ei0'+i])RQ['ei0'+i].visible=false;if(RQ['ei1'+i])RQ['ei1'+i].visible=false}}
+  if(art==='schweine')for(let i=0;i<3;i++){const nr=i===1?0:i===2?1:2;if(nr<(S.da||0)){const p=korbOrt(k,nr?-.07:.07,.62-.02*nr,0);stell('speck',i,p[0],p[1],p[2],k.rotation.y+S.by-S.ziel.yaw-.5,-.12,nr?-.1:.1,.86*g)}else weg_('speck',i,i+1)}
+  if(art==='trueffel'){if(S.d){const p=korbOrt(k,0,.3,0);stell('trueffel',0,p[0],p[1],p[2],1,.2,0,1.25*g)}else weg_('trueffel')}}
+
+ // Tiere während des Besuchs. null = normaler Tagesablauf, sonst: läuft das Tier?
+ function tier(P,a,n,dt,v,turn){const h=a.halt;if(h)return h.weg?einLauf(P,a,h,dt):haltLauf(P,a,n,h,dt,turn);if(SR.P===P&&SR.st>.45){const m=I.AV.H.m,x=a.x+Math.sin(a.yaw)*.25-m.x,z=a.z+Math.cos(a.yaw)*.25-m.z,q=Math.hypot(x,z)||.01;   // die Figur kommt nicht durch: aufstehen und zur Seite treten
+   if(q<2.1){if(liegt(a)){if(a.akt)a.akt=null;return false}const fx=Math.sin(m.tyaw),fz=Math.cos(m.tyaw),se=x*fz-z*fx>0?1:-1;let ux=x/q+fz*se*.9,uz=z/q-fx*se*.9;const l=Math.hypot(ux,uz)||1,J=P.info;ux/=l;uz/=l;if(a.x+ux*.5<J.x0+.4||a.x+ux*.5>J.x1-.4)ux*=-.6;if(a.z+uz*.5<J.z0+.4||a.z+uz*.5>J.z1-.4)uz*=-.6;a.akt=null;a.unter=a.toMud=false;a.wait=.6;a.x+=ux*1.15*dt;a.z+=uz*1.15*dt;a.yaw+=wi(Math.atan2(ux,uz)-a.yaw)*Math.min(1,2.4*dt);a.blick=null;return true}}
+  if(SZ&&SZ.P===P&&SZ.platz&&SZ.phase!=='hin'&&!liegt(a)){const p=SZ.platz,x=a.x-p[0],z=a.z-p[1],q=Math.hypot(x,z)||.01,sn=Math.sin(a.yaw)*.7,cn=Math.cos(a.yaw)*.7,q2=Math.hypot(x+sn,z+cn);if(Math.min(q,q2)<p[2]){a.akt=null;a.unter=a.toMud=false;a.wait=.4;const s=.95*dt;a.x+=x/q*s;a.z+=z/q*s;if(q2<q)a.yaw+=wi(Math.atan2(x,z)-a.yaw)*Math.min(1,2.2*dt);a.blick=null;return true}}   // Arbeitsplatz frei machen
+  const g=P.info.gast;if(!g)return null;const dx=a.x-g[0],dz=a.z-g[1],d=Math.hypot(dx,dz)||.01;
+  if(P.kind==='hen'){if(d<1.35||a.flucht>0){a.flucht=d<1.35?.35:a.flucht-dt;if(!a.eilig){a.eilig=true;a.akt=null;a.unter=false;if((SZ||{}).gack!==1&&SZ){SZ.gack=1;laut('rupf')}if(Math.random()<.5)wolke(a.x,.4,a.z,2,F.milch,.05,.6,2,1)}
+     const J=P.info,cx=(J.x0+J.x1)/2-a.x,cz=(J.z0+J.z1)/2-a.z,rand=Math.min(a.x-J.x0,J.x1-a.x,a.z-J.z0,J.z1-a.z)<.4?1:0,q=Math.hypot(cx,cz)||1,sg=dx*cz-dz*cx>0?1:-1;let ux=dx/d+(rand?cx/q*.7-dz/d*sg*.0:0),uz=dz/d+(rand?cz/q*.7:0);for(let i=0;i<n;i++){const b=P.A[i];if(b===a)continue;const ex=a.x-b.x,ez=a.z-b.z,w=Math.hypot(ex,ez)||.01;if(w<.95){ux+=ex/w*(.95-w)*2.6;uz+=ez/w*(.95-w)*2.6}}const l=Math.hypot(ux,uz)||1,s=Math.min(1,l)*2.1*dt;a.x+=ux/l*s;a.z+=uz/l*s;a.yaw=a.yaw+wi(Math.atan2(ux,uz)-a.yaw)*Math.min(1,12*dt);a.gt=0;a.blick=null;return true}
+    if(a.eilig&&!a.unter){a.eilig=false;a.wait=rr(.1,.5);a.q=1;if(Math.random()<.45)I.starte(a,'hen','flattern')}
+    if(a.unter&&Math.hypot(a.tx-g[0],a.tz-g[1])<1.5){a.unter=false;a.wait=rr(.3,1)}if(d<3)a.blick=wi(Math.atan2(-dx,-dz)-a.yaw);else a.blick=null;return null}
+  if(a.akt==='suhlen'||a.lie>.2||a.side>.2||a.akt==='liegen'){a.blick=null;return null}
+  // Kühe und Schweine bleiben stehen und schauen her
+  a.blick=wi(Math.atan2(-dx,-dz)-a.yaw);if(a.unter){a.unter=a.toMud=false;a.wait=rr(.4,1.5)}if(a.akt){if(a.akt==='hopsen'||a.akt==='umsehen')a.akt=null;return null}if(a.wait<.3)a.wait=.3;a.wait-=dt;return false}
+ const liegt=a=>a.lie>.2||a.side>.2||a.sit>.2;
+ function haltLauf(P,a,n,h,dt,turn){h.t+=dt;const dx=h.x-a.x,dz=h.z-a.z,d=Math.hypot(dx,dz);if(a.akt&&!h.da&&(a.akt!=='suhlen'||a.at<9))a.akt=null;
+  if(!h.da&&(a.side>.25||a.lie>.25))return false;
+  if(d>.07&&!h.nah){let ux=dx/d,uz=dz/d;const Q=I.KO[P.kind],S=I.kapS(P.kind),w=Q.R*S*2.4;for(let i=0;i<n;i++){const b=P.A[i];if(b===a)continue;const ex=b.x-a.x,ez=b.z-a.z,q=Math.hypot(ex,ez),vo=(ex*dx+ez*dz)/d;if(q>w+Q.v*S||vo<=0||vo>d+.2)continue;const se=ex*uz-ez*ux>0?-1:1,k=1.2*(1-q/(w+Q.v*S))+.2,ox=ux;ux+=uz*se*k;uz-=ox*se*k}
+   const l=Math.hypot(ux,uz)||1,da=wi(Math.atan2(ux,uz)-a.yaw),s=Math.min(d,h.v*(h.t>6?1.6:1)*dt*(d<.35?1:Math.max(.15,1-Math.abs(da)/1.4)));a.x+=ux/l*s;a.z+=uz/l*s;if(d>.35)a.yaw+=wi(Math.atan2(ux,uz)-a.yaw)*(1-Math.exp(-(turn+1.5)*dt));else a.yaw+=wi(h.yaw-a.yaw)*(1-Math.exp(-3*dt));if(h.sacht&&h.t>3.5)h.nah=1;return true}
+  h.nah=1;const da=wi(h.yaw-a.yaw);a.yaw+=da*(1-Math.exp(-5*dt));const g=P.info.gast;
+  if(h.sacht){a.blick=g?wi(Math.atan2(g[0]-a.x,g[1]-a.z)-a.yaw):0;if(!a.akt&&h.sitz===undefined)h.sitz=Math.random()<.35?1:0;if(h.sitz===1&&Math.abs(da)<.1){h.sitz=2;I.starte(a,P.kind,'sitzen')}if(a.akt){a.at+=dt;if(a.at>a.ad-.6)a.at=a.ad-.6}return Math.abs(da)>.3}
+  if(Math.abs(da)<.06||h.da){if(!h.da)a.lx=undefined;h.da=true;a.x=h.x;a.z=h.z;a.yaw=h.akt==='hopsen'?a.yaw:h.yaw}
+  if(h.akt&&h.akt!=='schauen'){if(a.akt!==h.akt){I.starte(a,P.kind,h.akt);a.ad=99;if(h.akt==='hopsen')a.ad=1.9;h.f=(h.f||0)+1}a.at+=dt;if(a.akt==='hopsen'&&a.at>=a.ad){a.akt=null;h.akt='schauen';h.yaw=a.yaw}a.blick=null}
+  else{if(h.akt==='schauen'&&a.akt)a.akt=null;const u=(uhr*.23+a.ph0)%1;a.blick=g&&(h.akt||u<.32)?wi(Math.atan2(g[0]-a.x,g[1]-a.z)-a.yaw):u>.7?Math.sin(uhr*.9)*.35:0}
+  return Math.abs(da)>.25}
+
+ /* ---------- EIN NEUES TIER ZIEHT EIN: kommt durchs Tor, die anderen schauen, zum Schluss ein Hüpfer ---------- */
+ let EINZ=0;
+ function einzug(P,a){const R=rahmen(P);if(!R||P.asleep||P.area!==WORLD.area||!K)return false;const J=P.info;let b=null,bs=-1e9;for(let i=0;i<40;i++){const h=[rr(J.x0+.4,J.x1-.4),rr(J.z0+.4,J.z1-.4)],w=Math.min(Math.hypot(h[0]-R.tor[0],h[1]-R.tor[1]),3.2)+rr(0,.6);if(w<=bs||!tierFrei(P,h[0],h[1],Math.atan2(h[0]-R.drin[0],h[1]-R.drin[1]),a))continue;bs=w;b=h}if(!b)return false;
+  const s=P.kind==='cow'?2.1:P.kind==='hen'?1.2:1.6;a.x=R.tor[0]+R.ax*s;a.z=R.tor[1]+R.az*s;a.yaw=Math.atan2(-R.ax,-R.az);a.lx=undefined;a.halt={weg:[[R.drin[0]-R.ax*.2,R.drin[1]-R.az*.2],b],i:0,frei:true,v:P.kind==='hen'?1.5:P.kind==='cow'?1.25:1.5,t:0,w:.45+.9*Math.max(0,EINZ-uhr)};EINZ=Math.max(EINZ,uhr)+1;return true}
+ function einLauf(P,a,h,dt){h.t+=dt;a.akt=null;const T=torNimm(P);if(h.w>0){h.w-=dt;if(T&&h.w<.45)T.einz=.4;return false}if(T)T.einz=.4;const z=h.weg[h.i],dx=z[0]-a.x,dz=z[1]-a.z,d=Math.hypot(dx,dz);if(d<.12||h.t>14){h.i++;if(h.i===1)h.frei=h.t>14?false:true;if(h.i>=h.weg.length){a.halt=null;a.unter=false;a.q=1;a.wait=.2;a.lx=undefined;I.starte(a,P.kind,P.kind==='hen'?'flattern':'hopsen');herz(a.x,P.kind==='cow'?1.8:1,a.z,3);return false}return true}
+  const s=Math.min(d,h.v*dt);a.x+=dx/d*s;a.z+=dz/d*s;a.yaw+=wi(Math.atan2(dx,dz)-a.yaw)*(1-Math.exp(-6*dt));return true}
+
+ /* ---------- JEDES BILD ---------- */
+ const hundP={x:0,z:0,area:'hof',moving:false,v:0};
+ // Der Hund geht nicht mit ins Gehege, er wartet am Tor
+ function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
+ function update(dt,area){uhr+=dt;if(!an()||!K||!I||!I.AV.H)return;const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+  const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
+   else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
+   else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}
+  // Tor
+  let soll=null;if(P&&!SZ)soll=P;else if(SZ&&SZ.phase==='rein')soll=SZ.P;else if(TRG&&TRG.S.P.info)soll=TRG.S.P;
+  if(soll){const R=rahmen(soll);if(R&&Math.hypot(m.x-R.tor[0],m.z-R.tor[1])<(P?2.4:1.5)){const T=torNimm(soll);if(T)T.fig=.12}}
+  if(TOR){TOR.fig=(TOR.fig||0)-dt;TOR.einz=(TOR.einz||0)-dt;TOR.soll=TOR.fig>0||TOR.einz>0?1:0;K.dtor=D[TOR.P.kind==='pigT'?'torF':'tor'];torLauf(dt)}
+  // Fertig oder untätig im Gehege: durchs Tor hinaus
+  if(P&&!SZ&&!I.AV.anim&&!I.AV.res&&!I.AV.doRes&&!m.moving&&!I.wohnt()){const v=rahmen(P).vor;I.moverGo(m,v[0]+rahmen(P).ax*.5,v[1]+rahmen(P).az*.5,false)}
+  if(LOCH>0&&RQ.loch0){LOCH-=dt;RQ.loch0.scale.setScalar(Math.max(.01,Math.min(1,LOCH)));if(LOCH<=0)RQ.loch0.visible=false}
+  // Räucherkammer raucht leise
+  if((T0-=dt)<=0){T0=.55;for(const q of L){if(q.kind!=='pigB'||q.area!==area||q.hidden||!q.info||q.o.state&&q.o.state!=='ok')continue;const k=kammer(q);if(!k||Math.random()<.35)continue;const p=kOrt(k,.26,-.16);I.kruemel(p[0],KB.h+.9,p[1],rr(-.05,.15),rr(.35,.55),rr(-.05,.05),rr(.1,.16),F.rauch,2.2,1)}}
+  herzen(dt)}
+ return{an,KAMMER,legenest,welt,zeig,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();

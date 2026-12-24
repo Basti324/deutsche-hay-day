@@ -527,10 +527,12 @@ const GAME=(()=>{
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
   if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.25);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
   if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}}
+  const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
   if(ok===false){toast('Da komme ich gerade nicht hin.');return}
+  if(tn&&!await within(TU.rein(o,j,free()),20000)||g!==gen)return;
   const c=check(j,true);if(!c.ok){toast(c.msg);return}
   spend(j.energy);j.paid=true;const V=S.vor={e:j.energy||0,t:0,i:{}};   // bezahlt, aber noch nicht fertig: Geht das Spiel jetzt zu, gibt es beim Laden alles zurück
 
@@ -538,7 +540,7 @@ const GAME=(()=>{
   if(j.kind==='reparieren'){const R=REP(o);V.t=R.taler;V.i={...R.items};S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){V.t=j.taler;S.coins-=j.taler;emit('coins')}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
-  const ab=j.kind==='faellen',a0=ab&&apos();await within(CHARS.avatarDo(j.anim,j.sec,ab?{yaw:Math.atan2(o.x-a0.x,o.z-a0.z),hieb:()=>{if(typeof LIFE!=='undefined')LIFE.play(j.anim==='saegen'?'saege':'axt');CHARS.staub(o.x,o.z,.3,7,'holz',.9)}}:null,stk?[o.x,o.z]:null),(j.sec+8)*1000);
+  const ab=j.kind==='faellen',a0=ab&&apos();await within(CHARS.avatarDo(j.anim,j.sec,ab?{yaw:Math.atan2(o.x-a0.x,o.z-a0.z),hieb:()=>{if(typeof LIFE!=='undefined')LIFE.play(j.anim==='saegen'?'saege':'axt');CHARS.staub(o.x,o.z,.3,7,'holz',.9)}}:TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
   if(ab&&!j.cancel&&g===gen&&typeof GEWITTER!=='undefined'){const dx=o.x-a0.x,dz=o.z-a0.z,d=Math.hypot(dx,dz)||1;await within(GEWITTER.umfallen(o,dx/d,dz/d),4000)}
   if(j.anim==='bauen'&&!j.cancel&&g===gen)await within(CHARS.hammerZurueck(),2500);
   if(g!==gen)return;
