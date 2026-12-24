@@ -275,8 +275,8 @@ const UI=(()=>{
  /* ---------- HINWEISE ÜBER OBJEKTEN ---------- */
  const MK={},MKL=[];let MV=null;
  function mkGet(id){let m=MK[id];if(m)return m;const el=document.createElement('div');el.className='mk';el.style.display='none';
-  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><b class="mk-n" hidden></b></div><span class="mk-t" hidden></span></div>';
-  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),n:el.querySelector('.mk-n'),zahl:1,L:[],key:'',vis:false,d:null,cls:''};
+  el.innerHTML='<div class="mk-in"><div class="mk-c"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><b class="mk-n" hidden></b></div><span class="mk-t" hidden></span><div class="mk-b" hidden><svg class="ic" aria-hidden="true"><use href="#i-uhr"/></svg><b></b><i><u></u></i></div></div>';
+  $('marks').appendChild(el);m={id,el,use:el.querySelector('use'),t:el.querySelector('.mk-t'),n:el.querySelector('.mk-n'),c:el.querySelector('.mk-c'),b:el.querySelector('.mk-b'),bt:el.querySelector('.mk-b b'),bu:el.querySelector('.mk-b u'),bz:null,zahl:1,L:[],key:'',vis:false,d:null,cls:''};
   // Tipp = click auf das Symbol; beginnt dort ein Ziehen, verschiebt WORLD die Karte (WORLD hört dafür auf pointerdown in #marks)
   el.firstElementChild.addEventListener('click',e=>{e.stopPropagation();if(now()-MT.up<400&&(MT.drag||MT.up-MT.t>650))return;markerTap(m)});MK[id]=m;MKL.push(m);return m}
  // Tipp-Regel wie in world.js: Ein click auf ein Symbol zählt nur, wenn der Finger sich höchstens 8 px bewegt hat und kürzer als
@@ -292,10 +292,14 @@ const UI=(()=>{
     Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
  const SYMJA=/^(hand|taler|auftrag|reden|pfote|warte|kiste)$/;
  const symZeigt=d=>d.icon==='warte'||d.ready&&SYMJA.test(d.icon);
+ /* AUSBAU-SCHILD (Wunsch vom 24.12.2026): Uhr, Restzeit und Balken über dem Gebäude, nur solange der Ausbau läuft. Ist dort auch etwas fertig, steht die Sprechblase darüber. */
+ const BAUZ={icon:'bauzeit',text:null,ready:false};
+ function bauSchild(m,z){if(!z){if(m.bz!==null){m.bz=null;m.b.hidden=true;m.c.hidden=false}return}m.c.hidden=m.d===BAUZ;const t=fmtT(Math.max(1,z.rest));if(m.bz!==t){m.bz=t;m.b.hidden=false;m.bt.textContent=t}m.bu.style.transform='scaleX('+z.teil.toFixed(3)+')'}
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
  function markerData(){if(!U.ids)U.ids=mkIds();SEEN.clear();
   for(const id of U.ids){SEEN.add(id);let d;if(ED.on){const o=isNpc(id)?null:OBJ(id);d=o&&o.movable?EDMK:null}else d=G('tut')&&(isNpc(id)||(OBJ(id)||{}).type!=='feld')?null:G('marker',id);if(d&&d!==EDMK&&!symZeigt(d))d=null;
-   let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;
+   const bz=ED.on||isNpc(id)?null:G('bauRest',id);if(bz&&!d)d=BAUZ;
+   let m=MK[id];if(!d){if(m)m.d=null;continue}if(!m)m=mkGet(id);m.d=d;bauSchild(m,bz);
    const sym=markSym(d),key=sym+'|'+(d.text||'')+'|'+(d.ready?1:0);if(key===m.key)continue;m.key=key;
    m.use.setAttribute('href','#'+sym);m.t.hidden=!d.text;if(d.text)m.t.textContent=d.text;
    const cls='mk'+(d.ready?' rdy':'')+(d.icon==='lock'?' lock':'')+(d.icon==='zzz'?' zzz':'')+(d.icon==='move'?' mv':'');if(cls!==m.cls){m.cls=cls;m.el.className=cls}}
@@ -319,14 +323,14 @@ const UI=(()=>{
      if(!a){const x=Array.isArray(p)?p[0]:p.x,z=Array.isArray(p)?p[1]:p.z;if(typeof x==='number'){MV.set(x,typeof p.top==='number'?p.top:2.9*(+(CHARS.scale||1)),z);a=MV}}}}
    else if(m.id==='gross'){const p=GROSS.ort();if(p&&area==='hof'){MV.set(p[0],p[1],p[2]);a=MV}}
    else if(m.id==='hund'){const p=CHARS.hundOrt();if(p&&p.area===area){MV.set(p.x,p.y,p.z);a=MV}}
-   else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}}}
+   else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}if(a&&m.d===BAUZ){const h=WORLD.oben(m.id);if(h)a=MV.set(a.x,h+.25,a.z)}}}
    if(!a)continue;const p=WORLD.project(a,PO);if(!p||!p.on||p.y<24||p.y>H0+30)continue;
-   const w=40*sc,h=(m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
+   const w=(m.bz?86:40)*sc,h=(m.d===BAUZ?36:m.bz?84:m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
    for(const z of ZONES)if(x0<z.right&&x0+w>z.left&&y0<z.bottom&&p.y>z.top+6){hit=true;break}if(hit)continue;
    m.cand=true;m.px=p.x;m.py=p.y;m.w=w;m.h=h;m.pr=prio(m.d)}
   for(let pr=3;pr>=0;pr--)for(const m of MKL){if(!m.cand||m.pr!==pr)continue;let hit=false,hitM=null;
    for(let i=0;i<na;i++){const o=ACC[i];if(Math.abs(o.px-m.px)<(o.w+m.w)*.45&&m.py-m.h<o.py-4&&o.py-o.h<m.py-4){hit=true;hitM=o;break}}
-   if(hit){m.cand=false;if(hitM&&hitM.key===m.key&&!isNpc(m.id))hitM.L.push(m.id);continue}m.L.length=0;ACC[na++]=m}
+   if(hit){m.cand=false;if(hitM&&hitM.key===m.key&&m.d!==BAUZ&&!isNpc(m.id))hitM.L.push(m.id);continue}m.L.length=0;ACC[na++]=m}
   for(const m of MKL){const show=m.cand;
    if(show){const x=Math.round(m.px*2)/2,y=Math.round(m.py*2)/2;if(x!==m.lx||y!==m.ly||sc!==m.ls){m.lx=x;m.ly=y;m.ls=sc;m.el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+sc.toFixed(3)+')'}}
    const zz=show?m.L.length+1:1;if(zz!==m.zahl){m.zahl=zz;m.n.hidden=zz<2;m.n.textContent=zz}
