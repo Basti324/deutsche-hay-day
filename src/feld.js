@@ -1,4 +1,4 @@
-/* ===== FELD: für jede Stufe ein eigenes Aussehen (24.12.2026, vorerst nur im Testhof) =====
+/* ===== FELD: für jede Stufe ein eigenes Aussehen (24.12.2026) =====
    1 Acker mit Pflöcken und Schnur, 2 Bretterrahmen, 3 weißer Lattenzaun mit grünen Pfosten, 4 Feldsteinmauer mit Blumen und Vogelscheuche, 5 Klinkermauer mit Sandstein, Pumpe und Wasserrohren.
    Aufruf aus world.js: FELD.bau(X,Breite,Tiefe,Frucht,Stufe,Baukasten) und FELD.baustelle(B,nächste Stufe,Breite,Tiefe,Baukasten). Maße: Pflanzen stehen auf y=.36 und reichen bis 1,75 von der Mitte. */
 const FELD=(()=>{
@@ -23,7 +23,7 @@ const FELD=(()=>{
   tufts(B,-w/2+.05,-w/2+.3,-d/2+.2,d/2-.2,5,3,.2,.36);tufts(B,w/2-.3,w/2-.05,-d/2+.2,d/2-.2,5,4,.2,.36);tufts(B,-w/2+.2,w/2-.9,d/2-.18,d/2-.02,4,5,.18,.3);
   B.box(.05,.7,.05,C.wd2,w/2-.5,0,d/2+.02,0,1);B.boxC(.42,.28,.035,C.wd,w/2-.5,.68,d/2+.05,-.2,0,.05,1.02,.01);if(mk)B.sub(w/2-.5,.68,d/2+.075,0,b=>mk(b))}
 
- /* 2: Bretterrahmen, so sahen bisher alle Felder aus */
+ /* 2: Bretterrahmen */
  function brett(b,C,L,s){b.box(L,.36,.14,C.wd2,0,0,-.07,0,1.05,.03);b.box(.2,.46,.2,C.wd2,-L/2+.07,0,-.07,0,.95,.04)}
  function s2(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,1);seiten(B,w,d,(b,L,s)=>brett(b,C,L,s));schild(B,C,w/2-.35,d/2+.12,mk)}
 

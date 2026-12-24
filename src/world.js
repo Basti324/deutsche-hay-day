@@ -1201,18 +1201,13 @@ diffuseColor.rgb*=col;`);
    boards(B,-2.6,2.6,.8,2,4,42);nettles(B,-w/2-.6,w/2+.6,-1,1.4,6,43);B.box(.7,.25,.5,C.wd,-w/2-.6,0,.6,.5,[.8,.7,.6],.03)}
   X.h=L>=5?4.4:3;xR(X,0,0,w+.4,1.4);xC(X,-w/2-.6,.6,.5);xAO(X,0,0,w+.6,1.8,.55);xDirt(X,0,.4,6,3.4,.45)}
  /* ---------- VERSCHIEBBARE OBJEKTE (lokal, Größe w×d unverdreht) ---------- */
- // FELD: Hochbeet mit Holzrahmen, Furchen und Sortenschild (Pflanzen kommen als Instanzen dazu)
+ // FELD: Aussehen je Stufe steht in feld.js, die Pflanzen kommen als Instanzen dazu
  // Sortenschild: kleines Bild der Sorte vorn auf dem Brett
  const CROP_MARK={mais:b=>{b.orb(.05,C.st,0,.03,0,1,2,.5,[1.15,.92,.3],9);for(const q of[-1,1])b.boxC(.03,.17,.014,C.lf,q*.05,-.02,.008,0,0,-q*.35,[.8,1.05,.55],.006)},
   weizen:b=>{b.boxC(.022,.26,.014,C.st,0,-.02,0,0,0,0,[1,.82,.4],.005);for(let i=0;i<4;i++)for(const q of[-1,1])b.orb(.03,C.st,q*.034,.02+i*.036,.004,.8,1.25,.5,[1.15,.92,.42],6);b.orb(.03,C.st,0,.165,.004,.75,1.3,.5,[1.2,.98,.46],6)},
   moehre:b=>{b.cylC(.055,.008,.2,C.rd,0,-.05,0,0,0,0,9,TI.orange);for(let i=-1;i<2;i++)b.boxC(.02,.11,.014,C.lf,i*.03,.1,0,0,0,-i*.4,[.8,1.05,.6],.006)},
   kartoffel:b=>{b.orb(.09,C.wd,-.03,-.015,0,1.2,.9,.35,[1.35,1.05,.72],10);b.orb(.06,C.wd,.09,-.05,.012,1.1,.9,.4,[1.22,.94,.62],9);for(const[x,y]of[[-.07,.01],[-.01,-.04],[0,.03]])b.orb(.009,C.dk,x,y,.03,1,1,.5,.8,5)},
   gruenkohl:b=>{for(let i=0;i<7;i++){const a=i*.9;b.orb(.055,C.lf,Math.cos(a)*.07,.02+Math.sin(a)*.055,0,1,1,.4,i%2?[.6,.95,.7]:[.7,1.1,.75],7)}b.orb(.06,C.lf,0,.02,.012,1,1,.45,[.95,1.3,.85],7);b.boxC(.03,.09,.02,C.st,0,-.09,0,0,0,0,[.85,1,.6],.006)}};
- function bFeld(X,w,d,crop){const B=X.B,hw=w/2,hd=d/2,k=w/4.4;for(const z of[-hd+.07,hd-.07])B.box(w,.36,.14,C.wd2,0,0,z,0,1.05,.03);for(const x of[-hw+.07,hw-.07])B.box(.14,.36,d-.28,C.wd2,x,0,0,0,1.05,.03);
-  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])B.box(.2,.46,.2,C.wd2,a*(hw-.07),0,b*(hd-.07),0,.95,.04);
-  B.box(w-.26,.26,d-.26,C.so,0,0,0,0,.92,.04);for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-.5,C.so,(-1.6+i*.8)*k,.28,0,0,0,0,i%2?1.02:.96,.06);
-  B.box(.07,.8,.07,C.wd2,hw-.35,0,hd+.12,0,1);B.boxC(.5,.36,.04,C.wd,hw-.35,.78,hd+.14,-.25,0,0,1.1,.02);const mk=CROP_MARK[crop];if(mk)B.sub(hw-.35,.785,hd+.172,0,mk);
-  X.h=1;xR(X,0,0,w,d);xDirt(X,0,0,w+.8,d+.8,.5,.7);xAO(X,0,0,w+.3,d+.3,.35,.5)}
  // Zaun (lokal, zusammengefasst): Pfosten, Riegel/Bretter, optional Staketen
  function fenceL(B,x0,z0,x1,z1,o={}){const L=Math.hypot(x1-x0,z1-z0);if(L<.05)return;const n=Math.max(1,Math.round(L/(o.step||1.6))),ang=Math.atan2(-(z1-z0),x1-x0),h=o.h||1.05,mx=(x0+x1)/2,mz=(z0+z1)/2;
   for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;B.box(.15,h,.15,C.wd2,x,0,z,ang,o.pt||1.1);if(!o.flat)B.g(new THREE.SphereGeometry(.09,6,3),C.wd2,x,h,z,0,0,0,1,.55,1,o.pt||1.1)}
@@ -2273,7 +2268,7 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'?(o.crop?'|'+o.crop:'')+(GAME.admin?'|s'+starsOf(o):''):'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'?(o.crop?'|'+o.crop:'')+'|s'+starsOf(o):'')}
  const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
@@ -2281,7 +2276,7 @@ diffuseColor.rgb*=col;`);
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'ladestelle':X.B.sp=1;GROSS.haus(X,{ruine:1,bau:2}[geoState(o)]||3,{...WKIT(),xR,xAO,xDirt,xPool,efeu,unkraut,stamm,bund,leiter,ziegelKuebel,pflock,wimpelSeil,richtkranz,LAUB,flor,pflaster,kranz});break;
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
-   case'feld':if(GAME.admin)FELD.bau(X,w0,d0,o.crop||k.split(':')[1],starsOf(o),FKIT());else bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
+   case'feld':FELD.bau(X,w0,d0,o.crop||k.split(':')[1],starsOf(o),FKIT());break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
    case'hof_heinz':bHofHeinz(X);break;case'rathaus':bRathaus(X);break;case'baeckerei':bBaeckerei(X,projOpen('baeckerei'));break;case'kneipe':bKneipe(X,projOpen('kneipe'));break;
    case'schule':bSchule(X);break;case'haus_alfons':bAlfons(X);break;case'schuetzenplatz':bSchuetzen(X);break;
@@ -2339,7 +2334,7 @@ diffuseColor.rgb*=col;`);
   const bau=st==='bau',up=!bau&&imAusbau(o);
   if(bau&&!R.scaf&&!EIGEN[o.type]){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
-  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);if(o.type==='feld'&&GAME.admin)FELD.baustelle(B,Math.min(5,starsOf(o)+1),w0,d0,FKIT());else rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
+  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);if(o.type==='feld')FELD.baustelle(B,Math.min(5,starsOf(o)+1),w0,d0,FKIT());else rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}

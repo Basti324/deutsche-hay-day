@@ -1,4 +1,4 @@
-// Prüft die Geschichte im Neuen Anfang (Level 2 bis 11). Baukasten wie in game_logic.js
+// Prüft die Geschichte im Neuen Anfang (Level 1 bis 20). Baukasten wie in game_logic.js
 // Logik-Test für GAME ohne Browser: node test/game_logic.js
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
@@ -43,20 +43,23 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 (async()=>{
  // Geht beim Arbeiten etwas schief, kommt die Energie zurück und das Feld bleibt reif
  {const E=boot(makeStore());await E.GAME.init();const G=E.GAME,S=G.S,err=console.error;G.dev.sowAll('weizen');G.dev.ripeAll();const f=G.objects().find(o=>o.type==='feld'&&o.state==='ok'),e0=S.energy;E.WORLD.feldRand=()=>({von:[0,0],nach:[1,0],yaw:0});E.WORLD.feldStart=()=>{throw new Error('Probe')};console.error=()=>{};G.enqueue(f.id,'ernten');await drain(E);console.error=err;ok(S.energy>=e0&&S.energy<e0+1&&S.obj[f.id].crop==='weizen'&&!S.vor,'Arbeit misslungen: Energie zurück ('+r1(e0)+' → '+r1(S.energy)+'), Feld noch reif')}
- // Neue Geschichte „Nur übers Wochenende“: Level 2 bis 10 laufen in der richtigen Reihenfolge durch, und jeder kommt erst, wenn er dran ist
- {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,s=G.S;s.tut={i:999,p:null,v:3};G.update(.6);const folge=[],da={},FI={dorf:'dorf',angeln:'angeln',backen:'backen',verkauf:'stand',hund:'hund'};let leer=0,alt='';
+ // Neue Geschichte „Nur übers Wochenende“: Level 1 bis 20 laufen in der richtigen Reihenfolge durch, und jeder kommt erst, wenn er dran ist
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,s=G.S;s.tut={i:999,p:null,v:3,h:9};G.update(.6);const folge=[],da={},FI={dorf:'dorf',angeln:'angeln',backen:'backen',verkauf:'stand',hund:'hund'};let leer=0,alt='';
   const kennt=()=>{for(const n of G.npcs())if(!n.fremd&&!da[n.id])da[n.id]=[s.lv,folge[folge.length-1]||'']};
   // höchstens einmal je Level versuchen, sonst dreht sich der Prüflauf im Kreis
   const versucht={},kauf=k=>{if(versucht[k+s.lv])return;versucht[k+s.lv]=1;s.coins=9999;s.inv={holz:40,stein:20};const r=buyAt(E1,k);if(!r||!r.ok)console.log('    nicht gekauft (Level '+s.lv+'):',k,r&&r.msg)};
   const tun=g=>{for(const k in g||{}){const v=g[k];if(k==='seit'||k==='count')for(const x in v)s.stats[x]=(s.stats[x]||0)+v[x];else if(k==='repaired'){s.obj[v]=s.obj[v]||{};G.dev.repairAll()}else if(k==='bought')kauf(v);
-    else if(k==='tiere'){let o=G.objects().find(q=>q.type===v);if(!o){kauf(v);o=G.objects().find(q=>q.type===v)}s.coins=9999;G.buyTier({huehner:'t_huhn',schweine:'t_schwein',kuehe:'t_kuh'}[v],o.id)}else if(k==='weg')s.wild.weg.push(v);else if(k==='project')s.proj[v]={...(s.proj[v]||{}),st:'done'};else if(k==='first'){for(const x of[v,FI[v]])s.stats[x]=(s.stats[x]||0)+1;if(v==='hund'&&!s.hund)G.hund({k:'dackel',s:'m',n:'Test'})}}};
+    else if(k==='tiere'){let o=G.objects().find(q=>q.type===v);if(!o){kauf(v);o=G.objects().find(q=>q.type===v)}s.coins=9999;G.buyTier({huehner:'t_huhn',schweine:'t_schwein',kuehe:'t_kuh'}[v],o.id)}else if(k==='weg')s.wild.weg.push(v);else if(k==='project')s.proj[v]={...(s.proj[v]||{}),st:'done'};else if(k==='stufe'){for(const x in v)s.obj[x].stars=v[x]}
+    else if(k==='invest'||k==='invests'){const L=k==='invest'?[v]:Object.keys(E1.STORY.invests).slice(0,v);for(const id of L)s.invest[id]=Object.assign(s.invest[id]||{},{st:'done'})}
+    else if(k==='unlocked'){if(v==='kandidatur')G.electionRun();else if(v==='wahlkampf')G.electionPick(G.election().options.slice(0,2).map(o=>o.id));else if(v==='wahlabend'){for(const n of G.npcs())G.dev.hearts(n.id,10);s.trust=95;G.dev.campaignEnd();G.update(.6);G.electionVote()}}
+    else if(k==='first'){for(const x of[v,FI[v]])s.stats[x]=(s.stats[x]||0)+1;if(v==='hund'&&!s.hund)G.hund({k:'dackel',s:'m',n:'Test'})}}};
   const lauf=async()=>{for(let i=0;i<400&&leer<14;i++){while(E1.CORE.time().h<9||E1.CORE.time().h>18)E1.CORE.offset+=60e3;G.update(.6);await sleep(1);const o=G.story().open;if(o){folge.push(o);kennt();G.sceneDone(o);leer=0;continue}const tk=s.story.task;if(tk&&!tk.done&&!(tk.goal.bought&&versucht[tk.goal.bought+s.lv]&&!G.objects().some(o=>o.key===tk.goal.bought||o.type===tk.goal.bought))){tun(tk.goal);leer=tk.scene===alt?leer+1:0;alt=tk.scene}else if(++leer===6)E1.CORE.offset+=150e3;for(const q of folge){const sc=E1.STORY.scenes.find(x=>x.id===q);if(sc&&sc.side&&sc.task&&!sc._ok){sc._ok=1;tun(sc.task.goal);leer=0}}
     if(process.env.SPUR&&i%20===0)console.log(i,s.lv,o,JSON.stringify(tk))}};
-  for(let l=1;l<=11;l++){if(l>1)G.dev.setLevel(l);leer=0;await lauf()}
+  for(let l=1;l<=20;l++){if(l>1)G.dev.setLevel(l);leer=0;await lauf()}
   // Niemand redet, bevor man ihn kennengelernt hat
   const erst=E1.STORY.kennt,zuFrueh=[];folge.forEach((q,i)=>{const sc=E1.STORY.scenes.find(x=>x.id===q);for(const l of sc&&(sc.linesWild||sc.lines)||[])if(erst[l.who]&&folge.indexOf(erst[l.who])>i)zuFrueh.push(q+':'+l.who)});ok(!zuFrueh.length,'niemand redet zu früh'+(zuFrueh.length?': '+zuFrueh.join(' '):''));
-  const pos=x=>folge.indexOf(x),soll=['n2_zettel','n2_stumpf','n2_stall','n2_huehner','n3_bruecke','n3_haelt','n3_forellen','n3_platz','n3_still','n4_weizen','n4_klappe','n4_mehl','n4_verkehr','n5_jaulen','n5_bleibt','n5_mauern','n6_broetchen','n6_glas','n7_speck','n8_linde','n8_stuhl','n10_schild','k6_ruecktritt'];
-  ok(soll.every((x,i)=>pos(x)>=0&&(!i||pos(x)>pos(soll[i-1]))),'Geschichte bis Level 11 in der richtigen Reihenfolge ('+folge.length+' Szenen)'+(soll.every(x=>pos(x)>=0)?'':', fehlt: '+soll.filter(x=>pos(x)<0)));if(process.env.SPUR)console.log(folge.join(' '));
+  const pos=x=>folge.indexOf(x),soll=['n2_zettel','n2_stumpf','n2_stall','n2_huehner','n3_bruecke','n3_haelt','n3_forellen','n3_platz','n3_still','n4_weizen','n4_klappe','n4_mehl','n4_verkehr','n5_jaulen','n5_bleibt','n5_mauern','n6_broetchen','n6_glas','n7_speck','n8_linde','n8_stuhl','n10_schild','k6_ruecktritt','k6_gegner','k6_wahlabend','k6_sieg','k7_plan'];
+  ok(soll.every((x,i)=>pos(x)>=0&&(!i||pos(x)>pos(soll[i-1]))),'Geschichte bis Level 20 in der richtigen Reihenfolge ('+folge.length+' Szenen)'+(soll.every(x=>pos(x)>=0)?'':', fehlt: '+soll.filter(x=>pos(x)<0)));if(process.env.SPUR)console.log(folge.join(' '));
   ok(da.jupp[0]===3&&da.aenne[0]===4&&da.marlies[0]===6&&da.alfons[0]===10,'kennengelernt: '+Object.entries(da).map(([k,v])=>k+' Level '+v[0]).join(', '))}
 
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
