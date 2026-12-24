@@ -1227,7 +1227,7 @@ diffuseColor.rgb*=col;`);
  // Der Stall schaut immer nach vorn (Süden, zur Kamera). Das Tor sitzt rechts (g=0) oder gespiegelt links (g=2)
  function spiegeln(g){g.scale(-1,1,1);const n=g.attributes.position.count;for(const k in g.attributes){const A=g.attributes[k],m=A.itemSize,a=A.array;for(let i=0;i<n;i+=3)for(let q=0;q<m;q++){const t=a[(i+1)*m+q];a[(i+1)*m+q]=a[(i+2)*m+q];a[(i+2)*m+q]=t}}return g}
  function penBuild(X,w,d,g,gz,fn,L=1){const mir=g===2,odd=false,W=w,D=d,P=(x,z)=>[mir?-x:x,z];
-  const Y=newX();fn(Y,W,D,gz,L);for(const[k,src]of[['B',Y.B],['T',Y.T],['K',Y.K],['P',Y.P]]){if(!src||!src.list.length)continue;const geo=src.geo();if(mir)spiegeln(geo);(k==='B'?X.B:k==='T'?XT(X):k==='K'?XK(X):XP(X)).list.push(geo)}
+  const Y=newX();fn(Y,W,D,gz,L);if(FUTTER.an())FUTTER.trog(Y,fn===dKuehe?'kuehe':fn===dSchweine?'schweine':fn===dTrueffel?'trueffel':'huehner',W,D,L);for(const[k,src]of[['B',Y.B],['T',Y.T],['K',Y.K],['P',Y.P]]){if(!src||!src.list.length)continue;const geo=src.geo();if(mir)spiegeln(geo);(k==='B'?X.B:k==='T'?XT(X):k==='K'?XK(X):XP(X)).list.push(geo)}
   const RR=r=>{const[x,z]=P(r.x,r.z);return r.t===1||r.c?{...r,x,z}:{...r,x,z,w:odd?r.d:r.w,d:odd?r.w:r.d}},F=Y.fx,Z=X.fx;
   for(const r of F.blk)Z.blk.push(RR(r));for(const r of F.ao)Z.ao.push(RR(r));for(const r of F.dirt)Z.dirt.push(RR(r));
   for(const p of F.pools){const[x,z]=P(p.x,p.z);Z.pools.push({...p,x,z})}for(const p of F.lamps){const[x,z]=P(p.x,p.z);Z.lamps.push({...p,x,z})}
@@ -1303,7 +1303,7 @@ diffuseColor.rgb*=col;`);
   if(L>=5){B.box(.6,.55,.6,C.wh,cx,2.42,cz,0,TI.cream,.03);for(const q of[-1,1]){B.box(.28,.3,.05,C.dk,cx,2.55,cz+q*.3,0,.5);B.box(.05,.3,.28,C.dk,cx+q*.3,2.55,cz,0,.5)}B.g(new THREE.ConeGeometry(.56,.5,4),C.rf,cx,3.2,cz,0,Math.PI/4,0,1,1,1,[.95,.9,.88]);B.cyl(.02,.02,.4,C.dk,cx,3.4,cz,6,.7);B.blob(.12,C.st,cx,3.86,cz,1.25,1,.45,[1.3,.92,.25],.15,2,2);B.boxC(.05,.22,.2,C.st,cx-.16,3.95,cz,.4,Math.PI/2,0,[1.3,.92,.25],.02);B.orb(.055,C.st,cx+.13,3.98,cz,1,1,.6,[1.3,.92,.25],8);nest(1)}
   B=Bo});
   // Futtertrog mit Dächlein, Wasserglocke, Sitzstange, Körnerstreu, Federn
-  B.sub(hw-1.4,0,hd-.75,0,b=>{for(const q of[-1,1])b.box(.06,.5,.36,C.wd2,q*.68,0,0,0,1,.01);b.box(1.36,.05,.3,C.wd,0,.08,0,0,1.05);for(const q of[-1,1])b.boxC(1.36,.16,.035,C.wd,0,.16,q*.16,q*.35,0,0,[1.1,.95,.78],.01);b.box(1.3,.05,.26,C.st,0,.13,0,0,[1.1,.92,.5]);for(let i=0;i<9;i++)b.boxC(.012,.26,.012,C.dk,-.6+i*.15,.33,.13,-.4,0,0,.8);if(L>=2)for(const q of[-1,1])b.boxC(1.5,.035,.3,C.rf,0,.52,q*.12,q*.5,0,0,[.95,.9,.88],.01)});
+  B.sub(hw-1.4,0,hd-.75,0,b=>{for(const q of[-1,1])b.box(.06,.5,.36,C.wd2,q*.68,0,0,0,1,.01);b.box(1.36,.05,.3,C.wd,0,.08,0,0,1.05);for(const q of[-1,1])b.boxC(1.36,.16,.035,C.wd,0,.16,q*.16,q*.35,0,0,[1.1,.95,.78],.01);if(!FUTTER.an())b.box(1.3,.05,.26,C.st,0,.13,0,0,[1.1,.92,.5]);for(let i=0;i<9;i++)b.boxC(.012,.26,.012,C.dk,-.6+i*.15,.33,.13,-.4,0,0,.8);if(L>=2)for(const q of[-1,1])b.boxC(1.5,.035,.3,C.rf,0,.52,q*.12,q*.5,0,0,[.95,.9,.88],.01)});
   B.cyl(.27,.3,.09,C.rd,-hw+.8,0,hd-.8,18,[1,.9,.9]);B.cyl(.235,.235,.02,C.sn,-hw+.8,.085,hd-.8,18,[.45,.72,.92]);B.cyl(.15,.18,.34,C.wh,-hw+.8,.08,hd-.8,16,[.92,.95,.98]);B.orb(.15,C.rd,-hw+.8,.42,hd-.8,1,.5,1,1,12);B.g(new THREE.TorusGeometry(.07,.014,6,12,Math.PI),C.dk,-hw+.8,.48,hd-.8);
   for(const q of[-1,1])B.cyl(.045,.055,.62,C.wd2,q*.55-.7,0,hd-1.35,8,1);B.cylC(.04,.04,1.3,C.wd,-.7,.62,hd-1.35,0,0,Math.PI/2,8,[1.15,1,.8]);
   seed(17);for(let i=0;i<46;i++)B.orb(.02,C.st,hw-1.4+(rnd()-.5)*2.4,.015,hd-1.5+(rnd()-.5)*1.5,1,.6,1,[1.2,.98,.45],5);for(let i=0;i<9;i++)B.boxC(.12,.008,.035,C.wh,-hw+1+rnd()*(W-2),.02,.2+rnd()*(hd-.9),0,rnd()*3,.05,i%3?1:[.85,.6,.4]);
@@ -1427,7 +1427,7 @@ diffuseColor.rgb*=col;`);
   const mx=-hw+2.35,mz=hd-1.85;B.orb(1.35,C.so,mx,.0,mz,1.3,.05,1,[.62,.5,.42],14);B.orb(1.05,C.so,mx+.1,.036,mz,1.25,.04,.95,[.46,.36,.3],12);B.orb(.45,C.so,mx-.4,.067,mz-.2,1.4,.03,1,[.4,.31,.26],10);
   seed(5);for(let i=0;i<8;i++){const a=i*.8,r=1.45+rnd()*.4;B.orb(.12+rnd()*.1,C.so,mx+Math.cos(a)*r*1.25,.03,mz+Math.sin(a)*r,1,.3,1,[.6,.48,.4],6)}
   // Trog und Heu
-  const tz=L>=5?-hd+2.55:-hd+.9;B.box(1.6,.32,.5,C.wd,hw-1.25,0,tz,0,[1.05,.9,.75],.04);B.box(1.4,.06,.34,C.so,hw-1.25,.3,tz,0,[.8,.65,.45]);B.cylC(.5,.5,.9,C.st,TUN.an()?hw-.95:hw-1,.5,TUN.an()?hd-3.15:hd-1,Math.PI/2,.5,0,12,[1.02,.9,.6]);
+  const tz=L>=5?-hd+2.55:-hd+.9;B.box(1.6,.32,.5,C.wd,hw-1.25,0,tz,0,[1.05,.9,.75],.04);if(FUTTER.an())B.box(1.42,.03,.36,C.sn,hw-1.25,.3,tz,0,SEA==='winter'?[1.05,1.2,1.35]:[.42,.72,.92]);else B.box(1.4,.06,.34,C.so,hw-1.25,.3,tz,0,[.8,.65,.45]);B.cylC(.5,.5,.9,C.st,TUN.an()?hw-.95:hw-1,.5,FUTTER.an()?hd-3.95:TUN.an()?hd-3.15:hd-1,Math.PI/2,.5,0,12,[1.02,.9,.6]);
   if(L>=4){B.box(.66,.14,.18,C.wd2,cx-.85,.8,fz+.14,0,1,.02);for(let i=0;i<4;i++){const f=flor(i+1);B.orb(.07,C.lf,cx-1.06+i*.14,.98,fz+.15,1,.8,1,LAUB(),5);B.orb(.05,f[0],cx-1.06+i*.14,1.05,fz+.18,1,1,1,f[1],5)}
   for(let i=0;i<5;i++)B.blob(.22-i*.02,EFEUP(i),cx+sw/2-.05+Math.sin(i*2)*.08,.3+i*.36,cz+sd/2+.06,1,.95,.55,EFEU(i),.24,i+31,0);}
   if(L>=2){const lx=cx+sw/2-.35;lantern(B,lx,1.45,cz+sd/2+.3);B.box(.1,.1,.34,C.dk,lx,1.95,cz+sd/2+.16);Y.fx.lamps.push({x:lx,y:1.6,z:cz+sd/2+.4})}xPool(Y,cx+1.15,cz+sd/2+1.3,2.2,.7);
@@ -1435,7 +1435,7 @@ diffuseColor.rgb*=col;`);
   if(L>=5);else if(SEA==='herbst'){kuerbis(B,hw-.7,-hd+1.75,.26);kuerbis(B,hw-1.2,-hd+1.95,.19)}else if(SEA==='winter'){B.box(.8,.44,.5,C.st,hw-.8,0,-hd+1.85,.2,[1.05,.95,.6],.06)}else for(let i=0;i<3;i++){B.orb(.15,C.lf,hw-.65-i*.3,.12,-hd+1.75+(i%2)*.2,1.1,.85,1.1,SEA==='sommer'?[.9,1.15,.7]:[1.2,1.25,.85],7)}
   B.kahl=[-hw+2.35,hd-1.85,2.05,1.6];tufts(B,-hw+.4,hw-.4,-hd+.4,hd-.4,12,71,.3,.6);B.kahl=null;   // in der Suhle wächst nichts
   Y.h=3.3;xR(Y,0,0,W+.3,D+.3);xDirt(Y,0,0,W-.3,D-.3,.95,.5);xAO(Y,cx,cz,sw+.5,sd+.5,.6);
-  Y.fx.pen={mud:{x:mx,z:mz,r:1.5},house:{x:cx,z:cz,w:sw+.2,d:sd+.2},x0:-hw+.5,x1:hw-.5,z0:cz+sd/2+.35,z1:hd-.5,sleep:[[cx-.9,cz+sd/2+.55],[cx-.1,cz+sd/2+.6],[cx+.7,cz+sd/2+.55],[cx-.5,cz+sd/2+1.2],[cx+.3,cz+sd/2+1.25],[cx+1.1,cz+sd/2+1.2]],hin:[[hw-1.75,tz,.35],[hw-.8,tz,.35],TUN.an()?[hw-.95,hd-3.15,.55]:[hw-1,hd-1,.55],[hw-.8,gz-.55,.45],...(TUN.an()?[[TUN.KAMMER[0],TUN.KAMMER[1],.62]]:[])].concat(Y.anb?[[Y.anb[0],Y.anb[1],1.2]]:[])}}
+  Y.fx.pen={mud:{x:mx,z:mz,r:1.5},house:{x:cx,z:cz,w:sw+.2,d:sd+.2},x0:-hw+.5,x1:hw-.5,z0:cz+sd/2+.35,z1:hd-.5,sleep:[[cx-.9,cz+sd/2+.55],[cx-.1,cz+sd/2+.6],[cx+.7,cz+sd/2+.55],[cx-.5,cz+sd/2+1.2],[cx+.3,cz+sd/2+1.25],[cx+1.1,cz+sd/2+1.2]],hin:[[hw-1.75,tz,.35],[hw-.8,tz,.35],TUN.an()?[hw-.95,hd-(FUTTER.an()?3.95:3.15),.55]:[hw-1,hd-1,.55],[hw-.8,gz-.55,.45],...(TUN.an()?[[TUN.KAMMER[0],TUN.KAMMER[1],.62]]:[])].concat(Y.anb?[[Y.anb[0],Y.anb[1],1.2]]:[])}}
  // TRÜFFELSCHWEIN-GEHEGE: Flechtzaun, Waldboden mit Laub, großer Baumstumpf mit Wurzeln, Unterschlupf
  function dTrueffel(Y,W,D,gz,L=1){const Bo=Y.B,LV=L;let B=Bo;const hw=W/2,hd=D/2,wv=[1.1,.92,.68];
   // Flechtzaun
@@ -1472,7 +1472,7 @@ diffuseColor.rgb*=col;`);
   for(const q of[-1,1])if(L>=2){const z=gz+q*.85;B.cyl(.075,.09,2.05,C.wd2,hw,0,z,9,1);B.orb(.1,C.wd2,hw,.02,z,1.3,.6,1.3,.9,8)}
   if(L>=2){for(let i=0;i<9;i++){const u=i/8,a=Math.PI*u;B.boxC(.1,.12,.32,C.wd2,hw,2.02+Math.sin(a)*.42,gz-.85+u*1.7,-Math.cos(a)*.62,0,0,1.05,.03)}B.sub(hw+.08,2.02,gz,Math.PI/2,b=>{b.cylC(.03,.03,.3,C.dk,0,.27,0,0,0,0,5,.7);b.cylC(.27,.27,.06,C.wd,0,0,0,Math.PI/2,0,0,18,[1.1,.95,.75]);b.blob(.15,C.st,0,0,.05,1.15,.95,.5,L>=3?[1.4,1,.25]:[.7,.52,.35],.3,3,2)});for(const q of[-1,1])efeu(B,hw,.15,L>=3?2.1:1.4,gz+q*.85+.02,q+3,L>=3)
    const tx=-hw+.62,tz=.55;for(const u of[-1,1])for(const q of[-1,1])B.boxC(.06,1.35,.06,C.wd2,tx+q*.24,.67,tz+u*.62,0,0,-q*.12,1,.01);for(const y of[.42,.86,1.24]){B.box(.62-y*.14,.05,1.4,C.wd,tx,y,tz,0,[1.08,.94,.74],.01);for(let i=0;i<6;i++)B.blob(.085+(i%2)*.02,C.dk,tx+((i%2)-.5)*.18,y+.12,tz-.52+i*.21,1,.85,1,[1.6,1.2,.95],.35,i+y*9|0,1)}for(const q of[-1,1])B.boxC(.42,.04,1.6,C.wd2,tx+q*.16,1.52,tz,0,0,-q*.5,[1.05,.9,.72],.01);
-   B.sub(1.9,0,hd-.55,0,b=>{for(const q of[-1,1])b.cylC(.17,.17,.08,C.wd2,q*.55,.17,0,0,0,Math.PI/2,10,1);b.cylC(.19,.19,1.1,C.wd2,0,.2,0,0,0,Math.PI/2,12,[1,.9,.8]);b.box(1,.06,.24,C.dk,0,.33,0,0,.5);for(let i=0;i<14;i++){b.orb(.045,C.st,-.44+i*.068,.41,(i%3-1)*.06,1.35,1,1,[.95,.62,.25],7);b.orb(.03,C.wd2,-.48+i*.068,.42,(i%3-1)*.06,.8,1.1,1.1,1,6)}});
+   if(!FUTTER.an())B.sub(1.9,0,hd-.55,0,b=>{for(const q of[-1,1])b.cylC(.17,.17,.08,C.wd2,q*.55,.17,0,0,0,Math.PI/2,10,1);b.cylC(.19,.19,1.1,C.wd2,0,.2,0,0,0,Math.PI/2,12,[1,.9,.8]);b.box(1,.06,.24,C.dk,0,.33,0,0,.5);for(let i=0;i<14;i++){b.orb(.045,C.st,-.44+i*.068,.41,(i%3-1)*.06,1.35,1,1,[.95,.62,.25],7);b.orb(.03,C.wd2,-.48+i*.068,.42,(i%3-1)*.06,.8,1.1,1.1,1,6)}});
    if(SEA!=='winter')for(let i=0;i<11;i++){const a=i*.571,x=-.9+Math.cos(a)*.72,z=hd-1.05+Math.sin(a)*.5,h=.08+(i%3)*.035;B.cyl(.022,.03,h,C.wh,x,0,z,7,TI.cream);B.g(new THREE.SphereGeometry(.065+(i%2)*.02,10,5,0,6.283,0,1.5),i%4?C.wd:C.rd,x,h-.01,z,0,0,0,1,.75,1,i%4?[1.25,1,.72]:1)}}
   if(L>=3){const mx=.9,mz=1.55;B.cyl(.92,.95,.03,C.so,mx,0,mz,24,[.62,.5,.42]);B.cyl(.8,.8,.012,SEA==='winter'?C.sn:C.so,mx,.03,mz,24,SEA==='winter'?[1.05,1.2,1.35]:[.95,.76,.6]);for(let i=0;i<(SEA==='winter'?0:3);i++)B.g(new THREE.TorusGeometry(.16+i*.17,.018,6,22),C.so,mx-.12,.045,mz+.05,Math.PI/2,0,0,1,1,1,[1.25,1.02,.82]);for(let i=0;i<17;i++){const a=i*.3696;B.orb(.15,C.sn,mx+Math.cos(a)*.98,.05,mz+Math.sin(a)*.98,1.15,.7,1,[[.95,.93,.88],[.8,.79,.76],[1,.96,.86]][i%3],9)}
    B.sub(-1.35,0,hd-.62,0,b=>{for(const q of[-1,1])for(const u of[-1,1])b.box(.07,u<0?1.75:1.55,.07,C.wd2,q*.62,0,u*.24,0,1,.01);b.box(1.36,.07,.56,C.wd,0,.62,0,0,[1.1,.96,.76],.01);for(let i=0;i<8;i++)b.boxC(.175,.04,.8,i%2?C.wh:C.gn,-.62+i*.177,1.7,0,.25,0,0,i%2?TI.cream:[1.1,1.25,1.1],.01);for(let k=0;k<3;k++){b.cyl(.15,.11,.13,C.wd,-.42+k*.42,.69,0,12,[1.15,.95,.65]);for(let i=0;i<4;i++)b.blob(.07,C.dk,-.42+k*.42+(i%2-.5)*.11,.86,((i>>1)-.5)*.11,1,.9,1,k===1?[3.4,2.4,.8]:[1.6,1.2,.95],.35,i+k*3,1)}});
@@ -2208,8 +2208,8 @@ diffuseColor.rgb*=col;`);
     Wald-Objekte, Brett und Wegweiser sind unveränderlich und stecken in den Kacheln. */
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
-  ofen:[4.6,4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1},EIGEN={hundehuette:HUETTE},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9]};
+  ofen:[4.6,4],futtermuehle:[5,4.4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1},EIGEN={hundehuette:HUETTE},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9],futtermuehle:[4.4,3.6,4.3]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -2276,10 +2276,10 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):o.type==='feld'&&o.crop?'|'+o.crop:'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'&&o.crop?'|'+o.crop:'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
-  switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
+  switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu});break;case'stand':bStand(X,R,starsOf(o));break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
    case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
@@ -2312,7 +2312,7 @@ diffuseColor.rgb*=col;`);
  function mkClipMat(){const m=mkMat('world',{noGlow:1,det:1});m.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),0)];m.clipShadows=true;return m}
  // Fertige Objekte werden je Kachel (30 m) und Material zu wenigen Meshes zusammengefasst (rebuildBatches);
  // eigene Meshes hat ein Objekt nur im Bau: Bodenplatte (Schnittebene) + Gerüst. Bis zum Schluss bleibt es beim Gerüst, dann steht das Gebäude auf einmal da (Staubwolke: 'ausbau').
- const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3},STEIN={haus:3,lager:5,ofen:1,brett:3};
+ const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3,futtermuehle:5},STEIN={futtermuehle:2,haus:3,lager:5,ofen:1,brett:3};
  // Als Schritte gebaut (yield): Beim Ausbau wird je Bild nur ein Schritt gerechnet, damit das Spiel nicht hakt
  function*geruestSchritte(B,R,o){const up=imAusbau(o),da=R.e.X.fx.pen&&R.e.X.fx.pen.house,gs=e=>['B','S','P'].map(k=>e.G[k]).filter(Boolean);let N=null,S=starsOf(o);
   if(up&&S<(VOLL[o.type]||0)){STPLUS=1;try{N=acquire(o)}finally{STPLUS=0}}try{if(N)yield;
@@ -2647,7 +2647,7 @@ diffuseColor.rgb*=col;`);
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');
-  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());
+  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());if(FUTTER.an())FUTTER.welt(WKIT());
   dyn('kiste',geoCrate(),M.base,12,'hof');dyn('ware',geoHeap(),M.base,12,'hof',true)}
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};

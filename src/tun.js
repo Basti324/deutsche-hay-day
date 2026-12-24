@@ -120,6 +120,7 @@ const TUN=(()=>{
  const kOrt=(k,x,z)=>[k.x+x*k.c+z*k.s,k.z-x*k.s+z*k.c];
  function zeig(o,v,fx){const J=fx.pen;if(!J||!J.tor)return;if(!J.ow){J.ow=o.w;J.od=o.d;J.ox=o.x;J.oz=o.z;J.yaw=(o.rot||0)*PI/2}const R=rahmenJ(J);
   if(!(TOR&&TOR.P.id===o.id)){const p=torAngel(R,J.torA);K.stell(o.type==='trueffel'?'torF':'tor',p[0],0,p[1],0,J.torA,0,1,torHoehe(o,v),1)}
+  if(FUTTER.an())FUTTER.zeig(o,v,R,K.stell);
   const mein=SZ&&SZ.o.id===o.id&&SZ.an;
   if(o.type==='huehner'&&fx.eggs&&!mein){const n=Math.min(6,v.ready|0);for(let i=0;i<n;i++){const e=fx.eggs[i];K.stell(eiArt(i),e[0],e[1],e[2],.5*Math.sin(i*2),i*1.3,.45*Math.cos(i*3),1,1,1)}}
   if(o.type==='schweine'){const k=kammerR(R);K.stell('kammer',k.x,0,k.z,0,k.yaw,0,1,1,1);if(!mein){const t=kOrt(k,k.h*(KB.w/2-.05),KB.d/2+.01);K.stell(k.h>0?'kammerU':'kammerT',t[0],.29,t[1],0,k.yaw,0,1,1,1)}}}
@@ -312,8 +313,8 @@ const TUN=(()=>{
  let TRG=null;   // was die Figur nach dem Auftritt noch hinausträgt
  const da=j=>{const q=GAME.queue;return!!(q&&q.includes(j)&&!j.cancel)};
  // Aufgabe beginnt: Platz suchen, Tier rufen. Liefert den Platz vor dem Tor (oder null = wie früher von außen)
- function plan(o,j){aus();const P=inn().PENS.find(q=>q.id===o.id),A=ART[o.type];if(!P||!A||!K||P.asleep||P.hidden||!P.info||!rahmen(P)||P.area!==WORLD.area)return null;const v=GAME.view(o.id)||{};
-  const S={o,j,P,A,t:0,phase:'hin',n:Math.max(1,v.ready|0),da0:Math.min(6,v.ready|0),fx:{eggs:WORLD.nest(o.id)}};if(o.type==='huehner'&&!S.fx.eggs)return null;
+ function plan(o,j){aus();const P=inn().PENS.find(q=>q.id===o.id),A=j.kind==='fuettern'?FUTTER.art(o,j):ART[o.type];if(!P||!A||!K||P.asleep||P.hidden||!P.info||!rahmen(P)||P.area!==WORLD.area)return null;const v=GAME.view(o.id)||{};
+  const S={o,j,P,A,t:0,phase:'hin',n:Math.max(1,v.ready|0),da0:Math.min(6,v.ready|0),fx:{eggs:WORLD.nest(o.id)}};if(o.type==='huehner'&&!S.fx.eggs||j.kind==='fuettern'&&!P.n)return null;
   if(o.type!=='schweine'&&o.type!=='huehner'&&!P.n)return null;S.ziel=A.plan(S);if(!S.ziel){loslassen(S);return null}S.sek=A.sek(S);{const k=kam(),y=S.ziel.yaw;S.q=S.ziel.q=-Math.cos(y)*k[0]+Math.sin(y)*k[1]<0?-1:1}SZ=S;return rahmen(P).vor}
  // Vor dem Tor angekommen: hineingehen, auf das Tier warten. false = abgebrochen
  async function rein(o,j,frei){if(BF&&BF.j===j)return bfStart(j);const S=SZ;if(!S||S.j!==j)return true;const m=CHARS.avatar.m,R=rahmen(S.P);if(!R){aus();return true}
@@ -321,9 +322,9 @@ const TUN=(()=>{
   S.phase='rein';S.zielAn=true;S.uh=uhr;const ok=await CHARS.avatarGo(o.area,S.ziel.x,S.ziel.z);if(SZ!==S||!da(j)||ok===false){if(SZ===S)aus();return false}
   await new Promise(r=>{S.warte=r});if(SZ!==S||!da(j)){if(SZ===S)aus();return false}
   const v=GAME.view(o.id)||{};S.n=Math.max(1,Math.min(v.ready|0,frei||99));S.da0=Math.min(6,Math.max(S.n>6?6:0,v.ready|0));S.sek=S.A.sek(S);j.sec=S.sek;j.anim='tun';S.phase='arbeit';S.t=0;S.an=true;K.wach(80);return true}
- const dreh=()=>BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null;
+ const dreh=()=>an()&&FUTTER.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
  function sprung(x,z){const D=I.DOG.H.m,p=[D.x,D.z],A=I.AV,s=[A.H.m.x,A.H.m.z];CHARS.plopp(x,z,x-(x-s[0]),z);D.x=p[0];D.z=p[1]}
- function loslassen(S){for(const a of S.P.A){if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
+ function loslassen(S){for(const a of S.P.A){if(a.halt&&a.halt.fr)continue;if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
  // Auftritt beenden: Tiere frei, Teile weg; was in den Händen ist, trägt die Figur noch hinaus
  function aus(){const S=SZ;if(!S)return;SZ=null;loslassen(S);const an=S.phase==='rein'||S.phase==='arbeit';if(S.warte){const r=S.warte;S.warte=null;r()}
   if(S.lochAus==null&&RQ.loch0&&RQ.loch0.visible)LOCH=2.5;
@@ -331,15 +332,16 @@ const TUN=(()=>{
  let LOCH=0;
  function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0'&&k!=='kiste0'&&!RQ[k].ofen)RQ[k].visible=false}
 
- function pose(H,t,w,on,bt,ov){if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ function pose(H,t,w,on,bt,ov){if(FUTTER.an()&&FUTTER.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
  let EX=null;
  // nach der Haltung: Hände an die Dinge legen, Teile mitführen
  function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
   if(LF){lfNach(LF,H,dt);return}
+  if(FUTTER.an()&&FUTTER.nach(H,dt))return;
   if(BF||BK){H.grp.updateMatrixWorld(true);bfNach(H,dt);if(BF)return}
   if(SZ&&SZ.phase==='arbeit'&&I.AV.anim==='tun'){H.grp.updateMatrixWorld(true);SZ.t=H.actT;SZ.A.nach(SZ,H,Math.min(H.actT,SZ.sek),dt);return}
-  if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);trage(SZ.o.type,H,null);return}
-  if(TRG){H.grp.updateMatrixWorld(true);if(!innen(H.m)&&Math.hypot(H.m.x-TRA(TRG)[0],H.m.z-TRA(TRG)[1])>.7||I.wohnt())TRG.g-=dt*4;if(TRG.g<=0){TRG=null;teileWeg();return}trage(TRG.art,H,TRG.S,TRG.g)}}
+  if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);if(SZ.A.trage)SZ.A.trage(H,SZ);else trage(SZ.o.type,H,null);return}
+  if(TRG){H.grp.updateMatrixWorld(true);if(!innen(H.m)&&Math.hypot(H.m.x-TRA(TRG)[0],H.m.z-TRA(TRG)[1])>.7||I.wohnt())TRG.g-=dt*4;if(TRG.g<=0){TRG=null;teileWeg();return}if(TRG.S.A.trage)TRG.S.A.trage(H,TRG.S,Math.max(.01,TRG.g));else trage(TRG.art,H,TRG.S,TRG.g)}}
  const TRA=T=>{const R=rahmen(T.S.P);return R?R.tor:[1e9,1e9]};
  function trage(art,H,S,g=1){const q=(S||SZ).q;if(art==='kuehe'){haengen(H,'eimer',q,g);if(S)S.ab=0;milch(S);haengen(H,'schemel',-q,g);return}
   haengen(H,'korb',q,g);const k=rq('korb');if(!S)return;
@@ -363,11 +365,11 @@ const TUN=(()=>{
   // Kühe und Schweine bleiben stehen und schauen her
   a.blick=wi(Math.atan2(-dx,-dz)-a.yaw);if(a.unter){a.unter=a.toMud=false;a.wait=rr(.4,1.5)}if(a.akt){if(a.akt==='hopsen'||a.akt==='umsehen')a.akt=null;return null}if(a.wait<.3)a.wait=.3;a.wait-=dt;return false}
  const liegt=a=>a.lie>.2||a.side>.2||a.sit>.2;
- function haltLauf(P,a,n,h,dt,turn){h.t+=dt;const dx=h.x-a.x,dz=h.z-a.z,d=Math.hypot(dx,dz);if(a.akt&&!h.da&&(a.akt!=='suhlen'||a.at<9))a.akt=null;
+ function haltLauf(P,a,n,h,dt,turn){if(h.seit)return FUTTER.ruecken(P,a,h,dt);h.t+=dt;const dx=h.x-a.x,dz=h.z-a.z,d=Math.hypot(dx,dz);if(a.akt&&!h.da&&(a.akt!=='suhlen'||a.at<9))a.akt=null;
   if(!h.da&&(a.side>.25||a.lie>.25))return false;
-  if(d>.07&&!h.nah){let ux=dx/d,uz=dz/d;const Q=I.KO[P.kind],S=I.kapS(P.kind),w=Q.R*S*2.4;for(let i=0;i<n;i++){const b=P.A[i];if(b===a)continue;const ex=b.x-a.x,ez=b.z-a.z,q=Math.hypot(ex,ez),vo=(ex*dx+ez*dz)/d;if(q>w+Q.v*S||vo<=0||vo>d+.2)continue;const se=ex*uz-ez*ux>0?-1:1,k=1.2*(1-q/(w+Q.v*S))+.2,ox=ux;ux+=uz*se*k;uz-=ox*se*k}
-   const l=Math.hypot(ux,uz)||1,da=wi(Math.atan2(ux,uz)-a.yaw),s=Math.min(d,h.v*(h.t>6?1.6:1)*dt*(d<.35?1:Math.max(.15,1-Math.abs(da)/1.4)));a.x+=ux/l*s;a.z+=uz/l*s;if(d>.35)a.yaw+=wi(Math.atan2(ux,uz)-a.yaw)*(1-Math.exp(-(turn+1.5)*dt));else a.yaw+=wi(h.yaw-a.yaw)*(1-Math.exp(-3*dt));if(h.sacht&&h.t>3.5)h.nah=1;return true}
-  h.nah=1;const da=wi(h.yaw-a.yaw);a.yaw+=da*(1-Math.exp(-5*dt));const g=P.info.gast;
+  if(d>.07&&!h.nah){let ux=dx/d,uz=dz/d;const Q=I.KO[P.kind],S=I.kapS(P.kind),w=Q.R*S*2.4;if(!h.ger)for(let i=0;i<n;i++){const b=P.A[i];if(b===a)continue;const ex=b.x-a.x,ez=b.z-a.z,q=Math.hypot(ex,ez),vo=(ex*dx+ez*dz)/d;if(q>w+Q.v*S||vo<=0||vo>d+.2)continue;const se=ex*uz-ez*ux>0?-1:1,k=1.2*(1-q/(w+Q.v*S))+.2,ox=ux;ux+=uz*se*k;uz-=ox*se*k}
+   const l=Math.hypot(ux,uz)||1,da=wi(Math.atan2(ux,uz)-a.yaw),s=Math.min(d,h.v*(h.t>6?1.6:1)*dt*(d<.35?1:h.ger&&Math.abs(da)>.3?0:Math.max(.15,1-Math.abs(da)/1.4)));a.x+=ux/l*s;a.z+=uz/l*s;if(d>.35)a.yaw+=wi(Math.atan2(ux,uz)-a.yaw)*(1-Math.exp(-(turn+1.5)*(h.eng?.4:1)*dt));else a.yaw+=wi(h.yaw-a.yaw)*(1-Math.exp(-3*dt));if(h.sacht&&h.t>3.5)h.nah=1;return true}
+  h.nah=1;const da=wi(h.yaw-a.yaw);a.yaw+=da*(1-Math.exp(-5*dt));const g=P.info.gast||h.guck;
   if(h.sacht){a.blick=g?wi(Math.atan2(g[0]-a.x,g[1]-a.z)-a.yaw):0;if(!a.akt&&h.sitz===undefined)h.sitz=Math.random()<.35?1:0;if(h.sitz===1&&Math.abs(da)<.1){h.sitz=2;I.starte(a,P.kind,'sitzen')}if(a.akt){a.at+=dt;if(a.at>a.ad-.6)a.at=a.ad-.6}return Math.abs(da)>.3}
   if(Math.abs(da)<.06||h.da){if(!h.da)a.lx=undefined;h.da=true;a.x=h.x;a.z=h.z;a.yaw=h.akt==='hopsen'?a.yaw:h.yaw}
   if(h.akt&&h.akt!=='schauen'){if(a.akt!==h.akt){I.starte(a,P.kind,h.akt);a.ad=99;if(h.akt==='hopsen')a.ad=1.9;h.f=(h.f||0)+1}a.at+=dt;if(a.akt==='hopsen'&&a.at>=a.ad){a.akt=null;h.akt='schauen';h.yaw=a.yaw}a.blick=null}
@@ -506,7 +508,7 @@ const TUN=(()=>{
  const hundP={x:0,z:0,area:'hof',moving:false,v:0};
  // Der Hund geht nicht mit ins Gehege, er wartet am Tor
  function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
- function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);if(!an())return;lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+ function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);if(!an())return;FUTTER.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
   const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
    else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
    else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}
@@ -521,4 +523,5 @@ const TUN=(()=>{
   // Räucherkammer raucht leise
   if((T0-=dt)<=0){T0=.55;for(const q of L){if(q.kind!=='pigB'||q.area!==area||q.hidden||!q.info||q.o.state&&q.o.state!=='ok')continue;const k=kammer(q);if(!k||Math.random()<.35)continue;const p=kOrt(k,.26,-.16);I.kruemel(p[0],KB.h+.9,p[1],rr(-.05,.15),rr(.35,.55),rr(-.05,.05),rr(.1,.16),F.rauch,2.2,1)}}
   herzen(dt)}
- return{an,back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},get liefer(){return LF},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();
+ const farbe=h=>FB_[h]||(FB_[h]=new THREE.Color(h)),FB_={};
+ return{an,_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},get liefer(){return LF},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();

@@ -1277,20 +1277,20 @@ function nah(ax,az,bx,bz,cx,cz,dx,dz){   // kleinster Abstand zweier Strecken; N
  const ux=bx-ax,uz=bz-az,wx=dx-cx,wz=dz-cz,q=ux*wz-uz*wx,ex=cx-ax,ez=cz-az;if(Math.abs(q)>1e-6){const t=(ex*wz-ez*wx)/q,k=(ex*uz-ez*ux)/q;if(t>=0&&t<=1&&k>=0&&k<=1){NV[0]=NV[1]=0;return 0}}
  let m=1e9;const p=(px,pz,x0,z0,x1,z1,v)=>{const lx=x1-x0,lz=z1-z0,l=lx*lx+lz*lz,t=l>1e-9?clamp(((px-x0)*lx+(pz-z0)*lz)/l,0,1):0,vx=(x0+lx*t-px)*v,vz=(z0+lz*t-pz)*v,d=Math.hypot(vx,vz);if(d<m){m=d;NV[0]=vx;NV[1]=vz}};
  p(ax,az,cx,cz,dx,dz,1);p(bx,bz,cx,cz,dx,dz,1);p(cx,cz,ax,az,bx,bz,-1);p(dx,dz,ax,az,bx,bz,-1);return m}
-const fest=a=>a.halt?a.halt.da?1:a.halt.frei?2:0:0;   // 1 = hält still (wird nicht geschoben), 2 = kommt gerade durchs Tor
+const fest=a=>a.halt?a.halt.da?1:a.halt.frei||a.halt.fr===2?2:0:0;   // 1 = hält still (wird nicht geschoben), 2 = kommt gerade durchs Tor
 function loese(A,n,kind,pen,runden,luft=1.03,B=pen){const K=KO[kind],S=kapS(kind),h=K.h*S,v=K.v*S,L=KAP[kind].L*S;let rest=0;
  for(let r=0;r<runden;r++){rest=0;for(let i=0;i<n;i++){const a=A[i],as=Math.sin(a.yaw),ac=Math.cos(a.yaw),Ra=lerp(K.R,K.S,clamp(a.side||0,0,1))*S,la=liegt(a),fa=fest(a);if(fa===2)continue;
    for(let j=i+1;j<n;j++){const b=A[j],fb=fest(b);if(fb===2||fa&&fb)continue;const Rb=lerp(K.R,K.S,clamp(b.side||0,0,1))*S,w=(Ra+Rb)*luft;if(Math.abs(a.x-b.x)+Math.abs(a.z-b.z)>(w+2*v)*1.5)continue;const bs=Math.sin(b.yaw),bc=Math.cos(b.yaw);
     let d=nah(a.x+as*h,a.z+ac*h,a.x+as*v,a.z+ac*v,b.x+bs*h,b.z+bc*h,b.x+bs*v,b.z+bc*v);if(d>=w)continue;let mx=NV[0],mz=NV[1];if(d<.03){mx=b.x-a.x+(i-j)*.013;mz=b.z-a.z+.011;const q=Math.hypot(mx,mz);mx/=q;mz/=q;d=0}else{mx/=d;mz/=d}
     const o=w-d,lb=liegt(b),ka=fa?0:fb?1:la===lb?.5:la?.06:.94;rest=Math.max(rest,o);a.x-=mx*o*ka;a.z-=mz*o*ka;b.x+=mx*o*(1-ka);b.z+=mz*o*(1-ka)}
    if(fa)continue;const G=pen.gast;if(G&&!la)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-G[0],dz=a.z+ac*l-G[1],d=Math.hypot(dx,dz)||.01,o=G[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
-   if(pen.hin&&(!la||a.platz))for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
+   if(pen.hin&&(!la||a.platz)&&!(a.halt&&a.halt.fr))for(const q of pen.hin)for(let u=0;u<3;u++){const l=h+(v-h)*u/2,dx=a.x+as*l-q[0],dz=a.z+ac*l-q[1],d=Math.hypot(dx,dz)||.01,o=q[2]+Ra*.8-d;if(o>0){a.x+=dx/d*o;a.z+=dz/d*o}}
    const hx=Math.abs(as)*L*.8,hz=Math.abs(ac)*L*.8,x0=B.x0+hx,x1=B.x1-hx,z0=B.z0+hz,z1=B.z1-hz;a.x=x0<x1?clamp(a.x,x0,x1):(x0+x1)/2;a.z=z0<z1?clamp(a.z,z0,z1):(z0+z1)/2}
   if(rest<.004)break}
  return rest}
 function platz(P,n,dt){const A=P.A,S=kapS(P.kind),B=P.asleep&&P.bettB||P.info;if(P.neu||P.nl!==n||P.li!==P.info){P.neu=false;P.nl=n;P.li=P.info;loese(A,n,P.kind,P.info,80,1.03,B);for(let i=0;i<n;i++)A[i].lx=undefined;return}
  for(let i=0;i<n;i++){A[i].px=A[i].x;A[i].pz=A[i].z}loese(A,n,P.kind,P.info,8,1.03,B);
- for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:P.info.gast?2:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
+ for(let i=0;i<n;i++){const a=A[i],dx=a.x-a.px,dz=a.z-a.pz,d=Math.hypot(dx,dz),m=dt*S*(liegt(a)?.3:a.halt&&a.halt.fr?3.2:P.info.gast?2:1.5);if(d>m){a.x=a.px+dx/d*m;a.z=a.pz+dz/d*m}}}
 // Schlafplätze für die Nacht: so weit auseinandergezogen, dass alle nebeneinander passen; jedes Tier bekommt den nächsten freien
 function betten(P,n){if(P.bn===n&&P.bi===P.info)return;P.bn=n;P.bi=P.info;const I=P.info,L=[],B={x0:I.x0,x1:I.x1,z0:I.z0,z1:I.z1};
  for(let i=0;i<n;i++){const q=sleepSpot(I,i,n,P.kind);L.push({x:q.x,z:q.z,yaw:I.yaw,side:1,lie:1,platz:1});B.x0=Math.min(B.x0,q.x-.05);B.x1=Math.max(B.x1,q.x+.05);B.z0=Math.min(B.z0,q.z-.05);B.z1=Math.max(B.z1,q.z+.05)}
@@ -1413,6 +1413,7 @@ function poseKuh(P,c,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=c.at,e=c.akt?hue
  else switch(c.akt){
   case'grasen':{const k=bruch(t/1.5),zug=sst(.7,.8,k)*(1-sst(.82,1,k)),hoch=bruch((t+c.zufall)/7)>.8?1:0;if(hoch){ZI[3]=lerp(-.62,.25,e);ZI[5]=.35;kau=e}else{ZI[3]=lerp(-.62,.82,e);ZI[5]=lerp(.16,1.0,e);ZI[4]=.3*Math.sin(t*.62+c.zufall)*e;OV[5]=(-.16*zug+.03*Math.sin(t*11))*e;OV[7]=.12*zug*c.dir*e;if(zug>.9&&e>.9&&c.tk!==Math.floor(t/1.5)){c.tk=Math.floor(t/1.5);spritz(c,cs,2,F_GRAS,.02,.6,.12,0,1.45)}}
    c.lauf=e>.9&&!hoch&&bruch((t+c.zufall)/5)<.22?.3:0;break}
+  case'fressen':FUTTER.fressen(ZI,OV,t,e,c,'cow');break;
   case'kauen':ZI[4]=.25*Math.sin(t*.5+c.zufall)*e;kau=e;break;
   case'umsehen':ZI[4]=.75*Math.sin(t*1.25+c.zufall)*e;ZI[6]=.5*Math.sin(t*1.25+c.zufall+.3)*e;ZI[3]=-.75;break;
   case'fliegen':{const b=bruch(t*.55)<.4?1:0;OV[14]=1.05*Math.sin(t*5.4)*e;ZI[15]=.45*e;OV[7]=.24*Math.sin(t*17)*b*e;OV[6]=.18*Math.sin(t*17+1)*b*e;ZI[3]=-.7;const k=bruch(t*.8),l=c.dir>0?2:3;OV[8+l]=.35*Math.max(0,Math.sin(k*PI*2))*e;OV[18+l]=1.3*Math.max(0,Math.sin(k*PI*2))*e;break}
@@ -1446,6 +1447,7 @@ function poseSchwein(P,g,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=g.at,e=g.akt
  if(asleep==='da'){ZI[2]=1.38*g.rs;ZI[0]=-.17;ZI[12]=.02;ZI[6]=ZI[7]=.35;ZI[8]=ZI[9]=-.15;ZI[3]=.12;OV[12]=.03*Math.sin(clk*1.5+g.ph0);OV[3]=.03*Math.sin(clk*1.5+g.ph0);zu=Math.abs(g.p?g.p[2]:0)>.8;rate=2.2;wa=.08}
  else switch(g.akt){
   case'wuehlen':{const k=bruch(t/2.1),wurf=sst(.78,.86,k)*(1-sst(.9,1,k));ZI[1]=.14*e;ZI[3]=.8*e;OV[3]=(.07*Math.sin(t*13)-.75*wurf)*e;ZI[4]=.38*Math.sin(t*1.7+g.zufall)*e;OV[4]=.07*Math.sin(t*13+1)*e;OV[0]=.012*Math.sin(t*13)*e;OV[6]=.12*Math.sin(t*3)*e;OV[7]=-.12*Math.sin(t*3)*e;wedel=8;const q=Math.floor(t/.3);if(e>.8&&wurf<.1&&g.tk!==q){g.tk=q;spritz(g,sc,2,F_ERDE,.028,.7,.06,0,.95)}if(wurf>.9&&g.tw!==Math.floor(t/2.1)){g.tw=Math.floor(t/2.1);spritz(g,sc,6,F_ERDE,.036,1.3,.35,0,.95)}break}
+  case'fressen':FUTTER.fressen(ZI,OV,t,e,g,'pig');wedel=11;wa=.5;break;
   case'schnuppern':ZI[3]=-.32*e;ZI[4]=.6*Math.sin(t*1.5+g.zufall)*e;OV[3]=.045*Math.sin(t*22)*(bruch(t*1.2)<.6?1:0)*e;ZI[1]=-.05*e;break;
   case'liegen':{const v=sst(.05,.7,t)*(1-sst(g.ad-.6,g.ad,t)),h=sst(.45,1.2,t)*(1-sst(g.ad-1,g.ad-.4,t));ZI[10]=v;ZI[11]=h;ZI[3]=.22*h;ZI[4]=.3*g.dir*h;OV[12]=.022*Math.sin(t*1.8)*h;zu=zu||h>.9&&bruch(t*.1+g.zufall)<.7;rate=11;wa=.2;break}
   case'sitzen':case'kratzen':{const f=huell(t,g.ad,.6),s=g.dir;ZI[1]=-.5*f;ZI[0]=-.09*f;ZI[6]=ZI[7]=-.5*f;ZI[11]=.85*f;ZI[3]=.3*f;ZI[4]=.45*Math.sin(t*.9+g.zufall)*f;rate=9;
