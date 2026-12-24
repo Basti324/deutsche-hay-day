@@ -113,11 +113,6 @@ const DATA=(()=>{
   d_bank:[2,1,1],d_laterne:[.6,.6,2.6],d_kuebel:[1,1,.9],d_zaun:[3,.4,1],d_vogelhaus:[.8,.8,2.2],d_heu:[1.6,1.2,1.2],d_karre:[2,1.4,1.2],d_lavendel:[1.4,1.2,1],d_sitz:[2.4,2,1],d_geraet:[2.2,.8,1.3]};
  const standOff={ofen:.9,feld:.8,huehner:.8,kuehe:.8,schweine:.8,trueffel:.8,apfel:.7,hasel:.7,kirsche:.7};
 
- // ---------- Regeln, die erst in der Probe gelten (Wünsche vom 23.12.2026, warten auf Abnahme) ----------
- // Jeder Ausbau kostet Taler (Lohn für Hannes und Fiete) UND Holz. Hier stehen die Ausbauten, die bisher nur Taler kosten; Möhren, Kartoffeln und Grünkohl kommen später
- const probeHolz={feld:[2,5,10,18],huehner:[4,8,14,22],kuehe:[6,12,20,30],schweine:[8,14,22,34],trueffel:[40,60],angel:[4,8,14,22]},probeLv={moehre:3,kartoffel:5,gruenkohl:7};
- function probe(){for(const k in probeHolz)types[k].up.forEach((u,i)=>{u.items={...u.items,holz:probeHolz[k][i]}});for(const k in probeLv)crops[k].lv=probeLv[k]}
-
  // ---------- Ruinen (feste Objekte mit ruin:true) ----------
  // lv = ab Level, taler + items + energy = Kosten (bezahlt beim Arbeitsbeginn), time = Bauzeit in s, xp = Belohnung
  // Die Figur hämmert dabei: CHARS.avatarDo(repairAnim, repairSec)
@@ -390,5 +385,5 @@ const DATA=(()=>{
  // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
  const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
  const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
- return{raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,probe,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
+ return{raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();

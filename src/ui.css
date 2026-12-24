@@ -962,3 +962,13 @@ body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tu
 body.tut.dlg-open #toasts{opacity:0}
 body.kein-lager #btn-cap{display:none!important}
 body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-uprow,body.tut [data-a="discard"]{display:none!important}
+/* Bauen: Gerümpel wegräumen */
+.pb-frei{display:flex;align-items:center;gap:7px;border:0;border-radius:22px;padding:6px 13px 6px 8px;background:linear-gradient(#f5b63f,#e0901c);color:#3b2208;font:900 14.5px var(--font);box-shadow:0 0 0 2px #8a5310,0 3px 0 2px #8a5310;cursor:pointer;white-space:nowrap}
+.pb-frei[hidden]{display:none}.pb-frei:active{transform:translateY(2px)}.pb-frei i{display:inline-flex;align-items:center;gap:2px;font-style:normal;background:#fff6e0;border-radius:14px;padding:1px 7px 1px 2px}.pb-frei i .ic{width:24px;height:24px}.pb-frei i.zu{background:#ffd9d2;color:#a3201b}.pb-frei.off{background:#cfc5b2;box-shadow:0 0 0 2px #8f8574,0 3px 0 2px #8f8574}
+
+/* Zettel am Brett: Rückfrage beim Abnehmen, goldener Zettel; Aufgabenfenster: Später und Nebenbei */
+.ord .oact .rnd.conf{width:auto;border-radius:14px;padding:0 8px;background:#f9ddd3;box-shadow:0 0 0 2px #b3262b}.ord .oact .rnd.conf b{font:900 13px/1 var(--font);color:#b3262b}
+.ord.gold{background:linear-gradient(160deg,#fff3bf,#f6cf57 55%,#ffe9a0);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 2px #c98f1b}.ord .goldt{font:900 12.5px/1 var(--font);color:#7a4d06;margin-top:-2px}
+.st-cur .st-spaeter{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:1;border:0;border-radius:12px;padding:9px 14px;min-height:40px;background:rgba(255,238,215,.16);box-shadow:inset 0 0 0 1.5px rgba(255,222,180,.5);color:#fbeee0;font:900 14px/1 var(--font)}.st-cur:has(.st-spaeter)>b,.st-cur:has(.st-spaeter)>.bar{margin-right:96px}
+.st-cur.neben{background:#5d6f3a}
+@media (min-width:600px){.shop-win .tabs:has(>:nth-child(7)){grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.shop-win .tabs:has(>:nth-child(7)) .tab{flex-direction:column;gap:1px;min-height:52px}}

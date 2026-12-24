@@ -103,6 +103,12 @@ Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Tes
 Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ein Punkt. Was andere Punkte brauchen, kommt zuerst (Mühle vor Füttern, Füttern vor neuen Tieren). **Gerade geht es hauptsächlich um die Optik, die Funktionen kommen danach (22.12.).** Bei jeder neuen Idee wird neu einsortiert und zusammengefasst. Neu geordnet am 22.12.2026, spät abends.
 
 ### Als Nächstes
+0. **Nachtaufträge vom 23.12.** (Bastian: freie Hand in der Probe, morgens Bericht).
+    - **Animationen für alle Gehege** (23.12. nachts: „Animationen für das Einsammeln von Hühnereiern und auch bei den anderen Gehegen, generell überall, wo noch welche fehlen“): Eier Stück für Stück einsammeln, melken mit Schemel und Eimer, Speck holen, Trüffel suchen; danach neues Tier zieht ein, backen, angeln, Auftrag abliefern, Hofstand, Geschenk, Levelaufstieg. In Arbeit.
+    - Einführung und Geschichte unabhängig bewerten lassen, Spiel einmal ganz durchspielen, Bericht über Logik-, Grafik- und sonstige Fehler, gefundene Probleme gleich in der Probe lösen.
+    - Inhalt je Level beurteilen (Bastian: am Anfang viel, später nichts), Vorschläge für alle Kosten, XP, Höchstzahlen, Level, Bauzeiten und Diamantenpreise.
+    - Arten der Aufträge überarbeiten; prüfen, ob man gut an Äxte, Spitzhacken, Sägen und Schaufeln kommt.
+    - Story-Konzepte und Ideen für spätere Inhalte zum Aussuchen.
 1. **Flüssig laufen und Fehler.**
     - Tempo (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Falls Bastian wieder Ruckeln meldet: Gebäude und Gehege vereinfachen. Grafik „Hoch“ leichter machen, ohne dass man viel davon sieht.
     - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.

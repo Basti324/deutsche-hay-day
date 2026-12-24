@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/story.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -13,7 +13,7 @@ const CHARS=(()=>{const C={area:'hof',x:-4,z:-7.5,virt:true,goes:0,dos:0,log:[]}
  C.avatarTravel=async to=>{const t=LAYOUT.travel.find(t=>t.from===C.area&&t.to===to);if(!t)return false;await C.avatarGo(C.area,t.at[0],t.at[1]);
   CORE.emit('travel',{to});if(C.virt)CORE.offset+=800;C.area=to;C.x=t.arrive[0];C.z=t.arrive[1];C.log.push('reise '+to);await tick();return true};
  C.hammerPlatz=()=>null;C.hammerZurueck=async()=>true;
- C.avatarDo=async(anim,s)=>{C.dos++;if(C.virt)CORE.offset+=s*1000;C.log.push('do '+anim);await tick();return true};
+ C.avatarDo=async(anim,s)=>{C.dos++;if(C.virt)CORE.offset+=s*1000;C.log.push('do '+anim);await tick();return true};C.arbeitsPlatz=()=>null;C.taktDauer=(a,n)=>n;
  C.avatarPos=()=>({area:C.area,x:C.x,z:C.z});C.npcPos=()=>null;return C})();`;
 function makeStore(){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},_m:m}}
 function boot(store,extra,noStory){
@@ -315,14 +315,14 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   const h0=uhr();adv(E1,240);ok(Math.abs(uhr()-h0)<.35,'vier Minuten später ist es noch '+E1.CORE.time().label);
   let r=G.enqueue('haus','reparieren');await drain(E1);ok(r.ok&&await weiter('kraut')&&G.pfeil().ziel==='kraut'&&S1.coins===0,'dann das Unkraut, der Kotten kostet keinen Taler');
   const x0=S1.xp;for(let i=0;i<3;i++)G.geraeumt({id:'hi:unkraut:'+i,art:'unkraut',x:i,z:9});ok(S1.xp===x0+3&&S1.wild.weg.length===3,'drei Büschel weg: 3 XP, gemerkt');
-  S1.inv={};S1.coins=0;G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
+  S1.inv={};S1.coins=0;G.dev.finishBuild();ok(await weiter('fertig')&&G.view('haus').state==='bau','das Dach wartet mit dem Fertigwerden, bis das Gespräch vorbei ist');G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
   r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
   ok(await weiter('saat')&&!/moehre|kartoffel/.test(JSON.stringify(G.card(F[0].id).actions)),'dann wird gesät, nur Weizen');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
   ok(await weiter('wald')&&G.pfeil().ziel==='weg:hof-wald'&&!G.enqueue('weg:hof-dorf','reisen',{silent:true}).ok&&!G.tutDarf('feld','ernten'),'dann Holz holen: Pfeil auf den Wegweiser, das Dorf bleibt zu');
   G.enqueue('weg:hof-wald','reisen');await drain(E1);G.update(.6);ok(G.S.area==='wald'&&/^holz/.test(G.pfeil().ziel),'im Wald zeigt der Pfeil auf einen Holzstapel');
-  for(const h of['holz1','holz2'])G.enqueue(h,'ernten',{silent:true});await drain(E1);ok(await weiter('heim')&&S1.inv.holz===4&&G.pfeil().ziel==='weg:wald-hof','vier Holz, zurück zum Hof');
-  G.enqueue('weg:wald-hof','reisen');await drain(E1);G.update(.6);ok(await weiter('scheune')&&S1.inv.holz===8&&G.view('lager').state==='ruine','jetzt die Scheune, noch vor der Ernte');
-  r=G.enqueue('lager','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&await weiter('ernte')&&G.view('lager').state==='ok'&&S1.inv.holz===4,'Scheune steht, vier Holz bleiben liegen');
+  for(const h of['holz1','holz2'])G.enqueue(h,'ernten',{silent:true});await drain(E1);ok(await weiter('heim')&&S1.inv.holz===6&&G.pfeil().ziel==='weg:wald-hof','sechs Holz, zurück zum Hof');
+  G.enqueue('weg:wald-hof','reisen');await drain(E1);G.update(.6);ok(await weiter('scheune')&&S1.inv.holz===10&&G.view('lager').state==='ruine','jetzt die Scheune, noch vor der Ernte');
+  r=G.enqueue('lager','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&await weiter('ernte')&&G.view('lager').state==='ok'&&S1.inv.holz===6,'Scheune steht, sechs Holz bleiben liegen');
   G.dev.ripeAll();G.enqueue(F[0].id,'ernten');await drain(E1);ok(await weiter('brett'),'dann das Auftragsbrett');S1.inv.holz=6;G.enqueue('brett','reparieren');await drain(E1);G.dev.finishBuild();
   ok(await weiter('auftrag')&&S1.lv===1&&S1.inv.weizen>=3,'Weizen reicht für Änne, noch Level 1 ('+S1.xp+' XP)');const A1=G.orders().filter(o=>!o.wait);ok(A1.length===1&&A1[0].can,'genau ein Zettel hängt, er geht auf');G.deliver(A1[0].id);
   ok(await weiter('saat2')&&S1.lv===2,'nach Ännes Auftrag Level 2 ('+S1.coins+' Taler)');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
@@ -338,9 +338,13 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
    const En=boot(makeStore());await En.GAME.init();ok(!En.DATA.types.feld.up[0].items&&En.DATA.crops.moehre.lv===1,'normales Spiel: Kosten wie bisher');
    const sa=makeStore(),Ea=boot(sa);await Ea.GAME.init(null,'probe');Ea.GAME.S.tut={i:6,p:'tun'};Ea.GAME.dev.save();const Eb=boot(sa);await Eb.GAME.init(null,'probe');ok(Eb.GAME.tut().schritt==='wald','alte Einführung mittendrin: weiter beim Holzholen')}
   S1.inv.holz=0;S1.wild.weg.length=0;S1.wild.zeug&&(S1.wild.zeug.axt=0);
-  G.dev.setLevel(1);S1.xp=0;G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===2,'Level 2 bringt zwei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
+  G.dev.setLevel(1);S1.xp=0;G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===3,'Level 2 bringt drei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===2&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
   S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;S1.inv.weizen=0;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');
   G.dev.give('holz',4);const b=G.enqueue('brunnen','reparieren');await drain(E1);G.dev.finishBuild();ok(b.ok&&G.view('brunnen').state==='ok'&&!G.card('brunnen').actions.length,'Brunnen aus Steinen und Holz repariert');
+  // Obstbäume werden alt: nach 12 Ernten ist Schluss, Fällen braucht Werkzeug und bringt Holz
+  {G.dev.setLevel(9);S1.coins=500;const nr0=G.objects().length;const b=G.objects().find(o=>o.type==='apfel'&&o.movable)||(()=>{const id='p'+(S1.pseq++);S1.placed.push({id,key:'apfel',x:14,z:16,rot:0});S1.obj[id]={st:'ok',stars:1,n:0,t0:0};return null})();G.dev.save();const Ex=boot(st);await Ex.GAME.init(null,'probe');const g=Ex.GAME,s=g.S,a=g.objects().find(o=>o.type==='apfel'&&o.movable),z=s.obj[a.id];while(Ex.CORE.time().season==='winter')Ex.CORE.offset+=1440e3;
+   s.inv={};const ern=async n=>{for(let i=0;i<n;i++){s.energy=70;s.inv.apfel=0;g.dev.ripeAll();g.enqueue(a.id,'ernten',{silent:true});await drain(Ex)}};z.n=0;await ern(7);ok(g.view(a.id).alt===0,'Apfelbaum nach 7 Ernten noch jung');await ern(1);ok(g.view(a.id).alt===1&&/4 Ernten/.test(g.card(a.id).sub),'ab der 8. Ernte sieht man das Alter');
+   await ern(4);ok(g.view(a.id).tot&&g.view(a.id).alt===2,'nach 12 Ernten ist Schluss');s.wild.zeug.saege=0;s.energy=70;ok(!g.enqueue(a.id,'faellen',{silent:true}).ok,'ohne Säge geht Fällen nicht');s.wild.zeug.saege=1;s.inv={};const c=s.coins;g.enqueue(a.id,'faellen');await drain(Ex);ok(!g.view(a.id)&&s.inv.holz===5&&s.coins===c&&g.zeugN('saege')===0,'gefällt: 5 Holz, keine Taler, Säge verbraucht')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
   S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=600e3;G.update(.6);ok(S1.nach.L.length===0,'nach 10 Minuten wächst noch nichts');

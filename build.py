@@ -6,8 +6,8 @@
 import os, sys, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, STUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'stubs')
-ORDER = ['core', 'layout', 'data', 'story', 'meshes', 'world', 'hunde', 'forst', 'chars', 'game', 'ui', 'hagel', 'gewitter', 'life', 'models', 'main']
-FIXED = {'core', 'layout', 'main'}
+ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'world', 'hunde', 'forst', 'chars', 'game', 'ui', 'hagel', 'gewitter', 'life', 'models', 'main']
+FIXED = {'core', 'layout', 'main', 'probe', 'probe_story'}
 args = sys.argv[1:]
 real = None
 out = os.path.join(ROOT, 'dist', 'index.html')
