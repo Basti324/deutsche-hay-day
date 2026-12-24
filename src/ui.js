@@ -526,6 +526,7 @@ const UI=(()=>{
    if((nd||gt)&&!(c.tiere&&!c.tiere.n))h+=`<div class="cd-ng">${nd?`<div><span>Du brauchst</span><div class="chips">${nd}</div></div>`:''}${gt?`<div><span>Du bekommst</span><div class="chips">${gt}</div></div>`:''}</div>`}
   if(rs==='ok')h+=vieHtml(c);
   if(c.vorrat)h+=`<div class="cd-ng"><div><span>Dein Vorrat</span><div class="chips">${c.vorrat.map(([k,n])=>`<span class="chip">${itemIc(k)}${fmtN(n)}</span>`).join('')}</div></div></div>`;
+  if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt mit dem Ausbau</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
   if(c.wahl)h+=`<p class="sd-h">${esc(c.wahl.titel)}</p><div class="wahl3" role="group">${c.wahl.L.map(([k,l,i])=>`<button type="button" class="btn-c${c.wahl.an===k?' on':''}" aria-pressed="${c.wahl.an===k}" data-wahl="${k}">${ic(i)}<span>${esc(l)}</span></button>`).join('')}</div>`;
   const cv=npc?null:G('view',CD.id),cool=cv&&+cv.cooldown>0?+cv.cooldown:0;
   if(cool)h+=`<div class="cd-bau cool">${ic('i-uhr')}<span class="bar"><i id="cd-cool" style="width:${(clamp(1-cool/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)}%"></i></span><small id="cd-cleft">Wieder in ${fmtT(cool)}</small></div>`;
