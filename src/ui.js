@@ -139,7 +139,7 @@ const UI=(()=>{
    `<path d="${TORSO}" fill="#3f6fa8" stroke="${O}" stroke-width="3"/><path d="M64 176c20 10 52 10 72 0l2 14c-24 12-52 12-76 0z" fill="#4f8a5a" stroke="${O}" stroke-width="3"/>`+head('gast',sk,sd)+face(sd)+
    `<path d="M36 88C34 48 64 26 100 26s66 22 64 62c-20-8-42-12-64-12s-44 4-64 12z" fill="#c0392b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M34 84c20-10 112-10 132 0l-2 12c-20-8-108-8-128 0z" fill="#e8d9b8" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="22" r="10" fill="#e8d9b8" stroke="${O}" stroke-width="3"/>`}};
  // Shop-Symbole: s-<typ> aus dem Sprite, Felder als Beet mit der Sorte darüber (sf-<sorte>)
- const CROPS=['weizen','moehre','kartoffel','gruenkohl'];
+ const CROPS=['weizen','moehre','kartoffel','gruenkohl','mais'];
  function shopSym(k,type,crop){k=String(k||'');if(k.startsWith('w_'))return symFor(k.slice(2));if(k.startsWith('feld')||type==='feld'){const c=crop||k.slice(5);return c&&symOk('sf-'+c)?'sf-'+c:'s-feldbeet'}
   const b=k.replace(/^d_/,'');if(symOk('s-'+b))return's-'+b;if(type&&symOk('s-'+String(type).replace(/^d_/,'')))return's-'+String(type).replace(/^d_/,'');return symFor(type||k)}
  function injectPortraits(){const sp=$('ui-sprite');if(!sp||$('pf-du'))return;

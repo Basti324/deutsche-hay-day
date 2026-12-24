@@ -1,6 +1,10 @@
 /* ===== PROBE: neue Zahlen für „Neuer Anfang (Probe)“ (Nacht auf den 24.12.2026) =====
    Alles hier ist ein Vorschlag und gilt nur in der Probe. Nach der Abnahme wandern die Werte in data.js und diese Datei verschwindet.
    Geprüft mit einer Simulation, die mit der echten Spiellogik von Level 1 bis 30 spielt. */
+/* Mais (Idee von Bastian): in der Probe ab Level 14, im Testhof sofort zum Anschauen. Level, Preis und Wachstumszeit sind ein Vorschlag */
+const MAIS=(D,lv=14)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Maiskolben',many:'Mais',price:[9,13],xp:2,art:'der',src:'Feld'};D.order.splice(4,0,'mais');
+ D.crops.mais={item:'mais',title:'Maisfeld',seed:8,lv,grow:480,yield:3,energy:2,xp:7,stages:['Frisch eingesät','Der Mais schießt in die Höhe','Die Kolben setzen an'],ripe:'Der Mais ist reif',color:0xf0bd35};D.orderQty.mais=[2,3];
+ for(const[k,n]of[['heinz',2],['jupp',2],['marlies',1]])D.orderWants[k].mais=n};
 const PROBE=D=>{
  const min=60,std=3600,up=(k,L)=>{D.types[k].up=L.map((u,i)=>({eff:(D.types[k].up[i]||{}).eff,...u}))};
  // ---------- Ausbau: [Level, Taler, Holz, Steine, Bauzeit, wie oft vorher benutzt] ----------
@@ -119,6 +123,8 @@ const PROBE=D=>{
   marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:3,ei:1,kirschen:2,weizen:1,marmelade:2,rotegruetze:3,butterkuchen:2,stuten:2,kaffeetafel:1}};
  Object.assign(D.orderQty,{butterkuchen:[1,1],bratkartoffeln:[1,1]});for(const k of['marmelade','pickert','raeucherfisch','stuten','fruehstueck','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel'])D.orderQty[k]=[1,1];
  D.orderFirst=[{from:'aenne',items:{weizen:4}},{from:'marlies',items:{brombeeren:3}},{from:'jupp',items:{weizen:3,brombeeren:2}}];
+
+ MAIS(D);
 
  // ---------- Diamanten: Überspringen wird je Minute billiger, je länger es dauert ----------
  D.gemZeit=s=>s<=30?1:Math.max(1,Math.round(Math.pow(s/60,.75)));

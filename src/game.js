@@ -181,7 +181,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu)return;T.neu=1;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task&&!STORY.scenes.some(s=>s.id===T.task.scene))T.task=null}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;CORE.gewitterNeu=ADMIN||mode==='probe';if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY);shopInit()}KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;CORE.hagelNeu=ADMIN;CORE.gewitterNeu=ADMIN||mode==='probe';if(ADMIN&&typeof MAIS!=='undefined')MAIS(DATA);if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY);shopInit()}KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen

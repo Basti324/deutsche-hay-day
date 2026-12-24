@@ -1203,7 +1203,8 @@ diffuseColor.rgb*=col;`);
  /* ---------- VERSCHIEBBARE OBJEKTE (lokal, Größe w×d unverdreht) ---------- */
  // FELD: Hochbeet mit Holzrahmen, Furchen und Sortenschild (Pflanzen kommen als Instanzen dazu)
  // Sortenschild: kleines Bild der Sorte vorn auf dem Brett
- const CROP_MARK={weizen:b=>{b.boxC(.022,.26,.014,C.st,0,-.02,0,0,0,0,[1,.82,.4],.005);for(let i=0;i<4;i++)for(const q of[-1,1])b.orb(.03,C.st,q*.034,.02+i*.036,.004,.8,1.25,.5,[1.15,.92,.42],6);b.orb(.03,C.st,0,.165,.004,.75,1.3,.5,[1.2,.98,.46],6)},
+ const CROP_MARK={mais:b=>{b.orb(.05,C.st,0,.03,0,1,2,.5,[1.15,.92,.3],9);for(const q of[-1,1])b.boxC(.03,.17,.014,C.lf,q*.05,-.02,.008,0,0,-q*.35,[.8,1.05,.55],.006)},
+  weizen:b=>{b.boxC(.022,.26,.014,C.st,0,-.02,0,0,0,0,[1,.82,.4],.005);for(let i=0;i<4;i++)for(const q of[-1,1])b.orb(.03,C.st,q*.034,.02+i*.036,.004,.8,1.25,.5,[1.15,.92,.42],6);b.orb(.03,C.st,0,.165,.004,.75,1.3,.5,[1.2,.98,.46],6)},
   moehre:b=>{b.cylC(.055,.008,.2,C.rd,0,-.05,0,0,0,0,9,TI.orange);for(let i=-1;i<2;i++)b.boxC(.02,.11,.014,C.lf,i*.03,.1,0,0,0,-i*.4,[.8,1.05,.6],.006)},
   kartoffel:b=>{b.orb(.09,C.wd,-.03,-.015,0,1.2,.9,.35,[1.35,1.05,.72],10);b.orb(.06,C.wd,.09,-.05,.012,1.1,.9,.4,[1.22,.94,.62],9);for(const[x,y]of[[-.07,.01],[-.01,-.04],[0,.03]])b.orb(.009,C.dk,x,y,.03,1,1,.5,.8,5)},
   gruenkohl:b=>{for(let i=0;i<7;i++){const a=i*.9;b.orb(.055,C.lf,Math.cos(a)*.07,.02+Math.sin(a)*.055,0,1,1,.4,i%2?[.6,.95,.7]:[.7,1.1,.75],7)}b.orb(.06,C.lf,0,.02,.012,1,1,.45,[.95,1.3,.85],7);b.boxC(.03,.09,.02,C.st,0,-.09,0,0,0,0,[.85,1,.6],.006)}};
@@ -2517,7 +2518,7 @@ diffuseColor.rgb*=col;`);
  /* ---------- ZUSTAND → 3D ----------
     Feldfrüchte je Sorte und Stufe, Obst, Eier, Brote, Pilze, Holz, Waren am Stand: InstancedMeshes, die neu befüllt werden,
     sobald sich der Zustand eines Objekts ändert (Ereignis 'obj' + Prüfung etwa jede Sekunde). */
- const CROPS=['weizen','moehre','kartoffel','gruenkohl'],CROP_M={};
+ const CROPS=['weizen','moehre','kartoffel','gruenkohl','mais'],CROP_M={};
  // Modelle aus MESHES (Quaternius): Stufe 0 jung, 1 halb, 2 reif. Maßstab je Sorte, damit die reife Pflanze gut aufs Feld passt
  const CROP_SC={weizen:.0108,moehre:.0085,gruenkohl:.0115},CROP_DY={weizen:0,moehre:.02,gruenkohl:.05};
  function meshGeos(name,st=0){const M0=typeof MESHES!=='undefined'&&MESHES[name]&&MESHES[name][st];if(!M0)return null;return M0.map(([pal,tint,b64])=>{const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);
@@ -2557,6 +2558,18 @@ diffuseColor.rgb*=col;`);
    for(const[a,r,y,s,k]of[[.35,.37,.075,.098,1.32],[1.05,.43,.045,.07,1.2],[2.5,.39,.07,.088,1.4],[3.75,.41,.055,.094,1.25],[4.35,.45,.04,.062,1.15],[5.4,.38,.075,.08,1.35]]){const x=Math.cos(a)*r,z=Math.sin(a)*r,c=1+.06*Math.sin(a*5);B.g(new THREE.SphereGeometry(s,12,9),C.wh,x,y,z,.25*Math.sin(a*3),-a+1.2,.2*Math.cos(a*2),k,.86,1,[.8*c,.54*c,.25*c]);
     for(let i=0;i<3;i++){const w=a*3+i*2.1,e=.35+.3*(i%2);B.orb(s*.085,C.wh,x+Math.cos(w)*s*Math.cos(e)*1.02,y+Math.sin(e)*s*.86,z+Math.sin(w)*s*Math.cos(e)*1.0,1.4,.5,1.4,[.5,.32,.15],4)}}}
   return B.geo()}
+ /* Mais: st 0 junge Pflanze, 1 hoher Halm mit grünen Kolben, 2 reif: gelbe Kolben schauen aus den Hüllblättern, oben die Fahne */
+ function geoMais(st){const B=new Bd(),V=(x,y,z)=>new THREE.Vector3(x,y,z),reif=st===2,h=[.55,1.3,1.55][st],n=[6,9,10][st],L=[],soil=[.98,.96,.94];
+  B.orb(.25,C.so,0,-.02,0,1.1,.42,1.1,soil,10);ast(B,[[0,0,0],[.012,h*.5,.01],[-.01,h,0]],.05*(.6+.4*h),.022,C.lf,reif?[1.05,1.0,.5]:[.86,1.05,.55],7);
+  for(let q=0;q<n;q++){const a=q*Math.PI+q*.42,u=.1+.78*q/n,g=(st?1:.72)*(1-.32*Math.abs(u-.45)),x=Math.cos(a),z=Math.sin(a),p=V(x*.02,h*u,z*.02),d1=V(x,1.05,z).normalize(),l1=.34*g,o1=V(-x*.7,.7,-z*.7).normalize(),m=p.clone().addScaledVector(d1,l1*.62),d2=V(x,-.1-.25*(q%2),z).normalize(),t=.9+.08*(q%3);
+   L.push([p,d1,o1,l1*1.1,.095*g+.02,t]);L.push([m,d2,V(x*.2,1,z*.2).normalize(),.72*g,.09*g+.014,t*1.1])}
+  blaetter(B,L,C.lf,reif?[1.02,1.04,.52]:st?[.72,1.0,.5]:[.86,1.12,.56],.55);
+  if(st)for(const[a,u]of reif?[[.5,.46],[3.5,.6]]:[[.5,.5]]){const x=Math.cos(a),z=Math.sin(a),y=h*u,K=[[x*.06,y,z*.06],[x*.14,y+.16,z*.14],[x*.2,y+.37,z*.2]];
+   if(reif){ast(B,K,.088,.045,C.wh,[1.0,.7,.16],9);for(let i=0;i<5;i++)for(let k=0;k<7;k++){const w=k*.898+i*.45,f=.2+i*.17,r=.086-.043*f,cx=x*(.06+.14*f),cz=z*(.06+.14*f);B.orb(.026,C.wh,cx+Math.cos(w)*r,y+.37*f,cz+Math.sin(w)*r,1,.95,1,(i+k)%2?[1.08,.76,.15]:[.98,.64,.1],5)}
+    const H=[];for(const e of[-1,1,0]){const b=a+e*1.5+(e?0:Math.PI);H.push([V(x*.05+Math.cos(b)*.03,y-.02,z*.05+Math.sin(b)*.03),V(x*.35+Math.cos(b)*.55,1,z*.35+Math.sin(b)*.55).normalize(),V(Math.cos(b),.2,Math.sin(b)).normalize(),.36,.1,1.05])}blaetter(B,H,C.lf,[1.12,1.12,.62],.5)}
+   else{ast(B,K,.075,.018,C.lf,[.95,1.18,.6],7);for(let i=0;i<4;i++)B.orb(.018,C.rd,x*.21+Math.cos(i*1.6)*.025,y+.39,z*.21+Math.sin(i*1.6)*.02,1,1.6,1,[1.1,.7,.5],5)}}
+  if(st)for(let i=0;i<6;i++){const a=i*1.05,r=i?.1:0;ast(B,[[0,h-.02,0],[Math.cos(a)*r*.5,h+.1,Math.sin(a)*r*.5],[Math.cos(a)*r*1.25,h+(i?.15:.24),Math.sin(a)*r*1.25]],.017,.008,C.st,reif?[1.0,.82,.45]:[1.05,1.02,.62],4)}
+  return B.geo()}
  const CROP_L={};function cropLayout(k){if(CROP_L[k])return CROP_L[k];const a=[];seed(k.length*13+1);
   const rows=[-1.6,-.8,0,.8,1.6],nz_=k==='weizen'?8:k==='moehre'?5:4;for(const x of rows)for(let j=0;j<nz_;j++)a.push([x+(rnd()-.5)*.1,-1.6+j*3.2/(nz_-1)+(rnd()-.5)*.1,rnd()*6.28,.9+rnd()*.2]);return CROP_L[k]=a}
  function geoWeeds(){const B=new Bd();tufts(B,-.6,.6,-.6,.6,5,3,.4,.9);B.blob(.3,C.lf,.2,.15,-.2,1.2,.7,1,[.85,1,.7],.25,2,0);B.g(new THREE.DodecahedronGeometry(.18,0),C.sn,-.35,.1,.3,0,0,0,1,.6,1,1);flowers(B,-.5,.5,-.5,.5,2,4);return B.geo()}
@@ -2566,7 +2579,7 @@ diffuseColor.rgb*=col;`);
  function geoLoaf(){const B=new Bd();B.orb(.22,C.wd,0,.1,0,1.25,.62,.9,[1.05,.95,.75],9);for(let i=0;i<3;i++)B.boxC(.04,.03,.22,C.st,-.12+i*.12,.22,0,0,.3,0,[1,.9,.7]);return B.geo()}
  function geoCrate(){const B=new Bd();B.box(.6,.22,.42,C.wd,0,0,0,0,1.05,.02);return B.geo()}
  function geoHeap(){const B=new Bd(false);for(let i=0;i<7;i++){const a=i*.9;B.orb(.09,C.wh,Math.cos(a)*.15*(i%2+.4),.26+(i>4?.08:0),Math.sin(a)*.1,1,.9,1,1,6)}return B.geo()}
- const ITEM_COL={weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
+ const ITEM_COL={mais:0xf0bd35,weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
   holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e,
   butterkuchen:0xe6bb5a,bratkartoffeln:0xc98f3c,marmelade:0x6a2350,pickert:0xcf9440,raeucherfisch:0xc98a34,stuten:0xb9793a,fruehstueck:0xe9c35c,rotegruetze:0xa81c3c,apfelmus:0xe3c46a,brotzeit:0xa9683a,kaffeetafel:0xd9a45a,festtafel:0xb8442e,
   barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
@@ -2582,7 +2595,7 @@ diffuseColor.rgb*=col;`);
  function dPush(kind,x,y,z,ry,s,sy,hex){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);_M.compose(_P.set(x,y,z),_Q.setFromAxisAngle(_Y,ry),_S.set(s,sy??s,s));d.m.setMatrixAt(d.n,_M);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');dyn('brot',geoLoaf(),M.base,4,'hof');
@@ -2598,7 +2611,7 @@ diffuseColor.rgb*=col;`);
   _kG=new THREE.Color(0xc8d65a),_kR=new THREE.Color(0xb0101e),_blW=new THREE.Color(0xfff2f4),_blP=new THREE.Color(0xf7c6d4);
  /* SÄEN, WACHSEN, ERNTEN
     FB[id] = laufende Arbeit am Beet, FW[id] = je Pflanze die gezeigte Größe und wann sie gewechselt hat */
- const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.7},_fk=new THREE.Color();let FBis=0;
+ const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26,mais:0xf0c040},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.7,mais:1.25},_fk=new THREE.Color();let FBis=0;
  // Rand des Beets, an dem die Figur entlanggehen kann: vom näheren zum weiteren freien Ende, Blick zum Beet
  function feldRand(id){const o=objById(id);if(!o)return null;const s=o.stand||[o.x,o.z+o.d/2+.8],a=angOf(o),X=[Math.cos(a),-Math.sin(a)],Z=[Math.sin(a),Math.cos(a)],dx=s[0]-o.x,dz=s[1]-o.z,qx=dx*X[0]+dz*X[1],qz=dx*Z[0]+dz*Z[1],[w0,d0]=dims0(o),quer=Math.abs(qz)/d0>=Math.abs(qx)/w0,T=quer?X:Z,h=(quer?w0:d0)/2-.45,m=quer?qx:qz,fest=[s[0]-T[0]*m,s[1]-T[1]*m],P=u=>[fest[0]+T[0]*u,fest[1]+T[1]*u];
   let lo=m,hi=m;while(lo-.2>-h&&!isBlocked(o.area,...P(lo-.2)))lo-=.2;while(hi+.2<h&&!isBlocked(o.area,...P(hi+.2)))hi+=.2;const p=CHARS.ort(),A0=P(lo),B0=P(hi),um=Math.hypot(p[0]-A0[0],p[1]-A0[1])>Math.hypot(p[0]-B0[0],p[1]-B0[1]);
