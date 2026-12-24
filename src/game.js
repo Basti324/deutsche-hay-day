@@ -766,7 +766,7 @@ const GAME=(()=>{
   float('brett','+'+r.coins,'taler');if(r.zeug&&S.wild){zeugDazu(r.zeug,1);const b=OBJ.brett;emit('float',{x:b.x+.9,y:2.6,z:b.z,text:'+1',icon:r.zeug})}if(r.gems){gems();S.gems+=r.gems;emit('gems')}
   toast(`${n.name} freut sich: +${r.hearts} Vertrauen`);
   count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');
-  refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
+  emit('geliefert',{slot:i});refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
  function discard(oid){if(!S)return{ok:false};if(S.tut)return{ok:false,msg:'Den Zettel brauchst du jetzt.'};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const D=DATA.orderPause.discard,sek=D[Math.min(i,D.length-1)];S.orders[i]={slot:i,wait:now()+sek*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true,sek}}
 
