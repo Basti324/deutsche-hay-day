@@ -1041,6 +1041,63 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .gl-weg{text-align:center;padding:14px 10px;font:700 16px/1.45 var(--font)}.gl-weg>.ic{width:58px;height:58px}.gl-weg>b{display:block;font-size:19px}.gl-weg p{margin:12px 0 0;opacity:.85}.gl-los{width:100%}.gl-los.conf{background:#c0392b;color:#fff}
 .uw-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.uw-h>div{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1.3 var(--font)}.uw-h b{display:block;font-weight:900;font-size:14.5px}.uw-h .ic{width:44px;height:44px;flex:none;padding:4px;border-radius:50%;background:linear-gradient(#6fb3d6,#bfe0ec);box-shadow:0 0 0 2px #5d94b3}.uw-h .an{background:#fff0bd;box-shadow:inset 0 0 0 3px var(--gold)}.uw-h em{font-style:normal;margin-left:7px;padding:1px 8px;border-radius:8px;background:var(--plum);color:#fff;font-size:11.5px}
 
+/* Wie viel Erfahrung gerade ankommt (Testhof) */
+#xpflug .xpz.gross{font-size:27px;white-space:nowrap;animation-duration:1.5s}#xpflug .xpz em{font:900 17px/1 var(--font);margin-left:4px}
+#xpzahl{position:fixed;z-index:49;pointer-events:none;transform:translate(-8px,-50%) scale(.8);transform-origin:0 50%;opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:4px;padding:4px 11px 4px 6px;border-radius:999px;background:#fff3d2;color:#3a1a16;font:900 16px/1 var(--font);white-space:nowrap;box-shadow:0 0 0 2.5px #f2a71d,0 0 0 4.5px #3a1a16,0 5px 8px rgba(34,18,29,.4)}
+#xpzahl .ic{width:20px;height:20px}#xpzahl.an{opacity:1;transform:translate(0,-50%)}#xpzahl.hupf{animation:xpZH .24s ease-out}@keyframes xpZH{40%{transform:translate(0,-50%) scale(1.14)}}
+.gl-z small{display:flex;align-items:center;gap:4px;font:800 12.5px/1.25 var(--font);opacity:.85;width:100%}.gl-z small .ic{width:16px;height:16px;flex:none}
+
+/* ---------- FENSTERRAHMEN JE GEBÄUDE (rahmen.js, nur im Testhof) ---------- */
+.sk{background:var(--mat) 0 0!important;box-shadow:0 0 0 3px #3a2130,0 12px 30px rgba(30,10,20,.45)!important;border-radius:10px!important;overflow:visible!important}
+.sk::before,.sk::after{display:none!important}
+.sk>.sk-in{position:absolute;inset:11px;border-radius:9px;background:var(--innenb,none) var(--innen);box-shadow:0 0 0 3px #3a2130,inset 0 3px 8px rgba(60,30,10,.28);z-index:0}
+.sk>.sk-top{position:absolute;left:-7px;right:-7px;bottom:calc(100% - 13px);height:auto;z-index:3;pointer-events:none;line-height:0;filter:drop-shadow(0 4px 3px rgba(40,16,20,.3))}
+.sk>.sk-top>svg{display:block;width:100%;height:auto;overflow:visible}
+.win.sk{margin-top:calc(var(--sh) - 4px);max-height:calc(100% - var(--sh) - 2px)}.win.sk .wh{padding:20px 18px 6px 20px}.win.sk .wb{margin:0 16px 14px}.win.sk .wf{margin:0 14px 12px;padding-bottom:8px}
+#card.sk{border-radius:12px 12px 0 0!important;padding:22px 14px 0;max-height:min(66vh,580px)}#card.sk>.sk-in{bottom:0;border-radius:9px 9px 0 0}
+.sk .cd-ic,.sk .wic{box-shadow:0 0 0 3px #3a2130,inset 0 0 0 3px #ffe08a}.sk .awn{display:none}
+.sk-orders h2,.sk-orders h2 small{color:#fff4dc!important;text-shadow:0 2px 0 #5f2f1a,0 0 6px rgba(60,25,8,.7)}
+.sk-glut>.sk-in{background:radial-gradient(120% 60% at 50% 0,#ffcf7a 0,#ffe9bf 60%,#fff2d8 100%);box-shadow:0 0 0 3px #3a2130,inset 0 0 22px rgba(240,120,30,.55)}
+.sk-balken>.sk-in{box-shadow:0 0 0 9px #5b3822,0 0 0 12px #3a2130,inset 0 0 0 2px #3a2130,inset 0 3px 8px rgba(60,30,10,.22)}
+.sk-rad{animation:skRad 16s linear infinite}@keyframes skRad{to{transform:rotate(360deg)}}
+.sk-fl{transform-box:fill-box;transform-origin:50% 100%;animation:skFl .9s ease-in-out infinite alternate}.sk-fl.b{animation-duration:.62s;animation-delay:-.3s}@keyframes skFl{from{transform:scaleY(.86)}to{transform:scaleY(1.1)}}
+.sk-gl{transform-box:fill-box;transform-origin:50% 0;animation:skGl 4.5s ease-in-out infinite}@keyframes skGl{0%,60%,100%{transform:none}66%{transform:rotate(9deg)}74%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.sk-ra{transform-box:fill-box;transform-origin:0 100%;animation:skRa 3.4s ease-in-out infinite alternate}@keyframes skRa{from{transform:scale(.88)}to{transform:scale(1.08) translate(3px,-4px)}}
+.sk-fi{animation:skFi 6s ease-in-out infinite}@keyframes skFi{0%,58%,100%{transform:translateY(34px)}70%,78%{transform:translateY(0)}90%{transform:translateY(34px)}}
+.sk-ei{transform-box:fill-box;transform-origin:50% 0;animation:skEi 5s ease-in-out infinite alternate}@keyframes skEi{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(4px)}}
+@media (min-width:700px){#card.sk{border-radius:12px!important;padding-bottom:14px;max-height:calc(100vh - 100px - var(--sh) - var(--st) - var(--sb))}#card.sk>.sk-in{bottom:11px;border-radius:9px}}
+@media (max-height:520px){.win.sk .wh{padding-top:14px}#card.sk{max-height:calc(100vh - 40px - var(--sh) - var(--st) - var(--sb))}}
+@media (prefers-reduced-motion:reduce){.sk-rad,.sk-fl,.sk-gl,.sk-ra,.sk-fi,.sk-ei{animation:none}}
+/* Auftragsbrett: die Zettel hängen direkt auf den Brettern. Scheune: je eine Reihe Waren steht auf einem Regalbrett */
+.sk-orders .board{background:none;box-shadow:none;padding:10px 2px 6px}
+.sk-lager .grid{column-gap:0;row-gap:9px}.sk-lager .cell{background:none;box-shadow:none;border-radius:0;border-bottom:9px solid #a9682f;position:relative;padding-bottom:5px}.sk-lager .cell::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:3px;background:#d99a56}
+
+/* ---------- HOFBUCH (hofbuch.js, nur im Testhof) ---------- */
+.win.hofbuch{background:#7a2f2a;border-radius:16px;box-shadow:0 0 0 3px #3a2130,inset 0 0 0 3px #a34a3e,0 14px 30px rgba(20,8,16,.5);padding:14px;max-width:470px;height:min(100% - 58px,760px);max-height:none;margin-top:56px}
+.win.hofbuch.zwei{max-width:1010px;height:min(100% - 58px,620px)}
+.win.hofbuch::before,.win.hofbuch::after{content:'';position:absolute;inset:auto;width:30px;height:30px;background:#e3a83a;border:3px solid #3a2130;z-index:0}.win.hofbuch::before{left:-3px;top:-3px;border-radius:16px 0 20px 0}.win.hofbuch::after{right:-3px;bottom:-3px;border-radius:20px 0 16px 0}
+.win.hofbuch .wh{position:absolute;right:-6px;top:-14px;padding:0;z-index:5}.win.hofbuch .wh .wic,.win.hofbuch .wh h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.win.hofbuch .wb{margin:0;padding:0;overflow:visible;display:flex;flex-direction:column;-webkit-mask-image:none;mask-image:none;z-index:1}
+.hb-r{position:absolute;left:12px;right:44px;bottom:calc(100% + 11px);display:flex;gap:6px;align-items:flex-end;z-index:-1}
+.hb-r button{position:relative;flex:0 1 54px;min-width:0;height:48px;background:#e6c98f;border:3px solid #3a2130;border-bottom:0;border-radius:11px 11px 0 0;display:flex;justify-content:center;padding-top:6px}.hb-r button.an{background:#fbf0d8;height:56px}.hb-r .ic{width:32px;height:32px}
+.hb-r em{position:absolute;right:-6px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#c2352f;color:#fff;border:2px solid #fbf0d8;font:900 11.5px/16px var(--font);text-align:center;padding:0 3px}
+.hb-b{flex:1;min-height:0;display:flex;background:#fbf0d8;border-radius:8px;box-shadow:0 0 0 2.5px #3a2130,0 4px 0 2px #e6d2a8,0 8px 0 2px #d2ba88;overflow:hidden;animation:hbB .28s ease-out}@keyframes hbB{from{opacity:.25;transform:perspective(900px) rotateY(-9deg)}to{opacity:1;transform:none}}
+.hb-p{flex:1;min-width:0;padding:16px 14px 12px;display:flex;flex-direction:column}.hb-p+.hb-p{border-left:2px solid #d8c194;box-shadow:inset 26px 0 26px -20px rgba(90,50,20,.45)}.zwei .hb-p:first-child{box-shadow:inset -26px 0 26px -20px rgba(90,50,20,.4)}
+.hb-p h3{font:900 23px/1.1 var(--font);margin:0 0 10px}.hb-p h3 small{display:block;font:800 13px/1.35 var(--font);color:#8a6a50;margin-top:4px}.hb-p:last-child h3{padding-right:34px}
+.hb-no{background:#fff6dd;border:2px dashed #c9a368;border-radius:10px;padding:8px 11px;font:700 13.5px/1.4 var(--font);margin:0 0 12px}
+.hb-g{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-content:start;padding:11px 7px 8px 2px;margin-top:-6px;scrollbar-width:thin;scrollbar-color:#cfae78 transparent;overscroll-behavior:contain;touch-action:pan-y}.zwei .hb-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hb-f{position:relative;background:#fffaf0;border:2.5px solid #3a2130;border-radius:10px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 3px 0 #d8c194;min-height:140px}.hb-f .bi{height:60px;display:grid;place-items:center}.hb-f .bi .ic{width:56px;height:56px}
+.hb-f b{font:900 15px/1.15 var(--font)}.hb-f small{font:700 12px/1.25 var(--font);color:#8a6a50;padding:0 4px}.hb-f u{text-decoration:none;color:#3a2130;font-weight:900;white-space:nowrap}
+.hb-f.leer{background:#efe0bd;border:2.5px dashed #b89a68;box-shadow:none}.hb-f.leer .bi .ic{filter:brightness(0);opacity:.2}.hb-f.leer b{color:#a88b62}.hb-f.leer .hb-s{opacity:.55}
+.hb-f.gold{background:#fff0bd;border-color:#b07a14;box-shadow:0 3px 0 #d9a83c}.hb-f em{position:absolute;top:-10px;right:-5px;background:#c2352f;color:#fff;font:900 11.5px/1.2 var(--font);border-radius:8px;padding:3px 8px;border:2px solid #3a2130;transform:rotate(5deg)}.hb-f em.g{background:#e3a83a;color:#3a2130}
+.hb-s{display:flex;gap:4px;margin:4px 0 5px}.hb-s i{width:9px;height:9px;border-radius:50%;background:#e2d0a8;border:1.5px solid #3a2130}.hb-s i.an{background:#4b9be0}
+.hb-l{display:flex;gap:9px;align-items:center;margin-top:10px;font:800 14px var(--font)}.hb-l .bar{flex:1;height:14px;background:#e2d0a8;border:2px solid #3a2130;border-radius:8px;overflow:hidden}.hb-l .bar i{display:block;height:100%;background:#4f9a48}
+.hb-k{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#7a2f2a;color:#fff4dc;border:3px solid #3a2130;border-radius:12px;padding:8px 13px;margin:9px 0 13px;font:900 16.5px/1.15 var(--font);box-shadow:0 4px 0 #4f1c1a,inset 0 0 0 2px #a34a3e}.hb-k:active{transform:translateY(2px)}.hb-k .ic{width:36px;height:36px;flex:none}.hb-k small{display:block;font:700 12.5px var(--font);color:#f0cfae;margin-top:2px}.hb-k em{margin-left:auto;background:#c2352f;border:2px solid #fff4dc;border-radius:12px;min-width:26px;text-align:center;font-style:normal;padding:2px 6px}
+#buchhin{position:fixed;z-index:35;left:50%;top:calc(var(--st) + 130px);width:min(360px,calc(100vw - 36px));transform:translate(-50%,-30px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.3,1.5,.6,1),opacity .25s;background:#fbf0d8;border:3px solid #3a2130;border-radius:14px;display:flex;gap:12px;align-items:center;text-align:left;padding:9px 13px;box-shadow:0 5px 0 rgba(40,16,20,.3);font:800 14px/1.3 var(--font);color:#6b4a3a}#buchhin.an{transform:translate(-50%,0);opacity:1;pointer-events:auto}body.win-open #buchhin,body.dlg-open #buchhin{opacity:0;pointer-events:none}#buchhin.gold{background:#fff0bd;border-color:#8a5a0c}
+#buchhin b{display:block;font:900 17px var(--font);color:#3a2130}#buchhin .bi{background:#fffaf0;border:2.5px solid #3a2130;border-radius:9px;width:54px;height:54px;display:grid;place-items:center;transform:rotate(-5deg);flex:none}#buchhin .bi .ic{width:42px;height:42px}
+@media (max-height:520px){.win.hofbuch,.win.hofbuch.zwei{height:calc(100% - 44px);margin-top:42px;padding:10px}.hb-r button{height:36px;padding-top:3px}.hb-r button.an{height:42px}.hb-r .ic{width:27px;height:27px}.hb-r{bottom:calc(100% + 7px)}.hb-p{padding:10px 12px 8px}.hb-p h3{font-size:19px;margin-bottom:6px}.hb-p h3 small{display:none}.hb-l{margin-top:5px}#buchhin{top:calc(var(--st) + 8px)}}
+@media (prefers-reduced-motion:reduce){.hb-b{animation:none}}
+
 </style>
 </head>
 <body>
@@ -6699,11 +6756,12 @@ const WUNDER=(()=>{
  /* ---------- ABLAUF ----------
     Es ist höchstens eine Überraschung gleichzeitig da, dazu das Herz, bis es gefunden ist. Nach dem Finden dauert es bis zur nächsten 20 bis 30 echte Minuten, also etwa einen Spieltag. */
  const st=()=>GAME.wunder(),R={art:null};
+ // Das Rehkitz gibt es nur ein einziges Mal (s.kitz), danach sind alle Tiere im Wald für immer zutraulicher (FORST: BODEN)
  const FOLGE=['ring','kiste','kitz'];
  function takt(){const s=st();if(!s||lauf)return;const n=Date.now(),w=K.SEA==='winter';if(s.art&&s.art!==R.art){R.art=s.art;if(s.art==='kiste'){KIS.auf=0;KIS.s=1}}
-  if(w&&s.art==='ring')s.art=null;if(!s.art&&n>(s.zeit||0)){let i=(s.nr||0)%3;if(FOLGE[i]==='ring'&&w)i=1;s.art=FOLGE[i];s.nr=i+1;GAME.wunderNeu()}}
+  if(w&&s.art==='ring')s.art=null;if(s.kitz&&s.art==='kitz')s.art=null;if(!s.art&&n>(s.zeit||0)){let i=(s.nr||0)%3;while(FOLGE[i]==='ring'&&w||FOLGE[i]==='kitz'&&s.kitz)i=(i+1)%3;s.art=FOLGE[i];s.nr=i+1;GAME.wunderNeu()}}
  // Knöpfe im Testhof
- function zeig(a){const s=st();if(a==='herz')s.herz=0;else{s.art=a;R.art=null}GAME.wunderNeu();return a==='kitz'?[tier('kitz').x,tier('kitz').z]:ORT[a]}
+ function zeig(a){const s=st();if(a==='herz')s.herz=0;else{if(a==='kitz')s.kitz=0;s.art=a;R.art=null}GAME.wunderNeu();return a==='kitz'?[tier('kitz').x,tier('kitz').z]:ORT[a]}
  const tier=n=>FORST._dbg.TI[n];
  const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_s=new THREE.Vector3(),_q=new THREE.Quaternion(),_z=new THREE.Vector3(0,0,1);
  // Wo glitzert es gerade?
@@ -6743,6 +6801,7 @@ const GROSS=(()=>{
  const HALT=16.6,BZ=37.5,HER=15,WEG=20,HOLZ=[1.35,1.2,1],HELL=[1.12,1.02,.86];
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let K=null,C=null,D=null,V=null,uhr=0,tuck=0;
+ const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hinnerk vom Anhänger bis auf den Sitz
 
  /* ---------- HALTEBUCHT ---------- */
  const frei=(x,z)=>an()&&x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
@@ -6786,9 +6845,7 @@ const GROSS=(()=>{
   const RT=[1.12,.96,.92];B.sub(0,3.06,0,Math.PI/2,q=>K.gableZ(q,0,0,0,2.1,8.5,1.05,C.wd,[1.1,.9,.66],C.rf,RT,.38,{barge:C.wh,step:.3}));K.gableZ(B,0,3.06,.66,2.9,1.55,1.12,C.wh,[1,.97,.9],C.rf,RT,.3,{barge:C.wd2,step:.3});
   B.boxC(3.1,.16,.18,C.wd2,0,2.99,1.42,0,0,0,FE,.03);B.boxC(2.3,.54,.07,C.wd,0,3.05,1.85,0,0,0,[1.5,1.28,.96],.03);for(const y of[2.79,3.32])B.boxC(2.4,.07,.12,C.wd2,0,y,1.86,0,0,0,FE,.02);for(const s of[-1,1])B.boxC(.07,.5,.05,C.wd2,s*.75,3.5,1.82,0,0,0,FE,.01);for(const s of[-1,1]){B.boxC(.12,.95,.12,C.wd2,s*1.12,2.62,1.18,-.72,0,0,FE,.02)}
   // Schwenkkran am rechten Ende mit einer Kiste am Seil
-  B.box(.24,3.1,.24,C.wd2,4.75,0,.95,0,FE,.03);B.box(.5,.16,.5,C.sn,4.75,0,.95,0,.98,.04);B.boxC(.17,.17,1.9,C.wd2,4.75,3.02,1.55,0,0,0,FE,.03);B.boxC(.12,1.05,.12,C.wd2,4.75,2.55,1.35,.78,0,0,FE,.02);B.cylC(.16,.16,.1,C.sl,4.75,2.86,2.35,0,0,Math.PI/2,16,1.1);B.cylC(.018,.018,1.15,C.so,4.75,2.28,2.35,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.018,.018,2.2,C.so,4.88,1.9,1.05,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.13,.13,.3,C.wd,4.98,1.1,.95,0,0,Math.PI/2,12,[1.2,1,.75]);
-  B.sub(4.75,1.05,2.35,.25,b=>{kiste(b,0,0,0,.86,.4,.6,2);inhalt2(b,'apfel');for(const s of[-1,1])for(const u of[-1,1]){const g=new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(s*.4,.4,u*.26),new THREE.Vector3(0,.68,0)),1,.015,6,false);b.g(g,C.so,0,0,0,0,0,0,1,1,1,[1.9,1.7,1.35])}});
-  function inhalt2(b){for(let i=0;i<15;i++)b.orb(.095,C.wh,-.3+(i%5)*.15,.38+.04*Math.sin(i*2),-.17+Math.floor(i/5)*.17,1,.95,1,[1.05,.12+(i%3)*.05,.08],10)}
+  B.box(.24,3.1,.24,C.wd2,4.75,0,.95,0,FE,.03);B.box(.5,.16,.5,C.sn,4.75,0,.95,0,.98,.04);B.boxC(.17,.17,1.9,C.wd2,4.75,3.02,1.55,0,0,0,FE,.03);B.boxC(.12,1.05,.12,C.wd2,4.75,2.55,1.35,.78,0,0,FE,.02);B.cylC(.16,.16,.1,C.sl,4.75,2.86,2.35,0,0,Math.PI/2,16,1.1);B.cylC(.018,.018,2.2,C.so,4.88,1.9,1.05,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.13,.13,.3,C.wd,4.98,1.1,.95,0,0,Math.PI/2,12,[1.2,1,.75]);
   // Ladung auf der Rampe: Kannen, Säcke, Kisten, Fass
   for(const[x,z]of[[-3.35,.35],[-2.95,.55],[-3.05,.05]]){B.cyl(.15,.17,.5,C.sn,x,.56,z,16,1.06);B.cyl(.09,.15,.12,C.sn,x,1.06,z,16,1.06);B.cyl(.12,.12,.06,C.sn,x,1.18,z,16,.92);for(const s of[-1,1])B.g(new THREE.TorusGeometry(.07,.018,6,12),C.sn,x+s*.17,.98,z,0,0,0,1,1,1,.9)}
   const T=[1.05,.88,.64];for(const[x,y,z,r]of[[-1.95,.76,-.3,.2],[-1.5,.76,-.35,1],[-1.75,1.12,-.35,.5]]){B.orb(.3,C.wd,x,y,z,.95,.8,.8,T,16);B.cylC(.06,.1,.12,C.wd,x+.24,y+.12,z+.05,0,0,-.9,10,[.95,.8,.56])}
@@ -6801,6 +6858,13 @@ const GROSS=(()=>{
   for(const x of[-2.6,2.6]){X.fx.lamps.push({x,y:2.56,z:1.1});h.xPool(X,x,2,2.6,.9)}
   for(const x of[-4.95,2.2]){const z=x<0?1.35:1.42;B.box(.95,.34,.4,C.wd,x,0,z,0,[1.12,.92,.68],.04);for(let i=0;i<9;i++){const u=x-.36+(i%5)*.18,v=z-.07+Math.floor(i/5)*.13;B.orb(.1,C.lf,u,.38,v,1,.85,1,h.LAUB(),8);const f=w?[C.lf,[.55,.8,.55]]:h.flor(i);B.orb(.075,f[0],u+.02,.49+(i%2)*.05,v+.02,1,.85,1,f[1],9)}}
   if(!w)h.efeu(B,3.95,.6,2.1,1.0,5,1);h.pflaster(B,-4.4,4.6,1.35,2,7)}
+
+ // Seil und Kiste am Kran sind ein eigenes Teil, damit sie pendeln können (SEIL)
+ function seil(b){b.cylC(.018,.018,1.15,C.so,0,-.58,0,0,0,0,6,[1.9,1.7,1.35]);b.sub(0,-1.81,0,.25,b=>{kiste(b,0,0,0,.86,.4,.6,2);for(let i=0;i<15;i++)b.orb(.095,C.wh,-.3+(i%5)*.15,.38+.04*Math.sin(i*2),-.17+Math.floor(i/5)*.17,1,.95,1,[1.05,.12+(i%3)*.05,.08],10);
+  for(const s of[-1,1])for(const u of[-1,1])b.g(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(s*.4,.4,u*.26),new THREE.Vector3(0,.68,0)),1,.015,6,false),C.so,0,0,0,0,0,0,1,1,1,[1.9,1.7,1.35])})}
+ let SEIL=null,sw=0,sv=0;
+ // Pendel: leichter Wind, dazu ein Stoß, wenn der Trecker vorbeifährt oder eine Kiste landet
+ function kran(dt){const da=GAME.ladeSt()==='ok';if(!SEIL){if(!da||!K.W.mats)return;const b=new K.Bd();seil(b);SEIL=new THREE.Mesh(b.geo(),K.W.mats.base);SEIL.position.set(OX+4.75,2.86,OZ+2.35);SEIL.castShadow=SEIL.receiveShadow=true;SEIL.raycast=()=>{};D.grp.add(SEIL)}SEIL.visible=da;if(!da)return;const st=Math.min(dt,.05);sv+=(-sw*11-sv*.55+.32*Math.sin(uhr*1.1)*(1+.6*Math.sin(uhr*.31)))*st;sw+=sv*st;SEIL.rotation.set(sw*.6,.12*Math.sin(uhr*.5),sw)}
 
  /* ---------- KISTEN UND INHALT ---------- */
  function kiste(B,x,y,z,w,h,d,n){const t=HELL.map(v=>v*(.94+(n%3)*.05));B.sub(x,y,z,(n%3-1)*.02,b=>{b.box(w,.04,d,C.wd,0,.02,0,0,t);for(const s of[-1,1]){for(let i=0;i<3;i++){b.box(w,h*.28,.035,C.wd,0,.03+i*h*.335,s*(d/2-.02),0,t,.01);b.box(.035,h*.28,d-.06,C.wd,s*(w/2-.02),.03+i*h*.335,0,0,t,.01)}for(const u of[-1,1])b.box(.06,h+.03,.06,C.wd2,s*(w/2-.05),0,u*(d/2-.05),0,HOLZ)}})}
@@ -6834,25 +6898,73 @@ const GROSS=(()=>{
   V={G,A,R,W,x0:null}}
  const platz=i=>{const r=Math.floor(i/3);return[1.35-(i%3)*1.35,.96+.24*(2-r),.72-r*.72]};   // Kiste 0 steht im Bild oben links
 
+ /* ---------- HINNERK LÄDT AUF ----------
+    Steht der Trecker, steigt Hinnerk ab, geht hinter den Anhänger und winkt. Volle Kisten stapeln sich neben ihm, und sobald man wieder auf den Hof schaut,
+    wirft er sie eine nach der anderen auf den Anhänger. Sind alle neun oben, freut er sich. Bevor es losgeht, läuft er zurück und klettert auf den Sitz. */
+ const PLATZ=[24.35,37.35],STAPEL=[25.75,37.5],VORN=39.1,HI={m:'neu',t:0,x:0,z:0,y:0,yaw:0,v:0,act:null,at:null,weg:[],gruss:0,nah:0},LAD={Q:[],F:null,imp:0,fest:0};
+ const sitz=()=>{const r=V.G.rotation.y;return[V.G.position.x-1.02*Math.cos(r),V.G.position.z+1.02*Math.sin(r)]};
+ function hiSetz(m){HI.m=m;HI.t=0;HI.act=null;HI.at=null;HI.v=0;HI.y=0}
+ function hiGeh(dt,v){const z=HI.weg[0];if(!z){HI.v=0;return true}const dx=z[0]-HI.x,dz=z[1]-HI.z,l=Math.hypot(dx,dz),s=v*dt;if(l<=s){HI.x=z[0];HI.z=z[1];HI.weg.shift();return!HI.weg.length}HI.x+=dx/l*s;HI.z+=dz/l*s;HI.yaw=Math.atan2(dx,dz);HI.v=v;return false}
+ const stapelOrt=i=>[STAPEL[0]+(i>=6?.12:i>=3?-.05:0)+(i>=3?1.12*Math.floor(i/3):0),.02+.43*(i%3),STAPEL[1]];
+ function kisteNeu(i,k){const b=new K.Bd();kiste(b,0,0,0,1.02,.42,.66,i);inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};D.grp.add(m);const p=stapelOrt(LAD.Q.length);m.position.set(...p);m.rotation.y=(i%3-1)*.09;m.scale.setScalar(.01);LAD.Q.push({i,k,m,t:0})}
+ const kisteFort=q=>{D.grp.remove(q.m);q.m.geometry.dispose()};
+ function ladenAus(){for(const q of LAD.Q)kisteFort(q);LAD.Q.length=0;if(LAD.F){kisteFort(LAD.F);LAD.F=null}}
+ const oben=(i,c)=>c.ok&&!LAD.Q.some(q=>q.i===i)&&!(LAD.F&&LAD.F.i===i);
+ const offenFenster=()=>document.body.classList.contains('win-open');
+ const _v=new THREE.Vector3();
+ function hinn(dt){const s=jetzt.s,parkt=s.st==='da'&&!jetzt.f;HI.t+=dt;
+  if(jetzt.f){if(HI.m!=='sitz'){hiSetz('sitz');ladenAus()}return null}
+  if(HI.m==='neu'){if(parkt){HI.x=PLATZ[0];HI.z=PLATZ[1];HI.yaw=0;hiSetz('steh')}else hiSetz('sitz')}
+  const[sx,sz]=sitz(),AB=[sx-.1,VORN];
+  if(!parkt&&HI.m!=='sitz'&&HI.m!=='heim'&&HI.m!=='rauf'){ladenAus();HI.weg=Math.abs(HI.x-PLATZ[0])<1.2&&HI.z<VORN-.6?[[HI.x,VORN],AB]:[AB];if(HI.m==='ab')hiSetz('sitz');else hiSetz('heim')}
+  if(HI.m==='sitz'){if(parkt&&HI.t>1){HI.x=sx;HI.z=sz;hiSetz('ab')}else return null}
+  if(HI.m==='ab'||HI.m==='rauf'){const r=HI.m==='rauf',u=cl(HI.t/.62,0,1),w=r?1-u:u;HI.x=mix(sx,AB[0],w);HI.z=mix(sz,AB[1],w);HI.y=mix(1.3,0,w*w)+Math.sin(w*PI)*.42;HI.yaw=r?PI:0;HI.act=null;if(u>=1){if(r){hiSetz('sitz');return null}CHARS.staub(HI.x,HI.z,.3,7,'erde',.08);laut('step');hiSetz('geh');HI.weg=[[PLATZ[0],VORN],[...PLATZ]]}}
+  else if(HI.m==='geh'){if(hiGeh(dt,1.9)){hiSetz('steh');HI.gruss=2.4}}
+  else if(HI.m==='heim'){if(hiGeh(dt,3.6)){hiSetz('rauf')}}
+  else if(HI.m==='steh'){const p=CHARS.avatarPos(),d=p.area==='hof'?Math.hypot(p.x-HI.x,p.z-HI.z):99;HI.yaw=d<9?Math.atan2(p.x-HI.x,p.z-HI.z):.25*Math.sin(uhr*.13);if(d<6&&!HI.nah){HI.nah=1;HI.gruss=2.2}else if(d>10)HI.nah=0;
+   HI.gruss-=dt;HI.act=HI.gruss>0?'reden':null;if(HI.gruss<-16-6*Math.sin(uhr))HI.gruss=1.8;
+   if(LAD.Q.length&&!offenFenster()&&LAD.Q.every(q=>q.t>.35))hiSetz('lad');else if(LAD.fest&&!LAD.Q.length){LAD.fest=0;hiSetz('jubel');laut('stern')}}
+  else if(HI.m==='lad'){// ein Durchgang: bücken und greifen, über den Kopf heben, werfen
+   const T=cl(6/(LAD.Q.length+(LAD.F?1:0)+1),.5,1.05);if(!LAD.F){const q=LAD.Q.pop();if(!q){hiSetz('steh');HI.gruss=1.6;return HI}LAD.F=q;q.c=0;q.von=q.m.position.clone()}
+   const q=LAD.F;q.c+=dt/T;const c=q.c,wurf=c>.4;HI.yaw=wurf?-PI/2:PI*.47;HI.act='tragen';HI.at=(c<.36?c/.36*.42:.42+Math.min(1,(c-.36)/.3)*.42)/.9;
+   const hx=HI.x+.1,hy=2.02,hz=HI.z;if(c<.24);else if(c<.56){const u=sst(.24,.56,c);q.m.position.set(mix(q.von.x,hx,u),mix(q.von.y,hy,u)+Math.sin(u*PI)*.25,mix(q.von.z,hz,u));q.m.rotation.y=mix(0,V.A.rotation.y,u)}
+   else{const u=cl((c-.56)/.44,0,1);_v.set(...platz(q.i));V.A.updateMatrixWorld();V.A.localToWorld(_v);q.m.position.set(mix(hx,_v.x,u),mix(hy,_v.y,u)+Math.sin(u*PI)*(.55+.12*Math.abs(hx-_v.x)),mix(hz,_v.z,u));q.m.rotation.set(0,V.A.rotation.y,Math.sin(u*PI)*.22);
+    if(u>=1){kisteFort(q);LAD.F=null;LAD.imp=1;laut('klopf');CHARS.staub(_v.x,_v.z,.35,4,'saege',_v.y+.35)}}}
+  else if(HI.m==='jubel'){HI.act='jubeln';HI.yaw=0;HI.y=Math.abs(Math.sin(HI.t*6.2))*.34*(1-sst(2,2.5,HI.t));if((HI.kon=(HI.kon||0)-dt)<0&&HI.t<1.8){HI.kon=.16;CHARS.staub(V.A.position.x+(Math.random()-.5)*3.6,V.A.position.z,.9,9,'bunt',2+Math.random()*.5)}if(HI.t>2.5){hiSetz('steh');HI.gruss=2}}
+  for(const q of LAD.Q)if(q.t<1){q.t=Math.min(1,q.t+dt*3.2);const u=q.t;q.m.scale.setScalar(Math.max(.01,sst(0,.6,u)*(1+.18*Math.sin(u*PI))))}
+  return HI}
+
+ /* ---------- RAUCH AUS DEM AUSPUFF ---------- */
+ const RN=20;let RA=null;const RL=[];
+ function rauch(x,y,z,dx,dz,s=1){if(RL.length<RN)RL.push({x,y,z,vx:dx*.5+(Math.random()-.5)*.25,vz:dz*.5+(Math.random()-.5)*.25,t:0,d:1.1+Math.random()*.5,s:s*(.85+Math.random()*.35)})}
+ const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new THREE.Vector3();
+ function rauchLauf(dt){if(!RA){if(!RL.length)return;RA=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshLambertMaterial({color:'#f1ece4',emissive:'#5b5650',transparent:true,opacity:.82,depthWrite:false}),RN);RA.frustumCulled=false;RA.raycast=()=>{};D.grp.add(RA)}
+  let n=0;for(let i=RL.length-1;i>=0;i--){const p=RL[i];p.t+=dt;if(p.t>=p.d){RL.splice(i,1);continue}const u=p.t/p.d;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=dt*(1.25-.55*u);const g=p.s*(.1+.24*Math.sqrt(u))*(1-sst(.62,1,u));RA.setMatrixAt(n++,_m.compose(_v.set(p.x,p.y,p.z),_q,_s.set(g,g,g)))}RA.count=n;RA.visible=n>0;RA.instanceMatrix.needsUpdate=true}
+
  /* ---------- FAHRT ---------- */
  const spur=x=>x>36?40.8:x>27?mix(BZ,40.8,sst(27,36,x)):x>13.5?BZ:mix(42.6,BZ,sst(2,13.5,x));
  // Ort des Treckers aus dem Spielstand: kommt, steht, fährt ab, ist weg
  function lage(){const s=GAME.gross&&GAME.gross();if(!s||!s.st)return null;const n=Date.now();if(s.st==='da'){const u=(n-s.an)/1000/HER;return u<1?{x:HALT+65.5*Math.pow(1-u,1.6),f:1,s}:{x:HALT,f:0,s}}
-  const u=(n-s.ab)/1000/WEG;return u<1?{x:HALT-104.5*Math.pow(u,1.7),f:1,s}:{x:null,s}}
+  const u=((n-s.ab)/1000-VOR)/WEG;return u<=0?{x:HALT,f:0,s}:u<1?{x:HALT-104.5*Math.pow(u,1.7),f:1,s}:{x:null,s}}
  let jetzt={x:null,f:0};
  const faehrt=()=>!!jetzt.f,steht=()=>jetzt.x!=null&&!jetzt.f;
  // Wer auf der Straße unterwegs ist, weicht auf den Grünstreifen aus
- const spurZ=x=>jetzt.f&&jetzt.x!=null&&Math.abs(x-jetzt.x-2)<13?45:0;
- function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da)return;if(SCH)SCH.visible=GAME.ladeSt()==='ok';if(!V){if(!K.W.addPickable||!L)return;teile()}
-  uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;CHARS.hinnerk(x!=null?V:null,dt);if(x==null){V.x0=null;return}
-  const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const rue=jetzt.f?.012*Math.sin(uhr*31):0;
-  V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.A.position.set(hx+qx*3.25,rue*.5,hz+qz*3.25);V.A.rotation.y=Math.atan2(qz,-qx);
+ const spurZ=x=>jetzt.x!=null&&(jetzt.f||HI.m==='geh'||HI.m==='heim')&&Math.abs(x-jetzt.x-2)<13?45:0;
+ function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
+  uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;rauchLauf(dt);if(x==null){CHARS.hinnerk(null,dt);HI.m='neu';ladenAus();V.x0=null;V.ok=null;return}
+  const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const start=jetzt.s.st==='weg'&&(Date.now()-jetzt.s.ab)/1000>VOR-1.1,rue=jetzt.f||start?.012*Math.sin(uhr*31)*(jetzt.f?1:1.7):0;
+  // Bremsen und Anfahren: Der Trecker nickt, der Anhänger schiebt nach, dazu Hupe und Rauch
+  if(V.f0===1&&!jetzt.f){V.ni=1;V.nt=0;sv+=.5;for(const q of[-1,1])CHARS.staub(x+.6,z+q*.9,.3,6,'erde',.1);laut('hupe')}else if(V.f0===0&&jetzt.f){V.ni=-1;V.nt=0;laut('hupe');sv-=.35;for(let i=0;i<5;i++)rauch(x-.95,2.5+i*.1,z,.3,0,1.5)}V.f0=jetzt.f;if(V.ni){V.nt+=dt;if(V.nt>1.6)V.ni=0}const nick=V.ni?V.ni*Math.exp(-3.2*V.nt)*Math.cos(V.nt*9.5):0;
+  V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.G.rotation.z=-.045*nick;LAD.imp=Math.max(0,LAD.imp-dt*2.6);const fed=LAD.imp?Math.sin(LAD.imp*PI*2)*LAD.imp:0;V.A.position.set(hx+qx*3.25-.09*Math.max(0,nick),rue*.5+.035*fed,hz+qz*3.25);V.A.rotation.z=.02*nick+.012*fed;V.A.rotation.y=Math.atan2(qz,-qx);
   if(V.x0!=null){const w=Math.abs(x-V.x0);for(const[o,r]of V.R)o.rotation.z-=w/r}V.x0=x;
-  // Ladung: volle Kisten zeigen ihre Ware, frisch gefüllte federn kurz
-  jetzt.s.kisten.forEach((c,i)=>{const w=V.W[i],k=c.ok?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
-  if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');CHARS.staub(x+dx*.95,z+dz*.95,.05,1,'stein',2.5)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
+  // Was gerade voll geworden ist, steht erst neben Hinnerk und wird von ihm aufgeladen
+  const KI=jetzt.s.kisten;if(V.nr!==jetzt.s.nr||!V.ok||jetzt.f||jetzt.s.st!=='da'){V.nr=jetzt.s.nr;V.ok=KI.map(c=>c.ok)}else KI.forEach((c,i)=>{if(c.ok&&!V.ok[i]){V.ok[i]=1;if(HI.m!=='neu')kisteNeu(i,c.k);if(KI.every(q=>q.ok))LAD.fest=1}});
+  CHARS.hinnerk(V,dt,hinn(dt));if(HI.m!=='sitz'&&HI.m!=='ab')CHARS.ausWeg(HI.x,HI.z,.8);
+  // Ladung: volle Kisten zeigen ihre Ware, frisch gelandete federn kurz
+  KI.forEach((c,i)=>{const w=V.W[i],k=oben(i,c)?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
+  if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');rauch(x+dx*.95,2.5,z+dz*.95,-dx,-dz)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
  const ort=()=>V&&V.A.visible?[V.A.position.x,2.75,V.A.position.z]:null;
- return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG}}})();
+ return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();
 
 /* ==== src/forst.js ==== */
 /* ===== FORST: der Wald (am 23.12.2026 abgenommen) =====
@@ -7234,8 +7346,9 @@ const FORST=(()=>{
  /* SCHEU UND VERTRAUEN: Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
     wenn jemand rennt, der Hund dabei ist oder man ihnen fast auf die Füße tritt. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas davon. */
  const SU={v:null,lauf:0,x:0,z:0,hund:null,sp:0,s:0};
- const vertrauen=()=>SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v;
- const vSetz=v=>{SU.v=cl(v,0,1);GAME.waldV(+SU.v.toFixed(3))};
+ const BODEN=()=>GAME.kitzDa&&GAME.kitzDa()?.6:0;   // wer das Rehkitz gestreichelt hat, fängt nie wieder bei null an
+ const vertrauen=()=>Math.max(BODEN(),SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v);
+ const vSetz=v=>{SU.v=cl(v,BODEN(),1);GAME.waldV(+SU.v.toFixed(3))};
  function scheuTakt(dt,av){// rennt die Figur (länger als eine gute Sekunde am Stück unterwegs)? Ist der Hund mit im Wald? War es ruhig?
   const q=Math.hypot(av[0]-SU.x,av[1]-SU.z);SU.x=av[0];SU.z=av[1];const v=q<3&&dt>0?q/dt:0;SU.s=v>2.6?SU.s+dt:Math.max(0,SU.s-dt*2.5);SU.lauf=SU.s>1.15;
   const h=CHARS.dog;SU.hund=h&&h.grp.visible&&h.m.area==='wald'?[h.m.x,h.m.z]:null;
@@ -7326,8 +7439,9 @@ const FORST=(()=>{
 
  // jeden Schritt, solange der Wald zu sehen ist
  function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
-  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;scheuTakt(dt,av);uN.value=E.night||0;
+  const p=CHARS.ort(),E=K.ENV;let av=p[2]==='wald'?p:[999,999];scheuTakt(dt,av);uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
+  if(typeof HOFBUCH!=='undefined'&&HOFBUCH.zeichnet())av=[999,999];   // die Figur steht still und zeichnet: keiner läuft weg
   const ruh=TI.kitz&&TI.kitz.zahm?[999,999]:av;   // Kitz ist gerade zutraulich: Ricke und Kitz laufen nicht weg
   if(TI.reh)rehLauf(TI.reh,dt,ruh);if(TI.kitz)rehLauf(TI.kitz,dt,ruh);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
   if(!LS)return;
@@ -7339,7 +7453,7 @@ const FORST=(()=>{
   AME.visible=t.season!=='winter'&&t.light>.2;if(AME.visible){for(let i=0;i<46;i++){const u=((uhr*.035+i/46)%1),hin=i%2?1:-1,s=hin>0?u:1-u,w=s*4.4,x=AM.x+.5+w*.8+.35*Math.sin(w*1.7),z=AM.z+.75+w*.42+.3*Math.sin(w*1.1+1)+hin*.05,k=sst(0,.06,s)*sst(1,.94,s);_e.set(0,Math.atan2(.8+.6*Math.cos(w*1.7),.42+.33*Math.cos(w*1.1+1))+(hin>0?0:PI),0);_q.setFromEuler(_e);AME.setMatrixAt(i,_m.compose(_p.set(x,.035+.01*Math.abs(Math.sin(uhr*17+i)),z),_q,_s.set(k,k,k)))}AME.instanceMatrix.needsUpdate=true}
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
- function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&!T.zahm)T.schreck=1}
+ function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&typeof HOFBUCH!=='undefined'&&HOFBUCH.tier(id.slice(3),T))return;if(T&&!T.zahm)T.schreck=1}
  return{korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
 
 /* ==== src/figur.js ==== */
@@ -8183,7 +8297,7 @@ function abstand(m,dt){if(m.moving)return;const G=GR[m.area];for(let i=-1;i<GS.L
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
 const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['basket'],sammeln:['basket'],pfluecken:['basket'],hacken:['axe','block'],melken:['bucket','stool'],
- angeln:['rod','line','bobber','ripple'],reden:[],schauen:[],
+ angeln:['rod','line','bobber','ripple'],reden:[],schauen:[],zeichnen:[],
  // Hindernisse abbauen (verlassener Hof)
  faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],schneiden:[],zupfen:[],tragen:[],wischen:['flitsche'],
  // Bauen mit dem Holzhammer (siehe avatarDo)
@@ -8310,8 +8424,13 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'plaudern':{const g=Math.max(0,Math.sin(t*.9));ov[ARP]+=(.35+.3*Math.sin(t*3.3))*g*w;ov[ARA]+=.12*g*w;ov[ALP]+=(.2+.2*Math.sin(t*2.7+1))*g*w;ov[NP]+=.07*Math.sin(t*4.1)*w;ov[NR]+=.06*Math.sin(t*1.7)*w;break}
   case'sitzen':{if(on){bt[HY]=CFG.benchY/H.s+.11-HIP;bt[HZ]=-.06;bt[LLP]=1.35;bt[LRP]=1.35;bt[LLA]=.05;bt[LRA]=.05;bt[ALP]=.55;bt[ARP]=.55;bt[ALA]=-.06;bt[ARA]=-.06;bt[TP]=-.04}
    ov[LLP]+=.12*Math.sin(t*1.7)*w;ov[LRP]+=.12*Math.sin(t*1.7+1.3)*w;break}
+  // Freude: beide Arme hoch und winken (Hinnerk, wenn alle Kisten voll sind)
+  case'jubeln':{const q=.5+.5*Math.sin(t*9);ov[ARP]+=2.8*w;ov[ALP]+=2.8*w;ov[ARA]+=(.2+.3*q)*w;ov[ALA]+=(.2+.3*q)*w;ov[NP]-=.12*w;ov[NR]+=.1*Math.sin(t*4.5)*w;break}
   case'lesen':{if(on){bt[ALP]=-.38;bt[ARP]=-.38;bt[ALA]=-.14;bt[ARA]=-.14;bt[NP]=-.14;bt[TP]=-.02}
    ov[NY]+=.25*Math.sin(t*.6)*w;ov[NR]+=.05*Math.sin(t*.9)*w;break}
+  // Ins Hofbuch zeichnen: links liegt das Buch, rechts fliegt der Stift, der Blick wandert zwischen Tier und Seite (Buch und Stift: hofbuch.js)
+  case'zeichnen':{const s=Math.sin(t*13),k=Math.sin(t*2.1),b=sst(-.25,.25,Math.sin(t*1.9-.6));if(on){bt[ALP]=1.02;bt[ALA]=-.3;bt[ARP]=1.12;bt[ARA]=-.3;bt[TP]=.05;bt[LLA]=.03;bt[LRA]=.03}
+   ov[ARP]+=(.07*s*b+.05*k)*w;ov[ARA]+=(.07*Math.sin(t*9.4)*b+.05*k)*w;ov[NP]+=(.3*b-.04)*w;ov[NR]+=.07*Math.sin(t*1.1)*w;break}
   case'schauen':{if(on){bt[ALP]=-.3;bt[ARP]=-.3;bt[ALA]=-.12;bt[ARA]=-.12;bt[NP]=.22;bt[TP]=.1}
    ov[NY]+=.3*Math.sin(t*.8)*w;ov[NP]+=.05*Math.sin(t*5)*w;break}
   case'radeln':{const c=H.crank;if(on){bt[HY]=.26;bt[HZ]=-.17;bt[TP]=.3;bt[NP]=-.28;bt[ALP]=1.0;bt[ARP]=1.0;bt[ALA]=-.04;bt[ARA]=-.04;bt[LLA]=.05;bt[LRA]=.05}
@@ -8791,7 +8910,9 @@ function zlNah(m){try{const c=WORLD.camera.position;return Math.hypot(c.x-m.x,c.
 
 /* ---------- GROSSLIEFERUNG: Hinnerk auf dem Trecker, alle anderen gehen aus dem Weg (Fahrzeug: gross.js) ---------- */
 let HIN=null;
-function hinnerk(V,dt){if(!V){if(HIN)HIN.grp.visible=false;return}if(!HIN){HIN=mkHuman('hinnerk',[]);HIN.m.area='hof'}const H=HIN,m=H.m,G=V.G,s=Math.sin(G.rotation.y),c=Math.cos(G.rotation.y),da=(WORLD.area||'hof')==='hof';H.grp.visible=da;if(!da)return;m.x=G.position.x-1.02*c;m.z=G.position.z+1.02*s;m.yaw=m.tyaw=G.rotation.y+PI/2;m.v=0;H.act='sitzen';
+// P = null: sitzt auf dem Trecker. Sonst steht oder läuft er: {x,z,y,yaw,act,at,v} (Ablauf: gross.js)
+function hinnerk(V,dt,P){if(!V){if(HIN)HIN.grp.visible=false;return}if(!HIN){HIN=mkHuman('hinnerk',[]);HIN.m.area='hof'}const H=HIN,m=H.m,G=V.G,s=Math.sin(G.rotation.y),c=Math.cos(G.rotation.y),da=(WORLD.area||'hof')==='hof';H.grp.visible=da;if(!da)return;if(P){m.x=P.x;m.z=P.z;m.tyaw=P.yaw;m.yaw=dampA(m.yaw,m.tyaw,9,dt);m.v=P.v||0;H.act=P.act||null;if(P.at!=null&&H.act){H.lastAct=H.prevAct=H.act;H.actT=P.at-dt}H.lookAt=P.act||P.v?0:null;poseHuman(H,dt);H.grp.position.y=H.gy+(P.y||0);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy);return}
+ m.x=G.position.x-1.02*c;m.z=G.position.z+1.02*s;m.yaw=m.tyaw=G.rotation.y+PI/2;m.v=0;H.act='sitzen';
  H.lookAt=GROSS.faehrt()?0:null;poseHuman(H,dt);H.grp.position.y=1.3-CFG.benchY+G.position.y}
 function ausWeg(x,z,r){for(const H of[AV.H,DOG.H,...NPCS.map(N=>N.H)]){if(!H||!H.m||H.m.area!=='hof')continue;const m=H.m,dx=m.x-x,dz=m.z-z,d=Math.hypot(dx,dz);if(d<r&&d>.01){const k=(r-d)*.35;m.x+=dx/d*k;m.z+=dz/d*k}}}
 
@@ -8987,7 +9108,7 @@ function rumpf(a,sc,py,dy,rx,rz,sx=1,sy=1,sz=1,ry=0){_M2.compose(_P.set(a.x,(py+
 const KR={m:null,L:[],i:0,N:110};
 function kruemel(x,y,z,vx,vy,vz,s,col,life,art=0){const k=KR.L[KR.i=(KR.i+1)%KR.N];k.x=x;k.y=y;k.z=z;k.vx=vx;k.vy=vy;k.vz=vz;k.s=s;k.t=0;k.d=life;k.a=art;k.c=col}
 const F_MATSCH=new THREE.Color('#4b2f1f'),F_ERDE=new THREE.Color('#7a5638'),F_STAUB=new THREE.Color('#c9ab7e'),F_GRAS=new THREE.Color('#5f9a3c'),F_FEDER=new THREE.Color('#fbf6ea'),F_WASSER=new THREE.Color('#8fd0ec');
-const F3=c=>new THREE.Color(c),F_ART={wasser:[F_WASSER],holz:[F3('#c98f55'),F3('#8a5a32'),F3('#e6c08c')],saege:[F3('#f0d3a0'),F3('#e0b880')],stein:[F3('#9aa0a6'),F3('#c3c7c9'),F3('#767d84')],laub:[F_GRAS,F3('#3f7a2c'),F3('#86b84e')],erde:[F_ERDE,F_MATSCH,F3('#93694a')],reif:[F3('#ffe27a'),F3('#fff6cf'),F3('#ffc94a')],alles:[F_ERDE,F_STAUB,F_GRAS]};
+const F3=c=>new THREE.Color(c),F_ART={wasser:[F_WASSER],holz:[F3('#c98f55'),F3('#8a5a32'),F3('#e6c08c')],saege:[F3('#f0d3a0'),F3('#e0b880')],stein:[F3('#9aa0a6'),F3('#c3c7c9'),F3('#767d84')],laub:[F_GRAS,F3('#3f7a2c'),F3('#86b84e')],erde:[F_ERDE,F_MATSCH,F3('#93694a')],bunt:[F3('#e8463c'),F3('#ffd23f'),F3('#4fae4a'),F3('#4b9be0'),F3('#fff6e0')],reif:[F3('#ffe27a'),F3('#fff6cf'),F3('#ffc94a')],alles:[F_ERDE,F_STAUB,F_GRAS]};
 function updKruemel(dt){let n=0;for(const k of KR.L){if(k.t>=k.d)continue;k.t+=dt;const u=k.t/k.d;if(k.a===1){k.vx*=1-2*dt;k.vz*=1-2*dt;k.vy*=1-2*dt}else if(k.a===2){k.vy=damp(k.vy,-.35,4,dt);k.vx=damp(k.vx,Math.sin(k.t*5+k.s*90)*.3,4,dt)}else k.vy-=7*dt;
   k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;if(k.y<.02){k.y=.02;k.vx=k.vz=0;k.vy=0}const s=k.s*(k.a===1?(.5+1.1*u)*(1-sst(.45,1,u)):1-sst(.75,1,u)),f=k.a===2;
   _M.compose(_P.set(k.x,k.y,k.z),_Q.setFromEuler(_E.set(f?k.t*3:0,k.t*2,f?.6:0)),_S.set(s*(f?1.6:1),s*(f?.18:.85),s));KR.m.setMatrixAt(n,_M);KR.m.setColorAt(n++,k.c)}
@@ -9120,7 +9241,7 @@ function initMarks(){const pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-PI/2);
  BL=new THREE.InstancedMesh(pg,MAT.blob,CFG.blobs);BL.frustumCulled=false;BL.renderOrder=1;BL.raycast=()=>{};BL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);WORLD.scene.add(BL);
  Z=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),MAT.z,CFG.zMax);Z.frustumCulled=false;Z.renderOrder=35;Z.raycast=()=>{};Z.count=0;Z.visible=false;WORLD.scene.add(Z);
  RING=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),MAT.ring);RING.renderOrder=40;RING.frustumCulled=false;RING.visible=false;RING.raycast=()=>{};WORLD.scene.add(RING)}
-function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden'&&AV.anim!=='angeln'&&AV.anim!=='schauen'&&!TUN.liefer;AV.ringA=damp(AV.ringA||0,on?1:0,on?12:8,dt);
+function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden'&&AV.anim!=='angeln'&&AV.anim!=='schauen'&&AV.anim!=='zeichnen'&&!TUN.liefer;AV.ringA=damp(AV.ringA||0,on?1:0,on?12:8,dt);
  if(AV.ringA<.02){RING.visible=false;return}RING.visible=true;const s=.6+.4*AV.ringA;
  RING.position.set(m.x,H.gy+CFG.ringY*H.s+.04*Math.sin(clk*3),m.z);const rs=s*Math.min(1.35,H.s);RING.scale.set(rs,rs,rs);RING.quaternion.copy(WORLD.camera.quaternion);
  MAT.ring.uniforms.uP.value=on?clamp(AV.animT/AV.animDur,0,1):1;MAT.ring.uniforms.uA.value=AV.ringA}
@@ -9164,7 +9285,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();
+ updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
@@ -11321,26 +11442,29 @@ const GAME=(()=>{
    S.wunder={art, nr, zeit, herz, n, ges}. ges = was Heinz schon erklärt hat. */
 const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert, geh ruhig hin und tipp drauf.','Mal liegt da was, mal guckt dich einer an. Is die Überraschung vorbei, dauert et was, dann glitzert et woanders.'],
  ring:['Ah, du warst am Pilzkreis! Meine Oma hat gesacht, da tanzen nachts die Glühwürmchen, bis et hell wird.','Die Pilze, die sie dir dalassen, kannste ruhig mitnehmen.'],
- kitz:['So nah lässt dat Kitz sonst keinen ran. Dat haste gut gemacht, einfach stehen bleiben.','Dat spricht sich rum im Wald. Die Tiere laufen jetzt nich mehr so schnell vor dir weg.'],
+ kitz:['So nah lässt dat Kitz sonst keinen ran. Dat haste gut gemacht, einfach stehen bleiben.','Dat spricht sich rum im Wald. Ab jetz laufen die Tiere nich mehr so schnell vor dir weg.'],
  kiste:['Alte Kisten im Wald? Die stehen da schon ewig. Früher ham die Leute im Holz allerhand versteckt.','Wat drin is, darfste behalten. Ab und zu taucht noch eine auf.'],
  herz:['H und Ä? Tja … wer dat wohl gewesen is. Keine Ahnung.','Un jetz guck nich so. Ich muss auch los, ich hol noch Brötchen.']};
 /* Was in der vergessenen Kiste liegt: Werkzeug und Steine, keine Taler, Diamanten oder Trüffel (Wünsche vom 24.12.2026). [w = wie oft, n = von bis]. Geschenke kommen auch bei voller Scheune an */
 const KISTE=[{ware:'stein',n:[4,7],w:3},{zeug:'axt',n:[2,2],w:2},{zeug:'saege',n:[1,2],w:3},{zeug:'spitzhacke',n:[1,2],w:3},{zeug:'schaufel',n:[1,1],w:2}];
-const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});return w};
+const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&ADMIN&&S.wunder&&S.wunder.kitz);
+// Hofbuch (Seiten, Gewichte, Fenster: hofbuch.js; erst im Testhof)
+const buch=()=>S&&ADMIN?S.buch||(S.buch={auf:0,pech:{},e:{}}):null;
 function wunderSagt(k){const w=wunder();if(!w||w.ges[k])return;w.ges[k]=1;markDirty();emit('dialog',{who:'heinz',name:'Heinz',lines:WUSAGT[k]})}
 function wunderFund(a,P){const w=wunder();if(!w)return;const zeig=(text,icon,h=0)=>emit('float',{x:P[0],y:P[1]+h,z:P[2],text,icon}),gib=(k,n)=>{const m=Math.min(n,Math.max(0,free()));if(m>0){give({[k]:m});zeig('+'+m,k);emit('inv')}};
  if(a==='ring'){gib('pilze',3);addXp(5,P)}
  else if(a==='kiste'){const L=KISTE.filter(q=>S.lv>=(q.lv||DATA.zeug[q.zeug]&&zeugLv(q.zeug)||1)&&(!q.zeug||S.wild||ADMIN));let r=Math.random()*L.reduce((a,q)=>a+q.w,0);const q=L.find(q=>(r-=q.w)<0)||L[0],n=q.n[0]+Math.floor(Math.random()*(q.n[1]-q.n[0]+1));
   if(q.zeug){zeugDazu(q.zeug,n);zeig('+'+n,q.zeug)}else{give({[q.ware]:n});zeig('+'+n,q.ware);emit('inv')}addXp(5,P)}
- else if(a==='kitz'){addXp(8,P);const v=Math.min(1,(S.waldV||0)+.12);if(typeof FORST!=='undefined')FORST.vertrauen(v)}
+ else if(a==='kitz'){addXp(8,P);w.kitz=1;const v=Math.min(1,Math.max(.75,(S.waldV||0)+.25));if(typeof FORST!=='undefined')FORST.vertrauen(v)}
  else if(a==='herz'){w.herz=1;addXp(15,P)}
  if(a!=='herz'){w.art=null;w.zeit=Date.now()+12e5+6e5*Math.random()}
+ if(typeof HOFBUCH!=='undefined')HOFBUCH.fund(a);
  w.n++;count('wunder',1);markDirty();save();setTimeout(()=>wunderSagt(a),1900)}
 
 /* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js; erst im Testhof) ----------
    S.gross={st:'da'|'weg', an, bis, ab, nr, kisten:[{k,n,t,x,ok}], voll}. Drei Waren zu je drei Kisten. Jede Kiste zahlt etwas besser als das Brett, alle neun bringen eine Zugabe.
-   Zeiten: im Testhof kurz zum Ausprobieren, später bleibt Hinnerk 6 Stunden und kommt 4 Stunden danach wieder. */
-const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,erst:2e4});   // Hinnerk wartet zwölf echte Stunden und ist vier Stunden nach der Abfahrt wieder da
+   Zeiten: GRZ. */
+const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,schnell:36e5,fest:1e4,erst:2e4});   // Hinnerk wartet zwölf echte Stunden. Waren alle neun Kisten voll, ist er nach einer Stunde wieder da, sonst nach vier. fest = so lange lädt und feiert er noch
 // Die Ladestelle gibt es erst im Testhof
 const LADE={id:'ladestelle',type:'ladestelle',area:'hof',x:21,z:34.2,rot:0,w:9.2,d:2.8,h:4,stand:[14.4,34.6],lv:1,name:'Ladestelle',ruin:true};
 function ladeBau(){if(LAYOUT.byId.ladestelle)return;LAYOUT.objects.push(LADE);LAYOUT.byId.ladestelle=LADE;LAYOUT.frei.push({area:'hof',x0:15.4,x1:26.8,z0:31.6,z1:36,why:'Hier steht die Ladestelle.'})}
@@ -11349,13 +11473,13 @@ function grossNeu(g){const L=new Set();for(const f in DATA.orderWants)for(const 
  const wert=14+2.2*S.lv,K=[];for(let i=0;i<9;i++){const k=W[Math.floor(i/3)],p=(I(k).price[0]+I(k).price[1])/2,n=CORE.clamp(Math.round(wert/p*(.8+.2*(i%3))),2,24),r=reward({[k]:n});K.push({k,n,t:Math.round(r.coins*1.15),x:Math.round(r.xp*1.1),ok:0})}
  const n=Date.now();Object.assign(g,{st:'da',an:n,bis:n+GRZ().bleibt,kisten:K,nr:(g.nr||0)+1,voll:0});return true}
 const grossZug=g=>({t:Math.round(g.kisten.reduce((a,c)=>a+c.t,0)*.25),holz:3,stein:3,gems:1});
-function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+GRZ().pause;markDirty()}
-function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});
+function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+(g.voll?GRZ().schnell:GRZ().pause);markDirty()}
+function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
  if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hinnerk vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
 const gross=()=>{if(!S||!ADMIN||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
 const grossGeht=()=>{const g=S&&S.gross;return!!(ADMIN&&ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
 function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!ADMIN||!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
- S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+6e3;count('gross',1);emit('gems')}
+ S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+GRZ().fest;count('gross',1);emit('gems')}
  emit('coins');emit('inv');markDirty();save();return{ok:true,voll}}
 function grossLos(){const g=S&&S.gross;if(!ADMIN||!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
 function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
@@ -11591,7 +11715,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
     n=Math.min(res,free());count('fisch',n);if(n>1)toast(`Doppelter Fang – zwei ${I(item).many}!`);break;
    case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
    case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);count('r_'+item,1);if(/kuchen/.test(item))count('kuchen',1);break}}
-  if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
+  if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv');if(ADMIN&&typeof HOFBUCH!=='undefined')HOFBUCH.ware(item,n)}
   if(xp)addXp(xp,o.id);if(j.kind==='grow'||j.kind==='tier')fund(o);
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
@@ -12453,8 +12577,175 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
+
+/* ==== src/rahmen.js ==== */
+/* ===== RAHMEN: Fenster und Karten sehen aus wie ihr Gebäude (nur im Testhof, bis Bastian sie abnimmt) =====
+   Jedes Gebäude hat ein Material für den Rand und einen Aufsatz oben (Markise, Dach, Strohdach …). Knöpfe und Inhalt bleiben, wie sie sind.
+   Alles ist selbst gezeichnet (SVG) und wird erst beim ersten Öffnen in der passenden Breite gebaut. Aufruf: RAHMEN.um(element, name | null). Aussehen: ui.css (.sk). */
+const RAHMEN=(()=>{
+ const O='#3a2130',N=(a,b=0)=>+a.toFixed(b),R=s=>()=>(s=(s*16807)%2147483647)/2147483647,an=()=>typeof GAME!=='undefined'&&!!GAME.admin;
+ const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,svg=(w,h,i)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${i}</svg>`;
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ const reihe=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ /* ---------- MATERIAL FÜR DEN RAND (kachelt) ---------- */
+ const holz=(c,d,w=34)=>{const r=R(7);let s=`<rect width="${w*4}" height="160" fill="${c}"/>`;for(let i=0;i<4;i++){s+=`<rect x="${i*w}" width="${w}" height="160" fill="${mix(c,i%2?'#000000':'#ffffff',.05+r()*.05)}"/><path d="M${i*w} 0v160" stroke="${d}" stroke-width="2.4"/><path d="M${i*w+1.8} 0v160" stroke="#fff" stroke-opacity=".16" stroke-width="1.6"/>`;for(let k=0;k<4;k++){const x=i*w+6+r()*(w-12),y=r()*150;s+=`<path d="M${N(x,1)} ${N(y)}q${N(r()*5-2.5,1)} 16 0 ${N(20+r()*24)}" stroke="${d}" stroke-opacity=".38" stroke-width="1.7" fill="none" stroke-linecap="round"/>`}}return svg(w*4,160,s)};
+ const quer=(c,d,h=22)=>{const r=R(5);let s='';for(let i=0;i<6;i++){s+=`<rect y="${i*h}" width="180" height="${h}" fill="${mix(c,i%2?'#000000':'#ffffff',.04+r()*.07)}"/><path d="M0 ${i*h}h180" stroke="${d}" stroke-width="2.2"/>`;for(let k=0;k<3;k++){const y=i*h+6+r()*(h-11),x=r()*150;s+=`<path d="M${N(x)} ${N(y,1)}q14 ${N(r()*4-2,1)} ${N(24+r()*26)} 0" stroke="${d}" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}}return svg(180,h*6,s)};
+ const ziegel=(c,d)=>{const r=R(9);let s=`<rect width="120" height="80" fill="${d}"/>`;for(let y=0;y<4;y++)for(let x=-1;x<4;x++){const X=x*30+(y%2?15:0);s+=`<rect x="${X+1.4}" y="${y*20+1.4}" width="27.2" height="17.2" rx="2.6" fill="${mix(c,r()>.5?'#ffffff':'#3a1408',r()*.17)}"/><path d="M${X+4} ${y*20+4.4}h19" stroke="#fff" stroke-opacity=".22" stroke-width="1.8" stroke-linecap="round"/>`}return svg(120,80,s)};
+ const steine=(a='#8d8780',b='#d8ccb4')=>{const L=[[2,2,34,23],[39,1,26,20],[68,3,36,22],[107,1,31,24],[1,28,24,22],[28,28,37,20],[68,28,27,25],[98,28,40,21],[3,53,36,20],[42,51,24,23],[69,56,34,18],[106,52,31,22]],r=R(3);let s='<rect width="140" height="76" fill="#6c6158"/>';for(const[x,y,w,h]of L){const c=mix('#b9b0a2',r()>.5?a:b,r()*.75);s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c}"/><path d="M${x+7} ${y+4.5}h${w-17}" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>`}return svg(140,76,s)};
+ const putz=()=>svg(120,120,'<rect width="120" height="120" fill="#f4ead3"/><circle cx="20" cy="30" r="1.5" fill="#dfcfa9"/><circle cx="80" cy="70" r="1.8" fill="#dfcfa9"/><circle cx="50" cy="100" r="1.3" fill="#dfcfa9"/>');
+ /* ---------- BAUTEILE FÜR DIE AUFSÄTZE (W = Breite in Punkten) ---------- */
+ const st=(w=3)=>`stroke="${O}" stroke-width="${w}"`;
+ const use=(id,x,y,g,rot=0,k='')=>`<svg class="${k}" x="${N(x,1)}" y="${y}" width="${g}" height="${g}" ${rot?`style="transform:rotate(${rot}deg);transform-origin:${N(x+g/2,1)}px ${y+g/2}px"`:''}><use href="#${id}"/></svg>`;
+ const markise=(W,a,b,H=60)=>{const n=2*Math.round(W/72)+1,w=W/n;return`<rect x="8" y="0" width="${W-16}" height="13" rx="6" fill="#9a6430" ${st()}/>`+reihe(n,i=>`<path d="M${N(i*w,1)} 11h${N(w,1)}v${H-26}a${N(w/2,1)} 13 0 0 1-${N(w,1)} 0z" fill="${i%2?b:a}" ${st(2.6)}/>`)+`<path d="M0 12h${W}v9H0z" fill="#000" opacity=".12"/>`};
+ let nr=0;
+ const schindeln=(W,c,d,P,yo=0,rh=15,rw=26,x0=0)=>{const id='rk'+ ++nr,r=R(11);let s=`<clipPath id="${id}"><path d="${P}"/></clipPath><path d="${P}" fill="${d}"/><g clip-path="url(#${id})">`;for(let y=0;y<8;y++)for(let x=-1;x*rw<W;x++){const X=x0+x*rw+(y%2?rw/2:0),Y=yo+y*rh;s+=`<path d="M${X} ${Y-4}h${rw}v${rh-1}a${rw/2} 7 0 0 1-${rw} 0z" fill="${mix(c,r()>.5?'#ffffff':'#2a0c0c',r()*.16)}" stroke="${d}" stroke-width="1.8"/>`}return s+`</g><path d="${P}" fill="none" ${st(3.4)} stroke-linejoin="round"/>`};
+ const halme=(x,y,n,c,h=16,sd=3)=>{const r=R(sd);return reihe(n,i=>{const X=x+i*4.2+r()*2,H=h*(.6+r()*.6);return`<path d="M${N(X,1)} ${y}q${N(r()*6-3,1)} -${N(H*.6)} ${N(r()*10-5,1)} -${N(H)}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`})};
+ const zaun=(W,H,c='#c98a4a')=>{let s='';for(const y of[H-34,H-16])s+=`<rect x="-4" y="${y}" width="${W+8}" height="9" rx="3" fill="${c}" ${st(2.6)}/>`;const n=Math.round(W/36);return s+reihe(n,i=>{const x=N((i+.5)*W/n-9,1),h=44+i*7%5;return`<path d="M${x} ${H+6}v-${h}l9-9 9 9v${h}z" fill="${mix(c,'#ffffff',.1+(i%3)*.05)}" ${st(2.6)} stroke-linejoin="round"/><circle cx="${x+9}" cy="${H-29}" r="1.8" fill="${O}"/><circle cx="${x+9}" cy="${H-11}" r="1.8" fill="${O}"/>`})};
+ const flugel=(x,y,L)=>`<g transform="translate(${x} ${y})"><g class="sk-rad">`+reihe(4,i=>`<g transform="rotate(${22+i*90})"><path d="M0 0V-${L}" ${st(8)} stroke-linecap="round"/><path d="M0 0V-${L}" stroke="#a5713a" stroke-width="4" stroke-linecap="round"/><path d="M4 -24h24V-${L}H4z" fill="#fbf4e2" ${st(2.6)} stroke-linejoin="round"/><path d="M16 -24V-${L}M4 ${-24-(L-24)/3}h24M4 ${-24-(L-24)*2/3}h24" stroke="#b98a50" stroke-width="2.2"/></g>`)+`</g><circle r="10" fill="#e3a83a" ${st()}/></g>`;
+ const blume=(x,y,c='#fff',m='#f2b632')=>`<g transform="translate(${N(x,1)} ${y})">${reihe(5,k=>`<ellipse cx="0" cy="-5" rx="2.6" ry="4.6" fill="${c}" stroke="${O}" stroke-width=".8" transform="rotate(${k*72})"/>`)}<circle r="3" fill="${m}"/></g>`;
+ const giebel=(W,H,c,d,sp)=>{const m=W/2,b=Math.round(W/44);let s=`<path d="M4 ${H}L${m} ${sp}L${W-4} ${H}z" fill="${c}"/>`;for(let i=1;i<b;i++){const x=i*W/b,y=sp+(H-sp)*Math.abs(x-m)/m;s+=`<path d="M${N(x)} ${H}V${N(y+4)}" stroke="${d}" stroke-width="2.6"/>`}return s};
+ const flammen=(W,H)=>{const a=reihe(Math.ceil(W/78)+1,i=>{const x=20+i*78;return`<path d="M${x} ${H}q14-22 26-8 8-26 24-8 10-30 28-6 6-10 14 22z"/>`}),b=reihe(Math.ceil(W/68)+1,i=>`<path d="M${40+i*68} ${H}q12-14 22-4 10-18 24-2 12-12 22 6z"/>`);return`<g class="sk-fl" fill="#ff9d3c">${a}</g><g class="sk-fl b" fill="#ffd75a">${b}</g>`};
+ /* ---------- DIE RAHMEN: m = Rand, in = Fläche innen, h = Höhe des Aufsatzes, top(W) = Zeichnung, k = Zusatzklasse ---------- */
+ const SK={
+  shop:{m:()=>holz('#b57a40','#7a4a22'),in:'#fff4dc',h:58,top:W=>markise(W,'#d23c3c','#fff8ea')},
+  stand:{m:()=>holz('#b57a40','#7a4a22'),in:'#fbf6e0',h:58,top:W=>markise(W,'#4f9a48','#fff8ea')},
+  orders:{m:()=>holz('#a5642f','#6b3a18',42),in:'#c98d4e',inx:()=>quer('#cf9656','#9a6430',46),h:62,top:W=>schindeln(W,'#a8623a','#5f2f1a',`M4 62L22 22Q${W/2} -8 ${W-22} 22L${W-4} 62z`,14)+use('i-auftrag',W/2-21,14,42)},
+  lager:{m:()=>holz('#9c5a34','#5f2f1a'),in:'#fbeed2',h:92,top:W=>{const m=W/2,a=W*.106,b=W*.149;let s=`<path d="M20 92L${N(b)} 40 ${m} 4 ${N(W-b)} 40 ${W-20} 92z" fill="#9c5a34" ${st(3.4)}/>`;const n=Math.round(W/40);for(let i=2;i<n-1;i++){const x=i*W/n;if(Math.abs(x-m)>38)s+=`<path d="M${N(x)} 92V${N(14+36*Math.abs(x-m)/(m-b))}" stroke="#5f2f1a" stroke-width="2.6"/>`}
+   return s+`<path d="M4 92L${N(a)} 34 ${m} -4 ${N(W-a)} 34 ${W-4} 92 ${W-20} 92 ${N(W-b)} 45 ${m} 10 ${N(b)} 45 20 92z" fill="#7a2f2a" ${st(3.2)} stroke-linejoin="round"/><rect x="${m-31}" y="40" width="62" height="52" rx="5" fill="#4a2a1c" ${st()}/>${halme(m-27,92,14,'#f0c24e',30,5)}${halme(m-25,92,13,'#d9a030',20,9)}<path d="M${m} 14v18" ${st()}/><path d="M${m-5} 32a6 6 0 1 0 10 0" fill="none" ${st()}/>`}},
+  ofen:{m:()=>ziegel('#c46a48','#e3cfae'),in:'#ffe9bf',k:'sk-glut',h:70,top:W=>{const m=W/2,x=W-112,n=Math.round(W/26),P=(q,r1,r2)=>[m+Math.cos(q)*r1,74-Math.sin(q)*r2].map(v=>N(v,1)).join(' '),A=m-2,B=m-27;
+   return`<rect x="${x}" y="-6" width="44" height="60" fill="#b85c3c" ${st(3.2)}/><rect x="${x-7}" y="-10" width="58" height="13" rx="4" fill="#8a3e28" ${st()}/><path d="M${x+8} 14h28M${x+4} 28h36M${x+8} 42h28" stroke="#e3cfae" stroke-width="2.4"/><g class="sk-ra" fill="#fff" opacity=".85"><circle cx="${x+24}" cy="-22" r="9"/><circle cx="${x+36}" cy="-32" r="12"/><circle cx="${x+52}" cy="-40" r="8"/></g><path d="M2 74A${A} 70 0 0 1 ${W-2} 74z" fill="#4a2018"/>`+
+   reihe(n,i=>{const a=Math.PI*(1-i/n),b=Math.PI*(1-(i+1)/n);return`<path d="M${P(a,A,70)}L${P(b,A,70)}L${P(b,B,46)}L${P(a,B,46)}z" fill="${mix('#c46a48',i%2?'#ffffff':'#3a1408',.09)}" stroke="#e3cfae" stroke-width="2.6"/>`})+
+   `<clipPath id="rkf"><path d="M27 74A${m-27} 46 0 0 1 ${W-27} 74z"/></clipPath><path d="M27 74A${m-27} 46 0 0 1 ${W-27} 74z" fill="#3b1a16"/><g clip-path="url(#rkf)">${flammen(W-50,74)}</g><path d="M2 74A${A} 70 0 0 1 ${W-2} 74" fill="none" ${st(3.4)}/>`}},
+  futtermuehle:{m:()=>steine(),in:'#fbf3df',h:112,top:W=>{const m=W/2;return`<path d="M${m-49} 116V84h98v32z" fill="#a8623a" ${st()}/>`+schindeln(200,'#8a4a2e','#4f2414',`M${m-65} 90Q${m} 26 ${m+65} 90z`,40,12,20,m-90)+`<rect x="${m-15}" y="94" width="30" height="20" rx="3" fill="#bfe0ec" ${st()}/>`+flugel(m,54,62)}},
+  huehner:{m:()=>holz('#c9924f','#8a5a2c',26),in:'#fdf3d6',h:62,top:W=>{const m=W/2,n=Math.round(W/78);return use('s-huehner',W*.1,-32,60)+`<path d="M0 62Q8 20 40 24 ${N(W*.31)} 10 ${m} 14 ${N(W*.72)} 10 ${W-40} 24 ${W-6} 22 ${W} 62z" fill="#e8bd55" ${st(3.2)}/>${reihe(n,i=>halme(8+i*W/n,60,Math.round(W/n/4.4),i%2?'#c9962f':'#f7dc8a',30,i+4))}<path d="M0 60${reihe(Math.ceil(W/40),i=>`q${i%2?10:20} ${i%2?-6:10} 40 0`)}" fill="none" stroke="#a87820" stroke-width="3"/>`+use('i-ei',W*.78,-6,34)}},
+  kuehe:{m:()=>holz('#a9763f','#6b4420',30),in:'#f1f6da',h:56,top:W=>{const m=W/2,g=Math.round(W/4.2);return zaun(W,52)+halme(0,60,g,'#5f9c3a',20,2)+halme(2,62,g,'#86c04e',13,8)+[.08,.25,.64,.85].map((f,i)=>blume(W*f,46+i%2*5)).join('')+`<g transform="translate(${m-195} 0)"><path d="M184 6h22v-8h-22z" fill="#7a4a22" ${st(2.6)}/><g class="sk-gl"><path d="M173 38q4-6 5-20 2-14 17-14t17 14q1 14 5 20z" fill="#eebb3c" ${st()}/><path d="M183 14q2-5 7-6" stroke="#fff3b0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="195" cy="41" r="5" fill="#b9852a" ${st(2.4)}/></g></g>`}},
+  schweine:{m:()=>quer('#a3704a','#5f3a22',26),in:'#fbeadf',h:60,top:W=>{const m=W/2,n=Math.round(W/62);// Bretterwand, an der der Matsch hochgespritzt ist, dahinter schaut ein Schwein
+   return use('s-schweine',m-34,-30,68)+`<path d="M0 62V26Q${m} 20 ${W} 26V62z" fill="#b98055" ${st(3.2)}/>`+reihe(n,i=>{const x=i*W/n;return i?`<path d="M${N(x)} 27v35" stroke="#6b4228" stroke-width="2.6"/><circle cx="${N(x-7)}" cy="34" r="1.8" fill="${O}"/><circle cx="${N(x+7)}" cy="34" r="1.8" fill="${O}"/>`:''})+
+    `<path d="M0 64V50${reihe(Math.ceil(W/52),i=>`q13-${[13,5,17,8][i%4]} 26 0t26 0`)}V64z" fill="#6d4630" ${st(2.8)}/>`+reihe(Math.round(W/66),i=>`<ellipse cx="${N(26+i*66)}" cy="${40-i*7%9}" rx="${4+i%3}" ry="${3+i%2}" fill="#6d4630"/><path d="M${N(20+i*66)} 55q8-4 16 0" stroke="#a37a5c" stroke-width="2.6" fill="none" stroke-linecap="round"/>`)}},
+  trueffel:{m:()=>quer('#7d5a3c','#46301f',24),in:'#f6efdc',h:58,top:W=>{const r=R(17),n=Math.round(W/22);// Waldboden unter Eichen: Laub, Eicheln, Trüffel
+   const blatt=(x,y,g,w,c)=>`<g transform="translate(${N(x)} ${N(y)}) rotate(${N(w)}) scale(${N(g,2)})"><path d="M0 16C-3 12-11 13-10 7-15 4-13-2-9-3-12-9-6-13-4-11-3-17 3-17 4-11 6-13 12-9 9-3 13-2 15 4 10 7 11 13 3 12 0 16z" fill="${c}" ${st(2.4)} stroke-linejoin="round"/><path d="M0 14V-9M0 5l-5-3M0 5l5-3M0-2l-4-3M0-2l4-3" stroke="${O}" stroke-opacity=".45" stroke-width="1.6" fill="none"/></g>`;
+   return`<path d="M0 62V40Q${N(W*.25)} 26 ${W/2} 34T${W} 38V62z" fill="#5f4029" ${st(3.2)}/>`+use('s-trueffel',W*.12,-24,62)+reihe(n,i=>blatt(8+i*W/n+r()*10,34+r()*11,.9+r()*.3,r()*360,['#7d9a3c','#c98a2c','#a8562c','#5f8436','#d9a53c'][i%5]))+use('i-trueffel',W*.7,6,42)+use('i-haselnuss',W*.5,14,34,-20)}},
+  haus:{m:()=>putz(),in:'#fffaf0',k:'sk-balken',h:80,top:W=>{const m=W/2;return`<rect x="76" y="-12" width="34" height="46" fill="#b85c3c" ${st()}/><rect x="70" y="-16" width="46" height="11" rx="3" fill="#8a3e28" ${st()}/><g class="sk-ra" fill="#fff" opacity=".85"><circle cx="94" cy="-26" r="7"/><circle cx="104" cy="-35" r="9"/><circle cx="117" cy="-42" r="6"/></g>`+schindeln(W,'#c2453a','#7a201c',`M2 80L52 6Q${m} -2 ${W-52} 6L${W-2} 80z`,8,15,24)+`<g transform="translate(${m} 44)"><path d="M-30 34V-4Q0 -34 30 -4V34z" fill="#f4ead3" ${st()}/><rect x="-15" y="-4" width="30" height="28" rx="2" fill="#9fd2e6" ${st()}/><path d="M0 -4v28M-15 10h30" ${st(2.6)}/><rect x="-21" y="22" width="42" height="9" rx="2" fill="#8a5a2c" ${st(2.6)}/>${[-15,-7,1,9,16].map((x,i)=>`<circle cx="${x}" cy="${20-i%2*3}" r="4.6" fill="${i%2?'#f2f0ea':'#e23b3b'}" ${st(1.4)}/>`).join('')}</g>`}},
+  angel:{m:()=>quer('#a88456','#6b4a2a',26),in:'#e9f5f6',h:58,top:W=>{const n=Math.ceil(W/32);return`<clipPath id="rkw"><path d="M0-40H${W}V52H0z"/></clipPath><g clip-path="url(#rkw)"><g class="sk-fi">${use('i-fisch',W/2-28,0,56,-14)}</g></g><path d="M0 44q16-13 32 0${reihe(n,()=>'t32 0')}V62H0z" fill="#5fb0d0" ${st()}/><path d="${reihe(Math.round(W/96),i=>`M${8+i*96} 55q14-8 28 0`)}" stroke="#d6f2fa" stroke-width="2.8" fill="none" stroke-linecap="round"/>`+[18,30,42,W-40,W-28,W-16].map((x,i)=>`<path d="M${N(x)} 62Q${N(x+(i%2?4:-3))} 30 ${N(x+(i%2?7:-5))} ${4+i%3*7}" stroke="#4f8a3a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`+(i%2?'':`<rect x="${N(x-8)}" y="${i%3*7-10}" width="8" height="22" rx="4" fill="#7a4a22" ${st(2.2)}/>`)).join('')}},
+  hundehuette:{m:()=>holz('#c08a50','#7d4f28',30),in:'#fff3e2',h:78,top:W=>{const m=W/2;// Giebel der Hütte mit Eingang, Pfote und Knochen
+   return giebel(W,80,'#d19a5e','#8a5a30',4)+`<path d="M-2 80L${m} -6L${W+2} 80L${W-24} 80L${m} 14L24 80z" fill="#a8453a" ${st(3.2)} stroke-linejoin="round"/><path d="M${m-26} 82V58a26 26 0 0 1 52 0V82z" fill="#4a2a1c" ${st()}/>`+use('i-pfote',m-15,43,30)+`<g transform="translate(${N(W*.27)} 62) rotate(-16)"><path d="M-15-4h30M-15 4h30" stroke="none"/><path d="M-13-4a6 6 0 1 0-5 5a6 6 0 1 0 5 5h26a6 6 0 1 0 5-5a6 6 0 1 0-5-5z" fill="#fffaf0" ${st(2.4)} stroke-linejoin="round"/></g><circle cx="${N(W*.73)}" cy="64" r="11" fill="#d23c3c" ${st(2.6)}/><path d="M${N(W*.73-10)} 60q10 7 20 0" stroke="#fff3e2" stroke-width="3" fill="none"/>`}},
+  brunnen:{m:()=>steine('#7f8a94','#c9ced0'),in:'#ebf4f7',h:96,top:W=>{const m=W/2;// Dach auf zwei Pfosten, Welle mit Eimer, unten der Steinrand
+   return`<rect x="${m-66}" y="30" width="11" height="60" fill="#a5713a" ${st()}/><rect x="${m+55}" y="30" width="11" height="60" fill="#a5713a" ${st()}/><rect x="${m-60}" y="42" width="120" height="8" rx="4" fill="#7a4a22" ${st(2.6)}/><path d="M${m+66} 46h12v12" fill="none" ${st(4)} stroke-linecap="round"/><g class="sk-ei"><path d="M${m} 48v16" stroke="#d9b98a" stroke-width="4"/><path d="M${m-12} 72q12-20 24 0" fill="none" ${st(2.6)}/><path d="M${m-13} 70h26l-4 20h-18z" fill="#c98a4a" ${st(2.8)} stroke-linejoin="round"/><path d="M${m-11} 78h22" stroke="#6b4420" stroke-width="3"/></g>`+
+    schindeln(W,'#c2453a','#7a201c',`M${m-92} 36L${m-58} -4H${m+58}L${m+92} 36z`,-2,13,22)+`<path d="M0 98V84q${W/2} -9 ${W} 0V98z" fill="#8d8780" ${st(3.2)}/>`+reihe(Math.round(W/34),i=>`<rect x="${N(4+i*W/Math.round(W/34))}" y="${84-Math.round(3*Math.sin((i+.5)/Math.round(W/34)*Math.PI))}" width="${N(W/Math.round(W/34)-6)}" height="13" rx="6" fill="${['#b9b0a2','#a9a49c','#cfc6b5'][i%3]}" ${st(2.2)}/>`)}},
+  gross:{m:()=>quer('#4f7a52','#2f4c34',24),in:'#fbf3df',h:74,top:W=>{const n=Math.max(4,Math.round(W/92)),w=W/n,L=['i-apfel','i-weizen','i-moehre','i-ei','i-haselnuss','i-fisch'];// Anhänger von Hinnerk mit vollen Kisten
+   return reihe(n,i=>{const x=i*w+9,b=w-18;return use(L[i%6],x+b*.5-32,2,36)+use(L[i%6],x+b*.5-4,0,36)+`<rect x="${N(x)}" y="28" width="${N(b)}" height="34" rx="4" fill="#d9a868" ${st()}/><path d="M${N(x+2)} 39h${N(b-4)}M${N(x+2)} 50h${N(b-4)}" stroke="#8a5a2c" stroke-width="2.6"/><path d="M${N(x+8)} 29v32M${N(x+b-8)} 29v32" stroke="#8a5a2c" stroke-width="5"/>`})+`<rect x="0" y="60" width="${W}" height="15" rx="4" fill="#5f9462" ${st(3.2)}/><path d="M6 65h${W-12}" stroke="#a9d3a4" stroke-width="2.6" stroke-linecap="round"/>`}}};
+ /* ---------- ANBRINGEN ---------- */
+ const MA={},DA=new WeakMap();
+ const mat=k=>MA[k]||(MA[k]={m:uri(SK[k].m()),x:SK[k].inx?uri(SK[k].inx()):'none'});
+ function ab(e,A){if(A&&A.t.parentNode)A.t.remove();if(A&&A.i.parentNode)A.i.remove();e.classList.remove('sk');for(const c of[...e.classList])if(c.startsWith('sk-'))e.classList.remove(c);for(const v of['--mat','--innen','--innenb','--sh'])e.style.removeProperty(v);DA.delete(e)}
+ // Nach jedem Neuzeichnen aufrufen: Klassen und die beiden Teile werden nur ergänzt, gezeichnet wird bloß bei neuem Namen oder neuer Breite
+ function um(e,k){let A=DA.get(e);if(!k||!SK[k]||!an()){if(A)ab(e,A);return}const s=SK[k];if(A&&A.k!==k){ab(e,A);A=null}e.classList.add('sk','sk-'+k);if(s.k)e.classList.add(s.k);
+  if(!A){const M=mat(k),t=document.createElement('div'),i=document.createElement('i');t.className='sk-top';t.setAttribute('aria-hidden','true');i.className='sk-in';A={k,t,i,b:0};DA.set(e,A);e.style.setProperty('--mat',M.m);e.style.setProperty('--innen',s.in);e.style.setProperty('--innenb',M.x)}
+  if(A.i.parentNode!==e||e.firstChild!==A.i){e.prepend(A.t);e.prepend(A.i)}
+  const f=innerHeight<520?.6:1,b=Math.round(e.offsetWidth+14);if(b>60&&e.offsetWidth&&(b!==A.b||f!==A.f)){A.b=b;A.f=f;const W=Math.round(b/f);e.style.setProperty('--sh',Math.round(s.h*f)+'px');A.t.innerHTML=`<svg viewBox="0 0 ${W} ${s.h}">${s.top(W)}</svg>`}}
+ return{um,an,namen:()=>Object.keys(SK),hat:k=>!!SK[k]}})();
+
+/* ==== src/hofbuch.js ==== */
+/* ===== HOFBUCH: Omas altes Haushaltsbuch (nur im Testhof, bis Bastian es abnimmt) =====
+   Alles, was man zum ersten Mal findet, erntet, kocht oder erlebt, bekommt ein Feld. Ernte und Fang werden gemessen, im Buch steht immer das größte Stück.
+   Stand: S.buch={auf, pech, e:{name:{n, g, p, neu}}} – g = größtes Stück in Gramm (Weizen: Zentimeter), p = Prachtstück, neu = noch nicht angesehen.
+   Das Buch liegt im Kotten (Knopf in der Karte), Aussehen: ui.css (.hofbuch). Gemeldet wird aus game.js (book, wunderFund, tick) und forst.js (tipp). */
+const HOFBUCH=(()=>{
+ const G='stroke="#4b2a1c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"',AU=(x,y,r=1.7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#241510"/><circle cx="${x+r*.35}" cy="${y-r*.4}" r="${r*.35}" fill="#fff"/>`;
+ // Eigene Zeichnungen (40 x 40), alles andere kommt aus den Symbolen des Spiels
+ const SYM={
+  reh:`<g ${G}><path d="M13 12C10 11 6.5 8 6 4.5M10.2 9.2C9 9.6 7.6 9.4 6.3 8.6M27 12c3-1 6.5-4 7-7.5M29.8 9.2c1.2.4 2.6.2 3.9-.6" fill="none" stroke-width="2.2"/><path d="M12.5 15.5C8 12.8 4.4 13 2.8 14.6c1.6 3.4 5.6 5.2 9.7 4.4zM27.5 15.5c4.5-2.7 8.1-2.5 9.7-.9-1.6 3.4-5.6 5.2-9.7 4.4z" fill="#b5784a"/><path d="M20 9.5c6 0 9.2 3.7 9 9-.2 4.3-2.6 7.5-4 11.5-1 3-2.4 5.3-5 5.3s-4-2.3-5-5.3c-1.4-4-3.8-7.2-4-11.5-.2-5.3 3-9 9-9z" fill="#c4875a"/></g><path d="M20 25c3 0 4.5 2 4.2 4.6-.4 3-1.8 5-4.2 5s-3.8-2-4.2-5C15.5 27 17 25 20 25z" fill="#f2dfc4"/><ellipse cx="20" cy="29" rx="2.7" ry="2" fill="#2b1a14"/>${AU(14.8,20)}${AU(25.2,20)}<path d="M4.8 15.3c1.6 1.6 4 2.3 6.2 2.2M35.2 15.3c-1.6 1.6-4 2.3-6.2 2.2" stroke="#f0c9a8" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  kitz:`<g ${G}><path d="M12.5 14C8 9.5 4 9 2.3 10.4c.8 4.6 5 7.6 9.7 7.4zM27.5 14c4.5-4.5 8.5-5 10.2-3.6-.8 4.6-5 7.6-9.7 7.4z" fill="#c4875a"/><path d="M20 8.5c6.6 0 10 4 9.8 9.5-.2 4.6-2.8 7.3-4.4 10.8-1.2 2.7-2.7 4.9-5.4 4.9s-4.2-2.2-5.4-4.9c-1.6-3.5-4.2-6.2-4.4-10.8C10 12.5 13.4 8.5 20 8.5z" fill="#d79a68"/></g><g fill="#fff3dc"><circle cx="16" cy="12.8" r="1.2"/><circle cx="20" cy="11.5" r="1.1"/><circle cx="24" cy="12.8" r="1.2"/><circle cx="18" cy="15.3" r=".9"/><circle cx="22" cy="15.3" r=".9"/><path d="M20 24c3.2 0 4.6 1.8 4.2 4-.5 2.9-1.9 4.7-4.2 4.7s-3.7-1.8-4.2-4.7C15.4 25.8 16.8 24 20 24z"/></g><ellipse cx="20" cy="27.3" rx="2.4" ry="1.8" fill="#2b1a14"/>${AU(14.3,20,2.2)}${AU(25.7,20,2.2)}`,
+  hase:`<g ${G}><path d="M14.5 17C9.5 13 8.3 5.5 10.3 2.3c4 1.2 7.2 8 7.4 13.5zM25.5 17c5-4 6.2-11.5 4.2-14.7-4 1.2-7.2 8-7.4 13.5z" fill="#a98a68"/><path d="M20 14.5c6.5 0 10.7 4.5 10.7 10.2 0 6-4.5 10-10.7 10S9.3 30.7 9.3 24.7C9.3 19 13.5 14.5 20 14.5z" fill="#b99a76"/></g><path d="M11.6 5.8c1.8 1.6 3.3 5 3.8 8.3M28.4 5.8c-1.8 1.6-3.3 5-3.8 8.3" stroke="#e9bfa6" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="17" cy="29" rx="3.6" ry="3" fill="#f3e6cf"/><ellipse cx="23" cy="29" rx="3.6" ry="3" fill="#f3e6cf"/><path d="M18.3 25.3h3.4L20 27.3z" fill="#d7707a" ${G}/><path d="M20 27.3v2" ${G} fill="none"/>${AU(14.6,22.5)}${AU(25.4,22.5)}`,
+  fuchs:`<g ${G}><path d="M8 17.5L6.5 4.5 16.5 11zM32 17.5L33.5 4.5 23.5 11z" fill="#d9702e"/><path d="M20 9.5c7 0 12 3.5 13.5 9.5-1.5 5-6 7.5-9 11-1.5 1.8-2.5 4-4.5 4s-3-2.2-4.5-4c-3-3.5-7.5-6-9-11C8 13 13 9.5 20 9.5z" fill="#e58338"/></g><path d="M7.7 20c4 .6 8 1.5 9.6 5.5.6 1.6 1.4 3 2.7 3s2.1-1.4 2.7-3c1.6-4 5.6-4.9 9.6-5.5-1.7 4.2-5.7 6.5-8.4 9.7-1.4 1.7-2.3 3.6-3.9 3.6s-2.5-1.9-3.9-3.6c-2.7-3.2-6.7-5.5-8.4-9.7z" fill="#fff3e0"/><path d="M9.6 8.6l1 5.4 3.2-2.6zM30.4 8.6l-1 5.4-3.2-2.6z" fill="#4b2a1c"/><ellipse cx="20" cy="30.5" rx="2.3" ry="1.9" fill="#241510"/>${AU(14.2,19.5)}${AU(25.8,19.5)}`,
+  eule:`<g ${G}><path d="M8.5 8c2.5 1 5 1.3 7 1.2h9c2 .1 4.5-.2 7-1.2 1 4 1 9 .7 14.5C31.7 31 27 35.5 20 35.5S8.3 31 7.8 22.5C7.5 17 7.5 12 8.5 8z" fill="#9a744c"/><path d="M20 20c5 0 7.5 4 7.2 8.5-.3 4-3.2 6-7.2 6s-6.9-2-7.2-6C12.5 24 15 20 20 20z" fill="#e8d3ac"/><circle cx="14" cy="16.5" r="5.6" fill="#f6e8c8"/><circle cx="26" cy="16.5" r="5.6" fill="#f6e8c8"/></g>${AU(14.5,16.7,2.9)}${AU(25.5,16.7,2.9)}<path d="M18.3 19h3.4L20 23.3z" fill="#e9a83a" ${G}/><path d="M16.5 26.5l1.3 1.4 1.3-1.4M21 26.5l1.3 1.4 1.3-1.4M18.7 30l1.3 1.4 1.3-1.4" stroke="#9a744c" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
+  specht:`<path d="M29 2h9v36h-9z" fill="#9a6b42" ${G}/><path d="M32.5 6v9M35 18v10M32 24v9" stroke="#6b4528" stroke-width="1.5" stroke-linecap="round"/><g ${G}><path d="M14 27l-4.5 10 7-5z" fill="#2a2422"/><path d="M15 9.5c4-2.5 8.3-.6 9 3 .5 2.4-.7 4-.5 6.5.5 5-1 9.5-6 12.5-3 1.7-5.5 0-5.5-4 0-4.5-1.5-7-.6-11.5.4-2.7 1.5-5 3.6-6.5z" fill="#fff6ea"/><path d="M12.2 13.5c2.3.5 3.8 2.5 4.3 5.5.6 4-.3 8.5-3.5 11.5-1.5-1-1.7-3-1.5-5.5-.2-4-.7-7.5.7-11.5z" fill="#2a2422"/><path d="M14.3 10c1.2-3.7 6-4.6 8.7-1.4-1.5 2.2-5.6 3.2-8.7 1.4z" fill="#d8362f"/><path d="M23.7 11l5.3 1.2-5 2z" fill="#6b625a"/><path d="M15.5 28.5c1.7.8 3.5.4 4.8-1l-1 4.3c-1.4 1-3 .8-3.8-.5z" fill="#d8362f"/></g>${AU(20.3,11.6,1.4)}<path d="M13.3 18.5h2.7M13.3 22h3M13 25.5h2.7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`,
+  igel:`<ellipse cx="20" cy="34" rx="15" ry="2.2" fill="#000" opacity=".14"/><path d="M4.5 27.5l1.8-3.3-2.3-1.7 3.3-1.5-1-3 3.5.2.5-3.3 3 1.8 1.6-3 2.3 2.6 2.7-2 1.3 3.2 3.2-1 .3 3.4 3.4.3-.8 3.3 3 1.7-2 2.7c1.5 2 1 5.6-1.6 5.9H10c-3.5 0-5.7-2-5.5-6.3z" fill="#6e5138" ${G}/><path d="M9.5 22l1.5 3M14 18.5l1 3.2M19.5 18l.3 3.3M24.5 20.5l-.8 2.9M13.5 25.5l1.3 2.5M19 24.5l.7 2.8" stroke="#a88560" stroke-width="1.5" stroke-linecap="round"/><path d="M24.5 22.5c4 .3 6.5 2.5 8.5 4.7 1.4 1.5 3.3 2 3.9 3.2.4 1.2-.8 2-2.4 2.3-3.5.8-8 1.5-10.7.3-2.6-1.3-3-10.7.7-10.5z" fill="#e7c79c" ${G}/><circle cx="36.3" cy="30.2" r="1.9" fill="#241510"/>${AU(30,27.2,1.5)}<path d="M13 33.5v2M18 33.7v1.8M27 33.5v1.8" ${G} stroke-width="2.2"/>`,
+  hoernchen:`<ellipse cx="21" cy="36" rx="13" ry="2" fill="#000" opacity=".14"/><g ${G}><path d="M25 34c5.5-1 8.5-5 7.5-10-.8-3.8-3.2-5-2.8-8.5.4-3 3.5-3.8 4.8-1.8C35 8 30.5 4 26.5 5.8c-5 2.2-5.8 8-4.5 13 1 4 1.3 8 .2 12z" fill="#c8622a"/><path d="M12 15.5c4-1 7.5 1.5 9.5 6 2 4.6 3 10.5 1.8 13.7H11.5c-1.7 0-1.8-2-.4-2.6l2-.8c-2.2-3-3.8-9.3-1.1-16.3z" fill="#d97434"/><path d="M8 7.3l1.7-4.5 3 3.2c3.7.2 6.3 2.7 6.2 6-.1 3.3-2.7 5.3-6.2 5.3-3 0-4.5-1.2-6.7-1.8-1.3-.4-1.5-1.7-.7-2.7C6 11.5 6.5 9.5 8 7.3z" fill="#d97434"/></g><path d="M12.5 19.5c2.8.8 4.6 4.5 4.8 9.5-2.7-.3-5.2-4.5-4.8-9.5z" fill="#fff0dc"/><path d="M7.5 23.5c0-2 1.6-3 3.2-3s3 1 3 2.8-1.3 4-3.1 4-3.1-2-3.1-3.8z" fill="#a8662e" ${G}/><path d="M7 22.3c1.3-1.7 6-1.7 7.3.2-1.3 1-6 .9-7.3-.2z" fill="#6e4520" ${G}/>${AU(11,10.5,1.6)}`,
+  frosch:`<ellipse cx="20" cy="35" rx="15" ry="2.2" fill="#000" opacity=".14"/><g ${G}><path d="M7 33.5c-3-1.5-3.6-6-1-9 2-2.3 5-2.3 6.5-1.3M33 33.5c3-1.5 3.6-6 1-9-2-2.3-5-2.3-6.5-1.3" fill="#5e9440"/><path d="M20 12c8 0 13 5 13 11.5S28 34.5 20 34.5 7 30 7 23.5 12 12 20 12z" fill="#77b04c"/><circle cx="12" cy="11.5" r="5" fill="#77b04c"/><circle cx="28" cy="11.5" r="5" fill="#77b04c"/></g><path d="M20 23.5c5 0 8.5 1.2 9 3-1 4-4.5 6.5-9 6.5s-8-2.5-9-6.5c.5-1.8 4-3 9-3z" fill="#dbe9a8"/><path d="M10.5 21c3 3.3 6 4.3 9.5 4.3s6.5-1 9.5-4.3" ${G} fill="none"/><circle cx="12" cy="11.3" r="3.2" fill="#fdf6da"/><circle cx="28" cy="11.3" r="3.2" fill="#fdf6da"/>${AU(12.3,11.5,2)}${AU(27.7,11.5,2)}<circle cx="18.3" cy="19" r=".8" fill="#3d6a28"/><circle cx="21.7" cy="19" r=".8" fill="#3d6a28"/>`,
+  herzkartoffel:`<ellipse cx="20" cy="36" rx="12" ry="2" fill="#000" opacity=".14"/><path d="M20 35C12.5 30.5 5 25 5.2 16.8 5.4 11 9.5 7.5 14 8c3 .3 5 2 6.2 4.6C21.5 9.5 24 7.7 27.2 7.8c4.7.2 7.9 4 7.6 9.3C34.3 25 27.5 31 20 35z" fill="#c8955a" ${G}/><path d="M9 17c.3-3 2-5 4.7-5.3" stroke="#efcfa0" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#8e6236"><circle cx="15" cy="20" r="1.2"/><circle cx="25" cy="15" r="1.2"/><circle cx="28.5" cy="20.5" r="1"/><circle cx="20" cy="28" r="1.2"/><circle cx="13" cy="25" r=".9"/></g>`,
+  moehre2:`<g ${G}><path d="M19 11C16 6.5 11.5 5.5 8.5 7c1.2 3.3 5.5 5.5 10.5 4zM21 11c3-4.5 7.5-5.5 10.5-4-1.2 3.3-5.5 5.5-10.5 4zM20 11c-2.5-3.5-2-7.5 0-9.7 2 2.2 2.5 6.2 0 9.7z" fill="#5a9a3a"/><path d="M20 10.5c5.5 0 8.5 3 8.3 7.5-.1 3 .9 5.5 2.4 9 1.7 4 1.3 8-1 10.3-2.8-2-5-5.3-6.2-9-.6-1.8-1.7-3.3-3.5-3.3s-2.9 1.5-3.5 3.3c-1.2 3.7-3.4 7-6.2 9-2.3-2.3-2.7-6.3-1-10.3 1.5-3.5 2.5-6 2.4-9-.2-4.5 2.8-7.5 8.3-7.5z" fill="#f08a24"/></g><path d="M13.5 21.5l3 .7M26.5 25l-2.7.8M11.5 28.5l3 .8" stroke="#c4621a" stroke-width="1.5" stroke-linecap="round"/><path d="M16.2 14c-1.2.9-1.6 2.2-1.6 3.7" stroke="#ffc07a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.5 18.5c1.4 1.5 3.6 1.5 5 0" ${G} fill="none"/>${AU(17.2,15.5,1.3)}${AU(22.8,15.5,1.3)}`,
+  riesenkohl:`<ellipse cx="20" cy="36.5" rx="16" ry="2" fill="#000" opacity=".14"/><g ${G}><path d="M20 35.5C9 36.5 2.5 31 3 24c-2-3.5.5-8 4.5-8.3C8.5 10 13.5 6.5 18 8c4-3.5 11-2 13 3 4.5.5 7.5 5 5.7 9.5 1.7 8-5.7 15-16.7 15z" fill="#4f9148"/><path d="M20 34.5c-7 .3-11.5-3.5-11-9 .4-5 5-8.3 11-8.3s10.6 3.3 11 8.3c.5 5.5-4 9.3-11 9z" fill="#7cbf5f"/><path d="M20 33c-4 0-6.5-2.5-6-6 .4-3 3-4.7 6-4.7s5.6 1.7 6 4.7c.5 3.5-2 6-6 6z" fill="#a9db82"/></g><path d="M20 33V24M20 29l-3.5-2.5M20 29l3.5-2.5M8 17c2 .5 3.5 2 4 4M32 14c-2 .3-3.5 1.5-4.5 3.5M14 11c1.5.8 2.5 2 3 3.5" stroke="#e6f6cf" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
+  wels:`<g ${G}><path d="M8 20C5.5 15 3 13.5 1.5 14c1 4 1 8 0 12.5 1.5.5 4-1.5 6.5-6z" fill="#5f6a66"/><path d="M16 14c1.5-3.5 4-5 7-5l-.5 5.5z" fill="#5f6a66"/><path d="M6 20.5C11 13.5 19 12 27 13.5c5.5 1 9 4 9.5 7.5-.5 4-4 6.5-9.5 7C18.5 29 11 27 6 20.5z" fill="#7b8781"/><path d="M34 24.5c1.5 3-.5 6-3.5 7.5M30.5 26.5c0 3-2 5-4.5 6M36 18.5c2-1.5 2.8-4 1.5-6.5" fill="none"/></g><path d="M10 23c6 3.7 15 4.7 23 2.5-1.8 1.6-4 2.3-6.5 2.5C19 28.6 13.5 27 10 23z" fill="#e4e0cd"/><path d="M28 23.5c2.5.9 5.5.5 8-1.5" ${G} fill="none"/>${AU(30.5,18.5,1.4)}`,
+  ring:`<ellipse cx="20" cy="26" rx="17" ry="10" fill="#6fa34a" ${G}/><ellipse cx="20" cy="26" rx="9" ry="4.5" fill="#8fc163"/>`+[[20,16.5,.85],[8.5,20,.95],[31.5,20,.95],[6.5,28.5,1.05],[33.5,28.5,1.05],[14,33.5,1.15],[26,33.5,1.15]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" ${G}><path d="M-1.7 0h3.4l.4 4.5h-4.2z" fill="#fbeed3"/><path d="M-4.5.5C-4.3-3.5-2-5 0-5s4.3 1.5 4.5 5.5z" fill="#d8453a"/><circle cx="-1.3" cy="-2.3" r=".8" fill="#fff" stroke="none"/><circle cx="1.6" cy="-1.8" r=".7" fill="#fff" stroke="none"/></g>`).join('')+`<g fill="#ffe071"><circle cx="17" cy="9" r="1.5"/><circle cx="25" cy="6.5" r="1.2"/><circle cx="21" cy="25" r="1.5"/><circle cx="12" cy="12" r="1"/></g>`,
+  herzbaum:`<path d="M9 2h22v36H9z" fill="#9a6b42" ${G}/><path d="M12.5 5v8M27.5 6v6M12 28v7M28.5 26v9M20 33v4" stroke="#6b4528" stroke-width="1.6" stroke-linecap="round"/><path d="M20 28.5C14.5 24.5 11.5 21.5 11.7 17.7c.2-3 2.3-4.7 4.6-4.5 1.7.1 3 1.1 3.7 2.6.7-1.5 2-2.5 3.7-2.6 2.3-.2 4.4 1.5 4.6 4.5.2 3.8-2.8 6.8-8.3 10.8z" fill="#e9c79a" ${G}/><circle cx="22.5" cy="16.3" r=".55" fill="#6b4528"/><circle cx="24.2" cy="16.3" r=".55" fill="#6b4528"/><path d="M15.5 17.3v5M17.8 17.3v5M15.5 19.8h2.3M22 22.3l1.3-5 1.3 5M22.5 20.7h1.7" stroke="#6b4528" stroke-width="1.1" stroke-linecap="round"/>`};
+ /* ---------- SEITEN ----------
+    [Name im Stand, Anzeige, Symbol, Seltenheit 1–4, Tipp solange unbekannt, [kleinstes, größtes Gewicht in Gramm]] */
+ const SEITEN=[
+  {k:'fische',t:'Fische',u:'Jupps Seite. Er trägt auch das Gewicht ein.',i:'i-fisch',L:[
+   ['fisch','Forelle','i-fisch',1,'Beißt immer am Steg',[250,1600]],['barsch','Barsch','i-barsch',1,'Im Sommer, am Tag',[180,900]],['karpfen','Karpfen','i-karpfen',2,'Wenn es kühler wird',[1400,8000]],['aal','Aal','i-aal',3,'Nur nachts',[350,1800]],['hecht','Hecht','i-hecht',3,'Nur frühmorgens',[1200,6500]],['wels','Wels','b-wels',4,'Jupp sagt, es gibt ihn',[6000,24000]]]},
+  {k:'feld',t:'Feld',u:'Änne misst nach. Mit dem Maßband.',i:'i-moehre',L:[
+   ['weizen','Weizen','i-weizen',1,'Wächst auf dem Feld',[70,118]],['moehre','Möhre','i-moehre',1,'Wächst auf dem Feld',[60,230]],['kartoffel','Kartoffel','i-kartoffel',1,'Wächst auf dem Feld',[80,460]],['mais','Mais','i-mais',1,'Wächst auf dem Feld',[180,420]],['gruenkohl','Grünkohl','i-gruenkohl',1,'Wächst auf dem Feld',[500,2200]],
+   ['moehre2','Möhre mit zwei Beinen','b-moehre2',3,'Selten zwischen den Möhren',[120,320]],['herzkartoffel','Herzkartoffel','b-herzkartoffel',3,'Selten zwischen den Kartoffeln',[180,520]],['riesenkohl','Riesenkohl','b-riesenkohl',4,'Sehr selten beim Grünkohl',[4000,11000]]]},
+  {k:'wald',t:'Obst und Wald',u:'Was die Bäume und das Geisterholz hergeben.',i:'i-pilze',L:[
+   ['apfel','Apfel','i-apfel',1,'Wächst am Apfelbaum',[110,340]],['kirschen','Kirsche','i-kirschen',1,'Wächst am Kirschbaum',[5,14]],['haselnuss','Haselnuss','i-haselnuss',1,'Wächst am Haselstrauch',[2,5]],['pilze','Steinpilz','i-pilze',1,'Steht im Geisterholz',[60,720]],['brombeeren','Brombeere','i-brombeeren',1,'Wächst im Geisterholz',[3,9]],['trueffel','Trüffel','i-trueffel',3,'Den riecht nur ein Schwein',[20,150]],
+   ['ring','Pilzkreis','b-ring',2,'Es glitzert im Geisterholz'],['kiste','Vergessene Kiste','i-kiste',2,'Es glitzert im Geisterholz'],['herz','Herz im Baum','b-herzbaum',3,'Irgendwo im Geisterholz']]},
+  {k:'tiere',t:'Wilde Tiere',u:'Geh ruhig hin und tipp sie an, dann zeichnest du sie. Ohne Hund.',i:'i-pfote',L:[
+   ['reh','Reh','b-reh',1,'Steht auf der Lichtung'],['hase','Hase','b-hase',1,'Sitzt gern im Gras'],['hoernchen','Eichhörnchen','b-hoernchen',1,'Klettert am Stamm'],['frosch','Frosch','b-frosch',1,'Sitzt am Wasser'],['specht','Specht','b-specht',2,'Man hört ihn klopfen'],['fuchs','Fuchs','b-fuchs',3,'Schaut selten aus dem Bau'],['eule','Eule','b-eule',2,'Wach wird sie nachts'],['igel','Igel','b-igel',2,'Kommt erst am Abend'],['kitz','Rehkitz','b-kitz',4,'Es glitzert bei den Rehen']]},
+  {k:'kueche',t:'Küche',u:'Omas Rezepte stehen vorn. Jetzt kommen deine dazu.',i:'i-brot',L:null},
+  {k:'wetter',t:'Wetter',u:'Opa hat jeden Tag aus dem Fenster geschaut.',i:'w-regen',L:[
+   ['w_sonne','Sonne','w-sonne',1,'Kommt bestimmt wieder'],['w_wolken','Wolken','w-wolken',1,'Kommen von allein'],['w_regen','Regen','w-regen',1,'Gut fürs Feld'],['w_wind','Wind','w-wind',1,'Gut für die Mühle'],['w_nebel','Nebel','w-nebel',2,'Früh am Morgen'],['w_hagel','Hagel','w-hagel',3,'Laut und kurz'],['w_gewitter','Gewitter','w-gewitter',3,'Im Sommer'],['w_schnee','Erster Schnee','w-schnee',2,'Im Winter'],['w_mond','Mondnacht','w-mond',1,'Bleib einmal lange auf']]}];
+ // Gerichte kommen aus den Rezepten des Spiels, also genau die, die man kochen kann
+ const kueche=()=>Object.values(DATA.recipes).sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+' im Backhaus']);
+ const felder=p=>p.L||(p.L=kueche()),alle=()=>SEITEN.flatMap(felder),FD={};
+ const feld=k=>{if(!FD.da){for(const f of alle())FD[f[0]]=f;FD.da=1}return FD[k]};
+ // Besondere Stücke beim Ernten: [aus welcher Pflanze, Chance je Ernte]. pech zählt mit, damit es irgendwann klappt
+ const BESONDERS={moehre:['moehre2',1/45],kartoffel:['herzkartoffel',1/45],gruenkohl:['riesenkohl',1/70]},PRACHT=1/50;
+ const an=()=>typeof GAME!=='undefined'&&!!GAME.admin&&!!GAME.buch,st=()=>an()?GAME.buch():null;
+ const mass=(k,g)=>k==='weizen'?Math.round(g)+' cm':g>=1000?(g/1000).toFixed(1).replace('.',',')+' kg':g<10?g.toFixed(1).replace('.',',')+' g':Math.round(g)+' g';
+ /* ---------- EINTRAGEN ---------- */
+ const Q=[];
+ function fund(k,g=0,pracht=0){const b=st();if(!b||!feld(k))return false;const e=b.e[k],neu=!e,E=e||(b.e[k]={n:0,g:0,p:0,neu:1});E.n++;const mehr=g>E.g;if(mehr)E.g=g;if(pracht&&!E.p){E.p=1;E.neu=1}GAME.buchNeu();
+  if(neu||pracht)Q.push({k,g,pracht,neu});if(Q.length>4)Q.splice(1,Q.length-4);return neu}
+ // Ernte, Fang oder Fund: das größte Stück dieser Runde wiegen
+ function ware(k,n){const b=st(),f=feld(k);if(!b||!f||!(n>0))return;let g=0,p=0;if(f[5]){const[u,o]=f[5];let r=0;for(let i=0;i<Math.min(n,6);i++)r=Math.max(r,Math.random());g=u+(o-u)*r*r;if(Math.random()<PRACHT){p=1;g=o*(k==='weizen'?1.08+Math.random()*.2:1.15+Math.random()*.6)}}
+  fund(k,g,p);const B=BESONDERS[k];if(B){const pe=(b.pech||(b.pech={}))[k]||0;if(Math.random()<B[1]*(1+pe/25)){b.pech[k]=0;const[u,o]=feld(B[0])[5];fund(B[0],u+(o-u)*Math.random(),0)}else b.pech[k]=pe+1}}
+ let wT=0;
+ function wetter(){const b=st();if(!b||Date.now()<wT)return;wT=Date.now()+4000;const t=CORE.time(),w='w_'+CORE.weather(t.dayIndex,t.h);if(t.isNight&&!b.e.w_mond&&w!=='w_regen'&&w!=='w_gewitter')fund('w_mond');else if(!t.isNight&&!b.e[w])fund(w)}
+ const neu=()=>{const b=st();return b?Object.values(b.e).filter(e=>e.neu).length:0},zahl=()=>{const b=st();return b?[alle().filter(f=>b.e[f[0]]).length,alle().length]:[0,0]};
+ /* ---------- WILDE TIERE ZEICHNEN ----------
+    true = der Tipp ist verbraucht (das Tier erschrickt nicht) */
+ const TIER={reh:'reh',bock:'reh',hase:'hase',hoernchen:'hoernchen',fuchs:'fuchs',eule:'eule',specht:'specht',igel:'igel',frosch0:'frosch',frosch1:'frosch',frosch2:'frosch'};let malt=0;
+ const zeichnet=()=>performance.now()<malt;
+ function tier(n,T){const b=st(),k=TIER[n];if(!b||!k||b.e[k]||zeichnet())return!!(b&&k&&zeichnet());const p=CHARS.avatarPos(),h=CHARS.dog;if(p.area!=='wald'||CHARS.beschaeftigt()||(GAME.queue||[]).length)return false;
+  if(h&&h.grp.visible&&h.m.area==='wald'){UI.toast('Solange dein Hund dabei ist, hält hier keiner still.','i-pfote');return false}
+  const o=T.grp.getWorldPosition(new THREE.Vector3());if(Math.hypot(p.x-o.x,p.z-o.z)>9.5){UI.toast('Geh langsam näher ran, dann kannst du es ins Hofbuch zeichnen.','i-buch');return true}
+  malt=performance.now()+3200;CHARS.avatarDo('zeichnen',2.9,{yaw:Math.atan2(o.x-p.x,o.z-p.z)});setTimeout(()=>{if(typeof LIFE!=='undefined')LIFE.play('pop');fund(k)},2500);return true}
+ // Aufgeschlagenes Buch und Stift in den Händen der Figur, nur solange gezeichnet wird
+ let BU=null;
+ function buchBauen(){const K=(w,h,d,c,x,y,z,rz,o)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);m.rotation.z=rz||0;m.castShadow=true;m.raycast=()=>{};o.add(m);return m};BU=new THREE.Group();BU.stift=new THREE.Group();
+  for(const s of[1,-1]){K(.31,.022,.42,'#8a332c',s*.15,.018,0,s*.16,BU);K(.285,.034,.385,'#fff3d6',s*.145,.044,0,s*.16,BU);for(let i=0;i<3;i++)K(.17-.04*(i%2),.004,.014,'#a58a6a',s*.15,.066,-.09+i*.085,s*.16,BU)}
+  K(.045,.03,.43,'#5e1f1c',0,.004,0,0,BU);K(.018,.004,.16,'#c2352f',.02,.05,.24,0,BU);
+  K(.03,.24,.03,'#e3a83a',0,.12,0,0,BU.stift);K(.031,.045,.031,'#d7707a',0,.25,0,0,BU.stift);K(.018,.04,.018,'#3a2130',0,-.012,0,0,BU.stift);WORLD.scene.add(BU,BU.stift)}
+ function update(){const r=(malt-performance.now())/1000,a=r>0?Math.min(1,(3.2-r)/.25,Math.max(0,r-.3)/.25):0;if(a<=0){if(BU)BU.visible=BU.stift.visible=false;return}if(!BU)buchBauen();
+  const H=CHARS.haende(),s=Math.sin(H.yaw),c=Math.cos(H.yaw),t=performance.now()/1000;BU.visible=BU.stift.visible=true;BU.scale.setScalar(Math.max(.01,a*1.25));BU.stift.scale.copy(BU.scale);
+  BU.position.set(H.x+s*.12,H.y+.05,H.z+c*.12);BU.rotation.set(-.5,H.yaw+Math.PI,0,'YXZ');
+  BU.stift.position.set(H.r[0]+s*.12+c*.03*Math.sin(t*9.4),H.r[1]+.11+.015*Math.sin(t*13),H.r[2]+c*.12-s*.03*Math.sin(t*9.4));BU.stift.rotation.set(-.35,H.yaw,.4+.12*Math.sin(t*13),'YXZ')}
+ /* ---------- HINWEIS OBEN ---------- */
+ let hin=null,hT=0;const zeichen=(i,c='')=>`<svg class="ic ${c}" viewBox="0 0 40 40" aria-hidden="true">${i.startsWith('b-')?SYM[i.slice(2)]:`<use href="#${i}"/>`}</svg>`;
+ function takt(){if(!an())return;wetter();if(!Q.length||performance.now()<hT||document.body.matches('.win-open,.dlg-open,.fish-open,.edit-mode,.nacht-an'))return;const q=Q.shift(),f=feld(q.k);hT=performance.now()+(Q.length?2600:3400);
+  if(!hin){hin=document.createElement('button');hin.type='button';hin.id='buchhin';document.body.appendChild(hin);hin.addEventListener('click',()=>{hin.className='';UI.open('buch',{k:hin.dataset.k})})}
+  hin.dataset.k=q.k;hin.innerHTML=`<span class="bi">${zeichen(f[2])}</span><span><b>${q.pracht?'Ein Prachtstück!':'Neu im Hofbuch'}</b>${f[1]}${q.g?', '+mass(q.k,q.g):''}</span>`;hin.className='';void hin.offsetWidth;hin.className='an'+(q.pracht?' gold':'');clearTimeout(takt.t);takt.t=setTimeout(()=>{hin.className=''},Q.length?2300:3200)}
+ /* ---------- DAS BUCH ---------- */
+ const zwei=()=>innerWidth>=760;
+ function fach(f){const e=st().e[f[0]],p=reihe4(f[3]);if(!e)return`<div class="hb-f leer"><span class="bi">${zeichen(f[0]==='herz'?'b-herzkartoffel':f[2])}</span><b>???</b>${p}<small>${f[4]}</small></div>`;
+  return`<div class="hb-f${e.p?' gold':''}">${e.p?'<em class="g">Prachtstück</em>':e.neu?'<em>Neu</em>':''}<span class="bi">${zeichen(f[2])}</span><b>${f[1]}</b>${p}<small>${f[5]?`${f[0]==='weizen'?'Längster':'Größtes Stück'}: <u>${mass(f[0],e.g)}</u>`:f[0].startsWith('w_')||TIER[f[0]]||/^(kitz|herz)$/.test(f[0])?'Gesehen':e.n===1?'1-mal':e.n+'-mal'}</small></div>`}
+ const reihe4=n=>`<span class="hb-s" title="${['Häufig','Ab und zu','Selten','Sehr selten'][n-1]}">${[0,1,2,3].map(i=>`<i class="${i<n?'an':''}"></i>`).join('')}</span>`;
+ function seite(i,note){const p=SEITEN[i],L=felder(p),b=st(),n=L.filter(f=>b.e[f[0]]).length;return`<section class="hb-p"><h3>${p.t}<small>${p.u}</small></h3>${note?`<p class="hb-no">${note}</p>`:''}<div class="hb-g">${L.map(fach).join('')}</div><div class="hb-l"><span class="bar"><i style="width:${n/L.length*100}%"></i></span><b>${n} von ${L.length}</b></div></section>`}
+ const vonFeld=k=>Math.max(0,SEITEN.findIndex(p=>felder(p).some(f=>f[0]===k)));
+ const NOTE='<b>Jupp:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
+ function fenster(a,s){const b=st();if(!b)return null;if(s.i==null){s.i=a&&a.k?vonFeld(a.k):(()=>{const i=SEITEN.findIndex(p=>felder(p).some(f=>b.e[f[0]]&&b.e[f[0]].neu));return i<0?0:i})();s.note=!b.auf;b.auf=1;GAME.buchNeu()}
+  const z=zwei(),l=z?s.i-s.i%2:s.i,P=z?[l,l+1]:[l],hat=p=>felder(p).filter(f=>b.e[f[0]]&&b.e[f[0]].neu).length;
+  const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`};
+  // Was man gesehen hat, ist beim nächsten Blättern nicht mehr neu
+  s.weg=P.flatMap(i=>felder(SEITEN[i]).map(f=>f[0]));return h}
+ function gesehen(s){const b=st();if(!b||!s||!s.weg)return;for(const k of s.weg)if(b.e[k])b.e[k].neu=0;s.weg=null;GAME.buchNeu()}
+ const knopf=()=>{const[n,m]=zahl(),q=neu();return`<button type="button" class="hb-k" data-a="buch">${zeichen('i-buch')}<span>Hofbuch aufschlagen<small>${n} von ${m} gefunden</small></span>${q?`<em>${q}</em>`:''}</button>`};
+ // Knöpfe im Testhof: irgendetwas finden, ein Prachtstück, alles leeren
+ function test(v){const b=st();if(!b)return;if(v==='leer'){b.e={};b.pech={};b.auf=0;Q.length=0;GAME.buchNeu();return}const L=alle().filter(f=>v==='pracht'?f[5]:!b.e[f[0]]);if(!L.length)return;const f=L[Math.floor(Math.random()*L.length)],r=f[5];fund(f[0],r?v==='pracht'?r[1]*1.4:r[0]+(r[1]-r[0])*Math.random():0,v==='pracht'?1:0)}
+ return{an,fund,ware,tier,update,zeichnet,takt,fenster,gesehen,knopf,neu,test,zahl,_dbg:{SEITEN,alle,Q,mass}}})();
 
 /* ==== src/ui.js ==== */
 /* ===== UI: Oberfläche (Rolle Oberfläche) =====
@@ -12620,7 +12911,7 @@ const UI=(()=>{
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel'],['gewitter','Gewitter']];let admAsk=0,AN=-1;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen',fressen:'Fressen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="buddeln">Hund findet etwas</button></div>`+`<h4>Eigene Figur</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+'<h4>Großlieferung</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="gross">Hinnerk jetzt kommen lassen</button></div>'+row('Überraschungen im Wald','wunder',[['ring','Pilzkreis'],['kitz','Rehkitz'],['kiste','Kiste'],['herz','Herz im Baum']],(GAME.wunder()||{}).art||'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum'],['strauch','In einen Strauch']],'')+
+  $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="buddeln">Hund findet etwas</button></div>`+`<h4>Eigene Figur</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+'<h4>Großlieferung</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="gross">Hinnerk jetzt kommen lassen</button></div>'+row('Hofbuch','hofbuch',[['fund','Etwas finden'],['pracht','Prachtstück'],['leer','Leeren']],'').replace('ad-r','ad-r f3')+row('Überraschungen im Wald','wunder',[['ring','Pilzkreis'],['kitz','Rehkitz'],['kiste','Kiste'],['herz','Herz im Baum']],(GAME.wunder()||{}).art||'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum'],['strauch','In einen Strauch']],'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div><h4>Futter</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="futter">Futter auffüllen</button><button type="button" class="btn-c" data-ad="hunger">Tiere hungrig machen</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  /* Eigene Figur: ein neues Spiel fragt am Anfang danach, bis dahin wartet die Geschichte. Später geht es über das Menü */
  function ichStart(){if(GAME.admin&&!G('ich')){const g=store.get('hof2-testich',null);if(g&&g.c)GAME.ich(g);try{localStorage.removeItem('hof2-testich')}catch(e){}}const g=G('ich');if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}
@@ -12639,7 +12930,8 @@ const UI=(()=>{
    if(k==='nach'){rmZu();AN=+v;const n=A.nachSim(AN);WORLD.ueberblick();if(innerWidth<700)b.click();else admRender();toast(AN?`Nach ${AN===1?'1 Tag':AN+' Tagen'} ohne Spielen: ${n} neue Büschel${CORE.time().season==='winter'?'. Im Winter wächst nichts dazu.':''}`:'Frisch aufgeräumt: alles Nachgewachsene ist weg');return}
    if(k==='gross'){if(GAME.ladeSt()!=='ok'){if(WORLD.area!=='hof'){toast('Die Ladestelle steht auf dem Hof, unten an der Landstraße.');return}toast('Erst muss die Ladestelle stehen. Tipp sie an und reparier sie.','i-hammer');if(innerWidth<700)b.click();WORLD.focus(21,35);return}GAME.grossDa();if(WORLD.area!=='hof'){toast('Hinnerk hält gleich unten an der Landstraße.');return}if(innerWidth<700)b.click();WORLD.focus(21,38);return}
    if(k==='wunder'){if(WORLD.area!=='wald'){toast('Geh dafür erst in den Wald.');return}const p=WUNDER.zeig(v);if(innerWidth<700)b.click();else admRender();if(p)WORLD.focus(p[0],p[1]);return}
-   if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
+   if(k==='hofbuch'){HOFBUCH.test(v);if(v==='leer')toast('Das Hofbuch ist wieder leer.','i-buch');return}
+   if(k==='vertrau'){if(!+v&&GAME.wunder())GAME.wunder().kitz=0;FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
    if(k==='wild'||k==='hinstellen'){const an=k==='hinstellen'||v==='1',o=WORLD.bauOrt('beet');if(k==='hinstellen'){store.set('hof2-testweg',[]);store.set('hof2-testbeet',1);A.beet(false,o.x,o.z);store.set('hof2-testbrunnen',1);A.ruinen()}else if(an!==WORLD.wild())for(const q of['hof2-testbrunnen']){store.set(q+(an?'-n':'-w'),store.get(q,an?3:1));store.set(q,store.get(q+(an?'-w':'-n'),an?1:3))}store.set('hof2-testwild',an);q.textContent='Lädt neu …';GAME.save();setTimeout(()=>{location.href=location.pathname+'?start=admin'},60);return}
    if(k==='leer'&&!admAsk){admAsk=1;admRender();return}
@@ -12836,7 +13128,7 @@ const UI=(()=>{
   let x=innerWidth/2,y=innerHeight*.45;if(WN&&U.tx!=null){x=U.tx;y=U.ty}else if(typeof d.x==='number'){const p=WORLD.project((XF.v||(XF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)+.3,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
   let box=$('xpflug');if(!box){box=document.createElement('div');box.id='xpflug';document.body.appendChild(box)}
   const k=Math.max(1,Math.min(10,Math.round(d.n))),t=now(),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const z=document.createElement('b');z.className='xpz';z.textContent='+'+fmtN(d.n);z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1100);
+  const z=document.createElement('b');z.className=WGROSS()?'xpz gross':'xpz';z.innerHTML='+'+fmtN(d.n)+(WGROSS()?'<em>XP</em>':'');z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),WGROSS()?1500:1100);
   for(let i=0;i<k;i++){const e=document.createElement('i');e.innerHTML=ic('i-stern');box.appendChild(e);const a=-Math.PI/2+(i-(k-1)/2)*(k>6?.62:.8)+(Math.random()-.5)*.3,r=(k===1?26:34+20*Math.random())*(d.n>9?1.25:1);
    XF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.85,t:t+i*(ruhig?0:26),flug:.36+i*.075,dau:.62+Math.random()*.1,dreh:(i%2?1:-1)*(200+Math.random()*160),g:d.n/k,s:(d.n>=10?1.12:1)*(.9+Math.random()*.25)})}
   XF.offen+=d.n;if(!XF.raf)XF.raf=requestAnimationFrame(xpLauf)}
@@ -12846,8 +13138,11 @@ const UI=(()=>{
    else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.55+v*v*v*.45,cx=(s.bx+Z[0])/2+(s.by-Z[1])*.22,cy=Math.min(s.by,Z[1]+40)+(s.by-Z[1])*.12;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.2-.45*w;if(v>=1){s.e.remove();xpDa(s.g,Z);return false}}
    s.e.style.opacity=op;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.dreh*Math.min(1,u*.9)).toFixed(0)}deg) scale(${(k*s.s).toFixed(3)})`;return true});
   XF.raf=XF.L.length?requestAnimationFrame(xpLauf):0}
+ // Zähler an der Leiste: zählt mit jedem Stern hoch, bis alles angekommen ist, und bleibt dann noch kurz stehen (erst im Testhof)
+ function xpZahl(g){const q=document.querySelector('.t-lv'),r=q&&q.getBoundingClientRect();if(!WGROSS()||!r||!r.width)return;let e=$('xpzahl');if(!e){e=document.createElement('b');e.id='xpzahl';document.body.appendChild(e)}
+  XF.sum=(XF.zAn?XF.sum:0)+g;XF.zAn=1;e.innerHTML=ic('i-stern')+'+'+fmtN(Math.max(1,Math.round(XF.sum)))+' XP';const b=(document.querySelector('.t-lv .hx-b')||q).getBoundingClientRect();e.style.left=(b.right+9)+'px';e.style.top=(b.top+b.height/2)+'px';e.className='an';void e.offsetWidth;e.className='an hupf';clearTimeout(XF.zt);XF.zt=setTimeout(()=>{e.className='';XF.zAn=0},XF.offen>.01?4000:1700)}
  function xpDa(g,Z){const h=hud(),q=XF.zeig;XF.offen-=g;if(q){q.xp+=g;if(q.xp>=q.need-.001){q.xp-=q.need;if(q.lv<h.lv)q.lv++;q.need=h.need}}
-  const n=now();XF.combo=n-XF.ct<450?XF.combo+1:0;XF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('xp',XF.combo);const e=document.querySelector('.t-lv');if(e){e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf')}
+  const n=now();XF.combo=n-XF.ct<450?XF.combo+1:0;XF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('xp',XF.combo);xpZahl(g);const e=document.querySelector('.t-lv');if(e){e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf')}
   const f=document.createElement('u');f.style.left=Z[0]+'px';f.style.top=Z[1]+'px';$('xpflug').appendChild(f);setTimeout(()=>f.remove(),420);
   if(XF.offen<.01){XF.offen=0;XF.zeig=null;const L=XF.warte.splice(0);if(L.length)setTimeout(()=>L.forEach(q=>q()),260)}hudTick()}
  // Feier zum neuen Level erst, wenn die Leiste voll ist
@@ -12976,7 +13271,7 @@ const UI=(()=>{
   return b.length?`<div class="cd-adm"><small>Nur im Testhof</small><div class="ad-r">${b.join('')}</div></div>`:''}
  function admAct(d){const A=GAME.adminDo,id=d.id;if(d.tst==='weg'){const r=act(()=>G('remove',id));if(r.ok!==false)closeCard();return}
   const r=d.tst==='tier'?A.tierWeg(id):A.stufe(id,d.tst==='rauf'?1:-1);if(r&&r.stars)toast(r.ruine?'Ruine':'Stufe '+r.stars,'i-stern');if(CD){CD.key='';cardDo()}if(WN)renderWin(false)}
- function renderCard(c){CD.c=c;const key=JSON.stringify(Object.assign({},c,{status:0,left:0,progress:0,energy:0,doing:0,next:0,cooldown:0}))+'|'+!!((G('view',CD.id)||{}).cooldown>0)+'|'+hud().en+'|'+JSON.stringify(invMap());
+ function renderCard(c){CD.c=c;const key=JSON.stringify(Object.assign({},c,{status:0,left:0,progress:0,energy:0,doing:0,next:0,cooldown:0}))+'|'+!!((G('view',CD.id)||{}).cooldown>0)+'|'+hud().en+'|'+JSON.stringify(invMap())+(HOFBUCH.an()?HOFBUCH.zahl()[0]+'n'+HOFBUCH.neu():'');
   if(key===CD.key){const s=$('cd-status');if(s&&s.textContent!==(c.status||''))s.textContent=c.status||'';
    const cl=$('cd-cool'),cv=G('view',CD.id);if(cl&&cv){const r=+cv.cooldown||0;cl.style.width=(clamp(1-r/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)+'%';const t2='Wieder in '+fmtT(r);if($('cd-cleft').textContent!==t2)$('cd-cleft').textContent=t2}
    const pg=$('cd-prog');if(pg){pg.style.width=(bauProg(c)*100).toFixed(1)+'%';const l=$('cd-left'),t=bauLeft(c);if(l&&l.textContent!==t)l.textContent=t}return}CD.key=key;const rs=cardState(c);
@@ -13009,16 +13304,20 @@ const UI=(()=>{
   const acts=acts0.map(x=>x[0]),multi=npc||acts.filter(a=>a.need&&(toList(a.need.items).length||a.get)).length>1;
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(arbeitet()&&a.need&&!off&&!npc?'Zur Warteschlange':a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
+  if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=HOFBUCH.knopf();
   if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
   if(!npc)h+=admHtml(CD.id);
-  $('card-in').innerHTML=h}
+  $('card-in').innerHTML=h;RAHMEN.um(el,npc||rs==='ruine'?null:rahmenVon(CD.id))}
+ // Welcher Rahmen gehört zu Karte oder Fenster? (rahmen.js, nur im Testhof)
+ const rahmenVon=id=>{if(RAHMEN.hat(id))return id;const o=OBJ(id);return o&&RAHMEN.hat(o.type)?o.type:null},WRAHMEN={stall:'stand',hund:'hundehuette'};
  // Hat die Figur gerade zu tun? Dann kommt Neues in die Warteschlange, sonst steht die Tätigkeit auf dem Knopf
  const arbeitet=()=>!!(GAME.queue&&GAME.queue.length||RW.id);
  const chipsNeedMini=need=>need?toList(need.items).map(([k,n])=>`<span class="sub">${itemIc(k)}${n}</span>`).join(''):'';
  const chipsGetMini=get=>toList(get).map(([k,n])=>/^(herz|vertrauen)$/.test(k)?`<span class="sub">+${n} Vertrauen</span>`:`<span class="sub">→ ${itemIc(k)}${n}</span>`).join('');
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
+  if(b.dataset.a==='buch'){openWin('buch');return}
   if(b.dataset.a==='verschieben'){moveFromCard(CD.id);return}
   if(b.dataset.wahl!=null){hundWahl(b.dataset.wahl);CD.key='';cardRefresh();return}
   if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
@@ -13051,14 +13350,16 @@ const UI=(()=>{
  // Öffnet der Spieler selbst ein Fenster (Dock, Menü …), während Level-up/Geschenk angezeigt wird, wird dieses zurückgestellt
  // und nach dem Schließen des Fensters wieder gezeigt (der Hintergrund des Level-up-Fensters blockiert Dock und HUD nicht).
  function popHold(){if(!POP.on||!POP.cur)return;POP.q.unshift(POP.cur);POP.cur=null;POP.on=false;const el=$('pop');el.hidden=true;el.innerHTML=''}
- function openWin(kind,arg){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:{}};renderWin(true);$('wins').hidden=false;body().classList.add('win-open')}
- function closeWin(){if(!WN)return;const k=WN.kind;WN=null;$('wins').hidden=true;body().classList.remove('win-open');clearTimeout(U.discT);CORE.emit('ui:close',{kind:k});if(POP.q.length)setTimeout(tryPop,250)}
+ function openWin(kind,arg){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:{}};renderWin(true);$('wins').hidden=false;rahmenWin();body().classList.add('win-open')}
+ function closeWin(){if(!WN)return;const k=WN.kind;if(k==='buch')HOFBUCH.gesehen(WN.st);WN=null;$('wins').hidden=true;body().classList.remove('win-open');clearTimeout(U.discT);CORE.emit('ui:close',{kind:k});if(POP.q.length)setTimeout(tryPop,250)}
  function renderWin(fresh){if(!WN)return;const o=WINS[WN.kind](WN.arg,WN.st);if(!o){closeWin();return}
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
   win.className='win paper '+(o.cls||'');
   win.innerHTML=`<header class="wh">${o.back?`<button type="button" class="rnd" data-a="back" aria-label="Zurück">${ic('i-zurueck')}</button>`:''}${o.icon?`<span class="wic">${o.icon}</span>`:''}`+
    `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button></header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
-  const nb=win.querySelector('.wb');if(nb&&sc)nb.scrollTop=sc;const nl=win.querySelector('.sell-list');if(nl&&sl)nl.scrollTop=sl}
+  const nb=win.querySelector('.wb');if(nb&&sc)nb.scrollTop=sc;const nl=win.querySelector('.sell-list');if(nl&&sl)nl.scrollTop=sl;rahmenWin()}
+ // Beim Öffnen ist das Fenster beim ersten Zeichnen noch unsichtbar und hat keine Breite, deshalb ruft openWin das danach noch einmal auf
+ const rahmenWin=()=>{if(WN)RAHMEN.um($('wins').firstElementChild,WRAHMEN[WN.kind]||WN.kind)};
  const refreshWin=(...kinds)=>{if(WN&&(!kinds.length||kinds.includes(WN.kind)))later(winRender)};
  const winRender=()=>renderWin(false);
  // Neu zeichnen erst, wenn kein Finger mehr auf einem Fenster/der Karte liegt (sonst gehen Taps verloren)
@@ -13426,15 +13727,17 @@ const UI=(()=>{
    `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text transform="translate(150 160) scale(${uwK()} 1)">${uhrz(tag?a:b)}</text><text transform="translate(450 160) scale(${uwK()} 1)">${uhrz(tag?b:a)}</text></g></svg>`}
  /* GROSSLIEFERUNG (Testhof): neun Kisten, jede zahlt sofort */
+ WINS.buch=(a,st)=>HOFBUCH.fenster(a,st);
+ ACT.hbseite=d=>{HOFBUCH.gesehen(WN.st);WN.st.i=+d.i;WN.st.note=0;if(typeof LIFE!=='undefined')LIFE.play('wisch');renderWin(true)};
  WINS.gross=(a,st)=>{const g=G('gross');if(!g)return null;st.s=g.st;const inv=invMap(),voll=g.kisten.filter(c=>c.ok).length,alle=voll===9,zug=g.zug,kopf={title:'Großlieferung',icon:ic('i-kiste'),cls:'mid'};
-  if(g.st!=='da'){const s=Math.max(0,(g.zeit-Date.now())/1000);return{...kopf,body:`<div class="gl-weg">${ic('i-uhr')}<b>Hinnerk ist gerade unterwegs.</b><span>${s>0?`Er hält wieder hier in <b data-until="${CORE.now()+s*1000}" data-pre="" data-end="einem Moment">${fmtT(s)}</b>.`:'Gleich ist er wieder da.'}</span><p>Hinnerk kauft für den Landhandel ein. Er bringt neun leere Kisten mit und wartet zwölf Stunden. Jede volle Kiste bezahlt er sofort.</p></div>`}}
+  if(g.st!=='da'){const s=Math.max(0,(g.zeit-Date.now())/1000);return{...kopf,body:`<div class="gl-weg">${ic('i-uhr')}<b>Hinnerk ist gerade unterwegs.</b><span>${s>0?`Er hält wieder hier in <b data-until="${CORE.now()+s*1000}" data-pre="" data-end="einem Moment">${fmtT(s)}</b>.`:'Gleich ist er wieder da.'}</span><p>Hinnerk kauft für den Landhandel ein. Er bringt neun leere Kisten mit und wartet zwölf Stunden. Jede volle Kiste bezahlt er sofort. Machst du alle neun voll, ist er schon nach einer Stunde wieder da, sonst dauert es vier.</p></div>`}}
   const rest=Math.max(0,(g.bis-Date.now())/1000);
   return{...kopf,sub:alle?'Alle Kisten sind voll!':`Hinnerk wartet noch <span data-until="${CORE.now()+rest*1000}" data-pre="" data-end="einen Moment">${fmtT(rest)}</span>`,
    body:`<div class="gl-k">${g.kisten.map((c,i)=>{const v=inv[c.k]||0,ok=v>=c.n;return c.ok?`<div class="gl-c ok"><i>${itemIc(c.k)}</i><b class="gl-h">${ic('i-haken')}</b><small>Voll</small></div>`:
      `<button type="button" class="gl-c${ok?' da':''}" data-a="glf" data-i="${i}" ${ok?'':'data-arm="1"'} aria-label="${esc(itemName(c.k))}: ${c.n} einladen"><i>${itemIc(c.k)}</i><b>${fmtN(Math.min(v,c.n))}/${c.n}</b><small>${ic('i-taler')}${fmtN(c.t)} ${ic('i-stern')}${c.x}</small></button>`}).join('')}</div>
-    <div class="gl-z${alle?' ok':''}"><span class="gl-b"><i style="width:${voll/9*100}%"></i><em>${voll} von 9 Kisten</em></span><div><b>${alle?'Die Zugabe gehört dir!':'Zugabe für alle neun'}</b><span>${ic('i-taler')}${fmtN(zug.t)} ${ic('i-diamant')}${zug.gems} ${ic('i-holz')}${zug.holz} ${ic('i-stein')}${zug.stein}</span></div></div>`,
+    <div class="gl-z${alle?' ok':''}"><span class="gl-b"><i style="width:${voll/9*100}%"></i><em>${voll} von 9 Kisten</em></span><div><b>${alle?'Die Zugabe gehört dir!':'Zugabe für alle neun'}</b><span>${ic('i-taler')}${fmtN(zug.t)} ${ic('i-diamant')}${zug.gems} ${ic('i-holz')}${zug.holz} ${ic('i-stein')}${zug.stein}</span><small>${ic('i-uhr')}${alle?'Er kommt schon in einer Stunde wieder':'und er kommt schon nach 1 statt 4 Stunden wieder'}</small></div></div>`,
    foot:alle?'':`<button type="button" class="btn-c gl-los${st.los?' conf':''}" data-a="gll">${st.los?'Wirklich losfahren lassen?':'Hinnerk losfahren lassen'}</button>`}};
- ACT.glf=d=>{const i=+d.i,r=G('grossFuell',i)||{};if(!r.ok){if(r.msg)toast(r.msg);return}hudTick();WN.st.los=0;renderWin(false);if(r.voll){toast('Alle neun Kisten sind voll! Hinnerk fährt gleich los.','i-kiste');setTimeout(()=>{if(WN&&WN.kind==='gross')closeWin()},1600)}};
+ ACT.glf=d=>{const i=+d.i,r=G('grossFuell',i)||{};if(!r.ok){if(r.msg)toast(r.msg);return}hudTick();WN.st.los=0;renderWin(false);if(r.voll){toast('Alle neun Kisten sind voll! Hinnerk lädt noch auf und ist in einer Stunde wieder da.','i-kiste');setTimeout(()=>{if(WN&&WN.kind==='gross')closeWin()},1600)}};
  ACT.gll=()=>{if(!WN.st.los){WN.st.los=1;renderWin(false);return}G('grossLos');closeWin()};
  WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
   const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||(q.gew?'gewitter':q.w),nb=!CORE.wetter&&q.neb,hg=!CORE.wetter&&(q.hag||q.gew);return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic(wetIc(v))}<small>${esc(N[v])}</small>${hg?`<em>gegen ${Math.round(hg[0])} Uhr</em>`:''}${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
@@ -13874,7 +14177,7 @@ const UI=(()=>{
   $('pop').addEventListener('click',e=>{if(e.target.closest('[data-a="ok"]')){const a=POP.after;POP.after=null;nextPop();if(a&&!POP.on)openWin(a)}});
   $('story').addEventListener('click',()=>openWin('story'));$('btn-sleep').addEventListener('click',sleepGo);
   addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(POP.on)nextPop();else if(DL)dlgTap();else if(WN)closeWin();else if(CD)closeCard();else if(ED.P)placeCancel();else if(ED.on)editSet(false)});
-  addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},150)});
+  addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply();if(WN&&WN.kind==='buch')renderWin(false);rahmenWin();if(CD){CD.key='';cardRefresh()}},150)});
   // Ereignisse
   const on=(e,f)=>CORE.on(e,f);
   on('pick',e=>{if(!pfeilTipp())onPick(e)});on('ground',e=>{if(pfeilTipp())return;rmZu();if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
@@ -13896,7 +14199,7 @@ const UI=(()=>{
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}
- function liveTimers(){if(!WN)return;if(WN.kind==='gross'){const g=G('gross');if(g&&WN.st.s!==g.st)renderWin(false)}for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
+ function liveTimers(){HOFBUCH.takt();if(!WN)return;if(WN.kind==='gross'){const g=G('gross');if(g&&WN.st.s!==g.st)renderWin(false)}for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
  return{boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();
 
@@ -14411,6 +14714,7 @@ const LIFE=(()=>{
   // Stern kommt in der Leiste an: jeder ein Stück höher
   xp:n=>{const f=880*Math.pow(1.0595,Math.min(12,(n|0)*2));tone(f,f*1.01,.1,.055,'triangle');tone(f*2,f*2,.07,.02,'sine',.02)},
   // Trecker der Großlieferung
+  hupe:()=>{for(const[f,v]of[[392,.05],[494,.04]]){tone(f,f*.99,.2,v,'sawtooth');tone(f,f*.98,.42,v,'sawtooth',.27)}},
   tuck:()=>{thud(.13,170,.07);thud(.05,420,.04,.09)},
   specht:()=>{for(let i=0;i<9;i++)thud(.055,1250,.022,i*.058)},uhu:()=>{tone(392,370,.34,.05);tone(372,366,.12,.035,'sine',.72);tone(400,352,.62,.055,'sine',.9)},quak:()=>{for(let i=0;i<2;i++)tone(168,128,.13,.035,'sawtooth',i*.2)},
   // Abbauen: Axt, Spitzhacke, Säge, Schaufel, Rupfen, Umfallen, Aufheben
@@ -14640,7 +14944,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={WUNDER,GROSS,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={WUNDER,GROSS,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

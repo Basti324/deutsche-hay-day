@@ -595,7 +595,7 @@ function abstand(m,dt){if(m.moving)return;const G=GR[m.area];for(let i=-1;i<GS.L
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
 const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['basket'],sammeln:['basket'],pfluecken:['basket'],hacken:['axe','block'],melken:['bucket','stool'],
- angeln:['rod','line','bobber','ripple'],reden:[],schauen:[],
+ angeln:['rod','line','bobber','ripple'],reden:[],schauen:[],zeichnen:[],
  // Hindernisse abbauen (verlassener Hof)
  faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],schneiden:[],zupfen:[],tragen:[],wischen:['flitsche'],
  // Bauen mit dem Holzhammer (siehe avatarDo)
@@ -722,8 +722,13 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'plaudern':{const g=Math.max(0,Math.sin(t*.9));ov[ARP]+=(.35+.3*Math.sin(t*3.3))*g*w;ov[ARA]+=.12*g*w;ov[ALP]+=(.2+.2*Math.sin(t*2.7+1))*g*w;ov[NP]+=.07*Math.sin(t*4.1)*w;ov[NR]+=.06*Math.sin(t*1.7)*w;break}
   case'sitzen':{if(on){bt[HY]=CFG.benchY/H.s+.11-HIP;bt[HZ]=-.06;bt[LLP]=1.35;bt[LRP]=1.35;bt[LLA]=.05;bt[LRA]=.05;bt[ALP]=.55;bt[ARP]=.55;bt[ALA]=-.06;bt[ARA]=-.06;bt[TP]=-.04}
    ov[LLP]+=.12*Math.sin(t*1.7)*w;ov[LRP]+=.12*Math.sin(t*1.7+1.3)*w;break}
+  // Freude: beide Arme hoch und winken (Hinnerk, wenn alle Kisten voll sind)
+  case'jubeln':{const q=.5+.5*Math.sin(t*9);ov[ARP]+=2.8*w;ov[ALP]+=2.8*w;ov[ARA]+=(.2+.3*q)*w;ov[ALA]+=(.2+.3*q)*w;ov[NP]-=.12*w;ov[NR]+=.1*Math.sin(t*4.5)*w;break}
   case'lesen':{if(on){bt[ALP]=-.38;bt[ARP]=-.38;bt[ALA]=-.14;bt[ARA]=-.14;bt[NP]=-.14;bt[TP]=-.02}
    ov[NY]+=.25*Math.sin(t*.6)*w;ov[NR]+=.05*Math.sin(t*.9)*w;break}
+  // Ins Hofbuch zeichnen: links liegt das Buch, rechts fliegt der Stift, der Blick wandert zwischen Tier und Seite (Buch und Stift: hofbuch.js)
+  case'zeichnen':{const s=Math.sin(t*13),k=Math.sin(t*2.1),b=sst(-.25,.25,Math.sin(t*1.9-.6));if(on){bt[ALP]=1.02;bt[ALA]=-.3;bt[ARP]=1.12;bt[ARA]=-.3;bt[TP]=.05;bt[LLA]=.03;bt[LRA]=.03}
+   ov[ARP]+=(.07*s*b+.05*k)*w;ov[ARA]+=(.07*Math.sin(t*9.4)*b+.05*k)*w;ov[NP]+=(.3*b-.04)*w;ov[NR]+=.07*Math.sin(t*1.1)*w;break}
   case'schauen':{if(on){bt[ALP]=-.3;bt[ARP]=-.3;bt[ALA]=-.12;bt[ARA]=-.12;bt[NP]=.22;bt[TP]=.1}
    ov[NY]+=.3*Math.sin(t*.8)*w;ov[NP]+=.05*Math.sin(t*5)*w;break}
   case'radeln':{const c=H.crank;if(on){bt[HY]=.26;bt[HZ]=-.17;bt[TP]=.3;bt[NP]=-.28;bt[ALP]=1.0;bt[ARP]=1.0;bt[ALA]=-.04;bt[ARA]=-.04;bt[LLA]=.05;bt[LRA]=.05}
@@ -1203,7 +1208,9 @@ function zlNah(m){try{const c=WORLD.camera.position;return Math.hypot(c.x-m.x,c.
 
 /* ---------- GROSSLIEFERUNG: Hinnerk auf dem Trecker, alle anderen gehen aus dem Weg (Fahrzeug: gross.js) ---------- */
 let HIN=null;
-function hinnerk(V,dt){if(!V){if(HIN)HIN.grp.visible=false;return}if(!HIN){HIN=mkHuman('hinnerk',[]);HIN.m.area='hof'}const H=HIN,m=H.m,G=V.G,s=Math.sin(G.rotation.y),c=Math.cos(G.rotation.y),da=(WORLD.area||'hof')==='hof';H.grp.visible=da;if(!da)return;m.x=G.position.x-1.02*c;m.z=G.position.z+1.02*s;m.yaw=m.tyaw=G.rotation.y+PI/2;m.v=0;H.act='sitzen';
+// P = null: sitzt auf dem Trecker. Sonst steht oder läuft er: {x,z,y,yaw,act,at,v} (Ablauf: gross.js)
+function hinnerk(V,dt,P){if(!V){if(HIN)HIN.grp.visible=false;return}if(!HIN){HIN=mkHuman('hinnerk',[]);HIN.m.area='hof'}const H=HIN,m=H.m,G=V.G,s=Math.sin(G.rotation.y),c=Math.cos(G.rotation.y),da=(WORLD.area||'hof')==='hof';H.grp.visible=da;if(!da)return;if(P){m.x=P.x;m.z=P.z;m.tyaw=P.yaw;m.yaw=dampA(m.yaw,m.tyaw,9,dt);m.v=P.v||0;H.act=P.act||null;if(P.at!=null&&H.act){H.lastAct=H.prevAct=H.act;H.actT=P.at-dt}H.lookAt=P.act||P.v?0:null;poseHuman(H,dt);H.grp.position.y=H.gy+(P.y||0);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy);return}
+ m.x=G.position.x-1.02*c;m.z=G.position.z+1.02*s;m.yaw=m.tyaw=G.rotation.y+PI/2;m.v=0;H.act='sitzen';
  H.lookAt=GROSS.faehrt()?0:null;poseHuman(H,dt);H.grp.position.y=1.3-CFG.benchY+G.position.y}
 function ausWeg(x,z,r){for(const H of[AV.H,DOG.H,...NPCS.map(N=>N.H)]){if(!H||!H.m||H.m.area!=='hof')continue;const m=H.m,dx=m.x-x,dz=m.z-z,d=Math.hypot(dx,dz);if(d<r&&d>.01){const k=(r-d)*.35;m.x+=dx/d*k;m.z+=dz/d*k}}}
 
@@ -1399,7 +1406,7 @@ function rumpf(a,sc,py,dy,rx,rz,sx=1,sy=1,sz=1,ry=0){_M2.compose(_P.set(a.x,(py+
 const KR={m:null,L:[],i:0,N:110};
 function kruemel(x,y,z,vx,vy,vz,s,col,life,art=0){const k=KR.L[KR.i=(KR.i+1)%KR.N];k.x=x;k.y=y;k.z=z;k.vx=vx;k.vy=vy;k.vz=vz;k.s=s;k.t=0;k.d=life;k.a=art;k.c=col}
 const F_MATSCH=new THREE.Color('#4b2f1f'),F_ERDE=new THREE.Color('#7a5638'),F_STAUB=new THREE.Color('#c9ab7e'),F_GRAS=new THREE.Color('#5f9a3c'),F_FEDER=new THREE.Color('#fbf6ea'),F_WASSER=new THREE.Color('#8fd0ec');
-const F3=c=>new THREE.Color(c),F_ART={wasser:[F_WASSER],holz:[F3('#c98f55'),F3('#8a5a32'),F3('#e6c08c')],saege:[F3('#f0d3a0'),F3('#e0b880')],stein:[F3('#9aa0a6'),F3('#c3c7c9'),F3('#767d84')],laub:[F_GRAS,F3('#3f7a2c'),F3('#86b84e')],erde:[F_ERDE,F_MATSCH,F3('#93694a')],reif:[F3('#ffe27a'),F3('#fff6cf'),F3('#ffc94a')],alles:[F_ERDE,F_STAUB,F_GRAS]};
+const F3=c=>new THREE.Color(c),F_ART={wasser:[F_WASSER],holz:[F3('#c98f55'),F3('#8a5a32'),F3('#e6c08c')],saege:[F3('#f0d3a0'),F3('#e0b880')],stein:[F3('#9aa0a6'),F3('#c3c7c9'),F3('#767d84')],laub:[F_GRAS,F3('#3f7a2c'),F3('#86b84e')],erde:[F_ERDE,F_MATSCH,F3('#93694a')],bunt:[F3('#e8463c'),F3('#ffd23f'),F3('#4fae4a'),F3('#4b9be0'),F3('#fff6e0')],reif:[F3('#ffe27a'),F3('#fff6cf'),F3('#ffc94a')],alles:[F_ERDE,F_STAUB,F_GRAS]};
 function updKruemel(dt){let n=0;for(const k of KR.L){if(k.t>=k.d)continue;k.t+=dt;const u=k.t/k.d;if(k.a===1){k.vx*=1-2*dt;k.vz*=1-2*dt;k.vy*=1-2*dt}else if(k.a===2){k.vy=damp(k.vy,-.35,4,dt);k.vx=damp(k.vx,Math.sin(k.t*5+k.s*90)*.3,4,dt)}else k.vy-=7*dt;
   k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;if(k.y<.02){k.y=.02;k.vx=k.vz=0;k.vy=0}const s=k.s*(k.a===1?(.5+1.1*u)*(1-sst(.45,1,u)):1-sst(.75,1,u)),f=k.a===2;
   _M.compose(_P.set(k.x,k.y,k.z),_Q.setFromEuler(_E.set(f?k.t*3:0,k.t*2,f?.6:0)),_S.set(s*(f?1.6:1),s*(f?.18:.85),s));KR.m.setMatrixAt(n,_M);KR.m.setColorAt(n++,k.c)}
@@ -1532,7 +1539,7 @@ function initMarks(){const pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-PI/2);
  BL=new THREE.InstancedMesh(pg,MAT.blob,CFG.blobs);BL.frustumCulled=false;BL.renderOrder=1;BL.raycast=()=>{};BL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);WORLD.scene.add(BL);
  Z=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),MAT.z,CFG.zMax);Z.frustumCulled=false;Z.renderOrder=35;Z.raycast=()=>{};Z.count=0;Z.visible=false;WORLD.scene.add(Z);
  RING=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),MAT.ring);RING.renderOrder=40;RING.frustumCulled=false;RING.visible=false;RING.raycast=()=>{};WORLD.scene.add(RING)}
-function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden'&&AV.anim!=='angeln'&&AV.anim!=='schauen'&&!TUN.liefer;AV.ringA=damp(AV.ringA||0,on?1:0,on?12:8,dt);
+function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden'&&AV.anim!=='angeln'&&AV.anim!=='schauen'&&AV.anim!=='zeichnen'&&!TUN.liefer;AV.ringA=damp(AV.ringA||0,on?1:0,on?12:8,dt);
  if(AV.ringA<.02){RING.visible=false;return}RING.visible=true;const s=.6+.4*AV.ringA;
  RING.position.set(m.x,H.gy+CFG.ringY*H.s+.04*Math.sin(clk*3),m.z);const rs=s*Math.min(1.35,H.s);RING.scale.set(rs,rs,rs);RING.quaternion.copy(WORLD.camera.quaternion);
  MAT.ring.uniforms.uP.value=on?clamp(AV.animT/AV.animDur,0,1):1;MAT.ring.uniforms.uA.value=AV.ringA}
@@ -1576,7 +1583,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();
+ updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;

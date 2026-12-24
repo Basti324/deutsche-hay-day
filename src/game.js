@@ -405,26 +405,29 @@ const GAME=(()=>{
    S.wunder={art, nr, zeit, herz, n, ges}. ges = was Heinz schon erklärt hat. */
 const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert, geh ruhig hin und tipp drauf.','Mal liegt da was, mal guckt dich einer an. Is die Überraschung vorbei, dauert et was, dann glitzert et woanders.'],
  ring:['Ah, du warst am Pilzkreis! Meine Oma hat gesacht, da tanzen nachts die Glühwürmchen, bis et hell wird.','Die Pilze, die sie dir dalassen, kannste ruhig mitnehmen.'],
- kitz:['So nah lässt dat Kitz sonst keinen ran. Dat haste gut gemacht, einfach stehen bleiben.','Dat spricht sich rum im Wald. Die Tiere laufen jetzt nich mehr so schnell vor dir weg.'],
+ kitz:['So nah lässt dat Kitz sonst keinen ran. Dat haste gut gemacht, einfach stehen bleiben.','Dat spricht sich rum im Wald. Ab jetz laufen die Tiere nich mehr so schnell vor dir weg.'],
  kiste:['Alte Kisten im Wald? Die stehen da schon ewig. Früher ham die Leute im Holz allerhand versteckt.','Wat drin is, darfste behalten. Ab und zu taucht noch eine auf.'],
  herz:['H und Ä? Tja … wer dat wohl gewesen is. Keine Ahnung.','Un jetz guck nich so. Ich muss auch los, ich hol noch Brötchen.']};
 /* Was in der vergessenen Kiste liegt: Werkzeug und Steine, keine Taler, Diamanten oder Trüffel (Wünsche vom 24.12.2026). [w = wie oft, n = von bis]. Geschenke kommen auch bei voller Scheune an */
 const KISTE=[{ware:'stein',n:[4,7],w:3},{zeug:'axt',n:[2,2],w:2},{zeug:'saege',n:[1,2],w:3},{zeug:'spitzhacke',n:[1,2],w:3},{zeug:'schaufel',n:[1,1],w:2}];
-const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});return w};
+const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&ADMIN&&S.wunder&&S.wunder.kitz);
+// Hofbuch (Seiten, Gewichte, Fenster: hofbuch.js; erst im Testhof)
+const buch=()=>S&&ADMIN?S.buch||(S.buch={auf:0,pech:{},e:{}}):null;
 function wunderSagt(k){const w=wunder();if(!w||w.ges[k])return;w.ges[k]=1;markDirty();emit('dialog',{who:'heinz',name:'Heinz',lines:WUSAGT[k]})}
 function wunderFund(a,P){const w=wunder();if(!w)return;const zeig=(text,icon,h=0)=>emit('float',{x:P[0],y:P[1]+h,z:P[2],text,icon}),gib=(k,n)=>{const m=Math.min(n,Math.max(0,free()));if(m>0){give({[k]:m});zeig('+'+m,k);emit('inv')}};
  if(a==='ring'){gib('pilze',3);addXp(5,P)}
  else if(a==='kiste'){const L=KISTE.filter(q=>S.lv>=(q.lv||DATA.zeug[q.zeug]&&zeugLv(q.zeug)||1)&&(!q.zeug||S.wild||ADMIN));let r=Math.random()*L.reduce((a,q)=>a+q.w,0);const q=L.find(q=>(r-=q.w)<0)||L[0],n=q.n[0]+Math.floor(Math.random()*(q.n[1]-q.n[0]+1));
   if(q.zeug){zeugDazu(q.zeug,n);zeig('+'+n,q.zeug)}else{give({[q.ware]:n});zeig('+'+n,q.ware);emit('inv')}addXp(5,P)}
- else if(a==='kitz'){addXp(8,P);const v=Math.min(1,(S.waldV||0)+.12);if(typeof FORST!=='undefined')FORST.vertrauen(v)}
+ else if(a==='kitz'){addXp(8,P);w.kitz=1;const v=Math.min(1,Math.max(.75,(S.waldV||0)+.25));if(typeof FORST!=='undefined')FORST.vertrauen(v)}
  else if(a==='herz'){w.herz=1;addXp(15,P)}
  if(a!=='herz'){w.art=null;w.zeit=Date.now()+12e5+6e5*Math.random()}
+ if(typeof HOFBUCH!=='undefined')HOFBUCH.fund(a);
  w.n++;count('wunder',1);markDirty();save();setTimeout(()=>wunderSagt(a),1900)}
 
 /* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js; erst im Testhof) ----------
    S.gross={st:'da'|'weg', an, bis, ab, nr, kisten:[{k,n,t,x,ok}], voll}. Drei Waren zu je drei Kisten. Jede Kiste zahlt etwas besser als das Brett, alle neun bringen eine Zugabe.
-   Zeiten: im Testhof kurz zum Ausprobieren, später bleibt Hinnerk 6 Stunden und kommt 4 Stunden danach wieder. */
-const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,erst:2e4});   // Hinnerk wartet zwölf echte Stunden und ist vier Stunden nach der Abfahrt wieder da
+   Zeiten: GRZ. */
+const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,schnell:36e5,fest:1e4,erst:2e4});   // Hinnerk wartet zwölf echte Stunden. Waren alle neun Kisten voll, ist er nach einer Stunde wieder da, sonst nach vier. fest = so lange lädt und feiert er noch
 // Die Ladestelle gibt es erst im Testhof
 const LADE={id:'ladestelle',type:'ladestelle',area:'hof',x:21,z:34.2,rot:0,w:9.2,d:2.8,h:4,stand:[14.4,34.6],lv:1,name:'Ladestelle',ruin:true};
 function ladeBau(){if(LAYOUT.byId.ladestelle)return;LAYOUT.objects.push(LADE);LAYOUT.byId.ladestelle=LADE;LAYOUT.frei.push({area:'hof',x0:15.4,x1:26.8,z0:31.6,z1:36,why:'Hier steht die Ladestelle.'})}
@@ -433,13 +436,13 @@ function grossNeu(g){const L=new Set();for(const f in DATA.orderWants)for(const 
  const wert=14+2.2*S.lv,K=[];for(let i=0;i<9;i++){const k=W[Math.floor(i/3)],p=(I(k).price[0]+I(k).price[1])/2,n=CORE.clamp(Math.round(wert/p*(.8+.2*(i%3))),2,24),r=reward({[k]:n});K.push({k,n,t:Math.round(r.coins*1.15),x:Math.round(r.xp*1.1),ok:0})}
  const n=Date.now();Object.assign(g,{st:'da',an:n,bis:n+GRZ().bleibt,kisten:K,nr:(g.nr||0)+1,voll:0});return true}
 const grossZug=g=>({t:Math.round(g.kisten.reduce((a,c)=>a+c.t,0)*.25),holz:3,stein:3,gems:1});
-function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+GRZ().pause;markDirty()}
-function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});
+function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+(g.voll?GRZ().schnell:GRZ().pause);markDirty()}
+function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
  if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hinnerk vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
 const gross=()=>{if(!S||!ADMIN||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
 const grossGeht=()=>{const g=S&&S.gross;return!!(ADMIN&&ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
 function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!ADMIN||!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
- S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+6e3;count('gross',1);emit('gems')}
+ S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+GRZ().fest;count('gross',1);emit('gems')}
  emit('coins');emit('inv');markDirty();save();return{ok:true,voll}}
 function grossLos(){const g=S&&S.gross;if(!ADMIN||!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
 function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
@@ -675,7 +678,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
     n=Math.min(res,free());count('fisch',n);if(n>1)toast(`Doppelter Fang – zwei ${I(item).many}!`);break;
    case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
    case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);count('r_'+item,1);if(/kuchen/.test(item))count('kuchen',1);break}}
-  if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
+  if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv');if(ADMIN&&typeof HOFBUCH!=='undefined')HOFBUCH.ware(item,n)}
   if(xp)addXp(xp,o.id);if(j.kind==='grow'||j.kind==='tier')fund(o);
   refresh(o.id,false);refresh('lager',false);markDirty()}
 
@@ -1537,5 +1540,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

@@ -47,11 +47,12 @@ const WUNDER=(()=>{
  /* ---------- ABLAUF ----------
     Es ist höchstens eine Überraschung gleichzeitig da, dazu das Herz, bis es gefunden ist. Nach dem Finden dauert es bis zur nächsten 20 bis 30 echte Minuten, also etwa einen Spieltag. */
  const st=()=>GAME.wunder(),R={art:null};
+ // Das Rehkitz gibt es nur ein einziges Mal (s.kitz), danach sind alle Tiere im Wald für immer zutraulicher (FORST: BODEN)
  const FOLGE=['ring','kiste','kitz'];
  function takt(){const s=st();if(!s||lauf)return;const n=Date.now(),w=K.SEA==='winter';if(s.art&&s.art!==R.art){R.art=s.art;if(s.art==='kiste'){KIS.auf=0;KIS.s=1}}
-  if(w&&s.art==='ring')s.art=null;if(!s.art&&n>(s.zeit||0)){let i=(s.nr||0)%3;if(FOLGE[i]==='ring'&&w)i=1;s.art=FOLGE[i];s.nr=i+1;GAME.wunderNeu()}}
+  if(w&&s.art==='ring')s.art=null;if(s.kitz&&s.art==='kitz')s.art=null;if(!s.art&&n>(s.zeit||0)){let i=(s.nr||0)%3;while(FOLGE[i]==='ring'&&w||FOLGE[i]==='kitz'&&s.kitz)i=(i+1)%3;s.art=FOLGE[i];s.nr=i+1;GAME.wunderNeu()}}
  // Knöpfe im Testhof
- function zeig(a){const s=st();if(a==='herz')s.herz=0;else{s.art=a;R.art=null}GAME.wunderNeu();return a==='kitz'?[tier('kitz').x,tier('kitz').z]:ORT[a]}
+ function zeig(a){const s=st();if(a==='herz')s.herz=0;else{if(a==='kitz')s.kitz=0;s.art=a;R.art=null}GAME.wunderNeu();return a==='kitz'?[tier('kitz').x,tier('kitz').z]:ORT[a]}
  const tier=n=>FORST._dbg.TI[n];
  const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_s=new THREE.Vector3(),_q=new THREE.Quaternion(),_z=new THREE.Vector3(0,0,1);
  // Wo glitzert es gerade?

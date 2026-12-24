@@ -289,6 +289,7 @@ const LIFE=(()=>{
   // Stern kommt in der Leiste an: jeder ein Stück höher
   xp:n=>{const f=880*Math.pow(1.0595,Math.min(12,(n|0)*2));tone(f,f*1.01,.1,.055,'triangle');tone(f*2,f*2,.07,.02,'sine',.02)},
   // Trecker der Großlieferung
+  hupe:()=>{for(const[f,v]of[[392,.05],[494,.04]]){tone(f,f*.99,.2,v,'sawtooth');tone(f,f*.98,.42,v,'sawtooth',.27)}},
   tuck:()=>{thud(.13,170,.07);thud(.05,420,.04,.09)},
   specht:()=>{for(let i=0;i<9;i++)thud(.055,1250,.022,i*.058)},uhu:()=>{tone(392,370,.34,.05);tone(372,366,.12,.035,'sine',.72);tone(400,352,.62,.055,'sine',.9)},quak:()=>{for(let i=0;i<2;i++)tone(168,128,.13,.035,'sawtooth',i*.2)},
   // Abbauen: Axt, Spitzhacke, Säge, Schaufel, Rupfen, Umfallen, Aufheben

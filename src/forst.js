@@ -377,8 +377,9 @@ const FORST=(()=>{
  /* SCHEU UND VERTRAUEN: Erst schauen die Tiere hoch, dann gehen sie ein paar Schritte weg. Richtig flüchten sie nur,
     wenn jemand rennt, der Hund dabei ist oder man ihnen fast auf die Füße tritt. Ruhige Besuche schaffen Vertrauen, Aufscheuchen kostet etwas davon. */
  const SU={v:null,lauf:0,x:0,z:0,hund:null,sp:0,s:0};
- const vertrauen=()=>SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v;
- const vSetz=v=>{SU.v=cl(v,0,1);GAME.waldV(+SU.v.toFixed(3))};
+ const BODEN=()=>GAME.kitzDa&&GAME.kitzDa()?.6:0;   // wer das Rehkitz gestreichelt hat, fängt nie wieder bei null an
+ const vertrauen=()=>Math.max(BODEN(),SU.v===null?(SU.v=cl(+GAME.waldV()||0,0,1)):SU.v);
+ const vSetz=v=>{SU.v=cl(v,BODEN(),1);GAME.waldV(+SU.v.toFixed(3))};
  function scheuTakt(dt,av){// rennt die Figur (länger als eine gute Sekunde am Stück unterwegs)? Ist der Hund mit im Wald? War es ruhig?
   const q=Math.hypot(av[0]-SU.x,av[1]-SU.z);SU.x=av[0];SU.z=av[1];const v=q<3&&dt>0?q/dt:0;SU.s=v>2.6?SU.s+dt:Math.max(0,SU.s-dt*2.5);SU.lauf=SU.s>1.15;
   const h=CHARS.dog;SU.hund=h&&h.grp.visible&&h.m.area==='wald'?[h.m.x,h.m.z]:null;
@@ -469,8 +470,9 @@ const FORST=(()=>{
 
  // jeden Schritt, solange der Wald zu sehen ist
  function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
-  const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;scheuTakt(dt,av);uN.value=E.night||0;
+  const p=CHARS.ort(),E=K.ENV;let av=p[2]==='wald'?p:[999,999];scheuTakt(dt,av);uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
+  if(typeof HOFBUCH!=='undefined'&&HOFBUCH.zeichnet())av=[999,999];   // die Figur steht still und zeichnet: keiner läuft weg
   const ruh=TI.kitz&&TI.kitz.zahm?[999,999]:av;   // Kitz ist gerade zutraulich: Ricke und Kitz laufen nicht weg
   if(TI.reh)rehLauf(TI.reh,dt,ruh);if(TI.kitz)rehLauf(TI.kitz,dt,ruh);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
   if(!LS)return;
@@ -482,5 +484,5 @@ const FORST=(()=>{
   AME.visible=t.season!=='winter'&&t.light>.2;if(AME.visible){for(let i=0;i<46;i++){const u=((uhr*.035+i/46)%1),hin=i%2?1:-1,s=hin>0?u:1-u,w=s*4.4,x=AM.x+.5+w*.8+.35*Math.sin(w*1.7),z=AM.z+.75+w*.42+.3*Math.sin(w*1.1+1)+hin*.05,k=sst(0,.06,s)*sst(1,.94,s);_e.set(0,Math.atan2(.8+.6*Math.cos(w*1.7),.42+.33*Math.cos(w*1.1+1))+(hin>0?0:PI),0);_q.setFromEuler(_e);AME.setMatrixAt(i,_m.compose(_p.set(x,.035+.01*Math.abs(Math.sin(uhr*17+i)),z),_q,_s.set(k,k,k)))}AME.instanceMatrix.needsUpdate=true}
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
- function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&!T.zahm)T.schreck=1}
+ function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&typeof HOFBUCH!=='undefined'&&HOFBUCH.tier(id.slice(3),T))return;if(T&&!T.zahm)T.schreck=1}
  return{korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();

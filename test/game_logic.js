@@ -2,11 +2,11 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/futter.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
-const FORST={sekunden:o=>o&&({pilze:3.6,holz:3.75,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6})[o.type]||null,stehplatz:()=>null,start:()=>{}};
+const FORST={sekunden:o=>o&&({pilze:3.6,holz:3.75,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6})[o.type]||null,stehplatz:()=>null,start:()=>{},vertrauen:()=>0};
 const CHARS=(()=>{const C={area:'hof',x:-4,z:-7.5,virt:true,goes:0,dos:0,log:[]};
  const tick=()=>new Promise(r=>setImmediate(r));
  C.avatarGo=async(a,x,z)=>{C.goes++;const d=Math.hypot(x-C.x,z-C.z);if(C.virt)CORE.offset+=d/3.5*1000;C.x=x;C.z=z;C.log.push('go '+a+' '+x.toFixed(1)+','+z.toFixed(1));await tick();return true};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* FUTTER:)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -257,6 +257,7 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  console.log('\n19b) Testhof (Admin)');
  {const sa=makeStore(),N=boot(sa);await N.GAME.init(null,'normal');N.GAME.dev.coins(77);N.GAME.dev.save();const vor=sa.getItem('hof2-spielstand');
   const T=boot(sa);await T.GAME.init(null,'admin');const g=T.GAME;g.update(.6);
+  N.HOFBUCH.ware('kartoffel',4);ok(N.GAME.buch()===null&&!N.GAME.S.buch,'normale Version: kein Hofbuch');
   ok(g.S.lv===T.DATA.maxLv&&g.S.placed.length===0&&g.objects().every(o=>o.state==='ok'||o.id==='ladestelle'),'Testhof: höchstes Level, leer, nichts kaputt');
   const alle=g.shop().flatMap(c=>c.items);ok(alle.every(i=>(i.vieh||!i.locked)&&i.afford&&i.time===0),'alles im Shop frei und sofort fertig ('+alle.length+')');
   const r=[];for(const k of['huehner','kuehe','schweine','trueffel','ofen','trueffel']){const b=buyAt(T,k,r.length%4,false);r.push(b.ok)}g.update(.6);ok(r.every(Boolean)&&g.objects().every(o=>o.state==='ok'||o.id==='ladestelle'),'alle Ställe gekauft, auch zweimal');
@@ -282,6 +283,10 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   {g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);ok(g.ladeSt()==='ruine'&&!g.gross(),'Ladestelle ist erst eine Ruine, Hinnerk kommt noch nicht');g.adminDo.stufe('ladestelle',1);g.grossDa();g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,'Großlieferung: Hinnerk kommt mit neun Kisten');const c=v.kisten[0],h=g.S.inv[c.k]||0;g.S.inv[c.k]=0;ok(!g.grossFuell(0).ok,'Leere Vorräte: Kiste bleibt leer');for(const q of v.kisten)g.S.inv[q.k]=(g.S.inv[q.k]||0)+q.n;const t0=g.S.coins,w=g.S.inv[c.k];g.grossFuell(0);ok(g.S.coins===t0+c.t&&g.S.inv[c.k]===w-c.n&&!g.grossFuell(0).ok,'Volle Kiste zahlt sofort, aber nur einmal');
    for(let k=1;k<9;k++)g.grossFuell(k);ok(g.S.coins===t0+v.kisten.reduce((a,q)=>a+q.t,0)+v.zug.t,'Alle neun voll: Zugabe kommt dazu');g.grossLos();ok(g.gross().st==='weg'&&!g.grossFuell(1).ok,'Hinnerk fährt weg')}
   {const v=g.wunder();v.art='kiste';const t0=g.S.coins;g.wunderFund('kiste',[0,1,0]);ok(g.S.coins===t0&&v.art===null&&v.zeit>Date.now()+11e5,'Kiste im Wald: Seltenes statt Taler, danach ist lange Pause')}
+  {const v=g.gross();ok(g.S.gross.zeit-g.S.gross.ab===36e5,'Großlieferung fertig: Hinnerk ist nach einer Stunde wieder da')}
+  {const v=g.wunder();v.art='kitz';g.wunderFund('kitz',[0,1,0]);ok(v.kitz===1&&g.kitzDa(),'Rehkitz: einmal gefunden, danach nie wieder');let k=0;for(let i=0;i<60;i++){v.art=null;v.zeit=0;g.update(1);g.update(1);if(v.art==='kitz')k++}ok(k===0,'Rehkitz kommt nicht noch einmal')}
+  {const H=T.HOFBUCH;g.S.buch=null;const b=g.buch();H.ware('kartoffel',4);const e=b.e.kartoffel;ok(e&&e.n===1&&e.g>=80&&e.neu===1,'Hofbuch: Kartoffel mit Gewicht eingetragen');for(let i=0;i<400;i++)H.ware('kartoffel',4);ok(b.e.herzkartoffel&&b.e.kartoffel.p===1&&b.e.kartoffel.g>460,'Hofbuch: Herzkartoffel und Prachtstück kommen irgendwann');
+   ok(H.zahl()[0]===2&&H._dbg.alle().every(f=>f[1]&&f[2]&&f[4]),'Hofbuch: 2 gefunden, jedes Feld hat Name, Bild und Tipp ('+H.zahl()[1]+')');const kn=T.HOFBUCH.knopf();ok(kn.includes('Hofbuch aufschlagen'),'Hofbuch: Knopf im Kotten')}
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');

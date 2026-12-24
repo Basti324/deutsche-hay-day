@@ -6,6 +6,7 @@ const GROSS=(()=>{
  const HALT=16.6,BZ=37.5,HER=15,WEG=20,HOLZ=[1.35,1.2,1],HELL=[1.12,1.02,.86];
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let K=null,C=null,D=null,V=null,uhr=0,tuck=0;
+ const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hinnerk vom Anhänger bis auf den Sitz
 
  /* ---------- HALTEBUCHT ---------- */
  const frei=(x,z)=>an()&&x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
@@ -49,9 +50,7 @@ const GROSS=(()=>{
   const RT=[1.12,.96,.92];B.sub(0,3.06,0,Math.PI/2,q=>K.gableZ(q,0,0,0,2.1,8.5,1.05,C.wd,[1.1,.9,.66],C.rf,RT,.38,{barge:C.wh,step:.3}));K.gableZ(B,0,3.06,.66,2.9,1.55,1.12,C.wh,[1,.97,.9],C.rf,RT,.3,{barge:C.wd2,step:.3});
   B.boxC(3.1,.16,.18,C.wd2,0,2.99,1.42,0,0,0,FE,.03);B.boxC(2.3,.54,.07,C.wd,0,3.05,1.85,0,0,0,[1.5,1.28,.96],.03);for(const y of[2.79,3.32])B.boxC(2.4,.07,.12,C.wd2,0,y,1.86,0,0,0,FE,.02);for(const s of[-1,1])B.boxC(.07,.5,.05,C.wd2,s*.75,3.5,1.82,0,0,0,FE,.01);for(const s of[-1,1]){B.boxC(.12,.95,.12,C.wd2,s*1.12,2.62,1.18,-.72,0,0,FE,.02)}
   // Schwenkkran am rechten Ende mit einer Kiste am Seil
-  B.box(.24,3.1,.24,C.wd2,4.75,0,.95,0,FE,.03);B.box(.5,.16,.5,C.sn,4.75,0,.95,0,.98,.04);B.boxC(.17,.17,1.9,C.wd2,4.75,3.02,1.55,0,0,0,FE,.03);B.boxC(.12,1.05,.12,C.wd2,4.75,2.55,1.35,.78,0,0,FE,.02);B.cylC(.16,.16,.1,C.sl,4.75,2.86,2.35,0,0,Math.PI/2,16,1.1);B.cylC(.018,.018,1.15,C.so,4.75,2.28,2.35,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.018,.018,2.2,C.so,4.88,1.9,1.05,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.13,.13,.3,C.wd,4.98,1.1,.95,0,0,Math.PI/2,12,[1.2,1,.75]);
-  B.sub(4.75,1.05,2.35,.25,b=>{kiste(b,0,0,0,.86,.4,.6,2);inhalt2(b,'apfel');for(const s of[-1,1])for(const u of[-1,1]){const g=new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(s*.4,.4,u*.26),new THREE.Vector3(0,.68,0)),1,.015,6,false);b.g(g,C.so,0,0,0,0,0,0,1,1,1,[1.9,1.7,1.35])}});
-  function inhalt2(b){for(let i=0;i<15;i++)b.orb(.095,C.wh,-.3+(i%5)*.15,.38+.04*Math.sin(i*2),-.17+Math.floor(i/5)*.17,1,.95,1,[1.05,.12+(i%3)*.05,.08],10)}
+  B.box(.24,3.1,.24,C.wd2,4.75,0,.95,0,FE,.03);B.box(.5,.16,.5,C.sn,4.75,0,.95,0,.98,.04);B.boxC(.17,.17,1.9,C.wd2,4.75,3.02,1.55,0,0,0,FE,.03);B.boxC(.12,1.05,.12,C.wd2,4.75,2.55,1.35,.78,0,0,FE,.02);B.cylC(.16,.16,.1,C.sl,4.75,2.86,2.35,0,0,Math.PI/2,16,1.1);B.cylC(.018,.018,2.2,C.so,4.88,1.9,1.05,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.13,.13,.3,C.wd,4.98,1.1,.95,0,0,Math.PI/2,12,[1.2,1,.75]);
   // Ladung auf der Rampe: Kannen, Säcke, Kisten, Fass
   for(const[x,z]of[[-3.35,.35],[-2.95,.55],[-3.05,.05]]){B.cyl(.15,.17,.5,C.sn,x,.56,z,16,1.06);B.cyl(.09,.15,.12,C.sn,x,1.06,z,16,1.06);B.cyl(.12,.12,.06,C.sn,x,1.18,z,16,.92);for(const s of[-1,1])B.g(new THREE.TorusGeometry(.07,.018,6,12),C.sn,x+s*.17,.98,z,0,0,0,1,1,1,.9)}
   const T=[1.05,.88,.64];for(const[x,y,z,r]of[[-1.95,.76,-.3,.2],[-1.5,.76,-.35,1],[-1.75,1.12,-.35,.5]]){B.orb(.3,C.wd,x,y,z,.95,.8,.8,T,16);B.cylC(.06,.1,.12,C.wd,x+.24,y+.12,z+.05,0,0,-.9,10,[.95,.8,.56])}
@@ -64,6 +63,13 @@ const GROSS=(()=>{
   for(const x of[-2.6,2.6]){X.fx.lamps.push({x,y:2.56,z:1.1});h.xPool(X,x,2,2.6,.9)}
   for(const x of[-4.95,2.2]){const z=x<0?1.35:1.42;B.box(.95,.34,.4,C.wd,x,0,z,0,[1.12,.92,.68],.04);for(let i=0;i<9;i++){const u=x-.36+(i%5)*.18,v=z-.07+Math.floor(i/5)*.13;B.orb(.1,C.lf,u,.38,v,1,.85,1,h.LAUB(),8);const f=w?[C.lf,[.55,.8,.55]]:h.flor(i);B.orb(.075,f[0],u+.02,.49+(i%2)*.05,v+.02,1,.85,1,f[1],9)}}
   if(!w)h.efeu(B,3.95,.6,2.1,1.0,5,1);h.pflaster(B,-4.4,4.6,1.35,2,7)}
+
+ // Seil und Kiste am Kran sind ein eigenes Teil, damit sie pendeln können (SEIL)
+ function seil(b){b.cylC(.018,.018,1.15,C.so,0,-.58,0,0,0,0,6,[1.9,1.7,1.35]);b.sub(0,-1.81,0,.25,b=>{kiste(b,0,0,0,.86,.4,.6,2);for(let i=0;i<15;i++)b.orb(.095,C.wh,-.3+(i%5)*.15,.38+.04*Math.sin(i*2),-.17+Math.floor(i/5)*.17,1,.95,1,[1.05,.12+(i%3)*.05,.08],10);
+  for(const s of[-1,1])for(const u of[-1,1])b.g(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(s*.4,.4,u*.26),new THREE.Vector3(0,.68,0)),1,.015,6,false),C.so,0,0,0,0,0,0,1,1,1,[1.9,1.7,1.35])})}
+ let SEIL=null,sw=0,sv=0;
+ // Pendel: leichter Wind, dazu ein Stoß, wenn der Trecker vorbeifährt oder eine Kiste landet
+ function kran(dt){const da=GAME.ladeSt()==='ok';if(!SEIL){if(!da||!K.W.mats)return;const b=new K.Bd();seil(b);SEIL=new THREE.Mesh(b.geo(),K.W.mats.base);SEIL.position.set(OX+4.75,2.86,OZ+2.35);SEIL.castShadow=SEIL.receiveShadow=true;SEIL.raycast=()=>{};D.grp.add(SEIL)}SEIL.visible=da;if(!da)return;const st=Math.min(dt,.05);sv+=(-sw*11-sv*.55+.32*Math.sin(uhr*1.1)*(1+.6*Math.sin(uhr*.31)))*st;sw+=sv*st;SEIL.rotation.set(sw*.6,.12*Math.sin(uhr*.5),sw)}
 
  /* ---------- KISTEN UND INHALT ---------- */
  function kiste(B,x,y,z,w,h,d,n){const t=HELL.map(v=>v*(.94+(n%3)*.05));B.sub(x,y,z,(n%3-1)*.02,b=>{b.box(w,.04,d,C.wd,0,.02,0,0,t);for(const s of[-1,1]){for(let i=0;i<3;i++){b.box(w,h*.28,.035,C.wd,0,.03+i*h*.335,s*(d/2-.02),0,t,.01);b.box(.035,h*.28,d-.06,C.wd,s*(w/2-.02),.03+i*h*.335,0,0,t,.01)}for(const u of[-1,1])b.box(.06,h+.03,.06,C.wd2,s*(w/2-.05),0,u*(d/2-.05),0,HOLZ)}})}
@@ -97,22 +103,70 @@ const GROSS=(()=>{
   V={G,A,R,W,x0:null}}
  const platz=i=>{const r=Math.floor(i/3);return[1.35-(i%3)*1.35,.96+.24*(2-r),.72-r*.72]};   // Kiste 0 steht im Bild oben links
 
+ /* ---------- HINNERK LÄDT AUF ----------
+    Steht der Trecker, steigt Hinnerk ab, geht hinter den Anhänger und winkt. Volle Kisten stapeln sich neben ihm, und sobald man wieder auf den Hof schaut,
+    wirft er sie eine nach der anderen auf den Anhänger. Sind alle neun oben, freut er sich. Bevor es losgeht, läuft er zurück und klettert auf den Sitz. */
+ const PLATZ=[24.35,37.35],STAPEL=[25.75,37.5],VORN=39.1,HI={m:'neu',t:0,x:0,z:0,y:0,yaw:0,v:0,act:null,at:null,weg:[],gruss:0,nah:0},LAD={Q:[],F:null,imp:0,fest:0};
+ const sitz=()=>{const r=V.G.rotation.y;return[V.G.position.x-1.02*Math.cos(r),V.G.position.z+1.02*Math.sin(r)]};
+ function hiSetz(m){HI.m=m;HI.t=0;HI.act=null;HI.at=null;HI.v=0;HI.y=0}
+ function hiGeh(dt,v){const z=HI.weg[0];if(!z){HI.v=0;return true}const dx=z[0]-HI.x,dz=z[1]-HI.z,l=Math.hypot(dx,dz),s=v*dt;if(l<=s){HI.x=z[0];HI.z=z[1];HI.weg.shift();return!HI.weg.length}HI.x+=dx/l*s;HI.z+=dz/l*s;HI.yaw=Math.atan2(dx,dz);HI.v=v;return false}
+ const stapelOrt=i=>[STAPEL[0]+(i>=6?.12:i>=3?-.05:0)+(i>=3?1.12*Math.floor(i/3):0),.02+.43*(i%3),STAPEL[1]];
+ function kisteNeu(i,k){const b=new K.Bd();kiste(b,0,0,0,1.02,.42,.66,i);inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};D.grp.add(m);const p=stapelOrt(LAD.Q.length);m.position.set(...p);m.rotation.y=(i%3-1)*.09;m.scale.setScalar(.01);LAD.Q.push({i,k,m,t:0})}
+ const kisteFort=q=>{D.grp.remove(q.m);q.m.geometry.dispose()};
+ function ladenAus(){for(const q of LAD.Q)kisteFort(q);LAD.Q.length=0;if(LAD.F){kisteFort(LAD.F);LAD.F=null}}
+ const oben=(i,c)=>c.ok&&!LAD.Q.some(q=>q.i===i)&&!(LAD.F&&LAD.F.i===i);
+ const offenFenster=()=>document.body.classList.contains('win-open');
+ const _v=new THREE.Vector3();
+ function hinn(dt){const s=jetzt.s,parkt=s.st==='da'&&!jetzt.f;HI.t+=dt;
+  if(jetzt.f){if(HI.m!=='sitz'){hiSetz('sitz');ladenAus()}return null}
+  if(HI.m==='neu'){if(parkt){HI.x=PLATZ[0];HI.z=PLATZ[1];HI.yaw=0;hiSetz('steh')}else hiSetz('sitz')}
+  const[sx,sz]=sitz(),AB=[sx-.1,VORN];
+  if(!parkt&&HI.m!=='sitz'&&HI.m!=='heim'&&HI.m!=='rauf'){ladenAus();HI.weg=Math.abs(HI.x-PLATZ[0])<1.2&&HI.z<VORN-.6?[[HI.x,VORN],AB]:[AB];if(HI.m==='ab')hiSetz('sitz');else hiSetz('heim')}
+  if(HI.m==='sitz'){if(parkt&&HI.t>1){HI.x=sx;HI.z=sz;hiSetz('ab')}else return null}
+  if(HI.m==='ab'||HI.m==='rauf'){const r=HI.m==='rauf',u=cl(HI.t/.62,0,1),w=r?1-u:u;HI.x=mix(sx,AB[0],w);HI.z=mix(sz,AB[1],w);HI.y=mix(1.3,0,w*w)+Math.sin(w*PI)*.42;HI.yaw=r?PI:0;HI.act=null;if(u>=1){if(r){hiSetz('sitz');return null}CHARS.staub(HI.x,HI.z,.3,7,'erde',.08);laut('step');hiSetz('geh');HI.weg=[[PLATZ[0],VORN],[...PLATZ]]}}
+  else if(HI.m==='geh'){if(hiGeh(dt,1.9)){hiSetz('steh');HI.gruss=2.4}}
+  else if(HI.m==='heim'){if(hiGeh(dt,3.6)){hiSetz('rauf')}}
+  else if(HI.m==='steh'){const p=CHARS.avatarPos(),d=p.area==='hof'?Math.hypot(p.x-HI.x,p.z-HI.z):99;HI.yaw=d<9?Math.atan2(p.x-HI.x,p.z-HI.z):.25*Math.sin(uhr*.13);if(d<6&&!HI.nah){HI.nah=1;HI.gruss=2.2}else if(d>10)HI.nah=0;
+   HI.gruss-=dt;HI.act=HI.gruss>0?'reden':null;if(HI.gruss<-16-6*Math.sin(uhr))HI.gruss=1.8;
+   if(LAD.Q.length&&!offenFenster()&&LAD.Q.every(q=>q.t>.35))hiSetz('lad');else if(LAD.fest&&!LAD.Q.length){LAD.fest=0;hiSetz('jubel');laut('stern')}}
+  else if(HI.m==='lad'){// ein Durchgang: bücken und greifen, über den Kopf heben, werfen
+   const T=cl(6/(LAD.Q.length+(LAD.F?1:0)+1),.5,1.05);if(!LAD.F){const q=LAD.Q.pop();if(!q){hiSetz('steh');HI.gruss=1.6;return HI}LAD.F=q;q.c=0;q.von=q.m.position.clone()}
+   const q=LAD.F;q.c+=dt/T;const c=q.c,wurf=c>.4;HI.yaw=wurf?-PI/2:PI*.47;HI.act='tragen';HI.at=(c<.36?c/.36*.42:.42+Math.min(1,(c-.36)/.3)*.42)/.9;
+   const hx=HI.x+.1,hy=2.02,hz=HI.z;if(c<.24);else if(c<.56){const u=sst(.24,.56,c);q.m.position.set(mix(q.von.x,hx,u),mix(q.von.y,hy,u)+Math.sin(u*PI)*.25,mix(q.von.z,hz,u));q.m.rotation.y=mix(0,V.A.rotation.y,u)}
+   else{const u=cl((c-.56)/.44,0,1);_v.set(...platz(q.i));V.A.updateMatrixWorld();V.A.localToWorld(_v);q.m.position.set(mix(hx,_v.x,u),mix(hy,_v.y,u)+Math.sin(u*PI)*(.55+.12*Math.abs(hx-_v.x)),mix(hz,_v.z,u));q.m.rotation.set(0,V.A.rotation.y,Math.sin(u*PI)*.22);
+    if(u>=1){kisteFort(q);LAD.F=null;LAD.imp=1;laut('klopf');CHARS.staub(_v.x,_v.z,.35,4,'saege',_v.y+.35)}}}
+  else if(HI.m==='jubel'){HI.act='jubeln';HI.yaw=0;HI.y=Math.abs(Math.sin(HI.t*6.2))*.34*(1-sst(2,2.5,HI.t));if((HI.kon=(HI.kon||0)-dt)<0&&HI.t<1.8){HI.kon=.16;CHARS.staub(V.A.position.x+(Math.random()-.5)*3.6,V.A.position.z,.9,9,'bunt',2+Math.random()*.5)}if(HI.t>2.5){hiSetz('steh');HI.gruss=2}}
+  for(const q of LAD.Q)if(q.t<1){q.t=Math.min(1,q.t+dt*3.2);const u=q.t;q.m.scale.setScalar(Math.max(.01,sst(0,.6,u)*(1+.18*Math.sin(u*PI))))}
+  return HI}
+
+ /* ---------- RAUCH AUS DEM AUSPUFF ---------- */
+ const RN=20;let RA=null;const RL=[];
+ function rauch(x,y,z,dx,dz,s=1){if(RL.length<RN)RL.push({x,y,z,vx:dx*.5+(Math.random()-.5)*.25,vz:dz*.5+(Math.random()-.5)*.25,t:0,d:1.1+Math.random()*.5,s:s*(.85+Math.random()*.35)})}
+ const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new THREE.Vector3();
+ function rauchLauf(dt){if(!RA){if(!RL.length)return;RA=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshLambertMaterial({color:'#f1ece4',emissive:'#5b5650',transparent:true,opacity:.82,depthWrite:false}),RN);RA.frustumCulled=false;RA.raycast=()=>{};D.grp.add(RA)}
+  let n=0;for(let i=RL.length-1;i>=0;i--){const p=RL[i];p.t+=dt;if(p.t>=p.d){RL.splice(i,1);continue}const u=p.t/p.d;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=dt*(1.25-.55*u);const g=p.s*(.1+.24*Math.sqrt(u))*(1-sst(.62,1,u));RA.setMatrixAt(n++,_m.compose(_v.set(p.x,p.y,p.z),_q,_s.set(g,g,g)))}RA.count=n;RA.visible=n>0;RA.instanceMatrix.needsUpdate=true}
+
  /* ---------- FAHRT ---------- */
  const spur=x=>x>36?40.8:x>27?mix(BZ,40.8,sst(27,36,x)):x>13.5?BZ:mix(42.6,BZ,sst(2,13.5,x));
  // Ort des Treckers aus dem Spielstand: kommt, steht, fährt ab, ist weg
  function lage(){const s=GAME.gross&&GAME.gross();if(!s||!s.st)return null;const n=Date.now();if(s.st==='da'){const u=(n-s.an)/1000/HER;return u<1?{x:HALT+65.5*Math.pow(1-u,1.6),f:1,s}:{x:HALT,f:0,s}}
-  const u=(n-s.ab)/1000/WEG;return u<1?{x:HALT-104.5*Math.pow(u,1.7),f:1,s}:{x:null,s}}
+  const u=((n-s.ab)/1000-VOR)/WEG;return u<=0?{x:HALT,f:0,s}:u<1?{x:HALT-104.5*Math.pow(u,1.7),f:1,s}:{x:null,s}}
  let jetzt={x:null,f:0};
  const faehrt=()=>!!jetzt.f,steht=()=>jetzt.x!=null&&!jetzt.f;
  // Wer auf der Straße unterwegs ist, weicht auf den Grünstreifen aus
- const spurZ=x=>jetzt.f&&jetzt.x!=null&&Math.abs(x-jetzt.x-2)<13?45:0;
- function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da)return;if(SCH)SCH.visible=GAME.ladeSt()==='ok';if(!V){if(!K.W.addPickable||!L)return;teile()}
-  uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;CHARS.hinnerk(x!=null?V:null,dt);if(x==null){V.x0=null;return}
-  const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const rue=jetzt.f?.012*Math.sin(uhr*31):0;
-  V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.A.position.set(hx+qx*3.25,rue*.5,hz+qz*3.25);V.A.rotation.y=Math.atan2(qz,-qx);
+ const spurZ=x=>jetzt.x!=null&&(jetzt.f||HI.m==='geh'||HI.m==='heim')&&Math.abs(x-jetzt.x-2)<13?45:0;
+ function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
+  uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;rauchLauf(dt);if(x==null){CHARS.hinnerk(null,dt);HI.m='neu';ladenAus();V.x0=null;V.ok=null;return}
+  const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const start=jetzt.s.st==='weg'&&(Date.now()-jetzt.s.ab)/1000>VOR-1.1,rue=jetzt.f||start?.012*Math.sin(uhr*31)*(jetzt.f?1:1.7):0;
+  // Bremsen und Anfahren: Der Trecker nickt, der Anhänger schiebt nach, dazu Hupe und Rauch
+  if(V.f0===1&&!jetzt.f){V.ni=1;V.nt=0;sv+=.5;for(const q of[-1,1])CHARS.staub(x+.6,z+q*.9,.3,6,'erde',.1);laut('hupe')}else if(V.f0===0&&jetzt.f){V.ni=-1;V.nt=0;laut('hupe');sv-=.35;for(let i=0;i<5;i++)rauch(x-.95,2.5+i*.1,z,.3,0,1.5)}V.f0=jetzt.f;if(V.ni){V.nt+=dt;if(V.nt>1.6)V.ni=0}const nick=V.ni?V.ni*Math.exp(-3.2*V.nt)*Math.cos(V.nt*9.5):0;
+  V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.G.rotation.z=-.045*nick;LAD.imp=Math.max(0,LAD.imp-dt*2.6);const fed=LAD.imp?Math.sin(LAD.imp*PI*2)*LAD.imp:0;V.A.position.set(hx+qx*3.25-.09*Math.max(0,nick),rue*.5+.035*fed,hz+qz*3.25);V.A.rotation.z=.02*nick+.012*fed;V.A.rotation.y=Math.atan2(qz,-qx);
   if(V.x0!=null){const w=Math.abs(x-V.x0);for(const[o,r]of V.R)o.rotation.z-=w/r}V.x0=x;
-  // Ladung: volle Kisten zeigen ihre Ware, frisch gefüllte federn kurz
-  jetzt.s.kisten.forEach((c,i)=>{const w=V.W[i],k=c.ok?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
-  if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');CHARS.staub(x+dx*.95,z+dz*.95,.05,1,'stein',2.5)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
+  // Was gerade voll geworden ist, steht erst neben Hinnerk und wird von ihm aufgeladen
+  const KI=jetzt.s.kisten;if(V.nr!==jetzt.s.nr||!V.ok||jetzt.f||jetzt.s.st!=='da'){V.nr=jetzt.s.nr;V.ok=KI.map(c=>c.ok)}else KI.forEach((c,i)=>{if(c.ok&&!V.ok[i]){V.ok[i]=1;if(HI.m!=='neu')kisteNeu(i,c.k);if(KI.every(q=>q.ok))LAD.fest=1}});
+  CHARS.hinnerk(V,dt,hinn(dt));if(HI.m!=='sitz'&&HI.m!=='ab')CHARS.ausWeg(HI.x,HI.z,.8);
+  // Ladung: volle Kisten zeigen ihre Ware, frisch gelandete federn kurz
+  KI.forEach((c,i)=>{const w=V.W[i],k=oben(i,c)?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
+  if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');rauch(x+dx*.95,2.5,z+dz*.95,-dx,-dz)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
  const ort=()=>V&&V.A.visible?[V.A.position.x,2.75,V.A.position.z]:null;
- return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG}}})();
+ return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();
