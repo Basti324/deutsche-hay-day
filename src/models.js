@@ -101,13 +101,13 @@ const MODELS=(()=>{
    if(a){const g=m.userData.g0;if(!altG.has(g))altG.set(g,thin(g,.5,1.05)[0]);m.geometry=altG.get(g);if(!altM){altM=new THREE.MeshLambertMaterial({map:m.userData.m0.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});snowy(altM,'.58','.86',true)}m.material=altM}
    else{m.geometry=m.userData.g0;m.material=m.userData.m0}});
   if(altM){const L=LEAF[s]||LEAF.sommer;altM.color.setRGB(s==='herbst'?L[0]*.7:L[0]*3.3,L[1]*(s==='herbst'?.8:1.25),L[2]*.5)}}
- function putTree(o,t,d){t.o=o;t.d=d;t.area=o.area;t.g.position.set(o.x,0,o.z);t.g.rotation.y=WORLD._dbg.angOf(o);growTree(t,true);t.g.visible=WORLD.area===o.area}
+ function putTree(o,t,d){t.o=o;t.d=d;t.area=o.area;t.g.position.set(o.x,0,o.z);t.g.rotation.y=WORLD._dbg.angOf(o);growTree(t,true);t.g.visible=!t.weg&&WORLD.area===o.area}
  // frisch gepflanzt: Der Baum wächst vom Setzling auf volle Größe (wie der Fortschritt der Pflanzzeit)
  function growTree(t,snap){let k=1;if(t.o.state==='bau'){let v=null;try{v=GAME.view(t.o.id)}catch(e){}const p=v&&v.progress!=null?v.progress:0,q=p*p*(3-2*p);k=.13+.87*q}
   const old=t.k;t.k=snap&&k===1?1:t.k+(k-t.k)*.25;if(Math.abs(t.k-k)<.004)t.k=k;t.g.scale.setScalar(t.d.s*t.k);if(t.d.y)t.g.position.y=t.d.y*t.k;if(Math.abs(old-t.k)>.002)WORLD.shDirty=true}
  function tickTrees(){let s='sommer';try{s=CORE.time().season}catch(e){}if(leafM&&leafM.userData.s!==s){leafM.userData.s=s;leafM.color.setRGB(...(LEAF[s]||LEAF.sommer));WORLD.shDirty=true}
   if(!forestDone)buildForest();if(forestDone){fernbilder();fernMalen(s)}if(forestSeason!==s){forestSeason=s;const w=s==='winter';for(const F of forest)if(F.laub){if(F.hecke){if(F.part==='leaf')F.im.material=w?bucheMat(F.hecke.map):F.hecke;else F.im.visible=false}else if(F.part==='leaf')F.im.visible=!w;else if(F.part==='twig')F.im.visible=w;else if(F.part==='bl')F.im.visible=s==='fruehling';else if(F.part==='be')F.im.visible=s==='herbst'||w&&!!F.win}WORLD.shDirty=true}
-  for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=WORLD.area===(t.area||'hof');growTree(t);const w=s==='winter',a=WORLD._dbg.altOf?WORLD._dbg.altOf(t.o):0;if(t.w!==s||(t.alt||0)!==a){t.w=s;if(a||t.alt)altern(t,a,s);t.g.traverse(m=>{if(m.userData.blossom)m.visible=s==='fruehling'&&!a;else if(m.userData.leaf)m.visible=!w&&a<2;else if(m.userData.twig)m.visible=w||a>0});WORLD.shDirty=true}}}
+  for(const id in trees){const t=trees[id];if(!t.g)continue;t.g.visible=!t.weg&&WORLD.area===(t.area||'hof');growTree(t);const w=s==='winter',a=WORLD._dbg.altOf?WORLD._dbg.altOf(t.o):0;if(t.w!==s||(t.alt||0)!==a){t.w=s;if(a||t.alt)altern(t,a,s);t.g.traverse(m=>{if(m.userData.blossom)m.visible=s==='fruehling'&&!a;else if(m.userData.leaf)m.visible=!w&&a<2;else if(m.userData.twig)m.visible=w||a>0});WORLD.shDirty=true}}}
  // ---- Wald in Hofnähe: dieselben Paket-Bäume, als Instanzen je Kachel (wenige Zeichenaufrufe, Kacheln außerhalb des Bildes fallen weg) ----
  const WALD={eiche:['CommonTree_3',.82],krone:['CommonTree_3',.82],birke:['CommonTree_5',.8],fichte:['Pine_5',.92],fichte1:['Pine_1',1.02],fichte2:['Pine_4',.8],kiefer:['Pine_2',.95],weide:['CommonTree_2',.68],busch:['Busch',1.22],beere:['Busch',1.05],immer:['Busch',1.25]},forest=[];let forestDone=false;
  function parts(sc){sc.updateMatrixWorld(true);const o={};sc.traverse(m=>{if(!m.isMesh||m.userData.blossom)return;const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);o[m.userData.twig?'twig':m.userData.leaf?'leaf':'bark']={g,mat:m.material,dep:m.customDepthMaterial}});return o}
@@ -184,4 +184,6 @@ const MODELS=(()=>{
  function vis(){for(const id in live){const m=live[id];if(m.g)m.g.visible=WORLD.area===(m.area||'hof')}}
  // Beim Pflücken wackelt der Baum ein wenig (w = Neigung)
  const wackeln=(id,w)=>{const t=trees[id];if(t&&t.g)t.g.rotation.z=w};
- return{wackeln,LITE,init,sync:()=>sync(),get on(){return on}}})();
+ // für das Fällen (holz.js, gewitter.js): der stehende Baum, und ihn so lange ausblenden
+ const baum=id=>trees[id]&&trees[id].g||null,zeig=(id,an)=>{const t=trees[id];if(t&&t.g){t.weg=!an;t.g.visible=an;WORLD.shDirty=true}};
+ return{wackeln,baum,zeig,LITE,init,sync:()=>sync(),get on(){return on}}})();

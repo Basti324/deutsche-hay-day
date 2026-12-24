@@ -530,7 +530,7 @@ const GAME=(()=>{
   // Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
   const stk=o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
-  if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.25);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
+  const HZ=typeof HOLZ==='undefined'?null:HOLZ;if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.5,HZ&&HZ.gern());if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
   if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}}
   const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
@@ -545,8 +545,8 @@ const GAME=(()=>{
   if(j.kind==='reparieren'){const R=REP(o);V.t=R.taler;V.i={...R.items};S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){V.t=j.taler;S.coins-=j.taler;emit('coins')}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
-  const ab=j.kind==='faellen',a0=ab&&apos();await within(CHARS.avatarDo(j.anim,j.sec,ab?{yaw:Math.atan2(o.x-a0.x,o.z-a0.z),hieb:()=>{if(typeof LIFE!=='undefined')LIFE.play(j.anim==='saegen'?'saege':'axt');CHARS.staub(o.x,o.z,.3,7,'holz',.9)}}:TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
-  if(ab&&!j.cancel&&g===gen&&typeof GEWITTER!=='undefined'){const dx=o.x-a0.x,dz=o.z-a0.z,d=Math.hypot(dx,dz)||1;await within(GEWITTER.umfallen(o,dx/d,dz/d),4000)}
+  const ab=j.kind==='faellen',a0=ab&&apos(),hz=await within(ab&&HZ?HZ.baum(o,GAME.view(o.id),j.anim==='saegen',j):CHARS.avatarDo(j.anim,j.sec,TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
+  if(ab&&!(hz&&hz.ganz)&&!j.cancel&&g===gen&&typeof GEWITTER!=='undefined'){const dx=o.x-a0.x,dz=o.z-a0.z,d=Math.hypot(dx,dz)||1;await within(GEWITTER.umfallen(o,dx/d,dz/d),4000)}
   if(j.anim==='bauen'&&!j.cancel&&g===gen)await within(CHARS.hammerZurueck(),2500);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);

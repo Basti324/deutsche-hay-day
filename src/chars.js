@@ -600,7 +600,7 @@ const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['ba
  // Pilze sammeln, einer nach dem anderen
  pilzen:['basket'],
  // Auftritte im Gehege, am Ofen, am Teich … (tun.js)
- tun:[],szene:[]};
+ tun:[],szene:[],holz:[]};
 // Takt beim Abbauen: Schläge je Sekunde und in welchem Moment des Schwungs getroffen wird
 const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],tragen:[.9,.55],wischen:[1.5,.5]};
 // Zimmern: Dauer je Holznagel und Zeitpunkt der drei Schläge
@@ -632,7 +632,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -774,7 +774,7 @@ function plopp(jx,jz,x,z){const H=AV.H,m=H.m,yaw=Math.atan2(x-jx,z-jz),fx0=m.x,f
  try{CORE.emit('teleport',{from:[fx0,fz0],to:[jx,jz]})}catch(e){}}
 const erreicht=(ax,az,x,z)=>{const n=findPath(AV.H.m.area,ax,az,x,z,false,WEGP);return Math.hypot(WEGP[n*2-2]-x,WEGP[n*2-1]-z)<.7},WEGP=new Float32Array(1024);
 // Wo stellt sich die Figur zum Abbauen hin? Nächster freier Platz rund um das Hindernis, möglichst nicht dahinter. sprung = nur mit „Plopp“ zu erreichen
-function arbeitsPlatz(x,z,r){const m=AV.H.m,G=grid(m.area);let not=null;for(const d of[r,r+.45,r+.95,r+1.6,r+2.4]){const L=[];for(let i=0;i<20;i++){const a=i/20*TAU,u=x+Math.sin(a)*d,v=z+Math.cos(a)*d;if(!inGrid(G,u,v)||G.blk[cellAt(G,u,v)])continue;L.push([Math.hypot(u-m.x,v-m.z)+(Math.cos(a)<-.3?6:Math.cos(a)>.7?1.6:0),u,v])}L.sort((p,q)=>p[0]-q[0]);if(!L.length)continue;if(!not)not=L[0];
+function arbeitsPlatz(x,z,r,gern){const m=AV.H.m,G=grid(m.area);let not=null;for(const d of[r,r+.45,r+.95,r+1.6,r+2.4]){const L=[];for(let i=0;i<20;i++){const a=i/20*TAU,u=x+Math.sin(a)*d,v=z+Math.cos(a)*d;if(!inGrid(G,u,v)||G.blk[cellAt(G,u,v)])continue;L.push([Math.hypot(u-m.x,v-m.z)+(gern?gern(Math.sin(a),Math.cos(a)):Math.cos(a)<-.3?6:Math.cos(a)>.7?1.6:0),u,v])}L.sort((p,q)=>p[0]-q[0]);if(!L.length)continue;if(!not)not=L[0];
   for(let i=0;i<L.length;i+=Math.max(1,L.length>>2))if(erreicht(m.x,m.z,L[i][1],L[i][2]))return{x:L[i][1],z:L[i][2]}}
  return not&&{x:not[1],z:not[2],sprung:true}}
 function avatarGo(area,x,z){if(!ready)return Promise.resolve(false);wake();const m=AV.H.m;
@@ -884,12 +884,12 @@ function updAvatar(dt){const H=AV.H,m=H.m;
   else if(AV.mehr&&TAKT[AV.anim]){const T=TAKT[AV.anim],M=AV.mehr,u=H.actT*T[0];while(u>AV.hz+T[1]){AV.hz++;M.hieb&&M.hieb(AV.hz)}}
   if(AV.animT>=AV.animDur){const r=AV.doRes;AV.doRes=null;AV.anim=null;r&&r(true)}}
  else{AV.gap=(AV.gap||0)+dt;if(AV.gap>.45||HM[AV.lastAnim])setProps(H,null)}
- H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]&&AV.lastAnim!=='tun'&&AV.lastAnim!=='szene'?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
+ H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]&&AV.lastAnim!=='tun'&&AV.lastAnim!=='szene'&&AV.lastAnim!=='holz'?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
  if(GS.an&&!AV.anim&&!m.moving){const N=GS.wer==='zimmerer'&&ZL.L[0]&&ZL.L[0].da?ZL.L[0]:GS.L.find(q=>q.id===GS.wer)||GS.L[GS.L.length-1];if(N){m.tyaw=zugewandt(m,N.H.m.x,N.H.m.z);H.lookAt=0}else H.lookAt=null;GS.war=1}else if(GS.war){GS.war=0;H.lookAt=null}
  if(!m.moving&&!H.act){AV.idleT+=dt}else AV.idleT=0;
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?11:7,dt);
  if(Math.hypot(m.x-AV.tlx,m.z-AV.tlz)>.3*CFG.scale&&!TUN.innen(m))trailPush(m.x,m.z);
- poseHuman(H,dt);TUN.nach(H,dt);ERNTE.nach(H,dt);
+ poseHuman(H,dt);TUN.nach(H,dt);ERNTE.nach(H,dt);HOLZ.nach(H,dt);
  if(H.propS.flitsche>.01){const b=H.B.flitsche;H.grp.updateMatrixWorld(true);_V.setFromMatrixPosition(b.matrixWorld);const L=FLL*H.s,y=Math.max(.02,_V.y-H.gy-.02),f=Math.sqrt(Math.max(.04,L*L-y*y)),a=m.yaw+.24+.22*Math.sin(H.actT*TAKT.wischen[0]*PI);
   _V.set(Math.cos(a),0,-Math.sin(a));_V2.set(-Math.sin(a)*f,y,-Math.cos(a)*f).normalize();_M.makeBasis(_V,_V2,_V3.crossVectors(_V,_V2));b.parent.getWorldQuaternion(_Q).invert();b.quaternion.setFromRotationMatrix(_M).premultiply(_Q)}
  // Angel: Schnur von der Rutenspitze zur Pose
@@ -1548,7 +1548,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);
+ updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
