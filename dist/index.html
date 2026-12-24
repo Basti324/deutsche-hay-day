@@ -10323,14 +10323,18 @@ const UI=(()=>{
  const PFL={el:null,z:null,t:0,v:null,L:[]};
  function tutNein(){toast(G('tutHilfe'));const z=PFL.el;if(z){z.classList.remove('nein');void z.offsetWidth;z.classList.add('nein')}}
  function pfeilWahl(){const q=DL||POP.on||FS||ED.on||body().classList.contains('reise')?null:G('pfeil');PFL.z=null;if(!q||!q.ziel)return;const z=q.ziel;
-  if(WN){const b=WN.kind==='orders'?document.querySelector((G('tut')||{}).schritt==='ausbau'?'#wins [data-up="brett"]:not(.off)':'#wins [data-a="deliver"]:not(.off)'):null;if(b){if(PFL.roll!==b){PFL.roll=b;b.scrollIntoView({block:'nearest'})}PFL.z={dom:b}}return}
-  if(CD){if(CD.id===z){const b=document.querySelector('#card-in .cd-acts .btn-g:not(.off),#card-in .seeds .sd:not(.off)');if(b)PFL.z={dom:b}}return}
+  if(WN){const b=WN.kind==='orders'?document.querySelector((G('tut')||{}).schritt==='ausbau'?'#wins [data-up="brett"]:not(.off)':'#wins [data-a="deliver"]:not(.off)'):null;if(b){if(PFL.roll!==b){PFL.roll=b;b.scrollIntoView({block:'nearest'})}PFL.z={dom:b}}else if(WN.kind!=='orders'&&G('tut')){const x=document.querySelector('#wins .xbtn');if(x)PFL.z={dom:x}}return}
+  if(CD){if(CD.id===z){const b=document.querySelector('#card-in .cd-acts .btn-g:not(.off),#card-in .seeds .sd:not(.off)');if(b)PFL.z={dom:b}}else if(G('tut')){const b=document.querySelector('#card-in .cd-x');if(b)PFL.z={dom:b}}return}   // falsche Karte offen: Pfeil zeigt auf das Kreuz
   if(z.startsWith('dock:')){PFL.z={dom:document.querySelector(`#dock [data-dock="${z.slice(5)}"]`)};return}
-  if(z==='kraut'){if(RM.el&&/^hi:(unkraut|distel|busch1)/.test(RM.id)){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const a=CHARS.ort();let b=null,bd=1e9;for(const id of WORLD.hindernisse()){const h=WORLD.hindernis(id);if(!h||!/^(unkraut|distel|busch1)$/.test(h.art)||RW.id===id||RW.L.includes(id))continue;const d=Math.hypot(h.x-a[0],h.z-a[1]);if(d<bd){bd=d;b=h}}if(b)PFL.z={x:b.x,y:Math.min(b.h||1,2)+.5,z:b.z,area:'hof'};return}
-  if(z.startsWith('hi:')){if(RM.id===z){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const h=WORLD.hindernis(z);if(h)PFL.z={x:h.x,y:Math.min(h.h||1,2.5)+.5,z:h.z,area:'hof'};return}
-  const o=OBJ(z);if(o)PFL.z={x:o.x,y:o.state==='ok'&&o.type==='feld'?1.4:Math.min(o.h||2,6)+.6,z:o.z,area:o.area}}
+  if(z==='kraut'){if(RM.el&&/^hi:(unkraut|distel|busch1)/.test(RM.id)){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const a=CHARS.ort();let b=null,bd=1e9;for(const id of WORLD.hindernisse()){const h=WORLD.hindernis(id);if(!h||!/^(unkraut|distel|busch1)$/.test(h.art)||RW.id===id||RW.L.includes(id))continue;const d=Math.hypot(h.x-a[0],h.z-a[1]);if(d<bd){bd=d;b=h;b._id=id}}if(b)PFL.z={id:b._id,x:b.x,y:Math.min(b.h||1,2)+.5,z:b.z,area:'hof'};return}
+  if(z.startsWith('hi:')){if(RM.id===z){PFL.z={dom:RM.el.querySelector('button'),auf:20};return}const h=WORLD.hindernis(z);if(h)PFL.z={id:z,x:h.x,y:Math.min(h.h||1,2.5)+.5,z:h.z,area:'hof'};return}
+  const o=OBJ(z);if(o)PFL.z={id:o.id,x:o.x,y:o.state==='ok'&&o.type==='feld'?1.4:Math.min(o.h||2,6)+.6,z:o.z,area:o.area}}
  // Einführung: Liegt das neue Ziel außerhalb des Bildes, schwenkt die Kamera einmal dorthin
  function schwenk(){const T=G('tut'),Z=PFL.z;if(!T||!T.tun||!Z||Z.dom||Z.area!==WORLD.area||GAME.queue.length||CHARS.beschaeftigt())return;const k=T.schritt+Z.area+Math.round(Z.x)+'|'+Math.round(Z.z);if(PFL.sk===k)return;PFL.sk=k;if(T.schritt==='kraut')return;const v=PFL.v||(PFL.v=new THREE.Vector3()),p=WORLD.project(v.set(Z.x,Z.y,Z.z),PO);if(p&&(p.x<110||p.x>innerWidth-110||p.y<130||p.y>innerHeight-120))WORLD.focus(Z.x,Z.z+2)}
+ // Wer in der Einführung auf den Pfeil selbst oder knapp daneben tippt, trifft trotzdem das, worauf er zeigt
+ addEventListener('pointerup',e=>{PFL.tx=e.clientX;PFL.ty=e.clientY},true);
+ function pfeilTipp(){const Z=PFL.z,e=PFL.el;if(!Z||!e||e.hidden||PFL.tx==null||!G('tut'))return false;const m=/translate3d\(([\d.-]+)px, ?([\d.-]+)px.*rotate\(([\d.-]+)/.exec(e.style.transform);if(!m)return false;const dx=PFL.tx-m[1],dy=PFL.ty-m[2],r=Math.abs(+m[3]);if(r!==0&&r!==180)return false;const h=r?-dy:dy;if(Math.abs(dx)>42||h<-72||h>46)return false;
+  if(Z.dom){if(!Z.dom.isConnected)return false;Z.dom.click();return true}if(!Z.id)return false;PFL.tx=null;onPick({id:Z.id});return true}
  function pfeilTick(n){if(!GAME.neu)return;if(n-PFL.t>200){PFL.t=n;const T=G('tut'),B=body().classList;B.toggle('tut',!!T);B.toggle('tut-schlafen',!!T&&T.tun&&T.schritt==='schlafen');B.toggle('tut-ausbau',!!T&&T.tun&&T.schritt==='ausbau');B.toggle('kein-lager',!!GAME.wild&&objState('lager')!=='ok');pfeilWahl();schwenk()}let e=PFL.el;const Z=PFL.z;if(!Z||Z.area&&Z.area!==WORLD.area||Z.dom&&!Z.dom.isConnected){if(e)e.hidden=true;return}
   if(!e){e=PFL.el=document.createElement('div');e.id='pfeil';e.setAttribute('aria-hidden','true');e.innerHTML='<i><svg viewBox="0 0 60 70"><path d="M20 5h20a4 4 0 0 1 4 4v22h9c4 0 6 4 3 7L33 64a4 4 0 0 1-6 0L4 38c-3-3-1-7 3-7h9V9a4 4 0 0 1 4-4z" fill="#e8402c" stroke="#fff6e2" stroke-width="5" stroke-linejoin="round"/><path d="M22 11h9v26" fill="none" stroke="#ff8d6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg></i>';document.body.appendChild(e)}
   let x,y,r=0;if(Z.dom){const b=Z.dom.getBoundingClientRect();x=b.left+b.width/2;y=b.top-4-(Z.auf||0);if(y<74){y=b.bottom+4;r=180}}
@@ -10338,6 +10342,7 @@ const UI=(()=>{
   e.hidden=false;e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${r.toFixed(0)}deg)`}
  // Material von Heinz fliegt sichtbar ein; Heinz wartet neben dem, worum es gerade geht
  function onTut(d){if(!d)return;if(d.gib)for(const[k,n]of Object.entries(d.gib))toast('+'+n+' '+(k==='taler'?'Taler':itemName(k)),k==='taler'?'i-taler':k);
+  if(d.fertig)closeCard();   // Schritt geschafft: alte Karte weg, sonst verdeckt sie das nächste Ziel
   if(d.ende)CHARS.begleite('heinz',null)}
  function tutBild(){const t=G('tut'),k=t&&t.tun?t.schritt:'';if(U.tutK===k)return;U.tutK=k;const q=k&&G('pfeil');if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+.4,Math.min(o.w||2,4)]);if(WORLD.area==='hof')WORLD.focus(o.x+1,o.z+3)}}}
  function openCard(id){let c=G('card',id);if(!c&&isNpc(id))c=npcFallback(id);if(!c)return;if(WN)closeWin();if(id==='kneipe'&&c.project&&c.project.done)G('gesehen','linde');
@@ -10559,8 +10564,8 @@ const UI=(()=>{
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
  const lauf=(sek,fn)=>new Promise(res=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/sek/1000);fn(u);u<1?requestAnimationFrame(q):res()};requestAnimationFrame(q)});
- function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);if(!RW.id)rmLos()}
- async function rmLos(){while(RW.L.length){const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length}}
+ function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);if(!RW.id&&!RW.wart)rmLos()}
+ async function rmLos(){while(RW.L.length){if(DL&&DL.ge){RW.wart=true;while(DL&&DL.ge)await warte(200);RW.wart=false;if(!RW.L.length)break}const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length}}
  // Gestrüpp und Disteln: Die Figur packt zu und zieht. Das Gestrüpp folgt den Händen: Es dehnt sich, löst sich mit Wurzelballen, wird ausgeschüttelt und fliegt zur Seite.
  async function zupfen(id,h,yaw,ux,uz){const Z=CHARS.ZUPF,y0=h.y,klein=h.art==='distel',gy=klein?.4:.36,wr=klein?.34:.62,M=new THREE.Matrix4(),R=new THREE.Quaternion(),A=new THREE.Vector3(uz,0,-ux),E=new THREE.Vector3(1,1,1),P=new THREE.Vector3(),V=new THREE.Vector3(),H0=new THREE.Vector3(),hier=new THREE.Vector3(h.x,y0,h.z);
   // geworfen wird zu der Seite, auf der weniger herumsteht
@@ -11287,7 +11292,7 @@ const UI=(()=>{
   addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},150)});
   // Ereignisse
   const on=(e,f)=>CORE.on(e,f);
-  on('pick',onPick);on('ground',e=>{rmZu();if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
+  on('pick',e=>{if(!pfeilTipp())onPick(e)});on('ground',e=>{if(pfeilTipp())return;rmZu();if(ED.on){const P=ED.P;if(P&&e&&typeof e.x==='number'&&(!e.area||e.area==='hof'))placeMoveTo(snapC(e.x,P.w),snapC(e.z,P.d));return}closeCard()});
   on('ghost:move',e=>{if(ED.P&&e)placeMoveTo(+e.x,+e.z)});
   on('objs',e=>{OB.map=null;U.ids=null;const rm=(e&&e.removed)||[];if(CD&&rm.includes(CD.id))closeCard();if(ED.P&&ED.P.id&&rm.includes(ED.P.id))placeEnd();markerData();refreshWin('shop','lager')});on('obj',d=>{if(CD&&d&&d.id===CD.id)cardRefresh()});
   on('queue',()=>{renderQueue();zoneRefresh();if(CD)cardRefresh()});on('job:start',d=>{const j=d&&d.job;if(j)U.job={uid:j.uid,t0:now()};renderQueue()});
