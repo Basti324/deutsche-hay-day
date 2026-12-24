@@ -376,7 +376,7 @@ function hundSchau(ziel,k,sex,dt){let S=HB.S;if(!S||S.key!==k+sex){if(S)S.weg();
  S.rig.schritt(Math.min(dt,.05),{art:'steh',blick:-.5,hechel:S.akt?0:1,freude:.55,akt:S.akt,u:S.akt?S.t:0,d:S.d2||1,seite:S.seite});hbMal(S,ziel,HB.N)}
 function hundBildEnde(){if(HB.S){HB.S.weg();HB.S=null}if(HB.r){HB.r.dispose();HB.r.forceContextLoss();HB.r=null}}
 /* ---------- EIGENE FIGUR (Entwurf, vorerst nur im Testhof) ----------
-   Auswahl als kleine Zahlen: f Frisur, hf Haarfarbe, h Haut, k Kleidung, kf Farbe, b Hosenfarbe, m Mütze, mf Mützenfarbe, br Brille, s Sommersprossen, w Wimpern, ba Bart */
+   Auswahl als kleine Zahlen: f Frisur, hf Haarfarbe, h Haut, k Kleidung, kf Farbe, b Hosenfarbe, m Mütze, mf Mützenfarbe, br Brille, s Sommersprossen, w Wimpern, ba Bart, g 0 männlich, 1 weiblich (etwas schmalere Taille, vollerer Mund) */
 const ICH={
  frisur:[['short','Kurz'],['wuschel','Wuschelig'],['stoppel','Stoppeln'],['locken','Locken'],['afro','Afro'],['bob','Bob'],['lang','Lang'],['zopf','Zopf'],['zoepfe','Zöpfe'],['dutt','Dutt'],['sides','Haarkranz'],['none','Glatze']],
  haar:['#241a17','#4a2e1e','#6b4126','#9a5a2e','#c8743a','#d9b35a','#efdfb0','#b5afa6','#efece6','#a8324a','#3f6ea8','#7a4f9a'],
@@ -386,7 +386,7 @@ const ICH={
  hose:['#3b5a8a','#2f3a4f','#6a4a30','#4f6a3e','#8d8478','#3a3632'],
  hut:[['','Ohne'],['flatcap','Schiebermütze'],['schlapp','Strohhut'],['bobble','Bommelmütze'],['scarf','Kopftuch']],
  bart:[['','Kein Bart'],['mous','Schnauzer'],['beard','Vollbart']]};
-const ICH0={f:0,hf:2,h:1,k:0,kf:0,b:0,m:0,mf:2,br:0,s:1,w:0,ba:0};
+const ICH0={g:0,f:0,hf:2,h:1,k:0,kf:0,b:0,m:0,mf:2,br:0,s:1,w:0,ba:0};
 function ichLook(c,cell){const g=(L,i)=>L[clamp(i|0,0,L.length-1)],haar=g(ICH.haar,c.hf),haut=g(ICH.haut,c.h),fa=g(ICH.farbe,c.kf),ho=g(ICH.hose,c.b),kl=g(ICH.kleid,c.k)[0],hu=g(ICH.hut,c.m)[0],ba=g(ICH.bart,c.ba)[0],fr=g(ICH.frisur,c.f)[0],dunkel=c.h>3;
  const L={cell,skin:haut,hair:hu==='scarf'?null:[hu&&(fr==='short'||fr==='dutt')?'sides':fr,haar],legs:ho,shoes:'#5a3a22',
   face:{brow:haar,bw:.05,freck:c.s&&!dunkel?1:0,lash:c.w,glass:c.br?'#3a2a2a':null,ch:dunkel?'190,70,70':'238,120,128',ca:dunkel?.34:.6}};

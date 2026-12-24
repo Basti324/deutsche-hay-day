@@ -37,6 +37,7 @@ const FIGUR=(()=>{
    g.strokeStyle='#1f1613';g.lineCap='round';if(L.wimp)for(const[a,l]of[[-.98,.52],[-.68,.6],[-.38,.5]]){const u=s>0?a:PI-a;g.lineWidth=.02*H;g.beginPath();g.moveTo(cx+Math.cos(u)*R*.86,cy+Math.sin(u)*R*1.0);g.quadraticCurveTo(cx+Math.cos(u)*R*(1.05+l*.4),cy+Math.sin(u)*R*(1.05+l*.3),cx+Math.cos(u-s*.18)*R*(1.05+l*.75),cy+Math.sin(u-s*.18)*R*(1.1+l*.75));g.stroke()}
    // Braue, zum Ende hin schmaler
    g.fillStyle=L.braue;const bx=t=>X(s*(ex-.125+.26*t)),by=t=>Y(ey+.2+.095*Math.sin(t*2.1+.55)-.055*t);g.beginPath();for(let i=0;i<=12;i++){const t=i/12;g[i?'lineTo':'moveTo'](bx(t),by(t)-.03*H*Math.pow(Math.sin(PI*Math.min(1,.18+t*.8)),.7))}for(let i=12;i>=0;i--){const t=i/12;g.lineTo(bx(t),by(t)+.021*H*Math.pow(Math.sin(PI*Math.min(1,.18+t*.8)),.7))}g.closePath();g.fill()}
+  if(L.frau){g.fillStyle=d?'rgba(150,52,48,.62)':'rgba(214,92,92,.62)';g.beginPath();g.moveTo(X(-.1),Y(-.38));g.quadraticCurveTo(X(-.03),Y(-.372),X(0),Y(-.392));g.quadraticCurveTo(X(.03),Y(-.372),X(.1),Y(-.38));g.quadraticCurveTo(X(0),Y(-.52),X(-.1),Y(-.38));g.fill()}
   if(L.bart!=='xx'){g.strokeStyle=d?'#3a1610':'#9a4636';g.lineCap='round';g.lineWidth=.027*H;g.beginPath();g.moveTo(X(-.105),Y(-.375));g.quadraticCurveTo(X(0),Y(-.47),X(.105),Y(-.375));g.stroke();g.lineWidth=.018*H;for(const s of[-1,1]){g.beginPath();g.moveTo(X(s*.088),Y(-.356));g.lineTo(X(s*.125),Y(-.385));g.stroke()}}}
 
  /* ---------- NETZE ---------- */
@@ -148,6 +149,7 @@ const FIGUR=(()=>{
 
  /* ---------- KÖRPER ---------- */
  const PR={jacke:glatt([[.2,.385],[.262,.4],[.274,.45],[.27,.56],[.272,.68],[.262,.79],[.235,.88],[.18,.95],[.13,.985],[.06,1.0]]),hemd:glatt([[.2,.4],[.25,.41],[.268,.47],[.274,.58],[.272,.69],[.26,.79],[.232,.88],[.18,.95],[.13,.985],[.06,1.0]]),strick:glatt([[.19,.4],[.235,.41],[.262,.45],[.278,.53],[.278,.66],[.265,.78],[.236,.88],[.18,.95],[.13,.985],[.06,1.0]]),mieder:glatt([[.2,.5],[.225,.52],[.228,.58],[.236,.7],[.232,.8],[.212,.88],[.17,.95],[.12,.985],[.06,1.0]]),mantel:glatt([[.25,.29],[.335,.3],[.336,.33],[.312,.45],[.292,.58],[.28,.7],[.262,.8],[.232,.89],[.18,.95],[.13,.985],[.06,1.0]])};
+ let FRAU=0;for(const k in PR){const f=PR[k];PR[k]=y=>f(y)*(FRAU?1-.085*gl(y-.655,.12)-.03*gl(y-.88,.06):1)}
  const Zs=.86,sz=(pr,y,x)=>Zs*Math.sqrt(Math.max(0,pr(y)**2-x*x));
  // Falten: am Bund, unter den Armen und quer über dem Bauch
  const falten=(p,y,s=1)=>s*(.006*Math.sin(p*5+y*30)*sst(.62,.44,y)+.007*Math.sin(y*46+Math.cos(p)*3)*gl(Math.abs(Math.sin(p))-1,.35)*sst(.5,.6,y)*sst(.9,.78,y)+.004*Math.sin(p*3-y*18));
@@ -212,12 +214,12 @@ const FIGUR=(()=>{
 
  /* ---------- ZUSAMMENBAUEN ---------- */
  const BRAUN='#6a4327';
- function look(c){const I=K.ICH,g=(A,i)=>A[cl(i|0,0,A.length-1)],haar=g(I.haar,c.hf),hut=g(I.hut,c.m)[0],L={haar,haut:g(I.haut,c.h),dunkel:c.h>3,fa:g(I.farbe,c.kf),ho:g(I.hose,c.b),kleid:g(I.kleid,c.k)[0],hut,fris:g(I.frisur,c.f)[0],bart:g(I.bart,c.ba)[0],brille:c.br?'#3b2824':'',spr:c.s,wimp:c.w,hutf:g(I.farbe,c.mf),hutrand:hut?RAND[hut]:null};
+ function look(c){const I=K.ICH,g=(A,i)=>A[cl(i|0,0,A.length-1)],haar=g(I.haar,c.hf),hut=g(I.hut,c.m)[0],L={haar,haut:g(I.haut,c.h),dunkel:c.h>3,fa:g(I.farbe,c.kf),ho:g(I.hose,c.b),kleid:g(I.kleid,c.k)[0],hut,fris:g(I.frisur,c.f)[0],bart:g(I.bart,c.ba)[0],brille:c.br?'#3b2824':'',spr:c.s,wimp:c.w,frau:c.g,hutf:g(I.farbe,c.mf),hutrand:hut?RAND[hut]:null};
   L.braue=misch(haar,L.dunkel?'#1a0f0a':'#6a4a34',.25);L.haarda=L.fris!=='none'||!!hut;L.karo=L.streif=L.fa;L.tuch=L.hutf;L.weste=['#7a5a3a','#4a5a72','#5a4636','#6d6a4a','#7d6a56','#4a4440'][cl(c.b|0,0,5)];L.band=['#c8362c','#e2b53a','#2f8f86','#d9668a'][(c.kf|0)%4];return L}
  const TAF={};   // je Figur eine Bildtafel und ein Material
  function stoffe(k,L){let T=TAF[k];if(!T){const cv=document.createElement('canvas');cv.width=cv.height=1024;const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.MeshLambertMaterial({vertexColors:true,map:t});m.onBeforeCompile=K.MAT.body.onBeforeCompile;m.customProgramCacheKey=K.MAT.body.customProgramCacheKey;T=TAF[k]={g:cv.getContext('2d'),t,m}}
   const s=JSON.stringify(L);if(T.s!==s){T.s=s;tafel(0,T.g,L);T.t.needsUpdate=true}return T.m}
- function baue(c,props=[],fein=1,wer='ich'){FEIN=fein;const L=look(c),bones=K.personBones({},props),bi=bones.idx,P=new Bau(),shX=.29,mat=stoffe(wer,L);
+ function baue(c,props=[],fein=1,wer='ich'){FEIN=fein;FRAU=c.g?1:0;const L=look(c),bones=K.personBones({},props),bi=bones.idx,P=new Bau(),shX=.29,mat=stoffe(wer,L);
   kopf(P,bi,L);const b=bi.head;(FRIS[L.fris]||FRIS.short)(P,L,b,L.hutrand);if(L.hut)HUT[L.hut](P,L,b);
   const A=(KLEID[L.kleid]||KLEID.jacke)(P,bi,L),hose=A.strumpf||L.ho;P.add(RO(.12,.13,.1,0,.95,0),L.haut,bi.torso,{k:.8});
   P.add(SP(.205,0,.47,0,1.06,.6,.86,24),A.strumpf?L.fa:L.ho,bi.hips,{feld:A.strumpf?'stoff':'jeans'});
