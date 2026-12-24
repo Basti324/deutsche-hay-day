@@ -106,30 +106,51 @@ Beim Start der Seite wählt man „Normales Spiel“ oder „Testhof“. Der Tes
 ## Reihenfolge
 Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ein Punkt. Was andere Punkte brauchen, kommt zuerst (Mühle vor Füttern, Füttern vor neuen Tieren). **Gerade geht es hauptsächlich um die Optik, die Funktionen kommen danach (22.12.).** Bei jeder neuen Idee wird neu einsortiert und zusammengefasst. Neu geordnet am 22.12.2026, spät abends.
 
-### Auf einen Blick (neu sortiert am 24.12.)
-**Jetzt (läuft oder wartet auf Bastian)**
-A. Neue Werte in der Probe testen: Aufträge, goldene Zettel, Werkzeug, Felder, Rezepte nach Backhaus-Stufe, Ausbaupreise, Diamanten.
-B. Geschichte: neuer Rahmen (siehe N1), Bastian sucht aus.
-C. Futtermühle und Füttern (N2), Entwurf im Testhof.
-D. Eigene Ernte-Bewegung je Feldfrucht, schönere eigene Figur (N3), in Probe und Testhof.
-E. Symbole über Feldern, Ställen und Gebäuden (24.12.): drei Entwürfe auf der Konzeptseite, Bastian sucht A, B oder C aus. Empfehlung A: Sprechblase mit der Ware, nur was fertig ist meldet sich, weit weggezoomt wird zusammengefasst.
-F. Säge- und Fäll-Bewegung neu (24.12. „mit der Säge-Animation noch nicht zufrieden“, „Fällen sieht komisch aus“), verkohlte Bäume neu („wieso grüne Blätter“). Mit (35) und (36) gebaut, wartet auf Bastians Urteil. Schwach: Schuppen ohne sichtbaren Schnitt.
+### Auf einen Blick (neu sortiert am 24.12., nach Bastians Antwort auf (36))
+**Regel vom 24.12.:** Nicht mehrere Projekte auf einmal, eins nach dem anderen, sauber und ordentlich. „Wir haben Zeit und es soll cool werden.“ Erst alles hier unter „Jetzt“ fertig machen, dann das nächste Projekt.
 
-**Nächste Projekte, in dieser Reihenfolge**
-1. Angeln mit Fischbuch (N4)
-2. Sommerküche für Pfanne, Topf und Rauch (N5)
-3. Mine hinter dem Geisterholz, Erze, Schmelzofen (N6)
-4. Fachgeschäft für Holz, Steine und Werkzeug im Dorf (N7)
-5. Seltene Baustoffe für hohe Ausbaustufen, „vorher benutzen“ (N8)
+**Jetzt 1: Korrekturen und Offenes**
+- [ ] K1. Werkzeug nach Holzart: alle stehenden Bäume mit der Säge; Büsche und umgefallene Bäume oder Stämme mit der Axt.
+- [ ] K2. Eingesammelte Sachen fliegen wie die XP-Sterne in ein Scheunen-Symbol mit Füllstand.
+- [ ] K3. Vom Blitz getroffene Obstbäume geben weniger Holz als gesunde. Später 1 bis 2 Holzkohle daraus, wenn es Holzkohle gibt.
+- [ ] K4. Sträucher nach Blitzeinschlag: Es steht „ausgraben“ da, gehackt wird mit der Axt. Text und Bewegung passend und schöner machen.
+- [ ] K5. Regenschirm neu zeichnen („sieht nicht gut aus“).
+- [ ] K6. Auftragsbrett: so viele Zettel zeigen wie Aufträge da sind (es waren 5 statt 4). Nach dem Liefern hängt sofort ein neuer Auftrag, nur nach dem Ablehnen gibt es eine Wartezeit, die man mit Diamanten überspringen kann. Goldene Zettel etwas häufiger.
+- [ ] K7. Kartoffelernte noch besser. Grünkohl ganz neu zeichnen, dazu eine passende Ernte.
+- [ ] K8. Schmetterlinge fliegen manchmal durch Gegenstände.
+- [ ] K9. Futtermühle: nicht alles gleich auf Stufe 1; eigenes Futter für Trüffelschweine; Rezepte nach dem, was die Tiere wirklich mögen (sagen, welche Pflanzen fehlen); Mengen und Ertrag abstimmen; Flügel nicht durchs Dach; soll am Ende wie eine richtige Windmühle aus Holz aussehen (Bild von Bastian: Gartenmühle mit Balkon, Schindelturm und vier Flügeln).
+- [ ] K10. Eigene Figur: Auswahl männlich oder weiblich mit den Zeichen fehlt.
+
+**Jetzt 2: Neu im Testhof, einzeln nacheinander**
+- [ ] T1. Symbole nach Entwurf A, nur wenn etwas fertig ist. Keine Erinnerung, wenn gerade nichts läuft.
+- [ ] T2. Erst benutzen, dann ausbauen, mit Balken. Ausbaukosten je Gebäude verschieden, schon Stufe 2 braucht Holz und Steine.
+- [ ] T3. Der Hund findet etwas. Wird erklärt, wenn man den Hund bekommt.
+- [ ] T4. Wetter wirkt: Regen, Sonne, Nebel, Wind, Schnee. Muss im Spiel erklärt werden, Sonne vorsichtig (scheint oft).
+- [ ] T5. Überraschungen im Geisterholz.
+- [ ] T6. Großlieferung, wie das Schiff bei Hay Day gedacht, aber nicht mitten auf dem Hof.
+
+**Jetzt 3: Erst zeigen, dann bauen**
+- [ ] Z1. Geschichte: Warum sieht der Hof so aus? Opa ist lange weg, der Hof stand Jahre still, dort hat niemand gewohnt. Heinz ist der Nachbar, sieht, dass sich etwas tut, und kommt gucken. Die anderen kommen nach und nach dazu. Woher kommt der Schlüssel? Wer ist Alfons? Später kommt Opa den neuen Hof besuchen. Langsam aufbauen.
+- [ ] Z2. Fenster mit eigenem Rahmen, für jedes Gebäude eines. Bastian nimmt die Entwürfe vorher ab. Dorf und Ferneres später.
+- [ ] Z3. Sammelbuch (Münsterland-Album): zeigen, wo es liegt (im Kotten?), Meldung bei Neuem, Fische mit Seltenheit und Gewicht, dasselbe für andere Dinge, wilde Tiere im Wald, in die Geschichte einbauen.
+- [ ] Z4. Hagel-Idee gefällt noch nicht, neu überlegen. Lieblingsgericht neu überlegen (25-mal geht zu schnell, am Ende wäre alles Hausrezept). Pättkestour auf einem Platz neben dem Hof: was wollen die Radler, wie lange warten sie, was geben sie, wer erklärt es? Schönstes Dorf: Name „Golddorf“? Foto vom Hof: wie passt es in Spiel und Geschichte?
+
+**Danach, eins nach dem anderen**
+1. Mine mit Schmelzofen (Aussehen: „für einen ersten Entwurf mega“; wie sie funktioniert, wird vorher besprochen, so wie beschrieben ist Bastian „noch kein Fan“)
+2. Angeln mit Fischbuch (N4)
+3. Sommerküche (N5)
+4. Besondere Baustoffe für hohe Ausbaustufen (N8)
 
 **Danach (Punkte 1 bis 12 weiter unten)**
-Hofgelände und Wege, Hofladen, Namen, Level für Level, Energie, neue Tiere, Brücke, Aussehen. Kleine Ideen aus N9 kommen dazwischen, wenn Bastian eine aussucht.
+Hofgelände und Wege, Hofladen, Namen, Level für Level, Energie, neue Tiere, Brücke, Aussehen.
 
 **Großprojekte für die Zukunft**
-Bürgermeisterwahl und wachsendes Dorf (13), Freundschaft, Herzen und Heiraten (14, 16b).
+Dorf mit Läden (Fachgeschäft: „Grundkonzept ist gut“), Bürgermeisterwahl und wachsendes Dorf mit der Einwohnerzahl als Ziel (13), Freundschaft, Herzen und Heiraten (14, 16b).
 
 **Ganz am Ende**
 Klang und Musik (15), mit anderen spielen (16), Sprachen (17), Battle Pass (18).
+
+**Abgenommen am 24.12. nachmittags:** Sägen und Fällen („sehen gut aus“), verkohlte Bäume („sehen gut aus“), Lieferung und Tierszenen („top“), Verschieben mit Rot, Hagel (Aussehen), sechs Felder („passt fürs erste“), Rezepte über Stufe und Level („top“), Blitz-Erklärung („sehr gut“), Ernte je Frucht außer Kartoffel und Grünkohl, Mahl-Bewegung, eigene Figur („find ich gut“).
 
 ### Neu seit dem Bericht vom 24.12.
 - **N1. Geschichte, neuer Rahmen** (24.12.): Keines der sechs Konzepte gefällt zu 100 %, am ehesten das zweite. Vorgaben von Bastian: Es ist **mehr Grind-Game als Story-Game**, wie Hay Day und Ninem. Die Geschichte passt sich dem Spiel an, nicht umgekehrt, sie soll aber sinnig sein. Es braucht eine Erklärung, warum man den Hof hat, und persönliche Geschichten mit den Figuren. Am Anfang kennt man die meisten nicht, also laufen sie auch nicht alle gleich über den Hof. Ziel beim Bürgermeisteramt: das Dorf attraktiver machen, damit mehr Leute herziehen und es wächst. Jede neue Sache (Amt, Freischaltungen, Mine, Mühle, Angeln, goldene Zettel, Blitz) wird in der Geschichte erklärt, und es muss jederzeit Neues dazupassen. Später Beziehungen, vielleicht Heiraten. **Geschichten geben keine XP** (24.12., in der Probe umgesetzt, dafür Taler).
