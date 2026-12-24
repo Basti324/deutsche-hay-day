@@ -954,13 +954,14 @@ const UI=(()=>{
     `<button type="button" class="tgl ${U.dbg?'on':''}" data-a="dbg"><span>Leistungsanzeige im Bild</span><i></i></button>`+
     `<p style="margin-top:6px">Ruckelt es? Stell auf „Niedrig“. Bei „Auto“ passt sich die Qualität selbst an.</p></div>`+
     `<div class="mn-sec"><h4>Leben und Ton</h4><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.sound()?'on':''}" data-a="snd"><span>Geräusche</span><i></i></button><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.enabled()?'on':''}" data-a="life"><span>Schmetterlinge, Vögel, Wolkenschatten</span><i></i></button></div>`+
-    `<div class="mn-sec"><h4>Kamera</h4><button type="button" class="tgl ${W('camFree')!==false?'on':''}" data-a="camfree"><span>Winkel selbst verstellen</span><i></i></button><p style="margin-top:6px">Aus: fester Blickwinkel, zwei Finger zoomen nur noch.</p></div>`+
+    `<div class="mn-sec"><h4>Kamera</h4><button type="button" class="tgl ${W('camFree')!==false?'on':''}" data-a="camfree"><span>Winkel selbst verstellen</span><i></i></button><p style="margin-top:6px">Aus: fester Blickwinkel, zwei Finger zoomen nur noch.</p><button type="button" class="btn-c" data-a="camheim" style="margin-top:8px">Blick zurücksetzen</button></div>`+
     `<div class="mn-sec"><h4>Hinweise</h4><button type="button" class="tgl ${U.tipsOn?'on':''}" data-a="tips"><span>Tipps von Heinz</span><i></i></button></div>`+
     `<div class="mn-sec"><h4>So geht’s</h4><p>Ziehen: Karte verschieben. Zwei Finger oder Mausrad: zoomen. Zwei Finger drehen oder hoch- und runterschieben: Blickwinkel ändern.</p><p>Am PC: Strg und Mausrad dreht den Blick, mit Umschalt dazu kippt er. Oder mit der rechten Maustaste ziehen.</p><p>Tippen: Feld, Tier oder Nachbarn auswählen und die Arbeit in die Warteschlange legen. Antippen eines Symbols in der Warteschlange bricht die Aufgabe ab.</p></div>`+
     `<div class="mn-sec"><h4>Spielstand</h4><p>Dein Hof wird automatisch gespeichert – <span id="st-sync">${esc(GAME.sync||'auf diesem Gerät')}</span>.</p></div>`}};
  ACT.quali=d=>{W('setQuality',d.q);const s=W('stats');if(!s||s.pick===undefined)store.set('hof2-quali',d.q);renderWin(false)};
  ACT.snd=()=>{if(typeof LIFE!=='undefined'){LIFE.sound(!LIFE.sound());if(LIFE.sound())LIFE.play('plop')}renderWin(false)};
  ACT.life=()=>{if(typeof LIFE!=='undefined')LIFE.enabled(!LIFE.enabled());renderWin(false)};
+ ACT.camheim=()=>{closeWin();call(WORLD,'camHeim')};
  ACT.camfree=()=>{W('camFree',W('camFree')===false);renderWin(false)};
  ACT.dbg=()=>{dbgSet(!U.dbg);renderWin(false)};
  ACT.tips=()=>{tipsSet(!U.tipsOn);renderWin(false)};

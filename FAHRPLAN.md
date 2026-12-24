@@ -111,7 +111,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - Story-Konzepte und Ideen für spätere Inhalte zum Aussuchen.
 1. **Flüssig laufen und Fehler.**
     - Tempo (22.12. gemeldet: auf dem iPad 10 bis 30 Bilder pro Sekunde). Erledigt: Fehler in der Grafik-Einstellung „Auto“ behoben (blieb auf der schwersten Stufe hängen), Tablets starten mit weniger Bildpunkten, ferne Bäume, Büschel und Blumen leichter. Falls Bastian wieder Ruckeln meldet: Gebäude und Gehege vereinfachen. Grafik „Hoch“ leichter machen, ohne dass man viel davon sieht.
-    - Kleinere Fehler: Platzieren am Bach zu locker, Kamera-Zurücksetzen fehlt.
+    - Kleinere Fehler: Platzieren am Bach nachgeprüft (90 cm Abstand zum Ufer, passt), „Blick zurücksetzen“ steht seit 24.12. im Menü unter Kamera.
     - Figuren laufen nicht mehr durch Objekte: alle Gegenstände (auch neuer Kleinkram und Deko) für die Wegfindung sperren und im echten Spiel prüfen.
 2. **Gebäude: Stufen, Kosten, Bauzeit, Baustelle.** Alles zusammen besprechen und festlegen.
     - Entschieden am 22.12.: Scheune 10 Stufen (später mehr, wenn alles größer wird). Backhaus 5 sichtbare Stufen, die Funktion wird noch besprochen. Angelstelle 5 sichtbare Stufen. Kotten 5 Stufen, jede erhöht die höchste Energie. Ställe und Trüffelschweinehof bleiben, wie sie sind.
