@@ -1039,7 +1039,7 @@ diffuseColor.rgb*=col;`);
   B.cyl(r+.16,r+.2,.36,C.sn,x,0,z,18,.76);B.cyl(r,r,h1,C.br,x,.3,z,18,[.95,.9,.86]);for(let j=0;j<18;j++)for(let i=0;i<14;i++){const k=((i*7+j*13)%11)/11;if(k>.36)continue;const a=(i+(j%2)*.5)/14*6.283;B.boxC(.5,.15,.03,C.br,x+Math.sin(a)*(r+.0),.42+j*.185,z+Math.cos(a)*(r+.0),0,a,0,[.8+k*.9,.72+k*.8,.7+k*.7],.01)}
   B.cyl(r+.1,r+.1,h2,C.wh,x,y2,z,18,cr);for(const y of[y2-.1,y2+h2*.5,y2+h2-.12])B.cyl(r+.17,r+.17,.2,bm,x,y,z,18,bt);for(let i=0;i<N;i++){const a=(i+.5)/N*6.283,px=x+Math.sin(a)*(r+.12),pz=z+Math.cos(a)*(r+.12);B.boxC(.17,h2,.1,bm,px,y2+h2/2,pz,0,a,0,bt)}
   for(let i=0;i<N;i++){const a=i/N*6.283,q=i%2?1:-1;B.boxC(1.05,.13,.09,bm,x+Math.sin(a)*(r+.06),y2+h2*.25,z+Math.cos(a)*(r+.06),0,a,q*1.02,bt)}
-  for(const a of[0,.6283*2,-.6283*2])B.sub(x+Math.sin(a)*(r+.1),0,z+Math.cos(a)*(r+.1),a,b=>win(b,0,y2+h2*.75,-.02,.5,.8,{box:a===0}));B.sub(x,0,z+r,0,b=>{win(b,0,2.15,.0,.55,.8,{});
+  for(const a of[0,.6283*2])B.sub(x+Math.sin(a)*(r+.1),0,z+Math.cos(a)*(r+.1),a,b=>win(b,0,y2+h2*.75,-.02,.5,.8,{box:a===0}));B.sub(x,0,z+r,0,b=>{win(b,0,2.15,.0,.55,.8,{});
    // Wappen: Schild mit Hufeisen und Ähre
    const s=new THREE.Shape();s.moveTo(-.36,.42);s.lineTo(.36,.42);s.lineTo(.36,0);s.quadraticCurveTo(.34,-.36,0,-.52);s.quadraticCurveTo(-.34,-.36,-.36,0);s.lineTo(-.36,.42);b.g(new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:10}),C.wh,0,y2+.95,.1,0,0,0,1.18,1.16,1,TI.cream);b.g(new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:10}),C.gn,0,y2+.95,.14,0,0,0,1,1,1,[.9,1,.9]);b.g(new THREE.TorusGeometry(.17,.042,7,16,Math.PI*1.4),C.st,0,y2+.95,.24,0,0,-2.2+Math.PI*2/3,1,1,1,[1.3,.95,.3])});
   // Kegeldach aus Ziegelreihen

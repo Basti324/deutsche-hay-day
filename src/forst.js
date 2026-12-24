@@ -171,7 +171,7 @@ const FORST=(()=>{
  // frei von Sammelstellen, Orten und Steinen
  function frei(x,z,r){for(const b of D.blk)if(b.t===1&&Math.hypot(b.x-x,b.z-z)<b.r+r)return false;return true}
  // Unterholz einer Jahreszeit in den Sammelbauer legen (nur aus der Nähe gezeichnet, wiegt sich im Wind)
- function stauden(fw){for(const art in D.unter){const T={};for(const p of D.unter[art]){const g=T[p.v]===undefined?T[p.v]=VORL[art](p.v):T[p.v];if(g)setz(fw,g,p.x,p.z,p.ry,p.s)}for(const k in T)T[k]&&T[k].dispose()}
+ function stauden(fw){for(const art in D.unter){const T={};for(const p of D.unter[art]){if(Math.hypot(p.x-235.4,p.z-17.6)<2.7)continue;/* Holzplatz des Försters */const g=T[p.v]===undefined?T[p.v]=VORL[art](p.v):T[p.v];if(g)setz(fw,g,p.x,p.z,p.ry,p.s)}for(const k in T)T[k]&&T[k].dispose()}
   const S=K.SEA;K.seed(37);for(let i=0;i<16;i++){const a=.3+i*.39,q=4.7+.35*Math.sin(i*3),x=208+Math.cos(a)*q,z=-24+Math.sin(a)*q;if(x>210.4&&z>-24.4&&z<-20.6||Math.sin(a)>.55&&i%2)continue;const g=K.grasGeo(9,1.15,.3,i+3,true);const t=S==='herbst'?[2.3,1.25,.6]:S==='winter'?[2.6,1.7,1.2]:[.85,1.05,.8],c=g.attributes.color;for(let j=0;j<c.count;j++)c.setXYZ(j,c.getX(j)*t[0],c.getY(j)*t[1],c.getZ(j)*t[2]);setz(fw,g,x,z,i,1);g.dispose()}
   if(S!=='winter')for(let i=0;i<9;i++){const a=i*2.4+.5,q=1.1+2.5*((i*5%9)/9),x=208+Math.cos(a)*q,z=-24+Math.sin(a)*q;const g=new THREE.CircleGeometry(.36+.1*(i%3),14,.25,TAU-.5);g.rotateX(-PI/2);form(fw,g,(X,Y,Z)=>mi3(lin('#3f7d3a'),lin('#79ab4a'),sst(.05,.4,Math.hypot(X,Z))),x,-.075,z,0,i,0);if((S==='sommer'||S==='fruehling')&&i%2===0){for(let k=0;k<2;k++)fw.g(K.kopf(8,.19-.05*k,.055,.45+.35*k),C.wh,x,-.05+.03*k,z,0,k*.4+i,0,1,1,1,i%4?[1.12,.74,.88]:[1.12,1.1,1.05]);fw.orb(.04,C.st,x,.03,z,1,.8,1,[1.2,1,.4],7)}}}
 
