@@ -12,7 +12,7 @@ const STORY=(()=>{
  const H=say('heinz'),A=say('aenne'),J=say('jupp'),M=say('marlies'),B=say('alfons'),D=say('du'),E=say('erzaehler'),G=say('gisela'),L=say('ludger');
 
  // ---------- Sprecher ----------
- const who={heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Marlies',alfons:'Alfons',du:'Du',erzaehler:'',gisela:'Gisela',ludger:'Ludger'};
+ const who={heinz:'Heinz',aenne:'Änne',jupp:'Jupp',marlies:'Sabine',alfons:'Alfons',du:'Du',erzaehler:'',gisela:'Renate',ludger:'Jürgen'};
 
  // ---------- Kapitel ----------
  const chapters=[
@@ -123,7 +123,7 @@ const STORY=(()=>{
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
     H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Hövelkamp.'),
-    H('Da wohnen se alle: Änne, Jupp, Marlies, der Alfons. Jeder hat sein Haus, abends findest du se da.'),
+    H('Da wohnen se alle: Änne, Jupp, Sabine, der Alfons. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
    task:{text:'Besuche das Dorf Hövelkamp',goal:{first:'dorf'}}},
   {id:'k2_dorf',chapter:2,when:{first:'dorf'},once:true,lines:[
@@ -260,9 +260,9 @@ const STORY=(()=>{
    task:{text:'Wähle 2 von 6 Vorhaben als deine Wahlversprechen',goal:{unlocked:'wahlkampf'}}},
   {id:'k6_gegner',chapter:6,when:{unlocked:'wahlkampf'},once:true,lines:[
     E('Am nächsten Morgen hängen drei Plakate am Dorfplatz. Deins ist das in der Mitte. Das schiefe.'),
-    G('Gisela Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.'),
+    G('Renate Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.'),
     G('Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'),
-    L('Averbeck, Averbeck Bau! Ludger für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!','lacht'),
+    L('Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!','lacht'),
     L('Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'),
     D('Dann sehen wir uns am Wahlabend.')]},
   {id:'e_wahlkampf',chapter:6,when:{after:'k6_gegner'},once:true,lines:[
@@ -273,11 +273,11 @@ const STORY=(()=>{
    task:{text:'Mach zwei Tage Wahlkampf: reden, schenken, Aufträge erfüllen',goal:{unlocked:'wahlabend'}}},
   {id:'k6_wahlabend',chapter:6,event:'wahl',when:{unlocked:'wahlabend'},once:true,lines:[
     E('Wahlabend in der „Linde“. So voll war der Saal zuletzt beim Schützenball vor neun Jahren.'),
-    J('Ruhe! Die Urne is ein Bierfass, aber ein sauberes. Marlies zählt, ich zapf. Jeder, wat er kann.','lacht'),
+    J('Ruhe! Die Urne is ein Bierfass, aber ein sauberes. Sabine zählt, ich zapf. Jeder, wat er kann.','lacht'),
     M('Vierzig Stimmzettel. Ich zähle zweimal. Und wer dazwischenruft, bekommt eine Strafarbeit.'),
     G('Ich hab ’n Taschenrechner mit. Nur für alle Fälle.'),
-    L('Brauchste nicht, Gisela. Meinen Stapel erkennt man von hier.'),
-    B('Dreißig Jahre hab ich da vorn gesessen. Von hier hinten is dat viel spannender. Fang an, Marlies!','froh')]},
+    L('Brauchste nicht, Renate. Meinen Stapel erkennt man von hier.'),
+    B('Dreißig Jahre hab ich da vorn gesessen. Von hier hinten is dat viel spannender. Fang an, Sabine!','froh')]},
   {id:'k6_sieg',chapter:6,when:{mayor:true},once:true,lines:[
     M('Damit steht es fest. Hövelkamp hat gewählt – und der Kotten stellt den Bürgermeister!','froh'),
     B('Dann häng ich dir die Kette um. Pass gut auf Hövelkamp auf. Ich pass derweil auf meine Tomaten auf.','stolz'),
@@ -484,7 +484,7 @@ const STORY=(()=>{
      ['Ich bin der Jupp. Mir gehört die „Linde“ im Dorf. Also dat Gebäude. Der Betrieb macht grad Pause. Seit neun Jahren.','Grünkohl mit Mettwurst – dafür kamen die Leute früher von weit her.',
       'Ein Wirt ohne Kneipe is wie ’n Angler ohne Bach. Wobei, Bach hätten wir ja.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
      ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Doppelkopf spielen wir getz bei Heinz in der Küche. Der schummelt, sach ich dir.',
-      'Die Theke polier ich jeden Freitag. Kommt keiner, aber se soll nicht denken, ich hätt se vergessen.','Marlies hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
+      'Die Theke polier ich jeden Freitag. Kommt keiner, aber se soll nicht denken, ich hätt se vergessen.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
      ['Wenn die „Linde“ je wieder aufmacht, is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
       'Seit du hier bist, üb ich wieder Zapfen. Trocken, vorm Spiegel. Sieht bescheuert aus.','Wenn du mal heiratest, die Feier machen wir bei mir. Bis dahin hab ich auch wieder Strom.']],
     order:['Ich hab wat ans Brett gehängt: {items}. Für meine Küche oben, sei so gut.'],
@@ -498,7 +498,7 @@ const STORY=(()=>{
      ['Die „Linde“ läuft wieder! Gestern war et so voll, dat Heinz stehen musste. Er hat sich beschwert. Herrlich.','Grünkohl mit Mettwurst – dafür kommen die Leute wieder von weit her.',
       'Wenn du Forellen fängst, sach Bescheid. Die brat ich in Butter.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
      ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
-      'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Marlies hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
+      'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
      ['Bei mir is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
       'Auf der Karte steht getz „Forelle vom Hövelkamp“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
     order:['Die Küche braucht {items}. Steht am Brett, sei so gut.'],
@@ -565,12 +565,12 @@ const STORY=(()=>{
  // program = ihr eigenes Wahlprogramm (2 Punkte); lean = wie sehr die Nachbarn ihnen zuneigen 0..3; effect = kleiner Dorf-Effekt, falls sie gewinnen (Vorschlag).
  // lines: vorstellung (einmal, steht auch in Szene k6_gegner), wahlkampf (Gespräch im Wahlkampf), vorn/hinten (je nach Umfrage), sieg/niederlage (Wahlabend), amt (wenn sie regieren).
  const rivals={
-  gisela:{id:'gisela',name:'Gisela',full:'Gisela Vornholt',role:'Vorsitzende der Landfrauen',age:'um die 60',
+  gisela:{id:'gisela',name:'Renate',full:'Renate Vornholt',role:'Vorsitzende der Landfrauen',age:'um die 60',
    character:'Sparfüchsin mit spitzer Zunge und weichem Kern. Kennt jeden Preis im Kreis und jede Familie im Dorf. Hält Ausgaben für Charakterschwäche.',
    look:{text:'Klein und drahtig. Silbergraue Dauerwelle, Lesebrille an einer Kette, dunkelblaue Steppweste über weißer Bluse mit Blümchen, '
      +'grauer Wollrock, feste braune Schuhe. Hat immer ein Haushaltsbuch unterm Arm.',
     hair:'#c9cdd2',vest:'#2f4a6b',blouse:'#f4f1ea',skirt:'#6f7378',shoes:'#5a3a22',prop:'Haushaltsbuch (rot, #a8322c)'},
-   slogan:'Erst rechnen, dann reden.',poster:'Gisela Vornholt – Hövelkamp kann sich mich leisten.',
+   slogan:'Erst rechnen, dann reden.',poster:'Renate Vornholt – Hövelkamp kann sich mich leisten.',
    program:[{name:'Sparkurs',text:'Kein Taler geht raus, bevor er zweimal umgedreht is.'},
     {name:'Dorfputz',text:'Jeden Samstag wird gefegt. Besen kosten nix, die hat jeder.'}],
    lean:{heinz:1,aenne:2,jupp:0,marlies:1,alfons:2},
@@ -578,7 +578,7 @@ const STORY=(()=>{
    home:'tuer_gisela',
    greet:['Tach. Wat kost dat?','Na, Konkurrenz? Setz dich, Sitzen is umsonst.','Moin. Ich hab nachgerechnet.'],
    lines:{
-    vorstellung:['Gisela Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.',
+    vorstellung:['Renate Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.',
      'Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'],
     wahlkampf:['Deine Versprechen hab ich durchgerechnet. Schön sind se. Teuer auch.','Ich verteil keine Kugelschreiber. Die Leute haben doch alle schon einen.',
      'Der Averbeck verspricht ’ne Umgehungsstraße. Um wat denn? Hier is doch nix, wat man umgehen müsste.','Ich mach Wahlkampf an der Haustür. Da gibt’s meistens noch ’n Stück Kuchen.'],
@@ -588,12 +588,12 @@ const STORY=(()=>{
     niederlage:['Glückwunsch. Ich guck dir trotzdem auf die Finger. Jeden Taler.','Verloren. Na gut. Dann spar ich mir wenigstens die Antrittsrede.'],
     amt:['Als Bürgermeisterin sach ich dir: Die Kasse stimmt. Auf den Taler.','Bauen? Getz? Frag nächstes Jahr nochmal. Oder besser: Stell dich wieder auf.',
      'Du machst gute Arbeit auf dem Hof. Dat sach ich nicht oft. Dat kost mich Überwindung.']}},
-  ludger:{id:'ludger',name:'Ludger',full:'Ludger Averbeck',role:'Bauunternehmer (Averbeck Bau)',age:'um die 50',
+  ludger:{id:'ludger',name:'Jürgen',full:'Jürgen Averbeck',role:'Bauunternehmer (Averbeck Bau)',age:'um die 50',
    character:'Laut, herzlich, von sich selbst begeistert. Denkt in Baggern und großen Zahlen. Meint es nicht böse – er kann nur nicht klein.',
    look:{text:'Groß und breit. Dunkelblonde, nach hinten gekämmte Haare, Schnäuzer, gelber Bauhelm unterm Arm oder auf dem Kopf, '
      +'kariertes Sakko in Braun-Beige über hellblauem Hemd, zu kurze rote Krawatte, dunkle Hose, staubige Arbeitsschuhe.',
     hair:'#b08a4a',helmet:'#f2c21a',jacket:'#9a7a52',shirt:'#a9c8e6',tie:'#c0392b',trousers:'#3a3a40',shoes:'#6b5a48',prop:'Bauhelm, aufgerollter Bauplan'},
-   slogan:'Averbeck baut dat!',poster:'Ludger Averbeck – Großes für Hövelkamp. Sehr Großes.',
+   slogan:'Averbeck baut dat!',poster:'Jürgen Averbeck – Großes für Hövelkamp. Sehr Großes.',
    program:[{name:'Umgehungsstraße',text:'Vier Spuren ums Dorf. Dann is man schneller dran vorbei.'},
     {name:'Gewerbepark Hövelkamp-Süd',text:'Auf der Kuhwiese. Die Kühe kriegen ’n Parkplatz.'}],
    lean:{heinz:1,aenne:0,jupp:2,marlies:0,alfons:1},
@@ -601,10 +601,10 @@ const STORY=(()=>{
    home:'tuer_ludger',
    greet:['Na, Chef! Alles im Lot?','Tach! Haste mein Plakat gesehen? Dat große?','Moin! Ich hab da wat vor. Wat Großes.'],
    lines:{
-    vorstellung:['Averbeck, Averbeck Bau! Ludger für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!',
+    vorstellung:['Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!',
      'Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'],
     wahlkampf:['Ich hab hundert Plakate drucken lassen. Dat Dorf hat vierzig Wähler. Sicher is sicher.','Dein Programm is süß. Meins hat ’n Kreisverkehr.',
-     'Die Gisela will sparen. Ich will bauen. Und du willst … wat war et noch? Wat mit Hühnern?','Wenn ich gewinn, kriegt jeder Haushalt ’ne Schubkarre. Mit meinem Namen drauf.'],
+     'Die Renate will sparen. Ich will bauen. Und du willst … wat war et noch? Wat mit Hühnern?','Wenn ich gewinn, kriegt jeder Haushalt ’ne Schubkarre. Mit meinem Namen drauf.'],
     vorn:['Die Umfrage! Hasse gesehen? Ich überleg schon, wo mein Denkmal hinkommt.','Läuft bei mir. Wie frischer Estrich.'],
     hinten:['Umfragen sind wie Kostenvoranschläge. Am Ende kommt et immer anders.','Du liegst vorn? Dat is nur, weil mein Plakat die Sicht versperrt.'],
     sieg:['Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','Danke, danke! Die Feier geht auf mich. Die Rechnung an die Gemeinde.'],
@@ -625,7 +625,7 @@ const STORY=(()=>{
    amt:'Dein Amtsjahr: noch {zeit}. Versprechen gehalten: {n} von 2.',
    fremd:'{name} regiert. Die nächste Wahl ist in {zeit}.',
    knapp:'Dein Amtsjahr endet bald – noch {zeit} für deine Versprechen!',
-   ergebnis:'Du {du} · Gisela {g} · Ludger {l}',
+   ergebnis:'Du {du} · Renate {g} · Jürgen {l}',
    nicht:'Du hast dich nicht aufstellen lassen. Die nächste Wahl kommt bestimmt.'},
   season:{
    fruehling:['Frühling, und du bist schon durch mit deinen Versprechen? Mein lieber Scholli.','Frühling! Die beste Zeit zum Anfangen. Deine Versprechen warten im Rathaus.'],
@@ -635,8 +635,8 @@ const STORY=(()=>{
   scenes:{
    abend:{id:'w_abend',lines:[
     E('Wahlabend in der „Linde“. Auf der Theke steht das Bierfass mit den Stimmzetteln.'),
-    J('Selbe Urne, selbe Regeln: Marlies zählt, ich zapf, und keiner fasst dat Fass an.','lacht'),
-    M('Vierzig Stimmzettel. Ich beginne. Ruhe bitte – ja, auch du, Ludger.')]},
+    J('Selbe Urne, selbe Regeln: Sabine zählt, ich zapf, und keiner fasst dat Fass an.','lacht'),
+    M('Vierzig Stimmzettel. Ich beginne. Ruhe bitte – ja, auch du, Jürgen.')]},
    sieg:{id:'w_sieg',lines:[
     M('Das Ergebnis ist eindeutig. Der Kotten stellt den Bürgermeister!','froh'),
     B('Die Kette steht dir. Ein Jahr, vier Jahreszeiten, zwei Versprechen. Du weißt ja, wie dat läuft.'),
@@ -647,12 +647,12 @@ const STORY=(()=>{
     B('Zweimal gewählt. Dat hab ich beim ersten Mal auch gedacht: einmal noch. Dann waren et dreißig Jahre.','lacht')]},
    niederlage:{
     gisela:{id:'w_niederlage_gisela',lines:[
-     M('Die meisten Stimmen hat … Gisela Vornholt. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
+     M('Die meisten Stimmen hat … Renate Vornholt. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
      G('Ich nehm die Wahl an. Die Amtskette wird übrigens nicht neu vergoldet, dat sach ich gleich.'),
-     H('Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Gisela baut bis dahin garantiert nix.'),
+     H('Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Renate baut bis dahin garantiert nix.'),
      B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]},
     ludger:{id:'w_niederlage_ludger',lines:[
-     M('Die meisten Stimmen hat … Ludger Averbeck. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
+     M('Die meisten Stimmen hat … Jürgen Averbeck. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
      L('Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','lacht'),
      H('Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'),
      B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]}},
@@ -679,39 +679,53 @@ const STORY=(()=>{
     B('Die Liste liegt im Rathaus. Dat Dorf hat getz den Vergleich – dat muss kein Nachteil für dich sein.')]}}};
 
  /* ===== EINFÜHRUNG auf dem verlassenen Hof (seit 23.12.2026, zweite Fassung mit Scheune, Nacht und Ausbau) =====
-    Der erste Tag und der Morgen danach, einer nach dem anderen. Gehört zur Geschichte und lässt sich nicht überspringen. Solange sie läuft, geht nur das, was gerade dran ist,
+    Geschichte „Nur übers Wochenende“ (24.12.2026): Der Hof stand elf Jahre leer, Opa und Oma sind an der Nordsee geblieben. Der erste Tag und der Morgen danach, einer nach dem anderen. Gehört zur Geschichte und lässt sich nicht überspringen. Solange sie läuft, geht nur das, was gerade dran ist,
     und die Uhr folgt der Geschichte: uhr = Uhrzeit, auf die sie bei diesem Schritt vorrückt.
     gib = Material, das Heinz mitbringt; mind = wird nur aufgefüllt, wenn etwas fehlt; reward = Geschenk; ziel = wann der Schritt geschafft ist; darf = erlaubte Handgriffe (Art:Aktion);
     pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
     kosten = Preis und Erfahrung während der Einführung. Den Lohn der Zimmerleute zahlt hier Heinz, deshalb keine Taler. */
  const Z=(text,mood)=>({who:'zimmerer',text,mood});
  const anfang={start:{taler:0,energie:25,inv:{}},
-  kosten:{haus:{taler:0,items:{holz:6},xp:1,time:25},beet:{taler:0,items:{holz:2},xp:0,time:8},lager:{taler:0,items:{holz:4},xp:1,time:20},brett:{taler:0,items:{holz:2},xp:0,time:12}},
+  kosten:{haus:{taler:0,items:{holz:6},xp:1,time:18},beet:{taler:0,items:{holz:2},xp:0,time:8},lager:{taler:0,items:{holz:4},xp:1,time:20},brett:{taler:0,items:{holz:2},xp:0,time:12}},
   auftrag:{from:'aenne',items:{weizen:3}},
   schritte:[
   {id:'ankunft',uhr:8,lines:[
-    B('Da bist du ja! Alfons Tenbrink, Bürgermeister. Hier, der Schlüssel für den Kotten von deinem Opa.','froh'),
-    D('Ein Schlüssel? Da fehlt doch das halbe Dach.'),
-    B('Früher kam hier samstags dat ganze Dorf zusammen. Seit der Hof leer steht, macht bei uns einer nach dem andern zu.','ernst'),
-    B('Fang klein an. Ich hab den Heinz geholt, der wohnt nebenan und weiß, wo dat Dach hingehört.','lacht')]},
-  {id:'dach',uhr:8.25,lines:[
-    H('Moin! Heinz Brüning. Erst brauchst du wat Festes über dem Kopf, dann sehen wir weiter.','froh'),
+    E('Das Tor klemmt. Das Gras steht so hoch wie der Zaun. Elf Jahre war hier keiner mehr.'),
+    D('Opa hat gesagt: Guck nur mal nach, ob das Dach noch drauf ist.'),
+    D('Gut. Das Dach ist drauf. Das meiste.'),
+    E('Der Schlüssel passt sofort. Die Tür fällt trotzdem um.'),
+    D('Nur übers Wochenende, Opa.')]},
+  {id:'kraut',uhr:8.5,lines:[
+    D('Da komm ich ja kaum bis zum Kotten. Erst mal das Unkraut.')],
+   ziel:{kraut:3},darf:['kraut'],pfeil:'kraut',aufgabe:'Tipp Unkraut an und zieh drei Büschel raus',hilfe:'Tipp ein Büschel Unkraut an und dann auf die Hand. Der Pfeil zeigt dir eins.'},
+  {id:'heinz',uhr:9,lines:[
+    H('Halt! Wer macht sich hier am Unkraut zu schaffen? Ich hab ’ne Mistgabel!','ernst'),
+    D('Ich hab einen Schlüssel!'),
+    H('Dat sagen se alle. Zeig ma.'),
+    H('Dat is der mit der krummen Nase. Den hat der Alte immer in der Jacke gehabt.','nachdenklich'),
+    H('Dann bist du dat Kind, dat mir mal den Trecker in’n Bach gefahren hat.'),
+    D('Da war ich sechs.'),
+    H('Der Trecker auch.','lacht')],aufgabe:null},
+  {id:'dach',uhr:9.25,lines:[
+    H('Heinz Brüning, von nebenan. Bei dir regnet et ja rein, dat kann sich keiner angucken.'),
     H('Ich hab dir Balken mitgebracht. Tipp den Kotten an und dann auf „Reparieren“.')],
    gib:{holz:6},ziel:{bau:'haus'},darf:['haus:reparieren'],pfeil:'haus',aufgabe:'Repariere den Kotten',hilfe:'Erst der Kotten, dann der Rest!'},
-  {id:'kraut',uhr:8.75,lines:[
-    H('Kiek, da sind Hannes und Fiete! Zimmerleute auf Wanderschaft.'),
+  {id:'fertig',uhr:9.75,lines:[
+    E('Ein Tropfen löst sich vom Balken und fällt genau in Heinz’ Kragen.'),
+    H('Dat war kalt! So, getz sind der Kalle und der Benno dran. Zimmerleute, alle beide.','ernst'),
     Z('Moin! Wir bauen auf, wo wat kaputt is. Für ehrlichen Lohn, versteht sich.','froh'),
     D('Lohn? Ich hab keinen einzigen Taler.','ernst'),
-    H('Den Wiederaufbau zahl ich. Dein Opa hat mir nach dem großen Sturm dat Dach gedeckt und nie wat dafür genommen.'),
-    H('Komm, wir machen solang die Wiese frei. Tipp ’n Büschel Unkraut an und dann auf die Hand.','lacht')],
-   ziel:{kraut:3},darf:['kraut'],pfeil:'kraut',aufgabe:'Zieh drei Büschel Unkraut',hilfe:'Erst das Unkraut! Der Pfeil zeigt dir eins.'},
-  {id:'fertig',uhr:9.5,ziel:{repaired:'haus'},darf:[],pfeil:'haus',aufgabe:'Warte, bis das Dach dicht ist',hilfe:'Hannes und Fiete sind gleich fertig.'},
-  {id:'beet',uhr:10,lines:[
-    H('Kiek an, dat Dach is dicht. Getz wohnst du hier wirklich!','froh'),
-    H('Dein Opa hat hier jedes Jahr als Erster gesät. Da vorne liegt sein altes Beet, der Rahmen is hin. Hier is Holz dafür.')],
+    H('Dat hier zahl ich. Dein Opa hat mir nach dem großen Sturm dat Dach gedeckt und nie wat dafür genommen.')],
+   ziel:{repaired:'haus'},darf:[],pfeil:'haus',aufgabe:'Warte, bis das Dach dicht ist',hilfe:'Kalle und Benno sind gleich fertig.'},
+  {id:'beet',uhr:10.25,lines:[
+    D('Das Dach ist dicht! Dann ruf ich Opa an und fahr wieder.','froh'),
+    H('Kannste. Oder du guckst dir erst ma dat alte Beet an. Da hat dein Opa jedes Jahr als Erster gesät.'),
+    H('Der Rahmen is hin. Holz hab ich zufällig dabei.','lacht')],
    gib:{holz:2},ziel:{repaired:'beet'},darf:['beet:reparieren'],pfeil:'beet',aufgabe:'Repariere das alte Beet',hilfe:'Erst das alte Beet vor dem Kotten!'},
   {id:'saat',uhr:10.75,lines:[
-    H('Dein erstes Feld! Tipp et an und säe Weizen. Die Saat kriegst du von mir umsonst.','froh')],
+    H('Dein erstes Feld! Tipp et an und säe Weizen. Die Saat kriegst du von mir umsonst.','froh'),
+    D('Ich bin aber nur übers Wochenende da.'),
+    H('Dat weiß der Weizen ja nich.','lacht')],
    ziel:{feld:1},darf:['feld:saeen:weizen'],pfeil:'feld',aufgabe:'Säe Weizen aufs Feld',hilfe:'Erst muss Weizen aufs Feld!'},
   {id:'wald',uhr:11.5,lines:[
     H('Und wohin mit der Ernte? In die kaputte Scheune regnet et rein, da kannst du nix lagern.','ernst'),
@@ -721,27 +735,32 @@ const STORY=(()=>{
   {id:'heim',uhr:12.75,ziel:{ort:'hof'},darf:['weg:wald-hof:reisen'],pfeil:'weg:wald-hof',aufgabe:'Bring das Holz zurück zum Hof',hilfe:'Das reicht! Der Wegweiser bringt dich zurück zum Hof.'},
   {id:'scheune',uhr:13,lines:[
     H('Guter Stapel! Ich hab dir auch noch ’n Arm voll gehackt, den Rest legst du dir weg.','froh'),
-    H('Getz die Scheune: antippen, reparieren. Hannes und Fiete warten schon.')],
+    H('Getz die Scheune: antippen, reparieren. Kalle und Benno warten schon.')],
    gib:{holz:4},ziel:{repaired:'lager'},darf:['lager:reparieren'],pfeil:'lager',aufgabe:'Repariere die Scheune',hilfe:'Erst die Scheune, sonst wird die Ernte nass!'},
   {id:'ernte',uhr:14.5,lines:[
     H('Trocken bis in die letzte Ecke! Hier hat im Herbst dat halbe Dorf seinen Weizen untergestellt. Getz is Platz für deinen.','froh'),
     H('Und kiek, dein Weizen is goldgelb. Tipp dat Feld an und ernte.')],
    ziel:{ernte:1},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den reifen Weizen',hilfe:'Schau aufs Feld, der Weizen ist gleich so weit.'},
   {id:'brett',uhr:15.5,lines:[
-    H('Deine erste Ernte! Taler gibt’s dafür am Auftragsbrett. Da hängen die Nachbarn dran, wat se brauchen.','froh'),
+    H('Deine erste Ernte! Taler gibt’s dafür am Auftragsbrett. Da hängen die Leute dran, wat se brauchen. Früher jedenfalls.','froh'),
     H('Dat is auch umgekippt. Zwei Bretter hab ich noch gefunden.')],
    gib:{holz:2},ziel:{repaired:'brett'},darf:['brett:reparieren'],pfeil:'brett',aufgabe:'Repariere das Auftragsbrett',hilfe:'Erst das Auftragsbrett neben dem Beet!'},
   {id:'auftrag',uhr:16.5,lines:[
-    H('Steht wie ’ne Eins. Änne braucht drei Weizen. Wofür, dat erzählt se dir besser selbst. Tipp aufs Brett und liefer se ihr.')],
+    H('Steht wie ’ne Eins. Und kiek, da hängt schon ’n Zettel dran! Von der Änne aus’m Dorf, drei Weizen.','froh'),
+    D('Woher weiß die denn, dass ich hier bin?'),
+    H('Dat is ’n Dorf. Die wusste dat vor dir. Tipp aufs Brett und liefer ihr den Weizen.','lacht')],
    ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Änne den Weizen',hilfe:'Erst Ännes Auftrag am Brett!'},
   {id:'saat2',uhr:17.5,lines:[
-    H('Dein erstes verdientes Geld! Säe gleich nochmal, der Weizen wächst auch, wenn du schläfst.','froh')],
+    H('Dein erstes verdientes Geld! Säe gleich nochmal, der Weizen wächst auch, wenn du schläfst.','froh'),
+    D('Und wer erntet den dann?'),
+    H('Guck mich nich so an.','lacht')],
    ziel:{feld:1},darf:['feld:saeen:weizen'],pfeil:'feld',aufgabe:'Säe noch einmal Weizen',hilfe:'Erst noch einmal Weizen säen!'},
   {id:'abend',uhr:19.75,lines:[
     E('Die Sonne geht unter. Heinz’ Frau hat einen großen Topf Eintopf herübergeschickt.'),
-    H('Und Änne hat im Dorf den Hut rumgehen lassen. Für den Anfang, sacht se.','froh'),
+    H('Und ’n paar Taler hat se auch reingelegt. Also, daneben. Für den Anfang, sacht se.','froh'),
     Z('Dat Nötigste steht, dat war Heinz seine Rechnung. Ab morgen arbeiten wir für dich: Taler für uns, Holz für den Bau.'),
-    D('Abgemacht. Handschlag drauf!','froh')],
+    D('Abgemacht. Aber nur übers Wochenende.'),
+    Z('Der Benno guckt, als wollt er fragen, welches.','lacht')],
    reward:{taler:15},aufgabe:null},
   {id:'schlafen',uhr:21.5,lines:[
     H('Halb zehn, und du gähnst schon. Arbeit kostet Kraft, und die kommt erst im Schlaf zurück.'),
@@ -749,6 +768,7 @@ const STORY=(()=>{
    ziel:{schlafen:1},darf:['haus:schlafen'],pfeil:'haus',aufgabe:'Geh in deinem Kotten schlafen',hilfe:'Für heute ist Schluss. Dein Bett steht im Kotten.'},
   {id:'morgen',uhr:6.25,lines:[
     E('Sechs Uhr. Irgendwo kräht ein Hahn, der Tau glitzert auf der Wiese.'),
+    D('Opa? Ja, das Dach ist drauf. Nein, ich fahr noch nicht. Ich bleib noch, bis der Weizen durch ist.'),
     H('Moin! Ausgeschlafen? Dann is die Kraft ja wieder voll. Und dein Weizen steht goldgelb auf dem Feld!','froh')],
    ziel:{ernte:2},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den Weizen von gestern',hilfe:'Erst den reifen Weizen ernten!'},
   {id:'ausbau',uhr:7,lines:[
@@ -757,11 +777,12 @@ const STORY=(()=>{
    mind:{taler:40,holz:4},ziel:{ausbau:'brett'},darf:['brett:oeffnen','brett:ausbau'],pfeil:'brett',aufgabe:'Lass das Auftragsbrett ausbauen',hilfe:'Erst das Brett ausbauen!'},
   {id:'ende',uhr:7.5,lines:[
     H('So läuft dat ab getz bei jedem Ausbau: Taler für die zwei, Holz für den Bau.'),
-    H('Den Rest lernst du von allein. Und wenn hier samstags wieder einer vorbeikommt, dann hast du mehr geschafft als wir alle zusammen.','froh'),
-    H('Mach in deinem Tempo weiter. Wenn wat is: Ich wohn gleich nebenan.','lacht')],
+    H('Und? Wann fährst du wieder?'),
+    D('Wenn der Weizen durch ist.'),
+    H('Dat sagen se hier alle. Seit dreihundert Jahren. Wenn wat is: Ich wohn gleich nebenan.','lacht')],
    reward:{taler:15},aufgabe:null}]};
  // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
  const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau'],anfangDanach='k1_scheune';
 
- who.zimmerer='Hannes';
+ who.zimmerer='Kalle';
  return{who,chapters,scenes,projects,invests,pledges,rivals,election,npcs,npcPatch,anfang,anfangWeg,anfangDanach}})();

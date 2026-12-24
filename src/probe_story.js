@@ -1,4 +1,5 @@
-/* ===== PROBE: neue Geschichte für Level 2 bis 8 (Nacht auf den 24.12.2026) =====
+/* ===== PROBE: Geschichte „Nur übers Wochenende“, Level 2 bis 10 (24.12.2026) =====
+   Es kommt immer nur einer auf einmal dazu. Wer noch nicht dran war, steht auch nicht auf dem Hof herum (ST.kennt: Figur -> Szene, in der man sich kennenlernt).
    Vorschlag für „Neuer Anfang (Probe)“. Ersetzt dort die alten Szenen von Kapitel 2 bis 5; ab Level 10 geht es weiter wie bisher.
    Zusätzlich zu den Schlüsseln in story.js:
    fertig:id = Szene gelesen und ihre Aufgabe geschafft · seit:{…} = so oft, gezählt ab dem Gespräch · statt = alte Szene, die sie ersetzt (für alte Spielstände)
@@ -12,9 +13,9 @@ const PROBE_STORY=ST=>{
  const neu=[
   // ---------- Level 2: Leben auf den Hof ----------
   N('n2_zettel',{fertig:'k1_scheune'},[
-    M('Guten Tag! Marlies Kemper, die Lehrerin. Du lieferst ja wirklich. Ich hab’s erst beim dritten Zettel geglaubt.','froh'),
-    M('Wir haben zwölf Schulkinder und keinen Laden. Ein Hof, auf dem etwas wächst, ist bei uns Unterrichtsstoff.'),
-    D('Hoffentlich komm ich in der Klassenarbeit gut weg.')],
+    H('Zwei Zettel an einem Tag! Dat Brett hat elf Jahre keinen gesehen, außer dem Specht.','froh'),
+    D('Ich wollte eigentlich nur nach dem Dach gucken.'),
+    H('Hast du doch. Dat Dach is drauf. Und dat Feld is schon wieder leer.','lacht')],
    {statt:'k2_auftrag',task:T('Ernte noch einmal Weizen',{seit:{ernte:1}}),reward:{taler:10}}),
   N('n2_stumpf',{fertig:'n2_zettel'},[
     H('Getz brauchst du Platz für Viecher. Der Baumstumpf auf der Wiese muss weg.'),
@@ -22,8 +23,8 @@ const PROBE_STORY=ST=>{
    {statt:'w_axt',task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:1}}}),
   N('n2_stall',{fertig:'n2_stumpf'},[
     H('Da passt getz ’n Hühnerhof hin! Den gibt’s im Shop. Steht noch Gestrüpp im Weg, leuchtet et rot. Dat räumst du gleich mit weg.','froh'),
-    Z('Dat Aufbauen machen wir. Zwei Minuten. Fiete sacht, anderthalb.'),
-    D('Fiete hat doch gar nichts gesagt.')],
+    Z('Dat Aufbauen machen wir. Zwei Minuten. Benno sacht, anderthalb.'),
+    D('Benno hat doch gar nichts gesagt.')],
    {statt:'e_shop',task:T('Kaufe im Shop einen Hühnerhof und stell ihn auf',{bought:'huehner'})}),
   N('n2_huehner',{fertig:'n2_stall'},[
     H('’n leerer Stall legt keine Eier. Hol dir im Shop zwei Hühner dazu, braune oder weiße.','froh'),
@@ -38,38 +39,45 @@ const PROBE_STORY=ST=>{
     H('Hörst du dat? So hat hier früher jeder Morgen angefangen.','froh'),
     D('Dann fängt er ab jetzt wieder so an.')],{ort:'brunnen',side:true,statt:'w_brunnen_da',reward:{taler:15}}),
   N('n2_baum',{bought:'apfel'},[
-    M('Ein Apfelbaum! Das Schöne an Bäumen: Die pflanzt man nur einmal, und dann wächst das Obst von selbst nach.'),
-    H('Und Schatten gibt er auch. Für Leute, die arbeiten, is dat allerdings nix.','lacht')],{side:true,statt:'e_baeume'}),
+    H('Ein Apfelbaum! Den pflanzt man nur einmal, und dann wächst dat Obst von selbst nach.','froh'),
+    D('Der trägt aber nicht bis Sonntag, oder?'),
+    H('Nee. Dafür musst du wohl wiederkommen. Oder gleich dableiben.','lacht')],{side:true,statt:'e_baeume'}),
 
   // ---------- Level 3: Der kurze Weg ----------
   N('n3_bruecke',{level:3,tiere:'huehner'},[
-    H('Hömma, die Brücke überm Bach is hin. Seitdem gehen alle außen rum, und außen rum is weit.'),
-    Z('Die kriegen wir hin. Taler für uns, Holz für die Balken. Fiete hat schon nachgemessen, wie tief dat Wasser is.'),
+    H('Hömma, die Brücke überm Bach is hin. Von drüben is hier seit Jahren keiner mehr rübergekommen.'),
+    Z('Die kriegen wir hin. Taler für uns, Holz für die Balken. Benno hat schon nachgemessen, wie tief dat Wasser is.'),
     Z('Nicht mit Absicht.','lacht')],
    {statt:'k2_bruecke',task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
   N('n3_haelt',{fertig:'n3_bruecke'},[
-    M('Sie hält! Ich bin dreimal hin und her gegangen. Rein wissenschaftlich natürlich.','froh'),
-    M('Jetzt musst du aber auch mal ins Dorf kommen. Alle wollen wissen, wie du aussiehst, und ich kann nicht gut zeichnen.')],
-   {ort:'bruecke',statt:'e_bruecke',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
-  N('n3_platz',{fertig:'n3_haelt',wach:1},[
-    E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
-    A('Da bist du ja mal in echt, dat Kind vom Kotten! Aus deinem Weizen hab ich Grütze gekocht. Backen tu ich nur noch in Gedanken, mein Ofen is gerissen.'),
-    J('Jupp mein Name, Wirt ohne Wirtschaft. Dat Bier is alle, der Humor noch nicht.','lacht')],
-   {statt:'k2_dorf',task:T('Sprich im Dorf mit zwei Leuten',{seit:{plausch:2}}),reward:{taler:15}}),
-  N('n3_steg',{fertig:'n3_platz'},[
-    J('Ich bin dir mal nachgelaufen. Dein Steg da am Bach, der is ja auch hin.'),
-    J('Mach den heile, dann zeig ich dir, wie man stundenlang nix tut und dabei wichtig aussieht.','lacht')],
-   {statt:'e_bruecke',task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
-  N('n3_forellen',{fertig:'n3_steg'},[
+    E('Auf der Brücke steht einer mit einer Angel unterm Arm und wippt.'),
+    J('Hält. Dat ich dat noch erleb! Jupp mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
+    J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
+    D('Das ist doch Opas Steg.'),
+    J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann zeig ich dir, wie dat geht.','lacht')],
+   {ort:'bruecke',statt:'e_bruecke',task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
+  N('n3_forellen',{fertig:'n3_haelt'},[
     J('Angel raus, Pose angucken. Erst wenn se abtaucht, tippst du. Zu früh is genauso schlecht wie zu spät.'),
     J('Danach is drei Minuten Ruhe. Die Forellen müssen sich erst wieder einreden, dat da keiner steht.')],
    {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
+  N('n3_platz',{fertig:'n3_forellen'},[
+    J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht'),
+    J('Komm ma mit rüber ins Dorf. Is nich mehr viel los, aber dat musst du gesehen haben.')],
+   {statt:'k2_dorf',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
+  N('n3_still',{fertig:'n3_platz',wach:1},[
+    E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
+    J('Dat da is meine. Die „Linde“. Samstags hat man die früher bis zu eurem Hof gehört.','nachdenklich'),
+    D('Und warum ist sie zu?'),
+    J('Weil keiner mehr kam. Und wo keiner kommt, da geht keiner hin.'),
+    J('Wenn du hier wat heile machen willst: Dat muss der Alfons unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
+   {statt:'n3_platz',reward:{taler:15}}),
 
   // ---------- Level 4: Der Duft ----------
   N('n4_weizen',{level:4,after:'n3_bruecke'},[
-    A('Schätzken, ich hab an deinem Feld gestanden. So schöner Weizen, und im ganzen Dorf kein Ofen, der heil is.','traurig'),
-    A('Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei.'),
-    A('Ich hab sechs Jahre lang keinen gehabt, dem ich reinreden kann.','lacht')],
+    E('Am Feldrand steht eine Frau mit Mehl an der Schürze und hat die Augen zu.'),
+    A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
+    A('Änne Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
+    A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
    {statt:'k3_start',task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
   N('n4_klappe',{fertig:'n4_weizen'},[
     A('Dat Backhaus antippen und Brot aussuchen. Drei Weizen rein, dann heißt et warten.'),
@@ -90,26 +98,35 @@ const PROBE_STORY=ST=>{
    {ort:'stand',statt:'e_hofstand',task:T('Verkaufe etwas am Hofstand',{first:'verkauf'})}),
   N('n4_radlerin',{fertig:'n4_preis'},[
     E('Eine Radfahrerin hält an, kauft und schaut sich um. „Schön habt ihr’s hier“, sagt sie.'),
-    M('Hast du das gehört? Sonst fragen die Leute nur, wo es hier wieder rausgeht.','froh')],
+    H('Hast du dat gehört? Sonst fragen die Leute nur, wo et hier wieder rausgeht.','froh')],
    {side:true,statt:'k4_verkauf',reward:{taler:15}}),
 
   // ---------- Level 5: Einer jault, einer mauert ----------
   N('n5_jaulen',{level:5,after:'n4_weizen'},[
-    H('Hast du dat auch gehört? Da jault wat, hinten am Kotten. Dat is ’n Hund, der streunt hier schon ewig rum.'),
-    H('Neben dem Kotten steht noch ’ne alte Hütte. Mach die ma heile, dann bleibt er vielleicht.')],
+    E('Nachts raschelt es neben dem Kotten. Aus der kaputten Hundehütte gucken zwei Augen.'),
+    H('Ach, der. Der pennt da schon ewig. Genau genommen bist du bei dem eingezogen, nich umgekehrt.','lacht'),
+    H('Mach ihm die Hütte heile. Wer elf Jahre aufpasst, der hat ’n dichtes Dach verdient.')],
    {ort:'hundehuette',statt:'e_hund',task:T('Repariere die Hundehütte und such dir einen Hund aus',{first:'hund'})}),
   N('n5_bleibt',{after:'n5_jaulen',first:'hund'},[
     H('Kiek an. Erst lässt er jahrelang keinen ran, und getz weicht er dir nich von der Seite.','froh'),
     H('Nachts schläft er in der Hütte. Und wenn du im Geisterholz Rehe gucken willst, lass ihn zu Hause.'),
-    D('Willkommen daheim. Ich bin auch noch neu hier.','froh')],
-   {ort:'hundehuette',statt:'e_hund_da',task:T('Geh noch einmal ins Dorf',{seit:{dorf:1}})}),
-  N('n5_mauern',{level:5,after:'n5_bleibt',fertig:'n5_bleibt'},[
-    B('Änne redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
-    B('Die Gemeindekasse is leer, also muss jeder wat bringen. An der Bäckerei steht, wat fehlt. Bring einfach, wat du grad hast.'),
-    Z('Mauern können wir auch. Also ich. Fiete kann den Mörtel angucken.','lacht')],
+    D('Na, dann zeig mir mal dein Zuhause.','froh')],
+   {ort:'hundehuette',statt:'e_hund_da'}),
+  N('n5_streifen',{after:'n5_bleibt',tag:1},[
+    E('Der Hund bleibt am Tor stehen. Das Gras davor ist kurz. Nur ein Streifen, genau einen Rasenmäher breit.'),
+    D('Heinz? Hat hier jemand gemäht? Die ganzen elf Jahre?'),
+    H('Wat? Weiß ich nix von.'),
+    D('Aber nur vor unserem Tor.'),
+    H('Der Mäher zieht halt nach links.','nachdenklich')],
+   {side:true}),
+  N('n5_mauern',{level:5,after:'n5_bleibt'},[
+    H('Änne redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
+    H('Der Alfons hat schon unterschrieben. Ungelesen. Hauptsache, et kostet die Gemeinde nix.','lacht'),
+    H('An der Bäckerei im Dorf steht, wat fehlt. Bring einfach, wat du grad hast.'),
+    Z('Mauern können wir auch. Also ich. Benno kann den Mörtel angucken.','lacht')],
    {statt:'e_projekte',task:T('Bring alles zusammen, was Ännes Bäckerei braucht',{project:'baeckerei'})}),
   N('n5_ueber',{count:{projektTeil:1},level:5},[
-    Z('Hier, ’ne Spitzhacke. Damit gehen die dicken Steine auf deiner Wiese weg. Fiete sacht, die is über.'),
+    Z('Hier, ’ne Spitzhacke. Damit gehen die dicken Steine auf deiner Wiese weg. Benno sacht, die is über.'),
     Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches.')],
    {side:true,statt:'k3_baeckerei',reward:{zeug:{spitzhacke:1}}}),
   N('n5_liesel',{tiere:'kuehe'},[
@@ -123,6 +140,16 @@ const PROBE_STORY=ST=>{
     A('Du musst warten, Heinz. Dat erste gehört dem Kind vom Kotten.','stolz')],
    {ort:'baeckerei',statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
 
+  N('n6_schule',{level:6,after:'n5_mauern'},[
+    M('Guten Tag! Sabine Kemper, die Lehrerin. Meine zwölf Schulkinder wollen wissen, wer hier Licht hat.','froh'),
+    M('Wir haben abgestimmt. Elf sind für ein Gespenst.'),
+    D('Und das zwölfte?'),
+    M('Für zwei Gespenster.','lacht'),
+    M('Einen Laden haben wir nicht mehr. Ein Hof, auf dem etwas wächst, ist bei uns Unterrichtsstoff. Dürfen wir zugucken?')],
+   {statt:'n2_zettel',side:true,task:T('Ernte viermal auf deinen Feldern, die Schulkinder zählen mit',{seit:{ernte:4}}),reward:{taler:30}}),
+  N('n6_gezaehlt',{fertig:'n6_schule'},[
+    M('Vier Ernten! Die Kinder haben mitgeschrieben. Das Gespenst ist jetzt mit elf zu eins abgewählt.','lacht')],
+   {side:true,statt:'n2_zettel',reward:{taler:20}}),
   N('n6_glas',{level:6,fertig:'n6_broetchen'},[
     A('Frische Brötchen hab ich getz. Und wat kommt da drauf? Luft?','lacht'),
     A('Im Geisterholz hängen die Brombeeren. Dat Rezept von meiner Mutter liegt schon bei dir im Backhaus.')],
@@ -152,11 +179,11 @@ const PROBE_STORY=ST=>{
   N('n8_linde',{level:8,project:'baeckerei'},[
     J('So, getz is et nicht mehr theoretisch. Ich mach die „Linde“ wieder auf.','froh'),
     J('Neun Jahre is da kein Licht. Die Theke hab ich trotzdem jeden Freitag poliert. Die kann ja nix dafür.'),
-    B('Wat fehlt, steht an der Tür. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
+    J('Wat fehlt, steht an der Tür. Unterschrieben is schon. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
    {statt:'k5_start',task:T('Bring alles zusammen, was die „Linde“ braucht',{project:'kneipe'})}),
   N('n8_baeume',{after:'n8_linde',count:{lindeTeil:1}},[
     Z('Hier, ’ne Säge. Getz kannst du an die dicken Bäume auf deinem Land. Die geben ordentlich Holz.'),
-    Z('Fiete sacht, du sollst zur Seite gehen, bevor se fallen. Dat war wichtig, dat hat er sogar gezeigt.')],
+    Z('Benno sacht, du sollst zur Seite gehen, bevor se fallen. Dat war wichtig, dat hat er sogar gezeigt.')],
    {side:true,statt:'k5_linde',reward:{zeug:{saege:1}}}),
   N('n8_angezapft',{project:'kneipe'},[
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
@@ -177,6 +204,18 @@ const PROBE_STORY=ST=>{
     J('Zwölf Leute wollten welche, eine Portion war da. Die haben se mit der Gabel durch zwölf geteilt.','lacht'),
     M('Bei meinen Schulkindern heißt das Bruchrechnen.')],
    {side:true,nimm:['pickert'],reward:{taler:80,xp:16}}),
+
+  // ---------- Level 10: Zweiundfünfzig ----------
+  N('n10_schild',{level:10,after:'n8_stuhl'},[
+    E('Am Gartentor steht ein Mann im Anzug. Er hat ein Formular dabei und einen Schraubenzieher.'),
+    B('Tenbrink, Bürgermeister. Ich hör, du bist seit zehn Wochen übers Wochenende hier.'),
+    D('Es war viel zu tun.'),
+    B('Dann unterschreib mal da.'),
+    D('Was unterschreib ich denn?'),
+    B('Dat du hier wohnst. Dann sind wir zweiundfünfzig.','stolz'),
+    D('Und wenn ich wieder gehe?'),
+    B('Dann muss ich dat Schild wieder abschrauben. Mach dat nich. Die eine Schraube klemmt.','lacht')],
+   {statt:'k6_ruecktritt',reward:{taler:100}}),
 
   // ---------- Level 11 bis 19: kleine Geschichten, damit kein Level leer bleibt ----------
   N('n11_kirsche',{level:11,after:'n8_stuhl'},[
@@ -203,11 +242,11 @@ const PROBE_STORY=ST=>{
     H('Hab ich gehört.','lacht')],
    {side:true,nimm:['apfelmus'],reward:{taler:110,xp:20}}),
   N('n16_fiete',{level:16},[
-    Z('Der Fiete hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
+    Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
     Z('’ne ordentliche Brotzeit oben auf’m Gerüst, dat wär wat für ihn.')],
    {task:T('Richte im Backhaus eine Westfälische Brotzeit her',{seit:{r_brotzeit:1}})}),
   N('n16_genickt',{fertig:'n16_fiete'},[
-    Z('Fiete hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
+    Z('Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
    {side:true,nimm:['brotzeit'],reward:{taler:200,xp:35}}),
   N('n17_garage',{level:17},[
     B('Früher hatt ich als Bürgermeister nie Zeit. Getz hab ich welche. Ich hab die Garage gefegt. Zweimal.'),
@@ -237,12 +276,12 @@ const PROBE_STORY=ST=>{
  const knall=[H('Hömma, hat dat geknallt! Der Blitz is bei dir eingeschlagen. Da, guck, et qualmt noch.','ernst')],selten=H('Dat passiert ganz selten. Der Blitz sucht sich dat Höchste, dat draußen steht. Uns und den Häusern tut er nix, da kannst du ruhig schlafen.');
  neu.push(N('n0_blitzbaum',{blitz:'baum'},[...knall,D('Mein schöner Baum …'),selten,H('Obst trägt der keins mehr. Säg ihn um, ’n bisken Holz is noch gut. Und dann pflanzt du ’n neuen hin.')],{ort:'blitz',side:true}),
   N('n0_blitzstrauch',{blitz:'strauch'},[...knall,D('Mein Haselnussstrauch!'),selten,H('Nüsse trägt der keine mehr. Hack ihn ab, dann is wieder Platz für ’n neuen.')],{ort:'blitz',side:true}),
-  N('n0_gold',{gold:1},[B('Oh, da hängt ja wat Goldenes am Brett! Dat gute Papier aus’m Rathaus. Dat geb ich nur raus, wenn et fürs ganze Dorf is.','froh'),D('Und was springt dabei raus?'),B('Mehr Taler als sonst, und immer wat Wertvolles aus meinem Keller. Dafür is et auch ’n bisken mehr Arbeit. Einfach kann jeder.','lacht')],{ort:'brett',side:true}));
+  N('n0_gold',{gold:1},[H('Oh, da hängt ja wat Goldenes am Brett! Dat gute Papier aus’m Rathaus. Dat gibt der Bürgermeister nur raus, wenn et fürs ganze Dorf is.','froh'),D('Und was springt dabei raus?'),H('Mehr Taler als sonst, und immer wat Wertvolles aus’m Rathauskeller. Dafür is et auch ’n bisken mehr Arbeit. Einfach kann jeder.','lacht')],{ort:'brett',side:true}));
  // Geschichten bringen keine Erfahrung mehr, nur Taler und Sachen. Level kommen vom Arbeiten auf dem Hof
  for(const s of neu)if(s.reward&&s.reward.xp){const r=s.reward={...s.reward};r.taler=(r.taler||0)+2*r.xp;delete r.xp}
  for(const s of neu)if(!s.side)s.warte=1;
  // Die Wahl wartet, bis die Dorfgeschichte so weit ist. Sonst schickt sie einen ins Rathaus, wo man noch gar nicht antreten darf
- const k6=alt.find(s=>s.id==='k6_ruecktritt');k6.whenWild={level:10,after:'n8_stuhl'};k6.warte=1;
+ const k6=alt.find(s=>s.id==='k6_ruecktritt');k6.whenWild={level:11,after:'n10_schild'};k6.warte=1;
  // Schützenplatz: Aufgabe und Level passen zusammen, und jemand sagt, was vorher fertig sein muss
  const k7=alt.find(s=>s.id==='k7_plan');k7.warte=1;k7.linesWild=k7.lines.map((l,i)=>i===3?B('Vorher brauchen wir ’ne heile Dorfstraße, Laternen und den Wochenmarkt. Sonst kommt da keiner an, und im Dunkeln findet keiner heim.'):l);
  k7.taskWild=T('Bau Dorfstraße, Laternen und Wochenmarkt, dann den Schützenplatz',{invest:'schuetzenplatz'});
@@ -256,20 +295,20 @@ const PROBE_STORY=ST=>{
  // Dorfprojekte: ohne Milch, denn eine Kuhweide ist auf Level 5 noch viel Geld
  Object.assign(ST.projects.baeckerei.suggest,{lv:5,taler:150,items:{weizen:15,holz:8,ei:5},time:180});
  Object.assign(ST.projects.kneipe.suggest,{lv:8,taler:400,items:{holz:15,kartoffel:12,gruenkohl:6,fisch:3,speck:4},time:300});
- // Einführung: Änne kann noch nicht backen, ihr Ofen ist ja gerissen
- for(const st of ST.anfang.schritte)for(const l of st.lines||[])l.text=l.text.replace('Änne braucht drei Weizen für ihr Brot','Die Änne aus dem Dorf braucht drei Weizen für ihre Grütze');
+ // Wer ab wann da ist: Vorher ist die Figur nirgends zu sehen und kommt auch nicht zu Besuch
+ ST.kennt={jupp:'n3_haelt',aenne:'n4_weizen',marlies:'n6_schule',alfons:'n10_schild'};
  // Der Kotten ist geerbt, nicht für einen Taler gekauft: alle Sätze, die noch die alte Geschichte erzählen
  const TAUSCH=[['Hövelkamp! Vor ein paar Jahren gab’s hier einen Kotten für einen Taler. Guckt euch an, wat draus geworden is.','Hövelkamp! Als ich hier ankam, hatte der Kotten ein Loch im Dach, und in der „Linde“ war es dunkel. Guckt euch an, wat draus geworden is.'],
   ['Weißt du noch? Loch im Dach, drei leere Felder und ein Schlüssel, der klemmt.','Weißt du noch? Loch im Dach, ein kaputtes Beet und Unkraut bis zum Knie.'],
   ['Hier, der Schlüssel zum Rathaus. Der klemmt übrigens auch.','Hier, der Schlüssel zum Rathaus. Der klemmt, dat muss so.'],
-  ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Den Kotten von deinem Opa wollt keiner haben, nicht mal geschenkt. Und dann kommst du!'],
-  ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus dreißig Haushaltsplänen.'],
-  ['Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Der Alfons hat den Schlüssel vom Kotten jahrelang in der Tasche gehabt. Getz is er da, wo er hingehört.'],
-  ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in dreißig Jahren war, dir den Schlüssel vom Kotten zu geben.'],
+  ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!'],
+  ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus neunzehn Haushaltsplänen.'],
+  ['Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
+  ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in neunzehn Jahren war die Zweiundfünfzig auf dem Schild.'],
   // Verlorene Wahl: zehn Tage Probezeit statt ein ganzes Jahr
-  ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Gisela baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Gisela baut bis dahin garantiert nix.'],
+  ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Renate baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Renate baut bis dahin garantiert nix.'],
   ['Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'],
   ['Ein Jahr rum, et wird wieder gewählt. Na? Juckt et dich nicht in den Fingern?','Die Probezeit is rum, et wird noch mal gewählt. Na? Juckt et dich nicht in den Fingern?']];
- const T1=new Map(TAUSCH),geh=o=>{for(const k in o){const v=o[k];if(typeof v==='string'){if(T1.has(v))o[k]=T1.get(v)}else if(v&&typeof v==='object')geh(v)}};
+ const T1=new Map(TAUSCH),geh=o=>{for(const k in o){const v=o[k];if(typeof v==='string'){if(T1.has(v))o[k]=T1.get(v);else if(/dreißig Jahre/.test(v))o[k]=v.replace(/dreißig Jahre/g,'neunzehn Jahre')}else if(v&&typeof v==='object')geh(v)}};
  for(const o of[ST.scenes,ST.npcs,ST.npcPatch,ST.election])geh(o);
 };

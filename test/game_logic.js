@@ -193,8 +193,8 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  r=G.electionPick(pick);ok(r.ok&&G.election().phase==='wahlkampf'&&G.election().days===2,'Wahlprogramm: '+pick.join(', ')+' – Wahlkampf 2 Tage');
  ok(!G.electionVote().ok,'Wahl erst nach dem Wahlkampf');
  ok(!G.investStart(pick[0]).ok,'Investieren nur im Amt');
- toH(E,13.5);const rp=G.npcPlan('gisela');ok(rp&&rp.area==='dorf'&&G.card('npc:gisela').rival,'Gegnerin Gisela hat im Wahlkampf einen Tagesplan ('+rp.label+')');
- const rt=G.talk('ludger');ok(rt&&rt.lines.length>=1,'Ludger: '+(rt?rt.lines.join(' / '):'-'));
+ toH(E,13.5);const rp=G.npcPlan('gisela');ok(rp&&rp.area==='dorf'&&G.card('npc:gisela').rival,'Gegnerin Renate hat im Wahlkampf einen Tagesplan ('+rp.label+')');
+ const rt=G.talk('ludger');ok(rt&&rt.lines.length>=1,'Jürgen: '+(rt?rt.lines.join(' / '):'-'));
  const p0=G.election().poll;for(const id of['heinz','aenne','jupp','marlies','alfons'])G.dev.hearts(id,10);toH(E,12);
  for(const id of['heinz','jupp']){if(G.npcPlan(id).act!=='weg'){G.enqueue('npc:'+id,'sprechen');await drain(E)}}
  const p1=G.election().poll;ok(p1.du>p0.du&&p1.total===40,'Umfrage (40 Stimmen) steigt mit Vertrauen/Wahlkampf: '+JSON.stringify(p0)+' → '+JSON.stringify(p1));
@@ -280,20 +280,20 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
    g.S.orders[0]={id:'w1',slot:0,from:'heinz',items:{brot:1},coins:100,xp:5,hearts:1,note:''};g.S.inv.brot=5;T.CORE.wetter='schnee';ok(g.orders()[0].mehr===20&&g.deliver('w1').coins===120,'Schnee: Auftrag mit Brot zahlt 120 statt 100 Taler');T.CORE.wetter=null}
   // Hund: Der Fund landet in der Scheune
   {g.hund({k:'golden',s:'m',n:'Balu'});g.S.hund.fund={k:'pilze',n:2};const v=g.S.inv.pilze||0,r=g.hundFund();ok(r.ok&&g.S.inv.pilze===v+2&&g.hundFund()===null,'Hund: 2 Pilze gefunden, zweimal antippen bringt nichts')}
-  {g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);ok(g.ladeSt()==='ruine'&&!g.gross(),'Ladestelle ist erst eine Ruine, Hinnerk kommt noch nicht');g.adminDo.stufe('ladestelle',1);g.grossDa();g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,'Großlieferung: Hinnerk kommt mit neun Kisten');const c=v.kisten[0],h=g.S.inv[c.k]||0;g.S.inv[c.k]=0;ok(!g.grossFuell(0).ok,'Leere Vorräte: Kiste bleibt leer');for(const q of v.kisten)g.S.inv[q.k]=(g.S.inv[q.k]||0)+q.n;const t0=g.S.coins,w=g.S.inv[c.k];g.grossFuell(0);ok(g.S.coins===t0+c.t&&g.S.inv[c.k]===w-c.n&&!g.grossFuell(0).ok,'Volle Kiste zahlt sofort, aber nur einmal');
-   for(let k=1;k<9;k++)g.grossFuell(k);ok(g.S.coins===t0+v.kisten.reduce((a,q)=>a+q.t,0)+v.zug.t,'Alle neun voll: Zugabe kommt dazu');g.grossLos();ok(g.gross().st==='weg'&&!g.grossFuell(1).ok,'Hinnerk fährt weg')}
+  {g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);ok(g.ladeSt()==='ruine'&&!g.gross(),'Ladestelle ist erst eine Ruine, Hubert kommt noch nicht');g.adminDo.stufe('ladestelle',1);g.grossDa();g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,'Großlieferung: Hubert kommt mit neun Kisten');const c=v.kisten[0],h=g.S.inv[c.k]||0;g.S.inv[c.k]=0;ok(!g.grossFuell(0).ok,'Leere Vorräte: Kiste bleibt leer');for(const q of v.kisten)g.S.inv[q.k]=(g.S.inv[q.k]||0)+q.n;const t0=g.S.coins,w=g.S.inv[c.k];g.grossFuell(0);ok(g.S.coins===t0+c.t&&g.S.inv[c.k]===w-c.n&&!g.grossFuell(0).ok,'Volle Kiste zahlt sofort, aber nur einmal');
+   for(let k=1;k<9;k++)g.grossFuell(k);ok(g.S.coins===t0+v.kisten.reduce((a,q)=>a+q.t,0)+v.zug.t,'Alle neun voll: Zugabe kommt dazu');g.grossLos();ok(g.gross().st==='weg'&&!g.grossFuell(1).ok,'Hubert fährt weg')}
   {const v=g.wunder();v.art='kiste';const t0=g.S.coins;g.wunderFund('kiste',[0,1,0]);ok(g.S.coins===t0&&v.art===null&&v.zeit>Date.now()+11e5,'Kiste im Wald: Seltenes statt Taler, danach ist lange Pause')}
-  {const v=g.gross();ok(g.S.gross.zeit-g.S.gross.ab===36e5,'Großlieferung fertig: Hinnerk ist nach einer Stunde wieder da')}
+  {const v=g.gross();ok(g.S.gross.zeit-g.S.gross.ab===36e5,'Großlieferung fertig: Hubert ist nach einer Stunde wieder da')}
   {const v=g.wunder();v.art='kitz';g.wunderFund('kitz',[0,1,0]);ok(v.kitz===1&&g.kitzDa(),'Rehkitz: einmal gefunden, danach nie wieder');let k=0;for(let i=0;i<60;i++){v.art=null;v.zeit=0;g.update(1);g.update(1);if(v.art==='kitz')k++}ok(k===0,'Rehkitz kommt nicht noch einmal')}
   {const H=T.HOFBUCH;g.S.buch=null;const b=g.buch();H.ware('kartoffel',4);const e=b.e.kartoffel;ok(e&&e.n===1&&e.g>=80&&e.neu===1,'Hofbuch: Kartoffel mit Gewicht eingetragen');for(let i=0;i<400;i++)H.ware('kartoffel',4);ok(b.e.herzkartoffel&&b.e.kartoffel.p===1&&b.e.kartoffel.g>460,'Hofbuch: Herzkartoffel und Prachtstück kommen irgendwann');
    ok(H.zahl()[0]===2&&H._dbg.alle().every(f=>f[1]&&f[2]&&f[4]),'Hofbuch: 2 gefunden, jedes Feld hat Name, Bild und Tipp ('+H.zahl()[1]+')');const kn=T.HOFBUCH.knopf();ok(kn.includes('Hofbuch aufschlagen'),'Hofbuch: Knopf im Kotten')}
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
- // Seit dem 24.12.2026 gelten Trog, Hinnerk, Überraschungen und das Schild mit der Restzeit überall
+ // Seit dem 24.12.2026 gelten Trog, Hubert, Überraschungen und das Schild mit der Restzeit überall
  for(const m of['normal','probe']){const N=boot(makeStore());await N.GAME.init(null,m);const g=N.GAME;g.update(.6);const o=g.objects().find(q=>q.id==='ladestelle');
   ok(o&&o.state==='ruine'&&!g.gross()&&!g.wunder()&&!g.buch(),m+': Ladestelle ist eine Ruine, noch keine Überraschungen, kein Hofbuch');ok(!g.canPlace('feld',21,33.5,0).ok,m+': auf die Ladestelle kann man nichts bauen');
   g.S.tut=null;g.S.lv=8;ok(!g.card('ladestelle').repair.can,m+': Ladestelle erst ab Level 9');g.S.lv=9;g.S.coins=9999;g.S.energy=50;Object.assign(g.S.inv,{holz:20,stein:20});g.S.obj.lager.st='ok';ok(!!g.wunder(),m+': Überraschungen ab Level 3');
   const s=g.S.obj.ladestelle,t0=N.CORE.now();s.st='bau';s.bs=t0;s.be=t0+300000;o.state='bau';g.update(.6);const z=g.bauRest('ladestelle');ok(z&&z.rest>295&&z.rest<=300&&z.teil<.02,m+': Schild zeigt die Restzeit der Reparatur');adv(N,150);const y=g.bauRest('ladestelle');ok(y&&Math.abs(y.teil-.5)<.02,m+': Balken zur Hälfte voll');adv(N,151);ok(!g.bauRest('ladestelle')&&g.ladeSt()==='ok',m+': fertig, Schild weg');
-  g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,m+': Hinnerk kommt');
+  g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,m+': Hubert kommt');
   const f=g.objects().find(q=>q.type==='feld'&&q.state==='ok');if(f){const fs=g.S.obj[f.id];fs.crop='weizen';fs.t0=N.CORE.now();f.crop='weizen';g.update(.6);ok(!g.bauRest(f.id),m+': kein Schild, solange nur Weizen wächst')}}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
@@ -341,12 +341,13 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   const wo=()=>(G.tut()||{}).schritt,weiter=async(s)=>{for(let i=0;i<14&&!(wo()===s&&G.tut().tun)&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}G.update(.6);return wo()===s};
   const uhr=()=>E1.CORE.time().h,reise=a=>{E1.CHARS&&(E1.CHARS.ort_=a)},laeuft=async()=>{for(let i=0;i<14&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}};
   ok(S1.coins===0&&S1.energy===25&&!(S1.inv.holz>0),'Start ohne Taler und ohne Holz');ok(G.tutWeg===undefined,'Einführung lässt sich nicht überspringen');
-  ok(await weiter('dach')&&S1.inv.holz===6&&G.pfeil().ziel==='haus','erst der Kotten: Heinz bringt 6 Holz, der Pfeil zeigt auf den Kotten');
+  ok(await weiter('kraut')&&G.pfeil().ziel==='kraut'&&S1.coins===0&&G.npcs().every(n=>n.fremd&&!n.here),'erst das Unkraut, und zwar allein: noch ist keiner da');
+  const x0=S1.xp;for(let i=0;i<3;i++)G.geraeumt({id:'hi:unkraut:'+i,art:'unkraut',x:i,z:9});ok(S1.xp===x0+3&&S1.wild.weg.length===3,'drei Büschel weg: 3 XP, gemerkt');
+  ok(await weiter('dach')&&S1.inv.holz===6&&G.pfeil().ziel==='haus'&&G.npcs().filter(n=>!n.fremd).map(n=>n.id).join()==='heinz','dann steht Heinz da: 6 Holz für den Kotten, die anderen kennt man noch nicht');
   ok(!G.enqueue('beet','reparieren',{silent:true}).ok&&!G.enqueue('weg:hof-wald','reisen',{silent:true}).ok&&!G.tutDarf('kraut')&&!G.enqueue('lager','reparieren',{silent:true}).ok,'anderes geht noch nicht');
   const h0=uhr();adv(E1,240);ok(Math.abs(uhr()-h0)<.35,'vier Minuten später ist es noch '+E1.CORE.time().label);
-  let r=G.enqueue('haus','reparieren');await drain(E1);ok(r.ok&&await weiter('kraut')&&G.pfeil().ziel==='kraut'&&S1.coins===0,'dann das Unkraut, der Kotten kostet keinen Taler');
-  const x0=S1.xp;for(let i=0;i<3;i++)G.geraeumt({id:'hi:unkraut:'+i,art:'unkraut',x:i,z:9});ok(S1.xp===x0+3&&S1.wild.weg.length===3,'drei Büschel weg: 3 XP, gemerkt');
-  S1.inv={};S1.coins=0;G.dev.finishBuild();ok(await weiter('fertig')&&G.view('haus').state==='bau','das Dach wartet mit dem Fertigwerden, bis das Gespräch vorbei ist');G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
+  let r=G.enqueue('haus','reparieren');await drain(E1);S1.inv={};S1.coins=0;G.update(.6);G.dev.finishBuild();ok(r.ok&&G.view('haus').state==='bau','das Dach wartet mit dem Fertigwerden, bis das Gespräch vorbei ist');
+  ok(await weiter('fertig'),'Kalle und Benno arbeiten');G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
   r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
   ok(await weiter('saat')&&!/moehre|kartoffel/.test(JSON.stringify(G.card(F[0].id).actions)),'dann wird gesät, nur Weizen');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
   ok(await weiter('wald')&&G.pfeil().ziel==='weg:hof-wald'&&!G.enqueue('weg:hof-dorf','reisen',{silent:true}).ok&&!G.tutDarf('feld','ernten'),'dann Holz holen: Pfeil auf den Wegweiser, das Dorf bleibt zu');
@@ -367,7 +368,12 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   // Jeder Ausbau kostet Taler und Holz; normale Version unverändert
   {const T=E1.DATA.types,alle=Object.keys(T).filter(k=>T[k].up);ok(alle.every(k=>T[k].up.every(u=>u.taler>0&&u.items&&u.items.holz>0)),'Probe: alle '+alle.reduce((n,k)=>n+T[k].up.length,0)+' Ausbauten kosten Taler und Holz');ok(E1.DATA.crops.moehre.lv===3&&E1.DATA.crops.kartoffel.lv===5,'Probe: Möhren ab Level 3');
    const En=boot(makeStore());await En.GAME.init();ok(En.DATA.types.feld.up[0].items.stein===2&&En.DATA.crops.moehre.lv===1&&En.DATA.types.futtermuehle&&En.DATA.auftrag,'normales Spiel: neue Ausbaukosten, Futtermühle und Aufträge');
-   const sa=makeStore(),Ea=boot(sa);await Ea.GAME.init(null,'probe');Ea.GAME.S.tut={i:6,p:'tun'};Ea.GAME.dev.save();const Eb=boot(sa);await Eb.GAME.init(null,'probe');ok(Eb.GAME.tut().schritt==='wald','alte Einführung mittendrin: weiter beim Holzholen')}
+   const sa=makeStore(),Ea=boot(sa);await Ea.GAME.init(null,'probe');Ea.GAME.S.tut={i:6,p:'tun'};Ea.GAME.dev.save();const Eb=boot(sa);await Eb.GAME.init(null,'probe');ok(Eb.GAME.tut().schritt==='wald','alte Einführung mittendrin: weiter beim Holzholen');
+   Eb.GAME.S.tut={i:4,p:'tun',v:2};Eb.GAME.dev.save();const Ec=boot(sa);await Ec.GAME.init(null,'probe');ok(Ec.GAME.tut().schritt==='beet','Einführung vom Vormittag: weiter an derselben Stelle')}
+  // Hund: Diamant 1 von 100, kein Stiefel, kein Trüffel, jeder Fund bringt XP
+  {const g=G,s=g.S,z={},h0=s.hund,l0=s.lv;s.lv=12;g.hund({k:'golden',s:'m',n:'Balu'});const n=20000;for(let i=0;i<n;i++){s.hund.fund=null;s.hund.erkl=1;g.dev.hundFand();z[s.hund.fund.k]=(z[s.hund.fund.k]||0)+1}const d=z.diamant/n*100;ok(!z.stiefel&&!z.trueffel&&d>.75&&d<1.28,'Hund: '+Object.entries(z).map(([k,v])=>k+' '+(v/n*100).toFixed(1)).join(', '));
+   const xp0=s.xp;s.hund.fund={k:'taler',n:8};g.hundFund();ok(s.xp===xp0+2,'Hund: auch Taler bringen XP');s.hund=h0;s.lv=l0}
+
   S1.inv.holz=0;S1.wild.weg.length=0;S1.wild.zeug&&(S1.wild.zeug.axt=0);
   G.dev.setLevel(1);S1.xp=0;G.dev.xp(12);ok(S1.lv===2&&G.zeugN('axt')===2,'Level 2 bringt zwei Äxte');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');
   S1.energy=70;for(let i=0;i<30&&(S1.inv.stein||0)<5;i++){const f=F[0].id;S1.inv.weizen=0;G.enqueue(f,'saeen:weizen',{silent:true});await drain(E1);G.dev.ripeAll();S1.energy=70;G.enqueue(f,'ernten',{silent:true});await drain(E1)}ok(S1.inv.stein>=5,'beim Ernten tauchen Steine auf');

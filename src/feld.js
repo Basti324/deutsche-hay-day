@@ -1,9 +1,9 @@
 /* ===== FELD: für jede Stufe ein eigenes Aussehen (24.12.2026, vorerst nur im Testhof) =====
-   1 Acker mit Pflöcken und Schnur, 2 Bretterrahmen, 3 Weidengeflecht mit Stroh und Gießkanne, 4 Feldsteinmauer mit Blumen und Vogelscheuche, 5 Klinkermauer mit Sandstein, Pumpe und Wasserrohren.
+   1 Acker mit Pflöcken und Schnur, 2 Bretterrahmen, 3 weißer Lattenzaun mit grünen Pfosten, 4 Feldsteinmauer mit Blumen und Vogelscheuche, 5 Klinkermauer mit Sandstein, Pumpe und Wasserrohren.
    Aufruf aus world.js: FELD.bau(X,Breite,Tiefe,Frucht,Stufe,Baukasten) und FELD.baustelle(B,nächste Stufe,Breite,Tiefe,Baukasten). Maße: Pflanzen stehen auf y=.36 und reichen bis 1,75 von der Mitte. */
 const FELD=(()=>{
  const PI=Math.PI,TAU=PI*2;
- const HOLZ=[1.12,.98,.8],SAND=[1.16,1.06,.82],KUPFER=[1.5,.78,.42],WEIDE=[[1.12,.8,.55],[1.32,1,.68],[.98,.7,.5]];
+ const HOLZ=[1.12,.98,.8],SAND=[1.16,1.06,.82],KUPFER=[1.5,.78,.42];
  const ERDE=[.98,.9,.86,.8,.74];
  // Erde: dunkler und feiner, je besser das Feld ist
  function erde(B,C,w,d,k,st,h=.26,rand=.26){const t=ERDE[st-1];B.box(w-rand,h,d-rand,C.so,0,0,0,0,t,.04);
@@ -27,13 +27,15 @@ const FELD=(()=>{
  function brett(b,C,L,s){b.box(L,.36,.14,C.wd2,0,0,-.07,0,1.05,.03);b.box(.2,.46,.2,C.wd2,-L/2+.07,0,-.07,0,.95,.04)}
  function s2(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,1);seiten(B,w,d,(b,L,s)=>brett(b,C,L,s));schild(B,C,w/2-.35,d/2+.12,mk)}
 
- /* 3: Weidengeflecht, zwischen den Reihen liegt Stroh, vorn steht die Gießkanne */
- function geflecht(b,C,L,s){const n=9,st=(L-.16)/n;for(let i=0;i<=n;i++)b.box(.075,.62+.05*((i*5+s)%3)/2,.075,C.wd2,-L/2+.08+i*st,-.02,-.1,(i%3)*.2,[1.12,.92,.72],.02);
-  for(let r=0;r<5;r++){const P=[];for(let i=0;i<=n*2;i++)P.push(new THREE.Vector3(-L/2+.06+i*(L-.12)/(n*2),.07+r*.1+.008*Math.sin(i*2.1+r*3+s),-.1+(i%2?0:((i/2+r)%2?.062:-.062))));b.g(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),n*4,.05,5,false),C.wd,0,0,0,0,0,0,1,1,1,WEIDE[(r+s)%3])}}
+ /* 3: niedriger Lattenzaun in Weiß mit grünen Pfosten, vorn steht die Gießkanne */
+ const WEISS=[1.04,1.02,.96],GRUEN=[.34,.6,.4];
+ function latten(b,C,L,s){for(const y of[.15,.34])b.boxC(L-.1,.055,.04,C.wh,0,y,-.13,0,0,0,WEISS.map(v=>v*.93),.01);const n=Math.max(4,Math.round((L-.3)/.215)),q=(L-.3)/n;
+  for(let i=0;i<n;i++){const x=-L/2+.15+(i+.5)*q,v=.95+.025*((i*3+s)%3),f=WEISS.map(k=>k*v);b.boxC(.125,.4,.035,C.wh,x,.24,-.09,0,0,0,f,.012);b.g(new THREE.CylinderGeometry(0,.0885,.07,4,1),C.wh,x,.475,-.09,0,PI/4,0,1,1,.28,f)}}
+ function pfosten(B,C,x,z,h=.6){B.box(.17,h,.17,C.sn,x,0,z,0,GRUEN,.02);B.box(.22,.04,.22,C.sn,x,h,z,0,GRUEN.map(v=>v*1.25),.012);B.orb(.075,C.sn,x,h+.1,z,1,1,1,GRUEN.map(v=>v*1.25),12)}
  function kanne(b,C){const Z=[1.25,1.35,1.5];b.cyl(.15,.17,.3,C.sn,0,0,0,14,Z);b.cyl(.155,.155,.025,C.sn,0,.29,0,14,Z.map(v=>v*.8));b.cylC(.022,.034,.42,C.sn,.27,.25,0,0,0,-.85,8,Z);b.cylC(.075,.03,.07,C.sn,.44,.4,0,0,0,-.85,10,Z);b.g(new THREE.TorusGeometry(.15,.017,6,18,PI),C.sn,-.02,.29,0,0,0,.25,1,1.05,1,Z);b.g(new THREE.TorusGeometry(.11,.016,6,14,PI),C.sn,-.16,.17,0,0,0,PI/2,1,1,1,Z)}
- function stroh(B,C,w,d,k,n){for(let r=0;r<4;r++){const x=(-1.2+r*.8)*k;B.boxC(.27*k,.03,d-.85,C.wd,x,.3,0,0,0,0,[1.05,.95,.66],.01);for(let i=0;i<n;i++)B.boxC(.028,.022,.34+.05*(i%4),i%3?C.st:C.wh,x+(((i*.618+r*.3)%1)-.5)*.44*k,.325+.009*(i%4),((i+.5)/n-.5)*(d-.8),.06*(i%3-1),(i*2.4+r*1.7)%3.1,0,[[.98,.88,.6],[.95,.9,.66],[1.02,1,.84]][i%3])}}
- function s3(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,3,.26,.36);stroh(B,C,w,d,k,26);seiten(B,w,d,(b,L,s)=>geflecht(b,C,L,s));
-  B.sub(-w/2+.42,0,d/2+.16,-.5,b=>kanne(b,C));schild(B,C,w/2-.35,d/2+.1,mk)}
+ function s3(X,w,d,k,mk,h){const{C,tufts}=h,B=X.B;erde(B,C,w,d,k,3,.26,.3);seiten(B,w,d,(b,L,s)=>latten(b,C,L,s));
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pfosten(B,C,a*(w/2-.1),b*(d/2-.1));for(const a of[-1,1]){pfosten(B,C,0,a*(d/2-.1),.54);pfosten(B,C,a*(w/2-.1),0,.54)}
+  tufts(B,-w/2+.2,w/2-.9,d/2+.02,d/2+.14,6,7,.16,.26);B.sub(-w/2+.42,0,d/2+.22,-.5,b=>kanne(b,C));schild(B,C,w/2-.5,d/2+.12,mk)}
 
  /* 4: Feldsteinmauer, in den Ecken Blumen, hinten steht eine Vogelscheuche */
  function steine(b,C,L,s){for(let j=0;j<2;j++){const n=j?11:10;for(let i=0;i<n;i++){const v=.84+.07*((i*7+j*3+s*5)%6),f=[[v*1.04,v,v*.9],[v,v*.98,v*.98],[v*1.1,v*.98,v*.82]][(i+j+s)%3],q=L/n;b.orb(.24,C.sn,-L/2+(i+.5)*q,.13+j*.22+.012*(i%3),-.13+.012*((i*3)%3),q*2.2,j?.52:.62,.66,f,9)}}}
@@ -61,12 +63,13 @@ const FELD=(()=>{
  function bau(X,w,d,crop,st,h){const mk=h.CROP_MARK[crop];[s1,s2,s3,s4,s5][Math.max(1,Math.min(5,st||1))-1](X,w,d,w/4.4,mk,h);X.h=1;h.xR(X,0,0,w,d);h.xDirt(X,0,0,w+.8,d+.8,.5,.7);h.xAO(X,0,0,w+.3,d+.3,.35,.5)}
 
  /* AUSBAU: Zwei Seiten bekommen schon die neue Umrandung, daneben liegt das Material, an den anderen Seiten ist abgesteckt */
- function baustelle(B,n,w,d,h){const{C,stamm,pflock,wimpelSeil}=h,NEU=[null,null,brett,geflecht,steine,klinker][n],hw=w/2,hd=d/2;if(!NEU)return;
+ function baustelle(B,n,w,d,h){const{C,stamm,pflock,wimpelSeil}=h,NEU=[null,null,brett,latten,steine,klinker][n],hw=w/2,hd=d/2;if(!NEU)return;
   // etwas größer als die alte Umrandung, damit das Neue sie verdeckt
   B.sub(0,0,0,0,b=>seiten(b,w+.24,d+.24,(q,L,s)=>NEU(q,C,L*(s===1?.55:1),s),[2,3]));
   for(const[a,z,c,e]of[[hw+.14,hd+.14,-hw-.14,hd+.14],[hw+.14,hd+.14,hw+.14,-hd*.2]]){pflock(B,a,z,1);pflock(B,c,e,1);wimpelSeil(B,a,z,c,e,.62)}
   if(n===2)for(let i=0;i<7;i++)B.boxC(1.9,.075,.2,C.wd,-.5+.03*(i%3),.06+(i/3|0)*.085,hd+.5+(i%3)*.22,0,.03*(i%2),0,[1.2,1.04,.82],.01);
-  else if(n===3){for(let i=0;i<15;i++)B.cylC(.024,.034,1.7+.1*(i%3),C.wd,-.55+.05*(i%4),.08+(i/5|0)*.06,hd+.5+(i%5)*.066,0,.04*(i%3-1),PI/2,6,WEIDE[i%3]);for(const x of[-1,-.1])B.g(new THREE.TorusGeometry(.17,.018,6,14),C.st,x,.13,hd+.63,0,PI/2,0,1,.75,1,[.9,.75,.42]);for(let i=0;i<5;i++)B.boxC(.07,.07,.62,C.wd2,.95+.1*(i%3),.05+(i/3|0)*.08,hd+.62,0,.06*i,0,HOLZ,.01)}
+  else if(n===3){for(let i=0;i<10;i++)B.boxC(.62,.045,.13,C.wh,-.95+(i%5)*.03,.05+(i/5|0)*.05,hd+.45+(i%5)*.15,0,.04*(i%3-1),0,WEISS,.01);for(let i=0;i<3;i++)B.boxC(1.5,.05,.06,C.wh,.35,.05+i*.052,hd+.55,0,.03*(i-1),0,WEISS.map(v=>v*.93),.01);
+   for(let i=0;i<3;i++)B.boxC(.6,.15,.15,C.sn,.2+(i%2)*.1,.09+(i/2|0)*.15,hd+.85+(i%2)*.17,0,.08*i,0,GRUEN,.015);B.cyl(.13,.12,.2,C.sn,1.05,0,hd+1,14,[1.2,1.2,1.24]);B.cyl(.115,.115,.012,C.sn,1.05,.196,hd+1,14,GRUEN.map(v=>v*1.3));B.boxC(.05,.03,.26,C.wd,1.05,.225,hd+1.02,0,.6,0,1.2,.01)}
   else if(n===4)for(let i=0;i<13;i++){const u=i<8?0:i<12?1:2,j=i-(u?u===1?8:12:0);B.orb(.19+.03*(i%3),C.sn,-.95+(j%4)*.36+u*.18+(i<8&&i>3?.1:0),.13+u*.2,hd+.55+(u?u*.12:(j/4|0)*.32),1.15,.75,1,[1-.05*(i%3),.97-.05*(i%3),.88],9)}
   else{for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let q=0;q<2;q++)if(j<3||i<2)B.boxC(.38,.12,.19,C.br,-1+i*.4,.07+j*.125,hd+.5+q*.21,0,0,0,[.76+.05*((i+j*2+q)%4),.9,.86],.01);for(let i=0;i<3;i++)B.boxC(.7,.085,.36,C.sn,.95,.06+i*.1,hd+.6,0,.05*i,0,SAND,.025);B.cylC(.032,.032,1.6,C.st,0,.05,hd+1.02,0,.04,PI/2,8,KUPFER);B.cylC(.032,.032,1.6,C.st,.05,.05,hd+1.1,0,-.02,PI/2,8,KUPFER)}
   // Schubkarre-Ersatz: Spaten steckt neben dem Material

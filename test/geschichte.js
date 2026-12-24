@@ -1,0 +1,60 @@
+// Prüft die Geschichte im Neuen Anfang (Level 2 bis 11). Baukasten wie in game_logic.js
+// Logik-Test für GAME ohne Browser: node test/game_logic.js
+// Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const R=path.join(__dirname,'..');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
+const FAKE=`
+const WORLD={anchor:()=>null,feldRand:()=>null};
+const FORST={sekunden:o=>o&&({pilze:3.6,holz:3.75,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6})[o.type]||null,stehplatz:()=>null,start:()=>{},vertrauen:()=>0};
+const CHARS=(()=>{const C={area:'hof',x:-4,z:-7.5,virt:true,goes:0,dos:0,log:[]};
+ const tick=()=>new Promise(r=>setImmediate(r));
+ C.avatarGo=async(a,x,z)=>{C.goes++;const d=Math.hypot(x-C.x,z-C.z);if(C.virt)CORE.offset+=d/3.5*1000;C.x=x;C.z=z;C.log.push('go '+a+' '+x.toFixed(1)+','+z.toFixed(1));await tick();return true};
+ C.avatarTravel=async to=>{const t=LAYOUT.travel.find(t=>t.from===C.area&&t.to===to);if(!t)return false;await C.avatarGo(C.area,t.at[0],t.at[1]);
+  CORE.emit('travel',{to});if(C.virt)CORE.offset+=800;C.area=to;C.x=t.arrive[0];C.z=t.arrive[1];C.log.push('reise '+to);await tick();return true};
+ C.hammerPlatz=()=>null;C.hammerZurueck=async()=>true;
+ C.avatarDo=async(anim,s)=>{C.dos++;if(C.virt)CORE.offset+=s*1000;C.log.push('do '+anim);await tick();return true};C.arbeitsPlatz=()=>null;C.taktDauer=(a,n)=>n;
+ C.avatarPos=()=>({area:C.area,x:C.x,z:C.z});C.npcPos=()=>null;return C})();`;
+function makeStore(){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},_m:m}}
+// futter.js legt beim Laden Farben und Vektoren an, gezeichnet wird hier nichts
+const NIX=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:NIX,construct:()=>NIX,apply:()=>NIX,set:()=>true});
+function boot(store,extra,noStory){
+ const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
+ vm.createContext(ctx);
+ const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* FUTTER:)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH})',ctx)}
+let fails=0,oks=0;
+const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const r1=v=>Math.round(v*10)/10;
+async function drain(E){const t0=Date.now();while(E.GAME.queue.length&&Date.now()-t0<8000){await new Promise(r=>setImmediate(r));E.GAME.update(.6)}E.GAME.update(.6)}
+function adv(E,sec){E.CORE.offset+=sec*1000;E.GAME.update(.6)}
+function rec(E){const ev={};for(const k of['toast','levelup','float','dialog','gift','fish:start','stall:sold','obj','objs','orders','npcs','daily','queue','job:start','job:done','panel','inv','coins','energy','xp','tip','area','scene','story','sleep','project','town','mayor','invest','election'])
+ E.CORE.on(k,d=>{(ev[k]=ev[k]||[]).push(d)});return ev}
+const toH=(E,h)=>{const t=E.CORE.time();E.CORE.offset+=((h-t.h+24)%24)*60000;E.GAME.update(.6)};
+function buyAt(E,key,rot,fin){const s=E.GAME.findSpot(key,null,null,rot||0);if(!s)return{ok:false,msg:'kein Platz'};const r=E.GAME.buy(key,s.x,s.z,s.rot);if(r.ok&&fin!==false)E.GAME.dev.finishBuild();return r}
+async function wood(E,n){if(E.CHARS.area!=='wald'){E.GAME.enqueue('weg:hof-wald','reisen');await drain(E)}
+ for(let i=0;i<20&&(E.GAME.inv().holz||0)<n;i++){E.GAME.dev.ripeAll();for(const id of['holz1','holz2'])E.GAME.enqueue(id,'ernten',{silent:true});await drain(E)}
+ E.GAME.enqueue('weg:wald-hof','reisen');await drain(E)}
+async function harvestAll(E,crop){E.GAME.dev.sowAll(crop||'weizen');E.GAME.dev.ripeAll();for(const o of E.GAME.objects())if(o.type==='feld'&&o.state==='ok')E.GAME.enqueue(o.id,'ernten',{silent:true});await drain(E)}
+async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6);const o=G.story().open;if(o){if(log)console.log('    Szene:',o);G.sceneDone(o)}await sleep(2)}}
+
+(async()=>{
+ // Neue Geschichte „Nur übers Wochenende“: Level 2 bis 10 laufen in der richtigen Reihenfolge durch, und jeder kommt erst, wenn er dran ist
+ {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,s=G.S;s.tut={i:999,p:null,v:3};G.update(.6);const folge=[],da={},FI={dorf:'dorf',angeln:'angeln',backen:'backen',verkauf:'stand',hund:'hund'};let leer=0,alt='';
+  const kennt=()=>{for(const n of G.npcs())if(!n.fremd&&!da[n.id])da[n.id]=[s.lv,folge[folge.length-1]||'']};
+  // höchstens einmal je Level versuchen, sonst dreht sich der Prüflauf im Kreis
+  const versucht={},kauf=k=>{if(versucht[k+s.lv])return;versucht[k+s.lv]=1;s.coins=9999;s.inv={holz:40,stein:20};const r=buyAt(E1,k);if(!r||!r.ok)console.log('    nicht gekauft (Level '+s.lv+'):',k,r&&r.msg)};
+  const tun=g=>{for(const k in g||{}){const v=g[k];if(k==='seit'||k==='count')for(const x in v)s.stats[x]=(s.stats[x]||0)+v[x];else if(k==='repaired'){s.obj[v]=s.obj[v]||{};G.dev.repairAll()}else if(k==='bought')kauf(v);
+    else if(k==='tiere'){let o=G.objects().find(q=>q.type===v);if(!o){kauf(v);o=G.objects().find(q=>q.type===v)}s.coins=9999;G.buyTier({huehner:'t_huhn',schweine:'t_schwein',kuehe:'t_kuh'}[v],o.id)}else if(k==='weg')s.wild.weg.push(v);else if(k==='project')s.proj[v]={...(s.proj[v]||{}),st:'done'};else if(k==='first'){for(const x of[v,FI[v]])s.stats[x]=(s.stats[x]||0)+1;if(v==='hund'&&!s.hund)G.hund({k:'dackel',s:'m',n:'Test'})}}};
+  const lauf=async()=>{for(let i=0;i<400&&leer<14;i++){while(E1.CORE.time().h<9||E1.CORE.time().h>18)E1.CORE.offset+=60e3;G.update(.6);await sleep(1);const o=G.story().open;if(o){folge.push(o);kennt();G.sceneDone(o);leer=0;continue}const tk=s.story.task;if(tk&&!tk.done&&!(tk.goal.bought&&versucht[tk.goal.bought+s.lv]&&!G.objects().some(o=>o.key===tk.goal.bought||o.type===tk.goal.bought))){tun(tk.goal);leer=tk.scene===alt?leer+1:0;alt=tk.scene}else if(++leer===6)E1.CORE.offset+=150e3;for(const q of folge){const sc=E1.STORY.scenes.find(x=>x.id===q);if(sc&&sc.side&&sc.task&&!sc._ok){sc._ok=1;tun(sc.task.goal);leer=0}}
+    if(process.env.SPUR&&i%20===0)console.log(i,s.lv,o,JSON.stringify(tk))}};
+  for(let l=1;l<=11;l++){if(l>1)G.dev.setLevel(l);leer=0;await lauf()}
+  // Niemand redet, bevor man ihn kennengelernt hat
+  const erst=E1.STORY.kennt,zuFrueh=[];folge.forEach((q,i)=>{const sc=E1.STORY.scenes.find(x=>x.id===q);for(const l of sc&&(sc.linesWild||sc.lines)||[])if(erst[l.who]&&folge.indexOf(erst[l.who])>i)zuFrueh.push(q+':'+l.who)});ok(!zuFrueh.length,'niemand redet zu früh'+(zuFrueh.length?': '+zuFrueh.join(' '):''));
+  const pos=x=>folge.indexOf(x),soll=['n2_zettel','n2_stumpf','n2_stall','n2_huehner','n3_bruecke','n3_haelt','n3_forellen','n3_platz','n3_still','n4_weizen','n4_klappe','n4_mehl','n4_verkehr','n5_jaulen','n5_bleibt','n5_mauern','n6_broetchen','n6_glas','n7_speck','n8_linde','n8_stuhl','n10_schild','k6_ruecktritt'];
+  ok(soll.every((x,i)=>pos(x)>=0&&(!i||pos(x)>pos(soll[i-1]))),'Geschichte bis Level 11 in der richtigen Reihenfolge ('+folge.length+' Szenen)'+(soll.every(x=>pos(x)>=0)?'':', fehlt: '+soll.filter(x=>pos(x)<0)));if(process.env.SPUR)console.log(folge.join(' '));
+  ok(da.jupp[0]===3&&da.aenne[0]===4&&da.marlies[0]===6&&da.alfons[0]===10,'kennengelernt: '+Object.entries(da).map(([k,v])=>k+' Level '+v[0]).join(', '))}
+
+ console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

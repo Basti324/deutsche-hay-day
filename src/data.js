@@ -80,7 +80,7 @@ const DATA=(()=>{
   rathaus:{kind:'info',name:'Rathaus',sub:'Backstein, Uhrturm und viele Akten'},
   baeckerei:{kind:'info',name:'Bäckerei Hölscher',sub:'Änne wohnt über der Backstube',panel:'projekt'},
   kneipe:{kind:'info',name:'Gasthaus „Zur Linde“',sub:'Jupps Dorfkneipe unter der alten Linde',panel:'projekt'},
-  schule:{kind:'info',name:'Schule',sub:'Grundschule mit Lehrerwohnung – hier wohnt Marlies'},
+  schule:{kind:'info',name:'Schule',sub:'Grundschule mit Lehrerwohnung – hier wohnt Sabine'},
   haus_alfons:{kind:'info',name:'Haus Tenbrink',sub:'Hier wohnt Alfons – mit Tomaten am Haus'},
   schuetzenplatz:{kind:'info',name:'Schützenplatz',sub:'Hier stand früher das Festzelt'},
   angel:{act:'angeln',kind:'angel',name:'Angelsteg',item:'fisch',energy:2,xp:4,verb:'angeln',done:'geangelt',anim:'angeln',sec:1.6,double:[0,.1,.2,.3,.45],
@@ -128,9 +128,9 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
-  // Hier hält Hinnerk mit der Großlieferung
+  // Hier hält Hubert mit der Großlieferung
   ladestelle:{lv:9,taler:350,items:{holz:12,stein:10},energy:4,time:300,xp:35,
-   ruin:'Hier hat früher der Landhandel gehalten. Repariert kommt Hinnerk wieder mit seinem Trecker vorbei.',bau:'Die Ladestelle bekommt neue Balken und ein neues Dach',done:'Die Ladestelle steht wieder! Hinnerk ist schon unterwegs.'},
+   ruin:'Hier hat früher der Landhandel gehalten. Repariert kommt Hubert wieder mit seinem Trecker vorbei.',bau:'Die Ladestelle bekommt neue Balken und ein neues Dach',done:'Die Ladestelle steht wieder! Hubert ist schon unterwegs.'},
   hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
    ruin:'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.',bau:'Die Hundehütte wird gezimmert',done:'Die Hundehütte ist fertig!'},
   // Nur auf dem verlassenen Hof (Kosten und Level sind ein Vorschlag vom 23.12.2026). Brunnen: nur Steine und Holz
@@ -253,13 +253,13 @@ const DATA=(()=>{
     ['Ich bin der Jupp. Mir gehört die Dorfkneipe „Zur Linde“.','Grünkohl mit Mettwurst – dafür kommen die Leute von weit her.',
      'Wenn du Forellen fängst, sach Bescheid. Die brat ich in Butter.','Im Münsterland regnet et, oder die Glocken läuten. Und wenn beides, is Sonntag!'],
     ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
-     'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Marlies hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
+     'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
     ['Bei mir is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
      'Auf der Karte steht getz „Forelle vom Hövelkamp“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
    order:['Die Küche braucht {items}. Steht am Brett, sei so gut.'],
    gift:{liked:['{item}! Da wird heut Abend gekocht. Danke, Kumpel!','Hömma, {item}! Du kennst mich aber gut.'],ok:['Na, dat is ja nett. Danke!','Für mich? Da sach ich nicht nein.']},
    notes:['Für die Kneipenküche','Fürs Schützenfest-Essen','Für den Stammtisch am Freitag','Für das Mittagsgericht']},
-  {id:'marlies',name:'Marlies',full:'Marlies Kemper',role:'Lehrerin',family:'Familie Kemper',home:'west',
+  {id:'marlies',name:'Sabine',full:'Sabine Kemper',role:'Lehrerin',family:'Familie Kemper',home:'west',
    about:'Unterrichtet an der Grundschule und will alles ganz genau wissen.',likes:['brombeeren','haselnuss','apfelkuchen','kirschen'],thanks:{brombeeren:3},
    plan:[[0,'west','weg','Schläft'],[7,'west','weg','Unterrichtet in der Schule'],[12,'bank2','sitzen','Korrigiert Hefte auf der Bank'],[14,'bildstock','stehen','Liest am Bildstock'],
     [16,'brett','lesen','Liest das Auftragsbrett'],[17,'bach','stehen','Spaziert am Bach entlang'],[19,'kunde','stehen','Kauft am Hofstand ein'],
@@ -350,8 +350,8 @@ const DATA=(()=>{
   popular:{markt:{aenne:3,alfons:1},spielplatz:{marlies:3,aenne:1},laternen:{jupp:3,marlies:1},schuetzenplatz:{jupp:3,alfons:3,heinz:1},
    strasse_dorf:{alfons:2,heinz:1},strasse_hof:{heinz:2,jupp:1},bus:{marlies:2,aenne:2},g_auftraege:{heinz:2},g_markt:{aenne:1,jupp:1},
    g_brot:{aenne:3},g_freunde:{marlies:2,heinz:1,alfons:1},g_feld:{heinz:3}},
-  rivals:[{id:'gisela',name:'Gisela Vornholt',role:'Landfrau und Sparfüchsin',base:2.4,effect:'Die Gemeindekasse bleibt zu – Gisela spart.'},
-   {id:'ludger',name:'Ludger Averbeck',role:'Bauunternehmer mit großen Sprüchen',base:2.2,effect:'Ludger baut erst mal sein eigenes Lager – Investitionen ruhen.'}],
+  rivals:[{id:'gisela',name:'Renate Vornholt',role:'Landfrau und Sparfüchsin',base:2.4,effect:'Die Gemeindekasse bleibt zu – Renate spart.'},
+   {id:'ludger',name:'Jürgen Averbeck',role:'Bauunternehmer mit großen Sprüchen',base:2.2,effect:'Jürgen baut erst mal sein eigenes Lager – Investitionen ruhen.'}],
   // Wirkung der Investitionen: trust = Vertrauen für alle, sell = Verkaufszeit-Faktor, slots = weitere Verkaufsplätze, price = Preisaufschlag, orders = Wartezeit-Faktor neuer Aufträge, pay = Lohn-Faktor
   investEffect:{strasse_dorf:{trust:1},strasse_hof:{sell:.7},laternen:{trust:1},markt:{slots:3,price:1.2},bus:{orders:.5,pay:1.1},spielplatz:{trust:2},schuetzenplatz:{}}};
  // Tagesplan-Korrekturen (Spielsysteme): Wechsel Hof ↔ Dorf höchstens zweimal am Tag; überschreibt die Pläne aus STORY.npcPatch

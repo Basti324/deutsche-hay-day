@@ -1,12 +1,12 @@
 /* ===== GROSS: Die Großlieferung =====
-   Unten an der Landstraße steht eine verfallene Ladestelle. Ist sie repariert, hält dort Hinnerk vom Landhandel mit Trecker und Anhänger, also vor dem Hof und nicht darauf.
+   Unten an der Landstraße steht eine verfallene Ladestelle. Ist sie repariert, hält dort Hubert vom Landhandel mit Trecker und Anhänger, also vor dem Hof und nicht darauf.
    Auf dem Anhänger stehen neun leere Kisten. Jede volle Kiste bringt sofort Taler und Erfahrung, alle neun zusammen dazu eine Zugabe. Regeln: game.js (gross…), Fenster: ui.js (WINS.gross). */
 const GROSS=(()=>{
  const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const HALT=16.6,BZ=37.5,HER=15,WEG=20,HOLZ=[1.35,1.2,1],HELL=[1.12,1.02,.86];
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let K=null,C=null,D=null,V=null,uhr=0,tuck=0;
- const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hinnerk vom Anhänger bis auf den Sitz
+ const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hubert vom Anhänger bis auf den Sitz
 
  /* ---------- HALTEBUCHT ---------- */
  const frei=(x,z)=>x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
@@ -104,7 +104,7 @@ const GROSS=(()=>{
  const platz=i=>{const r=Math.floor(i/3);return[1.35-(i%3)*1.35,.96+.24*(2-r),.72-r*.72]};   // Kiste 0 steht im Bild oben links
 
  /* ---------- HINNERK LÄDT AUF ----------
-    Steht der Trecker, steigt Hinnerk ab, geht hinter den Anhänger und winkt. Volle Kisten stapeln sich neben ihm, und sobald man wieder auf den Hof schaut,
+    Steht der Trecker, steigt Hubert ab, geht hinter den Anhänger und winkt. Volle Kisten stapeln sich neben ihm, und sobald man wieder auf den Hof schaut,
     wirft er sie eine nach der anderen auf den Anhänger. Sind alle neun oben, freut er sich. Bevor es losgeht, läuft er zurück und klettert auf den Sitz. */
  const PLATZ=[24.35,37.35],STAPEL=[25.75,37.5],VORN=39.1,HI={m:'neu',t:0,x:0,z:0,y:0,yaw:0,v:0,act:null,at:null,weg:[],gruss:0,nah:0},LAD={Q:[],F:null,imp:0,fest:0};
  const sitz=()=>{const r=V.G.rotation.y;return[V.G.position.x-1.02*Math.cos(r),V.G.position.z+1.02*Math.sin(r)]};
@@ -162,7 +162,7 @@ const GROSS=(()=>{
   if(V.f0===1&&!jetzt.f){V.ni=1;V.nt=0;sv+=.5;for(const q of[-1,1])CHARS.staub(x+.6,z+q*.9,.3,6,'erde',.1);laut('hupe')}else if(V.f0===0&&jetzt.f){V.ni=-1;V.nt=0;laut('hupe');sv-=.35;for(let i=0;i<5;i++)rauch(x-.95,2.5+i*.1,z,.3,0,1.5)}V.f0=jetzt.f;if(V.ni){V.nt+=dt;if(V.nt>1.6)V.ni=0}const nick=V.ni?V.ni*Math.exp(-3.2*V.nt)*Math.cos(V.nt*9.5):0;
   V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.G.rotation.z=-.045*nick;LAD.imp=Math.max(0,LAD.imp-dt*2.6);const fed=LAD.imp?Math.sin(LAD.imp*PI*2)*LAD.imp:0;V.A.position.set(hx+qx*3.25-.09*Math.max(0,nick),rue*.5+.035*fed,hz+qz*3.25);V.A.rotation.z=.02*nick+.012*fed;V.A.rotation.y=Math.atan2(qz,-qx);
   if(V.x0!=null){const w=Math.abs(x-V.x0);for(const[o,r]of V.R)o.rotation.z-=w/r}V.x0=x;
-  // Was gerade voll geworden ist, steht erst neben Hinnerk und wird von ihm aufgeladen
+  // Was gerade voll geworden ist, steht erst neben Hubert und wird von ihm aufgeladen
   const KI=jetzt.s.kisten;if(V.nr!==jetzt.s.nr||!V.ok||jetzt.f||jetzt.s.st!=='da'){V.nr=jetzt.s.nr;V.ok=KI.map(c=>c.ok)}else KI.forEach((c,i)=>{if(c.ok&&!V.ok[i]){V.ok[i]=1;if(HI.m!=='neu')kisteNeu(i,c.k);if(KI.every(q=>q.ok))LAD.fest=1}});
   CHARS.hinnerk(V,dt,hinn(dt));if(HI.m!=='sitz'&&HI.m!=='ab')CHARS.ausWeg(HI.x,HI.z,.8);
   // Ladung: volle Kisten zeigen ihre Ware, frisch gelandete federn kurz
