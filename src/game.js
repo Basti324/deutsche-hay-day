@@ -527,7 +527,7 @@ const GAME=(()=>{
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
   if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.25);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
   if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}}
-  const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
+  const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt

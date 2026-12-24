@@ -1143,7 +1143,7 @@ diffuseColor.rgb*=col;`);
    if(L>=2){lantern(B,1.78,1.55,fz+.3);B.box(.08,.08,.34,C.dk,1.78,2.06,fz+.18);X.fx.lamps.push({x:1.78,y:1.7,z:fz+.4})}for(const q of[-1,1])if(L<5||q>0)B.sub(q*(w/2+.02),0,0,q*Math.PI/2,b=>win(b,0,1.96,.02,.72,.72,{box:L>=4}));if(L>=5)ofenAnbau(X,w,fz);B.sub(0,0,-fz,Math.PI,b=>win(b,1.25,1.95,.02,.6,.62,{}));
    // Holzstapel links, Brotschieber, Mehlsäcke, Tisch mit Broten
    if(L<5)for(let r=0;r<(L===1?2:4);r++)for(let i=0;i<5-r;i++)B.cylC(.125,.13,.95,C.wd,-w/2-.62,.13+r*.22,-1.25+i*.26+r*.13,Math.PI/2,Math.PI/2,0,8,[[1.05,.95,.8],[.95,.84,.7]][(r+i)%2]);if(L<5)for(const z of[-1.42,-.05])B.box(.1,L===1?.55:1.05,.1,C.wd2,-w/2-.62,0,z,0,1);
-   B.cylC(.025,.025,2.1,C.wd,ox-1.06,1.05,fz+.34,-.12,0,.05,6,1.1);B.boxC(.34,.42,.03,C.wd,ox-1.12,2.14,fz+.21,-.12,0,.05,1.15,.02);
+   if(!TUN.an()){B.cylC(.025,.025,2.1,C.wd,ox-1.06,1.05,fz+.34,-.12,0,.05,6,1.1);B.boxC(.34,.42,.03,C.wd,ox-1.12,2.14,fz+.21,-.12,0,.05,1.15,.02)}   // sonst nimmt die Figur ihn von der Wand (tun.js)
    if(L>=2)for(let i=0;i<2;i++){B.blob(.3,C.wh,1.85+i*.42,.3,fz+.5+i*.12,.8,1.05,.7,[1,.95,.82],.12,i+3,2);B.orb(.1,C.wh,1.85+i*.42,.66,fz+.5+i*.12,1,.7,1,[.98,.9,.75],7)}
    // Tischchen mit frischem Brot, Kräuterbunde unter dem Vordach, Pflaster vor Ofen und Tür
    if(L>=4)B.sub(-w/2-.55-(L>=5?.15:0),0,fz+.12+(L>=5?.5:0),.1,b=>{for(const q of[-1,1])for(const u of[-1,1])b.box(.07,.68,.07,C.wd2,q*.36,0,u*.2,0,1.05,.02);b.box(.92,.06,.58,C.wd,0,.68,0,0,1.1,.02);b.box(.5,.02,.62,C.wh,0,.735,0,0,TI.cream,.008);for(const u of[-1,1])b.box(.5,.16,.015,C.wh,0,.59,u*.31,0,TI.cream,.005);for(const u of[-1,1])b.box(.5,.03,.018,C.rd,0,.62,u*.313,0,1,.005);laib(b,-.2,.75,.1,1);laib(b,.14,.75,.12,.9,1);laib(b,.12,.75,-.12,1,1);laib(b,-.2,.75,-.14,.85);laib(b,-.03,.9,0,.9)});
@@ -2649,7 +2649,7 @@ diffuseColor.rgb*=col;`);
    else if(TUN.an()&&PEN[o.type]){if(fx)TUN.zeig(o,v,fx)}   // Tor, Eier im Legenest, Räucherkammer
    else if(o.type==='huehner'){if(!fx||!fx.eggs)continue;const n=Math.min(6,(v.ready|0));for(let i=0;i<n&&i<fx.eggs.length;i++)dPush('ei',fx.eggs[i][0],fx.eggs[i][1],fx.eggs[i][2],i,1)}
    else if(o.type==='ofen'){ST.busy=!!v.busy&&o.state!=='ruine'&&o.state!=='bau';ST.ovenReady=!!v.ready;for(const s of D.smokeL||[])if(s.id===o.id&&s.busy)s.on=ST.busy;
-    if(v.ready&&fx&&fx.loaves)fx.loaves.forEach((p,i)=>dPush('brot',p[0],.83,p[1],i*.4,1))}
+    if(v.ready&&fx&&fx.loaves&&!TUN.an())fx.loaves.forEach((p,i)=>dPush('brot',p[0],.83,p[1],i*.4,1))}
    else if(o.type==='stand'){const sl=(v.slots||[]);if(fx&&fx.slots)for(let i=0;i<fx.slots.length&&i<sl.length;i++){const s=sl[i];if(!s||!s.item)continue;const p=fx.slots[i];
      dPush('kiste',p[0],p[1],p[2],angOf(o),1);dPush('ware',p[0],p[1],p[2],0,s.sold?.55:1,s.sold?.5:1,s.sold?0xf2c94c:(ITEM_COL[s.item]||0xcccccc))}}}
   for(const k in DYN){const d=DYN[k];d.m.count=d.n;d.m.visible=d.n>0;d.m.instanceMatrix.needsUpdate=true;if(d.m.instanceColor)d.m.instanceColor.needsUpdate=true;if(d.n){d.m.computeBoundingSphere();d.m.frustumCulled=true}}W.shDirty=true}
