@@ -7,7 +7,7 @@ Gehört nicht zum Spiel und wird nicht mitgebaut. Hier liegt, was für die Konze
 
 ## Bereit für den Testhof (25.12.2026)
 
-Diese drei Dateien liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
+Diese vier Dateien liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
 Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind Vorschläge, Bastian entscheidet.
 
 | Datei | Inhalt | Fahrplan |
@@ -15,10 +15,11 @@ Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind 
 | `muehlen.js` | Vier Gebäude für die zweite Mühle: `MUEHLEN.speicher`, `wasser`, `ross`, `trecker`, je Stufe 1 bis 3 | A27 |
 | `land.js` | Drei Grundstücke hinter dem Bach (`LAND.P` mit Grenzen, Level, Kosten), Fischerhütte und Bienenhaus als Ruine (0) und fertig (1), Boot, Tafel, Grenze mit Pflöcken | A22 |
 | `fische.js` | Zwölf Fische mit Ort, Level, Zeiten, Gewicht, Preis (`FISCHE.L`) und Zeichnung, auch als Schatten (`FISCHE.bild(k,{schatten:1})`) | A25 |
+| `deko.js` | Vier Deko-Sets, je drei Stücke: `DEKO.fruehling`, `sommer`, `herbst`, `winter` (Nummer 0 bis 2) | A21 |
 
 ### Aufruf
 
-Alle Gebäude zeichnen in einen Baukasten: `NAME.gebaeude(B,h,stufe)`. `B` ist ein `Bd()` und `h` der Baukasten aus `WKIT()` in `src/world.js`. Vorderseite ist +z, der Boden liegt bei y = 0.
+Alle Gebäude zeichnen in einen Baukasten: `NAME.gebaeude(B,h,stufe)`. `B` ist ein `Bd()` und `h` der Baukasten aus `WKIT()` in `src/world.js`. Vorderseite ist +z, der Boden liegt bei y = 0. Die Entwürfe brauchen zusätzlich diese Helfer aus `src/world.js`, die `WKIT()` noch nicht weitergibt: `THREE, TI, win, planks, lantern, kranz, tufts, pflaster, klinker, efeu, LAUB, flowers, bush, pflock, wimpelSeil`.
 
 ### Ins Spiel holen
 
