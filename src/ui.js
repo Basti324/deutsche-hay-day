@@ -508,7 +508,7 @@ const UI=(()=>{
   const title=npc&&String(c.title).includes(':')?((NPCN(CD.id.slice(4))||{}).name||c.title):c.title;
   let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>`+
    `<div class="cd-head"><div class="cd-ic ${rs==='ruine'?'ruin':''}">${npc?pt(c.portrait||CD.id):icon(c.icon||objIcon(CD.id))}</div><div class="cd-t"><h3 id="cd-title">${esc(title)}${rs==='ruine'?'<span class="rbadge">Ruine</span>':rs==='bau'?'<span class="rbadge bau">Im Bau</span>':stars}</h3>`+
-   `${c.sub?`<p class="cd-st mute" style="font-size:12.5px">${esc(c.sub)}</p>`:''}<p class="cd-st" id="cd-status">${esc(c.status||'')}</p></div></div>`;
+   `${c.sub?`<p class="cd-st mute" style="font-size:12.5px">${esc(c.sub)}</p>`:''}<p class="cd-st" id="cd-status">${esc(c.status||'')}</p>${c.wetter?`<p class="cd-we">${ic(c.wetter.icon)}${esc(c.wetter.text)}</p>`:''}</div></div>`;
   if(npc){const hs=+pick(c.hearts,0),mh=+pick(c.maxHearts,5);let hh='';for(let i=0;i<mh;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
    const V=c.vertrauen||{},pn=+pick(V.need,c.ptsNeed,0),pp=+pick(V.pts,c.pts,0);
    h+=`<div class="cd-rows"><div class="cd-row"><span>Freundschaft</span><div class="frd"><div class="hearts">${hh}</div>`+
@@ -592,7 +592,7 @@ const UI=(()=>{
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
   const items=toList(o.items),who=pick(o.from,o.npc);
   return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,zeugN:o.zeugN,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
-   coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
+   mehr:o.mehr||0,coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
    left:pick(o.left,o.until?Math.max(0,(o.until-CORE.now())/1000):undefined),can:pick(o.can,items.length&&items.every(([k,n])=>(inv[k]||0)>=n))}}
  WINS.orders=(a,st)=>{if(objState('brett')!=='ok'){const bau=objState('brett')==='bau';
    return{title:'Auftragsbrett',icon:ic('i-auftrag'),cls:'mid',body:ruinNote('brett',bau?'Das Auftragsbrett wird gerade gebaut.':'Das Auftragsbrett ist noch eine Ruine.',
@@ -603,7 +603,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc(((DATA.zeug||{})[o.zeug]||{}).name||'Werkzeug')} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
@@ -951,6 +951,7 @@ const UI=(()=>{
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
    body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
     `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
+    (W=>W?`<h4 class="lv-h">Das Wetter hilft mit</h4><div class="uw-h">${W.L.map(x=>`<div class="${x.k===W.jetzt?'an':''}">${ic(x.icon)}<span><b>${esc(x.titel)}${x.k===W.jetzt?'<em>jetzt</em>':''}</b>${esc(x.text)}</span></div>`).join('')}</div>`:'')(G('wetterListe'))+
     `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?`morgen beginnt der ${nx}`:`noch ${noch} ${noch===1?'Tag':'Tage'} bis zum ${nx}`}</small></h4>`+
     `<div class="uw-j">${SEAS.map((s,k)=>`<span class="${s}${k===i?' an':''}">${esc(CORE.SEASON_NAME[s])}</span>`).join('')}<i style="left:${pos}%"></i></div>`}};
  WINS.daily=()=>{const d=G('daily')||[];
