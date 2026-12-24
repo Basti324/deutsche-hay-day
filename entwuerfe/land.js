@@ -1,0 +1,46 @@
+/* ENTWURF, nicht im Spiel: Land hinter dem Bach (25.12.2026). Drei Grundstücke, jedes mit einer Ruine. Zahlen sind Vorschläge.
+   Heute bebaubar: rund 2960 Quadratmeter. Dazu kommen 630 + 430 + 440 = 1500, also etwa die Hälfte dazu. */
+const LAND=(()=>{const PI=Math.PI,TAU=PI*2,HELL=[1.2,1.05,.82],HOLZ=[1.04,.88,.66],DUNK=[.92,.86,.82],CREME=[1,.96,.86],ROT=[1,.94,.9],GRAU=[1.02,1,.98];
+ const P=[{id:'bachwiese',name:'Bachwiese',x0:-52,x1:-29.5,z0:8,z1:36,lv:8,taler:900,items:{holz:15},ruine:'muehle'},
+  {id:'teichwiese',name:'Teichwiese',x0:-52,x1:-29,z0:-22,z1:1,lv:12,taler:2200,items:{holz:25,stein:10},ruine:'fischerhuette'},
+  {id:'obstwiese',name:'Alte Obstwiese',x0:-52,x1:-29,z0:-45,z1:-24,lv:16,taler:4500,items:{holz:40,stein:25},ruine:'bienenhaus'}];
+ const wand=(B,h,w,d,H,y,t,t2=.93)=>{const{C}=h;for(let k=0;k<4;k++){const L=k%2?d:w,o=k%2?w/2:d/2,n=Math.round(L/.3);B.sub(0,0,0,k*PI/2,b=>{for(let i=0;i<n;i++)b.boxC(L/n-.012,H,.09,C.wd,-L/2+(i+.5)*L/n,y+H/2,o-.045,0,0,0,t.map(v=>v*(i%3?1:t2)*(i%2?1.03:.98)),.012)})}};
+ // Fischerhütte am Teich: kleines Holzhaus auf Pfählen mit Räucherofen und Steg. st 0 = Ruine, 1 = fertig
+ function fischerhuette(B,h,st=1){const{C,THREE,win,planks,lantern,gableZ,flowers,tufts}=h,w=3.6,d=3.2,H=2.2,y=.55;const G=st?HOLZ:[.86,.8,.78];
+  for(const x of[-1.6,0,1.6])for(const z of[-1.4,0,1.4,2.7])B.cyl(.12,.14,y+.1,C.wd2,x,-.05,z,9,st?1:[.85,.8,.78]);
+  for(let i=0;i<15;i++)if(st||![3,8,11,12].includes(i))B.boxC(4.1,.09,.29,C.wd,0,y,-1.75+i*.33,st?0:.03*((i*7)%3-1),st?0:.03*((i*5)%3-1),0,(st?HELL:[.9,.84,.82]).map(v=>v*(i%2?1:.92)),.02);
+  if(!st){wand(B,h,w,d*.0+3.2,1.1,y+.05,G,.86);for(let i=0;i<7;i++)B.boxC(.28,.5+.45*((i*3)%4)/3,.09,C.wd,-1.55+i*.5,y+1.35,-1.55,.02,0,.04*((i%3)-1),G,.012);for(const s of[-1,1])B.box(.16,2.5,.16,C.wd2,s*1.72,y,-1.52,0,[.85,.8,.78],.02);
+   B.boxC(3.9,.1,1.7,C.rf,-.4,y+1.15,-.3,.55,.12,.1,[.78,.72,.7],.03);for(let i=0;i<4;i++)B.boxC(3.7-.2*i,.08,.42,C.rf,-.45,y+1.02+i*.2,.35-i*.38,.55,.12,.1,[.72+.05*(i%2),.68,.66],.03);B.boxC(2.6,.14,.14,C.wd2,.9,y+.5,1.4,0,.5,.5,[.85,.8,.78],.02);
+   h.nettles&&0;tufts(B,-2.4,2.4,1.9,3.2,22,3,.4,.9);tufts(B,-2.6,-1.9,-1.6,1.6,12,6,.4,.9);h.bush(B,2.4,-1.2,.85,C.lf,h.LAUB(),3);
+   B.sub(-2.8,0,1.9,.5,b=>boot(b,h,0));return}
+  B.sub(0,y+.05,0,0,b=>{wand(b,h,w,d,H,0,[.5,.78,.86],.95);for(const a of[-1,1])for(const c of[-1,1])b.box(.18,H+.02,.18,C.wh,a*(w/2-.03),0,c*(d/2-.03),0,CREME,.02);
+   gableZ(b,0,H,0,w,d,1.55,C.wd,[.5,.78,.86],C.rf,ROT,.4,{barge:C.wh,wulst:.45});b.box(1.02,1.86,.1,C.wh,-.55,0,d/2,0,CREME,.02);planks(b,.84,1.74,.09,C.wd,-.55,.03,d/2+.05,4,HELL);b.orb(.04,C.dk,-.85,.9,d/2+.12);win(b,.85,1.32,d/2+.01,.62,.68,{box:1});b.sub(0,0,0,PI/2,q=>win(q,0,1.35,w/2,.7,.7,{shut:1}));b.sub(0,0,0,-PI/2,q=>win(q,0,1.35,w/2,.7,.7,{shut:1}));
+   // Holzfisch über der Tür, Rettungsring, Angeln an der Wand
+   b.blob(.2,C.wd,0,H+.62,d/2+.06,1.7,.85,.4,[1,.6,.42],.02,1,3);b.g(new THREE.ConeGeometry(.17,.24,4),C.wd,.38,H+.62,d/2+.06,0,0,PI/2,1,1,.35,[1,.6,.42]);b.orb(.03,C.dk,-.2,H+.66,d/2+.15);
+   for(let i=0;i<12;i++){const a=i/12*TAU;b.g(new THREE.SphereGeometry(.075,10,8),C.wh,.15+Math.cos(a)*.22,1.42+Math.sin(a)*.22,d/2+.06,0,0,0,1,1,.8,i%3?[1,1,1]:[1.1,.3,.25])}
+   lantern(b,-1.35,1.35,d/2+.14)});
+  for(const s of[-1,1]){B.box(.1,.95,.1,C.wd2,s*1.98,y,3,0,1.05,.02)}for(const z of[1.9,3])B.box(.1,.95,.1,C.wd2,-1.98,y,z,0,1.05,.02);B.boxC(.07,.07,1.3,C.wd,-1.98,y+.85,2.45,0,0,0,HELL,.02);
+  // Räucherofen rechts: gemauert, mit Schornstein und Forellen an der Stange
+  B.sub(2.75,0,.3,-.25,b=>{b.box(1.05,.95,.95,C.br,0,0,0,0,[.98,.92,.88],.03);h.klinker(b,1,.9,0,.02,.48,12,.45);b.box(1.15,.08,1.05,C.sn,0,.95,0,0,.95,.02);b.box(.78,1.25,.72,C.wd,0,1.02,-.05,0,[.8,.66,.55],.03);b.box(.56,.95,.05,C.wd,-.08,1.14,.33,0,HOLZ,.02);b.cyl(.1,.12,.7,C.dk,.12,2.25,-.1,12,1.2);b.cone(.2,.16,C.dk,.12,2.97,-.1,12);b.boxC(.42,.36,.06,C.dk,0,.36,.49,0,0,0,.7,.03);b.boxC(.3,.12,.04,C.st,0,.27,.515,0,0,0,[1.3,.65,.2],.02)});
+  B.sub(3.1,0,2,.15,b=>{for(const s of[-1,1])b.box(.09,1.45,.09,C.wd2,s*.7,0,0,0,1.05,.02);b.boxC(1.6,.06,.06,C.wd,0,1.4,0,0,0,0,HELL,.02);for(let i=0;i<5;i++)b.sub(-.52+i*.26,.98,0,0,q=>{q.blob(.09,C.st,0,.1,0,.75,2.1,.5,[1.05,.72,.35],.02,i,2);q.g(new THREE.ConeGeometry(.085,.13,4),C.st,0,-.13,0,0,0,0,1,1,.4,[.95,.6,.3]);q.cylC(.008,.008,.2,C.dk,0,.36,0,0,0,0,4)})});
+  B.sub(-2.9,0,2.3,.45,b=>boot(b,h,1));flowers(B,-1.4,1.6,3.4,3.9,9,4)}
+ function boot(b,h,st){const{C,THREE}=h,f=st?[.42,.72,.62]:[.82,.78,.76];const s=new THREE.Shape();s.moveTo(-1.25,0);s.quadraticCurveTo(-1.15,.55,-.2,.6);s.quadraticCurveTo(.85,.55,1.35,0);s.quadraticCurveTo(.85,-.55,-.2,-.6);s.quadraticCurveTo(-1.15,-.55,-1.25,0);for(let i=0;i<4;i++){const k=.78+i*.075,loch=new THREE.Path();loch.setFromPoints(s.getPoints(10).map(p=>p.clone().multiplyScalar((k-.07)/k)).reverse());const q=new THREE.Shape(s.getPoints(10).map(p=>p.clone().multiplyScalar(k)));if(i)q.holes.push(new THREE.Path(s.getPoints(10).map(p=>p.clone().multiplyScalar(k-.07)).reverse()));b.g(new THREE.ExtrudeGeometry(q,{depth:.13,bevelEnabled:false}).rotateX(-PI/2),C.wd,0,.06+i*.115,0,0,0,st?0:.05,1,1,1,(i===3?(st?CREME:f):f).map(v=>v*(i%2?1:.94)))}
+  for(const x of[-.55,.35])b.boxC(.26,.05,.98,C.wd,x,.42,0,0,0,0,st?HELL:f,.02);if(st)for(const s2 of[-1,1])b.cylC(.022,.022,1.7,C.wd,.1,.56,s2*.35,0,0,PI/2+.06,7,HELL);else h.tufts(b,-.8,.6,-.3,.3,8,3,.4,.7)}
+ // Bienenhaus: lange Reihe bunter Kästen unter einem Dach, dazu Strohkörbe
+ function bienenhaus(B,h,st=1){const{C,THREE,flowers,tufts,lantern,SEA}=h,w=4.6,d=1.7,H=2.25,F=[[.98,.78,.32],[.5,.74,.86],[.95,.52,.4],[.62,.78,.46],[.98,.93,.78]],G=st?HOLZ:[.86,.8,.78];
+  B.box(w+.2,.14,d+.2,C.sn,0,0,0,0,.86,.04);for(const s of[-1,0,1])for(const z of[-1,1])if(st||!(s===1&&z===1))B.box(.15,H+(z<0?.45:0),.15,C.wd2,s*(w/2-.1),.12,z*(d/2-.1),0,st?1.05:[.85,.8,.78],.025);
+  for(let i=0;i<Math.round(w/.3);i++)if(st||(i*5)%7>1)B.boxC(.285,st?2.35:1.2+.35*((i*3)%4),.07,C.wd,-w/2+.15+i*.3,(st?1.3:.72+.17*((i*3)%4)),-d/2+.05,0,0,st?0:.03*((i%3)-1),G.map(v=>v*(i%2?1:.92)),.012);
+  for(const y of[.5,1.3])B.boxC(w-.1,.09,1,C.wd,0,y,-.15,0,0,st||y<1?0:.12,st?HELL:G,.02);
+  for(let r=0;r<2;r++)for(let i=0;i<5;i++){if(!st&&(r===1&&i>1||i===3))continue;const x=-w/2+.55+i*.88,y=.55+r*.8,f=st?F[(i+r*2)%5]:[.8,.74,.72];B.sub(x,y,-.1,st?0:.12*((i%3)-1),b=>{b.box(.68,.56,.8,C.wh,0,0,0,0,f,.03);b.box(.74,.07,.88,C.wd,0,.56,.02,0,st?HELL:G,.02);b.boxC(.36,.055,.03,C.dk,0,.12,.41,0,0,0,.7);b.boxC(.46,.03,.16,C.wd,0,.07,.47,0,0,0,st?HELL:G);if(st)b.boxC(.13,.13,.02,C.wh,0,.36,.41,0,0,PI/4,CREME)})}
+  const an=Math.atan2(.45,d);if(st){for(let i=0;i<6;i++)B.boxC(w+.7,.1,.5,C.rf,0,H+.24+i*.1,d/2+.42-i*.42,an,0,0,ROT.map(v=>v*(i%2?1:.92)),.035);if(SEA==='winter')B.boxC(w+.6,.12,d+.7,C.wh,0,H+.62,-.12,an,0,0,[1.02,1.03,1.06],.05)}else{for(let i=0;i<3;i++)B.boxC(w-.8,.09,.46,C.rf,-.5,H+.05+i*.1-.35*(i===0),d/2-.1-i*.42,an+.1,0,-.09,[.74,.7,.68],.03);B.boxC(2.4,.09,.46,C.rf,1.2,.25,1.5,.1,.4,.05,[.74,.7,.68],.03)}
+  if(st){// Strohkörbe auf einer Bank, Imkerhut und Rauchkanne
+   B.sub(3.5,0,.35,-.35,b=>{b.box(1.6,.09,.55,C.wd,0,.5,0,0,HELL,.02);for(const s of[-1,1])b.box(.1,.5,.45,C.wd2,s*.62,0,0,0,1,.02);for(const s of[-1,1]){for(let i=0;i<6;i++){const r=.32*Math.sqrt(1-Math.pow(i/6.4,2));b.g(new THREE.TorusGeometry(r*.86,.06,8,22),C.st,s*.4,.62+i*.085,0,PI/2,0,0,1,1,1,[1.02,.86,.62].map(v=>v*(i%2?1:.93)))}b.boxC(.14,.08,.05,C.dk,s*.4,.63,.31,0,0,0,.7,.02)}});
+   B.cyl(.1,.12,.26,C.sn,-2.75,.0,.7,12,1.15);B.cone(.12,.16,C.sn,-2.75,.26,.7,12,1.15);for(let i=0;i<9;i++){const a=i*2.4,r=1.1+(i%3)*.5;B.orb(.055,C.st,-.6+Math.cos(a)*r*1.2,1.4+.3*Math.sin(i*1.7),1.2+Math.abs(Math.sin(a))*r*.5,1.5,1,1,[1.15,.82,.2],8);B.orb(.03,C.wh,-.6+Math.cos(a)*r*1.2,1.46+.3*Math.sin(i*1.7),1.2+Math.abs(Math.sin(a))*r*.5,1.2,.4,1.8,1,6)}
+   flowers(B,-3,3,1.5,3,34,3);for(let i=0;i<14;i++){const f=h.flor(i);B.cylC(.012,.016,.5,C.lf,-2.6+i*.4,.25,1.35+((i*.37)%1)*.6,0,0,0,4);B.orb(.09,f[0],-2.6+i*.4,.53,1.35+((i*.37)%1)*.6,1,.7,1,f[1],9)}}
+  else{tufts(B,-2.6,2.8,1,2.4,34,4,.4,.95);h.bush(B,-2.8,.2,.8,C.lf,h.LAUB(),3);h.bush(B,2.7,-.3,.65,C.lf,h.LAUB(),6)}}
+ // Alter Obstbaum mit Flechten bleibt Sache von world.js (Altbaum), hier nur die Tafel am Grundstück
+ function tafel(B,h){const{C}=h;for(const s of[-1,1])B.box(.13,1.5,.13,C.wd2,s*.62,0,0,0,1.05,.02);B.boxC(1.7,.82,.08,C.wd,0,1.15,.05,0,0,.02,HELL,.03);B.boxC(1.5,.62,.03,C.wh,0,1.15,.1,0,0,.02,CREME,.02);B.sub(-.42,1.15,.13,0,b=>{b.boxC(.2,.2,.03,C.st,0,-.05,0,0,0,0,[1.1,.82,.3],.03);b.g(new h.THREE.TorusGeometry(.075,.022,8,16),C.dk,0,.07,0,0,0,0,1,1.2,1,1.2)});for(const y of[1.28,1.14,1])B.boxC(y>1.2?.7:.55,.045,.02,C.dk,.24,y,.125,0,0,.02,1)}
+ // Grenzen zeigen: gespannte Schnur mit Fähnchen rund um ein Stück
+ function grenze(B,h,i){const q=P[i],w=q.x1-q.x0,d=q.z1-q.z0,K=[[-w/2,d/2],[w/2,d/2],[w/2,-d/2],[-w/2,-d/2]];K.forEach((a,j)=>{const b=K[(j+1)%4],n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4.5);for(let k=0;k<n;k++){const p=[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n],r=[a[0]+(b[0]-a[0])*(k+1)/n,a[1]+(b[1]-a[1])*(k+1)/n];h.pflock(B,p[0],p[1],1.1);h.wimpelSeil(B,p[0],p[1],r[0],r[1],.9)}})}
+ return{P,fischerhuette,bienenhaus,boot,tafel,grenze}})();
+if(typeof module!=='undefined')module.exports=LAND;
