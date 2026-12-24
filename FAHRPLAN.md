@@ -127,6 +127,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - [ ] A15. **Fensterrahmen** (Bastian, 24.12. abends: „bring sie mal rein und sag mir dann, welche du rein gemacht hast“). **Gebaut am 24.12. (43), nur Testhof, wartet auf dein Urteil:** 15 Rahmen: Shop, Auftragsbrett, Scheune, Hofladen, Backhaus, Futtermühle, Hühnerhof, Kuhweide, Kotten, Angelsteg (aus dem Entwurf), dazu neu Schweinestall, Trüffelschweinehof, Hundehütte, Brunnen, Großlieferung.
 - [ ] A16. **Hofbuch** (Bastian, 24.12. abends: „bring sie mal rein“). **Gebaut am 24.12. (43), nur Testhof, wartet auf dein Urteil:** Knopf im Kotten, sechs Seiten (Fische, Feld, Obst und Wald, Wilde Tiere, Küche, Wetter), 45 Einträge. Größtes Stück mit Gewicht, Prachtstücke (etwa jede fünfzigste Ernte), seltene Funde (Möhre mit zwei Beinen, Herzkartoffel, Riesenkohl), Hinweis „Neu im Hofbuch“. Wilde Tiere antippen, dann zeichnet die Figur sie mit Buch und Stift. **Offen:** fünf Fische kommen erst mit dem neuen Angeln, Deko für volle Seiten.
 - [ ] A17. **Namen der Dorfbewohner besprechen** (Bastian, 24.12. abends: „da sind ein paar komisch bei, erinner mich da später dran“). Bastian im nächsten Bericht daran erinnern, danach gemeinsam festlegen.
+- [ ] A18. **Das Spiel wird im Querformat gespielt** (Bastian, 24.12. abends). Ab jetzt wird jede Neuerung zuerst quer geprüft und quer gezeigt. **Gebaut am 24.12. (44), wartet auf dein Urteil:** Rahmen, Hofbuch, Hinweis, Hundeauswahl und Figur gestalten für das Handy im Querformat angepasst. **Offen:** Soll im Hochformat „Bitte drehen“ erscheinen?
 - **Regel vom 24.12.:** Immer einen Abschlussbericht schreiben, wenn alles fertig ist.
 
 **Jetzt 1: Korrekturen und Offenes**
@@ -399,6 +400,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026 (41): 6,13 MB (+2 KB)
 - 24.12.2026 (42): 6,13 MB (+5 KB)
 - 24.12.2026 (43): 6,20 MB (+65 KB)
+- 24.12.2026 (44): 6,20 MB (+2 KB)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -419,6 +421,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 24.12. (44): **6,20 MB** (+2 KB). Handy im Querformat: Rahmen verdecken Taler und Diamanten nicht mehr, im Hofbuch passen acht Felder auf jede Seite. **Alle Versionen:** Hund und eigene Figur sind quer beim Aussuchen ganz zu sehen.
 - 24.12. (43): **6,20 MB** (+65 KB). **Testhof:** 15 Fensterrahmen, Hofbuch mit sechs Seiten, XP als Zahl, Hinnerk mit Animationen und nach voller Lieferung schon nach einer Stunde wieder da, Rehkitz nur einmal und danach bleiben die Tiere zutraulich. Normale Version und Probe unverändert.
 - 24.12. (42): **6,13 MB** (+5 KB). **Testhof:** ein Trog für alle Tiere mit Nachfüllen, großer Warenflug mit Namen. **Alle Versionen:** auf goldenen Zetteln nur noch Sachen zum Bauen, keine Diamanten oder Trüffel.
 - 24.12. (41): **6,13 MB** (+2 KB). **Testhof:** Schild mit Restzeit und Balken über Gebäuden, solange sie ausgebaut werden.

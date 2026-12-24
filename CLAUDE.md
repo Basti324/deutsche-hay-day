@@ -19,6 +19,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - **Fließmuster nie mit ortsabhängiger Geschwindigkeit × Zeit rechnen**, sonst werden mit der Spieldauer Streifen daraus (so geschehen an den Stromschnellen).
 - Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
 - Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.
+- **Querformat ist der Maßstab** (Bastian, 24.12.2026): Das Spiel wird quer gespielt. Alles Neue zuerst auf dem Handy quer (844 × 390) und auf dem iPad quer (1100 × 760) prüfen und so auch in den Berichten zeigen. Hochformat nur nebenbei.
 - Stil: gemütlich, rund, detailreich, Querformat. Keine Kapitel, alles läuft über das Level. Beim Abgeben am Auftragsbrett kein Sprechtext.
 - Keine Grafiken, Texte, Namen oder Muster aus Ninem oder Hay Day übernehmen. „Hay Day“ ist eine Marke von Supercell, der veröffentlichte Name darf sie nicht enthalten. Spieltexte auf Deutsch.
 - Größe höchstens 200 MB.
