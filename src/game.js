@@ -48,10 +48,12 @@ const GAME=(()=>{
  const r1=v=>Math.round(v*10)/10;
  const okState=o=>!!o&&o.state==='ok';
  const REP=o=>{const R=o&&o.ruin?DATA.repair[o.type]:null,k=R&&S&&S.tut&&STORY.anfang.kosten[o.type];return k?{...R,...k}:R};
- const leichtGut=k=>!!(DATA.ohnePlatz&&DATA.ohnePlatz[k]&&!ADMIN);   // Holz und Steine stapeln sich in der Probe draußen und nehmen keinen Platz weg
- function cap(){let u=0;for(const k in S.inv)if(!leichtGut(k))u+=S.inv[k];if(ADMIN)return{used:u,max:99999};const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
+ // Alles liegt in der Scheune und braucht Platz: Waren, Holz, Steine und (in der Probe) jedes einzelne Werkzeug
+ function cap(){let u=0;for(const k in S.inv)u+=S.inv[k];if(S.wild)for(const z in S.wild.zeug)u+=S.wild.zeug[z];if(ADMIN)return{used:u,max:99999};const l=OBJ.lager,s=S.obj.lager,T=DATA.types.lager;
   return{used:u,max:l&&!okState(l)?T.ruinCap:T.cap[((s&&s.stars)||1)-1]}}
- const free=k=>{if(k&&leichtGut(k))return 9999;const c=cap();return Math.max(0,c.max-c.used)};
+ const free=()=>{const c=cap();return Math.max(0,c.max-c.used)};
+ // Passt das Holz oder der Stein noch rein, bevor ein Baum oder Fels wegkommt? Das verbrauchte Werkzeug macht einen Platz frei
+ const raeumPlatz=h=>{const F=S&&S.wild&&!ADMIN&&DATA.raeumFund[h.art];if(!F)return true;let n=h.zeug?-1:0;for(const k in F)n+=F[k];return n<=free()};
  function give(items){for(const k in items){const n=items[k];if(n>0)S.inv[k]=(S.inv[k]||0)+n}}
  function take(items){for(const k in items){S.inv[k]=(S.inv[k]||0)-items[k];if(S.inv[k]<=0)delete S.inv[k]}}
  function missing(items){const m={};let any=false;for(const k in items){const d=items[k]-have(k);if(d>0){m[k]=d;any=true}}return any?m:null}
@@ -371,14 +373,14 @@ const GAME=(()=>{
   if(S.wild){if(h.zeug)S.wild.zeug[h.zeug]=Math.max(0,zeugN(h.zeug)-1);const F=DATA.raeumFund[h.art];if(F)bekommt(F,ort)}
   if(/unkraut|distel|busch1/.test(h.art)&&Math.random()<W.krautFund){if(S.wild&&Math.random()<.4)bekommt({stein:1},ort);else{const n=rnd(1,3);S.coins+=n;emit('coins');emit('float',{x:h.x,y:1.2,z:h.z,text:'+'+n,icon:'taler'})}toast('Im Unkraut lag noch etwas!')}
   save()}
- function bekommt(F,ort){let y=1.2;for(const k in F){const n=Math.min(F[k],free(k));if(n>0){give({[k]:n});emit('float',{x:ort[0],y,z:ort[2],text:'+'+n,icon:k});y+=.5}else toast('Im Speicher ist kein Platz mehr.')}emit('inv')}
+ function bekommt(F,ort){let y=1.2;for(const k in F){const n=Math.min(F[k],free());if(n>0){give({[k]:n});emit('float',{x:ort[0],y,z:ort[2],text:'+'+n,icon:k});y+=.5}else toast('Im Speicher ist kein Platz mehr.')}emit('inv')}
  function zeugDazu(z,n){S.wild.zeug[z]=zeugN(z)+n}
  // Jeder Levelaufstieg bringt Werkzeug: neu freigeschaltetes zuerst, sonst das, wovon man am wenigsten hat
  function zeugLevel(lv){if(!S.wild)return{};const L=Object.keys(DATA.zeug).filter(z=>zeugLv(z)<=lv),out={};if(!L.length)return out;const neu=L.find(z=>zeugLv(z)===lv);
   const nL=DATA.wild.zeugLevel,anz=typeof nL==='function'?nL(lv,!!neu):nL;for(let i=0;i<anz;i++){const z=neu||L.slice().sort((a,b)=>zeugN(a)-zeugN(b)||Math.random()-.5)[0];zeugDazu(z,1);out[z]=(out[z]||0)+1}return out}
  // Beim Ernten tauchen Feldsteine auf (Quelle für den Brunnen), recht selten auch ein Werkzeug
- function fund(o){if(!S.wild)return;const W=DATA.wild,w=S.wild,p=[o.x,1,o.z];if(o.type==='feld'){if(Math.random()<W.steinFund||(w.pech||0)>=2){w.pech=0;bekommt({stein:1},[o.x+.8,1,o.z])}else w.pech=(w.pech||0)+1}
-  const L=Object.keys(DATA.zeug).filter(z=>zeugLv(z)<=S.lv&&(!W.zeugVoll||zeugN(z)<W.zeugVoll));if(L.length&&W.zeugPech)w.zp=(w.zp||0)+1;if(L.length&&(Math.random()<W.zeugFund||W.zeugPech&&w.zp>=W.zeugPech)){w.zp=0;const z=W.zeugPech&&Math.random()<.6?L.slice().sort((a,b)=>zeugN(a)-zeugN(b))[0]:pick(L);zeugDazu(z,1);emit('float',{x:p[0]-.8,y:1.6,z:p[2],text:'+1',icon:z});toast('Gefunden: '+DATA.zeug[z].name+'!',z)}}
+ function fund(o){if(!S.wild||free()<1)return;const W=DATA.wild,w=S.wild,p=[o.x,1,o.z];if(o.type==='feld'){if(Math.random()<W.steinFund||(w.pech||0)>=2){w.pech=0;bekommt({stein:1},[o.x+.8,1,o.z])}else w.pech=(w.pech||0)+1}
+  const L=free()<1?[]:Object.keys(DATA.zeug).filter(z=>zeugLv(z)<=S.lv&&(!W.zeugVoll||zeugN(z)<W.zeugVoll));if(L.length&&W.zeugPech)w.zp=(w.zp||0)+1;if(L.length&&(Math.random()<W.zeugFund||W.zeugPech&&w.zp>=W.zeugPech)){w.zp=0;const z=W.zeugPech&&Math.random()<.6?L.slice().sort((a,b)=>zeugN(a)-zeugN(b))[0]:pick(L);zeugDazu(z,1);emit('float',{x:p[0]-.8,y:1.6,z:p[2],text:'+1',icon:z});toast('Gefunden: '+DATA.zeug[z].name+'!',z)}}
  // Unkraut wächst nach wie die Hindernisse in Clash of Clans: alle nachStunden echte Stunden eins, auch wenn das Spiel zu ist, höchstens nachMax auf dem ganzen Hof (altes Unkraut zählt mit).
  // Im Winter wächst nichts, das nächste kommt dann am ersten Frühlingstag.
  const KRAUT=/^(unkraut|distel|busch1)$/,TAG=1440e3;
@@ -463,7 +465,7 @@ const GAME=(()=>{
    case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
     if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
-   case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}break;
+   case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}if(s.tot&&S.wild&&free()<(o.type==='hasel'?2:s.alter?4:3))return{ok:false,msg:'In der Scheune ist kein Platz für das Holz.',why:'Scheune voll'};break;
    case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die ${DATA.fische?'Fische':'Forellen'} sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
    case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
    case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
@@ -476,7 +478,7 @@ const GAME=(()=>{
   const pe=atWork?0:pendE(),py=atWork?0:pendY();
   if(j.energy&&S.energy-pe<j.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Wenn du schläfst, ist sie morgens wieder voll.',why:'Zu wenig Energie'};
   const need=j.kind==='tier'?1:(j.n||0);
-  if(need&&!(o&&leichtGut(itemOf(o)))&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
+  if(need&&free()-py<need)return{ok:false,msg:'Deine Scheune ist voll! Liefer Aufträge, verkauf etwas am Hofstand oder bau die Scheune aus.',why:'Scheune voll'};
   return{ok:true}}
  function enqueue(id,key,opts){opts=opts||{};if(key==='gem:skip')return gemSkip(id);
   const fail=m=>{if(!opts.silent)toast(m);return{ok:false,msg:m}};
@@ -574,7 +576,7 @@ const GAME=(()=>{
    case'reparieren':repairStart(o);return;
    case'ausbau':upgrade(o.id,true);return;
    case'schlafen':doSleep();return;
-   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(o.type==='hasel'?2:s.alter?5:3,free('holz')),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
+   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(o.type==='hasel'?2:s.alter?5:3,free()),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
    case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free(itemOf(o)));s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
     if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
@@ -627,7 +629,7 @@ const GAME=(()=>{
  const kaufTag=()=>{const w=S.wild,d=CORE.time().dayIndex;if(!w)return{};if(!w.kauf||w.kauf.d!==d)w.kauf={d,n:{}};return w.kauf.n};
  // Werkzeug: höchstens zeugTag Stück je echtem Tag, alle Sorten zusammen
  const echtTag=()=>{const w=S.wild,d=new Date(now()).toDateString();if(!w)return{d,n:0};if(!w.echt||w.echt.d!==d)w.echt={d,n:0};return w.echt};
- function zeugEntry(it){const lvLock=S.lv<it.lv,jeTag=!it.ware&&DATA.wild.zeugTag,max=jeTag||maxRoh(it,Math.max(S.lv,it.lv)),da=jeTag?echtTag().n:kaufTag()[it.key]||0,voll=!lvLock&&da>=max,platz=it.ware&&free(it.ware)<it.n;
+ function zeugEntry(it){const lvLock=S.lv<it.lv,jeTag=!it.ware&&DATA.wild.zeugTag,max=jeTag||maxRoh(it,Math.max(S.lv,it.lv)),da=jeTag?echtTag().n:kaufTag()[it.key]||0,voll=!lvLock&&da>=max,platz=free()<(it.ware?it.n:1);
   return{key:it.key,type:'zeug',zeug:true,name:it.name,price:it.price,time:0,lv:it.lv,owned:da,max,habe:it.ware?have(it.ware):zeugN(it.zeug),echt:!!jeTag,locked:lvLock||voll,why:lvLock?'Ab Level '+it.lv:voll?(jeTag?'Morgen gibt es wieder welche':'Heute ausverkauft'):platz?'Dafür ist in der Scheune kein Platz':null,can:!platz,afford:S.coins>=it.price,w:1,d:1,h:1,desc:it.desc,icon:it.ware||it.zeug,xp:0}}
  function buyZeug(key){if(!S||!S.wild)return{ok:false,msg:'Das gibt es hier nicht.'};const it=SHOP[key];if(!it||!it.zeug)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=zeugEntry(it);
   if(e.why)return{ok:false,msg:e.why+'.'};if(S.coins<it.price)return{ok:false,msg:`Dafür fehlen dir ${it.price-S.coins} Taler.`};if(e.echt)echtTag().n++;else{const n=kaufTag();n[key]=(n[key]||0)+1}S.coins-=it.price;
@@ -831,7 +833,7 @@ const GAME=(()=>{
   if(s.hearts>=5)s.pts=0;emit('npcs');if(npcPlan(id).act!=='weg')float('npc:'+id,'+'+p+' Vertrauen','herz');refresh('npc:'+id,true);return up}
  const herzSatz=(id,h)=>(DATA.herzSatz&&DATA.herzSatz[id]||[])[h-1]||DATA.heartUp;
  function heartGift(id,h){const n=NPC(id),items=Object.assign({},n.thanks),taler=15*h,energie=5;
-  const room=free();for(const k in items)items[k]=Math.min(items[k],leichtGut(k)?99:room);give(items);S.coins+=taler;S.energy+=energie;
+  const room=free();for(const k in items)items[k]=Math.min(items[k],room);give(items);S.coins+=taler;S.energy+=energie;
   emit('inv');emit('coins');emit('energy');
   emit('gift',{title:`${n.name} mag dich! ${'♥'.repeat(h)}`,text:herzSatz(id,h),from:id,items:Object.assign({},items,{taler,energie})})}
  function talk(id){const n=NPC(id);if(!n&&S&&rivalOf(id))return rivalTalk(id);if(!n||!S)return null;const s=S.npc[id],t=CORE.time();
@@ -1371,7 +1373,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function gemEnergy(){if(!S)return{ok:false};const M=eMax();if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
   S.gems-=GEM.energy;S.energy=M;emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
  function gemPrice(k,n){const it=DATA.items[k];if(!it)return 0;return Math.max(1,Math.ceil((it.price?it.price[1]:10)*(n||1)/GEM.talerPerGem))}
- function gemBuy(k,n){n=Math.max(1,n|0);if(!S||!DATA.items[k])return{ok:false};const c=gemPrice(k,n),cp=cap();if(!leichtGut(k)&&cp.used+n>cp.max)return{ok:false,msg:'Dafür ist in der Scheune kein Platz.'};
+ function gemBuy(k,n){n=Math.max(1,n|0);if(!S||!DATA.items[k])return{ok:false};const c=gemPrice(k,n),cp=cap();if(cp.used+n>cp.max)return{ok:false,msg:'Dafür ist in der Scheune kein Platz.'};
   if(gems()<c)return{ok:false,msg:`Dafür brauchst du ${c} Diamanten.`};S.gems-=c;S.inv[k]=(S.inv[k]||0)+n;emit('gems');emit('inv');refreshAll(false);markDirty();save();return{ok:true,msg:'Gekauft!',gems:c}}
  // Karte um die Diamanten-Aktion ergänzen
  function cardG(id){const c=card(id);if(!c||isNpc(id))return c;const n=gemCost(id);if(n>0){c.actions=(c.actions||[]).concat([{key:'gem:skip',label:'Sofort fertig',gem:n,kind:'gem',icon:'diamant',enabled:gems()>=n,why:gems()>=n?'':'Zu wenig Diamanten',need:{energy:0,items:{}},get:null}])}return c}
@@ -1439,5 +1441,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):[],xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

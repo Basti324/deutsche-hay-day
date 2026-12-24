@@ -12,7 +12,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={TUN,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={TUN,ERNTE,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

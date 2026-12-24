@@ -56,7 +56,6 @@ const PROBE=D=>{
   {key:'w_schaufel',zeug:'schaufel',name:'Schaufel',price:240,lv:9,max:[[9,3]],desc:'Schüttet Tümpel und zugewachsene Seen zu.'}]});
 
  // ---------- Felder, Wald, Werkzeugfunde ----------
- D.ohnePlatz={holz:1,stein:1};   // Baumaterial liegt neben der Scheune. Sonst sperrt eine volle Scheune ihren eigenen Ausbau
  Object.assign(D.crops.moehre,{lv:3});Object.assign(D.crops.kartoffel,{lv:5});Object.assign(D.crops.gruenkohl,{lv:7});
  D.types.holz.yield=3;D.types.holz.energy=2;D.types.holz.mehr=[2,3,5,8,11,14,17,20];   // ab diesen Leveln je 1 Holz mehr. Seit es im Shop kein Holz mehr gibt, muss der Wald reichen
  // Neues Level: eine neue Werkzeugsorte bringt gleich zwei davon, sonst gibt es eins, jedes fünfte Level drei. Funde beim Ernten: etwa jede zwanzigste Ernte, spätestens die achtzehnte

@@ -1,0 +1,236 @@
+/* ERNTE: Jede Feldfrucht hat ihre eigene Ernte (Probe und Testhof; in der normalen Version bleibt alles beim Alten).
+   Die Figur steigt ins Beet und geht eine Bahn entlang, quer zur Blickrichtung der Kamera. Geerntet wird immer dort, wo sie gerade ist.
+   Weizen: Sense, zum Schluss eine Garbe · Möhren: packen, ruckeln, plopp · Kartoffeln: Grabegabel, Knollen kullern, einsammeln ·
+   Grünkohl: Messer, Blätter in die Kiste, Strünke bleiben stehen · Mais: Kolben abdrehen, Blätter aufziehen, über die Schulter in die Kiepe.
+   world.js: feldStart() ruft start(), feldBild() lässt bild() die Pflanzen des Beets zeichnen, welt() liefert den Baukasten.
+   chars.js: pose() Haltung, nach() Hände und Werkzeug, update() räumt auf, sobald die Aufgabe endet oder abbricht. */
+const ERNTE=(()=>{
+ const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},rr=(a,b)=>a+Math.random()*(b-a),
+  berg=(a,b,c,d,t)=>sst(a,b,t)*(1-sst(c,d,t)),wi=d=>Math.atan2(Math.sin(d),Math.cos(d)),zf=i=>(i*.618)%1;
+ const HY=0,HZ=1,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,LLP=14,LRP=15,LLA=16,LRA=17;
+ const an=()=>!!(GAME.wild||GAME.admin),laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
+ const REIN=.36,BODEN=.27,OBEN=.36;   // Sprung ins Beet; so hoch steht die Figur; Oberkante der Erde
+ let K=null,I=null,S=null,R=null,BEET=null;   // S laufende Ernte, R was danach noch in den Händen ist, BEET zuletzt betretenes Beet
+ const inn=()=>I||(I=CHARS._tun);
+ const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3(),_v=new THREE.Vector3(),_w=new THREE.Vector3(),_u=new THREE.Vector3(0,-1,0),_o=new THREE.Vector3(0,1,0);
+ const F={erde:new THREE.Color('#6b4a30'),erd2:new THREE.Color('#8a6544'),gold:new THREE.Color('#ffd65a'),stroh:new THREE.Color('#e3c778'),gr:new THREE.Color('#7fae4a'),gr2:new THREE.Color('#4f8a52'),huelle:new THREE.Color('#b9cf78')};
+ const wolke=(x,y,z,n,col,s,v,art=0,life=.6)=>{for(let i=0;i<n;i++){const a=rr(0,TAU),q=rr(.3,1)*v;inn().kruemel(x+Math.sin(a)*.08,y,z+Math.cos(a)*.08,Math.sin(a)*q,rr(.7,1.6)*v,Math.cos(a)*q,s*rr(.7,1.3),col,life*rr(.7,1.2),art)}};
+
+ /* ---------- TEILE ---------- */
+ // Weiches Blatt aus einem Gitter, von beiden Seiten sichtbar. Wächst entlang +y, w = halbe Breite, bieg = Neigung nach +z, kraus = gewellter Rand
+ function blattF(l,w,bieg,kraus,n=7,sp=4){const P=[],N=[],pt=(u,q)=>{const b=w*Math.pow(Math.sin(Math.PI*Math.min(1,.12+.9*u)),.7)*(u>.99?.25:1),kr=kraus*Math.abs(q)*Math.sin(u*21+q*4);return[q*b*(1+.12*Math.sin(u*17)*kraus*8),u*l*(1-.12*bieg*u)+kr*.3,bieg*l*u*u*.55+Math.abs(q)*w*.35+kr]};
+  const f=(a,b,c)=>{const e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],g=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],m=[e[1]*g[2]-e[2]*g[1],e[2]*g[0]-e[0]*g[2],e[0]*g[1]-e[1]*g[0]];P.push(...a,...b,...c,...a,...c,...b);for(const s of[1,1,1,-1,-1,-1])N.push(m[0]*s,m[1]*s,m[2]*s)};
+  for(let i=0;i<n;i++)for(let j=0;j<sp;j++){const a=pt(i/n,j/sp*2-1),b=pt(i/n,(j+1)/sp*2-1),c=pt((i+1)/n,(j+1)/sp*2-1),d=pt((i+1)/n,j/sp*2-1);f(a,b,c);f(a,c,d)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.normalizeNormals();return g}
+ const HOLZ=[1.0,1.02,.98],EISEN=[.8,.87,.93],WEIDE=[.88,1.04,1.12];
+ // geflochtener Korb: Ringe versetzt übereinander, dazwischen Staken
+ function flecht(b,r0,r1,h,n,C){const st=Math.round(r1*62);b.cyl(r1*.97,r0*.97,h*.98,C.wd,0,0,0,24,[.62,.68,.64]);for(let i=0;i<n;i++){const u=(i+.5)/n,r=mix(r0,r1,u);b.g(new THREE.TorusGeometry(r,h/n*.56,6,28),C.wd,0,u*h,0,PI/2,0,0,1,1,1,i%2?WEIDE:WEIDE.map(v=>v*.87))}
+  for(let i=0;i<st;i++){const a=i/st*TAU,r=(r0+r1)/2+.008;b.cylC(.012,.012,h,C.wd2,Math.cos(a)*r,h/2,Math.sin(a)*r,Math.sin(a)*(r1-r0)/h,0,-Math.cos(a)*(r1-r0)/h,5,[1.2,.95,.68])}
+  b.g(new THREE.TorusGeometry(r1+.008,.026,8,30),C.wd,0,h,0,PI/2,0,0,1,1,1,[1.22,.96,.64]);b.cyl(r1*.9,r1*.9,.012,C.dk,0,h*.8,0,22,[1.1,.75,.5])}
+ const TEILE={
+  moehre(b,C){const o=[1,.4,.085];b.g(new THREE.LatheGeometry([[0,-.52],[.012,-.5],[.04,-.36],[.07,-.18],[.092,-.05],[.088,0],[.05,.025],[0,.028]].map(p=>new THREE.Vector2(...p)),14),C.wh,0,0,0,0,0,0,1,1,1,o);
+   for(const[y,a]of[[-.07,.4],[-.14,2.6],[-.2,4.4],[-.27,1.2],[-.11,5.4]]){const r=.092+(y+.05)*.17;b.g(new THREE.TorusGeometry(r,.005,4,8,1.1),C.wh,0,y,0,PI/2,0,a,1,1,1,[.78,.27,.05])}
+   for(let i=0;i<7;i++){const a=i*2.4,q=i?.16+.04*(i%2):.03,h=.42+.07*(i%3);K.ast(b,[[Math.cos(a)*.02,.01,Math.sin(a)*.02],[Math.cos(a)*q*.45,h*.55,Math.sin(a)*q*.45],[Math.cos(a)*q,h,Math.sin(a)*q]],.012,.007,C.lf,[.95,1.2,.55],5);
+    for(let k=0;k<4;k++){const u=.5+k*.16;for(const s of[-1,1])b.g(blattF(.12-.012*k,.028,.3,.015,3,2),C.lf,Math.cos(a)*q*u*u*1.1,h*u,Math.sin(a)*q*u*u*1.1,s*.9*Math.sin(a+.6),-a,s*.95,1,1,1,k%2?[.62,.9,.4]:[.74,1.02,.46])}}},
+  knolle(b,C){b.blob(.105,C.wh,0,0,0,1.36,.86,1,[.57,.36,.155],.12,2,2);for(const[a,e]of[[.4,.5],[2.2,.2],[4,.6],[5.2,-.2]])b.orb(.012,C.wh,Math.cos(a)*.128*Math.cos(e),Math.sin(e)*.09,Math.sin(a)*.1*Math.cos(e),1.3,.6,1.3,[.42,.25,.11],5);b.orb(.03,C.so,.07,.066,.03,1.3,.4,1,.9,6)},
+  kohl(b,C){b.g(blattF(.46,.17,.55,.055,9,6),C.lf,0,0,0,0,0,0,1,1,1,[.36,.66,.56]);b.cylC(.01,.02,.4,C.lf,0,.2,.035,.18,0,0,6,[1.0,1.12,.85])},
+  strunk(b,C){b.cylC(.045,.062,.42,C.lf,0,.2,0,0,0,0,10,[1.05,1.02,.74]);for(let i=0;i<9;i++){const a=i*2.4,y=.08+i*.035;b.orb(.022,C.wh,Math.cos(a)*.052,y,Math.sin(a)*.052,1,.7,1,[.42,.56,.28],6)}for(let i=0;i<4;i++)b.g(blattF(.17,.06,.5,.03,5,4),C.lf,0,.38,0,.45,i*1.6,0,1,1,1,[.42,.74,.6])},
+  kiste(b,C){b.box(.66,.03,.44,C.wd2,0,0,0,0,1,.01);for(const q of[-1,1]){for(let i=0;i<3;i++){b.boxC(.68,.098,.026,C.wd,0,.075+i*.118,q*.225,0,0,0,i%2?HOLZ:HOLZ.map(v=>v*.9),.008);b.boxC(.026,.098,.45,C.wd,q*.33,.075+i*.118,0,0,0,0,i%2?HOLZ.map(v=>v*.86):HOLZ.map(v=>v*.95),.008)}for(const p of[-1,1])b.boxC(.05,.37,.05,C.wd2,p*.3,.185,q*.195,0,0,0,1.1,.01)}b.box(.6,.02,.38,C.dk,0,.12,0,0,[1,.75,.5])},
+  messer(b,C){b.cylC(.024,.03,.17,C.wd2,0,-.0,0,0,0,0,9,[1.35,1,.7]);b.cylC(.032,.032,.022,C.sn,0,.09,0,0,0,0,10,EISEN);const s=new THREE.Shape();s.moveTo(-.022,0);s.lineTo(.03,0);s.quadraticCurveTo(.055,.17,-.03,.31);s.quadraticCurveTo(-.018,.16,-.022,0);b.g(new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false,curveSegments:8}),C.wh,0,.095,-.006,0,0,0,1,1,1,[.86,.92,.96])},
+  korb(b,C){flecht(b,.2,.28,.27,6,C);b.g(new THREE.TorusGeometry(.262,.019,8,24,PI),C.wd,0,.27,0,0,0,0,1,1,1,[1.2,.95,.64])},
+  spankorb(b,C){flecht(b,.31,.42,.32,6,C);for(const q of[-1,1])b.g(new THREE.TorusGeometry(.1,.018,7,16,PI),C.wd,q*.43,.32,0,0,PI/2,0,1,1,1,[1.2,.95,.64])},
+  kiepe(b,C){flecht(b,.17,.29,.72,12,C);for(const q of[-1,1])b.g(new THREE.TorusGeometry(.27,.022,6,18,PI*1.05),C.wd2,q*.15,.36,.36,0,PI/2,-.1,1.1,1,1,[1.05,.75,.5])},
+  kolben(b,C){K.maisKolben(b,.44,.088);b.cylC(.034,.022,.1,C.lf,0,-.05,0,0,0,0,8,[1.1,1.2,.65]);for(let i=0;i<6;i++)b.cylC(.004,.008,.12,C.wd2,Math.cos(i)*.02,.47,Math.sin(i)*.02,Math.sin(i)*.6,0,-Math.cos(i)*.6,4,[1.5,.9,.6])},
+  huelle(b,C){b.g(blattF(.48,.085,-.12,.006,7,4),C.lf,0,0,0,0,0,0,1,1,1,[1.2,1.32,.7])},
+  halm:'mais',
+  gabel(b,C){b.cylC(.026,.03,1.3,C.wd,0,.78,0,0,0,0,9,[1.25,1,.68]);b.cylC(.032,.032,.3,C.wd2,0,1.45,0,0,0,PI/2,9,[1.3,1,.7]);b.cylC(.04,.034,.2,C.sn,0,.18,0,0,0,0,9,EISEN.map(v=>v*.75));b.boxC(.36,.045,.045,C.sn,0,.07,0,0,0,0,EISEN.map(v=>v*.8),.015);for(let i=0;i<4;i++){b.cylC(.018,.014,.3,C.sn,-.15+i*.1,-.07,0,0,0,0,6,EISEN);b.cone(.014,.1,C.sn,-.15+i*.1,-.32,0,6,EISEN,PI)}},
+  // Sense: Stiel entlang +y (unten das Blatt), zwei Griffe. Blatt liegt flach, Spitze nach +x
+  stiel(b,C){K.ast(b,[[0,0,0],[0,.6,.05],[0,1.3,-.03],[0,2.1,.02]],.036,.028,C.wd,[1.3,1.02,.7],9);for(const y of[1.02,1.86]){b.cylC(.022,.022,.2,C.wd2,0,y,.1,PI/2,0,0,8,[1.35,1,.68]);b.orb(.034,C.wd2,0,y,.21,1,1,1,[1.35,1,.68],8)}b.cylC(.045,.045,.12,C.sn,0,.05,0,0,0,0,10,EISEN.map(v=>v*.7))},
+  klinge(b,C){const s=new THREE.Shape();s.moveTo(-.06,-.02);s.quadraticCurveTo(.55,.16,1.12,-.2);s.quadraticCurveTo(.6,-.0,.02,-.13);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:.018,bevelEnabled:false,curveSegments:14});g.rotateX(PI/2);b.g(g,C.wh,0,.02,0,0,0,0,1,1,1,[.88,.94,.98]);b.g(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.05,.018,-.02),new THREE.Vector3(.55,.018,.16),new THREE.Vector3(1.12,.018,-.2)),14,.013,5),C.sn,0,0,0,0,0,0,1,1,1,EISEN.map(v=>v*.72))},
+  garbe(b,C){for(let i=0;i<34;i++){const a=i*2.4,q=Math.sqrt((i+.5)/34),t=1-.13*(i%3),g=[1.08*t,.86*t,.46*t],o=.36*q,u=.27*q,m=.115*q,h=.78+.1*zf(i*3);K.ast(b,[[Math.cos(a)*u,-.62,Math.sin(a)*u],[Math.cos(a)*m,0,Math.sin(a)*m],[Math.cos(a)*o,h-.16,Math.sin(a)*o]],.017,.013,C.st,g,5);
+    const x=Math.cos(a)*o*1.1,z=Math.sin(a)*o*1.1;b.g(new THREE.SphereGeometry(.05,7,6),C.st,x,h-.03,z,Math.sin(a)*q*.45,0,-Math.cos(a)*q*.45,.8,2.7,.8,[1.12*t,.84*t,.38*t]);if(i%3===0)for(let k=0;k<3;k++)b.cylC(.002,.004,.18,C.st,x+(k-1)*.03,h+.14,z,.2*(k-1),0,.2,3,[1.2,1,.6])}
+   b.g(new THREE.TorusGeometry(.128,.03,8,20),C.wd,0,0,0,PI/2,0,0,1,1,1.5,[1.2,.9,.5]);b.orb(.045,C.wd,0,0,.15,1.4,1,1,[1.2,.9,.5],8);for(const q of[-1,1])b.cylC(.012,.016,.16,C.wd,q*.06,-.06,.16,.2,0,q*.6,5,[1.2,.9,.5])},
+  stoppel(b,C){for(let i=0;i<8;i++){const a=i*2.4,q=.05*Math.sqrt(i);b.cylC(.013,.015,.13+.03*(i%3),C.st,Math.cos(a)*q,.05,Math.sin(a)*q,.1*Math.sin(a),0,-.1*Math.cos(a),5,[1.05,.88,.52])}},
+  loch(b,C){b.cyl(.2,.2,.012,C.dk,0,0,0,16,[.95,.66,.48]);for(let i=0;i<9;i++){const a=i*.698;b.blob(.07+.02*(i%3),C.so,Math.cos(a)*.22,.01,Math.sin(a)*.21,1.2,.7,1.1,i%2?[.78,.7,.62]:[.68,.6,.52],.3,i,1)}},
+  scholle(b,C){b.blob(.13,C.so,0,0,0,1.2,.75,1,[.92,.84,.76],.35,3,1)}};
+ // Jede Sorte Teil ist EIN Netz mit vielen Kopien; pro Bild wird neu gefüllt. Ist nichts los, ist alles leer
+ const NZ={};
+ function netz(n){let d=NZ[n];if(d)return d;let g,mt=K.W.mats.base;if(n==='halm'){g=K.geoMais(2,1);mt=K.W.mats.plant}else{const b=new K.Bd(false);TEILE[n](b,K.C);g=b.geo()}const cap={knolle:110,kohl:120,huelle:120,kolben:44,moehre:44,halm:24,stoppel:44,strunk:24,loch:28,scholle:28}[n]||2,m=new THREE.InstancedMesh(g,mt,cap);m.frustumCulled=false;m.raycast=()=>{};m.count=0;m.visible=false;m.receiveShadow=true;m.castShadow=/^(garbe|kiste|spankorb|korb|kiepe|halm|gabel|stiel)$/.test(n);WORLD.scene.add(m);return NZ[n]={m,n:0,cap}}
+ function legM(n){const d=netz(n);if(d.n<d.cap)d.m.setMatrixAt(d.n++,_m)}
+ function leg(n,x,y,z,ry=0,rx=0,rz=0,s=1,sy=s){if(s<.012)return;_m.compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_s.set(s,sy,s));legM(n)}
+ function legQ(n,x,y,z,q,s=1){if(s<.012)return;_m.compose(_p.set(x,y,z),q,_s.set(s,s,s));legM(n)}
+ const leer=()=>{for(const k in NZ)NZ[k].n=0},voll=()=>{for(const k in NZ){const d=NZ[k];if(d.m.count||d.n){d.m.count=d.n;d.m.visible=d.n>0;d.m.instanceMatrix.needsUpdate=true}}};
+
+ /* ---------- HÄNDE ---------- */
+ const HAND=.375;
+ function greif(H,s,x,y,z,w=1){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);const k=mix(1,cl(L/HAND,.72,1.75),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
+ const hand=(H,s)=>{_w.set(0,-HAND,0).applyMatrix4((s>0?H.B.armR:H.B.armL).matrixWorld);return[_w.x,_w.y,_w.z]};
+ // Punkt vor der Figur: r nach rechts, f nach vorn
+ const vf=(H,r,f)=>{const y=H.m.yaw;return[H.m.x-Math.cos(y)*r+Math.sin(y)*f,H.m.z+Math.sin(y)*r+Math.cos(y)*f]};
+
+ /* ---------- PLAN ---------- */
+ const kam=()=>{const a=(WORLD.camAngles?WORLD.camAngles().yaw:0)*PI/180;return[Math.sin(a),Math.cos(a)]};
+ // Von world.js beim Beginn: o Beet, k Frucht, L Pflanzplätze, a Drehung, kx/kz Maßstab
+ function start(j,o,k,L,a,kx,kz){if(!an()||!K||!ART[k]||!inn().AV.H)return null;weg();const c=Math.cos(a),sn=Math.sin(a),m=I.AV.H.m,ka=kam(),X=[c,-sn],Z=[sn,c];
+  // Bahn quer zum Blick, vom näheren Ende aus; Q zeigt zur Kamera
+  const quer=Math.abs(X[0]*ka[0]+X[1]*ka[1])<=Math.abs(Z[0]*ka[0]+Z[1]*ka[1]);let T=quer?X:Z,Q=quer?Z:X;const hl=quer?2.2*kx:2.2*kz;if((m.x-o.x)*T[0]+(m.z-o.z)*T[1]>0)T=[-T[0],-T[1]];if(Q[0]*ka[0]+Q[1]*ka[1]<0)Q=[-Q[0],-Q[1]];
+  const Y={id:j.id,j,k,A:ART[k],T,Q,ox:o.x,oz:o.z,hl,t:0,sek:j.sec,von:[m.x,m.z],yaw:Math.atan2(T[0],T[1]),da:{},zahl:0,ph:0};Y.q=(-Math.cos(Y.yaw)*Q[0]+Math.sin(Y.yaw)*Q[1])>0?1:-1;   // Hand auf der Seite der Kamera
+  Y.P=L.map(([dx,dz,ry,s],i)=>{const lx=dx*kx,lz=dz*kz,x=o.x+lx*c+lz*sn,z=o.z-lx*sn+lz*c;return{i,x,z,ry:ry+a,s:s*(k==='weizen'||k==='mais'?1:1),u:(x-o.x)*T[0]+(z-o.z)*T[1],v:(x-o.x)*Q[0]+(z-o.z)*Q[1]}});
+  // Querreihen und die Lücke, in der die Figur geht
+  const G=[...Y.P].sort((a,b)=>a.u-b.u),R=[];for(const p of G){const r=R[R.length-1];if(r&&p.u-r[0].u<.24)r.push(p);else R.push([p])}Y.R=R;
+  const V=[...R[0]].map(p=>p.v).sort((a,b)=>a-b);let v0=.3,bd=9;for(let i=1;i<V.length;i++){const q=(V[i]+V[i-1])/2;if(Math.abs(q-Y.A.v)<bd){bd=Math.abs(q-Y.A.v);v0=q}}Y.v0=v0;
+  Y.A.plan(Y);j.anim='szene';S=Y;BEET={o,x:o.x,z:o.z,T,Q,hl,hb:quer?2.2*kz:2.2*kx,id:o.id,g:1};K.wach(j.sec*1000+900);return Y}
+ const ort=(Y,u,v)=>[Y.ox+Y.T[0]*u+Y.Q[0]*v,Y.oz+Y.T[1]*u+Y.Q[1]*v];
+ // Reihen auf n Halte verteilen; Ziel ist die Pflanze neben der Bahn (Seite q·Kamera), us = Standplatz
+ function halte(Y,n,ende,vor,seite){n=Math.min(n,Y.R.length);const L=[];let k=0;for(let i=0;i<n;i++){const c=Math.ceil((Y.R.length-k)/(n-i)),g=[];for(let q=0;q<c;q++)g.push(...Y.R[k++]);L.push({g,r:Y.R[k-c]})}
+  Y.D=(Y.sek-REIN-ende)/n;Y.H=L;L.forEach((h,i)=>{const s=seite(i);h.z=h.r.reduce((a,p)=>{const d=(p.v-Y.v0)*s;return d>0&&d<(a?(a.v-Y.v0)*s:9)?p:a},null)||h.r[0];h.t=REIN+i*Y.D;h.u=h.z.u-vor;h.s=s;h.z.haupt=h});
+  return L}
+ const gang=(Y,t,a=.6,b=1.1)=>{let u=Y.H[0].u;for(let i=1;i<Y.H.length;i++)u+=(Y.H[i].u-Y.H[i-1].u)*sst(Y.H[i-1].t+Y.D*a,Y.H[i-1].t+Y.D*b,t);return u};
+ const halt=(Y,t)=>{const i=cl(Math.floor((t-REIN)/Y.D),0,Y.H.length-1);return Y.H[i]};
+ const einmal=(Y,k,f)=>{if(!Y.da[k]){Y.da[k]=1;f()}};
+ // Im Bogen von a nach b
+ const bogen=(a,b,u,h)=>[mix(a[0],b[0],u),mix(a[1],b[1],u)+h*4*u*(1-u),mix(a[2],b[2],u)];
+
+ /* ---------- PFLANZEN IM BEET (aus world.js, solange geerntet wird) ---------- */
+ let push=null;
+ function pfl(p,k,kx=0,kz=0,s=1,sy=s,dy=0,x=p.x,z=p.z){_m.compose(_p.set(x,OBEN+dy,z),_q.setFromEuler(_e.set(kx,0,kz)).multiply(_q2.setFromAxisAngle(_o,p.ry)),_s.set(p.s*s,p.s*sy,p.s*s));push(k,_m)}
+ // Kippen in Richtung (dx,dz) um den Winkel w
+ function kipp(p,k,dx,dz,w,s=1,dy=0,x=p.x,z=p.z){_q.setFromAxisAngle(_v.set(dz,0,-dx).normalize(),w).multiply(_q2.setFromAxisAngle(_o,p.ry));_m.compose(_p.set(x,OBEN+dy,z),_q,_s.set(p.s*s,p.s*s,p.s*s));push(k,_m)}
+ function bild(Y,pu){push=pu;const t=Y===S?Y.t:Y.aus?0:9;if(Y.aus)return;for(const p of Y.P)Y.A.pflanze(Y,p,t)}
+
+ const zieh=(H,r,f,h)=>{const q=vf(H,r,f);return[q[0],H.gy+h,q[1]]};
+ /* ---------- DIE FÜNF ERNTEN ----------
+    plan: Halte und Zeiten · u: wo auf der Bahn · dreh: Blick (0 = geradeaus) · pflanze: was im Beet steht · pose: Haltung · nach: Hände und Teile · trag: was danach mitgeht */
+ const ART={
+ /* WEIZEN: vier weite Schwünge von rechts nach links, die Halme fallen mit, dann die Garbe */
+ weizen:{v:.3,plan(Y){const n=4;Y.D=(Y.sek-REIN-.6)/n;Y.U=[-1.75,-.8,.15,1.05].map(u=>u*Y.hl/2.2);for(const p of Y.P)for(let i=0;i<n;i++){const a=p.u-Y.U[i],b=p.v-Y.v0;if(i===n-1||(a/1.32)**2+(b/2.1)**2<1){const w=cl(Math.atan2(-b*Y.q*-1*-1,Math.max(.05,a)),-1.25,1.25);p.t=REIN+Y.D*(i+.1+.5*this.zeit(w));p.w=w;break}}},
+  zeit:w=>{let a=0,b=1;for(let i=0;i<12;i++){const m=(a+b)/2;if(-1.3+2.6*sst(0,1,m)<w)a=m;else b=m}return(a+b)/2},
+  // Schwungwinkel: − rechts, + links
+  phi(Y,t){const c=(t-REIN)/Y.D,n=Math.floor(c),u=c-n;if(t<REIN)return mix(-.5,-1.3,sst(.1,REIN,t));if(n>=4)return mix(-1.3,-.3,sst(4,4.35,c));return u<.6?-1.3+2.6*sst(0,1,(u-.1)/.5):1.3-2.6*sst(.6,1.04,u)},
+  u(Y,t){let u=Y.U[0];for(let i=1;i<4;i++)u+=(Y.U[i]-Y.U[i-1])*sst(REIN+Y.D*(i-.45),REIN+Y.D*(i+.12),t);return u},dreh:()=>0,
+  pflanze(Y,p,t){const d=t-p.t;if(d<0){if(d>-.07)pfl(p,'weizen1',0,0,1.02,.97);else pfl(p,'weizen1');return}const e=Y.sek-.62,z=sst(e+zf(p.i)*.14,e+.24+zf(p.i)*.14,t);if(z>=1)return;const y=Y.yaw+p.w+.95+.35*(zf(p.i)-.5),dx=Math.sin(y),dz=Math.cos(y),f=Math.min(1,d/.26),w=1.42*f*f+.08*Math.sin(Math.min(1,(d-.26)/.2)*PI)*(d>.26?-1:0),r=.34*sst(0,.3,d),g=Y.gb||[p.x,1,p.z];
+   kipp(p,'weizen1',dx,dz,w*(1-z),1-.55*z,.05*(1-f)+.03+z*(g[1]-OBEN-.45)+.35*Math.sin(z*PI),mix(p.x+dx*r,g[0],z),mix(p.z+dz*r,g[2],z))},
+  pose(Y,t,w,ov){const f=this.phi(Y,t),e=Y.sek,g=berg(e-.6,e-.42,e-.34,e-.12,t),h=sst(e-.32,e-.05,t),s=1-sst(e-.62,e-.5,t);ov[TY]+=f*.52*s*w;ov[TP]+=(.24*s+.62*g-.06*h)*w;ov[TR]+=-.06*f*s*w;ov[NY]-=f*.22*s*w;ov[NP]+=(-.02-.1*h)*w;ov[HY]-=(.04*s+.13*g)*w;ov[LLP]+=(.2*s+.3*g)*w;ov[LRP]-=(.18*s+.25*g)*w;ov[LLA]+=.12*w;ov[LRA]+=.12*w},
+  nach(Y,H,t,dt){const e=Y.sek,m=H.m,f=this.phi(Y,t),da=sst(.04,.22,t)*(1-sst(e-.6,e-.44,t));
+   if(da>.01){const r=1/Math.sqrt((Math.cos(f)/1.28)**2+(Math.sin(f)/1.72)**2),y=m.yaw+f-.2,c=(t-REIN)/Y.D,hoch=t<REIN?.3*(1-sst(.1,REIN,t)):c<4&&c%1>.62?.2*Math.sin(cl((c%1-.62)/.38,0,1)*PI):0,b=[m.x+Math.sin(y)*r,OBEN+.05+hoch,m.z+Math.cos(y)*r];
+    const ey=m.yaw+f*.5+.75,E=[m.x+Math.sin(ey)*.42,H.gy+1.62,m.z+Math.cos(ey)*.42];_v.set(E[0]-b[0],E[1]-b[1],E[2]-b[2]).normalize();const V=[_v.x,_v.y,_v.z];
+    // Griffe zeigen zur Figur
+    _w.set(m.x-b[0],0,m.z-b[2]);_w.addScaledVector(_v,-_w.dot(_v)).normalize();const X=new THREE.Vector3().crossVectors(_v,_w);_m.makeBasis(X,_v,_w);_q.setFromRotationMatrix(_m);legQ('stiel',b[0],b[1],b[2],_q,da);
+    // Blatt: Spitze in Schwungrichtung, etwas nach innen
+    leg('klinge',b[0],b[1],b[2],y+PI/2-PI/2+.22,0,0,da);
+    const P=q=>[b[0]+V[0]*q*da,b[1]+V[1]*q*da,b[2]+V[2]*q*da];greif(H,1,...P(1.02),da);greif(H,-1,...P(1.86),da);
+    if(c>=0&&c<4){const n=Math.floor(c);if(c%1>.12)einmal(Y,'s'+n,()=>laut('wisch'));if(c%1>.14&&c%1<.58&&Math.random()<dt*46){const y2=y+.45,x=m.x+Math.sin(y2)*r,z=m.z+Math.cos(y2)*r;wolke(x,OBEN+.3,z,2,Math.random()<.5?F.stroh:F.gold,.035,1.1,2,.8)}}}
+   for(const p of Y.P)if(t>p.t){Y.zahl++;leg('stoppel',p.x,OBEN,p.z,p.ry,0,0,1-sst(e-.05,e+.4,t+(Y.nt||0)))}
+   // Garbe: wächst vor der Figur, wird aufgehoben
+   const g=sst(e-.52,e-.26,t);Y.gb=zieh(H,0,.8,.72);if(g>.01){const h=sst(e-.34,e-.06,t),p=zieh(H,0,mix(.82,.68,h),mix(.72,1.05,h));einmal(Y,'g',()=>{laut('rupf')});leg('garbe',p[0],p[1],p[2],m.yaw,.2*h,-.16*h,g*(1+.1*Math.sin(g*PI)));Y.arm=g;for(const q of[1,-1]){const a=vf(H,q*.17,mix(.9,.74,h));greif(H,q,a[0],p[1]-.05,a[1],g)}}},
+  trag(Y,H,g){const p=zieh(H,0,.68,1.05);leg('garbe',p[0],p[1],p[2],H.m.yaw,.2,-.16,g);for(const q of[1,-1]){const a=vf(H,q*.17,.74);greif(H,q,a[0],p[1]-.05,a[1],Math.min(1,g*2))}}},
+
+ /* MÖHREN: am Kraut packen, ruckeln, plopp, Erde fällt ab, in den Korb */
+ moehre:{v:.9,plan(Y){halte(Y,3,.2,.84,()=>1);for(const h of Y.H){let n=0;for(const p of h.g.sort((a,b)=>Math.hypot(a.x-h.z.x,a.z-h.z.z)-Math.hypot(b.x-h.z.x,b.z-h.z.z)))p.t=p===h.z?h.t+Y.D*.5:h.t+Y.D*.5+.05+.4*Y.D*(n++/h.g.length)}},
+  u:(Y,t)=>gang(Y,t,.66,1.1),dreh:Y=>.34*-Y.q,
+  pflanze(Y,p,t){const d=t-p.t;if(d>=0)return;const h=p.haupt,v=h?.24:.12;if(d>-v){const a=(h?.2:.14)*sst(-v,-v*.4,d),r=Math.sin(d*62);kipp(p,'moehre1',Y.Q[0]*r+.001,Y.Q[1]*r,a*Math.abs(r),1,.03*sst(-v,0,d))}else pfl(p,'moehre1')},
+  griff(Y,t){const h=halt(Y,t),c=(t-h.t)/Y.D;return{h,c,b:t<REIN?0:berg(-.1,.18,.5,.74,c)}},
+  pose(Y,t,w,ov){const{h,c,b}=this.griff(Y,t),z=c>.24&&c<.5?Math.sin((t-h.t)*62):0,zug=berg(.24,.48,.5,.62,c),fr=berg(.52,.62,.78,.95,c);ov[TP]+=(.14+.86*b-.2*zug-.1*fr)*w;ov[HY]-=.15*b*w;ov[HZ]-=(.05*b+.06*zug)*w;ov[LLP]+=.42*b*w;ov[LRP]-=.34*b*w;ov[LLA]+=.12*w;ov[LRA]+=.12*w;ov[TR]+=.03*z*w;ov[NP]+=(-.34*b-.1*fr)*w;ov[NY]+=Y.q*-.18*fr*w;ov[TY]+=Y.q*-.16*b*w},
+  nach(Y,H,t,dt){const{h,c,b}=this.griff(Y,t),q=Y.q,k=sst(.04,.24,t);this.korb(Y,H,k,b);
+   const p=h.z,mm=[p.x,OBEN+.05,p.z];Y.zahl=0;
+   for(const o of Y.P){const d=t-o.t;if(d<0)continue;leg('loch',o.x,OBEN-.0,o.z,o.ry,0,0,.85*sst(0,.05,d)*(1-sst(.5,.9,d)));
+    einmal(Y,o.i,()=>{laut('plop');wolke(o.x,OBEN+.08,o.z,o.haupt?9:5,Math.random()<.5?F.erde:F.erd2,.06,1.25)});
+    if(o.haupt)continue;const u=d/.46;if(u<1){const e=u*u*(3-2*u)*.4+u*.6,a=bogen([o.x,OBEN+.1,o.z],Y.kb,e,.62);leg('moehre',...a,o.ry+u*4,u*3.2,0,mix(1,.72,u))}else Y.zahl++}
+   for(const g of Y.H){const d=(t-g.z.t)/Y.D,o=g.z;if(d<0)continue;if(d>.46){Y.zahl++;continue}   // die Möhre in der Hand: hoch, abschütteln, in den Korb
+    const a=[o.x,OBEN+.06,o.z],v=zieh(H,q*.16,.78,1.32),e=sst(0,.16,d),f=sst(.24,.44,d),s=d>.12&&d<.3?Math.sin(d*70)*.16:0,x=mix(mix(a[0],v[0],e),Y.kb[0],f),y=mix(mix(a[1],v[1],e)+.16*Math.sin(e*PI),Y.kb[1]+.2,f)+.22*Math.sin(f*PI),z=mix(mix(a[2],v[2],e),Y.kb[2],f);
+    leg('moehre',x,y,z,H.m.yaw+.6,.25*Math.sin(e*PI)+s*.5-.5*f,s,mix(1.05,.8,f));if(d<.3&&d>.1&&Math.random()<dt*40)inn().kruemel(x+rr(-.06,.06),y-rr(0,.3),z+rr(-.06,.06),rr(-.3,.3),0,rr(-.3,.3),rr(.03,.06),F.erd2,.5,0);greif(H,q,x,y+.17,z,1-sst(.38,.46,d))}
+   if(c<.5&&t<p.t){const s=c>.24?Math.sin((t-h.t)*62)*.05:0;greif(H,q,p.x+Y.Q[0]*s,OBEN+.26+.05*sst(.24,.5,c),p.z+Y.Q[1]*s,sst(0,.18,c))}
+   this.inhalt(Y,Y.zahl/Y.P.length)},
+  korb(Y,H,g,b=0){const s=-Y.q,p=zieh(H,s*.62,mix(.12,.3,b),mix(1.0,.92,b));greif(H,s,...p,g);const h=hand(H,s),y=h[1]-.55*1.12;Y.k=[h[0],y,h[2]];Y.kb=[h[0],y+.42,h[2]];Y.kg=g;leg('korb',h[0],y,h[2],H.m.yaw+.35,0,0,1.12*g)},
+  inhalt(Y,f){const n=Math.round(9*f);for(let i=0;i<n;i++){const a=i*2.4,q=.15*Math.sqrt(i/9);leg('moehre',Y.k[0]+Math.cos(a)*q,Y.k[1]+(.3+.03*(i%2))*Y.kg,Y.k[2]+Math.sin(a)*q,a,.55*Math.sin(i*2),.55*Math.cos(i*3),.74*Y.kg)}},
+  trag(Y,H,g){this.korb(Y,H,g);this.inhalt(Y,1)}},
+
+ /* KARTOFFELN: Grabegabel hinein, Griff herunterdrücken, die Knollen kullern heraus; zum Schluss schnell in den Korb */
+ kartoffel:{v:.9,plan(Y){halte(Y,3,.78,1.2,()=>1);Y.H.forEach((h,i)=>{for(const p of h.g){const d=Math.hypot(p.x-h.z.x,p.z-h.z.z);p.t=h.t+Y.D*.44+.07*d;p.K=[0,1,2,3].map(q=>{const a=p.i*1.7+q*1.57+.3,r=.34+.16*zf(p.i*4+q);return{a,x:p.x+Math.cos(a)*r,z:p.z+Math.sin(a)*r,s:.86+.36*zf(p.i*3+q*5)}})}});
+   const e=Y.R[Y.R.length-1][0].u;Y.ke=ort(Y,e+.42,Y.v0-.05);Y.ue=e-.42;let n=0;const L=Y.P.flatMap(p=>p.K).sort((a,b)=>Math.hypot(a.x-Y.ke[0],a.z-Y.ke[1])-Math.hypot(b.x-Y.ke[0],b.z-Y.ke[1]));for(const q of L)q.t=Y.sek-.76+.42*(n++/L.length)},
+  u(Y,t){return mix(gang(Y,t,.6,1.08),Y.ue,sst(Y.sek-.98,Y.sek-.66,t))},dreh:Y=>.36*-Y.q,
+  pflanze(Y,p,t){const d=t-p.t;if(d<0){const h=halt(Y,t);pfl(p,'kartoffel1',0,0,1,1+(p.haupt&&d>-.1?.06*Math.sin(d*50):0));return}const y=Y.yaw+(p.v>Y.v0?-1:1)*Y.q*1.2,f=sst(0,.24,d),g=1-sst(.22,.55,d);if(g>.02)kipp(p,'kartoffel1',Math.sin(y),Math.cos(y),1.25*f,g,.34*Math.sin(cl(d/.3,0,1)*PI)-.12*(1-g))},
+  stich(Y,t){const h=halt(Y,t),c=(t-h.t)/Y.D;return{h,c,ein:sst(.02,.24,c),heb:berg(.36,.56,.66,.86,c),raus:sst(.72,.92,c),ende:sst(Y.sek-.9,Y.sek-.74,t)}},
+  pose(Y,t,w,ov){const{c,ein,heb,ende}=this.stich(Y,t),st=t<REIN?0:berg(.1,.26,.36,.5,c)*(1-ende),b=ende*(1-sst(Y.sek-.14,Y.sek,t)),k=Math.sin((t-Y.sek)*21)*b;ov[TP]+=((.2+.2*st+.12*heb)*(1-ende)+.88*b)*w;ov[HY]-=((.05*st+.13*heb)*(1-ende)+.17*b)*w;ov[LRP]+=(.62*st*(1-heb)-.2)*(1-ende)*w-.34*b*w;ov[LLP]+=(.16+.1*heb)*(1-ende)*w+.42*b*w;ov[LLA]+=.13*w;ov[LRA]+=.13*w;ov[NP]-=(.1*heb+.3*b)*w;ov[TY]+=.2*k*w;ov[TR]+=.05*k*w},
+  nach(Y,H,t,dt){const{h,c,ein,heb,raus,ende}=this.stich(Y,t),m=H.m,g=sst(.04,.22,t)*(1-sst(Y.sek-.96,Y.sek-.82,t)),p=h.z,fx=p.x-m.x,fz=p.z-m.z,fl=Math.hypot(fx,fz)||1,ux=fx/fl,uz=fz/fl;
+   if(g>.01){const hoch=t<REIN?.5:.5*(1-ein)+.5*raus,n=vf(H,Y.q*.1,.92),bx=mix(p.x-ux*.22,n[0],raus),bz=mix(p.z-uz*.22,n[1],raus),w=-.08-.2*hoch-.66*heb*(1-raus),y=OBEN+.02+hoch-.1*(1-hoch*2)*(1-heb);   // Griff kippt zur Figur, die Zinken heben die Erde
+    leg('gabel',bx,y,bz,Math.atan2(ux,uz),w,0,g);const G=q=>[bx+ux*Math.sin(w)*q,y+Math.cos(w)*q,bz+uz*Math.sin(w)*q],r=[-Math.cos(m.yaw),Math.sin(m.yaw)],A=G(1.45),B=G(.98);greif(H,1,A[0]+r[0]*.07,A[1],A[2]+r[1]*.07,g);greif(H,-1,...B,g);
+    if(c>.22&&t>REIN)einmal(Y,'e'+Y.H.indexOf(h),()=>{laut('schaufel');wolke(p.x,OBEN+.05,p.z,5,F.erde,.06,.9)})}
+   const kg=sst(.06,.26,t);Y.k=[Y.ke[0],OBEN-.03,Y.ke[1]];leg('spankorb',...Y.k,Y.yaw,0,0,1.1*kg);Y.kg=kg;Y.zahl=0;let nn=0;
+   for(const o of Y.P){const d=t-o.t;if(d<0)continue;leg('loch',o.x,OBEN,o.z,o.ry,0,0,1.25*sst(0,.12,d)*(1-sst(Y.sek-.35,Y.sek,t)));
+    einmal(Y,o.i,()=>{if(o.haupt||o.i%4===0)laut('plop');wolke(o.x,OBEN+.1,o.z,o.haupt?12:6,o.i%2?F.erde:F.erd2,.075,1.45)});const v=Math.min(1,d/.42);if(v<1)leg('scholle',o.x,OBEN+.5*Math.sin(v*PI),o.z,v*3,v*2,0,o.haupt?1:.7);
+    o.K.forEach((k,i)=>{const u=cl((d-.02*i)/.34,0,1),r=cl((d-.3)/.3,0,1),q=t-k.t;if(q>.24){Y.zahl++;return}const x=mix(o.x,k.x,u)+Math.cos(k.a)*.13*r*(2-r),z=mix(o.z,k.z,u)+Math.sin(k.a)*.13*r*(2-r),y0=OBEN+.09,y=y0+.62*4*u*(1-u)*(.7+.3*zf(i+o.i))*(u<1?1:0)+.05*Math.abs(Math.sin(r*PI*2))*(1-r);
+     if(q>0){const e=q/.24,a=bogen([x,y,z],[Y.k[0]+Math.cos(k.a)*.14,Y.k[1]+.42,Y.k[2]+Math.sin(k.a)*.14],e,.42);leg('knolle',...a,k.a+e*5,e*4,0,k.s*1.12)}else leg('knolle',x,y,z,-k.a,0,-(u+r)*PI,k.s*1.12)})}
+   if(ende>.01){const b=ende*(1-sst(Y.sek-.12,Y.sek+.05,t));for(const q of[1,-1]){const c=.5+.5*Math.sin((t-Y.sek)*21+(q>0?0:PI)),a=vf(H,q*mix(.62,.24,c),mix(.72,.86,c));greif(H,q,a[0],OBEN+mix(.12,.55,c)+.12*Math.sin(c*PI),a[1],b)}if(t>Y.sek-.7)einmal(Y,'k1',()=>laut('plop'));if(t>Y.sek-.45)einmal(Y,'k2',()=>laut('plop'))}
+   this.inhalt(Y,Y.zahl/(Y.P.length*4))},
+  inhalt(Y,f){const n=Math.round(17*f);for(let i=0;i<n;i++){const o=i>11,a=i*2.4,q=o?.16*Math.sqrt((i-11)/6):.29*Math.sqrt((i+.6)/12);leg('knolle',Y.k[0]+Math.cos(a)*q*Y.kg,Y.k[1]+(o?.45:.34)*Y.kg,Y.k[2]+Math.sin(a)*q*Y.kg,a,.3*Math.sin(i),.2,1.12*Y.kg)}},
+  trag(Y,H,g,t){const e=sst(0,.3,t),p=zieh(H,0,.62,.62);Y.k=[mix(Y.k0?Y.k0[0]:p[0],p[0],e),mix(OBEN-.03,p[1],e),mix(Y.k0?Y.k0[1]:p[2],p[2],e)];Y.kg=g;leg('spankorb',...Y.k,H.m.yaw,0,0,1.1*g);this.inhalt(Y,1);for(const q of[1,-1]){const c=Math.cos(H.m.yaw)*-.46*q,s=Math.sin(H.m.yaw)*.46*q;greif(H,q,Y.k[0]+c*g,Y.k[1]+.4*g,Y.k[2]+s*g,Math.min(1,g*2))}}},
+
+ /* GRÜNKOHL: mit dem Messer rundum die Blätter vom Strunk, sie segeln in die Kiste auf der Hüfte */
+ gruenkohl:{v:.9,plan(Y){halte(Y,5,.22,.86,()=>1);for(const h of Y.H){for(const p of h.g){const d=Math.hypot(p.x-h.z.x,p.z-h.z.z);p.t=h.t+Y.D*.36+(p===h.z?0:.05+.1*d);p.n=p===h.z?7:4}}},
+  u:(Y,t)=>gang(Y,t,.5,1.12),dreh:Y=>.5*-Y.q,
+  pflanze(Y,p,t){const d=t-p.t;if(d<0){const a=d>-.09?.12*Math.sin(d*70):0;pfl(p,'gruenkohl1',a,a*.6)}else if(d<.16)pfl(p,'gruenkohl1',0,0,1-sst(0,.16,d)*.75,1-sst(0,.16,d)*.3)},
+  c(Y,t){const h=halt(Y,t);return{h,c:t<REIN?-.2:(t-h.t)/Y.D}},
+  pose(Y,t,w,ov){const{c}=this.c(Y,t),b=berg(-.15,.16,.5,.86,c),s=sst(.2,.46,c)-sst(.6,.95,c);ov[TP]+=(.2+.5*b)*w;ov[HY]-=.1*b*w;ov[LLP]+=.3*b*w;ov[LRP]-=.24*b*w;ov[LLA]+=.12*w;ov[LRA]+=.12*w;ov[TY]+=Y.q*(-.36+.72*s)*b*w;ov[NP]-=.2*b*w;ov[TR]+=Y.q*.05*w},
+  nach(Y,H,t,dt){const{h,c}=this.c(Y,t),q=Y.q,g=sst(.04,.24,t);this.kiste(Y,H,g);const p=h.z,b=berg(-.12,.14,.56,.84,c),s=sst(.2,.46,c),m=H.m;
+   // Messer zieht im Bogen vor dem Strunk vorbei
+   const w=mix(1.15,-1.05,s),ya=Math.atan2(m.x-p.x,m.z-p.z)+q*w,r=.27,z=[p.x+Math.sin(ya)*r,OBEN+.3+.1*Math.sin(s*PI),p.z+Math.cos(ya)*r],ru=zieh(H,q*.5,.5,.98+.03*Math.sin(t*9)),X=[mix(ru[0],z[0],b),mix(ru[1],z[1],b),mix(ru[2],z[2],b)];
+   greif(H,q,...X,g);const hd=hand(H,q),ky=ya+PI+q*.5;_e.set(mix(-.5,1.45,b),mix(m.yaw,ky,b>.5?1:0),0,'YXZ');legQ('messer',hd[0],hd[1]+.02,hd[2],_q.setFromEuler(_e),1.12*g*(1-sst(Y.sek-.12,Y.sek,t)));
+   Y.zahl=0;let ges=0;for(const o of Y.P){const d=t-o.t;if(d>=0){leg('strunk',o.x,OBEN-.02,o.z,o.ry,0,0,o.s*(1.05+.12*Math.sin(cl(d/.2,0,1)*PI))*(1-sst(Y.sek-.02,Y.sek+.38,t+(Y.nt||0))));einmal(Y,o.i,()=>{laut(o.haupt?'schnipp':'tipp');wolke(o.x,OBEN+.4,o.z,o.haupt?7:4,o.i%2?F.gr:F.gr2,.04,1.1,2,.7)})}
+    for(let i=0;i<o.n;i++){ges++;const f=(d-.012*i)/(.4+.07*zf(i*3+o.i));if(f<0)continue;if(f>=1){Y.zahl++;continue}const a=o.ry+i*TAU/o.n,e=f*f*.45+f*.55,A=[o.x+Math.cos(a)*.2,OBEN+.32,o.z+Math.sin(a)*.2],B=bogen(A,Y.kb,e,.5+.24*zf(i+o.i));leg('kohl',...B,-a+PI/2+f*2.4,.6+f*3.4,.3*Math.sin(f*8+i),mix(.95,.72,f))}}
+   this.inhalt(Y,Y.zahl/ges)},
+  kiste(Y,H,g){const s=-Y.q,p=zieh(H,s*.42,.6,.84),y=H.m.yaw+PI/2+s*-.45;Y.k=p;Y.kry=y+PI/2;Y.kb=[p[0],p[1]+.42,p[2]];Y.kg=g;leg('kiste',p[0],p[1],p[2],Y.kry,0,.0,g);const c=vf(H,s*.8,.62);greif(H,s,c[0],p[1]+.12,c[1],g)},
+  inhalt(Y,f){const n=Math.round(15*f),c=Math.cos(Y.kry),s=Math.sin(Y.kry);for(let i=0;i<n;i++){const a=i*2.4,x=(-.22+(i%5)*.11)*Y.kg,z=(-.11+(i%3)*.11)*Y.kg;leg('kohl',Y.k[0]+x*c+z*s,Y.k[1]+(.2+.05*(i/6|0))*Y.kg,Y.k[2]-x*s+z*c,a,.55+.25*Math.sin(i),.25*Math.cos(i*2),.72*Y.kg)}},
+  trag(Y,H,g){this.kiste(Y,H,g);this.inhalt(Y,1)}},
+
+ /* MAIS: Kolben abdrehen, mit der anderen Hand die Blätter aufziehen, über die Schulter in die Kiepe. Die Hände wechseln sich ab */
+ mais:{v:.9,plan(Y){halte(Y,5,.3,.62,i=>i%2?-1:1);Y.H.forEach((h,i)=>{for(const p of h.g){const d=Math.hypot(p.x-h.z.x,p.z-h.z.z);p.t=h.t+Y.D*.42+(p===h.z?0:.06+.09*d);p.fall=p.t+.16;p.n=2}})},
+  u:(Y,t)=>gang(Y,t,.46,1.06),dreh:(Y,t)=>{const h=halt(Y,t);return(h.s>0?-1:1)*Y.q*.26},
+  // Höhe und Ort des Kolbens, der zur Figur zeigt
+  kolb(Y,p,i=0){const a=i?3.75:.55,u=i?.52:.36,y=1.62*u*p.s,r=.16*p.s,b=-p.ry+a;return[p.x+Math.cos(b)*r,OBEN+y,p.z+Math.sin(b)*r,-b]},
+  pflanze(Y,p,t){const d=t-p.t;if(d<0){const e=p.haupt?sst(-.2,-.02,d):0;pfl(p,'mais1',.05*Math.sin(d*50)*e,.05*Math.cos(d*43)*e)}},
+  pose(Y,t,w,ov){const h=halt(Y,t),c=t<REIN?-.2:(t-h.t)/Y.D,q=h.s*Y.q,g=berg(-.1,.2,.42,.62,c),wu=berg(.72,.86,.95,1.15,c);ov[TP]+=(.12+.22*g-.1*wu)*w;ov[TY]+=-q*(.34*g)*w;ov[TR]+=q*.08*g*w;ov[HY]-=(.03+.05*berg(.2,.36,.4,.55,c))*w;ov[NY]-=q*.2*g*w;ov[NP]-=.05*w;ov[LLP]+=.16*g*w;ov[LRP]-=.14*g*w;ov[LLA]+=.12*w;ov[LRA]+=.12*w},
+  nach(Y,H,t,dt){const g=sst(.02,.22,t);this.kiepe(Y,H,g);Y.zahl=0;let ges=0;const q0=Y.q;
+   for(const p of Y.P){const d=t-p.t;ges+=2;if(d<0)continue;
+    // Halm ohne Kolben: wippt zurück, kippt zur Seite und verschwindet
+    const f=t-p.fall,k=f>0?1.35*Math.pow(cl(f/.4,0,1),2):.14*Math.sin(cl(d/.16,0,1)*PI)*-1,y=Y.yaw+(p.v>Y.v0?-1:1)*Y.q*1.15,s=p.s*(1-sst(.3,.62,f));if(s>.02){_v.set(Math.cos(y),0,-Math.sin(y));_q.setFromAxisAngle(_v,k).multiply(_q2.setFromAxisAngle(_o,p.ry));legQ('halm',p.x,OBEN-.1*sst(.3,.6,f),p.z,_q,s)}
+    einmal(Y,p.i,()=>{laut(p.haupt?'klopf':'tipp');wolke(p.x,OBEN+.75,p.z,p.haupt?7:4,p.i%2?F.huelle:F.gold,.04,1,2,.6)});if(f>.3)einmal(Y,'f'+p.i,()=>wolke(p.x,OBEN+.05,p.z,3,F.erd2,.05,.7));
+    for(let i=p.haupt?1:0;i<2;i++){const u=(d-.05*i)/.46;if(u<0)continue;if(u>=1){Y.zahl++;continue}const a=this.kolb(Y,p,i),b=bogen(a,Y.kb,u,.75);this.zeig(b[0],b[1],b[2],a[3]+u*5,u*6.2,0,mix(1,.8,u),.35+.4*u)}}
+   // die Kolben in den Händen (zwei Halte überlappen sich)
+   Y.H.forEach((h,i)=>{const c=(t-h.t)/Y.D,q=h.s*q0,p=h.z,a=this.kolb(Y,p,0);if(c<-.12||t<.12)return;if(c>1.36){Y.zahl++;return}
+    if(c<.42){const tw=sst(.2,.42,c);greif(H,q,a[0],a[1]+.02-.08*tw,a[2],sst(-.12,.18,c));return}
+    const v=zieh(H,q*.12,.62,1.22),e=sst(.42,.6,c),f=sst(.86,1.3,c),sch=H.B.torso.matrixWorld,o=_w.set(q>0?-.3:.3,.62,.02).applyMatrix4(sch).toArray();let x=mix(a[0],v[0],e),y=mix(a[1],v[1],e),z=mix(a[2],v[2],e);const auf=sst(.6,.86,c);
+    if(f>0){const B=Y.kb,k=1-f;x=k*k*v[0]+2*k*f*(o[0])+f*f*B[0];y=k*k*v[1]+2*k*f*(o[1]+.95)+f*f*B[1];z=k*k*v[2]+2*k*f*(o[2])+f*f*B[2]}
+    this.zeig(x,y-.1,z,H.m.yaw+q*.5+tw0(c),.35-1.9*f,-q*.35*(1-f),1.08,.08+.92*auf);if(c>.6&&c<.86&&Math.random()<dt*26)wolke(x,y+.15,z,1,F.huelle,.04,.7,2,.6);
+    greif(H,q,x,y-.08,z,1-sst(1.0,1.2,c));const li=berg(.5,.62,.8,.95,c);if(li>.01){const l=vf(H,-q*mix(.05,.24,auf),.66);greif(H,-q,l[0],y+mix(.36,.02,auf),l[1],li)}});
+   this.inhalt(Y,Y.zahl/ges)},
+  // Kolben mit vier Hüllblättern; auf = 0 geschlossen … 1 aufgezogen
+  zeig(x,y,z,ry,rx,rz,s,auf){_q.setFromEuler(_e.set(rx,ry,rz,'YXZ'));const Q=_q.clone();legQ('kolben',x,y,z,Q,s);for(let i=0;i<4;i++){const a=i*PI/2+.4,w=-.04+auf*(i%2?1.5:1.9);_q2.setFromAxisAngle(_o,a);const T=Q.clone().multiply(_q2),R=new THREE.Quaternion().setFromAxisAngle(_v.set(1,0,0),w);_v.set(0,-.02,.055*s).applyQuaternion(T);legQ('huelle',x+_v.x,y+_v.y,z+_v.z,T.multiply(R),s*(1-.12*auf))}},
+  kiepe(Y,H,g){H.B.torso.getWorldQuaternion(_q);const Q=_q.clone(),s=1.14*g;_v.set(0,-.06,-.43);H.B.torso.localToWorld(_v);const o=_v.toArray();Y.kq=Q;Y.k=o;Y.kg=g;legQ('kiepe',o[0],o[1],o[2],Q,s);_v.set(0,.86*s,0).applyQuaternion(Q);Y.kb=[o[0]+_v.x,o[1]+_v.y,o[2]+_v.z]},
+  inhalt(Y,f){const n=Math.round(10*f);for(let i=0;i<n;i++){const a=i*2.4,q=.19*Math.sqrt(i/10);_v.set(Math.cos(a)*q,.56+.05*(i%3),Math.sin(a)*q).multiplyScalar(1.14*Y.kg).applyQuaternion(Y.kq);_q2.setFromEuler(_e.set(.35*Math.sin(a),a,-.35*Math.cos(a)));legQ('kolben',Y.k[0]+_v.x,Y.k[1]+_v.y,Y.k[2]+_v.z,Y.kq.clone().multiply(_q2),.92*Y.kg)}},
+  trag(Y,H,g){this.kiepe(Y,H,g);this.inhalt(Y,1)}}};
+ const tw0=c=>2.6*sst(.3,.5,c);
+
+ /* ---------- FIGUR ---------- */
+ function pose(H,t0,w,on,bt,ov){const Y=S;if(!Y)return;const t=Y.t,A=Y.A,m=H.m,e=sst(0,REIN,t),hup=Math.sin(cl(t/REIN,0,1)*PI),z=ort(Y,A.u(Y,t),Y.v0),x=mix(Y.von[0],z[0],e),zz=mix(Y.von[1],z[1],e),v=Math.hypot(x-m.x,zz-m.z);m.x=x;m.z=zz;
+  A.pose(Y,t,sst(.12,REIN,t),ov);ov[HY]+=.3*hup;ov[LLP]+=.5*hup;ov[LRP]-=.35*hup;
+  if(t>REIN){Y.ph+=v*3.4;Y.geh=mix(Y.geh||0,cl(v*26,0,1),.35);const s=Math.sin(Y.ph)*.5*Y.geh;ov[LLP]+=s;ov[LRP]-=s;ov[HY]+=.03*Math.abs(Math.cos(Y.ph))*Y.geh}
+  const ya=Y.yaw+A.dreh(Y,t)*sst(.1,REIN+.1,t);I.AV.faceYaw=m.tyaw=ya;m.yaw+=wi(ya-m.yaw)*.12}
+ // So hoch steht man an dieser Stelle des Beets; über die Bretter wird gestiegen
+ function hoch(x,z){const B=BEET;if(!B)return 0;const dx=x-B.x,dz=z-B.z,d=Math.min(B.hl-Math.abs(dx*B.T[0]+dz*B.T[1]),B.hb-Math.abs(dx*B.Q[0]+dz*B.Q[1]));return BODEN*sst(-.3,.05,d)+.12*berg(-.35,0,.05,.4,d)}
+ function nach(H,dt){if(!S&&!R&&!BEET)return;const h=hoch(H.m.x,H.m.z);if(h>0){H.gy+=h;H.grp.position.y=H.gy}
+  if(!S&&!R){return}leer();if(I.wohnt()||!H.grp.visible){R=null;voll();return}H.grp.updateMatrixWorld(true);
+  if(S&&I.AV.anim==='szene'){S.A.nach(S,H,Math.min(S.t,S.sek),dt);S.t+=dt}
+  else if(R){R.t+=dt;const Y=R.Y;if(I.AV.anim||TUN.szene||R.t>1.5)R.g-=dt*5;if(R.g<=0){R=null;voll();return}Y.nt=R.t;const g=sst(0,1,R.g);if(R.gut)Y.A.trag(Y,H,g,R.t);
+   // was im Beet zurückbleibt, verschwindet sacht
+   if(R.t<.42&&R.gut){const f=1-sst(.02,.4,R.t);if(Y.k_==='strunk'||Y.k_==='stoppel')for(const p of Y.P)leg(Y.k_,p.x,OBEN-.05*(1-f),p.z,p.ry,0,0,(Y.k_==='strunk'?1.05*p.s:1)*f)}}
+  voll()}
+ function ende(gut){const Y=S;if(!Y)return;S=null;Y.k_={gruenkohl:'strunk',weizen:'stoppel'}[Y.k];Y.k0=Y.ke&&[Y.k[0],Y.k[2]];if(!gut)Y.aus=1;R={Y,t:0,g:gut?1:.01,gut};K.wach(600)}
+ function weg(){S=null;R=null;leer();voll()}
+ function update(dt){if(!K||!an())return;const A=inn().AV;if(!A.H)return;const m=A.H.m;
+  if(S){const q=GAME.queue,da=!!(q&&q.includes(S.j)&&!S.j.cancel)&&GAME.objects().some(o=>o.id===S.id);if(!da&&!S.j.booked)ende(false);else if(A.anim!=='szene'&&(S.t>.1||S.j.booked||!da))ende(S.t>S.sek*.6)}
+  if(BEET&&!(GAME.S&&GAME.S.obj[BEET.id]))BEET=null;
+  if(BEET){const dx=m.x-BEET.x,dz=m.z-BEET.z,drin=m.area==='hof'&&Math.abs(dx*BEET.T[0]+dz*BEET.T[1])<BEET.hl+.35&&Math.abs(dx*BEET.Q[0]+dz*BEET.Q[1])<BEET.hb+.35;
+   if(!drin){if(!S)BEET=null}else if(!S&&!A.anim&&!A.res&&!A.doRes&&!m.moving&&!I.wohnt()){   // fertig: wieder aus dem Beet hinaus, zur nächsten freien Seite
+    if((BEET.w=(BEET.w||0)+dt)>.12){BEET.w=0;let b=null,bd=1e9;for(let i=0;i<20;i++){const a=i/20*TAU,s=Math.sin(a),c=Math.cos(a),r=Math.min((BEET.hl+.85)/Math.max(.01,Math.abs(s)),(BEET.hb+.85)/Math.max(.01,Math.abs(c))),x=BEET.x+BEET.T[0]*s*r+BEET.Q[0]*c*r,z=BEET.z+BEET.T[1]*s*r+BEET.Q[1]*c*r;if(WORLD.isBlocked('hof',x,z))continue;const d=Math.hypot(x-m.x,z-m.z);if(d<bd){bd=d;b=[x,z]}}if(b)I.moverGo(m,b[0],b[1],false)}}}}
+ return{an,start,bild,pose,nach,update,weg,welt:k=>{K=k},get szene(){return S},laeuft:Y=>Y===S||!!(R&&R.Y===Y&&!Y.aus),_rest:()=>[!!S,!!R,!!BEET,Object.values(NZ).reduce((a,d)=>a+d.m.count,0)]}})();
