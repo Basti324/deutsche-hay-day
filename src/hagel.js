@@ -18,13 +18,7 @@ const HAGEL=(()=>{
   K={rt:new THREE.WebGLRenderTarget(R,R),cam:new THREE.OrthographicCamera(-1,1,1,-1,.1,HOCH+2),mat:new THREE.MeshDepthMaterial({side:THREE.DoubleSide}),d:new Uint8Array(R*R*4),x:1e9,z:1e9,w:1,t:1};
   K.mat.blending=THREE.NoBlending;K.cam.up.set(0,0,-1)}
  // Regenschirme: Während des Schauers spannt jeder seinen auf, beim Arbeiten bleibt er zu
- const FARBE=[0xc8352f,0x2f6fb0,0xe2a72e,0x4b8f4a,0x8a5aa8,0xd9773a,0x3b9a98];let SG=null;const SM=[];
- function schirm(H,i){if(!SG){const n=8,r=.6,p=[],f=[],z=(a,v)=>{const q=r*Math.sin(v)/Math.sin(1.1)*(v>1?1-.07*Math.pow(Math.abs(Math.sin(a*n/2)),.8):1);return[Math.cos(a)*q,.36*(Math.cos(v)-Math.cos(1.1))/(1-Math.cos(1.1)),Math.sin(a)*q]};
-   for(let s=0;s<n;s++)for(let u=0;u<4;u++)for(let v=0;v<4;v++){const a=(s+u/4)/n*6.2832,b=(s+(u+1)/4)/n*6.2832,c=v/4*1.1,d=(v+1)/4*1.1,h=s%2?1:.8;for(const q of[z(a,c),z(b,d),z(a,d),z(a,c),z(b,c),z(b,d)]){p.push(...q);f.push(h,h,h)}}
-   SG=new THREE.BufferGeometry();SG.setAttribute('position',new THREE.Float32BufferAttribute(p,3));SG.setAttribute('color',new THREE.Float32BufferAttribute(f,3));SG.computeVertexNormals()}
-  const g=new THREE.Group(),d=new THREE.Mesh(SG,new THREE.MeshLambertMaterial({color:FARBE[i%FARBE.length],vertexColors:true,side:THREE.DoubleSide})),st=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1,6).translate(0,-.1,0),new THREE.MeshLambertMaterial({color:0x6b4a2e})),k=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6).translate(0,.4,0),st.material);d.castShadow=true;g.add(d,st,k);g.position.set(0,1.6,.02);g.rotation.x=-.12;g.visible=false;H.grp.add(g);return{g,s:0,H}}
- function schirme(dt,an){const L=CHARS.menschen();L.forEach((H,i)=>{if(!H)return;let q=SM[i];if(!q||q.H!==H){if(!an)return;q=SM[i]=schirm(H,i)}const auf=an&&(!H.act||H.act==='schutz')&&!(i&&GEWITTER.an());   // bei Gewitter rennen die anderen lieber heim
-   if(!auf&&q.s<.01){q.g.visible=false;return}q.s+=((auf?1:0)-q.s)*Math.min(1,dt*7);q.g.visible=true;const k=q.s;q.g.scale.set(.15+.85*k,.6+.4*k,.15+.85*k);q.g.rotation.z=.05*Math.sin(performance.now()/420+i)})}
+ const schirme=(dt,an)=>SCHIRM.update(dt,an);   // Aussehen und Haltung: schirm.js
  const weg=(q,i)=>{D.position.set(0,-60,0);D.scale.setScalar(0);D.updateMatrix();q.setMatrixAt(i,D.matrix)};
  // Höhenkarte der sichtbaren Gegend
  function karte(c,si){const r=WORLD.renderer,sc=WORLD.scene,cam=K.cam,aus=[];K.x=c.x;K.z=c.z;K.w=si.w*1.5;K.t=si.t*1.5;cam.left=-K.w;cam.right=K.w;cam.top=K.t;cam.bottom=-K.t;cam.position.set(c.x,HOCH,c.z);cam.lookAt(c.x,0,c.z);cam.updateProjectionMatrix();cam.updateMatrixWorld();
