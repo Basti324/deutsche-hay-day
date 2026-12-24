@@ -229,6 +229,7 @@ const GAME=(()=>{
   if(S.last&&t-S.last>9e5&&S.elect){const e=S.elect,sh=(t-S.last)/1000*CORE.SPEED/1440*.75;
    if(e.phase==='amt')e.term+=sh;else if(e.phase==='wahlkampf')e.camp+=sh;else if(e.phase==='fremd'&&e.fremd)e.fremd.until+=sh}
   if(ausgeschlafen(t)&&!quiet)emit('energy');
+  if(!quiet&&hundNase())hundTick(t);
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
   if(!quiet){repairTick(t);villageTick(t);visitTick(t);nachTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
@@ -334,7 +335,24 @@ const GAME=(()=>{
   const m=mkMarker(id,t);if(!same(m,marks[id]))marks[id]=m}
  function refreshAll(quiet){for(const o of OBJS)refresh(o.id,quiet);for(const id of NPCIDS())refresh('npc:'+id,quiet)}
  function view(id){if(!S)return null;if(!views[id]&&O(id))refresh(id,true);return views[id]||null}
- function marker(id){if(!S)return null;if(marks[id]===undefined)refresh(id,true);return marks[id]||null}
+
+ /* ---------- DER HUND FINDET ETWAS (Idee vom 24.12.2026, von Bastian für den Testhof gewünscht) ----------
+    Tagsüber buddelt er ab und zu etwas aus und wartet mit einer Sprechblase, bis man ihn antippt. Nicht, wenn er zu Hause bleiben soll.
+    FUNDE: [was, Menge von, bis, Gewicht, ab Level]. „stiefel“ bringt nur einen Lacher und etwas Erfahrung. */
+ const hundNase=()=>ADMIN,FUNDE=[['holz',1,2,20,1],['stein',1,1,16,1],['taler',8,20,18,1],['pilze',1,2,14,4],['haselnuss',2,3,14,4],['stiefel',1,1,9,1],['trueffel',1,1,3,12],['diamant',1,1,2,1]];
+ // Im Testhof kommt der erste Fund nach einer halben Minute und danach etwa alle drei Minuten, sonst alle 10 bis 16 Minuten
+ const fundPause=erst=>ADMIN?(erst?25e3:150e3+6e4*Math.random()):erst?6e4:6e5+36e4*Math.random();
+ function hundTick(){const h=S.hund;if(!h||typeof CHARS==='undefined'||!CHARS.hundSucht||(OBJ.hundehuette||{}).state!=='ok')return;const n=Date.now();if(!h.fz){h.fz=n+fundPause(!h.funde);return}
+  if(h.fund||n<h.fz||h.wo==='heim'||CORE.time().isNight||S.tut&&!ADMIN)return;if(!CHARS.hundSucht(hundFand)){h.fz=n+3000;return}h.fz=n+4e4}
+ function hundFand(){const h=S&&S.hund;if(!h||h.fund)return;const L=FUNDE.filter(f=>S.lv>=f[4]);let w=Math.random()*L.reduce((a,f)=>a+f[3],0),f=L[0];for(const q of L){f=q;if((w-=q[3])<0)break}
+  h.fund={k:f[0],n:f[1]+Math.floor(Math.random()*(f[2]-f[1]+1))};emit('fund',h.fund);markDirty()}
+ // Antippen: Der Fund wandert in die Scheune. Gibt null zurück, wenn gerade nichts da ist
+ function hundFund(){const h=S&&S.hund,f=h&&h.fund;if(!f)return null;const p=(CHARS.hundOrt&&CHARS.hundOrt())||{x:0,y:1,z:0},P=[p.x,p.y+.4,p.z],zeig=(text,icon)=>emit('float',{x:P[0],y:P[1],z:P[2],text,icon});
+  if(DATA.items[f.k]&&free()<f.n)return{ok:false,msg:'Deine Scheune ist voll. Mach erst Platz für den Fund.'};
+  if(f.k==='taler'){S.coins+=f.n;zeig('+'+f.n,'taler');emit('coins')}else if(f.k==='diamant'){S.gems=(S.gems||0)+f.n;zeig('+'+f.n,'diamant');emit('gems')}else if(f.k==='stiefel'){zeig('Ein alter Stiefel!','stiefel');addXp(5,P)}else{give({[f.k]:f.n});zeig('+'+f.n,f.k);emit('inv');addXp(2,P)}
+  h.funde=(h.funde||0)+1;h.fund=null;h.fz=Date.now()+fundPause();count('hundfund',1);markDirty();save();return{ok:true,k:f.k,n:f.n}}
+
+ function marker(id){if(!S)return null;if(id==='hund'){const f=S.hund&&S.hund.fund;return f?{icon:'hand',item:f.k,text:null,ready:true}:null}if(marks[id]===undefined)refresh(id,true);return marks[id]||null}
 
  /* ---------- RUINEN ---------- */
  function repairCheck(o,pending){const R=REP(o);if(!R)return{ok:false,msg:'Hier gibt es nichts zu reparieren.'};
@@ -1341,7 +1359,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='stand'){const sl=S.stall,u=sl.filter(Boolean).length,v=sl.filter(x=>x&&x.sold).length;
      c.status=v?(v===1?'Etwas wurde verkauft – hol dir die Taler ab!':`${v}-mal verkauft – hol dir die Taler ab!`):u?`${u} von ${sl.length} Plätzen belegt`:'Der Stand ist leer. Stell etwas zum Verkauf hin!'}
     else if(o.type==='haus'){const night=CORE.time(t).isNight;c.sleep=canSleep(null);c.status=night?'Die Fenster leuchten warm. Drinnen knistert der Ofen.':['Klein, aber dein: eine schlichte Holzkate.','Ein gemütliches Holzhaus mit rotem Dach.','Dein Kotten mit grünem Deelentor – wieder wie neu.','Mit Anbau und Gauben ist jetzt richtig Platz.','Der schönste Kotten weit und breit.'][(s.stars||1)-1]+` Höchste Energie: ${eMax()}.`}
-    else if(o.type==='hundehuette'){const h=S.hund;if(!h)c.status='Noch steht sie leer. Wer soll hier einziehen?';else{const w=h.wo||'';c.status=typeof CHARS!=='undefined'&&CHARS.hundNacht==='drin'?h.n+' schläft gerade.':w==='heim'?h.n+' ist zu Hause und passt auf den Hof auf.':w==='frei'?h.n+' streift über den Hof und kommt abends von selbst nach Hause.':h.n+' begleitet dich überallhin. Nachts schläft '+h.n+' in der Hütte.';
+    else if(o.type==='hundehuette'){const h=S.hund;if(!h)c.status='Noch steht sie leer. Wer soll hier einziehen?';else{const w=h.wo||'';c.status=typeof CHARS!=='undefined'&&CHARS.hundNacht==='drin'?h.n+' schläft gerade.':w==='heim'?h.n+' ist zu Hause und passt auf den Hof auf.':w==='frei'?h.n+' streift über den Hof und kommt abends von selbst nach Hause.':h.n+' begleitet dich überallhin. Nachts schläft '+h.n+' in der Hütte.';if(hundNase())c.status+=w==='heim'?` Zu Hause buddelt ${h.n} nichts aus.`:` Hängt eine Sprechblase über ${h.n}, tipp darauf: Dann gibt es einen Fund für dich.`;
       c.wahl={titel:`Was soll ${h.n} machen?`,an:w,L:[['','Mitkommen','i-fuss'],['heim','Zu Hause bleiben','i-haus'],['frei','Frei herumlaufen','i-pfote']]}}}
     else if(o.type==='brunnen')c.status='Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
     else if(o.type==='bruecke')c.status='Die Brücke trägt wieder – hier kommst du trockenen Fußes über den Bach.';
@@ -1460,5 +1478,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,hundFund,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

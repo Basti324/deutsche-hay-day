@@ -281,7 +281,7 @@ const UI=(()=>{
   addEventListener('pointermove',e=>{if(MT.id===null||e.pointerId!==MT.id||MT.drag)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true},true);
   addEventListener('pointerup',e=>{if(e.pointerId!==MT.id)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true;MT.up=now();MT.id=null},true);
   addEventListener('pointercancel',()=>{MT.drag=true;MT.up=now();MT.id=null},true)}
- function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);return a}
+ function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);if(GAME.hundFund)a.push('hund');return a}
  /* SYMBOLE A (Entwurf vom 24.12.2026, von Bastian ausgesucht; erst Probe und Testhof): Sprechblase mit der Ware, nur wenn etwas fertig ist.
     Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
  const symA=()=>!!(GAME.wild||GAME.admin),SYMJA=/^(hand|taler|auftrag|reden|pfote|warte)$/;
@@ -311,6 +311,7 @@ const UI=(()=>{
    if(isNpc(m.id)){const p=typeof CHARS!=='undefined'&&CHARS.npcPos?CHARS.npcPos(m.id.slice(4)):null;
     if(p&&(!p.area||p.area===area)){a=WORLD.anchor?WORLD.anchor(m.id):null;
      if(!a){const x=Array.isArray(p)?p[0]:p.x,z=Array.isArray(p)?p[1]:p.z;if(typeof x==='number'){MV.set(x,typeof p.top==='number'?p.top:2.9*(+(CHARS.scale||1)),z);a=MV}}}}
+   else if(m.id==='hund'){const p=CHARS.hundOrt();if(p&&p.area===area){MV.set(p.x,p.y,p.z);a=MV}}
    else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}}}
    if(!a)continue;const p=WORLD.project(a,PO);if(!p||!p.on||p.y<24||p.y>H0+30)continue;
    const w=40*sc,h=(m.d.text?62:44)*sc,x0=p.x-w/2,y0=p.y-h;let hit=false;
@@ -382,7 +383,7 @@ const UI=(()=>{
  let CD=null;
  const PANELS={orders:'orders',brett:'orders',auftraege:'orders',stall:'stall',stand:'stall',lager:'lager',speicher:'lager',shop:'shop',rathaus:'rathaus',invest:'rathaus',geschichte:'story',story:'story'};
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
-  if(id==='hund'){if(ED.on)return;CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
+  if(id==='hund'){if(ED.on)return;const f=G('hundFund');if(f&&!f.ok)toast(f.msg);CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
   if(id.startsWith('hi:')){if(ED.on)return;const h=WORLD.hindernis(id);if(h&&!GAME.tutDarf(/^(unkraut|distel|busch1)$/.test(h.art)?'kraut':'hi')){tutNein();return}rmAuf(id);return}rmZu();
@@ -732,7 +733,7 @@ const UI=(()=>{
    foot:`<button type="button" class="btn-g wide" data-a="hdok">${esc((st.n||'').trim()||'Dein Hund')} zieht ein!</button>`}};
  const hdN=()=>{const i=$('hdn');if(i)WN.st.n=i.value};
  ACT.hdk=d=>{hdN();WN.st.k=d.id;renderWin(false)};ACT.hds=d=>{hdN();const st=WN.st,alt=HDN[st.s].includes(st.n.trim());st.s=d.id;if(alt||!st.n.trim())st.n=HDN[st.s][0];renderWin(false)};
- ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
+ ACT.hdw=()=>{const st=WN.st,L=HDN[st.s];st.n=L[(L.indexOf(st.n)+1)%L.length];renderWin(false)};ACT.hdok=()=>{hdN();const st=WN.st,n=st.n.trim()||'Dein Hund';GAME.hund({k:st.k,s:st.s,n});closeWin();hdSetz();if(GAME.admin&&WORLD.huette()===3){const er=st.s==='w'?['eine feine Nase','sie','ihr']:['eine feine Nase','er','ihm'];setTimeout(()=>onDialog({who:'heinz',name:whoName('heinz'),lines:[`Na, ${n}! Willkommen auf dem Hof. Guck dir die Nase an, die taugt was.`,`Unterwegs bleibt ${n} schon mal stehen und buddelt. Hängt danach eine Sprechblase über ${er[2]}, tipp drauf. Dann legt ${er[1]} dir den Fund hin.`,`Mal ist es Holz oder ein paar Pilze, mal nur ein alter Stiefel. Soll ${n} lieber zu Hause bleiben, stell das an der Hundehütte ein. Dann gibt es aber auch keine Funde.`]}),2600);return}toast(WORLD.huette()===3?n+' ist jetzt dein Hofhund!':n+' zieht ein, sobald die Hundehütte fertig ist.','i-pfote')};
 
  /* ---------- FIGUR GESTALTEN (Entwurf im Testhof, später auch vor dem Start) ---------- */
  const IT=[['haar','Haare'],['gesicht','Gesicht'],['kleid','Kleidung'],['hut','Mütze']],IBC={};let ibN=0;
