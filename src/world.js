@@ -2217,51 +2217,47 @@ diffuseColor.rgb*=col;`);
   if(!FALLBACK){FALLBACK=LAYOUT.objects.map(o=>({...o,state:o.ruin?'ruine':'ok'}));(LAYOUT.start||[]).forEach((s,i)=>{const[type,crop]=s.key.split(':'),fp=DEF_FP[type]||[2,2];
    FALLBACK.push({id:'s'+i,key:s.key,type,crop,area:'hof',x:s.x,z:s.z,rot:s.rot||0,w:fp[0],d:fp[1],h:1,stand:[s.x,s.z+3],lv:1,movable:true,ruin:false,state:'ok'})})}
   return FALLBACK}
- /* VOM BLITZ GETROFFEN: Der Stamm ist der Länge nach aufgerissen. Eine Hälfte steht noch und trägt welkes Laub, die andere ist weggebrochen und liegt mit ihrer Krone im Gras.
-    Beim Haselnussstrauch sind die Ruten nach beiden Seiten auseinandergeplatzt. BLITZ[art] = Teile: steht = bleibt stehen, liegt = Bruchstücke mit Drehpunkt [x,y] und Winkel, aus dem sie beim Einschlag fallen */
- function halbast(B,pts,r0,r1,ein,t,o={}){const K=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q))),n=o.n||12,m=8,T=new THREE.Vector3(),I=new THREE.Vector3(),S=new THREE.Vector3(),E=new THREE.Vector3(...ein),R=[],Fl=[],sd=o.sd||1;
-  for(let i=0;i<=n;i++){const u=i/n,c=K.getPointAt(u);K.getTangentAt(u,T);I.copy(E).addScaledVector(T,-E.dot(T)).normalize();S.crossVectors(T,I);const r=r0+(r1-r0)*Math.pow(u,.8),a=[],f=[];
-   for(let j=0;j<=m;j++){const w=(j/m-.5)*Math.PI,q=r*(1+.09*Math.sin(j*2.7+sd)+.05*Math.sin(u*9+j*1.3+sd)),z=i===n?(o.spitz||.2)*(.2+((j*5+sd*3)%7)/6):0;a.push(new THREE.Vector3().copy(c).addScaledVector(I,-Math.cos(w)*q).addScaledVector(S,Math.sin(w)*q).addScaledVector(T,z))}
-   for(let j=0;j<=4;j++){const v=j/4*2-1,z=i===n?(o.spitz||.2)*(.35+((j*3+sd)%5)/5):0,k=j===0?a[0]:j===4?a[m]:null;f.push(k?k.clone():new THREE.Vector3().copy(c).addScaledVector(S,v*r*.98+.02*Math.sin(i*2.1+j)).addScaledVector(I,.035*Math.sin(i*1.7+j*2.3+sd)*(r/.2)+(o.rinne?-.05*(j===2):0)).addScaledVector(T,z))}
-   R.push(a);Fl.push(f)}
-  const netz=(G,cols,p,tint,hell,um)=>{const P=[],H=[],q=(i,j)=>{const v=G[i][j];P.push(v.x,v.y,v.z);H.push(hell?hell(i/n,j):1)};for(let i=0;i<n;i++)for(let j=0;j<cols;j++){if(um){q(i,j);q(i+1,j);q(i,j+1);q(i+1,j);q(i+1,j+1);q(i,j+1)}else{q(i,j);q(i,j+1);q(i+1,j);q(i+1,j);q(i,j+1);q(i+1,j+1)}}
-   let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));if(!um){const h=mergeVertices(g,1e-4);h.computeVertexNormals();const a=h.toNonIndexed();if(a.attributes.position.count===P.length/3)g=a}if(!g.attributes.normal)g.computeVertexNormals();B.g(g,p,0,0,0,0,0,0,1,1,1,tint);const c=B.list[B.list.length-1].attributes.color.array;for(let i=0;i<H.length&&i*3+2<c.length;i++)for(let k=0;k<3;k++)c[i*3+k]*=H[i]};
-  netz(R,m,C.wd2,t,null,1);netz(Fl,4,C.wd,[1.75,1.42,.95],(u,j)=>j===0||j===4?.5:1,0);
-  if(o.rinne){const L=[];for(let i=1;i<n;i+=2)L.push(Fl[i][2].clone().add(Fl[i][i%4===1?1:3].clone().sub(Fl[i][2]).multiplyScalar(.22)).toArray());ast(B,L,.045,.014,C.dk,.55,5)}}   // verkohlte Spur, die der Blitz ins Holz gebrannt hat
- // Welkes Laubbüschel um eine Zweigspitze: kleine ovale Blätter wie an der gesunden Krone, manche schon gelb oder braun
- const WELK=i=>SEA==='herbst'?[[C.st,[.86,.46,.15]],[C.st,[1,.68,.24]],[C.wd,[.75,.5,.32]]][i]:[[C.lf,[.8,1,.55]],[C.lf,[1.3,1.18,.5]],[C.wd,[.78,.62,.42]]][i];
- function welkLaub(B,x,y,z,r,n,sd,art){if(SEA==='winter')return;const T=[[],[],[]];seed(sd*31+7);n=Math.round(n*2.5);for(let i=0;i<n;i++){const a=i*2.39996+sd,u=1-(i+.5)/n*1.75,q=Math.sqrt(Math.max(0,1-u*u)),d=new THREE.Vector3(Math.cos(a)*q,u,Math.sin(a)*q),k=r*(.3+rnd()*.72),b=new THREE.Vector3(x+d.x*k,Math.max(.05,y+d.y*k*.85),z+d.z*k),g=d.clone().multiplyScalar(.8).add(new THREE.Vector3(rnd()-.5,-.4,rnd()-.5)).normalize();T[i%8===3?2:i%4===1?1:0].push([b,g,Math.abs(g.y)>.9?new THREE.Vector3(1,.2,0).normalize():d.clone().lerp(_Y,.4).normalize(),.165+rnd()*.075,.068+rnd()*.024,.72+rnd()*.4+u*.2])}
-  T.forEach((l,i)=>blaetter(B,l,WELK(i)[0],WELK(i)[1]))}
- const streuLaub=(B,n,r0,r1,sd)=>{if(SEA==='winter')return;const T=[[],[],[]];seed(sd);for(let i=0;i<n;i++){const a=rnd()*6.28,q=r0+rnd()*(r1-r0);T[i%3].push([new THREE.Vector3(Math.cos(a)*q,.045,Math.sin(a)*q),new THREE.Vector3(Math.cos(i*2),.06,Math.sin(i*2)).normalize(),_Y.clone(),.2,.075,.8+rnd()*.4])}T.forEach((l,i)=>blaetter(B,l,WELK(i)[0],WELK(i)[1]))};
+ /* VOM BLITZ GETROFFEN: BLITZ[art] = Teile: steht = bleibt stehen, liegt = Bruchstücke mit Drehpunkt [x,y] und Winkel, aus dem sie beim Einschlag fallen */
  const RINDE={apfel:[2.7,2.05,1.7],kirsche:[2.75,1.85,1.55],hasel:[2,1.6,1.3]};
- /* Verkohlt: Rinde und Bruchfläche werden zur Mitte des Einschlags hin schwarz (unregelmäßiger Rand), dazu Risse mit roter Glut und Asche am Boden. m = Mitte [x,y,z], r = Reichweite */
- const kohle=(b,m,r,k=1)=>{for(const g of b.list){const p=g.attributes.position,c=g.attributes.color;if(!p||!c)continue;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=Math.hypot((x-m[0])*1.1,(y-m[1])*.62,(z-m[2])*1.1)/r+.16*Math.sin(x*9+y*7)+.12*Math.sin(z*11-y*5),w=cl(1.25-d,0,1)*k,f=1-w,g=.038+.022*Math.max(0,Math.sin(y*23+x*17+z*19));c.setXYZ(i,c.getX(i)*f+g*w,c.getY(i)*f+g*.97*w,c.getZ(i)*f+g*w)}}};
- const BLITZ={baum(art){const st=new Bd(),li=new Bd(),bo=new Bd(),t=RINDE[art],k=art==='kirsche',H=k?1.12:1;
-   // stehende Hälfte: Wurzelfuß, halber Stamm nach links, drei Äste mit dünnem Laub
-   halbast(bo,[[.02,-.08,0],[.02,.62,0]],.44,.33,[-1,0,-.25],t,{n:6,sd:k?4:6,spitz:.24});wurzeln(bo,0,0,.33,6,.3,t,k?2:1);
-   halbast(st,[[0,-.08,0],[0,.5,0],[-.1,1,0],[-.26,1.6*H,.03],[-.5,2.35*H,-.02]],.44,.16,[1,.1,.25],t,{n:18,sd:k?3:1,spitz:.42,rinne:1});
-   const zw=(B,P,r,sd,n,R)=>{ast(B,P,r,r*.28,C.wd2,t,7);const e=P[P.length-1];welkLaub(B,e[0],e[1],e[2],R,n,sd,art);const m=P[P.length-2],w=sd*1.9;ast(B,[m,[m[0]+Math.cos(w)*.2,m[1]+.2,m[2]+Math.sin(w)*.2],[m[0]+Math.cos(w)*.42,m[1]+.34,m[2]+Math.sin(w)*.42]],r*.45,r*.14,C.wd2,t,5);welkLaub(B,m[0]+Math.cos(w)*.42,m[1]+.36,m[2]+Math.sin(w)*.42,R*.7,Math.round(n*.55),sd+5,art)};
-   zw(st,[[-.2,1.42*H,.02],[-.62,1.8*H,.22],[-1,2.15*H,.34],[-1.18,2.6*H,.3]],.1,3,58,.56);zw(st,[[-.38,1.95*H,0],[-.42,2.35*H,-.36],[-.36,2.85*H,-.66]],.085,7,52,.52);zw(st,[[-.45,2.2*H,.02],[-.66,2.65*H,.1],[-.72,3.2*H,.06]],.08,12,58,.55);
-   ast(st,[[-.12,1.12,-.1],[-.3,1.34,-.36],[-.34,1.42,-.52]],.075,.055,C.wd2,t,7);st.cone(.05,.16,C.wd,-.345,1.4,-.54,5,[1.7,1.35,.9],-.9,0);   // abgeknickter Stumpf
-   // gebrochene Hälfte: hängt an ein paar Fasern, kippt nach rechts und liegt mit der Krone auf dem Boden
-   halbast(li,[[.1,.66,.02],[.34,1.0,.06],[.74,.98,.14],[1.14,.56,.22],[1.42,.2,.28]],.27,.13,[-.75,.85,.3],t,{n:14,sd:k?5:2,spitz:.12,rinne:1});
-   zw(li,[[1.02,.68,.2],[1.3,.62,.62],[1.52,.34,.9]],.08,4,60,.5);zw(li,[[1.2,.48,.22],[1.62,.5,.02],[1.86,.3,-.24]],.08,9,60,.52);zw(li,[[1.4,.22,.28],[1.72,.26,.44],[1.98,.2,.5]],.07,15,54,.46);
-   // Splitter am Bruch: lange helle Fasern
-   for(let i=0;i<9;i++){const z=-.2+i*.05,h=.2+((i*5)%7)*.045,q=.06+.1*((i*3)%4)/3;bo.g(new THREE.ConeGeometry(.032,h,4),C.wd,q,.6+h/2,z,.15*Math.sin(i),0,-.25-.1*(i%3),1,1,.6,i%3?[1.75,1.4,.92]:[.6,.46,.36])}
-   for(let i=0;i<10;i++){const a=i*2.4,q=.55+.13*i;bo.boxC(.045,.025,.16+.05*(i%3),C.wd,Math.cos(a)*q,.03,Math.sin(a)*q,0,a*1.7,0,[1.6,1.28,.88],.008)}
-   bo.blob(.5,C.so,0,-.01,.03,1.5,.1,1.3,[.5,.44,.42],.3,3,2);streuLaub(bo,30,.6,1.9,5);
-   kohle(st,[-.05,1,0],1.75);kohle(li,[.3,.8,.05],1.35);kohle(bo,[0,.5,0],.75,.95);
-   for(let i=0;i<14;i++){const a=i*2.4,q=.35+.09*i;bo.boxC(.07+.03*(i%3),.035,.05+.02*(i%2),C.dk,Math.cos(a)*q,.03,Math.sin(a)*q,0,a*1.7,0,[.28,.26,.26],.01)}   // Kohlestückchen
-   for(let i=0;i<9;i++){const a=i*2.4+.4,q=.5+.085*i;bo.blob(.2+.05*(i%3),C.sn,Math.cos(a)*q,.004,Math.sin(a)*q,1.5,.06,1.1,i%3?[.34,.33,.33]:[.62,.6,.59],.35,i+3,1)}   // Asche
-   return{st,bo,li:[{b:li,x:.16,y:.72,w:1.25}],h:3.4*H}},
-  strauch(){const st=new Bd(),bo=new Bd(),L=new Bd(),R=new Bd(),t=RINDE.hasel;seed(77);
-   for(let i=0;i<7;i++){const a=i*.9+.3,h=.28+.42*((i*3)%5)/4,x=Math.cos(a)*.17,z=Math.sin(a)*.17;st.cylC(.055,.075,h,C.wd2,x,h/2-.02,z,Math.sin(a)*.2,0,-Math.cos(a)*.2,7,t);st.cone(.05,.13,C.wd,x+Math.cos(a)*h*.1,h-.05,z+Math.sin(a)*h*.1,5,[1.7,1.35,.9],Math.sin(a)*.2,-Math.cos(a)*.2)}   // abgeplatzte Stümpfe
-   bo.blob(.5,C.so,0,-.01,0,1.4,.1,1.3,[.5,.44,.42],.3,4,2);for(let i=0;i<9;i++){const a=i*2.4,q=.6+.1*i;bo.boxC(.04,.025,.18,C.wd,Math.cos(a)*q,.03,Math.sin(a)*q,0,a*1.7,0,[1.6,1.28,.88],.008)}
-   [[L,-1],[R,1]].forEach(([B,s],n)=>{for(let i=0;i<5;i++){const z=(i-2)*.34,w=.85+.2*((i*2+n)%3),h=.62+.24*((i+n)%3),P=[[s*.1,.04,z*.2],[s*w*.5,h*.8,z*.65],[s*w,h,z*1.15],[s*(w+.42),h*.62,z*1.4]];if(i%2)halbast(B,P,.075,.035,[-s*.6,.8,0],t,{n:8,sd:i+n*3,spitz:.1});else ast(B,P,.062,.022,C.wd2,t,6);welkLaub(B,P[3][0],P[3][1]+.04,P[3][2],.4,34,i*3+n*17+1);welkLaub(B,P[2][0],P[2][1]+.1,P[2][2],.32,22,i*5+n*11+2)}});
-   streuLaub(bo,24,.5,1.6,6);kohle(st,[0,.2,0],1.1);kohle(L,[0,.1,0],1.15);kohle(R,[0,.1,0],1.15);kohle(bo,[0,.1,0],.6,.9);for(let i=0;i<6;i++){const a=i*2.4,q=.4+.09*i;bo.blob(.2,C.sn,Math.cos(a)*q,.004,Math.sin(a)*q,1.4,.06,1.1,i%3?[.34,.33,.33]:[.62,.6,.59],.35,i+3,1)}
-   return{st,bo,li:[{b:L,x:-.08,y:.05,w:-.75},{b:R,x:.08,y:.05,w:.75}],h:1.7}}};
+ /* VERKOHLT: kein Blatt überlebt den Einschlag. kohlAst = Stamm oder Ast mit gerissener, schwarz-grauer Kohlerinde (rot = so weit außen beginnt wieder gesunde Rinde, 0…1),
+    glut = glimmende Risse, zacken = zersplitterter Bruch mit hellem Holz innen, brand = schwarzer Brandboden mit Kohle und feiner Asche */
+ const kohlAst=(B,pts,r0,r1,o={})=>{const K=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q))),L=K.getLength(),big=r0>.15,m=o.m||(r0>.3?28:big?16:r0>.06?8:5),n=o.n||Math.max(4,Math.round(L*(big?18:7))),g=new THREE.TubeGeometry(K,n,1,m,false),a=g.attributes.position,H=[],sd=o.sd||1;
+  for(let i=0;i<=n;i++){const u=i/n,c=K.getPointAt(u),k=r0+(r1-r0)*Math.pow(u,.85);for(let j=0;j<=m;j++){const v=i*(m+1)+j,w=(j%m)/m*6.28319,y=u*L,
+    p=Math.sin(w*3+sd+1.7*Math.sin(y*3.1+sd))+.7*Math.sin(w*5-sd*2+y*2.3),q=Math.sin(y*(big?13:19)+2.2*Math.sin(w*2+sd)),riss=big?cl(Math.min(Math.abs(p)*1.7,Math.abs(q)*2.2)*1.5-.12,0,1):Math.min(Math.abs(p)*1.5,Math.abs(q)*1.7+.25,1),f=k*(big?.9+.12*riss:.96+.06*riss);
+    a.setXYZ(v,c.x+(a.getX(v)-c.x)*f,c.y+(a.getY(v)-c.y)*f,c.z+(a.getZ(v)-c.z)*f);const hell=riss*(.55+.45*Math.sin(w*2+y*5+sd*3)),e=o.rot==null?1:1-cl((u-o.rot+.08*Math.sin(w*3+sd))/.3,0,1);H.push(e,o.rot==null?.03+(big?.17:.12)*riss*(.6+.4*Math.sin(w*3+y*4+sd))+.05*hell*hell:.16+.75*hell*hell)}}
+  g.computeVertexNormals();const t0=B.list.length;B.g(g,o.rot==null?C.sn:C.wd2,0,0,0,0,0,0,1,1,1,1);const G=B.list[t0],P=G.attributes.position,F=G.attributes.color,ix=g.index?Array.from(g.index.array):null,t=o.t||[2.4,1.8,1.5];
+  for(let i=0;i<P.count;i++){const v=P.count===a.count?i:ix[i],e=H[v*2],k=H[v*2+1];F.setXYZ(i,F.getX(i)*(t[0]*(1-e)+k*.95*e),F.getY(i)*(t[1]*(1-e)+k*(o.rot==null?.97:1.5)*e),F.getZ(i)*(t[2]*(1-e)+k*(o.rot==null?1:2.1)*e))}};
+ const glut=(B,P,r)=>{ast(B,P,r*1.25,r*.35,C.st,[2.3,.62,.13],5)};
+ const zacken=(B,x,y,z,r,h,n,sd,kx=0,kz=0)=>{for(let i=0;i<n;i++){const a=i/n*6.28319+sd,q=r*(i%3===1?.45:.8),k=h*(.35+.65*(((i*7+sd*3)%5)/4)),in_=i%3===1,c=Math.cos(a)*q,s=Math.sin(a)*q;B.g(new THREE.ConeGeometry(r*(in_?.24:.36),k,4),C.wd,x+c,y+k/2-.05,z+s,kz+.12*Math.sin(a),a,kx-.12*Math.cos(a),1,1,.6,in_?[1.6,1.2,.8]:[.2,.17,.17])}};
+ const brand=(B,r,sd)=>{B.blob(r,C.so,0,-.012,.02,1.12,.036,1,[.5,.42,.4],.16,sd,4);B.blob(r*.74,C.so,.05,-.004,.03,1.1,.04,1,[.24,.21,.21],.2,sd+2,4);
+  for(let i=0;i<20;i++){const a=i*2.4+sd,q=r*(.35+.05*((i*7)%15));B.boxC(.05+.03*(i%3),.035,.04+.02*(i%2),C.dk,Math.cos(a)*q,.035,Math.sin(a)*q,0,a*1.7,0,i%7===3?[.6,.2,.12]:[.2,.19,.2],.01)}
+  for(let i=0;i<26;i++){const a=i*1.9+sd,q=r*(.3+.6*((i*5)%13)/13);B.boxC(.035+.02*(i%3),.008,.03+.02*(i%2),C.sn,Math.cos(a)*q,.05,Math.sin(a)*q,0,a,0,[.42,.41,.42],.004)}};
+ const bodenLaub=(B,n,r0,r1,sd)=>{if(SEA==='winter')return;const T=[[],[]];seed(sd);for(let i=0;i<n;i++){const a=rnd()*6.28,q=r0+rnd()*(r1-r0);T[i%2].push([new THREE.Vector3(Math.cos(a)*q,.045,Math.sin(a)*q),new THREE.Vector3(Math.cos(i*2),.06,Math.sin(i*2)).normalize(),_Y.clone(),.15,.06,.8+rnd()*.4])}blaetter(B,T[0],C.wd,[.45,.3,.22]);blaetter(B,T[1],C.wd,[.8,.48,.27])};
+ const BLITZ={baum(art){const st=new Bd(),li=new Bd(),bo=new Bd(),t=RINDE[art],k=art==='kirsche',H=k?1.08:1,sd=k?4:1;
+   // stehender Rest: schwarzer Stamm, oben zersplittert, drei kahle Aststümpfe
+   brand(bo,1.25,sd);wurzeln(bo,0,0,.36,6,.34,[.32,.3,.32],k?2:1);bodenLaub(bo,16,.8,2,sd+4);
+   kohlAst(st,[[0,-.1,0],[.01,.45,0],[-.04,1.05,.02],[-.2,1.75*H,.02]],.41,.21,{sd,n:46});
+   zacken(st,-.21,1.7*H,.02,.2,.85,11,sd,.1);st.g(new THREE.ConeGeometry(.12,1.1,5),C.wd,-.33,2.1*H,-.02,0,.4,.1,1,1,.6,[.2,.17,.17]);st.g(new THREE.ConeGeometry(.1,.95,4),C.wd,-.26,2.02*H,.06,0,.2,.08,1,1,.5,[1.7,1.3,.8]);
+   const zw=(B,P,r,o,Z)=>{kohlAst(B,P,r,r*.32,o);for(const[i,a,l]of Z){const m=P[i];kohlAst(B,[m,[m[0]+Math.cos(a)*l*.5,m[1]+l*.42,m[2]+Math.sin(a)*l*.5],[m[0]+Math.cos(a)*l*.8,m[1]+l,m[2]+Math.sin(a)*l*.85]],r*.42,r*.1,{...o,n:4,sd:i+2})}};
+   zw(st,[[-.12,1.3*H,.05],[-.5,1.55*H,.16],[-.86,1.95*H,.2],[-1.02,2.5*H,.12]],.105,{sd:3},[[1,1.1,.42],[2,2.7,.5],[2,-.9,.36]]);
+   zw(st,[[-.1,1.45*H,-.04],[.2,1.8*H,-.34],[.32,2.2*H,-.62]],.085,{sd:5},[[1,-.3,.4],[1,-2.4,.32]]);
+   // glimmende Risse, dort wo der Blitz am Stamm heruntergelaufen ist
+   glut(st,[[-.16,1.62*H,.23],[-.06,1.38*H,.25],[-.12,1.14,.28],[.02,.88,.31],[-.04,.6,.35]],.02);glut(st,[[.08,1.4,.17],[.17,1.16,.15],[.16,.9,.24]],.016);
+   // abgesprengte Krone: liegt daneben, am Bruch verkohlt, weiter außen noch braune Rinde und ein paar versengte Blätter
+   const P=[[.78,.24,.12],[1.2,.23,.2],[1.7,.2,.34],[2.25,.22,.42]];kohlAst(li,P,.24,.09,{sd:sd+4,rot:.5,t});
+   for(let i=0;i<9;i++){const a=i/9*6.28319,q=i%3===1?.08:.17,l=.22+.2*((i*3)%5)/4;li.g(new THREE.ConeGeometry(i%3===1?.05:.075,l,4),C.wd,.8-l/2,.24+Math.sin(a)*q,.12+Math.cos(a)*q,0,0,Math.PI/2+.1*Math.sin(a),1,1,.7,i%3===1?[1.75,1.35,.85]:[.14,.13,.13])}
+   const zl=(P,r,Z)=>zw(li,P,r,{sd:P.length+Z.length,rot:.25,t},Z);
+   zl([[1.2,.3,.2],[1.4,.66,.04],[1.72,1.02,-.06]],.085,[[1,-1.2,.4],[1,.6,.36]]);zl([[1.55,.22,.3],[1.8,.3,.74],[2.0,.12,1.12]],.075,[[1,.7,.34],[1,2.2,.26]]);zl([[1.9,.22,.36],[2.2,.5,.2],[2.52,.72,.1]],.065,[[1,.1,.3],[1,-1.5,.3]]);
+   return{st,bo,li:[{b:li,x:-.35,y:.65,w:1.5}],h:3.1*H}},
+  strauch(){const st=new Bd(),bo=new Bd(),L=new Bd(),R=new Bd(),t=RINDE.hasel;
+   brand(bo,.95,3);bodenLaub(bo,12,.6,1.5,6);
+   for(let i=0;i<9;i++){const a=i*2.4+.3,h=.42+.75*((i*4)%9)/8,q=.1+.05*(i%3),x=Math.cos(a)*q,z=Math.sin(a)*q,n=.18+.16*(i%3),X=x+Math.cos(a)*h*n,Z=z+Math.sin(a)*h*n;kohlAst(st,[[x,-.06,z],[x+Math.cos(a)*h*n*.35,h*.5,z+Math.sin(a)*h*n*.35],[X,h,Z]],.075,.048,{sd:i+1,m:7});zacken(st,X,h,Z,.045,.2,5,i,-Math.cos(a)*n*.6,Math.sin(a)*n*.6);
+    if(i%3===0)kohlAst(st,[[X*.8,h*.7,Z*.8],[X*.8+Math.cos(a+1)*.16,h*.7+.16,Z*.8+Math.sin(a+1)*.16],[X*.8+Math.cos(a+1)*.22,h*.7+.34,Z*.8+Math.sin(a+1)*.24]],.03,.01,{sd:i})}
+   glut(st,[[.04,.34,.22],[.0,.2,.21],[.05,.07,.23]],.013);glut(st,[[.21,.3,.02],[.2,.16,.06],[.23,.05,.02]],.011);
+   [[L,-1],[R,1]].forEach(([B,s],n)=>{for(let i=0;i<4;i++){const z=(i-1.5)*.42,w=.95+.22*((i*2+n)%3),h=.2+.2*((i+n)%3),P=[[s*.3,.09,z*.45],[s*(.3+w*.4),.09+h*.7,z*.85],[s*(.3+w),.1+h*.4,z*1.3]];kohlAst(B,P,.055,.018,{sd:i+n*3,rot:.45,t});const m=P[1],a=(s>0?0:Math.PI)+(i-1.5)*.5;kohlAst(B,[m,[m[0]+Math.cos(a)*.2,m[1]+.2,m[2]+Math.sin(a)*.2],[m[0]+Math.cos(a)*.34,m[1]+.42,m[2]+Math.sin(a)*.34]],.026,.008,{sd:i,rot:.4,t});}});
+   return{st,bo,li:[{b:L,x:-.08,y:.05,w:-.75},{b:R,x:.08,y:.05,w:.75}],h:1.5}}};
  const blitzBau=art=>{const s0=seedN,T=art==='hasel'?BLITZ.strauch():BLITZ.baum(art);seedN=s0;return T};
- function bTot(X,art){const T=blitzBau(art);X.B.list.push(...T.bo.list,...T.st.list,...T.li.flatMap(q=>q.b.list));X.fx.smoke.push({x:.06,y:art==='hasel'?.55:1,z:0,k:.3,blitz:1});X.h=T.h;xC(X,0,0,art==='hasel'?.8:.5);if(art!=='hasel')xC(X,1.2,.2,.7);X.fx.ao.push({c:1,x:.3,z:0,r:1.9,amt:.5})}
+ function bTot(X,art){const T=blitzBau(art);X.B.list.push(...T.bo.list,...T.st.list,...T.li.flatMap(q=>q.b.list));X.fx.smoke.push({x:.06,y:art==='hasel'?.8:2.1,z:0,k:.3,blitz:1});X.h=T.h;xC(X,0,0,art==='hasel'?.8:.5);if(art!=='hasel')xC(X,1.2,.2,.7);X.fx.ao.push({c:1,x:.3,z:0,r:1.9,amt:.5})}
  // dieselben Teile einzeln, für Einschlag und Fällen (gewitter.js)
  const blitzTeile=art=>{const T=blitzBau(art);return{boden:T.bo.geo(),steht:T.st.geo(),liegt:T.li.map(q=>({g:q.b.geo(),x:q.x,y:q.y,w:q.w}))}};
  const objById=id=>OBJ_BY[id]||LAYOUT.byId[id]||null;
