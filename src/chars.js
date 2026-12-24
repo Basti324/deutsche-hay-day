@@ -211,7 +211,7 @@ function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-
  for(const p of props){
   if(p==='basket')D.push(['basket','armL',hx,hY,0]);
   else if(p==='korb'){D.push(['korb','armL',hx,hY,0]);for(const k of KORBART)D.push(['in_'+k,'korb',hx,hY-.22,0])}
-  else if(/^(axe|peel|pick|saw|spade|mallet|flitsche)$/.test(p))D.push([p,'armR',-hx,hY,0]);
+  else if(/^(axe|pick|saw|spade|mallet|flitsche)$/.test(p))D.push([p,'armR',-hx,hY,0]);
   else if(p==='bohle')D.push(['bohle','torso',-shX-.13,.56,.06]);
   else if(p==='rod'){D.push(['rod','armR',-hx,hY,0]);const t=ROD.tip(-hx,hY);D.push(['rodTip','rod',t.x,t.y,t.z])}
   else if(p==='bucket')D.push(['bucket','root',0,0,.62]);
@@ -300,9 +300,6 @@ function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
  if(bi.rod!==undefined){const b=bi.rod,e=ROD.eul;let g=new THREE.CylinderGeometry(.011,.022,ROD.len+.14,6);g.translate(0,(ROD.len+.14)/2-.14,0);g.rotateX(1);P.add(workXf(g,...e,-hx,hY),'#6b4a2a',b);
   g=new THREE.CylinderGeometry(.032,.032,.26,8);g.translate(0,.0,0);g.rotateX(1);P.add(workXf(g,...e,-hx,hY),'#c9a06a',b);
   g=new THREE.CylinderGeometry(.045,.045,.05,10);g.rotateZ(PI/2);g.translate(0,.1,.02);P.add(workXf(g,...e,-hx,hY),'#8d959c',b)}
- if(bi.peel!==undefined){const b=bi.peel,e=[-1,0,.25];let g=new THREE.CylinderGeometry(.02,.02,1.75,6);g.translate(0,1.75/2-.35,0);g.rotateX(1.45);P.add(workXf(g,...e,-hx,hY),'#a8743a',b);
-  g=new RoundedBoxGeometry(.36,.025,.33,2,.01);g.translate(0,.18,1.5);P.add(workXf(g,...e,-hx,hY),'#c89a5e',b);
-  g=new THREE.SphereGeometry(.12,12,8);g.scale(1.25,.6,.85);g.translate(0,.25,1.5);P.add(workXf(g,...e,-hx,hY),'#b8732e',b)}
  if(bi.bucket!==undefined){const b=bi.bucket;P.add(CYL(.17,.135,.28,0,.14,.62,0,0,0,14),'#b4bcc4',b);P.add(CYL(.155,.155,.01,0,.27,.62,0,0,0,14),'#fbfaf5',b,{ao:false});
   P.add(TOR(.17,.014,0,.28,.62,PI/2,0,0,TAU,18,5),'#8f979e',b);P.add(TOR(.16,.01,0,.28,.62,0,PI/2,0,PI,12,4),'#6f777e',b)}
  if(bi.stool!==undefined){const b=bi.stool;P.add(CYL(.17,.17,.05,0,.235,-.02,0,0,0,12),'#a8743a',b);
@@ -592,7 +589,7 @@ function abstand(m,dt){if(m.moving)return;const G=GR[m.area];for(let i=-1;i<GS.L
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
 const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['basket'],sammeln:['basket'],pfluecken:['basket'],hacken:['axe','block'],melken:['bucket','stool'],
- angeln:['rod','line','bobber','ripple'],backen:['peel'],reden:[],
+ angeln:['rod','line','bobber','ripple'],reden:[],
  // Hindernisse abbauen (verlassener Hof)
  faellen:['axe'],spalten:['axe'],picken:['pick'],saegen:['saw'],schaufeln:['spade'],jaeten:[],schneiden:[],zupfen:[],tragen:[],wischen:['flitsche'],
  // Bauen mit dem Holzhammer (siehe avatarDo)
@@ -706,9 +703,6 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'angeln':{const u=t%3.4,tug=u<.12?u/.12:u<.5?1-(u-.12)/.38:0;
    if(on){bt[TP]=-.06;bt[ARP]=1.05;bt[ALP]=1.0;bt[ALA]=-.38;bt[ARA]=-.35;bt[NP]=.14;bt[LLP]=.12;bt[LRP]=-.08}
    ov[ARP]+=.3*tug*w;ov[ALP]+=.25*tug*w;ov[TP]-=.05*tug*w;break}
-  case'backen':{const c=Math.sin(t*3.2);
-   if(on){bt[LLP]=.28;bt[LRP]=-.16;bt[LLA]=.08;bt[LRA]=.08;bt[ARP]=1.0;bt[ALP]=1.05;bt[ARA]=-.35;bt[ALA]=-.42;bt[TP]=.12}
-   ov[HZ]+=.07*c*w;ov[ARP]+=.12*c*w;ov[ALP]+=.12*c*w;ov[TP]+=.06*c*w;break}
   case'sammeln':{const c=Math.sin(t*6);
    if(on){bt[TP]=.48;bt[HY]=-.05;bt[LLA]=.08;bt[LRA]=.08;bt[ALP]=.35;bt[ALA]=.12;bt[NP]=-.1}
    ov[ARP]+=(1.1+.35*c)*w;ov[ARA]-=(.1+.1*c)*w;ov[TP]+=.04*c*w;break}
@@ -1516,7 +1510,7 @@ function updRing(dt){const H=AV.H,m=H.m,on=CFG.ring&&!!AV.anim&&AV.anim!=='reden
 function init(){try{
  mkMaterials();initMarks();
  // Spielfigur + Hund
- AV.H=mkHuman('du',['basket','axe','rod','peel','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
+ AV.H=mkHuman('du',['basket','axe','rod','bucket','stool','block','line','bobber','ripple','pick','saw','spade','mallet','flitsche','korb']);AV.H.m.vmax=CFG.avSpeed;AV.H.walkRef=CFG.avSpeed;AV.H.cycle=1.25;AV.H.amp=.7;
  const dg=new THREE.Group();dg.scale.setScalar(CFG.scale);dg.visible=false;WORLD.scene.add(dg);DOG.H={grp:dg,mesh:null,m:mkMover('hof',0,0,5)};   // der Hund kommt mit der Hundehütte (setHund)
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
  // Nachbarn

@@ -161,7 +161,7 @@ const UI=(()=>{
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel'],['gewitter','Gewitter']];let admAsk=0,AN=-1;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+`<h4>Eigene Figur (Entwurf)</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum']],'')+
+  $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button></div>`+`<h4>Eigene Figur (Entwurf)</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum'],['strauch','In einen Strauch']],'')+
    `<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  function admInit(){if(!GAME.admin)return;body().classList.add('admin');{const g=store.get('hof2-testich',null);if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}}const b=$('btn-adm'),p=$('adm');b.hidden=false;
   b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
@@ -170,7 +170,7 @@ const UI=(()=>{
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='ich'){b.click();openWin('ich');return}
    if(k==='brunnen'){tbSetz('brunnen',+v);const o=WORLD.bauOrt('brunnen');if(WORLD.area!=='hof')toast('Der Brunnen steht auf dem Hof, links neben dem Haus.');else if(innerWidth<700){b.click();WORLD.focus(o.x,o.z)}else WORLD.focus(o.x-1,o.z+2);return}
-   if(k==='blitz'){if(WORLD.area!=='hof'){toast('Geh dafür zurück auf den Hof.');return}const o=v==='baum'?A.obstbaum():null;if(v==='baum'&&!o){toast('Für einen Obstbaum ist gerade kein Platz.');return}const c=o||WORLD.mitte();if(o)WORLD.focus(o.x+(innerWidth<700?0:-2),o.z);if(innerWidth<700)b.click();setTimeout(()=>{const p=GEWITTER.einschlag(v,c,{w:9,t:6},o?[o.x,o.z]:null);if(!p)toast('Hier stehen Personen oder Gebäude im Weg, da schlägt kein Blitz ein.')},o?1100:200);return}
+   if(k==='blitz'){if(WORLD.area!=='hof'){toast('Geh dafür zurück auf den Hof.');return}const o=v!=='wiese'?A.obstbaum(v):null;if(v!=='wiese'&&!o){toast(v==='strauch'?'Für einen Strauch ist gerade kein Platz.':'Für einen Obstbaum ist gerade kein Platz.');return}const c=o||WORLD.mitte();if(o)WORLD.focus(o.x+(innerWidth<700?0:-2),o.z);if(innerWidth<700)b.click();setTimeout(()=>{const p=GEWITTER.einschlag(o?'baum':'wiese',c,{w:9,t:6},o?[o.x,o.z]:null);if(!p)toast('Hier stehen Personen oder Gebäude im Weg, da schlägt kein Blitz ein.')},o?1100:200);return}
    if(k==='nach'){rmZu();AN=+v;const n=A.nachSim(AN);WORLD.ueberblick();if(innerWidth<700)b.click();else admRender();toast(AN?`Nach ${AN===1?'1 Tag':AN+' Tagen'} ohne Spielen: ${n} neue Büschel${CORE.time().season==='winter'?'. Im Winter wächst nichts dazu.':''}`:'Frisch aufgeräumt: alles Nachgewachsene ist weg');return}
    if(k==='vertrau'){FORST.vertrauen(+v);admRender();return}
    if(k==='testlv'||k==='testzeug'){rmZu();store.set('hof2-'+k,+v);if(k==='testzeug')store.set('hof2-testzeugs',null);admRender();return}
@@ -402,34 +402,30 @@ const UI=(()=>{
  function tutBild(){const t=G('tut'),k=t&&t.tun?t.schritt:'';if(U.tutK===k)return;U.tutK=k;const q=k&&G('pfeil');if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+.4,Math.min(o.w||2,4)]);if(WORLD.area==='hof')WORLD.focus(o.x+1,o.z+3)}}}
  function openCard(id){let c=G('card',id);if(!c&&isNpc(id))c=npcFallback(id);if(!c)return;if(WN)closeWin();if(id==='kneipe'&&c.project&&c.project.done)G('gesehen','linde');
   CD={id,key:'',upOpen:false};const el=$('card');el.hidden=false;body().classList.add('card-open');W('highlight',id);renderCard(c);toastPlace();
-  requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id,insetApply())},60))}
- // Kamera: WORLD.setInset(oben, unten) legt den Zielpunkt in die Mitte der freien Fläche zwischen HUD und Dock bzw. Karte.
- // Beim Öffnen der Karte wird der untere Rand auf die Kartenhöhe gesetzt (Handy hoch) und – nur wenn das Objekt samt Ring
- // dann nicht frei läge – per WORLD.focus nachgeführt (quer: zusätzlich seitlich, weil die Karte rechts sitzt).
+  requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id)},60))}
+ // Kamera beim Antippen: Sie bleibt stehen, solange man das Angetippte zum größten Teil sieht. Nur wenn die Karte (oder der Bildrand) es
+ // verdeckt, rutscht das Bild genau so weit, bis es wieder frei liegt, auch bei gedrehtem Blick. Winkel und Entfernung ändern sich nie.
  const RV={rc:null,pl:null,nd:null,c:null,v:null};
- function insetWant(){const w=innerWidth,h=innerHeight,hl=$('hudL').getBoundingClientRect();
-  if(w>=700)return[Math.round(Math.min(60,h*.08)),80];
-  const c=$('card');return[Math.round(hl.bottom+4),Math.round(CD&&!c.hidden?c.offsetHeight+6:$('dock').offsetHeight+16)]}
- function insetApply(){const n=insetWant(),o=U.ins||(innerWidth>=700?[Math.round(Math.min(60,innerHeight*.08)),80]:[Math.round(Math.min(170,innerHeight*.2)),96]);
-  if(!has(WORLD,'setInset'))return 0;if(U.ins&&n[0]===o[0]&&n[1]===o[1])return 0;U.ins=n;WORLD.setInset(n[0],n[1]);return((n[0]-n[1])-(o[0]-o[1]))/2}
+ function insetWant(){const w=innerWidth,h=innerHeight;if(w>=700)return[Math.round(Math.min(60,h*.08)),80];return[Math.round($('hudL').getBoundingClientRect().bottom+4),Math.round($('dock').offsetHeight+16)]}
+ function insetApply(){if(CD&&U.ins||!has(WORLD,'setInset'))return;const n=insetWant();if(U.ins&&n[0]===U.ins[0]&&n[1]===U.ins[1])return;U.ins=n;WORLD.setInset(n[0],n[1])}
  function groundAt(sx,sy,out){const w=innerWidth,h=innerHeight;RV.nd.set(sx/w*2-1,-sy/h*2+1);RV.rc.setFromCamera(RV.nd,WORLD.camera);return RV.rc.ray.intersectPlane(RV.pl,out)}
- function revealMeasure(id){const o=isNpc(id)?null:OBJ(id);let gx,gz,top;
-  if(o){if(o.area!==WORLD.area)return null;gx=o.x;gz=o.z;top=Math.min(o.h||2,5)+.8}
-  else if(isNpc(id)){const p=typeof CHARS!=='undefined'&&CHARS.npcPos?CHARS.npcPos(id.slice(4)):null;if(!p||(p.area&&p.area!==WORLD.area))return null;gx=Array.isArray(p)?p[0]:p.x;gz=Array.isArray(p)?p[1]:p.z;top=3.4}
+ // Rechteck auf dem Bildschirm, in dem das Ding zu sehen ist
+ function revealMeasure(id){const o=isNpc(id)?null:OBJ(id);let x,z,w=1,d=1,h=3.2;
+  if(o){if(o.area!==WORLD.area)return null;x=o.x;z=o.z;w=o.w||2;d=o.d||2;h=Math.min(o.h||2,6)}
+  else if(isNpc(id)){const p=typeof CHARS!=='undefined'&&CHARS.npcPos?CHARS.npcPos(id.slice(4)):null;if(!p||(p.area&&p.area!==WORLD.area))return null;x=Array.isArray(p)?p[0]:p.x;z=Array.isArray(p)?p[1]:p.z}
   else return null;
-  if(!RV.v){RV.v=new THREE.Vector3();RV.rc=new THREE.Raycaster();RV.pl=new THREE.Plane(new THREE.Vector3(0,1,0),0);RV.nd=new THREE.Vector2();RV.c=new THREE.Vector3()}
-  const P=(x,y,z)=>{const q=WORLD.project(RV.v.set(x,y,z));return{x:q.x,y:q.y}};
-  const R=o?Math.max(o.w||2,o.d||2)*.5:1,g=P(gx,0,gz+R*.6),a=P(gx,top,gz-R*.4),c=P(gx,0,gz),px=P(gx+1,0,gz),pz=P(gx,0,gz+1),ppx=Math.abs(px.x-c.x);
-  return{gx,gz,x:c.x,cy:c.y,hw:Math.min(R*ppx+8,140),y0:a.y-26,y1:g.y+14,ppx,ppz:pz.y-c.y}}
- function reveal(id,shift){if(!CD||CD.id!==id||!has(WORLD,'focus'))return;const m=revealMeasure(id);if(!m||!(m.ppx>.5&&m.ppz>.5))return;
-  const w=innerWidth,h=innerHeight,wide=w>=700,ins=U.ins||[0,0],c=$('card'),hl=$('hudL').getBoundingClientRect();shift=shift||0;
-  const B={l:8,r:wide?w-c.offsetWidth-24-($('queue').classList.contains('side')?56:0):w-8,t:hl.bottom+8,b:wide?h-12:h-c.offsetHeight-8};if(B.b-B.t<60||B.r-B.l<60)return;
-  const y0=m.y0+shift,y1=m.y1+shift,needY=y0<B.t||y1>B.b,needX=m.x-m.hw<B.l||m.x+m.hw>B.r;if(!needX&&!needY)return;
-  const F={x:w/2,y:(ins[0]+h-ins[1])/2-shift};const base=groundAt(F.x,F.y,RV.c);
-  let tx=base?base.x:m.gx,tz=base?base.z:m.gz;
-  if(needX)tx=m.gx+(wide?(w/2-(B.l+B.r)/2)/m.ppx:0);
-  if(needY)tz=m.gz+((m.y0+m.y1)/2-m.cy)/m.ppz+(wide?((h/2)-(B.t+B.b)/2)/m.ppz:0);
-  WORLD.focus(tx,tz)}
+  if(!RV.v){RV.v=new THREE.Vector3();RV.rc=new THREE.Raycaster();RV.pl=new THREE.Plane(new THREE.Vector3(0,1,0),0);RV.nd=new THREE.Vector2();RV.c=new THREE.Vector3();RV.e=new THREE.Vector3()}
+  const m={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};for(const y of[0,h])for(const a of[-.5,.5])for(const b of[-.5,.5]){const q=WORLD.project(RV.v.set(x+a*w,y,z+b*d));m.x0=Math.min(m.x0,q.x);m.x1=Math.max(m.x1,q.x);m.y0=Math.min(m.y0,q.y);m.y1=Math.max(m.y1,q.y)}
+  return isFinite(m.x0+m.x1+m.y0+m.y1)?m:null}
+ function reveal(id){if(!CD||CD.id!==id||!has(WORLD,'focus')||!has(WORLD,'ziel'))return;const m=revealMeasure(id);if(!m)return;
+  const w=innerWidth,h=innerHeight,wide=w>=700,c=$('card'),hl=$('hudL').getBoundingClientRect();
+  const l=8,r=wide?w-c.offsetWidth-24-($('queue').classList.contains('side')?56:0):w-8,t=hl.bottom+8,b=wide?h-12:h-c.offsetHeight-8;if(b-t<60||r-l<60)return;
+  // Anteil, der frei zu sehen ist (bei Dingen, die größer als die freie Fläche sind, zählt die freie Fläche)
+  const frei=(a0,a1,f0,f1)=>Math.max(0,Math.min(a1,f1)-Math.max(a0,f0))/Math.max(1,Math.min(a1-a0,f1-f0));
+  // kleinster Weg, bis das mittlere Stück (zwei Drittel) in die freie Fläche passt; schon gut zu sehen: gar nicht
+  const weg=(a0,a1,f0,f1,gut)=>{if(frei(a0,a1,f0,f1)>=gut)return 0;const c=(a0+a1)/2,k=Math.min((a1-a0)*.33,(f1-f0)/2);return c-k<f0?f0-c+k:c+k>f1?f1-c-k:0};
+  const dx=weg(m.x0,m.x1,l,r,.6),dy=weg(m.y0,m.y1,t,b,.55);if(Math.abs(dx)+Math.abs(dy)<6)return;
+  const A=groundAt(w/2,h/2,RV.c),B=groundAt(w/2-dx,h/2-dy,RV.e);if(!A||!B)return;const z=WORLD.ziel();WORLD.focus(z.x+B.x-A.x,z.z+B.z-A.z)}
  function npcFallback(id){const n=NPCN(id.slice(4));if(!n)return null;
   return{id,title:n.name,icon:id,portrait:n.id,sub:n.role||'',status:n.status||n.doing||'',hearts:n.hearts,likes:n.likes,
    actions:[{key:'sprechen',label:'Sprechen',enabled:true},{key:'schenken',label:'Schenken',enabled:true,choose:'item'}]}}
@@ -521,7 +517,7 @@ const UI=(()=>{
   if(b.dataset.wahl!=null){hundWahl(b.dataset.wahl);CD.key='';cardRefresh();return}
   if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
   if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
-  if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id,insetApply())},40);return}
+  if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id)},40);return}
   if(b.dataset.up!==undefined){const u=CD.c&&CD.c.upgrade;if(u&&!u.can){toast(u.why||(u.reqs||[]).filter(r=>!r.done).map(r=>r.label).join(', ')||'Noch nicht möglich.');return}
    const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){bauZeigen(b.dataset.up);return}cardRefresh();return}
   if(b.dataset.ai!==undefined){const a=(CD.c.actions||[])[+b.dataset.ai];if(a)doAction(CD.id,a)}}

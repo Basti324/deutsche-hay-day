@@ -144,6 +144,8 @@ const GAME=(()=>{
   return s}
  // TESTHOF (Admin): eigener Spielstand, höchstes Level, leerer Hof, alles kostet nichts und ist sofort fertig
  const KEYS={normal:'hof2-spielstand',admin:'hof2-testhof',probe:'hof2-probe'};
+ // Einmaliger Neustart der Probe (Wunsch vom 24.12.2026): Bastian will die ganze Geschichte von vorn sehen. Der alte Stand liegt als „-alt“ daneben. Für den nächsten Neustart PSTART hochzählen
+ const PSTART='2';try{const L=localStorage,k=KEYS.probe;if(L.getItem(k+'-start')!==PSTART){const a=L.getItem(k);if(a){L.setItem(k+'-alt',a);L.removeItem(k)}L.setItem(k+'-start',PSTART)}}catch(e){}
  function peek(m){try{const s=JSON.parse(localStorage.getItem(KEYS[m]));return s&&s.v===VER&&s.obj&&s.played?{lv:s.lv,coins:s.coins,placed:(s.placed||[]).length,at:s.savedAt}:null}catch(e){return null}}
  // „Wie am Anfang“ und „Alles aufgeräumt“ merken sich im Testhof getrennt, was gebaut wurde. So steht im verlassenen Hof nichts Gekauftes herum, und beim Zurückschalten ist alles wieder da
  let WILD=false;
@@ -422,7 +424,7 @@ const GAME=(()=>{
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).filter(k=>!S.tut||k==='weizen').map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
     if(s.tot&&s.alter){const z=altZeug(o);return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+' fällen',kind:'faellen',anim:z==='saege'?'saegen':'faellen',sec:4,energy:2,n:0,icon:z}]}
-    if(s.tot)return[{key:'faellen',label:'Fällen',job:title(o)+' fällen',kind:'faellen',anim:'faellen',sec:4,energy:2,n:0,icon:'axt'}];
+    if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+(o.type==='hasel'?' ausgraben':' fällen'),kind:'faellen',anim:'faellen',sec:4,energy:2,n:0,icon:'axt'}];
     const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
     return[{key:T.act||'ernten',label:T.verb[0].toUpperCase()+T.verb.slice(1),job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
    case'tier':return[{key:T.act||'sammeln',label:T.job,job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
@@ -571,7 +573,7 @@ const GAME=(()=>{
    case'reparieren':repairStart(o);return;
    case'ausbau':upgrade(o.id,true);return;
    case'schlafen':doSleep();return;
-   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(s.alter?(o.type==='hasel'?2:5):3,free('holz')),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
+   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(o.type==='hasel'?2:s.alter?5:3,free('holz')),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
    case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free(itemOf(o)));s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
     if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
@@ -712,7 +714,7 @@ const GAME=(()=>{
  // Objekt ohne Erstattung vom Hof nehmen
  function wegObj(o){const id=o.id;S.placed=S.placed.filter(q=>q.id!==id);delete S.obj[id];OBJS.splice(OBJS.indexOf(o),1);delete OBJ[id];delete views[id];delete marks[id];emit('objs',{added:[],removed:[id],moved:[]})}
  /* Blitz in einen Obstbaum: Er trägt nicht mehr, bis er gefällt ist */
- const blitzBar=id=>{const o=O(id);return!!(o&&/^(apfel|kirsche)$/.test(o.type)&&o.movable&&o.state==='ok'&&!S.obj[id].tot&&!G.queue.some(j=>j.id===id))};
+ const blitzBar=id=>{const o=O(id);return!!(o&&/^(apfel|kirsche|hasel)$/.test(o.type)&&o.movable&&o.state==='ok'&&!S.obj[id].tot&&!G.queue.some(j=>j.id===id))};
  function blitzBaum(id){if(!S||!blitzBar(id))return false;S.obj[id].tot=now();refresh(id,false);markDirty();save();return true}
  function remove(id){if(!S)return{ok:false};const o=O(id);if(o&&!canRemove(id))return{ok:false,msg:'Gebäude lassen sich nicht abbauen, nur verschieben.'};if(!o||!o.movable)return{ok:false,msg:'Das lässt sich nicht entfernen.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
@@ -1285,7 +1287,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    c.progress=buildProg(o,t);c.left=Math.ceil(Math.max(0,l));c.actions=[];c.need={energy:0,items:{}};c.get={};c.stars=c.maxStars=0;return c}
   if(L)c.status='Gesperrt – ab Level '+o.lv;
   if(s.tot&&s.alter){c.sub='Alt geworden';c.status=`${DATA.alt.ernten} Ernten sind geschafft, hier wächst nichts mehr. Mit ${altZeug(o)==='axt'?'der Axt':'der Säge'} kommt er weg, das Holz behältst du.`;return c}
-  if(s.tot){c.sub='Vom Blitz getroffen';c.status='Der Stamm ist gespalten, hier wächst nichts mehr. Fäll den Baum, dann ist wieder Platz.';return c}
+  if(s.tot){c.sub='Vom Blitz getroffen';c.status=o.type==='hasel'?'Der Strauch ist auseinandergebrochen, hier wächst nichts mehr. Grab ihn aus, dann ist wieder Platz.':'Der Stamm ist gespalten, hier wächst nichts mehr. Fäll den Baum, dann ist wieder Platz.';return c}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop){c.sub=T.sub;c.status='Das Feld ist leer – was möchtest du säen?';c.icon='saat';
      c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}
@@ -1383,7 +1385,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   hour(h){const t=CORE.time();jump(((h-t.h+24)%24)*60*1000)},
   wetter(w){CORE.wetter=w||null},
   // Obstbaum zum Zeigen: vorhandener, sonst wird einer hingestellt
-  obstbaum(){const frei=q=>!CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-q.x,g.position.z-q.z)<3);let o=OBJS.find(q=>blitzBar(q.id)&&frei(q))||OBJS.find(q=>blitzBar(q.id));if(!o){const p=findSpot('apfel'),b=p&&buy('apfel',p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
+  obstbaum(art='baum'){const ok=q=>blitzBar(q.id)&&(q.type==='hasel')===(art==='strauch'),frei=q=>!CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-q.x,g.position.z-q.z)<3);let o=OBJS.find(q=>ok(q)&&frei(q))||OBJS.find(ok);if(!o){const k=art==='strauch'?'hasel':'apfel',p=findSpot(k),b=p&&buy(k,p.x,p.z,0);o=b&&b.ok&&O(b.id);if(o){const s=S.obj[o.id];s.st='ok';s.bs=s.be=0;s.t0=0;syncState(o);refresh(o.id,false)}}return o?{id:o.id,x:o.x,z:o.z}:null},
   hold(on){G.halt=on?Date.now():0},
   reif(){dev.ripeAll();tick(false)},leer(){reset()},
   // Stufe eines Gebäudes rauf oder runter, Tier wieder wegnehmen (nur Testhof)

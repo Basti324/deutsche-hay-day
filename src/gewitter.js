@@ -1,7 +1,7 @@
 /* ===== GEWITTER: starker Regen, Blitze, Donner (23.12.2026, vorerst nur im Testhof, wartet auf Abnahme) =====
    Dauert eine knappe Minute. Es blitzt am Himmel: Der Hof wird hell, am oberen Bildrand leuchtet es auf, der Donner kommt etwas später.
    Ganz selten (etwa jedes siebte Gewitter) schlägt ein Blitz wirklich ein, immer weit weg von Personen und Gebäuden: meist in die Wiese (kurz nackte Erde, dann wächst Gras darüber),
-   manchmal in einen Obstbaum. Der trägt danach nicht mehr und muss gefällt werden. Alle außer der Spielfigur bringen sich in Sicherheit.
+   manchmal in einen Obstbaum, noch seltener in einen Haselnussstrauch. Die tragen danach nicht mehr und müssen weg. Alle außer der Spielfigur bringen sich in Sicherheit.
    Höchstens zwei sanfte Aufhellungen je Blitz, kein schnelles Flackern. */
 const GEWITTER=(()=>{
  const NR=110;let B=null,G=null,R=null,D=null,da=0,vor=0,dran=0,naechst=3,hell=0,t=9,dauer=.5,FL=[];const rnd=(a,b)=>a+Math.random()*(b-a),ri=[];
@@ -28,15 +28,30 @@ const GEWITTER=(()=>{
  /* Einschlag: ort = 'wiese' oder 'baum'. Nie näher als 6 m an einer Person, nie näher als 3 m an einem Gebäude */
  const leute=(x,z,r=6)=>CHARS.gruppen().some(g=>g.visible&&Math.hypot(g.position.x-x,g.position.z-z)<r);
  const obst=()=>GAME.objects().filter(o=>GAME.blitzBar(o.id)&&!leute(o.x,o.z));
+ // Blitze suchen sich das Höchste: Ein Haselnussstrauch (knapp 3 m) wird viermal seltener getroffen als ein Obstbaum, kleine Büsche nie
+ const los=L=>{const g=o=>o.type==='hasel'?1:4;let w=Math.random()*L.reduce((s,o)=>s+g(o),0);return L.find(o=>(w-=g(o))<0)};
  const wieseOk=(x,z)=>!WORLD.isBlocked('hof',x,z)&&![[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]].some(d=>WORLD.isBlocked('hof',x+d[0],z+d[1])||WORLD.wegBei('hof',x+d[0],z+d[1]))&&!WORLD.wegBei('hof',x,z)&&Math.abs(z-LAYOUT.road.z)>4.5&&!GAME.objects().some(o=>o.area==='hof'&&o.w&&Math.abs(o.x-x)<o.w/2+3&&Math.abs(o.z-z)<o.d/2+3)&&!WORLD.hindernisse().some(i=>{const h=WORLD.hindernis(i);return h&&Math.hypot(h.x-x,h.z-z)<(h.r||1)+1.3})&&!leute(x,z);
  function wiese(c,si){for(let i=0;i<60;i++){const x=c.x+rnd(-.8,.8)*si.w,z=c.z+rnd(-.9,.45)*si.t;if(wieseOk(x,z))return[x,z]}return null}
- function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=L[Math.floor(Math.random()*L.length)];if(o)p=[o.x,o.z]}else if(p&&ort==='baum'){o=GAME.objects().find(q=>q.x===p[0]&&q.z===p[1]&&GAME.blitzBar(q.id));if(!o||leute(p[0],p[1],2.4))return false}   // bestimmter Baum: trifft ihn wirklich oder gar nicht
+ function einschlag(ort,c,si,wo){if(!B)bau();let p=wo||null,o=null;if(!p&&ort==='baum'){const L=obst().filter(q=>Math.abs(q.x-c.x)<si.w*.85&&Math.abs(q.z-c.z)<si.t*.8);o=los(L);if(o)p=[o.x,o.z]}else if(p&&ort==='baum'){o=GAME.objects().find(q=>q.x===p[0]&&q.z===p[1]&&GAME.blitzBar(q.id));if(!o||leute(p[0],p[1],2.4))return false}   // bestimmter Baum: trifft ihn wirklich oder gar nicht
   if(!p)p=wiese(c,si);if(!p)return false;
   himmel(true);t=0;dauer=.75;zack(p[0],p[1],30);G.position.set(p[0],.12,p[1]);G.scale.setScalar(9);FL=[true,1];if(typeof LIFE!=='undefined')LIFE.donner(.12,1);
-  if(o){GAME.blitzBaum(o.id);CHARS.staub(o.x,o.z,.8,22,'holz',1.6);CHARS.staub(o.x,o.z,.6,14,'reif',1.2)}else{WORLD.frischErde(p[0],p[1],1.5);CHARS.staub(p[0],p[1],.7,24,'erde',.5);CHARS.staub(p[0],p[1],.5,10,'laub',.4)}return p}
- // Der getroffene Baum kippt um (dx, dz = Richtung) und verschwindet; danach nimmt GAME ihn vom Hof
- function umfallen(o,dx,dz){const g=new THREE.Group();for(const[q]of WORLD.teile(o.id)){const m=new THREE.Mesh(q.clone(),WORLD.mats.world);m.castShadow=true;g.add(m)}const h=new THREE.Group();h.position.set(o.x,0,o.z);g.rotation.y=(o.rot|0)*Math.PI/2;h.add(g);WORLD.scene.add(h);WORLD.hideObject(o.id,true);
-  const ax=new THREE.Vector3(dz,0,-dx),lauf=(s,f)=>new Promise(r=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/s/1000);f(u);u<1?requestAnimationFrame(q):r()};requestAnimationFrame(q)}),ton=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
+  if(o){GAME.blitzBaum(o.id);brechen(o);CHARS.staub(o.x,o.z,.8,22,'holz',1.6);CHARS.staub(o.x,o.z,.6,14,'reif',1.2)}else{WORLD.frischErde(p[0],p[1],1.5);CHARS.staub(p[0],p[1],.7,24,'erde',.5);CHARS.staub(p[0],p[1],.5,10,'laub',.4)}return p}
+ /* Beide Bewegungen setzen den Baum aus seinen Bruchstücken zusammen (WORLD.blitzTeile), solange ist der echte unsichtbar */
+ const lauf=(s,f)=>new Promise(r=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/s/1000);f(u);u<1?requestAnimationFrame(q):r()};requestAnimationFrame(q)}),ton=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
+ const GLUT=new Map(),raucht=id=>{const t=GLUT.get(id);return!!t&&performance.now()-t<40000};
+ function stuecke(o){const T=WORLD.blitzTeile(o.type),w=new THREE.Group(),h=new THREE.Group(),mk=(q,p)=>{const m=new THREE.Mesh(q,WORLD.mats.world);m.castShadow=m.receiveShadow=true;p.add(m);return m};w.position.set(o.x,0,o.z);h.rotation.y=(o.rot|0)*Math.PI/2;w.add(h);const boden=mk(T.boden,h),steht=mk(T.steht,h);
+  const liegt=T.liegt.map(q=>{const g=new THREE.Group();g.position.set(q.x,q.y,0);mk(q.g,g).position.set(-q.x,-q.y,0);h.add(g);return{g,w:q.w}});WORLD.scene.add(w);WORLD.hideObject(o.id,true);return{w,h,boden,steht,liegt,weg(){WORLD.scene.remove(w);w.traverse(m=>{if(m.isMesh)m.geometry.dispose()})}}}
+ // Einschlag: Der Stamm steht noch einen Augenblick ganz da, reißt auf, und die Bruchstücke schlagen auf den Boden
+ let BR=0;
+ function brechen(o){const n=++BR,S=stuecke(o),st=o.type==='hasel',ry=(o.rot|0)*Math.PI/2,c=Math.cos(ry),s=-Math.sin(ry),setz=k=>{for(const q of S.liegt)q.g.rotation.z=q.w*k};GLUT.set(o.id,performance.now());setz(1);
+  return(async()=>{try{await lauf(.22,u=>{setz(1-.05*u);S.steht.rotation.z=.02*Math.sin(u*40)*(1-u)});ton('bruch');await lauf(st?.55:.85,u=>setz(.95*(1-Math.pow(u,2.3))));ton('fall');const L=st?[-1.1,1.1]:[1.1,1.7];for(const d of L){CHARS.staub(o.x+d*c,o.z+d*s,.6,10,'laub',.5);CHARS.staub(o.x+d*c,o.z+d*s,.5,6,'erde',.2)}
+   await lauf(.5,u=>setz(.09*Math.abs(Math.sin(u*Math.PI*2))*(1-u)*(1-u)))}finally{S.weg();WORLD.hideObject(o.id,false)}})()}
+ // Fällen: Der stehende Rest kippt um (dx, dz = Richtung) und verschwindet mit den Bruchstücken; danach nimmt GAME den Baum vom Hof. Alte Bäume (nicht vom Blitz) kippen im Ganzen
+ function umfallen(o,dx,dz){const v=GAME.view(o.id),ax=new THREE.Vector3(dz,0,-dx);
+  if(v&&v.tot&&!v.alt){const S=stuecke(o),st=o.type==='hasel',q=new THREE.Quaternion(),k=S.h.quaternion.clone().invert(),p=ax.clone().applyQuaternion(k),dreh=w=>S.steht.quaternion.copy(q.setFromAxisAngle(p,w));GLUT.delete(o.id);
+   return(async()=>{try{ton('bruch');if(st){for(let i=0;i<3;i++)CHARS.staub(o.x,o.z,.5,6,'erde',.2);await lauf(.6,u=>{S.w.position.y=.28*u*u;S.w.rotation.x=.12*Math.sin(u*14)*(1-u);S.boden.position.y=-S.w.position.y})}else{await lauf(1.05,u=>dreh(1.42*Math.pow(u,2.6)));ton('fall');for(let i=1;i<4;i++){CHARS.staub(o.x+dx*i,o.z+dz*i,.8,6,'holz',.4);CHARS.staub(o.x+dx*i,o.z+dz*i,.8,6,'laub',.5)}await lauf(.24,u=>dreh(1.42+.06*Math.sin(u*9)*(1-u)))}
+     await lauf(.45,u=>S.w.scale.setScalar(Math.max(.02,1-u*u)))}finally{S.weg()}WORLD.frischErde(o.x,o.z,1.3)})()}
+  const g=new THREE.Group();for(const[q]of WORLD.teile(o.id)){const m=new THREE.Mesh(q.clone(),WORLD.mats.world);m.castShadow=true;g.add(m)}const h=new THREE.Group();h.position.set(o.x,0,o.z);g.rotation.y=(o.rot|0)*Math.PI/2;h.add(g);WORLD.scene.add(h);WORLD.hideObject(o.id,true);
   return(async()=>{ton('bruch');await lauf(1.1,u=>h.quaternion.setFromAxisAngle(ax,1.5*Math.pow(u,2.6)));ton('fall');for(let i=1;i<4;i++)CHARS.staub(o.x+dx*i,o.z+dz*i,1,8,'holz',.4);await lauf(.22,u=>h.quaternion.setFromAxisAngle(ax,1.5+.05*Math.sin(u*9)*(1-u)));await lauf(.45,u=>h.scale.setScalar(Math.max(.02,1-u*u)));WORLD.scene.remove(h);g.children.forEach(m=>m.geometry.dispose());WORLD.frischErde(o.x,o.z,1.3)})()}
  function update(dt,an,c,si){if(!B){if(!an)return;bau()}da+=((an?1:0)-da)*Math.min(1,dt*.8);t+=dt;
   // Beim Aufziehen wird einmal gewürfelt, ob es in diesem Gewitter einen echten Einschlag gibt (14 %), und wann
@@ -45,4 +60,4 @@ const GEWITTER=(()=>{
   const u=t/dauer,k=u>=1?0:u<.12?1:u<.3?.35:u<.42?.85:(1-u)/.58*.8;hell=k*(FL[1]||0);B.visible=G.visible=!!FL[0]&&k>.02;if(HI)HI.style.opacity=k>.02?(k*(FL[0]?.6:1)).toFixed(3):'0';B.material.opacity=k;G.material.opacity=k*.9;
   const n=Math.round(NR*da*Math.min(1,Math.max(.5,si.k)));R.visible=da>.05;if(R.visible){const s0=.42*Math.max(1,Math.sqrt(si.k));for(let i=0;i<NR;i++){const q=ri[i];q.t+=dt/.42;if(q.t>1){q.t=Math.random()*.25;q.x=c.x+rnd(-1.1,1.1)*si.w;q.z=c.z+rnd(-1.1,1)*si.t;q.s=s0*rnd(.7,1.3);q.da=i<n&&!WORLD.isBlocked(WORLD.area,q.x,q.z)}
    const e=q.da?q.s*(.2+.8*q.t)*(1-q.t*q.t*.6):0;D.position.set(q.x||0,.05,q.z||0);D.scale.setScalar(e);D.updateMatrix();R.setMatrixAt(i,D.matrix)}R.instanceMatrix.needsUpdate=true}}
- return{update,einschlag,umfallen,flucht:()=>da>.12&&!!vor,an:()=>da>.3,staerke:()=>da,hell:()=>hell,_blitz:(c,si)=>{if(!B)bau();blitz(c,si)},_halt:v=>{t=v;dauer=1e3}}})();
+ return{update,einschlag,umfallen,raucht,_brechen:brechen,flucht:()=>da>.12&&!!vor,an:()=>da>.3,staerke:()=>da,hell:()=>hell,_blitz:(c,si)=>{if(!B)bau();blitz(c,si)},_halt:v=>{t=v;dauer=1e3}}})();
