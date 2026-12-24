@@ -76,6 +76,13 @@ const PROBE=D=>{
   {k:'karpfen',w:6,xp:7,lv:6,von:6,bis:20,jahr:['herbst','winter']},
   {k:'aal',w:9,xp:9,lv:8,von:20,bis:5},
   {k:'hecht',w:3,xp:14,lv:10,von:5,bis:10}];
+ // Neues Herz: Jeder sagt etwas Eigenes (Herz 1 bis 5)
+ D.herzSatz={
+  heinz:['Da. Nich drüber reden. Einfach nehmen.','Meine Frau sacht, ich red nur noch von dir. Hier, damit dat Gerede wat gebracht hat.','Wenn wat is: Ich wohn gleich nebenan. Wenn nix is, auch.','Dein Opa hätte jetzt genickt. Mehr nicht. Aber dat war bei ihm viel.','Setz dich. Musst nix sagen. Dat is ja dat Schöne.'],
+  aenne:['Hier, Schätzken. Und iss dabei wat, du bis ja nur Haut und Knochen.','Ich hab ’n bisken zu viel gemacht. Absichtlich.','Für dich leg ich immer wat zur Seite. Sach dat nicht dem Heinz.','Du gehörst getz dazu, Schätzken. Kündigen is nich.','Wenn ich ’n Kind gehabt hätte, dat wär auch so spät aufgestanden.'],
+  jupp:['Geht aufs Haus. Also auf meins. Dat andere hat zu.','Du hörst dir meine Witze an. Dat muss belohnt werden.','Dein Hocker steht bei mir immer am Fenster. Der wackelt, aber er is deiner.','Dir würd ich sogar anschreiben lassen. Dat war dat letzte Mal neunzehnhundertachtundachtzig.','So. Und getz erzähl ich dir mal ’ne wahre Geschichte. Is ausnahmsweise kein Witz.'],
+  marlies:['Für dich. Fleiß wird bei mir benotet: sehr gut.','Die Kinder haben dir ein Bild gemalt. Der große Punkt ist der Hof. Der kleine Punkt bist du.','Ich habe dich im Klassenbuch eingetragen. Unter „unentbehrlich“.','Ich sage das selten, und nie vor der Klasse: Ich bin stolz auf dich.','Du darfst mich ab heute Marlies nennen. Ja, das tust du längst. Jetzt ist es amtlich.'],
+  alfons:['Im Namen der Gemeinde. Die Gemeinde bin grad nur ich.','Dafür gibt et kein Formular. Darum kriegst du et einfach so.','Ich hab dich lobend erwähnt. Im Protokoll. Dat liest keiner, aber et steht drin.','Wenn alle so wären wie du, hätt ich nix mehr zu tun. Dat wär schön.','Dreißig Jahre Amt, und dat hier is der erste Stempel, der mir Spaß macht.']};
  D.nachwahl=10;    // Wahl verloren: nach 10 Spieltagen (4 echte Stunden) wird noch einmal gewählt, nicht erst nach einem Spieljahr
  D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};

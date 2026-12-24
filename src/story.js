@@ -692,7 +692,8 @@ const STORY=(()=>{
   {id:'ankunft',uhr:8,lines:[
     B('Da bist du ja! Alfons Tenbrink, Bürgermeister. Hier, der Schlüssel für den Kotten von deinem Opa.','froh'),
     D('Ein Schlüssel? Da fehlt doch das halbe Dach.'),
-    B('Darum hab ich den Heinz geholt. Der wohnt nebenan und weiß, wo man anfängt.','lacht')]},
+    B('Früher kam hier samstags dat ganze Dorf zusammen. Seit der Hof leer steht, macht bei uns einer nach dem andern zu.','ernst'),
+    B('Fang klein an. Ich hab den Heinz geholt, der wohnt nebenan und weiß, wo dat Dach hingehört.','lacht')]},
   {id:'dach',uhr:8.25,lines:[
     H('Moin! Heinz Brüning. Erst brauchst du wat Festes über dem Kopf, dann sehen wir weiter.','froh'),
     H('Ich hab dir Balken mitgebracht. Tipp den Kotten an und dann auf „Reparieren“.')],
@@ -707,7 +708,7 @@ const STORY=(()=>{
   {id:'fertig',uhr:9.5,ziel:{repaired:'haus'},darf:[],pfeil:'haus',aufgabe:'Warte, bis das Dach dicht ist',hilfe:'Hannes und Fiete sind gleich fertig.'},
   {id:'beet',uhr:10,lines:[
     H('Kiek an, dat Dach is dicht. Getz wohnst du hier wirklich!','froh'),
-    H('Dann brauchst du wat zu ernten. Da vorne liegt ’n altes Beet, der Rahmen is hin. Hier is Holz dafür.')],
+    H('Dein Opa hat hier jedes Jahr als Erster gesät. Da vorne liegt sein altes Beet, der Rahmen is hin. Hier is Holz dafür.')],
    gib:{holz:2},ziel:{repaired:'beet'},darf:['beet:reparieren'],pfeil:'beet',aufgabe:'Repariere das alte Beet',hilfe:'Erst das alte Beet vor dem Kotten!'},
   {id:'saat',uhr:10.75,lines:[
     H('Dein erstes Feld! Tipp et an und säe Weizen. Die Saat kriegst du von mir umsonst.','froh')],
@@ -723,7 +724,7 @@ const STORY=(()=>{
     H('Getz die Scheune: antippen, reparieren. Hannes und Fiete warten schon.')],
    gib:{holz:4},ziel:{repaired:'lager'},darf:['lager:reparieren'],pfeil:'lager',aufgabe:'Repariere die Scheune',hilfe:'Erst die Scheune, sonst wird die Ernte nass!'},
   {id:'ernte',uhr:14.5,lines:[
-    H('Trocken bis in die letzte Ecke! Ab getz landet hier alles, wat du erntest.','froh'),
+    H('Trocken bis in die letzte Ecke! Hier hat im Herbst dat halbe Dorf seinen Weizen untergestellt. Getz is Platz für deinen.','froh'),
     H('Und kiek, dein Weizen is goldgelb. Tipp dat Feld an und ernte.')],
    ziel:{ernte:1},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den reifen Weizen',hilfe:'Schau aufs Feld, der Weizen ist gleich so weit.'},
   {id:'brett',uhr:15.5,lines:[
@@ -731,7 +732,7 @@ const STORY=(()=>{
     H('Dat is auch umgekippt. Zwei Bretter hab ich noch gefunden.')],
    gib:{holz:2},ziel:{repaired:'brett'},darf:['brett:reparieren'],pfeil:'brett',aufgabe:'Repariere das Auftragsbrett',hilfe:'Erst das Auftragsbrett neben dem Beet!'},
   {id:'auftrag',uhr:16.5,lines:[
-    H('Steht wie ’ne Eins. Änne braucht drei Weizen für ihr Brot. Tipp aufs Brett und liefer se ihr.')],
+    H('Steht wie ’ne Eins. Änne braucht drei Weizen. Wofür, dat erzählt se dir besser selbst. Tipp aufs Brett und liefer se ihr.')],
    ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Änne den Weizen',hilfe:'Erst Ännes Auftrag am Brett!'},
   {id:'saat2',uhr:17.5,lines:[
     H('Dein erstes verdientes Geld! Säe gleich nochmal, der Weizen wächst auch, wenn du schläfst.','froh')],
@@ -756,7 +757,8 @@ const STORY=(()=>{
    mind:{taler:40,holz:4},ziel:{ausbau:'brett'},darf:['brett:oeffnen','brett:ausbau'],pfeil:'brett',aufgabe:'Lass das Auftragsbrett ausbauen',hilfe:'Erst das Brett ausbauen!'},
   {id:'ende',uhr:7.5,lines:[
     H('So läuft dat ab getz bei jedem Ausbau: Taler für die zwei, Holz für den Bau.'),
-    H('Mehr musst du nicht wissen. Mach in deinem Tempo weiter, und wenn wat is: Ich wohn gleich nebenan.','lacht')],
+    H('Den Rest lernst du von allein. Und wenn hier samstags wieder einer vorbeikommt, dann hast du mehr geschafft als wir alle zusammen.','froh'),
+    H('Mach in deinem Tempo weiter. Wenn wat is: Ich wohn gleich nebenan.','lacht')],
    reward:{taler:15},aufgabe:null}]};
  // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
  const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau'],anfangDanach='k1_scheune';

@@ -985,3 +985,4 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 @media (max-width:599px){.ihw .hd-b{min-height:0;height:min(36vh,290px)}.ihw .hd-b canvas{width:auto;height:98%;bottom:30px}.ihw .hd-b::after{bottom:56px}.ih-f{gap:7px}.ih-f button{width:42px;height:42px}.ih-an{font-size:12px}}
 .si-own{display:inline-flex;align-items:center;white-space:nowrap}
 @media (max-height:500px){#card-in{display:flex;flex-direction:column}#card-in>.cd-vieh{order:2}#card-in>.cd-up,#card-in>.cd-uprow,#card-in>.cd-upbtn,#card-in>.cd-adm{order:3}}
+#card .cd-acts .btn-g.frage{background:linear-gradient(#f4c04a,#dd9a24);color:#3a1a16;box-shadow:0 0 0 2px #3a1a16,0 4px 0 #a86c12}

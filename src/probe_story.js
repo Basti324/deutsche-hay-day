@@ -36,7 +36,7 @@ const PROBE_STORY=ST=>{
   N('n2_platsch',{repaired:'brunnen'},[
     E('Die Kurbel quietscht, der Eimer sinkt. Ganz unten platscht es.'),
     H('Hörst du dat? So hat hier früher jeder Morgen angefangen.','froh'),
-    D('Dann fängt er ab jetzt wieder so an.')],{side:true,statt:'w_brunnen_da',reward:{taler:15}}),
+    D('Dann fängt er ab jetzt wieder so an.')],{ort:'brunnen',side:true,statt:'w_brunnen_da',reward:{taler:15}}),
   N('n2_baum',{bought:'apfel'},[
     M('Ein Apfelbaum! Das Schöne an Bäumen: Die pflanzt man nur einmal, und dann wächst das Obst von selbst nach.'),
     H('Und Schatten gibt er auch. Für Leute, die arbeiten, is dat allerdings nix.','lacht')],{side:true,statt:'e_baeume'}),
@@ -50,10 +50,10 @@ const PROBE_STORY=ST=>{
   N('n3_haelt',{fertig:'n3_bruecke'},[
     M('Sie hält! Ich bin dreimal hin und her gegangen. Rein wissenschaftlich natürlich.','froh'),
     M('Jetzt musst du aber auch mal ins Dorf kommen. Alle wollen wissen, wie du aussiehst, und ich kann nicht gut zeichnen.')],
-   {statt:'e_bruecke',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
+   {ort:'bruecke',statt:'e_bruecke',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
   N('n3_platz',{fertig:'n3_haelt'},[
     E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
-    A('Da isset ja, dat Kind vom Kotten! Ich bin die Änne. Aus deinem Weizen hab ich Grütze gekocht. Backen geht nicht mehr, mein Ofen is gerissen.'),
+    A('Da bist du ja mal in echt, dat Kind vom Kotten! Aus deinem Weizen hab ich Grütze gekocht. Backen tu ich nur noch in Gedanken, mein Ofen is gerissen.'),
     J('Jupp mein Name, Wirt ohne Wirtschaft. Dat Bier is alle, der Humor noch nicht.','lacht')],
    {statt:'k2_dorf',task:T('Sprich im Dorf mit zwei Leuten',{seit:{plausch:2}}),reward:{taler:15}}),
   N('n3_steg',{fertig:'n3_platz'},[
@@ -63,7 +63,7 @@ const PROBE_STORY=ST=>{
   N('n3_forellen',{fertig:'n3_steg'},[
     J('Angel raus, Pose angucken. Erst wenn se abtaucht, tippst du. Zu früh is genauso schlecht wie zu spät.'),
     J('Danach is drei Minuten Ruhe. Die Forellen müssen sich erst wieder einreden, dat da keiner steht.')],
-   {statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
+   {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
 
   // ---------- Level 4: Der Duft ----------
   N('n4_weizen',{level:4,after:'n3_bruecke'},[
@@ -74,12 +74,12 @@ const PROBE_STORY=ST=>{
   N('n4_klappe',{fertig:'n4_weizen'},[
     A('Dat Backhaus antippen und Brot aussuchen. Drei Weizen rein, dann heißt et warten.'),
     A('Und die Klappe bleibt zu! Wer alle zwei Minuten guckt, backt Knäckebrot.')],
-   {statt:'e_backhaus',task:T('Backe dein erstes Brot',{first:'backen'})}),
+   {ort:'ofen',statt:'e_backhaus',task:T('Backe dein erstes Brot',{first:'backen'})}),
   N('n4_mehl',{fertig:'n4_klappe'},[
     E('Der Duft zieht über den Hof, über die Wiese, bis an die Landstraße.'),
     A('Kruste gut. Krume gut. Schätzken, dat is ein Brot.','stolz'),
     A('Getz hab ich wat im Auge. Mehl wahrscheinlich.')],
-   {statt:'k3_brot',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:20,xp:5}}),
+   {ort:'ofen',statt:'k3_brot',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:20,xp:5}}),
   N('n4_verkehr',{fertig:'n4_mehl'},[
     H('Heute sind zwei Autos vorbeigekommen! Gut, dat zweite war dat erste, bloß zurück.','lacht'),
     H('Unten an der Straße liegt noch der alte Hofstand. Stell den auf, dann hält auch mal einer an.')],
@@ -87,7 +87,7 @@ const PROBE_STORY=ST=>{
   N('n4_preis',{fertig:'n4_verkehr'},[
     H('Stand antippen, Ware rein, Preis dran. Billig geht fix, teuer dauert.'),
     H('Du musst nicht danebenstehen. Dat macht die Leute nur nervös, sacht meine Frau immer, wenn ich danebensteh.')],
-   {statt:'e_hofstand',task:T('Verkaufe etwas am Hofstand',{first:'verkauf'})}),
+   {ort:'stand',statt:'e_hofstand',task:T('Verkaufe etwas am Hofstand',{first:'verkauf'})}),
   N('n4_radlerin',{fertig:'n4_preis'},[
     E('Eine Radfahrerin hält an, kauft und schaut sich um. „Schön habt ihr’s hier“, sagt sie.'),
     M('Hast du das gehört? Sonst fragen die Leute nur, wo es hier wieder rausgeht.','froh')],
@@ -97,12 +97,12 @@ const PROBE_STORY=ST=>{
   N('n5_jaulen',{level:5,after:'n4_weizen'},[
     H('Hast du dat auch gehört? Da jault wat, hinten am Kotten. Dat is ’n Hund, der streunt hier schon ewig rum.'),
     H('Neben dem Kotten steht noch ’ne alte Hütte. Mach die ma heile, dann bleibt er vielleicht.')],
-   {statt:'e_hund',task:T('Repariere die Hundehütte und such dir einen Hund aus',{first:'hund'})}),
+   {ort:'hundehuette',statt:'e_hund',task:T('Repariere die Hundehütte und such dir einen Hund aus',{first:'hund'})}),
   N('n5_bleibt',{after:'n5_jaulen',first:'hund'},[
     H('Kiek an. Erst lässt er jahrelang keinen ran, und getz weicht er dir nich von der Seite.','froh'),
     H('Nachts schläft er in der Hütte. Und wenn du im Geisterholz Rehe gucken willst, lass ihn zu Hause.'),
     D('Willkommen daheim. Ich bin auch noch neu hier.','froh')],
-   {statt:'e_hund_da',task:T('Geh noch einmal ins Dorf',{seit:{dorf:1}})}),
+   {ort:'hundehuette',statt:'e_hund_da',task:T('Geh noch einmal ins Dorf',{seit:{dorf:1}})}),
   N('n5_mauern',{level:5,after:'n5_bleibt',fertig:'n5_bleibt'},[
     B('Änne redet nur noch von deinem Backhaus. Da hab ich gedacht: Dann mauern wir ihren Ofen eben auch wieder auf.'),
     B('Die Gemeindekasse is leer, also muss jeder wat bringen. An der Bäckerei steht, wat fehlt. Bring einfach, wat du grad hast.'),
@@ -114,14 +114,14 @@ const PROBE_STORY=ST=>{
    {side:true,statt:'k3_baeckerei',reward:{zeug:{spitzhacke:1}}}),
   N('n5_liesel',{tiere:'kuehe'},[
     H('Schwarzbunte! Die da vorne guckt genau wie meine Liesel.','froh'),
-    H('Gemolken wird am Tag, ab sechs Uhr. Vorher tritt se. Frag nicht, woher ich dat weiß.','lacht')],{side:true,statt:'e_kuehe'}),
+    H('Gemolken wird am Tag, ab sechs Uhr. Vorher tritt se. Frag nicht, woher ich dat weiß.','lacht')],{ort:'kuehe',side:true,statt:'e_kuehe'}),
 
   // ---------- Level 6: Vier Brötchen ----------
   N('n6_broetchen',{project:'baeckerei'},[
     E('Zum ersten Mal seit sechs Jahren brennt in der Bäckerei Licht. Es duftet bis zur Kirche.'),
     H('Ein Brötchen, Änne. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','lacht'),
     A('Du musst warten, Heinz. Dat erste gehört dem Kind vom Kotten.','stolz')],
-   {statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
+   {ort:'baeckerei',statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
 
   N('n6_glas',{level:6,fertig:'n6_broetchen'},[
     A('Frische Brötchen hab ich getz. Und wat kommt da drauf? Luft?','lacht'),
@@ -162,7 +162,7 @@ const PROBE_STORY=ST=>{
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
     H('Dat hab ich gehört, Jupp.')],
-   {statt:'k5_linde',task:T('Geh ins Dorf und tipp die „Linde“ an',{count:{linde:1}}),reward:{taler:100,xp:25}}),
+   {ort:'kneipe',statt:'k5_linde',task:T('Geh ins Dorf und tipp die „Linde“ an',{count:{linde:1}}),reward:{taler:100,xp:25}}),
   N('n8_stuhl',{fertig:'n8_angezapft'},[
     D('Es ist rappelvoll. Warum setzt sich denn da in der Ecke keiner hin?'),
     J('Dat is der Platz von deinem Opa.','nachdenklich'),
