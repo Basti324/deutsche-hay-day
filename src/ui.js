@@ -55,7 +55,7 @@ const UI=(()=>{
  const TYPE={mond:'mond',saat:'saat',feld:'weizen',huehner:'ei',kuehe:'milch',hasel:'haselnuss',beeren:'brombeeren',backhaus:'ofen',reisen:'weg',wegweiser:'weg',brett:'auftrag',auftraege:'auftrag',
   orders:'auftrag',stall:'stand',verkaufen:'stand',npc:'nachbarn',nachbar:'herz',ernten:'hand',ernte:'weizen',lock:'schloss',zeit:'uhr',schlaf:'zzz',sprechen:'reden',
   schenken:'geschenk',tiere:'ei',sammeln:'pilze',wald:'pilze',backen:'ofen',angeln:'angel',melken:'milch',ausbau:'stern',level:'stern',speicher:'lager',kotten:'haus',
-  ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel'};
+  ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel',baeckerei:'brot',kneipe:'krug',schule:'buch',schuetzenplatz:'fest',haus_alfons:'haus',hof_heinz:'haus'};
  const PFA={anne:'aenne','änne':'aenne',spieler:'du',player:'du',ich:'du',avatar:'du',buergermeister:'alfons','bürgermeister':'alfons'};
  const pfId=id=>{id=String(id||'').toLowerCase().replace(/^npc:/,'');id=PFA[id]||id;return PF[id]?id:'gast'};
  function symFor(k){if(!k)return'i-kiste';k=String(k);if(isNpc(k))return'pf-'+pfId(k);if(/^(i|s|sf|w)-/.test(k)&&symOk(k))return k;
@@ -454,7 +454,7 @@ const UI=(()=>{
  function upHtml(u,id,fold){if(!u)return'';
   if(u.state==='bau'||u.building||u.busy){const p=clamp(+pick(u.progress,0),0,1);return`<div class="cd-bau">${ic('i-stern')}<span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><small>${esc((u.label||'Ausbau')+' · ')}${u.left!=null?'noch '+fmtT(u.left):'läuft'}</small></div>`}const cost=typeof u.cost==='object'?+pick(u.cost.taler,u.cost.coins,0):+u.cost||0;
   const lab=esc(u.label||('Ausbauen auf Stufe '+u.toStars)),stars=(u.toStars||2)>5?'':`<span class="upst">${'★'.repeat(Math.max(0,(u.toStars||2)-1))}<b>★</b></span>`;
-  if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev')}</button>`+
+  if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${u.toStars?'Stufe '+u.toStars:lab}</span>${ic('i-runter','chev')}</button>`+
     `<button type="button" class="btn-g" data-up="${esc(id)}">Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button></div>`
    :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}${u.pause?`<div class="req">${ic('i-uhr')}<span>${esc(u.pause)}</span></div>`:''}`+

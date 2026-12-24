@@ -188,7 +188,7 @@ body.card-open #dock button{pointer-events:none}
 .cd-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 2px var(--out),inset 0 0 0 3px #ffe08a;overflow:hidden}
 .cd-ic .ic{width:38px;height:38px}
 .cd-ic svg.pt{width:52px;height:52px}
-#card .cd-st.mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card .cd-st.mute{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cd-t{flex:1;min-width:0}
 .cd-t h3{font:900 20px/1.15 var(--font);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stars{display:inline-flex;gap:1px}
@@ -874,12 +874,12 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 .hx .hx-w{position:absolute;left:8px;top:3px;width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .hx-u b{position:absolute;left:48px;top:0;font:900 22px/38px var(--font);color:#fff;text-shadow:0 2px 0 rgba(40,20,30,.6),0 0 4px rgba(40,20,30,.5)}
 .hx-u small{position:absolute;right:12px;top:0;font:900 13px/38px var(--font);color:#fff;text-shadow:0 1.5px 0 rgba(40,20,30,.65),0 0 4px rgba(40,20,30,.6)}
-.hx-u.nacht::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 34% 24%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 60% 34%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 82% 18%,#fff 0 1.1px,transparent 1.6px),radial-gradient(circle at 52% 14%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 93% 40%,#fff 0 .8px,transparent 1.3px)}
+.hx-u.nacht::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 62% 26%,#fff 0 1.1px,transparent 1.6px),radial-gradient(circle at 66% 55%,#fff 0 .8px,transparent 1.3px),radial-gradient(circle at 70% 24%,#fff 0 .7px,transparent 1.2px)}
 /* rechts im selben Stil */
 .t-coin,.t-cap{border-radius:14px;background:linear-gradient(#4a2d41,#2c1a28);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16,0 5px 0 3px rgba(34,18,29,.4)}
 .t-coin::after,.t-cap::after{display:none}#hudR{gap:13px;padding:4px 4px 0 0}#hudR .hrow{gap:13px}#hudL{gap:11px;padding:3px 0 0 3px}
 .t-coin{height:34px;padding:0 11px 0 5px}.t-coin b,.cap-in b{text-shadow:0 1.5px 0 #22121d}
-@media (max-width:480px) and (orientation:portrait){.hx{--b:148px;--m:56px;--h:24px;--l:41px;--f:12px;height:calc(var(--h)*2 + 66px)}.hx-b em{display:none}.hx .hx-b b{left:12px}.hx-e .hx-b b{left:33px;right:12px}.hx-e .hx-b .ic{left:13px}.hx-e .hx-b b{font-size:11.5px;letter-spacing:-.2px}.hx-p{font-size:20px;padding-bottom:3px}
+@media (max-width:480px) and (orientation:portrait){.hx{--b:148px;--m:56px;--h:24px;--l:41px;--f:12px;height:calc(var(--h)*2 + 66px)}.hx-b em{display:none}.hx .hx-b b{left:12px}.hx-e .hx-b b{left:29px;right:23px;word-spacing:-2.5px}.hx-e .hx-b .ic{left:13px}.hx-e .hx-b b{font-size:11px;letter-spacing:-.4px}.hx-u.nacht::before{display:none}.hx-p{font-size:20px;padding-bottom:3px}
  .hx-u{height:31px}.hx .hx-w{left:5px;width:25px;height:25px}.hx-u b{left:33px;font-size:17px;line-height:31px}.hx-u small{right:7px;font-size:11px;line-height:31px}
  #hudR{gap:12px}#hudR .hrow{gap:11px}.t-coin{height:30px;font-size:13.5px;gap:3px;padding:0 8px 0 4px}.t-coin .ic{width:21px;height:21px}}
 @media (max-width:372px) and (orientation:portrait){.hx{--b:130px;--m:50px;--l:36px;--f:11px}.hx-e .hx-b .ic{display:none}.hx-e .hx-b b{left:12px}.hx-u small{display:none}}
@@ -994,6 +994,7 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .ih-x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ih-an{min-height:46px;border-radius:12px;background:var(--paper2);box-shadow:0 0 0 2px var(--line);font:900 13px/1.1 var(--font);color:var(--ink2)}.ih-an.on{background:#ffeebc;box-shadow:0 0 0 3px var(--gold);color:var(--ink)}
 @media (max-width:599px){.ihw .hd-b{min-height:0;height:min(36vh,290px)}.ihw .hd-b canvas{width:auto;height:98%;bottom:30px}.ihw .hd-b::after{bottom:56px}.ih-f{gap:7px}.ih-f button{width:42px;height:42px}.ih-an{font-size:12px}}
 .si-own{display:inline-flex;align-items:center;white-space:nowrap}
+@media (max-height:500px){#card-in{display:flex;flex-direction:column}#card-in>.cd-vieh{order:2}#card-in>.cd-up,#card-in>.cd-uprow,#card-in>.cd-upbtn,#card-in>.cd-adm{order:3}}
 
 </style>
 </head>
@@ -9957,7 +9958,7 @@ const UI=(()=>{
  const TYPE={mond:'mond',saat:'saat',feld:'weizen',huehner:'ei',kuehe:'milch',hasel:'haselnuss',beeren:'brombeeren',backhaus:'ofen',reisen:'weg',wegweiser:'weg',brett:'auftrag',auftraege:'auftrag',
   orders:'auftrag',stall:'stand',verkaufen:'stand',npc:'nachbarn',nachbar:'herz',ernten:'hand',ernte:'weizen',lock:'schloss',zeit:'uhr',schlaf:'zzz',sprechen:'reden',
   schenken:'geschenk',tiere:'ei',sammeln:'pilze',wald:'pilze',backen:'ofen',angeln:'angel',melken:'milch',ausbau:'stern',level:'stern',speicher:'lager',kotten:'haus',
-  ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel'};
+  ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel',baeckerei:'brot',kneipe:'krug',schule:'buch',schuetzenplatz:'fest',haus_alfons:'haus',hof_heinz:'haus'};
  const PFA={anne:'aenne','änne':'aenne',spieler:'du',player:'du',ich:'du',avatar:'du',buergermeister:'alfons','bürgermeister':'alfons'};
  const pfId=id=>{id=String(id||'').toLowerCase().replace(/^npc:/,'');id=PFA[id]||id;return PF[id]?id:'gast'};
  function symFor(k){if(!k)return'i-kiste';k=String(k);if(isNpc(k))return'pf-'+pfId(k);if(/^(i|s|sf|w)-/.test(k)&&symOk(k))return k;
@@ -10356,7 +10357,7 @@ const UI=(()=>{
  function upHtml(u,id,fold){if(!u)return'';
   if(u.state==='bau'||u.building||u.busy){const p=clamp(+pick(u.progress,0),0,1);return`<div class="cd-bau">${ic('i-stern')}<span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><small>${esc((u.label||'Ausbau')+' · ')}${u.left!=null?'noch '+fmtT(u.left):'läuft'}</small></div>`}const cost=typeof u.cost==='object'?+pick(u.cost.taler,u.cost.coins,0):+u.cost||0;
   const lab=esc(u.label||('Ausbauen auf Stufe '+u.toStars)),stars=(u.toStars||2)>5?'':`<span class="upst">${'★'.repeat(Math.max(0,(u.toStars||2)-1))}<b>★</b></span>`;
-  if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev')}</button>`+
+  if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${u.toStars?'Stufe '+u.toStars:lab}</span>${ic('i-runter','chev')}</button>`+
     `<button type="button" class="btn-g" data-up="${esc(id)}">Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button></div>`
    :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}${u.pause?`<div class="req">${ic('i-uhr')}<span>${esc(u.pause)}</span></div>`:''}`+
