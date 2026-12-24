@@ -8,7 +8,7 @@ const ERNTE=(()=>{
  const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},rr=(a,b)=>a+Math.random()*(b-a),
   berg=(a,b,c,d,t)=>sst(a,b,t)*(1-sst(c,d,t)),wi=d=>Math.atan2(Math.sin(d),Math.cos(d)),zf=i=>(i*.618)%1;
  const HY=0,HZ=1,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,LLP=14,LRP=15,LLA=16,LRA=17;
- const an=()=>!!(GAME.wild||GAME.admin),laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
+ const laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
  const REIN=.36,BODEN=.27,OBEN=.36;   // Sprung ins Beet; so hoch steht die Figur; Oberkante der Erde
  let K=null,I=null,S=null,R=null,BEET=null;   // S laufende Ernte, R was danach noch in den Händen ist, BEET zuletzt betretenes Beet
  const inn=()=>I||(I=CHARS._tun);
@@ -71,7 +71,7 @@ const ERNTE=(()=>{
  /* ---------- PLAN ---------- */
  const kam=()=>{const a=(WORLD.camAngles?WORLD.camAngles().yaw:0)*PI/180;return[Math.sin(a),Math.cos(a)]};
  // Von world.js beim Beginn: o Beet, k Frucht, L Pflanzplätze, a Drehung, kx/kz Maßstab
- function start(j,o,k,L,a,kx,kz){if(!an()||!K||!ART[k]||!inn().AV.H)return null;weg();if(ART[k].sek)j.sec=ART[k].sek;const c=Math.cos(a),sn=Math.sin(a),m=I.AV.H.m,ka=kam(),X=[c,-sn],Z=[sn,c];
+ function start(j,o,k,L,a,kx,kz){if(!K||!ART[k]||!inn().AV.H)return null;weg();if(ART[k].sek)j.sec=ART[k].sek;const c=Math.cos(a),sn=Math.sin(a),m=I.AV.H.m,ka=kam(),X=[c,-sn],Z=[sn,c];
   // Bahn quer zum Blick, vom näheren Ende aus; Q zeigt zur Kamera
   const quer=Math.abs(X[0]*ka[0]+X[1]*ka[1])<=Math.abs(Z[0]*ka[0]+Z[1]*ka[1]);let T=quer?X:Z,Q=quer?Z:X;const hl=quer?2.2*kx:2.2*kz;if((m.x-o.x)*T[0]+(m.z-o.z)*T[1]>0)T=[-T[0],-T[1]];if(Q[0]*ka[0]+Q[1]*ka[1]<0)Q=[-Q[0],-Q[1]];
   const Y={id:j.id,j,k,A:ART[k],T,Q,ox:o.x,oz:o.z,hl,t:0,sek:j.sec,von:[m.x,m.z],yaw:Math.atan2(T[0],T[1]),da:{},zahl:0,ph:0};Y.q=(-Math.cos(Y.yaw)*Q[0]+Math.sin(Y.yaw)*Q[1])>0?1:-1;   // Hand auf der Seite der Kamera
@@ -277,10 +277,10 @@ const ERNTE=(()=>{
   voll()}
  function ende(gut){const Y=S;if(!Y)return;S=null;Y.k_={gruenkohl:'kohlkopf_'+K.SEA,weizen:'stoppel'}[Y.k];Y.k0=Y.ke&&[Y.k[0],Y.k[2]];if(!gut)Y.aus=1;R={Y,t:0,g:gut?1:.01,gut};K.wach(600)}
  function weg(){S=null;R=null;leer();voll()}
- function update(dt){if(!K||!an())return;const A=inn().AV;if(!A.H)return;const m=A.H.m;
+ function update(dt){if(!K)return;const A=inn().AV;if(!A.H)return;const m=A.H.m;
   if(S){const q=GAME.queue,da=!!(q&&q.includes(S.j)&&!S.j.cancel)&&GAME.objects().some(o=>o.id===S.id);if(!da&&!S.j.booked)ende(false);else if(A.anim!=='szene'&&(S.t>.1||S.j.booked||!da))ende(S.t>S.sek*.6)}
   if(BEET&&!(GAME.S&&GAME.S.obj[BEET.id]))BEET=null;
   if(BEET){const dx=m.x-BEET.x,dz=m.z-BEET.z,drin=m.area==='hof'&&Math.abs(dx*BEET.T[0]+dz*BEET.T[1])<BEET.hl+.35&&Math.abs(dx*BEET.Q[0]+dz*BEET.Q[1])<BEET.hb+.35;
    if(!drin){if(!S)BEET=null}else if(!S&&!A.anim&&!A.res&&!A.doRes&&!m.moving&&!I.wohnt()){   // fertig: wieder aus dem Beet hinaus, zur nächsten freien Seite
     if((BEET.w=(BEET.w||0)+dt)>.12){BEET.w=0;let b=null,bd=1e9;for(let i=0;i<20;i++){const a=i/20*TAU,s=Math.sin(a),c=Math.cos(a),r=Math.min((BEET.hl+.85)/Math.max(.01,Math.abs(s)),(BEET.hb+.85)/Math.max(.01,Math.abs(c))),x=BEET.x+BEET.T[0]*s*r+BEET.Q[0]*c*r,z=BEET.z+BEET.T[1]*s*r+BEET.Q[1]*c*r;if(WORLD.isBlocked('hof',x,z))continue;const d=Math.hypot(x-m.x,z-m.z);if(d<bd){bd=d;b=[x,z]}}if(b)I.moverGo(m,b[0],b[1],false)}}}}
- return{an,start,bild,pose,nach,update,weg,welt:k=>{K=k},get szene(){return S},laeuft:Y=>Y===S||!!(R&&R.Y===Y&&!Y.aus),_rest:()=>[!!S,!!R,!!BEET,Object.values(NZ).reduce((a,d)=>a+d.m.count,0)]}})();
+ return{start,bild,pose,nach,update,weg,welt:k=>{K=k},get szene(){return S},laeuft:Y=>Y===S||!!(R&&R.Y===Y&&!Y.aus),_rest:()=>[!!S,!!R,!!BEET,Object.values(NZ).reduce((a,d)=>a+d.m.count,0)]}})();

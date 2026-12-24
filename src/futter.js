@@ -1,4 +1,4 @@
-/* FUTTER: Futtermühle und Füttern. Vorerst NUR im Testhof (GAME.admin), darum fragt jeder Einhängepunkt FUTTER.an().
+/* FUTTER: Futtermühle und Füttern (seit 24.12.2026 in allen Versionen).
    Ablauf im Gehege: hungrig → füttern → Runde läuft → einsammeln → hungrig. Eine Portion je Tier und Runde. Ohne Futter passiert einfach nichts.
    Spielstand je Gehege (S.obj[id]): satt = so viele Stücke gibt diese Runde noch, fg = wann zuletzt gefressen wurde. Je Mühle: rec, end wie beim Backhaus.
    game.js:  daten() Waren, Rezepte, Gebäude; spiel() bekommt die Spielregeln gereicht; tick/view/marker/actions/check/einsatz/book/card.
@@ -8,7 +8,7 @@
 const FUTTER=(()=>{
  const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},rr=(a,b)=>a+Math.random()*(b-a),
   berg=(a,b,c,d,t)=>sst(a,b,t)*(1-sst(c,d,t)),wi=d=>Math.atan2(Math.sin(d),Math.cos(d));
- const an=()=>typeof GAME!=='undefined'&&!!GAME.admin,laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
+ const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  const HY=0,HZ=1,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,LLP=14,LRP=15,LLA=16,LRA=17;
  const C={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15};
  const SORTE={huehner:'huehnerfutter',kuehe:'kuhfutter',schweine:'schweinefutter',trueffel:'trueffelfutter'},NR_={huehnerfutter:0,kuhfutter:1,schweinefutter:2,trueffelfutter:3};
@@ -261,7 +261,7 @@ const FUTTER=(()=>{
  /* ---------- TRÖGE (Rahmen wie die Gehege: Tor bei +x) ---------- */
  const LAENGE={kuehe:1.08,schweine:1.02,trueffel:1.02};
  function platzT(typ,hw,hd,n){if(typ==='kuehe')return{x:-.55,z:hd-.66,n,seiten:1};if(typ==='schweine')return{x:1.25,z:1.95,n:Math.min(4,n),seiten:n>4?2:1};if(typ==='trueffel')return{x:1.75,z:hd-.62,n,seiten:1};return null}
- function trog(Y,typ,W,D,L){if(!an())return;const T=platzT(typ,W/2,D/2,DATA.types[typ].cap[L-1]||1);if(!T)return;const l=T.n*LAENGE[typ]+.16,kuh=typ==='kuehe',h=kuh?.42:.3,b0=kuh?.5:.44,t=[1.06,.9,.68],B=Y.B;
+ function trog(Y,typ,W,D,L){const T=platzT(typ,W/2,D/2,DATA.types[typ].cap[L-1]||1);if(!T)return;const l=T.n*LAENGE[typ]+.16,kuh=typ==='kuehe',h=kuh?.42:.3,b0=kuh?.5:.44,t=[1.06,.9,.68],B=Y.B;
   B.sub(T.x,0,T.z,0,b=>{const m=Math.max(2,Math.round(l/1.3)+1);for(let i=0;i<m;i++){const x=-l/2+.12+i*(l-.24)/(m-1);b.box(.1,h*.75,b0+.1,C.wd2,x,0,0,0,1,.02);for(const q of[-1,1])b.boxC(.09,h+.08,.08,C.wd2,x,(h+.08)/2,q*(b0/2+.045),0,0,0,1.06,.015)}
    b.box(l-.04,.05,b0-.08,C.wd2,0,h-.24,0,0,[.86,.74,.58],.01);for(const q of[-1,1]){b.boxC(l,.27,.055,C.wd,0,h-.1,q*(b0/2-.01),q*.16,0,0,t,.015);b.boxC(.055,.27,b0,C.wd,q*(l/2-.03),h-.1,0,0,0,0,t.map(v=>v*.9),.015);b.boxC(l+.04,.035,.085,C.wd2,0,h+.04,q*(b0/2+.012),0,0,0,1.18,.01)}});
   const H=Y.fx.pen.hin,k=Math.max(2,Math.ceil(l/.55));for(let i=0;i<k;i++)H.push([T.x-l/2+.2+i*(l-.4)/(k-1),T.z,.3]);Y.fx.ao.push({x:T.x,z:T.z,w:l+.3,d:b0+.4,a:.5,k:.4,t:0});}
@@ -271,7 +271,7 @@ const FUTTER=(()=>{
   return{T,l,plaetze:L,stuecke:q,yaw:R.yaw,typ,hoch:typ==='kuehe'?.24:.14,welt:(x,z)=>R.welt(R.sp*x,z)}}
 
  /* ---------- FRESSEN: was gerade gefüttert wird. Nur fürs Auge, der Spielstand weiß davon nichts ---------- */
- let uhr=0;const FR={},HU={};let KF=null;const kit=()=>KF||(KF=TUN._k());
+ let uhr=0;const FR={},HU={};let KF=null;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k());
  const penVon=id=>{const L=kit().I.PENS;for(let i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null};
  // Tiere an den Trog (oder zu den Körnern) rufen. ab = in so vielen Sekunden geht es los
  function frissLos(id,ab=0,mitte){const K=kit(),P=K.K&&penVon(id),R=P&&P.info&&TUN.rahmen(P);frissEnde(id);if(!R||P.asleep||P.hidden||!P.n||P.area!==WORLD.area)return null;const o=P.o,hen=o.type==='huehner',F=FR[id]={id,P,info:P.info,t0:uhr+ab,dauer:hen?7.5:o.type==='kuehe'?13:11,hen,nr:NR_[SORTE[o.type]],L:[],korn:[],n:P.n},da=HU[id]&&!hen?HU[id].L.filter(q=>q.h.da).map(q=>({a:q.a,i:q.i,s:q.s})):null;hungerWeg(P);
@@ -366,14 +366,14 @@ const FUTTER=(()=>{
    if(r>.4){const o=new THREE.Vector3(0,.3,.17).applyMatrix4(m.matrixWorld);for(let i=0;i<3;i++)K.I.kruemel(o.x+rr(-.09,.09),o.y,o.z+rr(-.05,.05),sn*rr(.1,.9),rr(-.4,.2),cs*rr(.1,.9),rr(.02,.042),K.farbe(KORN[S.nr]),rr(.4,.6),0);if(Math.random()<dt*9)K.I.kruemel(o.x,.5,o.z,sn*.5,.35,cs*.5,.1,K.F.stroh,.9,1);if(S.kl!==Math.floor(t/.24)){S.kl=Math.floor(t/.24);laut('tipp')}}},
   trage:(H,S,g=1)=>hebe(K,H,S,g)}}
  let AR=null;
- function art(o,j){if(!an()||!j||j.kind!=='fuettern')return null;const K=kit();if(!K.K)return null;requisiten();if(!AR)AR={huehner:artHuhn(K),kuehe:artTrog(K,'kuehe'),schweine:artTrog(K,'schweine'),trueffel:artTrog(K,'trueffel')};return AR[o.type]||null}
+ function art(o,j){if(!j||j.kind!=='fuettern')return null;const K=kit();if(!K.K)return null;requisiten();if(!AR)AR={huehner:artHuhn(K),kuehe:artTrog(K,'kuehe'),schweine:artTrog(K,'schweine'),trueffel:artTrog(K,'trueffel')};return AR[o.type]||null}
  // Kopfbewegung am Trog: tief hinein, malmen, zwischendurch kauend hochschauen
  function fressen(Z,O,t,e,a,kind){const z=a.zufall||0,k=(t+z*.7)%4.2,hoch=k>3.4?sst(3.4,3.6,k)*(1-sst(3.95,4.2,k)):0;if(kind==='cow'){Z[3]=mix(-.62,mix(.44,.02,hoch),e);Z[5]=mix(.16,mix(.86,.34,hoch),e);Z[4]=.13*Math.sin(t*.9+z)*e*(1-hoch);O[5]+=(.07*Math.sin(t*8.5)-.1*Math.max(0,Math.sin(t*2.1)))*e*(1-hoch);O[7]+=.05*Math.sin(t*7)*e;O[6]+=.05*Math.cos(t*7)*e;return}
   Z[1]=.07*e;Z[3]=mix(0,mix(.62,.02,hoch),e);O[3]+=(.09*Math.sin(t*15)+.1*Math.max(0,Math.sin(t*3.1)))*e*(1-hoch);Z[4]=.2*Math.sin(t*1.5+z)*e*(1-hoch);O[4]+=.05*Math.sin(t*15+1)*e;O[0]+=.008*Math.sin(t*15)*e}
 
  /* ---------- WAS IM TROG LIEGT (world.js ruft zeig bei jedem Abgleich) ---------- */
  let gebaut=false;
- function welt(k){if(!an())return;gebaut=true;const mk=(n,f,cap)=>{const b=new k.Bd(false);f(b);const d=k.dyn(n,b.geo(),k.W.mats.base,cap,'hof',true);d.m.castShadow=false};
+ function welt(k){gebaut=true;const mk=(n,f,cap)=>{const b=new k.Bd(false);f(b);const d=k.dyn(n,b.geo(),k.W.mats.base,cap,'hof',true);d.m.castShadow=false};
   mk('futterM',b=>{b.boxC(.98,.08,.26,C.wh,0,.0,0,0,0,0,[.86,.84,.8],.03);for(let i=0;i<16;i++)b.orb(.075,C.wh,-.43+(i%8)*.123,.045+(i%3)*.012,(i>7?1:-1)*.055+((i*5)%3-1)*.02,1.15,.62,1,[1.08,.92,1][i%3],7);for(let i=0;i<14;i++)b.orb(.026,C.wh,-.44+i*.067,.105,((i*7)%5-2)*.035,1.2,.8,1,i%2?1.22:.8,5)},24);
   // Trüffelschweine: Haselnüsse und Apfelstücke, in eigenen Farben
   mk('futterT',b=>{b.boxC(.98,.08,.26,C.wd2,0,.0,0,0,0,0,[.85,.75,.68],.03);for(let i=0;i<17;i++){const x=-.44+(i%9)*.11,z=(i>8?1:-1)*.055+((i*5)%3-1)*.022,y=.055+(i%3)*.01;if(i%4===1){b.orb(.06,C.rd,x,y+.01,z,1,.85,.8,i%8===1?1:[.95,1.5,.7],9);b.orb(.048,C.wh,x,y+.018,z+.022,1,.85,.7,[1.1,1.02,.72],8)}else b.orb(.043,C.wd,x,y,z,1,1.05,1,i%2?[1,.76,.58]:[.78,.58,.44],8)}for(let i=0;i<8;i++)b.orb(.022,C.st,-.42+i*.12,.1,((i*7)%5-2)*.035,1.3,.8,1,[1.15,.9,.45],5)},24);
@@ -411,7 +411,7 @@ const FUTTER=(()=>{
   if(MB.fahrt>.35&&(MB.d-=dt)<=0){MB.d=.1;const F=K.F,p=R.P(MW[0]+rr(-.1,.1),MW[1]+.98);K.I.kruemel(p[0],.54,p[1],rr(-.1,.1),rr(-.5,-.1),rr(-.05,.15),rr(.018,.03),K.farbe(KORN[nr]),.4,0);if(Math.random()<.4){const q=R.P(MW[0]+rr(-.35,.35),MW[1]+rr(-.2,.4));K.I.kruemel(q[0],rr(.95,1.15),q[1],rr(-.2,.2),rr(.15,.4),rr(0,.25),rr(.04,.09),MEHL,rr(.8,1.3),1)}}}
  const MEHL=new THREE.Color('#e9d8b0');
  // Losgehen: Platz neben dem Mahlwerk (zum Mahlen) oder vor dem Auslauf (zum Abholen)
- function back(o,j){if(!an())return null;const K=kit();if(!K.K||!K.I.AV.H||o.area!==WORLD.area)return null;requisiten();const v=GAME.view(o.id)||{},R=rahmenM(o),hol=j.kind==='saecke',p=R.P(...(hol?STEH2:STEH));MT=null;MF={o,j,R,L:v.stars||1,art:j.kind,nr:NR_[j.rec]||0,n:SICHT(v.out||3),phase:'hin',t:0,g:0,x:p[0],z:p[1]};return p}
+ function back(o,j){const K=kit();if(!K.K||!K.I.AV.H||o.area!==WORLD.area)return null;requisiten();const v=GAME.view(o.id)||{},R=rahmenM(o),hol=j.kind==='saecke',p=R.P(...(hol?STEH2:STEH));MT=null;MF={o,j,R,L:v.stars||1,art:j.kind,nr:NR_[j.rec]||0,n:SICHT(v.out||3),phase:'hin',t:0,g:0,x:p[0],z:p[1]};return p}
  const hat=j=>!!(MF&&MF.j===j);
  function rein(j){const F=MF,K=kit(),m=K.I.AV.H.m;if(!F||F.j!==j)return true;if(Math.hypot(m.x-F.x,m.z-F.z)>.5){MF=null;return true}F.y0=F.R.a-PI/2+(F.art==='saecke'?-.06:.05);F.sek=j.sec=F.art==='saecke'?3.7:F.L<3?5.4:5;j.anim='tun';F.phase='arbeit';F.q=1;return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.y0}:null;
@@ -446,7 +446,7 @@ const FUTTER=(()=>{
   const n=F.n-1,je=Math.min(.34,1.5/Math.max(1,n));for(let i=0;i<n;i++){const p=REIHE[i%9],w=R.P(p[0],p[1]),u=(t-1.95-i*je)/.42;if(u>=1){K.weg_('fSack'+F.nr,i,i+1);if(!(F.wg>i)){F.wg=i+1;laut('plop');K.wolke(w[0],1.1,w[1],6,K.F.gold,.05,.8,1,.7)}continue}const v=cl(u,0,1),d=-.12*berg(0,.25,.25,.5,v),m=K.stell('fSack'+F.nr,i,w[0],.01+1.1*v*v+.25*Math.sin(v*PI),w[1],R.a+i*1.7+v*2,0,0,1-.75*sst(.55,1,v));m.scale.y*=1+d;m.futter=1;m.sz=uhr}}
 
  /* ---------- JEDES BILD (aus TUN.update) ---------- */
- function update(dt){if(!an())return;const K=kit();if(!K.K||!K.I.AV.H)return;uhr+=dt;requisiten();
+ function update(dt){const K=kit();if(!K.K||!K.I.AV.H)return;uhr+=dt;requisiten();
   if(MF){const q=GAME.queue,da=q&&q.includes(MF.j)&&!MF.j.cancel;if(!da||MF.phase==='arbeit'&&K.I.AV.anim!=='tun'&&(MF.t>.3||MF.j.booked)||K.I.wohnt()||WORLD.area!=='hof')ende();else K.K.wach(80)}
   for(const id in FR){const F=FR[id],t=uhr-F.t0;K.K.wach(120);if(F.info!==F.P.info||F.P.asleep||F.P.hidden||F.P.area!==WORLD.area||t>F.dauer){const hen=F.hen,gut=t>F.dauer;const P=F.P,L=F.L.slice();frissEnde(id);if(gut&&L.length){const a=L[L.length>>1].a;TUN.herz(a.x,P.kind==='cow'?1.9:P.kind==='hen'?.9:1.2,a.z,3);if(P.kind!=='cow'&&!P.asleep)K.I.starte(a,P.kind,hen?'flattern':'hopsen')}continue}
    for(let i=0;i<F.L.length;i++){const q=F.L[i],a=q.a,h=q.h;if(t>-.25+q.ab&&!q.los){q.los=1;if(!a.halt||a.halt===h){a.halt=h;a.akt=null;a.unter=a.toMud=false;a.eilig=F.hen;h.t=0}}
@@ -458,4 +458,4 @@ const FUTTER=(()=>{
    if(!F.hen&&t>1.4&&Math.random()<dt*7&&F.W){const q=F.L[Math.random()*F.L.length|0];if(q&&q.h.da){const m=F.W.stuecke.reduce((b,p)=>Math.hypot(p[0]-q.a.x,p[1]-q.a.z)<Math.hypot(b[0]-q.a.x,b[1]-q.a.z)?p:b);K.I.kruemel(m[0]+rr(-.15,.15),F.W.hoch+.18,m[1]+rr(-.1,.1),rr(-.5,.5),rr(.5,1.1),rr(-.5,.5),rr(.016,.03),K.farbe(KORN[F.nr]),.5,0)}}}
   for(const P of K.I.PENS)if(SORTE[P.o.type])hungerLauf(P,dt);
   zeigMuehle(dt)}
- return{an,daten,spiel,SORTE,satt,hunger,tick,view,marker,actions,check,einsatz,book,card,auffuellen,hungrig,haus,geruest,trog,welt,zeig,ruecken,art,back,hat,rein,dreh,pose,nach,fressen,update,sackForm,_:{FR,HU,MB,get MF(){return MF}}}})();
+ return{daten,spiel,SORTE,satt,hunger,tick,view,marker,actions,check,einsatz,book,card,auffuellen,hungrig,haus,geruest,trog,welt,zeig,ruecken,art,back,hat,rein,dreh,pose,nach,fressen,update,sackForm,_:{FR,HU,MB,get MF(){return MF}}}})();

@@ -1,4 +1,4 @@
-/* ===== WUNDER: Überraschungen im Geisterholz (Testhof, Wunsch von Bastian vom 24.12.2026) =====
+/* ===== WUNDER: Überraschungen im Geisterholz (nur im Testhof, bis Bastian es abnimmt) =====
    Vier Orte im Wald, an denen ab und zu etwas Besonderes passiert. Man erkennt es nur am Glitzern: Pilzring mit Glühwürmchen, Rehkitz, vergessene Kiste
    und einmalig das Herz in der Buche. Orte (Pilzkreis, Wurzelbaum, Buche) stehen immer da, forst.js macht den Platz frei. */
 const WUNDER=(()=>{
@@ -45,7 +45,7 @@ const WUNDER=(()=>{
   const flaeche=(id,x,y,z,w,h,d)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d));m.material.visible=false;m.position.set(x,y,z);D.grp.add(m);K.W.addPickable(m,'wu:'+id);return m};flaeche('ring',ORT.ring[0],.35,ORT.ring[1],4,.7,3.7);KIS.t=flaeche('kiste',ORT.kiste[0]+KI[0],.55,ORT.kiste[1]+KI[1],1.5,1.2,1.2);flaeche('herz',ORT.herz[0],1.8,ORT.herz[1],1.7,3.4,1.6)}
 
  /* ---------- ABLAUF ----------
-    Es ist höchstens eine Überraschung gleichzeitig da, dazu das Herz, bis es gefunden ist. Nach dem Finden dauert es bis zur nächsten (Testhof gut zwei Minuten, später einen Spieltag). */
+    Es ist höchstens eine Überraschung gleichzeitig da, dazu das Herz, bis es gefunden ist. Nach dem Finden dauert es bis zur nächsten 20 bis 30 echte Minuten, also etwa einen Spieltag. */
  const st=()=>GAME.wunder(),R={art:null};
  const FOLGE=['ring','kiste','kitz'];
  function takt(){const s=st();if(!s||lauf)return;const n=Date.now(),w=K.SEA==='winter';if(s.art&&s.art!==R.art){R.art=s.art;if(s.art==='kiste'){KIS.auf=0;KIS.s=1}}

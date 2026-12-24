@@ -97,6 +97,7 @@ const DATA=(()=>{
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
    up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
+  ladestelle:{kind:'info',name:'Ladestelle',sub:'Unten an der Landstraße',panel:'gross'},
   hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
   brunnen:{kind:'info',name:'Brunnen',sub:'Neben dem Kotten'},
   beet:{kind:'info',name:'Altes Beet',sub:'Neben dem Auftragsbrett'},
@@ -127,6 +128,9 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
+  // Nur im Testhof: hier hält Hinnerk mit der Großlieferung. Kosten und Level sind ein Vorschlag vom 24.12.2026
+  ladestelle:{lv:9,taler:350,items:{holz:12,stein:10},energy:4,time:300,xp:35,
+   ruin:'Hier hat früher der Landhandel gehalten. Repariert kommt Hinnerk wieder mit seinem Trecker vorbei.',bau:'Die Ladestelle bekommt neue Balken und ein neues Dach',done:'Die Ladestelle steht wieder! Hinnerk ist schon unterwegs.'},
   hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
    ruin:'Morsch und zugewuchert. Repariert zieht hier ein Hund ein.',bau:'Die Hundehütte wird gezimmert',done:'Die Hundehütte ist fertig!'},
   // Nur auf dem verlassenen Hof (Kosten und Level sind ein Vorschlag vom 23.12.2026). Brunnen: nur Steine und Holz
@@ -176,7 +180,7 @@ const DATA=(()=>{
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
  // Symbol für Objektkarten (Waren-id oder eigener Schlüssel)
  const icons={feld:null,apfel:'apfel',hasel:'haselnuss',pilze:'pilze',holz:'holz',beeren:'brombeeren',huehner:'ei',kuehe:'milch',angel:'fisch',ofen:'brot',
-  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote',brunnen:'i-brunnen',beet:'weizen'};
+  lager:'lager',brett:'auftrag',stand:'stand',haus:'haus',weg:'weg',schweine:'speck',trueffel:'trueffel',kirsche:'kirschen',bruecke:'weg',hundehuette:'i-pfote',ladestelle:'i-kiste',brunnen:'i-brunnen',beet:'weizen'};
 
  // ---------- Rezepte Backhaus ----------
  const recipes={
@@ -290,7 +294,18 @@ const DATA=(()=>{
  const orderQty={weizen:[3,6],moehre:[2,5],kartoffel:[2,5],gruenkohl:[2,4],ei:[2,5],milch:[1,3],apfel:[2,5],haselnuss:[2,4],pilze:[2,4],holz:[2,5],
   brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5]};
  const orderFirst=[{from:'heinz',items:{weizen:4}},{from:'marlies',items:{moehre:3}},{from:'aenne',items:{weizen:3}},{from:'jupp',items:{moehre:2,weizen:2}}];
- const orderPause={deliver:30,discard:[60,180,300,420,540,660]};      // Sekunden bis ein neuer Auftrag nachrückt; nach dem Ablehnen je Platz von links nach rechts länger
+ /* AUFTRÄGE (seit 24.12.2026 in allen Versionen): drei Größen, keine Ware hängt doppelt am Brett.
+   Goldener Zettel: höchstens einer am Brett. Die Chance fängt bei „chance“ an und steigt mit jeder Lieferung um „plus“, nach „spaet“ Lieferungen kommt er sicher.
+   Wer Zettel löscht, bekommt an der Stelle viel seltener einen („weg“) und verliert eine Lieferung vom Zähler.
+   schatz = was dabei sein kann (zeug = Werkzeug, nur wo es Werkzeug gibt; ware = Baustoff oder Seltenes; lv = ab Level, w = wie oft, n = wie viele) */
+ const auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
+  gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,gems:1,schatz:[{zeug:'axt',n:3,lv:1,w:3},{zeug:'spitzhacke',n:2,lv:4,w:4},{zeug:'saege',n:2,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},{zeug:'schaufel',n:2,lv:12,w:2},
+   {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2},{ware:'trueffel',n:1,lv:10,w:1}]},
+  backArten:(art,lv)=>art==='gross'?(lv<12?2:3):art==='normal'&&lv>=9?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
+  zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
+  menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
+  back:lv=>1+Math.floor(lv/9)};                               // so viele Backwaren je Zettel höchstens
+ const orderPause={discard:[60,180,300,420,540,660]};      // Nach dem Liefern hängt sofort ein neuer Zettel; nach dem Ablehnen Sekunden je Platz von links nach rechts länger
 
  // ---------- Verkaufsstand ----------
  const stall={slots:6,maxQty:10,fast:[35,80],slow:[240,420]};   // Wartezeit in s bei billigstem/teuerstem Preis
@@ -381,9 +396,10 @@ const DATA=(()=>{
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr
  // Was beim Wegräumen abfällt, was man beim Ernten findet und wie das Unkraut nachwächst (Vorschlag vom 23.12.2026)
  const raeumFund={tot:{holz:1},baum:{holz:2},totgross:{holz:2},baumgross:{holz:4},stumpf:{holz:1},stamm:{holz:2},stammgross:{holz:4},zaun:{holz:1},schrott:{holz:2},schuppen:{holz:5},stein:{stein:1},fels:{stein:2},felsen:{stein:4}};
- const zeug={axt:{lv:2,name:'Axt',many:'Äxte'},spitzhacke:{lv:5,name:'Spitzhacke',many:'Spitzhacken'},saege:{lv:4,name:'Säge',many:'Sägen'},schaufel:{lv:9,name:'Schaufel',many:'Schaufeln'}};
+ const zeug={axt:{lv:2,name:'Axt',many:'Äxte'},spitzhacke:{lv:4,name:'Spitzhacke',many:'Spitzhacken'},saege:{lv:3,name:'Säge',many:'Sägen'},schaufel:{lv:6,name:'Schaufel',many:'Schaufeln'}};
  // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
  const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
  const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
- return{raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
+ const tutAusbau={lv:1,n:0,taler:40,items:{holz:4},zeit:45};   // erster Ausbau in der Einführung (Auftragsbrett): noch ohne Steine und ohne Benutzen
+ return{auftrag,tutAusbau,raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();
