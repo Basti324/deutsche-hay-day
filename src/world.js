@@ -2608,12 +2608,12 @@ diffuseColor.rgb*=col;`);
  function maisKolben(B,l,r){const sp=11,ze=11,P=[],N=[],H=[],rad=u=>r*(u<.12?.8+u*1.7:Math.sqrt(Math.max(.02,1-Math.pow((u-.12)/.9,2.6)))),pt=(j,i,h)=>{const u=i/ze,w=j/sp*6.2832,q=rad(u)+h;return[Math.cos(w)*q,u*l,Math.sin(w)*q]};
   for(let i=0;i<ze;i++)for(let j=0;j<sp;j++){const v=(i%2)*.0,E=[[j+v,i],[j+1+v,i],[j+1+v,i+1],[j+v,i+1]],M=pt(j+.5+v,i+.5,r*.2),w=(j+.5)/sp*6.2832,up=(i+.5)/ze*.7,nm=[Math.cos(w),up,Math.sin(w)],T=(i*7+j*5)%6?1:.86;for(let k=0;k<4;k++){const a=E[k],b=E[(k+1)%4];for(const[q,mi]of[[M,1],[pt(...b,0),0],[pt(...a,0),0]]){P.push(...q);const d=mi?[0,0,0]:[(q[0]-M[0])*7,(q[1]-M[1])*7,(q[2]-M[2])*7];N.push(nm[0]+d[0],nm[1]+d[1],nm[2]+d[2]);H.push(mi?1.12*T:.62*T)}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.normalizeNormals();B.g(g,C.wh,0,0,0,0,0,0,1,1,1,[1.3,.86,.12]);const k=B.list[B.list.length-1].attributes.color.array;for(let i=0;i<H.length;i++)for(let m=0;m<3;m++)k[i*3+m]*=H[i]}
- function geoMais(st){const B=new Bd(),reif=st===2,h=[.42,1.3,1.62][st],gr=reif?[.92,1.12,.5]:st?[.74,1.06,.5]:[.92,1.2,.55],hu=reif?[1.18,1.28,.66]:[.95,1.25,.62];
+ function geoMais(st,ohne){const B=new Bd(),reif=st===2,h=[.42,1.3,1.62][st],gr=reif?[.92,1.12,.5]:st?[.74,1.06,.5]:[.92,1.2,.55],hu=reif?[1.18,1.28,.66]:[.95,1.25,.62];
   B.orb(.26,C.so,0,-.03,0,1.15,.42,1.15,[.98,.96,.94],10);ast(B,[[0,-.02,0],[.012,h*.5,.008],[-.008,h,0]],.036+.026*Math.min(1,h),.02,C.lf,reif?[1.02,1.12,.55]:[.9,1.12,.56],8);
   if(!st){for(let q=0;q<5;q++){const a=q*2.5+.3,u=.12+q*.17;maisBlatt(B,0,h*u,0,a,.5-.03*q,.05,1.12,1.5,gr.map(v=>v*(.92+.05*q)))}return B.geo()}
   for(const u of[.2,.42,.63])B.cylC(.046-.018*u,.05-.018*u,.03,C.lf,0,h*u,0,0,0,0,8,[1.15,1.25,.68]);   // Knoten am Halm
   const n=reif?8:7;for(let q=0;q<n;q++){const u=.12+.72*q/(n-1),a=q*Math.PI+q*.5,k=1-.5*Math.abs(u-.45);maisBlatt(B,0,h*u,0,a,.86*k,.078*k+.012,1.05+.12*u,2.1-.5*u,gr.map(v=>v*(.86+.07*(q%3)+.12*u)))}
-  for(const[a,u]of reif?[[.55,.36],[3.75,.52]]:[[.55,.42]]){const c=Math.cos(a),s=Math.sin(a),K=new Bd(false);
+  for(const[a,u]of ohne?[]:reif?[[.55,.36],[3.75,.52]]:[[.55,.42]]){const c=Math.cos(a),s=Math.sin(a),K=new Bd(false);
    if(reif){maisKolben(K,.4,.082);K.orb(.088,C.lf,0,.03,0,1,.95,1,hu.map(v=>v*.82),9);K.cylC(.05,.026,.12,C.lf,0,-.07,0,0,0,0,8,hu.map(v=>v*.8));for(let q=0;q<4;q++)maisBlatt(K,Math.cos(q*1.571+.5)*.05,-.03,Math.sin(q*1.571+.5)*.05,q*1.571+.5,q%2?.44:.36,.1,1.3,q%2?1.5:1.1,hu.map(v=>v*(q%2?1:.9)),C.lf,.12);for(let i=0;i<5;i++)K.cylC(.004,.007,.11,C.wd2,Math.cos(i*1.26)*.02,.43,Math.sin(i*1.26)*.02,Math.sin(i*1.26)*.6,0,-Math.cos(i*1.26)*.6,4,[1.5,.9,.6])}
    else{for(let q=0;q<5;q++)maisBlatt(K,Math.cos(q*1.257)*.045,-.03,Math.sin(q*1.257)*.045,q*1.257,.42,.062,1.5,.1,hu.map(v=>v*(.84+.08*(q%2))),C.lf,.1);K.cylC(.02,.062,.36,C.lf,0,.15,0,0,0,0,9,hu);for(let i=0;i<7;i++)K.cylC(.004,.007,.15,C.wd,Math.cos(i*.9)*.028,.39,Math.sin(i*.9)*.028,Math.sin(i*.9)*.7,0,-Math.cos(i*.9)*.7,4,[1.6,.82,.62])}
    const g=verschmelze(K.list);K.list.forEach(q=>q.dispose());_M.compose(_P.set(c*.05,h*u,s*.05),_Q.setFromEuler(_E.set(s*.42,0,-c*.42)),_S.set(1,1,1));g.applyMatrix4(_M);B.list.push(g)}
@@ -2642,12 +2642,13 @@ diffuseColor.rgb*=col;`);
   A[d.area].grp.remove(o);o.dispose();A[d.area].grp.add(m);d.m=m;d.cap=cap}
  function dPush(kind,x,y,z,ry,s,sy,hex){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);_M.compose(_P.set(x,y,z),_Q.setFromAxisAngle(_Y,ry),_S.set(s,sy??s,s));d.m.setMatrixAt(d.n,_M);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
+ function dynM(kind,M){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);d.m.setMatrixAt(d.n++,M)}
  function buildDyn(){const M=W.mats;
   for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   dyn('ei',geoEgg(),M.base,8,'hof');
-  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());
+  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());ERNTE.welt(WKIT());
   dyn('kiste',geoCrate(),M.base,12,'hof');dyn('ware',geoHeap(),M.base,12,'hof',true)}
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};
@@ -2664,9 +2665,10 @@ diffuseColor.rgb*=col;`);
  function feldRand(id){const o=objById(id);if(!o)return null;const s=o.stand||[o.x,o.z+o.d/2+.8],a=angOf(o),X=[Math.cos(a),-Math.sin(a)],Z=[Math.sin(a),Math.cos(a)],dx=s[0]-o.x,dz=s[1]-o.z,qx=dx*X[0]+dz*X[1],qz=dx*Z[0]+dz*Z[1],[w0,d0]=dims0(o),quer=Math.abs(qz)/d0>=Math.abs(qx)/w0,T=quer?X:Z,h=(quer?w0:d0)/2-.45,m=quer?qx:qz,fest=[s[0]-T[0]*m,s[1]-T[1]*m],P=u=>[fest[0]+T[0]*u,fest[1]+T[1]*u];
   let lo=m,hi=m;while(lo-.2>-h&&!isBlocked(o.area,...P(lo-.2)))lo-=.2;while(hi+.2<h&&!isBlocked(o.area,...P(hi+.2)))hi+=.2;const p=CHARS.ort(),A0=P(lo),B0=P(hi),um=Math.hypot(p[0]-A0[0],p[1]-A0[1])>Math.hypot(p[0]-B0[0],p[1]-B0[1]);
   return{von:um?B0:A0,nach:um?A0:B0,T:um?[-T[0],-T[1]]:T,h:h+.45,yaw:Math.atan2(o.x-fest[0],o.z-fest[1])}}
- function feldStart(j,r){const o=objById(j.id);if(!o)return;const v=view(j.id)||{},k=j.kind==='saeen'?j.crop:v.crop||o.crop;if(!CROPS.includes(k))return;FB[j.id]={art:j.kind==='saeen'?'saat':'ernte',k,t0:performance.now(),sek:j.sec,T:r.T,h:r.h,da:new Set()};FBis=Math.max(FBis,performance.now()+j.sec*1000+1400);CHARS.feldGang(r.von,r.nach,j.sec*.94,r.yaw)}
+ function feldStart(j,r){const o=objById(j.id);if(!o)return;const v=view(j.id)||{},k=j.kind==='saeen'?j.crop:v.crop||o.crop;if(!CROPS.includes(k))return;if(j.kind!=='saeen'&&ERNTE.an()){const[w0,d0]=dims0(o),E=ERNTE.start(j,o,k,cropLayout(k),angOf(o),w0/4.4,d0/4.4);if(E){FB[j.id]={art:'ernte',k,t0:performance.now(),sek:j.sec,E};return}}FB[j.id]={art:j.kind==='saeen'?'saat':'ernte',k,t0:performance.now(),sek:j.sec,T:r.T,h:r.h,da:new Set()};FBis=Math.max(FBis,performance.now()+j.sec*1000+1400);CHARS.feldGang(r.von,r.nach,j.sec*.94,r.yaw)}
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);   // schnappt kurz über das Ziel und pendelt sich ein
- function feldBild(o,v,a,c,sn,kx,kz){const jetzt=performance.now();let F=FB[o.id];if(F&&jetzt>F.t0+F.sek*1000+(F.art==='saat'?900:500)){delete FB[o.id];F=null}
+ function feldBild(o,v,a,c,sn,kx,kz){const jetzt=performance.now();let F=FB[o.id];if(F&&F.E){if(ERNTE.laeuft(F.E)){ERNTE.bild(F.E,dynM);return}delete FB[o.id];F=null}   // eigene Ernte je Frucht: ernte.js
+  if(F&&jetzt>F.t0+F.sek*1000+(F.art==='saat'?900:500)){delete FB[o.id];F=null}
   const k=F?F.k:v.crop||o.crop;if(!CROPS.includes(k)){delete FW[o.id];return}const L=cropLayout(k),n=L.length,p=F&&F.art==='saat'&&!v.crop?0:GAME.reife(o.id),M=CROP_M[k],neu=!FW[o.id]||FW[o.id].k!==k,W0=neu?(FW[o.id]={k,s:new Int8Array(n).fill(-1),t:new Float64Array(n),reif:0}):FW[o.id],av=F?CHARS.ort():null;
   for(let i=0;i<n;i++){const[dx,dz,ry,s]=L[i],lx=dx*kx,lz=dz*kz,x=o.x+lx*c+lz*sn,z=o.z-lx*sn+lz*c,z01=(i*.618)%1;let st=p>=1?3:p<.12+(z01-.5)*.05?0:p<.55+(z01-.5)*.07?1:2,y=.36,g=1,sy=1,X=x,Z=z,R=ry+a;
    if(F){const u=((x-o.x)*F.T[0]+(z-o.z)*F.T[1])/F.h*.5+.5,tief=Math.hypot(x-av[0],z-av[1]),ts=(.04+.82*cl(u,0,1)+.04*((i*7%5)/5))*F.sek,t=(jetzt-F.t0)/1000-ts;
@@ -2701,7 +2703,7 @@ diffuseColor.rgb*=col;`);
  /* WALD (forst.js): bekommt den Baukasten gereicht */
  const _sm=new THREE.Matrix4(),_sq=new THREE.Quaternion(),_se=new THREE.Euler(0,0,0,'YXZ');let WK0=null;
  const stell=(kind,x,y,z,rx,ry,rz,sx,sy,sz,hex)=>{const d=DYN[kind];if(!d)return;dPush(kind,x,y,z,0,1,1,hex);_sm.compose(_P.set(x,y,z),_sq.setFromEuler(_se.set(rx,ry,rz)),_S.set(sx,sy,sz));d.m.setMatrixAt(d.n-1,_sm)};
- function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
+ function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,geoMais,maisKolben,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
 
  /* ---------- WELT ZUSAMMENSETZEN ---------- */
  function newArea(a){const g=new THREE.Group();g.name='gebiet-'+a;W.scene.add(g);

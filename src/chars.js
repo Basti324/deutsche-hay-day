@@ -400,17 +400,20 @@ function ichLook(c,cell){const g=(L,i)=>L[clamp(i|0,0,L.length-1)],haar=g(ICH.ha
  return L}
 function ichGesicht(k){const L=LOOKS[k];drawFace(MAT.g2,L.cell,Object.assign({skin:L.skin},L.face));MAT.atlas.needsUpdate=true}
 // Aussehen der Spielfigur ändern: neues Netz auf dieselben Knochen
-function ichSetz(c){LOOKS.du=ichLook({...ICH0,...c},CELL.du);ichGesicht('du');const H=AV.H,alt=H.mesh.geometry;H.L=LOOKS.du;H.mesh.geometry=buildPerson('du',H.propN).geo;alt.dispose();delete PORT.du}
-function ibSzene(c){LOOKS.ich=ichLook({...ICH0,...c},CELL.ich);ichGesicht('ich');const{geo,bones}=buildPerson('ich'),s=new THREE.Scene(),m=new THREE.SkinnedMesh(geo,MAT.body),sk=new THREE.Skeleton(bones.list);m.add(bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);bones.B.lids.scale.setScalar(.001);
- s.add(new THREE.HemisphereLight(0xfff6e8,0xb79a7a,2.1));const l=new THREE.DirectionalLight(0xfff1da,2.4);l.position.set(-1.6,2.6,2.8);s.add(l);return{s,m,B:bones.B,c:new THREE.PerspectiveCamera(20,1,.1,30),weg(){geo.dispose();sk.dispose()}}}
+// Das feine Modell der eigenen Figur steht in figur.js
+function ichKit(){FIGUR.kit({ICH,MAT,personBones,propParts})}
+function ichSetz(c){LOOKS.du=ichLook({...ICH0,...c},CELL.du);ichGesicht('du');const H=AV.H,alt=H.mesh.geometry;H.L=LOOKS.du;ichKit();{const F=FIGUR.baue({...ICH0,...c},H.propN,.62,'du');H.mesh.geometry=F.geo;H.mesh.material=F.mat}alt.dispose();delete PORT.du}
+function ibSzene(c,fein,podest,wer='ich'){ichKit();const{geo,bones,mat}=FIGUR.baue({...ICH0,...c},[],fein,wer),s=new THREE.Scene(),m=new THREE.SkinnedMesh(geo,mat),sk=new THREE.Skeleton(bones.list),G=podest?FIGUR.sockel():null;m.add(bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);if(G)s.add(G);bones.B.lids.scale.setScalar(.001);
+ FIGUR.licht(s);return{s,m,B:bones.B,c:new THREE.PerspectiveCamera(20,1,.1,30),weg(){geo.dispose();sk.dispose();if(G)G.weg()}}}
 const IB={S:null,k:'',t:0};
 // Kleines Bild für die Auswahl: kopf = nur der Kopf, sonst die ganze Figur
-function ichBild(c,kopf){const S=ibSzene(c),z=document.createElement('canvas');z.width=z.height=176;S.m.rotation.y=.42;const y=kopf?1.36:.93,d=kopf?3.6:6.1;S.c.position.set(0,y+.25,d);S.c.lookAt(0,y,0);hbMal(S,z,352);S.weg();return z.toDataURL('image/png')}
-// Lebendige Vorschau: atmet, schaut sich um, winkt nach jeder Änderung
-function ichSchau(ziel,c,dt){const k=JSON.stringify(c);if(!IB.S||IB.k!==k){const neu=!IB.S;if(IB.S)IB.S.weg();IB.S=ibSzene(c);IB.k=k;if(neu)IB.t=0;else IB.t=Math.max(IB.t%6,2.6)}IB.t+=dt;const S=IB.S,B=S.B,t=IB.t,q=t%6,w=sst(3,3.35,q)*(1-sst(4.7,5.1,q));
- S.m.rotation.y=.3+Math.sin(t*.7)*.28;B.torso.scale.y=1+.012*Math.sin(t*2.2);B.head.rotation.set(-.04,Math.sin(t*.9)*.12,Math.sin(t*.6)*.05-.1*w);B.armL.rotation.set(Math.sin(t*1.1)*.06,0,.14);B.armR.rotation.set(-.2*w,0,-.14-2.35*w-.28*Math.sin(t*11)*w);const bl=t%3.7<.13;B.lids.scale.setScalar(bl?1:.001);
- S.c.position.set(0,1.24,6.4);S.c.lookAt(0,.9,0);hbMal(S,ziel,HB.N)}
-function ichEnde(){if(IB.S){IB.S.weg();IB.S=null;IB.k=''}hundBildEnde()}
+function ichBild(c,kopf){const S=ibSzene(c,.5,0,'bild'),z=document.createElement('canvas');z.width=z.height=192;S.m.rotation.y=.42;const y=kopf?1.36:.9,d=kopf?3.55:5.7;S.c.position.set(0,y+.25,d);S.c.lookAt(0,y,0);FIGUR.male(S,z,384);S.weg();return z.toDataURL('image/png')}
+// Lebendige Vorschau: atmet, schaut sich um, winkt nach jeder Änderung. dreh = vom Spieler gedreht, nah = 1 zeigt den Kopf groß
+function ichSchau(ziel,c,dt,dreh=0,nah=0){const k=JSON.stringify(c);if(!IB.S||IB.k!==k){const neu=!IB.S;if(IB.S)IB.S.weg();IB.S=ibSzene(c,1,1);IB.k=k;if(neu)IB.t=0;else IB.t=Math.max(IB.t%6,2.6)}IB.t+=dt;const S=IB.S,B=S.B,t=IB.t,q=t%6,w=sst(3,3.35,q)*(1-sst(4.7,5.1,q));IB.nah=neuWert(IB.nah,nah,dt);
+ S.m.rotation.y=.3+Math.sin(t*.7)*.2+dreh;B.torso.scale.y=1+.012*Math.sin(t*2.2);B.head.rotation.set(-.04,Math.sin(t*.9)*.12,Math.sin(t*.6)*.05-.1*w);B.armL.rotation.set(Math.sin(t*1.1)*.06,0,.14);B.armR.rotation.set(-.2*w,0,-.14-2.35*w-.28*Math.sin(t*11)*w);const bl=(t+1)%3.7<.13;B.lids.scale.setScalar(bl?1:.001);
+ const n=IB.nah;S.c.position.set(0,lerp(1.36,1.46,n),lerp(6.9,4.3,n));S.c.lookAt(0,lerp(.79,1.2,n),0);FIGUR.male(S,ziel,ziel.width)}
+const neuWert=(a,b,dt)=>a==null||dt<.002?b:damp(a,b,7,dt);
+function ichEnde(){if(IB.S){IB.S.weg();IB.S=null;IB.k='';IB.nah=null}FIGUR.ende();hundBildEnde()}
 // Ohne fertige Hundehütte gibt es keinen Hund
 function hundDa(an){DOG.weg=!an||!DOG.rig;if(!DOG.H)return;DOG.H.grp.visible=!DOG.weg;if(DOG.hit)DOG.hit.position.y=DOG.weg?-50:.42;if(DOG.weg){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
 // Hund auf den Hof holen oder austauschen. HFEIN: im Spiel etwas gröberes Netz als im Auswahlfenster (gut ein Drittel weniger Dreiecke, aus Spielentfernung kein Unterschied)
@@ -597,7 +600,7 @@ const PROPS={saeen:['basket'],fuettern:['basket'],ernten:['basket'],buecken:['ba
  // Pilze sammeln, einer nach dem anderen
  pilzen:['basket'],
  // Auftritte im Gehege, am Ofen, am Teich … (tun.js)
- tun:[]};
+ tun:[],szene:[]};
 // Takt beim Abbauen: Schläge je Sekunde und in welchem Moment des Schwungs getroffen wird
 const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.5],schaufeln:[.9,.66],tragen:[.9,.55],wischen:[1.5,.5]};
 // Zimmern: Dauer je Holznagel und Zeitpunkt der drei Schläge
@@ -629,7 +632,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -881,12 +884,12 @@ function updAvatar(dt){const H=AV.H,m=H.m;
   else if(AV.mehr&&TAKT[AV.anim]){const T=TAKT[AV.anim],M=AV.mehr,u=H.actT*T[0];while(u>AV.hz+T[1]){AV.hz++;M.hieb&&M.hieb(AV.hz)}}
   if(AV.animT>=AV.animDur){const r=AV.doRes;AV.doRes=null;AV.anim=null;r&&r(true)}}
  else{AV.gap=(AV.gap||0)+dt;if(AV.gap>.45||HM[AV.lastAnim])setProps(H,null)}
- H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]&&AV.lastAnim!=='tun'?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
+ H.act=AV.anim||(AV.gap<.45&&!HM[AV.lastAnim]&&AV.lastAnim!=='tun'&&AV.lastAnim!=='szene'?AV.lastAnim:GS.an&&GS.wer==='du'?'plaudern':HAGEL.an()&&!m.moving?'schutz':null);
  if(GS.an&&!AV.anim&&!m.moving){const N=GS.wer==='zimmerer'&&ZL.L[0]&&ZL.L[0].da?ZL.L[0]:GS.L.find(q=>q.id===GS.wer)||GS.L[GS.L.length-1];if(N){m.tyaw=zugewandt(m,N.H.m.x,N.H.m.z);H.lookAt=0}else H.lookAt=null;GS.war=1}else if(GS.war){GS.war=0;H.lookAt=null}
  if(!m.moving&&!H.act){AV.idleT+=dt}else AV.idleT=0;
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?11:7,dt);
  if(Math.hypot(m.x-AV.tlx,m.z-AV.tlz)>.3*CFG.scale&&!TUN.innen(m))trailPush(m.x,m.z);
- poseHuman(H,dt);TUN.nach(H,dt);
+ poseHuman(H,dt);TUN.nach(H,dt);ERNTE.nach(H,dt);
  if(H.propS.flitsche>.01){const b=H.B.flitsche;H.grp.updateMatrixWorld(true);_V.setFromMatrixPosition(b.matrixWorld);const L=FLL*H.s,y=Math.max(.02,_V.y-H.gy-.02),f=Math.sqrt(Math.max(.04,L*L-y*y)),a=m.yaw+.24+.22*Math.sin(H.actT*TAKT.wischen[0]*PI);
   _V.set(Math.cos(a),0,-Math.sin(a));_V2.set(-Math.sin(a)*f,y,-Math.cos(a)*f).normalize();_M.makeBasis(_V,_V2,_V3.crossVectors(_V,_V2));b.parent.getWorldQuaternion(_Q).invert();b.quaternion.setFromRotationMatrix(_M).premultiply(_Q)}
  // Angel: Schnur von der Rutenspitze zur Pose
@@ -1545,7 +1548,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);
+ updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
@@ -1586,5 +1589,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{halt:avatarStop,_tun:{AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{halt:avatarStop,_tun:{AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
