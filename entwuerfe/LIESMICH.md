@@ -1,6 +1,13 @@
-# Entwürfe, noch nicht im Spiel
+# Entwürfe
+Gehört nicht zum Spiel und wird nicht mitgebaut. Hier liegt, was für die Konzeptseite gezeichnet wurde und beim Einbauen wiederverwendet werden kann.
+- `mine_dorf_modelle.js`: Mine, Schmelzofen, Eisenladen, Rastplatz, Baustoffe (Modelle)
+- `fensterrahmen.js`, `fensterrahmen.css`: zehn Fensterrahmen, werden auf die echten Fenster gelegt
+- `hofbuch.js`: Bilder vom Hofbuch
+- `konzeptseite_text.py`: Texte der Konzeptseite, auch die neue Geschichte
 
-Diese Dateien werden von `build.py` nicht eingebunden. Sie liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
+## Bereit für den Testhof (25.12.2026)
+
+Diese drei Dateien liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
 Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind Vorschläge, Bastian entscheidet.
 
 | Datei | Inhalt | Fahrplan |
@@ -9,11 +16,11 @@ Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind 
 | `land.js` | Drei Grundstücke hinter dem Bach (`LAND.P` mit Grenzen, Level, Kosten), Fischerhütte und Bienenhaus als Ruine (0) und fertig (1), Boot, Tafel, Grenze mit Pflöcken | A22 |
 | `fische.js` | Zwölf Fische mit Ort, Level, Zeiten, Gewicht, Preis (`FISCHE.L`) und Zeichnung, auch als Schatten (`FISCHE.bild(k,{schatten:1})`) | A25 |
 
-## Aufruf
+### Aufruf
 
 Alle Gebäude zeichnen in einen Baukasten: `NAME.gebaeude(B,h,stufe)`. `B` ist ein `Bd()` und `h` der Baukasten aus `WKIT()` in `src/world.js`. Vorderseite ist +z, der Boden liegt bei y = 0.
 
-## Ins Spiel holen
+### Ins Spiel holen
 
 1. Datei nach `src/` verschieben und in `build.py` in die Reihenfolge eintragen (nach `gross`).
 2. Zuerst nur im Testhof (`ADMIN`) einschalten.
