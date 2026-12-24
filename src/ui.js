@@ -476,15 +476,17 @@ const UI=(()=>{
  function bauProg(c){const v=G('view',CD.id)||{};return clamp(+pick(c.progress,v.progress,0),0,1)}
  const bauLeft=c=>c.left!=null?'Fertig in '+fmtT(c.left):'Wird gebaut …';
  function bauHtml(c){return`<div class="cd-bau">${ic('i-hammer')}<span class="bar"><i id="cd-prog" style="width:${(bauProg(c)*100).toFixed(1)}%"></i></span><small id="cd-left">${esc(bauLeft(c))}</small></div>`}
+ // Balken „erst benutzen, dann ausbauen“
+ const nutzHtml=n=>n?`<div class="up-nz ${n.done?'ok':''}"><span class="nz-i">${ic(symFor(n.icon))}</span><div><b>${esc(n.text)}<em>${n.have} von ${n.need}</em></b><span class="bar"><i style="width:${(100*n.have/n.need).toFixed(1)}%"></i></span></div>${n.done?ic('i-haken','nz-h'):''}</div>`:'';
  function upHtml(u,id,fold){if(!u)return'';
   if(u.state==='bau'||u.building||u.busy){const p=clamp(+pick(u.progress,0),0,1);return`<div class="cd-bau">${ic('i-stern')}<span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><small>${esc((u.label||'Ausbau')+' · ')}${u.left!=null?'noch '+fmtT(u.left):'läuft'}</small></div>`}const cost=typeof u.cost==='object'?+pick(u.cost.taler,u.cost.coins,0):+u.cost||0;
   const lab=esc(u.label||('Ausbauen auf Stufe '+u.toStars)),stars=(u.toStars||2)>5?'':`<span class="upst">${'★'.repeat(Math.max(0,(u.toStars||2)-1))}<b>★</b></span>`;
   if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${u.toStars?'Stufe '+u.toStars:lab}</span>${ic('i-runter','chev')}</button>`+
     `<button type="button" class="btn-g" data-up="${esc(id)}">Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button></div>`
-   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
+   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${u.nutz&&!u.nutz.done?`<span class="pchip nz">${ic(symFor(u.nutz.icon))}${u.nutz.have}/${u.nutz.need}</span>`:cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}${u.pause?`<div class="req">${ic('i-uhr')}<span>${esc(u.pause)}</span></div>`:''}`+
-   (u.reqs||[]).map(reqRow).join('')+
-   `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
+   nutzHtml(u.nutz)+(u.reqs||[]).map(reqRow).join('')+(u.kosten?`<div class="up-ko"><span>Kostet</span><div class="chips">${chipsNeed({items:u.items,coins:cost})}</div><small>${ic('i-uhr')}${fmtT(GAME.admin?12:u.time)}</small></div>`:'')+
+   `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost&&!u.kosten?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
  const stufe=(st,ms)=>ms>0?`<span class="rbadge stf">Stufe ${st} von ${ms}</span>`:'';
  // Tiere im Stall: belegte Plätze und Kauf direkt an der Karte
  function vieHtml(c){const t=c.tiere;if(!t)return'';let p='';for(let i=0;i<t.max;i++)p+=`<i class="${i<t.n?'on':''}">${i<t.n?ic(shopSym(t.key)):''}</i>`;

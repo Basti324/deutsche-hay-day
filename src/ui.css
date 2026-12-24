@@ -227,6 +227,10 @@ body.card-open #dock button{pointer-events:none}
 .req.ok{color:var(--greenD)}.req.no{color:var(--ink2)}
 .req .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9a37a;flex:none}
 .cd-up .btn-g{width:100%;margin-top:8px}
+.up-nz{display:flex;align-items:center;gap:9px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px #dcc07a}.up-nz .nz-i .ic{width:32px;height:32px;display:block}.up-nz>div{flex:1;min-width:0}
+.up-nz b{display:flex;justify-content:space-between;gap:8px;font:900 14px var(--font);margin-bottom:5px}.up-nz em{font-style:normal;color:var(--mute)}.up-nz .bar{display:block;height:13px;border-radius:7px;background:#e4d3ae;box-shadow:0 0 0 2px var(--out);overflow:hidden}.up-nz .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ffd45e,#ee9f1f)}
+.up-nz.ok .bar i{background:linear-gradient(#8fce55,#4f9a2c)}.up-nz.ok em{color:var(--greenD)}.nz-h{width:24px;height:24px;color:#2e6a22;flex:none}
+.up-ko{display:flex;align-items:center;gap:8px;font:900 13.5px var(--font);color:var(--ink2);flex-wrap:wrap}.up-ko .chips{margin:0;flex:1}.up-ko small{display:inline-flex;align-items:center;gap:3px;font:800 13px var(--font)}.up-ko small .ic{width:17px;height:17px}
 .cd-x{position:absolute;right:4px;top:4px;z-index:2}
 #card .cd-head{padding-right:48px}
 #card.npc .cd-ic{background:#cfe3b8}
