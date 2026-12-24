@@ -199,7 +199,7 @@ const UI=(()=>{
  function hudTick(){const d=hud();
   setTxt('en-txt',fmtN(d.en)+' / '+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
   setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',q.lv);setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',voll(q.lv)?1:q.xp/Math.max(1,q.need))}
-  setTxt('cap-txt',fmtN(d.used)+'/'+fmtN(d.max));setW('cap-fill',d.used/Math.max(1,d.max));
+  {const u=Math.max(0,d.used-Math.round(WF.offen));setTxt('cap-txt',fmtN(u)+'/'+fmtN(d.max));setW('cap-fill',u/Math.max(1,d.max))}
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);setTxt('clk-date',t.dateLabel);
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
@@ -327,7 +327,23 @@ const UI=(()=>{
  const FL=[];let flI=0;
  function buildFloats(){const box=$('floats');for(let i=0;i<14;i++){const el=document.createElement('div');el.className='fl';el.innerHTML='<div class="fl-in"></div>';box.appendChild(el);
   FL.push({el,inn:el.firstElementChild,v:new THREE.Vector3(),t:-1e9,on:false,sx:null})}}
- function onFloat(d){if(!d||!FL.length)return;const f=FL[flI++%FL.length];
+ /* WAREN FLIEGEN IN DIE SCHEUNE (Wunsch vom 24.12.2026, erst Probe und Testhof): Was man einsammelt, springt heraus und fliegt wie die XP-Sterne zum Scheunen-Schild.
+    Das Schild zählt erst hoch, wenn die Ware ankommt; dabei hüpft es. WF.offen = was noch unterwegs ist */
+ const WF={offen:0,L:[],raf:0,combo:0,ct:0,v:null};
+ function warenFlug(d){const m=/^\+(\d+)/.exec(d.text||''),k=d.icon;if(!m||!(GAME.wild||GAME.admin)||!(DATA.items[k]||(DATA.zeug||{})[k]))return false;
+  const Z=scheuneZiel();if(!Z)return false;let x=innerWidth/2,y=innerHeight*.45;if(typeof d.x==='number'){const p=WORLD.project((WF.v||(WF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)-.2,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
+  let box=$('warenflug');if(!box){box=document.createElement('div');box.id='warenflug';document.body.appendChild(box)}
+  const n=+m[1],s=Math.max(1,Math.min(7,n)),t=now(),z=document.createElement('b');z.className='wfz';z.textContent='+'+n;z.style.left=(x+34)+'px';z.style.top=(y+4)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1200);
+  for(let i=0;i<s;i++){const e=document.createElement('i');e.innerHTML=ic(symFor(k));box.appendChild(e);const a=-Math.PI/2+(i-(s-1)/2)*(s>4?.55:.72)+(Math.random()-.5)*.25,r=s===1?30:40+16*Math.random();
+   WF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.8,t:t+i*30,flug:.5+i*.09,dau:.66+Math.random()*.1,dreh:(Math.random()-.5)*50,g:n/s})}
+  WF.offen+=n;if(!WF.raf)WF.raf=requestAnimationFrame(warenLauf);return true}
+ function scheuneZiel(){const q=document.querySelector('#btn-cap .ic'),r=q&&q.getBoundingClientRect();return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null}
+ function warenLauf(){const t=now(),Z=scheuneZiel()||[innerWidth-60,90];WF.L=WF.L.filter(s=>{const u=(t-s.t)/1000;if(u<0){s.e.style.opacity=0;return true}let x,y,k;
+   if(u<s.flug){const v=Math.min(1,u/.3),w=1-Math.pow(1-v,3),f=Math.max(0,u-.3);x=s.x+(s.bx-s.x)*w;y=s.y+(s.by-s.y)*w-Math.abs(Math.sin(f*8))*5*Math.exp(-f*3);k=.3+.85*w+.22*Math.sin(v*Math.PI)}
+   else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.5*w;if(v>=1){s.e.remove();warenDa(s.g);return false}}
+   s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.dreh*Math.min(1,u)).toFixed(0)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
+ function warenDa(g){WF.offen=Math.max(0,WF.offen-g);const n=now();WF.combo=n-WF.ct<450?WF.combo+1:0;WF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('tipp');const e=$('btn-cap');e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf');hudTick()}
+ function onFloat(d){if(!d||!FL.length)return;if(warenFlug(d))return;const f=FL[flI++%FL.length];
   f.inn.innerHTML=(d.icon?icon(d.icon):'')+`<span>${esc(d.text??'')}</span>`;
   if(typeof d.x==='number'&&typeof d.z==='number'){f.v.set(d.x,+pick(d.y,1.5),d.z);f.sx=null}else f.sx=[pick(d.sx,innerWidth/2),pick(d.sy,innerHeight*.45)];
   f.t=now();f.on=true;f.el.classList.remove('go');void f.el.offsetWidth;f.el.classList.add('go');floatPos(f)}
@@ -565,7 +581,7 @@ const UI=(()=>{
  ACT.close=()=>closeWin();
  // --- Auftragsbrett ---
  function normOrder(o,i){if(!o)return{wait:true,id:'w'+i};const inv=invMap();
-  if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in};
+  if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
   const items=toList(o.items),who=pick(o.from,o.npc);
   return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,zeugN:o.zeugN,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
    coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
@@ -574,7 +590,7 @@ const UI=(()=>{
    return{title:'Auftragsbrett',icon:ic('i-auftrag'),cls:'mid',body:ruinNote('brett',bau?'Das Auftragsbrett wird gerade gebaut.':'Das Auftragsbrett ist noch eine Ruine.',
     bau?'Sobald es fertig ist, hängen die Nachbarn hier ihre Wünsche auf.':'Reparier es, dann hängen die Nachbarn hier ihre Wünsche auf.',bau?'Baufortschritt ansehen':'Zur Ruine')}}
   const bc=G('card','brett')||{};const os=(G('orders')||[]).map(normOrder),inv=invMap(),nb=G('npcs')||[];
-  const cards=os.map(o=>{if(o.wait)return`<div class="ord wait">${ic('i-uhr')}<b${o.in>0?` data-until="${CORE.now()+o.in*1000}" data-pre="Ein neuer Auftrag in " data-end="Gleich kommt ein neuer Auftrag"`:''}>${esc(o.in>0?'Ein neuer Auftrag in '+fmtT(o.in):(o.text||'Gleich kommt ein neuer Auftrag'))}</b></div>`;
+  const cards=os.map(o=>{if(o.wait)return`<div class="ord wait">${ic('i-uhr')}<b${o.in>0?` data-until="${CORE.now()+o.in*1000}" data-pre="Ein neuer Auftrag in " data-end="Gleich kommt ein neuer Auftrag"`:''}>${esc(o.in>0?'Ein neuer Auftrag in '+fmtT(o.in):(o.text||'Gleich kommt ein neuer Auftrag'))}</b>${o.gem&&o.in>1?`<button type="button" class="ord-gem${st.gem===o.slot?' conf':''}" data-a="ordgem" data-slot="${o.slot}" ${G('gems')>=o.gem?'':'data-arm="1"'}>${st.gem===o.slot?'Wirklich ausgeben?':'Sofort'} <span>${ic('i-diamant')}${o.gem}</span></button>`:''}</div>`;
    const conf=st.confirm===String(o.id);
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
@@ -614,7 +630,7 @@ const UI=(()=>{
  function rmPos(){if(!RM.el)return;const p=WORLD.area==='hof'&&!ED.on?WORLD.project(RM.v,PO):null;if(!p){rmZu();return}const e=RM.el,w=e.offsetWidth/2+8,h=e.offsetHeight;if(p.x<-60||p.x>innerWidth+60||p.y<-40||p.y>innerHeight+90){rmZu();return}e.style.transform=`translate3d(${clamp(p.x,w,innerWidth-w).toFixed(1)}px,${clamp(p.y,h+8,innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`}
  // Abbauen: Die Figur geht hin, arbeitet mit dem passenden Werkzeug, das Hindernis wackelt bei jedem Treffer und verschwindet dann passend (fällt um, zerbricht, wird herausgezogen …). Mehrere Teile kommen der Reihe nach dran.
  // Art: [Bewegung, Treffer, Geräusch, Krümel, Ende, Abstand der Figur]
- const RA={unkraut:['jaeten',0,'rupf','laub','jaet',.95],distel:['zupfen',0,'rupf','laub','zupf',.85],busch1:['zupfen',0,'rupf','laub','zupf',1.05],busch:['spalten',3,'axt','laub','klein',1.5],hecke:['spalten',3,'axt','laub','klein',1.5],stumpf:['spalten',3,'axt','holz','klein',1.35],tot:['faellen',3,'axt','holz','fall',1.25],baum:['faellen',3,'axt','holz','fall',1.25],totgross:['saegen',8,'saege','saege','fall',1.3],baumgross:['saegen',8,'saege','saege','fall',1.3],stamm:['spalten',3,'axt','holz','bruch',1.4],stammgross:['saegen',9,'saege','saege','bruch',1.5],
+ const RA={unkraut:['jaeten',0,'rupf','laub','jaet',.95],distel:['zupfen',0,'rupf','laub','zupf',.85],busch1:['zupfen',0,'rupf','laub','zupf',1.05],busch:['spalten',3,'axt','laub','klein',1.5],hecke:['spalten',3,'axt','laub','klein',1.5],stumpf:['spalten',3,'axt','holz','klein',1.35],tot:['saegen',6,'saege','saege','fall',1.25],baum:['saegen',6,'saege','saege','fall',1.25],totgross:['saegen',8,'saege','saege','fall',1.3],baumgross:['saegen',8,'saege','saege','fall',1.3],stamm:['spalten',3,'axt','holz','bruch',1.4],stammgross:['spalten',5,'axt','holz','bruch',1.5],
   stein:['picken',2,'pick','stein','klein',1.2],fels:['picken',3,'pick','stein','klein',1.45],felsen:['picken',4,'pick','stein','klein',1.8],zaun:['spalten',3,'axt','holz','bruch',1.3],schuppen:['saegen',9,'saege','saege','bruch',2.5],schrott:['spalten',3,'axt','holz','bruch',1.6],tuempel:['schaufeln',4,'schaufel','erde','platt',2.2],see:['schaufeln',6,'schaufel','erde','platt',0],tor:['tragen',1,'heben','holz','heben',1.2],schild:['tragen',1,'heben','holz','heben',1.1],leine:['tragen',1,'heben','holz','heben',1.1],pflug:['tragen',1,'heben','erde','heben',1.2],scheuche:['tragen',1,'heben','laub','heben',1.1],pfuetze:['wischen',5,'wisch','wasser','weg',1.15]};
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
@@ -739,6 +755,9 @@ const UI=(()=>{
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
  ACT.discard=d=>{const st=WN.st;if(st.confirm!==d.id){st.confirm=d.id;clearTimeout(U.discT);U.discT=setTimeout(()=>{if(WN&&WN.st===st){st.confirm=null;refreshWin('orders')}},2600);refreshWin('orders');return}
   st.confirm=null;const r=act(()=>G('discard',d.id));if(r&&r.ok)toast('Auftrag abgelehnt. Ein neuer kommt in '+fmtT(r.sek)+'.');refreshWin('orders')};
+ ACT.ordgem=d=>{const st=WN.st,s=+d.slot;if(d.arm){toast('Dafür hast du zu wenig Diamanten.','i-diamant');return}
+  if(st.gem!==s){st.gem=s;clearTimeout(U.ogT);U.ogT=setTimeout(()=>{if(WN&&WN.st===st){st.gem=null;refreshWin('orders')}},3500);refreshWin('orders');return}
+  st.gem=null;const r=act(()=>G('auftragSofort',s));if(r&&r.ok)toast('Da hängt schon der nächste Zettel!','i-diamant');refreshWin('orders')};
  // --- Verkaufsstand ---
  const AWN=`<div class="awn"><svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M${i*20} 0h20v18a10 10 0 0 1-20 0z" fill="${i%2?'#fbf3e3':'#b9322f'}" stroke="#6f1519" stroke-width="1.2"/>`).join('')}</svg></div>`;
  function stallData(){const s=G('stall')||{},arr=s.slots||[],n=Math.max(+pick(s.max,6),arr.length);const out=[];

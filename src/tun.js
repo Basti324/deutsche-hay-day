@@ -390,7 +390,7 @@ const TUN=(()=>{
 /* ---------- LIEFERUNG AM AUFTRAGSBRETT ----------
     Gebucht ist beim Tipp auf „Liefern“; das hier ist nur der Auftritt danach, sobald der Hof wieder zu sehen ist: Kiste hinstellen, Zettel abnehmen. */
  const LS=3.5;let LF=null,LW=null,KI=null;   // LF Auftritt, LW wartende Lieferung, KI abgestellte Kiste
- const zettelOrt=(L,i)=>{if(L<2)return[i%2?.525:-.525,1.36,.22];if(L===2)return[(i%3-1)*.8,1.44,.14];const W=[0,0,0,.82,.88,.94][L],y0=L===3?.72:.86,n=L+1,o=i<3?[i%3-1,1]:n===4?[-.5,0]:n===5?[i===3?-.5:.5,0]:[(i-3)%3-1,0];return[o[0]*W,y0+1.5*(o[1]?.735:L===4?.32:.3),.13]};
+ const zettelOrt=(L,i)=>{if(L<2)return[i%2?.525:-.525,1.36,.22];if(L===2)return[(i%3-1)*.8,1.44,.14];const W=[0,0,0,.82,.88,.94][L],y0=L===3?.72:.86,n=L+1,o=i<3?[i%3-1,1]:n===4?[0,0]:n===5?[i===3?-.5:.5,0]:[(i-3)%3-1,0];return[o[0]*W,y0+1.5*(o[1]?.735:L===4?.32:.3),.13]};
  const uiZu=()=>{const u=typeof UI!=='undefined'&&UI.state;return!!(u&&(u.win||u.dialog||u.popup||u.fishing||u.placing))};   // ein Fenster oder Gespräch verdeckt den Hof
  const lfFrei=()=>K&&inn().AV.H&&!SZ&&!BF&&!TRG&&!(GAME.queue&&GAME.queue.length)&&!GAME.tut()&&!I.wohnt()&&WORLD.area==='hof'&&I.AV.H.m.area==='hof'&&!innen(I.AV.H.m)&&!I.AV.anim&&!I.AV.res&&!I.AV.doRes&&!uiZu();
  async function liefern(slot){if(LF||!lfFrei())return;const o=GAME.objects().find(q=>q.type==='brett');if(!o||o.state&&o.state!=='ok')return;const v=GAME.view(o.id)||{},a=(o.rot||0)*PI/2,c=Math.cos(a),s=Math.sin(a),P=(x,z)=>[o.x+x*c+z*s,o.z-x*s+z*c],n=zettelOrt(cl(v.stars||1,1,5),slot|0),k=kam();

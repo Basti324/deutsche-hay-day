@@ -245,7 +245,8 @@ const GAME=(()=>{
  function growMs(o){const T=TY(o),s=S.obj[o.id],base=o.type==='feld'?(o.crop?DATA.crops[o.crop].grow:60):T.grow;return base*1000*T.mul[s.stars-1]}
  // Selbst gekaufte Obstbäume und Sträucher werden alt (nur mit DATA.alt): ab `grau` Ernten sieht man es, nach `ernten` ist Schluss
  const altBaum=o=>!!(DATA.alt&&o.movable&&/^(apfel|kirsche|hasel)$/.test(o.type));
- const altZeug=o=>o.type==='hasel'||S.lv<8?'axt':'saege';   // bis es die Säge gibt (Level 8), tut es die Axt
+ const altZeug=o=>o.type==='hasel'?'axt':'saege';   // Bäume immer mit der Säge, Sträucher mit der Axt
+ const baumHolz=(o,s)=>s.alter?(o.type==='hasel'?2:5):(o.type==='hasel'?1:2);   // vom Blitz verkohlt: das meiste Holz ist verbrannt
  function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
  // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
@@ -287,7 +288,7 @@ const GAME=(()=>{
    case'deko':return{type:o.type,locked:false};
    default:
     if(o.type==='stand')return{type:'stand',stars:s.stars,slots:S.stall.map(x=>x?{item:x.item,qty:x.qty,sold:!!x.sold}:{item:null,qty:0,sold:false})};
-    if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m,stars:s.stars}}
+    if(o.type==='brett'){let n=0,m=0;for(const r of S.orders)if(r&&r.from){n++;if(!missing(r.items))m++}return{type:'brett',orders:n,can:m,stars:s.stars,zettel:S.orders.map(r=>r&&r.from?r.gold?'g':'1':'0').join('')}}
     return T.up&&s?{type:o.type,locked:false,stars:s.stars}:{type:o.type,locked:false}}}
  function mkView(o,t){const v=mkView0(o,t),s=S.obj[o.id];
   if(o.type==='feld'&&o.state==='ok')v.state=v.field;else v.state=o.state;delete v.field;      // Feld: 'leer'|'waechst'|'reif'
@@ -314,7 +315,7 @@ const GAME=(()=>{
   if(FU()&&s){const fm=FUTTER.marker(o,s,t);if(fm!==undefined)return fm}
   if(steht(o)&&!(T.kind==='tier'&&s.ready>0&&(isDay(t)||T.night))&&!(T.kind==='ofen'&&ovenState(o,t)==='fertig'))return ADMIN?{icon:'hammer',text:null,ready:false}:{icon:'uhr',text:fmt((s.ue-t)/1000),ready:false,bau:true};
   switch(T.kind){
-   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(s.tot)return{icon:'axt',text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
+   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(s.tot)return{icon:altZeug(o),text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
    case'tier':if(!tierN(o))return{icon:'shop',text:null,ready:true};if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
     if(s.ready>0)return{icon:'hand',text:null,ready:true,item:T.item};
     return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
@@ -429,7 +430,7 @@ const GAME=(()=>{
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).filter(k=>!S.tut||k==='weizen').map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
     if(s.tot&&s.alter){const z=altZeug(o);return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+' fällen',kind:'faellen',anim:z==='saege'?'saegen':'faellen',sec:4,energy:2,n:0,icon:z}]}
-    if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+(o.type==='hasel'?' ausgraben':' fällen'),kind:'faellen',anim:'faellen',sec:4,energy:2,n:0,icon:'axt'}];
+    if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Ausgraben':'Fällen',job:title(o)+(o.type==='hasel'?' ausgraben':' fällen'),kind:'faellen',anim:o.type==='hasel'?'faellen':'saegen',sec:4,energy:2,n:0,icon:altZeug(o)}];
     const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
     return[{key:T.act||'ernten',label:T.verb[0].toUpperCase()+T.verb.slice(1),job:I(it).name+' '+(T.verb),kind:'grow',anim:T.anim,sec:T.sec,energy:c.energy,item:it,n:yieldOf(o),icon:it}]}
    case'tier':return[{key:T.act||'sammeln',label:T.job,job:T.job,kind:'tier',anim:T.anim,sec:T.sec,energy:T.energy,item:T.item,n:Math.max(1,s.ready),icon:T.item}];
@@ -469,7 +470,7 @@ const GAME=(()=>{
    case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
     if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
-   case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}if(s.tot&&S.wild&&free()<(o.type==='hasel'?2:s.alter?4:3))return{ok:false,msg:'In der Scheune ist kein Platz für das Holz.',why:'Scheune voll'};break;
+   case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}if(s.tot&&S.wild&&free()<baumHolz(o,s)-(s.alter&&o.type!=='hasel'?1:0))return{ok:false,msg:'In der Scheune ist kein Platz für das Holz.',why:'Scheune voll'};break;
    case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die ${DATA.fische?'Fische':'Forellen'} sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
    case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
    case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
@@ -582,7 +583,7 @@ const GAME=(()=>{
    case'reparieren':repairStart(o);return;
    case'ausbau':upgrade(o.id,true);return;
    case'schlafen':doSleep();return;
-   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(o.type==='hasel'?2:s.alter?5:3,free()),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
+   case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(baumHolz(o,s),free()),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
    case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free(itemOf(o)));s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
     if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
@@ -771,17 +772,21 @@ const GAME=(()=>{
   for(let i=0;i<S.orders.length;i++){const r=S.orders[i];if(r&&!r.from&&t>=(r.wait||0)){const n=genOrder(i);if(n){S.orders[i]=n;ch=true}}}
   if(ch&&!quiet){emit('orders');emit('npcs')}}
  function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{
-  if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
+  if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,gem:sofortNeu()&&sec>1&&!S.tut?gemZeit(sec):0,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
   const n=NPC(r.from),its=Object.keys(r.items).map(k=>({item:k,name:I(k).name,need:r.items[k],have:have(k),ok:have(k)>=r.items[k]}));
   return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts,gold:!!r.gold,gems:r.gems||0,zeug:r.zeug||null,zeugN:r.zeugN||1,can:its.every(x=>x.ok)}})}
  function deliver(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
   take(r.items);S.coins+=r.coins;const n=NPC(r.from);
-  S.orders[i]={slot:i,wait:now()+DATA.orderPause.deliver*1000*(invEff('orders')||1)};
+  S.orders[i]={slot:i,wait:now()+(sofortNeu()?0:DATA.orderPause.deliver*1000*(invEff('orders')||1))};
   float('brett','+'+r.coins,'taler');if(r.zeug&&S.wild){zeugDazu(r.zeug,r.zeugN||1);const b=OBJ.brett;emit('float',{x:b.x+.9,y:2.6,z:b.z,text:'+'+(r.zeugN||1),icon:r.zeug})}if(r.gold)count('gold',1);if(r.gems){gems();S.gems+=r.gems;emit('gems')}
   toast(`${n.name} freut sich: +${r.hearts} Vertrauen`);
-  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');
+  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');if(sofortNeu())ordersTick(now(),false);
   emit('geliefert',{slot:i});refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
+ // Probe und Testhof: Nach dem Liefern hängt sofort ein neuer Zettel. Nur wer einen abnimmt, wartet, und das lässt sich mit Diamanten überspringen
+ const sofortNeu=()=>!!(S.wild||ADMIN);
+ function auftragSofort(slot){const r=S&&S.orders[slot],t=now(),sec=r&&!r.from?((r.wait||0)-t)/1000:0;if(!(sec>0))return{ok:false};const n=gemZeit(sec);if(gems()<n)return{ok:false,msg:`Dafür brauchst du ${n} Diamanten.`};
+  S.gems-=n;r.wait=0;ordersTick(t,false);emit('gems');refresh('brett',false);markDirty();save();return{ok:true,gems:n}}
  function discard(oid){if(!S)return{ok:false};if(S.tut)return{ok:false,msg:'Den Zettel brauchst du jetzt.'};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const D=DATA.orderPause.discard,sek=D[Math.min(i,D.length-1)];S.orders[i]={slot:i,wait:now()+sek*1000};emit('orders');emit('npcs');refresh('brett',false);markDirty();return{ok:true,sek}}
 
@@ -1448,7 +1453,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,
+ return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

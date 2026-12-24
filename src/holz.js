@@ -277,9 +277,9 @@ const HOLZ=(()=>{
  // Wo soll die Figur stehen? [Abstand, Vorliebe]
  function platz(h){const g=gern();if(/^stamm/.test(h.art)){const A=achse(stoff(h.id,h));return[1.5,A?gern(A.n):g]}if(/^tot|^baum/.test(h.art))return[1.5,g];if(h.art==='schuppen')return[3.7,undefined];return[D_AXT+(HACK[h.art]||[.2])[0],undefined]}
  // Hindernis im verlassenen Hof. treffer(i) nur bei Kleinholz: das Wackeln und Zerfallen macht dann ui.js. Rückgabe: ok, und ob das Ende schon gezeigt wurde
- async function hind(h,treffer){const sg=/gross$|schuppen/.test(h.art),art=sg?'saege':'axt',m=inn().AV.H.m,aus=an=>{WORLD.hindForm(h.id,an?{s:.0001}:null)},b={art,x:h.x,y:h.y||0,z:h.z,aus};
-  if(/^tot|^baum/.test(h.art)){const T=stoff(h.id,h),klein=h.art==='tot';const o={...b,modus:'baum',T,h:klein?.55:.68,r:.75,laub:h.art.startsWith('baum'),schlaege:sg?4:h.art==='tot'?3:4};return los(o)}
-  if(/^stamm/.test(h.art)){const T=stoff(h.id,h),A=achse(T);if(A)return los({...b,modus:'stamm',T,n:A.n,L:A.L,c:A.c,mitte:0,r:.7,schlaege:sg?5:3})}
+ async function hind(h,treffer){const sg=/^tot|^baum|schuppen/.test(h.art),art=sg?'saege':'axt',m=inn().AV.H.m,aus=an=>{WORLD.hindForm(h.id,an?{s:.0001}:null)},b={art,x:h.x,y:h.y||0,z:h.z,aus};
+  if(/^tot|^baum/.test(h.art)){const T=stoff(h.id,h),klein=h.art==='tot';const o={...b,modus:'baum',T,h:klein?.55:.68,r:.75,laub:h.art.startsWith('baum'),schlaege:/gross$/.test(h.art)?4:3};return los(o)}
+  if(/^stamm/.test(h.art)){const T=stoff(h.id,h),A=achse(T);if(A)return los({...b,modus:'stamm',T,n:A.n,L:A.L,c:A.c,mitte:0,r:.7,schlaege:h.art==='stammgross'?5:3})}
   const[e,y]=HACK[h.art]||[.25,.5],dx=m.x-h.x,dz=m.z-h.z,d=Math.hypot(dx,dz)||1;if(sg){const P=holzBei(stoff(h.id,h),.95,m.x-h.x,m.z-h.z)||[dx/d*1.75,dz/d*1.75];return los({...b,modus:'baum',x:h.x+P[0],z:h.z+P[1],h:.95,r0:.1,schlaege:5,treffer})}
   return los({...b,modus:'nur',x:h.x+dx/d*e,z:h.z+dz/d*e,h:y,r0:.05,schlaege:3,treffer})}
  // Obstbaum: vom Blitz getroffen (Bruchstücke aus world.js) oder alt. Haselnuss wird nur freigehackt, das Ausgraben macht gewitter.js
