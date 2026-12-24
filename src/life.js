@@ -115,9 +115,33 @@ const LIFE=(()=>{
 
   respawn()}
  // neues Ziel dort, wo gerade kein anderer Schmetterling ist
- function bfZiel(f,c){let b=-1;for(let i=0;i<4;i++){const x=c.x+rnd(-1,1)*SI.w*.9,z=c.z+rnd(-1,1)*SI.t*.9;let m=1e9;for(const g of bf)if(g!==f)m=Math.min(m,Math.hypot(g.tx-x,g.tz-z));if(m>b){b=m;f.tx=x;f.tz=z}}}
- function respawn(){const c=center(),b=bounds();sicht(c);
-  for(const f of bf){bfZiel(f,c);f.x=f.tx;f.z=f.tz;f.y=rnd(.7,1.6)}
+ /* SCHMETTERLINGE: Sie lesen das Höhenraster aus world.js. Niedriges (Zäune, Beete, Körbe) überfliegen sie, Hohes (Häuser, Bäume, Büsche) umfliegen sie, Figuren weichen sie aus.
+    Hinsetzen nur auf freie Blüten. Je Bild ein paar Nachschlagen im Raster, keine Strahlen */
+ const HOCH=2.6;let FR=null,FRt=0,leut=[];
+ const hoehe=(x,z)=>{if(!FR)return WORLD.isBlocked(area,x,z)?9:0;const i=Math.floor((x-FR.x0)/FR.r),j=Math.floor((z-FR.z0)/FR.r);return i<0||j<0||i>=FR.nx||j>=FR.nz?0:FR.d[j*FR.nx+i]};
+ const mensch=(x,z)=>{let m=9;for(const p of leut)m=Math.min(m,Math.hypot(p.x-x,p.z-z));return m};
+ function bfZiel(f,c){let b=-1;f.bl=null;f.best=1e9;f.bt=0;
+  if(Math.random()<.5&&WORLD.blueten){const B=WORLD.blueten(area);let bd=1e9;for(const q of B){const d=Math.hypot(q[0]-f.x,q[2]-f.z)*rnd(.6,1.6);if(d<bd&&q!==f.bz&&Math.abs(q[0]-c.x)<SI.w*.85&&Math.abs(q[2]-c.z)<SI.t*.85&&mensch(q[0],q[2])>1.6&&!bf.some(g=>g!==f&&Math.hypot(g.tx-q[0],g.tz-q[2])<1)){bd=d;f.bl=q}}if(f.bl){f.bz=f.bl;f.tx=f.bl[0];f.tz=f.bl[2];return}}
+  for(let i=0;i<12;i++){const x=c.x+rnd(-1,1)*SI.w*.9,z=c.z+rnd(-1,1)*SI.t*.9;let m=hoehe(x,z)>=HOCH?0:1;if(m)for(const g of bf)if(g!==f)m=Math.max(m,Math.min(40,Math.hypot(g.tx-x,g.tz-z)));if(m>b){b=m;f.tx=x;f.tz=z}if(i>3&&b>0)break}}
+ // steckt fest (dort wurde gebaut): zum nächsten freien Feld
+ function bfFrei(f){for(let r=.5;r<12;r+=.5)for(let a=0;a<6.28;a+=.5/r){const x=f.x+Math.sin(a)*r,z=f.z+Math.cos(a)*r;if(hoehe(x,z)<HOCH){f.x=x;f.z=z;return}}}
+ const AUSW=[0,.45,-.45,.9,-.9,1.4,-1.4,2,-2,2.6,-2.6,3.14];
+ function bfFlug(f,c,dt){let dx=f.tx-f.x,dz=f.tz-f.z,dd=Math.hypot(dx,dz);if(dd<(f.best??1e9)-.5){f.best=dd;f.bt=0}else f.bt=(f.bt||0)+dt;   // kommt er nicht näher, sucht er sich etwas anderes
+ 
+  const weg=Math.max(Math.abs(f.x-c.x)/SI.w,Math.abs(f.z-c.z)/SI.t);
+  if(!f.bl&&dd<.6||f.bt>3.5||f.fest>1.2||Math.max(Math.abs(f.tx-c.x)/SI.w,Math.abs(f.tz-c.z)/SI.t)>1.3||f.bl&&mensch(f.tx,f.tz)<1.1){f.fest=0;bfZiel(f,c);if(weg>1.6){const s=f.tx<c.x?-1:1;f.x=c.x+s*SI.w*1.35;f.z=f.tz}dx=f.tx-f.x;dz=f.tz-f.z;dd=Math.hypot(dx,dz)}
+  if(hoehe(f.x,f.z)>=HOCH)bfFrei(f);
+  // freie Richtung suchen, möglichst nah an der gewünschten; die einmal gewählte Seite bleibt
+  const want=Math.atan2(dx,dz),sd=f.sd||1,nah=f.bl&&dd<1.3;let h=want,frei=false,bw=want,bn=-1;for(const o of AUSW){h=want+o*sd;frei=true;let n=0;for(const s of[.25,.5,1,1.5]){if(s>dd+.3)break;const x=f.x+Math.sin(h)*s,z=f.z+Math.cos(h)*s;if(hoehe(x,z)>=HOCH||!nah&&mensch(x,z)<.85){frei=false;break}n++}if(n>bn){bn=n;bw=h}if(frei){if(o*sd<0&&o)f.sd=-1;else if(o)f.sd=1;break}}
+  if(!frei)h=bw;let dh=h-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*(nah?9:h===want?2.2:5))+(nah?0:Math.sin(T*3+f.ph)*dt*1.8);
+  // Höhe: über alles, was gleich kommt, mit Luft; erst steigen, dann hinüber
+  const sx=Math.sin(f.h),cz=Math.cos(f.h);let hm=hoehe(f.x,f.z);for(const s of[.6,1.2]){const q=hoehe(f.x+sx*s,f.z+cz*s);if(q<HOCH)hm=Math.max(hm,q)}
+  let y=1.2+Math.sin(T*2.1+f.ph)*.55+Math.sin(T*8+f.ph)*.1;if(hm>.25)y=Math.max(y,hm+.42+.12*Math.sin(T*2.1+f.ph));if(nah)y=f.bl[1]+.08+Math.max(0,dd-.25)*.7;f.y+=(y-f.y)*Math.min(1,dt*(nah?5:4));
+  let v=nah?Math.min(2.2,.35+dd*1.5):2.2;const q=hoehe(f.x+sx*(v*dt+.12),f.z+cz*(v*dt+.12)),jetzt=hoehe(f.x,f.z);f.fest=q>=HOCH?(f.fest||0)+dt:0;if(q>=HOCH)v=0;else if(q>.25&&q>jetzt&&f.y<q+.2)v*=.12;f.x+=sx*v*dt;f.z+=cz*v*dt;
+  for(const p of leut){const ax=f.x-p.x,az=f.z-p.z,a=Math.hypot(ax,az)||.01;if(a<.95){const k=Math.min(.95-a,5*dt)/a,X=f.x+ax*k,Z=f.z+az*k;if(hoehe(X,Z)<HOCH){f.x=X;f.z=Z}f.y+=(2.7-f.y)*Math.min(1,dt*3)}}
+  if(nah&&dd<.09){f.rest=rnd(3,7);f.x=f.tx;f.z=f.tz}}
+ function respawn(){const c=center(),b=bounds();sicht(c);FR=WORLD.flugRaster?WORLD.flugRaster(area):null;
+  for(const f of bf){bfZiel(f,c);f.bl=null;f.x=f.tx;f.z=f.tz;f.y=Math.max(rnd(.7,1.6),Math.min(HOCH,hoehe(f.x,f.z))+.45);f.rest=0}
   for(const s of sw){s.cx=c.x+rnd(-6,6);s.cz=c.z+rnd(-6,6)}
   flock.x=c.x+rnd(-8,8);flock.z=c.z+rnd(-4,10);for(const g of gb){g.x=g.tx=flock.x+rnd(-4,4);g.z=g.tz=flock.z+rnd(-3,3);g.air=0}
   for(const p of pet){p.x=c.x+rnd(-1.2,1.2)*SI.w;p.z=c.z+rnd(-1.1,1.1)*SI.t;p.y=rnd(0,9)}}
@@ -137,11 +161,10 @@ const LIFE=(()=>{
   const windy=wet==='wind',hNeu=CORE.hagelNeu,hail=!hNeu&&wet==='hagel'&&t.h>=13&&t.h<15.5;if(hNeu)HAGEL.update(dt,wet==='hagel',c,SI);if(CORE.gewitterNeu){GEWITTER.update(dt,wet==='gewitter',c,SI);HAGEL.schirme(dt,HAGEL.an())}L.hail=hail||hNeu&&HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
+  if(bOn){if((FRt-=dt)<0){FRt=1;FR=WORLD.flugRaster?WORLD.flugRaster(area):null}leut=CHARS.gruppen().filter(g=>g.visible).map(g=>g.position)}
   bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
-   if(f.rest>0){f.rest-=dt;f.y+=(0.12-f.y)*Math.min(1,dt*5);const fl=1.15+Math.sin(T*2.2+f.ph)*.35;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd);return}
-   const dx=f.tx-f.x,dz=f.tz-f.z,dd=Math.hypot(dx,dz);const weg=Math.max(Math.abs(f.x-c.x)/SI.w,Math.abs(f.z-c.z)/SI.t);if(dd<.6||Math.max(Math.abs(f.tx-c.x)/SI.w,Math.abs(f.tz-c.z)/SI.t)>1.3){if(dd<.6&&Math.random()<.4)f.rest=rnd(2.5,6);bfZiel(f,c);if(weg>1.6){const s=f.tx<c.x?-1:1;f.x=c.x+s*SI.w*1.35;f.z=f.tz}}
-   const want=Math.atan2(dx,dz);let dh=want-f.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));f.h+=dh*Math.min(1,dt*2.2)+Math.sin(T*3+f.ph)*dt*1.8;
-   f.x+=Math.sin(f.h)*2.2*dt;f.z+=Math.cos(f.h)*2.2*dt;f.y+=((1.2+Math.sin(T*2.1+f.ph)*.55+Math.sin(T*8+f.ph)*.1)-f.y)*Math.min(1,dt*4);
+   if(f.rest>0&&f.bl&&mensch(f.x,f.z)<1.1)f.rest=0;if(f.rest>0){f.rest-=dt;if(f.rest<=0)bfZiel(f,c);f.y+=((f.bl?f.bl[1]:f.y)+.05-f.y)*Math.min(1,dt*5);const fl=1.15+Math.sin(T*2.2+f.ph)*.35;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd);return}
+   bfFlug(f,c,dt);
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});
   // Funken beim Sprung der Figur: ein Kranz steigt am alten Platz auf, einer sprüht am neuen auseinander
   for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
