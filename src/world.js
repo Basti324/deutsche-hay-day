@@ -2651,7 +2651,7 @@ diffuseColor.rgb*=col;`);
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};
  function sigOf(o,v){const R=REC[o.id];let h=Math.round(o.x*7+o.z*13)+(o.rot|0)*5+(R&&R.hidden?3:0)+(o.state==='ok'?0:o.state==='bau'?37:41);if(!v)return h;if(o.type==='feld')h+=Math.floor(GAME.reife(o.id)*50)*101;
-  h+=(v.locked?7:0)+(v.stage|0)*11+(v.ripe?13:0)+(v.ready===true?17:(v.ready|0)*19)+Math.round((v.fruit??v.amount??0)*20)*23+(v.busy?29:0)+(v.count|0)*31;
+  h+=(v.locked?7:0)+(v.stage|0)*11+(v.ripe?13:0)+(v.ready===true?17:(v.ready|0)*19)+Math.round((v.fruit??v.amount??0)*20)*23+(v.busy?29:0)+(v.count|0)*31+Math.round((v.trog||0)*12)*43+(v.hungrig?47:0);
   if(v.slots)for(const s of v.slots)if(s&&s.item){for(let i=0;i<s.item.length;i++)h=(h*31+s.item.charCodeAt(i))|0;h=(h*31+(s.qty|0)+(s.sold?99:0))|0}return h}
  function checkDyn(force){let h=(W.objVer|0)*977+(ENV.season||'').length;for(const o of objList())h=(h*31+sigOf(o,view(o.id)))|0;if(!force&&h===dynSig)return;dynSig=h;syncDyn()}
  const _apC=new THREE.Color(),_apG=new THREE.Color(0x8fb34a),_apR=new THREE.Color(0xd8402c),_nG=new THREE.Color(0x9cb85a),_nB=new THREE.Color(0x8a5a32),

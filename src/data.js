@@ -297,10 +297,10 @@ const DATA=(()=>{
  /* AUFTRÄGE (seit 24.12.2026 in allen Versionen): drei Größen, keine Ware hängt doppelt am Brett.
    Goldener Zettel: höchstens einer am Brett. Die Chance fängt bei „chance“ an und steigt mit jeder Lieferung um „plus“, nach „spaet“ Lieferungen kommt er sicher.
    Wer Zettel löscht, bekommt an der Stelle viel seltener einen („weg“) und verliert eine Lieferung vom Zähler.
-   schatz = was dabei sein kann (zeug = Werkzeug, nur wo es Werkzeug gibt; ware = Baustoff oder Seltenes; lv = ab Level, w = wie oft, n = wie viele) */
+   schatz = nur Sachen zum Bauen, keine Diamanten oder Waren (zeug = Werkzeug; ware = Holz und Steine, nur dort, wo es noch kein Werkzeug gibt; lv = ab Level, w = wie oft, n = wie viele) */
  const auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
-  gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,gems:1,schatz:[{zeug:'axt',n:3,lv:1,w:3},{zeug:'spitzhacke',n:2,lv:4,w:4},{zeug:'saege',n:2,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},{zeug:'schaufel',n:2,lv:12,w:2},
-   {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2},{ware:'trueffel',n:1,lv:10,w:1}]},
+  gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,schatz:[{zeug:'axt',n:3,lv:1,w:3},{zeug:'spitzhacke',n:2,lv:4,w:4},{zeug:'saege',n:2,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},{zeug:'schaufel',n:2,lv:12,w:2},
+   {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2}]},
   backArten:(art,lv)=>art==='gross'?(lv<12?2:3):art==='normal'&&lv>=9?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
   zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache

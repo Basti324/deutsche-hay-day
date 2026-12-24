@@ -42,7 +42,14 @@ const FUTTER=(()=>{
  function tick(o,s,t,n,mx,ev,ch){satt(o,s);if(s.sn==null)s.sn=n;if(n>s.sn){if(s.satt<=0){s.acc=0;s.last=t}s.satt=Math.min(mx,s.satt+(n-s.sn)*c.TY(o).perAnimal)}s.sn=n;if(s.ready>=mx){s.ready=mx;s.satt=0}if(s.satt<=0){s.satt=0;s.acc=0;s.last=t;return}
   s.acc+=c.dayMs(s.last,t);s.last=t;while(s.acc>=ev&&s.satt>0){const m=Math.min(n,s.satt);s.satt-=m;if(!ch||Math.random()<ch)s.ready=Math.min(mx,s.ready+m);s.acc-=ev}
   if(s.satt<=0||s.ready>=mx){s.satt=0;s.acc=0;if(s.ready<1)s.ready=1}}   // jede Runde bringt wenigstens ein Stück, auch beim Trüffelsuchen
- function view(o,v,s,t){if(tierDa(o)){v.hungrig=hunger(o,s);return}
+ /* EIN TROG FÜR ALLE (Testhof, 24.12.2026): Im Trog ist Platz für einen Sack je Tier. Jeder Sack gibt immer gleich viel (perAnimal), egal wie viele Tiere davon fressen.
+    Nachfüllen geht jederzeit, solange Platz ist: liegt schon Futter drin oder wartet noch Fertiges, passt entsprechend weniger hinein. Eine laufende Runde fängt dabei nicht von vorn an. */
+ const einTrog=()=>!!(c.trog&&c.trog()),per=o=>c.TY(o).perAnimal,platz=(o,s)=>Math.max(0,Math.floor((c.tierMax(o)-Math.max(0,s.ready|0)-Math.max(0,satt(o,s)))/per(o)+1e-9));
+ const offen=(o,s)=>einTrog()?tierDa(o)&&o.state==='ok'&&!c.locked(o)&&!s.up&&c.tierN(o)>0&&platz(o,s)>0:hunger(o,s);
+ const saeckeT=n=>n===1?'1 Sack':n+' Säcke';
+ // zweiter Knopf neben „Speck holen“ und Co.
+ function dazu(o,s){if(!einTrog()||!offen(o,s))return[];const k=SORTE[o.type],p=platz(o,s),h=c.have(k),m=h>0?Math.min(p,h):p;return[{key:'fuettern',label:saeckeT(m)+' nachfüllen',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}]}
+ function view(o,v,s,t){if(tierDa(o)){v.hungrig=hunger(o,s);if(einTrog())v.trog=c.tierN(o)?Math.min(1,Math.ceil(Math.max(0,satt(o,s))/per(o))/c.tierN(o)):0;return}
   if(o.type!=='futtermuehle')return;o.h=HOEHE[s.stars||1];/* danach richten sich Symbol und Antippen */const st=o.state==='ok'?c.ovenState(o,t):'frei';v.busy=st==='backt';v.ready=st==='fertig';v.recipe=s.rec||null;v.locked=c.locked(o);v.lv=o.lv||1;
   const r=DATA.futter[s.rec];v.out=r?ertrag(o,r):0;v.progress=r?Math.floor(cl(1-c.ofenRest(o,t)/(r.time*1000*c.TY(o).mul[s.stars-1]),0,1)*40)/40:0}
  function marker(o,s,t){if(o.type==='futtermuehle'){const st=c.ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:s.rec};if(s.up)return undefined;return st==='backt'?{icon:'uhr',text:c.fmt(c.ofenRest(o,t)/1000),ready:false,item:s.rec}:null}
@@ -51,14 +58,14 @@ const FUTTER=(()=>{
  const kann=k=>GAME.objects().some(q=>q.type==='futtermuehle'&&S().obj[q.id]&&stufe(q)>=DATA.futter[k].st);
  function actions(o,s){if(o.type==='futtermuehle'){const r=DATA.futter[s.rec];if(r)return[{key:'saecke',label:'Säcke abholen',job:r.name+' abholen',kind:'saecke',anim:'sammeln',sec:1.6,energy:0,item:r.item,n:ertrag(o,r),icon:r.item,rec:s.rec}];
    return Object.keys(DATA.futter).map(k=>{const q=DATA.futter[k];return{key:'mahlen:'+k,label:q.name,job:q.name+' mahlen',kind:'mahlen',anim:'backen',sec:2.2,energy:1,item:q.item,n:0,icon:k,rec:k,items:zutat(o,q),out:ertrag(o,q)}})}
-  if(!tierDa(o)||!hunger(o,s))return null;const k=SORTE[o.type],n=c.tierN(o),h=c.have(k),m=h>0?Math.min(n,h):n,L=[{key:'fuettern',label:m<n?`${m} von ${n} füttern`:'Füttern',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}];
+  if(!tierDa(o)||!hunger(o,s))return null;const k=SORTE[o.type],n=c.tierN(o),h=c.have(k),m=h>0?Math.min(n,h):n,L=[{key:'fuettern',label:einTrog()?saeckeT(m)+' füttern':m<n?`${m} von ${n} füttern`:'Füttern',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}];
   if(h<n)L.push({key:'zurmuehle',label:c.muehle()?kann(k)?'Zur Futtermühle':'Futtermühle ausbauen':'Futtermühle bauen',panel:'muehle'});return L}
- function check(j,o,s,t){if(j.kind==='fuettern'){const k=SORTE[o.type];if(!hunger(o,s))return{ok:false,msg:'Die Tiere sind noch satt.',why:'Noch satt'};if(!c.isDay(t))return{ok:false,msg:`Die ${c.TY(o).animal} schlafen. Füttern kannst du ab 6 Uhr.`,why:'Schlafen, ab 6 Uhr'};if(c.have(k)<1)return{ok:false,msg:`Du hast kein ${DATA.items[k].name} mehr. In der Futtermühle machst du neues.`,why:'Kein Futter da'}}
+ function check(j,o,s,t){if(j.kind==='fuettern'){const k=SORTE[o.type];if(!offen(o,s))return einTrog()?{ok:false,msg:'Der Trog ist noch voll.',why:'Trog ist voll'}:{ok:false,msg:'Die Tiere sind noch satt.',why:'Noch satt'};if(!c.isDay(t))return{ok:false,msg:`Die ${c.TY(o).animal} schlafen. Füttern kannst du ab 6 Uhr.`,why:'Schlafen, ab 6 Uhr'};if(c.have(k)<1)return{ok:false,msg:`Du hast kein ${DATA.items[k].name} mehr. In der Futtermühle machst du neues.`,why:'Kein Futter da'}}
   if(j.kind==='mahlen'){const r=DATA.futter[j.rec];if(s.up)return{ok:false,msg:'Die Futtermühle wird gerade ausgebaut. Danach mahlt sie wieder.',why:'Wird ausgebaut'};if(s.rec)return{ok:false,msg:'In der Mühle ist schon etwas.',why:'Mühle belegt'};if(stufe(o)<r.st)return{ok:false,msg:`${r.name} kannst du mahlen, sobald die Futtermühle Stufe ${r.st} hat.`,why:'Ab Stufe '+r.st};const m=c.missing(zutat(o,r));if(m)return{ok:false,msg:'Dir fehlen noch '+c.list(m)+'.',why:'Es fehlt '+c.list(m)}}
   if(j.kind==='saecke'&&c.ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};return null}
  // Was die Aufgabe kostet. Geht das Spiel mittendrin zu, legt game.js es beim Laden zurück (S.vor)
- function einsatz(j,o){if(j.kind==='mahlen')return{...zutat(o,DATA.futter[j.rec])};if(j.kind==='fuettern'){const k=SORTE[o.type];j.fn=Math.max(1,Math.min(c.tierN(o),c.have(k)));return{[k]:j.fn}}return null}
- function book(j,o,s,t){if(j.kind==='fuettern'){const T=c.TY(o);s.satt=Math.max(1,j.fn||c.tierN(o))*T.perAnimal;s.acc=0;s.last=t;s.fg=t;c.count('fuettern',1);c.float(o.id,'Mahlzeit!',SORTE[o.type]);c.addXp(1,o.id);if(!FR[o.id])frissLos(o.id,1.2);return true}
+ function einsatz(j,o){if(j.kind==='mahlen')return{...zutat(o,DATA.futter[j.rec])};if(j.kind==='fuettern'){const k=SORTE[o.type];j.fn=Math.max(1,Math.min(einTrog()?platz(o,S().obj[o.id]):c.tierN(o),c.have(k)));return{[k]:j.fn}}return null}
+ function book(j,o,s,t){if(j.kind==='fuettern'){const T=c.TY(o);const rest=einTrog()?Math.max(0,satt(o,s)):0;s.satt=rest+Math.max(1,j.fn||c.tierN(o))*T.perAnimal;if(!rest){s.acc=0;s.last=t}s.fg=t;c.count('fuettern',1);c.float(o.id,'Mahlzeit!',SORTE[o.type]);if(!rest)c.addXp(1,o.id);if(!FR[o.id])frissLos(o.id,1.2);return true}
   if(j.kind==='mahlen'){const r=DATA.futter[j.rec];s.rec=j.rec;s.end=t+r.time*1000*c.TY(o).mul[s.stars-1];c.float(o.id,'In der Mühle',r.item);return true}
   if(j.kind==='saecke'){const r=DATA.futter[s.rec];if(!r)return true;const n=Math.min(ertrag(o,r),c.free());s.rec=null;s.end=0;s.n++;c.count('mahlen',1);if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.addXp(r.xp,o.id);return true}return false}
  const HT={huehner:'Die Hühner haben Hunger und warten auf ihre Körner.',kuehe:'Die Kühe haben Hunger. Der Trog ist leer.',schweine:'Die Bentheimer haben Hunger und stupsen gegen den Trog.',trueffel:'Mit leerem Bauch sucht hier niemand Trüffel. Die Schweine haben Hunger.'},
@@ -70,8 +77,10 @@ const FUTTER=(()=>{
     else{const r=DATA.futter[s.rec],tot=r.time*1000*c.TY(o).mul[s.stars-1],l=c.ofenRest(o,t);if(st==='fertig')k.status=r.ready+' Die Säcke stehen vor der Mühle.';else{k.status=r.busy+', noch '+c.fmt(l/1000);k.left=Math.ceil(l/1000);k.progress=1-l/tot}}
     {const st=stufe(o),A=Object.keys(DATA.futter);k.vorrat=A.filter(q=>st>=DATA.futter[q].st||c.have(q)).map(q=>[q,c.have(q)]);k.gesperrt=A.filter(q=>st<DATA.futter[q].st).map(q=>[q,DATA.futter[q].name,'Ab Stufe '+DATA.futter[q].st])}if(s.up)k.status='Wird gerade ausgebaut. '+(s.rec?st==='fertig'?'Die fertigen Säcke kannst du noch abholen.':'So lange steht das Mahlwerk still.':'So lange steht die Mühle still.');return}
   if(!tierDa(o)||c.locked(o)||!c.tierN(o)||s.up)return;const n=c.tierN(o),q=SORTE[o.type],h=c.have(q);
-  if(hunger(o,s)){k.hungrig=true;k.left=k.progress=null;if(!c.isDay(t)){k.status='Die Tiere schlafen. Morgens ab 6 Uhr haben sie Hunger.';return}k.status=HT[o.type]+(h>=n?'':h?` Dein Futter reicht für ${h} von ${n}.`:` Es fehlt ${n===1?'ein Sack':n+' Säcke'} ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*c.TY(o).perAnimal};return}
-  if(satt(o,s)<=0){k.left=k.progress=null;if(s.ready<c.tierMax(o))k.status=k.status.replace(/!$/,'')+(/[.!]$/.test(k.status)?'':'.')+' Danach haben die Tiere wieder Hunger.'}
+  if(einTrog()){const l=Math.max(0,satt(o,s));k.trog={k:q,voll:Math.min(n,Math.ceil(l/per(o))),max:n,item:c.TY(o).item,je:per(o),wort:o.type==='huehner'?'Im Futterkasten':'Im Trog'}}
+  if(hunger(o,s)){k.hungrig=true;k.left=k.progress=null;if(!c.isDay(t)){k.status='Die Tiere schlafen. Morgens ab 6 Uhr haben sie Hunger.';return}if(einTrog()){k.status=HT[o.type]+(h>=n?'':h?` Du hast erst ${saeckeT(h)}. Mehr kannst du jederzeit nachfüllen.`:` Es fehlt ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*per(o)};return}
+   k.status=HT[o.type]+(h>=n?'':h?` Dein Futter reicht für ${h} von ${n}.`:` Es fehlt ${n===1?'ein Sack':n+' Säcke'} ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*c.TY(o).perAnimal};return}
+  if(satt(o,s)<=0){k.left=k.progress=null;if(s.ready<c.tierMax(o))k.status=k.status.replace(/!$/,'')+(/[.!]$/.test(k.status)?'':'.')+(einTrog()?' Der Trog ist leer.':' Danach haben die Tiere wieder Hunger.')}
   else if(s.ready<1&&c.isDay(t)&&t-(s.fg||0)<12000)k.status=FT[o.type]}
  // Testhof: Vorrat auffüllen, alle Tiere hungrig machen
  function auffuellen(n=99){for(const k in DATA.futter){const h=c.have(k);if(h<n)c.give({[k]:n-h})}for(const k of['weizen','moehre','kartoffel','haselnuss','apfel']){const h=c.have(k);if(h<n)c.give({[k]:n-h})}}
@@ -380,8 +389,10 @@ const FUTTER=(()=>{
   mk('futterK',b=>{for(let i=0;i<3;i++)b.orb(.026,C.wh,Math.cos(i*2.1)*.035,.014,Math.sin(i*2.1)*.035,1.35,.7,1,i%2?1.1:.95,6)},120)}
  function zeig(o,v,R,stell){if(!gebaut)return;const F=FR[o.id],l=F?Math.min(F.gies!=null?sst(0,1.3,uhr-F.gies):uhr>F.t0?1:0,uhr<F.t0+.6?1:fuell(F)):0;
   if(o.type==='huehner'){// Futterkasten: voll, solange die Hühner satt sind
-   const p=R.welt(R.sp*(R.hw-1.4),R.hd-.75);if(!v.hungrig)stell('futterM',p[0],.155,p[1],0,R.yaw,0,1.3,.55,.9,KORN[0]);if(F)for(const k of F.korn)if(uhr>k.ab&&uhr<k.bis)stell('futterK',k.x,.012,k.z,0,k.r,0,1,1,1,KORN[0]);return}
-  if(l<=.02||!F||!F.W)return;const n=F.W.stuecke.length;F.W.stuecke.forEach((p,i)=>{const nah=F.gies!=null?cl((sst(0,1.3,uhr-F.gies)*n*1.15-(R.sp*0+(n-1-i))),0,1):1,k=uhr<F.t0+.6?nah:l;if(k>.03)stell(F.nr===3?'futterT':'futterM',p[0],F.W.hoch-.05+.11*k,p[1],0,R.yaw,0,1,.5+1.15*k,1.05,F.nr===3?0xffffff:KORN[F.nr])})}
+   const p=R.welt(R.sp*(R.hw-1.4),R.hd-.75);if(!v.hungrig){const f=v.trog==null?1:.3+.7*v.trog;stell('futterM',p[0],.155-.05*(1-f),p[1],0,R.yaw,0,1.3,.55*f,.9,KORN[0])};if(F)for(const k of F.korn)if(uhr>k.ab&&uhr<k.bis)stell('futterK',k.x,.012,k.z,0,k.r,0,1,1,1,KORN[0]);return}
+  const bleibt=v.trog||0,TW=F&&F.W||(bleibt>0?trogW(o,R):null);if(!TW)return;
+  if(!F||l<bleibt&&uhr>=F.t0+.6){TW.stuecke.forEach(p=>{const k=.25+.75*bleibt,nr=NR_[SORTE[o.type]];stell(nr===3?'futterT':'futterM',p[0],TW.hoch-.05+.11*k,p[1],0,R.yaw,0,1,.5+1.15*k,1.05,nr===3?0xffffff:KORN[nr])});return}
+  if(l<=.02||!F.W)return;const n=F.W.stuecke.length;F.W.stuecke.forEach((p,i)=>{const nah=F.gies!=null?cl((sst(0,1.3,uhr-F.gies)*n*1.15-(R.sp*0+(n-1-i))),0,1):1,k=uhr<F.t0+.6?nah:l;if(k>.03)stell(F.nr===3?'futterT':'futterM',p[0],F.W.hoch-.05+.11*k,p[1],0,R.yaw,0,1,.5+1.15*k,1.05,F.nr===3?0xffffff:KORN[F.nr])})}
 
  /* ---------- MÜHLE: was sich bewegt, und der Auftritt der Figur ---------- */
  const MB={o:null,v:null,t:0,d:0,dr:0,wd:0,fahrt:0,win:0};let MF=null,MT=null;   // MF Auftritt an der Mühle, MT Sack, den die Figur danach noch trägt
@@ -458,4 +469,4 @@ const FUTTER=(()=>{
    if(!F.hen&&t>1.4&&Math.random()<dt*7&&F.W){const q=F.L[Math.random()*F.L.length|0];if(q&&q.h.da){const m=F.W.stuecke.reduce((b,p)=>Math.hypot(p[0]-q.a.x,p[1]-q.a.z)<Math.hypot(b[0]-q.a.x,b[1]-q.a.z)?p:b);K.I.kruemel(m[0]+rr(-.15,.15),F.W.hoch+.18,m[1]+rr(-.1,.1),rr(-.5,.5),rr(.5,1.1),rr(-.5,.5),rr(.016,.03),K.farbe(KORN[F.nr]),.5,0)}}}
   for(const P of K.I.PENS)if(SORTE[P.o.type])hungerLauf(P,dt);
   zeigMuehle(dt)}
- return{daten,spiel,SORTE,satt,hunger,tick,view,marker,actions,check,einsatz,book,card,auffuellen,hungrig,haus,geruest,trog,welt,zeig,ruecken,art,back,hat,rein,dreh,pose,nach,fressen,update,sackForm,_:{FR,HU,MB,get MF(){return MF}}}})();
+ return{dazu,daten,spiel,SORTE,satt,hunger,tick,view,marker,actions,check,einsatz,book,card,auffuellen,hungrig,haus,geruest,trog,welt,zeig,ruecken,art,back,hat,rein,dreh,pose,nach,fressen,update,sackForm,_:{FR,HU,MB,get MF(){return MF}}}})();
