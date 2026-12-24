@@ -146,6 +146,7 @@ const FORST=(()=>{
  function bau(k,vor){kit(k);if(vor)return;const s0=K.seedN,B=D.base;D.forst=true;K.seed(2212);
   platz(208,-24,4.6,10,4.6);platz(EI.x,EI.z,3.2,8,3.2);platz(FB.x-1.2,FB.z,2.6,8.5,3.4);platz(KR.x,KR.z,2.4,8.5,3);platz(235.4,17.6,2.6,8.5,3);platz(AM.x,AM.z,1.6,7,2);platz(234,30,2.4,6,2);platz(224.6,-8.6,1.6,8,2.4);platz(213.6,-26.2,1.4,4,1.4);for(const[x,z,r]of HEIM)raus(p=>Math.hypot(p.x-x,p.z-z)<r*.8);
   const fest=(x,z,r)=>K.blockC(D,x,z,r),erde=(x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),ao=(x,z,r,amt=.45)=>D.aoC.push({x,z,r,amt});
+  if(WUNDER.an())WUNDER.bau(k,{platz,fest,erde,ao,fliegenpilz,steinpilz,schwaemmchen,moos,konsole,rohr});
   K.jahr(D,b=>{b.sub(EI.x,0,EI.z,0,alteEiche);b.sub(FB.x,0,FB.z,.12,wurfBaum);b.sub(KR.x,0,KR.z,.18,krippe);b.sub(235.4,0,17.6,-.45,polter);b.sub(AM.x,0,AM.z,0,ameisen)});
   // Krone der Eiche: Laub der Waldbäume, dreimal versetzt auf die Äste gesetzt
   (D.packBeere||(D.packBeere=[])).push(...KRONE.map(([x,y,z,q,sy,ry])=>({x:EI.x+x,y,z:EI.z+z,s:q,sy,ry,k:'krone',fix:1})));
@@ -470,7 +471,8 @@ const FORST=(()=>{
  function update(dt,t){if(!D||!D.forst||K.W.area!=='wald'||typeof CHARS==='undefined')return;uhr+=dt;if(bauT<BAUPLAN.length){if(uhr>.25&&(bauT===0||(uhr*60|0)%3===0))lebenBauen()}
   const p=CHARS.ort(),av=p[2]==='wald'?p:[999,999],E=K.ENV;scheuTakt(dt,av);uN.value=E.night||0;
   JZ=t.season;for(const n in TI)if(jzDa[n]!==JZ){jzDa[n]=JZ;if(TI[n].m)fell(TI[n],n)}
-  if(TI.reh)rehLauf(TI.reh,dt,av);if(TI.kitz)rehLauf(TI.kitz,dt,av);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
+  const ruh=TI.kitz&&TI.kitz.zahm?[999,999]:av;   // Kitz ist gerade zutraulich: Ricke und Kitz laufen nicht weg
+  if(TI.reh)rehLauf(TI.reh,dt,ruh);if(TI.kitz)rehLauf(TI.kitz,dt,ruh);if(TI.bock)rehLauf(TI.bock,dt,av);if(TI.hoernchen)hoernLauf(TI.hoernchen,dt,av);if(TI.hase)haseLauf(TI.hase,dt,av);if(TI.fuchs)fuchsLauf(TI.fuchs,dt,av);if(TI.eule)euleLauf(TI.eule,dt,t,av);if(TI.specht)spechtLauf(TI.specht,dt,t,av);if(TI.igel)igelLauf(TI.igel,dt,t,av);for(let i=0;i<3;i++)if(TI['frosch'+i])froschLauf(TI['frosch'+i],dt,t,av);
   if(!LS)return;
   // Lichtstrahlen fallen schräg durch die Kronen, nur bei Tag und schönem Wetter
   const wx=CORE.weather(t.dayIndex,t.h),hell=t.light*(wx==='sonne'?1:wx==='wolken'||wx==='wind'?.45:wx==='nebel'?.6:0)*(t.season==='winter'?.55:1);LS.visible=hell>.03;if(LS.visible){LS.material.opacity=.13*hell;const c=K.W._dbg.CAM;STRAHL.forEach(([x,z,s],i)=>{for(let k=0;k<2;k++){const b=(.72+.28*Math.sin(uhr*.31+i*1.9+k))*s,w=2.7*b*(k?.7:1);_e.set(-.12,.18,-.42);_q.setFromEuler(_e);LS.setMatrixAt(i*2+k,_m.compose(_p.set(x+1.5+k*1.1+.15*Math.sin(uhr*.2+i),3.1,z+k*.35),_q,_s.set(w,7.4*s,1)))}});LS.instanceMatrix.needsUpdate=true}
@@ -480,5 +482,5 @@ const FORST=(()=>{
   AME.visible=t.season!=='winter'&&t.light>.2;if(AME.visible){for(let i=0;i<46;i++){const u=((uhr*.035+i/46)%1),hin=i%2?1:-1,s=hin>0?u:1-u,w=s*4.4,x=AM.x+.5+w*.8+.35*Math.sin(w*1.7),z=AM.z+.75+w*.42+.3*Math.sin(w*1.1+1)+hin*.05,k=sst(0,.06,s)*sst(1,.94,s);_e.set(0,Math.atan2(.8+.6*Math.cos(w*1.7),.42+.33*Math.cos(w*1.1+1))+(hin>0?0:PI),0);_q.setFromEuler(_e);AME.setMatrixAt(i,_m.compose(_p.set(x,.035+.01*Math.abs(Math.sin(uhr*17+i)),z),_q,_s.set(k,k,k)))}AME.instanceMatrix.needsUpdate=true}
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
- function tipp(id){const T=TI[id.slice(3)];if(T)T.schreck=1}
+ function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&!T.zahm)T.schreck=1}
  return{korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
