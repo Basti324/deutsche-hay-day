@@ -406,6 +406,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026 (46): 6,22 MB (+6 KB)
 - 24.12.2026 (47): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (48): 6,22 MB (unter 1 KB mehr)
+- 24.12.2026 (49): 6,22 MB (unter 1 KB mehr)
 
 ## Notizen
 - Sorten-Kandidaten für die Feldfrüchte: Mais, Zuckerrüben, Raps, Kürbis, Spargel, Erdbeeren.
@@ -426,6 +427,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 24.12. (49): **6,22 MB** (unter 1 KB mehr). **Probe:** Im Menü ganz unten „Probe von vorn beginnen“ mit Nachfrage, damit Bastian den neuen Anfang testen kann. Normales Spiel und Testhof haben den Knopf nicht.
 - 24.12. (48): **6,22 MB** (unter 1 KB mehr). **Alle Versionen:** Fehler behoben: Seit (40) ließ sich kein Feld mehr ernten („Hoppla, da ist etwas schiefgegangen“). Misslingt eine Arbeit, gibt es den Einsatz zurück. Neue Prüfung `test/aufrufe.js` findet Aufrufe, die ins Leere gehen.
 - 24.12. (47): **6,22 MB** (unter 1 KB mehr). **Alle Versionen:** Die letzten drei Namen: Martina (Bäckerin), Willi (Wirt), Werner (Bürgermeister).
 - 24.12. (46): **6,22 MB** (+6 KB). **Alle Versionen:** Hundefunde ohne Stiefel und Trüffel, Diamant genau 1 von 100, Erfahrung für jeden Fund; sechs neue Namen (Sabine, Kalle, Benno, Hubert, Renate, Jürgen). **Probe:** neuer Anfang „Nur übers Wochenende“, Level 1 bis 10. **Testhof:** Feld Stufe 3 mit weißem Lattenzaun.
