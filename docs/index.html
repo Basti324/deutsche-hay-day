@@ -11783,7 +11783,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   j.cancel=true;G.queue.splice(i,1);emit('queue');refresh(j.id,true);for(const q of G.queue)refresh(q.id,true);return{ok:true}}
  async function run(){if(running)return;running=true;const g=gen;
   try{while(G.queue.length&&g===gen){const j=G.queue[0];
-    try{await doJob(j,g)}catch(e){console.error('Warteschlange',e);toast('Hoppla, da ist etwas schiefgegangen.')}
+    try{await doJob(j,g)}catch(e){console.error('Warteschlange',e);const v=S.vor;if(v&&!j.booked&&g===gen){delete S.vor;S.energy+=v.e||0;S.coins+=v.t||0;give(v.i||{});emit('energy');emit('coins');emit('inv')}   // misslungen: Einsatz zurück
+     toast('Hoppla, da ist etwas schiefgegangen.')}
     if(g!==gen)break;const i=G.queue.indexOf(j);if(i>=0)G.queue.splice(i,1);j.state='done';
     emit('queue');refresh(j.id,false);for(const q of G.queue)refresh(q.id,true)}}
   finally{running=false;if(g!==gen&&G.queue.length)run()}}

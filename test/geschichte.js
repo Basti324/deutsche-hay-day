@@ -41,6 +41,8 @@ async function harvestAll(E,crop){E.GAME.dev.sowAll(crop||'weizen');E.GAME.dev.r
 async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6);const o=G.story().open;if(o){if(log)console.log('    Szene:',o);G.sceneDone(o)}await sleep(2)}}
 
 (async()=>{
+ // Geht beim Arbeiten etwas schief, kommt die Energie zurück und das Feld bleibt reif
+ {const E=boot(makeStore());await E.GAME.init();const G=E.GAME,S=G.S,err=console.error;G.dev.sowAll('weizen');G.dev.ripeAll();const f=G.objects().find(o=>o.type==='feld'&&o.state==='ok'),e0=S.energy;E.WORLD.feldRand=()=>({von:[0,0],nach:[1,0],yaw:0});E.WORLD.feldStart=()=>{throw new Error('Probe')};console.error=()=>{};G.enqueue(f.id,'ernten');await drain(E);console.error=err;ok(S.energy>=e0&&S.energy<e0+1&&S.obj[f.id].crop==='weizen'&&!S.vor,'Arbeit misslungen: Energie zurück ('+r1(e0)+' → '+r1(S.energy)+'), Feld noch reif')}
  // Neue Geschichte „Nur übers Wochenende“: Level 2 bis 10 laufen in der richtigen Reihenfolge durch, und jeder kommt erst, wenn er dran ist
  {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,s=G.S;s.tut={i:999,p:null,v:3};G.update(.6);const folge=[],da={},FI={dorf:'dorf',angeln:'angeln',backen:'backen',verkauf:'stand',hund:'hund'};let leer=0,alt='';
   const kennt=()=>{for(const n of G.npcs())if(!n.fremd&&!da[n.id])da[n.id]=[s.lv,folge[folge.length-1]||'']};
