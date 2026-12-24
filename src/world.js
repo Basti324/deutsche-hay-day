@@ -2722,7 +2722,7 @@ diffuseColor.rgb*=col;`);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
   seed(55);wallhecke('hof',-21,-28.6,44,-28.6,[[.316,.392]]);wallhecke('hof',59,-46,59,34);wallhecke('hof',-58,-46,-58,34);wallhecke('hof',-20,-46.5,59,-46.5,[[.26,.32]]);
-  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
+  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());BESUCH.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
   {const R=LAYOUT.road,B=A.hof.base;for(let x=R.x0;x<R.x1;x+=4)B.box(1.9,.02,.13,C.wh,x,.004,R.z,0,1);for(const s of[-1,1])for(let x=R.x0;x<R.x1;x+=15)B.box(15,.02,.1,C.wh,x+7.5,.004,R.z+s*(R.w/2-.3),0,.95);
    const bx=brookX(R.z);for(const s of[-1,1]){B.box(5.4,.55,.38,C.br,bx,0,R.z+s*(R.w/2+.35),0,[.9,.85,.82],.06);B.box(5.6,.12,.5,C.sn,bx,.55,R.z+s*(R.w/2+.35),0,.85,.04);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
@@ -3177,7 +3177,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
   if(nowMs-grasT>180){grasT=nowMs;const weit=CAM.cd+(Q.lvl==='niedrig'?25:Q.lvl==='mittel'?45:80),nah=m=>{if(!m.boundingSphere&&m.geometry.boundingSphere===null)m.geometry.computeBoundingSphere();const b=m.boundingSphere||m.geometry.boundingSphere;return _V.copy(b.center).distanceTo(W.camera.position)-b.radius<weit},D=A[W.area];
    for(const m of D.tufts||[])m.visible=m.count>0&&nah(m);for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=q===ENV.season&&nah(m)}
-  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);nachLauf(dt);FORST.update(dt,t);WUNDER.update(dt);GROSS.update(dt);if(FE.L.length)erdeLauf(dt);updAnchors()}
+  for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);nachLauf(dt);FORST.update(dt,t);WUNDER.update(dt);GROSS.update(dt);BESUCH.update(dt);if(FE.L.length)erdeLauf(dt);updAnchors()}
  const PS={calls:0,tris:0,shCalls:0,shTris:0,shAt:0};
  // perf() zuerst: Es kann die Auflösung ändern, und das leert das Bild. Danach muss gezeichnet werden, sonst blitzt es hell auf
  function render(){perf(performance.now());const r=W.renderer;r.info.reset();const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;

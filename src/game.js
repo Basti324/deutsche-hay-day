@@ -917,7 +917,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Neuer Anfang: Wer in der Geschichte noch nicht dran war, ist nirgends zu sehen
  const FREMD={area:'hof',x:undefined,z:undefined,face:0,act:'weg',label:'Kennst du noch nicht',spot:'west',from:0};
  function kennt(id){if(!S||!S.wild||ADMIN)return true;if(id==='heinz')return!S.tut||S.tut.i>=STORY.anfang.schritte.findIndex(q=>q.id==='heinz');const x=(STORY.kennt||{})[id];return!x||!!S.story.seen[x]||!!sOpen&&sOpen.id===x}
- function npcPlan(id,t){if(!kennt(id))return FREMD;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t):null;
+ function npcPlan(id,t){if(!kennt(id))return FREMD;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t)||(S.wild&&!ADMIN?FREMD:null):null;
   return planObj(n,planIdx(n,t.h!==undefined?t.h:t.hour))}
  function nextPlan(n,h){const k=planIdx(n,h),cur=n.plan[k];for(let i=1;i<=n.plan.length;i++){const e=n.plan[(k+i)%n.plan.length];if(e[3]!==cur[3])return e}return cur}
  function moodOf(id){const s=S.npc[id],r=S.orders.find(x=>x&&x.from===id);
@@ -979,6 +979,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(DATA.repair[k])return S.lv>=DATA.repair[k].lv;
   const pd=projDef(k);if(pd)return S.lv>=pd.lv;
   return false}
+ const gehalten=()=>{const e=elS();return e.phase==='amt'?e.promises.filter(id=>optDone(id,e)).length:0};   // eingelöste Wahlversprechen, auch die ohne Bau
  const basis=id=>(S.story.basis&&S.story.basis[id])||{};   // Zählerstand beim Gespräch, für Aufgaben „ab jetzt“
  function condOk(w,id){if(!w||!S)return false;const t=CORE.time();
   for(const k in w){const v=w[k];switch(k){
@@ -986,7 +987,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'level':if(S.lv<v)return false;break;
    case'repaired':if(!(OBJ[v]?OBJ[v].state==='ok':v==='beet'&&S.obj.beet&&S.obj.beet.st==='ok'))return false;break;
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
+   case'besuch':if(typeof BESUCH!=='undefined'&&!BESUCH.ist(v))return false;break;
    case'tag':if(t.h<8||t.h>=19)return false;break;
+   case'obst':if(t.season==='winter'&&have(v)<5)return false;break;   // im Winter trägt kein Baum: warten, außer es liegt genug in der Scheune
    case'wach':if(t.h<6.5||t.h>=21.5)return false;break;   // nur wenn das Dorf wach ist
    case'bought':if(!OBJS.some(o=>o.movable&&o.key===v&&!(S.wild&&o.state==='bau')))return false;break;
    case'unlocked':if(!unlockedKey(v))return false;break;
@@ -998,7 +1001,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'first':if(!(S.stats[FIRST[v]||v]>0))return false;break;
    case'after':if(!S.story.seen[v])return false;break;
    case'invest':if(!investDone(v))return false;break;
-   case'invests':if(investCount()<v)return false;break;
+   case'invests':if(Math.max(investCount(),gehalten())<v)return false;break;
    case'stufe':for(const id in v)if(!(S.obj[id]&&(S.obj[id].stars||1)>=v[id]))return false;break;
    case'have':for(const i in v)if(have(i)<v[i])return false;break;
    case'weg':if(!S.wild||!S.wild.weg.includes(v))return false;break;
@@ -1007,14 +1010,14 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'fertig':{const sc=sceneById(v),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!S.story.seen[v]||ta&&!condOk(ta.goal,v))return false;break}
    default:return false}}
   return true}
- function goalProg(g,id){if(!g)return null;if(g.seit){const k=Object.keys(g.seit)[0];return{have:Math.max(0,Math.min((S.stats[k]||0)-(basis(id)[k]||0),g.seit[k])),need:g.seit[k]}}if(g.kraut)return{have:tutKraut(),need:g.kraut};if(g.hab){const k=Object.keys(g.hab)[0];return{have:Math.min(have(k),g.hab[k]),need:g.hab[k],item:k}}if(g.stufe){const k=Object.keys(g.stufe)[0];return{have:Math.min((S.obj[k]||{}).stars||1,g.stufe[k]),need:g.stufe[k]}}if(g.level)return{have:Math.min(S.lv,g.level),need:g.level};if(g.invests)return{have:Math.min(investCount(),g.invests),need:g.invests};
+ function goalProg(g,id){if(!g)return null;if(g.seit){const k=Object.keys(g.seit)[0];return{have:Math.max(0,Math.min((S.stats[k]||0)-(basis(id)[k]||0),g.seit[k])),need:g.seit[k]}}if(g.kraut)return{have:tutKraut(),need:g.kraut};if(g.hab){const k=Object.keys(g.hab)[0];return{have:Math.min(have(k),g.hab[k]),need:g.hab[k],item:k}}if(g.stufe){const k=Object.keys(g.stufe)[0];return{have:Math.min((S.obj[k]||{}).stars||1,g.stufe[k]),need:g.stufe[k]}}if(g.level)return{have:Math.min(S.lv,g.level),need:g.level};if(g.invests)return{have:Math.min(Math.max(investCount(),gehalten()),g.invests),need:g.invests};
   if(g.have){const k=Object.keys(g.have)[0];return{have:Math.min(have(k),g.have[k]),need:g.have[k],item:k}}
   if(g.count){const k=Object.keys(g.count)[0];return{have:Math.min(S.stats[k]||0,g.count[k]),need:g.count[k]}}
   if(g.unlocked==='wahl'){const n=NPCIDS().filter(id=>S.npc[id].hearts>=DATA.village.mayor.hearts).length;return{have:Math.min(n,DATA.village.mayor.npcs),need:DATA.village.mayor.npcs}}
   return null}
  function chapterOf(id){const st=SY();return st&&st.chapters?st.chapters.find(c=>c.id===id)||null:null}
  function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
-  const lines=(S.wild&&sc.linesWild||sc.lines||[]).map(l=>({who:l.who,name:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null}));
+  const lines=(S.wild&&(sc.je?sc.je(S,OBJS):sc.linesWild)||sc.lines||[]).map(l=>({who:l.who,name:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null}));
   const ch=null;   // keine Kapitel mehr: alles läuft über das Level
   emit('scene',{id:sc.id,ort:sc.ort==='blitz'?S.blitz&&S.blitz.id:sc.ort,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
 
@@ -1055,12 +1058,12 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Worauf der Pfeil zeigt: Objekt, Hindernis, 'kraut' (nächstes Büschel) oder ein Knopf unten ('dock:shop')
  function pfeil(){if(!S||sOpen||G.queue.some(j=>j.state==='work'))return null;const obj=t=>{const o=OBJ[t]||OBJS.find(o=>o.type===t&&o.area===((apos()||{}).area||'hof'))||OBJS.find(o=>o.type===t);return o?o.id:null};
   if(S.tut){const st=tutS();if(!st||S.tut.p!=='tun'||!st.pfeil)return null;const ar=(apos()||{}).area||'hof',hz=st.pfeil==='holz'&&ar==='wald'&&OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1),z=st.pfeil==='kraut'?'kraut':st.pfeil==='holz'?(ar==='wald'?hz?hz.id:null:'weg:hof-wald'):obj(st.pfeil),o=OBJ[z];if(!z||o&&(o.state==='bau'||o.type==='feld'&&o.crop&&prog(o,now())<1))return{ziel:null,ort:z,tut:true};return{ziel:z,ort:z,tut:true}}
-  if(!S.wild||ADMIN)return null;const tk=S.story.task;if(!tk||tk.done)return null;const g=tk.goal,ar=(apos()||{}).area||'hof',nach=(a,z)=>ar===a?z:'weg:'+ar+'-'+a;let z=null;
+  if(!S.wild||ADMIN)return null;if(typeof BESUCH!=='undefined'&&BESUCH.ziel()){const ar=(apos()||{}).area||'hof';return{ziel:ar==='hof'?BESUCH.ziel():ar==='wald'?'weg:wald-hof':'weg:dorf-hof'}}const tk=S.story.task;if(!tk||tk.done)return null;const g=tk.goal,ar=(apos()||{}).area||'hof',nach=(a,z)=>ar===a?z:'weg:'+ar+'-'+a;let z=null;
   if(g.repaired){const o=OBJ[g.repaired],R=REP(o);if(!o||o.state!=='ruine')return null;const f=R&&R.items||{};
    if((f.holz||0)>have('holz')){if(ar!=='wald')z='weg:'+ar+'-wald';else{const h=OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1);z=h?h.id:null}}else z=nach(o.area,o.id)}
   else if(g.first==='hund')z=OBJ.hundehuette&&OBJ.hundehuette.state==='bau'?null:nach('hof','hundehuette');
   else if(g.weg)z=nach('hof',g.weg);else if(g.tiere&&OBJS.some(o=>o.type===g.tiere&&o.state==='bau')||g.bought&&OBJS.some(o=>o.movable&&o.key===g.bought&&o.state==='bau'))z=null;else if(g.bought||g.tiere)z='dock:shop';else if(g.first==='dorf'||g.seit&&(g.seit.dorf||g.seit.plausch)||g.count&&g.count.linde)z=ar==='hof'?'weg:hof-dorf':ar==='wald'?'weg:wald-hof':g.count?'kneipe':null;
-  else if(g.first==='angeln')z=nach('hof','angel');else if(g.first==='auftrag'||g.count&&g.count.auftrag||g.seit&&g.seit.auftrag&&S.orders.some(r=>r&&r.from&&!missing(r.items)))z=nach('hof','brett');else if(g.first==='verkauf')z=nach('hof','stand');else if(g.project)z=ar==='hof'?'weg:hof-dorf':ar==='wald'?'weg:wald-hof':g.project;else if(g.unlocked==='kandidatur'||g.unlocked==='wahlkampf'||g.invests||g.invest)z=ar==='hof'?'weg:hof-dorf':ar==='wald'?'weg:wald-hof':'rathaus';else if(g.stufe)z=nach('hof',Object.keys(g.stufe)[0]);
+  else if(g.first==='angeln')z=nach('hof','angel');else if(g.first==='auftrag'||g.count&&g.count.auftrag||g.seit&&g.seit.auftrag&&S.orders.some(r=>r&&r.from&&!missing(r.items)))z=nach('hof','brett');else if(g.first==='verkauf')z=nach('hof','stand');else if(g.project)z=ar==='hof'?'weg:hof-dorf':ar==='wald'?'weg:wald-hof':g.project;else if(g.unlocked==='kandidatur'||g.unlocked==='wahlkampf'||g.invests||g.invest||elS().phase==='wahl'&&(g.unlocked==='wahlabend'||g.seit&&g.seit.wahl))z=ar==='hof'?'weg:hof-dorf':ar==='wald'?'weg:wald-hof':'rathaus';else if(g.stufe)z=nach('hof',Object.keys(g.stufe)[0]);
    else if(g.first==='backen'||g.seit&&(g.seit.kuchen||/^r_/.test(Object.keys(g.seit)[0]))){const o=OBJS.find(o=>o.type==='ofen'&&o.state==='ok');z=o?nach('hof',o.id):null}else if(g.seit&&g.seit.ernte){const o=OBJS.find(o=>o.type==='feld'&&o.state==='ok'&&o.crop&&prog(o,now())>=1)||OBJS.find(o=>o.type==='feld'&&o.state==='ok'&&!o.crop);z=o?nach('hof',o.id):null}
   if(z&&z.startsWith('weg:')&&!OBJ[z])z='weg:'+ar+'-hof';return z?{ziel:OBJ[z]||z.includes(':')?z:null}:null}
  function storyTick(){if(!S||sOpen||G.warten||G.queue.some(j=>j.state==='work'))return;if(S.tut&&!ADMIN){tutTick();return}
@@ -1068,7 +1071,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const tk=S.story.task;if(tk&&!tk.done&&condOk(tk.goal,tk.scene)){tk.done=true;toast('Aufgabe geschafft: '+tk.text);emit('story')}
   const Q=S.story.q||(S.story.q=[]);if(sQ.length){for(const id of sQ.splice(0))if(id)Q.push(id);markDirty()}while(Q.length){const id=Q[0],sc=sceneById(id);if(sc&&(sc.recurring||!S.story.seen[id])){emitScene(sc);return}Q.shift()}   // erst nach dem Lesen von der Liste (sceneDone)
   const wart=S.story.task&&!S.story.task.done;   // eine neue Hauptaufgabe wartet, bis die alte geschafft oder auf später verschoben ist
-  for(const sc of scenesAll())if(!S.story.seen[sc.id]&&!(wart&&sc.warte)&&condOk(wenn(sc),sc.id)&&amOrt(sc)){emitScene(sc);return}
+  for(const sc of scenesAll())if(!S.story.seen[sc.id]&&!(wart&&sc.warte)&&condOk(wenn(sc),sc.id)){if(S.wild&&sc.klar&&condOk(sc.klar)){merkBasis(sc.id,(sc.taskWild||sc.task||{}).goal);S.story.seen[sc.id]=now();markDirty();continue}if(amOrt(sc)){emitScene(sc);return}}   // klar: Wovon die Szene redet, ist längst fertig. Dann fällt sie weg
   if(!S.story.task||S.story.task.done){const q=offen();if(q){S.story.task=q;markDirty();emit('story')}}}
  // Was an einem Ort passiert ist (sc.ort), wird erst erzählt, wenn die Figur im selben Gebiet ist
  const szOrt=sc=>sc.ort&&(sc.ort==='blitz'&&S.blitz&&O(S.blitz.id)||OBJ[sc.ort]||OBJS.find(o=>o.type===sc.ort&&o.state==='ok'))||null;
@@ -1076,7 +1079,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Jüngste schon erzählte Aufgabe, die noch nicht geschafft ist
  function offen(){let b=null,z=-1;for(const sc of scenesAll()){const n=S.story.seen[sc.id],ta=S.wild&&sc.taskWild||sc.task;if(n&&ta&&!sc.side&&n>=z&&!(S.story.spaeter||[]).includes(sc.id)&&!condOk(ta.goal,sc.id)){z=n;b={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}return b}
  // Kleine Aufgabe nebenbei: die älteste erzählte, die noch offen ist
- function neben(){if(!S.wild||S.tut)return null;let b=null,z=1/0;for(const sc of scenesAll()){const n=S.story.seen[sc.id];if(n&&sc.side&&sc.task&&n<z&&!condOk(sc.task.goal,sc.id)){z=n;b=sc}}return b}
+ function neben(){if(!S.wild||S.tut)return null;let b=null,z=1/0;for(const sc of scenesAll()){const n=S.story.seen[sc.id];if(n&&sc.side&&sc.task&&n<z&&!condOk(sc.task.goal,sc.id)){z=sc.id==='n12_da'?0:n;b=sc}}return b}
  // „Später“: Die Aufgabe macht Platz und kommt beim nächsten Level wieder
  function spaeter(){const tk=S&&S.story.task;if(!tk||tk.done||S.tut)return{ok:false};(S.story.spaeter=S.story.spaeter||[]).push(tk.scene);S.story.task=null;toast('Gut, das machst du später. Beim nächsten Level fragt dich wieder jemand.');emit('story');markDirty();save();setTimeout(()=>{try{storyTick()}catch(e){}},400);return{ok:true}}
  function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut)tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
@@ -1089,7 +1092,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   emit('story');markDirty();save();setTimeout(()=>{try{storyTick()}catch(e){}},0);return{ok:true}}
  function story(){if(!S)return null;const all=scenesAll(),st=SY(),chs=(st&&st.chapters)||[],cid=S.story.chapter!=null?S.story.chapter:(chs[0]&&chs[0].id),ch=chapterOf(cid),tk=S.story.task;
   return{chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro,index:chs.indexOf(ch)+1,count:chs.length}:null,
-   task:S.tut?(tutS()&&tutS().aufgabe&&S.tut.p==='tun'?{text:tutS().aufgabe,done:false,progress:goalProg(tutS().ziel),scene:'tut'}:(v=>v&&v.aufgabe?{text:v.aufgabe,done:true,progress:null,scene:'tut'}:null)(STORY.anfang.schritte[S.tut.i-1])):tk?{text:tk.text,done:!!tk.done,progress:goalProg(tk.goal,tk.scene),scene:tk.scene,spaeter:!!S.wild&&!tk.done}:null,neben:(q=>q?{text:q.task.text,scene:q.id}:null)(neben()),progress:{seen:all.filter(x=>S.story.seen[x.id]).length,total:all.length},open:sOpen?sOpen.id:null,fest:!!S.fest}}
+   task:S.tut?(tutS()&&tutS().aufgabe&&S.tut.p==='tun'?{text:tutS().aufgabe,done:false,progress:goalProg(tutS().ziel),scene:'tut'}:(v=>v&&v.aufgabe?{text:v.aufgabe,done:true,progress:null,scene:'tut'}:null)(STORY.anfang.schritte[S.tut.i-1])):tk?{text:!tk.done&&elS().phase==='wahl'&&/^(e_wahlkampf|w_)/.test(tk.scene)?'Geh ins Rathaus und eröffne den Wahlabend':tk.text,done:!!tk.done,progress:goalProg(tk.goal,tk.scene),scene:tk.scene,spaeter:!!S.wild&&!tk.done}:null,neben:(q=>q?{text:q.task.text,scene:q.id}:null)(neben()),progress:{seen:all.filter(x=>S.story.seen[x.id]).length,total:all.length},open:sOpen?sOpen.id:null,fest:!!S.fest}}
 
  /* ---------- DORF: PROJEKTE, BÜRGERMEISTER, INVESTITIONEN ---------- */
  const DEFPROJ={baeckerei:{name:'Bäckerei Hölscher',npc:'aenne',suggest:{lv:5,taler:200,items:{weizen:20,holz:10,ei:6,milch:4},time:300}},
@@ -1138,7 +1141,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const s=invS(id),t=now();S.coins-=v.cost.taler;take(v.cost.items);s.st='bau';s.bs=t;s.be=t+v.time*1000;emit('coins');emit('inv');
   toast(`${v.name}: Die Arbeiten beginnen – fertig in ${fmt(v.time)}.`);emit('invest',{id});count('investition',1);markDirty();save();return{ok:true,time:v.time}}
  // Bürgermeister
- function wahlOk(){return S.lv>=DATA.village.mayor.lv&&projDone('baeckerei')&&projDone('kneipe')}
+ function wahlOk(){return S.lv>=DATA.village.mayor.lv&&projDone('baeckerei')&&projDone('kneipe')&&(!S.wild||ADMIN||!!S.story.seen.k6_ruecktritt||!!elS().ever)}   // Probe: erst wenn Werner sein Amt niedergelegt hat
  function mayor(){if(!S)return null;const M=DATA.village.mayor,n=NPCIDS().filter(id=>S.npc[id].hearts>=M.hearts).length;
   return{is:!!S.mayor,since:S.mayor?S.mayor.since:null,can:wahlOk(),phase:elS().phase,reqs:[{label:'Level '+M.lv,done:S.lv>=M.lv},{label:'Bäckerei wieder offen',done:projDone('baeckerei')},
    {label:'„Linde“ wieder offen',done:projDone('kneipe')}]}}
@@ -1233,14 +1236,16 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     for(let i=0;i<q;i++)h+=Math.min(n,delta(e,'pledge_'+id+'_'+i));return{have:h,need:n*q,item:k,perSeason:n}}return{have:Math.min(n,delta(e,'pledge_'+id)),need:n,item:k}}
   if(g.stat)return{have:Math.min(g.n,delta(e,g.stat)),need:g.n};return{have:0,need:1}}
  const optDone=(id,e)=>{const v=optVal(id,e);return v.have>=v.need};
+ const MEHR=2;
  // Stimmen: je benannter Nachbar familyVotes, dazu namenlose Haushalte; Anteil aus Vertrauen, Programm, Wahlkampf, Bilanz
  function votes(){const e=elS(),E2=EL(),rv=e.rivals.length?e.rivals:rivalsDef();
   const like=(n)=>e.picked.reduce((a,id)=>a+((optInfo(id).likes||{})[n]||0),0);
+  const mehr=S.wild&&!ADMIN&&!e.record.wins?MEHR:0;   // Probe: Beide haben mehr Rückhalt im Dorf, ohne Wahlkampf verliert man die erste Wahl knapp
   const rec=e.record.kept*1-e.record.broken*2,deeds=Math.min(e.deeds,20)*.15;const res={du:0};for(const r of rv)res[r.id]=0;
   const share=(you,others,w)=>{const sum=you+others.reduce((a,b)=>a+b,0);res.du+=w*you/sum;rv.forEach((r,i)=>res[r.id]+=w*others[i]/sum)};
-  for(const n of NPCIDS()){share(Math.max(.2,1+S.npc[n].hearts*.6+like(n)*.4+deeds+rec+S.trust/50),rv.map(r=>(r.base||2.2)+((r.lean||{})[n]||0)*.5),E2.familyVotes)}
+  for(const n of NPCIDS()){share(Math.max(.2,1+S.npc[n].hearts*.6+like(n)*.4+deeds+rec+S.trust/50),rv.map(r=>(r.base||2.2)+mehr+((r.lean||{})[n]||0)*.5),E2.familyVotes)}
   const avg=f=>NPCIDS().reduce((a,x)=>a+f(x),0)/NPCIDS().length;
-  share(Math.max(.2,1+S.trust/25+avg(like)*.4+deeds+rec),rv.map(r=>(r.base||2.2)+avg(n=>(r.lean||{})[n]||0)*.5),E2.households);
+  share(Math.max(.2,1+S.trust/25+avg(like)*.4+deeds+rec),rv.map(r=>(r.base||2.2)+mehr+avg(n=>(r.lean||{})[n]||0)*.5),E2.households);
   const total=E2.households+E2.familyVotes*NPCIDS().length,out={total};let sum=0;for(const k in res){out[k]=Math.round(res[k]);sum+=out[k]}out.du+=total-sum;return out}
  // ganze Tage bis zum Ende von Wahlkampf oder Amtszeit (nach einer Pause stehen dort krumme Werte)
  const tageRest=(e,d)=>Math.max(0,Math.ceil((e.phase==='wahlkampf'?e.camp+EL().campaign:e.phase==='amt'?e.term+EL().term:e.phase==='fremd'&&e.fremd?e.fremd.until:d)-d-1e-6));
@@ -1284,7 +1289,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
-  if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Wahltag! Heute Abend wird in der „Linde“ ausgezählt.');elEmit()}
+  if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Heute ist Wahltag! Eröffne im Rathaus den Wahlabend.');elEmit()}
  if(e.phase==='amt'&&d<e.term+EL().term){const se=CORE.time().season,st=SY(),SS=st&&st.election&&st.election.season;
    if(e.season!==se){if(e.season&&SS&&SS[se]){const all=e.promises.every(id=>optDone(id,e)),id='w_zwischen_'+se;
      synth[id]={id,chapter:null,side:true,recurring:true,lines:[{who:'alfons',text:SS[se][all?0:1]}]};sQ.push(id)}e.season=se}

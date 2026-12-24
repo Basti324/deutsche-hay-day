@@ -405,6 +405,7 @@ const UI=(()=>{
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
   if(id==='hund'){if(ED.on)return;const f=G('hundFund');if(f&&!f.ok)toast(f.msg);CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
+  if(isNpc(id)&&BESUCH.istGast(id.slice(4))){if(!ED.on)BESUCH.tipp(id.slice(4));return}
   if(id==='gross'){if(!ED.on)openWin('gross');return}
   if(id.startsWith('wu:')){if(!ED.on)WUNDER.tipp(id);return}
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
@@ -1138,8 +1139,8 @@ const UI=(()=>{
     `<button type="button" class="btn-g wide${sel.length===2?'':' off'}" data-a="elpick">${ic('i-haken')}Wahlprogramm festlegen (${sel.length}/2)</button>`}
   if(ph==='wahlkampf'||ph==='wahl')return`<div class="el-days">${ic('i-uhr')}${days!=null?(days>0?`Noch ${days} ${days===1?'Tag':'Tage'} bis zur Wahl`:'Heute ist Wahltag!'):'Wahlkampf läuft'}</div><p class="sec">Umfrage</p>${pollRows(e)}<p class="sec">Dein Programm</p>${promHtml(e)}`+
    `<p class="mute hint" style="text-align:center;margin:6px 0">Reden, Geschenke und erfüllte Aufträge bringen Stimmen.</p>`+(e.rivals||[]).map(rivCard).join('')+(e.canVote||days===0||ph==='wahl'?`<button type="button" class="btn-g wide" data-a="elvote">${ic('i-flagge')}Zum Wahlabend</button>`:'');
-  if(ph==='amt')return`<div class="el-days">${ic('i-kette')}Bürgermeister${e.termLeft!=null?' – noch '+monthsTxt(+e.termLeft):''}</div>${termBar(+e.termLeft)}<p class="sec">Deine Versprechen</p>${promHtml(e)}`;
-  if(ph==='fremd'){const f=e.fremd||{},r=(e.rivals||[]).find(x=>x.id===f.id)||f;return`<div class="pj-h">${ptImg(r.id||'gast')}<p>${esc(rivalName(r)||'Jemand anderes')} ist gerade Bürgermeister${days?` – Neuwahl in ${days} ${days===1?'Tag':'Tagen'}`:''}.${typeof f.effect==='string'&&f.effect?' '+esc(f.effect):f.effect&&f.effect.text?' '+esc(f.effect.text):''}</p></div>`}
+  if(ph==='amt')return`<div class="el-days">${ic('i-kette')}Deine Amtszeit${e.termLeft!=null?' – noch '+monthsTxt(+e.termLeft):''}</div>${termBar(+e.termLeft)}<p class="sec">Deine Versprechen</p>${promHtml(e)}`;
+  if(ph==='fremd'){const f=e.fremd||{},r=(e.rivals||[]).find(x=>x.id===f.id)||f;return`<div class="pj-h">${ptImg(r.id||'gast')}<p>${esc(rivalName(r)||'Jemand anderes')} sitzt gerade im Rathaus${days?` – Neuwahl in ${days} ${days===1?'Tag':'Tagen'}`:''}.${typeof f.effect==='string'&&f.effect?' '+esc(f.effect):f.effect&&f.effect.text?' '+esc(f.effect.text):''}</p></div>`}
   return null}
  ACT.elrun=()=>{const n=U.toastN,r=act(()=>G('electionRun'));if(r.ok&&U.toastN===n&&r.msg)toast(r.msg);WN.st={};renderWin(false)};
  ACT.elsel=d=>{const st=WN.st,a=st.pick||(st.pick=[]),i=a.indexOf(d.id);if(i>=0)a.splice(i,1);else{if(a.length>=2)a.shift();a.push(d.id)}renderWin(false)};
@@ -1304,7 +1305,7 @@ const UI=(()=>{
  /* Neues Gesprächsbild (Probe und Testhof, seit 23.12.2026): Die Kamera geht nah heran, beide Figuren stehen sich gegenüber, der Text steht als Sprechblase über dem Kopf.
     Erzähltext läuft unten als schmaler Streifen. Wer keine Figur im Spiel hat, bekommt das alte Feld. */
  const GE={v:null,raf:0,t0:0,da:false,x:0,y:0};
- const geOk=L=>!!(GAME.neu&&CHARS.gespraech&&L.every(l=>l.gift||l.chapter||l.who==='erzaehler'||l.who==='du'||l.who==='zimmerer'||CHARS.spricht(l.who)));
+ const geOk=L=>!!(GAME.neu&&CHARS.gespraech&&L.every(l=>l.gift||l.chapter||l.who==='erzaehler'||l.who==='du'||l.who==='zimmerer'||/_tel$/.test(l.who)||CHARS.spricht(l.who)));
  function geAn(L){if(WN)closeWin();rmZu();const ids=[...new Set(L.map(l=>l.who).filter(w=>w&&CHARS.spricht(w)))];if(!DL.ge)return;GE.ids=ids;GE.los=false;GE.t0=performance.now();GE.da=false;GE.abend=DL.d.id==='tut:abend';GE.ot=0;GE.ort=GAME.wild&&DL.d.ort?GAME.objects().find(o=>o.id===DL.d.ort)||GAME.objects().find(o=>o.type===DL.d.ort&&o.state==='ok')||null:null;if(GE.abend){const p=CHARS.feuerPlatz();if(p)CHARS.avatarGo('hof',p[0],p[1])}$('dlg').classList.add('wart');cancelAnimationFrame(GE.raf);GE.raf=requestAnimationFrame(geLauf)}
  function geAus(){cancelAnimationFrame(GE.raf);GE.raf=0;CHARS.mistgabel(0);CHARS.gespraech(null);WORLD.nah(null);$('dlg').classList.remove('ge','wart')}
  function geLauf(){if(!DL||!DL.ge)return;GE.raf=requestAnimationFrame(geLauf);const L=DL.lines[DL.i]||{},v=GE.v||(GE.v=new THREE.Vector3()),A=CHARS.kopfOrt('du',v);let n=1,x=v.x,z=v.z;if(!A)return;const ax=x,az=z;
