@@ -269,6 +269,9 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
    g.S.orders[0]={id:'w1',slot:0,from:'heinz',items:{brot:1},coins:100,xp:5,hearts:1,note:''};g.S.inv.brot=5;T.CORE.wetter='schnee';ok(g.orders()[0].mehr===20&&g.deliver('w1').coins===120,'Schnee: Auftrag mit Brot zahlt 120 statt 100 Taler');T.CORE.wetter=null}
   // Hund: Der Fund landet in der Scheune
   {g.hund({k:'golden',s:'m',n:'Balu'});g.S.hund.fund={k:'pilze',n:2};const v=g.S.inv.pilze||0,r=g.hundFund();ok(r.ok&&g.S.inv.pilze===v+2&&g.hundFund()===null,'Hund: 2 Pilze gefunden, zweimal antippen bringt nichts')}
+  {g.grossDa();g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,'Großlieferung: Hinnerk kommt mit neun Kisten');const c=v.kisten[0],h=g.S.inv[c.k]||0;g.S.inv[c.k]=0;ok(!g.grossFuell(0).ok,'Leere Vorräte: Kiste bleibt leer');for(const q of v.kisten)g.S.inv[q.k]=(g.S.inv[q.k]||0)+q.n;const t0=g.S.coins,w=g.S.inv[c.k];g.grossFuell(0);ok(g.S.coins===t0+c.t&&g.S.inv[c.k]===w-c.n&&!g.grossFuell(0).ok,'Volle Kiste zahlt sofort, aber nur einmal');
+   for(let k=1;k<9;k++)g.grossFuell(k);ok(g.S.coins===t0+v.kisten.reduce((a,q)=>a+q.t,0)+v.zug.t,'Alle neun voll: Zugabe kommt dazu');g.grossLos();ok(g.gross().st==='weg'&&!g.grossFuell(1).ok,'Hinnerk fährt weg')}
+  {const v=g.wunder();v.art='kiste';const t0=g.S.coins;g.wunderFund('kiste',[0,1,0]);ok(g.S.coins>t0&&v.art===null&&v.zeit>Date.now(),'Kiste im Wald: Taler, danach ist Pause')}
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
