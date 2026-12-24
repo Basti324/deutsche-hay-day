@@ -2051,7 +2051,8 @@ diffuseColor.rgb*=col;`);
   B.box(w+.3,.3,d+.3,C.sn,0,0,0,0,.72,.05);B.box(w,H,d,wp,0,.25,0,0,wt,.03);gableZ(B,0,H+.25,0,w,d,rise,wp,wt,o.roofP||C.rf,o.roofT||1,.5,{barge:C.wh});
   if(o.fach){const bm=C.dk,bt=[.85,.8,.78];for(const x of[-w/2+.1,-w/4,w/4,w/2-.1])B.box(.2,H,.14,bm,x,.25,fz+.02,0,bt);for(const y of[.3,H*.5+.1,H+.12])B.box(w,.18,.14,bm,0,y,fz+.02,0,bt);
    for(const s of[-1,1])B.boxC(Math.hypot(w/4,H*.45),.16,.13,bm,s*(w*3/8),H*.72,fz+.02,0,0,s*Math.atan2(H*.45,w/4),bt)}
-  const dx=o.doorX||0,doorP=o.doorP||C.gn;B.box(1.45,2.45,.1,C.wh,dx,.3,fz-.02,0,1);B.box(1.15,2.2,.12,doorP,dx,.32,fz+.02,0,open?1:[.75,.72,.66],.02);B.orb(.05,C.st,dx+.38,1.35,fz+.1,1,1,1,1.2);
+  const dx=o.doorX||0,doorP=o.doorP||C.gn;const dv=o.fach?.07:0;B.box(1.45,2.45,.1,C.wh,dx,.3,fz-.02+dv,0,1);B.box(1.15,2.2,.12,doorP,dx,.32,fz+.02+dv,0,open?1:[.75,.72,.66],.02);B.orb(.05,C.st,dx+.38,1.35,fz+.1+dv,1,1,1,1.2);   // Fachwerk: Tür und Rahmen vor den Balken
+
   B.box(1.7,.16,.7,C.sn,dx,0,fz+.35,0,.82,.03);
   const nW=o.nW||2,xs=[];for(let i=0;i<nW;i++){const x=-w/2+(i+.5)*w/nW;if(Math.abs(x-dx)>1.3)xs.push(x)}
   for(const x of xs){if(open)win(B,x,2.05,fz+.03,.95,1.05,{shut:!!o.shut,box:!!o.boxes});else winShut(B,x,2.05,fz+.03,.95,1.05)}
@@ -2071,7 +2072,7 @@ diffuseColor.rgb*=col;`);
   if(open){B.box(3.2,1.6,.1,C.wh,1.6,.8,fz-.02,0,1);B.box(2.9,1.35,.08,C.gl,1.6,.92,fz+.03,0,TI.cream);for(let i=0;i<5;i++)B.orb(.2,C.wd,.6+i*.5,1.05,fz+.12,1.25,.62,.9,[1.05,.95,.75],7);
    for(let i=0;i<6;i++)B.boxC(.6,.06,1.1,i%2?C.wh:C.rd,.1+i*.6,2.7,fz+.45,-.35,0,0,1,.02);shopSign(X,6,1.6,3.4,fz+.05,2.6,.62);
    B.cyl(.04,.04,.6,C.dk,-3.7,2.7,fz+.25,5);B.g(new THREE.TorusGeometry(.32,.07,6,14),C.st,-3.7,2.45,fz+.55,0,0,0,1,1,1,[1.2,.9,.5]);flowerPots(B,-4.2,-3.5,fz+.9,2,61)}
-  else{B.box(3.2,1.6,.1,C.wh,1.6,.8,fz-.02,0,.85);B.box(2.9,1.35,.08,C.wd2,1.6,.92,fz+.03,0,[.8,.7,.6]);signQuad(X.signs,10,2.3,.62,1.6,1.6,fz+.12,0);
+  else{B.box(3.2,1.6,.1,C.wh,1.6,.8,fz-.02,0,.85);B.box(2.9,1.35,.08,C.wd2,1.6,.92,fz+.03,0,[.8,.7,.6]);signQuad(X.signs,10,2.3,.62,1.6,1.6,fz+.24,0);
    B.boxC(2.6,.6,.06,C.wd,1.4,3.35,fz+.08,0,0,.12,[.7,.65,.6],.02);nettles(B,-4.4,4.4,fz+.6,fz+1.3,4,62)}}
  // GASTHAUS „ZUR LINDE“: offen = Licht, Laternen, Biergarten; zu = Läden zu, umgekipptes Fass
  function bKneipe(X,open){const w=10,fz=4,B=X.B;townHouse(X,{w,d:8,H:3.8,rise:3.4,wall:'brick',open,doorX:0,doorP:C.wd2,nW:4,boxes:1,shut:1,roofT:[.85,.8,.8]});

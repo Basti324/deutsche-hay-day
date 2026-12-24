@@ -873,6 +873,7 @@ const GAME=(()=>{
    case'level':if(S.lv<v)return false;break;
    case'repaired':if(!(OBJ[v]?OBJ[v].state==='ok':v==='beet'&&S.obj.beet&&S.obj.beet.st==='ok'))return false;break;
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
+   case'wach':if(t.h<6.5||t.h>=21.5)return false;break;   // nur wenn das Dorf wach ist
    case'bought':if(!OBJS.some(o=>o.movable&&o.key===v&&!(S.wild&&o.state==='bau')))return false;break;
    case'unlocked':if(!unlockedKey(v))return false;break;
    case'project':if(!projDone(v))return false;break;

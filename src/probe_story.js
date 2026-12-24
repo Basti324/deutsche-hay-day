@@ -51,7 +51,7 @@ const PROBE_STORY=ST=>{
     M('Sie hält! Ich bin dreimal hin und her gegangen. Rein wissenschaftlich natürlich.','froh'),
     M('Jetzt musst du aber auch mal ins Dorf kommen. Alle wollen wissen, wie du aussiehst, und ich kann nicht gut zeichnen.')],
    {ort:'bruecke',statt:'e_bruecke',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
-  N('n3_platz',{fertig:'n3_haelt'},[
+  N('n3_platz',{fertig:'n3_haelt',wach:1},[
     E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
     A('Da bist du ja mal in echt, dat Kind vom Kotten! Aus deinem Weizen hab ich Grütze gekocht. Backen tu ich nur noch in Gedanken, mein Ofen is gerissen.'),
     J('Jupp mein Name, Wirt ohne Wirtschaft. Dat Bier is alle, der Humor noch nicht.','lacht')],

@@ -950,7 +950,7 @@ const UI=(()=>{
  WINS.menu=()=>{const s=W('stats')||{},q=s.pick||store.get('hof2-quali','auto');
   return{title:'Menü',icon:ic('i-zahnrad'),cls:'mid',
    body:`<div class="mn-sec"><h4>Grafikqualität</h4><div class="seg" role="group" aria-label="Grafikqualität">${Object.keys(QN).map(k=>`<button type="button" class="btn-c ${q===k?'on':''}" data-a="quali" data-q="${k}">${QN[k]}</button>`).join('')}</div>`+
-    `<div class="stats"><div><b id="st-fps">${Math.round(s.fps||0)}</b>Bilder/s</div><div><b id="st-calls">${s.calls||0}</b>Draw Calls</div><div><b id="st-tris">${fmtK(s.tris||0)}</b>Dreiecke</div><div><b id="st-lvl">${QN[s.lvl]||s.lvl||'–'}</b>Stufe jetzt</div><div><b id="st-pr">${(+s.pr||1).toFixed(2)}</b>Pixel-Ratio</div></div>`+
+    `<div class="stats"><div><b id="st-fps">${Math.round(s.fps||0)}</b>Bilder/s</div><div><b id="st-calls">${s.calls||0}</b>Bildteile</div><div><b id="st-tris">${fmtK(s.tris||0)}</b>Dreiecke</div><div><b id="st-lvl">${QN[s.lvl]||s.lvl||'–'}</b>Stufe jetzt</div><div><b id="st-pr">${(+s.pr||1).toFixed(2)}</b>Pixel-Ratio</div></div>`+
     `<button type="button" class="tgl ${U.dbg?'on':''}" data-a="dbg"><span>Leistungsanzeige im Bild</span><i></i></button>`+
     `<p style="margin-top:6px">Ruckelt es? Stell auf „Niedrig“. Bei „Auto“ passt sich die Qualität selbst an.</p></div>`+
     `<div class="mn-sec"><h4>Leben und Ton</h4><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.sound()?'on':''}" data-a="snd"><span>Geräusche</span><i></i></button><button type="button" class="tgl ${typeof LIFE!=='undefined'&&LIFE.enabled()?'on':''}" data-a="life"><span>Schmetterlinge, Vögel, Wolkenschatten</span><i></i></button></div>`+
