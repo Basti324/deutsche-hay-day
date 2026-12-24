@@ -219,6 +219,8 @@ body.card-open #dock button{pointer-events:none}
 .cd-acts .why{font:800 13px var(--font);color:#a3262b;text-align:center;margin-top:-3px}
 .btn-g .sub{font:900 13px var(--font);display:inline-flex;align-items:center;gap:2px;background:rgba(0,0,0,.16);border-radius:6px;padding:1px 7px 1px 2px;text-shadow:none}
 .btn-g .sub .ic{width:20px;height:20px}
+/* drei oder mehr Zutaten: auf schmalen Handys enger setzen, damit nichts über den Knopf hinausragt */
+@media (max-width:460px){.cd-acts .btn-g:has(.sub~.sub~.sub){font-size:16.5px;gap:5px;padding:0 8px;line-height:1.1}.cd-acts .btn-g:has(.sub~.sub~.sub) .sub{padding-right:5px}}
 .cd-up{margin-top:12px;background:#f4e4bb;border-radius:12px;padding:10px 12px 12px;box-shadow:inset 0 0 0 2px #dcc07a}
 .cd-up h4{font:900 15px var(--font);display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .cd-up h4 .ic{width:20px;height:20px}

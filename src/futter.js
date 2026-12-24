@@ -19,7 +19,7 @@ const FUTTER=(()=>{
     Gerechnet mit den mittleren Preisen: Futter kostet 13 bis 24 % von dem, was das Tier in der Runde bringt (Ei 11, Milch 15, Speck 30, Trüffel 60 bis 90 Taler).
     Geschmack: Hühner mögen Körner, Kühe eigentlich Gras und Rüben, Schweine gekochte Kartoffeln mit Schrot, Trüffelschweine Eicheln und Kastanien (bei uns Haselnüsse und Äpfel). */
  function daten(D){if(D.futter)return;const W=(k,name,p)=>{D.items[k]={name,one:'Sack '+name,many:'Säcke '+name,price:p,xp:1,art:'der',src:'Futtermühle'};D.order.push(k)};
-  W('huehnerfutter','Hühnerfutter',[2,3]);W('kuhfutter','Kuhfutter',[3,5]);W('schweinefutter','Schweinefutter',[5,7]);W('trueffelfutter','Trüffelschweinfutter',[10,14]);
+  W('huehnerfutter','Hühnerfutter',[2,3]);W('kuhfutter','Kuhfutter',[3,5]);W('schweinefutter','Schweinefutter',[5,7]);W('trueffelfutter','Trüffelfutter',[10,14]);
   const F=(k,st,time,xp,zu,out,busy)=>{const name=D.items[k].name,L=[];for(let i=0;i<5;i++)L.push(i<st-1?null:Object.fromEntries(Object.entries(zu).map(([z,n])=>[z,n[i-st+1]])));return[k,{item:k,name,st,lv:1,in:L,out:Array(st-1).fill(0).concat(out),time,xp,busy,ready:`Das ${name} ist fertig!`}]};
   D.futter=Object.fromEntries([
    F('huehnerfutter',1,60,2,{weizen:[4,5,6,7,8]},[6,8,10,12,16],'Der Weizen wird geschrotet'),
@@ -28,7 +28,7 @@ const FUTTER=(()=>{
    F('trueffelfutter',4,150,6,{haselnuss:[6,8],apfel:[5,6]},[6,8],'Haselnüsse und Äpfel werden grob gehackt')]);
   D.types.futtermuehle={act:['mahlen:<sorte>','saecke'],kind:'muehle',name:'Futtermühle',verb:'mahlen',done:'gemahlen',anim:'backen',sec:2.2,mul:[1,1,.85,.75,.6],add:[0,0,0,0,0],ripe:'Futter fertig',
    sub:'Hier wird aus deiner Ernte Futter für die Tiere',
-   up:[{lv:4,n:2,taler:110,items:{holz:5,stein:2},eff:'Neu: Kuhfutter, 8 Säcke je Mahlgang',zeit:180},{lv:6,n:6,taler:320,items:{holz:9,stein:4},eff:'Neu: Schweinefutter, 10 Säcke, der Wind mahlt mit',zeit:600},{lv:13,n:16,taler:1500,items:{holz:18,stein:12},eff:'Neu: Trüffelschweinfutter, 12 Säcke, schneller',zeit:2700},{lv:17,n:32,taler:4500,items:{holz:28,stein:20},eff:'16 Säcke je Mahlgang, am schnellsten',zeit:7200}]};
+   up:[{lv:4,n:2,taler:110,items:{holz:5,stein:2},eff:'Neu: Kuhfutter, 8 Säcke je Mahlgang',zeit:180},{lv:6,n:6,taler:320,items:{holz:9,stein:4},eff:'Neu: Schweinefutter, 10 Säcke, der Wind mahlt mit',zeit:600},{lv:13,n:16,taler:1500,items:{holz:18,stein:12},eff:'Neu: Trüffelfutter, 12 Säcke, schneller',zeit:2700},{lv:17,n:32,taler:4500,items:{holz:28,stein:20},eff:'16 Säcke je Mahlgang, am schnellsten',zeit:7200}]};
   D.foot.futtermuehle=[5,4.4,HOEHE[1]];D.standOff.futtermuehle=.9;D.icons.futtermuehle='s-futtermuehle';
   const G=D.shop.find(c=>c.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'futtermuehle',type:'futtermuehle',name:'Futtermühle',price:45,step:0,lv:2,time:60,max:[[2,1]],xp:8,desc:'Macht aus deiner Ernte Futter für die Tiere. Mit jeder Stufe kommt eine Sorte dazu, und aus dem kleinen Mahlwerk wird eine Windmühle.'})}
 
