@@ -159,7 +159,7 @@ const GAME=(()=>{
   if(!a.b){a.b={};const m=lies();for(const i in m)m[i].st='ok';a.b.n=m;if(k==='w')setz(null,'ruine')}else if(a.k!==k){a.b[a.k]=lies();setz(a.b[k],k==='w'?'ruine':'ok')}
   a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
   return s}
- function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o===LADE?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o.type==='ladestelle'?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
  function adminFill(){if(!ADMIN||!S)return;S.coins=999999;if(DATA.ausbauNeu)for(const k of['holz','stein'])if((S.inv[k]||0)<60)S.inv[k]=99;S.energy=eMax();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
@@ -187,7 +187,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu)return;T.neu=1;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task&&!STORY.scenes.some(s=>s.id===T.task.scene))T.task=null}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;if(ADMIN)ladeBau();/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);shopInit();FUTTER.spiel({S:()=>S,trog:()=>ADMIN,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
@@ -401,7 +401,7 @@ const GAME=(()=>{
   if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(t,false);
   toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(DATA.upXp?DATA.upXp(T.up[s.stars-2].taler):5*s.stars,o.id);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
 
- /* ---------- ÜBERRASCHUNGEN IM GEISTERHOLZ (Ablauf und Bilder: wunder.js; erst im Testhof) ----------
+ /* ---------- ÜBERRASCHUNGEN IM GEISTERHOLZ (Ablauf und Bilder: wunder.js) ----------
    S.wunder={art, nr, zeit, herz, n, ges}. ges = was Heinz schon erklärt hat. */
 const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert, geh ruhig hin und tipp drauf.','Mal liegt da was, mal guckt dich einer an. Is die Überraschung vorbei, dauert et was, dann glitzert et woanders.'],
  ring:['Ah, du warst am Pilzkreis! Meine Oma hat gesacht, da tanzen nachts die Glühwürmchen, bis et hell wird.','Die Pilze, die sie dir dalassen, kannste ruhig mitnehmen.'],
@@ -410,7 +410,8 @@ const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert
  herz:['H und Ä? Tja … wer dat wohl gewesen is. Keine Ahnung.','Un jetz guck nich so. Ich muss auch los, ich hol noch Brötchen.']};
 /* Was in der vergessenen Kiste liegt: Werkzeug und Steine, keine Taler, Diamanten oder Trüffel (Wünsche vom 24.12.2026). [w = wie oft, n = von bis]. Geschenke kommen auch bei voller Scheune an */
 const KISTE=[{ware:'stein',n:[4,7],w:3},{zeug:'axt',n:[2,2],w:2},{zeug:'saege',n:[1,2],w:3},{zeug:'spitzhacke',n:[1,2],w:3},{zeug:'schaufel',n:[1,1],w:2}];
-const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&ADMIN&&S.wunder&&S.wunder.kitz);
+// Erst ab Level 3, damit sie nicht in die Einführung platzen
+const wunder=()=>{if(!S||!ADMIN&&(S.tut||S.lv<3))return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&S.wunder&&S.wunder.kitz);
 // Hofbuch (Seiten, Gewichte, Fenster: hofbuch.js; erst im Testhof)
 const buch=()=>S&&ADMIN?S.buch||(S.buch={auf:0,pech:{},e:{}}):null;
 function wunderSagt(k){const w=wunder();if(!w||w.ges[k])return;w.ges[k]=1;markDirty();emit('dialog',{who:'heinz',name:'Heinz',lines:WUSAGT[k]})}
@@ -424,27 +425,24 @@ function wunderFund(a,P){const w=wunder();if(!w)return;const zeig=(text,icon,h=0
  if(typeof HOFBUCH!=='undefined')HOFBUCH.fund(a);
  w.n++;count('wunder',1);markDirty();save();setTimeout(()=>wunderSagt(a),1900)}
 
-/* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js; erst im Testhof) ----------
+/* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js). Hinnerk kommt, sobald die Ladestelle repariert ist ----------
    S.gross={st:'da'|'weg', an, bis, ab, nr, kisten:[{k,n,t,x,ok}], voll}. Drei Waren zu je drei Kisten. Jede Kiste zahlt etwas besser als das Brett, alle neun bringen eine Zugabe.
    Zeiten: GRZ. */
 const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,schnell:36e5,fest:1e4,erst:2e4});   // Hinnerk wartet zwölf echte Stunden. Waren alle neun Kisten voll, ist er nach einer Stunde wieder da, sonst nach vier. fest = so lange lädt und feiert er noch
-// Die Ladestelle gibt es erst im Testhof
-const LADE={id:'ladestelle',type:'ladestelle',area:'hof',x:21,z:34.2,rot:0,w:9.2,d:2.8,h:4,stand:[14.4,34.6],lv:1,name:'Ladestelle',ruin:true};
-function ladeBau(){if(LAYOUT.byId.ladestelle)return;LAYOUT.objects.push(LADE);LAYOUT.byId.ladestelle=LADE;LAYOUT.frei.push({area:'hof',x0:15.4,x1:26.8,z0:31.6,z1:36,why:'Hier steht die Ladestelle.'})}
 const ladeSt=()=>(OBJ.ladestelle||{}).state||null,ladeOk=()=>ladeSt()==='ok';
 function grossNeu(g){const L=new Set();for(const f in DATA.orderWants)for(const k in DATA.orderWants[f])if(!['holz','stein','trueffel'].includes(k)&&avail(k))L.add(k);const W=[...L].sort(()=>Math.random()-.5).slice(0,3);if(!W.length)return false;while(W.length<3)W.push(W[W.length-1]);
  const wert=14+2.2*S.lv,K=[];for(let i=0;i<9;i++){const k=W[Math.floor(i/3)],p=(I(k).price[0]+I(k).price[1])/2,n=CORE.clamp(Math.round(wert/p*(.8+.2*(i%3))),2,24),r=reward({[k]:n});K.push({k,n,t:Math.round(r.coins*1.15),x:Math.round(r.xp*1.1),ok:0})}
  const n=Date.now();Object.assign(g,{st:'da',an:n,bis:n+GRZ().bleibt,kisten:K,nr:(g.nr||0)+1,voll:0});return true}
 const grossZug=g=>({t:Math.round(g.kisten.reduce((a,c)=>a+c.t,0)*.25),holz:3,stein:3,gems:1});
 function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+(g.voll?GRZ().schnell:GRZ().pause);markDirty()}
-function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
+function grossTick(){if(!S||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
  if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hinnerk vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
-const gross=()=>{if(!S||!ADMIN||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
-const grossGeht=()=>{const g=S&&S.gross;return!!(ADMIN&&ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
-function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!ADMIN||!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
+const gross=()=>{if(!S||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
+const grossGeht=()=>{const g=S&&S.gross;return!!(ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
+function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
  S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+GRZ().fest;count('gross',1);emit('gems')}
  emit('coins');emit('inv');markDirty();save();return{ok:true,voll}}
-function grossLos(){const g=S&&S.gross;if(!ADMIN||!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
+function grossLos(){const g=S&&S.gross;if(!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
 function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
 
 /* ---------- VERLASSENER HOF: AUFRÄUMEN, WERKZEUG, FUNDE, NACHWACHSEN ---------- */
@@ -698,7 +696,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit||DATA.upTime[s.stars-1]||60,cost:u.taler,items:Object.assign({},u.items||{}),effect:u.eff,reqs,
    can:ok1&&S.coins>=u.taler,why:ok1?(S.coins>=u.taler?null:'Dir fehlen '+(u.taler-S.coins)+' Taler'):'Bedingungen fehlen'}}
  /* Restzeit eines laufenden Ausbaus für das Schild über dem Gebäude (Wunsch vom 24.12.2026), vorerst nur im Testhof. Neubau und Reparatur zeigen keins. */
- const bauRest=id=>{const s=ADMIN&&S&&S.obj[id];if(!s||!s.up)return null;const l=Math.max(0,(ADM_UP[id]||0)-Date.now())/1000;return{rest:l,teil:CORE.clamp(1-l/12,0,1)}};
+ // Restzeit für das Schild über dem Gebäude: Ausbau, Neubau und Reparatur, nie für Waren. In der Einführung wartet das Dach auf das Gespräch, da steht dann nichts
+ const bauRest=id=>{const s=S&&S.obj[id],o=s&&OBJ[id];if(!s||!o)return null;let a,b,t=now();if(s.up){if(ADMIN){t=Date.now();b=ADM_UP[id]||0;a=b-12000}else{a=s.ub;b=s.ue}}else if(o.state==='bau'){a=s.bs;b=s.be;if(S.tut&&!ADMIN&&b-t<4500)return null}else return null;
+  return{rest:Math.max(0,b-t)/1000,teil:CORE.clamp((t-a)/Math.max(1,b-a),0,1)}};
  const ADM_UP={};   // Testhof: Ausbau dauert immer 12 echte Sekunden, auch bei angehaltener Uhr
  // Der Ausbau ist eine Aufgabe. Die Figur hämmert zuerst, danach steht das Gerüst (los = es geht wirklich los)
  function upgrade(id,los){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
@@ -1511,7 +1511,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht
  const FREI=[[13.5,18,-20.5,-13.8],[19.4,26.8,-13,-9]].concat(LAYOUT.frei.map(r=>[r.x0,r.x1,r.z0,r.z1])),inFrei=o=>o.area==='hof'&&FREI.some(r=>o.x+o.w/2>r[0]&&o.x-o.w/2<r[1]&&o.z+o.d/2>r[2]&&o.z-o.d/2<r[3]);
- function rueck(){if(S.fuss2&&S.platz5)return;const tier=!S.fuss2;S.fuss2=S.platz5=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
+ function rueck(){if(S.fuss2&&S.platz6)return;const tier=!S.fuss2;S.fuss2=S.platz6=1;delete S.platz5;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
   if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Die Gebäude brauchen jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},

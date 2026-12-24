@@ -1,8 +1,8 @@
-/* ===== RAHMEN: Fenster und Karten sehen aus wie ihr Gebäude (nur im Testhof, bis Bastian sie abnimmt) =====
+/* ===== RAHMEN: Fenster und Karten sehen aus wie ihr Gebäude =====
    Jedes Gebäude hat ein Material für den Rand und einen Aufsatz oben (Markise, Dach, Strohdach …). Knöpfe und Inhalt bleiben, wie sie sind.
    Alles ist selbst gezeichnet (SVG) und wird erst beim ersten Öffnen in der passenden Breite gebaut. Aufruf: RAHMEN.um(element, name | null). Aussehen: ui.css (.sk). */
 const RAHMEN=(()=>{
- const O='#3a2130',N=(a,b=0)=>+a.toFixed(b),R=s=>()=>(s=(s*16807)%2147483647)/2147483647,an=()=>typeof GAME!=='undefined'&&!!GAME.admin;
+ const O='#3a2130',N=(a,b=0)=>+a.toFixed(b),R=s=>()=>(s=(s*16807)%2147483647)/2147483647;
  const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,svg=(w,h,i)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${i}</svg>`;
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
  const reihe=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -58,8 +58,8 @@ const RAHMEN=(()=>{
  const mat=k=>MA[k]||(MA[k]={m:uri(SK[k].m()),x:SK[k].inx?uri(SK[k].inx()):'none'});
  function ab(e,A){if(A&&A.t.parentNode)A.t.remove();if(A&&A.i.parentNode)A.i.remove();e.classList.remove('sk');for(const c of[...e.classList])if(c.startsWith('sk-'))e.classList.remove(c);for(const v of['--mat','--innen','--innenb','--sh'])e.style.removeProperty(v);DA.delete(e)}
  // Nach jedem Neuzeichnen aufrufen: Klassen und die beiden Teile werden nur ergänzt, gezeichnet wird bloß bei neuem Namen oder neuer Breite
- function um(e,k){let A=DA.get(e);if(!k||!SK[k]||!an()){if(A)ab(e,A);return}const s=SK[k];if(A&&A.k!==k){ab(e,A);A=null}e.classList.add('sk','sk-'+k);if(s.k)e.classList.add(s.k);
+ function um(e,k){let A=DA.get(e);if(!k||!SK[k]){if(A)ab(e,A);return}const s=SK[k];if(A&&A.k!==k){ab(e,A);A=null}e.classList.add('sk','sk-'+k);if(s.k)e.classList.add(s.k);
   if(!A){const M=mat(k),t=document.createElement('div'),i=document.createElement('i');t.className='sk-top';t.setAttribute('aria-hidden','true');i.className='sk-in';A={k,t,i,b:0};DA.set(e,A);e.style.setProperty('--mat',M.m);e.style.setProperty('--innen',s.in);e.style.setProperty('--innenb',M.x)}
   if(A.i.parentNode!==e||e.firstChild!==A.i){e.prepend(A.t);e.prepend(A.i)}
   const f=innerHeight<520?.6:1,b=Math.round(e.offsetWidth+14);if(b>60&&e.offsetWidth&&(b!==A.b||f!==A.f)){A.b=b;A.f=f;const W=Math.round(b/f);e.style.setProperty('--sh',Math.round(s.h*f)+'px');A.t.innerHTML=`<svg viewBox="0 0 ${W} ${s.h}">${s.top(W)}</svg>`}}
- return{um,an,namen:()=>Object.keys(SK),hat:k=>!!SK[k]}})();
+ return{um,namen:()=>Object.keys(SK),hat:k=>!!SK[k]}})();

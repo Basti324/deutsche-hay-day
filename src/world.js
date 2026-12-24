@@ -2273,14 +2273,15 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'&&o.crop?'|'+o.crop:'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'?(o.crop?'|'+o.crop:'')+(GAME.admin?'|s'+starsOf(o):''):'')}
+ const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
   switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'stand':bStand(X,R,starsOf(o));break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'ladestelle':X.B.sp=1;GROSS.haus(X,{ruine:1,bau:2}[geoState(o)]||3,{...WKIT(),xR,xAO,xDirt,xPool,efeu,unkraut,stamm,bund,leiter,ziegelKuebel,pflock,wimpelSeil,richtkranz,LAUB,flor,pflaster,kranz});break;
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
-   case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
+   case'feld':if(GAME.admin)FELD.bau(X,w0,d0,o.crop||k.split(':')[1],starsOf(o),FKIT());else bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
    case'hof_heinz':bHofHeinz(X);break;case'rathaus':bRathaus(X);break;case'baeckerei':bBaeckerei(X,projOpen('baeckerei'));break;case'kneipe':bKneipe(X,projOpen('kneipe'));break;
    case'schule':bSchule(X);break;case'haus_alfons':bAlfons(X);break;case'schuetzenplatz':bSchuetzen(X);break;
@@ -2338,7 +2339,7 @@ diffuseColor.rgb*=col;`);
   const bau=st==='bau',up=!bau&&imAusbau(o);
   if(bau&&!R.scaf&&!EIGEN[o.type]){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
-  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
+  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);if(o.type==='feld'&&GAME.admin)FELD.baustelle(B,Math.min(5,starsOf(o)+1),w0,d0,FKIT());else rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}
@@ -2726,7 +2727,7 @@ diffuseColor.rgb*=col;`);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
   seed(55);wallhecke('hof',-21,-28.6,44,-28.6,[[.316,.392]]);wallhecke('hof',59,-46,59,34);wallhecke('hof',-58,-46,-58,34);wallhecke('hof',-20,-46.5,59,-46.5,[[.26,.32]]);
-  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});if(GROSS.an())GROSS.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
+  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
   {const R=LAYOUT.road,B=A.hof.base;for(let x=R.x0;x<R.x1;x+=4)B.box(1.9,.02,.13,C.wh,x,.004,R.z,0,1);for(const s of[-1,1])for(let x=R.x0;x<R.x1;x+=15)B.box(15,.02,.1,C.wh,x+7.5,.004,R.z+s*(R.w/2-.3),0,.95);
    const bx=brookX(R.z);for(const s of[-1,1]){B.box(5.4,.55,.38,C.br,bx,0,R.z+s*(R.w/2+.35),0,[.9,.85,.82],.06);B.box(5.6,.12,.5,C.sn,bx,.55,R.z+s*(R.w/2+.35),0,.85,.04);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}

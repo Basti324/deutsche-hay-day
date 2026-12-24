@@ -288,6 +288,13 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   {const H=T.HOFBUCH;g.S.buch=null;const b=g.buch();H.ware('kartoffel',4);const e=b.e.kartoffel;ok(e&&e.n===1&&e.g>=80&&e.neu===1,'Hofbuch: Kartoffel mit Gewicht eingetragen');for(let i=0;i<400;i++)H.ware('kartoffel',4);ok(b.e.herzkartoffel&&b.e.kartoffel.p===1&&b.e.kartoffel.g>460,'Hofbuch: Herzkartoffel und Prachtstück kommen irgendwann');
    ok(H.zahl()[0]===2&&H._dbg.alle().every(f=>f[1]&&f[2]&&f[4]),'Hofbuch: 2 gefunden, jedes Feld hat Name, Bild und Tipp ('+H.zahl()[1]+')');const kn=T.HOFBUCH.knopf();ok(kn.includes('Hofbuch aufschlagen'),'Hofbuch: Knopf im Kotten')}
   g.adminDo.leer();ok(g.S.placed.length===0&&g.S.lv===T.DATA.maxLv,'Hof leeren');}
+ // Seit dem 24.12.2026 gelten Trog, Hinnerk, Überraschungen und das Schild mit der Restzeit überall
+ for(const m of['normal','probe']){const N=boot(makeStore());await N.GAME.init(null,m);const g=N.GAME;g.update(.6);const o=g.objects().find(q=>q.id==='ladestelle');
+  ok(o&&o.state==='ruine'&&!g.gross()&&!g.wunder()&&!g.buch(),m+': Ladestelle ist eine Ruine, noch keine Überraschungen, kein Hofbuch');ok(!g.canPlace('feld',21,33.5,0).ok,m+': auf die Ladestelle kann man nichts bauen');
+  g.S.tut=null;g.S.lv=8;ok(!g.card('ladestelle').repair.can,m+': Ladestelle erst ab Level 9');g.S.lv=9;g.S.coins=9999;g.S.energy=50;Object.assign(g.S.inv,{holz:20,stein:20});g.S.obj.lager.st='ok';ok(!!g.wunder(),m+': Überraschungen ab Level 3');
+  const s=g.S.obj.ladestelle,t0=N.CORE.now();s.st='bau';s.bs=t0;s.be=t0+300000;o.state='bau';g.update(.6);const z=g.bauRest('ladestelle');ok(z&&z.rest>295&&z.rest<=300&&z.teil<.02,m+': Schild zeigt die Restzeit der Reparatur');adv(N,150);const y=g.bauRest('ladestelle');ok(y&&Math.abs(y.teil-.5)<.02,m+': Balken zur Hälfte voll');adv(N,151);ok(!g.bauRest('ladestelle')&&g.ladeSt()==='ok',m+': fertig, Schild weg');
+  g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,m+': Hinnerk kommt');
+  const f=g.objects().find(q=>q.type==='feld'&&q.state==='ok');if(f){const fs=g.S.obj[f.id];fs.crop='weizen';fs.t0=N.CORE.now();f.crop='weizen';g.update(.6);ok(!g.bauRest(f.id),m+': kein Schild, solange nur Weizen wächst')}}
 
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
  for(const mins of[10,30]){const Eb=boot(makeStore());await Eb.GAME.init();const Gb=Eb.GAME,t0=Eb.CORE.now(),lvAt={};let acts=0,lastWald=-1e9;

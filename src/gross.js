@@ -1,15 +1,15 @@
-/* ===== GROSS: Die Großlieferung (nur im Testhof, bis Bastian es abnimmt) =====
+/* ===== GROSS: Die Großlieferung =====
    Unten an der Landstraße steht eine verfallene Ladestelle. Ist sie repariert, hält dort Hinnerk vom Landhandel mit Trecker und Anhänger, also vor dem Hof und nicht darauf.
    Auf dem Anhänger stehen neun leere Kisten. Jede volle Kiste bringt sofort Taler und Erfahrung, alle neun zusammen dazu eine Zugabe. Regeln: game.js (gross…), Fenster: ui.js (WINS.gross). */
 const GROSS=(()=>{
- const an=()=>typeof GAME!=='undefined'&&!!GAME.admin,PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+ const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const HALT=16.6,BZ=37.5,HER=15,WEG=20,HOLZ=[1.35,1.2,1],HELL=[1.12,1.02,.86];
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let K=null,C=null,D=null,V=null,uhr=0,tuck=0;
  const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hinnerk vom Anhänger bis auf den Sitz
 
  /* ---------- HALTEBUCHT ---------- */
- const frei=(x,z)=>an()&&x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
+ const frei=(x,z)=>x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
  function bau(k){K=k;C=k.C;D=k.A.hof;const B=D.base;D.extraPaths.push({pts:[[14.4,37.7],[27.4,37.7]],w:4,amt:1});K.blockR(D,20,37.2,14.6,2.9);
   schild()}
  // Schild im Giebel, nur an der fertigen Ladestelle
@@ -155,7 +155,7 @@ const GROSS=(()=>{
  const faehrt=()=>!!jetzt.f,steht=()=>jetzt.x!=null&&!jetzt.f;
  // Wer auf der Straße unterwegs ist, weicht auf den Grünstreifen aus
  const spurZ=x=>jetzt.x!=null&&(jetzt.f||HI.m==='geh'||HI.m==='heim')&&Math.abs(x-jetzt.x-2)<13?45:0;
- function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
+ function update(dt){if(!K||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
   uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;rauchLauf(dt);if(x==null){CHARS.hinnerk(null,dt);HI.m='neu';ladenAus();V.x0=null;V.ok=null;return}
   const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const start=jetzt.s.st==='weg'&&(Date.now()-jetzt.s.ab)/1000>VOR-1.1,rue=jetzt.f||start?.012*Math.sin(uhr*31)*(jetzt.f?1:1.7):0;
   // Bremsen und Anfahren: Der Trecker nickt, der Anhänger schiebt nach, dazu Hupe und Rauch
@@ -169,4 +169,4 @@ const GROSS=(()=>{
   KI.forEach((c,i)=>{const w=V.W[i],k=oben(i,c)?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
   if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');rauch(x+dx*.95,2.5,z+dz*.95,-dx,-dz)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
  const ort=()=>V&&V.A.visible?[V.A.position.x,2.75,V.A.position.z]:null;
- return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();
+ return{frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();

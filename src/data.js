@@ -128,7 +128,7 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
-  // Nur im Testhof: hier hält Hinnerk mit der Großlieferung. Kosten und Level sind ein Vorschlag vom 24.12.2026
+  // Hier hält Hinnerk mit der Großlieferung
   ladestelle:{lv:9,taler:350,items:{holz:12,stein:10},energy:4,time:300,xp:35,
    ruin:'Hier hat früher der Landhandel gehalten. Repariert kommt Hinnerk wieder mit seinem Trecker vorbei.',bau:'Die Ladestelle bekommt neue Balken und ein neues Dach',done:'Die Ladestelle steht wieder! Hinnerk ist schon unterwegs.'},
   hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,

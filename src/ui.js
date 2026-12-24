@@ -293,7 +293,7 @@ const UI=(()=>{
     Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
  const SYMJA=/^(hand|taler|auftrag|reden|pfote|warte|kiste)$/;
  const symZeigt=d=>d.icon==='warte'||d.ready&&SYMJA.test(d.icon);
- /* AUSBAU-SCHILD (Wunsch vom 24.12.2026): Uhr, Restzeit und Balken über dem Gebäude, nur solange der Ausbau läuft. Ist dort auch etwas fertig, steht die Sprechblase darüber. */
+ /* AUSBAU-SCHILD (Wunsch vom 24.12.2026): Uhr, Restzeit und Balken über dem Gebäude, solange dort gebaut, repariert oder ausgebaut wird. Nie für Waren. Ist dort auch etwas fertig, steht die Sprechblase darüber. */
  const BAUZ={icon:'bauzeit',text:null,ready:false};
  function bauSchild(m,z){if(!z){if(m.bz!==null){m.bz=null;m.b.hidden=true;m.c.hidden=false}return}m.c.hidden=m.d===BAUZ;const t=fmtT(Math.max(1,z.rest));if(m.bz!==t){m.bz=t;m.b.hidden=false;m.bt.textContent=t}m.bu.style.transform='scaleX('+z.teil.toFixed(3)+')'}
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
@@ -348,23 +348,23 @@ const UI=(()=>{
  /* WAREN FLIEGEN IN DIE SCHEUNE (Wunsch vom 24.12.2026): Was man einsammelt, springt heraus und fliegt wie die XP-Sterne zum Scheunen-Schild.
     Das Schild zählt erst hoch, wenn die Ware ankommt; dabei hüpft es. WF.offen = was noch unterwegs ist */
  const WF={offen:0,L:[],raf:0,combo:0,ct:0,v:null};
- /* NEUER WARENFLUG (Wunsch vom 24.12.2026, vorerst Testhof): große Waren mit Namen, die sich kaum drehen, mit Leuchtspur wie bei den Sternen und Aufblitzen an der Scheune */
- const WGROSS=()=>!!GAME.admin,warenName=(k,n)=>{const z=(DATA.zeug||{})[k];return z?n>1?z.many:z.name:itemName(k)};
+ /* Große Waren mit Namen, die sich kaum drehen, mit Leuchtspur wie bei den Sternen und Aufblitzen an der Scheune */
+ const warenName=(k,n)=>{const z=(DATA.zeug||{})[k];return z?n>1?z.many:z.name:itemName(k)};
  function warenFunke(x,y){const e=document.createElement('s');e.style.left=(x+(Math.random()-.5)*16).toFixed(0)+'px';e.style.top=(y+(Math.random()-.5)*16).toFixed(0)+'px';$('warenflug').appendChild(e);setTimeout(()=>e.remove(),520)}
  function warenBlitz(){const Z=scheuneZiel();if(!Z)return;const f=document.createElement('u');f.style.left=Z[0]+'px';f.style.top=Z[1]+'px';$('warenflug').appendChild(f);setTimeout(()=>f.remove(),420)}
  function warenFlug(d){const m=/^\+(\d+)/.exec(d.text||''),k=d.icon;if(!m||!(DATA.items[k]||(DATA.zeug||{})[k]))return false;
   const Z=scheuneZiel();if(!Z)return false;let x=innerWidth/2,y=innerHeight*.45;if(typeof d.x==='number'){const p=WORLD.project((WF.v||(WF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)-.2,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
-  if(WGROSS()){x=clamp(x,120,innerWidth-120);y=clamp(y,120,innerHeight-80)}
+  x=clamp(x,120,innerWidth-120);y=clamp(y,120,innerHeight-80);
   let box=$('warenflug');if(!box){box=document.createElement('div');box.id='warenflug';document.body.appendChild(box)}
-  const gr=WGROSS(),n=+m[1],s=Math.max(1,Math.min(gr?6:7,n)),t=now(),z=document.createElement('b');box.className=gr?'gross':'';z.className='wfz';z.textContent='+'+n+(gr?' '+warenName(k,n):'');z.style.left=(gr?clamp(x,90,innerWidth-90):x+34)+'px';z.style.top=(y+(gr?44:4))+'px';box.appendChild(z);setTimeout(()=>z.remove(),gr?1700:1200);
-  for(let i=0;i<s;i++){const e=document.createElement('i');e.innerHTML=ic(symFor(k));box.appendChild(e);const a=-Math.PI/2+(i-(s-1)/2)*(s>4?.55:.72)+(Math.random()-.5)*.25,r=gr?s===1?46:74+(i%2)*26:s===1?30:40+16*Math.random();
-   WF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.8,t:t+i*(gr?45:30),flug:gr?.95+i*.12:.5+i*.09,dau:gr?.8:.66+Math.random()*.1,dreh:(Math.random()-.5)*(gr?0:50),g:n/s,gr,ph:i*1.3,fu:0})}
+  const n=+m[1],s=Math.max(1,Math.min(6,n)),t=now(),z=document.createElement('b');z.className='wfz';z.textContent='+'+n+' '+warenName(k,n);z.style.left=x+'px';z.style.top=(y+44)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1700);
+  for(let i=0;i<s;i++){const e=document.createElement('i');e.innerHTML=ic(symFor(k));box.appendChild(e);const a=-Math.PI/2+(i-(s-1)/2)*(s>4?.55:.72)+(Math.random()-.5)*.25,r=s===1?46:74+(i%2)*26;
+   WF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.8,t:t+i*45,flug:.95+i*.12,dau:.8,g:n/s,ph:i*1.3,fu:0})}
   WF.offen+=n;if(!WF.raf)WF.raf=requestAnimationFrame(warenLauf);return true}
  function scheuneZiel(){const q=document.querySelector('#btn-cap .ic'),r=q&&q.getBoundingClientRect();return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null}
  function warenLauf(){const t=now(),Z=scheuneZiel()||[innerWidth-60,90];WF.L=WF.L.filter(s=>{const u=(t-s.t)/1000;if(u<0){s.e.style.opacity=0;return true}let x,y,k;
    if(u<s.flug){const v=Math.min(1,u/.3),w=1-Math.pow(1-v,3),f=Math.max(0,u-.3);x=s.x+(s.bx-s.x)*w;y=s.y+(s.by-s.y)*w-Math.abs(Math.sin(f*8))*5*Math.exp(-f*3);k=.3+.85*w+.22*Math.sin(v*Math.PI)}
-   else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.5*w;if(s.gr){k=1.15-.6*w*w;if(t-s.fu>55&&v<.92){s.fu=t;warenFunke(x,y)}}if(v>=1){s.e.remove();if(s.gr)warenBlitz();warenDa(s.g);return false}}
-   s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.gr?Math.sin(u*5+s.ph)*9:s.dreh*Math.min(1,u)).toFixed(1)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
+   else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.6*w*w;if(t-s.fu>55&&v<.92){s.fu=t;warenFunke(x,y)}if(v>=1){s.e.remove();warenBlitz();warenDa(s.g);return false}}
+   s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(Math.sin(u*5+s.ph)*9).toFixed(1)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
  function warenDa(g){WF.offen=Math.max(0,WF.offen-g);const n=now();WF.combo=n-WF.ct<450?WF.combo+1:0;WF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('tipp');const e=$('btn-cap');e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf');hudTick()}
  function onFloat(d){if(!d||!FL.length)return;if(warenFlug(d))return;const f=FL[flI++%FL.length];
   f.inn.innerHTML=(d.icon?icon(d.icon):'')+`<span>${esc(d.text??'')}</span>`;
@@ -378,7 +378,7 @@ const UI=(()=>{
   let x=innerWidth/2,y=innerHeight*.45;if(WN&&U.tx!=null){x=U.tx;y=U.ty}else if(typeof d.x==='number'){const p=WORLD.project((XF.v||(XF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)+.3,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
   let box=$('xpflug');if(!box){box=document.createElement('div');box.id='xpflug';document.body.appendChild(box)}
   const k=Math.max(1,Math.min(10,Math.round(d.n))),t=now(),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const z=document.createElement('b');z.className=WGROSS()?'xpz gross':'xpz';z.innerHTML='+'+fmtN(d.n)+(WGROSS()?'<em>XP</em>':'');z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),WGROSS()?1500:1100);
+  const z=document.createElement('b');z.className='xpz';z.innerHTML='+'+fmtN(d.n)+'<em>XP</em>';z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1500);
   for(let i=0;i<k;i++){const e=document.createElement('i');e.innerHTML=ic('i-stern');box.appendChild(e);const a=-Math.PI/2+(i-(k-1)/2)*(k>6?.62:.8)+(Math.random()-.5)*.3,r=(k===1?26:34+20*Math.random())*(d.n>9?1.25:1);
    XF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.85,t:t+i*(ruhig?0:26),flug:.36+i*.075,dau:.62+Math.random()*.1,dreh:(i%2?1:-1)*(200+Math.random()*160),g:d.n/k,s:(d.n>=10?1.12:1)*(.9+Math.random()*.25)})}
   XF.offen+=d.n;if(!XF.raf)XF.raf=requestAnimationFrame(xpLauf)}
@@ -388,8 +388,8 @@ const UI=(()=>{
    else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.55+v*v*v*.45,cx=(s.bx+Z[0])/2+(s.by-Z[1])*.22,cy=Math.min(s.by,Z[1]+40)+(s.by-Z[1])*.12;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.2-.45*w;if(v>=1){s.e.remove();xpDa(s.g,Z);return false}}
    s.e.style.opacity=op;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.dreh*Math.min(1,u*.9)).toFixed(0)}deg) scale(${(k*s.s).toFixed(3)})`;return true});
   XF.raf=XF.L.length?requestAnimationFrame(xpLauf):0}
- // Zähler an der Leiste: zählt mit jedem Stern hoch, bis alles angekommen ist, und bleibt dann noch kurz stehen (erst im Testhof)
- function xpZahl(g){const q=document.querySelector('.t-lv'),r=q&&q.getBoundingClientRect();if(!WGROSS()||!r||!r.width)return;let e=$('xpzahl');if(!e){e=document.createElement('b');e.id='xpzahl';document.body.appendChild(e)}
+ // Zähler an der Leiste: zählt mit jedem Stern hoch, bis alles angekommen ist, und bleibt dann noch kurz stehen
+ function xpZahl(g){const q=document.querySelector('.t-lv'),r=q&&q.getBoundingClientRect();if(!r||!r.width)return;let e=$('xpzahl');if(!e){e=document.createElement('b');e.id='xpzahl';document.body.appendChild(e)}
   XF.sum=(XF.zAn?XF.sum:0)+g;XF.zAn=1;e.innerHTML=ic('i-stern')+'+'+fmtN(Math.max(1,Math.round(XF.sum)))+' XP';const b=(document.querySelector('.t-lv .hx-b')||q).getBoundingClientRect();e.style.left=(b.right+9)+'px';e.style.top=(b.top+b.height/2)+'px';e.className='an';void e.offsetWidth;e.className='an hupf';clearTimeout(XF.zt);XF.zt=setTimeout(()=>{e.className='';XF.zAn=0},XF.offen>.01?4000:1700)}
  function xpDa(g,Z){const h=hud(),q=XF.zeig;XF.offen-=g;if(q){q.xp+=g;if(q.xp>=q.need-.001){q.xp-=q.need;if(q.lv<h.lv)q.lv++;q.need=h.need}}
   const n=now();XF.combo=n-XF.ct<450?XF.combo+1:0;XF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('xp',XF.combo);xpZahl(g);const e=document.querySelector('.t-lv');if(e){e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf')}
@@ -976,7 +976,7 @@ const UI=(()=>{
    (w==='gewitter'?'<path d="M262 66l-20 34h15l-10 30 34-42h-17l12-22z" fill="#ffd84a" stroke="#fff6cf" stroke-width="3" stroke-linejoin="round"/>':'')+(wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee|gewitter/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'||w==='gewitter'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:w==='hagel'?(k%2?'':`<path d="M${x-7} ${y-17}l7 17" stroke="#e8f4fb" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M${x-4.5} ${y-2}l3-3.6 4.6.4 2 4-2.6 3.8-5 .2z" fill="#f2faff" stroke="#7fa3bd" stroke-width="1.2" stroke-linejoin="round"/>`):`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
    `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text transform="translate(150 160) scale(${uwK()} 1)">${uhrz(tag?a:b)}</text><text transform="translate(450 160) scale(${uwK()} 1)">${uhrz(tag?b:a)}</text></g></svg>`}
- /* GROSSLIEFERUNG (Testhof): neun Kisten, jede zahlt sofort */
+ /* GROSSLIEFERUNG: neun Kisten, jede zahlt sofort */
  WINS.buch=(a,st)=>HOFBUCH.fenster(a,st);
  ACT.hbseite=d=>{HOFBUCH.gesehen(WN.st);WN.st.i=+d.i;WN.st.note=0;if(typeof LIFE!=='undefined')LIFE.play('wisch');renderWin(true)};
  WINS.gross=(a,st)=>{const g=G('gross');if(!g)return null;st.s=g.st;const inv=invMap(),voll=g.kisten.filter(c=>c.ok).length,alle=voll===9,zug=g.zug,kopf={title:'Großlieferung',icon:ic('i-kiste'),cls:'mid'};

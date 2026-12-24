@@ -857,16 +857,13 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 #xpflug{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden}
 #xpflug i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;opacity:0;will-change:transform;filter:drop-shadow(0 1px 1px rgba(60,30,10,.55)) drop-shadow(0 0 6px rgba(255,214,90,.75))}
 #xpflug i .ic{width:26px;height:26px;display:block}
-#xpflug .xpz{z-index:2;position:absolute;transform:translate(-50%,-50%);font:900 21px/1 var(--font);color:#ffe071;text-shadow:0 2px 0 #6b3a12,0 0 3px #6b3a12,1px 0 0 #6b3a12,-1px 0 0 #6b3a12;animation:xpZ 1.1s ease-out forwards}
+#xpflug .xpz{z-index:2;position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:900 27px/1 var(--font);color:#ffe071;text-shadow:0 2px 0 #6b3a12,0 0 3px #6b3a12,1px 0 0 #6b3a12,-1px 0 0 #6b3a12;animation:xpZ 1.5s ease-out forwards}
 @keyframes xpZ{0%{opacity:0;transform:translate(-50%,0) scale(.5)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}30%{transform:translate(-50%,-60%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
 #warenflug{position:fixed;inset:0;z-index:47;pointer-events:none;overflow:hidden}
-#warenflug i{position:absolute;left:-19px;top:-19px;width:38px;height:38px;opacity:0;will-change:transform;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 2px rgba(40,20,10,.5))}
-#warenflug i .ic{width:38px;height:38px;display:block}
-#warenflug .wfz{position:absolute;transform:translate(-50%,-50%);font:900 20px/1 var(--font);color:#fff8ea;text-shadow:0 2px 0 #3a2430,0 0 3px #3a2430,1px 0 0 #3a2430,-1px 0 0 #3a2430;animation:xpZ 1.2s ease-out forwards}
-#warenflug.gross i{left:-32px;top:-32px;width:64px;height:64px;filter:none}
-#warenflug.gross i::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.62) 0,rgba(255,215,100,.26) 48%,rgba(255,210,90,0) 70%);z-index:-1}
-#warenflug.gross i .ic{position:relative;width:64px;height:64px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 3px 2px rgba(40,20,10,.45))}
-#warenflug.gross .wfz{z-index:3;font-size:21px;white-space:nowrap;animation-duration:1.7s}
+#warenflug i{position:absolute;left:-32px;top:-32px;width:64px;height:64px;opacity:0;will-change:transform}
+#warenflug .wfz{position:absolute;transform:translate(-50%,-50%);z-index:3;white-space:nowrap;font:900 21px/1 var(--font);color:#fff8ea;text-shadow:0 2px 0 #3a2430,0 0 3px #3a2430,1px 0 0 #3a2430,-1px 0 0 #3a2430;animation:xpZ 1.7s ease-out forwards}
+#warenflug i::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.62) 0,rgba(255,215,100,.26) 48%,rgba(255,210,90,0) 70%);z-index:-1}
+#warenflug i .ic{display:block;position:relative;width:64px;height:64px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 3px 2px rgba(40,20,10,.45))}
 #warenflug s{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd95e 45%,rgba(255,205,80,0) 72%);animation:wfS .5s ease-out forwards}
 @keyframes wfS{from{transform:scale(1.2);opacity:1}to{transform:translateY(12px) scale(.2);opacity:0}}
 #warenflug u{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.95) 0,rgba(255,205,80,.55) 35%,rgba(255,200,70,0) 70%);animation:xpF .42s ease-out forwards}
@@ -1041,8 +1038,8 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .gl-weg{text-align:center;padding:14px 10px;font:700 16px/1.45 var(--font)}.gl-weg>.ic{display:block;margin:0 auto 6px;width:58px;height:58px}.gl-weg>b{display:block;font-size:19px}.gl-weg p{margin:12px 0 0;opacity:.85}.gl-los{width:100%}.gl-los.conf{background:#c0392b;color:#fff}
 .uw-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.uw-h>div{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1.3 var(--font)}.uw-h b{display:block;font-weight:900;font-size:14.5px}.uw-h .ic{width:44px;height:44px;flex:none;padding:4px;border-radius:50%;background:linear-gradient(#6fb3d6,#bfe0ec);box-shadow:0 0 0 2px #5d94b3}.uw-h .an{background:#fff0bd;box-shadow:inset 0 0 0 3px var(--gold)}.uw-h em{font-style:normal;margin-left:7px;padding:1px 8px;border-radius:8px;background:var(--plum);color:#fff;font-size:11.5px}
 
-/* Wie viel Erfahrung gerade ankommt (Testhof) */
-#xpflug .xpz.gross{font-size:27px;white-space:nowrap;animation-duration:1.5s}#xpflug .xpz em{font:900 17px/1 var(--font);margin-left:4px}
+/* Wie viel Erfahrung gerade ankommt */
+#xpflug .xpz em{font:900 17px/1 var(--font);margin-left:4px}
 #xpzahl{position:fixed;z-index:49;pointer-events:none;transform:translate(-8px,-50%) scale(.8);transform-origin:0 50%;opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:4px;padding:4px 11px 4px 6px;border-radius:999px;background:#fff3d2;color:#3a1a16;font:900 16px/1 var(--font);white-space:nowrap;box-shadow:0 0 0 2.5px #f2a71d,0 0 0 4.5px #3a1a16,0 5px 8px rgba(34,18,29,.4)}
 #xpzahl .ic{width:20px;height:20px}#xpzahl.an{opacity:1;transform:translate(0,-50%)}#xpzahl.hupf{animation:xpZH .24s ease-out}@keyframes xpZH{40%{transform:translate(0,-50%) scale(1.14)}}
 .gl-z small{display:flex;align-items:center;gap:4px;font:800 12.5px/1.25 var(--font);opacity:.85;width:100%}.gl-z small .ic{width:16px;height:16px;flex:none}
@@ -1101,6 +1098,8 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 @media (prefers-reduced-motion:reduce){.hb-b{animation:none}}
 /* Querformat auf dem Handy: Hund und eigene Figur ganz zu sehen, der Rest scrollt daneben */
 @media (min-width:600px) and (max-height:500px){.hdw .hd-b{min-height:0;height:calc(100vh - 212px);position:sticky;top:0}.sk .hdw .hd-b{height:calc(100vh - 246px)}.hdw .hd-b:has(#hd-live) canvas{width:auto;height:calc(100% - 34px);bottom:30px}.hdw .hd-b:has(#hd-live)::after{display:none}.hdw .hd-b:has(#hd-live) .hd-n{bottom:5px;padding:4px 8px;font-size:16px}.hdw .hd-b:has(#hd-live) .hd-n small{display:none}.ihw .hd-b canvas{width:auto;height:100%}.ihw .hd-n{bottom:6px;font-size:15px;padding:3px 14px 4px;min-width:40%}.ihw .hd-n small{display:none}.win:has(.hdw) .wf .btn-g{min-height:44px}.win:has(.hdw) .wf{padding-bottom:10px}}
+/* Großlieferung im Querformat: neun flache Kisten, alles ohne Schieben zu sehen */
+@media (min-width:600px) and (max-height:500px){.gl-k{gap:6px}.gl-c{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1px 7px;padding:4px 6px;min-height:50px}.gl-c i{width:38px;height:38px;grid-row:span 2}.gl-c b{font-size:14.5px;padding:0 8px}.gl-c small{font-size:12.5px}.gl-c:not(.ok){display:grid;grid-template-columns:auto auto;align-content:center;justify-items:center}.gl-z{margin-top:7px;padding:6px 10px;display:flex;align-items:center;gap:12px}.gl-z>.gl-b{flex:0 0 34%}.gl-z>div{margin-top:0;flex:1}}
 
 </style>
 </head>
@@ -1446,6 +1445,7 @@ const LAYOUT=(()=>{
   o('brett','brett','hof',-.7,-5.4,2.8,.8,2.8,[-3.1,-4.1],{name:'Auftragsbrett',ruin:true}),
   o('hundehuette','hundehuette','hof',-12.9,-11.5,2.7,2.8,2.3,[-12.4,-8.9],{name:'Hundehütte',ruin:true,rot:.1}),
   o('stand','stand','hof',5,37.5,4.5,2,3,[5,35.4],{name:'Hofstand',ruin:true,lv:7}),
+  o('ladestelle','ladestelle','hof',21,34.2,9.2,2.8,4,[14.4,34.6],{name:'Ladestelle',ruin:true}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
   o('hof_heinz','hof_heinz','hof',50,-7,12,9,8,[50,-0.4],{name:'Heinz’ Hof'}),
@@ -1476,7 +1476,7 @@ const LAYOUT=(()=>{
  // Bauflächen (Rechtecke x0,x1,z0,z1); Feinprüfung über WORLD.buildable
  const buildZone=[{area:'hof',x0:-20,x1:44,z0:-6.5,z1:34},{area:'hof',x0:-20,x1:-13.5,z0:-24,z1:-6.5},{area:'hof',x0:18,x1:40,z0:-24,z1:-11}];
  // Hier wächst später etwas: links am Kotten der Anbau (Stufe 4), neben dem Angelsteg das Häuschen (Stufe 5)
- const frei=[{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'},
+ const frei=[{area:'hof',x0:15.4,x1:26.8,z0:31.6,z1:36,why:'Hier steht die Ladestelle.'},{area:'hof',x0:-15.7,x1:-13.4,z0:-20.6,z1:-14.6,why:'Der Platz ist für den Anbau vom Kotten reserviert.'},{area:'hof',x0:-22,x1:-19.1,z0:8.4,z1:11.2,why:'Der Platz ist für das Angelhäuschen reserviert.'},
   {area:'hof',x0:-3.4,x1:2.5,z0:-6.5,z1:-2.5,why:'Hier steht das Auftragsbrett.'},{area:'hof',x0:-15.8,x1:-10.9,z0:-13.4,z1:-8.2,why:'Hier steht die Hundehütte.'}];
  // Wege (Pättkes): Polylinien mit Breite
  const paths=[
@@ -1667,7 +1667,7 @@ const DATA=(()=>{
    ruin:'Das alte Auftragsbrett ist zusammengebrochen. Reparier es, dann hängen die Nachbarn wieder ihre Wünsche auf.',bau:'Neue Bretter für das Auftragsbrett',done:'Das Auftragsbrett steht wieder. Die ersten Zettel hängen schon!'},
   stand:{lv:7,taler:120,items:{holz:8},energy:3,time:90,xp:20,
    ruin:'Der alte Hofstand ist umgekippt. Repariert halten hier Reisende und kaufen deine Waren.',bau:'Der Hofstand wird gezimmert',done:'Der Hofstand ist fertig – Reisende können jetzt bei dir kaufen!'},
-  // Nur im Testhof: hier hält Hinnerk mit der Großlieferung. Kosten und Level sind ein Vorschlag vom 24.12.2026
+  // Hier hält Hinnerk mit der Großlieferung
   ladestelle:{lv:9,taler:350,items:{holz:12,stein:10},energy:4,time:300,xp:35,
    ruin:'Hier hat früher der Landhandel gehalten. Repariert kommt Hinnerk wieder mit seinem Trecker vorbei.',bau:'Die Ladestelle bekommt neue Balken und ein neues Dach',done:'Die Ladestelle steht wieder! Hinnerk ist schon unterwegs.'},
   hundehuette:{lv:5,taler:90,items:{holz:8},energy:3,time:90,xp:15,
@@ -3201,6 +3201,82 @@ const KOHL=(()=>{
  // Jahreszeit gewechselt: neue Netze in dieselben Mengen setzen
  function jahr(K,DYN){[['a',0],['0',1],['1',2]].forEach(([k,st])=>{const d=DYN['gruenkohl'+k];if(!d)return;const alt=d.m.geometry;d.m.geometry=geo(K,st);alt.dispose()})}
  return{geo,jahr,LISTE,FORM,R0}})();
+
+/* ==== src/feld.js ==== */
+/* ===== FELD: für jede Stufe ein eigenes Aussehen (24.12.2026, vorerst nur im Testhof) =====
+   1 Acker mit Pflöcken und Schnur, 2 Bretterrahmen, 3 Weidengeflecht mit Stroh und Gießkanne, 4 Feldsteinmauer mit Blumen und Vogelscheuche, 5 Klinkermauer mit Sandstein, Pumpe und Wasserrohren.
+   Aufruf aus world.js: FELD.bau(X,Breite,Tiefe,Frucht,Stufe,Baukasten) und FELD.baustelle(B,nächste Stufe,Breite,Tiefe,Baukasten). Maße: Pflanzen stehen auf y=.36 und reichen bis 1,75 von der Mitte. */
+const FELD=(()=>{
+ const PI=Math.PI,TAU=PI*2;
+ const HOLZ=[1.12,.98,.8],SAND=[1.16,1.06,.82],KUPFER=[1.5,.78,.42],WEIDE=[[1.12,.8,.55],[1.32,1,.68],[.98,.7,.5]];
+ const ERDE=[.98,.9,.86,.8,.74];
+ // Erde: dunkler und feiner, je besser das Feld ist
+ function erde(B,C,w,d,k,st,h=.26,rand=.26){const t=ERDE[st-1];B.box(w-rand,h,d-rand,C.so,0,0,0,0,t,.04);
+  for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-rand-.24,C.so,(-1.6+i*.8)*k,h+.02,0,0,0,0,t*(i%2?1.08:1.02),.06)}
+ const schild=(B,C,x,z,mk,schoen)=>{B.box(.07,.8,.07,C.wd2,x,0,z,0,1);B.boxC(.5,.36,.04,C.wd,x,.78,z+.02,-.25,0,0,1.1,.02);if(schoen)for(const s of[-1,1])B.boxC(.34,.05,.1,C.rf,x+s*.13,1.02,z-.03,0,0,s*-.5,1,.02);if(mk)B.sub(x,.785,z+.052,0,mk)};
+ // vier Seiten: f(b,Länge,Seite) zeichnet eine Seite entlang x, außen ist +z
+ const seiten=(B,w,d,f,nur=[0,1,2,3])=>{for(const s of nur)B.sub([0,w/2,0,-w/2][s],0,[d/2,0,-d/2,0][s],s*PI/2,b=>f(b,s%2?d:w,s))};
+
+ /* 1: einfacher Acker. Kein Holz, nur aufgeworfene Erde, ein paar Lesesteine und eine gespannte Schnur */
+ function s1(X,w,d,k,mk,h){const{C,tufts,stamm}=h,B=X.B,q=Math.SQRT2/2;
+  B.g(new THREE.CylinderGeometry((w-.62)*q,(w-.1)*q,.27,4,1),C.so,0,.13,0,0,PI/4,0,1,1,d/w,.96);
+  for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-.75,C.so,(-1.6+i*.8)*k,.28,0,0,0,0,i%2?1.04:.98,.06);
+  for(let i=0;i<34;i++){const s=i%4,u=((i*.618)%1-.5)*(w-.3),r=w/2-.13-((i*7)%5)*.035,x=[u,r,-u,-r][s],z=[r,u,-r,-u][s];B.orb(.055+.028*((i*3)%4),C.so,x,.05+((i*5)%3)*.03,z,1.2,.7,1,.9+.06*(i%4),6)}
+  for(const[x,z,r]of[[-1.98,1.72,.15],[-1.78,1.98,.11],[1.96,-1.6,.14],[2.02,.55,.1],[-2.02,-.7,.12]])B.orb(r,C.sn,x*w/4.4,.06,z*d/4.4,1.15,.7,1,[1,.97,.9],8);
+  const e=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>[a*(w/2-.12),b*(d/2-.12)]);
+  e.forEach(([x,z],i)=>{stamm(B,x,-.1,z,x+(i%2?.03:-.04),.62,z+(i>1?.03:-.02),.042,i);const n=e[(i+1)%4];let P=null;for(let j=0;j<=6;j++){const t=j/6,p=[x+(n[0]-x)*t,.5-.13*Math.sin(PI*t),z+(n[1]-z)*t];if(P){const L=Math.hypot(p[0]-P[0],p[1]-P[1],p[2]-P[2]),a=i%2?0:Math.atan2(p[1]-P[1],p[0]-P[0]),c=i%2?Math.atan2(p[1]-P[1],p[2]-P[2]):0;B.boxC(i%2?.022:L,.022,i%2?L:.022,C.wh,(p[0]+P[0])/2,(p[1]+P[1])/2,(p[2]+P[2])/2,-c,0,a,[.98,.86,.6])}P=p}B.cylC(.056,.056,.05,C.wh,x,.5,z,0,0,0,7,[.95,.82,.56])});
+  tufts(B,-w/2+.05,-w/2+.3,-d/2+.2,d/2-.2,5,3,.2,.36);tufts(B,w/2-.3,w/2-.05,-d/2+.2,d/2-.2,5,4,.2,.36);tufts(B,-w/2+.2,w/2-.9,d/2-.18,d/2-.02,4,5,.18,.3);
+  B.box(.05,.7,.05,C.wd2,w/2-.5,0,d/2+.02,0,1);B.boxC(.42,.28,.035,C.wd,w/2-.5,.68,d/2+.05,-.2,0,.05,1.02,.01);if(mk)B.sub(w/2-.5,.68,d/2+.075,0,b=>mk(b))}
+
+ /* 2: Bretterrahmen, so sahen bisher alle Felder aus */
+ function brett(b,C,L,s){b.box(L,.36,.14,C.wd2,0,0,-.07,0,1.05,.03);b.box(.2,.46,.2,C.wd2,-L/2+.07,0,-.07,0,.95,.04)}
+ function s2(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,1);seiten(B,w,d,(b,L,s)=>brett(b,C,L,s));schild(B,C,w/2-.35,d/2+.12,mk)}
+
+ /* 3: Weidengeflecht, zwischen den Reihen liegt Stroh, vorn steht die Gießkanne */
+ function geflecht(b,C,L,s){const n=9,st=(L-.16)/n;for(let i=0;i<=n;i++)b.box(.075,.62+.05*((i*5+s)%3)/2,.075,C.wd2,-L/2+.08+i*st,-.02,-.1,(i%3)*.2,[1.12,.92,.72],.02);
+  for(let r=0;r<5;r++){const P=[];for(let i=0;i<=n*2;i++)P.push(new THREE.Vector3(-L/2+.06+i*(L-.12)/(n*2),.07+r*.1+.008*Math.sin(i*2.1+r*3+s),-.1+(i%2?0:((i/2+r)%2?.062:-.062))));b.g(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),n*4,.05,5,false),C.wd,0,0,0,0,0,0,1,1,1,WEIDE[(r+s)%3])}}
+ function kanne(b,C){const Z=[1.25,1.35,1.5];b.cyl(.15,.17,.3,C.sn,0,0,0,14,Z);b.cyl(.155,.155,.025,C.sn,0,.29,0,14,Z.map(v=>v*.8));b.cylC(.022,.034,.42,C.sn,.27,.25,0,0,0,-.85,8,Z);b.cylC(.075,.03,.07,C.sn,.44,.4,0,0,0,-.85,10,Z);b.g(new THREE.TorusGeometry(.15,.017,6,18,PI),C.sn,-.02,.29,0,0,0,.25,1,1.05,1,Z);b.g(new THREE.TorusGeometry(.11,.016,6,14,PI),C.sn,-.16,.17,0,0,0,PI/2,1,1,1,Z)}
+ function stroh(B,C,w,d,k,n){for(let r=0;r<4;r++){const x=(-1.2+r*.8)*k;B.boxC(.27*k,.03,d-.85,C.wd,x,.3,0,0,0,0,[1.05,.95,.66],.01);for(let i=0;i<n;i++)B.boxC(.028,.022,.34+.05*(i%4),i%3?C.st:C.wh,x+(((i*.618+r*.3)%1)-.5)*.44*k,.325+.009*(i%4),((i+.5)/n-.5)*(d-.8),.06*(i%3-1),(i*2.4+r*1.7)%3.1,0,[[.98,.88,.6],[.95,.9,.66],[1.02,1,.84]][i%3])}}
+ function s3(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,3,.26,.36);stroh(B,C,w,d,k,26);seiten(B,w,d,(b,L,s)=>geflecht(b,C,L,s));
+  B.sub(-w/2+.42,0,d/2+.16,-.5,b=>kanne(b,C));schild(B,C,w/2-.35,d/2+.1,mk)}
+
+ /* 4: Feldsteinmauer, in den Ecken Blumen, hinten steht eine Vogelscheuche */
+ function steine(b,C,L,s){for(let j=0;j<2;j++){const n=j?11:10;for(let i=0;i<n;i++){const v=.84+.07*((i*7+j*3+s*5)%6),f=[[v*1.04,v,v*.9],[v,v*.98,v*.98],[v*1.1,v*.98,v*.82]][(i+j+s)%3],q=L/n;b.orb(.24,C.sn,-L/2+(i+.5)*q,.13+j*.22+.012*(i%3),-.13+.012*((i*3)%3),q*2.2,j?.52:.62,.66,f,9)}}}
+ function blumen(b,C,h,sd){const w=h.SEA==='winter';b.blob(.17,w?C.wd:C.lf,0,.05,0,1.15,.75,1.1,w?[.7,.52,.4]:h.LAUB(),.25,sd,1);if(w)return;for(let i=0;i<9;i++){const a=i*2.4+sd,r=.05+.14*Math.sqrt(i/9),f=h.flor(i%2?sd:sd+2);b.orb(.055,f[0],Math.cos(a)*r,.17+.045*Math.cos(r*7)-.02*(i%2),Math.sin(a)*r,1,.75,1,f[1],8);b.orb(.02,C.st,Math.cos(a)*r,.21+.045*Math.cos(r*7)-.02*(i%2),Math.sin(a)*r,1,.8,1,[1.2,.95,.3],6)}}
+ function scheuche(b,C,h){b.box(.075,1.55,.075,C.wd2,0,0,0,0,1);b.boxC(1.15,.065,.065,C.wd2,0,1.12,0,0,0,.05,1);
+  const J=[.62,.78,1.1];b.blob(.24,C.wh,0,.98,0,.95,1.12,.7,J,.1,3,2);for(const s of[-1,1]){b.cylC(.085,.1,.42,C.wh,s*.3,1.12+s*.012,0,0,0,PI/2+s*.05,9,J);for(let i=0;i<6;i++)b.boxC(.2,.018,.018,C.st,s*.58,1.11+s*.03+.025*Math.sin(i*2.1),.03*Math.cos(i*2.1),0,i*.2-.5,i*.16-.4,[1.2,1.05,.6])}
+  b.boxC(.5,.05,.36,C.wd2,0,.79,0,0,0,0,.8,.02);b.boxC(.13,.13,.02,C.rd,.09,.96,.165,0,0,.2,1);b.orb(.17,C.wh,0,1.42,0,1,1.06,.95,[1.05,.88,.6],12);for(const s of[-1,1])b.orb(.024,C.dk,s*.06,1.45,.155,1,1,.6,1,7);b.g(new THREE.ConeGeometry(.026,.1,6),C.rf,0,1.41,.19,PI/2,0,0,1,1,1,[1.3,.9,.6]);b.boxC(.11,.014,.014,C.dk,0,1.345,.15,0,0,.12,1);
+  b.cyl(.29,.31,.03,C.st,0,1.53,0,16,[1.02,.84,.5]);b.cyl(.13,.17,.17,C.st,0,1.55,0,14,[1.1,.92,.56]);b.cyl(.172,.176,.045,C.rd,0,1.565,0,14,1);for(let i=0;i<7;i++)b.boxC(.016,.12,.016,C.st,Math.cos(i*.9)*.15,1.29,Math.sin(i*.9)*.12,.2*Math.sin(i),0,.3*Math.cos(i),[1.15,1,.55]);
+  if(h.SEA==='winter')b.cyl(.27,.29,.03,C.wh,0,1.56,0,14,[1.02,1.03,1.06])}
+ function s4(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,4,.27,.5);seiten(B,w,d,(b,L,s)=>steine(b,C,L-.1,s));for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])B.orb(.27,C.sn,a*(w/2-.14),.22,b*(d/2-.14),1,1.02,1,a*b>0?[1.02,.98,.88]:[.9,.89,.88],11);
+  [[-1,1,1],[1,1,4],[1,-1,2]].forEach(([a,b,sd])=>B.sub(a*(w/2-.15),.44,b*(d/2-.15),sd,q=>blumen(q,C,h,sd)));B.sub(-w/2+.34,.1,-d/2+.32,.35,b=>scheuche(b,C,h));schild(B,C,w/2-.72,d/2+.1,mk,1)}
+
+ /* 5: Klinkermauer mit Sandsteinplatten, Eckpfosten mit Blumenschalen, Schwengelpumpe und Kupferrohre zum Bewässern */
+ function klinker(b,C,L,s){for(let j=0;j<3;j++){const n=11,q=L/n;for(let i=-1;i<n;i++){let x0=-L/2+(i+(j%2?.5:0))*q,x1=x0+q;x0=Math.max(x0,-L/2);x1=Math.min(x1,L/2);if(x1-x0<.05)continue;const v=.88+.07*((i*5+j*7+s*3+21)%5);b.boxC(x1-x0-.022,.108,.2,C.br,(x0+x1)/2,.06+j*.125,-.12,0,0,0,[v*.84,v*.92,v*.9])}}b.boxC(L,.36,.17,C.sn,0,.18,-.12,0,0,0,[1.02,.95,.86]);
+  const m=6,p=L/m;for(let i=0;i<m;i++)b.boxC(p-.016,.085,.33,C.sn,-L/2+(i+.5)*p,.42,-.13,0,0,0,SAND.map(v=>v*(.95+.05*((i*3+s)%3))),.028)}
+ function schale(b,C,h,sd){b.cyl(.2,.1,.13,C.sn,0,0,0,14,SAND);b.cyl(.225,.21,.04,C.sn,0,.12,0,14,SAND.map(v=>v*1.06));b.sub(0,.1,0,0,q=>blumen(q,C,h,sd))}
+ function pumpe(b,C,h){const G=[.42,.72,.5],w=h.SEA==='winter';b.box(.42,.1,.42,C.sn,0,0,0,0,SAND,.03);b.cyl(.085,.105,.72,C.sn,0,.1,0,14,G);for(const y of[.14,.5,.8])b.cyl(.118,.118,.045,C.sn,0,y,0,14,G.map(v=>v*1.25));b.cyl(.12,.1,.13,C.sn,0,.84,0,14,G);b.cone(.13,.13,C.sn,0,.97,0,14,G.map(v=>v*1.15));b.orb(.04,C.st,0,1.12,0,1,1,1,[1.3,1,.4],9);
+  b.cylC(.036,.045,.22,C.sn,.15,.66,0,0,0,PI/2-.2,10,G);b.cylC(.036,.036,.1,C.sn,.265,.61,0,0,0,.15,10,G);b.cylC(.018,.022,.62,C.sn,-.2,1.02,0,0,0,.95,8,G.map(v=>v*1.2));b.orb(.038,C.wd,-.46,.84,0,1.3,1,1,1.2,9);if(w)b.blob(.12,C.wh,0,1.02,0,1.1,.5,1.1,[1.02,1.03,1.06],.1,2,1)}
+ function rohre(B,C,w,d,k){const y=.5,z0=-d/2+.36;B.cylC(.032,.032,w-1.1,C.st,.12,y,z0,0,0,PI/2,8,KUPFER);for(const q of[-1.2,-.4,.4,1.2]){const x=q*k,L=d-.85;B.cylC(.026,.026,L,C.st,x,y,z0+L/2,PI/2,0,0,8,KUPFER);B.orb(.045,C.st,x,y,z0,1,1,1,[1.3,1,.4],8);B.orb(.04,C.st,x,y,z0+L,1,1,1,[1.3,1,.4],8);
+   for(let i=0;i<4;i++){const z=z0+(i+.6)*L/4;B.cyl(.014,.014,.13,C.st,x,y,z,6,KUPFER);B.cyl(.045,.02,.04,C.st,x,y+.12,z,9,[1.35,1.05,.42]);if(i%2)B.box(.03,y-.2,.03,C.wd2,x,.2,z+.1,0,.9)}}}
+ function s5(X,w,d,k,mk,h){const{C}=h,B=X.B;erde(B,C,w,d,k,5,.28,.5);seiten(B,w,d,(b,L,s)=>klinker(b,C,L-.3,s));
+  const E=[[-1,-1],[1,-1],[-1,1],[1,1]];E.forEach(([a,b],i)=>{const x=a*(w/2-.17),z=b*(d/2-.17);for(let j=0;j<4;j++)B.box(.35,.118,.35,C.br,x,j*.125,z,0,[.82+.05*(j%2),.9,.87],.015);B.box(.36,.49,.02,C.sn,x,0,z,0,[1,.93,.84]);B.box(.45,.09,.45,C.sn,x,.5,z,0,SAND,.03);if(i)B.sub(x,.59,z,i,q=>schale(q,C,h,[0,2,4,1][i]))});
+  B.sub(-w/2+.17,.55,-d/2+.17,-.5,b=>pumpe(b,C,h));rohre(B,C,w,d,k);schild(B,C,w/2-.8,d/2+.1,mk,1)}
+
+ function bau(X,w,d,crop,st,h){const mk=h.CROP_MARK[crop];[s1,s2,s3,s4,s5][Math.max(1,Math.min(5,st||1))-1](X,w,d,w/4.4,mk,h);X.h=1;h.xR(X,0,0,w,d);h.xDirt(X,0,0,w+.8,d+.8,.5,.7);h.xAO(X,0,0,w+.3,d+.3,.35,.5)}
+
+ /* AUSBAU: Zwei Seiten bekommen schon die neue Umrandung, daneben liegt das Material, an den anderen Seiten ist abgesteckt */
+ function baustelle(B,n,w,d,h){const{C,stamm,pflock,wimpelSeil}=h,NEU=[null,null,brett,geflecht,steine,klinker][n],hw=w/2,hd=d/2;if(!NEU)return;
+  // etwas größer als die alte Umrandung, damit das Neue sie verdeckt
+  B.sub(0,0,0,0,b=>seiten(b,w+.24,d+.24,(q,L,s)=>NEU(q,C,L*(s===1?.55:1),s),[2,3]));
+  for(const[a,z,c,e]of[[hw+.14,hd+.14,-hw-.14,hd+.14],[hw+.14,hd+.14,hw+.14,-hd*.2]]){pflock(B,a,z,1);pflock(B,c,e,1);wimpelSeil(B,a,z,c,e,.62)}
+  if(n===2)for(let i=0;i<7;i++)B.boxC(1.9,.075,.2,C.wd,-.5+.03*(i%3),.06+(i/3|0)*.085,hd+.5+(i%3)*.22,0,.03*(i%2),0,[1.2,1.04,.82],.01);
+  else if(n===3){for(let i=0;i<15;i++)B.cylC(.024,.034,1.7+.1*(i%3),C.wd,-.55+.05*(i%4),.08+(i/5|0)*.06,hd+.5+(i%5)*.066,0,.04*(i%3-1),PI/2,6,WEIDE[i%3]);for(const x of[-1,-.1])B.g(new THREE.TorusGeometry(.17,.018,6,14),C.st,x,.13,hd+.63,0,PI/2,0,1,.75,1,[.9,.75,.42]);for(let i=0;i<5;i++)B.boxC(.07,.07,.62,C.wd2,.95+.1*(i%3),.05+(i/3|0)*.08,hd+.62,0,.06*i,0,HOLZ,.01)}
+  else if(n===4)for(let i=0;i<13;i++){const u=i<8?0:i<12?1:2,j=i-(u?u===1?8:12:0);B.orb(.19+.03*(i%3),C.sn,-.95+(j%4)*.36+u*.18+(i<8&&i>3?.1:0),.13+u*.2,hd+.55+(u?u*.12:(j/4|0)*.32),1.15,.75,1,[1-.05*(i%3),.97-.05*(i%3),.88],9)}
+  else{for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let q=0;q<2;q++)if(j<3||i<2)B.boxC(.38,.12,.19,C.br,-1+i*.4,.07+j*.125,hd+.5+q*.21,0,0,0,[.76+.05*((i+j*2+q)%4),.9,.86],.01);for(let i=0;i<3;i++)B.boxC(.7,.085,.36,C.sn,.95,.06+i*.1,hd+.6,0,.05*i,0,SAND,.025);B.cylC(.032,.032,1.6,C.st,0,.05,hd+1.02,0,.04,PI/2,8,KUPFER);B.cylC(.032,.032,1.6,C.st,.05,.05,hd+1.1,0,-.02,PI/2,8,KUPFER)}
+  // Schubkarre-Ersatz: Spaten steckt neben dem Material
+  stamm(B,hw-.35,-.02,hd+.75,hw-.28,.95,hd+.68,.028,1);B.boxC(.2,.26,.025,C.sn,hw-.352,.08,hd+.752,-.06,0,-.07,1.05,.01);B.boxC(.2,.045,.045,C.wd,hw-.275,.96,hd+.675,0,0,-.07,1.2,.01)}
+ return{bau,baustelle}})();
 
 /* ==== src/world.js ==== */
 /* ===== WORLD: Welt & Licht =====
@@ -5478,14 +5554,15 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'&&o.crop?'|'+o.crop:'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'?'|s'+starsOf(o):o.type==='feld'?(o.crop?'|'+o.crop:'')+(GAME.admin?'|s'+starsOf(o):''):'')}
+ const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
   switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'stand':bStand(X,R,starsOf(o));break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'ladestelle':X.B.sp=1;GROSS.haus(X,{ruine:1,bau:2}[geoState(o)]||3,{...WKIT(),xR,xAO,xDirt,xPool,efeu,unkraut,stamm,bund,leiter,ziegelKuebel,pflock,wimpelSeil,richtkranz,LAUB,flor,pflaster,kranz});break;
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
-   case'feld':bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
+   case'feld':if(GAME.admin)FELD.bau(X,w0,d0,o.crop||k.split(':')[1],starsOf(o),FKIT());else bFeld(X,w0,d0,o.crop||k.split(':')[1]);break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
    case'hof_heinz':bHofHeinz(X);break;case'rathaus':bRathaus(X);break;case'baeckerei':bBaeckerei(X,projOpen('baeckerei'));break;case'kneipe':bKneipe(X,projOpen('kneipe'));break;
    case'schule':bSchule(X);break;case'haus_alfons':bAlfons(X);break;case'schuetzenplatz':bSchuetzen(X);break;
@@ -5543,7 +5620,7 @@ diffuseColor.rgb*=col;`);
   const bau=st==='bau',up=!bau&&imAusbau(o);
   if(bau&&!R.scaf&&!EIGEN[o.type]){const B=new Bd(),sc=scafOf(o);if(PLANT[o.type]){B.blob(.42,C.so,0,.02,0,1.3,.28,1.3,[.82,.7,.6],.12,3,1);B.cyl(.028,.032,.95,C.wd,.2,0,.06,5,[1.1,1,.85]);B.boxC(.05,.03,.2,C.wh,.1,.62,.03,0,.3,0,[1,.95,.8],.01)}else if(sc)geruestFuer(B,R,o);else if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o),ph=R.e.X.fx.pen&&R.e.X.fx.pen.house;if(ph){absteckung(B,w0,d0);geruestFuer(B,R,o)}else rahmen(B,w0,d0,Math.max(1.1,Math.min(3.2,(o.h||1)*.8+.6)))}
    R.scaf=B.geo()}  // Gerüst/Absteckung: keine eigene Mesh, wird mit der Kachel zusammengefasst
-  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
+  if(up&&!R.scaf&&!R.gw){const B=new Bd(),X=R.e.X;if(X.fx.pen&&X.fx.pen.house||scafOf(o))R.gw={B,g:geruestSchritte(B,R,o)};else{if(NOCLIP[o.type])bauSteg(B,o);else{const[w0,d0]=dims0(o);if(o.type==='feld'&&GAME.admin)FELD.baustelle(B,Math.min(5,starsOf(o)+1),w0,d0,FKIT());else rahmen(B,w0,d0,Math.max(1.1,X.h*.8))}R.scaf=B.geo()}}
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}
@@ -5931,7 +6008,7 @@ diffuseColor.rgb*=col;`);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
   seed(55);wallhecke('hof',-21,-28.6,44,-28.6,[[.316,.392]]);wallhecke('hof',59,-46,59,34);wallhecke('hof',-58,-46,-58,34);wallhecke('hof',-20,-46.5,59,-46.5,[[.26,.32]]);
-  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});if(GROSS.an())GROSS.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
+  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
   {const R=LAYOUT.road,B=A.hof.base;for(let x=R.x0;x<R.x1;x+=4)B.box(1.9,.02,.13,C.wh,x,.004,R.z,0,1);for(const s of[-1,1])for(let x=R.x0;x<R.x1;x+=15)B.box(15,.02,.1,C.wh,x+7.5,.004,R.z+s*(R.w/2-.3),0,.95);
    const bx=brookX(R.z);for(const s of[-1,1]){B.box(5.4,.55,.38,C.br,bx,0,R.z+s*(R.w/2+.35),0,[.9,.85,.82],.06);B.box(5.6,.12,.5,C.sn,bx,.55,R.z+s*(R.w/2+.35),0,.85,.04);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
@@ -6711,11 +6788,11 @@ float hn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
  return{RASSEN,masse,baue,material,Rig,Guss,netz,rausch}})();
 
 /* ==== src/wunder.js ==== */
-/* ===== WUNDER: Überraschungen im Geisterholz (nur im Testhof, bis Bastian es abnimmt) =====
+/* ===== WUNDER: Überraschungen im Geisterholz =====
    Vier Orte im Wald, an denen ab und zu etwas Besonderes passiert. Man erkennt es nur am Glitzern: Pilzring mit Glühwürmchen, Rehkitz, vergessene Kiste
    und einmalig das Herz in der Buche. Orte (Pilzkreis, Wurzelbaum, Buche) stehen immer da, forst.js macht den Platz frei. */
 const WUNDER=(()=>{
- const an=()=>typeof GAME!=='undefined'&&!!GAME.admin,PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},rr=(a,b)=>a+Math.random()*(b-a);
+ const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},rr=(a,b)=>a+Math.random()*(b-a);
  // [x, z, Radius zum Freihalten, Sicht nach vorn, so weit weg bleibt die Figur stehen]
  const ORT={ring:[212.8,9.4,3,7,2.9],kiste:[228.2,2.6,3,8,2.6],herz:[213.4,-10.4,2.6,8,2]},KI=[1.35,1.7];
  let K=null,D=null,C=null,gebaut=false,GL=null,KIS=null,WU=null,LI=null,uhr=0,lauf=null,FL=[];
@@ -6770,7 +6847,7 @@ const WUNDER=(()=>{
  const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_s=new THREE.Vector3(),_q=new THREE.Quaternion(),_z=new THREE.Vector3(0,0,1);
  // Wo glitzert es gerade?
  function stelle(){const s=st(),L=[];if(!s||!GL)return L;if(!s.herz)L.push([ORT.herz[0],1.95,ORT.herz[1]+.85,.62,.5,.15]);if(s.art==='ring')L.push([ORT.ring[0],.55,ORT.ring[1],1.9,.35,1.7]);if(s.art==='kiste'&&KIS.auf<.1)L.push([KIS.G.position.x,.85,KIS.G.position.z+.2,.7,.4,.45]);if(s.art==='kitz'&&tier('kitz')&&!lauf){const T=tier('kitz');L.push([T.x,.75*T.s,T.z,.5,.45,.5])}return L}
- function update(dt){if(!gebaut||!an())return;if(!GL){if(!K.W||!K.W.addPickable||!FORST._dbg.TI.kitz)return;teile()}uhr+=dt;const da=(K.W.area||'hof')==='wald',s=st();if(!s)return;takt();if(da&&!s.ges.wald&&CHARS.avatarPos().area==='wald'&&!(typeof UI.busy==='function'&&UI.busy()))GAME.wunderSagt('wald');
+ function update(dt){if(!gebaut)return;if(!GL){if(!K.W||!K.W.addPickable||!FORST._dbg.TI.kitz)return;teile()}uhr+=dt;const da=(K.W.area||'hof')==='wald',s=st();if(!s)return;takt();if(da&&!s.ges.wald&&CHARS.avatarPos().area==='wald'&&!(typeof UI.busy==='function'&&UI.busy()))GAME.wunderSagt('wald');
   const L=da?stelle():[],cam=K.W.camera.quaternion;let n=0;for(const[x,y,z,a,b,c]of L)for(let i=0;i<8&&n<26;i++){const t=(uhr*.62+i*.377)%1,k=Math.sin(t*PI),e=Math.floor(uhr*.62+i*.377)*12.9+i*78.2,u=Math.sin(e)*43758.5%1,v=Math.sin(e*1.7)*23421.6%1,w=Math.sin(e*2.3)*9741.3%1;_q.setFromAxisAngle(_z,uhr*.5+i).premultiply(cam);const g=(.13+.12*((i*5%8)/8))*k;GL.setMatrixAt(n++,_m.compose(_p.set(x+u*a,y+v*b+t*.18,z+w*c),_q,_s.set(g,g,g)))}
   GL.count=n;GL.visible=n>0;if(n)GL.instanceMatrix.needsUpdate=true;
   KIS.G.visible=s.art==='kiste'||KIS.s<1&&KIS.s>.02||!!(lauf&&lauf.art==='kiste');KIS.t.position.y=KIS.G.visible?.55:-20;KIS.t.updateMatrixWorld();KIS.G.scale.setScalar(KIS.s);KIS.de.rotation.x=-1.85*KIS.auf;
@@ -6781,7 +6858,7 @@ const WUNDER=(()=>{
  const ort=()=>{const p=CHARS.avatarPos();return p.area==='wald'?[p.x,p.z]:[999,999]};
  const frei=(x,z,u,v)=>{for(let i=1;i<9;i++)if(K.W.isBlocked('wald',mix(x,u,i/9),mix(z,v,i/9)))return false;return true};
  const hin=async(x,z,d,sicht)=>{const a=ort(),L=[];for(let i=0;i<16;i++){const w=i*TAU/16;L.push([x+Math.sin(w)*d,z+Math.cos(w)*d])}L.sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]));L.sort((p,q)=>(p[1]<z)-(q[1]<z));for(const p of L)if(!K.W.isBlocked('wald',p[0],p[1])&&(!sicht||frei(x,z,p[0],p[1]))){await CHARS.avatarGo('wald',p[0],p[1]);const n=ort();if(Math.hypot(n[0]-p[0],n[1]-p[1])<1.2)return true}return false};
- async function tipp(id){const a=id.slice(3),s=st();if(!an()||!s||lauf||(GAME.queue||[]).length||CHARS.beschaeftigt())return;const o=ORT[a];
+ async function tipp(id){const a=id.slice(3),s=st();if(!s||lauf||(GAME.queue||[]).length||CHARS.beschaeftigt())return;const o=ORT[a];
   if(a==='herz'){if(s.herz){GAME.wunderHerzen(o[0],2.6,o[1]+.9);laut('pop');return}if(!await start('herz',o))return;await CHARS.avatarDo('schauen',1.6,{yaw:blick(o[0],o[1])});GAME.wunderHerzen(o[0],2.6,o[1]+.9);GAME.wunderFund('herz',[o[0],2.4,o[1]+.9]);lauf=null;return}
   if(a!==s.art)return;
   if(a==='ring'){if(!await start('ring',o))return;lauf.t=.01;laut('stern');CHARS.avatarDo('schauen',3.4,{yaw:blick(o[0],o[1])});await warte(2300);GAME.wunderFund('ring',[o[0],1.4,o[1]]);await warte(2700);lauf=null}
@@ -6790,25 +6867,25 @@ const WUNDER=(()=>{
  async function start(art,o){lauf={art,t:0};if(!await hin(o[0],o[1],o[4])){lauf=null;return false}return true}
  const fahr=(sek,f)=>new Promise(r=>{let t0=0;const g=n=>{if(!t0)t0=n;const u=Math.min(1,(n-t0)/1000/sek);f(u);u<1?requestAnimationFrame(g):r()};requestAnimationFrame(g)});
  // Rehkitz: Tippt man es an, bleibt die Figur ganz still stehen. Es kommt neugierig näher, schnuppert und springt zurück zur Ricke
- async function kitz(){const s=st(),T=tier('kitz');if(!an()||!s||s.art!=='kitz'||lauf||!T||(GAME.queue||[]).length||CHARS.beschaeftigt())return false;const a=ort();if(Math.hypot(a[0]-T.x,a[1]-T.z)>7.5||!frei(T.x,T.z,a[0],a[1])){lauf={art:'kitz',t:0};T.zahm=1;T.st='schau';T.t=0;T.dau=99;await hin(T.x,T.z,5,1)}else lauf={art:'kitz',t:0};
+ async function kitz(){const s=st(),T=tier('kitz');if(!s||s.art!=='kitz'||lauf||!T||(GAME.queue||[]).length||CHARS.beschaeftigt())return false;const a=ort();if(Math.hypot(a[0]-T.x,a[1]-T.z)>7.5||!frei(T.x,T.z,a[0],a[1])){lauf={art:'kitz',t:0};T.zahm=1;T.st='schau';T.t=0;T.dau=99;await hin(T.x,T.z,5,1)}else lauf={art:'kitz',t:0};
   T.zahm=1;const p=ort(),w=Math.atan2(T.x-p[0],T.z-p[1]);CHARS.avatarDo('schauen',9,{yaw:w});T.st='schau';T.t=0;T.dau=99;await warte(900);
   for(const d of[2.9,1.35]){T.tx=p[0]+Math.sin(w)*d;T.tz=p[1]+Math.cos(w)*d;T.fr=T.nach=null;T.st='geh';T.t=0;for(let i=0;i<60&&T.st==='geh';i++)await warte(100);T.st='schau';T.t=0;T.dau=99;await warte(d>2?700:500)}
   GAME.wunderHerzen(T.x,1.2,T.z);laut('pop');await warte(900);GAME.wunderFund('kitz',[T.x,1.3,T.z]);await warte(1500);const M=tier('reh');T.zahm=0;if(M){T.tx=M.x+.9;T.tz=M.z+.7;T.hz=M.hz;T.st='flieh';T.t=0}lauf=null;return true}
- return{an,bau,update,tipp,kitz,zeig,_dbg:{ORT,get lauf(){return lauf},get KIS(){return KIS},st}}})();
+ return{bau,update,tipp,kitz,zeig,_dbg:{ORT,get lauf(){return lauf},get KIS(){return KIS},st}}})();
 
 /* ==== src/gross.js ==== */
-/* ===== GROSS: Die Großlieferung (nur im Testhof, bis Bastian es abnimmt) =====
+/* ===== GROSS: Die Großlieferung =====
    Unten an der Landstraße steht eine verfallene Ladestelle. Ist sie repariert, hält dort Hinnerk vom Landhandel mit Trecker und Anhänger, also vor dem Hof und nicht darauf.
    Auf dem Anhänger stehen neun leere Kisten. Jede volle Kiste bringt sofort Taler und Erfahrung, alle neun zusammen dazu eine Zugabe. Regeln: game.js (gross…), Fenster: ui.js (WINS.gross). */
 const GROSS=(()=>{
- const an=()=>typeof GAME!=='undefined'&&!!GAME.admin,PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+ const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const HALT=16.6,BZ=37.5,HER=15,WEG=20,HOLZ=[1.35,1.2,1],HELL=[1.12,1.02,.86];
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let K=null,C=null,D=null,V=null,uhr=0,tuck=0;
  const VOR=4.6;   // Sekunden zwischen „er fährt“ und dem Anrollen: so lange braucht Hinnerk vom Anhänger bis auf den Sitz
 
  /* ---------- HALTEBUCHT ---------- */
- const frei=(x,z)=>an()&&x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
+ const frei=(x,z)=>x>9&&x<32&&z>33&&z<49;   // hier steht kein Alleebaum, damit man den Anhänger sieht
  function bau(k){K=k;C=k.C;D=k.A.hof;const B=D.base;D.extraPaths.push({pts:[[14.4,37.7],[27.4,37.7]],w:4,amt:1});K.blockR(D,20,37.2,14.6,2.9);
   schild()}
  // Schild im Giebel, nur an der fertigen Ladestelle
@@ -6954,7 +7031,7 @@ const GROSS=(()=>{
  const faehrt=()=>!!jetzt.f,steht=()=>jetzt.x!=null&&!jetzt.f;
  // Wer auf der Straße unterwegs ist, weicht auf den Grünstreifen aus
  const spurZ=x=>jetzt.x!=null&&(jetzt.f||HI.m==='geh'||HI.m==='heim')&&Math.abs(x-jetzt.x-2)<13?45:0;
- function update(dt){if(!K||!an()||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
+ function update(dt){if(!K||!GAME.gross)return;const da=(K.W.area||'hof')==='hof';const L=lage();jetzt=L||{x:null,f:0};if(!da){HI.m='neu';ladenAus();return}if(SCH)SCH.visible=GAME.ladeSt()==='ok';kran(dt);if(!V){if(!K.W.addPickable||!L)return;teile()}
   uhr+=dt;const x=jetzt.x;V.G.visible=V.A.visible=x!=null;rauchLauf(dt);if(x==null){CHARS.hinnerk(null,dt);HI.m='neu';ladenAus();V.x0=null;V.ok=null;return}
   const e=.05,z=spur(x),n=Math.hypot(e*2,spur(x-e)-spur(x+e)),dx=-e*2/n,dz=(spur(x-e)-spur(x+e))/n,hx=x-dx*1.2,hz=z-dz*1.2;let qx=x+4.7-hx,qz=spur(x+4.7)-hz;const q=Math.hypot(qx,qz);qx/=q;qz/=q;const start=jetzt.s.st==='weg'&&(Date.now()-jetzt.s.ab)/1000>VOR-1.1,rue=jetzt.f||start?.012*Math.sin(uhr*31)*(jetzt.f?1:1.7):0;
   // Bremsen und Anfahren: Der Trecker nickt, der Anhänger schiebt nach, dazu Hupe und Rauch
@@ -6968,7 +7045,7 @@ const GROSS=(()=>{
   KI.forEach((c,i)=>{const w=V.W[i],k=oben(i,c)?c.k:null;if(w.k!==k){for(const m of w.o.children.slice()){w.o.remove(m);m.geometry.dispose()}w.k=k;w.s=0;if(k){const b=new K.Bd();inhalt(b,k);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};w.o.add(m)}}if(k&&w.s<1){w.s=Math.min(1,w.s+dt*2.6);const u=w.s,g=u<1?1+Math.sin(u*PI*2.2)*.28*(1-u):1;w.o.scale.set(1+(1-g)*.3,Math.max(.05,g*sst(0,.3,u)),1+(1-g)*.3)}});
   if(jetzt.f){if((tuck-=dt)<0&&K.W._dbg&&Math.hypot(K.W._dbg.CAM.cx-x,K.W._dbg.CAM.cz-z)<34){tuck=.2;laut('tuck');rauch(x+dx*.95,2.5,z+dz*.95,-dx,-dz)}CHARS.ausWeg(x,z,2.2);CHARS.ausWeg(V.A.position.x,V.A.position.z,2.4)}}
  const ort=()=>V&&V.A.visible?[V.A.position.x,2.75,V.A.position.z]:null;
- return{an,frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();
+ return{frei,bau,haus,update,ort,faehrt,steht,spurZ,_dbg:{get V(){return V},lage,HALT,HER,WEG,VOR,HI,LAD,get SEIL(){return SEIL}}}})();
 
 /* ==== src/forst.js ==== */
 /* ===== FORST: der Wald (am 23.12.2026 abgenommen) =====
@@ -7119,7 +7196,7 @@ const FORST=(()=>{
  function bau(k,vor){kit(k);if(vor)return;const s0=K.seedN,B=D.base;D.forst=true;K.seed(2212);
   platz(208,-24,4.6,10,4.6);platz(EI.x,EI.z,3.2,8,3.2);platz(FB.x-1.2,FB.z,2.6,8.5,3.4);platz(KR.x,KR.z,2.4,8.5,3);platz(235.4,17.6,2.6,8.5,3);platz(AM.x,AM.z,1.6,7,2);platz(234,30,2.4,6,2);platz(224.6,-8.6,1.6,8,2.4);platz(213.6,-26.2,1.4,4,1.4);for(const[x,z,r]of HEIM)raus(p=>Math.hypot(p.x-x,p.z-z)<r*.8);
   const fest=(x,z,r)=>K.blockC(D,x,z,r),erde=(x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),ao=(x,z,r,amt=.45)=>D.aoC.push({x,z,r,amt});
-  if(WUNDER.an())WUNDER.bau(k,{platz,fest,erde,ao,fliegenpilz,steinpilz,schwaemmchen,moos,konsole,rohr});
+  WUNDER.bau(k,{platz,fest,erde,ao,fliegenpilz,steinpilz,schwaemmchen,moos,konsole,rohr});
   K.jahr(D,b=>{b.sub(EI.x,0,EI.z,0,alteEiche);b.sub(FB.x,0,FB.z,.12,wurfBaum);b.sub(KR.x,0,KR.z,.18,krippe);b.sub(235.4,0,17.6,-.45,polter);b.sub(AM.x,0,AM.z,0,ameisen)});
   // Krone der Eiche: Laub der Waldbäume, dreimal versetzt auf die Äste gesetzt
   (D.packBeere||(D.packBeere=[])).push(...KRONE.map(([x,y,z,q,sy,ry])=>({x:EI.x+x,y,z:EI.z+z,s:q,sy,ry,k:'krone',fix:1})));
@@ -10202,14 +10279,14 @@ const FUTTER=(()=>{
  function tick(o,s,t,n,mx,ev,ch){satt(o,s);if(s.sn==null)s.sn=n;if(n>s.sn){if(s.satt<=0){s.acc=0;s.last=t}s.satt=Math.min(mx,s.satt+(n-s.sn)*c.TY(o).perAnimal)}s.sn=n;if(s.ready>=mx){s.ready=mx;s.satt=0}if(s.satt<=0){s.satt=0;s.acc=0;s.last=t;return}
   s.acc+=c.dayMs(s.last,t);s.last=t;while(s.acc>=ev&&s.satt>0){const m=Math.min(n,s.satt);s.satt-=m;if(!ch||Math.random()<ch)s.ready=Math.min(mx,s.ready+m);s.acc-=ev}
   if(s.satt<=0||s.ready>=mx){s.satt=0;s.acc=0;if(s.ready<1)s.ready=1}}   // jede Runde bringt wenigstens ein Stück, auch beim Trüffelsuchen
- /* EIN TROG FÜR ALLE (Testhof, 24.12.2026): Im Trog ist Platz für einen Sack je Tier. Jeder Sack gibt immer gleich viel (perAnimal), egal wie viele Tiere davon fressen.
+ /* EIN TROG FÜR ALLE: Im Trog ist Platz für einen Sack je Tier. Jeder Sack gibt immer gleich viel (perAnimal), egal wie viele Tiere davon fressen.
     Nachfüllen geht jederzeit, solange Platz ist: liegt schon Futter drin oder wartet noch Fertiges, passt entsprechend weniger hinein. Eine laufende Runde fängt dabei nicht von vorn an. */
- const einTrog=()=>!!(c.trog&&c.trog()),per=o=>c.TY(o).perAnimal,platz=(o,s)=>Math.max(0,Math.floor((c.tierMax(o)-Math.max(0,s.ready|0)-Math.max(0,satt(o,s)))/per(o)+1e-9));
- const offen=(o,s)=>einTrog()?tierDa(o)&&o.state==='ok'&&!c.locked(o)&&!s.up&&c.tierN(o)>0&&platz(o,s)>0:hunger(o,s);
+ const per=o=>c.TY(o).perAnimal,platz=(o,s)=>Math.max(0,Math.floor((c.tierMax(o)-Math.max(0,s.ready|0)-Math.max(0,satt(o,s)))/per(o)+1e-9));
+ const offen=(o,s)=>tierDa(o)&&o.state==='ok'&&!c.locked(o)&&!s.up&&c.tierN(o)>0&&platz(o,s)>0;
  const saeckeT=n=>n===1?'1 Sack':n+' Säcke';
  // zweiter Knopf neben „Speck holen“ und Co.
- function dazu(o,s){if(!einTrog()||!offen(o,s))return[];const k=SORTE[o.type],p=platz(o,s),h=c.have(k),m=h>0?Math.min(p,h):p;return[{key:'fuettern',label:saeckeT(m)+' nachfüllen',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}]}
- function view(o,v,s,t){if(tierDa(o)){v.hungrig=hunger(o,s);if(einTrog())v.trog=c.tierN(o)?Math.min(1,Math.ceil(Math.max(0,satt(o,s))/per(o))/c.tierN(o)):0;return}
+ function dazu(o,s){if(!offen(o,s))return[];const k=SORTE[o.type],p=platz(o,s),h=c.have(k),m=h>0?Math.min(p,h):p;return[{key:'fuettern',label:saeckeT(m)+' nachfüllen',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}]}
+ function view(o,v,s,t){if(tierDa(o)){v.hungrig=hunger(o,s);v.trog=c.tierN(o)?Math.min(1,Math.ceil(Math.max(0,satt(o,s))/per(o))/c.tierN(o)):0;return}
   if(o.type!=='futtermuehle')return;o.h=HOEHE[s.stars||1];/* danach richten sich Symbol und Antippen */const st=o.state==='ok'?c.ovenState(o,t):'frei';v.busy=st==='backt';v.ready=st==='fertig';v.recipe=s.rec||null;v.locked=c.locked(o);v.lv=o.lv||1;
   const r=DATA.futter[s.rec];v.out=r?ertrag(o,r):0;v.progress=r?Math.floor(cl(1-c.ofenRest(o,t)/(r.time*1000*c.TY(o).mul[s.stars-1]),0,1)*40)/40:0}
  function marker(o,s,t){if(o.type==='futtermuehle'){const st=c.ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:s.rec};if(s.up)return undefined;return st==='backt'?{icon:'uhr',text:c.fmt(c.ofenRest(o,t)/1000),ready:false,item:s.rec}:null}
@@ -10218,14 +10295,14 @@ const FUTTER=(()=>{
  const kann=k=>GAME.objects().some(q=>q.type==='futtermuehle'&&S().obj[q.id]&&stufe(q)>=DATA.futter[k].st);
  function actions(o,s){if(o.type==='futtermuehle'){const r=DATA.futter[s.rec];if(r)return[{key:'saecke',label:'Säcke abholen',job:r.name+' abholen',kind:'saecke',anim:'sammeln',sec:1.6,energy:0,item:r.item,n:ertrag(o,r),icon:r.item,rec:s.rec}];
    return Object.keys(DATA.futter).map(k=>{const q=DATA.futter[k];return{key:'mahlen:'+k,label:q.name,job:q.name+' mahlen',kind:'mahlen',anim:'backen',sec:2.2,energy:1,item:q.item,n:0,icon:k,rec:k,items:zutat(o,q),out:ertrag(o,q)}})}
-  if(!tierDa(o)||!hunger(o,s))return null;const k=SORTE[o.type],n=c.tierN(o),h=c.have(k),m=h>0?Math.min(n,h):n,L=[{key:'fuettern',label:einTrog()?saeckeT(m)+' füttern':m<n?`${m} von ${n} füttern`:'Füttern',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}];
+  if(!tierDa(o)||!hunger(o,s))return null;const k=SORTE[o.type],n=c.tierN(o),h=c.have(k),m=h>0?Math.min(n,h):n,L=[{key:'fuettern',label:saeckeT(m)+' füttern',job:c.TY(o).animal+' füttern',kind:'fuettern',anim:'saeen',sec:2,energy:0,n:0,icon:k,items:{[k]:m}}];
   if(h<n)L.push({key:'zurmuehle',label:c.muehle()?kann(k)?'Zur Futtermühle':'Futtermühle ausbauen':'Futtermühle bauen',panel:'muehle'});return L}
- function check(j,o,s,t){if(j.kind==='fuettern'){const k=SORTE[o.type];if(!offen(o,s))return einTrog()?{ok:false,msg:'Der Trog ist noch voll.',why:'Trog ist voll'}:{ok:false,msg:'Die Tiere sind noch satt.',why:'Noch satt'};if(!c.isDay(t))return{ok:false,msg:`Die ${c.TY(o).animal} schlafen. Füttern kannst du ab 6 Uhr.`,why:'Schlafen, ab 6 Uhr'};if(c.have(k)<1)return{ok:false,msg:`Du hast kein ${DATA.items[k].name} mehr. In der Futtermühle machst du neues.`,why:'Kein Futter da'}}
+ function check(j,o,s,t){if(j.kind==='fuettern'){const k=SORTE[o.type];if(!offen(o,s))return{ok:false,msg:'Der Trog ist noch voll.',why:'Trog ist voll'};if(!c.isDay(t))return{ok:false,msg:`Die ${c.TY(o).animal} schlafen. Füttern kannst du ab 6 Uhr.`,why:'Schlafen, ab 6 Uhr'};if(c.have(k)<1)return{ok:false,msg:`Du hast kein ${DATA.items[k].name} mehr. In der Futtermühle machst du neues.`,why:'Kein Futter da'}}
   if(j.kind==='mahlen'){const r=DATA.futter[j.rec];if(s.up)return{ok:false,msg:'Die Futtermühle wird gerade ausgebaut. Danach mahlt sie wieder.',why:'Wird ausgebaut'};if(s.rec)return{ok:false,msg:'In der Mühle ist schon etwas.',why:'Mühle belegt'};if(stufe(o)<r.st)return{ok:false,msg:`${r.name} kannst du mahlen, sobald die Futtermühle Stufe ${r.st} hat.`,why:'Ab Stufe '+r.st};const m=c.missing(zutat(o,r));if(m)return{ok:false,msg:'Dir fehlen noch '+c.list(m)+'.',why:'Es fehlt '+c.list(m)}}
   if(j.kind==='saecke'&&c.ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};return null}
  // Was die Aufgabe kostet. Geht das Spiel mittendrin zu, legt game.js es beim Laden zurück (S.vor)
- function einsatz(j,o){if(j.kind==='mahlen')return{...zutat(o,DATA.futter[j.rec])};if(j.kind==='fuettern'){const k=SORTE[o.type];j.fn=Math.max(1,Math.min(einTrog()?platz(o,S().obj[o.id]):c.tierN(o),c.have(k)));return{[k]:j.fn}}return null}
- function book(j,o,s,t){if(j.kind==='fuettern'){const T=c.TY(o);const rest=einTrog()?Math.max(0,satt(o,s)):0;s.satt=rest+Math.max(1,j.fn||c.tierN(o))*T.perAnimal;if(!rest){s.acc=0;s.last=t}s.fg=t;c.count('fuettern',1);c.float(o.id,'Mahlzeit!',SORTE[o.type]);if(!rest)c.addXp(1,o.id);if(!FR[o.id])frissLos(o.id,1.2);return true}
+ function einsatz(j,o){if(j.kind==='mahlen')return{...zutat(o,DATA.futter[j.rec])};if(j.kind==='fuettern'){const k=SORTE[o.type];j.fn=Math.max(1,Math.min(platz(o,S().obj[o.id]),c.have(k)));return{[k]:j.fn}}return null}
+ function book(j,o,s,t){if(j.kind==='fuettern'){const T=c.TY(o);const rest=Math.max(0,satt(o,s));s.satt=rest+Math.max(1,j.fn||c.tierN(o))*T.perAnimal;if(!rest){s.acc=0;s.last=t}s.fg=t;c.count('fuettern',1);c.float(o.id,'Mahlzeit!',SORTE[o.type]);if(!rest)c.addXp(1,o.id);if(!FR[o.id])frissLos(o.id,1.2);return true}
   if(j.kind==='mahlen'){const r=DATA.futter[j.rec];s.rec=j.rec;s.end=t+r.time*1000*c.TY(o).mul[s.stars-1];c.float(o.id,'In der Mühle',r.item);return true}
   if(j.kind==='saecke'){const r=DATA.futter[s.rec];if(!r)return true;const n=Math.min(ertrag(o,r),c.free());s.rec=null;s.end=0;s.n++;c.count('mahlen',1);if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.addXp(r.xp,o.id);return true}return false}
  const HT={huehner:'Die Hühner haben Hunger und warten auf ihre Körner.',kuehe:'Die Kühe haben Hunger. Der Trog ist leer.',schweine:'Die Bentheimer haben Hunger und stupsen gegen den Trog.',trueffel:'Mit leerem Bauch sucht hier niemand Trüffel. Die Schweine haben Hunger.'},
@@ -10237,10 +10314,9 @@ const FUTTER=(()=>{
     else{const r=DATA.futter[s.rec],tot=r.time*1000*c.TY(o).mul[s.stars-1],l=c.ofenRest(o,t);if(st==='fertig')k.status=r.ready+' Die Säcke stehen vor der Mühle.';else{k.status=r.busy+', noch '+c.fmt(l/1000);k.left=Math.ceil(l/1000);k.progress=1-l/tot}}
     {const st=stufe(o),A=Object.keys(DATA.futter);k.vorrat=A.filter(q=>st>=DATA.futter[q].st||c.have(q)).map(q=>[q,c.have(q)]);k.gesperrt=A.filter(q=>st<DATA.futter[q].st).map(q=>[q,DATA.futter[q].name,'Ab Stufe '+DATA.futter[q].st])}if(s.up)k.status='Wird gerade ausgebaut. '+(s.rec?st==='fertig'?'Die fertigen Säcke kannst du noch abholen.':'So lange steht das Mahlwerk still.':'So lange steht die Mühle still.');return}
   if(!tierDa(o)||c.locked(o)||!c.tierN(o)||s.up)return;const n=c.tierN(o),q=SORTE[o.type],h=c.have(q);
-  if(einTrog()){const l=Math.max(0,satt(o,s));k.trog={k:q,voll:Math.min(n,Math.ceil(l/per(o))),max:n,item:c.TY(o).item,je:per(o),wort:o.type==='huehner'?'Im Futterkasten':'Im Trog'}}
-  if(hunger(o,s)){k.hungrig=true;k.left=k.progress=null;if(!c.isDay(t)){k.status='Die Tiere schlafen. Morgens ab 6 Uhr haben sie Hunger.';return}if(einTrog()){k.status=HT[o.type]+(h>=n?'':h?` Du hast erst ${saeckeT(h)}. Mehr kannst du jederzeit nachfüllen.`:` Es fehlt ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*per(o)};return}
-   k.status=HT[o.type]+(h>=n?'':h?` Dein Futter reicht für ${h} von ${n}.`:` Es fehlt ${n===1?'ein Sack':n+' Säcke'} ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*c.TY(o).perAnimal};return}
-  if(satt(o,s)<=0){k.left=k.progress=null;if(s.ready<c.tierMax(o))k.status=k.status.replace(/!$/,'')+(/[.!]$/.test(k.status)?'':'.')+(einTrog()?' Der Trog ist leer.':' Danach haben die Tiere wieder Hunger.')}
+  {const l=Math.max(0,satt(o,s));k.trog={k:q,voll:Math.min(n,Math.ceil(l/per(o))),max:n,item:c.TY(o).item,je:per(o),wort:o.type==='huehner'?'Im Futterkasten':'Im Trog'}}
+  if(hunger(o,s)){k.hungrig=true;k.left=k.progress=null;if(!c.isDay(t)){k.status='Die Tiere schlafen. Morgens ab 6 Uhr haben sie Hunger.';return}k.status=HT[o.type]+(h>=n?'':h?` Du hast erst ${saeckeT(h)}. Mehr kannst du jederzeit nachfüllen.`:` Es fehlt ${DATA.items[q].name}.`);k.get={[c.TY(o).item]:Math.min(n,h||n)*per(o)};return}
+  if(satt(o,s)<=0){k.left=k.progress=null;if(s.ready<c.tierMax(o))k.status=k.status.replace(/!$/,'')+(/[.!]$/.test(k.status)?'':'.')+' Der Trog ist leer.'}
   else if(s.ready<1&&c.isDay(t)&&t-(s.fg||0)<12000)k.status=FT[o.type]}
  // Testhof: Vorrat auffüllen, alle Tiere hungrig machen
  function auffuellen(n=99){for(const k in DATA.futter){const h=c.have(k);if(h<n)c.give({[k]:n-h})}for(const k of['weizen','moehre','kartoffel','haselnuss','apfel']){const h=c.have(k);if(h<n)c.give({[k]:n-h})}}
@@ -11200,7 +11276,7 @@ const GAME=(()=>{
   if(!a.b){a.b={};const m=lies();for(const i in m)m[i].st='ok';a.b.n=m;if(k==='w')setz(null,'ruine')}else if(a.k!==k){a.b[a.k]=lies();setz(a.b[k],k==='w'?'ruine':'ok')}
   a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
   return s}
- function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o===LADE?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o.type==='ladestelle'?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
  function adminFill(){if(!ADMIN||!S)return;S.coins=999999;if(DATA.ausbauNeu)for(const k of['holz','stein'])if((S.inv[k]||0)<60)S.inv[k]=99;S.energy=eMax();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
@@ -11228,7 +11304,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu)return;T.neu=1;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task&&!STORY.scenes.some(s=>s.id===T.task.scene))T.task=null}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;if(ADMIN)ladeBau();/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);shopInit();FUTTER.spiel({S:()=>S,trog:()=>ADMIN,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
@@ -11442,7 +11518,7 @@ const GAME=(()=>{
   if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(t,false);
   toast(`${title(o)}: jetzt Stufe ${s.stars}!`);float(o.id,'★'+s.stars,'stern');emit('ausbau',{id:o.id,fertig:true});addXp(DATA.upXp?DATA.upXp(T.up[s.stars-2].taler):5*s.stars,o.id);if(o.id==='lager')emit('inv');if(o.id==='haus')emit('energy');refresh(o.id,false);markDirty();save()}
 
- /* ---------- ÜBERRASCHUNGEN IM GEISTERHOLZ (Ablauf und Bilder: wunder.js; erst im Testhof) ----------
+ /* ---------- ÜBERRASCHUNGEN IM GEISTERHOLZ (Ablauf und Bilder: wunder.js) ----------
    S.wunder={art, nr, zeit, herz, n, ges}. ges = was Heinz schon erklärt hat. */
 const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert, geh ruhig hin und tipp drauf.','Mal liegt da was, mal guckt dich einer an. Is die Überraschung vorbei, dauert et was, dann glitzert et woanders.'],
  ring:['Ah, du warst am Pilzkreis! Meine Oma hat gesacht, da tanzen nachts die Glühwürmchen, bis et hell wird.','Die Pilze, die sie dir dalassen, kannste ruhig mitnehmen.'],
@@ -11451,7 +11527,8 @@ const WUSAGT={wald:['Dat Geisterholz hat seine Launen. Wenn et irgendwo glitzert
  herz:['H und Ä? Tja … wer dat wohl gewesen is. Keine Ahnung.','Un jetz guck nich so. Ich muss auch los, ich hol noch Brötchen.']};
 /* Was in der vergessenen Kiste liegt: Werkzeug und Steine, keine Taler, Diamanten oder Trüffel (Wünsche vom 24.12.2026). [w = wie oft, n = von bis]. Geschenke kommen auch bei voller Scheune an */
 const KISTE=[{ware:'stein',n:[4,7],w:3},{zeug:'axt',n:[2,2],w:2},{zeug:'saege',n:[1,2],w:3},{zeug:'spitzhacke',n:[1,2],w:3},{zeug:'schaufel',n:[1,1],w:2}];
-const wunder=()=>{if(!S||!ADMIN)return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&ADMIN&&S.wunder&&S.wunder.kitz);
+// Erst ab Level 3, damit sie nicht in die Einführung platzen
+const wunder=()=>{if(!S||!ADMIN&&(S.tut||S.lv<3))return null;const w=S.wunder||(S.wunder={art:null,nr:0,zeit:0,herz:0,n:0,ges:{}});if(w.kitz==null)w.kitz=w.ges.kitz?1:0;return w},kitzDa=()=>!!(S&&S.wunder&&S.wunder.kitz);
 // Hofbuch (Seiten, Gewichte, Fenster: hofbuch.js; erst im Testhof)
 const buch=()=>S&&ADMIN?S.buch||(S.buch={auf:0,pech:{},e:{}}):null;
 function wunderSagt(k){const w=wunder();if(!w||w.ges[k])return;w.ges[k]=1;markDirty();emit('dialog',{who:'heinz',name:'Heinz',lines:WUSAGT[k]})}
@@ -11465,27 +11542,24 @@ function wunderFund(a,P){const w=wunder();if(!w)return;const zeig=(text,icon,h=0
  if(typeof HOFBUCH!=='undefined')HOFBUCH.fund(a);
  w.n++;count('wunder',1);markDirty();save();setTimeout(()=>wunderSagt(a),1900)}
 
-/* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js; erst im Testhof) ----------
+/* ---------- GROSSLIEFERUNG (Fahrzeug: gross.js). Hinnerk kommt, sobald die Ladestelle repariert ist ----------
    S.gross={st:'da'|'weg', an, bis, ab, nr, kisten:[{k,n,t,x,ok}], voll}. Drei Waren zu je drei Kisten. Jede Kiste zahlt etwas besser als das Brett, alle neun bringen eine Zugabe.
    Zeiten: GRZ. */
 const GRZ=()=>({bleibt:12*36e5,pause:4*36e5,schnell:36e5,fest:1e4,erst:2e4});   // Hinnerk wartet zwölf echte Stunden. Waren alle neun Kisten voll, ist er nach einer Stunde wieder da, sonst nach vier. fest = so lange lädt und feiert er noch
-// Die Ladestelle gibt es erst im Testhof
-const LADE={id:'ladestelle',type:'ladestelle',area:'hof',x:21,z:34.2,rot:0,w:9.2,d:2.8,h:4,stand:[14.4,34.6],lv:1,name:'Ladestelle',ruin:true};
-function ladeBau(){if(LAYOUT.byId.ladestelle)return;LAYOUT.objects.push(LADE);LAYOUT.byId.ladestelle=LADE;LAYOUT.frei.push({area:'hof',x0:15.4,x1:26.8,z0:31.6,z1:36,why:'Hier steht die Ladestelle.'})}
 const ladeSt=()=>(OBJ.ladestelle||{}).state||null,ladeOk=()=>ladeSt()==='ok';
 function grossNeu(g){const L=new Set();for(const f in DATA.orderWants)for(const k in DATA.orderWants[f])if(!['holz','stein','trueffel'].includes(k)&&avail(k))L.add(k);const W=[...L].sort(()=>Math.random()-.5).slice(0,3);if(!W.length)return false;while(W.length<3)W.push(W[W.length-1]);
  const wert=14+2.2*S.lv,K=[];for(let i=0;i<9;i++){const k=W[Math.floor(i/3)],p=(I(k).price[0]+I(k).price[1])/2,n=CORE.clamp(Math.round(wert/p*(.8+.2*(i%3))),2,24),r=reward({[k]:n});K.push({k,n,t:Math.round(r.coins*1.15),x:Math.round(r.xp*1.1),ok:0})}
  const n=Date.now();Object.assign(g,{st:'da',an:n,bis:n+GRZ().bleibt,kisten:K,nr:(g.nr||0)+1,voll:0});return true}
 const grossZug=g=>({t:Math.round(g.kisten.reduce((a,c)=>a+c.t,0)*.25),holz:3,stein:3,gems:1});
 function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+(g.voll?GRZ().schnell:GRZ().pause);markDirty()}
-function grossTick(){if(!S||!ADMIN||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
+function grossTick(){if(!S||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
  if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hinnerk vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
-const gross=()=>{if(!S||!ADMIN||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
-const grossGeht=()=>{const g=S&&S.gross;return!!(ADMIN&&ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
-function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!ADMIN||!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
+const gross=()=>{if(!S||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
+const grossGeht=()=>{const g=S&&S.gross;return!!(ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
+function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
  S.inv[c.k]-=c.n;c.ok=1;S.coins+=c.t;const P=typeof GROSS!=='undefined'&&GROSS.ort()||null;addXp(c.x,P);count('kiste',1);let voll=false;if(g.kisten.every(q=>q.ok)){voll=true;const z=grossZug(g);S.coins+=z.t;S.gems=(S.gems||0)+z.gems;give({holz:z.holz,stein:z.stein});g.voll=Date.now()+GRZ().fest;count('gross',1);emit('gems')}
  emit('coins');emit('inv');markDirty();save();return{ok:true,voll}}
-function grossLos(){const g=S&&S.gross;if(!ADMIN||!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
+function grossLos(){const g=S&&S.gross;if(!g||g.st!=='da')return{ok:false};grossWeg(g);save();return{ok:true}}
 function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
 
 /* ---------- VERLASSENER HOF: AUFRÄUMEN, WERKZEUG, FUNDE, NACHWACHSEN ---------- */
@@ -11739,7 +11813,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit||DATA.upTime[s.stars-1]||60,cost:u.taler,items:Object.assign({},u.items||{}),effect:u.eff,reqs,
    can:ok1&&S.coins>=u.taler,why:ok1?(S.coins>=u.taler?null:'Dir fehlen '+(u.taler-S.coins)+' Taler'):'Bedingungen fehlen'}}
  /* Restzeit eines laufenden Ausbaus für das Schild über dem Gebäude (Wunsch vom 24.12.2026), vorerst nur im Testhof. Neubau und Reparatur zeigen keins. */
- const bauRest=id=>{const s=ADMIN&&S&&S.obj[id];if(!s||!s.up)return null;const l=Math.max(0,(ADM_UP[id]||0)-Date.now())/1000;return{rest:l,teil:CORE.clamp(1-l/12,0,1)}};
+ // Restzeit für das Schild über dem Gebäude: Ausbau, Neubau und Reparatur, nie für Waren. In der Einführung wartet das Dach auf das Gespräch, da steht dann nichts
+ const bauRest=id=>{const s=S&&S.obj[id],o=s&&OBJ[id];if(!s||!o)return null;let a,b,t=now();if(s.up){if(ADMIN){t=Date.now();b=ADM_UP[id]||0;a=b-12000}else{a=s.ub;b=s.ue}}else if(o.state==='bau'){a=s.bs;b=s.be;if(S.tut&&!ADMIN&&b-t<4500)return null}else return null;
+  return{rest:Math.max(0,b-t)/1000,teil:CORE.clamp((t-a)/Math.max(1,b-a),0,1)}};
  const ADM_UP={};   // Testhof: Ausbau dauert immer 12 echte Sekunden, auch bei angehaltener Uhr
  // Der Ausbau ist eine Aufgabe. Die Figur hämmert zuerst, danach steht das Gerüst (los = es geht wirklich los)
  function upgrade(id,los){if(!S)return{ok:false};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
@@ -12552,7 +12628,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Größere Gehege: Steht ein alter Stall jetzt zu eng, rückt er auf den nächsten freien Platz
  // Größere Gebäude: Neben Speicher, Kotten und Angelsteg (und wo jetzt Trecker und Kisten stehen) wird Platz frei gemacht
  const FREI=[[13.5,18,-20.5,-13.8],[19.4,26.8,-13,-9]].concat(LAYOUT.frei.map(r=>[r.x0,r.x1,r.z0,r.z1])),inFrei=o=>o.area==='hof'&&FREI.some(r=>o.x+o.w/2>r[0]&&o.x-o.w/2<r[1]&&o.z+o.d/2>r[2]&&o.z-o.d/2<r[3]);
- function rueck(){if(S.fuss2&&S.platz5)return;const tier=!S.fuss2;S.fuss2=S.platz5=1;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
+ function rueck(){if(S.fuss2&&S.platz6)return;const tier=!S.fuss2;S.fuss2=S.platz6=1;delete S.platz5;const mv=[];for(const o of OBJS){if(!o.movable||!(tier&&TY(o).kind==='tier'||inFrei(o))||canPlace(o.id,o.x,o.z,o.rot).ok)continue;const f=findSpot(o.id,o.x,o.z,o.rot);if(!f)continue;const p=S.placed.find(q=>q.id===o.id);p.x=o.x=f.x;p.z=o.z=f.z;o.stand=standAt(o.type,o.x,o.z,o.rot);mv.push(o.id)}
   if(mv.length){emit('objs',{added:[],removed:[],moved:mv});toast(tier?'Die Gehege sind jetzt größer. Ein Stall ist dafür ein Stück gerückt.':'Die Gebäude brauchen jetzt mehr Platz. Auf dem Hof ist dafür etwas ein Stück gerückt.');markDirty();save()}}
  const dev={
   give(k,n){S.inv[k]=(S.inv[k]||0)+(n==null?10:n);if(S.inv[k]<=0)delete S.inv[k];emit('inv');markDirty();refreshAll(false)},
@@ -12585,11 +12661,11 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/rahmen.js ==== */
-/* ===== RAHMEN: Fenster und Karten sehen aus wie ihr Gebäude (nur im Testhof, bis Bastian sie abnimmt) =====
+/* ===== RAHMEN: Fenster und Karten sehen aus wie ihr Gebäude =====
    Jedes Gebäude hat ein Material für den Rand und einen Aufsatz oben (Markise, Dach, Strohdach …). Knöpfe und Inhalt bleiben, wie sie sind.
    Alles ist selbst gezeichnet (SVG) und wird erst beim ersten Öffnen in der passenden Breite gebaut. Aufruf: RAHMEN.um(element, name | null). Aussehen: ui.css (.sk). */
 const RAHMEN=(()=>{
- const O='#3a2130',N=(a,b=0)=>+a.toFixed(b),R=s=>()=>(s=(s*16807)%2147483647)/2147483647,an=()=>typeof GAME!=='undefined'&&!!GAME.admin;
+ const O='#3a2130',N=(a,b=0)=>+a.toFixed(b),R=s=>()=>(s=(s*16807)%2147483647)/2147483647;
  const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,svg=(w,h,i)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${i}</svg>`;
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
  const reihe=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -12645,11 +12721,11 @@ const RAHMEN=(()=>{
  const mat=k=>MA[k]||(MA[k]={m:uri(SK[k].m()),x:SK[k].inx?uri(SK[k].inx()):'none'});
  function ab(e,A){if(A&&A.t.parentNode)A.t.remove();if(A&&A.i.parentNode)A.i.remove();e.classList.remove('sk');for(const c of[...e.classList])if(c.startsWith('sk-'))e.classList.remove(c);for(const v of['--mat','--innen','--innenb','--sh'])e.style.removeProperty(v);DA.delete(e)}
  // Nach jedem Neuzeichnen aufrufen: Klassen und die beiden Teile werden nur ergänzt, gezeichnet wird bloß bei neuem Namen oder neuer Breite
- function um(e,k){let A=DA.get(e);if(!k||!SK[k]||!an()){if(A)ab(e,A);return}const s=SK[k];if(A&&A.k!==k){ab(e,A);A=null}e.classList.add('sk','sk-'+k);if(s.k)e.classList.add(s.k);
+ function um(e,k){let A=DA.get(e);if(!k||!SK[k]){if(A)ab(e,A);return}const s=SK[k];if(A&&A.k!==k){ab(e,A);A=null}e.classList.add('sk','sk-'+k);if(s.k)e.classList.add(s.k);
   if(!A){const M=mat(k),t=document.createElement('div'),i=document.createElement('i');t.className='sk-top';t.setAttribute('aria-hidden','true');i.className='sk-in';A={k,t,i,b:0};DA.set(e,A);e.style.setProperty('--mat',M.m);e.style.setProperty('--innen',s.in);e.style.setProperty('--innenb',M.x)}
   if(A.i.parentNode!==e||e.firstChild!==A.i){e.prepend(A.t);e.prepend(A.i)}
   const f=innerHeight<520?.6:1,b=Math.round(e.offsetWidth+14);if(b>60&&e.offsetWidth&&(b!==A.b||f!==A.f)){A.b=b;A.f=f;const W=Math.round(b/f);e.style.setProperty('--sh',Math.round(s.h*f)+'px');A.t.innerHTML=`<svg viewBox="0 0 ${W} ${s.h}">${s.top(W)}</svg>`}}
- return{um,an,namen:()=>Object.keys(SK),hat:k=>!!SK[k]}})();
+ return{um,namen:()=>Object.keys(SK),hat:k=>!!SK[k]}})();
 
 /* ==== src/hofbuch.js ==== */
 /* ===== HOFBUCH: Omas altes Haushaltsbuch (nur im Testhof, bis Bastian es abnimmt) =====
@@ -13047,7 +13123,7 @@ const UI=(()=>{
     Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
  const SYMJA=/^(hand|taler|auftrag|reden|pfote|warte|kiste)$/;
  const symZeigt=d=>d.icon==='warte'||d.ready&&SYMJA.test(d.icon);
- /* AUSBAU-SCHILD (Wunsch vom 24.12.2026): Uhr, Restzeit und Balken über dem Gebäude, nur solange der Ausbau läuft. Ist dort auch etwas fertig, steht die Sprechblase darüber. */
+ /* AUSBAU-SCHILD (Wunsch vom 24.12.2026): Uhr, Restzeit und Balken über dem Gebäude, solange dort gebaut, repariert oder ausgebaut wird. Nie für Waren. Ist dort auch etwas fertig, steht die Sprechblase darüber. */
  const BAUZ={icon:'bauzeit',text:null,ready:false};
  function bauSchild(m,z){if(!z){if(m.bz!==null){m.bz=null;m.b.hidden=true;m.c.hidden=false}return}m.c.hidden=m.d===BAUZ;const t=fmtT(Math.max(1,z.rest));if(m.bz!==t){m.bz=t;m.b.hidden=false;m.bt.textContent=t}m.bu.style.transform='scaleX('+z.teil.toFixed(3)+')'}
  const EDMK={icon:'move',text:null,ready:false},SEEN=new Set();
@@ -13102,23 +13178,23 @@ const UI=(()=>{
  /* WAREN FLIEGEN IN DIE SCHEUNE (Wunsch vom 24.12.2026): Was man einsammelt, springt heraus und fliegt wie die XP-Sterne zum Scheunen-Schild.
     Das Schild zählt erst hoch, wenn die Ware ankommt; dabei hüpft es. WF.offen = was noch unterwegs ist */
  const WF={offen:0,L:[],raf:0,combo:0,ct:0,v:null};
- /* NEUER WARENFLUG (Wunsch vom 24.12.2026, vorerst Testhof): große Waren mit Namen, die sich kaum drehen, mit Leuchtspur wie bei den Sternen und Aufblitzen an der Scheune */
- const WGROSS=()=>!!GAME.admin,warenName=(k,n)=>{const z=(DATA.zeug||{})[k];return z?n>1?z.many:z.name:itemName(k)};
+ /* Große Waren mit Namen, die sich kaum drehen, mit Leuchtspur wie bei den Sternen und Aufblitzen an der Scheune */
+ const warenName=(k,n)=>{const z=(DATA.zeug||{})[k];return z?n>1?z.many:z.name:itemName(k)};
  function warenFunke(x,y){const e=document.createElement('s');e.style.left=(x+(Math.random()-.5)*16).toFixed(0)+'px';e.style.top=(y+(Math.random()-.5)*16).toFixed(0)+'px';$('warenflug').appendChild(e);setTimeout(()=>e.remove(),520)}
  function warenBlitz(){const Z=scheuneZiel();if(!Z)return;const f=document.createElement('u');f.style.left=Z[0]+'px';f.style.top=Z[1]+'px';$('warenflug').appendChild(f);setTimeout(()=>f.remove(),420)}
  function warenFlug(d){const m=/^\+(\d+)/.exec(d.text||''),k=d.icon;if(!m||!(DATA.items[k]||(DATA.zeug||{})[k]))return false;
   const Z=scheuneZiel();if(!Z)return false;let x=innerWidth/2,y=innerHeight*.45;if(typeof d.x==='number'){const p=WORLD.project((WF.v||(WF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)-.2,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
-  if(WGROSS()){x=clamp(x,120,innerWidth-120);y=clamp(y,120,innerHeight-80)}
+  x=clamp(x,120,innerWidth-120);y=clamp(y,120,innerHeight-80);
   let box=$('warenflug');if(!box){box=document.createElement('div');box.id='warenflug';document.body.appendChild(box)}
-  const gr=WGROSS(),n=+m[1],s=Math.max(1,Math.min(gr?6:7,n)),t=now(),z=document.createElement('b');box.className=gr?'gross':'';z.className='wfz';z.textContent='+'+n+(gr?' '+warenName(k,n):'');z.style.left=(gr?clamp(x,90,innerWidth-90):x+34)+'px';z.style.top=(y+(gr?44:4))+'px';box.appendChild(z);setTimeout(()=>z.remove(),gr?1700:1200);
-  for(let i=0;i<s;i++){const e=document.createElement('i');e.innerHTML=ic(symFor(k));box.appendChild(e);const a=-Math.PI/2+(i-(s-1)/2)*(s>4?.55:.72)+(Math.random()-.5)*.25,r=gr?s===1?46:74+(i%2)*26:s===1?30:40+16*Math.random();
-   WF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.8,t:t+i*(gr?45:30),flug:gr?.95+i*.12:.5+i*.09,dau:gr?.8:.66+Math.random()*.1,dreh:(Math.random()-.5)*(gr?0:50),g:n/s,gr,ph:i*1.3,fu:0})}
+  const n=+m[1],s=Math.max(1,Math.min(6,n)),t=now(),z=document.createElement('b');z.className='wfz';z.textContent='+'+n+' '+warenName(k,n);z.style.left=x+'px';z.style.top=(y+44)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1700);
+  for(let i=0;i<s;i++){const e=document.createElement('i');e.innerHTML=ic(symFor(k));box.appendChild(e);const a=-Math.PI/2+(i-(s-1)/2)*(s>4?.55:.72)+(Math.random()-.5)*.25,r=s===1?46:74+(i%2)*26;
+   WF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.8,t:t+i*45,flug:.95+i*.12,dau:.8,g:n/s,ph:i*1.3,fu:0})}
   WF.offen+=n;if(!WF.raf)WF.raf=requestAnimationFrame(warenLauf);return true}
  function scheuneZiel(){const q=document.querySelector('#btn-cap .ic'),r=q&&q.getBoundingClientRect();return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null}
  function warenLauf(){const t=now(),Z=scheuneZiel()||[innerWidth-60,90];WF.L=WF.L.filter(s=>{const u=(t-s.t)/1000;if(u<0){s.e.style.opacity=0;return true}let x,y,k;
    if(u<s.flug){const v=Math.min(1,u/.3),w=1-Math.pow(1-v,3),f=Math.max(0,u-.3);x=s.x+(s.bx-s.x)*w;y=s.y+(s.by-s.y)*w-Math.abs(Math.sin(f*8))*5*Math.exp(-f*3);k=.3+.85*w+.22*Math.sin(v*Math.PI)}
-   else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.5*w;if(s.gr){k=1.15-.6*w*w;if(t-s.fu>55&&v<.92){s.fu=t;warenFunke(x,y)}}if(v>=1){s.e.remove();if(s.gr)warenBlitz();warenDa(s.g);return false}}
-   s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.gr?Math.sin(u*5+s.ph)*9:s.dreh*Math.min(1,u)).toFixed(1)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
+   else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.6*w*w;if(t-s.fu>55&&v<.92){s.fu=t;warenFunke(x,y)}if(v>=1){s.e.remove();warenBlitz();warenDa(s.g);return false}}
+   s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(Math.sin(u*5+s.ph)*9).toFixed(1)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
  function warenDa(g){WF.offen=Math.max(0,WF.offen-g);const n=now();WF.combo=n-WF.ct<450?WF.combo+1:0;WF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('tipp');const e=$('btn-cap');e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf');hudTick()}
  function onFloat(d){if(!d||!FL.length)return;if(warenFlug(d))return;const f=FL[flI++%FL.length];
   f.inn.innerHTML=(d.icon?icon(d.icon):'')+`<span>${esc(d.text??'')}</span>`;
@@ -13132,7 +13208,7 @@ const UI=(()=>{
   let x=innerWidth/2,y=innerHeight*.45;if(WN&&U.tx!=null){x=U.tx;y=U.ty}else if(typeof d.x==='number'){const p=WORLD.project((XF.v||(XF.v=new THREE.Vector3())).set(d.x,(d.y||1.5)+.3,d.z),PO);if(p){x=clamp(p.x,30,innerWidth-30);y=clamp(p.y,60,innerHeight-60)}}
   let box=$('xpflug');if(!box){box=document.createElement('div');box.id='xpflug';document.body.appendChild(box)}
   const k=Math.max(1,Math.min(10,Math.round(d.n))),t=now(),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const z=document.createElement('b');z.className=WGROSS()?'xpz gross':'xpz';z.innerHTML='+'+fmtN(d.n)+(WGROSS()?'<em>XP</em>':'');z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),WGROSS()?1500:1100);
+  const z=document.createElement('b');z.className='xpz';z.innerHTML='+'+fmtN(d.n)+'<em>XP</em>';z.style.left=x+'px';z.style.top=(y-34)+'px';box.appendChild(z);setTimeout(()=>z.remove(),1500);
   for(let i=0;i<k;i++){const e=document.createElement('i');e.innerHTML=ic('i-stern');box.appendChild(e);const a=-Math.PI/2+(i-(k-1)/2)*(k>6?.62:.8)+(Math.random()-.5)*.3,r=(k===1?26:34+20*Math.random())*(d.n>9?1.25:1);
    XF.L.push({e,x,y,bx:x+Math.cos(a)*r,by:y+Math.sin(a)*r*.85,t:t+i*(ruhig?0:26),flug:.36+i*.075,dau:.62+Math.random()*.1,dreh:(i%2?1:-1)*(200+Math.random()*160),g:d.n/k,s:(d.n>=10?1.12:1)*(.9+Math.random()*.25)})}
   XF.offen+=d.n;if(!XF.raf)XF.raf=requestAnimationFrame(xpLauf)}
@@ -13142,8 +13218,8 @@ const UI=(()=>{
    else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.55+v*v*v*.45,cx=(s.bx+Z[0])/2+(s.by-Z[1])*.22,cy=Math.min(s.by,Z[1]+40)+(s.by-Z[1])*.12;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.2-.45*w;if(v>=1){s.e.remove();xpDa(s.g,Z);return false}}
    s.e.style.opacity=op;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(s.dreh*Math.min(1,u*.9)).toFixed(0)}deg) scale(${(k*s.s).toFixed(3)})`;return true});
   XF.raf=XF.L.length?requestAnimationFrame(xpLauf):0}
- // Zähler an der Leiste: zählt mit jedem Stern hoch, bis alles angekommen ist, und bleibt dann noch kurz stehen (erst im Testhof)
- function xpZahl(g){const q=document.querySelector('.t-lv'),r=q&&q.getBoundingClientRect();if(!WGROSS()||!r||!r.width)return;let e=$('xpzahl');if(!e){e=document.createElement('b');e.id='xpzahl';document.body.appendChild(e)}
+ // Zähler an der Leiste: zählt mit jedem Stern hoch, bis alles angekommen ist, und bleibt dann noch kurz stehen
+ function xpZahl(g){const q=document.querySelector('.t-lv'),r=q&&q.getBoundingClientRect();if(!r||!r.width)return;let e=$('xpzahl');if(!e){e=document.createElement('b');e.id='xpzahl';document.body.appendChild(e)}
   XF.sum=(XF.zAn?XF.sum:0)+g;XF.zAn=1;e.innerHTML=ic('i-stern')+'+'+fmtN(Math.max(1,Math.round(XF.sum)))+' XP';const b=(document.querySelector('.t-lv .hx-b')||q).getBoundingClientRect();e.style.left=(b.right+9)+'px';e.style.top=(b.top+b.height/2)+'px';e.className='an';void e.offsetWidth;e.className='an hupf';clearTimeout(XF.zt);XF.zt=setTimeout(()=>{e.className='';XF.zAn=0},XF.offen>.01?4000:1700)}
  function xpDa(g,Z){const h=hud(),q=XF.zeig;XF.offen-=g;if(q){q.xp+=g;if(q.xp>=q.need-.001){q.xp-=q.need;if(q.lv<h.lv)q.lv++;q.need=h.need}}
   const n=now();XF.combo=n-XF.ct<450?XF.combo+1:0;XF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('xp',XF.combo);xpZahl(g);const e=document.querySelector('.t-lv');if(e){e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf')}
@@ -13730,7 +13806,7 @@ const UI=(()=>{
    (w==='gewitter'?'<path d="M262 66l-20 34h15l-10 30 34-42h-17l12-22z" fill="#ffd84a" stroke="#fff6cf" stroke-width="3" stroke-linejoin="round"/>':'')+(wol?wk(205,46,1.15)+wk(330,30,1.35)+wk(432,58,1)+(grau?wk(262,70,1.1)+wk(385,78,1.2):''):'')+(/regen|hagel|schnee|gewitter/.test(w)?Array.from({length:44},(_,k)=>{const x=150+k*53%330,y=70+k*29%84;return w==='regen'||w==='gewitter'?`<path d="M${x} ${y}l-4 11" stroke="#e4f3fc" stroke-width="2.2" stroke-linecap="round"/>`:w==='hagel'?(k%2?'':`<path d="M${x-7} ${y-17}l7 17" stroke="#e8f4fb" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M${x-4.5} ${y-2}l3-3.6 4.6.4 2 4-2.6 3.8-5 .2z" fill="#f2faff" stroke="#7fa3bd" stroke-width="1.2" stroke-linejoin="round"/>`):`<circle cx="${x}" cy="${y}" r="${w==='hagel'?3:2.4}" fill="#fff"/>`}).join(''):'')+
    `<path d="M0 146c60-20 130-16 200-6s170 8 280-10v60H0z" fill="${q[0]}"/>${baum(388,148,.95)}${baum(446,144,.75)}<g transform="translate(330 150)"><path d="M-24 6v-24L0-37l24 19V6z" fill="${N?'#3a2c3c':'#b9773f'}"/><path d="M-31-13L0-42l31 29-6 5L0-31-25-8z" fill="${win?'#f4f8fc':N?'#4c2430':'#b23a32'}"/><path d="M-6 6V-9H6V6z" fill="${N?'#2a1b26':'#6d3d1f'}"/><path d="M-18-13h8v8h-8zM10-13h8v8h-8z" fill="${N?'#ffd36b':'#fdf0cf'}"/></g><path d="M0 164c90-16 190-10 280-4s140 0 200-8v38H0z" fill="${q[1]}"/>`+
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text transform="translate(150 160) scale(${uwK()} 1)">${uhrz(tag?a:b)}</text><text transform="translate(450 160) scale(${uwK()} 1)">${uhrz(tag?b:a)}</text></g></svg>`}
- /* GROSSLIEFERUNG (Testhof): neun Kisten, jede zahlt sofort */
+ /* GROSSLIEFERUNG: neun Kisten, jede zahlt sofort */
  WINS.buch=(a,st)=>HOFBUCH.fenster(a,st);
  ACT.hbseite=d=>{HOFBUCH.gesehen(WN.st);WN.st.i=+d.i;WN.st.note=0;if(typeof LIFE!=='undefined')LIFE.play('wisch');renderWin(true)};
  WINS.gross=(a,st)=>{const g=G('gross');if(!g)return null;st.s=g.st;const inv=invMap(),voll=g.kisten.filter(c=>c.ok).length,alle=voll===9,zug=g.zug,kopf={title:'Großlieferung',icon:ic('i-kiste'),cls:'mid'};

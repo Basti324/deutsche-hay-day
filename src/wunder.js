@@ -1,8 +1,8 @@
-/* ===== WUNDER: Überraschungen im Geisterholz (nur im Testhof, bis Bastian es abnimmt) =====
+/* ===== WUNDER: Überraschungen im Geisterholz =====
    Vier Orte im Wald, an denen ab und zu etwas Besonderes passiert. Man erkennt es nur am Glitzern: Pilzring mit Glühwürmchen, Rehkitz, vergessene Kiste
    und einmalig das Herz in der Buche. Orte (Pilzkreis, Wurzelbaum, Buche) stehen immer da, forst.js macht den Platz frei. */
 const WUNDER=(()=>{
- const an=()=>typeof GAME!=='undefined'&&!!GAME.admin,PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},rr=(a,b)=>a+Math.random()*(b-a);
+ const PI=Math.PI,TAU=PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},rr=(a,b)=>a+Math.random()*(b-a);
  // [x, z, Radius zum Freihalten, Sicht nach vorn, so weit weg bleibt die Figur stehen]
  const ORT={ring:[212.8,9.4,3,7,2.9],kiste:[228.2,2.6,3,8,2.6],herz:[213.4,-10.4,2.6,8,2]},KI=[1.35,1.7];
  let K=null,D=null,C=null,gebaut=false,GL=null,KIS=null,WU=null,LI=null,uhr=0,lauf=null,FL=[];
@@ -57,7 +57,7 @@ const WUNDER=(()=>{
  const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_s=new THREE.Vector3(),_q=new THREE.Quaternion(),_z=new THREE.Vector3(0,0,1);
  // Wo glitzert es gerade?
  function stelle(){const s=st(),L=[];if(!s||!GL)return L;if(!s.herz)L.push([ORT.herz[0],1.95,ORT.herz[1]+.85,.62,.5,.15]);if(s.art==='ring')L.push([ORT.ring[0],.55,ORT.ring[1],1.9,.35,1.7]);if(s.art==='kiste'&&KIS.auf<.1)L.push([KIS.G.position.x,.85,KIS.G.position.z+.2,.7,.4,.45]);if(s.art==='kitz'&&tier('kitz')&&!lauf){const T=tier('kitz');L.push([T.x,.75*T.s,T.z,.5,.45,.5])}return L}
- function update(dt){if(!gebaut||!an())return;if(!GL){if(!K.W||!K.W.addPickable||!FORST._dbg.TI.kitz)return;teile()}uhr+=dt;const da=(K.W.area||'hof')==='wald',s=st();if(!s)return;takt();if(da&&!s.ges.wald&&CHARS.avatarPos().area==='wald'&&!(typeof UI.busy==='function'&&UI.busy()))GAME.wunderSagt('wald');
+ function update(dt){if(!gebaut)return;if(!GL){if(!K.W||!K.W.addPickable||!FORST._dbg.TI.kitz)return;teile()}uhr+=dt;const da=(K.W.area||'hof')==='wald',s=st();if(!s)return;takt();if(da&&!s.ges.wald&&CHARS.avatarPos().area==='wald'&&!(typeof UI.busy==='function'&&UI.busy()))GAME.wunderSagt('wald');
   const L=da?stelle():[],cam=K.W.camera.quaternion;let n=0;for(const[x,y,z,a,b,c]of L)for(let i=0;i<8&&n<26;i++){const t=(uhr*.62+i*.377)%1,k=Math.sin(t*PI),e=Math.floor(uhr*.62+i*.377)*12.9+i*78.2,u=Math.sin(e)*43758.5%1,v=Math.sin(e*1.7)*23421.6%1,w=Math.sin(e*2.3)*9741.3%1;_q.setFromAxisAngle(_z,uhr*.5+i).premultiply(cam);const g=(.13+.12*((i*5%8)/8))*k;GL.setMatrixAt(n++,_m.compose(_p.set(x+u*a,y+v*b+t*.18,z+w*c),_q,_s.set(g,g,g)))}
   GL.count=n;GL.visible=n>0;if(n)GL.instanceMatrix.needsUpdate=true;
   KIS.G.visible=s.art==='kiste'||KIS.s<1&&KIS.s>.02||!!(lauf&&lauf.art==='kiste');KIS.t.position.y=KIS.G.visible?.55:-20;KIS.t.updateMatrixWorld();KIS.G.scale.setScalar(KIS.s);KIS.de.rotation.x=-1.85*KIS.auf;
@@ -68,7 +68,7 @@ const WUNDER=(()=>{
  const ort=()=>{const p=CHARS.avatarPos();return p.area==='wald'?[p.x,p.z]:[999,999]};
  const frei=(x,z,u,v)=>{for(let i=1;i<9;i++)if(K.W.isBlocked('wald',mix(x,u,i/9),mix(z,v,i/9)))return false;return true};
  const hin=async(x,z,d,sicht)=>{const a=ort(),L=[];for(let i=0;i<16;i++){const w=i*TAU/16;L.push([x+Math.sin(w)*d,z+Math.cos(w)*d])}L.sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]));L.sort((p,q)=>(p[1]<z)-(q[1]<z));for(const p of L)if(!K.W.isBlocked('wald',p[0],p[1])&&(!sicht||frei(x,z,p[0],p[1]))){await CHARS.avatarGo('wald',p[0],p[1]);const n=ort();if(Math.hypot(n[0]-p[0],n[1]-p[1])<1.2)return true}return false};
- async function tipp(id){const a=id.slice(3),s=st();if(!an()||!s||lauf||(GAME.queue||[]).length||CHARS.beschaeftigt())return;const o=ORT[a];
+ async function tipp(id){const a=id.slice(3),s=st();if(!s||lauf||(GAME.queue||[]).length||CHARS.beschaeftigt())return;const o=ORT[a];
   if(a==='herz'){if(s.herz){GAME.wunderHerzen(o[0],2.6,o[1]+.9);laut('pop');return}if(!await start('herz',o))return;await CHARS.avatarDo('schauen',1.6,{yaw:blick(o[0],o[1])});GAME.wunderHerzen(o[0],2.6,o[1]+.9);GAME.wunderFund('herz',[o[0],2.4,o[1]+.9]);lauf=null;return}
   if(a!==s.art)return;
   if(a==='ring'){if(!await start('ring',o))return;lauf.t=.01;laut('stern');CHARS.avatarDo('schauen',3.4,{yaw:blick(o[0],o[1])});await warte(2300);GAME.wunderFund('ring',[o[0],1.4,o[1]]);await warte(2700);lauf=null}
@@ -77,8 +77,8 @@ const WUNDER=(()=>{
  async function start(art,o){lauf={art,t:0};if(!await hin(o[0],o[1],o[4])){lauf=null;return false}return true}
  const fahr=(sek,f)=>new Promise(r=>{let t0=0;const g=n=>{if(!t0)t0=n;const u=Math.min(1,(n-t0)/1000/sek);f(u);u<1?requestAnimationFrame(g):r()};requestAnimationFrame(g)});
  // Rehkitz: Tippt man es an, bleibt die Figur ganz still stehen. Es kommt neugierig näher, schnuppert und springt zurück zur Ricke
- async function kitz(){const s=st(),T=tier('kitz');if(!an()||!s||s.art!=='kitz'||lauf||!T||(GAME.queue||[]).length||CHARS.beschaeftigt())return false;const a=ort();if(Math.hypot(a[0]-T.x,a[1]-T.z)>7.5||!frei(T.x,T.z,a[0],a[1])){lauf={art:'kitz',t:0};T.zahm=1;T.st='schau';T.t=0;T.dau=99;await hin(T.x,T.z,5,1)}else lauf={art:'kitz',t:0};
+ async function kitz(){const s=st(),T=tier('kitz');if(!s||s.art!=='kitz'||lauf||!T||(GAME.queue||[]).length||CHARS.beschaeftigt())return false;const a=ort();if(Math.hypot(a[0]-T.x,a[1]-T.z)>7.5||!frei(T.x,T.z,a[0],a[1])){lauf={art:'kitz',t:0};T.zahm=1;T.st='schau';T.t=0;T.dau=99;await hin(T.x,T.z,5,1)}else lauf={art:'kitz',t:0};
   T.zahm=1;const p=ort(),w=Math.atan2(T.x-p[0],T.z-p[1]);CHARS.avatarDo('schauen',9,{yaw:w});T.st='schau';T.t=0;T.dau=99;await warte(900);
   for(const d of[2.9,1.35]){T.tx=p[0]+Math.sin(w)*d;T.tz=p[1]+Math.cos(w)*d;T.fr=T.nach=null;T.st='geh';T.t=0;for(let i=0;i<60&&T.st==='geh';i++)await warte(100);T.st='schau';T.t=0;T.dau=99;await warte(d>2?700:500)}
   GAME.wunderHerzen(T.x,1.2,T.z);laut('pop');await warte(900);GAME.wunderFund('kitz',[T.x,1.3,T.z]);await warte(1500);const M=tier('reh');T.zahm=0;if(M){T.tx=M.x+.9;T.tz=M.z+.7;T.hz=M.hz;T.st='flieh';T.t=0}lauf=null;return true}
- return{an,bau,update,tipp,kitz,zeig,_dbg:{ORT,get lauf(){return lauf},get KIS(){return KIS},st}}})();
+ return{bau,update,tipp,kitz,zeig,_dbg:{ORT,get lauf(){return lauf},get KIS(){return KIS},st}}})();
