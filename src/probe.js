@@ -67,6 +67,16 @@ const PROBE=D=>{
  W('brotzeit','Westfälische Brotzeit','Brotzeit','Brotzeiten','die',[74,96],16);
  W('kaffeetafel','Kaffeetafel','Kaffeetafel','Kaffeetafeln','die',[125,160],26);
  W('festtafel','Festtafel','Festtafel','Festtafeln','die',[190,240],38);
+ // ---------- Fünf Fische: was beißt, hängt von Jahreszeit und Uhrzeit ab ----------
+ const F=(k,name,one,art,price,xp)=>{D.items[k]={name,one,many:name,price,xp,art,src:'Bach'};D.order.push(k)};
+ F('barsch','Barsche','Barsch','der',[16,22],4);F('karpfen','Karpfen','Karpfen','der',[20,28],5);F('aal','Aale','Aal','der',[28,38],6);F('hecht','Hechte','Hecht','der',[40,54],9);
+ // w = wie oft im Vergleich, von/bis = Uhrzeit (über Mitternacht möglich), jahr = Jahreszeiten, wann = Satz für die Karte
+ D.fische=[{k:'fisch',w:10,xp:4,lv:1},
+  {k:'barsch',w:7,xp:6,lv:4,von:9,bis:19,jahr:['fruehling','sommer']},
+  {k:'karpfen',w:6,xp:7,lv:6,von:6,bis:20,jahr:['herbst','winter']},
+  {k:'aal',w:9,xp:9,lv:8,von:20,bis:5},
+  {k:'hecht',w:3,xp:14,lv:10,von:5,bis:10}];
+ D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};
  D.recipes.apfelkuchen.lv=7;D.recipes.butterkuchen.lv=6;
  R('marmelade','Brombeermarmelade',6,{brombeeren:4},5*min,1,9,'Die Marmelade köchelt','Die Marmelade ist fertig – im ganzen Hof riecht es nach Sommer!');
@@ -84,7 +94,7 @@ const PROBE=D=>{
  D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
- D.levelExtra={2:['Im Laden: Werkzeug von Heinz'],7:['Im Laden: Steine'],10:['Bürgermeisterwahl im Dorf']};
+ D.levelExtra={2:['Im Laden: Werkzeug von Heinz'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],7:['Im Laden: Steine'],8:['Im Bach: Aale (abends und nachts)'],10:['Bürgermeisterwahl im Dorf','Im Bach: Hechte (nur frühmorgens)']};
 
  D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus, Hofstand und Apfelbaum'],[5,'Kartoffeln, Kuhweide, Hund und Ännes Bäckerei'],[6,'Marmelade und Butterkuchen'],[7,'Grünkohl, Schweinestall und Apfelkuchen'],[8,'Säge und das Gasthaus „Zur Linde“'],[9,'Haselnuss, Reibekuchen und Schaufel'],[10,'Bürgermeisterwahl, Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum und Nuss-Stuten'],[12,'Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Apfelmus und mehr Felder'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[17,'Kaffeetafel'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 

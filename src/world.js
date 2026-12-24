@@ -2234,7 +2234,7 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'?'|s'+starsOf(o):o.type==='feld'&&o.crop?'|'+o.crop:'')}
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche')&&istTot(o)){bTot(X);return X}
   switch(o.type){case'brett':bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'stand':bStand(X,R,starsOf(o));break;
@@ -2566,7 +2566,9 @@ diffuseColor.rgb*=col;`);
  function geoCrate(){const B=new Bd();B.box(.6,.22,.42,C.wd,0,0,0,0,1.05,.02);return B.geo()}
  function geoHeap(){const B=new Bd(false);for(let i=0;i<7;i++){const a=i*.9;B.orb(.09,C.wh,Math.cos(a)*.15*(i%2+.4),.26+(i>4?.08:0),Math.sin(a)*.1,1,.9,1,1,6)}return B.geo()}
  const ITEM_COL={weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
-  holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e};
+  holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e,
+  butterkuchen:0xe6bb5a,bratkartoffeln:0xc98f3c,marmelade:0x6a2350,pickert:0xcf9440,raeucherfisch:0xc98a34,stuten:0xb9793a,fruehstueck:0xe9c35c,rotegruetze:0xa81c3c,apfelmus:0xe3c46a,brotzeit:0xa9683a,kaffeetafel:0xd9a45a,festtafel:0xb8442e,
+  barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
  const DYN={};
  function geoCherry(){const B=new Bd(false);for(const s of[-1,1]){B.orb(.075,C.wh,s*.05,0,0,1,1,1,1,6);B.twig(.008,.008,.14,C.lf,s*.025,.07,0,0,0,-s*.35,3,.7)}return B.geo()}
  function geoBlossom(){const B=new Bd(false);for(let i=0;i<4;i++){const a=i*1.57;B.orb(.11,C.wh,Math.cos(a)*.09,(i%2)*.04,Math.sin(a)*.09,1,.7,1,1,5)}return B.geo()}

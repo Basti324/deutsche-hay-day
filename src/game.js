@@ -462,7 +462,7 @@ const GAME=(()=>{
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
     if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
    case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}break;
-   case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die Forellen sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
+   case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die ${DATA.fische?'Fische':'Forellen'} sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
    case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
    case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
     if(s.ready<1)return{ok:false,msg:notReady(o,t),why:baut(o)?'Wird ausgebaut':isDay(t)?'Noch nichts da':'Schlafen gerade'};break;
@@ -554,6 +554,9 @@ const GAME=(()=>{
   let h;const p=new Promise(r=>{fishWait=r;h=setTimeout(()=>{if(fishWait===r){fishWait=null;r(null)}},45000)});
   const loop=(async()=>{while(!done&&g===gen){const t0=Date.now();try{await within(CHARS.avatarDo('angeln',.8),3000)}catch(e){break}if(Date.now()-t0<50)await sleep(250)}})();
   const n=await p;clearTimeout(h);done=true;await within(loop,3000);return n}
+ // Probe: welche Fische jetzt beißen
+ function fischJetzt(){const t=CORE.time(),h=t.h;return(DATA.fische||[]).filter(f=>S.lv>=f.lv&&(!f.jahr||f.jahr.includes(t.season))&&(f.von==null||(f.von<f.bis?h>=f.von&&h<f.bis:h>=f.von||h<f.bis)))}
+ function fischZiehen(){const L=fischJetzt();let r=Math.random()*L.reduce((a,f)=>a+f.w,0);for(const f of L)if((r-=f.w)<0)return f;return L[0]}
  function fishResult(hit){if(!fishWait)return{ok:false,msg:'Gerade wird nicht geangelt.'};
   const s=S.obj.angel||{stars:1};
   const n=hit?1+(Math.random()<DATA.types.angel.double[s.stars-1]?1:0):0;const r=fishWait;fishWait=null;r(n);return{ok:true,fish:n}}
@@ -575,7 +578,8 @@ const GAME=(()=>{
     if(!n&&T.chance)toast('Heute hat das Trüffelschwein nichts gefunden.');break;
    case'angeln':s.cd=t+DATA.village.angelPause*1000;count('angeln',1);if(res==null){toast('Der Fisch ist weggeschwommen. Versuch’s gleich nochmal!');return}
     if(!res){float(o.id,'Daneben',null);return}
-    n=Math.min(res,free());s.n++;xp=T.xp;count('fisch',n);if(n>1)toast('Doppelter Fang – zwei Forellen!');break;
+    s.n++;xp=T.xp;if(DATA.fische){if(Math.random()<DATA.stiefel){count('stiefel',1);toast(S.stats.stiefel%2?'Ein alter Gummistiefel! Linker Fuß, Größe 43.':'Noch ein Gummistiefel. Wieder der linke!');xp=2;break}const f=fischZiehen();item=f.k;xp=f.xp;if(!(S.stats['f_'+item]>0)&&item!=='fisch')toast(`Dein erster ${I(item).one}!`);count('f_'+item,1)}
+    n=Math.min(res,free());count('fisch',n);if(n>1)toast(`Doppelter Fang – zwei ${I(item).many}!`);break;
    case'backen':{const r=DATA.recipes[j.rec];s.rec=j.rec;s.end=t+r.time*1000*T.mul[s.stars-1];float(o.id,'Im Ofen',r.item);refresh(o.id,false);markDirty();return}
    case'holen':{const r=DATA.recipes[s.rec]||DATA.recipes.brot;item=r.item;n=Math.min(r.out+T.add[s.stars-1],free());s.rec=null;s.end=0;s.n++;xp=r.xp;count('backen',1);count('r_'+item,1);if(/kuchen/.test(item))count('kuchen',1);break}}
   if(n>0){S.inv[item]=(S.inv[item]||0)+n;float(o.id,'+'+n,item);emit('inv')}
@@ -758,7 +762,7 @@ const GAME=(()=>{
   take(r.items);S.coins+=r.coins;const n=NPC(r.from);
   S.orders[i]={slot:i,wait:now()+DATA.orderPause.deliver*1000*(invEff('orders')||1)};
   float('brett','+'+r.coins,'taler');if(r.zeug&&S.wild){zeugDazu(r.zeug,1);const b=OBJ.brett;emit('float',{x:b.x+.9,y:2.6,z:b.z,text:'+1',icon:r.zeug})}if(r.gems){gems();S.gems+=r.gems;emit('gems')}
-  toast(`${n.family} freut sich: +${r.hearts} Vertrauen`);
+  toast(`${n.name} freut sich: +${r.hearts} Vertrauen`);
   count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');
   refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
  function discard(oid){if(!S)return{ok:false};if(S.tut)return{ok:false,msg:'Den Zettel brauchst du jetzt.'};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
@@ -1287,7 +1291,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
      else c.status=!day?X.sleep:X.wait(fmt(tierLeft(o)));
      if(day&&r<tierMax(o)){c.left=Math.ceil(tierLeft(o));c.progress=1-c.left/T.every}c.asleep=!day}
     break}
-   case'angel':c.sub=T.sub;if(!L&&(s.cd||0)>t){c.status=`Die Forellen sind verscheucht – in ${fmt((s.cd-t)/1000)} beißen sie wieder.`;c.left=Math.ceil((s.cd-t)/1000);c.cooldown=c.left;break}if(!L)c.status=CORE.time(t).isNight?'Im Mondlicht ziehen die Forellen ihre Bahnen. Tipp im richtigen Moment!':'Im Bach stehen Forellen. Tipp im richtigen Moment!';break;
+   case'angel':c.sub=T.sub;if(!L&&(s.cd||0)>t){c.status=`Die ${DATA.fische?'Fische':'Forellen'} sind verscheucht – in ${fmt((s.cd-t)/1000)} beißen sie wieder.`;c.left=Math.ceil((s.cd-t)/1000);c.cooldown=c.left;break}if(!L)c.status=CORE.time(t).isNight?'Im Mondlicht ziehen die Forellen ihre Bahnen. Tipp im richtigen Moment!':'Im Bach stehen Forellen. Tipp im richtigen Moment!';if(!L&&DATA.fische)c.status=`Jetzt beißen: ${fischJetzt().map(f=>I(f.k).name).join(', ')}. Tipp im richtigen Moment!`;break;
    case'ofen':{c.sub=T.sub;if(L)break;const st=ovenState(o,t);
     if(st==='frei')c.status='Der Ofen ist warm. Was möchtest du backen?';
     else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1];if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+fmt(ofenRest(o,t)/1000);c.left=Math.ceil(ofenRest(o,t)/1000);c.progress=1-ofenRest(o,t)/tot}}
