@@ -38,7 +38,7 @@ let ready=false,clk=0,T=null,errOnce=false;
 /* ---------- ATLAS & MATERIAL ----------
    Atlas 1024×1024, 4×4 Zellen à 256 px: Gesichter (planar auf die Kopf-Vorderseite projiziert), Muster, weiße Zelle. */
 const AT={S:1024,N:5,C:204,U:204/1024};   // 5×5 Zellen à 204 px
-const CELL={du:0,heinz:1,aenne:2,jupp:3,marlies:4,wanderer:5,frau:6,radler1:7,radler2:8,plaid:9,hide:10,white:11,knit:12,pig:13,alfons:14,kind:15,gisela:16,ludger:17,zimmerer:18,geselle:19};
+const CELL={du:0,heinz:1,aenne:2,jupp:3,marlies:4,wanderer:5,frau:6,radler1:7,radler2:8,plaid:9,hide:10,white:11,knit:12,pig:13,alfons:14,kind:15,gisela:16,ludger:17,zimmerer:18,geselle:19,ich:20};
 const cellUV=i=>[(i%AT.N)*AT.U,1-(Math.floor(i/AT.N)+1)*AT.U];
 const WU=(11%AT.N+.5)*AT.U,WV=1-(Math.floor(11/AT.N)+.5)*AT.U;     // Mitte der weißen Zelle 11
 const MAT={};
@@ -74,7 +74,7 @@ function mkMaterials(){
  const cv=document.createElement('canvas');cv.width=cv.height=AT.S;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,AT.S,AT.S);
  for(const k in LOOKS){const L=LOOKS[k];drawFace(g,L.cell,Object.assign({skin:L.skin},L.face))}
  drawPattern(g,CELL.plaid,'plaid');drawPattern(g,CELL.knit,'knit');drawPattern(g,CELL.hide,'hide');drawPattern(g,CELL.pig,'pig');
- const t=MAT.atlas=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,WORLD.renderer?WORLD.renderer.capabilities.getMaxAnisotropy():1);
+ MAT.g2=g;const t=MAT.atlas=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,WORLD.renderer?WORLD.renderer.capabilities.getMaxAnisotropy():1);
  // Ein Material für alle Figuren: Lambert + leichter Randlicht-Saum (lesbar vor Schnee) + Tönung je Instanz nur wo aTint=1
  MAT.uRim={value:.18};MAT.uNight={value:0};
  const m=MAT.body=new THREE.MeshLambertMaterial({vertexColors:true,map:t});
@@ -221,6 +221,19 @@ function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-
   else if(p==='bobber'||p==='ripple')D.push([p,'root',0,CFG.waterY,3.2]);
   else if(p==='bike'){D.push(['bike','root',0,0,0],['wheelF','bike',0,.26,.5],['wheelB','bike',0,.26,-.5],['crank','bike',0,.28,0])}}
  return mkBones(D)}
+// Frisuren für die eigene Figur. mh = trägt eine Kopfbedeckung, dann bleibt der Oberkopf frei
+const FRISUR={
+ stoppel(P,c,hy,hb,cap,R,mh){if(!mh)cap(PI*.47,-.4,1.025,c);P.add(SPH(R*.7,0,hy-.1*R,-.36*R,1.03,.86,.96,16,10),c,hb)},
+ wuschel(P,c,hy,hb,cap,R,mh){const Z=CORE.rng(12);if(!mh){cap(PI*.47,-.4,1.07,c);for(let i=0;i<22;i++){const a=i*2.4,q=Math.sqrt((i+.5)/22)*.98,x=Math.sin(a)*q,z=Math.cos(a)*q-.14,y=Math.sqrt(Math.max(.06,1.1-q*q));P.add(SPH(R*(.27+.05*Z()),x*R*HSX,hy+y*R*.95,z*R,.72,1.25,.72,8,6,z*1.2+(Z()-.5)*.8,0,-x*1.2+(Z()-.5)*.8),c,hb,{k:i%3?1:.93})}for(const[x,y,r]of[[-.46,.5,.7],[-.16,.47,.25],[.16,.5,-.3],[.46,.47,-.75]])P.add(SPH(R*.25,x*R,hy+y*R,.82*R,.72,1.15,.5,10,7,-.3,0,r),c,hb)}
+  for(const s of[-1,1])P.add(SPH(R*.18,s*R*.95*HSX,hy+.04*R,.02*R,.6,1.4,1,10,8),c,hb);P.add(SPH(R*.72,0,hy-.12*R,-.48*R,1.06,.84,.78,14,10),c,hb)},
+ locken(P,c,hy,hb,cap,R,mh){if(!mh)cap(PI*.46,-.42,1.03,c);for(let i=0;i<54;i++){const y=1-(i+.5)/54*1.45,q=Math.sqrt(1-y*y),a=i*2.4,x=Math.sin(a)*q,z=Math.cos(a)*q;if(mh&&y>.18)continue;if(z>.2&&y<.5+.1*z||z>.05&&y<-.1)continue;P.add(SPH(R*(.19+.03*Math.sin(i*5)),x*R*1.04*HSX,hy+y*R*1.02,z*R*1.02,1,1,1,8,6),c,hb,{k:i%3?1:.92})}},
+ afro(P,c,hy,hb,cap,R,mh){P.add(SPH(R*1.22,0,hy+(mh?-.04:.34)*R,-.3*R,1.1,mh?.62:1,1,22,14),c,hb);for(let i=0;i<30;i++){const y=1-(i+.5)/30*1.5,q=Math.sqrt(1-y*y),a=i*2.4,x=Math.sin(a)*q,z=Math.cos(a)*q;if(mh&&y>.1||z>.72)continue;P.add(SPH(R*.24,x*R*1.24,hy+(.34+y*1.1)*R,(z*1.1-.3)*R,1,1,1,8,6),c,hb,{k:i%2?1:.95})}},
+ lang(P,c,hy,hb,cap,R,mh){if(!mh){cap(PI*.5,-.5,1.08,c);for(const s of[-1,1])P.add(SPH(R*.5,s*.36*R,hy+.6*R,.62*R,1,.34,.62,14,8,.25,0,-s*.42),c,hb)}
+  P.add(SPH(R*.92,0,hy-.35*R,-.4*R,1.1,1.15,.62,18,12),c,hb);P.add(SPH(R*.8,0,hy-1.2*R,-.62*R,1.05,.85,.42,16,10),c,hb);for(const s of[-1,1])P.add(CAP(R*.23,R*.95,s*R*.94*HSX,hy-.5*R,.02*R,.06,0,s*.06,10,4),c,hb)},
+ zopf(P,c,hy,hb,cap,R,mh){if(!mh){cap(PI*.5,-.34,1.06,c);P.add(SPH(R*.36,-.24*R,hy+.48*R,.82*R,1.35,.42,.5,12,8,-.5,0,.4),c,hb)}P.add(SPH(R*.7,0,hy-.06*R,-.44*R,1.05,.86,.8,14,10),c,hb);
+  const u=mh?-.45:0;P.add(TOR(R*.16,R*.07,R*.62,hy+(.86+u)*R,-.62*R,.9,.7,0,TAU,12,6),'#c8362c',hb);for(const[x,y,z,r]of[[.8,.98,-.82,.29],[1.08,.78,-.98,.33],[1.22,.38,-1.0,.31],[1.24,-.04,-.95,.25],[1.2,-.38,-.88,.17],[1.15,-.6,-.82,.09]])P.add(SPH(R*r,x*R,hy+(y+u)*R,z*R,1,1.15,1,10,8),c,hb)},
+ zoepfe(P,c,hy,hb,cap,R,mh){if(!mh){cap(PI*.5,-.42,1.07,c);for(const s of[-1,1])P.add(SPH(R*.5,s*.34*R,hy+.57*R,.64*R,1,.36,.62,14,8,.25,0,-s*.4),c,hb)}P.add(SPH(R*.7,0,hy-.1*R,-.44*R,1.05,.86,.8,14,10),c,hb);
+  for(const s of[-1,1]){for(let i=0;i<5;i++)P.add(SPH(R*(.21-.016*i),s*(1.02+.05*i)*R,hy-(.22+.27*i)*R,(.02+.06*i)*R,1,.92,1,10,8),c,hb,{k:i%2?.92:1});P.add(TOR(R*.1,R*.05,s*1.24*R,hy-1.44*R,.3*R,PI/2,0,0,TAU,10,5),'#c8362c',hb);P.add(CONE(R*.13,R*.3,s*1.25*R,hy-1.6*R,.32*R,PI,0,0,8),c,hb)}}};
 function hairParts(P,L,hy,hb){const R=HR,st=L.hair?L.hair[0]:'none',c=L.hair?L.hair[1]:'#000';
  const cap=(th,tilt,sc,col,yo=0,zo=0)=>P.add(xf(new THREE.SphereGeometry(R*sc,20,9,0,TAU,0,th),0,hy+yo*R,zo*R,tilt,0,0,HSX,1,1),col,hb);
  if(st==='short'){cap(PI*.47,-.36,1.07,c);
@@ -230,9 +243,11 @@ function hairParts(P,L,hy,hb){const R=HR,st=L.hair?L.hair[0]:'none',c=L.hair?L.h
  else if(st==='sides'){for(const s of[-1,1])P.add(SPH(R*.24,s*R*.9*HSX,hy+.02*R,-.2*R,.7,1.1,1.25,10,8),c,hb);P.add(SPH(R*.68,0,hy-.12*R,-.5*R,1.05,.72,.72,14,10),c,hb)}
  else if(st==='bun'){cap(PI*.5,-.28,1.07,c);P.add(SPH(R*.34,-.2*R*HSX,hy+.36*R,.83*R,1.5,.42,.5,12,8,-.5,0,.35),c,hb);
   P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.3,0,hy+.12*R,-1.0*R,1,1,1,12,10),c,hb)}
+ else if(st==='dutt'){cap(PI*.5,-.3,1.06,c);P.add(SPH(R*.36,.22*R,hy+.5*R,.8*R,1.35,.42,.5,12,8,-.5,0,-.4),c,hb);P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.4,0,hy+1.2*R,-.3*R,1,.88,1,14,10),c,hb);P.add(TOR(R*.24,R*.06,0,hy+.98*R,-.25*R,PI/2-.2,0,0,TAU,14,6),c,hb,{k:.8})}
  else if(st==='bob'){cap(PI*.5,-.55,1.08,c);P.add(SPH(R*.8,0,hy+.47*R,.6*R,1.0,.33,.52,16,10),c,hb);
   for(const s of[-1,1])P.add(SPH(R*.34,s*R*.86*HSX,hy-.18*R,-.05*R,.8,1.7,1.5,12,10),c,hb);P.add(SPH(R*.8,0,hy-.12*R,-.45*R,1.1,.85,.7,14,10),c,hb)}
  else if(st==='ring'){for(let k=0;k<=8;k++){const a=PI*.42+k*PI*1.16/8,yy=.02+.05*Math.cos(k*.8);P.add(SPH(R*(k%2?.2:.23),Math.sin(a)*R*.93*HSX,hy+yy*R,Math.cos(a)*R*.93,1,.78,1,10,8),c,hb)}}
+ else if(FRISUR[st])FRISUR[st](P,c,hy,hb,cap,R,!!L.hat);
  // Mütze/Haube
  const h=L.hat;if(!h)return;const hc=h[1];
  if(h[0]==='flatcap'){P.add(SPH(R*1.02,0,hy+.62*R,.04*R,1.06,.42,1.1,22,10,.12),hc,hb);P.add(SPH(R*.58,0,hy+.5*R,.9*R,1.08,.13,.72,14,8,.28),hc,hb,{k:.85});
@@ -332,6 +347,8 @@ function buildPerson(key,props=[]){const L=LOOKS[key],shX=L.shX||.29,bones=perso
  if(L.apron){P.add(LATHE(shell(PROF.dress,.23,.56,.016),16,.86,-1,2),L.apron,bi.hips);P.add(LATHE(shell(PROF.bodice,.58,.92,.014),12,.86,-.62,1.24),L.apron,bi.torso);
   P.add(TOR(rAt(PROF.bodice,.56)+.01,.022,0,.56,0,PI/2,0,0,TAU,24,6,1,.86,1),L.apron,bi.torso)}
  if(L.apronD){P.add(LATHE(shell(pr,.4,.9,.016),16,.86,-1.05,2.1),L.apronD,bi.torso);P.add(TOR(.16,.02,0,.955,.03,PI/2-.35,0,0,TAU,20,5,1,.86,1),L.apronD,bi.torso)}
+ if(L.latz){P.add(LATHE(shell(pr,.4,.58,.02),22),L.latz,bi.torso);P.add(LATHE(shell(pr,.5,.82,.022),14,.86,-.78,1.56),L.latz,bi.torso);P.add(BOX(.15,.1,.02,0,.69,surfZ(pr,.69,0)+.03,-.04,0,0,.01),L.latz,bi.torso,{k:.82});
+  for(const s of[-1,1]){P.add(BOX(.05,.17,.024,s*.13,.85,surfZ(pr,.85,.13)+.012,-.5,0,-s*.12,.008),L.latz,bi.torso,{k:.9});P.add(SPH(.022,s*.125,.785,surfZ(pr,.785,.125)+.026,1,1,.6,8,6),'#e2b84a',bi.torso);P.add(BOX(.05,.42,.024,s*.1,.74,-surfZ(pr,.74,.1)-.014,.06,0,s*.16,.008),L.latz,bi.torso,{k:.9})}}
  if(L.blouse)for(const s of[-1,1])P.add(SPH(.09,s*.075,.955,.15,1,.3,.75,10,8,.3,0,-s*.5),L.blouse,bi.torso);
  if(L.schal){P.add(TOR(.165,.048,0,.955,.01,PI/2-.12,0,0,TAU,20,7,1,.9,1),L.schal,bi.torso);P.add(SPH(.05,0,.92,surfZ(pr,.9,0)+.03,1,.9,.7,8,6),L.schal,bi.torso,{k:.9});for(const q of[-1,1])P.add(BOX(.06,.13,.022,q*.035,.85,surfZ(pr,.85,0)+.018,-.12,0,q*.25,.01),L.schal,bi.torso,{k:.92})}
  if(L.tie){P.add(BOX(.075,.3,.03,0,.74,surfZ(pr,.74,0)+.006,-.1,0,0,.012),L.tie,bi.torso);P.add(SPH(.048,0,.915,surfZ(pr,.915,0)+.012,1,.8,.6,8,6),L.tie,bi.torso,{k:.9})}
@@ -361,6 +378,42 @@ function hundSchau(ziel,k,sex,dt){let S=HB.S;if(!S||S.key!==k+sex){if(S)S.weg();
  S.t+=dt;if(!S.akt&&S.t>4.2){S.t=0;S.n=((S.n==null?-1:S.n)+1)%4;S.akt=['kopfschief','pfote','kopfschief','strecken'][S.n];S.d2=AD[S.akt]||2.4;S.seite=S.n?-1:1}if(S.akt&&S.t>S.d2){S.akt=null;S.t=0}
  S.rig.schritt(Math.min(dt,.05),{art:'steh',blick:-.5,hechel:S.akt?0:1,freude:.55,akt:S.akt,u:S.akt?S.t:0,d:S.d2||1,seite:S.seite});hbMal(S,ziel,HB.N)}
 function hundBildEnde(){if(HB.S){HB.S.weg();HB.S=null}if(HB.r){HB.r.dispose();HB.r.forceContextLoss();HB.r=null}}
+/* ---------- EIGENE FIGUR (Entwurf, vorerst nur im Testhof) ----------
+   Auswahl als kleine Zahlen: f Frisur, hf Haarfarbe, h Haut, k Kleidung, kf Farbe, b Hosenfarbe, m Mütze, mf Mützenfarbe, br Brille, s Sommersprossen, w Wimpern, ba Bart */
+const ICH={
+ frisur:[['short','Kurz'],['wuschel','Wuschelig'],['stoppel','Stoppeln'],['locken','Locken'],['afro','Afro'],['bob','Bob'],['lang','Lang'],['zopf','Zopf'],['zoepfe','Zöpfe'],['dutt','Dutt'],['sides','Haarkranz'],['none','Glatze']],
+ haar:['#241a17','#4a2e1e','#6b4126','#9a5a2e','#c8743a','#d9b35a','#efdfb0','#b5afa6','#efece6','#a8324a','#3f6ea8','#7a4f9a'],
+ haut:['#f8dcc6','#f2c49e','#e2a97c','#c98a5e','#a56a43','#7d4b2e','#5a3522'],
+ kleid:[['jacke','Hofjacke'],['latz','Latzhose'],['karo','Karohemd'],['strick','Strickpulli'],['kleid','Kleid'],['regen','Regenmantel']],
+ farbe:['#3d5a3a','#2f6a9a','#a8323a','#d9822b','#e2b53a','#7a4f9a','#d98aa0','#3f8f86','#8a5a36','#f2ece0','#5f666e'],
+ hose:['#3b5a8a','#2f3a4f','#6a4a30','#4f6a3e','#8d8478','#3a3632'],
+ hut:[['','Ohne'],['flatcap','Schiebermütze'],['schlapp','Strohhut'],['bobble','Bommelmütze'],['scarf','Kopftuch']],
+ bart:[['','Kein Bart'],['mous','Schnauzer'],['beard','Vollbart']]};
+const ICH0={f:0,hf:2,h:1,k:0,kf:0,b:0,m:0,mf:2,br:0,s:1,w:0,ba:0};
+function ichLook(c,cell){const g=(L,i)=>L[clamp(i|0,0,L.length-1)],haar=g(ICH.haar,c.hf),haut=g(ICH.haut,c.h),fa=g(ICH.farbe,c.kf),ho=g(ICH.hose,c.b),kl=g(ICH.kleid,c.k)[0],hu=g(ICH.hut,c.m)[0],ba=g(ICH.bart,c.ba)[0],fr=g(ICH.frisur,c.f)[0],dunkel=c.h>3;
+ const L={cell,skin:haut,hair:hu==='scarf'?null:[hu&&(fr==='short'||fr==='dutt')?'sides':fr,haar],legs:ho,shoes:'#5a3a22',
+  face:{brow:haar,bw:.05,freck:c.s&&!dunkel?1:0,lash:c.w,glass:c.br?'#3a2a2a':null,ch:dunkel?'190,70,70':'238,120,128',ca:dunkel?.34:.6}};
+ if(fr==='bob'&&hu)L.hair=['sides',haar];if(hu)L.hat=[hu,hu==='schlapp'?'#dcb765':g(ICH.farbe,c.mf)];if(ba==='mous')L.mous=haar;if(ba==='beard')L.beard=haar;
+ if(kl==='jacke')Object.assign(L,{top:['jacket',fa],collar:'#8a6538',pockets:1,cuffs:1});
+ else if(kl==='latz')Object.assign(L,{top:['shirt',fa],rolled:1,latz:ho});
+ else if(kl==='karo')Object.assign(L,{top:['shirt',fa==='#f2ece0'?'#ffffff':'#ffffff','plaid'],sleeve:['#ffffff','plaid'],vest:fa});
+ else if(kl==='strick')Object.assign(L,{top:['cardigan',fa],collar:fa,buttons:null,cuffs:1});
+ else if(kl==='kleid')Object.assign(L,{top:['bodice',fa],skirt:['dress',fa],rolled:1,legs:'#f2e8dc',buttons:'#fff6e6',blouse:'#f7f4ee'});
+ else Object.assign(L,{top:['coatTop',fa],skirt:['coat',fa],legs:ho,shoes:'#2f6a4a',collar:fa,buttons:'#fff6e6',cuffs:1});
+ return L}
+function ichGesicht(k){const L=LOOKS[k];drawFace(MAT.g2,L.cell,Object.assign({skin:L.skin},L.face));MAT.atlas.needsUpdate=true}
+// Aussehen der Spielfigur ändern: neues Netz auf dieselben Knochen
+function ichSetz(c){LOOKS.du=ichLook({...ICH0,...c},CELL.du);ichGesicht('du');const H=AV.H,alt=H.mesh.geometry;H.L=LOOKS.du;H.mesh.geometry=buildPerson('du',H.propN).geo;alt.dispose();delete PORT.du}
+function ibSzene(c){LOOKS.ich=ichLook({...ICH0,...c},CELL.ich);ichGesicht('ich');const{geo,bones}=buildPerson('ich'),s=new THREE.Scene(),m=new THREE.SkinnedMesh(geo,MAT.body),sk=new THREE.Skeleton(bones.list);m.add(bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);bones.B.lids.scale.setScalar(.001);
+ s.add(new THREE.HemisphereLight(0xfff6e8,0xb79a7a,2.1));const l=new THREE.DirectionalLight(0xfff1da,2.4);l.position.set(-1.6,2.6,2.8);s.add(l);return{s,m,B:bones.B,c:new THREE.PerspectiveCamera(20,1,.1,30),weg(){geo.dispose();sk.dispose()}}}
+const IB={S:null,k:'',t:0};
+// Kleines Bild für die Auswahl: kopf = nur der Kopf, sonst die ganze Figur
+function ichBild(c,kopf){const S=ibSzene(c),z=document.createElement('canvas');z.width=z.height=176;S.m.rotation.y=.42;const y=kopf?1.36:.93,d=kopf?3.6:6.1;S.c.position.set(0,y+.25,d);S.c.lookAt(0,y,0);hbMal(S,z,352);S.weg();return z.toDataURL('image/png')}
+// Lebendige Vorschau: atmet, schaut sich um, winkt nach jeder Änderung
+function ichSchau(ziel,c,dt){const k=JSON.stringify(c);if(!IB.S||IB.k!==k){const neu=!IB.S;if(IB.S)IB.S.weg();IB.S=ibSzene(c);IB.k=k;if(neu)IB.t=0;else IB.t=Math.max(IB.t%6,2.6)}IB.t+=dt;const S=IB.S,B=S.B,t=IB.t,q=t%6,w=sst(3,3.35,q)*(1-sst(4.7,5.1,q));
+ S.m.rotation.y=.3+Math.sin(t*.7)*.28;B.torso.scale.y=1+.012*Math.sin(t*2.2);B.head.rotation.set(-.04,Math.sin(t*.9)*.12,Math.sin(t*.6)*.05-.1*w);B.armL.rotation.set(Math.sin(t*1.1)*.06,0,.14);B.armR.rotation.set(-.2*w,0,-.14-2.35*w-.28*Math.sin(t*11)*w);const bl=t%3.7<.13;B.lids.scale.setScalar(bl?1:.001);
+ S.c.position.set(0,1.24,6.4);S.c.lookAt(0,.9,0);hbMal(S,ziel,HB.N)}
+function ichEnde(){if(IB.S){IB.S.weg();IB.S=null;IB.k=''}hundBildEnde()}
 // Ohne fertige Hundehütte gibt es keinen Hund
 function hundDa(an){DOG.weg=!an||!DOG.rig;if(!DOG.H)return;DOG.H.grp.visible=!DOG.weg;if(DOG.hit)DOG.hit.position.y=DOG.weg?-50:.42;if(DOG.weg){NA.m=null;DOG.akt=null}else if(DOG.state!=='back')DOG.state='back'}
 // Hund auf den Hof holen oder austauschen. HFEIN: im Spiel etwas gröberes Netz als im Auswahlfenster (gut ein Drittel weniger Dreiecke, aus Spielentfernung kein Unterschied)
@@ -1529,5 +1582,5 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
 const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
-return{beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{ICH,ICH0,ichSetz,ichBild,ichSchau,ichEnde,beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,sagt:id=>{GS.wer=id},begleite,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
