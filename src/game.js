@@ -1157,8 +1157,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
    toast(`Hövelkamp hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
-   e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+EL().term};e.promises=[];
-   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${EL().term} Tagen wird neu gewählt.`)}
+   e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}

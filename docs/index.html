@@ -1903,6 +1903,7 @@ const PROBE=D=>{
   {k:'karpfen',w:6,xp:7,lv:6,von:6,bis:20,jahr:['herbst','winter']},
   {k:'aal',w:9,xp:9,lv:8,von:20,bis:5},
   {k:'hecht',w:3,xp:14,lv:10,von:5,bis:10}];
+ D.nachwahl=10;    // Wahl verloren: nach 10 Spieltagen (4 echte Stunden) wird noch einmal gewählt, nicht erst nach einem Spieljahr
  D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};
  D.recipes.apfelkuchen.lv=7;D.recipes.butterkuchen.lv=6;
@@ -2971,9 +2972,13 @@ const PROBE_STORY=ST=>{
   ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Den Kotten von deinem Opa wollt keiner haben, nicht mal geschenkt. Und dann kommst du!'],
   ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus dreißig Haushaltsplänen.'],
   ['Der Alfons hat den Kotten jedem angeboten. Du warst der Einzige, der nicht gelacht hat.','Der Alfons hat den Schlüssel vom Kotten jahrelang in der Tasche gehabt. Getz is er da, wo er hingehört.'],
-  ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in dreißig Jahren war, dir den Schlüssel vom Kotten zu geben.']];
+  ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in dreißig Jahren war, dir den Schlüssel vom Kotten zu geben.'],
+  // Verlorene Wahl: zehn Tage Probezeit statt ein ganzes Jahr
+  ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Gisela baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Gisela baut bis dahin garantiert nix.'],
+  ['Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'],
+  ['Ein Jahr rum, et wird wieder gewählt. Na? Juckt et dich nicht in den Fingern?','Die Probezeit is rum, et wird noch mal gewählt. Na? Juckt et dich nicht in den Fingern?']];
  const T1=new Map(TAUSCH),geh=o=>{for(const k in o){const v=o[k];if(typeof v==='string'){if(T1.has(v))o[k]=T1.get(v)}else if(v&&typeof v==='object')geh(v)}};
- for(const o of[ST.scenes,ST.npcs,ST.npcPatch])geh(o);
+ for(const o of[ST.scenes,ST.npcs,ST.npcPatch,ST.election])geh(o);
 };
 
 /* ==== src/meshes.js ==== */
@@ -9641,8 +9646,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
    toast(`Hövelkamp hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
-   e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+EL().term};e.promises=[];
-   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${EL().term} Tagen wird neu gewählt.`)}
+   e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}

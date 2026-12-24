@@ -76,6 +76,7 @@ const PROBE=D=>{
   {k:'karpfen',w:6,xp:7,lv:6,von:6,bis:20,jahr:['herbst','winter']},
   {k:'aal',w:9,xp:9,lv:8,von:20,bis:5},
   {k:'hecht',w:3,xp:14,lv:10,von:5,bis:10}];
+ D.nachwahl=10;    // Wahl verloren: nach 10 Spieltagen (4 echte Stunden) wird noch einmal gewählt, nicht erst nach einem Spieljahr
  D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};
  D.recipes.apfelkuchen.lv=7;D.recipes.butterkuchen.lv=6;
