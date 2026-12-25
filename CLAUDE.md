@@ -7,6 +7,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Deutsch, kurz, ohne Fachwörter. Er liest auf dem Handy.
 - Chronologisch nach dem Fahrplan arbeiten. Jede neue Idee sofort dort eintragen und die Liste nach Priorität neu sortieren (Abhängigkeiten beachten). Punkte zusammenfassen, die man zusammen machen kann.
 - Nur Bastian hakt Designs und Gebäude ab.
+- **Bei Entwürfen immer mehrere Design-Richtungen zeigen** (Bastian, 25.12.2026: „denk dir gerne immer mehrere mögliche Design-Richtungen aus“), mit Bildern nebeneinander und einer Empfehlung.
 - **Keine Fragen zum iPad** (Wunsch vom 23.12.2026): nicht nach Tempo oder Tests auf dem iPad fragen und nicht daran erinnern. Bastian meldet sich von allein, wenn etwas ruckelt.
 - Fertiges immer mit Bildern zeigen. Er testet selbst, keine großen Prüfrunden mit mehreren Agenten.
 - Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).
