@@ -1,5 +1,6 @@
-/* ===== PROBE: neue Zahlen für „Neuer Anfang (Probe)“ (Nacht auf den 24.12.2026) =====
-   Alles hier ist ein Vorschlag und gilt nur in der Probe. Nach der Abnahme wandern die Werte in data.js und diese Datei verschwindet.
+/* ===== ZAHLEN UND PROBE =====
+   MAIS, AUSBAU und ZAHLEN gelten in allen Versionen (ZAHLEN von Bastian am 25.12.2026 übernommen). PROBE gilt nur im „Neuen Anfang (Probe)“:
+   zehn Gerichte, fünf Fische, Herz-Sätze und Nachwahl warten dort noch auf sein Urteil.
    Geprüft mit einer Simulation, die mit der echten Spiellogik von Level 1 bis 30 spielt. */
 /* Mais (Idee von Bastian): ab Level 14. Level, Preis und Wachstumszeit sind ein Vorschlag */
 const MAIS=(D,lv=14)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Maiskolben',many:'Mais',price:[9,13],xp:2,art:'der',src:'Feld'};D.order.splice(4,0,'mais');
@@ -23,13 +24,14 @@ const AUSBAU=D=>{const T={
   haus:    [[5,220,6,6,4],[9,780,11,12,20],[13,2700,18,22,90],[18,8200,28,36,240]]};
  for(const k in T){const U=(D.types[k]||{}).up;if(U)D.types[k].up=T[k].slice(0,Math.max(U.length,1)).map(([lv,taler,holz,stein,m,n],i)=>({...(U[i]||U[U.length-1]),lv,taler,items:{holz,stein},zeit:m*60,n:n||0}))}
  D.ausbauNeu=true};
-const PROBE=D=>{
+/* ---------- ZAHLEN: Preise, Bauzeiten, Erfahrung, Werkzeug, alternde Obstbäume ---------- */
+const ZAHLEN=D=>{
  const min=60,std=3600;
  // Weniger Felder, dafür bringt jede Stufe deutlich mehr (Weizen je Ernte: 4, 6, 7, 8, 10)
  D.types.feld.add=[0,2,3,4,6];['+2 Ertrag','+1 Ertrag, 15 % schneller','+1 Ertrag','+2 Ertrag, 30 % schneller'].forEach((e,i)=>{D.types.feld.up[i]={...D.types.feld.up[i],eff:e}});
- ['Neu: Butterkuchen, 10 % schneller','Neu: Apfelkuchen, 20 % schneller','Neu: Nuss-Stuten, +1 Stück je Backgang','Neu: Kaffeetafel, 40 % schneller'].forEach((e,i)=>{D.types.ofen.up[i].eff=e});
- // Erfahrung fürs Bauen richtet sich nach dem Preis: großer Ausbau, große Belohnung
+  // Erfahrung fürs Bauen richtet sich nach dem Preis: großer Ausbau, große Belohnung
  D.upXp=taler=>Math.round(1.3*Math.sqrt(taler));
+
 
  // ---------- Reparaturen ----------
  Object.assign(D.repair.stand,{lv:4,taler:80,items:{holz:6},time:90,xp:15});
@@ -66,6 +68,24 @@ const PROBE=D=>{
  // Neues Level: eine neue Werkzeugsorte bringt gleich zwei davon, sonst gibt es eins, jedes fünfte Level drei. Funde beim Ernten: etwa jede zwanzigste Ernte, spätestens die achtzehnte
  Object.assign(D.wild,{zeugLevel:(lv,neu)=>neu?2:lv%5===0?3:1,zeugFund:.05,zeugPech:18,zeugVoll:6,zeugTag:3});
 
+
+ // ---------- Level: Belohnung und Erfahrung ----------
+ D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
+ D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
+ D.levelReward=lv=>({taler:20+lv*10,energie:15});
+ D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],11:['Bürgermeisterwahl im Dorf']};
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Möhren, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Mais und das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+
+ // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
+ D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
+ D.orderFirst=[{from:'aenne',items:{weizen:4}},{from:'heinz',items:{brombeeren:3}},{from:'aenne',items:{weizen:3,brombeeren:2}}];
+
+ // ---------- Diamanten: Überspringen wird je Minute billiger, je länger es dauert ----------
+ D.gemZeit=s=>s<=30?1:Math.max(1,Math.round(Math.pow(s/60,.75)));
+};
+const PROBE=D=>{
+ const min=60,std=3600;
+['Neu: Butterkuchen, 10 % schneller','Neu: Apfelkuchen, 20 % schneller','Neu: Nuss-Stuten, +1 Stück je Backgang','Neu: Kaffeetafel, 40 % schneller'].forEach((e,i)=>{D.types.ofen.up[i].eff=e});
  // ---------- Neue Rezepte aus Waren, die es schon gibt ----------
  const W=(k,name,one,many,art,price,xp)=>{D.items[k]={name,one,many,price,xp,art,src:'Backhaus'};D.order.push(k)};
  W('marmelade','Brombeermarmelade','Glas Brombeermarmelade','Gläser Brombeermarmelade','das',[24,34],6);
@@ -113,24 +133,17 @@ const PROBE=D=>{
  Object.assign(D.recipes.stuten,{lv:12,st:4});Object.assign(D.recipes.kaffeetafel,{lv:16,st:5});
 
  // ---------- Level: Belohnung und Erfahrung ----------
- D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
- D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
- D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],8:['Im Bach: Aale (abends und nachts)'],10:['Im Bach: Hechte (nur frühmorgens)'],11:['Bürgermeisterwahl im Dorf']};
 
  D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Räucherforelle, zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Mais, Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
- D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
  D.orderWants={heinz:{kartoffel:3,weizen:2,holz:1,milch:2,brot:2,moehre:1,fisch:1,speck:2,mais:2,pickert:2,raeucherfisch:1,fruehstueck:3,brotzeit:3},
   aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,kirschen:2,marmelade:2,stuten:1,apfelmus:2,kaffeetafel:2},
   jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,speck:2,trueffel:1,mais:1,bratkartoffeln:3,raeucherfisch:3,pickert:2,festtafel:3},
   marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:3,ei:1,kirschen:2,weizen:1,marmelade:2,rotegruetze:3,butterkuchen:2,stuten:2,kaffeetafel:1}};
  Object.assign(D.orderQty,{butterkuchen:[1,1],bratkartoffeln:[1,1]});for(const k of['marmelade','pickert','raeucherfisch','stuten','fruehstueck','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel'])D.orderQty[k]=[1,1];
- D.orderFirst=[{from:'aenne',items:{weizen:4}},{from:'heinz',items:{brombeeren:3}},{from:'aenne',items:{weizen:3,brombeeren:2}}];
 
  MAIS(D);
 
- // ---------- Diamanten: Überspringen wird je Minute billiger, je länger es dauert ----------
- D.gemZeit=s=>s<=30?1:Math.max(1,Math.round(Math.pow(s/60,.75)));
 };

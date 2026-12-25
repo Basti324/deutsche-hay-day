@@ -1571,7 +1571,7 @@ function init(){try{
  const dg=new THREE.Group();dg.scale.setScalar(CFG.scale);dg.visible=false;WORLD.scene.add(dg);DOG.H={grp:dg,mesh:null,m:mkMover('hof',0,0,5)};   // der Hund kommt mit der Hundehütte (setHund)
  const sp=LAYOUT.areas.hof.spawn;place('hof',sp[0],sp[1],0);
  // Nachbarn
- const list=(DATA.npcs||[]).map(n=>n.id).filter(id=>LOOKS[id]&&!LOOKS[id].bike);for(const id of['alfons','gisela','ludger',...(GAME.wild&&!GAME.admin?['opa','oma']:[])])if(list.indexOf(id)<0)list.push(id);
+ const list=(DATA.npcs||[]).map(n=>n.id).filter(id=>LOOKS[id]&&!LOOKS[id].bike);for(const id of['alfons','gisela','ludger',...(GAME.probe?['opa','oma']:[])])if(list.indexOf(id)<0)list.push(id);
  list.forEach((id,idx)=>{const H=mkHuman(id,id==='heinz'?['forke']:[]),n=(DATA.npcs||[]).find(x=>x.id===id)||{};const home=LAYOUT.spots[n.home]||{x:idx%2?-40:40};
   const zyl=(r,h)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),MAT.hit);q.position.y=h/2;H.grp.add(q);return q},hit=zyl(.75,2.1);try{WORLD.addPickable(hit,'npc:'+id,zyl(1,2.6))}catch(e){}   // im engen Zylinder zählt der echte Körper (world.js koerper); der weite zählt nur, wenn dort sonst nichts zu treffen ist
   const N={id,pid:'npc:'+id,idx,H,hit,chk:0,away:false,then:'idle',tarea:'hof',exact:false,camLook:false,mode:'gone',tx:0,tz:0,px:1e9,pz:1e9,parea:'',tact:null,faceYaw:null,planT:rr(.5,2),hold:0,holdYaw:0,wave:0,talk:0,homeX:edgeX(home.x<0?-1:1)+(home.x<0?-5:5),plan:null};

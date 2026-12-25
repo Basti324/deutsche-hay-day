@@ -8,7 +8,7 @@ const BESUCH=(()=>{
  const huehner=()=>GAME.objects().find(o=>o.type==='huehner'&&o.state==='ok');
  // Reihenfolge des Rundgangs; ohne Hühnerhof fällt die erste Stelle weg
  const ROUTE=[{id:'n12_huehner',ziel:huehner},{id:'n12_streifen',ort:[-4.6,33.6]},{id:'n12_kotten',ziel:()=>GAME.objects().find(o=>o.id==='haus')},{id:'n12_tschuess',ort:TOR,taxi:1}];
- function dran(){if(!GAME.wild||GAME.admin||!GAME.S||!seen('n12_anruf')||seen('n12_tschuess'))return null;if(!seen('n12_da'))return{id:'n12_da',ort:TOR,taxi:1};for(const r of ROUTE)if(!seen(r.id)){if(r.ziel&&!r.ziel())continue;return r}return null}
+ function dran(){if(!GAME.probe||!GAME.S||!seen('n12_anruf')||seen('n12_tschuess'))return null;if(!seen('n12_da'))return{id:'n12_da',ort:TOR,taxi:1};for(const r of ROUTE)if(!seen(r.id)){if(r.ziel&&!r.ziel())continue;return r}return null}
  const platz=r=>{const o=r.ziel&&r.ziel();return o?[o.x,o.z+(o.d||3)/2+1.7]:r.ort};
 
  /* ---------- TAXI (Fahrtrichtung -x, kommt von Osten) ---------- */
@@ -44,7 +44,7 @@ const BESUCH=(()=>{
   if(F.art!=='steht')CHARS.ausWeg(x,spur(),2.3)}
  const tuer=i=>[HALT+.1+i*1.15,LAYOUT.road.z-2.75];
 
- function update(dt){if(!K||!GAME.S||!GAME.wild||GAME.admin)return;taxi(dt);const r=dran(),hof=(CHARS.ort()||[])[2]==='hof',red=document.body.classList.contains('dlg-open');
+ function update(dt){if(!K||!GAME.S||!GAME.probe)return;taxi(dt);const r=dran(),hof=(CHARS.ort()||[])[2]==='hof',red=document.body.classList.contains('dlg-open');
   if(!r){// Abschied gelesen: einsteigen und losfahren
    if(ab===1&&!red){ab=2;PAAR.forEach((id,i)=>CHARS.gast(id,...tuer(i),null,true))}
    if(ab===2&&(PAAR.every(id=>CHARS.gastDa(id))||(ruf+=dt)>12)){ab=0;ruf=0;for(const id of PAAR)CHARS.gastFort(id);if(F&&F.art==='steht'){F={art:'weg',t:0};laut('hupe')}}
