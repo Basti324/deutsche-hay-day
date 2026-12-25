@@ -88,7 +88,7 @@ const HOFBUCH=(()=>{
  const NOTE='<b>Willi:</b> „Dat is doch dat olle Buch von deine Oma! Da sind ja noch Seiten frei. Dat schreiben wir getz weiter.“';
  function fenster(a,s){const b=st();if(!b)return null;if(s.i==null){s.i=a&&a.k?vonFeld(a.k):(()=>{const i=SEITEN.findIndex(p=>felder(p).some(f=>b.e[f[0]]&&b.e[f[0]].neu));return i<0?0:i})();s.note=!b.auf;b.auf=1;GAME.buchNeu()}
   const z=zwei(),l=z?s.i-s.i%2:s.i,P=z?[l,l+1]:[l],hat=p=>felder(p).filter(f=>b.e[f[0]]&&b.e[f[0]].neu).length;
-  const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`};
+  const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`+[[P[0]-1,'l','Zurückblättern'],[P[P.length-1]+1,'r','Weiterblättern']].map(([i,q,n])=>SEITEN[i]?`<button type="button" class="hb-pf ${q}" data-a="hbseite" data-i="${i}" aria-label="${n}">${zeichen('i-zurueck')}</button>`:'').join('')};
   // Was man gesehen hat, ist beim nächsten Blättern nicht mehr neu
   s.weg=P.flatMap(i=>felder(SEITEN[i]).map(f=>f[0]));return h}
  /* UMBLÄTTERN: Ein Blatt aus schmalen Streifen, die einer nach dem anderen kippen, dadurch wölbt es sich wie Papier. Die Außenkante hebt sich zuerst, wie mit dem Finger angefasst.
@@ -122,10 +122,12 @@ const HOFBUCH=(()=>{
    // Erst liegt das vorderste Blatt oben, nach dem Umschlagen das letzte
    if(n>1)e.animate([{zIndex:2+n-i},{zIndex:2+n-i,offset:.5},{zIndex:3+i,offset:.501},{zIndex:3+i}],{duration:DAUER,delay:i*110,fill:'both'});o.append(e)}
   neu.parentNode.querySelectorAll('.hb-w').forEach(x=>x.remove());neu.parentNode.append(o);o.querySelectorAll('[data-st]').forEach(g=>{g.scrollTop=+g.dataset.st});setTimeout(()=>o.remove(),ende+30)}
- // Wischen blättert auch
+ // Pfeile an den Seiten, Wischen und die Pfeiltasten am PC
+ const weiter=q=>{const b=document.querySelector('#wins:not([hidden]) .hb-pf.'+q);if(b)b.click()};
  {let d=null;if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('pointerdown',e=>{d=e.target.closest&&e.target.closest('#wins .hb-b')?[e.clientX,e.clientY,e.pointerId]:null},true);
   document.addEventListener('pointerup',e=>{if(!d||d[2]!==e.pointerId)return;const q=[e.clientX-d[0],e.clientY-d[1]];d=null;if(Math.abs(q[0])<46||Math.abs(q[1])>Math.abs(q[0])*.6)return;
-   const B=[...document.querySelectorAll('.hb-r button')],an=B.map((b,i)=>b.classList.contains('an')?i:-1).filter(i=>i>=0),i=q[0]<0?an[an.length-1]+1:an[0]-1;if(B[i])B[i].click()},true)}}
+   weiter(q[0]<0?'r':'l')},true);
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')weiter('r');else if(e.key==='ArrowLeft')weiter('l')})}}
  function gesehen(s){const b=st();if(!b||!s||!s.weg)return;for(const k of s.weg)if(b.e[k])b.e[k].neu=0;s.weg=null;GAME.buchNeu()}
  const knopf=()=>{const[n,m]=zahl(),q=neu();return`<button type="button" class="hb-k" data-a="buch">${zeichen('i-buch')}<span>Hofbuch aufschlagen<small>${n} von ${m} gefunden</small></span>${q?`<em>${q}</em>`:''}</button>`};
  // Knöpfe im Testhof: irgendetwas finden, ein Prachtstück, alles leeren
