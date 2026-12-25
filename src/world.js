@@ -2512,7 +2512,7 @@ diffuseColor.rgb*=col;`);
    for(const[z,side]of[[-17,1],[-3,1],[16,1],[21.5,1],[-25,-1],[-9,-1],[12,-1],[19,-1],[-33,1],[-44,-1],[28,1],[30,-1],[-40,1]]){const bx=brookX(z),x=bx+side*(BR.w/2+1.6);if(sichtFrei(a,x,z)&&(free(a,x,z,-.3,true)||Math.abs(z)>30)){T.weide.push({x,z,s:.9+rnd()*.25,ry:rnd()*6});blockC(D,x,z,.5);D.aoC.push({x,z,r:1.4,amt:.45})}}
    // Allee entlang der Landstraße (Eichen), Kopfweiden um den Teich
    const al=sc.allee;if(al)for(const zz of al.z)for(let x=al.x0;x<=al.x1;x+=al.step){const xx=x+(rnd()-.5)*1.5;if(Math.abs(xx-5)<5||Math.abs(xx+5)<3||Math.abs(xx+15)<3||Math.abs(xx-brookX(LAYOUT.road.z))<5||Math.abs(xx+9)<2.5||Math.abs(xx+7.4)<2||!sichtFrei(a,xx,zz))continue;
-    const ei={x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6};if(GROSS.frei(xx,zz))continue;T.eiche.push(ei);blockC(D,xx,zz,.55)}
+    const ei={x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6};if(GROSS.frei(xx,zz))continue;ei.al=1;T.eiche.push(ei);blockC(D,xx,zz,.55)}
    for(const p of LAYOUT.ponds)if(p.area===a)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}}}
  // Bäume und Büsche auseinanderrücken: kein Baum in einer Hecke oder in einem anderen Baum, kein Busch am Stamm oder in einem anderen Busch
  function entzerren(a){const D=A[a],T=D.trees,weg=p=>{const i=D.blk.findIndex(b=>b.t===1&&b.x===p.x&&b.z===p.z);if(i>=0)D.blk.splice(i,1);const j=D.aoC.findIndex(b=>b.x===p.x&&b.z===p.z);if(j>=0)D.aoC.splice(j,1)},ok=[];
@@ -2520,6 +2520,9 @@ diffuseColor.rgb*=col;`);
   for(const k of['eiche','birke','weide','kiefer','fichte'])for(const p of T[k])if(p.hecke)ok.push(p);
   for(const k of['weide','eiche','birke','kiefer','fichte'])T[k]=T[k].filter(p=>{if(p.hecke)return true;if(wand(p)||ok.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1.35*(p.s+q.s))){weg(p);return false}ok.push(p);return true});
   const B=[];D.hedge=D.hedge.filter(p=>{if(ok.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.55+.9*p.s)||!p.hecke&&(B.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.8*(p.s+q.s))||wand(p))){if(!p.hecke)weg(p);return false}B.push(p);return true})}
+ // Straße frei: Die Alleebäume rücken ein Stück vom Asphalt weg und tragen ihre Krone höher, damit Bus, Taxi und Lieferwagen darunter durchpassen.
+ // Erst nach dem Pflanzen, dann bleibt alles andere genau an seinem Platz
+ function alleeFrei(D){for(const p of D.trees.eiche){if(!p.al)continue;const z=p.z+Math.sign(p.z-LAYOUT.road.z)*1.25;for(const L of[D.blk,D.aoC])for(const b of L)if(b.x===p.x&&b.z===p.z)b.z=z;p.z=z;p.sy=1.3}}
  // Streuobstwiese (Obstbäume in lockeren Reihen) und Blumenwiesen
  function obstwiese(a){const D=A[a],ob=(LAYOUT.scenery||{}).obstwiese;if(!ob||ob.area!==a)return;
   const h=(x,z,k)=>{const v=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return v-Math.floor(v)};let n=0;
@@ -2740,7 +2743,7 @@ diffuseColor.rgb*=col;`);
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
-  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
+  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}alleeFrei(A.hof);if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
@@ -2751,9 +2754,9 @@ diffuseColor.rgb*=col;`);
    const putR=(B,geo,p,sy)=>{const g=put(B,geo,p,sy),n=g.attributes.position.count,r=new Float32Array(n);r.fill(p.rv??(p.rv=rnd()));g.setAttribute('aRnd',new THREE.BufferAttribute(r,1))};
    const crS=new Bd(),crW=new Bd();seed(a.length*31);
    // Waldbäume in Hofnähe kommen als Modelle aus dem Stylized Nature MegaKit (MODELS baut sie), weiter draußen bleiben die leichten eigenen
-   const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+PKM||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,y:p.y||0,s:p.s||1,ry:p.ry||0,k});return true};D.packTrees=(D.packBeere||[]).slice();
+   const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+PKM||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,y:p.y||0,s:p.s||1,ry:p.ry||0,sy:p.sy||1,k});return true};D.packTrees=(D.packBeere||[]).slice();
    for(const p of T.fichte)if(!pk(p,'fichte'))put(D.soft,G.fichte,p);for(const p of T.kiefer)if(!pk(p,'kiefer'))put(D.soft,G.kiefer,p);
-   for(const p of T.eiche){if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p);putR(crS,G.eicheK,p);putR(crW,G.eicheKW,p)}
+   for(const p of T.eiche){if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p,p.sy);putR(crS,G.eicheK,p,p.sy);putR(crW,G.eicheKW,p,p.sy)}
    for(const p of T.birke){if(pk(p,'birke'))continue;put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
    for(const p of T.weide){if(pk(p,'weide'))continue;put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
    for(const p of D.hedge)if(!pk(p,'busch'))put(D.soft,G.hecke,p);
