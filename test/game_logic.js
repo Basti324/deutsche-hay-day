@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/milchbank.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -422,9 +422,9 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   ok(T.tag(20)===5&&A.GAME.npcs().length===5&&A.GAME.npcs().every(n=>n.next&&n.doing),'erster Tag ist ein Samstag ("nur übers Wochenende"), N\u00e4chstes steht immer da');ok(N.GAME.npcs().every(n=>!/Knie drin|Doppelkopf/.test(n.doing+n.next)),'normales Spiel behält die alten Pläne')}
  // Gelieferte Kisten bleiben stehen, bis der Nachbar sie holt (nur Testhof)
  {const st=makeStore(),A=boot(st),N=boot(makeStore());await A.GAME.init(null,'admin');await N.GAME.init();const g=A.GAME;ok(!N.GAME.kistenAn()&&g.kistenAn(),'Kistenplatz nur im Testhof');toH(A,10);adv(A,30);g.update(.6);
-  const lief=()=>{const r=g.orders().find(o=>!o.wait);for(const i of r.items)g.S.inv[i.item]=(g.S.inv[i.item]||0)+99;const c=g.deliver(r.id);return[r,c]};const[r,c]=lief();ok(c.ok&&g.kisten().length===1&&g.kisten()[0].from===r.from&&g.kisten()[0].p===0,'gelieferte Kiste steht auf der Palette');
+  const lief=()=>{const r=g.orders().find(o=>!o.wait);for(const i of r.items)g.S.inv[i.item]=(g.S.inv[i.item]||0)+99;const c=g.deliver(r.id);return[r,c]};const[r,c]=lief();ok(c.ok&&g.kisten().length===1&&g.kisten()[0].from===r.from&&g.kisten()[0].p===0,'gelieferte Kiste steht auf der Milchbank');
   for(let i=0;i<7;i++){adv(A,200/1000);g.update(.6);lief()}ok(g.kisten().length===6&&new Set(g.kisten().map(k=>k.p)).size===6,'h\u00f6chstens sechs Kisten, jede auf ihrem Platz: '+g.kisten().map(k=>k.p));
-  let n=0,wer=[],bum=new Set();const vorher=g.S.coins;for(let i=0;i<1800&&g.kisten().length;i++){adv(A,5);const h=A.CORE.time().h;if(h>17)toH(A,9);else if(i%40===39)toH(A,(h+1)%24);g.update(.6);const a=g.abholer();if(a&&a.ph==='bummel'){bum.add(g.npcPlan(a.id).label);if(g.npcPlan(a.id).act!=='gucken'||g.kisten().length===0)n=-99}if(a&&a.ph==='komm'&&g.npcPlan(a.id).act==='kiste'){wer.push(a.id);const v=g.kisten().length;g.kisteHoch(a.id);if(g.kisten().length===v-1&&g.kisten().every(k=>k.p<2||g.kisten().some(q=>q.p===k.p-2)))n++;g.update(.6);if(g.abholer()!==a)n=-99;g.kisteHeim(a.id);if(!/Bringt die Kiste/.test(g.npcPlan(a.id).label))n=-99}}
+  let n=0,wer=[],bum=new Set();const vorher=g.S.coins;for(let i=0;i<1800&&g.kisten().length;i++){adv(A,5);const h=A.CORE.time().h;if(h>17)toH(A,9);else if(i%40===39)toH(A,(h+1)%24);g.update(.6);const a=g.abholer();if(a&&a.ph==='bummel'){bum.add(g.npcPlan(a.id).label);if(g.npcPlan(a.id).act!=='gucken'||g.kisten().length===0)n=-99}if(a&&a.ph==='komm'&&g.npcPlan(a.id).act==='kiste'){wer.push(a.id);const v=g.kisten().length;g.kisteHoch(a.id);if(g.kisten().length===v-1&&g.kisten().every(k=>k.p<3||g.kisten().some(q=>q.p===k.p-3)))n++;g.update(.6);if(g.abholer()!==a)n=-99;g.kisteHeim(a.id);if(!/Bringt die Kiste/.test(g.npcPlan(a.id).label))n=-99}}
   ok(n===6&&!g.kisten().length,'alle sechs werden nacheinander abgeholt, nichts schwebt: '+wer+', vorher geguckt: '+[...bum]);{const a=new Set();for(let r=0;r<40;r++){g.S.kisten.length=0;lief();const k=g.kisten()[0];a.add(k.auf-A.CORE.now()>12e4)}ok(a.size===2,'manche kommen bald, manche erst später');g.S.kisten.length=0};lief();g.dev.save();const B=boot(st);await B.GAME.init(null,'admin');ok(B.GAME.kisten().length===1,'Kisten bleiben gespeichert')}
 
  // Pilzstelle und Holzstapel ohne Stufen: alter Spielstand bekommt die Taler zurück

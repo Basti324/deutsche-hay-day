@@ -896,15 +896,15 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');ordersTick(now(),false);
   const kiste=kisteNeu(r);emit('geliefert',{slot:i,kiste:kiste&&kiste.id});refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
  /* ---------- KISTEN ABHOLEN (Testhof, seit 25.12.2026) ----------
-    Eine gelieferte Kiste steht auf der Palette neben dem Brett, bis der Nachbar sie selbst abholt. Bezahlt ist sie schon beim Liefern.
+    Eine gelieferte Kiste steht auf der Milchbank neben dem Brett (milchbank.js), bis der Nachbar sie selbst abholt. Bezahlt ist sie schon beim Liefern.
     Mancher kommt bald, mancher erst Stunden später (auf). Wer Zeit hat, guckt sich vorher noch auf dem Hof um (ph: bummel).
-    S.kisten: {id, from, p = Platz 0 bis 5 (zwei Stapel, drei hoch), auf = frühestens abholen}. AB = wer gerade abholt (ph: deko, bummel, komm, hoch, weg). Auftritt: tun.js */
+    S.kisten: {id, from, p = Platz 0 bis 5 (erst drei nebeneinander, dann drei darauf), auf = frühestens abholen}. AB = wer gerade abholt (ph: deko, bummel, komm, hoch, weg). Auftritt: tun.js */
  const KPL=6;let AB=null,abNext=0,abAlt=false;
  const kistenAn=()=>ADMIN&&okState(OBJ.brett);
  function kisteNeu(r){if(!kistenAn())return null;const L=S.kisten||(S.kisten=[]);let p=0;while(p<KPL&&L.some(k=>k.p===p))p++;if(p>=KPL)return null;const W=(TAGE.KISTE[r.from]||{warte:[40,90]}).warte,k={id:r.id,from:r.from,p,auf:now()+(W[0]+Math.random()*(W[1]-W[0])+(Math.random()<.55?120+Math.random()*600:0))*1000};L.push(k);if(L.length>3){let i=0;for(const q of L)q.auf=Math.min(q.auf,now()+(30+25*i++)*1000)}return k}   // wird es voll, kommen alle bald
  // Was über der Kiste stand, rutscht nach
- function kisteWeg(kid){const L=S&&S.kisten,i=L?L.findIndex(k=>k.id===kid):-1;if(i<0)return;const[k]=L.splice(i,1);for(const q of L)if(q.p%2===k.p%2&&q.p>k.p)q.p-=2;markDirty()}
- const kistenOrt=p=>{const o=OBJ.brett,x=o.x+1.72+(p%2)*.62,z=o.z+1.42;return{x,y:.13+(p>>1)*.3,z,sx:x+(p%2?.46:-.46),sz:z+.62}};   // Mitte der Kiste und wo man davor steht
+ function kisteWeg(kid){const L=S&&S.kisten,i=L?L.findIndex(k=>k.id===kid):-1;if(i<0)return;const[k]=L.splice(i,1);for(const q of L)if(q.p%3===k.p%3&&q.p>k.p)q.p-=3;markDirty()}
+ const kistenOrt=p=>{const o=OBJ.brett,M=MILCHBANK,x=o.x+M.X+(p%3-1)*M.REIHE,z=o.z+M.Z+.05;return{x,y:M.DECK+(p/3|0)*.3,z,sx:x+(p%3?.6:-.6),sz:z+.62}};   // Mitte der Kiste und wo man davor steht
  function abholTick(t){const L=S.kisten;if(!L||!kistenAn())return;if(!abAlt){abAlt=true;for(const k of L.slice())if(t-k.auf>6e5)kisteWeg(k.id)}   // lange weg gewesen: längst abgeholt
   if(AB){if(sOpen)AB.bis=Math.max(AB.bis,t+60000);const k=L.find(q=>q.id===AB.kid);
    if(AB.ph==='deko'){if(!DG||DG.id!==AB.id)abKomm(k,t);return}
@@ -919,7 +919,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Ein Stück über den Hof: am liebsten zu dem, was ihn interessiert, höchstens 24 m vom Brett weg
  function bummel(t){const b=OBJ.brett,L=OBJS.filter(o=>o.area==='hof'&&okState(o)&&TAGE.SIEHT[TAGE.art(o.type)]&&!AB.war.includes(TAGE.art(o.type))&&Math.hypot(o.x-b.x,o.z-b.z)<24),G=TAGE.LIEB[AB.id]||[],l=L.filter(o=>G.includes(TAGE.art(o.type))),A=l.length&&Math.random()<.75?l:L,o=A[Math.floor(Math.random()*A.length)];if(!o)return false;
   const F=footOf(o.type,o.rot||0),w=o.w||F.w,d=o.d||F.d,s=o.x>b.x?-1:1,x=r1(o.x+s*Math.min(1.4,w/2)),z=r1(o.z+d/2+.9);AB.war.push(TAGE.art(o.type));AB.ph='bummel';AB.da=0;AB.bis=t+60000;AB.plan={area:'hof',x,z,face:Math.atan2(o.x-x,o.z-z),act:'gucken',schau:[o.x,o.z],label:TAGE.SIEHT[TAGE.art(o.type)],spot:null,from:0};return true}
- function abKomm(k,t){if(!k){AB=null;return}const q=kistenOrt(Math.max(...S.kisten.filter(e=>e.p%2===k.p%2).map(e=>e.p)));   // die Kisten sehen gleich aus: genommen wird die oberste im Stapel
+ function abKomm(k,t){if(!k){AB=null;return}const q=kistenOrt(Math.max(...S.kisten.filter(e=>e.p%3===k.p%3).map(e=>e.p)));   // die Kisten sehen gleich aus: genommen wird die oberste im Stapel
   AB.ph='komm';AB.bis=t+150000;AB.plan={area:'hof',x:r1(q.sx),z:r1(q.sz),face:Math.atan2(q.x-q.sx,q.z-q.sz),act:'kiste',schau:[q.x,q.z],label:(TAGE.KISTE[AB.id]||{text:'Holt die bestellte Kiste ab'}).text,spot:null,from:0}}
  // Von tun.js gemeldet: Kiste ist in den Händen, danach geht es nach Hause
  function kisteHoch(id){if(!AB||AB.id!==id||AB.ph!=='komm')return;kisteWeg(AB.kid);AB.ph='hoch';AB.bis=now()+8000;AB.oben=1}

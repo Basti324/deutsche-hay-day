@@ -1,0 +1,59 @@
+/* MILCHBANK (Testhof, seit 25.12.2026): Abholplatz neben dem Auftragsbrett. Früher standen an solchen Bänken die Milchkannen, bis der Wagen kam, hier warten die gelieferten Kisten.
+   Wächst mit dem Auftragsbrett mit (Wunsch von Bastian): 1 Bohlen auf Baumstümpfen mit Lehne · 2 Bretterdach und Tafel · 3 Klinkerfüße, Ziegeldach, Laterne · 4 grüne Balken, Blumenkasten, Glocke · 5 weiße Pfosten, Giebel mit goldener Kiste, zweite Laterne. Sieht in jeder Jahreszeit anders aus.
+   bau(B,h,stufe): Vorderseite +z, Boden y=0, Mitte der Bank bei x=0. X, Z = Abstand vom Brett, DECK = Höhe der Bretter, auf denen die Kisten stehen, REIHE = Abstand der drei Plätze */
+const MILCHBANK=(()=>{const PI=Math.PI,TAU=PI*2,X=2.3,Z=1.46,DECK=.5,REIHE=.57,HELL=[1.16,1,.78],HOLZ=[1.05,.9,.7],ZINK=[.84,.9,.94],WEISS=[1,.98,.93],ROT=[.85,.12,.1],ROSA=[1.15,.62,.8],GELB=[1.15,.8,.14],LILA=[.72,.55,1.05],ORA=[1.25,.62,.22],TANNE=[.42,.68,.5],SCHNEE=[1.02,1.03,1.06];
+ // Milchkanne mit Strauß: Tulpen, Margeriten, Sonnenblumen, Tannengrün mit Beeren
+ function kanne(b,C,SEA){b.cyl(.15,.17,.36,C.wh,0,0,0,18,ZINK);b.cyl(.095,.15,.1,C.wh,0,.36,0,18,ZINK);b.cyl(.12,.105,.06,C.wh,0,.46,0,18,ZINK);for(const y of[.05,.33])b.cylC(.172-(y>.2?.018:0),.172-(y>.2?.018:0),.022,C.wh,0,y,0,0,0,0,18,[.68,.74,.8]);for(const s of[-1,1])b.boxC(.025,.13,.03,C.dk,s*.165,.34,0,0,0,s*.25,1.3,.008);
+  if(SEA==='winter'){for(let i=0;i<6;i++){const a=i*1.05;b.cone(.07,.34,C.lf,Math.sin(a)*.07,.48,Math.cos(a)*.07,8,TANNE,Math.cos(a)*.3,-Math.sin(a)*.3)}for(let i=0;i<8;i++)b.orb(.03,C.wh,Math.sin(i*2.4)*.13,.62+.05*(i%3),Math.cos(i*2.4)*.13,1,1,1,ROT,8);return}
+  const n=SEA==='herbst'?5:9;for(let i=0;i<n;i++){const a=i*2.4,q=.12+.2*((i%3)/2),L=(SEA==='herbst'?.42:.32)+.07*(i%3),x=Math.sin(a)*q*L*1.6,z=Math.cos(a)*q*L*1.6,y=.48+L;b.twig(.01,.012,L,C.gn,x*.55,.48+L/2,z*.55,Math.cos(a)*q,0,-Math.sin(a)*q,5);if(i%2)b.boxC(.018,.16,.045,C.lf,x*.6+.03,.58,z*.6,.1,a,.35,[1,1.15,.8],.005);
+   if(SEA==='fruehling'){const t=[[C.rd,1],[C.st,1],[C.wh,ROSA]][i%3];b.orb(.048,t[0],x,y,z,1,1.35,1,t[1],10)}
+   else if(SEA==='sommer'){for(let k=0;k<7;k++)b.orb(.026,C.wh,x+Math.sin(k*.9)*.045,y+.01*Math.cos(k*.9),z+Math.cos(k*.9)*.045,1,.7,1,i%4===3?LILA:WEISS,7);b.orb(.027,C.st,x,y+.015,z,1,.9,1,1,8)}
+   else{for(let k=0;k<10;k++)b.orb(.034,C.st,x+Math.sin(k*.628)*.075,y+Math.cos(k*.628)*.075,z+.02,1,1,.5,[1.15,.85,.2],7);b.orb(.05,C.wd2,x,y,z+.035,1,1,.6,.8,10)}}}
+ // Spatz, sitzt auf dem Dach und guckt, was in den Kisten ist
+ function spatz(b,C){b.orb(.062,C.wd,0,.065,0,.95,.9,1.3,[.86,.66,.48],12);b.orb(.046,C.wd,0,.125,.055,1,1,1,[.72,.46,.32],12);b.orb(.036,C.wh,0,.055,.045,1,.9,1,[.95,.88,.78],10);b.boxC(.035,.014,.1,C.wd2,0,.075,-.11,.25,0,0,.85,.004);b.cone(.012,.035,C.dk,0,.108,.1,6,1,PI/2);for(const s of[-1,1]){b.orb(.0085,C.dk,s*.026,.135,.092,1,1,1,1,6);b.boxC(.016,.05,.095,C.wd2,s*.056,.07,-.02,.2,0,s*.15,[.9,.75,.6],.006)}}
+ const kuerbis=(b,C,x,y,z,r,t=ORA)=>{for(let i=0;i<8;i++){const a=i/8*TAU;b.orb(r*.62,C.wh,x+Math.cos(a)*r*.44,y+r*.72,z+Math.sin(a)*r*.44,1,1.12,1,t.map(v=>v*(i%2?1:.92)),12)}b.cylC(r*.1,r*.14,r*.42,C.gn,x,y+r*1.5,z,.2,0,.25,7,.8)};
+ // Holzschuhe unter der Bank
+ const klompen=(b,C)=>{for(const s of[-1,1])b.sub(s*.085,0,s*.03,s*.12,q=>{q.orb(.07,C.wd,0,.055,-.05,.85,.8,1.35,HELL,12);q.orb(.068,C.wd,0,.05,.06,.9,.78,1.25,HELL,12);q.cone(.03,.07,C.wd,0,.062,.13,8,HELL,1.15);q.orb(.05,C.dk,0,.092,-.055,.85,.35,1.1,[.7,.5,.4],10);q.orb(.018,C.rd,0,.102,.06,1.2,.4,1.2,1,7)})};
+ function bau(B,h,L){const{C,THREE,SEA}=h,W=1.98,T=.62,W0=SEA==='winter',dach=L>=2,mauer=L>=3,balken=L>=4?C.gn:C.wd2,bt=L>=4?1.02:1.08,pf=L===5?C.wh:balken,pt=L===5?1:bt;
+  // Füße
+  if(mauer)for(const s of[-1,1]){const x=s*.7;B.box(.34,.38,.48,C.sn,x,0,0,0,[1.08,1,.9],.01);for(let j=0;j<4;j++){for(let i=0;i<2;i++){const k=.86+((i*5+j*3+(s>0?2:0))%5)*.08;B.boxC(.155,.078,.02,C.br,x-.082+i*.164+(j%2?.01:-.01),.055+j*.092,.242,0,0,0,[k,k*.94,k*.9],.006);B.boxC(.02,.078,.21,C.br,x+s*.172,.055+j*.092,-.12+i*.235,0,0,0,[k*.95,k*.9,k*.86],.006)}}B.box(.42,.055,.56,C.sn,x,.375,0,0,[1,.97,.92],.015)}
+  else for(const s of[-1,1]){const x=s*.68;B.cyl(.2,.24,.42,C.wd2,x,0,0,14,[1.1,1,.88]);for(let i=0;i<5;i++){const a=i*1.26+s;B.orb(.075,C.wd2,x+Math.sin(a)*.2,.035,Math.cos(a)*.2,1.3,.7,1.3,[1.05,.95,.85],8)}if(SEA!=='winter')B.blob(.09,C.lf,x+s*.12,.06,.2,1.5,.55,1,[.8,1,.6],.2,s+3,1)}
+  // Bank: vier Bohlen, vorn ein Balken mit Eisenbändern
+  for(let i=0;i<4;i++)B.boxC(W-(i%2?.03:0),.06,T/4-.012,C.wd,(i%2?.012:-.008),DECK-.03,-T/2+(i+.5)*T/4,0,0,0,[1.12-.05*(i%3),.97-.05*(i%3),.76-.03*(i%2)],.014);
+  B.boxC(W-.08,.085,.05,balken,0,DECK-.095,T/2-.045,0,0,0,bt,.015);for(const s of[-1,1]){B.boxC(.05,.075,.012,C.dk,s*.7,DECK-.03,T/2+.004,0,0,0,1.5,.003);B.boxC(.05,.012,.3,C.dk,s*.7,DECK+.001,T/2-.15,0,0,0,1.5,.003);for(const z of[.02,.2])B.orb(.013,C.dk,s*.7,DECK+.008,z+.04,1,.6,1,2,6)}
+  // Pfosten hinten mit Lehne aus Brettern
+  const zb=-T/2+.03,ph=dach?2.02:1.3;for(const s of[-1,1]){B.box(.1,ph,.1,pf,s*.93,0,zb,0,pt,.02);if(!dach){B.cone(.075,.09,balken,s*.93,ph-.01,zb,4,bt)}}
+  for(let i=0;i<3;i++)B.boxC(1.9,.17,.035,C.wd,(i-1)*.008,.7+i*.2,zb+.03,0,0,(i-1)*.004,i%2?[.74,.6,.46]:[.66,.53,.4],.012);for(const s of[-1,1])for(let i=0;i<3;i++)B.orb(.015,C.dk,s*.9,.7+i*.2,zb+.055,1,1,.5,1.6,6);
+  if(dach){
+   // Pultdach, vorn niedriger, von zwei Streben getragen
+   const yv=1.98,yh=2.3,zv=.27,zh=-.5,a=Math.atan2(yh-yv,zv-zh),len=Math.hypot(zv-zh,yh-yv),am=(u,o=0)=>[yh-(yh-yv)*u+Math.cos(a)*o,zh+(zv-zh)*u+Math.sin(a)*o];
+   for(const s of[-1,1]){const p=am(.5,-.06);B.boxC(.075,.08,len-.04,balken,s*.93,p[0],p[1],a,0,0,bt,.015);B.boxC(.06,.52,.06,pf,s*.93,1.76,-.08,.78,0,0,pt,.012)}
+   {const p=am(.95,-.05);B.boxC(2.02,.07,.06,balken,0,p[0],p[1],a,0,0,bt,.012)}{const p=am(.5,.0);B.boxC(2.16,.035,len,C.wd,0,p[0],p[1],a,0,0,[.85,.7,.52],.008)}
+   if(!mauer)for(let i=0;i<9;i++){const p=am(.5,.04+.008*(i%2));B.boxC(.232,.04,len+.05-.03*(i%3),C.wd,-.968+i*.242,p[0],p[1],a,0,.012*((i%3)-1),[1.02-.07*((i*5)%3),.86-.06*((i*5)%3),.66-.05*((i*5)%3)],.012)}
+   else for(let r=0;r<4;r++)for(let i=0;i<11;i++){const p=am((r+.5)/4,.045+.006*(i%2)),k=.9+((i*7+r*5)%5)*.055;B.boxC(.194,.036,len/4+.045,C.rf,-.985+i*.197,p[0],p[1],a+.09,0,0,[k,k,k],.012);if(!W0)B.cylC(.021,.021,len/4+.03,C.rf,-.886+i*.197,p[0]+.024,p[1]+.004,a+.09+PI/2,0,0,7,[k*.94,k*.94,k*.94])}
+   {const p=am(-.005,.07);if(mauer)B.cylC(.055,.055,2.2,C.rf,0,p[0],p[1],0,0,PI/2,12,.88);else{B.boxC(2.22,.05,.13,C.wd2,0,p[0]-.01,p[1],a,0,0,1.05,.015);for(const[x,q]of[[-.75,.3],[.2,.62],[.8,.4]]){const m=am(q,.07);B.blob(.075,C.lf,x,m[0],m[1],1.5,.4,1,W0?[.6,.75,.6]:[.75,.95,.5],.2,x*9|0,1)}}}
+   if(W0){for(let i=0;i<4;i++){const u=.42+.03*((i*3)%2),p=am(u,.115);B.boxC(.56,.1,len*.84+.04*(i%2),C.wh,-.81+i*.54,p[0],p[1],a,0,0,SCHNEE,.05)}for(let i=0;i<11;i++){const p=am(1.02,-.02),l=.07+.05*((i*5)%4)/2;B.g(new THREE.ConeGeometry(.013,l,6),C.wh,-.95+i*.19+.02*(i%3),p[0]-l/2,p[1],PI,0,0,1,1,1,[.82,.95,1.1])}}
+   if(SEA==='herbst')for(let i=0;i<9;i++){const p=am(.15+.09*((i*4)%9),.085);B.boxC(.085,.01,.06,i%3?C.rd:C.st,-.9+((i*.47)%1.8),p[0],p[1],a,i*1.3,.1,i%3?[1.1,.75,.35]:[1.05,.8,.3],0)}
+   // Schiefertafel: eine Kiste, mit Kreide gemalt
+   const ty=1.53,tz=.1,k=(w,y,x,z=0,rz=0,hh=.014)=>B.boxC(w,hh,.006,C.wh,x,ty+y,tz+.024,0,0,rz,WEISS,0);for(const s of[-1,1])B.cylC(.006,.006,.3,C.dk,s*.22,ty+.29,tz,0,0,0,5,1.6);B.boxC(.6,.3,.03,C.wd2,0,ty,tz,0,0,0,1.1,.012);B.boxC(.53,.235,.012,C.dk,0,ty,tz+.014,0,0,0,[1.15,1.2,1.25],.002);
+   for(const y of[-.075,-.025,.025])k(.2,y,-.08);for(const x of[-.18,.02])k(.1,-.025,x,0,PI/2);for(const x of[-.13,-.08,-.03])B.orb(.024,C.wh,x,ty+.05,tz+.02,1,1,.25,[.95,.5,.45],9);k(.13,-.02,.14);k(.065,.0,.185,0,-.75);k(.065,-.04,.185,0,.75);
+   // ab 3 Laterne links, ab 4 Glocke rechts, ab 5 zweite Laterne
+   if(mauer)for(const lx of L===5?[-.72,.72]:[-.72]){const ly=1.5;B.cylC(.006,.006,.18,C.dk,lx,ly+.37,.14,0,0,0,5,1.6);B.cone(.1,.085,C.dk,lx,ly+.2,.14,8,1.4);B.box(.12,.2,.12,C.gl,lx,ly,.14,0,[1,.9,.62]);for(const q of[-1,1])for(const w of[-1,1])B.box(.018,.21,.018,C.dk,lx+q*.06,ly-.005,.14+w*.06,0,1.3);B.box(.15,.025,.15,C.dk,lx,ly-.02,.14,0,1.4)}
+   if(L>=4)B.sub(L===5?-.3:0,0,0,0,B=>{B.cylC(.006,.006,.14,C.dk,.74,1.78,.14,0,0,0,5,1.6);B.cylC(.03,.085,.13,C.st,.74,1.65,.14,0,0,0,16,[1.15,.88,.34]);B.cylC(.092,.092,.018,C.st,.74,1.59,.14,0,0,0,16,[1.05,.78,.28]);B.orb(.022,C.dk,.74,1.57,.14);B.cylC(.005,.005,.16,C.wh,.74,1.48,.14,0,0,0,5,[.9,.78,.55])});
+   // Blumenkasten auf der Lehne
+   if(L>=4){B.box(1.7,.13,.15,C.gn,0,1.19,zb+.09,0,1,.02);const F={fruehling:[[C.rd,1],[C.st,1],[C.wh,ROSA]],sommer:[[C.rd,1],[C.wh,WEISS],[C.rd,1]],herbst:[[C.wh,LILA],[C.wh,ORA],[C.wh,LILA]],winter:[[C.wh,ROT],[C.wh,ROT],[C.wh,GELB]]}[SEA];for(let i=0;i<11;i++){const x=-.76+i*.152,f=F[i%3];B.blob(.085,C.lf,x,1.34,zb+.09,1,.85,1,W0?TANNE:SEA==='herbst'?[1.1,1,.65]:1.05,.2,i,1);for(const q of[0,1])B.orb(W0?.024:.036,f[0],x+(q?.04:-.035),1.4+.02*((i+q)%2),zb+.13+.02*q,1,.85,1,f[1],8)}}
+   // Giebel mit goldener Kiste
+   if(L===5){const gy=1.99,gz=.3,gh=.36,gw=.46,g=Math.atan2(gh,gw),l=Math.hypot(gh,gw)+.08;B.g(new THREE.ExtrudeGeometry(new THREE.Shape([[-gw,0],[gw,0],[0,gh]].map(p=>new THREE.Vector2(...p))),{depth:.05,bevelEnabled:false}),C.wh,0,gy,gz-.05,0,0,0,1,1,1,WEISS);B.boxC(gw*2+.06,.05,.06,C.gn,0,gy,gz,0,0,0,1,.012);for(const s of[-1,1]){B.boxC(l,.05,.62,C.rf,s*gw/2,gy+gh/2+.045,gz-.24,0,0,-s*g,1,.012);for(let i=0;i<4;i++)B.boxC(l/4+.02,.03,.62,C.rf,s*(gw*(i+.5)/4),gy+gh*(1-(i+.5)/4)+.085,gz-.24,0,0,-s*(g+.07),.94+.08*(i%2),.01);B.boxC(l,.055,.04,C.gn,s*gw/2,gy+gh/2+.035,gz+.075,0,0,-s*g,1,.01);if(W0)B.boxC(l*.94,.08,.58,C.wh,s*gw/2+s*.02,gy+gh/2+.13,gz-.25,0,0,-s*g,SCHNEE,.038)}
+    const G=[1.2,.92,.32];for(const y of[.07,.125])B.boxC(.22,.042,.03,C.st,0,gy+y,gz+.015,0,0,0,G,.008);for(const s of[-1,1])B.boxC(.03,.12,.035,C.st,s*.1,gy+.098,gz+.016,0,0,0,G,.006);for(const x of[-.06,0,.06])B.orb(.032,C.rd,x,gy+.165,gz+.01,1,1,.6,1,9)}
+   {const p=am(-.02,mauer?.13:.11);B.sub(.62,p[0],p[1],.35,b=>spatz(b,C));if(W0)B.sub(.77,p[0],p[1],-.4,b=>spatz(b,C))}
+   // Schmuck an der Dachkante: Tannengirlande im Winter, sonst kleine Wimpel
+   if(L===2);else if(W0){for(let i=0;i<=24;i++){const u=i/24,x=-.93+u*1.86,y=1.9-.1*Math.abs(Math.sin(u*PI*3));B.blob(.05,C.lf,x,y,.27,1.1,.9,.9,TANNE,.25,i,1);if(i%3===1)B.orb(.024,C.wh,x,y-.02,.315,1,1,1,i%2?ROT:GELB,8)}}
+   else{const F={fruehling:[ROSA,WEISS,GELB],sommer:[ROT,WEISS,ROT],herbst:[ORA,WEISS,LILA]}[SEA];for(let i=0;i<9;i++){const u=(i+.5)/9,x=-.92+u*1.84,y=1.885-.045*Math.sin(u*PI);B.g(new THREE.ExtrudeGeometry(new THREE.Shape([[0,-.13],[.07,0],[-.07,0]].map(p=>new THREE.Vector2(...p))),{depth:.01,bevelEnabled:false}),C.wh,x,y,.275,0,0,0,1,1,1,F[i%3]);B.boxC(.21,.01,.01,C.wh,x,y,.28,0,0,(u-.5)*-.06,WEISS,0)}}
+  }else{B.sub(.93,ph+.07,zb,.5,b=>spatz(b,C));if(W0){for(const s of[-1,1])B.orb(.075,C.wh,s*.93,ph+.03,zb,1,.6,1,SCHNEE,12);B.boxC(1.82,.06,.06,C.wh,0,1.2,zb+.03,0,0,0,SCHNEE,.028)}
+   // Blumenkranz an der Lehne
+   for(let i=0;i<12;i++){const w=i/12*TAU;B.blob(.045,C.lf,-.93+Math.sin(w)*.1,1.02+Math.cos(w)*.1,zb+.08,1,1,.8,SEA==='herbst'?[1.25,.95,.5]:W0?TANNE:1.05,.2,i,1);if(i%3===0)B.orb(.026,C.wh,-.93+Math.sin(w)*.1,1.02+Math.cos(w)*.1,zb+.125,1,1,.8,W0?ROT:SEA==='herbst'?ORA:SEA==='sommer'?WEISS:ROSA,8)}}
+  // Darunter und daneben
+  if(!mauer)for(const[x,y,r]of[[-.2,.075,.075],[-.04,.07,.07],[.13,.08,.08],[-.12,.2,.07],[.05,.2,.075]]){B.cylC(r,r,.42,C.wd2,x,y,-.02,PI/2,0,0,12,[1,.9,.78]);B.cylC(r*.82,r*.82,.424,C.wd,x,y,-.02,PI/2,0,0,12,HELL)}else B.sub(-.12,0,.05,.15,b=>klompen(b,C));
+  if(SEA==='herbst'){kuerbis(B,C,.33,0,.06,.13);if(mauer)kuerbis(B,C,.12,0,-.06,.09,[1.2,.8,.25])}
+  B.sub(-1.2,0,-.02,.3,b=>kanne(b,C,SEA));if(W0)B.blob(.2,C.wh,-1.2,.0,.02,1.3,.3,1.2,SCHNEE,.1,3,2)}
+ return{bau,X,Z,DECK,REIHE}})();
