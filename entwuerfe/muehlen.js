@@ -1,5 +1,5 @@
 /* ENTWURF, nicht im Spiel: vier Vorschläge für die zweite Mühle (25.12.2026). Vorderseite +z, Boden y=0.
-   Aufruf: MUEHLEN.wasser(B,h,st) usw., st = 1 (Anfang) bis 3 (fertig). h = Baukasten aus world.js (siehe entwuerfe/LIESMICH.md) */
+   Aufruf: MUEHLEN.wasser(B,h,st) usw., st = 1 (Anfang) bis 3 (fertig), Wassermühle: 0 Ruine, .5 Baustelle, 1 bis 3 Stufen. h = Baukasten aus world.js (siehe entwuerfe/LIESMICH.md) */
 const MUEHLEN=(()=>{const PI=Math.PI,TAU=PI*2,HELL=[1.2,1.05,.82],HOLZ=[1.04,.88,.66],DUNK=[.92,.86,.82],CREME=[1,.96,.86],SAND=[1.12,1.04,.84];
  // Fachwerkwand in Breite w und Höhe hh, Außenseite bei z, unten bei y. streben = Felder mit Schrägen
  function fach(B,h,w,hh,y,z,felder=4,streben=[0]){const{C}=h;B.boxC(w,hh,.1,C.wh,0,y+hh/2,z-.07,0,0,0,CREME);const q=w/felder;
@@ -12,19 +12,37 @@ const MUEHLEN=(()=>{const PI=Math.PI,TAU=PI*2,HELL=[1.2,1.05,.82],HOLZ=[1.04,.88
  const pfl=(B,h,x0,x1,z0,z1,sd)=>h.pflaster(B,x0,x1,z0,z1,sd);
 
  /* ---------- 1. WASSERMÜHLE: am Bach, das Rad steht links im Wasser ---------- */
- function rad(B,h,r=1.75,b=.8){// Achse entlang x
-  const{C,THREE}=h;for(const s of[-1,1]){B.g(new THREE.TorusGeometry(r-.12,.085,8,44),C.wd,s*b/2,0,0,0,PI/2,0,1,1,1,HOLZ);B.g(new THREE.TorusGeometry(r-.42,.055,8,40),C.wd,s*b/2,0,0,0,PI/2,0,1,1,1,HOLZ);
-   for(let i=0;i<8;i++){const a=i/8*TAU;B.boxC(.1,r-.12,.13,C.wd2,s*b/2,Math.cos(a)*(r-.12)/2,Math.sin(a)*(r-.12)/2,a,0,0,1.08,.02)}}
-  for(let i=0;i<16;i++){const a=(i+.5)/16*TAU,c=Math.cos(a),q=Math.sin(a);B.boxC(b+.12,.44,.055,C.wd,0,c*(r-.2),q*(r-.2),a+.28,0,0,HELL.map(v=>v*(i%2?1:.9)),.01)}
+ function rad(B,h,r=1.75,b=.8,alt=0){// Achse entlang x; alt = verwittert, mit Lücken
+  const{C,THREE}=h,HOLZ=alt?[.5,.6,.85]:[1.04,.88,.66],HELL=alt?[.56,.68,.95]:[1.2,1.05,.82],nR=alt?1:0;for(const s of[-1,1]){B.g(new THREE.TorusGeometry(r-.12,.085,8,44),C.wd,s*b/2,0,0,0,PI/2,0,1,1,1,HOLZ);B.g(new THREE.TorusGeometry(r-.42,.055,8,40),C.wd,s*b/2,0,0,0,PI/2,0,1,1,1,HOLZ);
+   for(let i=0;i<8;i++){if(nR&&(i===3||s>0&&i===6))continue;const a=i/8*TAU;B.boxC(.1,r-.12,.13,C.wd2,s*b/2,Math.cos(a)*(r-.12)/2,Math.sin(a)*(r-.12)/2,a,0,0,1.08,.02)}}
+  for(let i=0;i<16;i++){if(nR&&[2,3,7,8,9,13].includes(i))continue;const a=(i+.5)/16*TAU,c=Math.cos(a),q=Math.sin(a);B.boxC(b+.12,.44,.055,C.wd,0,c*(r-.2),q*(r-.2),a+.28,0,0,HELL.map(v=>v*(i%2?1:.9)),.01)}
   B.cylC(.16,.16,b+1.1,C.wd2,.25,0,0,0,0,PI/2,14,1.1);for(const s of[-1,1])B.cylC(.24,.24,.12,C.dk,s*(b/2+.06),0,0,0,0,PI/2,16,1.2)}
  function wasser(B,h,st=3){const{C,TI,SEA,gableZ,win,planks,lantern,kranz,klinker,efeu,flowers,THREE}=h,w=5,d=4.6,fz=d/2,H=3.5;
   // Mauer im Bachbett, Wasserrinne
   for(let i=0;i<9;i++)for(let j=0;j<3;j++)B.orb(.34,C.sn,-w/2-.12,-.35+j*.33,-fz+.3+i*.52+(j%2)*.24,.7,.62,.95,[.95-.05*((i*3+j)%4),.92-.05*((i+j)%3),.88],9);
-  if(st===1){// Ruine: Mauern bis Brusthöhe, das Rad hängt schief und hat Lücken
-   for(const[x,z,ww,dd,hh]of[[0,fz,w,.4,1],[-w/2+.2,0,.4,d,1.6],[w/2-.2,-.6,.4,d-1.2,.8],[0,-fz,w,.4,2.2]]){B.box(ww,hh,dd,C.br,x,0,z,0,[.9,.84,.8],.05);for(let i=0;i<5;i++)B.box(ww>1?.5:.42,.18+.12*(i%3),dd>1?.6:.42,C.br,x+(ww>1?(i-2)*.95:0),hh,z+(dd>1?(i-2)*.85:0),0,[.86,.8,.77],.03)}
-   for(const[x,z,l,rz,ry]of[[-1.2,-.4,3.6,.72,.2],[.6,.2,3.2,-.55,.5],[1.4,-1.1,2.6,.3,1.2]])B.boxC(l,.2,.2,C.wd2,x,.95,z,0,ry,rz,[.8,.74,.72],.03);
-   B.sub(-w/2-.75,.75,0,0,b=>{const a=new B.constructor(false);rad(a,h);const g=a.geo();g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.3,.08,.16)));b.list.push(g)});
-   h.tufts(B,-w/2,w/2,fz+.2,fz+1.2,26,3,.4,.9);h.tufts(B,-1.6,1.8,-1.4,1.4,18,5,.4,.9);h.bush(B,w/2+.5,-fz+.4,.9,C.lf,h.LAUB(),4);h.bush(B,-.8,-fz+.8,.7,C.lf,h.LAUB(),7);stein(B,h,1.5,.55,fz+.75,.55,.2,PI/2-.25);return}
+  if(st<1){// Ruine (0) und Baustelle (.5): gestufte Mauerreste, eine Ecke Fachwerk steht noch, Dachbalken im Haus, das Rad hängt schief
+   const MO=[.62,.78,.42],zieg=(x,z,l,ry,hh)=>B.sub(x,0,z,ry,b=>{const n=Math.round(l/.5),dx=l/n;for(let i=0;i<n;i++){const H0=hh(i/(n-1)),X=-l/2+(i+.5)*dx;b.box(dx+.01,H0,.36,C.br,X,0,0,0,[.6,.5,.46],0);for(const q of[0,1])b.sub(X,0,0,q*PI,e=>klinker(e,dx-.02,H0-.06,0,.02,.185,i*3+q+7,.55));b.box(dx-.06,.05,.42,C.lf,X,H0-.01,0,0,MO.map(v=>v*(.85+.1*(i%3))),.02);for(let q=0;q<2;q++)b.boxC(.2,.1,.17,C.br,X-.12+q*.24,H0+.05+.02*q,.07-.14*q,.05*q,.3*(i+q),.04*(i%3-1),[.95,.86,.8],.02)}});
+   zieg(0,-fz+.2,w,0,u=>1.1+Math.max(0,2.1-Math.abs(u-.2)*5.2)+.12*Math.sin(u*19));zieg(-w/2+.2,0,d-.5,PI/2,u=>.75+u*1.55+.1*Math.sin(u*23));zieg(w/2-.2,-.5,d-1.4,PI/2,u=>.45+u*u*1.1+.09*Math.sin(u*17));
+   zieg(-1.72,fz-.2,1.55,0,u=>1.15-u*.75);zieg(1.55,fz-.2,1.9,0,u=>.35+u*.35);
+   for(const x of[-.86,.52])B.box(.18,x<0?2.15:1.7,.2,C.wd2,x,.0,fz-.12,x<0?.05:0,[.8,.74,.7],.03);B.boxC(1.75,.17,.2,C.wd2,-.2,2.02,fz-.12,0,0,-.26,[.78,.72,.68],.03);
+   B.sub(-.75,0,fz+.55,.35,b=>{b.boxC(1,.09,1.9,C.gn,.1,.16,.2,.09,0,.05,[1.3,1.25,1.1],.02);for(const z of[-.35,.8])b.boxC(.95,.05,.12,C.dk,.1,.23,z,.09,0,.05,.9,.01)});
+   for(const[x,y,z,l,rz,ry]of[[-.9,1.5,-.6,4.1,.62,.35],[.7,1.05,-.2,3.7,-.5,.85],[1.1,.85,.6,2.9,.22,-.6],[-.4,.5,.9,2.7,.1,1.3]])B.boxC(l,.2,.19,C.wd2,x,y,z,0,ry,rz,[.72,.68,.66],.03);
+   for(let i=0;i<17;i++)B.boxC(.4,.07,.32,C.rf,-1.5+(i*.73)%3.1,.12+.04*(i%4),-1.3+(i*.47)%2.5,.2*Math.sin(i),i*1.7,.25*Math.cos(i*2),[.8,.72,.68],.02);
+   for(let i=0;i<9;i++)B.orb(.13+.05*(i%3),C.sn,-2.1+(i*.83)%4.6,.08,fz+.45+.45*((i*7)%4)/3,1.1,.75,1,i%3?[.85,.5,.4]:.9,7);
+   B.sub(-w/2-.75,.62,0,0,b=>{const a=new B.constructor(false);rad(a,h,1.7,.8,1);const g=a.geo();g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.3,.1,.17)));b.list.push(g)});
+   for(let i=0;i<7;i++){const a=2.4+i*.32;B.blob(.13,C.lf,-w/2-.75,.62+Math.cos(a)*1.55,Math.sin(a)*1.55,1.3,.6,1,h.LAUB(),.2,i,1)}
+   for(let i=0;i<34;i++){const u=i/34,y=.1+u*2.6;B.blob(.13-.05*u,C.lf,-1.45+.42*Math.sin(i*1.9)*(1-u*.5),y,-fz+.44,1.2,1,.5,h.LAUB(),.2,i,1);if(i<16)B.blob(.11,C.lf,-2.15+.3*Math.sin(i*2.3),.1+i*.07,fz+.04,1.2,1,.5,h.LAUB(),.2,i+9,1)}
+   for(let i=0;i<8;i++){const a=i/8*TAU;B.cylC(.018,.018,.34,C.wd,-1.5+Math.sin(a)*.17,3.02,-fz+.2+Math.cos(a)*.17,PI/2,0,a+.8,5,HELL)}
+   h.tufts(B,-w/2,w/2,fz+.35,fz+1.3,20,3,.35,.8);h.tufts(B,-1.6,1.7,-1.3,1.2,16,5,.4,.9);h.bush(B,w/2+.75,-fz+.4,.6,C.lf,h.LAUB(),4);h.bush(B,1.2,-1.2,.45,C.lf,h.LAUB(),7);B.sub(1.9,0,-.4,0,b=>{b.twig(.06,.1,2.2,C.wd2,0,0,0,.05,0,.12,7);b.sub(-.25,1.75,0,0,e=>{h.bush(e,0,0,.62,C.lf,h.LAUB(),3);h.bush(e,.25,.15,.42,C.lf,h.LAUB(),5)})});
+   stein(B,h,1.75,.5,fz+.55,.55,.2,PI/2-.25);if(!st)return;
+   const q=new B.constructor(false);wasser(q,h,0);const V=h.vermessen([q.geo()],{x0:-w/2-1,x1:w/2+1,z0:-fz-1,z1:fz+1});h.massGeruest(B,V,{vorn:0,dach:1,lager:1,ziel:1,holz:1});return}
+  if(st===1){// Erste Stufe: frisch repariert, niedrig, Bretterwand auf den alten Mauern, kleines Rad
+   const H1=2.55;B.box(w+.24,.34,d+.24,C.sn,0,0,0,0,.86,.05);B.box(w,1.25,d,C.br,0,.3,0,0,[.92,.86,.82]);B.box(w+.1,.12,d+.1,C.sn,0,1.5,0,0,.98,.03);B.box(w-.1,H1-1.55,d-.1,C.wd,0,1.58,0,0,HOLZ);
+   for(let k=0;k<4;k++){const ww=k%2?d:w,z=k%2?w/2:fz;B.sub(0,0,0,k*PI/2,b=>{klinker(b,ww-.1,1.14,0,.34,z+.004,60+k,.4);const n=Math.round(ww/.42);for(let i=0;i<n;i++)b.boxC(ww/n-.03,H1-1.6,.07,C.wd,-ww/2+(i+.5)*ww/n,1.6+(H1-1.6)/2,z-.01,0,0,0,HOLZ.map(v=>v*(i%3?1.02:.9)),.01)})}
+   gableZ(B,0,H1,0,w,d,2.1,C.wd,HOLZ,C.wd,[.72,.6,.5],.45,{barge:C.wd2});for(let i=0;i<11;i++)B.boxC(.05,Math.max(.2,2-Math.abs(i-5)*.38),.05,C.wd2,-2+i*.4,H1+Math.max(.1,1-Math.abs(i-5)*.19),fz+.03,0,0,0,1,.01);
+   tuer(B,h,.55,.3,fz+.02,1.05,1.95);win(B,-1.3,1.3,fz+.02,.7,.6,{});win(B,0,H1+.55,fz+.06,.5,.5,{});
+   B.sub(-w/2-.72,.72,-.1,0,b=>{const r=new B.constructor(false);rad(r,h,1.3,.7);b.list.push(r.geo())});B.boxC(.12,1.3,.28,C.wd2,-w/2-1.3,.4,-.1,0,0,0,1,.03);for(let i=0;i<6;i++)B.orb(.09+.04*(i%3),C.wh,-w/2-.72+((i*.37)%1-.5)*.6,-.32,.9+((i*.61)%1)*.6,1.3,.6,1.3,[.95,1.02,1.1],8);
+   for(const[x,z,b]of[[1.75,fz+.65,[.35,.62,.95]],[2.2,fz+.5,[.95,.75,.3]]])sack(B,h,x,.02,z,[1,.9,.7],1,b);stein(B,h,-1.4,.5,fz+.5,.5,.17,PI/2-.2);lantern(B,1.4,1.95,fz+.12);return}
   B.box(w+.24,.34,d+.24,C.sn,0,0,0,0,.86,.05);B.box(w,1.35,d,C.br,0,.3,0,0,[.98,.92,.88]);B.box(w+.1,.12,d+.1,C.sn,0,1.62,0,0,.98,.03);B.box(w-.1,H-1.7,d-.1,C.wh,0,1.7,0,0,CREME);
   for(let k=0;k<4;k++){const ww=k%2?d:w,z=k%2?w/2:fz;B.sub(0,0,0,k*PI/2,b=>{klinker(b,ww-.1,1.26,0,.34,z+.004,60+k,.4);fach(b,h,ww,H-1.7,1.72,z+.02,k%2?4:5,k%2?[0,3]:[0,4])})}
   gableZ(B,0,H,0,w,d,2.5,C.wh,CREME,C.rf,DACHROT,.5,{barge:C.wd,wulst:.5});
