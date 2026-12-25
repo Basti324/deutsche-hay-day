@@ -13,7 +13,8 @@ Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind 
 | Datei | Inhalt | Fahrplan |
 |---|---|---|
 | `muehlen.js` | Vier Gebäude für die zweite Mühle: `MUEHLEN.speicher`, `wasser`, `ross`, `trecker`, je Stufe 1 bis 3 | A27 |
-| `land.js` | Drei Grundstücke hinter dem Bach (`LAND.P` mit Grenzen, Level, Kosten), Fischerhütte und Bienenhaus als Ruine (0) und fertig (1), Boot, Tafel, Grenze mit Pflöcken | A22 |
+| `land.js` | Drei Grundstücke hinter dem Bach (`LAND.P` mit Grenzen, Level, Kosten), Fischerhütte und Bienenhaus als Ruine (0) und fertig (1), Boot, Tafel, Grenze mit Pflöcken; dazu `ententeich` für die Teichwiese (Enten, Schilf, im Winter Eis) | A22, A32 |
+| `haeuser.js` | Vier Beispiele, wie sich die Häuser stärker unterscheiden: `HAEUSER.backhaus`, `scheune`, `huehner`, `schweine`. Nur die letzte Stufe, noch ohne Baustellen und Jahreszeiten | A31 |
 | `fische.js` | Zwölf Fische mit Ort, Level, Zeiten, Gewicht, Preis (`FISCHE.L`) und Zeichnung, auch als Schatten (`FISCHE.bild(k,{schatten:1})`) | A25 |
 | `schuetzenfest.js` | Schützenplatz: `SCHUETZEN.platz(B,h,stufe,abend)` Stufe 1 bis 5, `jahr(B,h,n)` Maibaum, Kartoffelfeuer, Wintermarkt, `vogelAllein(B,h,weg)` | A29 |
 
