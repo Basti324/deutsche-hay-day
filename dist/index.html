@@ -3813,7 +3813,7 @@ float dH=0.;
    if(pi==1)d*=.8;}
   else if(pi==7||pi==15){float a=vn2(vec2(g.x*2.,g.y*42.)),b=vn2(g*9.);d=(a-.5)*.2+(b-.5)*.1-fine*.3*smoothstep(.74,.86,vn2(vec2(g.x*7.,g.y*30.+9.)))*smoothstep(.5,.8,vn2(g*2.3));}
   else if(pi==0){float a=vn2(g*3.1),b=vn2(g*17.),c=vn2(vec2(g.x*26.,g.y*70.));d=(a-.5)*.1+(b-.5)*.09+fine*(c-.5)*.12;}
-  else if(pi==2){if(gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q),id=floor(q);float m=min(min(f.x,1.-f.x)*2.9,min(f.y,1.-f.y));float br=(h21(id)-.5)*.34+(vn2(g*22.)-.5)*.2*fine;float jo=1.-smoothstep(.05,.12,m);d=mix(br,.42,jo*near);dH=(br*.012-jo*.013)*near;ho=0.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.4,.4,.2)))*vec3(1.25,1.12,.98),jo*near*.8);}
+  else if(pi==2){if(gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q),id=floor(q);float m=min(min(f.x,1.-f.x)*2.9,min(f.y,1.-f.y));vec2 pw=fwidth(vec2(vG.x/.36,vG.y/.125));float px=max(pw.x*2.9,pw.y),kl=1.-smoothstep(.22,.48,px);float br=(h21(id)-.5)*.34*kl+(vn2(g*22.)-.5)*.2*fine;float jo=mix(.2,1.-smoothstep(.05,.12+px*.5,m),kl);d=mix(br,.42,jo*near);dH=(br*.012-jo*.013)*near*kl;ho=0.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.4,.4,.2)))*vec3(1.25,1.12,.98),jo*near*.8);}
    else d=(vn2(g*14.)-.5)*.26+fine*(vn2(g*48.)-.5)*.26;}
   else if(pi==3&&kz>1999.){vec2 q=vG.xy/vec2(.25,.6);float id=floor(q.x),u=fract(q.x),a=vn2(g*vec2(5.,2.)),c=vn2(g*42.);float rund=sin(u*3.1416),fu=1.-smoothstep(.0,.07,min(u,1.-u));
    d=(h21(vec2(id,sd))-.5)*.3+(a-.5)*.16+fine*(c-.5)*.16+(rund-.6)*.16-fu*.42;dH=(rund*.03+(c-.5)*.003*fine)*near;ho=0.;}
@@ -4056,7 +4056,7 @@ diffuseColor.rgb*=col;`);
  // Feinere Rundungen fürs Heranzoomen: Runde Teile bekommen mehr Segmente, je größer, desto mehr. Vier- und Fünfecke (Absicht, z. B. Pfähle, Spitzen) bleiben kantig.
  const FINE=(s,r)=>s<6?s:Math.min(28,Math.round(s*(r>=.3?1.9:r>=.1?1.6:1.3)));
  class Bd{constructor(ao=true,yo=0){this.list=[];this.ao=ao;this.yo=yo}
-  g(geo,p,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,t=1){let gg=geo.index?geo.toNonIndexed():geo;if(gg!==geo)geo.dispose();oberfl(gg,p,sx,sy,sz);
+  g(geo,p,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,t=1){let gg=geo.index?geo.toNonIndexed():geo;if(gg!==geo)geo.dispose();oberfl(gg,p,sx,sy,sz);if(p===C.br&&!rx&&!rz){const a=gg.attributes.aG.array;if(a[2]>=1000)for(let i=0;i<a.length;i+=3){a[i+1]+=(y+this.yo)*1000;a[i+2]=1000}}   // Klinker: alle Wände teilen sich dieselben waagerechten Reihen, auch am Übergang zum Giebel
    _M.compose(_P.set(x,y,z),_Q.setFromEuler(_E.set(rx,ry,rz)),_S.set(sx,sy,sz));gg.applyMatrix4(_M);
    for(const k of Object.keys(gg.attributes))if(!KEEP.includes(k))gg.deleteAttribute(k);
    const pos=gg.attributes.position,nor=gg.attributes.normal,n=pos.count,uv=new Float32Array(n*2),col=new Float32Array(n*3),[u,v]=palUV(p),tr=Array.isArray(t)?t:[t,t,t];
@@ -5052,8 +5052,8 @@ diffuseColor.rgb*=col;`);
  function skal(B,cx,cz,k,fn){const b=new Bd(B.ao,B.yo);fn(b);for(const g of b.list){if(k!==1){g.translate(-cx,0,-cz);g.scale(k,k,k);g.translate(cx,0,cz)}B.list.push(g)}}
  // DETAILS: Klinkerwand (einzelne Steine stehen vor, leicht verschieden getönt) auf einer Wand nach +z; Ziegelwülste auf einem gableZ-Dach; Regenrinne; Türbänder
  // Klinkerwand: eine dünne Platte trägt das Ziegelraster der Oberfläche, einzelne Steine stehen genau in diesem Raster ein wenig vor
- function klinker(B,w,h,x,y,z,sd=1,dichte=.34,t=[.98,.92,.88]){seed(sd*17+5);const bw=.36,bh=.125,e=.02;B.box(w,h,.012,C.br,x,y,z,0,t);const a=B.list[B.list.length-1].attributes.aG;if(a)for(let i=0;i<a.array.length;i+=3){a.array[i+1]+=h*500;a.array[i+2]=1000}
-  for(let j=0;(j+1)*bh<=h+.001;j++)for(let i=Math.floor(-w/2/bw)-1;i<=w/2/bw;i++){if(rnd()>dichte*.75)continue;const l=(i-(j%2)*.5)*bw;if(l<-w/2||l+bw>w/2)continue;const k=.8+rnd()*.42;B.box(bw-e,bh-e,.03,C.br,x+l+bw/2,y+j*bh+e/2,z,0,[t[0]*k,t[1]*k*(.94+rnd()*.1),t[2]*k])}}
+ function klinker(B,w,h,x,y,z,sd=1,dichte=.34,t=[.98,.92,.88]){seed(sd*17+5);const bw=.36,bh=.125,e=.02;B.box(w,h,.012,C.br,x,y,z,0,t);const a=B.list[B.list.length-1].attributes.aG;if(a)for(let i=0;i<a.array.length;i+=3){a.array[i]+=x*1000;if(a.array[i+2]<1000)a.array[i+1]+=(y+h/2+B.yo)*1000;a.array[i+2]=1000}
+  const y0=y+B.yo;for(let j=Math.ceil(y0/bh-.01);(j+1)*bh<=y0+h+.001;j++)for(let i=Math.floor((x-w/2)/bw)-1;i<=(x+w/2)/bw;i++){if(rnd()>dichte*.75)continue;const l=(i-(((j%2)+2)%2)*.5)*bw;if(l<x-w/2||l+bw>x+w/2)continue;const k=.8+rnd()*.42;B.box(bw-e,bh-e,.03,C.br,l+bw/2,j*bh+e/2-B.yo,z,0,[t[0]*k,t[1]*k*(.94+rnd()*.1),t[2]*k])}}
  function wulst(B,cx,by,cz,w,d,rise,ov,t,sch=.46){const half=w/2,a=Math.atan2(rise,half),L=Math.hypot(half,rise)+ov-.12,dd=d+ov*2,n=Math.max(3,Math.round(dd/sch));for(const s of[-1,1]){const dx=s*Math.cos(a),dy=-Math.sin(a),nx=s*Math.sin(a),ny=Math.cos(a),rz=Math.atan2(-dx,dy);for(let i=0;i<=n;i++){const k=i%3?1:.92;B.cylC(.052,.052,L,C.rf,cx+dx*L/2+nx*.185,by+rise+.06+dy*L/2+ny*.185,cz-dd/2+.06+i*(dd-.12)/n,0,0,rz,6,t.map(v=>v*k))}}}
  function rinne(B,w,x,y,z,fall){B.cylC(.085,.085,w,C.sn,x,y,z,0,0,Math.PI/2,8,[.8,.72,.62]);if(fall){B.cylC(.055,.055,y-.25,C.sn,x+w/2-.15,(y-.25)/2+.2,z-.02,0,0,0,8,[.8,.72,.62]);for(const k of[.35,.7])B.box(.16,.05,.14,C.dk,x+w/2-.15,y*k,z-.04,0,.7)}}
  function band(B,x,y,z,w,s=1){B.box(w,.075,.03,C.dk,x,y,z,0,.62,.01);B.orb(.055,C.dk,x+s*w/2,y+.037,z+.005,1,1,.5,.62,8);for(let i=0;i<3;i++)B.orb(.02,C.sn,x-w/2+.1+i*w*.3,y+.037,z+.022,1,1,.6,.9,5)}
