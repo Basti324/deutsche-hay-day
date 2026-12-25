@@ -435,6 +435,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026 (47): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (48): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (49): 6,22 MB (unter 1 KB mehr)
+- 25.12.2026 (63): 6,47 MB (1 KB mehr)
 - 25.12.2026 (62): 6,47 MB (86 KB mehr)
 - 25.12.2026 (61): 6,38 MB (1 KB mehr)
 - 25.12.2026 (60): 6,38 MB (6 KB mehr)
@@ -468,6 +469,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 25.12. (63): **6,47 MB** (1 KB mehr). Knopf „Intro ansehen“ auf der Startseite (Wunsch von Bastian: „ich muss das vollständig sehen“). Er öffnet den Testhof und zeigt gleich den ganzen Film mit Figur-Erstellung. Direkt geht es mit ?start=intro.
 - 25.12. (62): **6,47 MB** (86 KB mehr). **Alle Versionen:** nur noch ein Spielstand, das normale Spiel fängt einmal neu auf dem verlassenen Hof an (Wunsch von Bastian), Mais ist die zweite Feldfrucht, Möhren, Kartoffeln und Grünkohl kommen später. Abgenommen und übernommen: Kiste mit Inhalt, Licht im Fenster, Fußspuren und Atem. **Testhof und Probe:** Intro als Film, Regler für das Alter, fünf Arten Wimpern. **Nur Testhof:** Zwiebeln, Erdbeeren und Kürbis mit eigener Ernte, Jahreszeiten mit Eingehen und Abräumen, Kater und Spatzen ganz neu modelliert, der verlorene Apfel rollt zur Seite und ist dadurch zu sehen, Datum neben der Uhr überlappt bei langen Monaten nicht mehr. Das Mehl an der Schürze ist raus.
 - 25.12. (61): **6,38 MB** (1 KB mehr). **Alle Versionen:** Hof benennen am Start besser sichtbar (Bastian fragte, ob es das gibt): Überschrift sagt es, das Feld ist leer statt mit Beispielname, das Holzschild unter der Figur schreibt beim Tippen mit. **Nur Testhof:** Pfeile zum Umblättern im Hofbuch (Wunsch von Bastian), am PC gehen auch die Pfeiltasten.
 - 25.12. (60): **6,38 MB** (6 KB mehr). **Nur Testhof:** Umblättern im Hofbuch neu (Bastian: „das Blättern vom Hofbuch sieht scheiße aus“): Das Blatt hebt sich an der Außenkante, wölbt sich und schlägt um, auf der Rückseite steht schon die nächste Seite. Bei mehreren Kapiteln fliegen Blätter mit. Papiergeräusch, Wischen blättert auch.

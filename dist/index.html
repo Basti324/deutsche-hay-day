@@ -782,7 +782,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 .btn-x{border:0;background:#e0cfaa;color:var(--ink);box-shadow:0 3px 0 #c5b089}.vis-row{width:100%;margin-bottom:8px;box-shadow:inset 0 0 0 2.5px var(--gold)}
 
 /* ===== Startauswahl und Testhof ===== */
-#ld-wahl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;width:min(760px,100%);margin:auto 0}
+#ld-wahl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;width:min(760px,100%);margin:auto 0;position:relative}
 #ld-wahl[hidden]{display:none}
 #loading.wahl .ld-tip,#loading.wahl .ld-bar{display:none}
 .lw{flex:1 1 280px;max-width:370px;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;color:#fff;background:linear-gradient(var(--green2),var(--green));box-shadow:0 0 0 2px var(--greenD),0 5px 0 2px var(--greenD),0 14px 26px rgba(0,0,0,.25);font-family:var(--font)}
@@ -790,11 +790,12 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 
 .zg-h{margin:14px 2px 7px;font:900 16px/1.2 var(--font)}
 .lw-p{background:linear-gradient(#c98a3f,#a5652a);box-shadow:0 0 0 2px #7a4419,0 5px 0 2px #7a4419,0 14px 26px rgba(0,0,0,.25)}
+.lw-i{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:46px;padding:0 22px 0 18px;border-radius:23px;color:var(--ink);background:var(--paper);box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink);font:900 17px var(--font);white-space:nowrap}.lw-i i{border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--red)}.lw-i:active{transform:translate(-50%,3px)}
 .lw .ic{width:52px;height:52px;flex:none}
 .lw b{display:block;font:900 21px/1.15 var(--font);text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .lw small{display:block;margin-top:3px;font:800 14px/1.25 var(--font)}
 .lw:active{transform:translateY(3px)}
-@media(max-height:480px){#ld-wahl{flex-wrap:nowrap;width:min(960px,100%);gap:14px}.lw{flex:1 1 0;min-width:0;gap:8px;padding:9px 10px}.lw .ic{width:36px;height:36px}.lw b{font-size:16.5px}.lw small{font-size:12.5px}}
+@media(max-height:480px){#ld-wahl{flex-wrap:nowrap;width:min(960px,100%);gap:14px;margin-bottom:62px}.lw-i{top:calc(100% + 14px);min-height:42px;font-size:16px}.lw{flex:1 1 0;min-width:0;gap:8px;padding:9px 10px}.lw .ic{width:36px;height:36px}.lw b{font-size:16.5px}.lw small{font-size:12.5px}}
 .pb-r{width:auto;border-radius:24px;display:flex;align-items:center;gap:6px;padding:0 15px 0 11px;font:900 15px var(--font)}
 .t-adm{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:4px 14px 4px 6px;font:900 15px var(--font)}
 .t-adm[hidden]{display:none}.t-adm .ic{width:30px;height:30px}
@@ -1175,6 +1176,7 @@ body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visi
    <button type="button" class="lw" data-m="normal"><svg class="ic"><use href="#i-weizen"/></svg><span><b>Normales Spiel</b><small id="lw-n">Ein verlassener Hof wartet auf dich</small></span></button>
    <button type="button" class="lw lw-p" data-m="probe"><svg class="ic"><use href="#i-axt"/></svg><span><b>Neuer Anfang (Probe)</b><small id="lw-p">Neue Geschichte bis Level 20, neue Gerichte und Fische</small></span></button>
    <button type="button" class="lw lw-t" data-m="admin"><svg class="ic"><use href="#i-hammer"/></svg><span><b>Testhof</b><small id="lw-a">Höchstes Level, leerer Hof, alles im Shop</small></span></button>
+   <button type="button" class="lw-i" data-m="intro"><i></i>Intro ansehen</button>
   </div>
   <div class="ld-tip"><div class="band"></div><b>Tipp</b><p id="ld-tiptext">Felder wachsen nach der Ernte von selbst wieder nach.</p></div>
   <div class="ld-bar"><i id="ld-fill"></i><span id="ld-txt">Der Hof wird geladen …</span></div>
@@ -14287,7 +14289,8 @@ const UI=(()=>{
  /* Eigene Figur: ein neues Spiel fragt am Anfang danach, bis dahin wartet die Geschichte. Später geht es über das Menü */
  function ichStart(){if(GAME.admin&&!G('ich')){const g=store.get('hof2-testich',null);if(g&&g.c)GAME.ich(g);try{localStorage.removeItem('hof2-testich')}catch(e){}}const g=G('ich');if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}
   // In der Probe fängt ein neues Spiel mit dem Film an, der an der Bustür nach der Figur fragt
-  if(!g&&!GAME.admin&&GAME.S&&GAME.S.ichFrage&&!INTRO.laeuft){GAME.warten=true;if(GAME.probe)INTRO.an({figur:1});else openWin('ich')}}
+  if(!g&&!GAME.admin&&GAME.S&&GAME.S.ichFrage&&!INTRO.laeuft){GAME.warten=true;if(GAME.probe)INTRO.an({figur:1});else openWin('ich')}
+  if(GAME.admin&&MAIN.film&&!INTRO.laeuft){MAIN.film=0;INTRO.an({figur:1})}}
  function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
   b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;
@@ -16494,10 +16497,10 @@ const MODELS=(()=>{
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
- // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein
- async function wahl(d){const q=(/[?&]start=(normal|probe|admin)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
+ // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=intro: Testhof und gleich der ganze Film
+ async function wahl(d){const q=(/[?&]start=(normal|probe|admin|intro)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
-  const mode=await wahl(d);M.mode=mode;
+  let mode=await wahl(d);if(mode==='intro'){mode='admin';M.film=1}M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
   await GAME.init(d,mode);

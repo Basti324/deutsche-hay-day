@@ -166,7 +166,8 @@ const UI=(()=>{
  /* Eigene Figur: ein neues Spiel fragt am Anfang danach, bis dahin wartet die Geschichte. Später geht es über das Menü */
  function ichStart(){if(GAME.admin&&!G('ich')){const g=store.get('hof2-testich',null);if(g&&g.c)GAME.ich(g);try{localStorage.removeItem('hof2-testich')}catch(e){}}const g=G('ich');if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}
   // In der Probe fängt ein neues Spiel mit dem Film an, der an der Bustür nach der Figur fragt
-  if(!g&&!GAME.admin&&GAME.S&&GAME.S.ichFrage&&!INTRO.laeuft){GAME.warten=true;if(GAME.probe)INTRO.an({figur:1});else openWin('ich')}}
+  if(!g&&!GAME.admin&&GAME.S&&GAME.S.ichFrage&&!INTRO.laeuft){GAME.warten=true;if(GAME.probe)INTRO.an({figur:1});else openWin('ich')}
+  if(GAME.admin&&MAIN.film&&!INTRO.laeuft){MAIN.film=0;INTRO.an({figur:1})}}
  function admInit(){if(!GAME.admin)return;body().classList.add('admin');const b=$('btn-adm'),p=$('adm');b.hidden=false;
   b.addEventListener('click',()=>{rmZu();const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);admAsk=0;if(o)admRender()});
   p.addEventListener('click',e=>{const q=e.target.closest('[data-ad]');if(!q)return;const k=q.dataset.ad,v=q.dataset.v,A=GAME.adminDo;

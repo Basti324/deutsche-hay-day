@@ -1,10 +1,10 @@
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
- // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein
- async function wahl(d){const q=(/[?&]start=(normal|probe|admin)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
+ // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=intro: Testhof und gleich der ganze Film
+ async function wahl(d){const q=(/[?&]start=(normal|probe|admin|intro)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
-  const mode=await wahl(d);M.mode=mode;
+  let mode=await wahl(d);if(mode==='intro'){mode='admin';M.film=1}M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
   await GAME.init(d,mode);
