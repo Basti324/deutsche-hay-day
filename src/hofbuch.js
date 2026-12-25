@@ -91,8 +91,43 @@ const HOFBUCH=(()=>{
   const h={title:'Hofbuch',cls:'hofbuch'+(z?' zwei':''),body:`<nav class="hb-r">${SEITEN.map((p,i)=>`<button type="button" class="${P.includes(i)?'an':''}" data-a="hbseite" data-i="${i}" aria-label="${p.t}">${zeichen(p.i)}${!P.includes(i)&&hat(p)?`<em>${hat(p)}</em>`:''}</button>`).join('')}</nav><div class="hb-b">${P.map((i,j)=>seite(i,s.note&&!j?NOTE:'')).join('')}</div>`};
   // Was man gesehen hat, ist beim nächsten Blättern nicht mehr neu
   s.weg=P.flatMap(i=>felder(SEITEN[i]).map(f=>f[0]));return h}
+ /* UMBLÄTTERN: Ein Blatt aus schmalen Streifen, die einer nach dem anderen kippen, dadurch wölbt es sich wie Papier. Die Außenkante hebt sich zuerst, wie mit dem Finger angefasst.
+    Vorderseite = alte Seite, Rückseite = neue Seite. Liegen mehrere Kapitel dazwischen, fliegen leere Blätter mit. */
+ const ST=7,DAUER=680,VORLAUF=.34,EL=(c,h='')=>{const e=document.createElement('div');e.className=c;if(h)e.innerHTML=h;return e};
+ function haelfte(b,j){const c=EL('hb-b'),n=b?b.children.length:1;for(let i=0;i<Math.max(1,n);i++)c.append(b&&i===j&&b.children[i]?b.children[i].cloneNode(true):EL('hb-p'));
+  if(b&&b.children[j]){const g=b.children[j].querySelector('.hb-g'),z=c.children[j].querySelector('.hb-g');if(g&&z&&(g.scrollTop||g._st))z.dataset.st=g._st||g.scrollTop}return c}
+ function merken(){const b=document.querySelector('#wins .hb-b');if(!b)return null;const c=b.cloneNode(true),A=b.querySelectorAll('.hb-g');c.querySelectorAll('.hb-g').forEach((g,i)=>{g._st=A[i].scrollTop});return c}
+ function blatt(W,H,z,vor,vorne,hinten,warte,kehr){   // z = Doppelseite; vor = nach links umblättern
+  const w=z?W/2:W,sw=w/ST,o=EL('hb-bl'),T=17,sg=vor?-1:1,A=[],X=[],opt={duration:DAUER,delay:warte,fill:'both',easing:'linear'},K=[...Array(T).keys()];o.style.cssText=`left:${z&&vor?w:0}px;width:${w}px;height:${H}px`;let el=o;
+  for(let i=0;i<ST;i++){const s=EL('hb-st');s.style.cssText=`width:${sw}px;height:${H}px;transform-origin:${vor?0:100}% 50%;left:${i?(vor?sw:-sw):vor?0:w-sw}px`;
+   const F=(q,voll,x)=>{const f=EL('hb-fl'+q),c=voll.cloneNode(true);f.style.width=sw+.8+'px';c.style.cssText=`width:${W}px;height:${H}px;left:${x}px`;const d=[EL('hb-sch'),EL('hb-sch r')];f.append(c,...d);s.append(f);return d};
+   // Welcher Ausschnitt der Doppelseite liegt auf diesem Streifen?
+   const L=z?w-(i+1)*sw:0,R=z?w+i*sw:i*sw,v=F('',vorne,vor?-R:-L),h=F(' r',hinten,vor?-(z?L:W-(i+1)*sw):-R);
+   const win=k=>{let t=k/(T-1);if(kehr)t=1-t;t=Math.max(0,Math.min(1,t*(1+VORLAUF)-VORLAUF*(1-i/(ST-1))));return 180*(.5-.5*Math.cos(Math.PI*t))};
+   A.push(win);X.push([v,h]);
+   s.animate(K.map(k=>({transform:`rotateY(${(sg*(win(k)-(i?A[i-1](k):0))).toFixed(2)}deg)`})),opt);
+   el.append(s);el=s}
+  // Schatten: an jeder Kante der Mittelwert der beiden Nachbarstreifen, dazwischen ein weicher Verlauf
+  const dunkel=(i,k,q)=>.4*Math.sin(Math.min(Math.abs(A[i](k)-q)*Math.PI/180,Math.PI/2)),kante=(i,k,q)=>i<=0?dunkel(0,k,q):i>=ST?dunkel(ST-1,k,q):(dunkel(i-1,k,q)+dunkel(i,k,q))/2;
+  X.forEach((P,i)=>P.forEach((D,m)=>D.forEach((d,n)=>{const e=(vor!==!!m)===!n?i:i+1;d.animate(K.map(k=>({opacity:kante(e,k,m*180).toFixed(3)})),opt)})));
+  return o}
+ function wenden(alt,von,nach){const neu=document.querySelector('#wins .hb-b');if(!neu||!alt||von===nach||!neu.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const z=alt.children.length>1&&neu.children.length>1;if(z!==(neu.children.length>1))return;const a=z?von>>1:von,b=z?nach>>1:nach;if(a===b)return;
+  const vor=b>a,W=neu.offsetWidth,H=neu.offsetHeight,o=EL('hb-w'+(z?'':' eng'));o.style.cssText=`left:${neu.offsetLeft}px;top:${neu.offsetTop}px;width:${W}px;height:${H}px`;
+  const n=Math.min(3,Math.abs(b-a)),leer=EL('hb-b leer');leer.append(EL('hb-p'),z?EL('hb-p'):'');const ende=DAUER+(n-1)*110;
+  // was liegen bleibt, bis das Blatt darüber ist
+  const da=EL('hb-da'),c=z?haelfte(alt,vor?0:1):vor?null:haelfte(alt,0);if(c){c.style.cssText=`width:${W}px;height:${H}px;left:${z&&!vor?-W/2:0}px`;da.style.cssText=`left:${z&&!vor?W/2:0}px;width:${z?W/2:W}px`;da.append(c);o.append(da)}
+  const licht=EL('hb-li '+(vor?'v':'z'));o.append(licht);licht.animate([{opacity:0},{opacity:1,offset:.3},{opacity:.55,offset:.7},{opacity:0}],{duration:ende,fill:'both'});
+  for(let i=n-1;i>=0;i--){const V=i?leer:z?haelfte(alt,vor?1:0):haelfte(vor?alt:neu,0),R=!z?leer:i<n-1?leer:haelfte(neu,vor?0:1),e=z?blatt(W,H,1,vor,V,R,i*110,0):blatt(W,H,0,true,V,R,i*110,!vor);e.style.zIndex=2+n-i;
+   // Erst liegt das vorderste Blatt oben, nach dem Umschlagen das letzte
+   if(n>1)e.animate([{zIndex:2+n-i},{zIndex:2+n-i,offset:.5},{zIndex:3+i,offset:.501},{zIndex:3+i}],{duration:DAUER,delay:i*110,fill:'both'});o.append(e)}
+  neu.parentNode.querySelectorAll('.hb-w').forEach(x=>x.remove());neu.parentNode.append(o);o.querySelectorAll('[data-st]').forEach(g=>{g.scrollTop=+g.dataset.st});setTimeout(()=>o.remove(),ende+30)}
+ // Wischen blättert auch
+ {let d=null;if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('pointerdown',e=>{d=e.target.closest&&e.target.closest('#wins .hb-b')?[e.clientX,e.clientY,e.pointerId]:null},true);
+  document.addEventListener('pointerup',e=>{if(!d||d[2]!==e.pointerId)return;const q=[e.clientX-d[0],e.clientY-d[1]];d=null;if(Math.abs(q[0])<46||Math.abs(q[1])>Math.abs(q[0])*.6)return;
+   const B=[...document.querySelectorAll('.hb-r button')],an=B.map((b,i)=>b.classList.contains('an')?i:-1).filter(i=>i>=0),i=q[0]<0?an[an.length-1]+1:an[0]-1;if(B[i])B[i].click()},true)}}
  function gesehen(s){const b=st();if(!b||!s||!s.weg)return;for(const k of s.weg)if(b.e[k])b.e[k].neu=0;s.weg=null;GAME.buchNeu()}
  const knopf=()=>{const[n,m]=zahl(),q=neu();return`<button type="button" class="hb-k" data-a="buch">${zeichen('i-buch')}<span>Hofbuch aufschlagen<small>${n} von ${m} gefunden</small></span>${q?`<em>${q}</em>`:''}</button>`};
  // Knöpfe im Testhof: irgendetwas finden, ein Prachtstück, alles leeren
  function test(v){const b=st();if(!b)return;if(v==='leer'){b.e={};b.pech={};b.auf=0;Q.length=0;GAME.buchNeu();return}const L=alle().filter(f=>v==='pracht'?f[5]:!b.e[f[0]]);if(!L.length)return;const f=L[Math.floor(Math.random()*L.length)],r=f[5];fund(f[0],r?v==='pracht'?r[1]*1.4:r[0]+(r[1]-r[0])*Math.random():0,v==='pracht'?1:0)}
- return{an,fund,ware,tier,update,zeichnet,takt,fenster,gesehen,knopf,neu,test,zahl,_dbg:{SEITEN,alle,Q,mass}}})();
+ return{merken,wenden,an,fund,ware,tier,update,zeichnet,takt,fenster,gesehen,knopf,neu,test,zahl,_dbg:{SEITEN,alle,Q,mass}}})();
