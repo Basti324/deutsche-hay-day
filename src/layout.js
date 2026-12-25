@@ -83,7 +83,7 @@ const LAYOUT=(()=>{
   tuer_heinz:{area:'hof',x:47.6,z:-2.2,face:0},heinz_garten:{area:'hof',x:42,z:-12.5,face:Math.PI/2},
   d_platz:{area:'dorf',x:D-1,z:4,face:0},d_brunnen:{area:'dorf',x:D+3,z:4.7,face:Math.PI},d_baeckerei:{area:'dorf',x:D-9,z:-4.4,face:Math.PI},
   d_kneipe:{area:'dorf',x:D+10,z:3.4,face:0},d_schule:{area:'dorf',x:D-11,z:2.9,face:0},d_rathaus:{area:'dorf',x:D+9,z:-4.4,face:Math.PI},
-  d_kirche:{area:'dorf',x:D,z:-19.4,face:Math.PI},d_bank:{area:'dorf',x:D-4.6,z:-4.3,bench:true,face:0},d_schuetzen:{area:'dorf',x:D-24,z:31,face:-Math.PI/2},
+  d_kirche:{area:'dorf',x:D,z:-19.4,face:Math.PI},d_kirchtuer:{area:'dorf',x:D,z:-24.2,face:0},d_bank:{area:'dorf',x:D-4.6,z:-4.3,bench:true,face:0},d_schuetzen:{area:'dorf',x:D-24,z:31,face:-Math.PI/2},
   tuer_aenne:{area:'dorf',x:D-12.2,z:-6,face:Math.PI},tuer_jupp:{area:'dorf',x:D+6.8,z:4.4,face:0},tuer_marlies:{area:'dorf',x:D-14.5,z:3.8,face:0},
   tuer_alfons:{area:'dorf',x:D-24,z:-6,face:Math.PI},west_dorf:{area:'dorf',x:D-48,z:0},ost_dorf:{area:'dorf',x:D+48,z:0}};
  // feste Deko (blockiert, kein Bauplatz)

@@ -208,7 +208,7 @@ const UI=(()=>{
   setTxt('coin-txt',fmtN(d.coins));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',q.lv);setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',voll(q.lv)?1:q.xp/Math.max(1,q.need))}
   {const u=Math.max(0,d.used-Math.round(WF.offen));setTxt('cap-txt',fmtN(u)+'/'+fmtN(d.max));setW('cap-fill',u/Math.max(1,d.max))}
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
-  const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);setTxt('clk-date',t.dateLabel);
+  const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);{const wt=G('wochentag',t)||'';setTxt('clk-date',(wt?wt.slice(0,2)+', ':'')+t.dateLabel)};
   const wi=wetIc(w,t);if(H.wx!==wi){H.wx=wi;const u=$('wx-ic')&&$('wx-ic').firstElementChild;if(u)u.setAttribute('href','#'+(symOk(wi)?wi:'w-wolken'))}}
  const wetIc=(w,t)=>t&&t.isNight&&(w==='sonne'||w==='wolken')?'w-mond':'w-'+w;
  // Tagesaufgaben-Fähnchen
@@ -993,7 +993,7 @@ const UI=(()=>{
  WINS.uhr=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h),N=CORE.WEATHER_NAME,mon=(t.month+1)%12,i=Math.floor(mon/3),noch=(3-mon%3)*10-t.day,pos=((mon*10+t.day-.5)/120*100).toFixed(1),nx=CORE.SEASON_NAME[SEAS[(i+1)%4]];delete H['uw-t'];
   const tage=[0,1,2,3].map(d=>{const q=CORE.tagWetter(t.dayIndex+d),v=CORE.wetter||(q.gew?'gewitter':q.w),nb=!CORE.wetter&&q.neb,hg=!CORE.wetter&&(q.hag||q.gew);return`<div class="${v}"><b>${['Heute','Morgen','Übermorgen','In 3 Tagen'][d]}</b>${ic(wetIc(v))}<small>${esc(N[v])}</small>${hg?`<em>gegen ${Math.round(hg[0])} Uhr</em>`:''}${nb?`<em>${q.neb[0]<12?'früh':'abends'} Nebel</em>`:''}</div>`}).join('');
   return{title:'Uhr und Wetter',icon:ic('i-uhr'),cls:'mid',
-   body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc(t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
+   body:`<div class="uw">${uwBild(t,w)}<div class="uw-t"><b id="uw-t">${t.label}</b><span>${esc((G('wochentag',t)?G('wochentag',t)+', ':'')+t.dateLabel)}</span><small>Jahr ${t.year}</small></div></div>`+
     `<h4 class="lv-h">So wird das Wetter</h4><div class="uw-d">${tage}</div>`+
     (W=>W?`<h4 class="lv-h">Das Wetter hilft mit</h4><div class="uw-h">${W.L.map(x=>`<div class="${x.k===W.jetzt?'an':''}">${ic(x.icon)}<span><b>${esc(x.titel)}${x.k===W.jetzt?'<em>jetzt</em>':''}</b>${esc(x.text)}</span></div>`).join('')}</div>`:'')(G('wetterListe'))+
     `<h4 class="lv-h">${esc(CORE.SEASON_NAME[t.season])}<small>${noch<1?`morgen beginnt der ${nx}`:`noch ${noch} ${noch===1?'Tag':'Tage'} bis zum ${nx}`}</small></h4>`+

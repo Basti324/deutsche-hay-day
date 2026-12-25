@@ -642,7 +642,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -1047,7 +1047,7 @@ const edgeX=s=>{const b=LAYOUT.areas.hof.bounds;return s<0?b[0]:b[1]};
 function npcDoor(N){const d=LAYOUT.spots['tuer_'+N.id];return d&&LAYOUT.areas[d.area||'hof']?d:null}
 function npcShow(N,v){N.H.grp.visible=v;N.hit.visible=v}
 function npcVanish(N){N.mode='gone';npcShow(N,false);N.H.m.moving=false;N.hold=0}
-function npcAppear(N){const m=N.H.m,d=npcDoor(N);npcShow(N,true);N.mode='walk';
+function npcAppear(N){const m=N.H.m,d=N.haus||npcDoor(N);N.haus=null;npcShow(N,true);N.mode='walk';
  if(d){m.area=d.area||'hof';m.x=d.x;m.z=d.z;m.yaw=m.tyaw=d.face??0}
  else{m.area='hof';m.x=N.homeX;m.z=LAYOUT.road.z-.8;m.yaw=m.tyaw=N.homeX<0?PI/2:-PI/2}}
 // Zum Ziel gehen, auch in ein anderes Gebiet (sichtbar: über den Wegweiser; ungesehen: direkt), danach stehen ('idle') oder verschwinden ('gone')
@@ -1058,9 +1058,11 @@ function npcGoto(N,area,x,z,exact,then){const m=N.H.m;N.tx=x;N.tz=z;N.tarea=area
   else{m.area=area;m.x=x;m.z=z;m.moving=false;N.mode='walk';npcArrive(N);return}}
  N.mode='walk';moverGo(m,x,z,exact);if(!m.moving)npcArrive(N)}
 function applyPlan(N,p,snap){const m=N.H.m;N.plan=p;const area=p.area||'hof';
- if(AWAY[p.act]||!LAYOUT.areas[area]){if(N.mode==='gone'||N.away)return;N.away=true;N.tact=null;N.px=1e9;
+ if(AWAY[p.act]||!LAYOUT.areas[area]){const zu=p.drin&&LAYOUT.spots[p.spot]||npcDoor(N);   // Testhof: von Haus zu Haus geht man sichtbar, zum Beispiel zum Doppelkopf
+  if(p.drin!=null&&zu&&N.ort&&zu!==N.ort&&!snap&&!N.fl){N.ort=zu;if(N.mode==='gone')npcAppear(N);N.haus=zu;N.away=true;npcGoto(N,zu.area||'hof',zu.x,zu.z,true,'gone');return}
+  if(N.mode==='gone'||N.away){if(p.drin!=null&&!N.ort){N.ort=zu;N.haus=zu}return}N.away=true;N.tact=null;N.px=1e9;if(p.drin!=null)N.ort=N.haus=zu;
   if(snap){npcVanish(N);return}
-  const d=npcDoor(N);if(d){npcGoto(N,d.area||'hof',d.x,d.z,true,'gone');return}
+  const d=zu;N.haus=p.drin!=null?d:null;if(d){npcGoto(N,d.area||'hof',d.x,d.z,true,'gone');return}
   const sg=(typeof p.x==='number'?p.x:N.homeX)<0?-1:1;N.homeX=edgeX(sg)+sg*5;
   if(m.area!=='hof'){npcVanish(N);return}
   N.mode='exit1';moverGo(m,edgeX(sg)-sg*.5,LAYOUT.road.z-.8,false);if(!m.moving)moverLine(m,edgeX(sg)-sg*.5,LAYOUT.road.z-.8);return}
@@ -1129,9 +1131,12 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.gast){gastSchritt(N,dt);return}
  H.lookAt=null;if(idle&&(act==='stehen'||act===null)&&N.mode==='idle'){for(let i=0;i<NPCS.length;i++){const O=NPCS[i];if(O===N||O.mode!=='idle'||O.H.m.area!==m.area)continue;const dx=O.H.m.x-m.x,dz=O.H.m.z-m.z;
    if(dx*dx+dz*dz<6.5*CFG.scale*CFG.scale){m.tyaw=dampA(m.tyaw,Math.atan2(dx,dz),2,dt);act='plaudern';break}}}
  if(idle&&act!=='sitzen')abstand(m,dt);
- if(act==='stehen')act=null;
+ // Deko-Besuch: das Stück angucken und dabei reden. Kiste: am Stapel hochheben (tun.js), danach heimtragen
+ if(idle&&N.mode==='idle'&&N.plan&&N.plan.schau&&!(N.hold>0)){const s=N.plan.schau;m.tyaw=Math.atan2(s[0]-m.x,s[1]-m.z);if(act==='gucken'){const g=GAME.sagt&&GAME.sagt();act=g&&g.id===N.id?'plaudern':null}}
+ const hebt=act==='kiste';if(hebt)act='heben';
+ if(act==='stehen'||act==='gucken')act=null;
  if(N.hold>0&&N.camLook){const c=WORLD.camera.position;H.lookAt=clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-m.yaw),-.9,.9)}
- H.act=HAGEL.an()&&act!=='sitzen'&&!m.moving?'schutz':act;poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
+ H.act=HAGEL.an()&&act!=='sitzen'&&!m.moving?'schutz':act;poseHuman(H,dt);if(TUN.nachbar(N.id,H,dt,hebt))N.planT=0;blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 
 /* ---------- ZIMMERLEUTE ----------
    Solange an einem Gebäude gebaut wird, arbeiten zwei Zimmerleute aus dem Dorf am Gerüst (am 23.12.2026 abgenommen): einer schlägt Holznägel ein,

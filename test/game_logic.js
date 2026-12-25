@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -408,6 +408,24 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   {const wer=[];let vor=g.S.dekoWer.zuletzt,gleich=0,mal=0,war=null;for(let i=0;i<900&&mal<12;i++){adv(A,60);g.update(.6);const n=guckt()[0];if(n&&war!==n.id){mal++;if(n.id===vor)gleich++;vor=n.id;wer.push(n.name+'@'+i)}war=n?n.id:null}ok(mal>=6&&!gleich&&mal<=900/40,'Besuche in 15 Stunden: '+mal+', nie zweimal derselbe hintereinander: '+wer.slice(0,6))}
   const LV=A.GAME.shop().find(c=>c.cat==='deko').items.filter(i=>i.sea).map(i=>A.DEKO.STUECK[i.key][4]);ok(new Set(LV).size===12&&Math.min(...LV)===5&&Math.max(...LV)===16,'zwölf Stücke auf zwölf Level verteilt: '+LV.sort((a,b)=>a-b));
   g.remove(c.id);const x=g.S.xp;kauf('d_tulpen');ok(g.S.xp===x,'Set noch einmal vollständig: keine Erfahrung');g.dev.save();const A2=boot(st);await A2.GAME.init(null,'admin');ok(A2.GAME.objects().filter(o=>/^d_(bogen|strauch|tulpen)$/.test(o.type)).length===3,'Deko bleibt gespeichert')}
+
+ // Tagespläne im Testhof: jeder Tag, jede Jahreszeit, jedes Wetter auf Logik geprüft
+ {const A=boot(makeStore()),N=boot(makeStore());await A.GAME.init(null,'admin');await N.GAME.init();const T=A.TAGE,SP=A.LAYOUT.spots,bad=[],hofLeer=[];let lagen=0,maxHof=0,labels=new Set();
+  const um=(L,h)=>{let e=L[0];for(const q of L)if(q[0]<=h)e=q;return e},hof=e=>e[2]!=='weg'&&SP[e[1]].area==='hof'&&!['heinz_garten','bach','bildstock'].includes(e[1]),haus=(id,e)=>e[4]?e[1]:e[2]==='weg'?'tuer_'+id:e[1];
+  for(let t=0;t<7;t++)for(const jahr of['fruehling','sommer','herbst','winter'])for(let m=0;m<64;m++){const c={t,jahr,regen:!!(m&1),zettel:!!(m&2),back:!!(m&4),linde:!!(m&8),amt:!!(m&16),stand:!!(m&32)};if(jahr==='winter'&&c.regen)continue;lagen++;const L={};for(const id of T.wer){const l=L[id]=T.plan(id,c),w=id+JSON.stringify(c);
+    if(l[0][0]!==0||l.some((e,i)=>i&&e[0]<=l[i-1][0]))bad.push('Reihenfolge '+w);for(const e of l){labels.add(e[3]);if(!SP[e[1]]||!['weg','stehen','sitzen','lesen','arbeiten'].includes(e[2])||e[3].length>58)bad.push('Eintrag '+e);if(e[2]==='sitzen'&&!SP[e[1]].bench)bad.push('keine Bank '+e);if(e[1]==='brett'&&!c.zettel)bad.push('am Brett ohne Zettel '+w);if(e[1]==='kunde'&&!c.stand)bad.push('kein Hofstand '+w);
+      if(jahr==='winter'&&(e[2]==='sitzen'||/Garten|Gerani|Libell|Laub|Kaulq/.test(e[3])))bad.push('Winter '+e);if(c.regen&&e[2]!=='weg')bad.push('Regen '+e);if(jahr==='sommer'&&/Unterrichtet|Schultor|Hefte/.test(e[3]))bad.push('Ferien '+e);if(t>=5&&/Unterrichtet|Akten|Schultor/.test(e[3]))bad.push('Wochenende '+e);if(!c.linde&&/Zapft|Fr\u00fchschoppen|in der \u201eLinde/.test(e[3]))bad.push('Linde zu '+e);if(!c.back&&/Verkauft Br|Holt Br\u00f6tchen|Backstube ein/.test(e[3]))bad.push('B\u00e4ckerei zu '+e);if(!c.amt&&/im Rathaus|Rathausschl|Kreis/.test(e[3]))bad.push('kein Amt '+e)}
+    for(const h of[3,23.5])if(um(l,h)[2]!=='weg')bad.push('nachts drau\u00dfen '+w);{let z=0;l.forEach((e,i)=>{if(hof(e))z+=(l[i+1]?l[i+1][0]:24)-e[0]});if(z>(id==='heinz'?3:1.6))bad.push('zu lange auf dem Hof '+z+' '+w);l.forEach((e,i)=>{const d=(l[i+1]?l[i+1][0]:24)-e[0];if(d>5.1&&!/Schläft|Zapft/.test(e[3]))bad.push('dauert zu lange '+d+' '+e+' '+id)})}let k=0;for(let i=1;i<l.length;i++)if(hof(l[i])&&!hof(l[i-1]))k++;if(k>(id==='heinz'?2:1))bad.push('zu oft auf dem Hof '+w)}
+   for(let h=0;h<24;h++){const n=T.wer.filter(id=>hof(um(L[id],h))).length;maxHof=Math.max(maxHof,n)}
+   if(t===4){const o=['heinz','jupp','marlies','alfons'].map(id=>haus(id,um(L[id],20)));if(new Set(o).size!==1)bad.push('Doppelkopf an '+o+' '+JSON.stringify(c))}else if(T.wer.some(id=>/Doppelkopf/.test(JSON.stringify(L[id]))))bad.push('Doppelkopf am falschen Tag '+t)}
+  ok(!bad.length,'Tagespl\u00e4ne logisch: '+lagen+' Lagen, '+labels.size+' verschiedene T\u00e4tigkeiten, h\u00f6chstens '+maxHof+' gleichzeitig auf dem Hof '+[...new Set(bad)].slice(0,6).join(' | '));ok(maxHof<=2,'nie mehr als zwei Nachbarn gleichzeitig auf dem Hof: '+maxHof);
+  ok(T.tag(20)===5&&A.GAME.npcs().length===5&&A.GAME.npcs().every(n=>n.next&&n.doing),'erster Tag ist ein Samstag ("nur übers Wochenende"), N\u00e4chstes steht immer da');ok(N.GAME.npcs().every(n=>!/Knie drin|Doppelkopf/.test(n.doing+n.next)),'normales Spiel behält die alten Pläne')}
+ // Gelieferte Kisten bleiben stehen, bis der Nachbar sie holt (nur Testhof)
+ {const st=makeStore(),A=boot(st),N=boot(makeStore());await A.GAME.init(null,'admin');await N.GAME.init();const g=A.GAME;ok(!N.GAME.kistenAn()&&g.kistenAn(),'Kistenplatz nur im Testhof');toH(A,10);adv(A,30);g.update(.6);
+  const lief=()=>{const r=g.orders().find(o=>!o.wait);for(const i of r.items)g.S.inv[i.item]=(g.S.inv[i.item]||0)+99;const c=g.deliver(r.id);return[r,c]};const[r,c]=lief();ok(c.ok&&g.kisten().length===1&&g.kisten()[0].from===r.from&&g.kisten()[0].p===0,'gelieferte Kiste steht auf der Palette');
+  for(let i=0;i<7;i++){adv(A,200/1000);g.update(.6);lief()}ok(g.kisten().length===6&&new Set(g.kisten().map(k=>k.p)).size===6,'h\u00f6chstens sechs Kisten, jede auf ihrem Platz: '+g.kisten().map(k=>k.p));
+  let n=0,wer=[],bum=new Set();const vorher=g.S.coins;for(let i=0;i<1800&&g.kisten().length;i++){adv(A,5);const h=A.CORE.time().h;if(h>17)toH(A,9);else if(i%40===39)toH(A,(h+1)%24);g.update(.6);const a=g.abholer();if(a&&a.ph==='bummel'){bum.add(g.npcPlan(a.id).label);if(g.npcPlan(a.id).act!=='gucken'||g.kisten().length===0)n=-99}if(a&&a.ph==='komm'&&g.npcPlan(a.id).act==='kiste'){wer.push(a.id);const v=g.kisten().length;g.kisteHoch(a.id);if(g.kisten().length===v-1&&g.kisten().every(k=>k.p<2||g.kisten().some(q=>q.p===k.p-2)))n++;g.update(.6);if(g.abholer()!==a)n=-99;g.kisteHeim(a.id);if(!/Bringt die Kiste/.test(g.npcPlan(a.id).label))n=-99}}
+  ok(n===6&&!g.kisten().length,'alle sechs werden nacheinander abgeholt, nichts schwebt: '+wer+', vorher geguckt: '+[...bum]);{const a=new Set();for(let r=0;r<40;r++){g.S.kisten.length=0;lief();const k=g.kisten()[0];a.add(k.auf-A.CORE.now()>12e4)}ok(a.size===2,'manche kommen bald, manche erst später');g.S.kisten.length=0};lief();g.dev.save();const B=boot(st);await B.GAME.init(null,'admin');ok(B.GAME.kisten().length===1,'Kisten bleiben gespeichert')}
 
  // Pilzstelle und Holzstapel ohne Stufen: alter Spielstand bekommt die Taler zurück
  {const st=makeStore(),E1=boot(st);await E1.GAME.init();E1.GAME.dev.setLevel(9);const S1=E1.GAME.S,id=t=>E1.LAYOUT.objects.find(o=>o.type===t).id;S1.obj[id('holz')].stars=3;S1.obj[id('pilze')].up=2;S1.obj[id('pilze')].ue=E1.CORE.now()+9e6;delete S1.waldNeu;const c0=S1.coins;E1.GAME.dev.save();

@@ -45,10 +45,18 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
   const kiste=(b,voll)=>{for(const s of[-1,1])for(const y of[.09,.27])b.boxC(.82,.14,.04,C.wd,0,y,s*.27,0,0,0,HOLZ,.012);for(const s of[-1,1])for(const y of[.09,.27])b.boxC(.04,.14,.54,C.wd,s*.4,y,0,0,0,0,HOLZ,.012);b.box(.8,.04,.54,C.wd2,0,0,0);if(!voll)return;if(SEA==='fruehling'){for(let i=0;i<6;i++){const x=-.27+(i%3)*.27,z=-.13+(i/3|0)*.27;for(let k=0;k<7;k++)b.blob(.075,C.lf,x+Math.sin(k*.9)*.07,.36+.03*(k%2),z+Math.cos(k*.9)*.07,1.1,.8,1.1,[1.25,1.35,.8],.2,k+i,1);b.orb(.07,C.lf,x,.4,z,1,1,1,[1.5,1.55,.9],8)}return}for(let i=0;i<18;i++){const g=i%5===2,w=SEA==='winter';b.orb(w?.07:.088,w?C.wd:g?C.gn:C.rd,-.3+(i%6)*.12,.34+.05*((i*7)%3),-.17+(i/6|0)*.17,1,w?1.2:SEA==='sommer'?.82:.95,1,w?(i%3?[.95,.72,.45]:[.62,.42,.3]):g?[1.3,1.3,.7]:[1.05,1,1],12)}};
   B.sub(-.45,0,0,.06,b=>kiste(b,1));B.sub(.48,0,.02,-.08,b=>kiste(b,1));B.sub(0,.38,-.02,.12,b=>kiste(b,1));B.sub(.2,0,.56,1.1,b=>{b.cylC(.2,.15,.24,C.wd,0,.13,0,0,0,0,16,HELL);for(let i=0;i<6;i++)b.orb(.08,SEA==='fruehling'?C.wh:SEA==='winter'?C.wd:C.rd,Math.sin(i)*.1,.27,Math.cos(i)*.1,1,1,1,SEA==='fruehling'?ROSA:SEA==='winter'?[.95,.72,.45]:1)})}];
  const winter=[
- (B,{C,THREE,SEA})=>{// Schneemann: nur im Winter. Sonst liegt da, was von ihm übrig ist, mit einem Schild
-  if(SEA!=='winter'){B.cylC(.62,.66,.02,C.gl,0,.02,0,0,0,0,24,[.8,1.05,1.2]);B.cylC(.3,.3,.03,C.gl,.5,.018,.3,0,0,0,18,[.8,1.05,1.2]);B.sub(-.1,.03,0,.3,b=>{b.cylC(.3,.3,.04,C.dk,0,.03,0,.05,0,0,20);b.cyl(.19,.2,.26,C.dk,0,.04,0,18);b.cylC(.205,.205,.06,C.rd,0,.1,0,0,0,0,18)});B.g(new THREE.ConeGeometry(.045,.28,10),C.wh,.36,.07,.2,PI/2,.8,0,1,1,1,ORA);for(let i=0;i<6;i++)B.boxC(.16,.05,.13,C.rd,-.5+i*.13,.05,.42+Math.sin(i)*.05,0,.3*Math.sin(i*2),0,1,.02);for(const[x,z,a]of[[.52,-.2,.5],[-.62,-.1,2.2]])B.twig(.02,.03,.6,C.wd2,x,.05,z,PI/2,0,a,6);for(const[x,z]of[[.12,.38],[.24,.42],[.05,.5]])B.orb(.035,C.dk,x,.05,z);
-   B.box(.07,.75,.07,C.wd2,.55,0,-.5);B.boxC(.82,.42,.05,C.wd,.55,.78,-.46,-.08,0,0,HELL,.02);B.sub(.55,.78,-.42,0,b=>{b.orb(.09,C.wh,0,-.05,.02,1,1,.4,WEISS,12);b.orb(.065,C.wh,0,.07,.02,1,1,.4,WEISS,12);for(const s of[-1,1])b.boxC(.13,.035,.03,C.gn,s*.24,.0,.01,0,0,s*.0,1,.01)});return}
-
+ (B,{C,THREE,SEA})=>{// Schneemann im Winter. Sonst trägt ein Strohmann seinen Hut, Schal und die Möhrennase: im Frühling in der letzten Pfütze, im Herbst mit Kürbis
+  if(SEA!=='winter'){const ST=[1.12,.98,.6],HE=SEA==='herbst'?[.62,.3,.22]:SEA==='sommer'?[.34,.58,.82]:[.42,.62,.38];
+   B.box(.09,1.3,.09,C.wd2,0,0,0,0,1,.02);B.boxC(1.35,.075,.075,C.wd2,0,1.2,-.02,0,0,.03,1,.02);
+   B.blob(.31,C.wh,0,.93,0,1,1.22,.8,HE,.07,3,2);for(const s of[-1,1])B.cylC(.1,.12,.44,C.wh,s*.4,1.19,0,0,0,PI/2+s*.06,12,HE);B.boxC(.17,.16,.03,C.wh,-.12,.86,.25,-.06,0,.1,[1.05,.85,.4],.01);
+   for(let i=0;i<16;i++){const a=i/16*TAU,q=i%3*.03;B.boxC(.035,.26+q,.02,C.st,Math.sin(a)*.21,.56,Math.cos(a)*.17,.3*Math.cos(a),a,-.3*Math.sin(a),i%2?ST:[.95,.8,.45],.004)}
+   for(const s of[-1,1])for(let i=0;i<7;i++)B.boxC(.2,.022,.022,C.st,s*.69,1.21+Math.sin(i*2.1)*.05,Math.cos(i*2.1)*.05,0,s*Math.cos(i*2.1)*.35,s*Math.sin(i*2.1)*.4,i%2?ST:[.95,.8,.45],.004);
+   B.orb(.25,C.st,0,1.55,0,1,1.02,.98,[1.08,.96,.66],18);for(let i=0;i<14;i++){const a=i/14*TAU;B.boxC(.14,.1,.08,C.rd,Math.sin(a)*.22,1.35,Math.cos(a)*.22,0,a,0,1,.03)}B.boxC(.13,.42,.06,C.rd,.18,1.14,.28,-.12,0,.12,1,.02);
+   for(let i=0;i<12;i++){const a=(i/12-.5)*4.6+PI;B.boxC(.03,.2,.02,C.st,Math.sin(a)*.24,1.66,Math.cos(a)*.24,-.25*Math.cos(a),a,.25*Math.sin(a),i%2?ST:[.95,.8,.45],.004)}
+   B.cylC(.3,.3,.04,C.dk,0,1.76,0,.04,0,-.07,20);B.cylC(.19,.2,.26,C.dk,.01,1.9,0,.04,0,-.07,18);B.cylC(.205,.205,.06,C.rd,0,1.82,0,.04,0,-.07,18);for(const s of[-1,1])B.orb(.034,C.dk,s*.1,1.61,.22);B.g(new THREE.ConeGeometry(.045,.28,10),C.wh,0,1.54,.36,PI/2,0,0,1,1,1,ORA);for(let i=0;i<5;i++)B.orb(.018,C.dk,-.1+i*.05,1.45+Math.abs(i-2)*.018,.236);
+   if(SEA==='fruehling'){B.cylC(.55,.6,.02,C.gl,.12,.02,.22,0,0,0,24,[.8,1.05,1.2]);B.cylC(.24,.24,.022,C.gl,-.42,.018,.42,0,0,0,18,[.8,1.05,1.2]);for(const[x,z,r]of[[-.5,-.05,.13],[.58,.02,.1]])B.blob(r,C.wh,x,.03,z,1.3,.6,1,1.05,.14,3,2)}
+   else if(SEA==='sommer')for(const[x,z,h]of[[-.45,.2,.62],[-.6,-.05,.85],[.5,.16,.7]]){B.cyl(.018,.022,h,C.gn,x,0,z,7);B.blob(.07,C.lf,x+.07,h*.5,z,1.3,.5,1,1,.1,2,1);for(let k=0;k<9;k++)B.orb(.045,C.wh,x+Math.sin(k*.698)*.09,h+.02+Math.cos(k*.698)*.09,z+.02,1,1,.5,GELB,7);B.orb(.06,C.wd2,x,h+.02,z+.035,1,1,.6,.8,10)}
+   else{kuerbis(B,C,.5,0,.22,.2);kuerbis(B,C,-.46,0,.3,.13,[1.2,.8,.25]);for(let i=0;i<7;i++)B.boxC(.12,.012,.09,C.wh,Math.sin(i*2.3)*.6,.012,.25+Math.cos(i*3.1)*.32,0,i*1.4,0,i%2?ORA:[.95,.7,.2],0)}return}
   B.orb(.52,C.wh,0,.44,0,1,.92,1,1.05,20);B.orb(.37,C.wh,0,1.08,0,1,.95,1,1.05,18);B.orb(.27,C.wh,0,1.58,0,1,1,1,1.05,18);for(let i=0;i<14;i++){const a=i/14*TAU;B.boxC(.14,.1,.08,C.rd,Math.sin(a)*.25,1.37,Math.cos(a)*.25,0,a,0,1,.03)}B.boxC(.13,.42,.06,C.rd,.2,1.17,.31,-.12,0,.12,1,.02);
   B.cylC(.3,.3,.04,C.dk,0,1.8,0,0,0,0,20);B.cyl(.19,.2,.26,C.dk,0,1.81,0,18);B.cylC(.205,.205,.06,C.rd,0,1.87,0,0,0,0,18);for(const s of[-1,1])B.orb(.032,C.dk,s*.1,1.65,.24);B.g(new THREE.ConeGeometry(.045,.28,10),C.wh,0,1.58,.38,PI/2,0,0,1,1,1,ORA);for(let i=0;i<5;i++)B.orb(.018,C.dk,-.1+i*.05,1.49+Math.abs(i-2)*.018,.255);for(const y of[.98,1.14])B.orb(.035,C.dk,0,y,.37);
   for(const s of[-1,1]){B.twig(.02,.03,.6,C.wd2,s*.58,1.25,0,0,0,-s*1.05,6);B.twig(.014,.018,.2,C.wd2,s*.8,1.44,0,0,0,-s*.4,5)}},
@@ -71,7 +79,7 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
   d_kuerbis:['herbst','Kürbisse','Vier Stück, und keiner gleicht dem anderen.',110,9,3,2,1.8,1.3,1.1],
   d_drachen:['herbst','Drachen am Zaun','Wartet auf den nächsten Wind.',85,6,2,2,1.8,.9,2.4],
   d_kisten:['herbst','Obstkisten','Frisch gepflückt und gut gestapelt.',140,12,3,3,2,1.6,1.1],
-  d_schneemann:['winter','Schneemann','Hält genau einen Winter. Kommt aber wieder.',60,5,2,2,1.8,1.4,2.2],
+  d_schneemann:['winter','Schneemann','Schmilzt im Frühling. Bis zum nächsten Winter passt ein Strohmann auf seinen Hut auf.',60,5,2,2,1.8,1.4,2.2],
   d_schlitten:['winter','Schlitten','Voll beladen. Wer zieht?',160,13,2,3,2,1,1.3],
   d_feuer:['winter','Feuerkorb','Zwei Baumstümpfe zum Sitzen gehören dazu.',350,16,2,4,2.7,1.2,1.3]};
  const SETS={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'},IDX={};for(const k in STUECK)(IDX[STUECK[k][0]]=IDX[STUECK[k][0]]||[]).push(k);
@@ -98,14 +106,16 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
    sommer:['Die Ente bekommt von mir eine Eins.','Ferien. So sehen Ferien aus.','Wer hat die Socken so ordentlich aufgehängt?'],
    herbst:['Der Drachen kommt mir bekannt vor.','Vier Kürbisse. Daraus mache ich eine Rechenaufgabe.','Die Kinder wollen bestimmt alle einen Apfel.'],
    winter:['Der hat ja eine bessere Haltung als ich.','Bitte erst rodeln, dann Hausaufgaben.','Am Feuer könnte man wunderbar vorlesen.'],
-   immer:['Das male ich morgen mit den Kindern.','So viel Ordnung hätte ich gern im Klassenzimmer.','Ich bleibe nur kurz. Das sage ich immer.']},
+   immer:['Das male ich bald mit den Kindern.','So viel Ordnung hätte ich gern im Klassenzimmer.','Ich bleibe nur kurz. Das sage ich immer.']},
   alfons:{fruehling:['Durch so ’nen Bogen geht man gleich gerader.','Dat blüht ja schöner als vorm Rathaus.','Ostern ohne Rede. Wunderbar.'],
    sommer:['Dreißig Jahre im Amt, und nie im Liegestuhl.','Die Ente hat et richtig gemacht.','Weiße Wäsche. Dat is die beste Flagge.'],
    herbst:['Dat kommt ins Gemeindeblatt.','So ’nen Kürbis hatten wir seit Jahren nich.','Den Drachen hätt ich früher genehmigen müssen.'],
    winter:['Dem Schneemann geb ich meine Stimme.','Am Feuer redet et sich leichter als im Saal.','Ein Schlitten voll Geschenke. Und keiner stellt ’nen Antrag.'],
    immer:['Dafür gibt et eigentlich ’ne Urkunde.','Dat zeig ich jedem, der durchs Dorf kommt.','Hövelkamp wird wieder hübsch.']}};
+ // Zu welchem Stück des Sets jeder Satz gehört (Stelle in IDX, - = zum ganzen Set): Wer das sagt, steht davor und guckt es an
+ const ZU={heinz:['201','102','012','201'],aenne:['210','021','02-','210'],jupp:['202','010','021','201'],marlies:['-12','102','102','012'],alfons:['021','012','-01','021']};
  // Nächster Satz: reihum, damit sich keiner wiederholt, bevor alles einmal dran war. zahl = gespeicherter Zähler je Person
- const spruch=(id,set,jahr,n)=>{const L=(SPRUCH[id]||{})[set===jahr?set:'immer'];return L?L[(n||0)%L.length]:null};
+ const spruch=(id,set,jahr,n)=>{const L=(SPRUCH[id]||{})[set===jahr?set:'immer'];if(!L)return null;const i=(n||0)%L.length,q=set===jahr?ZU[id][Object.keys(IDX).indexOf(set)][i]:'-';return[L[i],q==='-'?null:IDX[set][q]]};
  const SYM=()=>{const F='#4b2a1c',s=(k,x)=>`<symbol id="s-${k}" viewBox="0 0 40 40"><ellipse cx="20" cy="36.2" rx="15" ry="2" fill="#000" opacity=".15"/>${x}</symbol>`,p=(d,f,w=1.6)=>`<path d="${d}" fill="${f}" stroke="${F}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,c=(x,y,r,f,w=1.3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${F}" stroke-width="${w}"/>`;
   return s('bogen',p('M7 35V19a13 13 0 0126 0v16h-5V20a8 8 0 00-16 0v15z','#5dab44')+[[8,29],[8,21],[11,13],[18,8.4],[26,9.4],[31,15],[32,23],[32,31]].map(([x,y],i)=>c(x,y,2.7,i%2?'#fff6ea':'#f58bb4',1.1)).join(''))
    +s('strauch',p('M20 24L11 8M20 24L15 4M20 24V3M20 24l6-20M20 24l9-15','none',1.8)+p('M13 23h14l2 12H11z','#cfd9de')+p('M11.6 28h16.8','none',2)+[[11,10,'#e0483c'],[16,6,'#ffd047'],[22,5,'#5aa8e0'],[27,8,'#b483e0'],[30,12,'#ff9440']].map(([x,y,f])=>`<ellipse cx="${x}" cy="${y+3}" rx="2.6" ry="3.4" fill="${f}" stroke="${F}" stroke-width="1.1"/>`).join(''))
