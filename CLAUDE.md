@@ -20,6 +20,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Neue Funktionen auch im Testhof ausprobierbar machen. Gebäude entfernen und Stufen senken gibt es NUR im Testhof, das soll kein Feature werden.
 - Nach passenden Grafikpaketen Ausschau halten, gern kostenlos; Lizenz prüfen.
 - **Querformat ist der Maßstab** (Bastian, 24.12.2026): Das Spiel wird quer gespielt. Alles Neue zuerst auf dem Handy quer (844 × 390) und auf dem iPad quer (1100 × 760) prüfen und so auch in den Berichten zeigen. Hochformat nur nebenbei.
+- **Liebe zum Detail** (Bastian, 25.12.2026): „Das besondere an der app soll auch die liebe am detail sein“. Bei allem Neuen gleich ein paar kleine Dinge mitdenken, die man erst beim Hinsehen entdeckt, passend zu Person, Wetter, Tageszeit und Jahreszeit. Sie müssen logisch sein und dürfen nicht stören.
 - Stil: gemütlich, rund, detailreich, Querformat. Keine Kapitel, alles läuft über das Level. Beim Abgeben am Auftragsbrett kein Sprechtext.
 - Keine Grafiken, Texte, Namen oder Muster aus Ninem oder Hay Day übernehmen. „Hay Day“ ist eine Marke von Supercell, der veröffentlichte Name darf sie nicht enthalten. Spieltexte auf Deutsch.
 - Größe höchstens 200 MB.

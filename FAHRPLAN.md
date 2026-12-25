@@ -6,6 +6,8 @@ Rahmen für die Grafik: Das fertige Spiel darf bis zu 200 MB groß sein (Stand 2
 
 **Feste Regel (22.12.2026):** Alles, was neu ins Spiel kommt, wird gleich für alle vier Jahreszeiten gebaut (Frühling, Sommer, Herbst, Winter) und in allen vieren auf Bildern geprüft.
 
+**Liebe zum Detail (Bastian, 25.12.2026):** „Das besondere an der app soll auch die liebe am detail sein, das ist mir auch wichtig.“ Zu allem Neuen gehören ein paar kleine Dinge, die man erst beim Hinsehen entdeckt.
+
 **Kalender:** Jahreszeiten wie in echt: März bis Mai Frühling, Juni bis August Sommer, September bis November Herbst, Dezember bis Februar Winter. Ein neues Spiel startet am 1. März.
 
 **Größe:** Bei jeder neuen Version die aktuelle Größe des Spiels mitteilen und wie viel seit dem letzten Update dazugekommen ist. Letzter Stand: siehe unten bei „Größenverlauf“.
@@ -147,6 +149,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - [ ] A35. **Dorf und Geschichte im Ganzen** (Bastian, 25.12., für später): Schützenfest, Weihnachtsmarkt, Golddorf und Wasserschloss zusammen neu ausarbeiten, nicht einzeln.
 - [ ] A36. **Nachbarn holen ihre Kisten selbst** (Bastian, 25.12.): Kisten sollen beim Liefern nicht einfach verschwinden, sondern am Brett stehen, bis der Nachbar sie abholt, mit Animationen. Sie müssen nicht direkt kommen, dürfen sich vorher Deko oder den Hof angucken oder erst später kommen. Die Belohnung gibt es trotzdem sofort. **Gebaut in (55), Testhof, wartet auf dein Urteil:** Palette am Brett für sechs Kisten, jeder holt auf seine Art ab. Weitere Ideen im Bericht (Schubkarre für zwei Kisten, Zettel selbst aufhängen, leere Kiste zurückbringen, Schnee auf den Kisten).
 - [ ] A37. **Tagespläne für die Nachbarn** (Bastian, 25.12.): Es muss einen Grund geben, warum jemand auf dem Hof ist. Inspiration sind Tagespläne wie in Stardew Valley, aber mit eigenen Ideen, passend zur Persönlichkeit und auf Logik geprüft. **Gebaut in (55), Testhof, wartet auf dein Urteil:** eigene Pläne für Heinz, Martina, Willi, Sabine und Werner nach Wochentag, Jahreszeit, Wetter und offenen Häusern (`src/tage.js`), Wochentag an der Uhr, unabhängig geprüft.
+- [ ] A38. **Kleine Details zum Entdecken** (Bastian, 25.12.: „Das besondere an der app soll auch die liebe am detail sein“). Vorschläge im Bericht, warten auf dein Urteil: Kisten zeigen, was bestellt war; Licht im Fenster nach Tagesplan; Fußspuren im Schnee; Atemwölkchen bei Kälte; Heinz’ Katze auf der Fensterbank; Willi verliert beim Tragen etwas; Mehl an Martinas Schürze; Spatzen folgen Willi.
 - **Regel vom 24.12.:** Immer einen Abschlussbericht schreiben, wenn alles fertig ist.
 
 **Jetzt 1: Korrekturen und Offenes**
