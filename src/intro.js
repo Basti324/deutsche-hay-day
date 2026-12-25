@@ -24,7 +24,7 @@ const INTRO=(()=>{
   {id:'halt',d:8.2,ort:'welt',bus:t=>HALT+46*Math.pow(1-cl(t/5.2,0,1),1.75),cam:(t,u)=>[V3([-1.4,3.3,28.5],[-4.2,2.5,31.6],sst(0,.95,u)),V3([17,1.7,41],[-4.3,2.0,40.4],sst(.05,.72,u)),38],
    T:[[4.7,8.1,'Busfahrer','Sonntagabend um sechs, genau hier. Sei pünktlich!']],tuer:t=>sst(5.6,6.7,t)},
   {id:'frage',d:.6,ort:'welt',bus:()=>HALT,tuer:()=>1,cam:()=>[[-4.2,2.5,31.6],[-4.3,2.0,40.4],38],T:[],frage:1},
-  {id:'aussteigen',d:7.6,ort:'welt',figur:1,bus:t=>t<3.4?HALT:HALT-2.3*Math.pow(t-3.4,2),tuer:t=>1-sst(2.6,3.4,t),cam:(t,u)=>[V3([-4.0,2.3,32.4],[-3.6,2.9,29.8],sst(.1,1,u)),V3([-5.0,1.75,39],[-5.0,1.7,37],sst(.4,1,u)),36],
+  {id:'aussteigen',d:6.0,ort:'welt',figur:1,bus:t=>t<3.4?HALT:HALT-2.3*Math.pow(t-3.4,2),tuer:t=>1-sst(2.6,3.4,t),cam:(t,u)=>[V3([-4.0,2.3,32.4],[-3.6,2.9,29.8],sst(.1,1,u)),V3([-5.0,1.75,39],[-5.0,1.7,37],sst(.4,1,u)),36],
    T:[[1.2,4.2,'Du','Bis Sonntag!']]},
   {id:'hof',d:9.6,ort:'welt',figur:2,cam:(t,u)=>{const q=sst(0,.9,u);return[V3([-5,3.0,45.5],[-4.4,13.5,35.5],q),V3([-5,2.0,30],[-1.5,5.2,-10],q),mix(36,42,q)]},T:[],titel:[3.2,9.2]}];
  const DAU=D.reduce((a,s)=>a+s.d,0);
@@ -134,7 +134,7 @@ const INTRO=(()=>{
  function naechste(){F.i++;F.t=0;if(F.i>=D.length){ende();return}const S=D[F.i];el('.fi-k').textContent=S.karte||'';if(S.ort==='zimmer'&&!ZI)ZI=zimmer();if(S.ort==='welt'&&ZI){ZI.weg();ZI=null}
   if(S.ort==='welt'&&WORLD.area!=='hof')WORLD.showArea('hof');
   if(S.id==='aussteigen'){const n=(GAME.ich()||{}).hof;el('.fi-n em').textContent=n?'„'+n+'“':'';F.nachher=F.ges;F.ln=0}
-  if(S.figur===1){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5.6,38.5,PI);tasche(1);F.los=0}}
+  if(S.figur===1){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5.6,38.5,PI);{const m=CHARS._tun.AV.H.m;m.yaw=m.tyaw=PI}tasche(1);F.los=0}}
  // Überspringen: erst bis zur Figur, danach bis zum Spiel
  function weiter(){if(!F||F.pause)return;const q=D.findIndex(s=>s.frage);if(F.o.figur&&F.i<q){F.i=q-1;naechste();F.t=D[q].d;return}ende()}
  function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');const ab=e=>{if(!e||e.kind!=='ich'||!F)return;F.pause=false;document.body.classList.remove('film-halt');naechste()};F.ab=ab}

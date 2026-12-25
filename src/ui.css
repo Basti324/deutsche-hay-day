@@ -1100,8 +1100,8 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 @media (max-width:599px){.ih-li{top:-2px;z-index:3}.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:min(28vh,250px)}}
 @media (min-width:600px) and (max-height:500px){.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:calc(100vh - 226px)}.ih-li .ih-al{padding-top:0}.ih-al input{height:38px}}
 /* ---------- Intro: Film im Breitbild ---------- */
-body.film>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}body.film.film-halt>*:not(#adm){visibility:visible!important}body.film.film-halt>#wins{visibility:visible!important}
-body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}
+body.film:not(.film-halt)>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}
+body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}
 #film{position:fixed;inset:0;z-index:60;pointer-events:none;font-family:var(--font);overflow:hidden}body.film-halt #film{z-index:1}
 #film i{position:absolute;left:0;right:0;height:max(7.5vh,26px);background:#120d10}.fi-o{top:0}.fi-u{bottom:0}
 .fi-k{position:absolute;left:max(26px,env(safe-area-inset-left));top:calc(max(7.5vh,26px) + 16px);padding:7px 16px 8px;border-radius:16px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 clamp(16px,2.1vw,24px)/1.2 var(--font);text-shadow:0 2px 0 rgba(30,16,20,.7),0 0 18px rgba(20,10,14,.55);opacity:0;transform:translateX(-14px);transition:opacity .7s,transform .7s}.fi-k.an{opacity:1;transform:none}

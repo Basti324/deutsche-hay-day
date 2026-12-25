@@ -1139,8 +1139,8 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 @media (max-width:599px){.ih-li{top:-2px;z-index:3}.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:min(28vh,250px)}}
 @media (min-width:600px) and (max-height:500px){.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:calc(100vh - 226px)}.ih-li .ih-al{padding-top:0}.ih-al input{height:38px}}
 /* ---------- Intro: Film im Breitbild ---------- */
-body.film>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}body.film.film-halt>*:not(#adm){visibility:visible!important}body.film.film-halt>#wins{visibility:visible!important}
-body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}
+body.film:not(.film-halt)>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}
+body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}
 #film{position:fixed;inset:0;z-index:60;pointer-events:none;font-family:var(--font);overflow:hidden}body.film-halt #film{z-index:1}
 #film i{position:absolute;left:0;right:0;height:max(7.5vh,26px);background:#120d10}.fi-o{top:0}.fi-u{bottom:0}
 .fi-k{position:absolute;left:max(26px,env(safe-area-inset-left));top:calc(max(7.5vh,26px) + 16px);padding:7px 16px 8px;border-radius:16px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 clamp(16px,2.1vw,24px)/1.2 var(--font);text-shadow:0 2px 0 rgba(30,16,20,.7),0 0 18px rgba(20,10,14,.55);opacity:0;transform:translateX(-14px);transition:opacity .7s,transform .7s}.fi-k.an{opacity:1;transform:none}
@@ -15751,7 +15751,7 @@ const INTRO=(()=>{
   {id:'halt',d:8.2,ort:'welt',bus:t=>HALT+46*Math.pow(1-cl(t/5.2,0,1),1.75),cam:(t,u)=>[V3([-1.4,3.3,28.5],[-4.2,2.5,31.6],sst(0,.95,u)),V3([17,1.7,41],[-4.3,2.0,40.4],sst(.05,.72,u)),38],
    T:[[4.7,8.1,'Busfahrer','Sonntagabend um sechs, genau hier. Sei pünktlich!']],tuer:t=>sst(5.6,6.7,t)},
   {id:'frage',d:.6,ort:'welt',bus:()=>HALT,tuer:()=>1,cam:()=>[[-4.2,2.5,31.6],[-4.3,2.0,40.4],38],T:[],frage:1},
-  {id:'aussteigen',d:7.6,ort:'welt',figur:1,bus:t=>t<3.4?HALT:HALT-2.3*Math.pow(t-3.4,2),tuer:t=>1-sst(2.6,3.4,t),cam:(t,u)=>[V3([-4.0,2.3,32.4],[-3.6,2.9,29.8],sst(.1,1,u)),V3([-5.0,1.75,39],[-5.0,1.7,37],sst(.4,1,u)),36],
+  {id:'aussteigen',d:6.0,ort:'welt',figur:1,bus:t=>t<3.4?HALT:HALT-2.3*Math.pow(t-3.4,2),tuer:t=>1-sst(2.6,3.4,t),cam:(t,u)=>[V3([-4.0,2.3,32.4],[-3.6,2.9,29.8],sst(.1,1,u)),V3([-5.0,1.75,39],[-5.0,1.7,37],sst(.4,1,u)),36],
    T:[[1.2,4.2,'Du','Bis Sonntag!']]},
   {id:'hof',d:9.6,ort:'welt',figur:2,cam:(t,u)=>{const q=sst(0,.9,u);return[V3([-5,3.0,45.5],[-4.4,13.5,35.5],q),V3([-5,2.0,30],[-1.5,5.2,-10],q),mix(36,42,q)]},T:[],titel:[3.2,9.2]}];
  const DAU=D.reduce((a,s)=>a+s.d,0);
@@ -15861,7 +15861,7 @@ const INTRO=(()=>{
  function naechste(){F.i++;F.t=0;if(F.i>=D.length){ende();return}const S=D[F.i];el('.fi-k').textContent=S.karte||'';if(S.ort==='zimmer'&&!ZI)ZI=zimmer();if(S.ort==='welt'&&ZI){ZI.weg();ZI=null}
   if(S.ort==='welt'&&WORLD.area!=='hof')WORLD.showArea('hof');
   if(S.id==='aussteigen'){const n=(GAME.ich()||{}).hof;el('.fi-n em').textContent=n?'„'+n+'“':'';F.nachher=F.ges;F.ln=0}
-  if(S.figur===1){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5.6,38.5,PI);tasche(1);F.los=0}}
+  if(S.figur===1){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5.6,38.5,PI);{const m=CHARS._tun.AV.H.m;m.yaw=m.tyaw=PI}tasche(1);F.los=0}}
  // Überspringen: erst bis zur Figur, danach bis zum Spiel
  function weiter(){if(!F||F.pause)return;const q=D.findIndex(s=>s.frage);if(F.o.figur&&F.i<q){F.i=q-1;naechste();F.t=D[q].d;return}ende()}
  function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');const ab=e=>{if(!e||e.kind!=='ich'||!F)return;F.pause=false;document.body.classList.remove('film-halt');naechste()};F.ab=ab}
