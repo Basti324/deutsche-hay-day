@@ -74,7 +74,7 @@ const GROSS=(()=>{
  /* ---------- KISTEN UND INHALT ---------- */
  function kiste(B,x,y,z,w,h,d,n){const t=HELL.map(v=>v*(.94+(n%3)*.05));B.sub(x,y,z,(n%3-1)*.02,b=>{b.box(w,.04,d,C.wd,0,.02,0,0,t);for(const s of[-1,1]){for(let i=0;i<3;i++){b.box(w,h*.28,.035,C.wd,0,.03+i*h*.335,s*(d/2-.02),0,t,.01);b.box(.035,h*.28,d-.06,C.wd,s*(w/2-.02),.03+i*h*.335,0,0,t,.01)}for(const u of[-1,1])b.box(.06,h+.03,.06,C.wd2,s*(w/2-.05),0,u*(d/2-.05),0,HOLZ)}})}
  // [Form, Größe, Farbe, …]; was hier nicht steht, kommt als Jutesack in die Kiste
- const KUGEL={apfel:[.105,[1.05,.12,.08],1],kirschen:[.066,[.62,.03,.07],1],brombeeren:[.066,[.12,.05,.2],1],haselnuss:[.07,[.55,.32,.14],1.1],kartoffel:[.11,[.66,.46,.24],.8],ei:[.085,[.98,.86,.74],1.25],trueffel:[.09,[.13,.1,.09],.85]};
+ const KUGEL={zwiebel:[.1,[.96,.5,.18],.95],erdbeere:[.066,[.98,.07,.06],1.1],kuerbis:[.15,[.98,.38,.06],.8],apfel:[.105,[1.05,.12,.08],1],kirschen:[.066,[.62,.03,.07],1],brombeeren:[.066,[.12,.05,.2],1],haselnuss:[.07,[.55,.32,.14],1.1],kartoffel:[.11,[.66,.46,.24],.8],ei:[.085,[.98,.86,.74],1.25],trueffel:[.09,[.13,.1,.09],.85]};
  function inhalt(b,k){const w=1.02,h=.42,d=.66;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647,boden=f=>b.box(w-.08,h*f,d-.08,C.dk,0,.04,0,0,.7),Q=KUGEL[k];
   if(Q){boden(.62);const m=Q[0]>.09?5:Q[0]>.075?6:8,n=Q[0]>.09?4:Q[0]>.075?4:5;for(let i=0;i<m*n;i++){const u=i%m,v=Math.floor(i/m);b.orb(Q[0]*(.92+r()*.16),C.wh,-w/2+.13+u*(w-.26)/(m-1)+(r()-.5)*.03,h*.8+.06*Math.sin(u/(m-1)*PI)+r()*.03,-d/2+.13+v*(d-.26)/(n-1)+(r()-.5)*.03,1,Q[2],1,Q[1].map(c=>c*(.9+r()*.2)),10)}}
   else if(k==='gruenkohl'){boden(.4);for(let i=0;i<6;i++)b.blob(.17,C.lf,-.29+(i%3)*.29,h*.86,-.135+Math.floor(i/3)*.27,1,.85,1,[.75,1.1,.75],.3,i*3+1,2)}

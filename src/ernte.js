@@ -54,8 +54,8 @@ const ERNTE=(()=>{
   loch(b,C){b.cyl(.2,.2,.012,C.dk,0,0,0,16,[.95,.66,.48]);for(let i=0;i<9;i++){const a=i*.698;b.blob(.07+.02*(i%3),C.so,Math.cos(a)*.22,.01,Math.sin(a)*.21,1.2,.7,1.1,i%2?[.78,.7,.62]:[.68,.6,.52],.3,i,1)}},
   scholle(b,C){b.blob(.13,C.so,0,0,0,1.2,.75,1,[.92,.84,.76],.35,3,1)}};
  // Jede Sorte Teil ist EIN Netz mit vielen Kopien; pro Bild wird neu gefüllt. Ist nichts los, ist alles leer
- const NZ={};
- function netz(n){let d=NZ[n];if(d)return d;let g,mt=K.W.mats.base;if(n==='halm'){g=K.geoMais(2,1);mt=K.W.mats.plant}else if(n==='kraut'||n==='huegel'){g=K.geoKartoffel(2,n==='kraut'?1:2);mt=K.W.mats.plant}else if(/^kohl|^bund/.test(n)){g=KOHL.geo(K,2,{kohlA:'A',kohlB:'B',kohlkopf:'kopf',bund:'bund'}[n.split('_')[0]]);mt=K.W.mats.plant}else{const b=new K.Bd(false);TEILE[n](b,K.C);g=b.geo()}const cap={knolle:130,kohlA:90,kohlB:200,kohlkopf:24,bund:34,kraut:24,huegel:24,huelle:120,kolben:44,moehre:44,halm:24,stoppel:44,loch:28,scholle:130}[n.split('_')[0]]||2,m=new THREE.InstancedMesh(g,mt,cap);m.frustumCulled=false;m.raycast=()=>{};m.count=0;m.visible=false;m.receiveShadow=true;m.castShadow=/^(garbe|kiste|spankorb|korb|kiepe|halm|gabel|stiel|kraut|huegel|kohl.*|bund.*)$/.test(n);WORLD.scene.add(m);return NZ[n]={m,n:0,cap}}
+ const NZ={},CAP={};
+ function netz(n){let d=NZ[n];if(d)return d;let g,mt=K.W.mats.base;if(n==='halm'){g=K.geoMais(2,1);mt=K.W.mats.plant}else if(n==='kraut'||n==='huegel'){g=K.geoKartoffel(2,n==='kraut'?1:2);mt=K.W.mats.plant}else if(/^kohl|^bund/.test(n)){g=KOHL.geo(K,2,{kohlA:'A',kohlB:'B',kohlkopf:'kopf',bund:'bund'}[n.split('_')[0]]);mt=K.W.mats.plant}else{const b=new K.Bd(false);TEILE[n](b,K.C);g=b.geo()}const cap={knolle:130,kohlA:90,kohlB:200,kohlkopf:24,bund:34,kraut:24,huegel:24,huelle:120,kolben:44,moehre:44,halm:24,stoppel:44,loch:28,scholle:130}[n.split('_')[0]]||CAP[n]||2,m=new THREE.InstancedMesh(g,mt,cap);m.frustumCulled=false;m.raycast=()=>{};m.count=0;m.visible=false;m.receiveShadow=true;m.castShadow=/^(garbe|kiste|spankorb|korb|kiepe|halm|gabel|stiel|kraut|huegel|kohl.*|bund.*|zwiebel|zopfkraut|spanschale|kuerbis|karre|harke|haufen)$/.test(n);WORLD.scene.add(m);return NZ[n]={m,n:0,cap}}
  function legM(n){const d=netz(n);if(d.n<d.cap)d.m.setMatrixAt(d.n++,_m)}
  function leg(n,x,y,z,ry=0,rx=0,rz=0,s=1,sy=s){if(s<.012)return;_m.compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_s.set(s,sy,s));legM(n)}
  function legQ(n,x,y,z,q,s=1){if(s<.012)return;_m.compose(_p.set(x,y,z),q,_s.set(s,s,s));legM(n)}
@@ -71,10 +71,10 @@ const ERNTE=(()=>{
  /* ---------- PLAN ---------- */
  const kam=()=>{const a=(WORLD.camAngles?WORLD.camAngles().yaw:0)*PI/180;return[Math.sin(a),Math.cos(a)]};
  // Von world.js beim Beginn: o Beet, k Frucht, L Pflanzplätze, a Drehung, kx/kz Maßstab
- function start(j,o,k,L,a,kx,kz){if(!K||!ART[k]||!inn().AV.H)return null;weg();if(ART[k].sek)j.sec=ART[k].sek;const c=Math.cos(a),sn=Math.sin(a),m=I.AV.H.m,ka=kam(),X=[c,-sn],Z=[sn,c];
+ function start(j,o,k,L,a,kx,kz){const wk=j.kind==='raeumen'?'welk':k;if(!K||!ART[wk]||!inn().AV.H)return null;weg();if(ART[wk].sek)j.sec=ART[wk].sek;const c=Math.cos(a),sn=Math.sin(a),m=I.AV.H.m,ka=kam(),X=[c,-sn],Z=[sn,c];
   // Bahn quer zum Blick, vom näheren Ende aus; Q zeigt zur Kamera
   const quer=Math.abs(X[0]*ka[0]+X[1]*ka[1])<=Math.abs(Z[0]*ka[0]+Z[1]*ka[1]);let T=quer?X:Z,Q=quer?Z:X;const hl=quer?2.2*kx:2.2*kz;if((m.x-o.x)*T[0]+(m.z-o.z)*T[1]>0)T=[-T[0],-T[1]];if(Q[0]*ka[0]+Q[1]*ka[1]<0)Q=[-Q[0],-Q[1]];
-  const Y={id:j.id,j,k,A:ART[k],T,Q,ox:o.x,oz:o.z,hl,t:0,sek:j.sec,von:[m.x,m.z],yaw:Math.atan2(T[0],T[1]),da:{},zahl:0,ph:0};Y.q=(-Math.cos(Y.yaw)*Q[0]+Math.sin(Y.yaw)*Q[1])>0?1:-1;   // Hand auf der Seite der Kamera
+  const Y={id:j.id,j,k,A:ART[wk],wn:wk==='welk'&&k+(GAME.reife(j.id)<.55?'w0':'w1'),T,Q,ox:o.x,oz:o.z,hl,t:0,sek:j.sec,von:[m.x,m.z],yaw:Math.atan2(T[0],T[1]),da:{},zahl:0,ph:0};Y.q=(-Math.cos(Y.yaw)*Q[0]+Math.sin(Y.yaw)*Q[1])>0?1:-1;   // Hand auf der Seite der Kamera
   Y.P=L.map(([dx,dz,ry,s],i)=>{const lx=dx*kx,lz=dz*kz,x=o.x+lx*c+lz*sn,z=o.z-lx*sn+lz*c;return{i,x,z,ry:ry+a,s:s*(k==='weizen'||k==='mais'?1:1),u:(x-o.x)*T[0]+(z-o.z)*T[1],v:(x-o.x)*Q[0]+(z-o.z)*Q[1]}});
   // Querreihen und die Lücke, in der die Figur geht
   const G=[...Y.P].sort((a,b)=>a.u-b.u),R=[];for(const p of G){const r=R[R.length-1];if(r&&p.u-r[0].u<.24)r.push(p);else R.push([p])}Y.R=R;
@@ -275,7 +275,7 @@ const ERNTE=(()=>{
    // was im Beet zurückbleibt, verschwindet sacht
    if(R.t<.42&&R.gut){const f=1-sst(.02,.4,R.t);if(Y.k_)for(const p of Y.P)leg(Y.k_,p.x,OBEN-.05*(1-f),p.z,p.ry,0,0,(Y.k_==='stoppel'?1:p.s)*f)}}
   voll()}
- function ende(gut){const Y=S;if(!Y)return;S=null;Y.k_={gruenkohl:'kohlkopf_'+K.SEA,weizen:'stoppel'}[Y.k];Y.k0=Y.ke&&[Y.k[0],Y.k[2]];if(!gut)Y.aus=1;R={Y,t:0,g:gut?1:.01,gut};K.wach(600)}
+ function ende(gut){const Y=S;if(!Y)return;S=null;Y.k_=Y.wn?null:{gruenkohl:'kohlkopf_'+K.SEA,weizen:'stoppel'}[Y.k];Y.k0=Y.ke&&[Y.k[0],Y.k[2]];if(!gut)Y.aus=1;R={Y,t:0,g:gut?1:.01,gut};K.wach(600)}
  function weg(){S=null;R=null;leer();voll()}
  function update(dt){if(!K)return;const A=inn().AV;if(!A.H)return;const m=A.H.m;
   if(S){const q=GAME.queue,da=!!(q&&q.includes(S.j)&&!S.j.cancel)&&GAME.objects().some(o=>o.id===S.id);if(!da&&!S.j.booked)ende(false);else if(A.anim!=='szene'&&(S.t>.1||S.j.booked||!da))ende(S.t>S.sek*.6)}
@@ -283,4 +283,4 @@ const ERNTE=(()=>{
   if(BEET){const dx=m.x-BEET.x,dz=m.z-BEET.z,drin=m.area==='hof'&&Math.abs(dx*BEET.T[0]+dz*BEET.T[1])<BEET.hl+.35&&Math.abs(dx*BEET.Q[0]+dz*BEET.Q[1])<BEET.hb+.35;
    if(!drin){if(!S)BEET=null}else if(!S&&!A.anim&&!A.res&&!A.doRes&&!m.moving&&!I.wohnt()){   // fertig: wieder aus dem Beet hinaus, zur nächsten freien Seite
     if((BEET.w=(BEET.w||0)+dt)>.12){BEET.w=0;let b=null,bd=1e9;for(let i=0;i<20;i++){const a=i/20*TAU,s=Math.sin(a),c=Math.cos(a),r=Math.min((BEET.hl+.85)/Math.max(.01,Math.abs(s)),(BEET.hb+.85)/Math.max(.01,Math.abs(c))),x=BEET.x+BEET.T[0]*s*r+BEET.Q[0]*c*r,z=BEET.z+BEET.T[1]*s*r+BEET.Q[1]*c*r;if(WORLD.isBlocked('hof',x,z))continue;const d=Math.hypot(x-m.x,z-m.z);if(d<bd){bd=d;b=[x,z]}}if(b)I.moverGo(m,b[0],b[1],false)}}}}
- return{start,bild,pose,nach,update,weg,welt:k=>{K=k},get szene(){return S},laeuft:Y=>Y===S||!!(R&&R.Y===Y&&!Y.aus),_rest:()=>[!!S,!!R,!!BEET,Object.values(NZ).reduce((a,d)=>a+d.m.count,0)]}})();
+ return{start,bild,pose,nach,update,weg,welt:k=>{K=k;if(!ART.welk)SORTEN.ernte({ART,TEILE,CAP,HY,HZ,TP,TY,TR,NP,NY,LLP,LRP,LLA,LRA,OBEN,REIN,berg,einmal,halte,gang,halt,zieh,vf,hand,greif,leg,legQ,pfl,kipp,ort,bogen,wolke,laut,F,rr,I:inn,K:()=>K,q0:new THREE.Quaternion(),e0:new THREE.Euler(),rot:new THREE.Color('#d8322f')})},get szene(){return S},laeuft:Y=>Y===S||!!(R&&R.Y===Y&&!Y.aus),_rest:()=>[!!S,!!R,!!BEET,Object.values(NZ).reduce((a,d)=>a+d.m.count,0)]}})();

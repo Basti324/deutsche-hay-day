@@ -157,7 +157,7 @@ const DATA=(()=>{
    {key:'t_schwein',type:'vieh',stall:'schweine',name:'Schwein',price:80,step:50,lv:6,max:[[6,99]],xp:5,desc:'Bentheimer Landschwein, liefert Speck.'},
    {key:'t_trueffel',type:'vieh',stall:'trueffel',name:'Trüffelschwein',price:1500,step:1000,lv:20,max:[[20,99]],xp:30,desc:'Findet seltene Trüffel. Selten und teuer.'}]},
   {cat:'felder',name:'Felder',items:[
-   {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Möhren, Kartoffeln oder Grünkohl.'}]},
+   {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Mais, Möhren und später noch mehr.'}]},
   {cat:'baeume',name:'Bäume & Sträucher',items:[
    {key:'apfel',type:'apfel',time:60,name:'Apfelbaum',price:60,step:40,lv:3,max:[[3,1],[6,2],[10,3]],xp:4,desc:'Äpfel alle 4 Minuten.'},
    {key:'hasel',type:'hasel',time:60,name:'Haselnussstrauch',price:90,step:50,lv:5,max:[[5,1],[9,2]],xp:5,desc:'Haselnüsse alle 6 Minuten.'},
@@ -205,7 +205,7 @@ const DATA=(()=>{
 
  // ---------- Energie & Start ----------
  const energy={max:70,start:70};
- const start={coins:120,lv:1,inv:{weizen:2,moehre:1}};
+ const start={coins:120,lv:1,inv:{weizen:3}};
 
  // ---------- Nachbarn ----------
  // plan: [Stunde ab, Ort (LAYOUT.spots), Tätigkeit, Text]; gilt bis zum nächsten Eintrag. 'weg' = nicht auf dem Hof (geht zum Ausgang home).

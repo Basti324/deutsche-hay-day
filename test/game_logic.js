@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/milchbank.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -67,9 +67,9 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  ok(E.CHARS.log.includes('do saeen')&&G.view('p1').state==='waechst'&&G.view('p1').crop==='weizen'&&S.coins===120&&S.energy===70,"avatarDo('saeen'), wächst, Saat gratis, keine Energie");
  ok(G.objects().find(o=>o.id==='p1').crop==='weizen','objects(): crop am selben Objekt');
  ok(G.story().task.done,'Aufgabe „Säe Weizen“ erledigt');
- ok(!G.enqueue('p2','saeen:moehre',{silent:true}).ok,'Möhren erst ab Level 3');S.lv=3;r=G.enqueue('p2','saeen:moehre');await drain(E);S.lv=1;ok(S.coins===118,'Möhren-Saat kostet 2 Taler');
+ ok(!G.enqueue('p2','saeen:mais',{silent:true}).ok,'Mais erst ab Level 3');S.lv=3;r=G.enqueue('p2','saeen:mais');await drain(E);S.lv=1;ok(S.coins===118,'Mais-Saat kostet 2 Taler');
  adv(E,61);ok(G.view('p1').state==='reif','nach 1 min reif');
- r=G.enqueue('p1','ernten');await drain(E);ok(G.inv().weizen===6&&S.energy===69&&G.view('p1').state==='leer'&&G.view('p1').crop===null,'geerntet: 2+4 Weizen, Feld wieder leer');
+ r=G.enqueue('p1','ernten');await drain(E);ok(G.inv().weizen===7&&S.energy===69&&G.view('p1').state==='leer'&&G.view('p1').crop===null,'geerntet: 3+4 Weizen, Feld wieder leer');
  ok(!G.enqueue('p1','ernten',{silent:true}).ok,'leeres Feld kann nicht geerntet werden');
  ok(st.getItem('hof2-spielstand')!==null,'nach dem Spielen gespeichert');
 
@@ -92,7 +92,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n6) Aufträge, Level 2');
  await harvestAll(E,'weizen');for(const o of G.orders())if(!o.wait&&o.can)G.deliver(o.id);
- await harvestAll(E,'moehre');for(const o of G.orders())if(!o.wait&&o.can)G.deliver(o.id);
+ await harvestAll(E,'mais');for(const o of G.orders())if(!o.wait&&o.can)G.deliver(o.id);
  ok(S.stats.auftrag>=1,'Aufträge geliefert: '+S.stats.auftrag);if(S.lv<2)G.dev.xp(G.xpNeed(S.lv)-S.xp);
  const lu=(ev.levelup||[]).find(l=>l.lv===2);ok(lu&&lu.unlocks.includes('Im Laden: Hühnerhof'),'Level 2: '+(lu?lu.unlocks.join('; '):'-'));
 
@@ -306,7 +306,7 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
    for(const o of Gb.objects())if(o.state==='ruine'&&Gb.marker(o.id)&&Gb.marker(o.id).ready&&Gb.enqueue(o.id,'reparieren',{silent:true}).ok)acts++;
    for(const k of prio){const it=Gb.shop().flatMap(c=>c.items).find(i=>i.key===k);if(it&&!it.locked&&Gb.S.coins>=it.price+40){const r=it.vieh?Gb.buyTier(k):buyAt(Eb,k,0,false);if(r.ok)acts++}}
    for(const o of Gb.objects()){if(o.area!=='hof'||o.state!=='ok')continue;const m=Gb.marker(o.id);
-    if(m&&m.ready&&(m.icon==='hand'||m.icon==='saat')){const k=o.type==='feld'&&!o.crop?'saeen:'+(['weizen','moehre','kartoffel','gruenkohl'][acts%4]):'x';if(Gb.enqueue(o.id,k,{silent:true}).ok||Gb.enqueue(o.id,'saeen:weizen',{silent:true}).ok)acts++}}
+    if(m&&m.ready&&(m.icon==='hand'||m.icon==='saat')){const k=o.type==='feld'&&!o.crop?'saeen:'+(['weizen','mais','moehre','kartoffel','gruenkohl'][acts%5]):'x';if(Gb.enqueue(o.id,k,{silent:true}).ok||Gb.enqueue(o.id,'saeen:weizen',{silent:true}).ok)acts++}}
    const needWood=Gb.objects().some(o=>o.state==='ruine'&&Gb.S.lv>=Eb.DATA.repair[o.type].lv&&(Gb.inv().holz||0)<((Eb.DATA.repair[o.type].items||{}).holz||0));
    if(!Gb.queue.length&&needWood&&Eb.CORE.now()-lastWald>90e3){lastWald=Eb.CORE.now();Gb.enqueue('weg:hof-wald','reisen');await drain(Eb);
     for(const id of['holz1','holz2','pilz1','pilz2','beere1'])if(Gb.marker(id)&&Gb.marker(id).ready&&Gb.enqueue(id,'x',{silent:true}).ok)acts++;await drain(Eb);Gb.enqueue('weg:wald-hof','reisen')}
@@ -367,8 +367,8 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   await laeuft();ok(!G.tut()&&/zwei Aufträge/.test(G.story().task.text),'Einführung vorbei, nächste Aufgabe: '+G.story().task.text);G.dev.finishBuild();
   const h1=uhr();adv(E1,60);ok(uhr()-h1>.8,'jetzt läuft die Uhr');for(let i=0;i<6;i++){G.update(.6);await sleep(2)}ok(!G.story().open,'Scheune, Schlafen und Ausbau werden nicht noch einmal erklärt');
   // Jeder Ausbau kostet Taler und Holz; normale Version unverändert
-  {const T=E1.DATA.types,alle=Object.keys(T).filter(k=>T[k].up);ok(alle.every(k=>T[k].up.every(u=>u.taler>0&&u.items&&u.items.holz>0)),'Probe: alle '+alle.reduce((n,k)=>n+T[k].up.length,0)+' Ausbauten kosten Taler und Holz');ok(E1.DATA.crops.moehre.lv===3&&E1.DATA.crops.kartoffel.lv===5,'Probe: Möhren ab Level 3');
-   const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(En.DATA.types.feld.up[0].items.stein===2&&En.DATA.crops.moehre.lv===3&&!En.DATA.recipes.marmelade&&!En.DATA.fische&&En.DATA.types.futtermuehle&&En.DATA.auftrag,'normales Spiel: neue Ausbaukosten, Futtermühle und Aufträge');
+  {const T=E1.DATA.types,alle=Object.keys(T).filter(k=>T[k].up);ok(alle.every(k=>T[k].up.every(u=>u.taler>0&&u.items&&u.items.holz>0)),'Probe: alle '+alle.reduce((n,k)=>n+T[k].up.length,0)+' Ausbauten kosten Taler und Holz');ok(Object.entries(E1.DATA.crops).slice(0,5).map(([k,c])=>k+c.lv).join()==='weizen1,mais3,moehre5,kartoffel7,gruenkohl9','Probe: Mais ist die zweite Feldfrucht, alle zwei Level eine neue');
+   const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(En.DATA.types.feld.up[0].items.stein===2&&En.DATA.crops.mais.lv===3&&!En.DATA.recipes.marmelade&&!En.DATA.fische&&En.DATA.types.futtermuehle&&En.DATA.auftrag,'normales Spiel: neue Ausbaukosten, Futtermühle und Aufträge');
    const sa=makeStore(),Ea=boot(sa);await Ea.GAME.init(null,'probe');Ea.GAME.S.tut={i:6,p:'tun'};Ea.GAME.dev.save();const Eb=boot(sa);await Eb.GAME.init(null,'probe');ok(Eb.GAME.tut().schritt==='wald','alte Einführung mittendrin: weiter beim Holzholen');
    Eb.GAME.S.tut={i:4,p:'tun',v:2};Eb.GAME.dev.save();const Ec=boot(sa);await Ec.GAME.init(null,'probe');ok(Ec.GAME.tut().schritt==='beet','Einführung vom Vormittag: weiter an derselben Stelle')}
   // Hund: Diamant 1 von 100, kein Stiefel, kein Trüffel, jeder Fund bringt XP
@@ -445,4 +445,11 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
  {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'zahm');E1.GAME.dev.setLevel(9);const S1=E1.GAME.S,id=t=>E1.LAYOUT.objects.find(o=>o.type===t).id;S1.obj[id('holz')].stars=3;S1.obj[id('pilze')].up=2;S1.obj[id('pilze')].ue=E1.CORE.now()+9e6;delete S1.waldNeu;const c0=S1.coins;E1.GAME.dev.save();
   const E2=boot(st);await E2.GAME.init(null,'zahm');const S2=E2.GAME.S;ok(S2.coins-c0===40+120+40&&S2.obj[id('holz')].stars===1&&!S2.obj[id('pilze')].up&&!E2.GAME.card(id('holz')).upgrade&&!E2.GAME.card(id('pilze')).upgrade,'Pilze und Holz ohne Ausbau: '+(S2.coins-c0)+' Taler erstattet');
   let n=0;for(let l=1;l<=30;l++)for(const x of E2.GAME.levelNeu(l))if(x.art==='stufe'&&/Pilzstelle|Holzstapel/.test(x.titel))n++;ok(n===0,'kein Ausbau von Pilzen oder Holz in der Level-Übersicht')}
+ // Jahreszeiten auf dem Feld (Testhof, seit 25.12.2026): Mais geht im Winter ein, Weizen nicht; normal bleibt alles wie es war
+ {const A=boot(makeStore());await A.GAME.init(null,'admin');const g=A.GAME;g.update(.6);g.adminDo.season('herbst');g.adminDo.hour(10);const fk=g.shop().flatMap(c=>c.items).find(i=>i.type==='feld');for(let i=0;i<3;i++)buyAt(A,fk.key,0,false);g.dev.finishBuild();g.update(.6);
+  const F=g.objects().filter(o=>o.type==='feld'),sae=async(o,k)=>{const r=g.enqueue(o.id,'saeen:'+k);if(r.ok)await drain(A);return r};ok(F.length>=3,'Testhof: drei Felder');
+  ok((await sae(F[0],'mais')).ok&&(await sae(F[1],'weizen')).ok,'im Herbst Mais und Weizen gesät');const e=await sae(F[2],'erdbeere');ok(!e.ok&&/Frühling/.test(e.msg),'Erdbeeren im Herbst: '+e.msg);
+  g.adminDo.season('winter');g.update(.6);g.update(.6);ok(g.view(F[0].id).welk&&!g.view(F[1].id).welk,'Winter: Mais ist eingegangen, Weizen steht');ok(!g.card(F[0].id).actions.some(a=>a.key==='ernten')&&g.card(F[0].id).actions[0].key==='raeumen','Verwelktes kann man nur abräumen, nicht ernten');
+  const e0=g.S.energy,m0=g.S.inv.mais||0,r=g.enqueue(F[0].id,'raeumen');await drain(A);ok(r.ok&&!g.S.obj[F[0].id].crop&&g.S.energy>=e0&&(g.S.inv.mais||0)===m0,'Abräumen: Beet frei, kostet keine Kraft, bringt keinen Mais');ok(!(await sae(F[0],'mais')).ok&&(await sae(F[0],'gruenkohl')).ok,'im Winter kein Mais, aber Grünkohl');
+  const N=boot(makeStore());await N.GAME.init(null,'zahm');ok(!N.DATA.crops.zwiebel&&!N.DATA.crops.mais.wann,'normales Spiel: keine neuen Sorten, keine Sperren')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

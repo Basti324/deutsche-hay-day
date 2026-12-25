@@ -7,7 +7,7 @@ const MODELS=(()=>{
   ['wheelbarrow',-1.5,-7.2,2.3,2.4],['resource_lumber',24.6,-9.2,2.4,.2],['bucket_water',-12.2,-5.2,1,0],['crate_open',-15.7,-8.2,1.5,.5]];
  // Schnee wie in der übrigen Welt: liegt auf allem, was nach oben zeigt, und taut mit der Jahreszeit
  // Waldkronen, die zwischen Kamera und Bildmitte stehen, werden durchscheinend (gilt nur für Instanzen = Wald, nicht für die eigenen Obstbäume)
- const ZIEL={get value(){return WORLD._dbg.CAM.cd||30}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';
+ const ZIEL={get value(){return WORLD.filmt()?.5:WORLD._dbg.CAM.cd||30}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';
  function snowy(m,lo,hi,leaf,nadel){m.onBeforeCompile=sh=>{const G=WORLD._dbg.GU;sh.uniforms.uSnow=G.snow;sh.uniforms.uSnowCol=G.snowCol;
    sh.vertexShader='varying vec3 vWN;varying vec3 vWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vWN=normalize(mat3(modelMatrix)*normal);vWP=(modelMatrix*vec4(position,1.)).xyz;');
    let f='uniform float uSnow;uniform vec3 uSnowCol;varying vec3 vWN;varying vec3 vWP;\n'+sh.fragmentShader;

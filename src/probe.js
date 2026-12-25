@@ -2,10 +2,12 @@
    MAIS, AUSBAU und ZAHLEN gelten in allen Versionen (ZAHLEN von Bastian am 25.12.2026 übernommen). PROBE gilt nur im „Neuen Anfang (Probe)“:
    zehn Gerichte, fünf Fische, Herz-Sätze und Nachwahl warten dort noch auf sein Urteil.
    Geprüft mit einer Simulation, die mit der echten Spiellogik von Level 1 bis 30 spielt. */
-/* Mais (Idee von Bastian): ab Level 14. Level, Preis und Wachstumszeit sind ein Vorschlag */
-const MAIS=(D,lv=14)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Maiskolben',many:'Mais',price:[9,13],xp:2,art:'der',src:'Feld'};D.order.splice(4,0,'mais');
- D.crops.mais={item:'mais',title:'Maisfeld',seed:8,lv,grow:480,yield:3,energy:2,xp:7,stages:['Frisch eingesät','Der Mais schießt in die Höhe','Die Kolben setzen an'],ripe:'Der Mais ist reif',color:0xf0bd35};D.orderQty.mais=[2,3];
- for(const[k,n]of[['heinz',2],['jupp',2],['marlies',1]])D.orderWants[k].mais=n};
+/* Mais (Idee von Bastian): seit 25.12.2026 die zweite Feldfrucht, ab Level 3. Danach alle zwei Level eine weitere: Möhren 5, Kartoffeln 7, Grünkohl 9.
+   Preise und Wachstumszeiten sind mitgewandert: Was später kommt, wächst länger und bringt mehr */
+const MAIS=(D,lv=3)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Maiskolben',many:'Mais',price:[3,5],xp:1,art:'der',src:'Feld'};D.order.splice(1,0,'mais');
+ D.crops.mais={item:'mais',title:'Maisfeld',seed:2,lv,grow:120,yield:3,energy:1,xp:3,stages:['Frisch eingesät','Der Mais schießt in die Höhe','Die Kolben setzen an'],ripe:'Der Mais ist reif',color:0xf0bd35};D.orderQty.mais=[2,5];
+ for(const[k,n]of[['heinz',2],['jupp',2],['marlies',1]])D.orderWants[k].mais=n;
+ const alt={...D.crops};for(const k in D.crops)delete D.crops[k];for(const k of Object.keys(alt).sort((a,b)=>alt[a].lv-alt[b].lv))D.crops[k]=alt[k]};
 /* ---------- AUSBAU: erst benutzen, dann bauen (24.12.2026, von Bastian zum Ausprobieren ins Spiel gewünscht, gilt in allen Versionen) ----------
    [Level, Taler, Holz, Steine, Bauzeit in Minuten, wie oft vorher benutzt (insgesamt)]. Jedes Gebäude kostet anders, je nachdem woraus es gebaut ist,
    und schon Stufe 2 braucht Holz und Steine. Kotten und Scheune muss man nicht benutzen: Die baut man, weil Platz oder Energie fehlt. */
@@ -63,7 +65,9 @@ const ZAHLEN=D=>{
   {key:'w_schaufel',zeug:'schaufel',name:'Schaufel',price:240,lv:6,max:[[6,3]],desc:'Schüttet Tümpel und zugewachsene Seen zu.'}]});
 
  // ---------- Felder, Wald, Werkzeugfunde ----------
- Object.assign(D.crops.moehre,{lv:3});Object.assign(D.crops.kartoffel,{lv:5});Object.assign(D.crops.gruenkohl,{lv:7});
+ Object.assign(D.crops.moehre,{lv:5,seed:3,grow:180,xp:4});Object.assign(D.crops.kartoffel,{lv:7,seed:4,grow:240,xp:5});Object.assign(D.crops.gruenkohl,{lv:9,seed:6,grow:360,xp:6});
+ D.items.moehre.price=[3,6];D.items.kartoffel.price=[4,7];D.items.gruenkohl.price=[7,10];
+ {const T=D.daily.flat();for(const[k,lv]of[['moehre',5],['gruenkohl',9]])T.find(q=>q.c===k).lv=lv;D.daily[1].splice(1,0,{c:'mais',icon:'mais',text:'Ernte {n} Mais',goal:lv=>6+lv,lv:3,need:'mais'})}
  D.types.holz.yield=3;D.types.holz.energy=2;D.types.holz.mehr=[2,3,5,8,11,14,17,20];   // ab diesen Leveln je 1 Holz mehr. Seit es im Shop kein Holz mehr gibt, muss der Wald reichen
  // Neues Level: eine neue Werkzeugsorte bringt gleich zwei davon, sonst gibt es eins, jedes fünfte Level drei. Funde beim Ernten: etwa jede zwanzigste Ernte, spätestens die achtzehnte
  Object.assign(D.wild,{zeugLevel:(lv,neu)=>neu?2:lv%5===0?3:1,zeugFund:.05,zeugPech:18,zeugVoll:6,zeugTag:3});
@@ -74,7 +78,7 @@ const ZAHLEN=D=>{
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],11:['Bürgermeisterwahl im Dorf']};
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Möhren, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Mais und das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
@@ -135,7 +139,7 @@ const PROBE=D=>{
  // ---------- Level: Belohnung und Erfahrung ----------
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],8:['Im Bach: Aale (abends und nachts)'],10:['Im Bach: Hechte (nur frühmorgens)'],11:['Bürgermeisterwahl im Dorf']};
 
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Möhren, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Kartoffeln, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Grünkohl und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Räucherforelle, zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Mais, Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Mais, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Räucherforelle, zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderWants={heinz:{kartoffel:3,weizen:2,holz:1,milch:2,brot:2,moehre:1,fisch:1,speck:2,mais:2,pickert:2,raeucherfisch:1,fruehstueck:3,brotzeit:3},

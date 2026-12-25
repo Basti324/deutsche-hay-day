@@ -177,7 +177,7 @@ const GAME=(()=>{
   ref=d.doc('data/users/'+id+'/'+DOC);
   const snap=await Promise.race([ref.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('Zeit')),10000))]);
   if(snap.exists){const r=JSON.parse((snap.data()||{}).json||'null');
-   if(r&&r.v===VER&&r.obj&&(r.savedAt||0)>(S.savedAt||0)){adopt(r);if(zu)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toast('Dein Spielstand ist geladen')}dbOk=true}
+   if(r&&r.v===VER&&r.obj&&(!!r.wild||!WILD)&&(r.savedAt||0)>(S.savedAt||0)){adopt(r);if(zu)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toast('Dein Spielstand ist geladen')}dbOk=true}
   else if(!(snap.metadata&&snap.metadata.fromCache))dbOk=true;
   if(dbOk){setSync('online, auf all deinen Geräten');if(S.played&&(!snap.exists||(S.savedAt||0)>((snap.data()||{}).savedAt||0)))push()}
  }catch(e){setSync('nur auf diesem Gerät')}}
@@ -192,9 +192,10 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN)DEKO.daten(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN){DEKO.daten(DATA);SORTEN.daten(DATA)}shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  if(mode==='normal'&&c[0]&&!c[0].wild){neuAnfang(c[0]);c.length=0}
   if(c[0]&&(c[0].off||0)>CORE.offset)CORE.offset=c[0].off;          // übersprungene Nächte (Schlafen) bleiben übersprungen
   S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now(),mode!=='zahm');if(!ADMIN)WILD=!!S.wild;G.wild=WILD;G.neu=ADMIN||WILD;if(PB&&WILD)storyNeu();if(!S.wild)ohneZeug();{const T=S.story&&S.story.task,sc=T&&sceneById(T.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(ta&&JSON.stringify(ta.goal)===JSON.stringify(T.goal))T.text=ta.text}/* gemerkte Aufgabe: alter Wortlaut (Namen vom 24.12.2026) wird erneuert *//* Probe von vor dem 23.12.2026, in der noch nicht einmal der Kotten steht: neue Einführung */if(PB&&WILD&&!S.tut&&S.lv<3&&S.obj.haus&&S.obj.haus.st==='ruine'){S.tut={i:0,v:2};S.story.seen={}}if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
   CORE.setEpoch(S.epoch);buildObjs();
@@ -211,12 +212,10 @@ const GAME=(()=>{
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
   return S}
- /* ---------- ZWEI HÖFE (25.12.2026) ---------- Wer schon vor dem verlassenen Hof gespielt hat, behält seinen Hof. Er kann neu anfangen und jederzeit zurück:
-    Der andere Hof liegt unter KEY+'-anderer'. Es wird immer nur getauscht, nie gelöscht, und erst geprüft, ob das Aufheben geklappt hat. */
- const AND=()=>KEY+'-anderer',anderer=()=>{if(ADMIN||PB)return null;try{const s=JSON.parse(localStorage.getItem(AND()));return s&&s.v===VER&&s.obj?{lv:s.lv,coins:s.coins,wild:!!s.wild}:null}catch(e){return null}};
- function hofTausch(){if(!S||ADMIN||PB)return{ok:false};const L=localStorage;let a=null;try{a=JSON.parse(L.getItem(AND()))}catch(e){}if(!(a&&a.v===VER&&a.obj)){if(WILD)return{ok:false,msg:'Es gibt keinen anderen Hof.'};a=newGame(now(),true);a.played=true}
-  S.played=true;save();const ich=JSON.stringify(S),alt=L.getItem(AND());try{L.setItem(AND(),ich);if(L.getItem(AND())!==ich)throw 0;L.setItem(KEY,JSON.stringify({...a,savedAt:now()+1}))}catch(e){try{if(alt)L.setItem(AND(),alt);else L.removeItem(AND());L.setItem(KEY,ich)}catch(f){}return{ok:false,msg:'Das Aufheben hat nicht geklappt. Dein Hof bleibt, wie er ist.'}}
-  zu=true;location.href=location.pathname+'?start=normal';return{ok:true}}
+ /* ---------- NEUANFANG (25.12.2026, Wunsch von Bastian) ---------- Im normalen Spiel gibt es nur noch einen Hof, und der fängt verlassen an.
+    Ein aufgeräumter Hof von früher wird einmal beiseitegelegt (KEY+'-alt', nur zur Sicherheit, im Spiel nicht sichtbar), dann geht es bei Level 1 los.
+    Klappt das Beiseitelegen nicht, etwa weil der Speicher voll ist, geht es trotzdem los, der alte Stand wird dann beim ersten Speichern ersetzt. */
+ function neuAnfang(s){try{const L=localStorage,k=KEY+'-alt';if(!L.getItem(k))L.setItem(k,JSON.stringify(s));L.removeItem(KEY)}catch(e){}}
  // Auf dem aufgeräumten Hof liegt nichts herum: kein Werkzeug im Shop
  function ohneZeug(){DATA.shop=DATA.shop.filter(c=>c.cat!=='zeug');delete DATA.levelExtra[2];DATA.plan=DATA.plan.map(([l,t])=>[l,t.replace(' und dein erstes Werkzeug','').replace('Hühnerhof, das','Hühnerhof und das').replace(', der Angelsteg und die Säge',' und der Angelsteg').replace(', Apfelbaum und die Spitzhacke',' und Apfelbaum').replace(' und die Schaufel','')]);shopInit()}
  function reset(){const s=ADMIN?adminGame(now()):newGame(now(),WILD);s.played=true;if(ADMIN&&S)s.hund=S.hund;if(ADMIN&&S&&S.ansicht){const L=S.ansicht[WILD?'n':'w']||[];s.ansicht[WILD?'n':'w']=L;s.pseq=S.pseq;for(const p of L)if(S.obj[p.id])s.obj[p.id]=S.obj[p.id]}adopt(s);if(ADMIN)adminFill();save();if(WILD&&!ADMIN){zu=true;location.href=location.pathname+'?start='+(PB?'probe':'normal');return}   // der Wildwuchs entsteht beim Laden
@@ -246,7 +245,7 @@ const GAME=(()=>{
   if(ausgeschlafen(t)&&!quiet)emit('energy');
   if(!quiet){hundTick();futterInfo()}wetterTick(t,quiet);if(!quiet)grossTick();
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t);visitTick(t);abholTick(t);dekoGast(t);nachTick(t)}
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t);abholTick(t);dekoGast(t);nachTick(t)}welkTick(t,quiet);
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -263,12 +262,24 @@ const GAME=(()=>{
  const altBaum=o=>!!(DATA.alt&&o.movable&&/^(apfel|kirsche|hasel)$/.test(o.type));
  const altZeug=o=>o.type==='hasel'?'axt':'saege';   // Bäume immer mit der Säge, Sträucher mit der Axt
  const baumHolz=(o,s)=>s.alter?(o.type==='hasel'?2:5):(o.type==='hasel'?1:2);   // vom Blitz verkohlt: das meiste Holz ist verbrannt
- function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='pilze'&&wetterJetzt()==='nebel'?1:0)+(o.type==='feld'?DATA.crops[o.crop].yield:T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
+ function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='pilze'&&wetterJetzt()==='nebel'?1:0)+(o.type==='feld'?DATA.crops[o.crop].yield+(DATA.crops[o.crop].frost&&CORE.time().season==='winter'?1:0):T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
  // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
  const RUHT={apfel:1,kirsche:1,hasel:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
  function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;const w=d>=110?140-d:20-d;return Math.max(0,(w*1440-c.h*60)/CORE.SPEED)}   // Frühling beginnt am 1. März = Tag 20
- function prog(o,t){const s=S.obj[o.id];if(s.tot||o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
+/* JAHRESZEITEN (crop.wann, bisher nur im Testhof): s.we = wann die Frucht eingeht, s.welk = so weit war sie da. Ausgerechnet beim Säen, darum stimmt es auch nach einer Pause */
+ const wannOk=(k,t)=>{const w=DATA.crops[k].wann;return!w||w.includes(CORE.time(t).season)};
+ const tagMs=(t,d)=>{const c=CORE.time(t);return t+((d-c.dayIndex)*1440-c.h*60)*1000/CORE.SPEED};
+ function wannEnde(k,t){const w=DATA.crops[k].wann;if(!w)return 1e16;let d=CORE.time(t).dayIndex;while(w.includes(CORE.seasonOf(d)))d++;return tagMs(t,d)}
+ const wannStart=k=>{const w=DATA.crops[k].wann,J=['fruehling','sommer','herbst','winter'];return CORE.SEASON_NAME[J.find((j,i)=>w.includes(j)&&!w.includes(J[(i+3)%4]))||w[0]]};
+ const liste=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' und '+L[L.length-1];
+ function welkTick(t,quiet){let neu=[];for(const o of OBJS){if(o.type!=='feld'||!o.crop||!DATA.crops[o.crop].wann)continue;const s=S.obj[o.id];if(s.welk)continue;if(s.we==null)s.we=wannOk(o.crop,t)?wannEnde(o.crop,t):t;
+   if(t>=s.we&&!G.queue.some(j=>j.id===o.id&&j.state==='work')){s.welk=CORE.clamp((s.we-s.t0)/growMs(o),.02,1);neu.push(I(o.crop).name);refresh(o.id,quiet)}}
+  if(neu.length){markDirty();const L=[...new Set(neu)];if(!quiet)toast(`${CORE.SEASON_NAME[CORE.time(t).season]}: ${liste(L)} ${L.length>1||/n$/.test(L[0])?'sind':'ist'} eingegangen. Räum das Beet ab, dann kannst du neu säen.`)}
+  // Vorher Bescheid sagen, eine Viertelstunde und noch einmal drei Minuten
+  if(!quiet){let n=1e16;const L=new Set();for(const o of OBJS){const s=S.obj[o.id];if(o.type==='feld'&&o.crop&&!s.welk&&s.we&&s.we-t<9e5){n=Math.min(n,s.we);L.add(I(o.crop).name)}}
+   if(L.size){const st=n-t<18e4?2:1,key=Math.round(n/6e5)*10+st;if(S.saisonW!==key){S.saisonW=key;markDirty();toast(`In ${fmt((n-t)/1000)} ist ${CORE.SEASON_NAME[CORE.seasonOf(CORE.time(n+6e4).dayIndex)]}. ${liste([...L])} vorher ernten, sonst geht alles ein.`)}}}}
+ function prog(o,t){const s=S.obj[o.id];if(s.welk)return 0;if(s.tot||o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
  function leftS(o,t){const s=S.obj[o.id];if(ruht(o,t))return bisFruehling(t)+growMs(o)/1000;return Math.max(0,(s.t0+growMs(o)-t)/1000)}
  const maxSt=o=>{const u=TY(o).up;return u?u.length+1:0};
  const tierN=o=>(S.obj[o.id]&&S.obj[o.id].tiere)||0,tierPl=o=>Math.max(TY(o).cap[Math.min(S.obj[o.id].stars,TY(o).cap.length)-1],tierN(o));   // Tiere im Stall, Plätze im Stall
@@ -287,6 +298,7 @@ const GAME=(()=>{
  function mkView0(o,t){const s=S.obj[o.id],T=TY(o),L=locked(o);
   switch(T.kind){
    case'grow':{const p=prog(o,t);
+    if(s.welk)return{type:'feld',crop:o.crop,welk:true,field:'welk',stage:1,ripe:false,locked:L,lv:o.lv||1,stars:s.stars};
     if(o.type==='feld')return{type:'feld',crop:o.crop||null,field:!o.crop?'leer':p>=1?'reif':'waechst',stage:!o.crop?0:p>=1?3:p<.12?0:p<.55?1:2,ripe:!!o.crop&&p>=1,locked:L,lv:o.lv||1,stars:s.stars};
     if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')if(s.tot)return{type:o.type,tot:true,alt:s.alter?2:0,ripe:false,fruit:0,ruht:false,locked:false,lv:o.lv||1,stars:1};return{type:o.type,alt:altBaum(o)&&s.n>=DATA.alt.grau?1:0,ripe:p>=1,fruit:Math.floor(p*20)/20,ruht:ruht(o,t),locked:L,lv:o.lv||1,stars:s.stars};
     return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
@@ -326,7 +338,7 @@ const GAME=(()=>{
   if(s){const fm=FUTTER.marker(o,s,t);if(fm!==undefined)return fm}
   if(steht(o)&&!(T.kind==='tier'&&s.ready>0&&(isDay(t)||T.night))&&!(T.kind==='ofen'&&ovenState(o,t)==='fertig'))return ADMIN?{icon:'hammer',text:null,ready:false}:{icon:'uhr',text:fmt((s.ue-t)/1000),ready:false,bau:true};
   switch(T.kind){
-   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(s.tot)return{icon:altZeug(o),text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
+   case'grow':{const it=itemOf(o);if(o.type==='feld'&&!o.crop)return{icon:'saat',text:null,ready:true};if(s.welk)return{icon:'harke',text:null,ready:true};if(s.tot)return{icon:altZeug(o),text:null,ready:true};if(ruht(o,t))return{icon:'zzz',text:null,ready:false,item:it};return prog(o,t)>=1?{icon:'hand',text:null,ready:true,item:it}:{icon:'uhr',text:fmt(leftS(o,t)),ready:false,item:it}}
    case'tier':if(!tierN(o))return{icon:'shop',text:null,ready:true};if(!isDay(t))return{icon:'zzz',text:null,ready:s.ready>0&&!!T.night,item:T.item};   // nachts: schlafen (Eier dürfen trotzdem eingesammelt werden)
     if(s.ready>0)return{icon:'hand',text:null,ready:true,item:T.item};
     return{icon:'uhr',text:fmt(tierLeft(o)),ready:false,item:T.item};
@@ -525,6 +537,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).filter(k=>!S.tut||k==='weizen').map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
+    if(s.welk)return[{key:'raeumen',label:'Abräumen',job:'Verwelktes abräumen',kind:'raeumen',anim:'ernten',sec:3,energy:0,n:0,icon:'harke'}];
     if(s.tot&&s.alter){const z=altZeug(o);return[{key:'faellen',label:o.type==='hasel'?'Abhacken':'Fällen',job:title(o)+(o.type==='hasel'?' abhacken':' fällen'),kind:'faellen',anim:z==='saege'?'saegen':'faellen',sec:4,energy:2,n:0,icon:z}]}
     if(s.tot)return[{key:'faellen',label:o.type==='hasel'?'Abhacken':'Fällen',job:title(o)+(o.type==='hasel'?' abhacken':' fällen'),kind:'faellen',anim:o.type==='hasel'?'faellen':'saegen',sec:4,energy:2,n:0,icon:altZeug(o)}];
     const c=o.type==='feld'?DATA.crops[o.crop]:T,it=itemOf(o);
@@ -565,10 +578,13 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   switch(j.kind){
    case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
+    if(!wannOk(j.crop,t))return{ok:false,msg:`${I(j.crop).name} kannst du erst wieder im ${wannStart(j.crop)} säen.`,why:'Ab '+wannStart(j.crop)};
+    if(wannEnde(j.crop,t)-t<C.grow*1000*TY(o).mul[s.stars-1]+2e4)return{ok:false,msg:`Dafür ist es zu spät: ${I(j.crop).name} wird bis zur nächsten Jahreszeit nicht mehr reif.`,why:'Wird nicht reif'};
     if(S.coins<C.seed)return{ok:false,msg:`Die Saat kostet ${C.seed} Taler.`,why:'Zu wenig Taler'};break}
    case'faellen':if(s.alter&&s.tot&&S.wild&&zeugN(altZeug(o))<1){const z=altZeug(o)==='axt'?'eine Axt':'eine Säge';return{ok:false,msg:`Dafür brauchst du ${z}. Die gibt es auch im Shop.`,why:'Es fehlt '+z}}if(s.tot&&S.wild&&free()<baumHolz(o,s)-(s.alter&&o.type!=='hasel'?1:0))return{ok:false,msg:'In der Scheune ist kein Platz für das Holz.',why:'Scheune voll'};break;
    case'angeln':if(baut(o))return{ok:false,msg:'Die Angelstelle wird gerade ausgebaut. Danach beißen die Forellen wieder.',why:'Wird ausgebaut'};if((s.cd||0)>t)return{ok:false,msg:`Die ${DATA.fische?'Fische':'Forellen'} sind verscheucht – noch ${fmt((s.cd-t)/1000)}.`,why:'Pause – noch '+fmt((s.cd-t)/1000)};break;
-   case'grow':if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
+   case'raeumen':if(!s.welk)return{ok:false,msg:'Hier ist nichts verwelkt.',why:'Nichts zu tun'};break;
+   case'grow':if(s.welk)return{ok:false,msg:'Das ist eingegangen. Räum das Beet ab, dann kannst du neu säen.',why:'Eingegangen'};if(o.type==='feld'&&!o.crop)return{ok:false,msg:'Das Feld ist leer – erst säen.',why:'Leer'};if(prog(o,t)<1)return{ok:false,msg:notReady(o,t),why:'Noch nicht reif'};break;
    case'tier':if(!isDay(t)&&!TY(o).night)return{ok:false,msg:`Die ${TY(o).animal} schlafen – ab 6 Uhr geht’s weiter.`,why:'Schlafen – ab 6 Uhr'};
     if(s.ready<1)return{ok:false,msg:notReady(o,t),why:baut(o)?'Wird ausgebaut':isDay(t)?'Noch nichts da':'Schlafen gerade'};break;
    case'backen':{const r=DATA.recipes[j.rec];if(baut(o))return{ok:false,msg:'Das Backhaus wird gerade ausgebaut. Danach kannst du wieder backen.',why:'Wird ausgebaut'};if(s.rec)return{ok:false,msg:'Im Ofen ist schon etwas.',why:'Ofen belegt'};
@@ -628,7 +644,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    x=q[0]+dx*1.3;z=q[1]+dz*1.3}
   else[x,z]=o.stand||[o.x,o.z+o.d/2+.8];
   // Beim Säen und Ernten beginnt die Figur an einem Ende des Beets und geht daran entlang
-  const rand=o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
+  const rand=o&&o.type==='feld'&&(j.kind==='saeen'||j.kind==='grow'||j.kind==='raeumen')?WORLD.feldRand(o.id):null;if(rand){[x,z]=rand.von;j.sec=j.kind==='saeen'?2.8:3.2}
   // Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
   const stk=o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
@@ -681,9 +697,10 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'ausbau':upgrade(o.id,true);return;
    case'schlafen':doSleep();return;
    case'faellen':{if(!s.tot)return;if(s.alter&&S.wild){const z=altZeug(o);S.wild.zeug[z]=Math.max(0,zeugN(z)-1)}const h=Math.min(baumHolz(o,s),free()),p=[o.x,1.2,o.z];wegObj(o);count('blitzbaum',1);if(h){give({holz:h});emit('float',{x:o.x,y:1.2,z:o.z,text:'+'+h,icon:'holz'});emit('inv')}addXp(3,p);markDirty();save();return}
-   case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
+   case'raeumen':s.crop=null;s.welk=0;s.we=null;syncState(o);addXp(1,o.id);refresh(o.id,false);markDirty();save();return;
+   case'saeen':s.crop=j.crop;s.last=j.crop;s.t0=t;s.welk=0;s.we=DATA.crops[j.crop].wann?wannEnde(j.crop,t):null;syncState(o);count('saat',1);float(o.id,I(j.crop).name,j.crop);addXp(1,o.id);refresh(o.id,false);markDirty();return;
    case'grow':n=Math.min(yieldOf(o),free(itemOf(o)));s.t0=t;s.n++;xp=o.type==='feld'?DATA.crops[o.crop].xp:T.xp;
-    if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;syncState(o)}
+    if(o.type==='feld'){count('ernte',1);count(o.crop,n);item=itemOf(o);s.crop=null;s.we=null;syncState(o)}
     else if(o.area==='wald'){count('wald',1);if(o.type==='holz')count('holz',1);if(S.tut&&!ADMIN)xp=1}else{count('obst',1);if(altBaum(o)){const A=DATA.alt,L=title(o);if(s.n>=A.ernten){s.tot=t;s.alter=1;toast(`${L}: Das war die letzte Ernte. ${o.type==='hasel'?'Hack ihn ab':'Fäll ihn'}, dann ist Platz für einen neuen.`)}else if(s.n===A.grau)toast(`${L}: Die Blätter werden dünner. Noch ${A.ernten-A.grau} Ernten, dann ist er zu alt.`)}}break;
    case'tier':tierTick(o,t);n=Math.min(s.ready,free());s.ready-=n;s.n++;xp=T.xp;count(tierCount[T.item]||T.item,n);
     if(!n&&T.chance)toast('Heute hat das Trüffelschwein nichts gefunden.');break;
@@ -883,7 +900,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const gebackt=k=>!!DATA.recipes[k],frucht=k=>!!DATA.crops[k];
  function neuAuftrag(slot,fams){const A=DATA.auftrag,da=S.orders.filter((r,i)=>r&&r.from&&i!==slot),hat=new Set(da.flatMap(r=>Object.keys(r.items))),leicht=da.some(r=>Object.keys(r.items).every(k=>frucht(k)||have(k)>=r.items[k]));
   const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':S.lv<3||q<.35?'klein':S.lv<6||q<.78?'normal':'gross';
-  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if(avail(k)&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?1:gebackt(k)?1.6:1.3)*(hat.has(k)?.15:1);
+  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if(avail(k)&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(!wannOk(k,now())&&have(k)<4?.3:1):gebackt(k)?1.6:1.3)*(hat.has(k)?.15:1);
    if(!Object.keys(w).length)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
    while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?rnd(1,A.back(S.lv)):Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)))}
    const r=makeOrder(S,slot,f,items),fa=n<A[art].waren&&!gold?1:A[art].f;r.coins=Math.round(r.coins*fa*(gold?A.gold.f:1));r.xp=Math.round(r.xp*fa*(gold?1.5:1));if(gold){S.gz=0;r.gold=1;{const G0=go.schatz.filter(g=>S.lv>=g.lv&&(g.zeug?S.wild||ADMIN:!(S.wild||ADMIN)));let q=Math.random()*G0.reduce((a,g)=>a+g.w,0);const g=G0.find(g=>(q-=g.w)<0)||G0[0];r.zeug=g.zeug||g.ware;r.zeugN=g.n;return r}}if(!S.wild)return r;
@@ -1488,7 +1505,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    if(a.panel){x.panel=a.panel;return x}
    x.need={energy:a.energy||0,items:Object.assign({},a.items||{})};if(a.taler)x.need.taler=a.taler;
    x.get=a.kind==='backen'||a.kind==='mahlen'?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
-   if(a.crop)x.crop=a.crop;
+   if(a.crop){x.crop=a.crop;if(DATA.crops[a.crop].wann)x.wann=DATA.crops[a.crop].wann}
    if(L&&a.kind!=='reparieren'){x.enabled=false;x.why='Ab Level '+o.lv}
    else if(qd&&a.kind!=='angeln'){x.enabled=false;x.why='Steht schon in der Warteschlange';x.label='In der Warteschlange'}
    else if(G.queue.length>=QMAX){x.enabled=false;x.why='Warteschlange voll'}
@@ -1505,10 +1522,11 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(L)c.status='Gesperrt – ab Level '+o.lv;
   if(s.tot&&s.alter){c.sub='Alt geworden';c.status=`${DATA.alt.ernten} Ernten sind geschafft, hier wächst nichts mehr. Mit ${altZeug(o)==='axt'?'der Axt':'der Säge'} kommt er weg, das Holz behältst du.`;return c}
   if(s.tot){c.sub='Vom Blitz getroffen';c.status=o.type==='hasel'?'Der Strauch ist auseinandergebrochen, hier wächst nichts mehr. Hack ihn ab, dann ist wieder Platz.':'Der Stamm ist gespalten, hier wächst nichts mehr. Fäll den Baum, dann ist wieder Platz.';return c}
+  if(s.welk){c.sub=I(o.crop).name+' – eingegangen';c.status=`Im ${CORE.SEASON_NAME[CORE.time(t).season]} wächst das nicht. Räum das Beet ab, dann kannst du neu säen.`;return c}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop){c.sub=T.sub;c.status='Das Feld ist leer – was möchtest du säen?';c.icon='saat';
      c.crops=Object.keys(DATA.crops).map(k=>{const C=DATA.crops[k];return{crop:k,name:I(k).name,seed:C.seed,lv:C.lv,locked:S.lv<C.lv,grow:C.grow,yield:C.yield+TY(o).add[s.stars-1]}});break}
-    const p=prog(o,t),cr=o.type==='feld'?DATA.crops[o.crop]:null;c.sub=cr?'Ein Feld nur für '+I(o.crop).name:T.sub;c.progress=p;c.left=Math.ceil(leftS(o,t));if(altBaum(o)&&s.n>=DATA.alt.grau)c.sub='Wird alt – noch '+(DATA.alt.ernten-s.n===1?'eine Ernte':(DATA.alt.ernten-s.n)+' Ernten');
+    const p=prog(o,t),cr=o.type==='feld'?DATA.crops[o.crop]:null;c.sub=cr?'Ein Feld nur für '+I(o.crop).name:T.sub;c.progress=p;c.left=Math.ceil(leftS(o,t));if(cr&&s.we&&s.we-t<36e5)c.sub=`Nur noch ${fmt((s.we-t)/1000)}, dann ist ${CORE.SEASON_NAME[CORE.seasonOf(CORE.time(s.we+6e4).dayIndex)]}`;if(altBaum(o)&&s.n>=DATA.alt.grau)c.sub='Wird alt – noch '+(DATA.alt.ernten-s.n===1?'eine Ernte':(DATA.alt.ernten-s.n)+' Ernten');
     if(!L&&ruht(o,t))c.status='Winterruhe – im Frühling wächst neues Obst heran.';else if(!L)c.status=p>=1?(cr?cr.ripe:T.ripe):(cr?cr.stages[p<.12?0:p<.55?1:2]:T.grows)+' – noch '+fmt(leftS(o,t));break}
    case'tier':{const cnt=tierN(o),pl=tierPl(o),day=isDay(t),X=TIERTXT[o.type]||TIERTXT.huehner,vi=viehItem(o.type);c.sub=T.sub;
     if(vi){const e=viehEntry(vi);c.tiere={n:cnt,max:pl,label:T.animal,key:vi.key,name:vi.name,price:e.price,can:cnt<pl&&S.coins>=e.price&&S.lv>=vi.lv,why:cnt>=pl?(s.stars<maxSt(o)?'Alle Plätze belegt – bau den Stall aus':'Alle Plätze belegt'):S.lv<vi.lv?'Ab Level '+vi.lv:S.coins<e.price?`Dir fehlen ${e.price-S.coins} Taler`:null}}
@@ -1568,7 +1586,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function gems(){if(!S)return 0;if(S.gems==null)S.gems=GEM.start;return S.gems}
  // Restzeit eines Objekts in Sekunden + Art der Wartezeit
  function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
-  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'&&!s.tot&&!ruht(o,t)){const l=leftS(o,t);if(l>0)return['grow',l]}
+  if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'&&!s.tot&&!s.welk&&!ruht(o,t)){const l=leftS(o,t);if(l>0)return['grow',l]}
   if(s.up&&STEHT[T.kind])return s.ue>t?['up',(s.ue-t)/1000]:null;
   if(T.kind==='tier'&&FUTTER.satt(o,s)<=0)return s.up&&s.ue>t?['up',(s.ue-t)/1000]:null;
   if(T.kind==='tier'&&o.state==='ok'&&isDay(t)&&s.ready<tierMax(o)){const l=tierLeft(o);if(l>0)return['tier',l]}
@@ -1599,6 +1617,9 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  // Zeitsprünge im Testhof: immer vorwärts, damit nichts rückwärts läuft
  function jump(ms){CORE.offset+=ms;if(S.nach){if(S.nach.t)S.nach.t+=ms;for(const q of S.nach.L)q.t+=ms}markDirty();tick(false);emit('state')}
  const admin={
+  // Kleine Details zum Anschauen (liebe.js): Willi holt gleich eine Kiste ab und verliert einen Apfel, der Kater sitzt am Fenster, Spatzen kommen zur Figur
+  detail(v){if(!ADMIN)return{};if(sOpen||G.warten)return{msg:'Lass das Gespräch erst zu Ende gehen, dann klappt es.'};const h=CORE.time().h;if(v!=='kater'&&(h<7||h>18.5))admin.hour(11);if(v==='apfel'){if(!okState(OBJ.brett))return{msg:'Dafür muss erst das Auftragsbrett stehen.'};if(AB)return{msg:'Gerade holt schon jemand eine Kiste ab. Versuch es gleich noch einmal.'};S.kisten=S.kisten||[];S.kisten=S.kisten.filter(k=>k.p);const t=now(),k={id:'probe'+t,from:'jupp',p:0,w:{apfel:6,speck:2},seit:t-1000,auf:t};S.kisten.unshift(k);LIEBE.zeig('apfel');AB={id:'jupp',l:[k.id],war:['zettel','ruhe'],noch:0,plan:null};abKomm(k,t);const o=OBJ.brett;return{ok:1,x:o.x+2,z:o.z+2,msg:'Willi holt gleich seine Äpfel ab. Schau ihm nach.'}}
+   const p=LIEBE.zeig(v);return{ok:1,...p}},
   xp(n,ort){if(ADMIN)addXp(n,ort)},
   hundFund(){if(ADMIN&&S.hund&&!S.hund.fund){S.hund.fz=1;return true}return false},
   // zeigt, wie der aufgeräumte Hof nach so vielen Tagen ohne Spielen aussieht (0 = frisch aufgeräumt)
@@ -1653,7 +1674,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
+ return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
-  adminDo:admin,peek,reset,hofTausch,anderer,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
+  adminDo:admin,peek,reset,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

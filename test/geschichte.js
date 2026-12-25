@@ -3,7 +3,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/milchbank.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -81,12 +81,9 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   s.stats.auftrag=1;await weiter();const stu=G.story().task;ok(/Baumstumpf/.test(stu.text)&&s.wild.zeug.axt>=1,'Heinz bringt die Axt: '+stu.text);s.wild.weg.push('hi:stumpf:12.8:9.0');await weiter();ok(/Hühnerhof/.test(G.story().task.text),'danach der Hühnerhof');
   G.dev.setLevel(3);s.story.seen.k2_bruecke=1;await weiter();ok(folge.includes('w_saege')&&s.wild.zeug.saege>=1,'Level 3: Säge');ok(!folge.some(x=>/^n\d/.test(x)),'keine Szene aus der Probe');ok(G.shop().some(c=>c.cat==='zeug')&&!E.DATA.recipes.marmelade,'Werkzeug im Shop, neue Gerichte nur in der Probe');
   if(process.env.SPUR)console.log(folge.join(' '));}
- {const st=makeStore();const E0=boot(st);await E0.GAME.init(null,'zahm');E0.GAME.S.played=true;E0.GAME.S.lv=8;E0.GAME.S.coins=777;E0.GAME.dev.give('ei',5);E0.GAME.save();
-  const loc={pathname:'/',href:''},E1=boot(st,{location:loc});await E1.GAME.init(null,'normal');ok(!E1.GAME.wild&&E1.GAME.S.lv===8&&E1.GAME.S.coins===777,'alter Hof lädt unverändert');ok(!E1.GAME.shop().some(c=>c.cat==='zeug')&&!E1.GAME.anderer(),'alter Hof: kein Werkzeug im Shop, noch kein zweiter Hof');
-  ok(E1.GAME.hofTausch().ok&&/normal/.test(loc.href),'Tausch zum verlassenen Hof');E1.GAME.save();
-  const E2=boot(st,{location:{pathname:'/',href:''}});await E2.GAME.init(null,'normal');ok(E2.GAME.wild&&E2.GAME.S.lv===1&&E2.GAME.anderer().lv===8,'neuer Hof bei Level 1, der alte (Level 8) ist aufgehoben');E2.GAME.S.played=true;E2.GAME.S.coins=55;E2.GAME.save();
-  E2.GAME.reset();const E3=boot(st,{location:{pathname:'/',href:''}});await E3.GAME.init(null,'normal');ok(E3.GAME.wild&&E3.GAME.S.coins===120&&E3.GAME.anderer().lv===8,'von vorn beginnen lässt den alten Hof in Ruhe');
-  ok(E3.GAME.hofTausch().ok,'zurück');const E4=boot(st);await E4.GAME.init(null,'normal');ok(!E4.GAME.wild&&E4.GAME.S.lv===8&&E4.GAME.S.coins===777&&E4.GAME.S.inv.ei===5&&E4.GAME.anderer().wild,'der alte Hof ist wieder da, mit allem drin');
-  const vor=JSON.stringify(st._m),voll=boot({...st,setItem:(k,v)=>{if(/anderer/.test(k))throw new Error('voll');st.setItem(k,v)}},{location:{pathname:'/',href:''}});await voll.GAME.init(null,'normal');ok(!voll.GAME.hofTausch().ok&&JSON.parse(st._m['hof2-spielstand']).lv===8&&JSON.parse(st._m['hof2-spielstand-anderer']).wild,'Speicher voll: kein Hof geht verloren')}
+ {const st=makeStore();const E0=boot(st);await E0.GAME.init(null,'zahm');E0.GAME.S.played=true;E0.GAME.S.lv=8;E0.GAME.S.coins=777;E0.GAME.save();
+  const E1=boot(st);await E1.GAME.init(null,'normal');const S1=E1.GAME.S;ok(E1.GAME.wild&&S1.lv===1&&S1.coins===120,'alter Hof: fängt einmal neu an, auf dem verlassenen Hof');ok(JSON.parse(st._m['hof2-spielstand-alt']).lv===8,'der alte Stand liegt zur Sicherheit daneben');
+  S1.played=true;S1.lv=4;S1.coins=55;E1.GAME.save();const E2=boot(st);await E2.GAME.init(null,'normal');ok(E2.GAME.wild&&E2.GAME.S.lv===4&&E2.GAME.S.coins===55,'danach bleibt der neue Hof, wie er ist');
+  const voll=boot({...makeStore(),getItem:k=>k==='hof2-spielstand'?JSON.stringify({...S1,wild:null,lv:8}):null,setItem:()=>{throw new Error('voll')}});await voll.GAME.init(null,'normal');ok(voll.GAME.wild&&voll.GAME.S.lv===1,'Speicher voll: startet trotzdem')}
 
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

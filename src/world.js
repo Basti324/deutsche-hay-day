@@ -1203,7 +1203,10 @@ diffuseColor.rgb*=col;`);
  /* ---------- VERSCHIEBBARE OBJEKTE (lokal, Größe w×d unverdreht) ---------- */
  // FELD: Aussehen je Stufe steht in feld.js, die Pflanzen kommen als Instanzen dazu
  // Sortenschild: kleines Bild der Sorte vorn auf dem Brett
- const CROP_MARK={mais:b=>{b.orb(.05,C.st,0,.03,0,1,2,.5,[1.15,.92,.3],9);for(const q of[-1,1])b.boxC(.03,.17,.014,C.lf,q*.05,-.02,.008,0,0,-q*.35,[.8,1.05,.55],.006)},
+ const CROP_MARK={zwiebel:b=>{b.orb(.075,C.wh,0,-.03,0,1,1,.45,[.98,.5,.17],12);b.cone(.03,.09,C.wh,0,.02,0,8,[.9,.5,.2]);for(const q of[-1,0,1])b.boxC(.012,.1,.012,C.lf,q*.02,.12,0,0,0,-q*.35,[.8,1.05,.5],.004)},
+  erdbeere:b=>{b.orb(.07,C.rd,0,0,0,1,.9,.45,1.05,12);b.cone(.066,.12,C.rd,0,-.125,0,10,1.05,Math.PI);for(let i=0;i<4;i++)b.boxC(.05,.016,.012,C.lf,-.045+i*.03,.066,.012,0,0,-.8+i*.55,[.7,1.1,.5],.004);for(const[x,y]of[[-.03,.01],[.03,.0],[0,-.05]])b.orb(.007,C.st,x,y,.034,1,1.3,.6,1.2,5)},
+  kuerbis:b=>{for(const q of[-1,1,0])b.orb(.07,C.wh,q*.055,-.02,q?0:.01,.75,1.1,.42,q?[.95,.34,.05]:[1.06,.42,.08],10);b.boxC(.022,.06,.02,C.lf,.005,.085,0,0,0,-.25,[.6,.8,.35],.006)},
+  mais:b=>{b.orb(.05,C.st,0,.03,0,1,2,.5,[1.15,.92,.3],9);for(const q of[-1,1])b.boxC(.03,.17,.014,C.lf,q*.05,-.02,.008,0,0,-q*.35,[.8,1.05,.55],.006)},
   weizen:b=>{b.boxC(.022,.26,.014,C.st,0,-.02,0,0,0,0,[1,.82,.4],.005);for(let i=0;i<4;i++)for(const q of[-1,1])b.orb(.03,C.st,q*.034,.02+i*.036,.004,.8,1.25,.5,[1.15,.92,.42],6);b.orb(.03,C.st,0,.165,.004,.75,1.3,.5,[1.2,.98,.46],6)},
   moehre:b=>{b.cylC(.055,.008,.2,C.rd,0,-.05,0,0,0,0,9,TI.orange);for(let i=-1;i<2;i++)b.boxC(.02,.11,.014,C.lf,i*.03,.1,0,0,0,-i*.4,[.8,1.05,.6],.006)},
   kartoffel:b=>{b.orb(.09,C.wd,-.03,-.015,0,1.2,.9,.35,[1.35,1.05,.72],10);b.orb(.06,C.wd,.09,-.05,.012,1.1,.9,.4,[1.22,.94,.62],9);for(const[x,y]of[[-.07,.01],[-.01,-.04],[0,.03]])b.orb(.009,C.dk,x,y,.03,1,1,.5,.8,5)},
@@ -2557,7 +2560,7 @@ diffuseColor.rgb*=col;`);
  /* ---------- ZUSTAND → 3D ----------
     Feldfrüchte je Sorte und Stufe, Obst, Eier, Brote, Pilze, Holz, Waren am Stand: InstancedMeshes, die neu befüllt werden,
     sobald sich der Zustand eines Objekts ändert (Ereignis 'obj' + Prüfung etwa jede Sekunde). */
- const CROPS=['weizen','moehre','kartoffel','gruenkohl','mais'],CROP_M={};
+ const CROPS=['weizen','moehre','kartoffel','gruenkohl','mais','zwiebel','erdbeere','kuerbis'],CROP_M={};
  // Modelle aus MESHES (Quaternius): Stufe 0 jung, 1 halb, 2 reif. Maßstab je Sorte, damit die reife Pflanze gut aufs Feld passt
  const CROP_SC={weizen:.0108,moehre:.0085},CROP_DY={weizen:0,moehre:.02};
  function meshGeos(name,st=0){const M0=typeof MESHES!=='undefined'&&MESHES[name]&&MESHES[name][st];if(!M0)return null;return M0.map(([pal,tint,b64])=>{const bin=atob(b64),n=bin.length/2,pos=new Float32Array(n);
@@ -2618,14 +2621,14 @@ diffuseColor.rgb*=col;`);
    const g=verschmelze(K.list);K.list.forEach(q=>q.dispose());_M.compose(_P.set(c*.05,h*u,s*.05),_Q.setFromEuler(_E.set(s*.42,0,-c*.42)),_S.set(1,1,1));g.applyMatrix4(_M);B.list.push(g)}
   const y=h-.02,ti=reif?[1.4,1.02,.5]:[1.15,1.12,.55];ast(B,[[-.008,y,0],[0,y+.16,.01],[.01,y+.34,0]],.014,.006,C.st,ti,5);for(let i=0;i<7;i++){const a=i*.898,k=.7+.3*(i%2);ast(B,[[0,y+.05+.015*i,0],[Math.cos(a)*.09*k,y+.2,Math.sin(a)*.09*k],[Math.cos(a)*.2*k,y+.25-.03*(i%2),Math.sin(a)*.2*k]],.012,.007,C.st,ti,4)}
   return B.geo()}
- const CROP_L={};function cropLayout(k){if(CROP_L[k])return CROP_L[k];const a=[];seed(k.length*13+1);
+ const CROP_L={};function cropLayout(k){if(CROP_L[k])return CROP_L[k];const a=[];seed(k.length*13+1);{const q=SORTEN.platz(k,rnd);if(q)return CROP_L[k]=q}
   const rows=[-1.6,-.8,0,.8,1.6],nz_=k==='weizen'?8:k==='moehre'?5:4;for(const x of rows)for(let j=0;j<nz_;j++)a.push([x+(rnd()-.5)*.1,-1.6+j*3.2/(nz_-1)+(rnd()-.5)*.1,rnd()*6.28,.9+rnd()*.2]);return CROP_L[k]=a}
  function geoWeeds(){const B=new Bd();tufts(B,-.6,.6,-.6,.6,5,3,.4,.9);B.blob(.3,C.lf,.2,.15,-.2,1.2,.7,1,[.85,1,.7],.25,2,0);B.g(new THREE.DodecahedronGeometry(.18,0),C.sn,-.35,.1,.3,0,0,0,1,.6,1,1);flowers(B,-.5,.5,-.5,.5,2,4);return B.geo()}
  function geoApple(){const B=new Bd(false);B.orb(.12,C.wh,0,0,0,1,.92,1,1,7);B.cyl(.012,.012,.07,C.dk,0,.1,0,3,1);return B.geo()}
  function geoNut(){const B=new Bd(false);for(let i=0;i<3;i++){const a=i*2.1;B.orb(.06,C.wh,Math.cos(a)*.05,0,Math.sin(a)*.05,1,1.2,1,1,5)}B.orb(.06,C.wh,0,.07,0,1.4,.4,1.4,.8,5);return B.geo()}
  function geoCrate(){const B=new Bd();B.box(.6,.22,.42,C.wd,0,0,0,0,1.05,.02);return B.geo()}
  function geoHeap(){const B=new Bd(false);for(let i=0;i<7;i++){const a=i*.9;B.orb(.09,C.wh,Math.cos(a)*.15*(i%2+.4),.26+(i>4?.08:0),Math.sin(a)*.1,1,.9,1,1,6)}return B.geo()}
- const ITEM_COL={mais:0xf0bd35,weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
+ const ITEM_COL={mais:0xf0bd35,zwiebel:0xd98a3d,erdbeere:0xd8322f,kuerbis:0xe8791e,weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
   holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e,
   butterkuchen:0xe6bb5a,bratkartoffeln:0xc98f3c,marmelade:0x6a2350,pickert:0xcf9440,raeucherfisch:0xc98a34,stuten:0xb9793a,fruehstueck:0xe9c35c,rotegruetze:0xa81c3c,apfelmus:0xe3c46a,brotzeit:0xa9683a,kaffeetafel:0xd9a45a,festtafel:0xb8442e,
   barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
@@ -2642,7 +2645,7 @@ diffuseColor.rgb*=col;`);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function dynM(kind,M){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);d.m.setMatrixAt(d.n++,M)}
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){if(!DATA.crops[k])continue;const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):SORTEN.NEU.includes(k)?SORTEN.geo(WKIT(),k,i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());LIEBE.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());FUTTER.welt(WKIT());
@@ -2650,24 +2653,27 @@ diffuseColor.rgb*=col;`);
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};
  function sigOf(o,v){const R=REC[o.id];let h=Math.round(o.x*7+o.z*13)+(o.rot|0)*5+(R&&R.hidden?3:0)+(o.state==='ok'?0:o.state==='bau'?37:41);if(!v)return h;if(o.type==='feld')h+=Math.floor(GAME.reife(o.id)*50)*101;
-  h+=(v.locked?7:0)+(v.stage|0)*11+(v.ripe?13:0)+(v.ready===true?17:(v.ready|0)*19)+Math.round((v.fruit??v.amount??0)*20)*23+(v.busy?29:0)+(v.count|0)*31+Math.round((v.trog||0)*12)*43+(v.hungrig?47:0);
+  h+=(v.welk?53:0)+(v.locked?7:0)+(v.stage|0)*11+(v.ripe?13:0)+(v.ready===true?17:(v.ready|0)*19)+Math.round((v.fruit??v.amount??0)*20)*23+(v.busy?29:0)+(v.count|0)*31+Math.round((v.trog||0)*12)*43+(v.hungrig?47:0);
   if(v.slots)for(const s of v.slots)if(s&&s.item){for(let i=0;i<s.item.length;i++)h=(h*31+s.item.charCodeAt(i))|0;h=(h*31+(s.qty|0)+(s.sold?99:0))|0}return h}
  function checkDyn(force){let h=(W.objVer|0)*977+(ENV.season||'').length;for(const o of objList())h=(h*31+sigOf(o,view(o.id)))|0;if(!force&&h===dynSig)return;dynSig=h;syncDyn()}
  const _apC=new THREE.Color(),_apG=new THREE.Color(0x8fb34a),_apR=new THREE.Color(0xd8402c),_nG=new THREE.Color(0x9cb85a),_nB=new THREE.Color(0x8a5a32),
   _kG=new THREE.Color(0xc8d65a),_kR=new THREE.Color(0xb0101e),_blW=new THREE.Color(0xfff2f4),_blP=new THREE.Color(0xf7c6d4);
  /* SÄEN, WACHSEN, ERNTEN
     FB[id] = laufende Arbeit am Beet, FW[id] = je Pflanze die gezeigte Größe und wann sie gewechselt hat */
- const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26,mais:0xf0c040},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.05,mais:1.25},_fk=new THREE.Color();let FBis=0;
+ const FB={},FW={},FKORN={weizen:0xe8c470,moehre:0xb98a52,kartoffel:0xc9a063,gruenkohl:0x5a3a26,mais:0xf0c040,zwiebel:0xc98240,erdbeere:0x5f9a3c,kuerbis:0xf1e6c8},FJUNG={weizen:1.35,moehre:2.3,kartoffel:1.12,gruenkohl:1.05,mais:1.25,zwiebel:1.15,erdbeere:1.15,kuerbis:1.1},_fk=new THREE.Color();let FBis=0;
  // Rand des Beets, an dem die Figur entlanggehen kann: vom näheren zum weiteren freien Ende, Blick zum Beet
  function feldRand(id){const o=objById(id);if(!o)return null;const s=o.stand||[o.x,o.z+o.d/2+.8],a=angOf(o),X=[Math.cos(a),-Math.sin(a)],Z=[Math.sin(a),Math.cos(a)],dx=s[0]-o.x,dz=s[1]-o.z,qx=dx*X[0]+dz*X[1],qz=dx*Z[0]+dz*Z[1],[w0,d0]=dims0(o),quer=Math.abs(qz)/d0>=Math.abs(qx)/w0,T=quer?X:Z,h=(quer?w0:d0)/2-.45,m=quer?qx:qz,fest=[s[0]-T[0]*m,s[1]-T[1]*m],P=u=>[fest[0]+T[0]*u,fest[1]+T[1]*u];
   let lo=m,hi=m;while(lo-.2>-h&&!isBlocked(o.area,...P(lo-.2)))lo-=.2;while(hi+.2<h&&!isBlocked(o.area,...P(hi+.2)))hi+=.2;const p=CHARS.ort(),A0=P(lo),B0=P(hi),um=Math.hypot(p[0]-A0[0],p[1]-A0[1])>Math.hypot(p[0]-B0[0],p[1]-B0[1]);
   return{von:um?B0:A0,nach:um?A0:B0,T:um?[-T[0],-T[1]]:T,h:h+.45,yaw:Math.atan2(o.x-fest[0],o.z-fest[1])}}
- function feldStart(j,r){const o=objById(j.id);if(!o)return;const v=view(j.id)||{},k=j.kind==='saeen'?j.crop:v.crop||o.crop;if(!CROPS.includes(k))return;if(j.kind!=='saeen'){const[w0,d0]=dims0(o),E=ERNTE.start(j,o,k,cropLayout(k),angOf(o),w0/4.4,d0/4.4);if(E){FB[j.id]={art:'ernte',k,t0:performance.now(),sek:j.sec,E};return}}FB[j.id]={art:j.kind==='saeen'?'saat':'ernte',k,t0:performance.now(),sek:j.sec,T:r.T,h:r.h,da:new Set()};FBis=Math.max(FBis,performance.now()+j.sec*1000+1400);CHARS.feldGang(r.von,r.nach,j.sec*.94,r.yaw)}
+ function feldStart(j,r){const o=objById(j.id);if(!o)return;const v=view(j.id)||{},k=j.kind==='saeen'?j.crop:v.crop||o.crop;if(!CROPS.includes(k))return;if(j.kind==='raeumen')welkNetz(k,GAME.reife(j.id)<.55?0:1);if(j.kind!=='saeen'){const[w0,d0]=dims0(o),E=ERNTE.start(j,o,k,cropLayout(k),angOf(o),w0/4.4,d0/4.4);if(E){FB[j.id]={art:'ernte',k,t0:performance.now(),sek:j.sec,E};return}}FB[j.id]={art:j.kind==='saeen'?'saat':'ernte',k,t0:performance.now(),sek:j.sec,T:r.T,h:r.h,da:new Set()};FBis=Math.max(FBis,performance.now()+j.sec*1000+1400);CHARS.feldGang(r.von,r.nach,j.sec*.94,r.yaw)}
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);   // schnappt kurz über das Ziel und pendelt sich ein
  function feldBild(o,v,a,c,sn,kx,kz){const jetzt=performance.now();let F=FB[o.id];if(F&&F.E){if(ERNTE.laeuft(F.E)){ERNTE.bild(F.E,dynM);return}delete FB[o.id];F=null}   // eigene Ernte je Frucht: ernte.js
   if(F&&jetzt>F.t0+F.sek*1000+(F.art==='saat'?900:500)){delete FB[o.id];F=null}
-  const k=F?F.k:v.crop||o.crop;if(!CROPS.includes(k)){delete FW[o.id];return}const L=cropLayout(k),n=L.length,p=F&&F.art==='saat'&&!v.crop?0:GAME.reife(o.id),M=CROP_M[k],neu=!FW[o.id]||FW[o.id].k!==k,W0=neu?(FW[o.id]={k,s:new Int8Array(n).fill(-1),t:new Float64Array(n),reif:0}):FW[o.id],av=F?CHARS.ort():null;
+  const k=F?F.k:v.crop||o.crop;if(!CROPS.includes(k)||!DATA.crops[k]){delete FW[o.id];return}const L=cropLayout(k),n=L.length,p=F&&F.art==='saat'&&!v.crop?0:GAME.reife(o.id),M=CROP_M[k],neu=!FW[o.id]||FW[o.id].k!==k,W0=neu?(FW[o.id]={k,s:new Int8Array(n).fill(-1),t:new Float64Array(n),reif:0}):FW[o.id],av=F?CHARS.ort():null;
+  // Eingegangen: Pflanze für Pflanze wird braun und sackt zusammen
+  let wk=null;if(v.welk&&!F){if(!W0.wz)W0.wz=neu?1:jetzt;wk=welkNetz(k,p<.55?0:1);if(jetzt<W0.wz+3200)FBis=Math.max(FBis,W0.wz+3300)}else W0.wz=0;
   for(let i=0;i<n;i++){const[dx,dz,ry,s]=L[i],lx=dx*kx,lz=dz*kz,x=o.x+lx*c+lz*sn,z=o.z-lx*sn+lz*c,z01=(i*.618)%1;let st=p>=1?3:p<.12+(z01-.5)*.05?0:p<.55+(z01-.5)*.07?1:2,y=.36,g=1,sy=1,X=x,Z=z,R=ry+a;
+   if(wk){const w=(jetzt-W0.wz-z01*1900)/900;if(w>0){const f=cl(w,0,1),e=s*(p<.55?.72+.3*p:1);if(!W0.wd)W0.wd=new Set();if(f<1&&!W0.wd.has(i)){W0.wd.add(i);CHARS.staub(x,z,.22,3,'erde',.7)}dPush(wk,X,y,Z,R+.25*Math.sin(f*9)*(1-f),e,e*(1+.5*(1-f)*(1-f)));continue}}
    if(F){const u=((x-o.x)*F.T[0]+(z-o.z)*F.T[1])/F.h*.5+.5,tief=Math.hypot(x-av[0],z-av[1]),ts=(.04+.82*cl(u,0,1)+.04*((i*7%5)/5))*F.sek,t=(jetzt-F.t0)/1000-ts;
     if(F.art==='saat'){const T=.34+tief*.045;if(t<0)continue;if(!F.da.has(i)){F.da.add(i);const yw=Math.atan2(x-av[0],z-av[1]);for(let q=0;q<3;q++)CHARS.wurf(av[0]+Math.sin(yw)*.55,1.55,av[1]+Math.cos(yw)*.55,x+(q-1)*.1,.42,z+((q*2)%3-1)*.09,T+q*.03,.075,_fk.set(FKORN[k]||0xd8b070).clone())}
      const w=(t-T)/.55;if(w<=0)continue;if(!F.da.has(-1-i)){F.da.add(-1-i);CHARS.staub(x,z,.1,2,'erde',.42)}st=0;W0.s[i]=0;g=feder(w);sy=g*(1+.35*Math.max(0,1-w))}
@@ -2677,6 +2683,8 @@ diffuseColor.rgb*=col;`);
     if(W0.t[i]>0){const w=(jetzt-W0.t[i])/650;if(w<1){const f=feder(w);g=.62+.38*f;sy=.8+.2*f+.18*Math.sin(Math.min(1,w*2)*Math.PI)}else W0.t[i]=0}}
    // stufenlos größer innerhalb einer Stufe
    const q=st===0?.42+.3*cl(p/.12,0,1):st===1?.72+.33*cl((p-.12)/.43,0,1):st===2?.84+.2*cl((p-.55)/.45,0,1):1,e=(M?st<2?FJUNG[k]||1.4:st===2&&k==='moehre'?1.8:1:st===3?1:st===2?.75:.46)*s*q*g;dPush(k+(st===3?'1':M?(st<2?'a':'0'):'0'),X,y,Z,R,e,e*sy)}}
+ // Vertrocknete Fassung einer Pflanze, erst gezeichnet, wenn sie gebraucht wird
+ function welkNetz(k,n){const q=k+'w'+n;if(!DYN[q]){const m=DYN[k+(n?'1':'0')].m,g=SORTEN.welk(WKIT(),m.geometry,k.length+n);dyn(q,g,m.material,m.instanceMatrix.count,'hof').m.castShadow=m.castShadow}return q}
  function syncDyn(){for(const k in DYN)DYN[k].n=0;ST.busy=false;ST.ovenReady=false;const spring=ENV.season==='fruehling';
   for(const o of objList()){const v=view(o.id)||{},D=A[o.area],R=REC[o.id];if(!D||R&&R.hidden)continue;if(R&&R.st==='bau'&&o.type!=='bruecke'&&o.type!=='angel')continue;const fx=R&&R.fx;
    if(FORST.zeig(o,v))continue;   // Sammelstellen im Wald
@@ -3111,7 +3119,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const STEGS={hof:[],wald:[],dorf:[]};
  /* FLUGHÖHEN für die Schmetterlinge: 50-cm-Raster mit der Oberkante von allem Festen (aus festRaster, dazu Baumkronen, Büsche und Pflanzen auf den Beeten).
     h = wirkliche Höhe, d = mit einem Feld Abstand ringsum, 9 = nicht zu überfliegen. Wird nur neu gerechnet, wenn sich am Hof etwas ändert */
- const FLR=.5,FLUG={},FRUCHTH={weizen:1.5,mais:2.35,kartoffel:1.05,moehre:.95,gruenkohl:1.35};
+ const FLR=.5,FLUG={},FRUCHTH={zwiebel:.95,erdbeere:.85,kuerbis:1.2,weizen:1.5,mais:2.35,kartoffel:1.05,moehre:.95,gruenkohl:1.35};
  function flugRaster(a){const F=FEST[a],R=RA[a],D=A[a];if(!F||!R||!D)return null;const ob=objList().filter(o=>o.area===a),hi=a==='hof'?HNR.filter(i=>!HI[i].weg):[],key=[F.sk,R.gh,hi.length,D.packTrees&&D.packTrees.length].join('|')+ob.map(o=>o.type==='feld'?(o.crop||'-')[0]:'').join('');let G=FLUG[a];if(G&&G.key===key)return G;
   const nx=Math.ceil(F.nx*FZ/FLR),nz=Math.ceil(F.nz*FZ/FLR),h=new Float32Array(nx*nz),q=FZ/FLR,setz=(i,j,y)=>{if(i>=0&&j>=0&&i<nx&&j<nz&&h[j*nx+i]<y)h[j*nx+i]=y};
   for(let j=0,o=0;j<F.nz;j++){const J=(j+.5)*q|0;for(let i=0;i<F.nx;i++,o++){const b=F.g[o];if(b)setz((i+.5)*q|0,J,b<0?9:.09+(31-Math.clz32(b))*.04)}}
@@ -3183,9 +3191,13 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   for(const m of A[W.area].fluegel||[])m.rotation.z-=dt*.45*(ENV.windT||1);stepPuffs();brunnenLauf(dt);nachLauf(dt);FORST.update(dt,t);WUNDER.update(dt);GROSS.update(dt);BESUCH.update(dt);if(FE.L.length)erdeLauf(dt);updAnchors()}
  const PS={calls:0,tris:0,shCalls:0,shTris:0,shAt:0};
  // perf() zuerst: Es kann die Auflösung ändern, und das leert das Bild. Danach muss gezeichnet werden, sonst blitzt es hell auf
- function render(){perf(performance.now());const r=W.renderer;r.info.reset();const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;
+ function render(){perf(performance.now());const r=W.renderer;r.info.reset();if(W.filmBild&&W.filmBild(r))return;const sh=W.shDirty&&r.shadowMap.enabled;if(sh)r.shadowMap.needsUpdate=true;W.shDirty=false;PS.c0=-1;
   if(POST.comp&&QS[Q.lvl].post)POST.comp.render();else r.render(W.scene,W.camera);const i=r.info.render;
   if(PS.c0>=0){PS.shCalls=PS.c1-PS.c0;PS.shTris=PS.t1-PS.t0;PS.shAt=performance.now();PS.calls=i.calls-PS.shCalls;PS.tris=i.triangles-PS.shTris}else{PS.calls=i.calls;PS.tris=i.triangles}}
+ /* Filmkamera (intro.js): frei gesetzt nach der Spielkamera, eigener Dunst und Schatten dort, wo sie hinschaut. film(null) stellt alles zurück */
+ function filmCam(p,q,fov,hell){if(LT.pts){const l=LT.pts[0];for(const p of LT.pts){p.visible=true;p.intensity=0}if(hell){l.position.set(hell[0],hell[1],hell[2]);l.color.set('#ffe9cc');l.distance=16;l.intensity=34*hell[3]}}   // Aufhellung an der Bustür; beide Lampen bleiben die ganze Zeit an, sonst müsste die Grafik mitten im Film neu rechnen
+  const c=W.camera,f=W.scene.fog,m=[CAM.cx,CAM.cz,CAM.cd];if(c.view&&c.view.enabled)c.clearViewOffset();c.position.set(...p);c.near=.4;c.fov=fov;c.lookAt(...q);c.updateProjectionMatrix();c.updateMatrixWorld(true);f.near=46;f.far=250;CAM.cx=q[0];CAM.cz=q[2];CAM.cd=46;fitShadow(true);[CAM.cx,CAM.cz,CAM.cd]=m;W.shDirty=true}
+ function film(f){W.filmBild=f;if(f)return;const c=W.camera;W.renderer.toneMappingExposure=1.02;if(LT.pts)for(const p of LT.pts){p.color.set(0xffb060);p.distance=13;p.intensity=0}placePointLights();c.fov=FOV;c.near=1;applyOffset();c.updateProjectionMatrix();placeCam();fitShadow(true);W.shDirty=true}
  function showArea(a,x,z){if(!A[a])return;W.area=a;for(const k of AREAS)A[k].grp.visible=k===a;const c=LAYOUT.areas[a].cam;
   CAM.tx=CAM.cx=x??c[0];CAM.tz=CAM.cz=z??c[1];CAM.vx=CAM.vz=0;clampT();CAM.cx=CAM.tx;CAM.cz=CAM.tz;CAM.cd=CAM.td;
   if(HL.id&&objById(HL.id))highlight(HL.id);if(GH.g)setGhost(GH.g);if(EDIT.mesh)EDIT.mesh.visible=EDIT.on&&a==='hof';placeCam();placePointLights();fitShadow(true)}
@@ -3220,4 +3232,4 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}for(const T of BAUT)if(T.n===2)L.push({id:T.id,type:T.id,area:'hof',x:T.x,z:T.z,w:T.w,d:T.d,h:T.h});return L};   // auch an Brunnen und Beet arbeiten die Zimmerleute
  return Object.assign(W,{mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  film,filmCam,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

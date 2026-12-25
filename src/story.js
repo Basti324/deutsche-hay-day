@@ -348,7 +348,7 @@ const STORY=(()=>{
    done:'In der „Linde“ brennt wieder Licht!',
    open:'Aus der Gaststube kommen Stimmen und Gelächter. Es riecht nach Bratkartoffeln.',
    effect:'Neue Aufträge aus Willis Küche, abends Leben auf dem Dorfplatz',
-   suggest:{lv:8,taler:450,items:{holz:20,kartoffel:12,gruenkohl:8,fisch:4,speck:6},time:480}}};
+   suggest:{lv:8,taler:450,items:{holz:20,kartoffel:12,mais:10,fisch:4,speck:6},time:480}}};
 
  // ---------- Investitionen des Bürgermeisters ----------
  // scene = Abschluss-Szene (GAME zeigt sie, wenn die Investition fertig ist); suggest wie oben.
