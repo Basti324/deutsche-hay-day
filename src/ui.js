@@ -1447,8 +1447,15 @@ const UI=(()=>{
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});
   on('state',()=>{if(!WN||WN.kind!=='ich')ichStart();OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
+ // Nachbar denkt laut: kleine Sprechblase über dem Kopf, nichts zum Antippen
+ const SG={el:null,t:null,v:null};
+ function sagtTick(){const s=ED.on||DL?null:G('sagt'),e=SG.el;if(!s){if(SG.t){SG.t=null;e.classList.remove('da')}return}
+  if(!e){SG.el=document.createElement('div');SG.el.className='sagt';$('marks').appendChild(SG.el);SG.v=new THREE.Vector3();return}
+  const p=CHARS.kopfOrt(s.id,SG.v)&&WORLD.project(SG.v,PO),ja=!!(p&&p.on);if(!ja){if(SG.t){SG.t=null;e.classList.remove('da')}return}
+  if(SG.t!==s.text){SG.t=s.text;e.textContent=s.text;e.classList.add('da')}
+  const w=e.offsetWidth/2+8,x=clamp(p.x,w,innerWidth-w);e.style.setProperty('--pf',(p.x-x)+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+(p.y-10).toFixed(1)+'px,0) translate(-50%,-100%)'}
  function update(){if(!U.ready)return;const n=now();pfeilTick(performance.now());
-  posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
+  posMarkers();sagtTick();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}

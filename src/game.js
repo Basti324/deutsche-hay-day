@@ -187,7 +187,7 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
- function storyNeu(){const T=S.story;if(T.neu===2)return;T.neu=2;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
+ function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
   shopInit();ADMIN=mode==='admin';G.admin=ADMIN;/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN)DEKO.daten(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
@@ -235,7 +235,7 @@ const GAME=(()=>{
   if(ausgeschlafen(t)&&!quiet)emit('energy');
   if(!quiet){hundTick();futterInfo()}wetterTick(t,quiet);if(!quiet)grossTick();
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t);visitTick(t);nachTick(t)}
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t);dekoGast(t);nachTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -808,10 +808,21 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(key.slice(0,2)==='d_'){so.st='ok';so.bs=so.be=0;count('gebaut',1)}   // Deko steht sofort, ohne Baustelle
   syncState(o);refresh(id,true);
   count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);const zahl=S.placed.filter(q=>q.key===key).length,M=S.meist||(S.meist={});if(zahl>(M[key]||0)){M[key]=zahl;addXp(it.xp||0,id)}   // abbauen und neu kaufen bringt keine Erfahrung
-  if(it.sea)dekoSet(id);
+  if(it.sea)dekoSet();
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
- // Deko-Set vollständig: einmal Erfahrung, dann kommt ein Nachbar gucken
- function dekoSet(id){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;addXp(DEKO.XP,id);toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');const n='deko_'+s;synth[n]={id:n,chapter:null,side:true,recurring:true,ort:id,lines:DEKO.SPRUCH[s].map(([who,text,mood])=>({who,text,mood}))};sQ.push(n)}}
+ // Deko-Set vollständig: gleich kommt ein Nachbar gucken, später ab und zu wieder. DG = wer gerade guckt
+ let DG=null,dgNext=0;
+ function dekoSet(){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');dekoGast(now(),s)}}
+ function dekoGast(t,set){if(!S||!S.dekoSets)return;
+  if(DG){const o=OBJ[DG.ort],q=npcXZ(DG.id);if(sOpen)DG.bis=Math.max(DG.bis,t+60000);if(!o||t>DG.bis)DG=null;else if(!DG.da&&q&&Math.hypot(q[0]-DG.plan.x,q[1]-DG.plan.z)<1.6){DG.da=t;DG.bis=t+25000}}
+  if(DG||!set&&t<dgNext)return;if(!dgNext&&!set){dgNext=t+120000;return}
+  const h=CORE.time(t).h;if(h<8||h>=19||G.queue.length>3)return;
+  const L=(set?[set]:Object.keys(DEKO.SETS)).filter(s=>DEKO.IDX[s].every(k=>OBJS.some(o=>o.key===k)));dgNext=t+(8+Math.random()*7)*60000;if(!L.length)return;
+  const s=L[Math.floor(Math.random()*L.length)],W=DEKO.SPRUCH[s].filter(w=>S.npc[w[0]]&&kennt(w[0])),w=W[Math.floor(Math.random()*W.length)];if(!w)return;
+  const A=OBJS.filter(o=>DEKO.IDX[s].includes(o.key)),o=A[Math.floor(Math.random()*A.length)];if(!o)return;
+  const F=DATA.foot[o.key],a=F[0]/2+.75,b=F[1]/2+.45,r=o.rot||0,x=r1(o.x+[-a,b,a,-b][r]),z=r1(o.z+[b,a,-b,-a][r]);   // schräg daneben, damit man das Stück sieht
+  DG={id:w[0],text:w[1],ort:o.id,da:0,bis:t+150000,plan:{area:o.area,x,z,face:Math.atan2(o.x-x,o.z-z),act:'stehen',label:'Guckt sich deine Deko an',spot:null,from:0}}}
+ const sagt=()=>DG&&DG.da?{id:DG.id,text:DG.text}:null;
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
   if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
@@ -920,7 +931,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Neuer Anfang: Wer in der Geschichte noch nicht dran war, ist nirgends zu sehen
  const FREMD={area:'hof',x:undefined,z:undefined,face:0,act:'weg',label:'Kennst du noch nicht',spot:'west',from:0};
  function kennt(id){if(!S||!S.wild||ADMIN)return true;if(id==='heinz')return!S.tut||S.tut.i>=STORY.anfang.schritte.findIndex(q=>q.id==='heinz');const x=(STORY.kennt||{})[id];return!x||!!S.story.seen[x]||!!sOpen&&sOpen.id===x}
- function npcPlan(id,t){if(!kennt(id))return FREMD;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t)||(S.wild&&!ADMIN?FREMD:null):null;
+ function npcPlan(id,t){if(!kennt(id))return FREMD;if(DG&&DG.id===id)return DG.plan;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t)||(S.wild&&!ADMIN?FREMD:null):null;
   return planObj(n,planIdx(n,t.h!==undefined?t.h:t.hour))}
  function nextPlan(n,h){const k=planIdx(n,h),cur=n.plan[k];for(let i=1;i<=n.plan.length;i++){const e=n.plan[(k+i)%n.plan.length];if(e[3]!==cur[3])return e}return cur}
  function moodOf(id){const s=S.npc[id],r=S.orders.find(x=>x&&x.from===id);
@@ -992,6 +1003,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
    case'besuch':if(typeof BESUCH!=='undefined'&&!BESUCH.ist(v))return false;break;
    case'tag':if(t.h<8||t.h>=19)return false;break;
+   case'warm':if(t.season==='winter')return false;break;   // draußen feiern: nicht im Winter
    case'obst':if(t.season==='winter'&&have(v)<5)return false;break;   // im Winter trägt kein Baum: warten, außer es liegt genug in der Scheune
    case'wach':if(t.h<6.5||t.h>=21.5)return false;break;   // nur wenn das Dorf wach ist
    case'bought':if(!OBJS.some(o=>o.movable&&o.key===v&&!(S.wild&&o.state==='bau')))return false;break;
@@ -1088,7 +1100,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut)tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
   if(sOpen&&sOpen.id===id)sOpen=null;{const Q=S.story.q||[],i=Q.indexOf(id);if(i>=0)Q.splice(i,1)}if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
   if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
-  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
+  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
   const r=sc.reward;if(r){if(r.zeug&&S.wild)for(const k in r.zeug)S.wild.zeug[k]=(S.wild.zeug[k]||0)+r.zeug[k];if(r.taler){S.coins+=r.taler;emit('coins')}if(r.energie){S.energy+=r.energie;emit('energy')}if(r.items){give(r.items);emit('inv')}
    if(r.taler||r.energie||r.items)emit('gift',{title:'Ein Dankeschön',text:'',items:Object.assign({},r.items||{},r.taler?{taler:r.taler}:{},r.energie?{energie:r.energie}:{})});if(r.xp)addXp(r.xp)}
 if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenfest'})}
@@ -1559,5 +1571,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,sagt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

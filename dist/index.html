@@ -170,6 +170,10 @@ body.card-open #dock button{pointer-events:none}
 .mk.rdy .mk-c{background:#fffaf0;box-shadow:0 0 0 2.5px #4b2338,inset 0 0 0 3px #f4b92f,0 4px 0 2.5px rgba(34,18,29,.25)}
 .mk-n{position:absolute;right:-9px;top:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c8362c;color:#fff;font:900 13px/22px var(--font);text-align:center;box-shadow:0 0 0 2px #fffaf0;z-index:2}.mk-n[hidden]{display:none}
 .mk-c[hidden],.mk-b[hidden]{display:none}
+/* Nachbar denkt laut (Deko): Sprechblase zum Angucken */
+.sagt{position:absolute;left:0;top:0;max-width:min(230px,60vw);padding:8px 12px 9px;border-radius:15px;background:#fffaf0;color:#4b2338;font:800 14px/1.25 var(--font);text-align:center;box-shadow:0 0 0 2.5px #4b2338,0 4px 0 2.5px rgba(34,18,29,.25);opacity:0;transition:opacity .35s;pointer-events:none;width:max-content;visibility:hidden}
+.sagt.da{opacity:1;visibility:visible}
+.sagt::after{content:"";position:absolute;left:calc(50% + var(--pf,0px));bottom:-7px;width:11px;height:11px;background:#fffaf0;border:solid #4b2338;border-width:0 2.5px 2.5px 0;transform:translateX(-50%) rotate(45deg)}
 .mk-b{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:4px;min-width:72px;padding:4px 9px 6px 6px;border-radius:12px;background:#fffaf0;color:#4b2338;box-shadow:0 0 0 2.5px #4b2338,0 4px 0 2.5px rgba(34,18,29,.25);white-space:nowrap}
 .mk-b .ic{width:20px;height:20px}.mk-b b{font:900 14.5px/1 var(--font)}
 .mk-b i{grid-column:1/3;height:7px;margin:4px 0 0 3px;border-radius:4px;background:#e3cda4;overflow:hidden;box-shadow:0 0 0 1.5px #4b2338}.mk-b u{display:block;height:100%;background:#f4b92f;transform-origin:0 0;transition:transform .25s linear}
@@ -2922,6 +2926,10 @@ const PROBE_STORY=ST=>{
     D('Das ist doch Opas Steg.'),
     J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann zeig ich dir, wie dat geht.','lacht')],
    {ort:'bruecke',statt:'e_bruecke',task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
+  N('n3_saege',{level:3,repaired:'bruecke',after:'n3_haelt'},[
+    Z('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du die Axt.'),
+    Z('Benno sacht, du sollst zur Seite gehen, bevor der Baum fällt. Dat war wichtig, dat hat er sogar gezeigt.')],
+   {side:true,statt:'n8_baeume',reward:{zeug:{saege:1}}}),
   N('n3_forellen',{fertig:'n3_haelt'},[
     J('Angel raus, Pose angucken. Erst wenn se abtaucht, tippst du. Zu früh is genauso schlecht wie zu spät.'),
     J('Danach is drei Minuten Ruhe. Die Forellen müssen sich erst wieder einreden, dat da keiner steht.')],
@@ -2945,6 +2953,10 @@ const PROBE_STORY=ST=>{
     A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
     A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
    {statt:'k3_start',task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
+  N('n4_hacke',{level:4,after:'n4_weizen',bought:'ofen'},[
+    Z('So, dat Backhaus steht. Die Spitzhacke lass ich dir da. Damit gehen die dicken Steine auf deiner Wiese weg.'),
+    Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches. Hält alles einmal, sacht Benno. Also, er hat eine kaputt gemacht.','lacht')],
+   {side:true,statt:'n5_ueber',reward:{zeug:{spitzhacke:1}}}),
   N('n4_klappe',{fertig:'n4_weizen'},[
     A('Dat Backhaus antippen und Brot aussuchen. Drei Weizen rein, dann heißt et warten.'),
     A('Und die Klappe bleibt zu! Wer alle zwei Minuten guckt, backt Knäckebrot.')],
@@ -2991,10 +3003,6 @@ const PROBE_STORY=ST=>{
     H('An der Bäckerei im Dorf steht, wat fehlt. Bring einfach, wat du grad hast.'),
     Z('Mauern können wir auch. Also ich. Benno kann den Mörtel angucken.','lacht')],
    {statt:'e_projekte',task:T('Bring alles zusammen, was Martinas Bäckerei braucht',{project:'baeckerei'}),klar:{project:'baeckerei'}}),
-  N('n5_ueber',{count:{projektTeil:1},level:5},[
-    Z('Hier, ’ne Spitzhacke. Damit gehen die dicken Steine auf deiner Wiese weg. Benno sacht, die is über.'),
-    Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches.')],
-   {side:true,statt:'k3_baeckerei',reward:{zeug:{spitzhacke:1}}}),
   N('n5_liesel',{tiere:'kuehe'},[
     H('Schwarzbunte! Die da vorne guckt genau wie meine Liesel.','froh'),
     H('Gemolken wird am Tag, ab sechs Uhr. Vorher tritt se. Frag nicht, woher ich dat weiß.','lacht')],{ort:'kuehe',side:true,statt:'e_kuehe'}),
@@ -3048,10 +3056,6 @@ const PROBE_STORY=ST=>{
     J('Neun Jahre is da kein Licht. Die Theke hab ich trotzdem jeden Freitag poliert. Die kann ja nix dafür.'),
     J('Wat fehlt, steht an der Tür. Unterschrieben is schon. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
    {statt:'k5_start',task:T('Bring alles zusammen, was die „Linde“ braucht',{project:'kneipe'}),klar:{project:'kneipe'}}),
-  N('n8_baeume',{after:'n8_linde',count:{lindeTeil:1}},[
-    Z('Hier, ’ne Säge. Getz kannst du an die dicken Bäume auf deinem Land. Die geben ordentlich Holz.'),
-    Z('Benno sacht, du sollst zur Seite gehen, bevor se fallen. Dat war wichtig, dat hat er sogar gezeigt.')],
-   {side:true,statt:'k5_linde',reward:{zeug:{saege:1}}}),
   N('n8_angezapft',{project:'kneipe'},[
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
@@ -3099,14 +3103,7 @@ const PROBE_STORY=ST=>{
     G('Und wenn du wat fürs Dorf tun willst: Dat Brett hängt voll. Dat kost nix.')],
    {task:T('Erfülle drei Aufträge am Brett',{seit:{auftrag:3}})}),
 
-  // ---------- Level 11 bis 19: kleine Geschichten, damit kein Level leer bleibt ----------
-  N('n11_kirsche',{level:11,after:'n8_stuhl'},[
-    M('Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),
-    M('Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],
-   {task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
-  N('n11_gucken',{fertig:'n11_kirsche'},[
-    M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
-   {side:true,reward:{taler:60,xp:15}}),
+  // ---------- Level 11 bis 19: kleine Geschichten, damit kein Level leer bleibt. Level 11 gehört allein der Wahl, gekocht wird nur in 14 und 19 ----------
   // ---------- Level 12: Opa und Oma zu Besuch (Taxi und Rundgang: besuch.js) ----------
   N('n12_anruf',{level:12,after:'n8_anruf',tag:1},[
     E('Das Telefon klingelt. Im Hintergrund schreien Möwen.'),
@@ -3153,37 +3150,45 @@ const PROBE_STORY=ST=>{
     W('Und hier is ’n Kuchen. Damit du wat Vernünftiges isst.','froh'),
     D('Kommt ihr wieder?'),
     W('Nur übers Wochenende.','lacht')],{side:true,reward:{taler:150,items:{apfelkuchen:1}}}),
-  N('n13_gruetze',{level:13,obst:'kirschen'},[
+  N('n13_kirsche',{level:13,after:'n8_stuhl'},[
+    M('Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),
+    M('Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],
+   {statt:'n11_kirsche',task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
+  N('n13_gucken',{fertig:'n13_kirsche'},[
+    M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
+   {side:true,statt:'n11_gucken',reward:{taler:60,xp:15}}),
+  N('n14_gruetze',{level:14,obst:'kirschen'},[
     A('Rote Grütze! ’n großen Topf. Die Renate behauptet, ihre wär besser als die von meiner Mutter.'),
     D('Und, ist sie das?'),
     A('Dat sagen wir nich laut, Schätzken. Dat ändern wir. Kirschen von dir, Brombeeren aus’m Geisterholz.','ernst')],
-   {task:T('Koch im Backhaus Rote Grütze',{seit:{r_rotegruetze:1}})}),
-  N('n13_probiert',{fertig:'n13_gruetze'},[
+   {statt:'n13_gruetze',task:T('Koch im Backhaus Rote Grütze',{seit:{r_rotegruetze:1}})}),
+  N('n14_probiert',{fertig:'n14_gruetze'},[
     A('Die Renate hat probiert. Dreimal. Se sacht, se kommt zu keinem eindeutigen Ergebnis.','lacht'),
     A('Dat Rezept wollt se trotzdem haben.','stolz')],
-   {side:true,nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
-  N('n14_mus',{level:14,obst:'apfel'},[
-    H('Reibekuchen ohne Apfelmus, dat is wie Trecker ohne Räder.'),
-    H('Der Willi will dat nich einsehen. Koch du wat, ich überzeug ihn.')],
-   {task:T('Koch im Backhaus ein Glas Apfelmus',{seit:{r_apfelmus:1}})}),
-  N('n14_recht',{fertig:'n14_mus'},[
-    J('Na gut. Der Heinz hat recht. Sach ihm dat bloß nich.'),
-    H('Hab ich gehört.','lacht')],
-   {side:true,nimm:['apfelmus'],reward:{taler:110,xp:20}}),
+   {side:true,statt:'n13_probiert',nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
+  N('n15_mais',{level:15},[
+    M('Freitag machen wir ein Feuer auf dem Schulhof. Zwölf Kinder, zwölf Stöcke, und nichts zum Draufstecken.'),
+    D('Wie wär’s mit Mais?'),
+    M('Zwölf Kolben, das wäre wunderbar. Und einen für mich. Also dreizehn.','lacht')],
+   {statt:'n14_mus',task:T('Ernte dreizehn Maiskolben für das Feuer der Schule',{have:{mais:13}})}),
+  N('n15_satt',{fertig:'n15_mais'},[
+    M('Alle sind satt geworden. Es gab drei verbrannte Finger, und die gehören alle mir.','lacht')],
+   {side:true,statt:'n14_recht',nimm:{mais:13},reward:{taler:190,xp:25}}),
   N('n16_fiete',{level:16},[
     Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
-    Z('’ne ordentliche Brotzeit oben auf’m Gerüst, dat wär wat für ihn.')],
-   {task:T('Richte im Backhaus eine Westfälische Brotzeit her',{seit:{r_brotzeit:1}})}),
+    Z('Wir machen wat oben auf’m Gerüst. Sach ma allen Bescheid. Aber leise, der Benno hört besser, als er redet.')],
+   {task:T('Lade drei Nachbarn zu Bennos Geburtstag ein: antippen und reden',{seit:{reden:3}})}),
   N('n16_genickt',{fertig:'n16_fiete'},[
-    Z('Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
-   {side:true,nimm:['brotzeit'],reward:{taler:200,xp:35}}),
-  N('n17_garage',{level:17,after:'k6_wahlabend'},[
+    Z('Alle waren da, sogar der Werner auf der Leiter. Und Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
+   {side:true,reward:{taler:150,xp:35}}),
+  N('n17_angel',{level:17,after:'k6_wahlabend'},[
     B('Früher hatt ich als Bürgermeister nie Zeit. Getz hab ich welche. Ich hab die Garage gefegt. Zweimal.'),
-    B('Ich will dat Dorf zum Kaffee einladen. Eingeladen hab ich schon. Nur ’ne Kaffeetafel, die hab ich noch nicht.')],
-   {task:T('Richte im Backhaus eine Kaffeetafel an (Backhaus Stufe 5)',{seit:{r_kaffeetafel:1}})}),
-  N('n17_beteiligung',{fertig:'n17_garage'},[
-    B('Um drei waren alle da, um vier war nix mehr da. Dat nenn ich Bürgerbeteiligung!','lacht')],
-   {side:true,nimm:['kaffeetafel'],reward:{taler:320,xp:50}}),
+    B('Der Willi sacht, Angeln beruhigt. Ich steh da seit drei Tagen und bin immer noch ganz aufgeregt. Zeig ma, wie dat geht.')],
+   {statt:'n17_garage',task:T('Zeig Werner, wie man angelt: wirf dreimal die Angel aus',{seit:{angeln:3}})}),
+  N('n17_ruhe',{fertig:'n17_angel'},[
+    B('Getz hab ich’t raus. Man muss gar nix fangen.','froh'),
+    B('Dat hätt mir mal einer im Rathaus sagen sollen!','lacht')],
+   {side:true,statt:'n17_beteiligung',reward:{taler:220,xp:50}}),
   N('n18_dach',{level:18},[
     H('Weißt du noch, wie dat in deinen Kotten reingeregnet hat? Da stand ’n Eimer, wo getz der Tisch steht.'),
     H('Dein Opa hatte immer Pläne für den letzten Umbau. Is er nie zu gekommen, dann kam die Nordsee. Mach du dat ma. Und dann rufst du ihn an.','nachdenklich')],
@@ -3232,7 +3237,7 @@ const PROBE_STORY=ST=>{
  delete ST.invests.schuetzenplatz.scene.task;   // sonst sperrt „Erreiche Level 15“ die Geschichten auf Level 13 und 14
  // Vorhaben im Dorf: sinnvolles Ziel für die Taler zwischen Level 10 und 15
  const V=(id,lv,taler)=>Object.assign(ST.invests[id].suggest,{lv,taler});V('strasse_dorf',10,500);V('laternen',10,450);V('strasse_hof',11,900);V('bus',11,1000);V('markt',12,1400);V('spielplatz',12,1200);V('schuetzenplatz',12,2600);
- const k8=alt.find(s=>s.id==='k8_fest');k8.whenWild={unlocked:'schuetzenfest',tag:1};
+ const k8=alt.find(s=>s.id==='k8_fest');k8.whenWild={unlocked:'schuetzenfest',tag:1,warm:1};
  k8.linesWild=k8.lines.map(l=>l.text.startsWith('Samstagmorgen.')?E(l.text.replace('Samstagmorgen.','Es ist so weit.')):l);
  // Der Abend nach dem Fest kommt wirklich erst am Abend
  const k9=alt1('k8_ausklang');k9.whenWild={after:'k8_fest',hour:19};k9.linesWild=[E('Auf der Bank vorm Kotten sitzt Heinz und hört der Musik zu.'),H('Dein Opa hat immer gesacht: Ein Fest is gut, wenn man et bis zum Hof hört.'),D('Und? Hört man es?'),H('Sei ma still.','nachdenklich'),H('Jau. Hört man.','lacht')];
@@ -3414,7 +3419,7 @@ const FELD=(()=>{
 
 /* ==== src/deko.js ==== */
 /* DEKO-SETS (Testhof, seit 25.12.2026): vier Sets, eins je Jahreszeit, je drei Stücke. Zu kaufen in der eigenen Jahreszeit (im Testhof immer), stehen bleiben sie das ganze Jahr
-   und sehen in jeder Jahreszeit passend aus. Steht ein ganzes Set, gibt es einmal Erfahrung und ein Nachbar kommt gucken.
+   und sehen in jeder Jahreszeit passend aus. Steht ein ganzes Set, kommt ab und zu ein Nachbar gucken und sagt etwas dazu (Sprechblase, kein Gespräch, keine Erfahrung).
    Modelle: DEKO.bau(B,h,key), Vorderseite +z, Boden y=0, h = Baukasten aus world.js mit h.SEA. Daten: DEKO.daten(DATA) */
 const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82],ORA=[1.25,.62,.22],ROSA=[1.15,.62,.8],LILA=[.72,.55,1.05],ZINK=[.86,.92,.96],WEISS=[1,.98,.93],ROT=[.85,.12,.1],GELB=[1.15,.8,.14],BLAU=[.2,.5,.85],GRUEN=[.14,.48,.2];
  const latten=(B,C,n,w,y0,y1,z,t)=>{for(let i=0;i<n;i++)B.box(w/n-.02,y1-y0,.05,C.wd,-w/2+(i+.5)*w/n,y0,z,0,t,.015)};
@@ -3477,26 +3482,26 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
 
  // key: [Set, Name, Beschreibung, Preis, ab Level, Höchstzahl, XP, Breite, Tiefe, Höhe]
  const STUECK={
-  d_bogen:['fruehling','Blütenbogen','Zum Durchgehen. Blüht jedes Mal anders.',220,8,2,4,2.4,1,2.9],
-  d_strauch:['fruehling','Osterstrauch','Zweige in der alten Milchkanne.',90,5,3,2,1.2,1.2,2],
-  d_tulpen:['fruehling','Blumenkarre','Eine alte Schubkarre voller Blumen.',130,6,2,3,2.4,1.1,1.3],
-  d_liege:['sommer','Liegestuhl','Mit Sonnenschirm. Fehlt nur noch Zeit.',180,8,3,3,2.6,2.2,2.7],
-  d_wanne:['sommer','Zinkwanne','Die Ente war schon drin.',120,6,2,3,2.3,1.8,1],
-  d_leine:['sommer','Wäscheleine','Hier hängt immer etwas.',95,5,3,2,3,1.5,2],
-  d_kuerbis:['herbst','Kürbisse','Vier Stück, und keiner gleicht dem anderen.',110,6,3,2,1.8,1.3,1.1],
-  d_drachen:['herbst','Drachen am Zaun','Wartet auf den nächsten Wind.',85,5,2,2,1.8,.9,2.4],
-  d_kisten:['herbst','Obstkisten','Frisch gepflückt und gut gestapelt.',140,8,3,3,2,1.6,1.1],
+  d_bogen:['fruehling','Blütenbogen','Zum Durchgehen. Blüht jedes Mal anders.',220,15,2,4,2.4,1,2.9],
+  d_strauch:['fruehling','Osterstrauch','Zweige in der alten Milchkanne.',90,7,3,2,1.2,1.2,2],
+  d_tulpen:['fruehling','Blumenkarre','Eine alte Schubkarre voller Blumen.',130,11,2,3,2.4,1.1,1.3],
+  d_liege:['sommer','Liegestuhl','Mit Sonnenschirm. Fehlt nur noch Zeit.',180,14,3,3,2.6,2.2,2.7],
+  d_wanne:['sommer','Zinkwanne','Die Ente war schon drin.',120,10,2,3,2.3,1.8,1],
+  d_leine:['sommer','Wäscheleine','Hier hängt immer etwas.',95,8,3,2,3,1.5,2],
+  d_kuerbis:['herbst','Kürbisse','Vier Stück, und keiner gleicht dem anderen.',110,9,3,2,1.8,1.3,1.1],
+  d_drachen:['herbst','Drachen am Zaun','Wartet auf den nächsten Wind.',85,6,2,2,1.8,.9,2.4],
+  d_kisten:['herbst','Obstkisten','Frisch gepflückt und gut gestapelt.',140,12,3,3,2,1.6,1.1],
   d_schneemann:['winter','Schneemann','Hält genau einen Winter. Kommt aber wieder.',60,5,2,2,1.8,1.4,2.2],
-  d_schlitten:['winter','Schlitten','Voll beladen. Wer zieht?',160,8,2,3,2,1,1.3],
-  d_feuer:['winter','Feuerkorb','Zwei Baumstümpfe zum Sitzen gehören dazu.',350,10,2,4,2.7,1.2,1.3]};
+  d_schlitten:['winter','Schlitten','Voll beladen. Wer zieht?',160,13,2,3,2,1,1.3],
+  d_feuer:['winter','Feuerkorb','Zwei Baumstümpfe zum Sitzen gehören dazu.',350,16,2,4,2.7,1.2,1.3]};
  const SETS={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'},IDX={};for(const k in STUECK)(IDX[STUECK[k][0]]=IDX[STUECK[k][0]]||[]).push(k);
  const M={fruehling,sommer,herbst,winter};
- // Steht ein Set zum ersten Mal vollständig, kommt jemand gucken
+ // Steht ein ganzes Set, kommt ab und zu ein Nachbar gucken und denkt laut (kleine Sprechblase, nichts zum Antippen)
  const SPRUCH={
-  fruehling:[['aenne','So viele Blumen, und keine davon is meine. Dat muss ich ändern.'],['du','Nimm dir ruhig welche mit.'],['aenne','Hab ich schon, Schätzken.','lacht']],
-  sommer:[['jupp','Liegestuhl, Schirm und ’ne Wanne. Fehlt nur einer, der sich reinlegt.'],['du','Ich hab zu tun.'],['jupp','Ich nich.','lacht']],
-  herbst:[['heinz','Schön haste dat hier. Richtig schön.'],['du','Danke, Heinz.'],['heinz','Der eine Kürbis steht schief. Aber ich sach ja nix.','nachdenklich']],
-  winter:[['marlies','Die Kinder wollten den Schneemann mit in die Klasse nehmen.'],['du','Und?'],['marlies','Wir haben jetzt eine Pfütze. Sie haben sie Kurt genannt.','lacht']]};
+  fruehling:[['aenne','So viele Blumen, und keine davon is meine.'],['jupp','Dat riecht ja besser als meine Küche.'],['marlies','Hier mach ich nächste Woche Unterricht.']],
+  sommer:[['jupp','Fehlt nur einer, der sich reinlegt.'],['heinz','Die Ente guckt mich an.'],['aenne','Liegestuhl müsste man haben. Und Zeit.']],
+  herbst:[['heinz','Schön. Der eine Kürbis steht schief.'],['marlies','Der Drachen kommt mir bekannt vor.'],['alfons','Dat kommt ins Gemeindeblatt.']],
+  winter:[['marlies','Der hat ja eine bessere Haltung als ich.'],['heinz','Am Feuer bleib ich wat stehen.'],['aenne','Getz fehlt nur noch wat Warmes zu trinken.']]};
  const SYM=()=>{const F='#4b2a1c',s=(k,x)=>`<symbol id="s-${k}" viewBox="0 0 40 40"><ellipse cx="20" cy="36.2" rx="15" ry="2" fill="#000" opacity=".15"/>${x}</symbol>`,p=(d,f,w=1.6)=>`<path d="${d}" fill="${f}" stroke="${F}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,c=(x,y,r,f,w=1.3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${F}" stroke-width="${w}"/>`;
   return s('bogen',p('M7 35V19a13 13 0 0126 0v16h-5V20a8 8 0 00-16 0v15z','#5dab44')+[[8,29],[8,21],[11,13],[18,8.4],[26,9.4],[31,15],[32,23],[32,31]].map(([x,y],i)=>c(x,y,2.7,i%2?'#fff6ea':'#f58bb4',1.1)).join(''))
    +s('strauch',p('M20 24L11 8M20 24L15 4M20 24V3M20 24l6-20M20 24l9-15','none',1.8)+p('M13 23h14l2 12H11z','#cfd9de')+p('M11.6 28h16.8','none',2)+[[11,10,'#e0483c'],[16,6,'#ffd047'],[22,5,'#5aa8e0'],[27,8,'#b483e0'],[30,12,'#ff9440']].map(([x,y,f])=>`<ellipse cx="${x}" cy="${y+3}" rx="2.6" ry="3.4" fill="${f}" stroke="${F}" stroke-width="1.1"/>`).join(''))
@@ -3513,9 +3518,9 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
  function daten(D){if(D.types.d_bogen)return;const L=D.shop.find(c=>c.cat==='deko').items;
   for(const k in STUECK){const[se,name,desc,price,lv,mx,xp,w,d,h]=STUECK[k];D.types[k]={kind:'deko',name,sub:desc};D.foot[k]=[w,d,h];L.push({key:k,type:k,time:0,name,price,step:0,lv,max:[[lv,mx]],xp,desc,sea:se,seaName:SETS[se]})}
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',SYM())}catch(e){}}
- // Set fertig? da = Liste der aufgestellten Stücke (key), hat = schon belohnte Sets
+ // Set fertig? da = Liste der aufgestellten Stücke (key), hat = schon gemeldete Sets
  const neuFertig=(da,hat)=>Object.keys(IDX).filter(s=>!hat[s]&&IDX[s].every(k=>da.includes(k)));
- return{STUECK,SETS,IDX,SPRUCH,XP:60,daten,neuFertig,hat:k=>!!STUECK[k],mass:k=>STUECK[k]&&STUECK[k].slice(7),bau(B,h,k){const s=STUECK[k][0];M[s][IDX[s].indexOf(k)](B,h)}}})();
+ return{STUECK,SETS,IDX,SPRUCH,daten,neuFertig,hat:k=>!!STUECK[k],mass:k=>STUECK[k]&&STUECK[k].slice(7),bau(B,h,k){const s=STUECK[k][0];M[s][IDX[s].indexOf(k)](B,h)}}})();
 
 /* ==== src/world.js ==== */
 /* ===== WORLD: Welt & Licht =====
@@ -11619,7 +11624,7 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
- function storyNeu(){const T=S.story;if(T.neu===2)return;T.neu=2;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
+ function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
   shopInit();ADMIN=mode==='admin';G.admin=ADMIN;/* Zahlen der Probe zuerst, dann was für alle gilt */if(mode==='probe'){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN)DEKO.daten(DATA);shopInit();FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
@@ -11667,7 +11672,7 @@ const GAME=(()=>{
   if(ausgeschlafen(t)&&!quiet)emit('energy');
   if(!quiet){hundTick();futterInfo()}wetterTick(t,quiet);if(!quiet)grossTick();
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t);visitTick(t);nachTick(t)}
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t);dekoGast(t);nachTick(t)}
   stallTick(t,quiet);ordersTick(t,quiet);
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -12240,10 +12245,21 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(key.slice(0,2)==='d_'){so.st='ok';so.bs=so.be=0;count('gebaut',1)}   // Deko steht sofort, ohne Baustelle
   syncState(o);refresh(id,true);
   count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);const zahl=S.placed.filter(q=>q.key===key).length,M=S.meist||(S.meist={});if(zahl>(M[key]||0)){M[key]=zahl;addXp(it.xp||0,id)}   // abbauen und neu kaufen bringt keine Erfahrung
-  if(it.sea)dekoSet(id);
+  if(it.sea)dekoSet();
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
- // Deko-Set vollständig: einmal Erfahrung, dann kommt ein Nachbar gucken
- function dekoSet(id){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;addXp(DEKO.XP,id);toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');const n='deko_'+s;synth[n]={id:n,chapter:null,side:true,recurring:true,ort:id,lines:DEKO.SPRUCH[s].map(([who,text,mood])=>({who,text,mood}))};sQ.push(n)}}
+ // Deko-Set vollständig: gleich kommt ein Nachbar gucken, später ab und zu wieder. DG = wer gerade guckt
+ let DG=null,dgNext=0;
+ function dekoSet(){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');dekoGast(now(),s)}}
+ function dekoGast(t,set){if(!S||!S.dekoSets)return;
+  if(DG){const o=OBJ[DG.ort],q=npcXZ(DG.id);if(sOpen)DG.bis=Math.max(DG.bis,t+60000);if(!o||t>DG.bis)DG=null;else if(!DG.da&&q&&Math.hypot(q[0]-DG.plan.x,q[1]-DG.plan.z)<1.6){DG.da=t;DG.bis=t+25000}}
+  if(DG||!set&&t<dgNext)return;if(!dgNext&&!set){dgNext=t+120000;return}
+  const h=CORE.time(t).h;if(h<8||h>=19||G.queue.length>3)return;
+  const L=(set?[set]:Object.keys(DEKO.SETS)).filter(s=>DEKO.IDX[s].every(k=>OBJS.some(o=>o.key===k)));dgNext=t+(8+Math.random()*7)*60000;if(!L.length)return;
+  const s=L[Math.floor(Math.random()*L.length)],W=DEKO.SPRUCH[s].filter(w=>S.npc[w[0]]&&kennt(w[0])),w=W[Math.floor(Math.random()*W.length)];if(!w)return;
+  const A=OBJS.filter(o=>DEKO.IDX[s].includes(o.key)),o=A[Math.floor(Math.random()*A.length)];if(!o)return;
+  const F=DATA.foot[o.key],a=F[0]/2+.75,b=F[1]/2+.45,r=o.rot||0,x=r1(o.x+[-a,b,a,-b][r]),z=r1(o.z+[b,a,-b,-a][r]);   // schräg daneben, damit man das Stück sieht
+  DG={id:w[0],text:w[1],ort:o.id,da:0,bis:t+150000,plan:{area:o.area,x,z,face:Math.atan2(o.x-x,o.z-z),act:'stehen',label:'Guckt sich deine Deko an',spot:null,from:0}}}
+ const sagt=()=>DG&&DG.da?{id:DG.id,text:DG.text}:null;
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
   if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
@@ -12352,7 +12368,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Neuer Anfang: Wer in der Geschichte noch nicht dran war, ist nirgends zu sehen
  const FREMD={area:'hof',x:undefined,z:undefined,face:0,act:'weg',label:'Kennst du noch nicht',spot:'west',from:0};
  function kennt(id){if(!S||!S.wild||ADMIN)return true;if(id==='heinz')return!S.tut||S.tut.i>=STORY.anfang.schritte.findIndex(q=>q.id==='heinz');const x=(STORY.kennt||{})[id];return!x||!!S.story.seen[x]||!!sOpen&&sOpen.id===x}
- function npcPlan(id,t){if(!kennt(id))return FREMD;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t)||(S.wild&&!ADMIN?FREMD:null):null;
+ function npcPlan(id,t){if(!kennt(id))return FREMD;if(DG&&DG.id===id)return DG.plan;if(t==null)t=CORE.time();else if(typeof t==='number')t=CORE.time(t);const n=NPC(id);if(!n)return S?rivalPlan(id,t)||(S.wild&&!ADMIN?FREMD:null):null;
   return planObj(n,planIdx(n,t.h!==undefined?t.h:t.hour))}
  function nextPlan(n,h){const k=planIdx(n,h),cur=n.plan[k];for(let i=1;i<=n.plan.length;i++){const e=n.plan[(k+i)%n.plan.length];if(e[3]!==cur[3])return e}return cur}
  function moodOf(id){const s=S.npc[id],r=S.orders.find(x=>x&&x.from===id);
@@ -12424,6 +12440,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
    case'besuch':if(typeof BESUCH!=='undefined'&&!BESUCH.ist(v))return false;break;
    case'tag':if(t.h<8||t.h>=19)return false;break;
+   case'warm':if(t.season==='winter')return false;break;   // draußen feiern: nicht im Winter
    case'obst':if(t.season==='winter'&&have(v)<5)return false;break;   // im Winter trägt kein Baum: warten, außer es liegt genug in der Scheune
    case'wach':if(t.h<6.5||t.h>=21.5)return false;break;   // nur wenn das Dorf wach ist
    case'bought':if(!OBJS.some(o=>o.movable&&o.key===v&&!(S.wild&&o.state==='bau')))return false;break;
@@ -12520,7 +12537,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut)tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
   if(sOpen&&sOpen.id===id)sOpen=null;{const Q=S.story.q||[],i=Q.indexOf(id);if(i>=0)Q.splice(i,1)}if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
   if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
-  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
+  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
   const r=sc.reward;if(r){if(r.zeug&&S.wild)for(const k in r.zeug)S.wild.zeug[k]=(S.wild.zeug[k]||0)+r.zeug[k];if(r.taler){S.coins+=r.taler;emit('coins')}if(r.energie){S.energy+=r.energie;emit('energy')}if(r.items){give(r.items);emit('inv')}
    if(r.taler||r.energie||r.items)emit('gift',{title:'Ein Dankeschön',text:'',items:Object.assign({},r.items||{},r.taler?{taler:r.taler}:{},r.energie?{energie:r.energie}:{})});if(r.xp)addXp(r.xp)}
 if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenfest'})}
@@ -12991,7 +13008,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,sagt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/rahmen.js ==== */
@@ -14611,8 +14628,15 @@ const UI=(()=>{
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});
   on('state',()=>{if(!WN||WN.kind!=='ich')ichStart();OB.map=null;U.ids=null;H.flags=null;renderFlags();renderQueue();hudTick();if(has(GAME,'tipsOff'))U.tipsOn=!G('tipsOff')});on('tip',()=>tipTick());
   U.ready=true;hudTick();renderFlags();renderQueue();storyTick();sleepTick();tipTick();badges();markerData();setTimeout(()=>{fitQueue();zoneRefresh();insetApply()},400)}
+ // Nachbar denkt laut: kleine Sprechblase über dem Kopf, nichts zum Antippen
+ const SG={el:null,t:null,v:null};
+ function sagtTick(){const s=ED.on||DL?null:G('sagt'),e=SG.el;if(!s){if(SG.t){SG.t=null;e.classList.remove('da')}return}
+  if(!e){SG.el=document.createElement('div');SG.el.className='sagt';$('marks').appendChild(SG.el);SG.v=new THREE.Vector3();return}
+  const p=CHARS.kopfOrt(s.id,SG.v)&&WORLD.project(SG.v,PO),ja=!!(p&&p.on);if(!ja){if(SG.t){SG.t=null;e.classList.remove('da')}return}
+  if(SG.t!==s.text){SG.t=s.text;e.textContent=s.text;e.classList.add('da')}
+  const w=e.offsetWidth/2+8,x=clamp(p.x,w,innerWidth-w);e.style.setProperty('--pf',(p.x-x)+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+(p.y-10).toFixed(1)+'px,0) translate(-50%,-100%)'}
  function update(){if(!U.ready)return;const n=now();pfeilTick(performance.now());
-  posMarkers();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
+  posMarkers();sagtTick();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}
   if(n-U.t500>500){U.t500=n;statsTick();if(CD)cardRefresh()}
   if(n-U.t1000>1000){U.t1000=n;storyTick();sleepTick();if(has(GAME,'objects')&&!ED.P)OB.map=null;renderFlags();tipTick();badges();liveTimers();zoneRefresh();hdTakt()}}
