@@ -7,7 +7,7 @@ Gehört nicht zum Spiel und wird nicht mitgebaut. Hier liegt, was für die Konze
 
 ## Bereit für den Testhof (25.12.2026)
 
-Diese vier Dateien liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
+Diese fünf Dateien liegen bereit, damit ein freigegebenes Konzept direkt in den Testhof kann.
 Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind Vorschläge, Bastian entscheidet.
 
 | Datei | Inhalt | Fahrplan |
@@ -16,6 +16,7 @@ Bilder und Texte dazu: Konzeptseite „Hövelkamp Konzepte“. Alle Zahlen sind 
 | `land.js` | Drei Grundstücke hinter dem Bach (`LAND.P` mit Grenzen, Level, Kosten), Fischerhütte und Bienenhaus als Ruine (0) und fertig (1), Boot, Tafel, Grenze mit Pflöcken | A22 |
 | `fische.js` | Zwölf Fische mit Ort, Level, Zeiten, Gewicht, Preis (`FISCHE.L`) und Zeichnung, auch als Schatten (`FISCHE.bild(k,{schatten:1})`) | A25 |
 | `deko.js` | Vier Deko-Sets, je drei Stücke: `DEKO.fruehling`, `sommer`, `herbst`, `winter` (Nummer 0 bis 2) | A21 |
+| `schuetzenfest.js` | Schützenplatz: `SCHUETZEN.platz(B,h,stufe,abend)` Stufe 1 bis 5, `jahr(B,h,n)` Maibaum, Kartoffelfeuer, Wintermarkt, `vogelAllein(B,h,weg)` | A29 |
 
 ### Aufruf
 
