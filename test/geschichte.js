@@ -3,7 +3,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ const NIX=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:NIX,co
 function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
- const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* FUTTER:)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
+ const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
  return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};

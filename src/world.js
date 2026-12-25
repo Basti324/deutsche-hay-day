@@ -1533,7 +1533,8 @@ diffuseColor.rgb*=col;`);
   X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // DEKO zum Kaufen
  function bDekoX(X,key,w,d){const B=X.B;
-  if(key==='d_bank'){B.box(1.7,.09,.46,C.wd,0,.36,.05,0,1.1,.02);B.boxC(1.7,.36,.07,C.wd,0,.72,-.2,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,.05,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.19,0,1)}
+  if(DEKO.hat(key)){DEKO.bau(B,{THREE,C,SEA},key);const m=DEKO.mass(key);X.h=m[2];if(key==='d_bogen')for(const s of[-1,1])xC(X,s*.85,0,.34);else xR(X,0,.05,w-.3,d-.2);xAO(X,0,.05,w-.1,d-.1,.4);if(key==='d_feuer'){X.fx.lamps.push({x:0,y:.95,z:0});xPool(X,0,0,3.4,1.1)}}
+  else if(key==='d_bank'){B.box(1.7,.09,.46,C.wd,0,.36,.05,0,1.1,.02);B.boxC(1.7,.36,.07,C.wd,0,.72,-.2,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,.05,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.19,0,1)}
    tufts(B,-.9,.9,-.4,.4,4,81);X.h=1;xR(X,0,0,1.8,.6);xAO(X,0,0,2,.9,.4)}
   else if(key==='d_laterne'){lantern(B,0,2.6,0,true);B.box(.45,.12,.45,C.sn,0,0,0,0,.8,.03);X.h=3;X.fx.lamps.push({x:0,y:2.8,z:0});xPool(X,0,.2,3.4,1);xC(X,0,0,.3);xAO(X,0,0,.8,.8,.35)}
   else if(key==='d_kuebel'){B.cyl(.44,.36,.52,C.wd,0,0,0,12,[1.05,.9,.75]);for(const y of[.1,.4])B.cyl(.45-y*.12,.45-y*.12,.05,C.dk,0,y,0,12,.7);B.cyl(.4,.4,.04,C.so,0,.492,0,12,.8);

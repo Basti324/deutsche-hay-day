@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -21,7 +21,7 @@ const NIX=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:NIX,co
 function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
- const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* FUTTER:)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
+ const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
  return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
@@ -398,6 +398,12 @@ G.dev.setLevel(3);S.obj.p1.n=3;ok(/Erst noch benutzen/.test(G.card('p1').upgrade
   const n0=S1.wild.weg.length;G.geraeumt({...S1.nach.L[0]});ok(S1.nach.L.length===44&&S1.wild.weg.length===n0,'Nachgewachsenes verschwindet wieder');
   G.dev.save();const E2=boot(st);await E2.GAME.init(null,'probe');ok(E2.GAME.wild&&E2.GAME.S.wild.weg.length===n0&&E2.GAME.objects().filter(o=>o.type==='feld').length===1&&!E2.GAME.view('beet'),'Probe bleibt gespeichert');
   const E3=boot(st);await E3.GAME.init();ok(!E3.GAME.wild&&E3.GAME.objects().filter(o=>o.type==='feld').length===3&&!E3.GAME.view('beet')&&!E3.GAME.view('brunnen'),'normales Spiel unberührt: drei Felder, kein Beet, kein Brunnen')}
+
+ // Deko-Sets: nur im Testhof, ein volles Set gibt einmal Erfahrung und einen Besuch
+ {const N=boot(makeStore()),P=boot(makeStore()),st=makeStore(),A=boot(st),D=e=>e.GAME.shop().find(c=>c.cat==='deko').items.filter(i=>i.sea);await N.GAME.init();await P.GAME.init(null,'probe');await A.GAME.init(null,'admin');
+  ok(!D(N).length&&!D(P).length&&D(A).length===12&&D(A).every(i=>!i.locked),'Deko-Sets: zwölf Stücke im Testhof, keins im normalen Spiel oder in der Probe');
+  const g=A.GAME,kauf=k=>buyAt(A,k),a=kauf('d_bogen'),b=kauf('d_strauch');ok(a.ok&&b.ok&&!(g.S.dekoSets||{}).fruehling,'zwei von drei: noch kein volles Set');const c=kauf('d_tulpen');ok(c.ok&&g.S.dekoSets.fruehling===1&&!g.S.dekoSets.sommer,'drei von drei: Frühlings-Set vollständig');
+  g.remove(c.id);const x=g.S.xp;kauf('d_tulpen');ok(g.S.xp===x,'Set noch einmal vollständig: keine zweite Belohnung');g.dev.save();const A2=boot(st);await A2.GAME.init(null,'admin');ok(A2.GAME.objects().filter(o=>/^d_(bogen|strauch|tulpen)$/.test(o.type)).length===3,'Deko bleibt gespeichert')}
 
  // Pilzstelle und Holzstapel ohne Stufen: alter Spielstand bekommt die Taler zurück
  {const st=makeStore(),E1=boot(st);await E1.GAME.init();E1.GAME.dev.setLevel(9);const S1=E1.GAME.S,id=t=>E1.LAYOUT.objects.find(o=>o.type===t).id;S1.obj[id('holz')].stars=3;S1.obj[id('pilze')].up=2;S1.obj[id('pilze')].ue=E1.CORE.now()+9e6;delete S1.waldNeu;const c0=S1.coins;E1.GAME.dev.save();

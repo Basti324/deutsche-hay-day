@@ -6,8 +6,8 @@
 import os, sys, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, STUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'stubs')
-ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'hagel', 'gewitter', 'life', 'models', 'main']
-FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch'}
+ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'deko', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'hagel', 'gewitter', 'life', 'models', 'main']
+FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch', 'deko'}
 args = sys.argv[1:]
 real = None
 out = os.path.join(ROOT, 'dist', 'index.html')
