@@ -135,9 +135,9 @@ const TUN=(()=>{
   milch(b){b.cyl(.198,.198,.012,C.wh,0,0,0,20,[1.05,1.04,1]);for(let i=0;i<5;i++)b.orb(.028,C.wh,Math.cos(i*1.3)*.1,.012,Math.sin(i*1.3)*.1,1,.4,1,1.1,6)},
   strahl(b){b.cyl(.011,.008,1,C.wh,0,0,0,6,1.12)},
   schemel(b){b.cyl(.23,.22,.055,C.wd,0,.33,0,18,[1.15,.95,.7]);for(let k=0;k<3;k++){const a=k*TAU/3+.5;b.cylC(.026,.034,.36,C.wd2,Math.cos(a)*.15,.17,Math.sin(a)*.15,Math.sin(a)*.2,0,-Math.cos(a)*.2,7,1)}},
-  // Lieferkiste: Latten, darin Brot und Äpfel auf Stroh
-  kiste(b){b.box(.5,.03,.34,C.wd2,0,0,0,0,1,.01);for(const q of[-1,1]){for(let i=0;i<2;i++){b.boxC(.52,.115,.025,C.wd,0,.09+i*.135,q*.175,0,0,0,i?[1.15,.95,.7]:[1.05,.86,.62],.008);b.boxC(.025,.115,.35,C.wd,q*.25,.09+i*.135,0,0,0,0,[1,.84,.62],.008)}for(const p of[-1,1])b.boxC(.045,.29,.045,C.wd2,p*.225,.15,q*.15,0,0,0,1.05,.008)}
-   b.blob(.2,C.st,0,.17,0,1.1,.4,.72,[1.1,.95,.55],.25,5,2);for(let i=0;i<9;i++)b.boxC(.13,.012,.018,C.st,-.19+i*.047,.255,(i%3-1)*.09,0,i*1.3,(i%2?1:-1)*.2,[1.15,1,.6],.003);
+// Lieferkiste: Latten, darin Brot und Äpfel auf Stroh; im Testhof liegt darin, was bestellt war (liebe.js)
+  latten(b){b.box(.5,.03,.34,C.wd2,0,0,0,0,1,.01);for(const q of[-1,1]){for(let i=0;i<2;i++){b.boxC(.52,.115,.025,C.wd,0,.09+i*.135,q*.175,0,0,0,i?[1.15,.95,.7]:[1.05,.86,.62],.008);b.boxC(.025,.115,.35,C.wd,q*.25,.09+i*.135,0,0,0,0,[1,.84,.62],.008)}for(const p of[-1,1])b.boxC(.045,.29,.045,C.wd2,p*.225,.15,q*.15,0,0,0,1.05,.008)}},
+  kiste(b){RB.latten(b);b.blob(.2,C.st,0,.17,0,1.1,.4,.72,[1.1,.95,.55],.25,5,2);for(let i=0;i<9;i++)b.boxC(.13,.012,.018,C.st,-.19+i*.047,.255,(i%3-1)*.09,0,i*1.3,(i%2?1:-1)*.2,[1.15,1,.6],.003);
    b.orb(.1,C.wd,-.1,.29,-.04,1.25,.72,.85,[1.35,1,.62],14);for(let i=0;i<3;i++)b.boxC(.018,.012,.1,C.wh,-.16+i*.06,.357-.008*Math.abs(i-1),-.04,0,.35,0,[1.05,.9,.65],.004);
    for(const[x,z]of[[.09,.07],[.17,-.03],[.06,-.09],[-.02,.1]]){b.orb(.062,C.rd,x,.29,z,1,.92,1,1.05,12);b.cylC(.006,.006,.035,C.wd2,x,.355,z,0,0,.2,5,1)}},
   /* Backhaus. Ursprung jeweils unten in der Mitte; Endung R = roh, H = halb gebacken */
@@ -408,7 +408,7 @@ const TUN=(()=>{
   if(!ok||(GAME.queue||[]).length||Math.hypot(m.x-st[0],m.z-st[1])>.45){lfAus();return}
   S.ziel.x=m.x;S.ziel.z=m.z;S.ziel.yaw=Math.atan2(S.k[0]-m.x,S.k[1]-m.z);S.yz=Math.atan2(S.z[0]-m.x,S.z[2]-m.z);S.phase='arbeit';await CHARS.avatarDo('tun',LS-S.t0,{yaw:S.t0?S.yz:S.ziel.yaw});if(LF===S)lfAus()}
  // Testhof: erst die Kiste auf die Milchbank, dann ans Brett zum Zettel
- async function aufPalette(S,ks){const q=GAME.kistenOrt(ks.p);S.k=[q.x,q.z];S.y=q.y;S.kid=ks.id;KI=null;weg_('kiste',0,1);LF=S;K.wach(200);const ok=await CHARS.avatarGo('hof',q.sx,q.sz);if(LF!==S)return false;const m=I.AV.H.m;
+ async function aufPalette(S,ks){const q=GAME.kistenOrt(ks.p);S.k=[q.x,q.z];S.y=q.y;S.kid=ks.id;S.w=ks.w;KI=null;weg_('kiste',0,1);LF=S;K.wach(200);const ok=await CHARS.avatarGo('hof',q.sx,q.sz);if(LF!==S)return false;const m=I.AV.H.m;
   if(!ok||(GAME.queue||[]).length||Math.hypot(m.x-q.sx,m.z-q.sz)>.6){lfAus();return false}
   S.ziel.x=m.x;S.ziel.z=m.z;S.ziel.yaw=S.yz=Math.atan2(q.x-m.x,q.z-m.z);S.phase='arbeit';await CHARS.avatarDo('tun',1.3,{yaw:S.ziel.yaw});if(LF!==S)return false;S.steht=1;S.trag=0;weg_('kiste',0,1);S.phase='hin';return true}
  // Schluss oder Abbruch: Hände leer; eine abgestellte Kiste bleibt noch kurz stehen, dann ist sie abgeholt
@@ -417,7 +417,7 @@ const TUN=(()=>{
  const lfHalt=(H,f,h)=>{const y=H.m.yaw;return[H.m.x+Math.sin(y)*f,h,H.m.z+Math.cos(y)*f]};
  function lfFass(H,p,ry,w){const c=Math.cos(ry)*.27,s=-Math.sin(ry)*.27,rx=-Math.cos(H.m.yaw),rz=Math.sin(H.m.yaw),d=c*rx+s*rz>0?1:-1;greif(H,1,p[0]+c*d,p[1]+.17,p[2]+s*d,w);greif(H,-1,p[0]-c*d,p[1]+.17,p[2]-s*d,w)}
  function lfNach(S,H,dt){H.grp.updateMatrixWorld(true);S.g=Math.min(1,S.g+dt*5);const vo=lfHalt(H,.56,.74+.02*Math.sin(H.ph*2)*H.walkW);
-  if(S.phase==='hin'){if(S.steht)return;S.trag=1;stell('kiste',0,vo[0],vo[1],vo[2],H.m.yaw,0,0,S.g);lfFass(H,vo,H.m.yaw,S.g);return}
+  if(S.phase==='hin'){if(S.steht)return;S.trag=1;LIEBE.kiste(stell('kiste',0,vo[0],vo[1],vo[2],H.m.yaw,0,0,S.g),S.w);lfFass(H,vo,H.m.yaw,S.g);return}
   if(I.AV.anim!=='tun')return;const t=S.t=Math.min(H.actT+S.t0,LS),u=sst(.25,.85,t);if(t>(S.kid?1.35:1.25))H.m.tyaw=I.AV.faceYaw=t<2?S.yz:S.yb+S.q*1.15;
   if(!S.steht){const p=[mix(vo[0],S.k[0],u),mix(vo[1],S.y,u)+(S.kid?.16*Math.sin(u*PI):0),mix(vo[2],S.k[1],u)];S.kr=S.kid?gleich(H.m.yaw)*(1-u):H.m.yaw;stell('kiste',0,p[0],p[1],p[2],S.kr);lfFass(H,p,S.kr,1);if(t>=.86){S.steht=1;S.trag=0;laut('plop');wolke(S.k[0],S.y+.05,S.k[1],4,F.erd2,.05,.6,0,.5)}}
   else{if(!S.kid)stell('kiste',0,S.k[0],.01,S.k[1],S.kr);else weg_('kiste',0,1);const l=1-sst(.88,1.15,t);if(l>.01)lfFass(H,[S.k[0],S.y,S.k[1]],S.kr,l)}
@@ -435,12 +435,12 @@ const TUN=(()=>{
  function milchbank(){if(!GAME.admin||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
   const st=cl((GAME.view('brett')||{}).stars||1,1,5),key=K.SEA+st;if(BM.key!==key){BM.key=key;const b=new K.Bd();MILCHBANK.bau(b,{C,THREE,SEA:K.SEA},st);const g=b.geo();if(BM.m){WORLD.scene.remove(BM.m);BM.m.geometry.dispose()}const m=BM.m=new THREE.Mesh(g,K.W.mats.world);m.name='milchbank';m.castShadow=m.receiveShadow=true;m.raycast=()=>{};m.position.set(o.x+MILCHBANK.X,0,o.z+MILCHBANK.Z);m.updateMatrixWorld(true);WORLD.scene.add(m);WORLD.festDazu(m,'hof')}BM.m.visible=true;
   const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);weg_('kistes',p+1,p+2);continue}
-   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;const sn=GAME.kisteSchnee(k);weg_(sn?'kiste':'kistes',p+1,p+2);PH[k.id]=y;stell(sn?'kistes':'kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p])}
+   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;const sn=GAME.kisteSchnee(k);weg_(sn?'kiste':'kistes',p+1,p+2);PH[k.id]=y;stell(sn?'kistes':'kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p]);LIEBE.kiste(RQ[(sn?'kistes':'kiste')+(p+1)],k.w,sn)}
   if(NB&&--NB.f<0){NB=null;weg_('kiste',7,14);weg_('karre',0,1);weg_('karrerad',0,1)}}
  // Nachbar holt seine Kiste: einen Schritt vor, sich mit geradem Blick hinüberlehnen, zufassen, mit etwas Schwung vor den Bauch heben, kurz zur Spielfigur nicken, heimtragen.
  // Mehrere Kisten: Karre abstellen, eine nach der anderen aufladen, an die Griffe, losschieben. NB: t = Zeit seit der Ankunft an der Stelle (im Tempo der Figur), y = Höhe der Kiste
  function hebPose(t,w,ov,H){const fuss=(k,s)=>{ov[LLP]+=.36*k*s*w;ov[LRP]-=.3*k*s*w};if(!NB||NB.H!==H){const k=berg(.25,.75,.9,1.45,t);knie(ov,k,w);ov[TP]+=.5*k*w;ov[NP]+=.12*k*w;return}
-  t=NB.t;if(NB.act==='laden'){const a=berg(.02,.42,.6,1,t);fuss(a,1);ov[TP]+=.4*a*w;ov[HY]-=.07*a*w;ov[NP]-=.08*a*w;return}if(NB.act==='parken'){const a=berg(0,.28,.45,.85,t);ov[TP]+=.2*a*w;ov[HY]-=.05*a*w;ov[NP]-=.1*a*w;return}
+  t=NB.t;if(NB.act==='bueck'){const a=berg(.05,.5,.72,1.25,t);knie(ov,a*.8,w);ov[TP]+=(.52*a+.08)*w;ov[NP]+=(.2*a+.3*berg(1.3,1.45,1.8,2,t))*w;return}if(NB.act==='laden'){const a=berg(.02,.42,.6,1,t);fuss(a,1);ov[TP]+=.4*a*w;ov[HY]-=.07*a*w;ov[NP]-=.08*a*w;return}if(NB.act==='parken'){const a=berg(0,.28,.45,.85,t);ov[TP]+=.2*a*w;ov[HY]-=.05*a*w;ov[NP]-=.1*a*w;return}
   const gu=(TAGE.KISTE[NB.id]||{}).guck||0;if(gu&&NB.g){const b=berg(1.75,2,2+gu-.2,2+gu,t);ov[NP]+=.42*b*w;ov[NY]+=.16*Math.sin(t*5)*b*w;if(t>2+gu)t-=gu;else if(t>1.65)t=1.65}
   const tief=cl((.82-NB.y)/.3,0,1),a=berg(.12,.62,.92,1.42,t),z=berg(.86,.98,1.02,1.24,t),r=berg(1.02,1.34,1.5,1.95,t);fuss(a,1);ov[TP]+=((.24+.2*tief)*a+.05*z-.14*r)*w;ov[HY]-=((.045+.055*tief)*a+.03*z)*w;ov[HZ]+=.05*a*w;ov[NP]+=(-.1*a+.28*berg(1.7,1.9,1.95,2.15,t)+.2*berg(2.1,2.25,2.3,2.5,t))*w}
  const eng=a=>Math.atan2(Math.sin(a),Math.cos(a)),gleich=a=>{a=eng(a);return a>PI/2?a-PI:a<-PI/2?a+PI:a};   // Kiste von vorn wie von hinten gleich
@@ -449,21 +449,24 @@ const TUN=(()=>{
  function karre(A,H,dt,frei){const m=H.m,o=GAME.karreOrt(),n=NB,ab=A.steht;let x=o.x,z=o.z,ry=-PI/2;if(!ab){x=m.x+Math.sin(m.yaw)*1.12;z=m.z+Math.cos(m.yaw)*1.12;ry=m.yaw}
   if(n.kx==null||!ab){if(n.kx!=null)n.dreh=(n.dreh||0)+Math.hypot(x-n.kx,z-n.kz)/.2;n.kx=x;n.kz=z;n.ky=ry}else{const e=Math.min(1,dt*9);n.kx+=(x-n.kx)*e;n.kz+=(z-n.kz)*e;n.ky+=eng(ry-n.ky)*e}
   n.kipp=damp(n.kipp||0,ab||frei?0:.075,8,dt);const r=.012*Math.sin(H.ph*2)*H.walkW,g=stell('karre',0,n.kx,.74*n.kipp,n.kz,n.ky,n.kipp+r*.4,r);g.updateMatrixWorld(true);
-  g.localToWorld(KW.set(0,.2,.74));const q=stell('karrerad',0,KW.x,.2,KW.z,n.ky,n.dreh||0);q.updateMatrixWorld(true);
-  for(let i=0;i<4;i++){if(i>=A.drauf){weg_('kiste',10+i,11+i);continue}const p=LAD[i%2];g.localToWorld(KW.set(p[0],.49+(i>1?.3:0),p[1]));stell('kiste',10+i,KW.x,KW.y,KW.z,n.ky+[.03,-.04,-.05,.04][i],n.kipp)}
+  g.localToWorld(KW.set(0,.2,.74));const q=stell('karrerad',0,KW.x,.2,KW.z,n.ky,n.dreh||0);q.updateMatrixWorld(true);if(!ab)LIEBE.rad(H,q.position.x,q.position.z,n.ky,'hof');
+  for(let i=0;i<4;i++){if(i>=A.drauf){weg_('kiste',10+i,11+i);continue}const p=LAD[i%2];g.localToWorld(KW.set(p[0],.49+(i>1?.3:0),p[1]));LIEBE.kiste(stell('kiste',10+i,KW.x,KW.y,KW.z,n.ky+[.03,-.04,-.05,.04][i],n.kipp),(A.lad||[])[i])}
   const w=!ab?1:n.act==='parken'?sst(.1,.45,n.t):0;if(w>0){H.grp.updateMatrixWorld(true);for(const s of[1,-1]){g.localToWorld(KW.set(-s*.33,.5,-1.02));greif(H,s,KW.x,KW.y,KW.z,w)}}}
  // act = kiste, parken oder laden, sobald er an der Stelle steht. Gibt true zurück, wenn es weitergeht (neues Ziel)
  function nachbar(id,H,dt,act){const A=GAME.abholer&&GAME.abholer();if(!A||A.id!==id||!H.grp.visible||H.m.area!=='hof'||A.ph==='deko'||A.ph==='hol')return false;const m=H.m,X=TAGE.KISTE[id]||{},gu=X.guck||0;
   if(!NB||NB.id!==id)NB={id,H,g:0,t:0,key:'',y:.5,x:0,z:0,act:''};NB.f=2;NB.act=act;K.wach(40);const key=act?act+A.ph.replace('hoch','komm')+A.drauf:'';if(key!==NB.key){NB.key=key;NB.t=0;if(act)NB.sagt=0}NB.t+=dt*(X.tempo||1);const t=NB.t,naeher=(x,z)=>{const e=Math.min(1,dt*5);m.x+=(x-m.x)*e;m.z+=(z-m.z)*e},du=()=>{const a=I.AV.H.m;return a.area==='hof'&&Math.hypot(a.x-m.x,a.z-m.z)<14?a:null};
   if(A.karre){const o=GAME.karreOrt();if(act==='parken')naeher(o.hx,o.hz);karre(A,H,dt,act==='parken'&&A.ph==='park');
    if(act==='parken'){if(A.ph==='park'&&t>.75){laut('plop');GAME.kistePark(id);return true}if(A.ph==='greif'){if(!NB.sagt){NB.sagt=1;const a=du();if(a&&GAME.kisteSagt(id))NB.sagt=2}if(t>(NB.sagt===2?2.6:.7)){GAME.kisteHeim(id);return true}}}}
-  if(act==='kiste'&&A.ph==='komm'){const k=GAME.kisten().find(q=>q.id===A.kid);if(!k)return false;const p=Math.max(...GAME.kisten().filter(q=>q.p%3===k.p%3).map(q=>q.p)),q=GAME.kistenOrt(p);NB.x=q.x;NB.y=q.y;NB.z=q.z;NB.g=0;naeher(q.sx,q.sz);
-   H.grp.updateMatrixWorld(true);lfFass(H,[q.x,q.y,q.z],0,sst(.4,.82,t));if(t<.9)return false;const o=GAME.kisten().find(e=>e.p===p);if(o&&GAME.kisteSchnee(o))wolke(q.x,q.y+.35,q.z,12,F.milch,.045,.7,1,.7);NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
+  if(act==='kiste'&&A.ph==='komm'){const k=GAME.kisten().find(q=>q.id===A.kid);if(!k)return false;const p=k.p,q=GAME.kistenOrt(p);NB.x=q.x;NB.y=q.y;NB.z=q.z;NB.g=0;naeher(q.sx,q.sz);
+   H.grp.updateMatrixWorld(true);lfFass(H,[q.x,q.y,q.z],0,sst(.4,.82,t));if(t<.9)return false;if(GAME.kisteSchnee(k))wolke(q.x,q.y+.35,q.z,12,F.milch,.045,.7,1,.7);NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
   if(!A.oben){weg_('kiste',7,8);return false}
   H.grp.updateMatrixWorld(true);const vo=lfHalt(H,.54,.78+.02*Math.sin(H.ph*2)*H.walkW),hoch=A.ph==='hoch'&&!NB.g;let u=hoch?sst(0,.62,t-NB.t0):1,p=u<1?[mix(NB.x,vo[0],u),mix(NB.y,vo[1],u)+.13*Math.sin(u*PI),mix(NB.z,vo[2],u)]:vo,ry=gleich(m.yaw)*u;
   if(act==='laden'){const o=GAME.karreOrt();naeher(A.plan.x,o.lz);const i=A.drauf,v=sst(.08,.5,t),L=LAD[i%2],zx=o.x-L[1],zy=.49+(i>1?.3:0);p=[mix(vo[0],zx,v),mix(vo[1],zy,v)+.14*Math.sin(v*PI),mix(vo[2],o.z,v)];ry=mix(gleich(m.yaw),gleich(-PI/2),v);
    if(t>.55){laut('plop');weg_('kiste',7,8);GAME.kisteLad(id);return true}}
-  stell('kiste',7,p[0],p[1],p[2],ry);lfFass(H,p,ry,1);
+  // Etwas verloren (liebe.js): umdrehen, bücken, zurücklegen
+  if(LIEBE.apfel(A,H,dt,p,act))return true;
+  LIEBE.kiste(stell('kiste',7,p[0],p[1],p[2],ry),A.inh);const L_=A.ph==='fund'&&act==='bueck'?LIEBE.heben(A,t,p):null;if(L_){const h=L_[1],q=I.AV.H;greif(H,-1,p[0]-Math.cos(m.yaw)*-.24,p[1]+.1,p[2]-Math.sin(m.yaw)*.24,1);greif(H,1,L_[0][0],L_[0][1],L_[0][2],h);if(t>1)NB.sagt=NB.sagt||(GAME.fundSagt(id,LIEBE.heimSatz())?1:1);if(t>2){GAME.kisteWeiter(id);return true}return false}
+  lfFass(H,p,ry,1);
   if(A.ph==='hoch'){const z=t-NB.t0;if(z>.7)NB.g=1;if(A.karre){if(z>.75+(A.drauf?0:gu)){GAME.kisteTrag(id);return true}return false}
    if(z>.7+gu){const a=du();if(a){if(!NB.sagt)NB.sagt=GAME.kisteSagt(id)?2:1;const c=WORLD.camera.position,d=Math.atan2(a.x-m.x,a.z-m.z);m.tyaw=NB.sagt===2?d+cl(eng(Math.atan2(c.x-m.x,c.z-m.z)-d),-1.2,1.2):d}}   // wer spricht, zeigt auch dem Spieler sein Gesicht
    if(z>(A.eil?1:1.75)+gu+(NB.sagt===2?1.6:0)){GAME.kisteHeim(id);return true}}
@@ -573,4 +576,4 @@ const TUN=(()=>{
   if((T0-=dt)<=0){T0=.55;for(const q of L){if(q.kind!=='pigB'||q.area!==area||q.hidden||!q.info||q.o.state&&q.o.state!=='ok')continue;const k=kammer(q);if(!k||Math.random()<.35)continue;const p=kOrt(k,.26,-.16);I.kruemel(p[0],KB.h+.9,p[1],rr(-.05,.15),rr(.35,.55),rr(-.05,.05),rr(.1,.16),F.rauch,2.2,1)}}
   herzen(dt)}
  const farbe=h=>FB_[h]||(FB_[h]=new THREE.Color(h)),FB_={};
- return{_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();
+ return{latten:b=>RB.latten(b),_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();

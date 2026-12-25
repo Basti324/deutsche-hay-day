@@ -2643,7 +2643,7 @@ diffuseColor.rgb*=col;`);
   for(const k of CROPS){const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
-  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());FUTTER.welt(WKIT());
+  FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());LIEBE.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());FUTTER.welt(WKIT());
   dyn('kiste',geoCrate(),M.base,12,'hof');dyn('ware',geoHeap(),M.base,12,'hof',true)}
  function view(id){try{return GAME.view(id)}catch(e){return null}}
  let dynSig=NaN;const ST={busy:false,ovenReady:false};

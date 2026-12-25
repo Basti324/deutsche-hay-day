@@ -1134,7 +1134,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.gast){gastSchritt(N,dt);return}
  if(idle&&act!=='sitzen')abstand(m,dt);
  // Deko-Besuch: das Stück angucken und dabei reden. Kiste: am Stapel hochheben (tun.js), danach heimtragen
  if(idle&&N.mode==='idle'&&N.plan&&N.plan.schau&&!(N.hold>0)){const s=N.plan.schau;m.tyaw=Math.atan2(s[0]-m.x,s[1]-m.z);if(act==='gucken'){const g=GAME.sagt&&GAME.sagt();act=g&&g.id===N.id?'plaudern':null}}
- const hebt=act==='kiste'||act==='parken'||act==='laden'?act:'';if(hebt)act='heben';
+ const hebt=act==='kiste'||act==='parken'||act==='laden'||act==='bueck'?act:'';if(hebt)act='heben';
  if(act==='stehen'||act==='gucken')act=null;
  if(N.hold>0&&N.camLook){const c=WORLD.camera.position;H.lookAt=clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-m.yaw),-.9,.9)}
  H.act=HAGEL.an()&&act!=='sitzen'&&!m.moving?'schutz':act;poseHuman(H,dt);if(TUN.nachbar(N.id,H,dt,hebt))N.planT=0;blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
@@ -1602,7 +1602,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
+ updAnimals(dt,area);TUN.update(dt,area);LIEBE.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;
