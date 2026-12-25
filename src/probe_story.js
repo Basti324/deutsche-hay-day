@@ -41,8 +41,20 @@ const PROBE_STORY=ST=>{
     D('Dann fängt er ab jetzt wieder so an.')],{ort:'brunnen',side:true,statt:'w_brunnen_da',reward:{taler:15}}),
   N('n2_baum',{bought:'apfel'},[
     H('Ein Apfelbaum! Den pflanzt man nur einmal, und dann wächst dat Obst von selbst nach.','froh'),
-    D('Der trägt aber nicht bis Sonntag, oder?'),
-    H('Nee. Dafür musst du wohl wiederkommen. Oder gleich dableiben.','lacht')],{side:true,statt:'e_baeume'}),
+    D('Der trägt aber nicht gleich morgen, oder?'),
+    H('Nee. Der braucht Zeit. Die hat man hier.','lacht')],{side:true,statt:'e_baeume'}),
+
+  // ---------- Sonntagabend: Der Bus war da (Film in intro.js) oder hat umsonst gehupt ----------
+  N('n2_buszettel',{bus:2},[
+    E('Am Tor steckt ein Zettel, mit Bleistift geschrieben: „Sonntag, sechs Uhr. Dreimal gehupt, keiner kam. Hab mir schon gedacht, dass du bleibst. Dein Busfahrer“'),
+    D('Schon sechs Uhr durch? Das hab ich gar nicht gemerkt.'),
+    D('Opa? Ich bin noch auf dem Hof. Ich bleib noch ein bisschen, ja?'),
+    Ot('Soso. Nur übers Wochenende.','froh'),
+    Wt('Hab ich doch gesacht! Dat macht zehn Taler, mein Lieber.','lacht')],{side:true}),
+  N('n2_geblieben',{bus:1,tag:1},[
+    H('Der Bus is ohne dich gefahren. Dat weiß getz jeder, so laut wie der hupt.','lacht'),
+    D('Ich bleib noch ein bisschen. Hier ist ja noch so viel zu tun.'),
+    H('Dat hört auch nich auf. Dat is ja dat Schöne.','froh')],{side:true}),
 
   // ---------- Level 3: Der kurze Weg ----------
   N('n3_bruecke',{level:3,tiere:'huehner'},[

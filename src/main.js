@@ -1,10 +1,10 @@
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
- // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=intro: Testhof und gleich der ganze Film
+ // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=intro: ganz neues Probespiel mit eigenem Spielstand, zum Ansehen von Film und erstem Tag
  async function wahl(d){const q=(/[?&]start=(normal|probe|admin|intro)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
-  let mode=await wahl(d);if(mode==='intro'){mode='admin';M.film=1}M.mode=mode;
+  let mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
   await GAME.init(d,mode);
@@ -12,7 +12,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={INTRO,FILM,THREE,LIEBE,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

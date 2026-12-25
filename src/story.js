@@ -716,6 +716,7 @@ const STORY=(()=>{
     D('Ich hab einen Schlüssel!'),
     H('Dat sagen se alle. Zeig ma.'),
     H('Dat is der mit der krummen Nase. Den hat der Alte immer in der Jacke gehabt.','nachdenklich'),
+    D('Er hat ihn mir geschickt. Der Hof gehört jetzt mir.'),
     H('Dann bist du dat Kind, dat mir mal den Trecker in’n Bach gefahren hat.'),
     D('Da war ich sechs.'),
     H('Der Trecker auch.','lacht')],aufgabe:null},
@@ -731,8 +732,8 @@ const STORY=(()=>{
     H('Dat hier zahl ich. Dein Opa hat mir nach dem großen Sturm dat Dach gedeckt und nie wat dafür genommen.')],
    ziel:{repaired:'haus'},darf:[],pfeil:'haus',aufgabe:'Warte, bis das Dach dicht ist',hilfe:'Kalle und Benno sind gleich fertig.'},
   {id:'beet',uhr:10.25,lines:[
-    D('Das Dach ist dicht! Dann ruf ich Opa an und fahr wieder.','froh'),
-    H('Kannste. Oder du guckst dir erst ma dat alte Beet an. Da hat dein Opa jedes Jahr als Erster gesät.'),
+    D('Das Dach ist dicht! Dann bin ich ja schon fertig. Und der Bus kommt erst morgen Abend.','froh'),
+    H('Dann guck dir bis dahin ma dat alte Beet an. Da hat dein Opa jedes Jahr als Erster gesät.'),
     H('Der Rahmen is hin. Holz hab ich zufällig dabei.','lacht')],
    gib:{holz:2},ziel:{repaired:'beet'},darf:['beet:reparieren'],pfeil:'beet',aufgabe:'Repariere das alte Beet',hilfe:'Erst das alte Beet vor dem Kotten!'},
   {id:'saat',uhr:10.75,lines:[
@@ -781,7 +782,7 @@ const STORY=(()=>{
    ziel:{schlafen:1},darf:['haus:schlafen'],pfeil:'haus',aufgabe:'Geh in deinem Kotten schlafen',hilfe:'Für heute ist Schluss. Dein Bett steht im Kotten.'},
   {id:'morgen',uhr:6.25,lines:[
     E('Sechs Uhr. Irgendwo kräht ein Hahn, der Tau glitzert auf der Wiese.'),
-    D('Opa? Ja, das Dach ist drauf. Nein, ich fahr noch nicht. Ich bleib noch, bis der Weizen durch ist.'),
+    D('Opa? Ja, das Dach ist drauf. Heute Abend um sechs kommt der Bus. Bis dahin guck ich noch nach dem Weizen.'),
     H('Moin! Ausgeschlafen? Dann is die Kraft ja wieder voll. Und dein Weizen steht goldgelb auf dem Feld!','froh')],
    ziel:{ernte:2},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den Weizen von gestern',hilfe:'Erst den reifen Weizen ernten!'},
   {id:'ausbau',uhr:7,lines:[
@@ -791,8 +792,8 @@ const STORY=(()=>{
   {id:'ende',uhr:7.5,lines:[
     H('So läuft dat ab getz bei jedem Ausbau: Taler für die zwei, Holz und ’n paar Steine für den Bau.'),
     H('Und? Wann fährst du wieder?'),
-    D('Wenn der Weizen durch ist.'),
-    H('Dat sagen se hier alle. Seit dreihundert Jahren. Wenn wat is: Ich wohn gleich nebenan.','lacht')],
+    D('Heute Abend um sechs kommt der Bus.'),
+    H('Heute Abend! Dat hat mein Urgroßvater auch gesacht. Vor hundert Jahren. Wenn wat is: Ich wohn gleich nebenan.','lacht')],
    reward:{taler:15},aufgabe:null}]};
  // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
  const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau'],anfangDanach='k1_scheune';
