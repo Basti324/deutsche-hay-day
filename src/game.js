@@ -129,7 +129,8 @@ const GAME=(()=>{
   const ALT={huehner:[3,4,5,6,8],kuehe:[2,3,4,5,6],schweine:[2,3,4,5,6],trueffel:[1,2,2,3,3]};
   for(const p of s.placed){const a=s.obj[p.id],k=SHOP[p.key]&&SHOP[p.key].type;if(!a||!ALT[k])continue;if(a.tiere==null)a.tiere=ALT[k][(a.stars||1)-1]||0;if(k==='trueffel'&&a.stars>3){a.stars=3;a.up=0}}
   // Umstellung 24.12.2026: Auf goldenen Zetteln gibt es nur noch Sachen zum Bauen, keine Diamanten oder Trüffel. Hängende Zettel werden angepasst
-  for(const r of s.orders||[])if(r&&r.gold){delete r.gems;if(r.zeug==='trueffel'){const w=s.wild||ADMIN;r.zeug=w?'saege':'stein';r.zeugN=w?2:6}}
+  for(const r of s.orders||[])if(r&&r.gold){delete r.gems;if(r.zeug==='trueffel'){const w=s.wild||ADMIN;r.zeug=w?'saege':'stein';r.zeugN=w?1:6}}
+  for(const r of s.orders||[])if(r&&DATA.zeug[r.zeug])r.zeugN=1;   // seit 25.12.2026: je Auftrag nur ein Werkzeug, auch auf Zetteln, die schon hängen
   if(!s.standNeu){s.standNeu=1;const a=s.obj.stand;if(a&&a.st==='ok')a.stars=Math.max(2,a.stars||1)}
   // Umstellung 22.12.2026: Speicher hat 10 statt 5 Stufen. Das Aussehen bleibt, der Platz wird nie kleiner
   if(!s.lagerNeu){s.lagerNeu=1;const a=s.obj.lager;if(a&&a.st==='ok')a.stars=[1,1,3,4,5,8][a.stars||1]||a.stars}
