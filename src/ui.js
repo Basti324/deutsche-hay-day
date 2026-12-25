@@ -488,7 +488,7 @@ const UI=(()=>{
   if(+need.energy>0)s+=`<span class="chip ${h.en<need.energy?'miss':''}">${ic('i-energie')}${fmtN(h.en)}/${need.energy}</span>`;
   for(const[k,n]of toList(need.items)){const v=inv[k]||0;s+=`<span class="chip ${v<n?'miss':''}" title="${esc(itemName(k))}">${itemIc(k)}${fmtN(v)}/${n}</span>`}return s}
  const chipsGet=get=>toList(get).map(([k,n])=>`<span class="chip" title="${esc(itemName(k))}">${itemIc(k)}${n}</span>`).join('');
- const reqRow=r=>`<div class="req ${r.done?'ok':'no'}">${r.done?`<svg class="ic" style="color:#2e6a22" aria-hidden="true"><use href="#i-haken"/></svg>`:'<span class="dot"></span>'}<span>${esc(r.label)}</span></div>`;
+ const reqRow=r=>`<${r.ort&&!r.done?`button type="button" data-ort="${esc(r.ort)}"`:'div'} class="req ${r.done?'ok':'no'}">${r.done?`<svg class="ic" style="color:#2e6a22" aria-hidden="true"><use href="#i-haken"/></svg>`:'<span class="dot"></span>'}<span>${esc(r.label)}</span>${r.ort&&!r.done?`<em>Zeig mir</em></button>`:'</div>'}`;
  // Ruinen: Reparatur-Kasten (Kosten, Bauzeit, Bedingungen); im Bau: Fortschritt
  function cardState(c){return(c&&c.state)||(isNpc(CD.id)?'ok':objState(CD.id))}
  function repHtml(c){const R=c.repair||{},need=Object.assign({},c.need||{},R.need||{});if(R.cost!=null&&need.coins==null&&need.taler==null)need.coins=+R.cost||0;
@@ -574,6 +574,7 @@ const UI=(()=>{
   if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
   if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
   if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id)},40);return}
+  if(b.dataset.ort){const z=b.dataset.ort,o=OBJ(z);closeCard();if(o){if(WORLD.area===o.area){WORLD.focus(o.x,o.z+3);setTimeout(()=>{if(!CD&&!DL)openCard(z)},650)}else toast('Der Kotten steht auf dem Hof.')}return}
   if(b.dataset.up!==undefined){const u=CD.c&&CD.c.upgrade;if(u&&!u.can){toast(u.why||(u.reqs||[]).filter(r=>!r.done).map(r=>r.label).join(', ')||'Noch nicht möglich.');return}
    const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){bauZeigen(b.dataset.up);return}cardRefresh();return}
   if(b.dataset.ai!==undefined){const a=(CD.c.actions||[])[+b.dataset.ai];if(a)doAction(CD.id,a)}}
@@ -634,7 +635,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;

@@ -157,6 +157,13 @@ const TUN=(()=>{
   brett(b){brettF(b);b.orb(.12,C.wd,-.13,.1,-.05,1.15,.65,.85,[1.05,.66,.36],14);for(let i=0;i<4;i++)b.boxC(.012,.09,.11,C.rd,.06+i*.035,.075,-.06,0,0,.35,[.98,.62,.58],.004);b.boxC(.13,.075,.09,C.st,-.1,.07,.1,0,.4,0,[1.35,1.1,.42],.01);for(let i=0;i<3;i++)b.orb(.034,C.rd,.09+i*.055,.062,.1-(i%2)*.03,1,1,1,1,9)},
   kaffee(b){brettF(b);b.cyl(.15,.15,.07,C.wd,-.09,.03,0,18,[1.3,.88,.45]);for(let i=0;i<6;i++)b.orb(.03,C.rd,-.09+Math.cos(i*1.05)*.09,.105,Math.sin(i*1.05)*.09,1,.7,1,1,8);b.cyl(.055,.07,.15,C.wh,.15,.03,-.05,14,[.86,.95,1.1]);b.g(new THREE.TorusGeometry(.04,.01,6,12),C.wh,.215,.11,-.05,0,0,0,1,1,1,[.86,.95,1.1]);b.cyl(.042,.034,.055,C.wh,.13,.03,.11,12,1.05);b.cyl(.036,.036,.006,C.dk,.13,.08,.11,12,[.8,.5,.32])},
   fest(b){brettF(b);b.cyl(.12,.1,.05,C.dk,-.13,.03,.02,16,1);for(let i=0;i<8;i++){const a=i*2.4,q=.032*Math.sqrt(i);b.cyl(.04,.04,.02,C.st,-.13+Math.cos(a)*q,.075,.02+Math.sin(a)*q,9,[1.2,.92,.4])}b.orb(.11,C.wd,.1,.06,-.09,1.3,.34,.42,[1.15,.78,.36],12);b.cyl(.075,.05,.075,C.wh,.12,.03,.09,14,1.05);b.cyl(.066,.066,.008,C.rd,.12,.1,.09,14,[1,.3,.28])},
+  // Kiste, auf der Schnee liegen geblieben ist
+  kistes(b){RB.kiste(b);for(const[x,z,r]of[[-.15,.04,.13],[.03,-.05,.15],[.17,.05,.12],[-.02,.09,.11]])b.orb(r,C.wh,x,.3,z,1.2,.42,.95,[1.02,1.03,1.06],12);for(const q of[-1,1])b.boxC(.5,.03,.04,C.wh,0,.3,q*.175,0,0,0,[1.02,1.03,1.06],.014)},
+  // Schubkarre: Ursprung am Boden unter der Mitte der Mulde, vorn (+z) das Rad, hinten die Griffe
+  karre(b){const g=[.62,.92,.6],h=[1.25,1,.74];for(const q of[-1,1]){b.boxC(.055,.055,1.72,C.wd,q*.27,.43,-.24,.06,q*-.07,0,h,.016);b.cylC(.036,.036,.2,C.dk,q*.33,.48,-1.02,PI/2+.06,0,0,10,1.5);b.boxC(.05,.42,.05,C.wd2,q*.27,.2,-.34,.12,0,0,[1.1,.95,.75],.012);b.boxC(.045,.055,.42,C.wd,q*.15,.3,.6,.5,q*-.3,0,h,.012);
+    b.boxC(.045,.2,1.0,C.gn,q*.36,.56,.02,0,0,q*-.2,g,.016);b.boxC(.052,.03,1.02,C.wd,q*.38,.665,.02,0,0,q*-.2,h,.01)}
+   b.boxC(.68,.045,.98,C.gn,0,.465,.02,0,0,0,g,.016);for(const[z,a]of[[.52,.2],[-.48,-.2]])b.boxC(.7,.2,.045,C.gn,0,.56,z,a,0,0,g,.016);b.boxC(.5,.05,.05,C.wd2,0,.12,-.33,0,0,0,1,.01);b.cylC(.028,.028,.3,C.dk,0,.2,.74,0,0,PI/2,8,1.4)},
+  karrerad(b){b.g(new THREE.TorusGeometry(.165,.036,8,22),C.dk,0,0,0,0,PI/2,0,1,1,1,1.05);b.cylC(.05,.05,.09,C.wd2,0,0,0,0,0,PI/2,10,1.2);for(let i=0;i<4;i++)b.boxC(.03,.3,.028,C.wd,0,0,0,i*PI/4,0,0,[1.2,1,.78],.006)},
   zettel(b){b.boxC(.5,.62,.014,C.wh,0,-.24,0,0,0,0,[1,.97,.86],.004);b.orb(.085,C.rd,0,-.14,.008,1,1,.2,1,9);for(let q=0;q<3;q++)b.boxC(q===2?.2:.34,.028,.008,C.wd2,q===2?-.07:0,-.31-q*.075,.009,0,0,0,.9)},
   ei0:b=>eiForm(b,0),ei1:b=>eiForm(b,1),speck:speckForm,
   schippe(b){b.cylC(.026,.03,.2,C.wd2,0,.02,0,0,0,0,8,[1.2,.95,.7]);b.cylC(.012,.012,.12,C.dk,0,-.13,0,0,0,0,6,1.2);const s=new THREE.Shape();s.moveTo(-.065,0);s.lineTo(.065,0);s.lineTo(.06,-.14);s.quadraticCurveTo(0,-.27,-.06,-.14);b.g(new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),C.sn,0,-.17,-.006,0,0,0,1,1,1,[.82,.88,.95])},
@@ -172,7 +179,7 @@ const TUN=(()=>{
   pfanneF=b=>{b.cyl(.235,.2,.055,C.dk,0,0,0,24,[1.1,1.05,1.05]);b.g(new THREE.TorusGeometry(.232,.012,6,28),C.dk,0,.056,0,PI/2,0,0,1,1,1,1.6);b.cyl(.215,.215,.008,C.dk,0,.04,0,22,.7);b.boxC(.17,.022,.05,C.dk,.3,.055,0,0,0,.12,1.5,.01)},
   brettF=b=>b.box(.56,.03,.36,C.wh,0,0,0,0,[.7,.5,.31],.012);
  // rq(art, nr): Netz holen, beim ersten Mal bauen
- function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
+ function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
  function stell(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const m=rq(n,i);m.visible=s>.01;m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(s);return m}
  const weg_=(n,von=0,bis=9)=>{for(let i=von;i<bis;i++){const m=RQ[n+i];if(m)m.visible=false}};
  function allesWeg(){for(const k in RQ)if(RQ[k].isMesh)RQ[k].visible=false}
@@ -425,20 +432,42 @@ const TUN=(()=>{
   if(KI){KI.t-=dt;const m=RQ.kiste0;if(!m||KI.t<=0||WORLD.area!=='hof'){KI=null;if(m)m.visible=false}else{const g=cl(KI.t/.25,0,1);if(!KI.mit){m.position.set(KI.x,.01,KI.z);if(KI.t<.25&&!KI.f){KI.f=1;laut('plop');wolke(KI.x,.2,KI.z,6,F.gold,.05,.8,1,.7)}}m.scale.setScalar(Math.max(.01,g))}}}
  // Milchbank neben dem Brett: wird je Jahreszeit und Stufe des Brettes neu gebaut. kiste1 bis kiste6 sind die Plätze, kiste7 trägt der Nachbar. Fällt eine weg, rutscht die darüber nach
  const PH={},BM={m:null,key:''};let NB=null;
- function milchbank(){if(!GAME.admin||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,8)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
+ function milchbank(){if(!GAME.admin||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
   const st=cl((GAME.view('brett')||{}).stars||1,1,5),key=K.SEA+st;if(BM.key!==key){BM.key=key;const b=new K.Bd();MILCHBANK.bau(b,{C,THREE,SEA:K.SEA},st);const g=b.geo();if(BM.m){WORLD.scene.remove(BM.m);BM.m.geometry.dispose()}const m=BM.m=new THREE.Mesh(g,K.W.mats.world);m.name='milchbank';m.castShadow=m.receiveShadow=true;m.raycast=()=>{};m.position.set(o.x+MILCHBANK.X,0,o.z+MILCHBANK.Z);m.updateMatrixWorld(true);WORLD.scene.add(m);WORLD.festDazu(m,'hof')}BM.m.visible=true;
-  const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);continue}
-   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;PH[k.id]=y;stell('kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p])}
-  if(NB&&--NB.f<0){NB=null;weg_('kiste',7,8)}}
- // Nachbar holt seine Kiste: bücken, greifen, hochheben, zur Spielfigur nicken, heimtragen. Gibt true zurück, wenn er losgehen kann
- function hebPose(t,w,ov){const gu=NB&&(TAGE.KISTE[NB.id]||{}).guck||0;if(gu&&NB.t0>=0){const b=berg(1.75,2,2+gu-.2,2+gu,t);ov[NP]+=.42*b*w;ov[NY]+=.16*Math.sin(t*5)*b*w;if(t>2+gu)t-=gu;else if(t>1.65)t=1.65}const k=berg(.25,.75,.9,1.45,t)*(NB?1-.8*cl(NB.y/.75,0,1):1);knie(ov,k,w);ov[TP]+=.5*k*w;ov[NP]+=(.12*k+.28*berg(1.7,1.9,1.95,2.15,t)+.2*berg(2.1,2.25,2.3,2.5,t))*w}
+  const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);weg_('kistes',p+1,p+2);continue}
+   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;const sn=GAME.kisteSchnee(k);weg_(sn?'kiste':'kistes',p+1,p+2);PH[k.id]=y;stell(sn?'kistes':'kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p])}
+  if(NB&&--NB.f<0){NB=null;weg_('kiste',7,14);weg_('karre',0,1);weg_('karrerad',0,1)}}
+ // Nachbar holt seine Kiste: einen Schritt vor, sich mit geradem Blick hinüberlehnen, zufassen, mit etwas Schwung vor den Bauch heben, kurz zur Spielfigur nicken, heimtragen.
+ // Mehrere Kisten: Karre abstellen, eine nach der anderen aufladen, an die Griffe, losschieben. NB: t = Zeit seit der Ankunft an der Stelle (im Tempo der Figur), y = Höhe der Kiste
+ function hebPose(t,w,ov,H){const fuss=(k,s)=>{ov[LLP]+=.36*k*s*w;ov[LRP]-=.3*k*s*w};if(!NB||NB.H!==H){const k=berg(.25,.75,.9,1.45,t);knie(ov,k,w);ov[TP]+=.5*k*w;ov[NP]+=.12*k*w;return}
+  t=NB.t;if(NB.act==='laden'){const a=berg(.02,.42,.6,1,t);fuss(a,1);ov[TP]+=.4*a*w;ov[HY]-=.07*a*w;ov[NP]-=.08*a*w;return}if(NB.act==='parken'){const a=berg(0,.28,.45,.85,t);ov[TP]+=.2*a*w;ov[HY]-=.05*a*w;ov[NP]-=.1*a*w;return}
+  const gu=(TAGE.KISTE[NB.id]||{}).guck||0;if(gu&&NB.g){const b=berg(1.75,2,2+gu-.2,2+gu,t);ov[NP]+=.42*b*w;ov[NY]+=.16*Math.sin(t*5)*b*w;if(t>2+gu)t-=gu;else if(t>1.65)t=1.65}
+  const tief=cl((.82-NB.y)/.3,0,1),a=berg(.12,.62,.92,1.42,t),z=berg(.86,.98,1.02,1.24,t),r=berg(1.02,1.34,1.5,1.95,t);fuss(a,1);ov[TP]+=((.24+.2*tief)*a+.05*z-.14*r)*w;ov[HY]-=((.045+.055*tief)*a+.03*z)*w;ov[HZ]+=.05*a*w;ov[NP]+=(-.1*a+.28*berg(1.7,1.9,1.95,2.15,t)+.2*berg(2.1,2.25,2.3,2.5,t))*w}
  const eng=a=>Math.atan2(Math.sin(a),Math.cos(a)),gleich=a=>{a=eng(a);return a>PI/2?a-PI:a<-PI/2?a+PI:a};   // Kiste von vorn wie von hinten gleich
- function nachbar(id,H,dt,hebt){const A=GAME.abholer&&GAME.abholer();if(!A||A.id!==id||!H.grp.visible||H.m.area!=='hof')return false;const m=H.m;
-  if(hebt&&A.ph==='komm'){if(!NB||NB.id!==id){const L=GAME.kisten(),k=L.find(q=>q.id===A.kid);if(!k)return false;const p=Math.max(...L.filter(q=>q.p%3===k.p%3).map(q=>q.p)),q=GAME.kistenOrt(p);NB={id,f:2,x:q.x,y:q.y,z:q.z,sx:q.sx,sz:q.sz,g:0};H.actT=0}
-   NB.f=2;K.wach(40);const e=Math.min(1,dt*5);m.x+=(NB.sx-m.x)*e;m.z+=(NB.sz-m.z)*e;H.grp.updateMatrixWorld(true);const t=H.actT;lfFass(H,[NB.x,NB.y,NB.z],0,sst(.45,.8,t));if(t<.88)return false;NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
-  if(!A.oben)return false;if(!NB||NB.id!==id)NB={id,f:2,g:1,t0:-9};NB.f=2;K.wach(40);
-  H.grp.updateMatrixWorld(true);const vo=lfHalt(H,.56,.76+.02*Math.sin(H.ph*2)*H.walkW),u=NB.g?1:sst(0,.6,H.actT-NB.t0),p=NB.g?vo:[mix(NB.x,vo[0],u),mix(NB.y,vo[1],u)+.12*Math.sin(u*PI),mix(NB.z,vo[2],u)],ry=gleich(m.yaw)*u;stell('kiste',7,p[0],p[1],p[2],ry);lfFass(H,p,ry,1);
-  if(A.ph==='hoch'){const z=H.actT-NB.t0;const gu=(TAGE.KISTE[id]||{}).guck||0;if(z>.7){NB.g=1;const a=I.AV.H.m;if(z>.7+gu&&a.area==='hof'&&Math.hypot(a.x-m.x,a.z-m.z)<14)m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}if(z>1.75+((TAGE.KISTE[id]||{}).guck||0)){GAME.kisteHeim(id);return true}}else NB.g=1;return false}
+ // Schubkarre: an den Händen oder abgestellt. Gekippt wird um das Rad, die Kisten auf ihr machen alles mit
+ const KW=new THREE.Vector3(),LAD=[[0,.2],[0,-.18]];
+ function karre(A,H,dt,frei){const m=H.m,o=GAME.karreOrt(),n=NB,ab=A.steht;let x=o.x,z=o.z,ry=-PI/2;if(!ab){x=m.x+Math.sin(m.yaw)*1.12;z=m.z+Math.cos(m.yaw)*1.12;ry=m.yaw}
+  if(n.kx==null||!ab){if(n.kx!=null)n.dreh=(n.dreh||0)+Math.hypot(x-n.kx,z-n.kz)/.2;n.kx=x;n.kz=z;n.ky=ry}else{const e=Math.min(1,dt*9);n.kx+=(x-n.kx)*e;n.kz+=(z-n.kz)*e;n.ky+=eng(ry-n.ky)*e}
+  n.kipp=damp(n.kipp||0,ab||frei?0:.075,8,dt);const r=.012*Math.sin(H.ph*2)*H.walkW,g=stell('karre',0,n.kx,.74*n.kipp,n.kz,n.ky,n.kipp+r*.4,r);g.updateMatrixWorld(true);
+  g.localToWorld(KW.set(0,.2,.74));const q=stell('karrerad',0,KW.x,.2,KW.z,n.ky,n.dreh||0);q.updateMatrixWorld(true);
+  for(let i=0;i<4;i++){if(i>=A.drauf){weg_('kiste',10+i,11+i);continue}const p=LAD[i%2];g.localToWorld(KW.set(p[0],.49+(i>1?.3:0),p[1]));stell('kiste',10+i,KW.x,KW.y,KW.z,n.ky+[.03,-.04,-.05,.04][i],n.kipp)}
+  const w=!ab?1:n.act==='parken'?sst(.1,.45,n.t):0;if(w>0){H.grp.updateMatrixWorld(true);for(const s of[1,-1]){g.localToWorld(KW.set(-s*.33,.5,-1.02));greif(H,s,KW.x,KW.y,KW.z,w)}}}
+ // act = kiste, parken oder laden, sobald er an der Stelle steht. Gibt true zurück, wenn es weitergeht (neues Ziel)
+ function nachbar(id,H,dt,act){const A=GAME.abholer&&GAME.abholer();if(!A||A.id!==id||!H.grp.visible||H.m.area!=='hof'||A.ph==='deko'||A.ph==='hol')return false;const m=H.m,X=TAGE.KISTE[id]||{},gu=X.guck||0;
+  if(!NB||NB.id!==id)NB={id,H,g:0,t:0,key:'',y:.5,x:0,z:0,act:''};NB.f=2;NB.act=act;K.wach(40);const key=act?act+A.ph.replace('hoch','komm')+A.drauf:'';if(key!==NB.key){NB.key=key;NB.t=0;if(act)NB.sagt=0}NB.t+=dt*(X.tempo||1);const t=NB.t,naeher=(x,z)=>{const e=Math.min(1,dt*5);m.x+=(x-m.x)*e;m.z+=(z-m.z)*e},du=()=>{const a=I.AV.H.m;return a.area==='hof'&&Math.hypot(a.x-m.x,a.z-m.z)<14?a:null};
+  if(A.karre){const o=GAME.karreOrt();if(act==='parken')naeher(o.hx,o.hz);karre(A,H,dt,act==='parken'&&A.ph==='park');
+   if(act==='parken'){if(A.ph==='park'&&t>.75){laut('plop');GAME.kistePark(id);return true}if(A.ph==='greif'){if(!NB.sagt){NB.sagt=1;const a=du();if(a&&GAME.kisteSagt(id))NB.sagt=2}if(t>(NB.sagt===2?2.6:.7)){GAME.kisteHeim(id);return true}}}}
+  if(act==='kiste'&&A.ph==='komm'){const k=GAME.kisten().find(q=>q.id===A.kid);if(!k)return false;const p=Math.max(...GAME.kisten().filter(q=>q.p%3===k.p%3).map(q=>q.p)),q=GAME.kistenOrt(p);NB.x=q.x;NB.y=q.y;NB.z=q.z;NB.g=0;naeher(q.sx,q.sz);
+   H.grp.updateMatrixWorld(true);lfFass(H,[q.x,q.y,q.z],0,sst(.4,.82,t));if(t<.9)return false;const o=GAME.kisten().find(e=>e.p===p);if(o&&GAME.kisteSchnee(o))wolke(q.x,q.y+.35,q.z,12,F.milch,.045,.7,1,.7);NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
+  if(!A.oben){weg_('kiste',7,8);return false}
+  H.grp.updateMatrixWorld(true);const vo=lfHalt(H,.54,.78+.02*Math.sin(H.ph*2)*H.walkW),hoch=A.ph==='hoch'&&!NB.g;let u=hoch?sst(0,.62,t-NB.t0):1,p=u<1?[mix(NB.x,vo[0],u),mix(NB.y,vo[1],u)+.13*Math.sin(u*PI),mix(NB.z,vo[2],u)]:vo,ry=gleich(m.yaw)*u;
+  if(act==='laden'){const o=GAME.karreOrt();naeher(A.plan.x,o.lz);const i=A.drauf,v=sst(.08,.5,t),L=LAD[i%2],zx=o.x-L[1],zy=.49+(i>1?.3:0);p=[mix(vo[0],zx,v),mix(vo[1],zy,v)+.14*Math.sin(v*PI),mix(vo[2],o.z,v)];ry=mix(gleich(m.yaw),gleich(-PI/2),v);
+   if(t>.55){laut('plop');weg_('kiste',7,8);GAME.kisteLad(id);return true}}
+  stell('kiste',7,p[0],p[1],p[2],ry);lfFass(H,p,ry,1);
+  if(A.ph==='hoch'){const z=t-NB.t0;if(z>.7)NB.g=1;if(A.karre){if(z>.75+(A.drauf?0:gu)){GAME.kisteTrag(id);return true}return false}
+   if(z>.7+gu){const a=du();if(a){if(!NB.sagt)NB.sagt=GAME.kisteSagt(id)?2:1;const c=WORLD.camera.position,d=Math.atan2(a.x-m.x,a.z-m.z);m.tyaw=NB.sagt===2?d+cl(eng(Math.atan2(c.x-m.x,c.z-m.z)-d),-1.2,1.2):d}}   // wer spricht, zeigt auch dem Spieler sein Gesicht
+   if(z>(A.eil?1:1.75)+gu+(NB.sagt===2?1.6:0)){GAME.kisteHeim(id);return true}}
+  return false}
  CORE.on('geliefert',e=>{LW={slot:e.slot,kiste:e.kiste,auf:uhr+.12,ende:uhr+40}});
 
 /* ---------- BACKHAUS (am 24.12.2026 abgenommen, in allen Versionen) ----------

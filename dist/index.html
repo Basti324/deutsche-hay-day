@@ -240,6 +240,7 @@ body.card-open #dock button{pointer-events:none}
 .cd-up h4 .ic{width:20px;height:20px}
 .req{display:flex;align-items:center;gap:6px;font:800 13.5px var(--font);padding:2px 0}
 .req .ic{width:18px;height:18px}
+button.req{width:100%;min-height:44px;border:0;background:none;text-align:left;cursor:pointer}button.req em{margin-left:auto;padding:5px 11px;border-radius:11px;background:#fff3d6;box-shadow:inset 0 0 0 2px #d9b56a;font:900 12.5px var(--font);color:var(--ink)}
 .req.ok{color:var(--greenD)}.req.no{color:var(--ink2)}
 .req .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9a37a;flex:none}
 .cd-up .btn-g{width:100%;margin-top:8px}
@@ -291,7 +292,6 @@ body.card-open #dock button{pointer-events:none}
 .ord .rew{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font:900 15px var(--font)}
 .ord .rew span{display:inline-flex;align-items:center;gap:2px}
 .ord .rew .ic{width:21px;height:21px}
-.ord .rew .trw{flex-wrap:wrap;justify-content:center}.ord .rew .trw small{flex-basis:100%;text-align:center;font:800 10.5px/1 var(--font);color:var(--mute);margin-top:-1px}
 .ord .oact{display:flex;gap:6px;width:100%;margin-top:auto;align-items:center}
 .ord .oact .btn-g{flex:1;min-height:42px;padding:0}
 .ord .oact .rnd{width:40px;height:40px;box-shadow:0 0 0 2px #c9b8a0,0 2px 0 2px #b5a48a;background:#f3ede0}
@@ -3674,15 +3674,32 @@ const TAGE=(()=>{const NAMEN=['Montag','Dienstag','Mittwoch','Donnerstag','Freit
  const ohneSchirm=(id,L)=>L.map(e=>e[2]==='weg'?e:[e[0],'tuer_'+id,'weg',/^Verkauft/.test(e[3])?'Verkauft Brötchen drinnen über die Theke':/Abendläuten/.test(e[3])?'Hört das Abendläuten heute durchs Fenster':/Schultor/.test(e[3])?'Bringt die Kinder mit dem Schirm nach Hause':NASS[id]]);
  // Dabei lässt sich keiner stören, auch nicht für eine fertige Kiste
  const FEST=/Schläft|Unterrichtet|Kinder|Kirche|Pfarrheim|Doppelkopf|Zapft|Frühschoppen|Verkauft|Mittagsruhe|Nickerchen|Akten/;
- // Kisten abholen, jeder auf seine Art: warte = Sekunden bis er kommt [von, bis], text = was er gerade tut, guck = so lange sieht er erst in die Kiste
- const KISTE={heinz:{warte:[25,45],text:'Holt seine Kiste, er hat’s ja nicht weit'},aenne:{warte:[40,70],text:'Holt ihre Kiste, der Ofen is schon heiß'},jupp:{warte:[110,170],text:'Holt seine Kiste, ganz ohne Eile'},marlies:{warte:[60,60],text:'Holt ihre Kiste und zählt nach',guck:1.4},alfons:{warte:[70,110],text:'Holt seine Kiste, die Frau hat dran erinnert'}};
+ // Kisten abholen, jeder auf seine Art: warte = Sekunden bis er kommt [von, bis], text = was er gerade tut, guck = so lange sieht er erst in die Kiste,
+ // eile = wie oft er es eilig hat (0 bis 1), schnell = was dann dabei steht, tempo = wie flott er hebt. Gilt auch für jede neue Figur (Wunsch von Bastian, 25.12.2026)
+ const KISTE={heinz:{warte:[25,45],text:'Holt seine Kiste, er hat’s ja nicht weit',eile:.12,schnell:'Holt schnell seine Kiste, die Suppe steht auf dem Herd',tempo:.82},
+  aenne:{warte:[40,70],text:'Holt ihre Kiste, der Ofen is schon heiß',eile:.4,schnell:'Holt im Laufschritt ihre Kiste, der Ofen is an',tempo:1.2},
+  jupp:{warte:[90,140],text:'Holt seine Kiste, ganz ohne Eile',eile:.04,schnell:'Holt seine Kiste, für seine Verhältnisse eilig',tempo:.86},
+  marlies:{warte:[60,60],text:'Holt ihre Kiste und zählt nach',guck:1.4,eile:.25,schnell:'Holt schnell ihre Kiste, die Hefte warten',tempo:1},
+  alfons:{warte:[60,100],text:'Holt seine Kiste, die Frau hat dran erinnert',eile:.15,schnell:'Holt schnell seine Kiste, die Frau wartet',tempo:.78}};
+ // Was sie am Abholplatz sagen: spaet (hat auf sich warten lassen), eilig, karre (mehrere Kisten auf einmal), danke. Nie zweimal hintereinander derselbe Satz.
+ // Eintrag: Text oder [Text, Bedingung]: schule (heute war Unterricht), ferien, amt (heute war er im Rathaus), regen, schnee
+ const SAGT={heinz:{spaet:['Tut mir leid, dat Knie wollt nich so.','Is spät geworden. Ich hab mich am Zaun verquatscht.','Entschuldige. Die Katze lag auf meinen Stiefeln.','Et hat gedauert. Meine Frau hat erst Kaffee gekocht.',['Ich musst erst Schnee schippen, sonst wär ich früher da.','schnee'],['Bei dem Regen wollt mein Knie nich vor die Tür.','regen']],
+    eilig:['Kann nich schnacken, die Suppe steht auf dem Herd!','Muss gleich weiter, die Katzen warten!'],karre:['Dafür nehm ich die Karre. Dat Knie, weißte.','Alles mit einmal. So muss dat.'],danke:['Dat sieht gut aus. Danke dir!','Da freut sich meine Frau.','Besser als früher. Aber sag dat nich deinem Opa.']},
+  aenne:{spaet:['Entschuldige, der Teig wollt einfach nich gehen.','Tut mir leid, mir is beinah wat angebrannt.','Bin spät dran. Ich war kurz eingenickt.','Dich hab ich nich vergessen. Nur die Uhr.',['Ich hab gewartet, bis der Regen nachlässt. Mehl mag kein Wasser.','regen']],
+    eilig:['Muss gleich weiter, der Ofen is an!','Schnell, schnell, sonst wird der Stuten dunkel!','Keine Zeit, der Teig geht!'],karre:['Alles auf einen Rutsch, dat mag ich.','Mit der Karre geht et wie von selbst.'],danke:['Ach, wat schön! Danke!','Daraus back ich wat Feines.','Dat riecht ja schon gut!']},
+  jupp:{spaet:['Zu spät? Ich bin nur sehr gründlich gegangen.','Ich wär schneller gewesen. Aber wozu?','Unterwegs stand ne Bank. Da musst ich durch.','Entschuldige. Ich hab auf Rückenwind gewartet.',['Ich hab gewartet, dass einer den Schnee wegräumt.','schnee']],
+    eilig:['Ich hab et eilig. Für meine Verhältnisse.','Schnell jetzt. Also, bald.'],karre:['Einmal laufen reicht.','Die Karre trägt, ich pfeif.'],danke:['Dat rettet mir den Abend.','Besser kann ich et auch nich. Schlechter schon.','Dank dir. Ich geh dann mal langsam.']},
+  marlies:{spaet:[['Tut mir leid für die Verspätung, ich hatte noch Unterricht.','schule'],['Entschuldige, die Kinder hatten noch so viele Fragen.','schule'],['Ich musste erst zwölf Hefte einsammeln.','schule'],['In den Ferien verliere ich jedes Zeitgefühl.','ferien'],'Verzeih, ich wollte nur noch die eine Seite lesen.','Ich bin zu spät. Das kommt ins Klassenbuch.','Entschuldige, ich habe mich beim Zählen verzählt.'],
+    eilig:['Ich muss gleich weiter, die Hefte warten!','Nachgezählt wird heute zu Hause!'],karre:['Mehrere Kisten, eine Fahrt. Gut gerechnet!','Mit Hebel und Rad ist alles leichter.'],danke:['Alles vollzählig. Danke!','Sehr ordentlich gepackt.','Dafür gibt es ein Fleißkärtchen.']},
+  alfons:{spaet:[['Bitte um Nachsicht, die Sitzung wollt kein Ende nehmen.','amt'],['Entschuldige, dat Telefon im Rathaus stand nich still.','amt'],'Entschuldige, ich hab meinen Hut gesucht.','Meine Frau hatte noch wat auf der Liste.','Ich hab unterwegs noch ein Schlagloch gezählt.',['Der Schnee liegt mal wieder, ohne zu fragen.','schnee']],
+    eilig:['Ich muss los, die Frau wartet!','Keine Zeit für ne Rede. Ausnahmsweise.'],karre:['Dat nenn ich ne ordentliche Fuhre.','So spart man Wege. Dat schreib ich auf.'],danke:['Im Namen des Dorfes: danke!','Dat is ordentliche Arbeit.','Da wird meine Frau staunen.']}};
  // Wer seine Kiste holt und Zeit hat, guckt sich vorher noch auf dem Hof um: was jeder am liebsten ansieht, und was dabei steht
  const LIEB={heinz:['feld','kuehe','huehner','beet'],aenne:['ofen','huehner','apfel','kirsche'],jupp:['schweine','trueffel','hundehuette','d_'],marlies:['huehner','brunnen','hasel','beeren'],alfons:['beet','feld','brunnen','d_']};
  const SIEHT={feld:'Guckt, wie deine Felder stehen',beet:'Guckt, wat im Beet wächst',huehner:'Guckt den Hühnern zu',kuehe:'Sagt den Kühen guten Tag',schweine:'Unterhält sich mit den Schweinen',trueffel:'Guckt den Trüffelschweinen bei der Arbeit zu',ofen:'Riecht am Backhaus',muehle:'Guckt sich die Mühle an',apfel:'Guckt nach den Äpfeln',kirsche:'Guckt nach den Kirschen',hasel:'Guckt nach den Haselnüssen',beeren:'Guckt nach den Brombeeren',brunnen:'Guckt in den Brunnen',hundehuette:'Guckt, ob der Hund da ist',lager:'Guckt sich die Scheune an',d_:'Guckt sich deine Deko an'};
  const art=type=>type.slice(0,2)==='d_'?'d_':type;
  const M=new Map();   // gleiche Lage, gleiche Liste: game.js merkt sich je Liste die fertigen Einträge
  function plan(id,c){if(!P[id])return null;if(c.zettel&&c.t!==SCHAUT[id])c={...c,zettel:false};const k=[id,c.t,c.jahr,+!!c.regen,+!!c.zettel,+!!c.stand,+!!c.back,+!!c.linde,+!!c.amt].join();let L=M.get(k);if(!L){L=P[id](c);if(c.regen)L=ohneSchirm(id,L);L=L.map(e=>e.length<5?[...e,0]:e);M.set(k,L)}return L}
- return{plan,tag,NAMEN,KISTE,FEST,LIEB,SIEHT,art,wer:Object.keys(P)}})();
+ return{plan,tag,NAMEN,KISTE,SAGT,FEST,LIEB,SIEHT,art,wer:Object.keys(P)}})();
 
 /* ==== src/world.js ==== */
 /* ===== WORLD: Welt & Licht =====
@@ -8894,7 +8911,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov,H);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -9366,6 +9383,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.gast){gastSchritt(N,dt);return}
  // Gewitter: alle Nachbarn laufen nach Hause
  {const f=GEWITTER.flucht();if(f!==!!N.fl){N.fl=f;N.planT=f?Math.random()*.9:4+Math.random()*4;if(f){N.v1=N.v1||m.vmax;m.vmax=3.3;N.hold=0}else if(N.v1){m.vmax=N.v1;N.v1=0}}}
  N.planT-=dt;if(N.planT<=0){N.planT=CFG.planEvery+Math.random()*1.5;let p=null;try{p=GAME.npcPlan(N.id,t)}catch(e){}if(p)applyPlan(N,N.fl?{...p,act:'zuhause'}:p,false)}
+ {const f=N.plan&&N.plan.tempo||1;if(!N.fl&&f!==(N.tf||1)){m.vmax*=f/(N.tf||1);N.tf=f}}   // eilig oder mit der Schubkarre
  if(N.mode==='gone')return;
  // Wer angesprochen werden soll (Auftrag in der Warteschlange oder offene Karte), bleibt stehen und schaut zur Spielfigur
  N.chk-=dt;if(N.chk<=0){N.chk=.25;let want=false;const q=GAME.queue;if(q)for(let i=0;i<q.length;i++)if(q[i].id===N.pid){want=true;break}
@@ -9385,7 +9403,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.gast){gastSchritt(N,dt);return}
  if(idle&&act!=='sitzen')abstand(m,dt);
  // Deko-Besuch: das Stück angucken und dabei reden. Kiste: am Stapel hochheben (tun.js), danach heimtragen
  if(idle&&N.mode==='idle'&&N.plan&&N.plan.schau&&!(N.hold>0)){const s=N.plan.schau;m.tyaw=Math.atan2(s[0]-m.x,s[1]-m.z);if(act==='gucken'){const g=GAME.sagt&&GAME.sagt();act=g&&g.id===N.id?'plaudern':null}}
- const hebt=act==='kiste';if(hebt)act='heben';
+ const hebt=act==='kiste'||act==='parken'||act==='laden'?act:'';if(hebt)act='heben';
  if(act==='stehen'||act==='gucken')act=null;
  if(N.hold>0&&N.camLook){const c=WORLD.camera.position;H.lookAt=clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-m.yaw),-.9,.9)}
  H.act=HAGEL.an()&&act!=='sitzen'&&!m.moving?'schutz':act;poseHuman(H,dt);if(TUN.nachbar(N.id,H,dt,hebt))N.planT=0;blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
@@ -10066,6 +10084,13 @@ const TUN=(()=>{
   brett(b){brettF(b);b.orb(.12,C.wd,-.13,.1,-.05,1.15,.65,.85,[1.05,.66,.36],14);for(let i=0;i<4;i++)b.boxC(.012,.09,.11,C.rd,.06+i*.035,.075,-.06,0,0,.35,[.98,.62,.58],.004);b.boxC(.13,.075,.09,C.st,-.1,.07,.1,0,.4,0,[1.35,1.1,.42],.01);for(let i=0;i<3;i++)b.orb(.034,C.rd,.09+i*.055,.062,.1-(i%2)*.03,1,1,1,1,9)},
   kaffee(b){brettF(b);b.cyl(.15,.15,.07,C.wd,-.09,.03,0,18,[1.3,.88,.45]);for(let i=0;i<6;i++)b.orb(.03,C.rd,-.09+Math.cos(i*1.05)*.09,.105,Math.sin(i*1.05)*.09,1,.7,1,1,8);b.cyl(.055,.07,.15,C.wh,.15,.03,-.05,14,[.86,.95,1.1]);b.g(new THREE.TorusGeometry(.04,.01,6,12),C.wh,.215,.11,-.05,0,0,0,1,1,1,[.86,.95,1.1]);b.cyl(.042,.034,.055,C.wh,.13,.03,.11,12,1.05);b.cyl(.036,.036,.006,C.dk,.13,.08,.11,12,[.8,.5,.32])},
   fest(b){brettF(b);b.cyl(.12,.1,.05,C.dk,-.13,.03,.02,16,1);for(let i=0;i<8;i++){const a=i*2.4,q=.032*Math.sqrt(i);b.cyl(.04,.04,.02,C.st,-.13+Math.cos(a)*q,.075,.02+Math.sin(a)*q,9,[1.2,.92,.4])}b.orb(.11,C.wd,.1,.06,-.09,1.3,.34,.42,[1.15,.78,.36],12);b.cyl(.075,.05,.075,C.wh,.12,.03,.09,14,1.05);b.cyl(.066,.066,.008,C.rd,.12,.1,.09,14,[1,.3,.28])},
+  // Kiste, auf der Schnee liegen geblieben ist
+  kistes(b){RB.kiste(b);for(const[x,z,r]of[[-.15,.04,.13],[.03,-.05,.15],[.17,.05,.12],[-.02,.09,.11]])b.orb(r,C.wh,x,.3,z,1.2,.42,.95,[1.02,1.03,1.06],12);for(const q of[-1,1])b.boxC(.5,.03,.04,C.wh,0,.3,q*.175,0,0,0,[1.02,1.03,1.06],.014)},
+  // Schubkarre: Ursprung am Boden unter der Mitte der Mulde, vorn (+z) das Rad, hinten die Griffe
+  karre(b){const g=[.62,.92,.6],h=[1.25,1,.74];for(const q of[-1,1]){b.boxC(.055,.055,1.72,C.wd,q*.27,.43,-.24,.06,q*-.07,0,h,.016);b.cylC(.036,.036,.2,C.dk,q*.33,.48,-1.02,PI/2+.06,0,0,10,1.5);b.boxC(.05,.42,.05,C.wd2,q*.27,.2,-.34,.12,0,0,[1.1,.95,.75],.012);b.boxC(.045,.055,.42,C.wd,q*.15,.3,.6,.5,q*-.3,0,h,.012);
+    b.boxC(.045,.2,1.0,C.gn,q*.36,.56,.02,0,0,q*-.2,g,.016);b.boxC(.052,.03,1.02,C.wd,q*.38,.665,.02,0,0,q*-.2,h,.01)}
+   b.boxC(.68,.045,.98,C.gn,0,.465,.02,0,0,0,g,.016);for(const[z,a]of[[.52,.2],[-.48,-.2]])b.boxC(.7,.2,.045,C.gn,0,.56,z,a,0,0,g,.016);b.boxC(.5,.05,.05,C.wd2,0,.12,-.33,0,0,0,1,.01);b.cylC(.028,.028,.3,C.dk,0,.2,.74,0,0,PI/2,8,1.4)},
+  karrerad(b){b.g(new THREE.TorusGeometry(.165,.036,8,22),C.dk,0,0,0,0,PI/2,0,1,1,1,1.05);b.cylC(.05,.05,.09,C.wd2,0,0,0,0,0,PI/2,10,1.2);for(let i=0;i<4;i++)b.boxC(.03,.3,.028,C.wd,0,0,0,i*PI/4,0,0,[1.2,1,.78],.006)},
   zettel(b){b.boxC(.5,.62,.014,C.wh,0,-.24,0,0,0,0,[1,.97,.86],.004);b.orb(.085,C.rd,0,-.14,.008,1,1,.2,1,9);for(let q=0;q<3;q++)b.boxC(q===2?.2:.34,.028,.008,C.wd2,q===2?-.07:0,-.31-q*.075,.009,0,0,0,.9)},
   ei0:b=>eiForm(b,0),ei1:b=>eiForm(b,1),speck:speckForm,
   schippe(b){b.cylC(.026,.03,.2,C.wd2,0,.02,0,0,0,0,8,[1.2,.95,.7]);b.cylC(.012,.012,.12,C.dk,0,-.13,0,0,0,0,6,1.2);const s=new THREE.Shape();s.moveTo(-.065,0);s.lineTo(.065,0);s.lineTo(.06,-.14);s.quadraticCurveTo(0,-.27,-.06,-.14);b.g(new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),C.sn,0,-.17,-.006,0,0,0,1,1,1,[.82,.88,.95])},
@@ -10081,7 +10106,7 @@ const TUN=(()=>{
   pfanneF=b=>{b.cyl(.235,.2,.055,C.dk,0,0,0,24,[1.1,1.05,1.05]);b.g(new THREE.TorusGeometry(.232,.012,6,28),C.dk,0,.056,0,PI/2,0,0,1,1,1,1.6);b.cyl(.215,.215,.008,C.dk,0,.04,0,22,.7);b.boxC(.17,.022,.05,C.dk,.3,.055,0,0,0,.12,1.5,.01)},
   brettF=b=>b.box(.56,.03,.36,C.wh,0,0,0,0,[.7,.5,.31],.012);
  // rq(art, nr): Netz holen, beim ersten Mal bauen
- function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
+ function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
  function stell(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const m=rq(n,i);m.visible=s>.01;m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(s);return m}
  const weg_=(n,von=0,bis=9)=>{for(let i=von;i<bis;i++){const m=RQ[n+i];if(m)m.visible=false}};
  function allesWeg(){for(const k in RQ)if(RQ[k].isMesh)RQ[k].visible=false}
@@ -10334,20 +10359,42 @@ const TUN=(()=>{
   if(KI){KI.t-=dt;const m=RQ.kiste0;if(!m||KI.t<=0||WORLD.area!=='hof'){KI=null;if(m)m.visible=false}else{const g=cl(KI.t/.25,0,1);if(!KI.mit){m.position.set(KI.x,.01,KI.z);if(KI.t<.25&&!KI.f){KI.f=1;laut('plop');wolke(KI.x,.2,KI.z,6,F.gold,.05,.8,1,.7)}}m.scale.setScalar(Math.max(.01,g))}}}
  // Milchbank neben dem Brett: wird je Jahreszeit und Stufe des Brettes neu gebaut. kiste1 bis kiste6 sind die Plätze, kiste7 trägt der Nachbar. Fällt eine weg, rutscht die darüber nach
  const PH={},BM={m:null,key:''};let NB=null;
- function milchbank(){if(!GAME.admin||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,8)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
+ function milchbank(){if(!GAME.admin||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
   const st=cl((GAME.view('brett')||{}).stars||1,1,5),key=K.SEA+st;if(BM.key!==key){BM.key=key;const b=new K.Bd();MILCHBANK.bau(b,{C,THREE,SEA:K.SEA},st);const g=b.geo();if(BM.m){WORLD.scene.remove(BM.m);BM.m.geometry.dispose()}const m=BM.m=new THREE.Mesh(g,K.W.mats.world);m.name='milchbank';m.castShadow=m.receiveShadow=true;m.raycast=()=>{};m.position.set(o.x+MILCHBANK.X,0,o.z+MILCHBANK.Z);m.updateMatrixWorld(true);WORLD.scene.add(m);WORLD.festDazu(m,'hof')}BM.m.visible=true;
-  const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);continue}
-   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;PH[k.id]=y;stell('kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p])}
-  if(NB&&--NB.f<0){NB=null;weg_('kiste',7,8)}}
- // Nachbar holt seine Kiste: bücken, greifen, hochheben, zur Spielfigur nicken, heimtragen. Gibt true zurück, wenn er losgehen kann
- function hebPose(t,w,ov){const gu=NB&&(TAGE.KISTE[NB.id]||{}).guck||0;if(gu&&NB.t0>=0){const b=berg(1.75,2,2+gu-.2,2+gu,t);ov[NP]+=.42*b*w;ov[NY]+=.16*Math.sin(t*5)*b*w;if(t>2+gu)t-=gu;else if(t>1.65)t=1.65}const k=berg(.25,.75,.9,1.45,t)*(NB?1-.8*cl(NB.y/.75,0,1):1);knie(ov,k,w);ov[TP]+=.5*k*w;ov[NP]+=(.12*k+.28*berg(1.7,1.9,1.95,2.15,t)+.2*berg(2.1,2.25,2.3,2.5,t))*w}
+  const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);weg_('kistes',p+1,p+2);continue}
+   const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;const sn=GAME.kisteSchnee(k);weg_(sn?'kiste':'kistes',p+1,p+2);PH[k.id]=y;stell(sn?'kistes':'kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p])}
+  if(NB&&--NB.f<0){NB=null;weg_('kiste',7,14);weg_('karre',0,1);weg_('karrerad',0,1)}}
+ // Nachbar holt seine Kiste: einen Schritt vor, sich mit geradem Blick hinüberlehnen, zufassen, mit etwas Schwung vor den Bauch heben, kurz zur Spielfigur nicken, heimtragen.
+ // Mehrere Kisten: Karre abstellen, eine nach der anderen aufladen, an die Griffe, losschieben. NB: t = Zeit seit der Ankunft an der Stelle (im Tempo der Figur), y = Höhe der Kiste
+ function hebPose(t,w,ov,H){const fuss=(k,s)=>{ov[LLP]+=.36*k*s*w;ov[LRP]-=.3*k*s*w};if(!NB||NB.H!==H){const k=berg(.25,.75,.9,1.45,t);knie(ov,k,w);ov[TP]+=.5*k*w;ov[NP]+=.12*k*w;return}
+  t=NB.t;if(NB.act==='laden'){const a=berg(.02,.42,.6,1,t);fuss(a,1);ov[TP]+=.4*a*w;ov[HY]-=.07*a*w;ov[NP]-=.08*a*w;return}if(NB.act==='parken'){const a=berg(0,.28,.45,.85,t);ov[TP]+=.2*a*w;ov[HY]-=.05*a*w;ov[NP]-=.1*a*w;return}
+  const gu=(TAGE.KISTE[NB.id]||{}).guck||0;if(gu&&NB.g){const b=berg(1.75,2,2+gu-.2,2+gu,t);ov[NP]+=.42*b*w;ov[NY]+=.16*Math.sin(t*5)*b*w;if(t>2+gu)t-=gu;else if(t>1.65)t=1.65}
+  const tief=cl((.82-NB.y)/.3,0,1),a=berg(.12,.62,.92,1.42,t),z=berg(.86,.98,1.02,1.24,t),r=berg(1.02,1.34,1.5,1.95,t);fuss(a,1);ov[TP]+=((.24+.2*tief)*a+.05*z-.14*r)*w;ov[HY]-=((.045+.055*tief)*a+.03*z)*w;ov[HZ]+=.05*a*w;ov[NP]+=(-.1*a+.28*berg(1.7,1.9,1.95,2.15,t)+.2*berg(2.1,2.25,2.3,2.5,t))*w}
  const eng=a=>Math.atan2(Math.sin(a),Math.cos(a)),gleich=a=>{a=eng(a);return a>PI/2?a-PI:a<-PI/2?a+PI:a};   // Kiste von vorn wie von hinten gleich
- function nachbar(id,H,dt,hebt){const A=GAME.abholer&&GAME.abholer();if(!A||A.id!==id||!H.grp.visible||H.m.area!=='hof')return false;const m=H.m;
-  if(hebt&&A.ph==='komm'){if(!NB||NB.id!==id){const L=GAME.kisten(),k=L.find(q=>q.id===A.kid);if(!k)return false;const p=Math.max(...L.filter(q=>q.p%3===k.p%3).map(q=>q.p)),q=GAME.kistenOrt(p);NB={id,f:2,x:q.x,y:q.y,z:q.z,sx:q.sx,sz:q.sz,g:0};H.actT=0}
-   NB.f=2;K.wach(40);const e=Math.min(1,dt*5);m.x+=(NB.sx-m.x)*e;m.z+=(NB.sz-m.z)*e;H.grp.updateMatrixWorld(true);const t=H.actT;lfFass(H,[NB.x,NB.y,NB.z],0,sst(.45,.8,t));if(t<.88)return false;NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
-  if(!A.oben)return false;if(!NB||NB.id!==id)NB={id,f:2,g:1,t0:-9};NB.f=2;K.wach(40);
-  H.grp.updateMatrixWorld(true);const vo=lfHalt(H,.56,.76+.02*Math.sin(H.ph*2)*H.walkW),u=NB.g?1:sst(0,.6,H.actT-NB.t0),p=NB.g?vo:[mix(NB.x,vo[0],u),mix(NB.y,vo[1],u)+.12*Math.sin(u*PI),mix(NB.z,vo[2],u)],ry=gleich(m.yaw)*u;stell('kiste',7,p[0],p[1],p[2],ry);lfFass(H,p,ry,1);
-  if(A.ph==='hoch'){const z=H.actT-NB.t0;const gu=(TAGE.KISTE[id]||{}).guck||0;if(z>.7){NB.g=1;const a=I.AV.H.m;if(z>.7+gu&&a.area==='hof'&&Math.hypot(a.x-m.x,a.z-m.z)<14)m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}if(z>1.75+((TAGE.KISTE[id]||{}).guck||0)){GAME.kisteHeim(id);return true}}else NB.g=1;return false}
+ // Schubkarre: an den Händen oder abgestellt. Gekippt wird um das Rad, die Kisten auf ihr machen alles mit
+ const KW=new THREE.Vector3(),LAD=[[0,.2],[0,-.18]];
+ function karre(A,H,dt,frei){const m=H.m,o=GAME.karreOrt(),n=NB,ab=A.steht;let x=o.x,z=o.z,ry=-PI/2;if(!ab){x=m.x+Math.sin(m.yaw)*1.12;z=m.z+Math.cos(m.yaw)*1.12;ry=m.yaw}
+  if(n.kx==null||!ab){if(n.kx!=null)n.dreh=(n.dreh||0)+Math.hypot(x-n.kx,z-n.kz)/.2;n.kx=x;n.kz=z;n.ky=ry}else{const e=Math.min(1,dt*9);n.kx+=(x-n.kx)*e;n.kz+=(z-n.kz)*e;n.ky+=eng(ry-n.ky)*e}
+  n.kipp=damp(n.kipp||0,ab||frei?0:.075,8,dt);const r=.012*Math.sin(H.ph*2)*H.walkW,g=stell('karre',0,n.kx,.74*n.kipp,n.kz,n.ky,n.kipp+r*.4,r);g.updateMatrixWorld(true);
+  g.localToWorld(KW.set(0,.2,.74));const q=stell('karrerad',0,KW.x,.2,KW.z,n.ky,n.dreh||0);q.updateMatrixWorld(true);
+  for(let i=0;i<4;i++){if(i>=A.drauf){weg_('kiste',10+i,11+i);continue}const p=LAD[i%2];g.localToWorld(KW.set(p[0],.49+(i>1?.3:0),p[1]));stell('kiste',10+i,KW.x,KW.y,KW.z,n.ky+[.03,-.04,-.05,.04][i],n.kipp)}
+  const w=!ab?1:n.act==='parken'?sst(.1,.45,n.t):0;if(w>0){H.grp.updateMatrixWorld(true);for(const s of[1,-1]){g.localToWorld(KW.set(-s*.33,.5,-1.02));greif(H,s,KW.x,KW.y,KW.z,w)}}}
+ // act = kiste, parken oder laden, sobald er an der Stelle steht. Gibt true zurück, wenn es weitergeht (neues Ziel)
+ function nachbar(id,H,dt,act){const A=GAME.abholer&&GAME.abholer();if(!A||A.id!==id||!H.grp.visible||H.m.area!=='hof'||A.ph==='deko'||A.ph==='hol')return false;const m=H.m,X=TAGE.KISTE[id]||{},gu=X.guck||0;
+  if(!NB||NB.id!==id)NB={id,H,g:0,t:0,key:'',y:.5,x:0,z:0,act:''};NB.f=2;NB.act=act;K.wach(40);const key=act?act+A.ph.replace('hoch','komm')+A.drauf:'';if(key!==NB.key){NB.key=key;NB.t=0;if(act)NB.sagt=0}NB.t+=dt*(X.tempo||1);const t=NB.t,naeher=(x,z)=>{const e=Math.min(1,dt*5);m.x+=(x-m.x)*e;m.z+=(z-m.z)*e},du=()=>{const a=I.AV.H.m;return a.area==='hof'&&Math.hypot(a.x-m.x,a.z-m.z)<14?a:null};
+  if(A.karre){const o=GAME.karreOrt();if(act==='parken')naeher(o.hx,o.hz);karre(A,H,dt,act==='parken'&&A.ph==='park');
+   if(act==='parken'){if(A.ph==='park'&&t>.75){laut('plop');GAME.kistePark(id);return true}if(A.ph==='greif'){if(!NB.sagt){NB.sagt=1;const a=du();if(a&&GAME.kisteSagt(id))NB.sagt=2}if(t>(NB.sagt===2?2.6:.7)){GAME.kisteHeim(id);return true}}}}
+  if(act==='kiste'&&A.ph==='komm'){const k=GAME.kisten().find(q=>q.id===A.kid);if(!k)return false;const p=Math.max(...GAME.kisten().filter(q=>q.p%3===k.p%3).map(q=>q.p)),q=GAME.kistenOrt(p);NB.x=q.x;NB.y=q.y;NB.z=q.z;NB.g=0;naeher(q.sx,q.sz);
+   H.grp.updateMatrixWorld(true);lfFass(H,[q.x,q.y,q.z],0,sst(.4,.82,t));if(t<.9)return false;const o=GAME.kisten().find(e=>e.p===p);if(o&&GAME.kisteSchnee(o))wolke(q.x,q.y+.35,q.z,12,F.milch,.045,.7,1,.7);NB.t0=t;laut('rupf');GAME.kisteHoch(id)}
+  if(!A.oben){weg_('kiste',7,8);return false}
+  H.grp.updateMatrixWorld(true);const vo=lfHalt(H,.54,.78+.02*Math.sin(H.ph*2)*H.walkW),hoch=A.ph==='hoch'&&!NB.g;let u=hoch?sst(0,.62,t-NB.t0):1,p=u<1?[mix(NB.x,vo[0],u),mix(NB.y,vo[1],u)+.13*Math.sin(u*PI),mix(NB.z,vo[2],u)]:vo,ry=gleich(m.yaw)*u;
+  if(act==='laden'){const o=GAME.karreOrt();naeher(A.plan.x,o.lz);const i=A.drauf,v=sst(.08,.5,t),L=LAD[i%2],zx=o.x-L[1],zy=.49+(i>1?.3:0);p=[mix(vo[0],zx,v),mix(vo[1],zy,v)+.14*Math.sin(v*PI),mix(vo[2],o.z,v)];ry=mix(gleich(m.yaw),gleich(-PI/2),v);
+   if(t>.55){laut('plop');weg_('kiste',7,8);GAME.kisteLad(id);return true}}
+  stell('kiste',7,p[0],p[1],p[2],ry);lfFass(H,p,ry,1);
+  if(A.ph==='hoch'){const z=t-NB.t0;if(z>.7)NB.g=1;if(A.karre){if(z>.75+(A.drauf?0:gu)){GAME.kisteTrag(id);return true}return false}
+   if(z>.7+gu){const a=du();if(a){if(!NB.sagt)NB.sagt=GAME.kisteSagt(id)?2:1;const c=WORLD.camera.position,d=Math.atan2(a.x-m.x,a.z-m.z);m.tyaw=NB.sagt===2?d+cl(eng(Math.atan2(c.x-m.x,c.z-m.z)-d),-1.2,1.2):d}}   // wer spricht, zeigt auch dem Spieler sein Gesicht
+   if(z>(A.eil?1:1.75)+gu+(NB.sagt===2?1.6:0)){GAME.kisteHeim(id);return true}}
+  return false}
  CORE.on('geliefert',e=>{LW={slot:e.slot,kiste:e.kiste,auf:uhr+.12,ende:uhr+40}});
 
 /* ---------- BACKHAUS (am 24.12.2026 abgenommen, in allen Versionen) ----------
@@ -12316,11 +12363,14 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  /* ---------- AUSBAU ---------- */
  // Erst benutzen, dann ausbauen: was je Gebäude gezählt wird (Zähler läuft immer mit, auch vor dem Einschalten)
  const NUTZ={feld:['Geerntet'],huehner:['Eier gesammelt','ei'],kuehe:['Gemolken','milch'],schweine:['Speck geholt','speck'],trueffel:['Trüffel gesucht','trueffel'],angel:['Geangelt','fisch'],ofen:['Gebacken','brot'],muehle:['Futter gemahlen','huehnerfutter'],brett:['Aufträge geliefert','auftrag'],stand:['Waren verkauft','taler']};
+ // Testhof (Bastian, 25.12.2026, zum Ausprobieren): Ab Stufe 3 darf ein Gebäude dem Kotten höchstens eine Stufe voraus sein. Das ersetzt dort das Level, damit es nie mehr als zwei Bedingungen sind.
+ // Die Scheune hat zehn eigene Stufen, das Trüffelgehege kommt erst nach dem fertigen Kotten: Für beide gilt weiter das Level
+ const kottenFuer=(o,st)=>ADMIN&&st>2&&!['haus','lager','trueffel'].includes(o.type)&&S.obj.haus?st-1:0;
  const nutzN=(o,s)=>o.type==='brett'?S.stats.auftrag||0:o.type==='stand'?S.stats.waren||0:s.n||0;
  function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;
-  if(DATA.ausbauNeu&&!s.up){const u=S.tut&&!ADMIN?{...T.up[s.stars-1],...DATA.tutAusbau}:T.up[s.stars-1],n=nutzN(o,s),N=NUTZ[o.type]||['Benutzt','hand'],reqs=ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],da=n>=(u.n||0),mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
+  if(DATA.ausbauNeu&&!s.up){const u=S.tut&&!ADMIN?{...T.up[s.stars-1],...DATA.tutAusbau}:T.up[s.stars-1],n=nutzN(o,s),N=NUTZ[o.type]||['Benutzt','hand'],kt=kottenFuer(o,s.stars+1),kd=!kt||S.obj.haus.stars>=kt,reqs=kt?[{label:'Kotten auf Stufe '+kt,done:kd,ort:'haus'}]:ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],da=n>=(u.n||0),mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=kt?kd:ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
    return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit,cost:u.taler,items:{...u.items},effect:u.eff,reqs,nutz:u.n?{text:N[0],icon:N[1]||itemOf(o)||'hand',have:Math.min(n,u.n),need:u.n,done:da}:null,kosten:true,can:lv&&da&&mat&&tal,
-    why:!lv?'Ab Level '+u.lv:!da?`Erst noch benutzen: ${N[0]} ${n} von ${u.n}`:!mat?'Dir fehlt noch Baustoff':!tal?`Dir fehlen ${u.taler-S.coins} Taler`:null}}
+    why:!lv?(kt?'Erst den Kotten auf Stufe '+kt+' ausbauen':'Ab Level '+u.lv):!da?`Erst noch benutzen: ${N[0]} ${n} von ${u.n}`:!mat?'Dir fehlt noch Baustoff':!tal?`Dir fehlen ${u.taler-S.coins} Taler`:null}}
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
   reqs.push({label:'Level '+u.lv,done:S.lv>=u.lv});
   if(u.n)reqs.push({label:`${u.n}-mal ${T.done} (${Math.min(s.n,u.n)}/${u.n})`,done:s.n>=u.n});
@@ -12458,7 +12508,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Schneemann: Beim ersten Wechsel der Jahreszeit erklärt eine kurze Meldung, was mit ihm passiert
  function schneeWort(t){const w=CORE.time(t).season==='winter'?1:0,da=OBJS.some(o=>o.key==='d_schneemann'),M=S.schneeM||(S.schneeM={});if(!da){M.w=null;return}if(M.w==null){M.w=w;return}if(M.w===w)return;M.w=w;if(M['s'+w])return;M['s'+w]=1;
   toast(w?'Es ist Winter: Aus dem Strohmann ist wieder ein Schneemann geworden.':'Der Schneemann ist geschmolzen. Mit Hut und Schal steht dort jetzt ein Strohmann.');markDirty()}
- const sagt=()=>DG&&DG.da?{id:DG.id,text:DG.text}:null;
+ const sagt=()=>DG&&DG.da?{id:DG.id,text:DG.text}:AB&&AB.sag&&now()<AB.sag.bis?{id:AB.id,text:AB.sag.text}:null;
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
   if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
   if(G.queue.some(j=>j.id===id))return{ok:false,msg:'Warte kurz – dort wird gerade gearbeitet.'};
@@ -12513,44 +12563,70 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{
   if(!r||!r.from){const sec=Math.max(0,((r&&r.wait)||t)-t)/1000;return{id:'w'+i,slot:i,wait:true,gem:sec>1&&!S.tut?gemZeit(sec):0,in:Math.ceil(sec),text:sec>0?'Ein neuer Auftrag in '+fmt(sec):'Gleich kommt ein neuer Auftrag'}}
   const n=NPC(r.from),its=Object.keys(r.items).map(k=>({item:k,name:I(k).name,need:r.items[k],have:have(k),ok:have(k)>=r.items[k]}));
-  return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,mehr:schneeTaler(r),xp:r.xp,vertrauen:r.hearts,hearts:r.hearts,gold:!!r.gold,gems:r.gems||0,zeug:r.zeug||null,zeugN:r.zeugN||1,can:its.every(x=>x.ok)}})}
+  return{id:r.id,slot:i,wait:false,from:r.from,who:n.name,family:n.family,note:r.note,items:its,coins:r.coins,mehr:schneeTaler(r),xp:r.xp,gold:!!r.gold,gems:r.gems||0,zeug:r.zeug||null,zeugN:r.zeugN||1,can:its.every(x=>x.ok)}})}
  function deliver(oid){if(!S)return{ok:false};const i=S.orders.findIndex(r=>r&&r.id===oid);if(i<0)return{ok:false,msg:'Diesen Auftrag gibt es nicht mehr.'};
   const r=S.orders[i],m=missing(r.items);if(m){const msg='Dir fehlen noch '+list(m)+'.';toast(msg);return{ok:false,msg}}
-  const mehr=schneeTaler(r);if(mehr)r.coins+=mehr;take(r.items);S.coins+=r.coins;const n=NPC(r.from);
+  const mehr=schneeTaler(r);if(mehr)r.coins+=mehr;take(r.items);S.coins+=r.coins;
   S.orders[i]={slot:i,wait:now()};
   float('brett','+'+r.coins,'taler');if(!r.gold)S.gz=(S.gz||0)+1;if(r.zeug){if(DATA.items[r.zeug])give({[r.zeug]:r.zeugN||1});else zeugDazu(r.zeug,r.zeugN||1);const b=OBJ.brett;emit('float',{x:b.x+.9,y:2.6,z:b.z,text:'+'+(r.zeugN||1),icon:r.zeug})}if(r.gold)count('gold',1);if(r.gems){gems();S.gems+=r.gems;emit('gems')}
-  toast(`${n.name} freut sich: +${r.hearts} Vertrauen`);
-  count('auftrag',1);emit('inv');emit('coins');emit('orders');addPts(r.from,r.hearts);addXp(r.xp,'brett');ordersTick(now(),false);
-  const kiste=kisteNeu(r);emit('geliefert',{slot:i,kiste:kiste&&kiste.id});refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp,vertrauen:r.hearts,hearts:r.hearts}}
+  count('auftrag',1);emit('inv');emit('coins');emit('orders');addXp(r.xp,'brett');ordersTick(now(),false);
+  const kiste=kisteNeu(r);emit('geliefert',{slot:i,kiste:kiste&&kiste.id});refresh('brett',false);markDirty();save();return{ok:true,coins:r.coins,xp:r.xp}}   // Aufträge geben kein Vertrauen mehr, bis das Thema dran ist (Bastian, 25.12.2026)
  /* ---------- KISTEN ABHOLEN (Testhof, seit 25.12.2026) ----------
     Eine gelieferte Kiste steht auf der Milchbank neben dem Brett (milchbank.js), bis der Nachbar sie selbst abholt. Bezahlt ist sie schon beim Liefern.
-    Mancher kommt bald, mancher erst Stunden später (auf). Wer Zeit hat, guckt sich vorher noch auf dem Hof um (ph: bummel).
-    S.kisten: {id, from, p = Platz 0 bis 5 (erst drei nebeneinander, dann drei darauf), auf = frühestens abholen}. AB = wer gerade abholt (ph: deko, bummel, komm, hoch, weg). Auftritt: tun.js */
- const KPL=6;let AB=null,abNext=0,abAlt=false;
+    Mancher kommt bald, mancher erst nach ein paar Minuten (auf). Jeder Besuch ist anders: eilig und gleich wieder weg, geradewegs hin und zurück, erst noch gucken (ph: bummel),
+    kurz ausruhen, auf seinen Zettel sehen oder mit der Kiste im Arm noch eine Runde drehen. Wer mehrere Kisten hat, kommt mit der Schubkarre und nimmt sie alle mit.
+    S.kisten: {id, from, p = Platz 0 bis 5 (erst drei nebeneinander, dann drei darauf), seit = geliefert, auf = frühestens abholen}. AB = wer gerade abholt.
+    ph ohne Karre: deko, bummel, komm, hoch, (bummel mit Kiste,) weg. Mit Karre: hol (geht sie holen), park, dann je Kiste komm, hoch, trag, zuletzt greif, weg. Auftritt: tun.js */
+ const KPL=6,FUHRE=4;let AB=null,abNext=0,abAlt=false;
  const kistenAn=()=>ADMIN&&okState(OBJ.brett);
- function kisteNeu(r){if(!kistenAn())return null;const L=S.kisten||(S.kisten=[]);let p=0;while(p<KPL&&L.some(k=>k.p===p))p++;if(p>=KPL)return null;const W=(TAGE.KISTE[r.from]||{warte:[40,90]}).warte,k={id:r.id,from:r.from,p,auf:now()+(W[0]+Math.random()*(W[1]-W[0])+(Math.random()<.55?120+Math.random()*600:0))*1000};L.push(k);if(L.length>3){let i=0;for(const q of L)q.auf=Math.min(q.auf,now()+(30+25*i++)*1000)}return k}   // wird es voll, kommen alle bald
+ function kisteNeu(r){if(!kistenAn())return null;const L=S.kisten||(S.kisten=[]);let p=0;while(p<KPL&&L.some(k=>k.p===p))p++;if(p>=KPL)return null;const t=now(),W=(TAGE.KISTE[r.from]||{warte:[40,90]}).warte,k={id:r.id,from:r.from,p,seit:t,auf:t+(W[0]+Math.random()*(W[1]-W[0])+(Math.random()<.5?45+Math.random()*165:0))*1000};L.push(k);if(L.length>3){let i=0;for(const q of L)q.auf=Math.min(q.auf,t+(25+15*i++)*1000)}return k}   // höchstens knapp sechs echte Minuten; wird es voll, kommen alle bald
  // Was über der Kiste stand, rutscht nach
  function kisteWeg(kid){const L=S&&S.kisten,i=L?L.findIndex(k=>k.id===kid):-1;if(i<0)return;const[k]=L.splice(i,1);for(const q of L)if(q.p%3===k.p%3&&q.p>k.p)q.p-=3;markDirty()}
  const kistenOrt=p=>{const o=OBJ.brett,M=MILCHBANK,x=o.x+M.X+(p%3-1)*M.REIHE,z=o.z+M.Z+.05;return{x,y:M.DECK+(p/3|0)*.3,z,sx:x+(p%3?.6:-.6),sz:z+.62}};   // Mitte der Kiste und wo man davor steht
+ const karreOrt=()=>{const o=OBJ.brett,x=o.x+MILCHBANK.X+.3,z=o.z+MILCHBANK.Z+2.05;return{x,z,hx:x+1.12,hz:z,lz:z-.78}};   // Mitte der abgestellten Karre, Platz an den Griffen, Platz zum Beladen
+ // Schnee bleibt auf den Kisten liegen: wenn es schneit nach einer Minute, sonst im Winter nach vier
+ const kisteSchnee=k=>CORE.time().season==='winter'&&now()-(k.seit||0)>(CORE.wetter==='schnee'?6e4:24e4);
+ const abPlan=(x,z,face,act,label,schau,mehr)=>({area:'hof',x:r1(x),z:r1(z),face,act,label,schau,spot:null,from:0,tempo:AB.karre?.92:AB.eil?1.4:1,...mehr});
+ const abWeg=(label,mehr)=>{const id=AB.id,n=NPC(id),d=LAYOUT.spots['tuer_'+id]||LAYOUT.spots[n&&n.home]||LAYOUT.spots.west;return abPlan(d.x,d.z,0,'weg',label,null,{drin:0,...mehr})};
  function abholTick(t){const L=S.kisten;if(!L||!kistenAn())return;if(!abAlt){abAlt=true;for(const k of L.slice())if(t-k.auf>6e5)kisteWeg(k.id)}   // lange weg gewesen: längst abgeholt
-  if(AB){if(sOpen)AB.bis=Math.max(AB.bis,t+60000);const k=L.find(q=>q.id===AB.kid);
-   if(AB.ph==='deko'){if(!DG||DG.id!==AB.id)abKomm(k,t);return}
-   if(AB.ph==='bummel'){const q=npcXZ(AB.id);if(!AB.da&&q&&Math.hypot(q[0]-AB.plan.x,q[1]-AB.plan.z)<1.6){AB.da=1;AB.bis=t+(9+Math.random()*9)*1000}if(!k||t>AB.bis){if(k&&AB.noch-->0&&bummel(t))return;abKomm(k,t)}return}
-   if(AB.ph==='weg'){const q=CHARS.npcPos&&CHARS.npcPos(AB.id);if(AB.oben&&(!q||q.area&&q.area!=='hof')){AB.oben=0;AB.bis=Math.min(AB.bis,t+15000)}if(t>AB.bis){AB=null;abNext=t+20000}return}   // zu Hause abgestellt, erst danach wieder der normale Tag
-   if(AB.ph==='hoch'){if(t>AB.bis)kisteHeim(AB.id);return}
-   if(!k||t>AB.bis){if(k){k.auf=t+90000;if((k.v=(k.v||0)+1)>3)kisteWeg(k.id)}AB=null;abNext=t+20000}return}
+  if(AB){if(sOpen)AB.bis=Math.max(AB.bis,t+60000);const k=L.find(q=>q.id===AB.kid),P=AB.ph;
+   if(P==='deko'){if(!DG||DG.id!==AB.id)abKomm(k,t);return}
+   if(P==='hol'){const q=CHARS.npcPos&&CHARS.npcPos(AB.id);if(!q||q.area&&q.area!=='hof'||t>AB.bis){if(q)AB.karre=0;AB.karre?abPark(t):abKomm(k,t)}return}
+   if(P==='bummel'){const q=npcXZ(AB.id);if(!AB.da&&q&&Math.hypot(q[0]-AB.plan.x,q[1]-AB.plan.z)<1.6){AB.da=1;AB.bis=t+(AB.plan.ruht?5+Math.random()*5:9+Math.random()*9)*1000}if(!k&&!AB.oben||t>AB.bis){if(AB.oben){kisteHeim(AB.id);return}if(k&&AB.noch-->0&&bummel(t))return;abKomm(k,t)}return}
+   if(P==='weg'){const q=CHARS.npcPos&&CHARS.npcPos(AB.id);if((AB.oben||AB.karre)&&(!q||q.area&&q.area!=='hof')){AB.oben=AB.karre=0;AB.bis=Math.min(AB.bis,t+15000)}if(t>AB.bis){AB=null;abNext=t+15000}return}   // zu Hause abgestellt, erst danach wieder der normale Tag
+   if(P==='hoch'||P==='trag'||P==='greif'){if(t>AB.bis)kisteHeim(AB.id);return}
+   if(!k||t>AB.bis){if(k){k.auf=t+90000;if((k.v=(k.v||0)+1)>3)kisteWeg(k.id)}if(AB.drauf)kisteHeim(AB.id);else{AB=null;abNext=t+15000}}return}
   const h=CORE.time(t).h;if(t<abNext||h<7||h>=20||sOpen||G.warten)return;
   const k=L.find(q=>(q.auf<t||aufHof(q.from,t)&&q.auf-t<9e4)&&S.npc[q.from]&&kennt(q.from)&&!(DG&&DG.id===q.from)&&!TAGE.FEST.test((npcPlan(q.from,t)||{}).label||''));if(!k)return;
-  AB={id:k.from,kid:k.id,ph:'komm'};if(dgNext&&t>=dgNext)dekoGast(t,null,k.from);if(DG&&DG.id===k.from){AB.ph='deko';return}
-  AB.war=[];AB.noch=Math.random()<.4?1:0;if(h<19&&Math.random()<.5&&bummel(t))return;abKomm(k,t)}
- // Ein Stück über den Hof: am liebsten zu dem, was ihn interessiert, höchstens 24 m vom Brett weg
- function bummel(t){const b=OBJ.brett,L=OBJS.filter(o=>o.area==='hof'&&okState(o)&&TAGE.SIEHT[TAGE.art(o.type)]&&!AB.war.includes(TAGE.art(o.type))&&Math.hypot(o.x-b.x,o.z-b.z)<24),G=TAGE.LIEB[AB.id]||[],l=L.filter(o=>G.includes(TAGE.art(o.type))),A=l.length&&Math.random()<.75?l:L,o=A[Math.floor(Math.random()*A.length)];if(!o)return false;
-  const F=footOf(o.type,o.rot||0),w=o.w||F.w,d=o.d||F.d,s=o.x>b.x?-1:1,x=r1(o.x+s*Math.min(1.4,w/2)),z=r1(o.z+d/2+.9);AB.war.push(TAGE.art(o.type));AB.ph='bummel';AB.da=0;AB.bis=t+60000;AB.plan={area:'hof',x,z,face:Math.atan2(o.x-x,o.z-z),act:'gucken',schau:[o.x,o.z],label:TAGE.SIEHT[TAGE.art(o.type)],spot:null,from:0};return true}
- function abKomm(k,t){if(!k){AB=null;return}const q=kistenOrt(Math.max(...S.kisten.filter(e=>e.p%3===k.p%3).map(e=>e.p)));   // die Kisten sehen gleich aus: genommen wird die oberste im Stapel
-  AB.ph='komm';AB.bis=t+150000;AB.plan={area:'hof',x:r1(q.sx),z:r1(q.sz),face:Math.atan2(q.x-q.sx,q.z-q.sz),act:'kiste',schau:[q.x,q.z],label:(TAGE.KISTE[AB.id]||{text:'Holt die bestellte Kiste ab'}).text,spot:null,from:0}}
- // Von tun.js gemeldet: Kiste ist in den Händen, danach geht es nach Hause
- function kisteHoch(id){if(!AB||AB.id!==id||AB.ph!=='komm')return;kisteWeg(AB.kid);AB.ph='hoch';AB.bis=now()+8000;AB.oben=1}
- function kisteHeim(id){if(!AB||AB.id!==id)return;const n=NPC(id),d=LAYOUT.spots['tuer_'+id]||LAYOUT.spots[n&&n.home]||LAYOUT.spots.west;AB.ph='weg';AB.bis=now()+180000;AB.plan={area:'hof',x:d.x,z:d.z,face:0,act:'weg',label:'Bringt die Kiste nach Hause',drin:0,spot:null,from:0}}
+  const mein=L.filter(q=>q.from===k.from),K=TAGE.KISTE[k.from]||{},alt=Math.min(...mein.map(q=>q.seit||t));AB={id:k.from,kid:k.id,ph:'komm',war:[],spaet:t-alt>21e4,eil:Math.random()<(K.eile||0),l:mein.slice(0,FUHRE).map(q=>q.id),karre:mein.length>1?1:0,drauf:0,noch:0};
+  if(AB.karre){if(aufHof(k.from,t)&&CHARS.npcPos&&CHARS.npcPos(k.from)){AB.ph='hol';AB.bis=t+90000;AB.plan=abWeg('Holt erst noch seine Schubkarre'.replace('seine',(NPC(k.from)||{}).frau||/^(aenne|marlies)$/.test(k.from)?'ihre':'seine'))}else abPark(t);return}
+  if(AB.eil){abKomm(k,t);return}
+  if(dgNext&&t>=dgNext&&Math.random()<.5)dekoGast(t,null,k.from);if(DG&&DG.id===k.from){AB.ph='deko';return}
+  AB.noch=Math.random()<.3?1:0;if(h<19&&Math.random()<.5&&bummel(t))return;abKomm(k,t)}
+ // Ein Stück über den Hof: am liebsten zu dem, was ihn interessiert, höchstens 24 m vom Brett weg. Manchmal auch nur zum eigenen Zettel oder kurz gar nichts tun
+ function bummel(t){const b=OBJ.brett,w0=Math.random(),los=(x,z,face,act,schau,label,mehr)=>{AB.ph='bummel';AB.da=0;AB.bis=t+60000;AB.plan=abPlan(x,z,face,act,label,schau,mehr);return true};
+  if(!AB.oben&&w0<.2&&!AB.war.includes('zettel')&&S.orders.some(r=>r&&r.from===AB.id)){AB.war.push('zettel');const q=LAYOUT.spots.brett.plaetze[1];return los(q[0],q[1],q[2],'lesen',null,'Sieht nach dem nächsten Zettel',{ruht:1})}
+  if(w0>.8&&!AB.war.includes('ruhe')){AB.war.push('ruhe');const x=b.x+MILCHBANK.X+2.4+Math.random()*1.4,z=b.z+3+Math.random()*1.5;return los(x,z,Math.random()*1.6-.8,'gucken',null,AB.oben?'Steht noch ein bisschen in der Gegend':'Tut einen Moment lang gar nix',{ruht:1})}
+  const L=OBJS.filter(o=>o.area==='hof'&&okState(o)&&TAGE.SIEHT[TAGE.art(o.type)]&&!AB.war.includes(TAGE.art(o.type))&&Math.hypot(o.x-b.x,o.z-b.z)<24),G=TAGE.LIEB[AB.id]||[],l=L.filter(o=>G.includes(TAGE.art(o.type))),A=l.length&&Math.random()<.75?l:L,o=A[Math.floor(Math.random()*A.length)];if(!o)return false;
+  const F=footOf(o.type,o.rot||0),w=o.w||F.w,d=o.d||F.d,s=o.x>b.x?-1:1,x=r1(o.x+s*Math.min(1.4,w/2)),z=r1(o.z+d/2+.9);AB.war.push(TAGE.art(o.type));return los(x,z,Math.atan2(o.x-x,o.z-z),'gucken',[o.x,o.z],TAGE.SIEHT[TAGE.art(o.type)])}
+ const abText=()=>{const K=TAGE.KISTE[AB.id]||{};return AB.karre?`Holt ${AB.l.length} Kisten mit der Schubkarre`:AB.eil&&K.schnell||K.text||'Holt die bestellte Kiste ab'};
+ function abPark(t){const q=karreOrt();AB.ph='park';AB.bis=t+150000;AB.plan=abPlan(q.hx,q.hz,-Math.PI/2,'parken',abText(),[q.x,q.z])}
+ function abKomm(k,t){if(!k){AB=null;return}AB.kid=k.id;const q=kistenOrt(Math.max(...S.kisten.filter(e=>e.p%3===k.p%3).map(e=>e.p)));   // die Kisten sehen gleich aus: genommen wird die oberste im Stapel
+  AB.ph='komm';AB.bis=t+(AB.drauf||AB.steht?30000:150000);AB.plan=abPlan(q.sx,q.sz,Math.atan2(q.x-q.sx,q.z-q.sz),'kiste',abText(),[q.x,q.z])}
+ // Von tun.js gemeldet: Kiste ist in den Händen, danach geht es nach Hause oder zur Karre
+ function kisteHoch(id){if(!AB||AB.id!==id||AB.ph!=='komm')return;kisteWeg(AB.kid);AB.ph='hoch';AB.bis=now()+11000;AB.oben=1}
+ // Karre: steht (parkt) · Kiste zur Karre tragen · Kiste liegt drauf, die nächste holen oder zurück an die Griffe
+ function kistePark(id){if(!AB||AB.id!==id||AB.ph!=='park')return;AB.steht=1;abNaechste()}
+ function kisteTrag(id){if(!AB||AB.id!==id||AB.ph!=='hoch')return;const q=karreOrt();AB.ph='trag';AB.bis=now()+20000;AB.plan=abPlan(q.x+(AB.drauf%2?.22:-.2),q.lz,0,'laden',abText(),[q.x+(AB.drauf%2?.22:-.2),q.z])}
+ function kisteLad(id){if(!AB||AB.id!==id||AB.ph!=='trag')return;AB.oben=0;AB.drauf++;abNaechste()}
+ function abNaechste(){const k=S.kisten.find(q=>AB.l.includes(q.id)),q=karreOrt();if(k){abKomm(k,now());return}AB.ph='greif';AB.bis=now()+20000;AB.plan=abPlan(q.hx,q.hz,-Math.PI/2,'parken','Hat alles aufgeladen',[q.x,q.z])}
+ // Mit der Kiste im Arm noch eine kleine Runde, sonst nach Hause
+ function kisteHeim(id){if(!AB||AB.id!==id)return;AB.steht=0;const t=now();if(AB.ph==='hoch'&&AB.oben&&!AB.karre&&!AB.eil&&!AB.spaet&&CORE.time(t).h<19&&Math.random()<.2&&bummel(t))return;
+  AB.ph='weg';AB.bis=t+180000;AB.plan=abWeg(AB.karre?'Schiebt die Schubkarre nach Hause':'Bringt die Kiste nach Hause')}
+ // Ein Satz dazu, als Sprechblase: Entschuldigung, wenn es gedauert hat, sonst nur manchmal etwas. Nie zweimal hintereinander derselbe
+ function kisteSagt(id){if(!AB||AB.id!==id||AB.sag)return false;const X=TAGE.SAGT[id];if(!X)return false;const art=AB.spaet?'spaet':AB.eil?'eilig':AB.karre?'karre':'danke';if(art!=='spaet'&&Math.random()>(art==='danke'?.4:.7))return false;
+  const t=CORE.time(),tag=TAGE.tag(t.dayIndex),so=t.season==='sommer',gilt={schule:tag<5&&!so&&t.h>=12,ferien:so,amt:tag<5&&t.h>=12&&!S.mayor&&!['amt','fremd'].includes(elS().phase),regen:CORE.weather(t.dayIndex)==='regen',schnee:t.season==='winter'},D=S.abWort||(S.abWort={}),L=X[art].filter(e=>typeof e==='string'||gilt[e[1]]),E=art==='spaet'&&L.some(e=>typeof e!=='string')&&Math.random()<.6?L.filter(e=>typeof e!=='string'):L,
+   T=E.map(e=>typeof e==='string'?e:e[0]),A=T.filter(x=>x!==D[id]),text=(A.length?A:T)[Math.floor(Math.random()*(A.length||T.length))];if(!text)return false;D[id]=text;AB.sag={text,bis:now()+6500};return true}
  // Nach dem Liefern hängt sofort ein neuer Zettel. Nur wer einen abnimmt, wartet, und das lässt sich mit Diamanten überspringen
  function auftragSofort(slot){const r=S&&S.orders[slot],t=now(),sec=r&&!r.from?((r.wait||0)-t)/1000:0;if(!(sec>0))return{ok:false};const n=gemZeit(sec);if(gems()<n)return{ok:false,msg:`Dafür brauchst du ${n} Diamanten.`};
   S.gems-=n;r.wait=0;ordersTick(t,false);emit('gems');refresh('brett',false);markDirty();save();return{ok:true,gems:n}}
@@ -13238,7 +13314,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteHeim,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
 
 /* ==== src/rahmen.js ==== */
@@ -13899,7 +13975,7 @@ const UI=(()=>{
   if(+need.energy>0)s+=`<span class="chip ${h.en<need.energy?'miss':''}">${ic('i-energie')}${fmtN(h.en)}/${need.energy}</span>`;
   for(const[k,n]of toList(need.items)){const v=inv[k]||0;s+=`<span class="chip ${v<n?'miss':''}" title="${esc(itemName(k))}">${itemIc(k)}${fmtN(v)}/${n}</span>`}return s}
  const chipsGet=get=>toList(get).map(([k,n])=>`<span class="chip" title="${esc(itemName(k))}">${itemIc(k)}${n}</span>`).join('');
- const reqRow=r=>`<div class="req ${r.done?'ok':'no'}">${r.done?`<svg class="ic" style="color:#2e6a22" aria-hidden="true"><use href="#i-haken"/></svg>`:'<span class="dot"></span>'}<span>${esc(r.label)}</span></div>`;
+ const reqRow=r=>`<${r.ort&&!r.done?`button type="button" data-ort="${esc(r.ort)}"`:'div'} class="req ${r.done?'ok':'no'}">${r.done?`<svg class="ic" style="color:#2e6a22" aria-hidden="true"><use href="#i-haken"/></svg>`:'<span class="dot"></span>'}<span>${esc(r.label)}</span>${r.ort&&!r.done?`<em>Zeig mir</em></button>`:'</div>'}`;
  // Ruinen: Reparatur-Kasten (Kosten, Bauzeit, Bedingungen); im Bau: Fortschritt
  function cardState(c){return(c&&c.state)||(isNpc(CD.id)?'ok':objState(CD.id))}
  function repHtml(c){const R=c.repair||{},need=Object.assign({},c.need||{},R.need||{});if(R.cost!=null&&need.coins==null&&need.taler==null)need.coins=+R.cost||0;
@@ -13985,6 +14061,7 @@ const UI=(()=>{
   if(b.dataset.tst){if(!b.classList.contains('off'))admAct(b.dataset);return}
   if(b.dataset.vieh){const r=G('buyTier',b.dataset.vieh,CD.id)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');CD.key='';cardRefresh();return}
   if(b.dataset.a==='uptoggle'){CD.upOpen=!CD.upOpen;CD.key='';cardDo();setTimeout(()=>{if(!CD)return;fitQueue();reveal(CD.id)},40);return}
+  if(b.dataset.ort){const z=b.dataset.ort,o=OBJ(z);closeCard();if(o){if(WORLD.area===o.area){WORLD.focus(o.x,o.z+3);setTimeout(()=>{if(!CD&&!DL)openCard(z)},650)}else toast('Der Kotten steht auf dem Hof.')}return}
   if(b.dataset.up!==undefined){const u=CD.c&&CD.c.upgrade;if(u&&!u.can){toast(u.why||(u.reqs||[]).filter(r=>!r.done).map(r=>r.label).join(', ')||'Noch nicht möglich.');return}
    const n=U.toastN,r=act(()=>G('upgrade',b.dataset.up));if(r.ok){bauZeigen(b.dataset.up);return}cardRefresh();return}
   if(b.dataset.ai!==undefined){const a=(CD.c.actions||[])[+b.dataset.ai];if(a)doAction(CD.id,a)}}
@@ -14045,7 +14122,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}${o.hearts?`<span class="trw" title="Vertrauen bei ${esc(o.whoName)}">${ic('i-herz')}+${o.hearts}<small>Vertrauen</small></span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
