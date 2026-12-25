@@ -1,5 +1,5 @@
 /* DEKO-SETS (Testhof, seit 25.12.2026): vier Sets, eins je Jahreszeit, je drei Stücke. Zu kaufen in der eigenen Jahreszeit (im Testhof immer), stehen bleiben sie das ganze Jahr
-   und sehen in jeder Jahreszeit passend aus. Steht ein ganzes Set, kommt ab und zu ein Nachbar gucken und sagt etwas dazu (Sprechblase, kein Gespräch, keine Erfahrung).
+   und sehen in jeder Jahreszeit passend aus. Steht ein ganzes Set, kommt selten ein Nachbar gucken und sagt etwas dazu (Sprechblase, kein Gespräch, keine Erfahrung).
    Modelle: DEKO.bau(B,h,key), Vorderseite +z, Boden y=0, h = Baukasten aus world.js mit h.SEA. Daten: DEKO.daten(DATA) */
 const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82],ORA=[1.25,.62,.22],ROSA=[1.15,.62,.8],LILA=[.72,.55,1.05],ZINK=[.86,.92,.96],WEISS=[1,.98,.93],ROT=[.85,.12,.1],GELB=[1.15,.8,.14],BLAU=[.2,.5,.85],GRUEN=[.14,.48,.2];
  const latten=(B,C,n,w,y0,y1,z,t)=>{for(let i=0;i<n;i++)B.box(w/n-.02,y1-y0,.05,C.wd,-w/2+(i+.5)*w/n,y0,z,0,t,.015)};
@@ -76,12 +76,36 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
   d_feuer:['winter','Feuerkorb','Zwei Baumstümpfe zum Sitzen gehören dazu.',350,16,2,4,2.7,1.2,1.3]};
  const SETS={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'},IDX={};for(const k in STUECK)(IDX[STUECK[k][0]]=IDX[STUECK[k][0]]||[]).push(k);
  const M={fruehling,sommer,herbst,winter};
- // Steht ein ganzes Set, kommt ab und zu ein Nachbar gucken und denkt laut (kleine Sprechblase, nichts zum Antippen)
+ // Steht ein ganzes Set, kommt selten ein Nachbar gucken und denkt laut (kleine Sprechblase, nichts zum Antippen).
+ // Jeder hat drei Sätze je Set für die passende Jahreszeit und drei („immer“) für den Rest des Jahres, wenn das Set anders aussieht
  const SPRUCH={
-  fruehling:[['aenne','So viele Blumen, und keine davon is meine.'],['jupp','Dat riecht ja besser als meine Küche.'],['marlies','Hier mach ich nächste Woche Unterricht.']],
-  sommer:[['jupp','Fehlt nur einer, der sich reinlegt.'],['heinz','Die Ente guckt mich an.'],['aenne','Liegestuhl müsste man haben. Und Zeit.']],
-  herbst:[['heinz','Schön. Der eine Kürbis steht schief.'],['marlies','Der Drachen kommt mir bekannt vor.'],['alfons','Dat kommt ins Gemeindeblatt.']],
-  winter:[['marlies','Der hat ja eine bessere Haltung als ich.'],['heinz','Am Feuer bleib ich wat stehen.'],['aenne','Getz fehlt nur noch wat Warmes zu trinken.']]};
+  heinz:{fruehling:['So ’ne Karre hatte mein Vater auch. Mit Mist drin.','Durch den Bogen pass ich gerade so.','Eier am Strauch. Die Hühner gucken schon.'],
+   sommer:['Die Ente guckt mich an.','Liegestuhl? Da komm ich nie wieder hoch.','Meine Hemden hingen noch nie so gerade.'],
+   herbst:['Schön. Der eine Kürbis steht schief.','Der Drachen will hier weg. Dat seh ich.','Einen Apfel weniger merkt doch keiner.'],
+   winter:['Am Feuer bleib ich wat stehen.','Der Schneemann hat ’nen besseren Hut als ich.','Is da für mich auch wat auf dem Schlitten?'],
+   immer:['Dat hätt ich mir nich getraut. Aber schön.','Meine Frau darf dat nich sehen. Die will dat auch.','Früher stand hier nur Unkraut.']},
+  aenne:{fruehling:['So viele Blumen, und keine davon is meine.','An den Strauch gehören noch Plätzchen.','Unter dem Bogen hätt ich gern geheiratet.'],
+   sommer:['Liegestuhl müsste man haben. Und Zeit.','Wäsche an der Luft. Dat riecht man bis zu mir.','Nur fünf Minuten die Füße in die Wanne.'],
+   herbst:['Aus dem dicken Kürbis back ich dir wat.','Die Äpfel wären wat für meinen Kuchen.','Dat sieht aus wie bei meiner Oma im Hof.'],
+   winter:['Getz fehlt nur noch wat Warmes zu trinken.','Geschenke! Hoffentlich nix zum Abstauben.','Dem Schneemann fehlt ein Schal. Ach nee, hat er.'],
+   immer:['Dat machst du mit Liebe, dat sieht man.','Ich geh extra den Umweg hier lang.','So wat bräucht ich vor der Bäckerei.']},
+  jupp:{fruehling:['Dat riecht ja besser als meine Küche.','Einmal durchgehen kostet nix, oder?','Tulpen in der Karre. Und wo is der Fahrer?'],
+   sommer:['Fehlt nur einer, der sich reinlegt.','In der Wanne halt ich sonst Getränke kalt.','Schirm, Stuhl, Ente. Mehr braucht kein Urlaub.'],
+   herbst:['Der Kürbis da hat Ähnlichkeit mit Heinz.','Apfelsaft. Ich sag nur Apfelsaft.','Ein Drachen am Zaun is mir lieber als einer im Haus.'],
+   winter:['Ein Feuer, zwei Plätze. Dat reicht für ’ne Kneipe.','Der Schneemann is der ruhigste Gast im Dorf.','Wer den Schlitten zieht, trinkt bei mir umsonst.'],
+   immer:['Hier fehlt nur noch ’ne Theke.','Meine Gäste reden schon davon.','Ich guck nur. Ich guck gern.']},
+  marlies:{fruehling:['Hier mach ich nächste Woche Unterricht.','Die Kinder würden die Eier sofort zählen.','Tulpen in vier Farben. Eins mit Sternchen.'],
+   sommer:['Die Ente bekommt von mir eine Eins.','Ferien. So sehen Ferien aus.','Wer hat die Socken so ordentlich aufgehängt?'],
+   herbst:['Der Drachen kommt mir bekannt vor.','Vier Kürbisse. Daraus mache ich eine Rechenaufgabe.','Die Kinder wollen bestimmt alle einen Apfel.'],
+   winter:['Der hat ja eine bessere Haltung als ich.','Bitte erst rodeln, dann Hausaufgaben.','Am Feuer könnte man wunderbar vorlesen.'],
+   immer:['Das male ich morgen mit den Kindern.','So viel Ordnung hätte ich gern im Klassenzimmer.','Ich bleibe nur kurz. Das sage ich immer.']},
+  alfons:{fruehling:['Durch so ’nen Bogen geht man gleich gerader.','Dat blüht ja schöner als vorm Rathaus.','Ostern ohne Rede. Wunderbar.'],
+   sommer:['Dreißig Jahre im Amt, und nie im Liegestuhl.','Die Ente hat et richtig gemacht.','Weiße Wäsche. Dat is die beste Flagge.'],
+   herbst:['Dat kommt ins Gemeindeblatt.','So ’nen Kürbis hatten wir seit Jahren nich.','Den Drachen hätt ich früher genehmigen müssen.'],
+   winter:['Dem Schneemann geb ich meine Stimme.','Am Feuer redet et sich leichter als im Saal.','Ein Schlitten voll Geschenke. Und keiner stellt ’nen Antrag.'],
+   immer:['Dafür gibt et eigentlich ’ne Urkunde.','Dat zeig ich jedem, der durchs Dorf kommt.','Hövelkamp wird wieder hübsch.']}};
+ // Nächster Satz: reihum, damit sich keiner wiederholt, bevor alles einmal dran war. zahl = gespeicherter Zähler je Person
+ const spruch=(id,set,jahr,n)=>{const L=(SPRUCH[id]||{})[set===jahr?set:'immer'];return L?L[(n||0)%L.length]:null};
  const SYM=()=>{const F='#4b2a1c',s=(k,x)=>`<symbol id="s-${k}" viewBox="0 0 40 40"><ellipse cx="20" cy="36.2" rx="15" ry="2" fill="#000" opacity=".15"/>${x}</symbol>`,p=(d,f,w=1.6)=>`<path d="${d}" fill="${f}" stroke="${F}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,c=(x,y,r,f,w=1.3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${F}" stroke-width="${w}"/>`;
   return s('bogen',p('M7 35V19a13 13 0 0126 0v16h-5V20a8 8 0 00-16 0v15z','#5dab44')+[[8,29],[8,21],[11,13],[18,8.4],[26,9.4],[31,15],[32,23],[32,31]].map(([x,y],i)=>c(x,y,2.7,i%2?'#fff6ea':'#f58bb4',1.1)).join(''))
    +s('strauch',p('M20 24L11 8M20 24L15 4M20 24V3M20 24l6-20M20 24l9-15','none',1.8)+p('M13 23h14l2 12H11z','#cfd9de')+p('M11.6 28h16.8','none',2)+[[11,10,'#e0483c'],[16,6,'#ffd047'],[22,5,'#5aa8e0'],[27,8,'#b483e0'],[30,12,'#ff9440']].map(([x,y,f])=>`<ellipse cx="${x}" cy="${y+3}" rx="2.6" ry="3.4" fill="${f}" stroke="${F}" stroke-width="1.1"/>`).join(''))
@@ -100,4 +124,4 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',SYM())}catch(e){}}
  // Set fertig? da = Liste der aufgestellten Stücke (key), hat = schon gemeldete Sets
  const neuFertig=(da,hat)=>Object.keys(IDX).filter(s=>!hat[s]&&IDX[s].every(k=>da.includes(k)));
- return{STUECK,SETS,IDX,SPRUCH,daten,neuFertig,hat:k=>!!STUECK[k],mass:k=>STUECK[k]&&STUECK[k].slice(7),bau(B,h,k){const s=STUECK[k][0];M[s][IDX[s].indexOf(k)](B,h)}}})();
+ return{STUECK,SETS,IDX,SPRUCH,spruch,daten,neuFertig,hat:k=>!!STUECK[k],mass:k=>STUECK[k]&&STUECK[k].slice(7),bau(B,h,k){const s=STUECK[k][0];M[s][IDX[s].indexOf(k)](B,h)}}})();

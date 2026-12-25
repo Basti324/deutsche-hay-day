@@ -1453,7 +1453,10 @@ const UI=(()=>{
   if(!e){SG.el=document.createElement('div');SG.el.className='sagt';$('marks').appendChild(SG.el);SG.v=new THREE.Vector3();return}
   const p=CHARS.kopfOrt(s.id,SG.v)&&WORLD.project(SG.v,PO),ja=!!(p&&p.on);if(!ja){if(SG.t){SG.t=null;e.classList.remove('da')}return}
   if(SG.t!==s.text){SG.t=s.text;e.textContent=s.text;e.classList.add('da')}
-  const w=e.offsetWidth/2+8,x=clamp(p.x,w,innerWidth-w);e.style.setProperty('--pf',(p.x-x)+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+(p.y-10).toFixed(1)+'px,0) translate(-50%,-100%)'}
+  const w=e.offsetWidth/2+8;let lo=w,hi=innerWidth-w;const oben=p.y-14-e.offsetHeight,n=performance.now();
+  if(n-(SG.m||0)>400){SG.m=n;const l=$('hudL').getBoundingClientRect(),r=$('hudR').getBoundingClientRect();SG.h=[l.right,l.bottom,r.left,r.bottom]}   // nicht unter die Anzeigen oben rutschen
+  if(oben<SG.h[1]&&p.x>SG.h[0]-60)lo=Math.max(lo,SG.h[0]+w);if(oben<SG.h[3]&&p.x<SG.h[2]+60)hi=Math.min(hi,SG.h[2]-w);if(lo>hi)lo=hi=(lo+hi)/2;
+  const x=clamp(p.x,lo,hi),pf=clamp(p.x-x,24-w,w-24);e.style.setProperty('--pf',pf+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+(p.y-10).toFixed(1)+'px,0) translate(-50%,-100%)'}
  function update(){if(!U.ready)return;const n=now();pfeilTick(performance.now());
   posMarkers();sagtTick();rmPos();floatsTick(n);queueProg();if(ED.P){pbPos();if(n-(ED.wT||0)>300&&(ED.P.valid||ED.P.wer)){ED.wT=n;placeCheck()}}
   if(n-U.t250>250){U.t250=n;hudTick();markerData()}

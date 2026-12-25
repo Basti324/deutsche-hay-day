@@ -815,13 +815,15 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function dekoSet(){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');dekoGast(now(),s)}}
  function dekoGast(t,set){if(!S||!S.dekoSets)return;
   if(DG){const o=OBJ[DG.ort],q=npcXZ(DG.id);if(sOpen)DG.bis=Math.max(DG.bis,t+60000);if(!o||t>DG.bis)DG=null;else if(!DG.da&&q&&Math.hypot(q[0]-DG.plan.x,q[1]-DG.plan.z)<1.6){DG.da=t;DG.bis=t+25000}}
-  if(DG||!set&&t<dgNext)return;if(!dgNext&&!set){dgNext=t+120000;return}
+  if(DG||!set&&t<dgNext)return;if(!dgNext&&!set){dgNext=t+10*60000;return}
   const h=CORE.time(t).h;if(h<8||h>=19||G.queue.length>3)return;
-  const L=(set?[set]:Object.keys(DEKO.SETS)).filter(s=>DEKO.IDX[s].every(k=>OBJS.some(o=>o.key===k)));dgNext=t+(8+Math.random()*7)*60000;if(!L.length)return;
-  const s=L[Math.floor(Math.random()*L.length)],W=DEKO.SPRUCH[s].filter(w=>S.npc[w[0]]&&kennt(w[0])),w=W[Math.floor(Math.random()*W.length)];if(!w)return;
+  const L=(set?[set]:Object.keys(DEKO.SETS)).filter(s=>DEKO.IDX[s].every(k=>OBJS.some(o=>o.key===k)));dgNext=t+(40+Math.random()*30)*60000;if(!L.length)return;   // etwa jeden zweiten Spieltag
+  const s=L[Math.floor(Math.random()*L.length)],da=Object.keys(DEKO.SPRUCH).filter(k=>S.npc[k]&&kennt(k)),D=S.dekoWer||(S.dekoWer={}),W=da.filter(k=>k!==D.zuletzt||da.length<2),w=W[Math.floor(Math.random()*W.length)];if(!w)return;   // nie zweimal hintereinander derselbe
+  const jahr=CORE.time(t).season,zk=w+(s===jahr?s:'immer');
   const A=OBJS.filter(o=>DEKO.IDX[s].includes(o.key)),o=A[Math.floor(Math.random()*A.length)];if(!o)return;
   const F=DATA.foot[o.key],a=F[0]/2+.75,b=F[1]/2+.45,r=o.rot||0,x=r1(o.x+[-a,b,a,-b][r]),z=r1(o.z+[b,a,-b,-a][r]);   // schräg daneben, damit man das Stück sieht
-  DG={id:w[0],text:w[1],ort:o.id,da:0,bis:t+150000,plan:{area:o.area,x,z,face:Math.atan2(o.x-x,o.z-z),act:'stehen',label:'Guckt sich deine Deko an',spot:null,from:0}}}
+  const text=DEKO.spruch(w,s,jahr,D[zk]);D[zk]=(D[zk]||0)+1;D.zuletzt=w;markDirty();
+  DG={id:w,text,ort:o.id,da:0,bis:t+150000,plan:{area:o.area,x,z,face:Math.atan2(o.x-x,o.z-z),act:'stehen',label:'Guckt sich deine Deko an',spot:null,from:0}}}
  const sagt=()=>DG&&DG.da?{id:DG.id,text:DG.text}:null;
  function move(id,x,z,rot){if(!S)return{ok:false,msg:'Einen Moment noch …'};const o=O(id);if(!o)return{ok:false,msg:'Das gibt es nicht.'};
   if(!o.movable)return{ok:false,msg:'Das lässt sich nicht verschieben.'};
