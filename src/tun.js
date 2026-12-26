@@ -327,7 +327,7 @@ const TUN=(()=>{
   S.phase='rein';S.zielAn=true;S.uh=uhr;const ok=await CHARS.avatarGo(o.area,S.ziel.x,S.ziel.z);if(SZ!==S||!da(j)||ok===false){if(SZ===S)aus();return false}
   await new Promise(r=>{S.warte=r});if(SZ!==S||!da(j)){if(SZ===S)aus();return false}
   const v=GAME.view(o.id)||{};S.n=Math.max(1,Math.min(v.ready|0,frei||99));S.da0=Math.min(6,Math.max(S.n>6?6:0,v.ready|0));S.sek=S.A.sek(S);j.sec=S.sek;j.anim='tun';S.phase='arbeit';S.t=0;S.an=true;K.wach(80);return true}
- const dreh=()=>FUTTER.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
+ const dreh=()=>FUTTER.dreh()||FISCHEREI.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
  function sprung(x,z){const D=I.DOG.H.m,p=[D.x,D.z],A=I.AV,s=[A.H.m.x,A.H.m.z];CHARS.plopp(x,z,x-(x-s[0]),z);D.x=p[0];D.z=p[1]}
  function loslassen(S){for(const a of S.P.A){if(a.halt&&a.halt.fr)continue;if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
  // Auftritt beenden: Tiere frei, Teile weg; was in den Händen ist, trägt die Figur noch hinaus
@@ -337,12 +337,12 @@ const TUN=(()=>{
  let LOCH=0;
  function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0'&&!/^kiste/.test(k)&&!RQ[k].ofen)RQ[k].visible=false}
 
- function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
  let EX=null;
  // nach der Haltung: Hände an die Dinge legen, Teile mitführen
  function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
   if(LF){lfNach(LF,H,dt);return}
-  if(FUTTER.nach(H,dt))return;
+  if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt))return;
   if(BF||BK){H.grp.updateMatrixWorld(true);bfNach(H,dt);if(BF)return}
   if(SZ&&SZ.phase==='arbeit'&&I.AV.anim==='tun'){H.grp.updateMatrixWorld(true);SZ.t=H.actT;SZ.A.nach(SZ,H,Math.min(H.actT,SZ.sek),dt);return}
   if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);if(SZ.A.trage)SZ.A.trage(H,SZ);else trage(SZ.o.type,H,null);return}
@@ -560,7 +560,7 @@ const TUN=(()=>{
  const hundP={x:0,z:0,area:'hof',moving:false,v:0};
  // Der Hund geht nicht mit ins Gehege, er wartet am Tor
  function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
- function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+ function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
   const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
    else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
    else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}

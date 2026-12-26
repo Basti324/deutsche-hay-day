@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -386,10 +386,13 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
   // Werkzeug im Shop: höchstens drei am echten Tag, alle Sorten zusammen; Holz und Steine gibt es dort nicht
   {const lv0=S1.lv,c0=S1.coins;S1.lv=9;S1.coins=9999;S1.wild.echt=null;const r=['w_axt','w_spitzhacke','w_saege','w_schaufel'].map(k=>G.buyZeug(k).ok);ok(r.join()==='true,true,true,false','Shop: drei Werkzeuge am Tag, dann Schluss');ok(!G.shop().some(c=>c.items.some(i=>i.key==='w_holz'||i.key==='w_stein')),'Shop: kein Holz, keine Steine');S1.lv=lv0;S1.coins=c0}
   {const R=E1.DATA.recipes;ok(R.brot.st===1&&R.butterkuchen.st===2&&R.apfelkuchen.st===3&&R.stuten.st===4&&R.kaffeetafel.st===5,'Gebäck hängt an der Stufe des Backhauses')}
-  // Fische je nach Jahreszeit und Uhrzeit, nur in der Probe
-  {const sf=makeStore(),E0=boot(sf);await E0.GAME.init(null,'probe');E0.GAME.S.tut=null;E0.GAME.dev.setLevel(12);E0.GAME.S.obj.angel.st='ok';E0.GAME.dev.save();const Ef=boot(sf);await Ef.GAME.init(null,'probe');const g=Ef.GAME,s=g.S,C=Ef.CORE,was=(jz,h)=>{let n=0;while((C.time().season!==jz||C.time().h<h||C.time().h>=h+1)&&n++<4000)C.offset+=60e3*(C.time().season!==jz?20:.5);return(g.card('angel').status.match(/beißen: ([^.]*)/)||[])[1]};
-   const A=was('sommer',12),B=was('winter',7),D=was('fruehling',23);ok(A==='Forellen, Barsche'&&B==='Forellen, Karpfen, Hechte'&&D==='Forellen, Aale','es beißen: Sommer mittags '+A+'; Winter früh '+B+'; nachts '+D);
-   const da={};for(let i=0;i<60;i++){s.energy=70;s.obj.angel.cd=0;s.inv={};const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t);for(const k in s.inv)da[k]=1}ok(da.fisch&&da.aal&&!da.barsch&&!da.hecht,'nachts gefangen: '+Object.keys(da).join(', '));
+  // Fische je nach Jahreszeit, Uhrzeit, Köder und Steg-Stufe, nur in der Probe
+  {const sf=makeStore(),E0=boot(sf);await E0.GAME.init(null,'probe');E0.GAME.S.tut=null;E0.GAME.dev.setLevel(12);E0.GAME.S.obj.angel.st='ok';E0.GAME.S.obj.angel.stars=5;E0.GAME.dev.save();const Ef=boot(sf);await Ef.GAME.init(null,'probe');const g=Ef.GAME,s=g.S,C=Ef.CORE,F=Ef.FISCHEREI,was=(jz,h)=>{let n=0;while((C.time().season!==jz||C.time().h<h||C.time().h>=h+1)&&n++<4000)C.offset+=60e3*(C.time().season!==jz?20:.5);return F.jetzt().map(f=>f.k)};
+   const A=was('sommer',12),W=was('sommer',23),B=was('winter',7),D=was('fruehling',23);ok(A.includes('barsch')&&!A.includes('aal')&&!A.includes('wels')&&W.includes('wels')&&B.includes('hecht')&&!B.includes('wels')&&D.includes('aal')&&!D.includes('barsch'),'es beißen: Sommer mittags '+A+'; Sommernacht '+W+'; Winter früh '+B+'; Frühlingsnacht '+D);
+   ok(!g.objects().some(o=>o.type==='fischerhuette')&&F.platz()>=0&&g.card('angel').fisteg,'Steg-Karte kennt Köder und Fischbuch');
+   const da={};for(let i=0;i<60;i++){s.energy=70;s.obj.angel.cd=0;s.inv={};const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t);for(const k in s.inv)da[k]=1}ok(da.aal&&!da.barsch&&!da.karpfen&&Object.keys(s.fi.buch).length>=3,'nachts gefangen: '+Object.keys(da).join(', '));
+   s.fi.dose={k_wurm:1};s.fi.an='k_wurm';s.energy=70;s.obj.angel.cd=0;{const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t)}ok(!(s.fi.dose.k_wurm>0),'ein Wurf verbraucht einen Köder');
+   const mk=F.L.every(f=>{const G=F.grenzen(f);return G[1]<G[2]&&G[2]<G[3]});ok(mk&&F.L.length===12,'zwölf Fische, jede Medaille braucht mehr Gewicht als die davor');
    const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(!En.DATA.fische&&!En.DATA.items.hecht,'normales Spiel: nur Forellen')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
