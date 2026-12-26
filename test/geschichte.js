@@ -3,7 +3,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};

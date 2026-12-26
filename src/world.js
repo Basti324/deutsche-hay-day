@@ -2637,7 +2637,7 @@ diffuseColor.rgb*=col;`);
  const ITEM_COL={mais:0xf0bd35,zwiebel:0xd98a3d,erdbeere:0xd8322f,kuerbis:0xe8791e,weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
   holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e,
   butterkuchen:0xe6bb5a,bratkartoffeln:0xc98f3c,marmelade:0x6a2350,pickert:0xcf9440,raeucherfisch:0xc98a34,stuten:0xb9793a,fruehstueck:0xe9c35c,rotegruetze:0xa81c3c,apfelmus:0xe3c46a,brotzeit:0xa9683a,kaffeetafel:0xd9a45a,festtafel:0xb8442e,
-  entenei:0xd6ead9,schilf:0xc9a24e,federn:0xf7f3ea,rotauge:0xb9ced3,stichling:0xa8b7a0,rotfeder:0xe2c564,schleie:0x8c9a3c,quappe:0xa68452,zander:0xa8b592,wels:0x6a6a58,barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
+  hausrezept:0xe0a04e,entenei:0xd6ead9,schilf:0xc9a24e,federn:0xf7f3ea,rotauge:0xb9ced3,stichling:0xa8b7a0,rotfeder:0xe2c564,schleie:0x8c9a3c,quappe:0xa68452,zander:0xa8b592,wels:0x6a6a58,barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
  const DYN={};
  function geoCherry(){const B=new Bd(false);for(const s of[-1,1]){B.orb(.075,C.wh,s*.05,0,0,1,1,1,1,6);B.twig(.008,.008,.14,C.lf,s*.025,.07,0,0,0,-s*.35,3,.7)}return B.geo()}
  function geoBlossom(){const B=new Bd(false);for(let i=0;i<4;i++){const a=i*1.57;B.orb(.11,C.wh,Math.cos(a)*.09,(i%2)*.04,Math.sin(a)*.09,1,.7,1,1,5)}return B.geo()}

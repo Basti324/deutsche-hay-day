@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST,REZEPT})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -405,6 +405,20 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
     rs().seit=50;ok(!R._dbg.karteFaellig(rs()),'höchstens eine Karte am echten Tag');rs().tag='';ok(R._dbg.karteFaellig(rs()),'spätestens nach dreißig Gästen die nächste');Math.random=echt;const W=j=>R.lust({season:j,h:13,dayIndex:3},'sonne',1,.5);ok(W('sommer')>W('fruehling')&&W('fruehling')>W('herbst')&&W('herbst')>W('winter')&&R.lust({season:'sommer',h:13,dayIndex:3},'regen',1,.5)===0&&R.lust({season:'sommer',h:13,dayIndex:3},'regen',2,.5)>0,'Sommer viel, Winter wenig, bei Regen nur unter das Dach');
     s.coins=9999;s.lv=20;const u=G.upgrade?G.upgrade('rastplatz'):null;ok(!u||u.ok!==false,'Ausbau geht: '+JSON.stringify(u||'').slice(0,80));Er.CORE.offset+=2e6;G.update(.6);G.update(.6);
     const Nr=boot(makeStore());Nr.RAST.start('normal');await Nr.GAME.init(null,'normal');ok(!Nr.GAME.objects().some(o=>o.type==='rastplatz'),'normales Spiel: kein Rastplatz')}
+   // Hausrezept: drei Zutaten, Sterne, Heft, einmal wählen, Zettel, Wechsel mit Diamanten; nach dem Laden ist alles noch da
+   {const sr=makeStore(),Er=boot(sr);Er.REZEPT.start('admin');await Er.GAME.init(null,'admin');const G=Er.GAME,s=G.S,R=Er.REZEPT,S5=z=>R.sterne(z);
+    ok(S5(['gruenkohl','kirschen','fisch'])===1&&S5(['apfel','apfel','apfel'])===2&&S5(['apfel','kirschen','erdbeere'])===3&&S5(['apfel','haselnuss','kirschen'])===4&&S5(['kirschen','milch','haselnuss'])===5&&S5(['kartoffel','speck','zwiebel'])===5,'Sterne von eins bis fünf');
+    ok(R.name(['apfel','haselnuss','kirschen'])==='Apfel-Nuss-Kuchen'&&/Matsch$/.test(R.name(['gruenkohl','kirschen','fisch'])),'Namen von allein: '+R.name(['kirschen','milch','haselnuss']));
+    s.coins=99999;const p=G.findSpot('ofen'),b=G.buy('ofen',p.x,p.z,p.rot||0);Er.CORE.offset+=9e6;G.update(.6);G.update(.6);const of=G.objects().find(o=>o.type==='ofen');ok(!!of&&of.state==='ok','Backhaus steht');R.takt();ok(s.hr&&s.hr.da===1,'Martina bringt das Heft');
+    for(const k of['weizen','ei','apfel','haselnuss','kirschen','milch'])s.inv[k]=9;s.energy=70;let auf=null;Er.CORE.on('rezept',d=>{auf=d});ok(!G.card(of.id).actions.some(a=>/versuch/.test(a.key))&&G.card(of.id).rezept,'Karte: Rezeptheft, kein Probekuchen in der Liste');
+    const back=async z=>{const r=R._dbg.backen(z);if(!r.ok)return r;await drain(Er);Er.CORE.offset+=1e6;G.update(.6);const h=G.enqueue(of.id,'holen');await drain(Er);await new Promise(r=>setTimeout(r,800));return h};
+    const r1=await back(['kirschen','milch','haselnuss']);ok(r1.ok&&auf&&s.hr.h.length===1&&s.hr.h[0].st===5&&!s.inv.versuch&&!s.hr.v,'erster Versuch steht im Heft, fünf Sterne '+(r1.msg||''));ok(s.inv.kirschen===8&&s.inv.weizen===7,'Zutaten sind verbraucht');
+    await back(['apfel','haselnuss','kirschen']);ok(s.hr.h.length===2,'zweiter Versuch');ok(!Er.DATA.recipes.hausrezept,'noch kein Hausrezept');ok(R._dbg.waehlen(0).ok&&Er.DATA.recipes.hausrezept&&Er.DATA.items.hausrezept.name===s.hr.h[0].n,'zum Hausrezept gemacht: '+Er.DATA.items.hausrezept.name+' '+Er.DATA.items.hausrezept.price);
+    ok(G.enqueue(of.id,'backen:hausrezept',{silent:true}).ok,'Hausrezept lässt sich backen');await drain(Er);Er.CORE.offset+=2e6;G.update(.6);G.enqueue(of.id,'holen');await drain(Er);ok(s.inv.hausrezept>=1,'und liegt in der Scheune');
+    s.gems=100;ok(!R._dbg.waehlen(1).ok,'Wechsel erst, wenn das alte verkauft ist');const n0=s.inv.hausrezept;s.inv.hausrezept=0;R.verkauft('hausrezept',31);ok(R.ruhm()===1,'nach dreißig Stück reden die Nachbarn');const g0=s.gems;ok(R._dbg.waehlen(1).ok&&g0-s.gems===30&&s.hr.w.n===0,'Wechsel kostet 30 Diamanten und fängt bei null an');
+    let mit=0,zwei=0;s.lv=20;s.inv.hausrezept=5;for(let i=0;i<400;i++){s.stats.auftrag=(s.stats.auftrag||0)+1;s.orders=s.orders.map((r,k)=>({slot:k,wait:0}));G.update(.6);Er.CORE.offset+=1e3;const m=s.orders.filter(r=>r&&r.items&&r.items.hausrezept).length;if(m)mit++;if(m>1)zwei++}ok(mit>20&&mit<150&&!zwei,'auf Zetteln ab und zu, nie zwei zugleich ('+mit+' von 400 Runden)');
+    R.umbenennen(1,'Oma <b>Gerdas</b> Kuchen');ok(Er.DATA.items.hausrezept.name==='Oma bGerdas/b Kuchen','umbenennen ohne Sonderzeichen');s.inv.hausrezept=2;G.save&&G.save();await new Promise(r=>setTimeout(r,30));
+    const Ez=boot(sr);Ez.REZEPT.start('admin');await Ez.GAME.init(null,'admin');ok(Ez.DATA.items.hausrezept&&Ez.GAME.S.hr.h.length===2,'nach dem Laden ist das Rezept noch da');const Nr=boot(makeStore());Nr.REZEPT.start('normal');await Nr.GAME.init(null,'normal');Nr.REZEPT.takt();ok(!Nr.GAME.S.hr,'normales Spiel: kein Rezeptheft')}
    const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(!En.DATA.fische&&!En.DATA.items.hecht,'normales Spiel: nur Forellen')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};

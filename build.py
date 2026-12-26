@@ -6,8 +6,8 @@
 import os, sys, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, STUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'stubs')
-ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'deko', 'milchbank', 'tage', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'klein', 'liebe', 'schneemann', 'schild', 'fischerei', 'teich', 'rastkarten', 'rast', 'sorten', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'film', 'intro', 'hagel', 'gewitter', 'life', 'models', 'main']
-FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch', 'deko', 'milchbank', 'tage', 'liebe', 'sorten', 'klein', 'film', 'intro', 'schneemann', 'schild', 'fischerei', 'teich', 'rastkarten', 'rast'}
+ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'deko', 'milchbank', 'tage', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'klein', 'liebe', 'schneemann', 'schild', 'fischerei', 'teich', 'rastkarten', 'rast', 'rezept', 'sorten', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'film', 'intro', 'hagel', 'gewitter', 'life', 'models', 'main']
+FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch', 'deko', 'milchbank', 'tage', 'liebe', 'sorten', 'klein', 'film', 'intro', 'schneemann', 'schild', 'fischerei', 'teich', 'rastkarten', 'rast', 'rezept'}
 args = sys.argv[1:]
 real = None
 out = os.path.join(ROOT, 'dist', 'index.html')
@@ -36,7 +36,7 @@ head = '''<!doctype html>
 <title>Deutsche Hay Day</title>
 <meta name="claude:search" content="Gemütliches 3D-Farmspiel fürs Handy im Münsterland: eigene Spielfigur mit Warteschlange und Energie, Tag und Nacht, Jahreszeiten mit Schnee, Felder, Hühner und Kühe, Obst, Wald mit Pilzen und Holz, Angeln, Backhaus, Auftragsbrett, Verkaufsstand und Nachbarn mit Tagesablauf.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 ''' + css + '''
 </style>
