@@ -538,4 +538,17 @@ fe(X+1.35,.98,.72,.8,.72,stu('b',0));fe(X,1.86,.6,.46,.78,stu('b',0));
   A.leer=()=>{LA.visible=false};
   const takt0=A.takt;A.takt=dt=>{if(q<1)q=Math.min(1,q+dt/.75);takt0(dt);if(P){A.m.updateMatrixWorld(true);jetzt();Z.copy(up).addScaledVector(Y,-up.dot(Y));if(Z.lengthSq()<.02)Z.set(Math.sin(A.m.rotation.y),0,Math.cos(A.m.rotation.y)).addScaledVector(Y,-Y.dot(Z));Z.normalize();X.crossVectors(Y,Z);GA.position.copy(O);GA.quaternion.setFromRotationMatrix(dreh.makeBasis(X,Y,Z))}};
   const w0=A.weg;A.weg=()=>{G.removeFromParent();if(A.m.parent)A.m.parent.remove(A.m);w0();W.weg()};A.G=G;A.haufen=H;A.karre=K;return A}
- return{werk,teil,darsteller,GEST,heinz,stube,stadt,strasse,nordsee,tafel,halt,bus,ich,landstrasse,holzBild,tapete,hofLaden,SITZ,NULLH,ort,setz,amFenster,inHand,amOhr,cl,mix,sst}})();
+ /* ---------- BAUEN: Balken, Brett und zwei Hämmer für die Szene am Kotten ----------
+    schlag(A, i, Nagel, Richtung, t) = Hammer i in der rechten Hand, ein Schlag alle 0,8 s; Rückgabe 0…1 im Takt, der Treffer liegt bei .62 */
+ function bauzeug(){const W=werk(),{M,box,cyl,zug}=W,G=new THREE.Group(),ho=W.tx('bauholz',256,64,holzBild('#d79a55','#8a5426',2)),st=M('#8f989f',{glanz:60}),
+   T=f=>{const g=new THREE.Group();G.add(g);f();W.fertig(g);g.visible=false;return g};
+  const balken=T(()=>box(.2,.2,4.6,ho,0,0,0,.025)),brett=T(()=>box(3.5,.3,.07,ho,0,0,0,.015)),alt=[1.9,1.5].map(l=>T(()=>box(l,.07,.26,W.tx('altholz',256,64,holzBild('#8a6a48','#4a3524',2)),0,0,0,.015))),stapel=T(()=>{for(let i=0;i<3;i++)box(1.5,.05,.2,ho,0,i*.055,(i%2)*.03,.01)}),nagel=T(()=>{cyl(.012,.012,.16,st,0,0,0,PI/2);cyl(.03,.03,.015,st,0,0,.08,PI/2)});
+  const HA=[0,1].map(()=>T(()=>{cyl(.026,.03,.56,ho,0,.17,0,0,0,0,14);box(.1,.1,.17,st,0,.43,.03,.02);cyl(.058,.058,.05,st,0,.43,.135,PI/2);box(.045,.09,.12,st,0,.44,-.1,.015,.35)}));
+  const X=V(0,0,0),Y=V(0,0,0),Z=V(0,0,0),up=V(0,1,0),m=new THREE.Matrix4();
+  const schlag=(A,i,N,s,t)=>{const c=(t/.8)%1,k=c<.42?sst(0,.42,c):c<.62?1-Math.pow((c-.42)/.2,2):.08*Math.sin((c-.62)*18)*Math.exp(-(c-.62)*9),w=1.25*k,S=V(s[0],0,s[1]).normalize();Y.copy(up).multiplyScalar(Math.cos(w)).addScaledVector(S,-Math.sin(w));Z.copy(S).multiplyScalar(Math.cos(w)).addScaledVector(up,Math.sin(w));X.crossVectors(Y,Z);
+   const h=HA[i],p=V(N[0],N[1],N[2]).addScaledVector(S,-.17-.3*k).addScaledVector(up,-.43+.26*k);h.visible=true;h.position.copy(p);h.quaternion.setFromRotationMatrix(m.makeBasis(X,Y,Z));const a=Y.clone(),f=()=>({p:p.clone(),a:a.clone(),k:[-1,-.5,-.4]});f.n='hammer';A.griff.R=f;A.offen.R=0;return c};
+  // Beide Hände greifen eine Latte: Mitte und Richtung in der Welt, auseinander = Abstand der Hände
+  const fasst=(A,p,d,ab)=>{const D=V(...d).normalize();for(const[s,v]of[['L',-1],['R',1]]){const f=()=>({p:V(p[0]+D.x*ab*v,p[1]+D.y*ab*v,p[2]+D.z*ab*v),a:D.clone().multiplyScalar(-v),k:[s==='L'?1:-1,-.6,-.3]});f.n='latte';A.griff[s]=f;A.offen[s]=0}};
+  const traegt=(A,p,d,s='R')=>{const D=V(...d).normalize(),f=()=>({p:V(...p),a:D.clone(),k:[s==='L'?1:-1,-.3,-.5]});f.n='balken';A.griff[s]=f;A.offen[s]=0};
+  G.traverse(o=>{o.raycast=()=>{};o.castShadow=true});return{G,balken,brett,alt,stapel,nagel,HA,schlag,fasst,traegt,leer(){for(const c of G.children)c.visible=false},weg(){G.removeFromParent();W.weg()}}}
+ return{bauzeug,werk,teil,darsteller,GEST,heinz,stube,stadt,strasse,nordsee,tafel,halt,bus,ich,landstrasse,holzBild,tapete,hofLaden,SITZ,NULLH,ort,setz,amFenster,inHand,amOhr,cl,mix,sst}})();

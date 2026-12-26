@@ -337,18 +337,18 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
   const E2=boot(st);await E2.GAME.init(null,'zahm');const h=E2.GAME.S.hund;ok(h.n==='Wilma'&&h.k==='dackel'&&h.wo==='heim','Hund bleibt im Spielstand')}
 
  // Neuer Anfang (Probe): verlassener Hof mit den echten Regeln, eigener Spielstand
- {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'probe');const G=E1.GAME,S1=G.S;ok(G.wild&&!G.admin&&!S1.placed.length&&G.view('beet').state==='ruine'&&G.view('brunnen').state==='ruine'&&S1.lv===1,'Probe: keine Felder, Beet und Brunnen sind Ruinen');
+ {const FI={laeuft:false,L:[],an(o){if(FI.laeuft)return false;FI.laeuft=true;FI.o=o;FI.L.push(o.buch);return true},aus(){FI.laeuft=false;if(FI.o.buch==='bau')G.bauFertig('haus');FI.o.fertig()}},st=makeStore(),E1=boot(st,{INTRO:FI,UI:{filmFrei:()=>!FI.laeuft}});await E1.GAME.init(null,'probe');const G=E1.GAME,S1=G.S;ok(G.wild&&!G.admin&&!S1.placed.length&&G.view('beet').state==='ruine'&&G.view('brunnen').state==='ruine'&&S1.lv===1,'Probe: keine Felder, Beet und Brunnen sind Ruinen');
   // Einführung: bindend, Uhr steht, Heinz bringt das Material
-  const wo=()=>(G.tut()||{}).schritt,weiter=async(s)=>{for(let i=0;i<14&&!(wo()===s&&G.tut().tun)&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}G.update(.6);return wo()===s};
+  const wo=()=>(G.tut()||{}).schritt,weiter=async(s)=>{for(let i=0;i<40&&!(wo()===s&&G.tut().tun)&&G.tut();i++){G.update(.6);if(FI.laeuft)FI.aus();const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}G.update(.6);return wo()===s};
   const uhr=()=>E1.CORE.time().h,reise=a=>{E1.CHARS&&(E1.CHARS.ort_=a)},laeuft=async()=>{for(let i=0;i<14&&G.tut();i++){G.update(.6);const o=G.story().open;if(o)G.sceneDone(o);await sleep(2)}};
   ok(S1.coins===0&&S1.energy===25&&!(S1.inv.holz>0),'Start ohne Taler und ohne Holz');ok(G.tutWeg===undefined,'Einführung lässt sich nicht überspringen');
   ok(await weiter('umsehen')&&G.pfeil().ziel==='haus'&&S1.coins===0&&G.npcs().every(n=>n.fremd&&!n.here),'erst umsehen, und zwar allein: noch ist keiner da');
   ok(!G.tutGuck('stand')&&!G.tutDarf('kraut'),'nur Dinge von früher zählen, kein Unkraut');for(const q of['haus','beet','brunnen']){ok(G.tutGuck(q)&&G.story().open==='tut:guck:'+q,'Umsehen: '+q);G.update(.6);G.sceneDone('tut:guck:'+q);if(q==='beet')ok(wo()==='umsehen'&&G.pfeil()&&G.pfeil().ziel==='lager','Pfeil zeigt auf das nächste')}
-  ok(await weiter('dach')&&S1.inv.holz===6&&G.pfeil().ziel==='haus'&&G.npcs().filter(n=>!n.fremd).map(n=>n.id).join()==='heinz','dann kommt Heinz rüber: 6 Holz für den Kotten, die anderen kennt man noch nicht');
+  E1.WORLD.area='hof';ok(await weiter('dach')&&S1.inv.holz===6&&G.pfeil().ziel==='haus'&&G.npcs().filter(n=>!n.fremd).map(n=>n.id).join()==='heinz','dann kommt Heinz rüber: 6 Holz für den Kotten, die anderen kennt man noch nicht');
   ok(!G.enqueue('beet','reparieren',{silent:true}).ok&&!G.enqueue('weg:hof-wald','reisen',{silent:true}).ok&&!G.tutDarf('kraut')&&!G.enqueue('lager','reparieren',{silent:true}).ok,'anderes geht noch nicht');
   const h0=uhr();adv(E1,240);ok(Math.abs(uhr()-h0)<.35,'vier Minuten später ist es noch '+E1.CORE.time().label);
-  let r=G.enqueue('haus','reparieren');await drain(E1);S1.inv={};S1.coins=0;G.update(.6);G.dev.finishBuild();ok(r.ok&&G.view('haus').state==='bau','das Dach wartet mit dem Fertigwerden, bis das Gespräch vorbei ist');
-  ok(await weiter('fertig'),'Heinz nagelt');G.dev.finishBuild();ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');
+  let r=G.enqueue('haus','reparieren');await drain(E1);S1.inv={};S1.coins=0;for(let i=0;i<40&&!FI.laeuft;i++){G.update(.6);await sleep(25)}G.dev.finishBuild();G.update(.6);ok(r.ok&&FI.L.join()==='heinz,bau'&&G.view('haus').state==='bau','beim Reparieren läuft der Film „Zusammen bauen“, so lange steht das Gerüst');
+  FI.aus();ok(G.view('haus').state==='ok','am Ende vom Film steht der Kotten');ok(await weiter('beet')&&S1.inv.holz===2,'danach kommt das Beet, Holz ist da');delete E1.WORLD.area;
   r=G.enqueue('beet','reparieren');await drain(E1);G.dev.finishBuild();G.update(.6);const F=G.objects().filter(o=>o.type==='feld');ok(r.ok&&F.length===1&&F[0].x===6.4&&!G.view('beet'),'aus dem Beet wird das erste Feld');
   ok(await weiter('saat')&&!/moehre|kartoffel/.test(JSON.stringify(G.card(F[0].id).actions)),'dann wird gesät, nur Weizen');G.enqueue(F[0].id,'saeen:weizen');await drain(E1);
   ok(await weiter('kraut')&&G.pfeil().ziel==='kraut'&&G.tutDarf('kraut'),'jetzt erst das Unkraut');
