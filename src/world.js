@@ -1539,6 +1539,7 @@ diffuseColor.rgb*=col;`);
  // DEKO zum Kaufen
  function bDekoX(X,key,w,d){const B=X.B;
   if(key==='d_mein'){SCHNEEMANN.objBau(B,{THREE,C,SEA});X.h=2.4;xC(X,0,0,.6);xAO(X,0,0,1.6,1.5,.4)}
+  else if(SCHILD.hat(key)){SCHILD.bau(B,key);X.h=2.4;xR(X,0,.05,w-.6,d-.5);xAO(X,0,.1,w-.3,d-.3,.4)}
   else if(DEKO.hat(key)){DEKO.bau(B,{THREE,C,SEA},key);const m=DEKO.mass(key);X.h=m[2];if(key==='d_bogen')for(const s of[-1,1])xC(X,s*.85,0,.34);else xR(X,0,.05,w-.3,d-.2);xAO(X,0,.05,w-.1,d-.1,.4);if(key==='d_feuer'){X.fx.lamps.push({x:0,y:.95,z:0});xPool(X,0,0,3.4,1.1)}}
   else if(key==='d_bank'){B.box(1.7,.09,.46,C.wd,0,.36,.05,0,1.1,.02);B.boxC(1.7,.36,.07,C.wd,0,.72,-.2,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,.05,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.19,0,1)}
    tufts(B,-.9,.9,-.4,.4,4,81);X.h=1;xR(X,0,0,1.8,.6);xAO(X,0,0,2,.9,.4)}
@@ -2711,7 +2712,7 @@ diffuseColor.rgb*=col;`);
  /* WALD (forst.js): bekommt den Baukasten gereicht */
  const _sm=new THREE.Matrix4(),_sq=new THREE.Quaternion(),_se=new THREE.Euler(0,0,0,'YXZ');let WK0=null;
  const stell=(kind,x,y,z,rx,ry,rz,sx,sy,sz,hex)=>{const d=DYN[kind];if(!d)return;dPush(kind,x,y,z,0,1,1,hex);_sm.compose(_P.set(x,y,z),_sq.setFromEuler(_se.set(rx,ry,rz)),_S.set(sx,sy,sz));d.m.setMatrixAt(d.n-1,_sm)};
- function WKIT(){return WK0||(WK0={W,A,Bd,C,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,geoMais,geoKartoffel,maisKolben,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
+ function WKIT(){return WK0||(WK0={W,A,Bd,C,win,flowers,lantern,klinker,planks,efeu,kanne,feldsteine,band,tufts,pflaster,kuebel,ENV,seed,rnd,get seedN(){return seedN},set seedN(v){seedN=v},get SEA(){return SEA},nz,blaetter,polster,ast,wurzeln,BUSCH,rosette,tuff,kopf,grasGeo,felsGeo,mitAG,gableZ,jahr,blockC,blockR,free,sichtFrei,pathDist,scatter,dyn,stell,geoMais,geoKartoffel,maisKolben,erdeWeich:(D,x,z,r,amt)=>D.dirtC.push({x,z,r,amt}),wach:ms=>{FBis=Math.max(FBis,performance.now()+ms)}})}
 
  /* ---------- WELT ZUSAMMENSETZEN ---------- */
  function newArea(a){const g=new THREE.Group();g.name='gebiet-'+a;W.scene.add(g);
