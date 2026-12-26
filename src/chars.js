@@ -304,7 +304,7 @@ function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
   for(const k of KORBART){const[r,n,F]=L[k],b=bi['in_'+k];for(let i=0;i<n;i++){const oben=i>=n*.72,u=oben?.35:Math.sqrt((i+.5)/(n*.72)),q=(.165-r*.7)*u,a=i*2.4,X=hx+Math.cos(a)*q,Zz=Math.sin(a)*q,Y=yo+(oben?r*1.15:r*.25);
    if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
    else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
- // Mistgabel: liegt in der Verlängerung des Arms, drei Zinken vorn
+ // Mistgabel: drei Zinken. Wie sie gehalten wird, rechnet gabelHalten aus: im Stehen aufrecht auf dem Boden, beim Gehen über der Schulter
  if(bi.forke!==undefined){const b=bi.forke,x=-hx,z=.035;P.add(CYL(.021,.024,1.05,x,hY+.12,z),'#a87442',b);P.add(BOX(.27,.035,.035,x,hY-.42,z,0,0,0,.012),'#7d858c',b);for(const s of[-1,0,1]){P.add(CYL(.013,.012,.24,x+s*.115,hY-.55,z),'#aab2b8',b);P.add(CYL(.012,.002,.08,x+s*.115,hY-.71,z),'#dfe3e6',b)}}
  if(bi.axe!==undefined){const b=bi.axe;P.add(CYL(.026,.03,.68,-hx,hY-.26,0),'#9a6a3a',b);P.add(BOX(.07,.16,.2,-hx,hY-.56,.08,0,0,0,.02),'#8d959c',b);P.add(BOX(.074,.16,.04,-hx,hY-.56,.19),'#dfe3e6',b)}
  if(bi.pick!==undefined){const b=bi.pick,y=hY-.62,R=.44;P.add(CYL(.026,.032,.76,-hx,hY-.28,0),'#9a6a3a',b);P.add(TOR(R,.034,-hx,y+R,0,0,PI/2,-PI/2-.62,1.24,14,6),'#7d868e',b);P.add(BOX(.085,.1,.12,-hx,y,0,0,0,0,.02),'#8d959c',b);for(const q of[1,-1])P.add(CYL(.004,.036,.13,-hx,y+R-R*Math.cos(.76),q*R*Math.sin(.76),q*(PI/2-.7),0,0,7),'#dfe3e6',b)}
@@ -740,7 +740,6 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'schutz':{const s=Math.sin(t*1.1),o=sst(.55,.9,Math.sin(t*.7+1));if(on){bt[TP]=.03;bt[ALP]=.22;bt[ALA]=-.02;bt[LLA]=.05;bt[LRA]=.05}ov[HY]-=.01*(1+Math.sin(t*2.2))*w;ov[TR]+=.03*s*w;ov[LLP]+=.05*s*w;ov[LRP]-=.05*s*w;ov[ALP]+=.05*Math.sin(t*2.2)*w;ov[NP]-=.24*o*w;ov[NY]+=.2*s*(1-o)*w;break}
   case'reden':{if(on){bt[ALP]=.1;bt[ALA]=.15}
    ov[ARP]+=2.75*w;ov[ARA]+=(.25+.32*Math.sin(t*9))*w;ov[NR]+=.12*Math.sin(t*2.2)*w;ov[HY]+=.015*Math.abs(Math.sin(t*4))*w;ov[NP]+=.06*Math.sin(t*4.4)*w;break}
-  case'drohen':{ov[ARP]+=(1.18+.07*Math.sin(t*9))*w;ov[ALP]+=.95*w;ov[ALA]+=-.25*w;ov[TP]+=.12*w;ov[NP]+=-.05*w;break}
   case'plaudern':{const g=Math.max(0,Math.sin(t*.9));ov[ARP]+=(.35+.3*Math.sin(t*3.3))*g*w;ov[ARA]+=.12*g*w;ov[ALP]+=(.2+.2*Math.sin(t*2.7+1))*g*w;ov[NP]+=.07*Math.sin(t*4.1)*w;ov[NR]+=.06*Math.sin(t*1.7)*w;break}
   case'sitzen':{if(on){bt[HY]=CFG.benchY/H.s+.11-HIP;bt[HZ]=-.06;bt[LLP]=1.35;bt[LRP]=1.35;bt[LLA]=.05;bt[LRA]=.05;bt[ALP]=.55;bt[ARP]=.55;bt[ALA]=-.06;bt[ARA]=-.06;bt[TP]=-.04}
    ov[LLP]+=.12*Math.sin(t*1.7)*w;ov[LRP]+=.12*Math.sin(t*1.7+1.3)*w;break}
@@ -755,6 +754,17 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
    ov[NY]+=.3*Math.sin(t*.8)*w;ov[NP]+=.05*Math.sin(t*5)*w;break}
   case'radeln':{const c=H.crank;if(on){bt[HY]=.26;bt[HZ]=-.17;bt[TP]=.3;bt[NP]=-.28;bt[ALP]=1.0;bt[ARP]=1.0;bt[ALA]=-.04;bt[ARA]=-.04;bt[LLA]=.05;bt[LRA]=.05}
    ov[LLP]+=(.45+.3*Math.sin(c))*w;ov[LRP]+=(.45+.3*Math.sin(c+PI))*w;ov[TR]+=.03*Math.sin(c)*w;break}}}
+/* Mistgabel (Bastian, 26.12.2026: „Die Gabel von ihm ist im Boden“): Zinken immer oben. k = 0 steht aufrecht vor seiner rechten Seite, das Stielende genau auf dem Boden, leicht nach vorn geneigt, damit der Kopf sie nicht verdeckt · 1 = über der Schulter.
+   Der Griff rutscht dafür am Stiel entlang, und die Gabel dreht sich gegen den Arm, damit sie ruhig steht, auch wenn er redet */
+const _gq=new THREE.Quaternion(),_gt=new THREE.Quaternion(),_g1=new THREE.Quaternion(),_ge=new THREE.Euler(),_gd=new THREE.Vector3(),_go=new THREE.Vector3();
+function gabelHalten(H,dt){const B=H.B,g=B.forke,a=B.armR,T=B.torso;const k=H.gabK=damp(H.gabK??(H.m.moving?1:0),H.m.moving?1:0,6,dt),e=k*k*(3-2*k);
+ a.rotation.set(-lerp(.95,1.18,e),0,-lerp(.1,.06,e));   // der rechte Arm hält sie, geredet wird mit links
+ // Drehung im Körper: -Y der Gabel zeigt zu den Zinken
+ _gq.copy(a.quaternion).invert();_gq.multiply(_g1.identity().slerp(_gt.copy(T.quaternion).invert(),1-e));
+ g.quaternion.copy(_gq).multiply(_gt.setFromEuler(_ge.set(lerp(PI+.28,1.98,e),lerp(1,0,e),lerp(0,-.16,e))));
+ // Wie weit das Stielende (0,645 unter der Hand) vom Boden weg ist: so weit rutscht der Griff
+ g.position.set(0,-.37,0);_go.set(0,-.37,0).applyQuaternion(a.quaternion).add(a.position);T.updateMatrix();_go.applyMatrix4(T.matrix).add(B.hips.position);
+ const s=lerp(.645-_go.y/.961+.01,.46,e);_gd.set(0,-1,0).applyQuaternion(g.quaternion);g.position.addScaledVector(_gd,s)}
 function poseHuman(H,dt){const bt=H.bt,ov=H.ov,b=H.base,B=H.B,m=H.m;bt.fill(0);ov.fill(0);const t=clk+H.t0;
  // Gehen
  const w=H.bike?0:clamp(m.v/H.walkRef,0,1.2);H.walkW=damp(H.walkW,w>.04?Math.min(1,w):0,9,dt);H.ph+=m.v*dt/(H.cycle*H.s)*TAU;
@@ -779,6 +789,7 @@ function poseHuman(H,dt){const bt=H.bt,ov=H.ov,b=H.base,B=H.B,m=H.m;bt.fill(0);o
  B.torso.rotation.set(f[TP],f[TY],f[TR]);B.head.rotation.set(f[NP],f[NY],f[NR]);
  B.armL.rotation.set(-f[ALP],0,f[ALA]+.1);B.armR.rotation.set(-f[ARP],0,-(f[ARA]+.1));
  B.legL.rotation.set(-f[LLP],0,f[LLA]);B.legR.rotation.set(-f[LRP],0,-f[LRA]);
+ if(B.forke&&H.propS.forke>.01)gabelHalten(H,dt);
  if(B.mallet&&H.propS.mallet>.01)B.mallet.rotation.x=H.hamK||0;
  B.lids.scale.setScalar(H.blink>0?1:.001);
  for(let i=0;i<H.propN.length;i++){const p=H.propN[i],on=H.propOn[p],v=H.propS[p]=damp(H.propS[p],on?1:0,on?14:9,dt);H.props[p].scale.setScalar(v<.01?.001:v)}
@@ -1107,7 +1118,7 @@ const GS={L:[],wer:null,an:false};
 const trocken=(x,z)=>{try{return!WORLD.hindernisse().some(id=>{const h=WORLD.hindernis(id);return h&&Math.hypot(h.x-x,h.z-z)<(h.r||.8)+.35})}catch(e){return true}};
 const freiHier=(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&trocken(x,z)};
 function holeHer(N,x,z,weit){const m=N.H.m,A=AV.H.m;N.gast={x,z};N.hold=0;N.wave=0;N.away=false;
- if(N.mode==='gone'||m.area!==A.area||Math.hypot(m.x-x,m.z-z)>weit){m.area=A.area;let q=null;const s=Math.sign(x-A.x)||1;for(const r of N.fern?[12,10.5,9,7,5.5,4,2.5]:[9.5,8.5,7,5.5,4,2.5])for(const w of N.fern?[-1.2,-1,-.8,1,.6,0]:[0,.5,-.5,1,-1]){const u=x+s*Math.cos(w)*r,v=z+Math.sin(w)*r;if(!q&&freiHier(A.area,u,v)&&lineCost(grid(A.area),u,v,x,z,true)>=0)q=[u,v]}q=q||[x,z];m.x=q[0];m.z=q[1];npcShow(N,false);N.erst=.7}   // kommt erst ins Bild gelaufen, wenn die Kamera nah dran ist. Niemand taucht vor deinen Augen auf
+ if(N.mode==='gone'||m.area!==A.area||Math.hypot(m.x-x,m.z-z)>weit){m.area=A.area;let q=null;const s=N.fern?1:Math.sign(x-A.x)||1;for(const r of N.fern?[12,10.5,9,7,5.5,4,2.5]:[9.5,8.5,7,5.5,4,2.5])for(const w of N.fern?[0,.25,-.25,.5,-.5,.8,-.9,-1.2]:[0,.5,-.5,1,-1]){const u=x+s*Math.cos(w)*r,v=z+Math.sin(w)*r;if(!q&&freiHier(A.area,u,v)&&lineCost(grid(A.area),u,v,x,z,true)>=0)q=[u,v]}q=q||[x,z];m.x=q[0];m.z=q[1];npcShow(N,false);N.erst=.7}   // kommt erst ins Bild gelaufen, wenn die Kamera nah dran ist. Niemand taucht vor deinen Augen auf
  N.mode='idle';N.v0=N.v0||m.vmax;m.vmax=BESUCH.istGast(N.id)?2.1:3.3;moverGo(m,x,z,false)}
 // Besuch: hinstellen, hingehen lassen, verschwinden (Ablauf: besuch.js). genau = ohne freien Platz zu suchen
 function gast(id,x,z,von,genau){const N=NPCID[id];if(!N)return;const m=N.H.m,O=NPCID[id==='opa'?'oma':'opa'];let b=genau?[x,z]:null;for(const r of[0,.7,1.4,2.1,3])for(let w=0;w<(r?8:1);w++){const u=x+Math.cos(w*PI/4)*r,v=z+Math.sin(w*PI/4)*r;if(!b&&freiHier('hof',u,v)&&!(O&&O.gast&&Math.hypot(O.gast.x-u,O.gast.z-v)<1.2))b=[u,v]}b=b||[x,z];
@@ -1119,7 +1130,7 @@ function gespraech(ids,mitZ){if(!ids){GS.an=false;GS.wer=null;for(const X of ZL.
  const h0=mitZ&&ZL.L[0]&&ZL.L[0].da?ZL.L[0].H.m:null,hx=h0?(h0.x-A.x)*rx+(h0.z-A.z)*rz:null;
  const neu=ids.map(i=>NPCID[i]).filter(N=>N&&!GS.L.includes(N));for(const N of neu){
   let b=null,bs=1e9;for(const s of[1,-1])for(const r of neu.length>2?[1.9,2.2,1.6,2.6,3.1,3.6]:[1.9,2.2,1.6,2.6])for(const k of[0,.35,-.35,.7,1.05,-.7]){const x=A.x+(rx*Math.cos(k)*s+vx*Math.sin(k))*r,z=A.z+(rz*Math.cos(k)*s+vz*Math.sin(k))*r;
-   if(!freiHier(A.area,x,z)||GS.L.some(O=>Math.hypot(O.gast.x-x,O.gast.z-z)<1.5)||lineCost(grid(A.area),A.x,A.z,x,z,true)<0)continue;const m=N.H.m,w=Math.abs(r-1.9)*2+Math.abs(k)*1.6+(m.area===A.area&&N.mode!=='gone'?Math.min(12,Math.hypot(m.x-x,m.z-z))*.12:0)+(hx!=null&&Math.abs((x-A.x)*rx+(z-A.z)*rz-hx)<1.3?6:0)+(GS.L.some(O=>Math.abs((x-O.gast.x)*rx+(z-O.gast.z)*rz)<1.15)?5:0);if(w<bs){bs=w;b=[x,z]}}
+   if(!freiHier(A.area,x,z)||GS.L.some(O=>Math.hypot(O.gast.x-x,O.gast.z-z)<1.5)||lineCost(grid(A.area),A.x,A.z,x,z,true)<0)continue;const m=N.H.m,w=Math.abs(r-1.9)*2+Math.abs(k)*1.6+(N.fern&&s<0?1.5:0)+(m.area===A.area&&N.mode!=='gone'?Math.min(12,Math.hypot(m.x-x,m.z-z))*.12:0)+(hx!=null&&Math.abs((x-A.x)*rx+(z-A.z)*rz-hx)<1.3?6:0)+(GS.L.some(O=>Math.abs((x-O.gast.x)*rx+(z-O.gast.z)*rz)<1.15)?5:0);if(w<bs){bs=w;b=[x,z]}}
   if(!b)b=[A.x+rx*1.8,A.z+rz*1.8];GS.L.push(N);holeHer(N,b[0],b[1],9)}if(mitZ)zlGast()}
 function gastWeg(N){if(!N.gast)return;if(N.erst>0){N.erst=0;npcShow(N,true)}N.gast=null;N.bleibt=false;N.H.lookAt=null;if(N.v0){N.H.m.vmax=N.v0;N.v0=0}N.px=1e9;N.planT=0;N.mode='idle'}
 function begleite(id,ort){const N=NPCID[id];if(!N)return;if(N.weg){N.bleibt=!!ort;return}if(!ort){N.bleibt=false;if(!GS.an)gastWeg(N);return}N.bleibt=true;if(GS.an&&GS.L.includes(N))return;let b=null;const[x0,z0,w]=ort;for(const r of[0,.7,1.4])for(const s of[1,-1])for(const k of[0,.5,-.5,1,-1]){const x=x0+s*((w||0)/2+1.5+r),z=z0+k*1.6;if(!b&&freiHier('hof',x,z)&&Math.hypot(x-AV.H.m.x,z-AV.H.m.z)>1.5)b=[x,z]}if(b&&AV.H.m.area==='hof')holeHer(N,b[0],b[1],26)}
@@ -1129,7 +1140,7 @@ function kopfOrt(id,v){const H=id==='du'?AV.H:NPCID[id]?NPCID[id].H:id==='zimmer
 // Blick zum anderen, dabei ein Stück zur Kamera gedreht, damit man beide Gesichter sieht
 function zugewandt(m,x,z){const c=WORLD.camera.position,d=Math.atan2(x-m.x,z-m.z);return GS.an?d+clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-d),-.62,.62):d}
 function gastSchritt(N,dt){const H=N.H,m=H.m,A=AV.H.m;if(N.erst>0){N.erst-=dt;if(N.erst>0)return;npcShow(N,true)}H.act=null;H.lookAt=null;moverStep(m,dt);sidestep(m,dt);abstand(m,dt);
- if(!m.moving){m.tyaw=zugewandt(m,A.x,A.z);if(GS.an){H.lookAt=0;if(GS.wer===N.id)H.act='plaudern';if(N.id==='heinz'&&GS.gabel===2)H.act='drohen'}}
+ if(!m.moving){m.tyaw=zugewandt(m,A.x,A.z);if(GS.an){H.lookAt=0;if(GS.wer===N.id)H.act='plaudern'}}
  if(N.id==='heinz')setProps(H,GS.gabel?['forke']:null);
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?10:7,dt);if(HAGEL.an()&&!m.moving&&!H.act)H.act='schutz';poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
 function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.weg){H.grp.visible=N.hit.visible=false;return}if(N.gast){gastSchritt(N,dt);return}

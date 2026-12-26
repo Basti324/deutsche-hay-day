@@ -1208,6 +1208,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}if(st.guck&&sOpen)return;T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');setTimeout(()=>{try{storyTick()}catch(e){}},700);return}
   if(T.k0==null||T.i&&STORY.anfang.schritte[T.i].id==='kraut')T.k0=S.stats.unkraut||0;
   if(st.ziel&&!st.ziel.kraut&&tutZiel(st.ziel)){T.i++;return tutTick()}   // schon erledigt: überspringen
+  // Erst sieht man, wie Heinz nebenan stutzt und losgeht (intro.js), dann redet er. Wer mittendrin neu lädt, sieht es noch einmal
+  if(st.film&&T.film!==st.id&&typeof INTRO!=='undefined'){if(INTRO.laeuft||WORLD.area!=='hof'||!UI.filmFrei())return;if(INTRO.an({buch:st.film,fertig(){if(S&&S.tut)S.tut.film=st.id;markDirty();setTimeout(()=>{try{storyTick()}catch(e){}},0)}}))return}
   if(st.lines&&T.sagt!==st.id){T.sagt=st.id;emitScene({id:'tut:'+st.id,lines:st.lines});return}tutLos()}
  // Fehlt mitten im Schritt das Material (etwa in einem alten Spielstand), bringt Heinz es noch einmal
  function tutFehlt(st){if(G.queue.length)return;const o=OBJ[st.ziel.bau||st.ziel.repaired],R=o&&o.state==='ruine'&&REP(o),m=R&&missing(R.items);if(m){give(m);emit('inv');emit('tut',{gib:m});markDirty()}if(S.energy<4){S.energy=8;emit('energy');markDirty()}

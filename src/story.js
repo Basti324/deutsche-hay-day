@@ -695,7 +695,7 @@ const STORY=(()=>{
     Geschichte „Nur übers Wochenende“ (24.12.2026): Der Hof stand elf Jahre leer, Opa und Oma sind an der Nordsee geblieben. Der erste Tag und der Morgen danach, einer nach dem anderen. Gehört zur Geschichte und lässt sich nicht überspringen. Solange sie läuft, geht nur das, was gerade dran ist,
     und die Uhr folgt der Geschichte: uhr = Uhrzeit, auf die sie bei diesem Schritt vorrückt.
     gib = Material, das Heinz mitbringt; mind = wird nur aufgefüllt, wenn etwas fehlt; reward = Geschenk; ziel = wann der Schritt geschafft ist; darf = erlaubte Handgriffe (Art:Aktion);
-    pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
+    film = kleine Filmszene davor (Buch in intro.js); pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
     kosten = Preis und Erfahrung während der Einführung. Den Lohn der Zimmerleute zahlt hier Heinz, deshalb keine Taler. */
  const Z=(text,mood)=>({who:'zimmerer',text,mood});
  const anfang={start:{taler:0,energie:25,inv:{}},
@@ -718,12 +718,11 @@ const STORY=(()=>{
     brunnen:[D('Der Brunnen. Opa hat immer gesagt, unten wohnt ein Frosch, der heißt Günter.'),
       E('Aus der Tiefe kommt ein leises Quak.')]},
    darf:[],pfeil:'guck',aufgabe:'Sieh dich um: Tipp drei Dinge auf dem Hof an',hilfe:'Sieh dich erst mal um. Der Pfeil zeigt dir etwas von früher.'},
-  {id:'heinz',uhr:9,lines:[
-    E('Hinter dir quietscht das Tor.'),
-    H('Moin! Ich bin grad am Ausmisten, da seh ich dich aus’m Bus steigen. Hier! Hier is seit Jahren keiner mehr ausgestiegen!'),
-    H('Hast du dich verfahren? Wie kann man dir helfen?'),
+  {id:'heinz',uhr:9,film:'heinz',lines:[
+    H('Moin! Ich bin grad am Ausmisten, da seh ich hier wen rumlaufen. Hier! Hier war seit elf Jahren keiner mehr!'),
+    H('Hast du dich verlaufen? Wie kann man dir helfen?'),
     D('Nein, ich bin schon richtig. Der Hof hat meinem Opa gehört. Jetzt hat er ihn mir geschenkt.'),
-    D('Er schafft es nicht mehr. Ich soll nur mal nachsehen, ob das Dach noch drauf ist.'),
+    D('Er schafft es nicht mehr. Ich will nur mal schauen, in was für einem Zustand der Hof noch ist.'),
     H('Dein Opa? … Zeig ma den Schlüssel. Dat is der mit der krummen Nase! Den hatte der Alte immer inne Jacke.','nachdenklich'),
     H('Dann bist du dat Kind, dat mir den Trecker in’n Bach gefahren hat! Dich hab ich ja gar nich wiedererkannt!','lacht'),
     D('Da war ich sechs! … Heinz? Du hast mir danach ein Eis gekauft.','froh'),
