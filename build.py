@@ -6,8 +6,8 @@
 import os, sys, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, STUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'stubs')
-ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'deko', 'milchbank', 'tage', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'klein', 'liebe', 'sorten', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'film', 'intro', 'hagel', 'gewitter', 'life', 'models', 'main']
-FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch', 'deko', 'milchbank', 'tage', 'liebe', 'sorten', 'klein', 'film', 'intro'}
+ORDER = ['core', 'layout', 'data', 'probe', 'story', 'probe_story', 'meshes', 'kohl', 'feld', 'deko', 'milchbank', 'tage', 'world', 'hunde', 'wunder', 'gross', 'besuch', 'forst', 'figur', 'chars', 'tun', 'klein', 'liebe', 'schneemann', 'sorten', 'ernte', 'futter', 'holz', 'game', 'rahmen', 'hofbuch', 'ui', 'schirm', 'film', 'intro', 'hagel', 'gewitter', 'life', 'models', 'main']
+FIXED = {'core', 'layout', 'main', 'probe', 'probe_story', 'futter', 'rahmen', 'hofbuch', 'feld', 'besuch', 'deko', 'milchbank', 'tage', 'liebe', 'sorten', 'klein', 'film', 'intro', 'schneemann'}
 args = sys.argv[1:]
 real = None
 out = os.path.join(ROOT, 'dist', 'index.html')

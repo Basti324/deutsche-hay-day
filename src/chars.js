@@ -1608,7 +1608,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);LIEBE.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
+ updAnimals(dt,area);TUN.update(dt,area);LIEBE.update(dt,area);SCHNEEMANN.update(dt,area);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;

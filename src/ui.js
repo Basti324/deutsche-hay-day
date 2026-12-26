@@ -429,6 +429,7 @@ const UI=(()=>{
   if(isNpc(id)&&BESUCH.istGast(id.slice(4))){if(!ED.on)BESUCH.tipp(id.slice(4));return}
   if(id==='gross'){if(!ED.on)openWin('gross');return}
   if(id.startsWith('wu:')){if(!ED.on)WUNDER.tipp(id);return}
+  if(id==='sm:haufen'){if(!ED.on)SCHNEEMANN.tipp(id);return}
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
   if(id.startsWith('hi:')){if(ED.on)return;const h=WORLD.hindernis(id);if(h&&!GAME.tutDarf(/^(unkraut|distel|busch1)$/.test(h.art)?'kraut':'hi')){tutNein();return}rmAuf(id);return}rmZu();
   if(TB[id]&&ED.on){toast('Das bleibt hier stehen.');return}
@@ -436,6 +437,7 @@ const UI=(()=>{
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
   const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';if(G('tut')&&!(ty&&GAME.tutDarf(ty,ty==='weg'?'reisen':null,id))){tutNein();return}
   if(ty==='hundehuette'&&ok&&!GAME.admin&&!G('hund')){openWin('hund');return}   // Hundewahl weggeklickt? Ein Tipp auf die Hütte holt sie zurück
+  if(ty==='d_mein'){SCHNEEMANN.tipp(id);return}
   if(ty==='brett'&&ok){openWin('orders');return}if(ty==='ladestelle'&&ok&&G('gross')){openWin('gross');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
   if((id==='baeckerei'||id==='kneipe')&&has(GAME,'project')){const pj=G('project',id);if(pj&&!pj.done&&pj.state!=='done'){openWin('project',{id});return}}
   if(id==='rathaus'&&has(GAME,'mayor')&&(G('mayor')||{}).is){openWin('rathaus');return}
