@@ -1,7 +1,7 @@
 // Prüft, ob jedes Modul nur Dinge aufruft, die es im anderen Modul wirklich gibt: node test/aufrufe.js
 // Anlass (24.12.2026): world.js rief ERNTE.an() auf, das es nicht mehr gab. Ernten ging nirgends mehr, und keine Prüfung hat es gemerkt.
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..','src');
-const D={ERNTE:'ernte',TUN:'tun',FUTTER:'futter',HOLZ:'holz',HAGEL:'hagel',GEWITTER:'gewitter',FORST:'forst',WORLD:'world',CHARS:'chars',GAME:'game',UI:'ui',LIFE:'life',INTRO:'intro',GROSS:'gross',HOFBUCH:'hofbuch',RAHMEN:'rahmen',WUNDER:'wunder',CORE:'core',KOHL:'kohl',FELD:'feld',DEKO:'deko',FIGUR:'figur',SORTEN:'sorten',LIEBE:'liebe',KLEIN:'klein',TAGE:'tage'};
+const D={ERNTE:'ernte',TUN:'tun',FUTTER:'futter',HOLZ:'holz',HAGEL:'hagel',GEWITTER:'gewitter',FORST:'forst',WORLD:'world',CHARS:'chars',GAME:'game',UI:'ui',LIFE:'life',INTRO:'intro',NOTIZ:'notiz',GROSS:'gross',HOFBUCH:'hofbuch',RAHMEN:'rahmen',WUNDER:'wunder',CORE:'core',KOHL:'kohl',FELD:'feld',DEKO:'deko',FIGUR:'figur',SORTEN:'sorten',LIEBE:'liebe',KLEIN:'klein',TAGE:'tage'};
 const T={};for(const f of fs.readdirSync(R))if(f.endsWith('.js')&&f!=='models.js')T[f.slice(0,-3)]=fs.readFileSync(path.join(R,f),'utf8');
 // Quelltext ohne Kommentare und Texte: Nur echte Namen zählen
 const ohne=t=>t.replace(/\/\*[\s\S]*?\*\//g,' ').replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g,"''").replace(/(^|[^:\\])\/\/.*$/gm,'$1');

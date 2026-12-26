@@ -86,8 +86,8 @@ const INTRO=(()=>{
  function busFort(){if(!BU)return;BU.G.parent&&BU.G.parent.remove(BU.G);BU.weg();BU=null}
 
  /* ---------- ANZEIGE: Balken, Text, Titel ---------- */
- function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-o"></i><i class="fi-u"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Hövelkamp</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();ende()})}
- const el=q=>E.querySelector(q),klasse=(e,k,an)=>{if(e.classList.contains(k)!==!!an)e.classList.toggle(k,!!an)};
+ function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-ob"></i><i class="fi-u"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Hövelkamp</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();if(F&&!F.steht)NOTIZ.schluss(ende)});if(TEST())NOTIZ.an(E,{titel:F&&F.B===SONNTAG?'Sonntagabend':'Anfang',weg:!!w,halt:j=>{if(F)F.steht=j},i:()=>F?Math.min(F.i,F.B.length-1):-1,szenen:()=>{let z=0;return F.B.map(s=>{const q={z,k:s.k,t:s.t,w:s.w?s.w==='D'?'Du':WER[s.w][0]:''};z+=s.D;return q})}})}
+ const TEST=()=>!!(GAME.admin||GAME.probe),el=q=>E.querySelector(q),klasse=(e,k,an)=>{if(e.classList.contains(k)!==!!an)e.classList.toggle(k,!!an)};
  const schwarz=v=>{const e=el('.fi-s');v=v.toFixed(2);if(e.dataset.v!==v){e.dataset.v=v;e.style.opacity=v}};
  const WER={O:['Opa','opa'],W:['Oma','oma'],B:['Busfahrer','bus'],D:['Du','du']};
 
@@ -98,11 +98,11 @@ const INTRO=(()=>{
  function musik(dt){const L=LIED[F.mu];if(!L)return;F.mz-=dt;if(F.mz>0)return;F.mz+=L[0];const n=L[1][F.mn%L[1].length];if(n!=='-'){laut('note',fr(n));if(F.mn%4===0)laut('bass',fr(n)/(n[1]>4?4:2))}F.mn++}
 
  /* ---------- ABLAUF ---------- */
- function starte(o={}){if(F)return false;fahrtEnde();schirm();const B=BUCH[o.buch]||ANFANG;F={B,i:-1,t:0,ges:0,o,vor:0,mz:.6,mn:0};document.body.classList.add('film');GAME.warten=true;klasse(el('.fi-n'),'an',0);schwarz(1);if(WORLD.area!=='hof')WORLD.showArea('hof');WORLD.film(bild);return true}
+ function starte(o={}){if(F)return false;fahrtEnde();const B=BUCH[o.buch]||ANFANG;F={B,i:-1,t:0,ges:0,o,vor:0,mz:.6,mn:0};schirm();document.body.classList.add('film');GAME.warten=true;klasse(el('.fi-n'),'an',0);schwarz(1);if(WORLD.area!=='hof')WORLD.showArea('hof');WORLD.film(bild);return true}
  // Bühnen nacheinander aufbauen, solange das Bild noch dunkel ist
  const bauen=[()=>{if(F.B.some(s=>s.o==='stadt'))ST=FILM.stadt()},()=>{if(F.B.some(s=>s.o==='stube'))SU=FILM.stube()},()=>{busDa()},()=>{if(!F.o.figur||F.B===SONNTAG)figur()}];
  function figur(){if(IC)return;const g=GAME.ich()||{};IC=FILM.ich({...CHARS.ICH0,...(g.c||{})},F.B===ANFANG);IC.m.traverse(o=>{o.raycast=()=>{}});WORLD.bausatz().A.hof.grp.add(IC.m);IC.m.visible=false;IC.steht();IC.hart()}
- function naechste(){F.i++;F.t=0;if(F.i>=F.B.length){ende();return}const S=F.B[F.i];
+ function naechste(){F.i++;F.t=0;if(F.i>=F.B.length){if(TEST())NOTIZ.schluss(ende);else ende();return}const S=F.B[F.i];
   el('.fi-k').textContent=S.k||'';if(S.m&&S.m!==F.mu){F.mu=S.m;F.mz=.35;F.mn=0}if(S.ich)figur();if(IC)IC.m.visible=!!S.ich;if(S.titel){const n=(GAME.ich()||{}).hof;el('.fi-n em').textContent=n?'„'+n+'“':''}
   WORLD.filmSonne=S.s||null;if(BU&&(S.x))BU.neu();for(const A of alle()){A.redet=0;A.lacht=0}if(S.an)S.an();for(const A of alle())if(!S.weich)A.hart();
   if(S.w){const W=WER[S.w];el('.fi-t b').textContent=S.w==='D'?((GAME.ich()||{}).n||'Du'):W[0];el('.fi-t').dataset.w=W[1];F.nz=-1;breite(S.t)}
@@ -112,12 +112,13 @@ const INTRO=(()=>{
  const alle=()=>[SU&&SU.opa,SU&&SU.oma,BU&&BU.fa,IC].filter(Boolean),wer=w=>w==='O'?SU&&SU.opa:w==='W'?SU&&SU.oma:w==='B'?BU&&BU.fa:IC&&IC.m.visible?IC:null;
  function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');F.ab=()=>{if(!F)return;F.pause=false;document.body.classList.remove('film-halt');naechste()}}
  CORE.on('ui:close',e=>{if(F&&F.ab&&e&&e.kind==='ich'){const f=F.ab;F.ab=null;setTimeout(f,0)}});
- function ende(){const o=F.o,B=F.B;F=null;document.body.classList.remove('film','film-halt');if(E){E.remove();E=null}if(ST){ST.weg();ST=null}if(SU){SU.weg();SU=null}busFort();if(IC){IC.weg();IC=null}WORLD.film(null);CHARS._tun.AV.H.grp.visible=true;
+ function ende(){const o=F.o,B=F.B;F=null;document.body.classList.remove('film','film-halt');if(E){E.remove();E=null;if(TEST())NOTIZ.weg()}if(ST){ST.weg();ST=null}if(SU){SU.weg();SU=null}busFort();if(IC){IC.weg();IC=null}WORLD.film(null);CHARS._tun.AV.H.grp.visible=true;
   if(B===ANFANG){CHARS.halt&&CHARS.halt();CHARS.place('hof',...LAYOUT.areas.hof.spawn)}GAME.warten=false;if(o.fertig)o.fertig()}
  function takt(dt){vorbeiTakt(dt);if(!F)return;GAME.warten=true;CHARS._tun.AV.H.grp.visible=!!F.da;
   if(F.vor<=bauen.length+4){const n=F.vor++;try{if(n<bauen.length)bauen[n]()}catch(e){console.error(e);ende();return}if(n===bauen.length+4){naechste()}else return}
-  if(!F)return;F.ges+=dt;let S=F.B[F.i];if(F.pause){if(S.im)S.im(S.D,1,dt);busStell(S.x(S.D),1,F.ges,dt);return}
-  F.t+=dt;if(F.t>=S.D){if(S.frage&&F.o.figur){F.t=S.D;frage();return}naechste();if(!F)return;S=F.B[F.i]}
+  if(!F)return;if(TEST())NOTIZ.takt(F.i>=0&&!F.pause&&!F.steht);if(F.steht)return;   // angehalten zum Kommentieren
+  F.ges+=dt;let S=F.B[F.i];if(F.pause){if(S.im)S.im(S.D,1,dt);busStell(S.x(S.D),1,F.ges,dt);return}
+  F.t+=dt;if(F.t>=S.D){if(S.frage&&F.o.figur){F.t=S.D;frage();return}naechste();if(!F||F.steht)return;S=F.B[F.i]}
   const t=F.t,u=cl(t/S.D,0,1);if(S.im)S.im(t,u,dt);
   // Text erscheint Buchstabe für Buchstabe, dazu bewegt sich der Mund
   const tb=el('.fi-t'),t0=S.k?1.5:.35,n=S.t?cl(Math.floor((t-t0)*36),0,S.t.length):0;klasse(tb,'an',S.t&&t>t0-.05&&t<S.D-.12);if(S.t&&F.nz!==n){if(F.nz<=0&&n>0)laut('talk');F.nz=n;el('.fi-t u').textContent=S.t.slice(0,n);el('.fi-t s').textContent=S.t.slice(n)}
@@ -132,7 +133,7 @@ const INTRO=(()=>{
  function bild(r){if(!F)return false;const b=r.domElement,a=(b.clientWidth||innerWidth)/(b.clientHeight||innerHeight),weit=f=>a<1.6?2*Math.atan(Math.tan(f*PI/360)*1.6/a)*180/PI:f;
   if(F.i<0){// noch dunkel: jede Bühne einmal zeichnen, damit später nichts stockt
    const Z=F.vor===2?ST:F.vor===3?SU:null;if(Z)return innenBild(r,Z,[0,1.7,4],[0,1.2,-.6],34,a);r.toneMappingExposure=1.3;if(BU){BU.G.visible=true;BU.G.position.set(HALT,0,spur())}WORLD.filmCam([-7.6,2.5,33],[-4.7,2.0,40.4],37,LI);return false}
-  const S=F.B[F.i],t=F.t,[p,q,f,k]=S.c(t,cl(t/S.D,0,1)),hoch=S.t?.055:0,ff=S.t?f*1.17:f,fov=k?mix(weit(f),f,k):weit(ff);   // Platz für den Text: Bild etwas höher und etwas weiter
+  const S=F.B[Math.min(F.i,F.B.length-1)],t=F.i<F.B.length?F.t:S.D,[p,q,f,k]=S.c(t,cl(t/S.D,0,1)),hoch=S.t?.055:0,ff=S.t?f*1.17:f,fov=k?mix(weit(f),f,k):weit(ff);   // Platz für den Text: Bild etwas höher und etwas weiter
   if(S.o==='stadt'||S.o==='stube')return innenBild(r,S.o==='stadt'?ST:SU,p,q,fov,a,hoch);
   r.toneMappingExposure=mix(1.28,1.02,k||0);if(S.o==='bus'){const x=bx,z=spur(),y=BU.G.position.y*.6;WORLD.filmCam([p[0]+x,p[1]+y,p[2]+z],[q[0]+x,q[1]+y*.6,q[2]+z],fov,LI.map(l=>[l[0]+x,l[1],l[2]+z,l[3],l[4]]),0,hoch);return false}
   WORLD.filmCam(p,q,fov,S.h,k,hoch);return false}
