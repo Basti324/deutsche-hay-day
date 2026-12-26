@@ -95,7 +95,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
    if(nein){P.toast(nein,'i-reden');return}P.toast('Heinz ruft: „'+einer('ruf',RUFEN)+'“','i-reden');
    P.komm(()=>{const r=rat();P.dialog({lines:genuch?[sag('heinz',einer('genug',GENUCH))]:[sag('heinz',einer('da',DA)),{...sag('heinz',r[0]),mood:'froh'}],ort:!genuch&&r[1]?r[1].id:undefined})},'Kommt, weil du geläutet hast',rat()[0])},900)}
  // Hat er Zeit? Nachts, im Dorf und bei Unwetter nicht, und auch sonst hat er alle paar Stunden gerade etwas vor. Beim ersten Läuten kommt er immer
- function keineZeit(T){const h=st();if(T.h<6.5||T.h>=21)return'Bei Heinz ist alles dunkel. Er schläft schon.';if(P.wo()!=='hof')return'Keine Antwort. Heinz ist gerade im Dorf.';if(/gewitter|hagel/.test(CORE.weather(T.dayIndex,T.h)))return'Bei dem Wetter geht Heinz nicht vor die Tür.';
+ function keineZeit(T){const h=st();if(P.nah())return'';/* steht sichtbar in der Nähe */if(T.h<6.5||T.h>=21)return'Bei Heinz ist alles dunkel. Er schläft schon.';if(P.wo()!=='hof')return'Keine Antwort. Heinz ist gerade im Dorf.';if(/gewitter|hagel/.test(CORE.weather(T.dayIndex,T.h)))return'Bei dem Wetter geht Heinz nicht vor die Tür.';
   return h.lt&&(T.dayIndex*5+Math.floor(T.h/2)*3)%4===1?'Heinz ruft: „'+einer('nein',NEIN)+'“':''}
  let wL2=0;
 
