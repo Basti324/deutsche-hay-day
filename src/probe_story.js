@@ -309,7 +309,7 @@ const PROBE_STORY=ST=>{
     A('Die Renate hat probiert. Dreimal. Se sacht, se kommt zu keinem eindeutigen Ergebnis.','lacht'),
     A('Dat Rezept wollt se trotzdem haben.','stolz')],
    {side:true,statt:'n13_probiert',nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
-  N('n15_mais',{level:15},[
+  N('n15_mais',{level:15,saat:'mais'},[
     M('Freitag machen wir ein Feuer auf dem Schulhof. Zwölf Kinder, zwölf Stöcke, und nichts zum Draufstecken.'),
     D('Wie wär’s mit Mais?'),
     M('Zwölf Kolben, das wäre wunderbar. Und einen für mich. Also dreizehn.','lacht')],

@@ -234,9 +234,18 @@ button.req{width:100%;min-height:44px;border:0;background:none;text-align:left;c
 .req.ok{color:var(--greenD)}.req.no{color:var(--ink2)}
 .req .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9a37a;flex:none}
 .cd-up .btn-g{width:100%;margin-top:8px}
-.up-nz{display:flex;align-items:center;gap:9px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px #dcc07a}.up-nz .nz-i .ic{width:32px;height:32px;display:block}.up-nz>div{flex:1;min-width:0}
-.up-nz b{display:flex;justify-content:space-between;gap:8px;font:900 14px var(--font);margin-bottom:5px}.up-nz em{font-style:normal;color:var(--mute)}.up-nz .bar{display:block;height:13px;border-radius:7px;background:#e4d3ae;box-shadow:0 0 0 2px var(--out);overflow:hidden}.up-nz .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ffd45e,#ee9f1f)}
-.up-nz.ok .bar i{background:linear-gradient(#8fce55,#4f9a2c)}.up-nz.ok em{color:var(--greenD)}.nz-h{width:24px;height:24px;color:#2e6a22;flex:none}
+/* Sterne fürs Benutzen: Bronze, Silber, Gold */
+.cd-mei{display:flex;align-items:center;gap:10px;margin:9px 0 2px;padding:7px 11px 8px 8px;border-radius:14px;background:linear-gradient(#fffaf0,#f8edd2);box-shadow:inset 0 0 0 2px #dcc07a}.cd-mei>div{flex:1;min-width:0}
+.me-st{display:flex;flex:none}.me-st i{color:#e2d6bd;margin-left:-6px;filter:saturate(.7)}.me-st i:first-child{margin-left:0}.me-st i:nth-child(2){transform:translateY(-5px)}.me-st .ic{width:30px;height:30px;display:block;opacity:.75}.me-st .an{filter:drop-shadow(0 2px 0 rgba(75,42,28,.25))}.me-st .an .ic{opacity:1}
+.m1.an,.sfei.m1{color:#d98d4f}.m2.an,.sfei.m2{color:#cfd9e2}.m3.an,.sfei.m3{color:#ffc928}
+.cd-mei b{display:block;font:900 13.5px/1.2 var(--font)}.cd-mei .bar{display:block;height:9px;margin:5px 0 4px;border-radius:6px;background:#e4d3ae;box-shadow:0 0 0 2px var(--out);overflow:hidden}.cd-mei .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(#eeb07a,#c06f30)}.cd-mei .b2 i{background:linear-gradient(#eef4f9,#9fb1c0)}.cd-mei .b3 i{background:linear-gradient(#ffe07a,#eda31c)}
+.cd-mei small{display:flex;flex-wrap:wrap;gap:1px 9px;font:800 12px var(--font);color:var(--mute)}.cd-mei small span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.cd-mei small .ic{width:14px;height:14px}
+.mst{font-style:normal;margin-left:5px;padding:1px 7px;border-radius:9px;background:#ffe9a6;color:#7a4a08}
+.me-kl{display:inline-flex;vertical-align:-3px;margin-left:6px}.me-kl i+i{margin-left:-5px}.me-kl .ic{width:19px;height:19px;display:block}
+.sfei{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:0;height:0}.sfei .ic{position:absolute;left:-41px;top:-41px;width:82px;height:82px;max-width:none;max-height:none;animation:sfs 2.3s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 4px 0 rgba(60,30,12,.35))}.sfei::before{content:'';position:absolute;left:-95px;top:-95px;width:190px;height:190px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,180,.75) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:sfr 2.3s linear both}
+.sfei u{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px rgba(75,42,28,.7);animation:sfu 1s .12s cubic-bezier(.1,.7,.4,1) both}
+@keyframes sfs{0%{transform:translateY(46px) scale(0) rotate(-200deg)}26%{transform:scale(1.12) rotate(8deg)}36%,78%{transform:none}100%{transform:translateY(-34px) scale(.5);opacity:0}}@keyframes sfr{0%{transform:scale(0);opacity:0}25%,75%{opacity:1}100%{transform:scale(1.15) rotate(70deg);opacity:0}}@keyframes sfu{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sfei::before,.sfei u{display:none}.sfei .ic{animation-duration:1.6s}}
 .up-ko{display:flex;align-items:center;gap:8px;font:900 13.5px var(--font);color:var(--ink2);flex-wrap:wrap}.up-ko .chips{margin:0;flex:1}.up-ko small{display:inline-flex;align-items:center;gap:3px;font:800 13px var(--font)}.up-ko small .ic{width:17px;height:17px}
 .cd-x{position:absolute;right:4px;top:4px;z-index:2}
 #card .cd-head{padding-right:48px}

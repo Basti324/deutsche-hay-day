@@ -370,6 +370,8 @@ const UI=(()=>{
    else{const v=Math.min(1,(u-s.flug)/s.dau),w=v*v*(3-2*v)*.5+v*v*v*.5,cx=s.bx+(Z[0]-s.bx)*.35,cy=Math.min(s.by,Z[1])-30;x=(1-w)*(1-w)*s.bx+2*w*(1-w)*cx+w*w*Z[0];y=(1-w)*(1-w)*s.by+2*w*(1-w)*cy+w*w*Z[1];k=1.15-.6*w*w;if(t-s.fu>55&&v<.92){s.fu=t;warenFunke(x,y)}if(v>=1){s.e.remove();warenBlitz();warenDa(s.g);return false}}
    s.e.style.opacity=1;s.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(Math.sin(u*5+s.ph)*9).toFixed(1)}deg) scale(${k.toFixed(3)})`;return true});if(WF.L.length)WF.raf=requestAnimationFrame(warenLauf);else{WF.raf=0;WF.offen=0;hudTick()}}
  function warenDa(g){WF.offen=Math.max(0,WF.offen-g);const n=now();WF.combo=n-WF.ct<450?WF.combo+1:0;WF.ct=n;if(typeof LIFE!=='undefined')LIFE.play('tipp');const e=$('btn-cap');e.classList.remove('hupf');void e.offsetWidth;e.classList.add('hupf');hudTick()}
+ // Ein neuer Stern springt über dem Gebäude auf, dazu ein Satz, was er bringt
+ function sternFeier(d){const o=OBJ(d.id);LIFE.play('stern');toast(`${d.title}: Stern in ${d.name}!`,'i-mst');if(!o||o.area!==WORLD.area||WN)return;const p=WORLD.project(new THREE.Vector3(o.x,Math.min(o.h||2,5)*.75,o.z)),e=document.createElement('div');if(p.x<0||p.x>innerWidth||p.y<0||p.y>innerHeight)return;e.className='sfei m'+d.st;e.style.transform=`translate(${p.x.toFixed(0)}px,${p.y.toFixed(0)}px)`;let h=ic('i-mst');for(let i=0;i<12;i++){const a=i*.5236,r=70+20*(i%3);h+=`<u style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px"></u>`}e.innerHTML=h;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
  function onFloat(d){if(!d||!FL.length)return;if(warenFlug(d))return;const f=FL[flI++%FL.length];
   f.inn.innerHTML=(d.icon?icon(d.icon):'')+`<span>${esc(d.text??'')}</span>`;
   if(typeof d.x==='number'&&typeof d.z==='number'){f.v.set(d.x,+pick(d.y,1.5),d.z);f.sx=null}else f.sx=[pick(d.sx,innerWidth/2),pick(d.sy,innerHeight*.45)];
@@ -504,16 +506,16 @@ const UI=(()=>{
  function bauProg(c){const v=G('view',CD.id)||{};return clamp(+pick(c.progress,v.progress,0),0,1)}
  const bauLeft=c=>c.left!=null?'Fertig in '+fmtT(c.left):'Wird gebaut …';
  function bauHtml(c){return`<div class="cd-bau">${ic('i-hammer')}<span class="bar"><i id="cd-prog" style="width:${(bauProg(c)*100).toFixed(1)}%"></i></span><small id="cd-left">${esc(bauLeft(c))}</small></div>`}
- // Balken „erst benutzen, dann ausbauen“
- const nutzHtml=n=>n?`<div class="up-nz ${n.done?'ok':''}"><span class="nz-i">${ic(symFor(n.icon))}</span><div><b>${esc(n.text)}<em>${n.have} von ${n.need}</em></b><span class="bar"><i style="width:${(100*n.have/n.need).toFixed(1)}%"></i></span></div>${n.done?ic('i-haken','nz-h'):''}</div>`:'';
+ // Sterne fürs Benutzen: drei Sterne, Balken bis zum nächsten und was er bringt
+ const meiHtml=m=>{if(!m)return'';const w=a=>`<span>${ic('i-uhr')}${a[0]} % kürzer</span><span>${ic('i-stern')}${a[1]} % mehr</span><span>${ic('i-taler')}${a[2]} % mehr</span>`;return`<div class="cd-mei"><span class="me-st" role="img" aria-label="${m.st} von 3 Sternen">${[1,2,3].map(i=>`<i class="m${i}${i<=m.st?' an':''}">${ic('i-mst')}</i>`).join('')}</span><div><b>${m.naechster?`Noch ${m.ab-m.n}-mal ${esc(m.tun)} bis ${m.naechster}`:'Gold: Besser geht es nicht'}</b>${m.naechster?`<span class="bar b${m.st+1}"><i style="width:${(100*(m.n-m.von)/(m.ab-m.von)).toFixed(1)}%"></i></span>`:''}<small>${w(m.dann||m.jetzt)}</small></div></div>`};
  function upHtml(u,id,fold){if(!u)return'';
   if(u.state==='bau'||u.building||u.busy){const p=clamp(+pick(u.progress,0),0,1);return`<div class="cd-bau">${ic('i-stern')}<span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><small>${esc((u.label||'Ausbau')+' · ')}${u.left!=null?'noch '+fmtT(u.left):'läuft'}</small></div>`}const cost=typeof u.cost==='object'?+pick(u.cost.taler,u.cost.coins,0):+u.cost||0;
   const lab=esc(u.label||('Ausbauen auf Stufe '+u.toStars)),stars=(u.toStars||2)>5?'':`<span class="upst">${'★'.repeat(Math.max(0,(u.toStars||2)-1))}<b>★</b></span>`;
   if(fold==='zu')return u.can?`<div class="cd-uprow"><button type="button" class="cd-upbtn can" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${u.toStars?'Stufe '+u.toStars:lab}</span>${ic('i-runter','chev')}</button>`+
     `<button type="button" class="btn-g" data-up="${esc(id)}">Ausbauen${cost?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button></div>`
-   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${u.nutz&&!u.nutz.done?`<span class="pchip nz">${ic(symFor(u.nutz.icon))}${u.nutz.have}/${u.nutz.need}</span>`:cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
+   :`<button type="button" class="cd-upbtn" data-a="uptoggle" aria-expanded="false">${ic('i-stern')}<span>${lab}</span>${cost?`<span class="pchip">${ic('i-taler')}${fmtN(cost)}</span>`:''}${ic('i-runter','chev')}</button>`;
   return`<div class="cd-up">${fold==='auf'?`<button type="button" class="cd-uphd" data-a="uptoggle" aria-expanded="true">${ic('i-stern')}<span>${lab}</span>${ic('i-runter','chev up')}</button>`:`<h4>${ic('i-stern')}${lab}</h4>`}${u.effect?`<div class="req ok">${ic('i-haken')}<span>Danach: ${esc(u.effect)}</span></div>`:''}${u.pause?`<div class="req">${ic('i-uhr')}<span>${esc(u.pause)}</span></div>`:''}`+
-   nutzHtml(u.nutz)+(u.reqs||[]).map(reqRow).join('')+(u.kosten?`<div class="up-ko"><span>Kostet</span><div class="chips">${chipsNeed({items:u.items,coins:cost})}</div><small>${ic('i-uhr')}${fmtT(GAME.admin?12:u.time)}</small></div>`:'')+
+   (u.reqs||[]).map(reqRow).join('')+(u.kosten?`<div class="up-ko"><span>Kostet</span><div class="chips">${chipsNeed({items:u.items,coins:cost})}</div><small>${ic('i-uhr')}${fmtT(GAME.admin?12:u.time)}</small></div>`:'')+
    `<button type="button" class="btn-g ${u.can?'':'off'}" data-up="${esc(id)}">${ic('i-stern')}Ausbauen${cost&&!u.kosten?` <span class="sub">${ic('i-taler')}${fmtN(cost)}</span>`:''}</button>${!u.can&&u.why?`<p class="why" style="text-align:center;margin-top:4px;color:#a3262b;font-size:13px">${esc(u.why)}</p>`:''}</div>`}
  const stufe=(st,ms)=>ms>0?`<span class="rbadge stf">Stufe ${st} von ${ms}</span>`:'';
  // Tiere im Stall: belegte Plätze und Kauf direkt an der Karte
@@ -522,16 +524,17 @@ const UI=(()=>{
    (t.n<t.max?`<button type="button" class="btn-g${t.can?'':' off'}" data-vieh="${esc(t.key)}">${ic(shopSym(t.key))}<span>${esc(t.name)} kaufen</span><span class="sub">${ic('i-taler')}${fmtN(t.price)}</span></button>`:'')+(t.why?`<p class="why">${esc(t.why)}</p>`:'')+'</div>'}
  // nur im Testhof: Stufe rauf und runter, Tier wegnehmen, Gebäude entfernen
  function admHtml(id){if(!GAME.admin)return'';const c=G('card',id),ru=!!GAME.adminDo.ruinBar(id);if(c&&c.state==='ruine'&&ru)return`<div class="cd-adm"><small>Nur im Testhof</small><div class="ad-r"><button type="button" class="btn-c" data-tst="rauf" data-id="${esc(id)}">Sofort reparieren</button></div></div>`;if(!c||c.state!=='ok')return'';const b=[];if(c.maxStars>0)b.push(`<button type="button" class="btn-c${c.stars>1||ru?'':' off'}" data-tst="runter" data-id="${esc(id)}">${c.stars<=1&&ru?'Zur Ruine':'Stufe runter'}</button><button type="button" class="btn-c${c.stars<c.maxStars?'':' off'}" data-tst="rauf" data-id="${esc(id)}">Stufe rauf</button>`);
-  if(c.tiere)b.push(`<button type="button" class="btn-c${c.tiere.n?'':' off'}" data-tst="tier" data-id="${esc(id)}">Tier wegnehmen</button>`);if(G('canRemove',id))b.push(`<button type="button" class="btn-c rot" data-tst="weg" data-id="${esc(id)}">Entfernen</button>`);
+  if(c.tiere)b.push(`<button type="button" class="btn-c${c.tiere.n?'':' off'}" data-tst="tier" data-id="${esc(id)}">Tier wegnehmen</button>`);if(c.meister)b.push(`<button type="button" class="btn-c" data-tst="stern" data-id="${esc(id)}">${c.meister.st<3?'Nächster Stern':'Sterne weg'}</button>`);if(G('canRemove',id))b.push(`<button type="button" class="btn-c rot" data-tst="weg" data-id="${esc(id)}">Entfernen</button>`);
   return b.length?`<div class="cd-adm"><small>Nur im Testhof</small><div class="ad-r">${b.join('')}</div></div>`:''}
  function admAct(d){const A=GAME.adminDo,id=d.id;if(d.tst==='weg'){const r=act(()=>G('remove',id));if(r.ok!==false)closeCard();return}
-  const r=d.tst==='tier'?A.tierWeg(id):A.stufe(id,d.tst==='rauf'?1:-1);if(r&&r.stars)toast(r.ruine?'Ruine':'Stufe '+r.stars,'i-stern');if(CD){CD.key='';cardDo()}if(WN)renderWin(false)}
+  const r=d.tst==='tier'?A.tierWeg(id):d.tst==='stern'?A.stern(id):A.stufe(id,d.tst==='rauf'?1:-1);if(r&&r.stars)toast(r.ruine?'Ruine':'Stufe '+r.stars,'i-stern');if(CD){CD.key='';cardDo()}if(WN)renderWin(false)}
  function renderCard(c){CD.c=c;const key=JSON.stringify(Object.assign({},c,{status:0,left:0,progress:0,energy:0,doing:0,next:0,cooldown:0}))+'|'+!!((G('view',CD.id)||{}).cooldown>0)+'|'+hud().en+'|'+JSON.stringify(invMap())+(HOFBUCH.an()?HOFBUCH.zahl()[0]+'n'+HOFBUCH.neu():'');
   if(key===CD.key){const s=$('cd-status');if(s&&s.textContent!==(c.status||''))s.textContent=c.status||'';
    const cl=$('cd-cool'),cv=G('view',CD.id);if(cl&&cv){const r=+cv.cooldown||0;cl.style.width=(clamp(1-r/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)+'%';const t2='Wieder in '+fmtT(r);if($('cd-cleft').textContent!==t2)$('cd-cleft').textContent=t2}
    const pg=$('cd-prog');if(pg){pg.style.width=(bauProg(c)*100).toFixed(1)+'%';const l=$('cd-left'),t=bauLeft(c);if(l&&l.textContent!==t)l.textContent=t}return}CD.key=key;const rs=cardState(c);
   const npc=isNpc(CD.id),el=$('card');el.classList.toggle('npc',npc);
   const ms=+pick(c.maxStars,0),st=+pick(c.stars,0);let stars='';if(ms>0){stars='<span class="stars" aria-label="Stufe '+st+' von '+ms+'">';for(let i=0;i<ms;i++)stars+=ic(i<st?'i-stern':'i-stern0');stars+='</span>';stars=stufe(st,ms)}
+  if(c.meister&&c.meister.st)stars+=`<span class="me-kl" aria-hidden="true">${[1,2,3].slice(0,c.meister.st).map(i=>`<i class="m${i} an">${ic('i-mst')}</i>`).join('')}</span>`;
   const title=npc&&String(c.title).includes(':')?((NPCN(CD.id.slice(4))||{}).name||c.title):c.title;
   let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>`+
    `<div class="cd-head"><div class="cd-ic ${rs==='ruine'?'ruin':''}">${npc?pt(c.portrait||CD.id):icon(c.icon||objIcon(CD.id))}</div><div class="cd-t"><h3 id="cd-title">${esc(title)}${rs==='ruine'?'<span class="rbadge">Ruine</span>':rs==='bau'?'<span class="rbadge bau">Im Bau</span>':stars}</h3>`+
@@ -546,7 +549,7 @@ const UI=(()=>{
   else if(rs==='bau')h+=bauHtml(c);
   else{const nd=chipsNeed(c.need),gt=chipsGet(c.get);
    if((nd||gt)&&!(c.tiere&&!c.tiere.n))h+=`<div class="cd-ng">${nd?`<div><span>Du brauchst</span><div class="chips">${nd}</div></div>`:''}${gt?`<div><span>Du bekommst</span><div class="chips">${gt}</div></div>`:''}</div>`}
-  if(rs==='ok')h+=vieHtml(c);
+  if(rs==='ok')h+=vieHtml(c);const mei=rs==='ok'?meiHtml(c.meister):'';
   if(c.trog){const g=c.trog;let p='';for(let i=0;i<g.max;i++)p+=`<i class="${i<g.voll?'on':''}">${itemIc(g.k)}</i>`;h+=`<div class="cd-ng cd-trog"><div><span>${g.wort}: ${g.voll} von ${g.max} Säcken</span><div class="trog">${p}<em>${itemIc(g.k)} 1 Sack gibt ${itemIc(g.item)} ${g.je}</em></div></div></div>`}
   if(c.vorrat)h+=`<div class="cd-ng"><div><span>Dein Vorrat</span><div class="chips">${c.vorrat.map(([k,n])=>`<span class="chip">${itemIc(k)}${fmtN(n)}</span>`).join('')}</div></div></div>`;
   if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt mit dem Ausbau</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
@@ -560,7 +563,7 @@ const UI=(()=>{
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(arbeitet()&&a.need&&!off&&!npc?'Zur Warteschlange':a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=HOFBUCH.knopf();
-  if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
+  h+=mei;if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
   if(!npc)h+=admHtml(CD.id);
   $('card-in').innerHTML=h;RAHMEN.um(el,npc||rs==='ruine'?null:rahmenVon(CD.id))}
@@ -630,7 +633,7 @@ const UI=(()=>{
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
   const items=toList(o.items),who=pick(o.from,o.npc);
   return{id:pick(o.id,i),items,who,gold:o.gold,gems:o.gems,zeug:o.zeug,zeugN:o.zeugN,whoName:pick(o.who&&typeof o.who==='string'?o.who:null,who&&(NPCN(who)||{}).name,''),family:o.family,note:o.note,
-   mehr:o.mehr||0,coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
+   mehr:o.mehr||0,stern:o.stern||0,coins:+pick(o.coins,o.reward&&o.reward.taler,0),xp:+pick(o.xp,o.reward&&o.reward.xp,0),hearts:+pick(o.vertrauen,o.hearts,o.trust,0),
    left:pick(o.left,o.until?Math.max(0,(o.until-CORE.now())/1000):undefined),can:pick(o.can,items.length&&items.every(([k,n])=>(inv[k]||0)>=n))}}
  WINS.orders=(a,st)=>{if(objState('brett')!=='ok'){const bau=objState('brett')==='bau';
    return{title:'Auftragsbrett',icon:ic('i-auftrag'),cls:'mid',body:ruinNote('brett',bau?'Das Auftragsbrett wird gerade gebaut.':'Das Auftragsbrett ist noch eine Ruine.',
@@ -641,7 +644,7 @@ const UI=(()=>{
    return`<div class="ord ${o.can?'can':''}${o.gold?' gold':''}"><span class="pinn"></span>${o.gold?'<b class="goldt">Goldener Zettel</b>':''}${o.who?`<div class="who">${pt(o.who)}${esc(o.whoName)}</div>`:''}`+
     `<div class="goods">${o.items.map(([k,n])=>{const v=inv[k]||0,ok=v>=n;return`<div class="gd ${ok?'':'miss'}" title="${esc(itemName(k))}">${itemIc(k)}${ok?`<span class="gok">${ic('i-haken')}</span>`:''}<b>${fmtN(Math.min(v,n))}/${n}</b></div>`}).join('')}</div>`+
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
-    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}</div>`+
+    `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}${o.stern?`<em class="mst" title="Mehr Taler, weil deine Gebäude Sterne haben">+${o.stern}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
     `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
@@ -649,7 +652,7 @@ const UI=(()=>{
     return`<div class="nb">${pt(n.id)}<div><b>${esc(n.name)}${o?` <span style="font-size:12px;color:${o.can?'#2e6a22':'#b3262b'}">${o.items.map(([k,c])=>`${fmtN(Math.min(inv[k]||0,c))}/${c}`).join(' · ')}</span>`:''}</b><small>${esc(n.status||n.doing||'')}</small></div></div>`}).join('')}</div>`:'';
   const ready=os.filter(o=>!o.wait&&o.can).length;
   return{title:'Auftragsbrett'+(bc.maxStars?` (Stufe ${bc.stars} von ${bc.maxStars})`:''),sub:ready?(ready===1?'Ein Auftrag kann geliefert werden!':ready+' Aufträge können geliefert werden!'):'Die Nachbarn hängen hier ihre Wünsche auf',icon:ic('i-auftrag'),extra:coinChip(),
-   body:`<div class="board b${os.length}">${list}</div>`+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
+   body:`<div class="board b${os.length}">${list}</div>`+meiHtml(bc.meister)+(bc.upgrade?`<div style="margin-top:12px">${upHtml(bc.upgrade,'brett')}</div>`:'')+admHtml('brett')+nbr}};
  // Karten der neuen Bauten (vorerst nur im Testhof). Im richtigen Spiel steht hier nur der kleine Text; alles mit „(Test)“ gibt es nur im Testhof
  function tbCard(id){const n=WORLD[TBF[id]]();if(!GAME.admin||!n)return null;let s;
   if(id==='brunnen')s=n===1?'Eingestürzt. Mit Steinen und Holz wird er wieder heil.':n===2?'Hier wird gerade gemauert.':'Klares, kaltes Wasser. Schon Opa hat hier jeden Morgen den ersten Eimer hochgeholt.';
@@ -833,7 +836,7 @@ const UI=(()=>{
   const sold=slots.filter(x=>x.sold).length;
   const sc=G('card','stand')||{};
   return{title:'Dein Hofladen'+(sc.maxStars?` (Stufe ${sc.stars} von ${sc.maxStars})`:''),sub:sold?'Tippe auf „Verkauft!“, um die Taler einzusammeln':'Reisende auf der Landstraße kaufen hier ein',icon:ic('i-stand'),extra:coinChip(),
-   body:AWN+`<div class="slots">${h}</div>`+(sc.upgrade?`<div style="margin-top:12px">${upHtml(sc.upgrade,'stand')}</div>`:'')+admHtml('stand')}};
+   body:AWN+`<div class="slots">${h}</div>`+meiHtml(sc.meister)+(sc.upgrade?`<div style="margin-top:12px">${upHtml(sc.upgrade,'stand')}</div>`:'')+admHtml('stand')}};
  function sellView(st){const inv=invMap(),keys=itemKeys().filter(k=>inv[k]>0);for(const k in inv)if(inv[k]>0&&!keys.includes(k))keys.push(k);
   const base={title:'Was willst du verkaufen?',back:true,cls:'sell-win mid',icon:null};
   if(!keys.length)return{...base,body:`<div class="empty">Dein Speicher ist leer.<br>Ernte erst etwas, dann kannst du es hier verkaufen.</div>`};
@@ -1456,7 +1459,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('stern',d=>{sternFeier(d);if(CD)cardRefresh()});on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('xpflug',xpFlug);addEventListener('pointerup',e=>{U.tx=e.clientX;U.ty=e.clientY;U.tippT=performance.now()},{capture:true,passive:true});on('levelup',d=>{nachXp(()=>popup('levelup',d));refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('tut',onTut);on('story',tutBild);on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.eve||U.eve.win!=='du')popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))evening(d.result||d)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});

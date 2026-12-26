@@ -8,23 +8,23 @@ const MAIS=(D,lv=3)=>{if(D.crops.mais)return;D.items.mais={name:'Mais',one:'Mais
  D.crops.mais={item:'mais',title:'Maisfeld',seed:2,lv,grow:120,yield:3,energy:1,xp:3,stages:['Frisch eingesät','Der Mais schießt in die Höhe','Die Kolben setzen an'],ripe:'Der Mais ist reif',color:0xf0bd35};D.orderQty.mais=[2,5];
  for(const[k,n]of[['heinz',2],['jupp',2],['marlies',1]])D.orderWants[k].mais=n;
  const alt={...D.crops};for(const k in D.crops)delete D.crops[k];for(const k of Object.keys(alt).sort((a,b)=>alt[a].lv-alt[b].lv))D.crops[k]=alt[k]};
-/* ---------- AUSBAU: erst benutzen, dann bauen (24.12.2026, von Bastian zum Ausprobieren ins Spiel gewünscht, gilt in allen Versionen) ----------
-   [Level, Taler, Holz, Steine, Bauzeit in Minuten, wie oft vorher benutzt (insgesamt)]. Jedes Gebäude kostet anders, je nachdem woraus es gebaut ist,
-   und schon Stufe 2 braucht Holz und Steine. Kotten und Scheune muss man nicht benutzen: Die baut man, weil Platz oder Energie fehlt. */
+/* ---------- AUSBAU: was jede Stufe kostet (gilt in allen Versionen; „erst benutzen“ ist seit 26.12.2026 weg, dafür gibt es Sterne, siehe game.js) ----------
+   [Level, Taler, Holz, Steine, Bauzeit in Minuten]. Jedes Gebäude kostet anders, je nachdem woraus es gebaut ist,
+   und schon Stufe 2 braucht Holz und Steine. */
 const AUSBAU=D=>{const T={
-  feld:    [[3,30,3,2,1,8],[6,130,5,3,4,20],[10,420,8,6,15,45],[15,1200,12,12,45,80]],                      // Bretterrahmen, wenig Material
-  huehner: [[4,80,6,2,2,6],[7,260,11,4,8,16],[11,850,18,8,30,35],[15,2400,28,12,90,60]],                    // Holzstall
-  kuehe:   [[6,190,9,4,5,6],[9,560,15,8,15,16],[13,1800,24,14,60,35],[17,4600,36,22,150,60]],                // großer Holzstall auf Steinsockel
-  schweine:[[8,260,6,7,8,5],[11,800,10,14,30,12],[15,2300,16,24,90,25],[19,6000,24,38,240,45]],              // gemauert, darum mehr Steine
-  trueffel:[[23,6000,26,24,360,10],[27,12000,38,40,600,30]],
-  angel:   [[5,70,7,2,3,5],[8,230,13,3,10,15],[12,780,21,5,40,35],[16,2300,32,8,120,60]],                    // Steg, fast nur Holz
-  ofen:    [[6,210,3,8,5,5],[9,620,6,15,15,14],[12,1750,11,25,45,30],[16,4900,18,40,120,55]],                // Ofen aus Stein
-  futtermuehle:[[4,110,5,4,3,8],[6,320,10,5,10,18],[13,1500,20,12,45,40],[17,4500,30,20,120,70]],            // unten Klinker, oben Holz. Jede Stufe bringt eine Futtersorte, rechtzeitig vor dem Tier
-  brett:   [[2,30,4,1,1,5],[6,150,8,2,5,20],[10,620,14,4,20,50],[14,2300,24,7,60,100]],
-  stand:   [[6,150,6,3,5,10],[9,480,11,5,15,30],[12,1600,18,9,45,70],[16,4400,28,16,120,140]],
+  feld:    [[3,30,3,2,1],[6,130,5,3,4],[10,420,8,6,15],[15,1200,12,12,45]],                      // Bretterrahmen, wenig Material
+  huehner: [[4,80,6,2,2],[7,260,11,4,8],[11,850,18,8,30],[15,2400,28,12,90]],                    // Holzstall
+  kuehe:   [[6,190,9,4,5],[9,560,15,8,15],[13,1800,24,14,60],[17,4600,36,22,150]],                // großer Holzstall auf Steinsockel
+  schweine:[[8,260,6,7,8],[11,800,10,14,30],[15,2300,16,24,90],[19,6000,24,38,240]],              // gemauert, darum mehr Steine
+  trueffel:[[23,6000,26,24,360],[27,12000,38,40,600]],
+  angel:   [[5,70,7,2,3],[8,230,13,3,10],[12,780,21,5,40],[16,2300,32,8,120]],                    // Steg, fast nur Holz
+  ofen:    [[6,210,3,8,5],[9,620,6,15,15],[12,1750,11,25,45],[16,4900,18,40,120]],                // Ofen aus Stein
+  futtermuehle:[[4,110,5,4,3],[6,320,10,5,10],[13,1500,20,12,45],[17,4500,30,20,120]],            // unten Klinker, oben Holz. Jede Stufe bringt eine Futtersorte, rechtzeitig vor dem Tier
+  brett:   [[2,30,4,1,1],[6,150,8,2,5],[10,620,14,4,20],[14,2300,24,7,60]],
+  stand:   [[6,150,6,3,5],[9,480,11,5,15],[12,1600,18,9,45],[16,4400,28,16,120]],
   lager:   [[3,60,5,2,1],[5,160,9,3,4],[8,430,15,6,12],[11,1050,23,10,30],[14,2300,32,14,60],[17,4600,44,20,150],[20,7600,56,28,240],[23,12500,72,38,360],[26,19000,92,50,600]],
   haus:    [[5,220,6,6,4],[9,780,11,12,20],[13,2700,18,22,90],[18,8200,28,36,240]]};
- for(const k in T){const U=(D.types[k]||{}).up;if(U)D.types[k].up=T[k].slice(0,Math.max(U.length,1)).map(([lv,taler,holz,stein,m,n],i)=>({...(U[i]||U[U.length-1]),lv,taler,items:{holz,stein},zeit:m*60,n:n||0}))}
+ for(const k in T){const U=(D.types[k]||{}).up;if(U)D.types[k].up=T[k].slice(0,Math.max(U.length,1)).map(([lv,taler,holz,stein,m],i)=>({...(U[i]||U[U.length-1]),lv,taler,items:{holz,stein},zeit:m*60,n:0}))}
  D.ausbauNeu=true};
 /* ---------- ZAHLEN: Preise, Bauzeiten, Erfahrung, Werkzeug, alternde Obstbäume ---------- */
 const ZAHLEN=D=>{

@@ -1,4 +1,4 @@
-/* ===== SORTEN: Jahreszeiten für die Felder und drei neue Feldfrüchte (Testhof, seit 25.12.2026) =====
+/* ===== SORTEN: Jahreszeiten für die Felder und drei neue Feldfrüchte (seit 26.12.2026 in allen Versionen, Zwiebeln und Erdbeeren erst im Testhof und in der Probe) =====
    Bastian: „wenn es Sachen gibt die in der nächsten Jahreszeit nicht wachsen kann soll es eingehen“, „IMMER eigene Animationen“, „Hau mal was raus“.
    daten()  neue Sorten und wann was wächst (crop.wann, ohne wann = das ganze Jahr)
    geo()    Pflanzen in drei Stufen · welk() macht aus jeder Pflanze ihre vertrocknete Fassung, darum behält jede ihre eigene Form
@@ -11,43 +11,61 @@ const SORTEN=(()=>{
  const WANN={mais:['fruehling','sommer','herbst'],kartoffel:['fruehling','sommer','herbst'],gruenkohl:['herbst','winter'],zwiebel:['fruehling','sommer','herbst'],erdbeere:['fruehling','sommer'],kuerbis:['herbst']};
  const JZ=['fruehling','sommer','herbst','winter'],NAME={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'};
  const wort=w=>!w?'Das ganze Jahr':w.length===1?'Nur im '+NAME[w[0]]:w.length===2?NAME[w[0]]+' und '+NAME[w[1]]:NAME[w[0]]+' bis '+NAME[w[w.length-1]];
- function daten(D){if(D.crops.zwiebel)return;
+ // neu = welche der drei neuen Sorten dabei sind: normales Spiel nur Kürbis, Testhof und Probe alle
+ function daten(D,neu=NEU){if(D.crops.kuerbis)return;
   Object.assign(D.items,{zwiebel:{name:'Zwiebeln',one:'Zwiebel',many:'Zwiebeln',price:[8,11],xp:3,art:'die',src:'Feld'},erdbeere:{name:'Erdbeeren',one:'Erdbeere',many:'Erdbeeren',price:[9,13],xp:3,art:'die',src:'Feld'},kuerbis:{name:'Kürbis',one:'Kürbis',many:'Kürbisse',price:[14,20],xp:4,art:'der',src:'Feld'}});
   Object.assign(D.crops,{
    zwiebel:{item:'zwiebel',title:'Zwiebelfeld',seed:7,lv:12,grow:420,yield:3,energy:1,xp:7,stages:['Frisch gesteckt','Die Zwiebeln treiben Röhren','Die Zwiebeln werden dick'],ripe:'Das Laub knickt um, die Zwiebeln sind reif',color:0xd98a3d},
    erdbeere:{item:'erdbeere',title:'Erdbeerbeet',seed:9,lv:14,grow:480,yield:3,energy:1,xp:8,stages:['Frisch gepflanzt','Die Erdbeeren blühen','Die ersten Früchte werden rot'],ripe:'Die Erdbeeren sind reif',color:0xd8322f},
    kuerbis:{item:'kuerbis',title:'Kürbisfeld',seed:12,lv:16,grow:720,yield:3,energy:2,xp:10,stages:['Frisch eingesät','Die Ranken laufen übers Beet','Die Kürbisse werden rund'],ripe:'Die Kürbisse sind reif',color:0xe8791e}});
   for(const k in WANN)if(D.crops[k])D.crops[k].wann=WANN[k];D.crops.gruenkohl.frost=1;   // im Winter eins mehr, nach Frost schmeckt er besser
-  D.order.splice(D.order.indexOf('gruenkohl')+1,0,...NEU);Object.assign(D.orderQty,{zwiebel:[2,4],erdbeere:[2,5],kuerbis:[1,2]});
-  for(const[f,k,n]of[['jupp','zwiebel',3],['heinz','zwiebel',2],['aenne','erdbeere',3],['marlies','erdbeere',3],['marlies','kuerbis',2],['jupp','kuerbis',2],['heinz','kuerbis',1]])if(D.orderWants[f])D.orderWants[f][k]=n}
+  for(const k of NEU)if(!neu.includes(k)){delete D.items[k];delete D.crops[k]}
+  D.order.splice(D.order.indexOf('gruenkohl')+1,0,...neu);Object.assign(D.orderQty,{zwiebel:[2,4],erdbeere:[2,5],kuerbis:[1,2]});
+  for(const[f,k,n]of[['jupp','zwiebel',3],['heinz','zwiebel',2],['aenne','erdbeere',3],['marlies','erdbeere',3],['marlies','kuerbis',2],['jupp','kuerbis',2],['heinz','kuerbis',1]])if(neu.includes(k)&&D.orderWants[f])D.orderWants[f][k]=n}
  let K=null;
 
  /* ---------- PFLANZEN ---------- */
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
  // Blatt mit drei Teilen wie bei der Erdbeere, am Ende eines Stiels
  function drei(L,p,a,l,t,w=.42,neig=-.1){const o=V(0,1,0);for(const[da,s]of[[0,1],[1.15,.86],[-1.15,.86]]){const d=V(Math.cos(a+da),neig,Math.sin(a+da)).normalize();L.push([p.clone(),d,o,l*s,l*w*s,t*(da?.94:1.06)])}}
- function knolleZ(b,C,x,y,z,r,t=1,kipp=0){const P=[[0,-.98],[.3,-.93],[.72,-.62],[.98,-.12],[.95,.22],[.66,.62],[.3,.9],[.14,1.12],[.1,1.3]].map(([u,v])=>new THREE.Vector2(u*r,v*r)),g=[.64*t,.35*t,.15*t];b.g(new THREE.LatheGeometry(P,16),C.wh,x,y,z,kipp,0,kipp*.6,1,.9,1,g);
-  // feine Streifen der Schale, unten ein Wurzelbart
-  for(let i=0;i<7;i++){const a=i*TAU/7,c=Math.cos(a),s=Math.sin(a);K.ast(b,[[x+c*r*.32,y-r*.78,z+s*r*.32],[x+c*r*1.0,y,z+s*r*1.0],[x+c*r*.3,y+r*.83,z+s*r*.3]],r*.03,r*.02,C.wh,[.6*t,.24*t,.07*t],4)}
-  for(let i=0;i<6;i++)b.cylC(.002,.004,r*.5,C.wh,x+Math.cos(i)*r*.1,y-r*1.05,z+Math.sin(i)*r*.1,Math.sin(i)*.6,0,-Math.cos(i)*.6,3,[.8,.68,.46])}
+ /* Blatt als kleine Fläche: rundlich, gezähnter Rand, in der Mitte gefaltet, zur Spitze hängend. Mittelrippe und Rand sind heller.
+    o = Ansatz, a = Richtung, l/w = Länge und Breite, st = Steigung am Ansatz, hg = wie stark es hängt */
+ function blattF(b,C,o,a,l,w,t,st=.25,hg=.55,zahn=.16){const n=7,P=[],I=[],H=[],c=Math.cos(a),s=Math.sin(a);for(let i=0;i<=n;i++){const u=i/n,x=u*l,y=st*x-hg*l*u*u*.8,br=w*Math.pow(Math.sin(PI*Math.min(1,Math.pow(u,.82)*.94+.06)),.75)*(1-zahn*(i%2))*(i===n?.12:1);for(let v=-2;v<=2;v++){const q=v/2*br,z=(1-Math.abs(v)/2);P.push(o.x+c*x-s*q,o.y+y-(z*z)*w*.16+(Math.abs(v)===2?-.02*w:0),o.z+s*x+c*q);H.push(v===0?1.34:Math.abs(v)===2?1.2:.86+.1*((i+v)&1))}}
+  for(let i=0;i<n;i++)for(let v=0;v<4;v++){const p=i*5+v,q=p+5;I.push(p,p+1,q,q,p+1,q+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<N.count;i++)if(N.getY(i)<0)N.setXYZ(i,-N.getX(i),-N.getY(i),-N.getZ(i));
+  if(new THREE.Vector3().crossVectors(new THREE.Vector3(P[3]-P[0],P[4]-P[1],P[5]-P[2]),new THREE.Vector3(P[15]-P[0],P[16]-P[1],P[17]-P[2])).y<0){for(let i=0;i<I.length;i+=3){const k=I[i+1];I[i+1]=I[i+2];I[i+2]=k}g.setIndex(I)}
+  b.g(g,C.wh,0,0,0,0,0,0,1,1,1,t);const k=b.list[b.list.length-1].attributes.color.array;for(let i=0;i<I.length;i++)for(let e=0;e<3;e++)k[i*3+e]*=H[I[i]]}
+ // Zwiebel: golden oder rot, mit Streifen in der Schale, hellem Hals und einem losen Stück Schale
+ function knolleZ(b,C,x,y,z,r,t=1,kipp=0,rot=0){const S=rot?[.36,.045,.13]:[.8,.36,.06],D=rot?[.13,.012,.05]:[.4,.13,.02],P=[[0,-.98],[.34,-.93],[.76,-.62],[1.0,-.1],[.97,.24],[.7,.62],[.36,.9],[.17,1.1],[.12,1.34]].map(([u,v])=>new THREE.Vector2(u*r,v*r));
+  let g=new THREE.LatheGeometry(P,20);b.g(g,C.wh,x,y,z,kipp,0,kipp*.6,1,.92,1,[1,1,1]);const c=b.list[b.list.length-1].attributes.color.array,q=g.attributes.position,I=g.index.array;
+  for(let i=0;i<I.length;i++){const v=I[i],Y=q.getY(v)/r,a=Math.atan2(q.getZ(v),q.getX(v)),st=.5+.5*Math.sin(a*10),h=cl((Y+1)/2.1,0,1),hal=sst(.78,1.2,Y);for(let e=0;e<3;e++){const k=mix(D[e],S[e],.35+.65*st)*(.74+.42*h);c[i*3+e]=mix(k,[.9,.78,.46][e],hal*.75)*t}}
+  for(let i=0;i<7;i++)b.cylC(.002,.004,r*.42,C.wh,x+Math.cos(i*.9)*r*.12,y-r*1.02,z+Math.sin(i*.9)*r*.12,Math.sin(i*.9)*.6,0,-Math.cos(i*.9)*.6,3,[.8,.68,.46])}
  // Kürbis mit Rippen: Halbmesser schwankt mit dem Winkel, oben und unten eingezogen
  function kuerbisF(b,C,x,y,z,r,t=[1.0,.36,.05],ohneStiel){const n=44,m=16,P=[],I=[],H=[];for(let j=0;j<=m;j++){const v=j/m*PI,sv=Math.sin(v);for(let i=0;i<=n;i++){const a=i/n*TAU,ri=Math.abs(Math.sin(a*4.5)),k=(.87+.13*Math.pow(ri,.55))*Math.pow(sv,.82),e=Math.cos(v);P.push(Math.cos(a)*k*r,(e*.78-.2*Math.pow(1-sv,3)*Math.sign(e))*r,Math.sin(a)*k*r);H.push((.62+.42*Math.pow(ri,.7))*(.9+.14*e))}}
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,c=a+n+1;I.push(a,a+1,c,c,a+1,c+1)}
   let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();b.g(g,C.wh,x,y,z,0,0,0,1,1,1,t);const c=b.list[b.list.length-1].attributes.color.array;for(let i=0;i<I.length;i++)for(let k=0;k<3;k++)c[i*3+k]*=H[I[i]];
   if(!ohneStiel){K.ast(b,[[x,y+r*.5,z],[x+r*.04,y+r*.78,z],[x+r*.2,y+r*1.0,z+r*.06]],r*.13,r*.085,C.wh,[.36,.44,.13],7);b.cylC(r*.1,r*.1,.012,C.wh,x+r*.205,y+r*1.0,z+r*.062,0,0,-.8,8,[.75,.78,.45])}}
  function geo(kit,k,st){K=kit;const C=K.C,B=new K.Bd(),reif=st===2,L=[],soil=[.98,.96,.94];
-  if(k==='zwiebel'){B.orb(.24,C.so,0,-.03,0,1.15,.42,1.15,soil,10);const r=[0,.085,.165][st],h=[.34,.62,.56][st];
-   if(st)knolleZ(B,C,0,.05+r*.55,0,r,reif?1:.9);const y0=st?.05+r*1.5:.03,n=[4,6,7][st];
-   // Röhrenblätter: erst stehen sie, reif knicken sie um und werden gelb
-   for(let i=0;i<n;i++){const a=i*GA+.4,c=Math.cos(a),s=Math.sin(a),q=.05+.05*zf(i),hh=h*(.78+.3*zf(i*3)),um=reif&&i!==1&&i!==4,g=reif?(i%3===1?[1.75,1.5,.5]:[1.15,1.45,.55]):[.95,1.55,.7];
-    K.ast(B,um?[[c*.01,y0-.04,s*.01],[c*q*.7,y0+hh*.48,s*q*.7],[c*(q+.14),y0+hh*.5,s*(q+.14)],[c*(q+.32),y0+hh*.14,s*(q+.32)]]:[[c*.01,y0-.04,s*.01],[c*q*.6,y0+hh*.5,s*q*.6],[c*q*1.9,y0+hh,s*q*1.9]],.026-.006*(st?0:1),.007,C.lf,g.map(v=>v*(.92+.08*(i%3))),6)}
+  if(k==='zwiebel'){B.orb(.3,C.so,0,-.05,0,1.2,.44,1.1,soil,12);
+   /* Drei dicht beieinander: zwei goldene, eine rote. Die Knollen schieben sich aus der Erde, reif liegt das Laub gelb zur Seite.
+      In der zweiten Stufe trägt eine die weiße Blütenkugel */
+   const N=st?[[-.13,.06,1,0,.3],[.15,.09,.86,1,2.2],[.02,-.17,.74,0,4.4]]:[[-.12,.05,1,0,.3],[.13,.07,.85,1,2.4],[.02,-.13,.8,0,4.5]],R=[0,.088,.158][st],H=[.36,.66,.5][st];
+   N.forEach(([x,z,q,rot,dr],m)=>{const r=R*q,y=.04+r*.62,kp=st?.12*Math.sin(dr):0;if(st)knolleZ(B,C,x,y,z,r,1,kp,rot);const y0=st?y+r*1.12:.03,n=[4,5,6][st],um=reif&&m!==1;
+    for(let i=0;i<n;i++){const a=i*TAU/n+dr,w=.8+.32*zf(i*3+m),h=H*q*w,c=Math.cos(a),s=Math.sin(a),t=reif?(um?[1.5,1.42,.42]:[1.02,1.4,.5]):[.5,1.2,.42],k=.9+.12*zf(i*5+m),L=[x,y0-.03,z],br=(st?.03:.018)*(.8+.3*q);let p;
+     if(um){const e=dr+.35*Math.sin(i*2.1),ec=Math.cos(e),es=Math.sin(e);p=[L,[x+c*.02+ec*.05,y0+h*.34,z+s*.02+es*.05],[x+c*.04+ec*(.17+.05*w),y0+h*.3,z+s*.04+es*(.17+.05*w)],[x+c*.06+ec*(.34+.08*w),.09+.02*(i%3),z+s*.06+es*(.34+.08*w)]]}
+     else p=[L,[x+c*.03,y0+h*.45,z+s*.03],[x+c*(.07+.05*w),y0+h*.86,z+s*(.07+.05*w)],[x+c*(.15+.1*w),y0+h*(i%3?.98:.8),z+s*(.15+.1*w)]];
+     K.ast(B,p,br,.006,C.wh,[t[0]*.44*k,t[1]*.41*k,t[2]*.3*k],6);if(!reif||!um)K.ast(B,[p[2],[(p[2][0]+p[3][0])/2,(p[2][1]+p[3][1])/2+.004,(p[2][2]+p[3][2])/2],p[3]],br*.62,.005,C.wh,[.66*k,.72*k,.22*k],5)}
+    if(st===1&&m===0){const h=H*1.12;K.ast(B,[[x,y0,z],[x+.02,y0+h*.55,z],[x,y0+h,z+.02]],.016,.012,C.wh,[.36,.6,.22],6);for(let i=0;i<26;i++){const v=1-2*(i+.5)/26,q=Math.sqrt(1-v*v),a=i*GA;B.orb(.024,C.wh,x+Math.cos(a)*q*.072,y0+h+.05+v*.068,z+.02+Math.sin(a)*q*.072,1,1,1,i%4?[1.0,.99,.94]:[.86,.95,.72],5)}}});
    return B.geo()}
-  if(k==='erdbeere'){B.orb(.36,C.so,0,-.02,0,1.12,.36,1.12,soil,12);
-   if(st)for(let i=0;i<9;i++){const a=i*GA;B.boxC(.2,.012,.02,C.st,Math.cos(a)*.27,.1-.01*(i%3),Math.sin(a)*.27,0,a*1.7,.1*(i%2?1:-1),[1.12,.94,.5],.004)}   // Stroh, daher heißen sie auf Englisch so
-   const n=[4,9,12][st],g=[.55,.82,1][st];for(let i=0;i<n;i++){const a=i*GA,inn=i<n/3,q=(inn?.1:.26+.05*zf(i))*g,h=(inn?.34:.2+.05*zf(i*2))*g+.06,x=Math.cos(a)*q,z=Math.sin(a)*q;K.ast(B,[[Math.cos(a)*.02,.04,Math.sin(a)*.02],[x*.6,h*.75,z*.6],[x,h,z]],.009,.007,C.lf,[.95,1.05,.5],4);drei(L,V(x,h,z),a,.19*g+.02,.82+.09*(i%4),.44,inn?.05:-.22)}
-   K.blaetter(B,L,C.lf,[.78,1.35,.5],.6);
-   const bl=[[.9,.36],[3.1,.33],[5.2,.37],[2.0,.3]];if(st)for(let i=0;i<(reif?2:4);i++){const[a,q]=bl[i],x=Math.cos(a)*q,z=Math.sin(a)*q,y=.33;for(let u=0;u<5;u++){const w=u*1.2566+i;B.orb(.026,C.wh,x+Math.cos(w)*.03,y,z+Math.sin(w)*.03,1.1,.35,1.1,[1.05,1.02,.98],7)}B.orb(.017,C.wh,x,y+.008,z,1,.7,1,[1.1,.8,.12],7)}
-   if(reif)for(let i=0;i<8;i++)beere(B,C,Math.cos(i*.785+.2)*(.36+.05*zf(i)),.13+.05*(i%2),Math.sin(i*.785+.2)*(.36+.05*zf(i)),.06+.012*zf(i*3),i===5?.35:1,.35*Math.sin(i*2),i);
+  if(k==='erdbeere'){B.orb(.36,C.so,0,-.04,0,1.2,.36,1.12,soil,12);
+   // Strohbett: viele dünne Halme kreuz und quer, die Früchte liegen sauber darauf
+   if(st)for(let i=0;i<28;i++){const a=i*GA,q=.16+.3*Math.sqrt(zf(i*2)),w=zf(i*11+3)*PI,l=.1+.05*zf(i*3),x=Math.cos(a)*q,z=Math.sin(a)*q,y=.115-.12*Math.max(0,q-.22)+.02*zf(i*7);K.ast(B,[[x-Math.cos(w)*l,y-.012,z-Math.sin(w)*l],[x,y+.016,z],[x+Math.cos(w)*l,y-.008,z+Math.sin(w)*l]],.0095,.007,C.wh,[[.9,.68,.26],[.74,.5,.16],[.98,.8,.4]][i%3],4)}
+   // Blätter immer zu dritt am langen Stiel, innen jung und hell, außen groß und dunkel
+   const n=[4,7,8][st],g=[.55,.86,1][st];for(let i=0;i<n;i++){const inn=i<(st?2:1),a=i*GA+.5,q=(inn?.07:.2+.05*zf(i*2))*g,h=(inn?.33:.22+.06*zf(i*3))*g+.05,x=Math.cos(a)*q,z=Math.sin(a)*q,l=(inn?.13:.185)*g+.03,t=inn?[.3,.62,.13]:[[.13,.43,.1],[.17,.49,.11],[.11,.38,.1]][i%3];
+    K.ast(B,[[Math.cos(a)*.02,.05,Math.sin(a)*.02],[x*.55,h*.8,z*.55],[x,h,z]],.011,.008,C.wh,[.5,.62,.24],5);for(const[d,s]of[[0,1],[1.25,.88],[-1.25,.88]])blattF(B,C,V(x,h,z),a+d,l*s,l*s*.47,t,inn?.5:.22,inn?.3:.62)}
+   // Blüten schauen über das Laub
+   const bl=reif?[[1.0,.24],[3.9,.27]]:[[.9,.25],[2.3,.3],[3.7,.24],[5.3,.3]];if(st)bl.forEach(([a,q],i)=>{const x=Math.cos(a)*q,z=Math.sin(a)*q,y=.36+.03*(i%2);K.ast(B,[[x*.3,.1,z*.3],[x*.8,y*.8,z*.8],[x,y,z]],.007,.006,C.wh,[.42,.62,.24],4);for(let u=0;u<5;u++){const w=u*1.2566+i;B.orb(.034,C.wh,x+Math.cos(w)*.036,y+.006,z+Math.sin(w)*.036,1.05,.34,1.05,[1.06,1.04,1.0],8)}B.orb(.022,C.wh,x,y+.014,z,1,.75,1,[1.1,.78,.1],8)});
+   // Früchte hängen an gebogenen Stielen rundherum aus dem Laub, dazwischen eine halb reife und eine grüne
+   if(reif)for(let i=0;i<9;i++){const a=i*.698+.15,q=.4+.07*zf(i*2),x=Math.cos(a)*q,z=Math.sin(a)*q,r=i%4===3?.062:.086+.014*zf(i*3),y=.12+r*.55;K.ast(B,[[x*.35,.2,z*.35],[x*.75,.3,z*.75],[x*.97,y+r*1.1,z*.97]],.007,.006,C.wh,[.45,.6,.22],4);beere(B,C,x,y,z,r,i===3?.35:1,.5*Math.sin(a),i,.5*Math.cos(a),1)}
    return B.geo()}
   // Kürbis
   B.orb(.42,C.so,0,-.03,0,1.2,.36,1.2,soil,12);const R=[.26,.62,.86][st],n=[4,9,11][st];
@@ -61,9 +79,10 @@ const SORTEN=(()=>{
   if(reif)kuerbisF(B,C,0,.36,0,.46);
   return B.geo()}
  // Erdbeere: Kegel mit runder Spitze, helle Nüsschen, Kelch. rot < 1 = noch nicht reif
- function beere(b,C,x,y,z,r,rot=1,kipp=0,i=0){const P=[[0,-1.25],[.34,-1.08],[.7,-.55],[.95,.1],[.86,.52],[.45,.78],[0,.82]].map(([u,v])=>new THREE.Vector2(u*r,v*r)),t=rot<1?[.9,.82,.4]:[1.0,.055,.05];b.g(new THREE.LatheGeometry(P,12),C.wh,x,y,z,kipp,i,kipp*.7,1,1,1,t);
-  if(r>.04)for(let q=0;q<14;q++){const a=q*GA,v=.55-1.45*(q/14),rr=r*(v>.1?.93:mix(.93,.36,(.1-v)/1.05));b.orb(r*.07,C.wh,x+Math.cos(a)*rr,y+v*r,z+Math.sin(a)*rr,1,1.5,1,[1.15,.86,.3],4)}
-  for(let q=0;q<5;q++){const a=q*1.2566+i;b.g(new THREE.ConeGeometry(r*.24,r*.8,4),C.lf,x+Math.cos(a)*r*.4,y+r*.82,z+Math.sin(a)*r*.4,Math.sin(a)*1.35,0,-Math.cos(a)*1.35,1,1,.5,[.62,1.05,.4])}}
+ function beere(b,C,x,y,z,r,rot=1,kipp=0,i=0,kz,klein){const P=[[0,-1.22],[.3,-1.1],[.66,-.66],[.93,-.02],[.9,.42],[.58,.74],[0,.84]].map(([u,v])=>new THREE.Vector2(u*r,v*r)),t=rot<1?[.93,.88,.5]:[1.0,.045,.05];b.g(new THREE.LatheGeometry(P,klein?10:12),C.wh,x,y,z,kipp,i,kz==null?kipp*.7:-kz,1,1,1,t);
+  {const c=b.list[b.list.length-1].attributes.color.array,p=b.list[b.list.length-1].attributes.position;for(let q=0;q<p.count;q++){const h=cl((p.getY(q)-y)/r,-1,1),f=rot<1?0:sst(.35,.95,h);c[q*3]*=.9+.12*h;c[q*3+1]=mix(c[q*3+1],.3,f*.5);c[q*3+2]=mix(c[q*3+2],.12,f*.5)}}
+  const ns=klein?7:14;if(r>.04)for(let q=0;q<ns;q++){const a=q*GA,v=.5-1.4*(q/ns),rr=r*(v>.05?.94:mix(.94,.36,(.05-v)/1.0));b.orb(r*.062,C.wh,x+Math.cos(a)*rr,y+v*r,z+Math.sin(a)*rr,1,1.5,1,[1.2,.9,.3],4)}
+  for(let q=0;q<6;q++){const a=q*1.0472+i;b.g(new THREE.ConeGeometry(r*.25,r*.85,klein?3:4,1,true),C.wh,x+Math.cos(a)*r*.42,y+r*.86,z+Math.sin(a)*r*.42,Math.sin(a)*1.3,0,-Math.cos(a)*1.3,1,1,.45,[.24,.56,.12])}}
  const platz=(k,rnd)=>{if(k!=='kuerbis')return null;const a=[];for(const x of[-1.35,0,1.35])for(const z of[-.98,.98])a.push([x+(rnd()-.5)*.12,z+(rnd()-.5)*.14,rnd()*6.28,.94+rnd()*.14]);return a};
 
  /* ---------- VERWELKT ----------
@@ -77,9 +96,10 @@ const SORTEN=(()=>{
 
  /* ---------- ERNTEN ---------- */
  function ernte(T){const REIN=T.REIN,{ART,TEILE,CAP,HY,HZ,TP,TY,TR,NP,NY,LLP,LRP,LLA,LRA,OBEN,berg,einmal,halte,gang,halt,zieh,vf,hand,greif,leg,legQ,pfl,kipp,ort,bogen,wolke,laut,F,I,rr}=T;K=T.K();
-  Object.assign(CAP,{zwiebel:60,zopfkraut:4,erdbeer:90,spanschale:2,kuerbis:14,karre:2,harke:2,haufen:3,erdblatt:24});const EISEN=[.8,.87,.93];
+  Object.assign(CAP,{zwiebel:60,zwiebelr:24,zopfkraut:4,erdbeer:90,spanschale:2,kuerbis:14,karre:2,harke:2,haufen:3,erdblatt:24});const EISEN=[.8,.87,.93];
   Object.assign(TEILE,{
    zwiebel(b,C){knolleZ(b,C,0,0,0,.125);for(let i=0;i<5;i++){const a=i*GA,c=Math.cos(a),s=Math.sin(a);K.ast(b,[[c*.008,.14,s*.008],[c*.03,.3,s*.03],[c*.09,.46-.05*(i%2),s*.09]],.013,.005,C.lf,i%2?[1.12,1.06,.44]:[.8,1.0,.44],5)}},
+   zwiebelr(b,C){knolleZ(b,C,0,0,0,.12,1,0,1);for(let i=0;i<5;i++){const a=i*GA,c=Math.cos(a),s=Math.sin(a);K.ast(b,[[c*.008,.14,s*.008],[c*.03,.3,s*.03],[c*.09,.46-.05*(i%2),s*.09]],.013,.005,C.lf,[1.1,1.04,.44],5)}},
    // geflochtenes Kraut, an dem die Zwiebeln hängen, oben eine Schlaufe
    zopfkraut(b,C){for(let q=0;q<3;q++){const p=[];for(let i=0;i<=12;i++){const u=i/12,a=u*13+q*2.094;p.push([Math.cos(a)*.03*(1-u*.4),-u*1.02,Math.sin(a*2)*.018])}K.ast(b,p,.026,.014,C.lf,[[1.15,1.05,.5],[.98,1.0,.46],[1.25,1.1,.55]][q],6)}b.g(new THREE.TorusGeometry(.06,.014,7,16),C.wd,0,.05,0,0,0,0,1,1.2,1,[1.3,1.02,.62]);b.cylC(.036,.036,.05,C.rd,0,-.02,0,0,0,0,10,1.1)},
    erdbeer(b,C){beere(b,C,0,0,0,.062,1,0,1)},
@@ -100,7 +120,7 @@ const SORTEN=(()=>{
    g(Y,t){const h=halt(Y,t),c=(t-h.t)/Y.D;return{h,c,b:t<REIN?0:berg(-.1,.12,.36,.56,c)}},
    pose(Y,t,w,ov){const{c,b}=this.g(Y,t),ruck=berg(.28,.36,.42,.56,c),kl=c>.54&&c<.74?Math.sin((c-.54)*47):0,e=sst(Y.sek-.45,Y.sek-.1,t);ov[TP]+=(.12+.84*b-.34*ruck)*w;ov[HY]-=(.15*b-.05*ruck)*w;ov[HZ]-=.12*ruck*w;ov[LLP]+=.4*b*w;ov[LRP]-=.32*b*w;ov[LLA]+=.12*w;ov[LRA]+=.12*w;ov[TR]+=.03*kl*w;ov[NP]+=(-.32*b+.12*e)*w;ov[NY]-=Y.q*.3*e*w;ov[TY]+=Y.q*(-.14*b+.1*ruck)*w},
    zopf(Y,H,g,b,n,t){const s=-Y.q,p=zieh(H,s*mix(.02,.5,b),mix(.62,.5,b),mix(1.5,1.34,b));greif(H,s,...p,g);const h=hand(H,s);Y.k=[h[0],h[1]-.02,h[2]];Y.kg=g;Y.sw=(Y.sw||0)*.9;const sw=.07*Math.sin(t*5)+.16*Math.sin(t*17)*Y.sw,ry=H.m.yaw+.3;legQ('zopfkraut',...Y.k,T.q0.setFromEuler(T.e0.set(sw,ry,sw*.6,'YXZ')),g);
-    const N=Math.round(n);for(let i=0;i<N;i++){const y=-(.16+.062*i),a=i*2.3,r=.1,x=Math.cos(a)*r,z=Math.sin(a)*r,k=.74*g,c=Math.cos(ry),q=Math.sin(ry);leg('zwiebel',Y.k[0]+(x*c+z*q)*g-y*sw*.6*g,Y.k[1]+(y-.05)*g,Y.k[2]+(-x*q+z*c)*g-y*sw*g,a,.5*Math.sin(a),.5*Math.cos(a),k,k)}},
+    const N=Math.round(n);for(let i=0;i<N;i++){const y=-(.16+.062*i),a=i*2.3,r=.1,x=Math.cos(a)*r,z=Math.sin(a)*r,k=.74*g,c=Math.cos(ry),q=Math.sin(ry);leg(i%3===1?'zwiebelr':'zwiebel',Y.k[0]+(x*c+z*q)*g-y*sw*.6*g,Y.k[1]+(y-.05)*g,Y.k[2]+(-x*q+z*c)*g-y*sw*g,a,.5*Math.sin(a),.5*Math.cos(a),k,k)}},
    nach(Y,H,t,dt){const{h,c,b}=this.g(Y,t),q=Y.q,k=sst(.04,.24,t);let da=0;for(const o of Y.P)if(t-o.t>(o.haupt?Y.D*.56:.42))da++;if(da>(Y.zahl||0))Y.sw=1;Y.zahl=da;this.zopf(Y,H,k,b,14*da/Y.P.length,t);const Z=[Y.k[0],Y.k[1]-.3-.5*da/Y.P.length,Y.k[2]];
     for(const o of Y.P){const d=t-o.t;if(d<0)continue;leg('loch',o.x,OBEN,o.z,o.ry,0,0,.62*sst(0,.05,d)*(1-sst(.5,.9,d)));einmal(Y,o.i,()=>{laut(o.haupt?'rupf':'plop');wolke(o.x,OBEN+.08,o.z,o.haupt?8:4,o.i%2?F.erde:F.erd2,.055,1.15)});
      if(!o.haupt){const u=d/.42;if(u<1){const e=u*u*.5+u*.5;leg('zwiebel',...bogen([o.x,OBEN+.12,o.z],Z,e,.5),o.ry+u*3,u*4,0,mix(1,.76,u))}continue}
