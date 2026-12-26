@@ -2017,7 +2017,7 @@ const DATA=(()=>{
  const auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
   gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,schatz:[{zeug:'axt',n:1,lv:1,w:3},{zeug:'spitzhacke',n:1,lv:4,w:4},{zeug:'saege',n:1,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},
    {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2}]},
-  backArten:(art,lv)=>art==='gross'?(lv<12?2:3):art==='normal'&&lv>=9?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
+  backArten:(art,lv)=>art==='gross'?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
   zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
   back:lv=>1+Math.floor(lv/9)};                               // so viele Backwaren je Zettel höchstens
@@ -2200,8 +2200,8 @@ const ZAHLEN=D=>{
  D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
- D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],11:['Bürgermeisterwahl im Dorf']};
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag']};
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum und Ententeich'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
@@ -2260,15 +2260,16 @@ const PROBE=D=>{
  Object.assign(D.recipes.stuten,{lv:12,st:4});Object.assign(D.recipes.kaffeetafel,{lv:16,st:5});
 
  // ---------- Level: Belohnung und Erfahrung ----------
- D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag'],4:['Im Bach: Barsche (Frühling und Sommer, tagsüber)'],6:['Im Bach: Karpfen (Herbst und Winter)'],8:['Im Bach: Aale (abends und nachts)'],10:['Im Bach: Hechte (nur frühmorgens)'],11:['Bürgermeisterwahl im Dorf']};
+ D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag']};
 
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Mais, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Räucherforelle, zweiter Hühnerhof'],[11,'Bürgermeisterwahl und Kirschbaum'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof und dein erstes Werkzeug'],[3,'Mais, das Dorf, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Marmelade, Butterkuchen (Backhaus Stufe 2) und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Apfelkuchen (Backhaus Stufe 3), Haselnuss, Reibekuchen'],[10,'Räucherforelle, zweiter Hühnerhof'],[11,'Kirschbaum und Ententeich'],[12,'Nuss-Stuten (Backhaus Stufe 4), Schützenplatz, zweites Backhaus, Bauernfrühstück'],[13,'Rote Grütze und zweite Kuhweide'],[14,'Apfelmus und das sechste Feld'],[15,'Westfälische Brotzeit, zweiter Schweinestall, Schützenfest'],[16,'Kaffeetafel (Backhaus Stufe 5)'],[19,'Festtafel'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderWants={heinz:{kartoffel:3,weizen:2,holz:1,milch:2,brot:2,moehre:1,fisch:1,speck:2,mais:2,pickert:2,raeucherfisch:1,fruehstueck:3,brotzeit:3},
   aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,kirschen:2,marmelade:2,stuten:1,apfelmus:2,kaffeetafel:2},
   jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,speck:2,trueffel:1,mais:1,bratkartoffeln:3,raeucherfisch:3,pickert:2,festtafel:3},
-  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:3,ei:1,kirschen:2,weizen:1,marmelade:2,rotegruetze:3,butterkuchen:2,stuten:2,kaffeetafel:1}};
+  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:3,ei:1,kirschen:2,weizen:1,marmelade:2,rotegruetze:3,butterkuchen:2,stuten:2,kaffeetafel:1},
+  alfons:{apfel:2,kartoffel:2,brot:2,fisch:1,ei:1,kirschen:1,apfelkuchen:1,gruenkohl:1}};
  Object.assign(D.orderQty,{butterkuchen:[1,1],bratkartoffeln:[1,1]});for(const k of['marmelade','pickert','raeucherfisch','stuten','fruehstueck','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel'])D.orderQty[k]=[1,1];
 
  MAIS(D);
@@ -3090,13 +3091,14 @@ const PROBE_STORY=ST=>{
  const say=who=>(text,mood)=>mood?{who,text,mood}:{who,text};
  const H=say('heinz'),A=say('aenne'),J=say('jupp'),M=say('marlies'),B=say('alfons'),D=say('du'),E=say('erzaehler'),Z=say('zimmerer'),G=say('gisela'),L=say('ludger'),O=say('opa'),W=say('oma'),Ot=say('opa_tel'),Wt=say('oma_tel');Object.assign(ST.who,{opa:'Opa',oma:'Oma',opa_tel:'Opa am Telefon',oma_tel:'Oma am Telefon'});
  const ab=ST.scenes.findIndex(s=>s.id==='k6_ruecktritt'),bleibt=new Set(['k1_scheune','e_trueffel']);
+ const ZAHL=['null','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
  const stumpf='hi:stumpf:12.8:9.0',alt=ST.scenes.filter((s,i)=>i>=ab||ST.anfangWeg.includes(s.id)||bleibt.has(s.id));
  Object.assign(ST.scenes.find(s=>s.id==='k1_scheune'),{taskWild:{text:'Erfülle zwei Aufträge am Brett',goal:{count:{auftrag:3}}},linesWild:[H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),H('Guck getz öfter mal aufs Brett. Zwei Zettel noch, dann hast du Taler für wat Größeres.')]});
  const N=(id,when,lines,o)=>({id,chapter:+id[1]<4?2:+id[1]<7?3:5,once:true,nurWild:true,when,lines,...(o||{})}),T=(text,goal)=>({text,goal});
  const neu=[
   // ---------- Level 2: Leben auf den Hof ----------
   N('n2_zettel',{fertig:'k1_scheune'},[
-    H('Zwei Zettel an einem Tag! Dat Brett hat elf Jahre keinen gesehen, außer dem Specht.','froh'),
+    H('Da hängt ja schon wieder ein Zettel! Elf Jahre war an dem Brett bloß der Specht.','froh'),
     D('Ich wollte eigentlich nur nach dem Dach gucken.'),
     H('Hast du doch. Dat Dach is drauf. Aber dat Feld will auch wat.','lacht')],
    {statt:'k2_auftrag',task:T('Ernte noch einmal Weizen',{seit:{ernte:1}}),reward:{taler:10}}),
@@ -3132,7 +3134,9 @@ const PROBE_STORY=ST=>{
     D('Schon sechs Uhr durch? Das hab ich gar nicht gemerkt.'),
     D('Opa? Ich bin noch auf dem Hof. Ich bleib noch ein bisschen, ja?'),
     Ot('Soso. Nur übers Wochenende.','froh'),
-    Wt('Hab ich doch gesacht! Dat macht zehn Taler, mein Lieber.','lacht')],{side:true}),
+    Wt('Hab ich doch gesacht! Dat macht zehn Taler, mein Lieber.','lacht')],
+   {side:true,je:()=>{const n=Math.floor((CORE.time().dayIndex-14)/7);return[n<2?E('Am Tor steckt ein Zettel, mit Bleistift geschrieben: „Sonntag, sechs Uhr. Dreimal gehupt, keiner kam. Hab mir schon gedacht, dass du bleibst. Dein Busfahrer“'):E('Am Tor stecken '+(n<13?ZAHL[n]:'lauter')+' Zettel vom Busfahrer. Auf jedem steht dasselbe: „Sonntag, sechs Uhr. Gehupt, keiner kam.“ Auf dem letzten steht noch: „Ich wink einfach.“'),
+    n<2?D('Der Bus! Den hab ich vor lauter Arbeit vergessen.'):D('Ich wollte doch nur übers Wochenende bleiben.'),D('Opa? Ich bin noch auf dem Hof. Ich bleib noch ein bisschen, ja?'),Ot('Soso. Nur übers Wochenende.','froh'),Wt('Hab ich doch gesacht! Ich hab zehn Taler gewettet, dat du bleibst.','lacht'),Ot('Die zahl ich gern.')]}}),
   N('n2_geblieben',{bus:1,tag:1},[
     H('Der Bus is ohne dich gefahren. Dat weiß getz jeder, so laut wie der hupt.','lacht'),
     D('Ich bleib noch ein bisschen. Hier ist ja noch so viel zu tun.'),
@@ -3156,8 +3160,8 @@ const PROBE_STORY=ST=>{
     Z('Benno sacht, du sollst zur Seite gehen, bevor der Baum fällt. Dat war wichtig, dat hat er sogar gezeigt.')],
    {side:true,statt:'n8_baeume',reward:{zeug:{saege:1}}}),
   N('n3_forellen',{fertig:'n3_haelt'},[
-    J('Angel raus, Pose angucken. Erst wenn se abtaucht, tippst du. Zu früh is genauso schlecht wie zu spät.'),
-    J('Danach is drei Minuten Ruhe. Die Forellen müssen sich erst wieder einreden, dat da keiner steht.')],
+    J('Angel raus, Pose angucken. Erst wenn se abtaucht, packst du zu und hältst fest. Zieht der Fisch, lässt du los. Sonst reißt die Schnur.'),
+    J('Danach is zwei Minuten Ruhe. Die Fische müssen sich erst wieder einreden, dat da keiner steht.')],
    {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
   N('n3_platz',{fertig:'n3_forellen'},[
     J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht'),
@@ -3173,7 +3177,7 @@ const PROBE_STORY=ST=>{
 
   // ---------- Level 4: Der Duft ----------
   N('n4_weizen',{level:4,after:'n3_bruecke'},[
-    E('Am Feldrand steht eine Frau mit Mehl an der Schürze und hat die Augen zu.'),
+    E('Am Feldrand steht eine Frau mit weißer Schürze und hat die Augen zu.'),
     A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
     A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
     A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
@@ -3206,7 +3210,7 @@ const PROBE_STORY=ST=>{
 
   // ---------- Level 5: Einer jault, einer mauert ----------
   N('n5_jaulen',{level:5,after:'n4_weizen'},[
-    E('Nachts raschelt es neben dem Kotten. In der kaputten Hundehütte liegt ein Knochen. Frisch.'),
+    E('Heute Nacht hat es neben dem Kotten geraschelt. In der kaputten Hundehütte liegt ein Knochen. Frisch.'),
     H('Da is einer schneller weg, als du gucken kannst. Ich könnt dir nich ma sagen, wat dat für einer is.','lacht'),
     H('Mach die Hütte heile. Wer nachts aufpasst, der hat ’n dichtes Dach verdient. Dann kommt er vielleicht raus.')],
    {ort:'hundehuette',klar:{first:'hund'},statt:'e_hund',task:T('Repariere die Hundehütte und such dir einen Hund aus',{first:'hund'})}),
@@ -3215,7 +3219,7 @@ const PROBE_STORY=ST=>{
     H('Nachts wird in der Hütte geschlafen. Und wenn du im Geisterholz Rehe gucken willst, bleibt der Hund zu Hause.'),
     D('Na, dann zeig mir mal dein Zuhause.','froh')],
    {ort:'hundehuette',statt:'e_hund_da'}),
-  N('n5_streifen',{after:'n5_bleibt',tag:1},[
+  N('n5_streifen',{after:'n5_bleibt',tag:1,naechster:'n5_bleibt'},[
     E('Der Hund bleibt am Tor stehen. Das Gras davor ist kurz. Nur ein Streifen, genau einen Rasenmäher breit.'),
     D('Heinz? Hat hier jemand gemäht? Die ganzen elf Jahre?'),
     H('Wat? Weiß ich nix von.'),
@@ -3264,13 +3268,13 @@ const PROBE_STORY=ST=>{
     D('Rein theoretisch: von mir.'),
     J('Dann stell dir ’n Schweinestall hin. Bentheimer, die mit den Flecken. Den Rest erzähl ich dir, wenn et nicht mehr theoretisch is.','lacht')],
    {statt:'e_schweine',task:T('Kaufe einen Schweinestall und dein erstes Schwein',{tiere:'schweine'})}),
-  N('n7_schulamt',{fertig:'n7_speck',project:'baeckerei'},[
+  N('n7_schulamt',{fertig:'n7_speck',project:'baeckerei',after:'n6_schule'},[
     M('Morgen kommt das Schulamt. Wird es bei mir auch nur ein Kind weniger, machen die zu.','ernst'),
     M('Ich habe gelesen, dass man mit Kuchen im Mund schlecht Nein sagen kann.'),
     D('Dann back ich besser einen großen.'),
     M('Milch brauchst du dafür auch. Zwei Kühe auf der Weide wären also nicht verkehrt.')],
    {statt:'k5_start',task:T('Back einen Butterkuchen für die Schule (Backhaus Stufe 2, Milch von der Kuh)',{seit:{kuchen:1}})}),
-  N('n7_vorerst',{fertig:'n7_schulamt'},[
+  N('n7_vorerst',{fertig:'n7_schulamt',naechster:'n7_schulamt'},[
     M('Der Herr vom Schulamt hat zwei Stücke gegessen und „vorerst“ gesagt.'),
     M('„Vorerst“ ist das schönste Wort, das ich von denen je gehört habe.','froh')],
    {side:true,statt:'k5_start',nimm:['butterkuchen','apfelkuchen'],reward:{taler:60,xp:12}}),
@@ -3278,8 +3282,9 @@ const PROBE_STORY=ST=>{
   // ---------- Level 8: Der leere Stuhl ----------
   N('n8_linde',{level:8,project:'baeckerei'},[
     J('So, getz is et nicht mehr theoretisch. Ich mach die „Linde“ wieder auf.','froh'),
-    J('Neun Jahre is da kein Licht. Die Theke hab ich trotzdem jeden Freitag poliert. Die kann ja nix dafür.'),
-    J('Wat fehlt, steht an der Tür. Unterschrieben is schon. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
+    J('Neun Jahre is da kein Licht. Die Theke hab ich trotzdem jede Woche poliert. Die kann ja nix dafür.'),
+    J('Wat fehlt, steht an der Tür. Lass dir Zeit. Wat neun Jahre zu war, läuft im Winter auch nich weg.'),
+    J('Unterschrieben is schon. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
    {statt:'k5_start',task:T('Bring alles zusammen, was die „Linde“ braucht',{project:'kneipe'}),klar:{project:'kneipe'}}),
   N('n8_angezapft',{project:'kneipe'},[
     E('In der „Linde“ geht eine Lampe an. Dann noch eine. Auf dem Dorfplatz bleiben die Leute stehen.'),
@@ -3290,7 +3295,7 @@ const PROBE_STORY=ST=>{
     D('Es ist rappelvoll. Warum setzt sich denn da in der Ecke keiner hin?'),
     J('Dat is der Platz von deinem Opa.','nachdenklich'),
     H('Setz dich. Der kommt so schnell nich, der sitzt an der Nordsee und guckt aufs Wasser.')],{ort:'kneipe',statt:'k5_linde'}),
-  N('n8_anruf',{fertig:'n8_stuhl',tag:1},[
+  N('n8_anruf',{fertig:'n8_stuhl',tag:1,naechster:'n8_stuhl'},[
     E('Am nächsten Tag klingelt das Telefon.'),
     Ot('Na? Der Heinz sacht, du hast auf meinem Stuhl gesessen.'),
     D('Ja, Opa. Der wackelt.'),
@@ -3299,11 +3304,11 @@ const PROBE_STORY=ST=>{
     Ot('Oma fragt, ob du wat Warmes isst.','lacht')],{side:true}),
 
   // ---------- Level 9: Reibekuchenfreitag ----------
-  N('n9_pfanne',{level:9,after:'n8_stuhl'},[
+  N('n9_pfanne',{level:9,after:'n8_stuhl',obst:'kartoffel'},[
     J('Freitag is Reibekuchen. Dat war hier Gesetz. Neun Jahre lang hat sich keiner dran gehalten.'),
     J('Meine Küche kann getz alles, nur keine Reibekuchen. Die Fritteuse und ich, wir reden grad nich miteinander.','lacht')],
    {task:T('Back im Backhaus eine Portion Reibekuchen',{seit:{r_pickert:1}})}),
-  N('n9_freitag',{fertig:'n9_pfanne'},[
+  N('n9_freitag',{fertig:'n9_pfanne',naechster:'n9_pfanne'},[
     J('Zwölf Leute wollten welche, eine Portion war da. Die haben se mit der Gabel durch zwölf geteilt.','lacht'),
     M('Bei meinen Schulkindern heißt das Bruchrechnen.')],
    {side:true,nimm:['pickert'],reward:{taler:80,xp:16}}),
@@ -3318,8 +3323,9 @@ const PROBE_STORY=ST=>{
     B('Dat du hier wohnst. Dann sind wir zweiundfünfzig.','stolz'),
     D('Und wenn ich wieder gehe?'),
     B('Dann muss ich dat Schild wieder abschrauben. Mach dat nich. Die eine Schraube klemmt.','lacht')],
-   {statt:'k6_ruecktritt',reward:{taler:100}}),
-  N('n10_wiese',{level:10,after:'n10_schild',tag:1},[
+   {statt:'k6_ruecktritt',reward:{taler:100},je:()=>{const n=Math.floor((CORE.time().dayIndex-20)/7),w=n<2?'eigentlich nur':n<13?'seit '+ZAHL[n]+' Wochen':n<17?'seit fast einem Jahr':'seit über einem Jahr';
+    return[E('Am Gartentor steht ein Mann im Anzug. Er hat ein Formular dabei und einen Schraubenzieher.'),B('Tenbrink, Bürgermeister. Ich hör, du bist '+w+' übers Wochenende hier.'),D('Es war viel zu tun.'),B('Dann unterschreib mal da.'),D('Was unterschreib ich denn?'),B('Dat du hier wohnst. Dann sind wir zweiundfünfzig.','stolz'),D('Und wenn ich wieder gehe?'),B('Dann muss ich dat Schild wieder abschrauben. Mach dat nich. Die eine Schraube klemmt.','lacht')]}}),
+  N('n10_wiese',{level:10,after:'n10_schild',tag:1,naechster:'n10_schild'},[
     E('Auf der Wiese steht ein Mann mit einem Maßband. Eine Frau mit einem roten Haushaltsbuch guckt ihm zu.'),
     L('Averbeck, Averbeck Bau! Ich mess nur. Hier passt ’n prima Parkplatz hin.','lacht'),
     D('Das ist meine Wiese.'),
@@ -3330,7 +3336,7 @@ const PROBE_STORY=ST=>{
 
   // ---------- Level 11 bis 19: kleine Geschichten, damit kein Level leer bleibt. Level 11 gehört allein der Wahl, gekocht wird nur in 14 und 19 ----------
   // ---------- Level 12: Opa und Oma zu Besuch (Taxi und Rundgang: besuch.js) ----------
-  N('n12_anruf',{level:12,after:'n8_anruf',tag:1},[
+  N('n12_anruf',{level:12,after:'n8_anruf',tag:1,naechster:'n8_anruf'},[
     E('Das Telefon klingelt. Im Hintergrund schreien Möwen.'),
     Ot('Sach ma, is dat Tor zu Hause noch schwer aufzukriegen? Nur mal so gefragt.'),
     D('Kommst du etwa vorbei, Opa?'),
@@ -3375,39 +3381,39 @@ const PROBE_STORY=ST=>{
     W('Und hier is ’n Kuchen. Damit du wat Vernünftiges isst.','froh'),
     D('Kommt ihr wieder?'),
     W('Nur übers Wochenende.','lacht')],{side:true,reward:{taler:150,items:{apfelkuchen:1}}}),
-  N('n13_kirsche',{level:13,after:'n8_stuhl'},[
+  N('n13_kirsche',{level:11,after:'n8_stuhl'},[
     M('Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),
     M('Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],
-   {statt:'n11_kirsche',task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
-  N('n13_gucken',{fertig:'n13_kirsche'},[
+   {statt:'n11_kirsche',je:(S,L)=>[M(L.some(o=>o.type==='kirsche')?'Du hast ja einen Kirschbaum! So einer stand auch mal auf unserem Schulhof. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.':'Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),M(L.some(o=>o.type==='kirsche')?'Ich komme morgen mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.':'Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
+  N('n13_gucken',{fertig:'n13_kirsche',naechster:'n13_kirsche'},[
     M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
    {side:true,statt:'n11_gucken',reward:{taler:60,xp:15}}),
-  N('n14_gruetze',{level:14,obst:'kirschen'},[
+  N('n14_gruetze',{level:14,obst:'kirschen',after:'n10_wiese'},[
     A('Rote Grütze! ’n großen Topf. Die Renate behauptet, ihre wär besser als die von meiner Mutter.'),
     D('Und, ist sie das?'),
     A('Dat sagen wir nich laut, Schätzken. Dat ändern wir. Kirschen von dir, Brombeeren aus’m Geisterholz.','ernst')],
    {statt:'n13_gruetze',task:T('Koch im Backhaus Rote Grütze',{seit:{r_rotegruetze:1}})}),
-  N('n14_probiert',{fertig:'n14_gruetze'},[
+  N('n14_probiert',{fertig:'n14_gruetze',naechster:'n14_gruetze'},[
     A('Die Renate hat probiert. Dreimal. Se sacht, se kommt zu keinem eindeutigen Ergebnis.','lacht'),
     A('Dat Rezept wollt se trotzdem haben.','stolz')],
    {side:true,statt:'n13_probiert',nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
-  N('n15_mais',{level:15,saat:'mais'},[
+  N('n15_mais',{level:15,saat:'mais',after:'n6_schule'},[
     M('Freitag machen wir ein Feuer auf dem Schulhof. Zwölf Kinder, zwölf Stöcke, und nichts zum Draufstecken.'),
     D('Wie wär’s mit Mais?'),
     M('Zwölf Kolben, das wäre wunderbar. Und einen für mich. Also dreizehn.','lacht')],
    {statt:'n14_mus',task:T('Ernte dreizehn Maiskolben für das Feuer der Schule',{have:{mais:13}})}),
-  N('n15_satt',{fertig:'n15_mais'},[
+  N('n15_satt',{fertig:'n15_mais',naechster:'n15_mais'},[
     M('Alle sind satt geworden. Es gab drei verbrannte Finger, und die gehören alle mir.','lacht')],
    {side:true,statt:'n14_recht',nimm:{mais:13},reward:{taler:190,xp:25}}),
-  N('n16_fiete',{level:16},[
+  N('n16_fiete',{level:16,after:'n10_schild'},[
     Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
     Z('Wir machen wat oben auf’m Gerüst. Sach ma allen Bescheid. Aber leise, der Benno hört besser, als er redet.')],
    {task:T('Lade drei Nachbarn zu Bennos Geburtstag ein: antippen und reden',{seit:{reden:3}})}),
-  N('n16_genickt',{fertig:'n16_fiete'},[
+  N('n16_genickt',{fertig:'n16_fiete',naechster:'n16_fiete'},[
     Z('Alle waren da, sogar der Werner auf der Leiter. Und Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
    {side:true,reward:{taler:150,xp:35}}),
-  N('n17_angel',{level:17,after:'k6_wahlabend'},[
-    B('Früher hatt ich als Bürgermeister nie Zeit. Getz hab ich welche. Ich hab die Garage gefegt. Zweimal.'),
+  N('n17_angel',{level:17,after:'n10_schild'},[
+    B('Im Rathaus is grad nix los. Da hab ich die Garage gefegt. Zweimal.'),
     B('Der Willi sacht, Angeln beruhigt. Ich steh da seit drei Tagen und bin immer noch ganz aufgeregt. Zeig ma, wie dat geht.')],
    {statt:'n17_garage',task:T('Zeig Werner, wie man angelt: wirf dreimal die Angel aus',{seit:{angeln:3}})}),
   N('n17_ruhe',{fertig:'n17_angel'},[
@@ -3416,22 +3422,26 @@ const PROBE_STORY=ST=>{
    {side:true,statt:'n17_beteiligung',reward:{taler:220,xp:50}}),
   N('n18_dach',{level:18},[
     H('Weißt du noch, wie dat in deinen Kotten reingeregnet hat? Da stand ’n Eimer, wo getz der Tisch steht.'),
-    H('Dein Opa hatte immer Pläne für den letzten Umbau. Is er nie zu gekommen, dann kam die Nordsee. Mach du dat ma. Und dann rufst du ihn an.','nachdenklich')],
+    H('Dein Opa hatte immer Pläne für den letzten Umbau. Is er nie zu gekommen, dann kam die Nordsee. Mach du dat ma. Ich sach ihm Bescheid, wenn et fertig is.','nachdenklich')],
    {task:T('Bau den Kotten bis zur letzten Stufe aus',{stufe:{haus:5}})}),
   N('n18_steht',{fertig:'n18_dach'},[
     H('So hat er dat gezeichnet. Genau so. Die Zeichnung hängt bei mir im Flur, seit … ach, seit immer.','nachdenklich'),
     D('Und das sagst du mir jetzt?'),
-    H('Wat denn, du warst doch am Bauen.','lacht')],
+    H('Wat denn, du warst doch am Bauen.','lacht'),
+    E('Das Telefon klingelt.'),
+    Ot('Der Heinz sacht, der Giebel is drauf. So wie ich ihn haben wollte?','nachdenklich'),
+    D('Genau so, Opa.'),
+    Ot('Dann muss ich mich ma kurz setzen.')],
    {side:true,reward:{taler:250,xp:60}}),
-  N('n19_decke',{level:19},[
+  N('n19_decke',{level:19,project:'kneipe'},[
     J('Einmal will ich ’ne Festtafel in der „Linde“. Mit Tischdecke. Mit ’ner weißen!'),
     J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Werner still.')],
    {task:T('Richte im Backhaus eine Festtafel an',{seit:{r_festtafel:1}})}),
-  N('n19_tische',{fertig:'n19_decke'},[
+  N('n19_tische',{fertig:'n19_decke',naechster:'n19_decke'},[
     E('Am Abend standen in der „Linde“ alle Tische zusammen. Abgesprochen hatte das keiner.'),
     J('Schön war dat. Aber dat mit der weißen Decke mach ich nich nochmal.','lacht')],
    {side:true,nimm:['festtafel'],reward:{taler:450,xp:70}}),
-  N('n20_koffer',{level:20,after:'n12_tschuess',tag:1},[
+  N('n20_koffer',{level:20,after:'n12_tschuess',tag:1,naechster:'n12_tschuess'},[
     E('Das Telefon klingelt. Diesmal schreien keine Möwen.'),
     Wt('Ich wollt nur sagen: Die Koffer stehen noch im Flur, seit wir bei dir waren. Opa räumt se nich weg.'),
     D('Und was sagt er?'),
@@ -3446,8 +3456,10 @@ const PROBE_STORY=ST=>{
  // Geschichten bringen keine Erfahrung mehr, nur Taler und Sachen. Level kommen vom Arbeiten auf dem Hof
  for(const s of neu)if(s.reward&&s.reward.xp){const r=s.reward={...s.reward};r.taler=(r.taler||0)+2*r.xp;delete r.xp}
  for(const s of neu)if(!s.side)s.warte=1;
+ for(const s of neu)if(!s.when.blitz)s.when.wach=1;   // nachts schläft das Dorf
  // Die Wahl wartet, bis die Dorfgeschichte so weit ist. Sonst schickt sie einen ins Rathaus, wo man noch gar nicht antreten darf
- const k6=alt.find(s=>s.id==='k6_ruecktritt');k6.whenWild={level:10,fertig:'n10_wiese'};k6.warte=1;
+ const k6=alt.find(s=>s.id==='k6_ruecktritt');k6.whenWild={level:99};k6.warte=1;   // Die Bürgermeisterwahl ruht (Wunsch vom 25.12.2026). Später wieder: {level:10,fertig:'n10_wiese'}
+ 
  const alt1=id=>alt.find(s=>s.id===id),ort=(id,o)=>{alt1(id).ort=o};ort('k6_gegner','rathaus');ort('k6_wahlabend','kneipe');ort('k6_sieg','kneipe');ort('e_rathaus','rathaus');
  // Die zwei kennt man schon von der Wiese
  alt1('k6_gegner').linesWild=[E('Drei Plakate hängen jetzt am Dorfplatz. Deins ist das in der Mitte. Das schiefe.'),G('Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.'),G('Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'),
@@ -3865,8 +3877,8 @@ const TAGE=(()=>{const NAMEN=['Montag','Dienstag','Mittwoch','Donnerstag','Freit
     c.zettel?[16,'brett','lesen','Guckt, ob seine Bestellung schon fertig is']:0,[17.3,H,'weg','Isst zu Hause Abendbrot'],[18.3,H,'weg',c.t===4?'Mischt schon mal die Karten':'Erzählt seiner Frau, wat du alles machst'],c.t===4?KARTEN(c,c.linde?'Spielt in der „Linde“ Doppelkopf':'Spielt in seiner Küche Doppelkopf'):0,nacht])},
   // Steht um vier auf, ist mittags müde. Ohne Backstube zieht es sie trotzdem jeden Morgen dorthin
   aenne(c){const H='tuer_aenne',w=c.jahr==='winter',nacht=[21,H,'weg','Schläft'],kauft=c.stand&&(c.t===1||c.t===4);
-   if(c.t===6)return ZU([[0,H,'weg','Schläft'],[4,H,'weg',c.back?'Backt die Sonntagsbrötchen':'Backt zu Hause Sonntagsstuten'],c.back?[7,'d_baeckerei','arbeiten','Verkauft Sonntagsbrötchen']:[8,H,'weg','Bügelt ihre Sonntagsbluse'],KIRCHE(10,c.back?'Kommt mit Mehl am Ärmel in die Kirche':'Bringt ihren Stuten mit in die Kirche'),[11,H,'weg','Hält Mittagsruhe'],KIRCHE(15,'Deckt die Kaffeetafel im Pfarrheim'),[17,H,'weg','Legt die Füße hoch'],nacht]);
-   return ZU([[0,H,'weg','Schläft'],[4,H,'weg',c.back?'Backt in der Backstube':'Ist aus Gewohnheit schon wach'],c.back?[7,'d_baeckerei','arbeiten','Verkauft Brötchen vor der Bäckerei']:[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],c.back?0:[10,H,'weg',c.stand?'Backt in ihrer Küche, um nicht aus der Übung zu kommen':'Backt mit dem, was der Küchenschrank hergibt'],
+   if(c.t===6)return ZU([[0,H,'weg','Schläft'],[4,H,'weg',c.back?'Backt die Sonntagsbrötchen':'Ist aus Gewohnheit schon wach'],c.back?[7,'d_baeckerei','arbeiten','Verkauft Sonntagsbrötchen']:[8,H,'weg','Bügelt ihre Sonntagsbluse'],KIRCHE(10,c.back?'Kommt mit Mehl am Ärmel in die Kirche':'Singt in der Kirche am lautesten'),[11,H,'weg','Hält Mittagsruhe'],KIRCHE(15,'Deckt die Kaffeetafel im Pfarrheim'),[17,H,'weg','Legt die Füße hoch'],nacht]);
+   return ZU([[0,H,'weg','Schläft'],[4,H,'weg',c.back?'Backt in der Backstube':'Ist aus Gewohnheit schon wach'],c.back?[7,'d_baeckerei','arbeiten','Verkauft Brötchen vor der Bäckerei']:[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],c.back?0:[10,H,'weg',c.stand?'Knetet Teig, nur für die Finger':'Rührt in einem Topf Grütze'],
     [12,H,'weg','Hält Mittagsruhe'],kauft?[15,'kunde','stehen',c.back?'Kauft am Hofstand für die Backstube ein':'Kauft am Hofstand Zutaten zum Üben']:c.zettel?[15,'brett','lesen','Guckt, ob ihre Bestellung schon fertig is']:c.t===5?KIRCHE(15,'Schmückt die Kirche für den Sonntag'):w?0:[15,'d_brunnen','stehen','Holt Wasser für die Geranien'],
     [16.3,H,'weg',['Rechnet die Woche durch und verrechnet sich','Strickt Socken fürs halbe Dorf','Versteckt ihr Rezept für Butterkuchen neu','Strickt Socken fürs halbe Dorf','Schreibt ihrer Schwester einen langen Brief','Probiert ein neues Rezept aus'][c.t]],[19,H,'weg',c.back?'Setzt den Teig für morgen an':'Guckt im Dunkeln rüber zur Backstube'],nacht])},
   // Hetzt nie, schläft aus, hat zu allem einen Spruch. Montag ist Ruhetag. Ohne „Linde“ spielt er Wirt für sich allein
@@ -3875,7 +3887,7 @@ const TAGE=(()=>{const NAMEN=['Montag','Dienstag','Mittwoch','Donnerstag','Freit
    if(c.t===6)return ZU([...vor,[9,H,'weg',c.linde?'Heizt für den Frühschoppen den Ofen an':'Singt zu Hause mit, wenn die Glocken läuten'],c.linde?[11,H,'weg','Zapft beim Frühschoppen']:[11,'d_platz','stehen','Erzählt auf dem Dorfplatz Witze'],[14,H,'weg','Macht ein Nickerchen'],w?0:[16,'bildstock','stehen','Geht eine sehr kurze Runde spazieren'],[17.3,H,'weg',c.linde?'Zapft in der „Linde“':'Schreibt eine Speisekarte für irgendwann'],c.linde?0:[20,H,'weg','Hört Schlager und wischt dabei Gläser'],feier]);
    return ZU([...vor,[10,'d_kneipe','arbeiten',c.linde?'Fegt vor der „Linde“':'Fegt vor der dunklen „Linde“'],
     c.stand&&(c.t===2||c.t===5)?[12,'kunde','stehen',c.linde?'Holt am Hofstand Ware für die Küche':'Holt am Hofstand was für die Pfanne']:c.zettel?[12,'brett','lesen','Guckt ohne Eile nach seiner Bestellung']:[12,'d_platz','stehen','Füttert auf dem Dorfplatz die Spatzen'],
-    [13.3,H,'weg',c.linde?c.t===4?'Brät Reibekuchen, is ja Freitag':'Kocht für den Abend vor':['','Kocht für sich allein drei Gänge','Poliert die Theke, auch wenn keiner kommt','Erzählt dem Zapfhahn einen Witz','Brät Reibekuchen, is ja Freitag','Kocht für sich allein drei Gänge'][c.t]],
+    [13.3,H,'weg',c.linde?c.t===4?'Brät Reibekuchen, is ja Freitag':'Kocht für den Abend vor':['','Kocht für sich allein drei Gänge','Poliert die Theke, auch wenn keiner kommt','Erzählt dem Zapfhahn einen Witz','Holt freitags die leere Pfanne raus','Kocht für sich allein drei Gänge'][c.t]],
     c.linde?w?0:[16,'d_kneipe','arbeiten','Stellt Stühle vor die „Linde“']:c.t%2?[16,'d_kneipe','stehen','Zeigt den Spatzen, wo früher die Tische standen']:0,
     [18,H,'weg',c.linde?c.t===4?'Zapft und verliert beim Doppelkopf':'Zapft in der „Linde“':'Sucht im Schrank die guten Gläser'],...(!c.linde&&c.t===4?[KARTEN(c,'Verliert bei Heinz in der Küche Doppelkopf'),[22,H,'weg','Zählt zu Hause nach, wat er verloren hat']]:[]),feier])},
   // Will alles genau wissen, zählt, liest und schreibt Listen. Samstags kauft sie nach Liste ein, in den Sommerferien forscht sie weiter
@@ -3895,7 +3907,7 @@ const TAGE=(()=>{const NAMEN=['Montag','Dienstag','Mittwoch','Donnerstag','Freit
     [12,H,'weg','Isst zu Mittag'],[13,H,'weg','Hält ein amtliches Nickerchen'],c.stand&&c.t===3?[14,'kunde','stehen','Holt am Hofstand Eier, seine Frau hat Besuch']:c.zettel?[14,'brett','lesen','Prüft ganz amtlich, wat seine Bestellung macht']:[14,'d_brunnen','stehen','Füttert am Brunnen die Tauben'],
     rat?[15.3,'d_rathaus','stehen','Kämpft mit dem klemmenden Rathausschlüssel']:[15.3,'d_platz','stehen','Plaudert auf dem Dorfplatz'],[16.5,H,'weg',TOM],abend,spaet,nacht])}};
  // Bei Regen bleibt drin, wer nicht raus muss, Heinz wegen seinem Knie. In die Kirche geht man auch nass
- const NASS={heinz:'Bleibt wegen seinem Knie drin',aenne:'Backt, bis der Regen aufhört',jupp:'Hat den Regen gleich kommen sehen',marlies:'Misst am Fenster, wie viel es regnet',alfons:'Is bei dem Regen lieber drin geblieben'};
+ const NASS={heinz:'Bleibt wegen seinem Knie drin',aenne:'Wartet drinnen, bis der Regen aufhört',jupp:'Hat den Regen gleich kommen sehen',marlies:'Misst am Fenster, wie viel es regnet',alfons:'Is bei dem Regen lieber drin geblieben'};
  const ohneSchirm=(id,L)=>L.map(e=>e[2]==='weg'?e:[e[0],'tuer_'+id,'weg',/^Verkauft/.test(e[3])?'Verkauft Brötchen drinnen über die Theke':/Abendläuten/.test(e[3])?'Hört das Abendläuten heute durchs Fenster':/Schultor/.test(e[3])?'Bringt die Kinder mit dem Schirm nach Hause':NASS[id]]);
  // Dabei lässt sich keiner stören, auch nicht für eine fertige Kiste
  const FEST=/Schläft|Unterrichtet|Kinder|Kirche|Pfarrheim|Doppelkopf|Zapft|Frühschoppen|Verkauft|Mittagsruhe|Nickerchen|Akten/;
@@ -6668,7 +6680,7 @@ diffuseColor.rgb*=col;`);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
   seed(55);wallhecke('hof',-21,-28.6,44,-28.6,[[.316,.392]]);wallhecke('hof',59,-46,59,34);wallhecke('hof',-58,-46,-58,34);wallhecke('hof',-20,-46.5,59,-46.5,[[.26,.32]]);
-  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());RAST.bau(WKIT());MUEHLE.bau(WKIT());BESUCH.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
+  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());RAST.bau(WKIT());HEINZ.bau(WKIT());MUEHLE.bau(WKIT());BESUCH.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
   {const R=LAYOUT.road,B=A.hof.base;for(let x=R.x0;x<R.x1;x+=4)B.box(1.9,.02,.13,C.wh,x,.004,R.z,0,1);for(const s of[-1,1])for(let x=R.x0;x<R.x1;x+=15)B.box(15,.02,.1,C.wh,x+7.5,.004,R.z+s*(R.w/2-.3),0,.95);
    const bx=brookX(R.z);for(const s of[-1,1]){B.box(5.4,.55,.38,C.br,bx,0,R.z+s*(R.w/2+.35),0,[.9,.85,.82],.06);B.box(5.6,.12,.5,C.sn,bx,.55,R.z+s*(R.w/2+.35),0,.85,.04);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
@@ -10959,7 +10971,7 @@ const TUN=(()=>{
  const hundP={x:0,z:0,area:'hof',moving:false,v:0};
  // Der Hund geht nicht mit ins Gehege, er wartet am Tor
  function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
- function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);TEICH.update(dt);RAST.update(dt);MUEHLE.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+ function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);TEICH.update(dt);RAST.update(dt);MUEHLE.update(dt);HEINZ.update(dt,area);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
   const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
    else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
    else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}
@@ -11214,13 +11226,17 @@ const LIEBE=(()=>{
   const w=CORE.weather(t.dayIndex,t.h),nass=['regen','gewitter','hagel'].includes(w);let p=null;try{p=GAME.npcPlan('heinz',t)}catch(e){}const heim=!p||p.act==='weg'&&(p.spot==='tuer_heinz'||!p.spot&&Math.hypot((p.x||0)-47.6,(p.z||0)+2.2)<3),N=CHARS.npcs.find(q=>q.id==='heinz'),hm=N&&N.H.grp.visible&&N.H.m.area==='hof'?N.H.m:null;
   const nah=hm?Math.hypot(hm.x-TUER[0],hm.z-TUER[1]):99,soll=ZWANG.kater>uhr||!heim&&!nass&&t.h>=6&&t.h<22.5;KZ.t+=dt;
   const P=KZ,lauf=(x,z,v)=>{const d=Math.hypot(x-P.x,z-P.z);if(d<.06)return true;const s=Math.min(d,v*dt);P.x+=(x-P.x)/d*s;P.z+=(z-P.z)/d*s;P.yaw+=wi(Math.atan2(x-P.x,z-P.z)-P.yaw)*Math.min(1,dt*10);P.g=(P.g||0)+s*9.5;return false},neu=ph=>{P.ph=ph;P.t=0};
+  const HO=HEINZ.katzeOrt();   // zu Besuch auf deinem Hof (heinz.js)
+  if(HO&&P.ph!=='besuch'){P.x=HO.x;P.z=HO.z;P.y=.012;P.yaw=.35;P.da=1;P.gr=0;neu('besuch')}
   switch(P.ph){
+   case'besuch':if(hm&&Math.hypot(hm.x-P.x,hm.z-P.z)<2.4)P.yaw+=wi(Math.atan2(hm.x-P.x,hm.z-P.z)*.6-P.yaw)*Math.min(1,dt*2);if(!HO)neu('folgt');break;
+   case'folgt':if(!hm||P.t>120||nah<3){if(lauf(TUER[0],TUER[1],1.8)||!hm){P.da=0;P.y=0;neu('weg')}}else{P.y=0;const x=hm.x-Math.sin(hm.yaw)*1.1,z=hm.z-Math.cos(hm.yaw)*1.1,d=Math.hypot(x-P.x,z-P.z);if(d>.35)lauf(x,z,d>4?3.4:d>1.6?2.3:1.5)}break;
    case'weg':P.da=0;if(soll){if(!P.erst){P.erst=1;P.x=BANK[0];P.z=BANK[2]+.02;P.y=BANK[1]+.01;P.yaw=.15;P.da=1;neu('bank')}else if(P.t>9){P.x=TUER[0];P.z=TUER[1];P.y=0;P.yaw=0;P.da=1;neu('raus')}}else P.erst=1;break;   // beim ersten Blick sitzt sie schon da
    case'raus':if(lauf(UNTEN[0],UNTEN[1],1.7))neu('hoch');break;
    case'hoch':case'runter':{const auf=P.ph==='hoch',d=.55,u=cl((P.t-.35)/d,0,1),a=auf?UNTEN:[BANK[0],BANK[2]+.02],b=auf?[BANK[0],BANK[2]+.02]:UNTEN;P.duck=P.t<.35?sst(0,.3,P.t):0;P.yaw+=wi(Math.atan2(b[0]-a[0],b[1]-a[1])-P.yaw)*Math.min(1,dt*12);P.x=mix(a[0],b[0],u);P.z=mix(a[1],b[1],u);const h=BANK[1]+.01;P.y=auf?h*(1-(1-u)*(1-u))+.35*Math.sin(u*PI)*(1-u*.4):h*(1-u*u)+.22*Math.sin(u*PI);if(u>=1){P.y=auf?h:0;neu(auf?'bank':'gruss')}break}
    case'bank':P.yaw+=wi(.15-P.yaw)*Math.min(1,dt*6);if(!soll&&P.t>1.2||hm&&heim&&nah<9)neu('runter');break;
    case'gruss':{if(hm&&nah>1.1&&P.t<14){const x=hm.x+Math.cos(hm.yaw)*.62,z=hm.z-Math.sin(hm.yaw)*.62;if(Math.hypot(x-P.x,z-P.z)>.25)lauf(x,z,2.1);else P.yaw+=wi(hm.yaw-P.yaw)*Math.min(1,dt*4)}else if(lauf(TUER[0],TUER[1],1.8)&&!(hm&&nah<2.6)){P.da=0;neu('weg')}break}}
-  P.gr=mix(P.gr,P.da,Math.min(1,dt*9));P.G.visible=P.gr>.03;if(!P.G.visible)return;P.G.position.set(P.x,P.y,P.z);P.G.rotation.y=P.yaw;P.G.scale.setScalar(1.28*P.gr);P.lz-=dt;if(P.lz<-.16)P.lz=rr(2.4,6);const li=(P.pu>0&&P.ph==='bank'?1:P.lz<0?1-Math.abs(P.lz+.08)/.08:0)*1.0;for(const B of[P.s,P.l])B.lidL.rotation.x=B.lidR.rotation.x=li;const sitzt=P.ph==='bank';P.S.visible=sitzt;P.L.visible=!sitzt;
+  P.gr=mix(P.gr,P.da,Math.min(1,dt*9));P.G.visible=P.gr>.03;if(!P.G.visible)return;P.G.position.set(P.x,P.y,P.z);P.G.rotation.y=P.yaw;P.G.scale.setScalar(1.28*P.gr);P.lz-=dt;if(P.lz<-.16)P.lz=rr(2.4,6);const li=(P.pu>0&&(P.ph==='bank'||P.ph==='besuch')?1:P.lz<0?1-Math.abs(P.lz+.08)/.08:0)*1.0;for(const B of[P.s,P.l])B.lidL.rotation.x=B.lidR.rotation.x=li;const sitzt=P.ph==='bank'||P.ph==='besuch';P.S.visible=sitzt;P.L.visible=!sitzt;
   if(sitzt){P.na-=dt;if(P.na<=0){P.na=rr(2.2,5.5);P.zi=rr(-.9,.9);P.pu=Math.random()<.25?2.4:0}P.pu=Math.max(0,(P.pu||0)-dt);let z=P.zi,nk=0;const a=CHARS._tun.AV.H.m;if(hm&&Math.hypot(hm.x-P.x,hm.z-P.z)<13)z=cl(wi(Math.atan2(hm.x-P.x,hm.z-P.z)-P.yaw),-1.25,1.25);else if(a.area==='hof'&&Math.hypot(a.x-P.x,a.z-P.z)<4.5){z=cl(wi(Math.atan2(a.x-P.x,a.z-P.z)-P.yaw),-1.2,1.2);nk=.22}else if(P.pu>0){z=.5;nk=.55+.12*Math.sin(uhr*9)}   // guckt nach Heinz, nach dir, oder putzt sich
    P.kopf+=(z-P.kopf)*Math.min(1,dt*3.4);P.nk=mix(P.nk||0,nk,Math.min(1,dt*4));const B=P.s,zu=Math.max(0,Math.sin(uhr*.9+1))**14;B.head.rotation.set(P.nk+.03*Math.sin(uhr*2.2),P.kopf*.85,.07*Math.sin(uhr*.7)-.1*P.kopf);B.leib.rotation.y=P.kopf*.1;B.ohrL.rotation.z=-.22*zu;B.ohrR.rotation.z=.22*Math.max(0,Math.sin(uhr*.7+4))**18;const wa=.5+.5*Math.sin(uhr*.55);B.s1.rotation.y=.16*Math.sin(uhr*1.5)*wa;B.s2.rotation.y=.5*Math.sin(uhr*1.5-.7)*wa+.1*Math.sin(uhr*4.1);B.s2.rotation.x=-.35*Math.max(0,Math.sin(uhr*1.5-.7))*wa;B.leib.scale.set(1,1+.012*Math.sin(uhr*2.2),1)}
   else{const g=P.g||0,l=P.ph==='hoch'||P.ph==='runter'?0:1,sp=P.ph==='hoch'||P.ph==='runter'?Math.sin(cl((P.t-.35)/.55,0,1)*PI):0;const B=P.l,ruht=l&&g===P.g0;P.g0=g;P.la=mix(P.la||0,ruht?0:l,Math.min(1,dt*10));P.be.forEach(([o,u],i)=>{const h=i>1,p=g+[0,PI,PI*1.15,PI*.15][i],s=Math.sin(p),c=Math.max(0,Math.cos(p));o.rotation.x=P.la*(.5*s-(h?.08:-.05))+sp*(h?.95:-1);u.rotation.x=P.la*(h?.75*c+.1:-.95*c)+sp*(h?-.2:.35)+(P.duck||0)*(h?-.3:.4)});B.leib.position.y=B.leib.w[1]/2.4+P.la*.008*Math.abs(Math.sin(g))-.05*(P.duck||0);B.leib.rotation.set(P.ph==='hoch'?-.5*sp:P.ph==='runter'?.45*sp:0,0,P.la*.05*Math.sin(g));B.s1.rotation.set(.12*Math.sin(g*.5)-.5*sp,.18*Math.sin(uhr*1.7),0);B.s2.rotation.set(-.6*sp,.22*Math.sin(uhr*1.7-.6),0);B.s3.rotation.set(.18*Math.sin(uhr*2.1),.3*Math.sin(uhr*1.7-1.2),0);B.head.rotation.set((P.ph==='hoch'?-.3:P.ph==='runter'?.35:0)*(sp+(P.duck||0))-.02,.06*Math.sin(g*.5),0)}}
@@ -11345,7 +11361,7 @@ const SCHNEEMANN=(()=>{
   if(!w&&(s.ph==='haufen'||s.ph==='bau')){s.ph='weg';if(B)ende();GAME.buchNeu()}
   if(!w&&s.ph==='fertig'&&s.id){s.ph='schmilzt';s.t0=0;GAME.buchNeu()}
   // Willi erklärt es einmal, mitten am Tag und nur, wenn sonst nichts los ist
-  if(w&&s.ph==='haufen'&&!S.smWilli&&t.h>9&&t.h<17&&WORLD.area==='hof'&&!B&&!(GAME.queue||[]).length&&!UI.busy()&&!document.body.matches('.win-open,.dlg-open,.fish-open,.edit-mode,.nacht-an')&&S.npc.jupp&&uhr>8){S.smWilli=1;GAME.buchNeu();CORE.emit('scene',{id:'sm_willi',lines:WILLI,side:true,task:null})}}
+  if(w&&s.ph==='haufen'&&!S.smWilli&&t.h>9&&t.h<17&&WORLD.area==='hof'&&!B&&!(GAME.queue||[]).length&&!UI.busy()&&!document.body.matches('.win-open,.dlg-open,.fish-open,.edit-mode,.nacht-an')&&S.story.seen.n3_haelt&&uhr>8){S.smWilli=1;GAME.buchNeu();CORE.emit('scene',{id:'sm_willi',lines:WILLI,side:true,task:null})}}
  const J=(text,mood)=>({who:'jupp',name:'Willi',text,mood:mood||null}),DU=(text,mood)=>({who:'du',name:'Du',text,mood:mood||null});
  const WILLI=[J('Guck ma, wat hier liegt. Pappschnee! Der gute, der zusammenhält.','froh'),DU('Und was macht man damit?'),J('Wat man damit macht? Drei Kugeln. Unten die dicke, dann die mittlere, oben der Kopf. Mit Bäuchen kenn ich mich aus.'),J('Fang da vorn am Haufen an und roll die Kugel durch frischen Schnee. Wo du schon warst, wird se nich dicker.'),DU('Und wenn er schief wird?'),J('Dann passt er hierher. Und sach ihm nich, dat er im Frühling schmilzt. Da is er empfindlich.','froh')];
  function einpacken(s){const S=GAME.S,L=S.smBuch||(S.smBuch=[]);if(!L.some(q=>q.w===s.w))L.push({w:s.w,r:s.r,hut:s.hut,schal:s.schal,knopf:s.knopf,mund:s.mund,nase:s.nase,cm:hoehe(s.r),tag:s.tag,bis:s.bis||null,gast:s.gast||[]});if(s.id&&GAME.smRaus)GAME.smRaus(s.id);s.id=null}
@@ -11594,7 +11610,7 @@ const FISCHEREI=(()=>{
   const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'fischerhuette',type:'fischerhuette',name:'Fischerhütte',price:80,step:0,lv:4,time:90,max:[[4,1]],xp:10,desc:'Hier machst du Köder zum Angeln. Dein Fischbuch liegt auch hier. Am schönsten steht sie nah am Bach.'});
   D.types.d_fischbrunnen={kind:'deko',name:'Brunnen „Der goldene Wels“',sub:'Alle zwölf Fische als Prachtstück gefangen. Das hat vor dir noch niemand geschafft.'};D.foot.d_fischbrunnen=[5,5,3.6];
   // Fische stehen nur auf dem Zettel, wenn man sie schon kennt und sie gerade beißen (srcOk). Seltene werden selten bestellt
-  const W={heinz:{fisch:1,karpfen:1.5,rotauge:1,schleie:.6},aenne:{fisch:1,zander:.5,rotfeder:.8,barsch:.8},jupp:{barsch:1.6,aal:1.5,hecht:.7,rotauge:1.2,quappe:.8,wels:.15},alfons:{karpfen:1.2,hecht:.6,zander:.5,quappe:.6},sabine:{stichling:1.2,barsch:1,rotfeder:1,schleie:.6}};
+  const W={heinz:{fisch:1,karpfen:1.5,rotauge:1,schleie:.6},aenne:{fisch:1,zander:.5,rotfeder:.8,barsch:.8},jupp:{barsch:1.6,aal:1.5,hecht:.7,rotauge:1.2,quappe:.8,wels:.15},alfons:{karpfen:1.2,hecht:.6,zander:.5,quappe:.6},marlies:{stichling:1.2,barsch:1,rotfeder:1,schleie:.6}};
   for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);for(const f of L)if(f.k!=='fisch')D.orderQty[f.k]=f.w>=7?[1,2]:[1,1];
   try{const S=document.getElementById('ui-sprite');S.insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join('')+
    L.filter(f=>!document.getElementById('i-'+f.k)).map(f=>`<symbol id="i-${f.k}" viewBox="-1 0 66 40">${bild(f.k,{id:'s'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</symbol>`).join(''))}catch(e){}}
@@ -11862,8 +11878,8 @@ const TEICH=(()=>{
   D.types.ententeich={act:['teich:<tun>'],kind:'teich',name:'Ententeich',verb:'nach den Enten sehen',done:'Enten versorgt',anim:'sammeln',sec:3,sub:'Hier wohnen Enten. Um ihr Futter kümmern sie sich selbst, sie fressen Schnecken.',
    up:[{lv:14,n:0,taler:900,items:{holz:14,stein:8,schilf:6},eff:'Das Entenhaus bekommt ein Dach aus Schilf, und zwei Enten ziehen dazu',zeit:900},{lv:18,n:0,taler:2600,items:{holz:26,stein:20,schilf:14},eff:'Ein großes Entenhaus mit Steg, noch zwei Enten, und im Frühling gibt es Küken',zeit:3600}]};
   D.foot.ententeich=[9.6,7.4,HOCH[1]];D.standOff.ententeich=.5;D.icons.ententeich='s-ententeich';
-  const G=D.shop.find(q=>q.items.some(i=>i.key==='huehner'));if(G)G.items.push({key:'ententeich',type:'ententeich',name:'Ententeich',price:520,step:0,lv:12,time:240,max:[[12,1]],xp:18,desc:'Die Enten kommen von selbst. Sie legen Eier, und am Ufer wächst Schilf. Der Teich braucht viel Platz.'});
-  const W={aenne:{entenei:1.4,federn:.7},heinz:{entenei:.8},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},sabine:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
+  const G=D.shop.find(q=>q.items.some(i=>i.key==='huehner'));if(G)G.items.push({key:'ententeich',type:'ententeich',name:'Ententeich',price:520,step:0,lv:11,time:240,max:[[11,1]],xp:18,desc:'Die Enten kommen von selbst. Sie legen Eier, und am Ufer wächst Schilf. Der Teich braucht viel Platz.'});
+  const W={aenne:{entenei:1.4,federn:.7},heinz:{entenei:.8},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},marlies:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x};const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
 
@@ -11886,7 +11902,7 @@ const TEICH=(()=>{
   else if(k==='korn'){s.korn=tagX();c.float(o.id,'Morgen ein Ei mehr','entenei');xp=2}
   else if(k==='schilf'){const n=Math.min(1+stufe(o),c.free());s.schilf=tagX();if(n){c.give({schilf:n});c.float(o.id,'+'+n,'schilf');c.count('schilf',n)}xp=4;GAME.refreshObj&&GAME.refreshObj(o.id)}
   else{s.milch=tagX();froh=6;xp=9}c.addXp(xp+c.meiXp(o,xp),o.id);c.meiNeu(o);
-  if(k==='eier'&&!s.ei1){s.ei1=1;c.dialog({who:'aenne',name:'Martina',lines:['Enteneier! Die sind ja grün.','Das gehört so. Im Kuchen nimmst du von denen eins weniger, die sind größer und haben mehr Dotter.','Nur roh essen, das lass mal. Die kommen immer in den Ofen.']})}
+  if(k==='eier'&&!s.ei1){s.ei1=1;c.dialog({who:'aenne',name:'Martina',lines:['Enteneier! Und schön grün sind se. Dat gehört so.','Im Kuchen nimmst du von denen eins weniger. Die sind größer und haben mehr Dotter.','Aber nie roh essen, Schätzken. Die kommen immer in den Ofen.']})}
   c.dirty();return true}
  function card(k,o,s){if(o.type!=='ententeich'||o.state!=='ok')return;zaehl(o,s);const t=T_(),w=t.season==='winter',n=zahl(o);k.status=w?(kinderDa()?'Der Teich ist zu. Die Schulkinder laufen Schlittschuh, und die Enten gucken vom Eisloch aus zu.':'Der Teich ist zugefroren. Die Enten bleiben hier und sitzen am Eisloch. Eier legen sie erst wieder im Frühling.'):t.h>=21||t.h<6?`Die ${n} Enten schlafen im Entenhaus. Da kommt kein Fuchs hinein.`:!s.da?'Noch ist es still. Die ersten Enten sind bestimmt schon unterwegs.':s.eier>0?(s.eier===1?'Im Entenhaus liegt ein Ei.':`Im Entenhaus liegen ${s.eier} Eier.`):`${n} Enten schwimmen auf dem Teich.`;
   if(!mausZeit())k.tipp='Das Schilf bleibt jetzt stehen, darin brüten Vögel. Geschnitten wird ab Herbst.'}
@@ -12267,12 +12283,12 @@ const RAST=(()=>{
 const REZEPT=(()=>{
  const LV=14,WECHSEL=30,BASIS={weizen:2,ei:1},BEKANNT=[30,130,380],F=[0,.6,.9,1.25,1.6,2.1];let c=null,AN=false;
  // Zutat: Richtung (s süß, h herzhaft, n beides), Name vorn im Wort, Name nach „mit“, Füllung, Tipp von Martina
- const Z={apfel:['s','Apfel','Äpfeln','#f0cd74','Zu Äpfeln würde etwas zum Knacken passen.'],kirschen:['s','Kirsch','Kirschen','#cf4152','Kirschen vertragen etwas Weißes aus dem Stall.'],erdbeere:['s','Erdbeer','Erdbeeren','#ee6f6c','Zu Erdbeeren gehört doch etwas Sahniges.'],
-  brombeeren:['s','Brombeer','Brombeeren','#7a3d72','Brombeeren mögen anderes Obst, am liebsten vom Baum.'],haselnuss:['s','Nuss','Nüssen','#c99a5e','Nüsse machen sich auch gut in etwas Orangem.'],
-  kuerbis:['n','Kürbis','Kürbis','#efa23c','Kürbis kann süß und herzhaft. Äpfel mag er gern.'],moehre:['n','Möhren','Möhren','#eba354','Möhren und Nüsse, das kannte schon meine Oma.'],
-  kartoffel:['h','Kartoffel','Kartoffeln','#f2d583','Kartoffeln wollen etwas Kräftiges neben sich.'],gruenkohl:['h','Grünkohl','Grünkohl','#a7bb66','Grünkohl ohne etwas Geräuchertes, das ist wie Sonntag ohne Kuchen.'],speck:['h','Speck','Speck','#efc48f','Speck passt zu fast allem, was aus der Erde kommt.'],
-  zwiebel:['h','Zwiebel','Zwiebeln','#f0dba0','Zwiebeln wollen etwas aus der Räucherkammer.'],pilze:['h','Pilz','Pilzen','#dcc093','Pilze und Zwiebeln in einer Pfanne, da läuft mir das Wasser im Mund zusammen.'],mais:['h','Mais','Mais','#f5d55c','Mais ist ein bisschen süß. Kürbis auch, fällt mir da ein.'],
-  fisch:['h','Forellen','Forelle','#eccfae','Zum Fisch fehlt mir noch die Beilage.'],trueffel:['h','Trüffel','Trüffel','#d8bf94','Trüffel braucht etwas ganz Einfaches daneben.'],milch:['n','Rahm','Rahm','#fbf0d8','Mit Milch wird alles runder, vor allem rotes Obst.']};
+ const Z={apfel:['s','Apfel','Äpfeln','#f0cd74','Zu Äpfeln fehlt noch wat zum Knacken.'],kirschen:['s','Kirsch','Kirschen','#cf4152','Kirschen vertragen wat Weißes aus dem Stall.'],erdbeere:['s','Erdbeer','Erdbeeren','#ee6f6c','Zu Erdbeeren gehört doch wat Sahniges.'],
+  brombeeren:['s','Brombeer','Brombeeren','#7a3d72','Brombeeren mögen anderes Obst, am liebsten vom Baum.'],haselnuss:['s','Nuss','Nüssen','#c99a5e','Nüsse machen sich auch gut in wat Orangem.'],
+  kuerbis:['n','Kürbis','Kürbis','#efa23c','Kürbis kann süß und herzhaft. Äpfel mag er gern.'],moehre:['n','Möhren','Möhren','#eba354','Möhren und Nüsse, dat kannte schon meine Oma.'],
+  kartoffel:['h','Kartoffel','Kartoffeln','#f2d583','Kartoffeln wollen wat Kräftiges neben sich.'],gruenkohl:['h','Grünkohl','Grünkohl','#a7bb66','Grünkohl ohne wat Geräuchertes, dat is wie Sonntag ohne Kuchen.'],speck:['h','Speck','Speck','#efc48f','Speck passt zu fast allem, wat aus der Erde kommt.'],
+  zwiebel:['h','Zwiebel','Zwiebeln','#f0dba0','Zwiebeln wollen wat aus der Räucherkammer.'],pilze:['h','Pilz','Pilzen','#dcc093','Pilze und Zwiebeln in einer Pfanne, da läuft mir dat Wasser im Mund zusammen.'],mais:['h','Mais','Mais','#f5d55c','Mais is ein bisken süß. Kürbis auch, fällt mir da ein.'],
+  fisch:['h','Forellen','Forelle','#eccfae','Zum Fisch fehlt mir noch die Beilage.'],trueffel:['h','Trüffel','Trüffel','#d8bf94','Trüffel braucht wat ganz Einfaches daneben.'],milch:['n','Rahm','Rahm','#fbf0d8','Mit Milch wird alles runder, vor allem rotes Obst.']};
  const PAARE=['apfel+haselnuss','kirschen+milch','erdbeere+milch','apfel+brombeeren','haselnuss+moehre','apfel+kuerbis','brombeeren+haselnuss','kartoffel+speck','gruenkohl+speck','speck+zwiebel','pilze+zwiebel','kartoffel+trueffel','kuerbis+mais','fisch+kartoffel','milch+pilze','milch+trueffel'].map(p=>p.split('+')),EDEL=['haselnuss','trueffel'];
  const FOLGE=Object.keys(Z),art=k=>Z[k][0],einzeln=z=>FOLGE.filter(k=>z.includes(k)),key=z=>z.slice().sort().join('+');
  const gemischt=z=>z.some(k=>art(k)==='s')&&z.some(k=>art(k)==='h'),paareIn=z=>PAARE.filter(([a,b])=>z.includes(a)&&z.includes(b)).length;
@@ -12348,7 +12364,7 @@ const REZEPT=(()=>{
  function geholt(j,s){if(!an()||j.kind!=='holen'||s.rec!=='versuch')return false;const h=S_(),z=(h.v||{z:['apfel','apfel','apfel']}).z,neu=!kennt(z);let e=kennt(z);if(!e){e={z,st:sterne(z),n:name(z,h.h)};h.h.push(e)}h.v=null;s.rec=null;s.end=0;s.n++;c.count('versuch',1);c.count('backen',1);c.addXp(8+e.st*4,j.id);if(h.t<3)h.t=3;setTimeout(()=>{sync(GAME.S);CORE.emit('rezept',{i:h.h.indexOf(e),neu})},700);c.dirty();return true}
  function takt(){if(!an())return;const S=GAME.S,h=S.hr;if(S.lv>=LV&&!(h&&h.da)&&!S.tut&&GAME.objects().some(o=>o.type==='ofen'&&o.state==='ok')&&!GAME.queue.length){st_(S).da=1;vorstellen();c.dirty()}
   if(h&&h.v&&!GAME.queue.some(j=>j.rec==='versuch')&&!Object.values(S.obj).some(o=>o.rec==='versuch')){h.w8=(h.w8||0)+1;if(h.w8>6){h.v=null;delete h.w8;sync(S);c.dirty()}}else if(h)delete h.w8}
- const vorstellen=()=>c.dialog({who:'aenne',name:'Martina',ende:'rezeptheft',lines:['Guck mal, was ich gefunden hab. Ein Rezeptheft, und da steht noch nichts drin.','So eins hatte jede Bäuerin hier. Und jede hatte ein Rezept, das keiner sonst hatte.','Drei Zutaten in den Teig, ab in den Ofen, und dann probiere ich. Ich sag dir ehrlich, wie es schmeckt.','Fünf Sterne sind das Höchste. Süßes zu Süßem, Herzhaftes zu Herzhaftem, das ist schon mal die halbe Miete.','Und noch etwas, aber nur weil du es bist: Äpfel mögen Nüsse. Den Rest findest du selbst heraus.']});
+ const vorstellen=()=>c.dialog({who:'aenne',name:'Martina',ende:'rezeptheft',lines:['Guck ma, wat ich gefunden hab, Schätzken. Ein Rezeptheft, und da steht noch nix drin.','So eins hatte hier jede Bäuerin. Und in jedem stand ein Rezept, dat keine andere kannte.','Drei Zutaten in den Teig, ab in den Ofen, und dann probier ich. Ich sach dir ehrlich, wie et schmeckt.','Fünf Sterne sind dat Höchste. Süßes zu Süßem, Herzhaftes zu Herzhaftem, damit fängst du an.','Und weil du et bist: Äpfel mögen Nüsse. Den Rest findest du selbst raus.']});
  // Verkauft oder geliefert: Das Rezept wird bekannt
  function verkauft(k,n=1){if(k!=='hausrezept'||!an())return;const w=S_().w;if(!w)return;const a=ruhm();w.n+=n;const b=ruhm();if(b>a){sync(GAME.S);const e=wahl(GAME.S);c.toast([`Die Nachbarn reden über deinen ${e.n}. Jetzt fragen sie öfter danach.`,`Sogar Radler fragen jetzt nach „${e.n}“.`,`„${e.n}“ kennt jetzt die ganze Gegend. Du bekommst ein Zehntel mehr dafür.`][b-1],'hausrezept')}}
  // Zettel: höchstens einer zugleich, und dazwischen immer ein paar andere
@@ -12360,7 +12376,7 @@ const REZEPT=(()=>{
 
  /* ---------- FENSTER ---------- */
  const ic=(k,w='')=>`<svg class="ic ${w}" aria-hidden="true"><use href="#i-${k}"/></svg>`,stern=(n,gr='')=>`<span class="rz-st ${gr}" role="img" aria-label="${n} von 5 Sternen">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'an':''}" style="--i:${i}"><path d="M12 2.500l2.900 6.100 6.600.8-4.900 4.600 1.300 6.600L12 17.300 6.100 20.600l1.300-6.600L2.500 9.400l6.600-.8z"/></svg>`).join('')}</span>`;
- const WORT=[[],['Ach du je. Das esse ich nur, weil ich dich mag.','Das kriegen bei mir nicht mal die Schweine. Na gut, die schon.'],['Kann man essen. Muss man aber nicht.','Na ja. Der Kaffee dazu war gut.'],['Ein ordentlicher Kuchen. Aber da fehlt noch der Kniff.','Schmeckt. Nur erinnern werde ich mich morgen nicht mehr daran.'],['Oh! Davon nehme ich noch ein Stück.','Das passt richtig gut zusammen. Kompliment!'],['Sag mal, wo hast du das denn her? So etwas Gutes hatte ich seit Jahren nicht.','Das musst du dir merken. Das ist das Rezept!']];
+ const WORT=[[],['Ach du je. Dat ess ich nur, weil ich dich mag.','Dat gibst du mal schön deinen Schweinen. Die freuen sich.'],['Kann man essen. Muss man aber nich.','Na ja. Der Kaffee dazu war gut.'],['Dat is ein ordentlicher Kuchen. Aber der Kniff fehlt noch.','Dat schmeckt. Bloß morgen weiß ich dat nich mehr.'],['Oh! Davon nehm ich noch ein Stück.','Dat passt richtig gut zusammen, Schätzken!'],['Sach ma, wo hast du dat denn her? So wat Gutes hatte ich seit Jahren nich.','Dat schreibst du dir auf. Dat is dat Rezept!']];
  const wort=e=>{const u=einzeln(e.z);if(u.length===1&&e.st<3)return`Dreimal ${DATA.items[u[0]].name}. Mutig. Aber ein bisschen langweilig.`;return WORT[e.st][(FOLGE.indexOf(u[0])+FOLGE.indexOf(u[u.length-1]))%2]};
  const tipp=(e,n)=>{if(e.st>3||n>7)return'';const u=einzeln(e.z);if(e.st<3)return gemischt(u)?'Süß und herzhaft durcheinander, das beißt sich.':'Mit Abwechslung schmeckt es besser.';const k=u.find(k=>!PAARE.some(([a,b])=>a===k&&u.includes(b)||b===k&&u.includes(a)));return k?Z[k][4]:''};
  const NOTIZ=['<b>1.</b> Tippe drei Zutaten an, die zusammenpassen.','<b>2.</b> Such noch weiter, bis alle drei Teller voll sind.','<b>3.</b> Jetzt ab in den Ofen damit!'];
@@ -12424,12 +12440,12 @@ const MUEHLE=(()=>{
    up:[{lv:13,n:0,taler:1400,items:{holz:26,stein:18},eff:'Neu: Schrot für Pumpernickel, 4 Säcke Mehl, schneller',zeit:1800},{lv:18,n:0,taler:3800,items:{holz:34,stein:30},eff:'Neu: Nussöl aus Haselnüssen, 6 Säcke Mehl, am schnellsten',zeit:5400}]};
   D.repair[ID]={lv:6,taler:350,items:{holz:15,stein:8},energy:4,time:420,xp:40,ruin:'Alte Mauern am Bach und ein Rad, das schief im Wasser hängt. Das muss mal eine Mühle gewesen sein.',bau:'Die Wassermühle bekommt neue Mauern, ein Dach und ein Rad',done:'Die Wassermühle ist fertig! Der Bach dreht das Rad ganz von allein.'};
   D.icons[ID]='s-'+ID;D.standOff[ID]=.6;
-  const B={aenne:{mehl:1.6,nussoel:.8},heinz:{pumpernickel:1.3,mehl:.4},jupp:{pumpernickel:1.1,nussoel:1.1},alfons:{pumpernickel:1.2},sabine:{mehl:.7,pumpernickel:.6}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],nussoel:[1,2],pumpernickel:[1,2]});
+  const B={aenne:{mehl:1.6,nussoel:.8},heinz:{pumpernickel:1.3,mehl:.4},jupp:{pumpernickel:1.1,nussoel:1.1},alfons:{pumpernickel:1.2},marlies:{mehl:.7,pumpernickel:.6}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],nussoel:[1,2],pumpernickel:[1,2]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x},an=()=>AN&&typeof GAME!=='undefined'&&!!GAME.S,obj=()=>GAME.objects().find(o=>o.id===ID),laeuft=()=>{const o=an()&&obj();return!!(o&&o.state==='ok')},stufe=()=>Math.max(1,Math.min(3,(GAME.S.obj[ID]||{}).stars||1));
  // Backen mit Mehl: drei Weizen werden ein Mehl. Der Teig ist damit schneller fertig
- const MIT={brot:{mehl:1},apfelkuchen:{apfel:2,mehl:1,ei:2},butterkuchen:{mehl:1,milch:2,ei:1}};
- function rezepte(){if(!DD)return;const ja=laeuft();if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
+ const MIT={brot:{mehl:1},apfelkuchen:{apfel:2,mehl:1,ei:2},butterkuchen:{mehl:1,milch:2,ei:1},stuten:{mehl:1,milch:2,haselnuss:2}};
+ function rezepte(){if(!DD)return;const ja=laeuft()&&!(GAME.S.obj[ID]||{}).up;if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
 
  /* ---------- SPIELREGELN ---------- */
  const zutat=r=>r.in[Math.max(stufe(),r.st)-1],ertrag=r=>r.out[Math.max(stufe(),r.st)-1],kannSorte=k=>laeuft()&&stufe()>=SORTEN_[k].st;
@@ -12447,8 +12463,8 @@ const MUEHLE=(()=>{
   if(st==='frei')k.status='Zieh den Sack hoch und leg den Hebel um, dann läuft das Wasser unter dem Rad durch.';else{const r=SORTEN_[s.rec],tot=r.time*1000*c.mul(o),l=c.ofenRest(o,t);if(st==='fertig')k.status=r.ready+(r.item==='nussoel'?' Die Flaschen stehen vor der Tür.':' Die Säcke stehen vor der Tür.');else{k.status=r.busy+', noch '+c.fmt(l/1000);k.left=Math.ceil(l/1000);k.progress=1-l/tot}}
   k.vorrat=A.filter(q=>L>=SORTEN_[q].st||c.have(q)).map(q=>[q,c.have(q)]);k.gesperrt=A.filter(q=>L<SORTEN_[q].st).map(q=>[q,SORTEN_[q].name,'Ab Stufe '+SORTEN_[q].st]);if(s.up)k.status='Wird gerade ausgebaut. So lange steht das Rad still.'}
  // Heinz bringt den Hebel: Er hat ihn vor elf Jahren gefunden
- const hebelText=()=>c.dialog({who:'heinz',name:'Heinz',lines:['Hömma, die Mühle steht ja wieder!','Dann brauchste den hier. Dat is der Hebel vom Wehr.','Den hab ich vor elf Jahren im Bach gefunden. Seitdem hält der mein Gartentor zu.','Wenn du dran ziehst, geht dat Brett hoch und dat Wasser drückt gegen dat Rad. Mehr is dat nich.','Aber wat nehm ich getz für mein Tor?']});
- function takt(){if(!an())return;rezepte();const S=GAME.S,w=S.wm||(S.wm={});if(!w.h&&laeuft()&&!GAME.admin&&!S.tut&&!GAME.queue.length&&!GAME.warten&&WORLD.area==='hof'){w.h=1;c.dirty();setTimeout(hebelText,1500)}}
+ const hebelText=()=>c.dialog({who:'heinz',name:'Heinz',lines:['Hömma, die Mühle steht ja wieder!','Dann brauchste den hier. Dat is der Hebel vom Wehr.','Zieh dran, dann drückt dat Wasser gegen dat Rad. Mehr is dat nich.','Ab getz backst du mit richtigem Mehl. Für ein Brot reicht ein Sack, den Weizen bringst du vorher hierhin.','Den Hebel hab ich vor elf Jahren im Bach gefunden. Der hat mein Gartentor zugehalten. Wat nehm ich denn getz?']});
+ function takt(){if(!an())return;rezepte();const S=GAME.S,w=S.wm||(S.wm={});if(!w.h&&laeuft()&&!GAME.admin&&!S.tut&&!GAME.queue.length&&!GAME.warten&&WORLD.area==='hof'&&CORE.time().h>=6.5&&CORE.time().h<21.5){w.h=1;c.dirty();setTimeout(hebelText,1500)}}
 
  /* ---------- BAUEN (Vorderseite +z, das Rad steht links im Bach) ---------- */
  const C={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15},HELL=[1.2,1.05,.82],HOLZ=[1.04,.88,.66],DUNK=[.92,.86,.82],CREME=[1,.96,.86],DACHROT=[1,.94,.9];
@@ -12575,6 +12591,145 @@ const MUEHLE=(()=>{
  // Feste Umgebung: Hier wächst nichts Großes
  function bau(k){if(!AN)return;k.blockR(k.A.hof,OX,OZ,5,4.4);k.A.hof.extraPaths.push({pts:[[OX-1,OZ+FZ+1.5],[OX+2.6,OZ+FZ+1.7]],w:1.8,amt:.6})}
  return{start:an_,daten,spiel,an,laeuft,actions,check,einsatz,book,card,marker,ansicht,quelle,rezepte,haus,bau,HOCH,back,hat:hatJ,rein,dreh,pose,nach,update,takt,test,SORTEN:SORTEN_,_dbg:{AW,get MF(){return MF}}}})();
+
+/* ==== src/heinz.js ==== */
+/* ===== HEINZ GUCKT NACH DEM RECHTEN (Testhof und Probe, seit 26.12.2026) =====
+   Opa hat ihn heimlich angerufen: „Guck mal, ob dat Kind klarkommt.“ Darum ist Heinz morgens ab und zu „grad zufällig in der Gegend“, bleibt vor dem Neuesten stehen und sagt etwas dazu, das nebenbei auch erklärt, wie es geht.
+   Am Tor hängt seine alte Glocke: Läuten holt Rat. Seine Katze findet deinen Hof schöner. Und sonntags ruft Opa an und weiß schon alles.
+   S.hz = {s: was er schon kennt {id:Sterne}, tag: letzter Besuch, n: Besuche, gl: Glocke hängt, w: gefundene Werkzeuge, wd: zurückgegeben, wo: Zählerstand vom letzten Sonntag, ruf: letzter Anruf, kz: letzter Katzentag, z: welche Sätze schon dran waren} */
+const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length);
+ let modus='',P=null,L=[],KA=null,G=null,dr=0,uhr=0,laeut=0,wL=0,nr=0,zwang=0;
+ const start=m=>{modus=m},an=()=>(GAME.admin||GAME.probe)&&!!P&&!!P.S(),st=()=>{const S=P.S();return S.hz||(S.hz={s:null,tag:-9,n:0,gl:GAME.admin?1:0,w:0,wd:0,wo:null,ruf:-9,kz:-9,z:{}})};
+ const spiel=p=>{P=p};
+ // reihum, damit nichts zweimal hintereinander kommt
+ const einer=(k,a)=>{const z=st().z,i=(z[k]||0)%a.length;z[k]=i+1;return a[i]};
+
+ /* ---------- WAS ER SAGT ---------- */
+ const NEU={
+  feld:['Noch ’n Feld! Leg dir Sachen drauf, die lange wachsen, wenn du schlafen gehst.','Dat Feld is schön gerade. Meins war immer ’n bisken krumm.','Je mehr Felder, desto weniger Leerlauf. Hat dein Opa auch immer gesacht. Und dann saß er auf der Bank.'],
+  huehner:['Hühner! Denk dran: Leer legen die nix. Futter kommt aus der Futtermühle, Korn rein, Sack raus.'],
+  futtermuehle:['Ah, ’ne Futtermühle. Da kommt rein, wat auf dem Feld steht, und für jedes Tier wat anderes raus.'],
+  kuehe:['Kühe! Die wollen Futter und Gesellschaft. Milch gibt et trotzdem nur mit Futter.'],
+  schweine:['Schweine! Pass auf den Zaun auf. Mein Vater hat mal drei Tage gesucht.'],
+  trueffel:['Trüffelschweine. Bei uns im Dorf. Dat glaubt mir beim Doppelkopf keiner.'],
+  ofen:['Dat Backhaus raucht wieder! Teig rein, warten, rausholen. Und lass Willi nich allein davor stehen.'],
+  fischerhuette:['’Ne Fischerhütte! Ohne Köder beißt am Bach nix. Würmer mögen Barsche, Mais mögen die Karpfen.'],
+  angel:['Der Steg hält wieder. Wenn der Schwimmer wegtaucht, antippen. Nich gucken, antippen.'],
+  stand:['’N Hofstand! Leg da rein, wat im Lager rumliegt. Dat verkauft sich, während du wat anderes machst.'],
+  lager:['Die Scheune is dicht. Wenn se voll is, bleibt draußen liegen, wat du erntest. Also nich horten.'],
+  brunnen:['Der Brunnen läuft! Elf Jahre stand da nur ’n Frosch drin.'],
+  hundehuette:['’Ne Hundehütte. Sach dem Hund, meine Katze beißt zuerst.'],
+  ladestelle:['Die Ladestelle steht! Da hält der Hubert. Neun Kisten, und voll zahlt er noch wat obendrauf.'],
+  rastplatz:['’N Rastplatz für Radfahrer! Leg wat zu essen hin, dann halten se auch an.'],
+  wassermuehle:['Dat Rad dreht sich! Mit eigenem Mehl geht dat Backen schneller. Den Hebel … ja. Der hat gepasst, ne?'],
+  ententeich:['Enten! Die fressen Schnecken, die brauchen kein Futter von dir. Nur Eier musst du suchen.'],
+  apfel:['’N Apfelbaum. Der trägt jedes Jahr wieder, du musst nur pflücken, bevor et die Vögel tun.'],
+  kirsche:['’N Kirschbaum! Im Mai is dat hier alles weiß, da wird sogar der Werner still.'],
+  hasel:['Haselnüsse. Da musst du schneller sein als dat Eichhörnchen. Viel Glück.'],
+  deko:['Is dat neu? Sieht ja aus wie im Katalog. Meine Frau darf dat nich sehen.','Hübsch. Bringt nix ein. Aber hübsch.','Nich schlecht. Steht nur zwei Zentimeter schief. Sacht dein Opa auch gleich.','Schön haste dat. Da kann man ja fast mit ’m Kaffee stehen bleiben.'],
+  sonst:['Is dat neu? Steht wie ’ne Eins.','Ach kiek. Dat war letzte Woche noch nich da.']};
+ const MEHR={feld:['Den Boden haste gut gemacht. Da kommt getz mehr raus.'],ofen:['Größer is dat Backhaus! Da passt getz mehr auf einmal rein.'],stand:['Mehr Platz am Hofstand. Dann mach ihn auch voll.'],lager:['Die Scheune is ja gewachsen. Da passt mein ganzer Hausrat rein. Bring ich aber nich.'],brett:['Noch ’n Zettel mehr am Brett. Such dir raus, wat passt, den Rest kannste abnehmen.'],haus:['Dat Haus kriegt ja langsam Gesicht. Und du mehr Schlaf, dat sieht man.'],huehner:['Mehr Platz für die Hühner. Die gucken schon wie Leute mit Garten.'],kuehe:['Der Kuhstall is schöner als meine Küche. Sach dat nich meiner Frau.'],schweine:['Die Schweine wohnen getz besser wie der Werner.'],wassermuehle:['Noch ’n Mahlgang! Frag mich nich, wo der Hebel dafür is.'],
+  sonst:['Haste dat ausgebaut? Dat war doch gestern noch kleiner.','Stück für Stück. So hat dein Opa dat auch gemacht. Nur langsamer.']};
+ const NIX=['Nix Neues. Dat is auch ma schön.','Ich guck nur. Lass dich nich stören.','Alles wie gestern. Gut so.','Ich such … meine Brille. Ja. Die auf meiner Nase.','Wollt nur sehen, ob die Sonne bei dir auch scheint. Tut se.'];
+ const WINTER=['Alles zugeschneit. Da kannste nix falsch machen.','Friert’s dir im Kotten? Nein? Ich frag für ’n Freund. An der Nordsee.'];
+ const RUFEN=['Ich komm ja schon! Wo brennt’s?','Dat hört man bis in meine Badewanne!','Ja, ja. Die Glocke geht noch. Leider.','Ich war eh grad am Zaun. Zufällig.'];
+ const GENUCH=['Schon wieder! Ich hab die Suppe auf ’m Herd. Mach erst dat, wat ich gesacht hab.','Dreimal in einer Stunde. Dein Opa hat dat Ding damals abgeschraubt, und getz weiß ich wieder, warum.'];
+ const KATZE=['Hier bist du! Komm, zu Hause gibt et auch Futter. Dat gleiche. Nur beleidigter serviert.','Dreizehn Jahre füttere ich die. Und wo sitzt se? Bei dir.','Se sacht, bei dir is et wärmer. Hat se nich gesacht. Aber geguckt.','Na los, Mimi. Wir gehen. … Mimi. Wir gehen!'];
+ // Opa hat sich vor elf Jahren alles Mögliche „für ’n Nachmittag“ geliehen
+ const ZEUG=[['eine Wasserwaage','Meine Wasserwaage! Die hat sich dein Opa geliehen. Für ’n Nachmittag. Vor elf Jahren.','Und seitdem hängt bei Ihnen alles schief?','Seitdem sacht meine Frau, ich wär schuld.'],['eine Rohrzange','Ach! Meine Rohrzange! Ich hab damals ’n Suchzettel an die Kirche gehängt.','Und Opa?','Der hat den Zettel gelesen und gesacht: „Schlimm, so wat.“'],['einen Kuhfuß','Mein Kuhfuß! Den hab ich deinem Opa nie geliehen. Den hat er sich genommen.','Er lässt sicher schön grüßen.','Ich ruf ihn heute Abend an. Der soll Zinsen zahlen. In Fischbrötchen.']];
+
+ /* ---------- WAS ER EMPFIEHLT ----------  Von oben nach unten: das Dringendste zuerst. Liefert [Satz, Ort] */
+ function rat(){const O=P.objs(),t=CORE.now(),hof=O.filter(o=>(o.area||'hof')==='hof'&&o.state==='ok'),reif=hof.filter(o=>o.type==='feld'&&o.crop&&P.prog(o,t)>=1),leer=hof.filter(o=>o.type==='feld'&&!o.crop&&!P.welk(o)),welk=hof.find(o=>o.type==='feld'&&P.welk(o)),S=P.S();
+  const hu=hof.find(o=>P.hunger(o)),lief=S.orders.find(r=>r&&r.from&&!P.missing(r.items)),ru=O.filter(o=>o.state==='ruine'&&P.kann(o))[0],tk=S.story.task;
+  if(P.free()<4)return['Deine Scheune is voll bis unters Dach. Liefer wat aus oder leg et auf den Hofstand, sonst bleibt die Ernte draußen.',O.find(o=>o.type==='lager')];
+  if(welk)return['Da is dir wat verwelkt. Mach dat Feld frei, dann kannste neu säen.',welk];
+  if(reif.length)return[reif.length>1?'Da stehen '+zahl(reif.length)+' Felder, die sind reif. Erst ernten, dann reden.':P.name(reif[0].crop)+' is reif. Ernten, bevor et welk wird!',reif[0]];
+  if(lief)return['Du hast alles für den Zettel von '+P.wer(lief.from)+' im Lager. Ab ans Brett, dat gibt Taler!',O.find(o=>o.type==='brett')];
+  if(hu)return['Deine Tiere haben Hunger. Hol Futter aus der Futtermühle, sonst gibt et nix zu holen.',hu];
+  if(leer.length)return[(leer.length>1?zahl(leer.length,1)+' Felder liegen':'Ein Feld liegt')+' leer. Säen kostet fast nix, und wachsen tut et von allein.',leer[0]];
+  if(ru)return[P.name(ru)+', dat könntest du getz reparieren. Holz und Taler haste zusammen.',ru];
+  if(tk&&!tk.done&&tk.text)return['Du wolltest doch noch wat. Wart … „'+tk.text+'“. Dat war et.',null];
+  if(S.energy<12)return['Du siehst müde aus. Ab neun kannste schlafen, oder du backst dir wat Ordentliches.',O.find(o=>o.id==='haus')];
+  const au=P.ausbau();if(au)return[P.name(au)+' könntest du ausbauen. Dat lohnt sich immer.',au];
+  return[einer('ruhe',['Nix. Läuft doch. Setz dich hin und guck den Hühnern zu.','Weißte wat? Mach ma Pause. Dat is auch Arbeit.','Geh angeln. Da störste keinen. Und mich auch nich.']),null]}
+ const oft=n=>n===1?'einmal':n>12?n+'-mal':zahl(n)+'mal';
+ const zahl=(n,g)=>{const w=['null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][n]||String(n);return g?w[0].toUpperCase()+w.slice(1):w};
+
+ /* ---------- WAS IST NEU SEIT GESTERN ---------- */
+ const guck=o=>(o.area||'hof')==='hof'&&o.state==='ok'&&!/^(weg|hof_heinz)/.test(o.id)&&o.type!=='holz'&&o.type!=='pilze',merk=()=>{const s={};for(const o of P.objs())if(guck(o))s[o.id]=o.stars||1;st().s=s};
+ const GROSSE={feld:1,deko:0};
+ function neues(){const s=st().s;if(!s)return[];const R=[];for(const o of P.objs()){if(!guck(o))continue;const a=s[o.id],n=o.stars||1,d=/^d_/.test(o.key||o.type);if(a===undefined)R.push([o,0,d?1:o.type==='feld'?2:4]);else if(n>a)R.push([o,1,o.type==='feld'?2:3])}
+  // jede Sorte nur einmal, das Wichtigste zuerst
+  const k={};return R.sort((a,b)=>b[2]-a[2]).filter(q=>{const t=q[2]===1?'deko':q[0].type;return k[t]?0:k[t]=1})}
+ const satz=([o,auf,w])=>{if(auf)return MEHR[o.type]?einer('m_'+o.type,MEHR[o.type]):einer('m',MEHR.sonst);return w===1?einer('deko',NEU.deko):NEU[o.type]?einer('n_'+o.type,NEU[o.type]):einer('sonst',NEU.sonst)};
+
+ /* ---------- TAKT ----------  einmal je Spielschritt, aufgerufen aus game.js */
+ const ruhig=()=>!!P.ruhig(),H_=t=>'heinz',sag=(a,b)=>a==='opa_tel'?{who:a,name:'Opa am Telefon',text:b}:({who:a,text:b});
+ const abst=lv=>lv<6?1:lv<12?3:6;   // so viele Tage liegen mindestens zwischen zwei Besuchen
+ function takt(t){if(!an())return;const S=P.S(),h=st();if(S.tut)return;const T=CORE.time(t),tag=T.dayIndex;if(!h.s)merk();if(!h.wo)h.wo=woche();
+  if(GAME.probe&&!h.gl){if((S.lv>2||S.lv===2&&P.xp()>.55)&&T.h>8&&T.h<20&&ruhig())glocke();return}
+  if(L.length&&P.frei()){const q=L.shift();if(P.objs().includes(q[1]))P.hin(q[0],q[1],q[2]||'Is grad zufällig in der Gegend')}
+  if(KA)kaTakt(t,T);
+  if(h.w>h.wd&&h.gl&&T.h>7&&T.h<19&&ruhig()&&t>wL+90000){wL=t;if(h.w>h.wd){werkzeug();return}}
+  if(T.dayIndex%7===0&&h.ruf!==tag&&tag>21&&(T.h>=16.5&&T.h<17.7||T.h>=18.6&&T.h<21)&&ruhig()&&S.lv>=2){h.ruf=tag;anruf();return}
+  if(S.lv<3&&GAME.probe||tag%7===0||h.tag===tag||L.length||KA||T.h<7||T.h>=9.2||!ruhig()||!P.frei())return;
+  const w=CORE.weather(tag);if(['regen','gewitter','hagel'].includes(w))return;   // bei dem Wetter bleibt er mit seinem Knie zu Hause
+  const N=neues().filter(q=>S.lv<12||q[2]>=3),d=tag-h.tag;if(!(N.length?d>=abst(S.lv):d>=(S.lv<6?3:S.lv<12?7:12))){if(tag-h.kz>=6+(tag*7%5)&&S.lv>=4&&h.n>2)katzeHer();return}
+  kontrolle(N,tag)}
+ function kontrolle(N,tag){const h=st();h.tag=tag;h.n++;
+  if(h.n===1&&N.length&&!GAME.admin){const o=N[0][0];merk();P.dialog({ort:o.id,lines:[sag('heinz','Moin! Ich war grad zufällig in der Gegend.'),sag('du','Du wohnst nebenan.'),{...sag('heinz','Sach ich doch. Zufällig. '+satz(N[0])),mood:'froh'},sag('du','Schreibst du das gerade auf?'),{...sag('heinz','Einkaufszettel.'),mood:'lacht'}]});P.dirty();return}
+  const O=P.objs(),R=N.slice(0,2).map(q=>[satz(q),q[0]]);
+  if(!R.length){const r=rat(),win=CORE.time().season==='winter';if(r[1]&&(r[1].area||'hof')==='hof'&&r[1].state==='ok'&&Math.random()<.6)R.push(r);else{const o=O.filter(q=>guck(q)&&q.type!=='feld')[0]||O.find(guck);if(o)R.push([win&&Math.random()<.5?einer('winter',WINTER):einer('nix',NIX),o])}}
+  merk();L=R;P.dirty()}
+
+ /* ---------- GLOCKE ---------- */
+ const GX=-1.9,GZ=31.2;
+ function glocke(){const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty();
+  P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir.'),{...sag('heinz','Leider.'),mood:'lacht'},sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})}
+ function tipp(){if(!an()||!st().gl)return;const S=P.S(),t=CORE.now();if(t<laeut+1500)return;dr=1;uhr=0;LIFE.play('hofglocke');
+  if(S.tut)return;if(t>wL2+60000){wL2=t;nr=0}laeut=t;nr++;const g=nr>3,r=rat();setTimeout(()=>{if(!P||!ruhig())return;P.dialog({lines:g?[sag('heinz',einer('genug',GENUCH))]:[sag('heinz',einer('ruf',RUFEN)),{...sag('heinz',r[0]),mood:'froh'}],ort:!g&&r[1]?r[1].id:undefined})},900)}
+ let wL2=0;
+
+ /* ---------- WERKZEUG ---------- */
+ const FUND=/^(schrott|schuppen|stammgross|stamm|zaun|totgross)$/;
+ function fund(art){if(!an()||GAME.admin&&!zwang)return;const h=st();if(h.w>=3||!zwang&&(h.w>h.wd||!FUND.test(art)||art!=='schrott'&&art!=='schuppen'&&Math.random()>.12))return;const z=ZEUG[h.w];h.w++;wL=CORE.now()-60000;P.toast('Da lag noch '+z[0]+' drunter. Auf dem Griff steht: HEINZ.','i-hammer');P.dirty()}
+ function werkzeug(){const h=st(),z=ZEUG[h.wd++];P.dirty();P.dialog({lines:[{...sag('heinz',z[1]),mood:'froh'},sag('du',z[2]),{...sag('heinz',z[3]),mood:'lacht'},...(h.wd===1?[sag('heinz','Finderlohn. Und sach deinem Opa nix, dat mach ich selber.')]:[])]});P.lohn(15)}
+
+ /* ---------- KATZE ----------  Sie sitzt bei dir, Heinz holt sie ab */
+ function katzeHer(){const O=P.objs().filter(o=>guck(o)&&/^(haus|ofen|huehner|stand|futtermuehle|brunnen|d_heu|d_bank|hundehuette)$/.test(o.type==='deko'?o.key:o.type));for(let n=0;n<14&&O.length;n++){const o=O[mo('k',O)],w=(o.w||2)/2+1,d=(o.d||2)/2+.9,x=o.x+(Math.random()<.5?-1:1)*w*(.3+Math.random()*.7),z=o.z+d;if(z<32&&P.raw(x,z)===0&&P.raw(x-.9,z+.3)===0){st().kz=CORE.time().dayIndex;KA={x,z,t:0,ph:'sitzt',o};P.dirty();return true}}return false}
+ function kaTakt(t,T){if(!KA.t)KA.t=t;if(KA.ph==='sitzt'){if((T.h>=8.6||zwang)&&t>KA.t+45000&&P.frei()&&P.S()&&!L.length){KA.ph='holt';KA.bis=t+180000;P.hinXZ(einer('katze',KATZE),KA.o,KA.x-1.15,KA.z+.35,KA.x,KA.z,'Sucht seine Katze')}else if(T.h>19){KA=null}}
+  else if(P.frei()||t>KA.bis){KA.ph='folgt';KA=null;zwang=0}}
+ const katzeOrt=()=>KA&&KA.ph!=='folgt'?KA:null;
+
+ /* ---------- SONNTAGSANRUF ----------  Heinz hat vorher mit Opa telefoniert, darum weiß der schon alles */
+ const woche=()=>{const c=P.S().stats;return{ernte:c.ernte||0,auftrag:c.auftrag||0,backen:c.backen||0,fisch:c.fisch||0,gebaut:(c.gebaut||0)+(c.repariert||0)+(c.ausbau||0),geraeumt:c.geraeumt||0}};
+ function rueckblick(){const a=st().wo||woche(),b=woche(),d={},R=[];for(const k in b)d[k]=b[k]-(a[k]||0);const z=(n,e,m)=>n===1?e:zahl(n)+' '+m;
+  if(d.auftrag>0)R.push(z(d.auftrag,'einen Zettel','Zettel')+' abgearbeitet');if(d.ernte>0)R.push(oft(d.ernte)+' geerntet');if(d.backen>0)R.push(oft(d.backen)+' gebacken');if(d.gebaut>0)R.push(z(d.gebaut,'eine Sache','Sachen')+' gebaut');if(d.fisch>0)R.push(z(d.fisch,'einen Fisch','Fische')+' gefangen');if(d.geraeumt>4&&R.length<3)R.push(zahl(d.geraeumt)+' Stellen aufgeräumt');
+  return{d,R:R.slice(0,3)}}
+ function anruf(){const h=st(),{d,R}=rueckblick(),erst=!h.an1;h.an1=1;h.wo=woche();P.dirty();const t=R.length>1?R.slice(0,-1).join(', ')+' und '+R[R.length-1]:R[0],spruch=einer('opa',[
+   ['Woher weißt du das denn?','Ich hab da so meine Quellen. Der steht meistens am Zaun.'],['Hat Heinz wieder angerufen?','Der Heinz? Nie. Der ruft nur jeden Sonntag nie an.'],['Du könntest auch mal selbst gucken kommen.','Könnt ich. Aber dann hätt der Heinz ja nix mehr zu tun.'],['Schreibt der eigentlich mit?','Einkaufszettel, sacht er.'],['Und, bist du zufrieden?','Ich sach ma so: Ich hab schon Schlimmeres nich gesehen.'],['Isst du auch genug, Opa?','Dat fragt sonst Oma. Aber ja. Fisch. Immer Fisch.']]);
+  P.dialog({lines:[sag('erzaehler',erst?'Sonntagabend. Das Telefon klingelt.':'Sonntag. Das Telefon klingelt, pünktlich wie immer.'),sag('opa_tel',R.length?'Na? Diese Woche haste '+t+', hab ich gehört.':'Na? Ruhige Woche, hab ich gehört. Dat muss auch ma sein.'),sag('du',spruch[0]),{...sag('opa_tel',spruch[1]),mood:'lacht'},...(d.auftrag>=8||d.ernte>=40?[sag('opa_tel','Dat war ’ne gute Woche. Ich hab dem Heinz gesacht, er soll dir wat rüberbringen.')]:[])]});
+  if(d.auftrag>=8||d.ernte>=40)P.lohn(40+P.S().lv*6)}
+
+ /* ---------- GLOCKE AM TOR: BILD ----------  zwei Eichenpfosten mit kleinem Dach, darunter Heinz’ Messingglocke mit Seil */
+ let K=null;const RING=[];
+ function bau(k){K=k;if(!(GAME.admin||GAME.probe))return;const D=K.A.hof;K.blockR(D,GX,GZ,1.3,.7)}
+ function mesh(f){const b=new K.Bd(false);f(b,K.C);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};return m}
+ function bild(){const w=K.SEA==='winter';if(G&&G.sea===K.SEA)return;if(G){K.W.scene.remove(G.g);for(const q of G.m)q.geometry.dispose()}
+  const g=new THREE.Group(),EI=[.98,.84,.68];g.position.set(GX,0,GZ);g.rotation.y=.12;
+  const fest=mesh((b,C)=>{for(const s of[-1,1]){b.box(.15,1.95,.15,C.wd2,s*.48,0,0,s*.03,EI,.025);b.cyl(.15,.19,.13,C.sn,s*.48,0,0,10,.9);b.boxC(.1,.42,.09,C.wd2,s*.34,1.72,0,0,0,s*.72,[.9,.76,.6],.015)}
+    b.boxC(1.34,.13,.14,C.wd2,0,1.94,0,0,0,0,[1.02,.86,.68],.025);
+    for(const s of[-1,1])for(let i=0;i<5;i++)for(let r=0;r<2;r++)b.boxC(.3,.045,.24,C.rf,-.58+i*.29+(r?.03:0),2.24-r*.12,s*(.1+r*.17),s*.62,0,(i%2-.5)*.03,[.98+.06*(i%3-1),.92,.88],.012);b.boxC(1.5,.06,.13,C.rf,0,2.32,0,0,0,0,[.86,.8,.78],.02);
+    if(w)for(const s of[-1,1])b.blob(.3,C.wh,s*.34,2.34,0,1.9,.24,.8,[1.04,1.07,1.12],.05,3+s,2);
+    b.orb(.2,C.sn,-.78,.08,.12,1.2,.75,1,.86,10);b.orb(.13,C.sn,.76,.06,.18,1.2,.75,1,.98,10);if(!w){K.tufts(b,-.75,.75,-.25,.1,10,7,.08,.16);K.flowers(b,-.85,-.5,.12,.4,5,4);K.flowers(b,.55,.9,-.1,.3,4,9)}else for(const s of[-1,1])b.blob(.24,C.wh,s*.5,.05,.05,1.6,.4,1.3,[1.02,1.06,1.12],.05,6+s,2)});
+  // Drehpunkt der Glocke am Balken; der Schwengel mit dem Seil hängt daran
+  const gl=mesh((b,C)=>{const M=[1.42,1.05,.42];b.boxC(.2,.07,.1,C.wd2,0,-.03,0,0,0,0,[.8,.62,.46],.015);b.g(new THREE.LatheGeometry([[.0,-.07],[.05,-.08],[.09,-.12],[.115,-.2],[.13,-.3],[.17,-.38],[.215,-.43],[.205,-.445],[.16,-.4],[.115,-.3],[.09,-.18],[0,-.12]].map(p=>new THREE.Vector2(p[0],p[1])),26),C.st,0,0,0,0,0,0,1,1,1,M);b.g(new THREE.TorusGeometry(.137,.011,7,26),C.st,0,-.31,0,PI/2,0,0,1,1,1,[1.5,1.15,.5])});gl.position.y=1.86;
+  const kl=mesh((b,C)=>{b.cyl(.012,.012,.3,C.dk,0,-.44,0,6,.7);b.orb(.045,C.dk,0,-.46,0,1,1.1,1,.8,10);b.cyl(.011,.011,.52,C.wd2,0,-1.0,0,6,[1.35,1.12,.78]);b.orb(.035,C.wd2,0,-1.02,0,1,1.3,1,[1.3,1.05,.72],8)});kl.position.y=1.86;
+  g.add(fest,gl,kl);const h=new THREE.Mesh(new THREE.BoxGeometry(2,2.7,1.5));h.material.visible=false;h.position.y=1.3;g.add(h);K.W.scene.add(g);K.W.addPickable(h,'glocke');G={g,gl,kl,h,m:[fest,gl,kl],sea:K.SEA}}
+ function update(dt,area){if(!K||!an()||!K.W.addPickable)return;const da=area==='hof'&&!!st().gl;if(!da){if(G)G.g.visible=false;if(G)G.h.position.y=-60;return}bild();G.g.visible=true;G.h.position.y=1.3;
+  if(dr>.004){uhr+=dt;dr*=Math.exp(-.95*dt);const s=Math.sin(uhr*6.4);G.gl.rotation.x=.62*dr*s;G.kl.rotation.x=.62*dr*s+.4*dr*Math.sin(uhr*6.4+1.3);if(TUN._k)try{TUN._k().K.wach(60)}catch(e){}}else if(G.gl.rotation.x){dr=0;G.gl.rotation.x=G.kl.rotation.x=0}}
+ const test={kontrolle(){L=[];const N=neues();kontrolle(N.length?N:P.objs().filter(o=>guck(o)&&o.type!=='feld').sort(()=>Math.random()-.5).slice(0,2).map(o=>[o,0,/^d_/.test(o.key||o.type)?1:4]),CORE.time().dayIndex);return'Heinz ist grad zufällig in der Gegend. Er kommt gleich um die Ecke.'},glocke(){st().gl=1;return'Die Glocke hängt unten am Hoftor. Tipp sie an.'},katze(){zwang=1;KA=null;const r=katzeHer();if(r)KA.t=CORE.now()-38000;return r?'Heinz’ Katze sitzt bei dir. Gleich kommt er sie holen.':'Gerade ist kein Platz für die Katze'},werkzeug(){zwang=1;const h=st();if(h.w>=3){h.w=h.wd=0}h.wd=h.w;fund('schrott');zwang=0;wL=0;return''},anruf(){anruf();return''}};
+ return{start,spiel,an,takt,tipp,fund,bau,update,katzeOrt,rat,test,ort:[GX,GZ],_dbg:{st,neues,satz,rueckblick,kontrolle,glocke,anruf,merk,get L(){return L},get KA(){return KA},NEU,MEHR}}})();
 
 /* ==== src/sorten.js ==== */
 /* ===== SORTEN: Jahreszeiten für die Felder und drei neue Feldfrüchte (seit 26.12.2026 in allen Versionen, Zwiebeln und Erdbeeren erst im Testhof und in der Probe) =====
@@ -14131,7 +14286,11 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='intro';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA)}SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});REZEPT.spiel({S:()=>S,have,missing,list,toast,count,addXp,gems(n){gems();S.gems+=n;emit('gems')},dirty:markDirty,dialog:d=>emit('dialog',d)});RAST.spiel({S:()=>S,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,free,quelle:k=>srcOk(k),taler(n){S.coins+=n;emit('coins')},floatAn(p,text,icon){emit('float',{x:p.x,y:p.y,z:p.z,text,icon})},dirty:markDirty,dialog:d=>emit('dialog',d)});TEICH.spiel({S:()=>S,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,free,give(x){give(x);emit('inv')},dirty:markDirty,dialog:d=>emit('dialog',d)});FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),meiXp,meiNeu,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='intro';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA)}SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});HEINZ.spiel({S:()=>S,objs:()=>OBJS,prog,missing,free,welk:o=>!!(S.obj[o.id]&&S.obj[o.id].welk),hunger:o=>!!(FUTTER.SORTE[o.type]&&(G.view(o.id)||{}).hungrig),name:o=>typeof o==='string'?I(o).name:title(o),wer:id=>(NPC(id)||{name:'dem Dorf'}).name,
+   kann:o=>{const R=REP(o);return!!R&&!locked(o)&&S.lv>=(R.lv||1)&&S.coins>=(R.taler||0)&&!missing(R.items||{})},ausbau:()=>OBJS.find(o=>{const u=upInfo(o);return u&&!u.busy&&u.can}),xp:()=>S.xp/xpNeed(S.lv),
+   ruhig:()=>!sOpen&&!G.warten&&!G.queue.length&&WORLD.area==='hof'&&(typeof UI==='undefined'||!UI.filmFrei||UI.filmFrei()),frei:()=>!DG&&!(AB&&AB.id==='heinz'),raw:(x,z)=>typeof CHARS!=='undefined'&&CHARS._raw?CHARS._raw('hof',x,z)||0:0,
+   hin(text,o,label){DG={...dgPlan('heinz',text,o,now())};DG.plan.label=label},hinXZ(text,o,x,z,sx,sz,label){const t=now();DG={id:'heinz',text,ort:o.id,da:0,bis:t+150000,plan:{area:'hof',x,z,face:Math.atan2(sx-x,sz-z),act:'gucken',schau:[sx,sz],label,spot:null,from:0}}},
+   lohn(n){S.coins+=n;emit('coins');emit('float',{x:(apos()||{x:0}).x,y:1.9,z:(apos()||{z:0}).z,text:'+'+n,icon:'taler'})},toast,dirty:markDirty,dialog:d=>emit('dialog',d)});REZEPT.spiel({S:()=>S,have,missing,list,toast,count,addXp,gems(n){gems();S.gems+=n;emit('gems')},dirty:markDirty,dialog:d=>emit('dialog',d)});RAST.spiel({S:()=>S,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,free,quelle:k=>srcOk(k),taler(n){S.coins+=n;emit('coins')},floatAn(p,text,icon){emit('float',{x:p.x,y:p.y,z:p.z,text,icon})},dirty:markDirty,dialog:d=>emit('dialog',d)});TEICH.spiel({S:()=>S,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,free,give(x){give(x);emit('inv')},dirty:markDirty,dialog:d=>emit('dialog',d)});FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),meiXp,meiNeu,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(mode==='normal'&&c[0]&&!c[0].wild){neuAnfang(c[0]);c.length=0}
@@ -14184,7 +14343,7 @@ const GAME=(()=>{
   if(ausgeschlafen(t)&&!quiet)emit('energy');
   if(!quiet){hundTick();futterInfo()}wetterTick(t,quiet);if(!quiet)grossTick();
   for(const o of OBJS)if(TY(o).kind==='tier')tierTick(o,t);
-  if(!quiet){repairTick(t);villageTick(t);visitTick(t);abholTick(t);dekoGast(t);nachTick(t)}welkTick(t,quiet);
+  if(!quiet){repairTick(t);villageTick(t);visitTick(t);abholTick(t);dekoGast(t);HEINZ.takt(t);nachTick(t)}welkTick(t,quiet);
   stallTick(t,quiet);ordersTick(t,quiet);if(!quiet)REZEPT.takt();
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
@@ -14419,7 +14578,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const zeugN=z=>S&&S.wild&&S.wild.zeug[z]||0,zeugLv=z=>DATA.zeug[z].lv;
  function wegMerken(id){const i=S.nach.L.findIndex(q=>q.id===id);if(i>=0)S.nach.L.splice(i,1);else if(ADMIN)testweg(id);else if(S.wild&&!S.wild.weg.includes(id))S.wild.weg.push(id);markDirty()}
  // Ein Hindernis ist weg: Werkzeug verbraucht, Erfahrung, Holz oder Steine, beim Jäten selten ein Fund
- function geraeumt(h){if(!S)return;wegMerken(h.id);const ort=[h.x,.6,h.z],W=DATA.wild;if(!S.tut||tutKraut()<3)addXp(DATA.raeumXp[h.art]||1,ort);count('geraeumt',1);if(/unkraut|distel|busch1/.test(h.art))count('unkraut',1);
+ function geraeumt(h){if(!S)return;wegMerken(h.id);HEINZ.fund(h.art);const ort=[h.x,.6,h.z],W=DATA.wild;if(!S.tut||tutKraut()<3)addXp(DATA.raeumXp[h.art]||1,ort);count('geraeumt',1);if(/unkraut|distel|busch1/.test(h.art))count('unkraut',1);
   if(S.wild){if(h.zeug)S.wild.zeug[h.zeug]=Math.max(0,zeugN(h.zeug)-1);const F=DATA.raeumFund[h.art];if(F)bekommt(F,ort)}
   if(/unkraut|distel|busch1/.test(h.art)&&Math.random()<W.krautFund){if(S.wild&&Math.random()<.4)bekommt({stein:1},ort);else{const n=rnd(1,3);S.coins+=n;emit('coins');emit('float',{x:h.x,y:1.2,z:h.z,text:'+'+n,icon:'taler'})}toast('Im Unkraut lag noch etwas!')}
   save()}
@@ -14798,7 +14957,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function dekoSet(){const hat=S.dekoSets||(S.dekoSets={});for(const s of DEKO.neuFertig(S.placed.map(p=>p.key),hat)){hat[s]=1;toast(DEKO.SETS[s]+(s==='fruehling'?'s':'')+'-Set ist vollständig!');dekoGast(now(),s)}}
  // Wer guckt: jemand, der sowieso gerade auf dem Hof ist oder seine Kiste abholt. Nur beim frisch vollen Set kommt extra einer
  const dgPlan=(id,text,o,t)=>{const F=DATA.foot[o.key],a=F[0]/2+.75,b=F[1]/2+.45,r=o.rot||0,x=r1(o.x+[-a,b,a,-b][r]),z=r1(o.z+[b,a,-b,-a][r]);return{id,text,ort:o.id,da:0,bis:t+150000,plan:{area:o.area,x,z,face:Math.atan2(o.x-x,o.z-z),act:'gucken',schau:[o.x,o.z],label:'Guckt sich deinen Schneemann an',spot:null,from:0}}};
- function dekoGast(t,set,wer){if(!S||!S.dekoSets&&!S.sm||wer&&!DEKO.SPRUCH[wer])return;
+ function dekoGast(t,set,wer){if(!S||!DG&&!S.dekoSets&&!S.sm||wer&&!DEKO.SPRUCH[wer])return;
   if(DG){const o=OBJ[DG.ort],q=npcXZ(DG.id);if(sOpen)DG.bis=Math.max(DG.bis,t+60000);if(!o||t>DG.bis)DG=null;else if(!DG.da&&q&&Math.hypot(q[0]-DG.plan.x,q[1]-DG.plan.z)<1.6){DG.da=t;DG.bis=t+25000}}
   schneeWort(t);if(DG||!set&&!wer&&AB||!set&&t<dgNext&&!(S.sm&&S.sm.ph==='fertig'))return;if(!dgNext&&!set){dgNext=t+10*60000;return}
   const h=CORE.time(t).h;if(h<8||h>=19||G.queue.length>3)return;
@@ -14850,7 +15009,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const rezOk=R=>S.lv>=R.lv&&OBJS.some(o=>o.type==='ofen'&&okState(o)&&(!R.st||S.obj[o.id].stars>=R.st));
  const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&srcOk(k);
  function genOrder(slot){if(S.tut&&!ADMIN){const a=STORY.anfang.auftrag;return slot===0&&!(S.stats.auftrag>0)?makeOrder(S,0,a.from,{...a.items}):null}const busy=new Set(S.orders.filter(r=>r&&r.from).map(r=>r.from));
-  const mix=NPCIDS().sort(()=>Math.random()-.5),fams=mix.filter(id=>!busy.has(id)).concat(mix.filter(id=>busy.has(id)));   // erst Nachbarn ohne Zettel, sonst hängt jemand einen zweiten auf
+  const mix=NPCIDS().filter(id=>ADMIN||!S.wild||id==='aenne'||kennt(id)).sort(()=>Math.random()-.5),fams=mix.filter(id=>!busy.has(id)).concat(mix.filter(id=>busy.has(id)));   // erst Nachbarn ohne Zettel, sonst hängt jemand einen zweiten auf
   return neuAuftrag(slot,fams)}
  /* Größe passt zum Level, keine Ware hängt doppelt am Brett, mindestens ein Zettel geht mit Feldfrüchten oder Vorrat.
     Große Zettel zahlen mehr, ab und zu liegt ein Werkzeug dabei. Goldener Zettel: Regeln in DATA.auftrag.gold, S.gz = Lieferungen seit dem letzten */
@@ -14859,7 +15018,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const gebackt=k=>!!DATA.recipes[k],frucht=k=>!!DATA.crops[k];
  function neuAuftrag(slot,fams){const A=DATA.auftrag,da=S.orders.filter((r,i)=>r&&r.from&&i!==slot),hat=new Set(da.flatMap(r=>Object.keys(r.items))),leicht=da.some(r=>Object.keys(r.items).every(k=>frucht(k)||have(k)>=r.items[k]));
   const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':S.lv<3||q<.35?'klein':S.lv<6||q<.78?'normal':'gross';
-  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?1.6:1.3)*(hat.has(k)?.15:1);
+  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?1.1:1.3)*(hat.has(k)?.15:1);
    for(const k in w)if(!w[k])delete w[k];if(!Object.keys(w).length)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
    while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?rnd(1,A.back(S.lv)):Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
    const r=makeOrder(S,slot,f,items),fa=(n<A[art].waren&&!gold?1:A[art].f)*(Object.keys(items).some(FISCHEREI.seltenAuf)?1.4:1);r.coins=Math.round(r.coins*fa*(gold?A.gold.f:1)*(Object.keys(items).some(k=>frucht(k)&&!wannOk(k,now()))?1.25:1));r.xp=Math.round(r.xp*fa*(gold?1.5:1));if(gold){S.gz=0;r.gold=1;{const G0=go.schatz.filter(g=>S.lv>=g.lv&&(g.zeug?S.wild||ADMIN:!(S.wild||ADMIN)));let q=Math.random()*G0.reduce((a,g)=>a+g.w,0);const g=G0.find(g=>(q-=g.w)<0)||G0[0];r.zeug=g.zeug||g.ware;r.zeugN=g.n;return r}}if(!S.wild)return r;
@@ -15016,10 +15175,10 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(npcPlan(id,t).act==='weg')return{name:n.name,portrait:id,lines:[`${n.name} ist gerade nicht auf dem Hof.`],hearts:s.hearts};
   count('plausch',1);
   const lines=[pick(n.greet)],first=s.talk!==t.dayIndex;
-  if(!first)lines.push(pick(DATA.talkAgain));
+  const hoch=id==='marlies';if(!first)lines.push(pick(hoch?['Zweimal an einem Tag! Das trage ich ins Klassenbuch ein.','Da bist du ja wieder. Hast du etwas vergessen?']:DATA.talkAgain));
   else{const r=S.orders.find(x=>x&&x.from===id),tier=s.hearts<=1?0:s.hearts<=3?1:2;
    if(r&&missing(r.items)&&Math.random()<.5)lines.push(pick(n.order).replace('{items}',list(r.items)));
-   else if(Math.random()<.3)lines.push(DATA.weatherLine[CORE.weather(t.dayIndex,t.h)]);
+   else if(Math.random()<.3){const w=CORE.weather(t.dayIndex,t.h);lines.push(hoch?{schnee:'Es schneit! Heute lernt bei mir keiner mehr etwas.',regen:'Bei Regen messen die Kinder, wie voll der Eimer wird.',nebel:'Bei dem Nebel zähle ich die Kinder lieber zweimal.',sonne:'Bei der Sonne machen wir Unterricht auf der Wiese.',wind:'Der Wind hat mir heute drei Hefte geklaut.',gewitter:'Es grummelt. Vom Blitz bis zum Donner zählen, das üben wir gerade.',hagel:'Hagel! Stell dich lieber unter.',wolken:'Grau in grau. Da malen die Kinder die Sonne eben selbst.'}[w]:id!=='heinz'&&w==='regen'?'Regen is gut für die Felder. Für meine Schuhe nich.':DATA.weatherLine[w])}
    lines.push(pick(n.lines[tier]));
    s.talk=t.dayIndex;dailyMet(id);count('gespraech',1);
    if(addPts(id,1))lines.push(herzSatz(id,s.hearts))}
@@ -15065,6 +15224,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
    case'besuch':if(typeof BESUCH!=='undefined'&&!BESUCH.ist(v))return false;break;
    case'tag':if(t.h<8||t.h>=19)return false;break;
+   case'naechster':{const z=S.story.seen[v];if(!z||CORE.time(z).dayIndex>=t.dayIndex)return false;break}   // frühestens am Tag nach dieser Szene
    case'warm':if(t.season==='winter')return false;break;   // draußen feiern: nicht im Winter
    case'obst':if(t.season==='winter'&&have(v)<5)return false;break;   // im Winter trägt kein Baum: warten, außer es liegt genug in der Scheune
    case'wach':if(t.h<6.5||t.h>=21.5)return false;break;   // nur wenn das Dorf wach ist
@@ -15144,8 +15304,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    else if(g.first==='backen'||g.seit&&(g.seit.kuchen||/^r_/.test(Object.keys(g.seit)[0]))){const o=OBJS.find(o=>o.type==='ofen'&&o.state==='ok');z=o?nach('hof',o.id):null}else if(g.seit&&g.seit.ernte){const o=OBJS.find(o=>o.type==='feld'&&o.state==='ok'&&o.crop&&prog(o,now())>=1)||OBJS.find(o=>o.type==='feld'&&o.state==='ok'&&!o.crop);z=o?nach('hof',o.id):null}
   if(z&&z.startsWith('weg:')&&!OBJ[z])z='weg:'+ar+'-hof';return z?{ziel:OBJ[z]||z.includes(':')?z:null}:null}
  /* Der Busfahrer hat gesagt: Sonntagabend um sechs. S.bus: 0 = kommt noch, 1 = war da (Film), 2 = verpasst, es hängt ein Zettel am Tor. Danach fährt er jeden Sonntag um sechs vorbei und hupt */
- function busTick(){if(!PB||!S.wild||S.tut||typeof INTRO==='undefined'||INTRO.laeuft)return false;const t=CORE.time(),so=t.dayIndex%7===0;   // Tag 20 ist der erste Spieltag, ein Samstag
-  if(S.bus===0){if(t.dayIndex>21||t.dayIndex===21&&t.h>=20.4){S.bus=2;S.busTag=t.dayIndex;markDirty();return false}if(t.dayIndex===21&&t.h>=18&&WORLD.area==='hof'&&UI.filmFrei()){S.bus=1;S.busTag=t.dayIndex;markDirty();save();INTRO.an({buch:'sonntag'});return true}return false}
+ function busTick(){if(!PB||!S.wild||S.tut||typeof INTRO==='undefined'||INTRO.laeuft)return false;let t=CORE.time();const so=t.dayIndex%7===0;   // Tag 20 ist der erste Spieltag, ein Samstag
+  if(S.bus===0){{const zu=(t.dayIndex-21)*24+t.h-18.2;if(zu>0){S.epoch=CORE.epoch+zu*60/CORE.SPEED*1000;CORE.setEpoch(S.epoch);markDirty();t=CORE.time()}}if(t.dayIndex===21&&t.h>=18&&WORLD.area==='hof'&&UI.filmFrei()){S.bus=1;S.busTag=t.dayIndex;markDirty();save();INTRO.an({buch:'sonntag'});return true}return false}
   if(so&&t.h>=18&&t.h<18.4&&S.busTag!==t.dayIndex&&WORLD.area==='hof'){S.busTag=t.dayIndex;markDirty();INTRO.vorbei()}return false}
  function storyTick(){if(!S||sOpen||G.warten||G.queue.some(j=>j.state==='work'))return;if(S.tut&&!ADMIN){tutTick();return}if(busTick())return;
   if(typeof TUN!=='undefined'&&TUN.wartet)return;   // erst zu Ende liefern, dann reden
@@ -16025,7 +16185,7 @@ const UI=(()=>{
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen',fressen:'Fressen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="buddeln">Hund findet etwas</button></div>`+row('Intro ansehen','intro',[['0','Nur der Film'],['1','Mit Figur'],['s','Sonntagabend']])+row('Kleine Details','detail',[['apfel','Willis Apfel'],['kater','Heinz’ Kater'],['spatzen','Spatzen']],'')+`<h4>Eigene Figur</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+'<h4>Großlieferung</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="gross">Hubert jetzt kommen lassen</button></div>'+row('Hofbuch','hofbuch',[['fund','Etwas finden'],['pracht','Prachtstück'],['leer','Leeren']],'').replace('ad-r','ad-r f3')+row('Überraschungen im Wald','wunder',[['ring','Pilzkreis'],['kitz','Rehkitz'],['kiste','Kiste'],['herz','Herz im Baum']],(GAME.wunder()||{}).art||'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum'],['strauch','In einen Strauch']],'')+
-   row('Angeln','fi',[['dose','Köderdose füllen'],['pracht','Nur Prachtstücke'],['buch','Fischbuch voll'],['leer','Fischbuch leeren']])+row('Hausrezept','rz',[['martina','Martina bringt das Heft'],['voll','Heft mit acht Versuchen'],['bekannt','Rezept bekannter'],['leer','Heft leeren']])+row('Wassermühle','wm',[['korn','Weizen und Nüsse'],['fertig','Fertig mahlen'],['hebel','Heinz und der Hebel']])+row('Rastplatz','ra',[['radler','Radler kommt'],['karte','Karte aufhängen'],['alle','Alle Karten'],['leer','Leine leeren']])+`<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div><h4>Futter</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="futter">Futter auffüllen</button><button type="button" class="btn-c" data-ad="hunger">Tiere hungrig machen</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
+   row('Angeln','fi',[['dose','Köderdose füllen'],['pracht','Nur Prachtstücke'],['buch','Fischbuch voll'],['leer','Fischbuch leeren']])+row('Hausrezept','rz',[['martina','Martina bringt das Heft'],['voll','Heft mit acht Versuchen'],['bekannt','Rezept bekannter'],['leer','Heft leeren']])+row('Wassermühle','wm',[['korn','Weizen und Nüsse'],['fertig','Fertig mahlen'],['hebel','Heinz und der Hebel']])+row('Heinz guckt','hz',[['kontrolle','Kontrollgang'],['katze','Seine Katze'],['werkzeug','Werkzeug finden'],['anruf','Opa ruft an']])+row('Rastplatz','ra',[['radler','Radler kommt'],['karte','Karte aufhängen'],['alle','Alle Karten'],['leer','Leine leeren']])+`<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div><h4>Futter</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="futter">Futter auffüllen</button><button type="button" class="btn-c" data-ad="hunger">Tiere hungrig machen</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  /* Eigene Figur: ein neues Spiel fragt am Anfang danach, bis dahin wartet die Geschichte. Später geht es über das Menü */
  function ichStart(){if(GAME.admin&&!G('ich')){const g=store.get('hof2-testich',null);if(g&&g.c)GAME.ich(g);try{localStorage.removeItem('hof2-testich')}catch(e){}}const g=G('ich');if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}
   // In der Probe fängt ein neues Spiel mit dem Film an, der an der Bustür nach der Figur fragt
@@ -16040,6 +16200,7 @@ const UI=(()=>{
    if(k==='fi'){const r=FISCHEREI.test[v]();toast(v==='dose'?'Die Köderdose ist voll':v==='pracht'?(r?'Ab jetzt ist jeder Fang ein Prachtstück. Nochmal tippen schaltet es aus.':'Jetzt entscheidet wieder das Glück'):v==='buch'?'Alle zwölf Fische sind im Buch, mit goldener Angel und Brunnen':'Das Fischbuch ist wieder leer','i-fischbuch');return}
    if(k==='rz'){const t=REZEPT.test[v]();b.click();if(v==='martina')return;toast(t,'i-rezeptheft');if(v==='voll')openWin('rezeptheft',{});return}
    if(k==='wm'){toast(MUEHLE.test[v](),'i-mehl');return}
+   if(k==='hz'){const t=HEINZ.test[v]();if(innerWidth<900||v==='anruf')b.click();if(t)toast(t,'i-pfote');return}
    if(k==='ra'){toast(RAST.test[v](),'i-postkarte');return}
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='buddeln'){toast(A.hundFund()?'Gleich buddelt dein Hund etwas aus. Dafür muss es Tag sein.':'Dein Hund hat schon etwas für dich. Tipp auf die Sprechblase.','i-pfote');if(innerWidth<700)b.click();return}
@@ -16296,6 +16457,7 @@ const UI=(()=>{
 
   if(isNpc(id)&&BESUCH.istGast(id.slice(4))){if(!ED.on)BESUCH.tipp(id.slice(4));return}
   if(id==='gross'){if(!ED.on)openWin('gross');return}if(id.startsWith('rast:')){if(!ED.on)openCard('rastplatz');return}
+  if(id==='glocke'){if(!ED.on)HEINZ.tipp();return}
   if(id.startsWith('wu:')){if(!ED.on)WUNDER.tipp(id);return}
   if(id==='sm:haufen'){if(!ED.on)SCHNEEMANN.tipp(id);return}
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
@@ -18292,7 +18454,7 @@ const LIFE=(()=>{
  const moo=()=>{tone(150,118,1.1,.07,'sawtooth');tone(300,236,1.1,.025,'sine')};
  const oink=()=>{for(let i=0;i<2;i++){tone(190,120,.14,.06,'sawtooth',i*.2);thud(.05,500,.1,i*.2)}};
  const cricket=()=>{for(let i=0;i<5;i++)tone(4300,4300,.03,.02,'sine',i*.055)};
- const SFX={klingel:()=>[0,1,2,5,6,7].forEach(i=>setTimeout(()=>{tone(i%2?2350:2090,i%2?2350:2090,.16,.022,'triangle');tone(4180,4180,.09,.008,'sine')},i*62)),tropf:()=>tone(900+Math.random()*500,1500,.06,.035,'sine'),knirsch:()=>thud(.09,1500+Math.random()*700,.05),stern:()=>[784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>{tone(f,f,.34,.09,'triangle');tone(f*2,f*2,.2,.03,'sine')},i*85)),platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
+ const SFX={hofglocke:()=>[0,430,900].forEach((d,i)=>setTimeout(()=>{const v=.13-i*.035;tone(1175,1172,1.5,v,'sine');tone(2820,2815,.9,v*.42,'sine');tone(3560,3550,.5,v*.25,'triangle');thud(.03,3200,.03)},d)),klingel:()=>[0,1,2,5,6,7].forEach(i=>setTimeout(()=>{tone(i%2?2350:2090,i%2?2350:2090,.16,.022,'triangle');tone(4180,4180,.09,.008,'sine')},i*62)),tropf:()=>tone(900+Math.random()*500,1500,.06,.035,'sine'),knirsch:()=>thud(.09,1500+Math.random()*700,.05),stern:()=>[784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>{tone(f,f,.34,.09,'triangle');tone(f*2,f*2,.2,.03,'sine')},i*85)),platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
   level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,.1,'triangle',i*.11)),talk:()=>{tone(300,380,.06,.05,'triangle');tone(380,330,.07,.05,'triangle',.07)},
   step:()=>thud(.05,300,.05),
   // Waldtiere (nur im neuen Wald): Specht, Waldkauz, Frosch
@@ -18526,12 +18688,12 @@ const MAIN=(()=>{
   let mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
-  RAST.start(mode);REZEPT.start(mode);MUEHLE.start(mode);await GAME.init(d,mode);
+  RAST.start(mode);HEINZ.start(mode);REZEPT.start(mode);MUEHLE.start(mode);await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

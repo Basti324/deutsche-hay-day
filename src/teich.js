@@ -18,8 +18,8 @@ const TEICH=(()=>{
   D.types.ententeich={act:['teich:<tun>'],kind:'teich',name:'Ententeich',verb:'nach den Enten sehen',done:'Enten versorgt',anim:'sammeln',sec:3,sub:'Hier wohnen Enten. Um ihr Futter kümmern sie sich selbst, sie fressen Schnecken.',
    up:[{lv:14,n:0,taler:900,items:{holz:14,stein:8,schilf:6},eff:'Das Entenhaus bekommt ein Dach aus Schilf, und zwei Enten ziehen dazu',zeit:900},{lv:18,n:0,taler:2600,items:{holz:26,stein:20,schilf:14},eff:'Ein großes Entenhaus mit Steg, noch zwei Enten, und im Frühling gibt es Küken',zeit:3600}]};
   D.foot.ententeich=[9.6,7.4,HOCH[1]];D.standOff.ententeich=.5;D.icons.ententeich='s-ententeich';
-  const G=D.shop.find(q=>q.items.some(i=>i.key==='huehner'));if(G)G.items.push({key:'ententeich',type:'ententeich',name:'Ententeich',price:520,step:0,lv:12,time:240,max:[[12,1]],xp:18,desc:'Die Enten kommen von selbst. Sie legen Eier, und am Ufer wächst Schilf. Der Teich braucht viel Platz.'});
-  const W={aenne:{entenei:1.4,federn:.7},heinz:{entenei:.8},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},sabine:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
+  const G=D.shop.find(q=>q.items.some(i=>i.key==='huehner'));if(G)G.items.push({key:'ententeich',type:'ententeich',name:'Ententeich',price:520,step:0,lv:11,time:240,max:[[11,1]],xp:18,desc:'Die Enten kommen von selbst. Sie legen Eier, und am Ufer wächst Schilf. Der Teich braucht viel Platz.'});
+  const W={aenne:{entenei:1.4,federn:.7},heinz:{entenei:.8},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},marlies:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x};const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
 
@@ -42,7 +42,7 @@ const TEICH=(()=>{
   else if(k==='korn'){s.korn=tagX();c.float(o.id,'Morgen ein Ei mehr','entenei');xp=2}
   else if(k==='schilf'){const n=Math.min(1+stufe(o),c.free());s.schilf=tagX();if(n){c.give({schilf:n});c.float(o.id,'+'+n,'schilf');c.count('schilf',n)}xp=4;GAME.refreshObj&&GAME.refreshObj(o.id)}
   else{s.milch=tagX();froh=6;xp=9}c.addXp(xp+c.meiXp(o,xp),o.id);c.meiNeu(o);
-  if(k==='eier'&&!s.ei1){s.ei1=1;c.dialog({who:'aenne',name:'Martina',lines:['Enteneier! Die sind ja grün.','Das gehört so. Im Kuchen nimmst du von denen eins weniger, die sind größer und haben mehr Dotter.','Nur roh essen, das lass mal. Die kommen immer in den Ofen.']})}
+  if(k==='eier'&&!s.ei1){s.ei1=1;c.dialog({who:'aenne',name:'Martina',lines:['Enteneier! Und schön grün sind se. Dat gehört so.','Im Kuchen nimmst du von denen eins weniger. Die sind größer und haben mehr Dotter.','Aber nie roh essen, Schätzken. Die kommen immer in den Ofen.']})}
   c.dirty();return true}
  function card(k,o,s){if(o.type!=='ententeich'||o.state!=='ok')return;zaehl(o,s);const t=T_(),w=t.season==='winter',n=zahl(o);k.status=w?(kinderDa()?'Der Teich ist zu. Die Schulkinder laufen Schlittschuh, und die Enten gucken vom Eisloch aus zu.':'Der Teich ist zugefroren. Die Enten bleiben hier und sitzen am Eisloch. Eier legen sie erst wieder im Frühling.'):t.h>=21||t.h<6?`Die ${n} Enten schlafen im Entenhaus. Da kommt kein Fuchs hinein.`:!s.da?'Noch ist es still. Die ersten Enten sind bestimmt schon unterwegs.':s.eier>0?(s.eier===1?'Im Entenhaus liegt ein Ei.':`Im Entenhaus liegen ${s.eier} Eier.`):`${n} Enten schwimmen auf dem Teich.`;
   if(!mausZeit())k.tipp='Das Schilf bleibt jetzt stehen, darin brüten Vögel. Geschnitten wird ab Herbst.'}

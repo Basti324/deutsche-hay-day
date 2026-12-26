@@ -27,12 +27,12 @@ const MUEHLE=(()=>{
    up:[{lv:13,n:0,taler:1400,items:{holz:26,stein:18},eff:'Neu: Schrot für Pumpernickel, 4 Säcke Mehl, schneller',zeit:1800},{lv:18,n:0,taler:3800,items:{holz:34,stein:30},eff:'Neu: Nussöl aus Haselnüssen, 6 Säcke Mehl, am schnellsten',zeit:5400}]};
   D.repair[ID]={lv:6,taler:350,items:{holz:15,stein:8},energy:4,time:420,xp:40,ruin:'Alte Mauern am Bach und ein Rad, das schief im Wasser hängt. Das muss mal eine Mühle gewesen sein.',bau:'Die Wassermühle bekommt neue Mauern, ein Dach und ein Rad',done:'Die Wassermühle ist fertig! Der Bach dreht das Rad ganz von allein.'};
   D.icons[ID]='s-'+ID;D.standOff[ID]=.6;
-  const B={aenne:{mehl:1.6,nussoel:.8},heinz:{pumpernickel:1.3,mehl:.4},jupp:{pumpernickel:1.1,nussoel:1.1},alfons:{pumpernickel:1.2},sabine:{mehl:.7,pumpernickel:.6}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],nussoel:[1,2],pumpernickel:[1,2]});
+  const B={aenne:{mehl:1.6,nussoel:.8},heinz:{pumpernickel:1.3,mehl:.4},jupp:{pumpernickel:1.1,nussoel:1.1},alfons:{pumpernickel:1.2},marlies:{mehl:.7,pumpernickel:.6}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],nussoel:[1,2],pumpernickel:[1,2]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x},an=()=>AN&&typeof GAME!=='undefined'&&!!GAME.S,obj=()=>GAME.objects().find(o=>o.id===ID),laeuft=()=>{const o=an()&&obj();return!!(o&&o.state==='ok')},stufe=()=>Math.max(1,Math.min(3,(GAME.S.obj[ID]||{}).stars||1));
  // Backen mit Mehl: drei Weizen werden ein Mehl. Der Teig ist damit schneller fertig
- const MIT={brot:{mehl:1},apfelkuchen:{apfel:2,mehl:1,ei:2},butterkuchen:{mehl:1,milch:2,ei:1}};
- function rezepte(){if(!DD)return;const ja=laeuft();if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
+ const MIT={brot:{mehl:1},apfelkuchen:{apfel:2,mehl:1,ei:2},butterkuchen:{mehl:1,milch:2,ei:1},stuten:{mehl:1,milch:2,haselnuss:2}};
+ function rezepte(){if(!DD)return;const ja=laeuft()&&!(GAME.S.obj[ID]||{}).up;if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
 
  /* ---------- SPIELREGELN ---------- */
  const zutat=r=>r.in[Math.max(stufe(),r.st)-1],ertrag=r=>r.out[Math.max(stufe(),r.st)-1],kannSorte=k=>laeuft()&&stufe()>=SORTEN_[k].st;
@@ -50,8 +50,8 @@ const MUEHLE=(()=>{
   if(st==='frei')k.status='Zieh den Sack hoch und leg den Hebel um, dann läuft das Wasser unter dem Rad durch.';else{const r=SORTEN_[s.rec],tot=r.time*1000*c.mul(o),l=c.ofenRest(o,t);if(st==='fertig')k.status=r.ready+(r.item==='nussoel'?' Die Flaschen stehen vor der Tür.':' Die Säcke stehen vor der Tür.');else{k.status=r.busy+', noch '+c.fmt(l/1000);k.left=Math.ceil(l/1000);k.progress=1-l/tot}}
   k.vorrat=A.filter(q=>L>=SORTEN_[q].st||c.have(q)).map(q=>[q,c.have(q)]);k.gesperrt=A.filter(q=>L<SORTEN_[q].st).map(q=>[q,SORTEN_[q].name,'Ab Stufe '+SORTEN_[q].st]);if(s.up)k.status='Wird gerade ausgebaut. So lange steht das Rad still.'}
  // Heinz bringt den Hebel: Er hat ihn vor elf Jahren gefunden
- const hebelText=()=>c.dialog({who:'heinz',name:'Heinz',lines:['Hömma, die Mühle steht ja wieder!','Dann brauchste den hier. Dat is der Hebel vom Wehr.','Den hab ich vor elf Jahren im Bach gefunden. Seitdem hält der mein Gartentor zu.','Wenn du dran ziehst, geht dat Brett hoch und dat Wasser drückt gegen dat Rad. Mehr is dat nich.','Aber wat nehm ich getz für mein Tor?']});
- function takt(){if(!an())return;rezepte();const S=GAME.S,w=S.wm||(S.wm={});if(!w.h&&laeuft()&&!GAME.admin&&!S.tut&&!GAME.queue.length&&!GAME.warten&&WORLD.area==='hof'){w.h=1;c.dirty();setTimeout(hebelText,1500)}}
+ const hebelText=()=>c.dialog({who:'heinz',name:'Heinz',lines:['Hömma, die Mühle steht ja wieder!','Dann brauchste den hier. Dat is der Hebel vom Wehr.','Zieh dran, dann drückt dat Wasser gegen dat Rad. Mehr is dat nich.','Ab getz backst du mit richtigem Mehl. Für ein Brot reicht ein Sack, den Weizen bringst du vorher hierhin.','Den Hebel hab ich vor elf Jahren im Bach gefunden. Der hat mein Gartentor zugehalten. Wat nehm ich denn getz?']});
+ function takt(){if(!an())return;rezepte();const S=GAME.S,w=S.wm||(S.wm={});if(!w.h&&laeuft()&&!GAME.admin&&!S.tut&&!GAME.queue.length&&!GAME.warten&&WORLD.area==='hof'&&CORE.time().h>=6.5&&CORE.time().h<21.5){w.h=1;c.dirty();setTimeout(hebelText,1500)}}
 
  /* ---------- BAUEN (Vorderseite +z, das Rad steht links im Bach) ---------- */
  const C={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15},HELL=[1.2,1.05,.82],HOLZ=[1.04,.88,.66],DUNK=[.92,.86,.82],CREME=[1,.96,.86],DACHROT=[1,.94,.9];

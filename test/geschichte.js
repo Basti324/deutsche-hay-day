@@ -3,7 +3,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/heinz.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -23,7 +23,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,HEINZ})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -58,7 +58,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   for(let l=1;l<=20;l++){if(l>1)G.dev.setLevel(l);leer=0;await lauf()}
   // Niemand redet, bevor man ihn kennengelernt hat
   const erst=E1.STORY.kennt,zuFrueh=[];folge.forEach((q,i)=>{const sc=E1.STORY.scenes.find(x=>x.id===q);for(const l of sc&&(sc.linesWild||sc.lines)||[])if(erst[l.who]&&folge.indexOf(erst[l.who])>i)zuFrueh.push(q+':'+l.who)});ok(!zuFrueh.length,'niemand redet zu früh'+(zuFrueh.length?': '+zuFrueh.join(' '):''));
-  const pos=x=>folge.indexOf(x),soll=['n2_zettel','n2_stumpf','n2_stall','n2_huehner','n3_bruecke','n3_haelt','n3_saege','n3_forellen','n3_platz','n3_still','n4_weizen','n4_hacke','n4_klappe','n4_mehl','n4_verkehr','n5_jaulen','n5_bleibt','n5_mauern','n6_broetchen','n6_glas','n7_speck','n8_linde','n8_stuhl','n8_anruf','n10_schild','n10_wiese','k6_ruecktritt','k6_gegner','k6_wahlabend','k6_sieg','n12_anruf','n12_da','n12_kotten','n12_tschuess','k7_plan','n13_kirsche','n14_gruetze','n15_mais','n16_fiete','n17_angel','n18_dach','n19_decke','n20_koffer'];
+  const pos=x=>folge.indexOf(x),soll=['n2_zettel','n2_stumpf','n2_stall','n2_huehner','n3_bruecke','n3_haelt','n3_saege','n3_forellen','n3_platz','n3_still','n4_weizen','n4_hacke','n4_klappe','n4_mehl','n4_verkehr','n5_jaulen','n5_bleibt','n5_mauern','n6_broetchen','n6_glas','n7_speck','n8_linde','n8_stuhl','n8_anruf','n10_schild','n13_kirsche','n10_wiese','n12_anruf','n12_da','n12_kotten','n12_tschuess','n14_gruetze','n15_mais','n16_fiete','n17_angel','n18_dach','n19_decke','n20_koffer'];
   ok(soll.every((x,i)=>pos(x)>=0&&(!i||pos(x)>pos(soll[i-1]))),'Geschichte bis Level 20 in der richtigen Reihenfolge ('+folge.length+' Szenen)'+(soll.every(x=>pos(x)>=0)?'':', fehlt: '+soll.filter(x=>pos(x)<0)));if(process.env.SPUR)console.log(folge.join(' '));
   ok(da.jupp[0]===3&&da.aenne[0]===4&&da.marlies[0]===6&&da.alfons[0]===10,'kennengelernt: '+Object.entries(da).map(([k,v])=>k+' Level '+v[0]).join(', '))}
 
@@ -86,4 +86,11 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   S1.played=true;S1.lv=4;S1.coins=55;E1.GAME.save();const E2=boot(st);await E2.GAME.init(null,'normal');ok(E2.GAME.wild&&E2.GAME.S.lv===4&&E2.GAME.S.coins===55,'danach bleibt der neue Hof, wie er ist');
   const voll=boot({...makeStore(),getItem:k=>k==='hof2-spielstand'?JSON.stringify({...S1,wild:null,lv:8}):null,setItem:()=>{throw new Error('voll')}});await voll.GAME.init(null,'normal');ok(voll.GAME.wild&&voll.GAME.S.lv===1,'Speicher voll: startet trotzdem')}
 
+ // Heinz guckt nach dem Rechten (heinz.js): Glocke am Ende von Level 2, dann Besuch, wenn etwas neu ist, sonntags der Anruf
+ {const E=boot(makeStore());await E.GAME.init(null,'probe');const G=E.GAME,s=G.S,W=E.WORLD,D=[];W.area='hof';W.hindernisse=W.hindernisse||(()=>[]);s.tut=null;for(const q of E.STORY.scenes)s.story.seen[q.id]=1;s.story.task=null;s.bus=1;s.visit=null;E.CORE.on('dialog',d=>D.push(d.lines.map(l=>l.text||l).join(' ')));
+  const stunde=h=>{const t=E.CORE.time();E.CORE.offset+=((h-t.h+24)%24)*60000;s.story.q=[];s.orders.forEach((_,i)=>{s.orders[i]=null});G.update(.6)};
+  G.dev.setLevel(2);s.xp=0;stunde(10);const vor=D.length;G.dev.setLevel(3);stunde(11);ok(!vor&&s.hz.gl===1&&D.some(x=>/Dann läute/.test(x)),'Heinz: Glocke hängt erst am Ende von Level 2');
+  s.coins=9999;s.inv={holz:40,stein:20};buyAt(E,'huehner');G.update(.6);D.length=0;let da=0,ruf=0,bes=0;for(let i=0;i<10*24;i++){const t=E.CORE.time();stunde((Math.floor(t.h)+1.2)%24);while(D.length){const x=D.shift();if(/Sach ich doch/.test(x))da=1;if(/Telefon klingelt/.test(x))ruf++}bes=s.hz.n}
+  ok(da&&bes>=1&&bes<=4,'Heinz: Kontrollgang beim neuen Hühnerhof, in zehn Tagen '+bes+' Besuche');ok(ruf===1||ruf===2,'Heinz: Opa ruft sonntags an ('+ruf+'-mal in zehn Tagen)');
+  s.hz.w=0;s.hz.wd=0;E.HEINZ.fund('schrott');const w=s.hz.w;stunde(10);stunde(12);ok(w===1&&s.hz.wd===1&&D.some(x=>/Wasserwaage/.test(x)),'Heinz: bekommt seine Wasserwaage zurück')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
