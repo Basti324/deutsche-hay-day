@@ -1027,6 +1027,7 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .ihw .hd-b canvas{left:0;transform:none;width:100%;height:100%;max-width:none;bottom:0;touch-action:none;cursor:grab}.ihw .hd-n{z-index:2;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 24px);min-width:56%;bottom:12px;padding:8px 18px 9px;border-radius:14px;background:linear-gradient(#a8713f,#8a5a30);box-shadow:0 0 0 2px var(--out),inset 0 0 0 2px rgba(255,226,170,.35),0 4px 0 rgba(40,20,20,.35);overflow:hidden;text-overflow:ellipsis}
 .ih-w{position:absolute;z-index:2;right:12px;top:12px;width:52px;height:52px;border-radius:50%;background:linear-gradient(#fffaf0,#f1e2c6);box-shadow:0 0 0 2px var(--out),0 4px 0 1px rgba(58,34,52,.45);display:grid;place-items:center}.ih-w:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--out)}.ih-w .ic{width:32px;height:32px}
 .ih-e{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ih-e label{font:800 12.5px var(--font);color:var(--mute);display:grid;gap:3px;min-width:0}.ih-e input{min-width:0;width:100%;min-height:44px;border:0;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--out);padding:0 12px;font:900 17px var(--font);color:var(--ink);-webkit-user-select:text;user-select:text}
+.ih-e label.fehlt{color:#b3262e}.ih-e label.fehlt input{box-shadow:inset 0 0 0 3px #c8323a;background:#fff1ea}.ih-e label.ruckt{animation:ihruck .42s}@keyframes ihruck{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}88%{transform:translateX(2px)}}
 .ih-s{margin-top:11px}.ih-s button{min-height:44px}.ih-s .ic{width:27px;height:27px}
 .ih-t{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 0;padding:4px;border-radius:15px;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line)}.ih-t button{min-height:44px;border-radius:11px;font:900 14.5px var(--font);color:var(--ink2)}.ih-t .on{background:var(--plum);color:#fbeee0;box-shadow:0 2px 0 rgba(40,20,30,.45)}
 .ih-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ih-g.drei{grid-template-columns:repeat(3,minmax(0,1fr))}.ih-g .hd-k{position:relative;padding:4px 4px 7px;gap:5px;border-radius:14px}.ih-g img{width:100%;max-width:112px;aspect-ratio:1;border-radius:11px;background:radial-gradient(circle at 50% 38%,#fffaf0,#e9ecd2 52%,#bfd8a6)}.ih-g.drei img{max-width:124px}.ih-g .on img{background:radial-gradient(circle at 50% 38%,#fffdf4,#ffeab0 60%,#f3cf72)}
@@ -1142,12 +1143,13 @@ body.film-nach #atmo{animation:filmAtmo 1.6s ease-in-out both}@keyframes filmAtm
 .fi-s{position:absolute;inset:0;background:#120d10;opacity:0}
 .fi-w{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 12px);min-height:44px;padding:0 20px;border:0;border-radius:22px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 15px var(--font);pointer-events:auto;box-shadow:0 0 0 2px rgba(255,246,228,.4)}.fi-w:active{transform:translateY(1px)}
 /* Film anhalten und kommentieren (notiz.js, nur Testhof und Probe) */
-.nz-p{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 12px);min-height:44px;padding:0 20px 0 16px;border:0;border-radius:22px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 15px var(--font);pointer-events:auto;box-shadow:0 0 0 2px rgba(255,246,228,.4);display:flex;align-items:center;gap:9px}.nz-p[hidden],.nz-k[hidden]{display:none}.nz-zu .nz-p{right:calc(max(18px,env(safe-area-inset-right)) + 122px)}
-#film .nz-p i{position:static;width:12px;height:14px;background:linear-gradient(90deg,#fff6e4 0 4px,transparent 4px 8px,#fff6e4 8px)}body.film-halt .nz-p,.nz-an .fi-w{display:none}
+.nz-b{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 12px);display:flex;gap:10px}.nz-p{min-height:44px;padding:0 20px 0 16px;border:0;border-radius:22px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 15px var(--font);pointer-events:auto;box-shadow:0 0 0 2px rgba(255,246,228,.4);display:flex;align-items:center;gap:9px}.nz-b[hidden],.nz-k[hidden],.nz-f [hidden]{display:none}.nz-zu .nz-b{right:calc(max(18px,env(safe-area-inset-right)) + 122px)}
+#film .nz-p i{position:static;width:12px;height:14px;background:linear-gradient(90deg,#fff6e4 0 4px,transparent 4px 8px,#fff6e4 8px)}#film .nz-r i{width:17px;background:linear-gradient(#fff6e4,#fff6e4);clip-path:polygon(0 50%,50% 0,50% 50%,100% 0,100% 100%,50% 50%,50% 100%)}body.film-halt .nz-b,.nz-an .fi-w{display:none}
 .nz-k{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:min(430px,calc(100vw - 40px));box-sizing:border-box;padding:10px 12px 9px;border-radius:16px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 2.5px var(--out),0 6px 0 2px rgba(58,34,52,.4);pointer-events:auto;display:grid;gap:8px}
+@media (max-width:1000px){.fi-n.an~.nz-b{flex-direction:column-reverse;align-items:flex-end}.nz-zu .fi-n.an~.nz-b{right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 66px)}}
 .nz-s{display:flex;align-items:center;gap:9px}.nz-s span{flex:1;min-width:0;font:800 13.5px/1.25 var(--font)}.nz-k small{display:block;font:800 12px/1.3 var(--font);color:var(--mute)}.nz-s .btn-c{min-width:44px;min-height:44px;padding:0 0 3px;font-size:24px;flex:none}.nz-s .btn-c:disabled{opacity:.35}
 .nz-k textarea{width:100%;box-sizing:border-box;resize:none;border:0;border-radius:10px;padding:8px 11px;background:#fffdf6;color:var(--ink);font:700 16px/1.3 var(--font);box-shadow:inset 0 0 0 2px var(--line);-webkit-user-select:text;user-select:text}.nz-k textarea:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--green)}
-.nz-f{display:flex;gap:10px}.nz-f .btn-g{flex:1;padding:0 10px;font-size:16px}.nz-h{font:900 18px var(--font)}.nz-l{display:grid;gap:6px;max-height:min(46vh,360px);overflow:auto;touch-action:pan-y}.nz-l>div{display:flex;align-items:center;gap:8px;background:#fffdf6;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 2px 0 0}
+.nz-f{display:flex;gap:10px}.nz-f .btn-g{flex:1;padding:0 10px;font-size:16px}.nz-f .btn-c{padding:0 11px;font-size:14.5px;white-space:nowrap}.nz-h{font:900 18px var(--font)}.nz-l{display:grid;gap:6px;max-height:min(46vh,360px);overflow:auto;touch-action:pan-y}.nz-l>div{display:flex;align-items:center;gap:8px;background:#fffdf6;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 2px 0 0}
 .nz-e{flex:1;min-width:0;text-align:left;padding:7px 4px 8px 11px;font:800 15px/1.3 var(--font);color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.nz-x{position:relative;width:44px;height:44px;flex:none}.nz-x::before,.nz-x::after{content:'';position:absolute;left:14px;right:14px;top:21px;height:3px;border-radius:2px;background:#a8323a;transform:rotate(45deg)}.nz-x::after{transform:rotate(-45deg)}
 
 /* Warteschlange als Liste */
@@ -16801,7 +16803,7 @@ const UI=(()=>{
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
   win.className='win paper '+(o.cls||'');
   win.innerHTML=`<header class="wh">${o.back?`<button type="button" class="rnd" data-a="back" aria-label="Zurück">${ic('i-zurueck')}</button>`:''}${o.icon?`<span class="wic">${o.icon}</span>`:''}`+
-   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button></header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
+   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}${o.fest?'':`<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button>`}</header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
   const nb=win.querySelector('.wb');if(nb&&sc)nb.scrollTop=sc;const nl=win.querySelector('.sell-list');if(nl&&sl)nl.scrollTop=sl;rahmenWin()}
  // Beim Öffnen ist das Fenster beim ersten Zeichnen noch unsichtbar und hat keine Breite, deshalb ruft openWin das danach noch einmal auf
  const rahmenWin=()=>{if(WN)RAHMEN.um($('wins').firstElementChild,WRAHMEN[WN.kind]||WN.kind)};
@@ -16811,7 +16813,7 @@ const UI=(()=>{
  function later(f){if(U.down){(U.pend||(U.pend=new Set())).add(f);return}f()}
  function flush(){U.down=false;if(!U.pend||!U.pend.size)return;setTimeout(()=>{if(U.down)return;const a=[...U.pend];U.pend.clear();a.forEach(f=>f())},90)}
  const coinChip=()=>`<div class="pchip wc">${ic('i-taler')}<span class="wcoins"><small>Deine Taler</small>${fmtN(hud().coins)}</span></div>`;
- ACT.close=()=>closeWin();
+ ACT.close=()=>{if(!ihPflicht())closeWin()};
  // --- Auftragsbrett ---
  function normOrder(o,i){if(!o)return{wait:true,id:'w'+i};const inv=invMap();
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
@@ -16976,10 +16978,11 @@ const UI=(()=>{
   const farb=(f,L,n)=>`<h4 class="ih-h">${n}</h4><div class="ih-f">${L.map((h,i)=>`<button type="button" class="${c[f]===i?'on':''}" data-a="ihs" data-f="${f}" data-v="${i}" style="--c:${h}" aria-label="${n} ${i+1}"></button>`).join('')}</div>`;
   const an=(f,n)=>`<button type="button" class="ih-an ${c[f]?'on':''}" data-a="ihs" data-f="${f}" data-v="${c[f]?0:1}">${n}</button>`;
   const neu=GAME.admin||GAME.probe,al=k=>neu?I[k]:I[k].slice(0,I.alt[k]),WIMN=[[0,'Ohne'],[2,'Kurz'],[1,'Normal'],[3,'Lang'],[4,'Geschwungen']];   // Alter und die vielen neuen Sachen: erst Testhof und Probe; Wimpern seit 26.12.2026 überall
+  const feld=(id,n,v,max,ph)=>{const f=st.fehlt&&!v.trim();return`<label class="${f?'fehlt':''}"><span>${n}${f?' fehlt noch':''}</span><input id="${id}" maxlength="${max}" value="${esc(v)}" placeholder="${ph}" required aria-required="true" aria-invalid="${!!f}" autocomplete="off" spellcheck="false"></label>`};
   const T={haar:()=>'<h4 class="ih-h">Frisur</h4>'+bild('f',al('frisur'),1)+farb('hf',al('haar'),'Haarfarbe'),gesicht:()=>farb('h',I.haut,'Hautfarbe')+`<h4 class="ih-h">Dazu</h4><div class="ih-x">${an('s','Sommersprossen')}${neu?'':an('br','Brille')}</div>`+(neu?'<h4 class="ih-h">Brille</h4>'+bild('br',I.brille,1).replace('ih-g','ih-g drei'):'')+'<h4 class="ih-h">Wimpern</h4>'+bild('w',WIMN,2).replace('ih-g','ih-g drei')+(c.g?'':'<h4 class="ih-h">Bart</h4>'+bild('ba',al('bart'),1).replace('ih-g','ih-g drei')),
    kleid:()=>'<h4 class="ih-h">Anziehen</h4>'+bild('k',al('kleid'),0).replace('ih-g','ih-g drei')+farb('kf',al('farbe'),'Farbe')+farb('b',al('hose'),'Hose')+(neu?'<h4 class="ih-h">Schuhe</h4>'+bild('sc',I.schuh,3).replace('ih-g','ih-g drei'):''),hut:()=>'<h4 class="ih-h">Auf dem Kopf</h4>'+bild('m',al('hut'),1).replace('ih-g','ih-g drei')+(c.m?farb('mf',al('farbe'),'Farbe'):'')};
-  return{title:'Wer zieht auf den Hof?',sub:'Gestalte deine Figur und gib dem Hof einen Namen',icon:ic('i-nachbarn'),cls:'',body:`<div class="hdw ihw"><div class="ih-li"><div class="hd-b"><canvas id="ih-live" width="880" height="880"></canvas><button type="button" class="ih-w" data-a="ihw" aria-label="Zufällig würfeln">${ic('i-wuerfel')}</button><div class="hd-n">${esc(st.n.trim()||'Du')}<small>${esc(st.hof.trim()||'Dein Hof')}</small></div></div>${neu?`<div class="ih-al"><input type="range" id="ih-al" min="18" max="60" step="1" value="${c.al||25}" style="--p:${((c.al||25)-18)/.42}%" aria-label="Alter"><b>${c.al||25} Jahre</b></div>`:''}</div>`+
-   `<div><div class="ih-e"><label>Dein Name<input id="ihn" maxlength="14" value="${esc(st.n)}" placeholder="Wie heißt du?" autocomplete="off" spellcheck="false"></label><label>Name vom Hof<input id="ihh" maxlength="20" value="${esc(st.hof)}" placeholder="Wie heißt er?" autocomplete="off" spellcheck="false"></label></div>`+
+  return{fest:ihNeu(),title:'Wer zieht auf den Hof?',sub:'Gestalte deine Figur und gib dem Hof einen Namen',icon:ic('i-nachbarn'),cls:'',body:`<div class="hdw ihw"><div class="ih-li"><div class="hd-b"><canvas id="ih-live" width="880" height="880"></canvas><button type="button" class="ih-w" data-a="ihw" aria-label="Zufällig würfeln">${ic('i-wuerfel')}</button><div class="hd-n">${esc(st.n.trim()||'Du')}<small>${esc(st.hof.trim()||'Dein Hof')}</small></div></div>${neu?`<div class="ih-al"><input type="range" id="ih-al" min="18" max="60" step="1" value="${c.al||25}" style="--p:${((c.al||25)-18)/.42}%" aria-label="Alter"><b>${c.al||25} Jahre</b></div>`:''}</div>`+
+   `<div><div class="ih-e">${feld('ihn','Dein Name',st.n,14,'Wie heißt du?')}${feld('ihh','Name vom Hof',st.hof,20,'Wie heißt er?')}</div>`+
    `<div class="hd-s ih-s">${[['m','mann','Männlich'],['w','frau','Weiblich']].map(([q,i,n],v)=>`<button type="button" class="${q} ${(c.g|0)===v?'on':''}" data-a="ihg" data-v="${v}">${ic('i-'+i)}${n}</button>`).join('')}</div>`+
    `<div class="ih-t" role="tablist">${IT.map(([k,n])=>`<button type="button" role="tab" aria-selected="${st.t===k}" class="${st.t===k?'on':''}" data-a="iht" data-id="${k}">${n}</button>`).join('')}</div><div class="ih-l">${T[st.t]()}</div></div></div>`,
    foot:`<button type="button" class="btn-g wide" data-a="ihok">So sehe ich aus!</button>`}};
@@ -16987,13 +16990,18 @@ const UI=(()=>{
  const IHG=[{f:0,w:0,k:0,kf:0},{f:6,w:1,k:1,kf:2}];
  ACT.ihg=d=>{const st=ihL(),c=st.c,v=+d.v,A=IHG[c.g|0],B=IHG[v];if((c.g|0)===v)return;if(Object.keys(A).every(k=>c[k]===A[k]))Object.assign(c,B);else{c.w=B.w;if(v&&c.f<3)c.f=B.f;else if(!v&&c.f>4)c.f=B.f;if(!v&&(c.k===4||c.k>14))c.k=0}if(v)c.ba=0;c.g=v;renderWin(false)};
  // Das Holzschild unter der Figur schreibt beim Tippen mit
- document.addEventListener('input',e=>{const h=e.target.id==='ihh';if(!h&&e.target.id!=='ihn')return;const t=document.querySelector('.ihw .hd-n');if(t)(h?t.lastChild:t.firstChild).textContent=e.target.value.trim()||(h?'Dein Hof':'Du')});
+ document.addEventListener('input',e=>{const h=e.target.id==='ihh';if(!h&&e.target.id!=='ihn')return;const t=document.querySelector('.ihw .hd-n');if(t)(h?t.lastChild:t.firstChild).textContent=e.target.value.trim()||(h?'Dein Hof':'Du');if(WN&&WN.st.fehlt)ihMark()});
  // Alter: Die Figur verändert sich schon beim Ziehen, die kleinen Bilder erst beim Loslassen
  document.addEventListener('input',e=>{if(e.target.id!=='ih-al'||!WN||WN.kind!=='ich')return;const v=+e.target.value;e.target.style.setProperty('--p',(v-18)/.42+'%');e.target.nextElementSibling.textContent=v+' Jahre';WN.st.c.al=v});document.addEventListener('change',e=>{if(e.target.id==='ih-al'&&WN&&WN.kind==='ich'){ihL();renderWin(false)}});
  const ihL=()=>{const st=WN.st,n=$('ihn'),h=$('ihh');if(n)st.n=n.value;if(h)st.hof=h.value;return st};
  ACT.iht=d=>{ihL().t=d.id;renderWin(false)};ACT.ihs=d=>{ihL().c[d.f]=+d.v;renderWin(false)};
  ACT.ihw=()=>{const st=ihL(),I=CHARS.ICH,r=n=>Math.floor(Math.random()*n),g=r(2),neu=GAME.admin||GAME.probe,L=neu?{farbe:I.farbe.length,hose:I.hose.length,hut:I.hut.length}:I.alt;st.c={g,f:neu&&Math.random()<.6?(g?[14,15,17,18,19,20,21,22,23,24]:[12,13,14,15,16,17,24])[r(g?10:7)]:g?[1,3,4,5,6,7,8,9][r(8)]:r(6),hf:r(9),h:r(I.haut.length),k:neu&&Math.random()<.65?6+r(g?12:9):g?r(6):[0,1,2,3,5][r(5)],kf:r(L.farbe),b:r(L.hose),m:Math.random()<.35?1+r(L.hut-1):0,mf:r(L.farbe),...(neu?{sc:Math.random()<.35?1+r(6):0}:{}),...(GAME.admin||GAME.probe?{al:18+r(43)}:{}),br:Math.random()<.25?(neu?1+r(4):1):0,s:+(Math.random()<.4),w:g?r(5):0,ba:!g&&Math.random()<.3?1+r(neu?6:2):0};if(!st.hof.trim())st.hof=ihNamen[r(ihNamen.length)];renderWin(false)};
- ACT.ihok=()=>{const st=ihL();GAME.ich({c:st.c,n:st.n.trim(),hof:st.hof.trim()});CHARS.ichSetz(st.c);closeWin();toast(st.n.trim()?`Willkommen${st.hof.trim()?' auf „'+st.hof.trim()+'“':''}, ${st.n.trim()}!`:'Deine Figur ist fertig!')};
+ /* Beide Namen sind Pflicht (Bastian, 26.12.2026). Ganz am Anfang kommt man ohne sie auch über Hintergrund oder Escape nicht weiter, das Kreuz fehlt dann. Später im Menü bleibt beim Schließen alles, wie es war */
+ const ihNeu=()=>!!(GAME.warten||INTRO.laeuft),ihLeer=()=>['ihn','ihh'].map($).filter(e=>e&&!e.value.trim());
+ function ihMark(){for(const[k,n]of[['ihn','Dein Name'],['ihh','Name vom Hof']]){const e=$(k);if(!e)continue;const f=!e.value.trim(),l=e.parentNode;l.classList.toggle('fehlt',f);l.firstChild.textContent=n+(f?' fehlt noch':'');e.setAttribute('aria-invalid',f)}}
+ function ihRuf(){const L=ihLeer();if(!L.length)return false;ihL().fehlt=1;ihMark();for(const e of L){const l=e.parentNode;l.classList.remove('ruckt');void l.offsetWidth;l.classList.add('ruckt')}L[0].focus();return true}
+ const ihPflicht=()=>{if(!WN||WN.kind!=='ich'||!ihNeu())return false;ihRuf();return true};
+ ACT.ihok=()=>{if(ihRuf())return;const st=ihL();GAME.ich({c:st.c,n:st.n.trim(),hof:st.hof.trim()});CHARS.ichSetz(st.c);closeWin();toast(st.n.trim()?`Willkommen${st.hof.trim()?' auf „'+st.hof.trim()+'“':''}, ${st.n.trim()}!`:'Deine Figur ist fertig!')};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
@@ -17384,7 +17392,7 @@ const UI=(()=>{
     (keys.length?`<div class="grid">${keys.map(k=>`<button type="button" class="cell ${likes.includes(k)?'like':''}" data-a="give" data-k="${esc(k)}">${likes.includes(k)?ic('i-herz','lk'):''}${itemIc(k)}<b>${fmtN(inv[k])}</b><small>${esc(itemName(k))}</small></button>`).join('')}</div>`
      :`<div class="empty">Dein Speicher ist leer – du hast gerade nichts zum Verschenken.</div>`)}};
  ACT.give=d=>{const a=WN.arg||{};const r=act(()=>G('enqueue',a.id,a.key||'schenken',{item:d.k}));if(r.ok!==false)closeWin()};
- function winClick(e){const wins=$('wins');if(e.target===wins){closeWin();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
+ function winClick(e){const wins=$('wins');if(e.target===wins){ACT.close();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
  function winUp(e){const t=e.target.closest('[data-tst]');if(t&&WN){e.stopPropagation();if(!t.classList.contains('off'))admAct(t.dataset);return}const b=e.target.closest('[data-up]');if(!b||!WN)return;e.stopPropagation();const id=b.dataset.up;const c=G('card',id),u=c&&c.upgrade;
   if(u&&!u.can){toast(u.why||'Noch nicht möglich.');return}const r=act(()=>G('upgrade',id));if(r.ok){bauZeigen(id);return}renderWin(false)}
  function winInput(e){const r=e.target.dataset&&e.target.dataset.r;if(!r||!WN)return;WN.st[r]=+e.target.value;sellUpd()}
@@ -17639,7 +17647,7 @@ const UI=(()=>{
   $('dlg').addEventListener('click',dlgTap);$('fish').addEventListener('pointerdown',fishTap);
   $('pop').addEventListener('click',e=>{if(e.target.closest('[data-a="ok"]')){const a=POP.after;POP.after=null;nextPop();if(a&&!POP.on)openWin(a)}});
   $('story').addEventListener('click',()=>openWin('story'));$('btn-sleep').addEventListener('click',sleepGo);
-  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(POP.on)nextPop();else if(DL)dlgTap();else if(WN)closeWin();else if(CD)closeCard();else if(ED.P)placeCancel();else if(ED.on)editSet(false)});
+  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(POP.on)nextPop();else if(DL)dlgTap();else if(WN)ACT.close();else if(CD)closeCard();else if(ED.P)placeCancel();else if(ED.on)editSet(false)});
   addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply();if(WN&&WN.kind==='buch')renderWin(false);rahmenWin();if(CD){CD.key='';cardRefresh()}},150)});
   // Ereignisse
   const on=(e,f)=>CORE.on(e,f);
@@ -18250,35 +18258,39 @@ fe(X+1.35,.98,.72,.8,.72,stu('b',0));fe(X,1.86,.6,.46,.78,stu('b',0));
 /* ===== NOTIZ: Film anhalten und Kommentare dazu schreiben (nur Testhof und Probe, nie im normalen Spiel) =====
    Bastian, 26.12.2026: „dass ich das intro zwischendurch pausieren kann um kommentare zu schreiben, das soll jetzt nur im test eine funktion sein, später im spiel nicht“
    an(E,o)  E = #film, o.halt(ja) hält den Film an, o.i() jetzige Szene, o.szenen() = [{z Sekunde, w Sprecher, t Text}], o.titel, o.weg() ist da, wenn man den Film schließen kann
+   Seit 26.12.2026 auch zurückspulen: o.t() Sekunde in der Szene, o.spul(i) springt an den Anfang von Szene i. „Zurück“ geht an den Anfang der Stelle, gleich noch einmal getippt eine Stelle weiter zurück;
+   beim Anhalten eine Stelle mit den Pfeilen suchen und „Ab hier ansehen“. Vor geht es nur bis dahin, wo man schon war
    schluss(f)  am Ende des Films noch einmal alle Kommentare zeigen, danach f(). Gibt es keine neuen, geht es sofort weiter
    Zum Ausbauen: diese Datei, die Aufrufe von NOTIZ in intro.js und der Block .nz- in ui.css. */
 const NOTIZ=(()=>{
  const KEY='hof2-filmnotizen',esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let E=null,o=null,B=null,K=null,L=[],st=0,liste=false,neu=false,danach=null;
+ let E=null,o=null,B=null,K=null,L=[],st=0,max=0,liste=false,neu=false,danach=null;
  const lade=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));L=Array.isArray(a)?a:[]}catch(e){}},sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
  const uhr=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),kurz=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
  const stelle=i=>{const s=o.szenen()[i];return{b:o.titel,i,z:uhr(s.z),s:s.t?s.w+': „'+s.t+'“':s.k||'Szene ohne Text'}};
  const alles=()=>'Kommentare zum Film\n\n'+L.map((n,j)=>(j+1)+'. '+n.b+' '+n.z+', '+n.s+'\n→ '+n.t).join('\n\n');
  const q=s=>K.querySelector(s),sortiert=()=>L.sort((a,b)=>a.b===b.b?a.i-b.i:a.b<b.b?-1:1);
- function an(e,opt){E=e;o=opt;lade();neu=false;danach=null;
-  B=document.createElement('button');B.type='button';B.className='nz-p';B.hidden=true;B.innerHTML='<i></i>Anhalten';B.addEventListener('click',x=>{x.stopPropagation();auf()});E.appendChild(B);
+ function an(e,opt){E=e;o=opt;lade();neu=false;danach=null;max=0;
+  B=document.createElement('div');B.className='nz-b';B.hidden=true;B.innerHTML='<button type="button" class="nz-p nz-r"><i></i>Zurück</button><button type="button" class="nz-p"><i></i>Anhalten</button>';B.addEventListener('click',x=>{x.stopPropagation();const b=x.target.closest('button');if(b)b.classList.contains('nz-r')?zurueck():auf()});E.appendChild(B);
   K=document.createElement('div');K.className='nz-k';K.hidden=true;K.addEventListener('click',tipp);K.addEventListener('keydown',x=>x.stopPropagation());K.addEventListener('input',knopf);E.appendChild(K);E.classList.toggle('nz-zu',!!opt.weg)}
  function auf(){st=o.i();if(st<0)return;liste=false;danach=null;o.halt(true);zeig('')}
+ function zurueck(){const i=o.i();if(i>=0)o.spul(o.t()>1.5?i:i-1)}
  const text=()=>{const t=K.querySelector('textarea');return t?t.value.trim():''};
- function knopf(){const w=q('[data-n=w]');if(w)w.textContent=text()?'Speichern und weiter':'Weiter'}
+ function knopf(){const w=q('[data-n=w]');if(w)w.textContent=text()?'Speichern und weiter':'Weiter';const h=q('[data-n=h]');if(h)h.hidden=st===o.i()}
  // Was im Feld steht, geht nie verloren: Jeder Knopf sichert es zuerst
  function merke(){const t=text();if(!t)return;L.push({...stelle(st),t});sortiert();sichern();neu=true}
  function zeig(t){B.hidden=true;K.hidden=false;E.classList.add('nz-an');K.classList.toggle('liste',liste);
   if(liste){K.innerHTML='<b class="nz-h">'+(L.length?'Deine Kommentare':'Noch keine Kommentare')+'</b><div class="nz-l">'+L.map((n,j)=>'<div><button type="button" class="nz-e" data-n="e" data-j="'+j+'"><small>'+esc(n.b+' '+n.z+' · '+kurz(n.s,58))+'</small>'+esc(n.t)+'</button><button type="button" class="nz-x" data-n="x" data-j="'+j+'" aria-label="Kommentar löschen"></button></div>').join('')+'</div>'
     +'<div class="nz-f">'+(L.length?'<button type="button" class="btn-g" data-n="c">Alle kopieren</button>':'')+'<button type="button" class="btn-c" data-n="'+(danach?'f':'z')+'">'+(danach?'Fertig':'Zurück')+'</button></div>';return}
-  const s=stelle(st);K.innerHTML='<div class="nz-s"><button type="button" class="btn-c" data-n="v" aria-label="Eine Stelle davor"'+(st<=0?' disabled':'')+'>‹</button><span><small>'+esc(s.b+' '+s.z)+'</small>'+esc(kurz(s.s,92))+'</span><button type="button" class="btn-c" data-n="n" aria-label="Eine Stelle danach"'+(st>=o.i()?' disabled':'')+'>›</button></div>'
-   +'<textarea rows="2" maxlength="1500" placeholder="Was soll hier anders werden?" aria-label="Kommentar zu dieser Stelle"></textarea><div class="nz-f"><button type="button" class="btn-g" data-n="w"></button>'+(L.length?'<button type="button" class="btn-c" data-n="l">Alle ('+L.length+')</button>':'')+'</div>';
+  const s=stelle(st);K.innerHTML='<div class="nz-s"><button type="button" class="btn-c" data-n="v" aria-label="Eine Stelle davor"'+(st<=0?' disabled':'')+'>‹</button><span><small>'+esc(s.b+' '+s.z)+'</small>'+esc(kurz(s.s,92))+'</span><button type="button" class="btn-c" data-n="n" aria-label="Eine Stelle danach"'+(st>=max?' disabled':'')+'>›</button></div>'
+   +'<textarea rows="2" maxlength="1500" placeholder="Was soll hier anders werden?" aria-label="Kommentar zu dieser Stelle"></textarea><div class="nz-f"><button type="button" class="btn-g" data-n="w"></button><button type="button" class="btn-c" data-n="h">Ab hier ansehen</button>'+(L.length?'<button type="button" class="btn-c" data-n="l">Alle ('+L.length+')</button>':'')+'</div>';
   q('textarea').value=t||'';knopf()}
  function zu(){K.hidden=true;K.innerHTML='';E.classList.remove('nz-an')}
  function tipp(x){x.stopPropagation();const b=x.target.closest('[data-n]');if(!b||b.disabled)return;const n=b.dataset.n,j=+b.dataset.j,a=liste&&K.querySelector('.nz-l textarea');
   if(a){if(a.value.trim()){L[+a.dataset.j].t=a.value.trim();sichern();neu=!danach}if(n!=='o')zeig();if(n==='c'){kopiere(q('[data-n=c]'));return}}   // offene Änderung zuerst sichern
   if(n==='v'||n==='n'){const t=K.querySelector('textarea').value;st+=n==='v'?-1:1;zeig(t)}
   else if(n==='w'){merke();zu();o.halt(false)}
+  else if(n==='h'){const i=st;merke();zu();o.halt(false);o.spul(i)}
   else if(n==='l'){merke();liste=true;zeig()}
   else if(n==='z'){liste=false;st=o.i();zeig('')}
   else if(n==='x'){L.splice(j,1);sichern();zeig()}
@@ -18289,7 +18301,7 @@ const NOTIZ=(()=>{
  async function kopiere(b){let ok=false;const t=alles();try{await navigator.clipboard.writeText(t);ok=true}catch(e){const f=document.createElement('textarea');f.value=t;f.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';K.appendChild(f);f.select();f.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){}f.remove()}
   b.textContent=ok?'Kopiert! Jetzt im Chat einfügen':'Kopieren ging nicht';setTimeout(()=>{if(b.isConnected)b.textContent='Alle kopieren'},3500)}
  // Der Knopf „Anhalten“ ist nur da, solange der Film wirklich läuft
- function takt(da){if(B&&B.hidden===!!da&&K.hidden)B.hidden=!da}
+ function takt(da){if(o)max=Math.max(max,o.i());if(B&&B.hidden===!!da&&K.hidden)B.hidden=!da}
  function schluss(f){if(!K||!neu){f();return}neu=false;danach=f;liste=true;o.halt(true);zeig()}
  function weg(){E=B=K=o=danach=null}
  return{an,takt,schluss,weg,get offen(){return!!K&&!K.hidden}}})();
@@ -18305,7 +18317,7 @@ const NOTIZ=(()=>{
    an(o)  o.buch = anfang | sonntag, o.figur = vor dem Film die eigene Figur gestalten, o.fertig() danach · takt(dt) jedes Bild vor WORLD.render · zeit(t) Tageszeit der Welt im Film
    vorbei(x) der Bus fährt sonntags um sechs nur vorbei und hupt */
 const INTRO=(()=>{
- const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
+ const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},laut=(n,v)=>{if(!stumm&&typeof LIFE!=='undefined')LIFE.play(n,v)};let stumm=0;
  const V3=(a,b,t)=>a.map((q,i)=>mix(q,b[i],t)),HALT=-1.4,spur=()=>LAYOUT.road.z-1.1;
  let F=null,E=null,ST=null,SU=null,AS=null,NS=null,BU=null,IC=null,TF=null,HS=null,LS=null;
  // Kamerafahrt: von [Ort, Blickpunkt, Winkel] nach [Ort, Blickpunkt, Winkel], weich
@@ -18434,7 +18446,7 @@ const INTRO=(()=>{
  function busFort(){if(!BU)return;BU.G.parent&&BU.G.parent.remove(BU.G);BU.weg();BU=null}
 
  /* ---------- ANZEIGE: Balken, Text, Titel ---------- */
- function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-ob"></i><i class="fi-u"></i><i class="fi-m"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Deutsche Hay Day</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();if(F&&!F.steht)NOTIZ.schluss(ende)});if(TEST())NOTIZ.an(E,{titel:F&&F.B===SONNTAG?'Sonntagabend':'Anfang',weg:!!w,halt:j=>{if(F)F.steht=j},i:()=>F?Math.min(F.i,F.B.length-1):-1,szenen:()=>{let z=0;return F.B.map(s=>{const q={z,k:s.k,t:s.t,w:s.w?s.w==='D'?'Du':WER[s.w][0]:''};z+=s.D;return q})}})}
+ function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-ob"></i><i class="fi-u"></i><i class="fi-m"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Deutsche Hay Day</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();if(F&&!F.steht)NOTIZ.schluss(ende)});if(TEST())NOTIZ.an(E,{titel:F&&F.B===SONNTAG?'Sonntagabend':'Anfang',weg:!!w,halt:j=>{if(F)F.steht=j},i:()=>F?Math.min(F.i,F.B.length-1):-1,t:()=>F?F.t:0,spul,szenen:()=>{let z=0;return F.B.map(s=>{const q={z,k:s.k,t:s.t,w:s.w?s.w==='D'?'Du':WER[s.w][0]:''};z+=s.D;return q})}})}
  const TEST=()=>!!(GAME.admin||GAME.probe),el=q=>E.querySelector(q),klasse=(e,k,an)=>{if(e.classList.contains(k)!==!!an)e.classList.toggle(k,!!an)};
  const schwarz=v=>{const e=el('.fi-s');v=v.toFixed(2);if(e.dataset.v!==v){e.dataset.v=v;e.style.opacity=v}};
  const WER={O:['Opa','opa'],W:['Oma','oma'],B:['Busfahrer','bus'],D:['Du','du']};
@@ -18448,15 +18460,23 @@ const INTRO=(()=>{
  /* ---------- ABLAUF ---------- */
  function starte(o={}){if(F)return false;fahrtEnde();const B=BUCH[o.buch]||ANFANG;F={B,i:-1,t:0,ges:0,o,vor:0,mz:.6,mn:0};schirm();document.body.classList.add('film');if(o.figur)frage();GAME.warten=true;klasse(el('.fi-n'),'an',0);schwarz(1);if(WORLD.area!=='hof')WORLD.showArea('hof');WORLD.film(bild);return true}
  // Bühnen nacheinander aufbauen, solange das Bild noch dunkel ist
- const braucht=(S,o)=>S.o===o||S.o==='beide'&&(o==='stadt'||o==='stube'),kommt=o=>F.B.slice(Math.max(0,F.i)).some(s=>braucht(s,o)),da=o=>({stadt:ST,stube:SU,strasse:AS,nordsee:NS})[o];
+ const braucht=(S,o)=>S.o===o||S.o==='beide'&&(o==='stadt'||o==='stube'),kommt=o=>F.B.slice(Math.max(0,F.i,F.ziel||0)).some(s=>braucht(s,o)),da=o=>({stadt:ST,stube:SU,strasse:AS,nordsee:NS})[o];
  const weg=o=>{const Z=da(o);if(!Z)return;if(IC&&IC.m.parent===Z.s)IC.m.removeFromParent();Z.weg();if(o==='stadt')ST=null;else if(o==='stube')SU=null;else if(o==='strasse')AS=null;else NS=null};
- const bauen=[()=>{if(kommt('strasse'))AS=FILM.strasse()},()=>{if(kommt('stadt'))ST=FILM.stadt((GAME.ich()||{}).c)},()=>{if(kommt('nordsee'))NS=FILM.nordsee()},()=>{if(kommt('stube'))SU=FILM.stube()},()=>{busDa();if(kommt('bus'))BU.innen();if(!LS){LS=FILM.landstrasse();WORLD.bausatz().A.hof.grp.add(LS.G)}},()=>{figur()}];
+ const bauen=[()=>{if(!AS&&kommt('strasse'))AS=FILM.strasse()},()=>{if(!ST&&kommt('stadt'))ST=FILM.stadt((GAME.ich()||{}).c)},()=>{if(!NS&&kommt('nordsee'))NS=FILM.nordsee()},()=>{if(!SU&&kommt('stube'))SU=FILM.stube()},()=>{busDa();if(kommt('bus'))BU.innen();if(!LS){LS=FILM.landstrasse();WORLD.bausatz().A.hof.grp.add(LS.G)}},()=>{figur()}];
  function figur(){if(IC)return;const g=GAME.ich()||{};IC=FILM.ich({...CHARS.ICH0,...(g.c||{})},F.B===ANFANG);IC.m.traverse(o=>{o.raycast=()=>{}});WORLD.bausatz().A.hof.grp.add(IC.m);IC.m.visible=false;IC.steht();IC.hart();if(F.B===ANFANG&&!TF){TF=FILM.tafel('Hövelkamp','Münsterland');TF.G.position.set(...TAF);TF.G.rotation.y=1.85;WORLD.bausatz().A.hof.grp.add(TF.G);HS=FILM.halt();HS.G.position.set(DH-6.6,0,38.7);HS.G.rotation.y=PI;WORLD.bausatz().A.hof.grp.add(HS.G)}}
  function naechste(){F.i++;F.t=0;if(F.i>=F.B.length){if(TEST())NOTIZ.schluss(ende);else ende();return}const S=F.B[F.i];
   el('.fi-k').textContent=S.k||'';if(S.m&&S.m!==F.mu){F.mu=S.m;F.mz=.35;F.mn=0}if(IC&&!S.weiter){IC.m.visible=!!S.ich;if(S.ich){IC.arm();const P=S.o==='beide'?ST.s:da(S.o)?da(S.o).s:S.o==='bus'||S.sitz?BU.G:WORLD.bausatz().A.hof.grp;if(IC.m.parent!==P)P.add(IC.m);IC.m.scale.setScalar(S.o==='bus'||S.sitz?1.22:S.o==='welt'?1.5:1);IC.boden=0;IC.griff={};IC.sitzt=0;IC.staunt=0;IC.handy(0);IC.blick(0,0);if(!F.tz)IC.tasche.visible=F.B===ANFANG&&S.o==='welt'&&!S.sitz;if(S.sitz){platz();sitzt({},.3,0)}}}if(S.titel){const n=(GAME.ich()||{}).hof;el('.fi-n em').innerHTML='Dein Hof im Münsterland'+(n?'<b></b>':'');if(n)el('.fi-n em b').textContent='„'+n+'“'}
   WORLD.filmSonne=S.s||null;WORLD.filmNah=S.sn||0;if(BU&&S.x)BU.neu((S.x(.05)-S.x(0))/.05);for(const A of alle()){if(!S.weiter){A.redet=0;A.miene=null}A.lacht=A.staunt=A.zu=A.nickt=0}if(BU&&F.B===ANFANG&&F.i>=ANFANG.findIndex(q=>q.w==='B')&&BU.GA.some(a=>a.m.visible))BU.gaeste(0);if(S.an)S.an();if(S.im)S.im(0,0,0);if(!S.weiter)for(const A of alle())A.hart();klasse(E,'fi-2',S.o==='beide');
   if(S.w){const W=WER[S.w];el('.fi-t b').textContent=S.w==='D'?((GAME.ich()||{}).n||'Du'):W[0];el('.fi-t').dataset.w=W[1];F.nz=-1;breite(S.t)}
   for(const o of['strasse','stadt','nordsee','stube'])if(da(o)&&!kommt(o))weg(o)}
+ /* ZURÜCKSPULEN, nur zum Testen (Bastian, 26.12.2026: „kannst du eine zurückspulfunktion einbauen, aber auch nur jetzt zum testen“). Den Knopf dazu macht notiz.js.
+    Was der Film sich gemerkt hat (Töne, die Tasche im Sand, der Kalender), fängt von vorne an. Schon abgebaute Bühnen werden im Dunkeln wieder aufgebaut.
+    Haltung, Blicke und Tasche kommen oft aus den Szenen davor: Darum laufen alle auf derselben Bühne vorher einmal stumm und unsichtbar durch */
+ const ab=k=>{while(F.B[k].weiter)k--;return k},spring=(i,t,von)=>{for(let k=von==null?ab(i):von;k<=i;k++){F.i=k-1;naechste();if(k<i&&F.B[k].im)for(let q=0;q<1;q+=.05)F.B[k].im(q*F.B[k].D,q,.05)}F.t=t||0};
+ const springe=i=>{let k=i;while(k>0&&F.B[k-1].o===F.B[i].o)k--;stumm=1;try{spring(i,0,k)}finally{stumm=0}if(F.B[i].weiter){if(F.B[i].im)F.B[i].im(0,0,0);for(const A of alle())A.hart()}};
+ function spul(i){if(!F||F.i<0)return;i=cl(i,0,F.B.length-1);for(const k of['b0','br','kl','kp','kr','z0','z1','z2','h1','h2','tp','da'])delete F[k];if(F.tz){F.tz=null;if(IC){IC.weg();IC=null}figur()}
+  if(SU)SU.platz();if(ST)ST.schl.scale.setScalar(1);const m=F.B.slice(0,i+1).reduce((a,s)=>s.m||a,'');if(m!==F.mu){F.mu=m;F.mz=.35;F.mn=0}
+  for(const e of['.fi-t','.fi-k','.fi-n'])klasse(el(e),'an',0);if(['strasse','stadt','nordsee','stube'].every(o=>da(o)||!F.B.slice(i).some(s=>braucht(s,o))))springe(i);else{F.ziel=i;F.i=-1;F.vor=0;schwarz(1)}}
  // Der Kasten ist nur so breit wie die längste Zeile
  function breite(t){const x=el('.fi-t span'),u=el('.fi-t u');x.style.width='';el('.fi-t s').textContent='';u.textContent=t;const R=document.createRange();R.selectNodeContents(u);const L=[...R.getClientRects()];if(L.length>1){const w=Math.max(...L.map(q=>q.right))-Math.min(...L.map(q=>q.left)),c=getComputedStyle(x);x.style.width=Math.ceil(w+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+3)+'px'}}
  const alle=()=>[SU&&SU.opa,SU&&SU.oma,BU&&BU.fa,IC].filter(Boolean),wer=w=>w==='O'?SU&&SU.opa:w==='W'?SU&&SU.oma:w==='B'?BU&&BU.fa:IC&&IC.m.visible?IC:null;
@@ -18468,7 +18488,7 @@ const INTRO=(()=>{
  const TOR=32.5;function amTor(){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5,TOR);const m=CHARS._tun.AV.H.m;m.yaw=m.tyaw=PI}
  const amTorKam=()=>WORLD.camHier(-5,30,(GAME.tut()||{}).schritt==='ankunft'?{x:-5,z:TOR-(innerHeight<560?3.1:1),d:14,el:33}:null);
  function takt(dt){vorbeiTakt(dt);if(!F||F.pause)return;GAME.warten=true;if(F.B===ANFANG&&GAME.filmUhr)GAME.filmUhr(dt);CHARS._tun.AV.H.grp.visible=!!F.da;
-  if(F.vor<=bauen.length+5){const n=F.vor++;try{if(n<bauen.length)bauen[n]()}catch(e){console.error(e);ende();return}if(n===bauen.length+5){BU.gaeste(0);naechste()}else return}
+  if(F.vor<=bauen.length+5){const n=F.vor++;try{if(n<bauen.length)bauen[n]()}catch(e){console.error(e);ende();return}if(n===bauen.length+5){BU.gaeste(0);if(F.ziel!=null){const z=F.ziel;F.ziel=null;springe(z)}else naechste()}else return}
   if(!F)return;if(TEST())NOTIZ.takt(F.i>=0&&!F.steht);if(F.steht)return;   // angehalten zum Kommentieren
   F.ges+=dt;let S=F.B[F.i];
   F.t+=dt;if(F.t>=S.D){naechste();if(!F||F.steht)return;S=F.B[F.i]}
@@ -18502,7 +18522,7 @@ const INTRO=(()=>{
  let VB=null;function vorbei(){if(F||VB||BU||WORLD.area!=='hof')return false;busDa();BU.G.scale.setScalar(.86);VB={t:0};return true}
  function fahrtEnde(){if(VB){VB=null;busFort()}}
  function vorbeiTakt(dt){if(!VB)return;if(WORLD.area!=='hof'){fahrtEnde();return}VB.t+=dt;const x=122-VB.t*9;if(x<-118){fahrtEnde();return}busStell(x,0,VB.t,dt);if(x<24&&!VB.h){VB.h=1;laut('hupe')}if(Math.abs(x)<50&&VB.t>(VB.m||0)){VB.m=VB.t+.17;laut('diesel')}}
- return{an:starte,takt,zeit,vorbei,get laeuft(){return!!F},get DAU(){return dauer(ANFANG)},_dbg:{BUCH,dauer,get F(){return F},get BU(){return BU},get SU(){return SU},get ST(){return ST},get AS(){return AS},get NS(){return NS},get IC(){return IC},neu(){if(IC){IC.weg();IC=null}figur()},spring(i,t){let k=i;while(F.B[k].weiter)k--;for(;k<=i;k++){F.i=k-1;naechste();if(k<i&&F.B[k].im)for(let q=0;q<1;q+=.05)F.B[k].im(q*F.B[k].D,q,.05)}F.t=t||0}}}})();
+ return{an:starte,takt,zeit,vorbei,get laeuft(){return!!F},get DAU(){return dauer(ANFANG)},_dbg:{BUCH,dauer,get F(){return F},get BU(){return BU},get SU(){return SU},get ST(){return ST},get AS(){return AS},get NS(){return NS},get IC(){return IC},neu(){if(IC){IC.weg();IC=null}figur()},spring}}})();
 
 /* ==== src/hagel.js ==== */
 /* ===== HAGEL: Eiskörner, die auf Dächer und Boden prasseln, abspringen, liegen bleiben und schmelzen (23.12.2026, vorerst nur im Testhof, wartet auf Abnahme) =====

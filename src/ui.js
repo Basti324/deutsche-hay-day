@@ -645,7 +645,7 @@ const UI=(()=>{
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
   win.className='win paper '+(o.cls||'');
   win.innerHTML=`<header class="wh">${o.back?`<button type="button" class="rnd" data-a="back" aria-label="Zurück">${ic('i-zurueck')}</button>`:''}${o.icon?`<span class="wic">${o.icon}</span>`:''}`+
-   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button></header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
+   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}${o.fest?'':`<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button>`}</header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
   const nb=win.querySelector('.wb');if(nb&&sc)nb.scrollTop=sc;const nl=win.querySelector('.sell-list');if(nl&&sl)nl.scrollTop=sl;rahmenWin()}
  // Beim Öffnen ist das Fenster beim ersten Zeichnen noch unsichtbar und hat keine Breite, deshalb ruft openWin das danach noch einmal auf
  const rahmenWin=()=>{if(WN)RAHMEN.um($('wins').firstElementChild,WRAHMEN[WN.kind]||WN.kind)};
@@ -655,7 +655,7 @@ const UI=(()=>{
  function later(f){if(U.down){(U.pend||(U.pend=new Set())).add(f);return}f()}
  function flush(){U.down=false;if(!U.pend||!U.pend.size)return;setTimeout(()=>{if(U.down)return;const a=[...U.pend];U.pend.clear();a.forEach(f=>f())},90)}
  const coinChip=()=>`<div class="pchip wc">${ic('i-taler')}<span class="wcoins"><small>Deine Taler</small>${fmtN(hud().coins)}</span></div>`;
- ACT.close=()=>closeWin();
+ ACT.close=()=>{if(!ihPflicht())closeWin()};
  // --- Auftragsbrett ---
  function normOrder(o,i){if(!o)return{wait:true,id:'w'+i};const inv=invMap();
   if(o.wait&&!o.items)return{wait:true,id:o.id,text:o.text,in:o.in,slot:o.slot,gem:o.gem};
@@ -820,10 +820,11 @@ const UI=(()=>{
   const farb=(f,L,n)=>`<h4 class="ih-h">${n}</h4><div class="ih-f">${L.map((h,i)=>`<button type="button" class="${c[f]===i?'on':''}" data-a="ihs" data-f="${f}" data-v="${i}" style="--c:${h}" aria-label="${n} ${i+1}"></button>`).join('')}</div>`;
   const an=(f,n)=>`<button type="button" class="ih-an ${c[f]?'on':''}" data-a="ihs" data-f="${f}" data-v="${c[f]?0:1}">${n}</button>`;
   const neu=GAME.admin||GAME.probe,al=k=>neu?I[k]:I[k].slice(0,I.alt[k]),WIMN=[[0,'Ohne'],[2,'Kurz'],[1,'Normal'],[3,'Lang'],[4,'Geschwungen']];   // Alter und die vielen neuen Sachen: erst Testhof und Probe; Wimpern seit 26.12.2026 überall
+  const feld=(id,n,v,max,ph)=>{const f=st.fehlt&&!v.trim();return`<label class="${f?'fehlt':''}"><span>${n}${f?' fehlt noch':''}</span><input id="${id}" maxlength="${max}" value="${esc(v)}" placeholder="${ph}" required aria-required="true" aria-invalid="${!!f}" autocomplete="off" spellcheck="false"></label>`};
   const T={haar:()=>'<h4 class="ih-h">Frisur</h4>'+bild('f',al('frisur'),1)+farb('hf',al('haar'),'Haarfarbe'),gesicht:()=>farb('h',I.haut,'Hautfarbe')+`<h4 class="ih-h">Dazu</h4><div class="ih-x">${an('s','Sommersprossen')}${neu?'':an('br','Brille')}</div>`+(neu?'<h4 class="ih-h">Brille</h4>'+bild('br',I.brille,1).replace('ih-g','ih-g drei'):'')+'<h4 class="ih-h">Wimpern</h4>'+bild('w',WIMN,2).replace('ih-g','ih-g drei')+(c.g?'':'<h4 class="ih-h">Bart</h4>'+bild('ba',al('bart'),1).replace('ih-g','ih-g drei')),
    kleid:()=>'<h4 class="ih-h">Anziehen</h4>'+bild('k',al('kleid'),0).replace('ih-g','ih-g drei')+farb('kf',al('farbe'),'Farbe')+farb('b',al('hose'),'Hose')+(neu?'<h4 class="ih-h">Schuhe</h4>'+bild('sc',I.schuh,3).replace('ih-g','ih-g drei'):''),hut:()=>'<h4 class="ih-h">Auf dem Kopf</h4>'+bild('m',al('hut'),1).replace('ih-g','ih-g drei')+(c.m?farb('mf',al('farbe'),'Farbe'):'')};
-  return{title:'Wer zieht auf den Hof?',sub:'Gestalte deine Figur und gib dem Hof einen Namen',icon:ic('i-nachbarn'),cls:'',body:`<div class="hdw ihw"><div class="ih-li"><div class="hd-b"><canvas id="ih-live" width="880" height="880"></canvas><button type="button" class="ih-w" data-a="ihw" aria-label="Zufällig würfeln">${ic('i-wuerfel')}</button><div class="hd-n">${esc(st.n.trim()||'Du')}<small>${esc(st.hof.trim()||'Dein Hof')}</small></div></div>${neu?`<div class="ih-al"><input type="range" id="ih-al" min="18" max="60" step="1" value="${c.al||25}" style="--p:${((c.al||25)-18)/.42}%" aria-label="Alter"><b>${c.al||25} Jahre</b></div>`:''}</div>`+
-   `<div><div class="ih-e"><label>Dein Name<input id="ihn" maxlength="14" value="${esc(st.n)}" placeholder="Wie heißt du?" autocomplete="off" spellcheck="false"></label><label>Name vom Hof<input id="ihh" maxlength="20" value="${esc(st.hof)}" placeholder="Wie heißt er?" autocomplete="off" spellcheck="false"></label></div>`+
+  return{fest:ihNeu(),title:'Wer zieht auf den Hof?',sub:'Gestalte deine Figur und gib dem Hof einen Namen',icon:ic('i-nachbarn'),cls:'',body:`<div class="hdw ihw"><div class="ih-li"><div class="hd-b"><canvas id="ih-live" width="880" height="880"></canvas><button type="button" class="ih-w" data-a="ihw" aria-label="Zufällig würfeln">${ic('i-wuerfel')}</button><div class="hd-n">${esc(st.n.trim()||'Du')}<small>${esc(st.hof.trim()||'Dein Hof')}</small></div></div>${neu?`<div class="ih-al"><input type="range" id="ih-al" min="18" max="60" step="1" value="${c.al||25}" style="--p:${((c.al||25)-18)/.42}%" aria-label="Alter"><b>${c.al||25} Jahre</b></div>`:''}</div>`+
+   `<div><div class="ih-e">${feld('ihn','Dein Name',st.n,14,'Wie heißt du?')}${feld('ihh','Name vom Hof',st.hof,20,'Wie heißt er?')}</div>`+
    `<div class="hd-s ih-s">${[['m','mann','Männlich'],['w','frau','Weiblich']].map(([q,i,n],v)=>`<button type="button" class="${q} ${(c.g|0)===v?'on':''}" data-a="ihg" data-v="${v}">${ic('i-'+i)}${n}</button>`).join('')}</div>`+
    `<div class="ih-t" role="tablist">${IT.map(([k,n])=>`<button type="button" role="tab" aria-selected="${st.t===k}" class="${st.t===k?'on':''}" data-a="iht" data-id="${k}">${n}</button>`).join('')}</div><div class="ih-l">${T[st.t]()}</div></div></div>`,
    foot:`<button type="button" class="btn-g wide" data-a="ihok">So sehe ich aus!</button>`}};
@@ -831,13 +832,18 @@ const UI=(()=>{
  const IHG=[{f:0,w:0,k:0,kf:0},{f:6,w:1,k:1,kf:2}];
  ACT.ihg=d=>{const st=ihL(),c=st.c,v=+d.v,A=IHG[c.g|0],B=IHG[v];if((c.g|0)===v)return;if(Object.keys(A).every(k=>c[k]===A[k]))Object.assign(c,B);else{c.w=B.w;if(v&&c.f<3)c.f=B.f;else if(!v&&c.f>4)c.f=B.f;if(!v&&(c.k===4||c.k>14))c.k=0}if(v)c.ba=0;c.g=v;renderWin(false)};
  // Das Holzschild unter der Figur schreibt beim Tippen mit
- document.addEventListener('input',e=>{const h=e.target.id==='ihh';if(!h&&e.target.id!=='ihn')return;const t=document.querySelector('.ihw .hd-n');if(t)(h?t.lastChild:t.firstChild).textContent=e.target.value.trim()||(h?'Dein Hof':'Du')});
+ document.addEventListener('input',e=>{const h=e.target.id==='ihh';if(!h&&e.target.id!=='ihn')return;const t=document.querySelector('.ihw .hd-n');if(t)(h?t.lastChild:t.firstChild).textContent=e.target.value.trim()||(h?'Dein Hof':'Du');if(WN&&WN.st.fehlt)ihMark()});
  // Alter: Die Figur verändert sich schon beim Ziehen, die kleinen Bilder erst beim Loslassen
  document.addEventListener('input',e=>{if(e.target.id!=='ih-al'||!WN||WN.kind!=='ich')return;const v=+e.target.value;e.target.style.setProperty('--p',(v-18)/.42+'%');e.target.nextElementSibling.textContent=v+' Jahre';WN.st.c.al=v});document.addEventListener('change',e=>{if(e.target.id==='ih-al'&&WN&&WN.kind==='ich'){ihL();renderWin(false)}});
  const ihL=()=>{const st=WN.st,n=$('ihn'),h=$('ihh');if(n)st.n=n.value;if(h)st.hof=h.value;return st};
  ACT.iht=d=>{ihL().t=d.id;renderWin(false)};ACT.ihs=d=>{ihL().c[d.f]=+d.v;renderWin(false)};
  ACT.ihw=()=>{const st=ihL(),I=CHARS.ICH,r=n=>Math.floor(Math.random()*n),g=r(2),neu=GAME.admin||GAME.probe,L=neu?{farbe:I.farbe.length,hose:I.hose.length,hut:I.hut.length}:I.alt;st.c={g,f:neu&&Math.random()<.6?(g?[14,15,17,18,19,20,21,22,23,24]:[12,13,14,15,16,17,24])[r(g?10:7)]:g?[1,3,4,5,6,7,8,9][r(8)]:r(6),hf:r(9),h:r(I.haut.length),k:neu&&Math.random()<.65?6+r(g?12:9):g?r(6):[0,1,2,3,5][r(5)],kf:r(L.farbe),b:r(L.hose),m:Math.random()<.35?1+r(L.hut-1):0,mf:r(L.farbe),...(neu?{sc:Math.random()<.35?1+r(6):0}:{}),...(GAME.admin||GAME.probe?{al:18+r(43)}:{}),br:Math.random()<.25?(neu?1+r(4):1):0,s:+(Math.random()<.4),w:g?r(5):0,ba:!g&&Math.random()<.3?1+r(neu?6:2):0};if(!st.hof.trim())st.hof=ihNamen[r(ihNamen.length)];renderWin(false)};
- ACT.ihok=()=>{const st=ihL();GAME.ich({c:st.c,n:st.n.trim(),hof:st.hof.trim()});CHARS.ichSetz(st.c);closeWin();toast(st.n.trim()?`Willkommen${st.hof.trim()?' auf „'+st.hof.trim()+'“':''}, ${st.n.trim()}!`:'Deine Figur ist fertig!')};
+ /* Beide Namen sind Pflicht (Bastian, 26.12.2026). Ganz am Anfang kommt man ohne sie auch über Hintergrund oder Escape nicht weiter, das Kreuz fehlt dann. Später im Menü bleibt beim Schließen alles, wie es war */
+ const ihNeu=()=>!!(GAME.warten||INTRO.laeuft),ihLeer=()=>['ihn','ihh'].map($).filter(e=>e&&!e.value.trim());
+ function ihMark(){for(const[k,n]of[['ihn','Dein Name'],['ihh','Name vom Hof']]){const e=$(k);if(!e)continue;const f=!e.value.trim(),l=e.parentNode;l.classList.toggle('fehlt',f);l.firstChild.textContent=n+(f?' fehlt noch':'');e.setAttribute('aria-invalid',f)}}
+ function ihRuf(){const L=ihLeer();if(!L.length)return false;ihL().fehlt=1;ihMark();for(const e of L){const l=e.parentNode;l.classList.remove('ruckt');void l.offsetWidth;l.classList.add('ruckt')}L[0].focus();return true}
+ const ihPflicht=()=>{if(!WN||WN.kind!=='ich'||!ihNeu())return false;ihRuf();return true};
+ ACT.ihok=()=>{if(ihRuf())return;const st=ihL();GAME.ich({c:st.c,n:st.n.trim(),hof:st.hof.trim()});CHARS.ichSetz(st.c);closeWin();toast(st.n.trim()?`Willkommen${st.hof.trim()?' auf „'+st.hof.trim()+'“':''}, ${st.n.trim()}!`:'Deine Figur ist fertig!')};
  ACT.deliver=d=>{const r=act(()=>G('deliver',d.id));
   // Beim Abliefern redet niemand dazwischen (Wunsch vom 22.12.2026), nur die kurze Meldung
   if(r.ok){const p=[];if(r.coins)p.push('+'+r.coins+' Taler');if(r.xp)p.push('+'+r.xp+' ★');const v=pick(r.vertrauen,r.hearts);if(v)p.push('+'+v+' Vertrauen');toast('Geliefert! '+p.join(', '),'i-haken')}refreshWin('orders')};
@@ -1228,7 +1234,7 @@ const UI=(()=>{
     (keys.length?`<div class="grid">${keys.map(k=>`<button type="button" class="cell ${likes.includes(k)?'like':''}" data-a="give" data-k="${esc(k)}">${likes.includes(k)?ic('i-herz','lk'):''}${itemIc(k)}<b>${fmtN(inv[k])}</b><small>${esc(itemName(k))}</small></button>`).join('')}</div>`
      :`<div class="empty">Dein Speicher ist leer – du hast gerade nichts zum Verschenken.</div>`)}};
  ACT.give=d=>{const a=WN.arg||{};const r=act(()=>G('enqueue',a.id,a.key||'schenken',{item:d.k}));if(r.ok!==false)closeWin()};
- function winClick(e){const wins=$('wins');if(e.target===wins){closeWin();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
+ function winClick(e){const wins=$('wins');if(e.target===wins){ACT.close();return}const b=e.target.closest('[data-a]');if(!b||!WN)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)}
  function winUp(e){const t=e.target.closest('[data-tst]');if(t&&WN){e.stopPropagation();if(!t.classList.contains('off'))admAct(t.dataset);return}const b=e.target.closest('[data-up]');if(!b||!WN)return;e.stopPropagation();const id=b.dataset.up;const c=G('card',id),u=c&&c.upgrade;
   if(u&&!u.can){toast(u.why||'Noch nicht möglich.');return}const r=act(()=>G('upgrade',id));if(r.ok){bauZeigen(id);return}renderWin(false)}
  function winInput(e){const r=e.target.dataset&&e.target.dataset.r;if(!r||!WN)return;WN.st[r]=+e.target.value;sellUpd()}
@@ -1483,7 +1489,7 @@ const UI=(()=>{
   $('dlg').addEventListener('click',dlgTap);$('fish').addEventListener('pointerdown',fishTap);
   $('pop').addEventListener('click',e=>{if(e.target.closest('[data-a="ok"]')){const a=POP.after;POP.after=null;nextPop();if(a&&!POP.on)openWin(a)}});
   $('story').addEventListener('click',()=>openWin('story'));$('btn-sleep').addEventListener('click',sleepGo);
-  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(POP.on)nextPop();else if(DL)dlgTap();else if(WN)closeWin();else if(CD)closeCard();else if(ED.P)placeCancel();else if(ED.on)editSet(false)});
+  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(POP.on)nextPop();else if(DL)dlgTap();else if(WN)ACT.close();else if(CD)closeCard();else if(ED.P)placeCancel();else if(ED.on)editSet(false)});
   addEventListener('resize',()=>{clearTimeout(U.rsT);U.rsT=setTimeout(()=>{fitQueue();zoneRefresh();insetApply();if(WN&&WN.kind==='buch')renderWin(false);rahmenWin();if(CD){CD.key='';cardRefresh()}},150)});
   // Ereignisse
   const on=(e,f)=>CORE.on(e,f);
