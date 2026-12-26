@@ -226,9 +226,24 @@ const UI=(()=>{
  function jobIcon(j){if(isNpc(j.id)&&j.action!=='schenken')return j.id;if(j.action==='schenken'&&j.item)return j.item;const k=j.icon;return k&&k!=='feld'?k:objIcon(j.id)}
  function renderQueue(){const q=GAME.queue||[],box=$('queue');if(!box)return;const n=Math.min(q.length,U.qMax);
   box.innerHTML=q.slice(0,n).map((j,i)=>{const st=i===0?(j.state==='work'?'work':j.state==='walk'?'walk':'wait'):'wait';
-   return`<button type="button" class="qi ${st}" role="listitem" data-uid="${esc(j.uid)}" aria-label="${esc(j.label||'Aufgabe')} – antippen zum Abbrechen">${i===0&&st!=='wait'?RING:''}${icon(jobIcon(j))}<span class="qx">${ic('i-kreuz')}</span></button>`}).join('')+
+   return`<button type="button" class="qi ${st}" role="listitem" data-uid="${esc(j.uid)}" aria-label="${esc(j.label||'Aufgabe')} ${qlAn()?' – antippen für die Liste':' – antippen zum Abbrechen'}">${i===0&&st!=='wait'?RING:''}${icon(jobIcon(j))}${qlAn()?'':`<span class="qx">${ic('i-kreuz')}</span>`}</button>`}).join('')+
    (q.length>n?`<span class="qmore">+${q.length-n}</span>`:'');
-  U.qRf=box.querySelector('.qi.work .rf');H.qp=-1}
+  U.qRf=box.querySelector('.qi.work .rf');H.qp=-1;qlBau()}
+ /* WARTESCHLANGE ALS LISTE (Wunsch vom 26.12.2026, Testhof und Probe): Ein Tipp auf die Reihe öffnet eine kleine Liste neben dem Hof. Alles steht mit Namen da,
+    jede Aufgabe lässt sich streichen oder eins nach vorn holen. Auch das Aufräumen (RW) steht mit drin, es kommt nach den anderen Aufgaben dran */
+ const qlAn=()=>!!(GAME.admin||GAME.probe),hiName=id=>{const h=WORLD.hindernis(id);return h?h.name+': '+h.tun:'Aufräumen'},hiIc=id=>{const h=WORLD.hindernis(id);return h&&h.zeug?h.zeug:h&&h.gross?'i-schere':'i-hand'};
+ function qlWas(){const q=GAME.queue||[],L=q.map((j,i)=>({uid:j.uid,name:j.label||'Aufgabe',ic:jobIcon(j),st:i===0?j.state:'wait',weg:/^weg:/.test(String(j.id))}));if(RW.id)L.unshift({hi:RW.id,name:hiName(RW.id),ic:hiIc(RW.id),st:'work'});for(const id of RW.L)L.push({hi:id,name:hiName(id),ic:hiIc(id),st:'wait'});return L}
+ function qlZu(){const e=$('qliste');if(e)e.remove();$('queue').classList.remove('auf')}
+ function qlBau(auf){let e=$('qliste');if(!e&&!auf)return;const L=qlWas();if(!L.length||WN){qlZu();return}if(!e){e=document.createElement('div');e.id='qliste';e.className='paper';e.setAttribute('role','dialog');e.setAttribute('aria-label','Das steht an');document.body.appendChild(e);$('queue').classList.add('auf');e.addEventListener('click',qlTipp)}
+  const erst=L.findIndex(x=>x.uid&&x.st!=='work'&&x.st!=='walk');
+  e.innerHTML=`<div class="ql-k"><b>Das steht an</b><span>${L.length} von 5</span><button type="button" class="xbtn" data-ql="zu" aria-label="Liste schließen">${ic('i-kreuz')}</button></div><ol>${L.map((x,i)=>{const w=x.st==='work',g=x.st==='walk',v=x.uid&&!w&&!g&&!x.weg&&i>0&&L[i-1].uid&&!L[i-1].weg&&i>erst&&L[i-1].st==='wait';
+   return`<li class="${w?'work':g?'walk':''}"><span class="ql-i">${icon(x.ic)}</span><span class="ql-n"><b>${esc(x.name)}</b><small>${w?'Läuft gerade':g?'Schon unterwegs':i===0?'Gleich':'Danach'}</small></span>${v?`<button type="button" class="ql-v" data-ql="vor" data-u="${x.uid}" aria-label="${esc(x.name)} eins nach vorn">${ic('i-runter')}</button>`:''}${w?'':`<button type="button" class="ql-x" data-ql="weg" data-u="${x.uid||''}" data-h="${esc(x.hi||'')}">${ic('i-kreuz')}<span>Streichen</span></button>`}</li>`}).join('')}</ol>${L.filter(x=>x.st!=='work').length>1?`<button type="button" class="btn-c ql-a" data-ql="alle">Alles streichen</button>`:''}`}
+ addEventListener('pointerdown',e=>{if($('qliste')&&!e.target.closest('#qliste,#queue'))qlZu()},true);
+ const rwWeg=id=>{const i=RW.L.indexOf(id);if(i<0)return;RW.L.splice(i,1);GAME.raeumN=RW.L.length+(RW.id?1:0)};
+ function qlTipp(ev){const b=ev.target.closest('[data-ql]');if(!b)return;ev.stopPropagation();const k=b.dataset.ql,u=+b.dataset.u;
+  if(k==='zu')qlZu();else if(k==='vor'){const r=G('vor',u);if(r&&r.msg)toast(r.msg)}
+  else if(k==='weg'){if(b.dataset.h){rwWeg(b.dataset.h);renderQueue()}else act(()=>G('cancel',u))}
+  else if(k==='alle'){RW.L.length=0;GAME.raeumN=RW.id?1:0;for(const j of(GAME.queue||[]).slice().reverse())if(j.state!=='work')G('cancel',j.uid);renderQueue();toast('Alles gestrichen.')}}
  function queueProg(){if(!U.qRf)return;const j=(GAME.queue||[])[0];if(!j||j.state!=='work')return;
   const a=U.job&&U.job.uid===j.uid?U.job:null;const dur=+pick(j.sec,j.dur,2);const p=a?clamp((now()-a.t0)/1000/dur,0,1):0;
   const v=Math.round(144.5*(1-p));if(v!==H.qp){H.qp=v;U.qRf.setAttribute('stroke-dashoffset',v)}}
@@ -684,8 +699,8 @@ const UI=(()=>{
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
  const lauf=(sek,fn)=>new Promise(res=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/sek/1000);fn(u);u<1?requestAnimationFrame(q):res()};requestAnimationFrame(q)});
- function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);if(!RW.id&&!RW.wart)rmLos()}
- async function rmLos(){while(RW.L.length){if(DL&&DL.ge){RW.wart=true;while(DL&&DL.ge)await warte(200);RW.wart=false;if(!RW.L.length)break}const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length}}
+ function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);renderQueue();if(!RW.id&&!RW.wart)rmLos()}
+ async function rmLos(){while(RW.L.length){if(DL&&DL.ge){RW.wart=true;while(DL&&DL.ge)await warte(200);RW.wart=false;if(!RW.L.length)break}const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;renderQueue();while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length;renderQueue()}}
  // Gestrüpp und Disteln: Die Figur packt zu und zieht. Das Gestrüpp folgt den Händen: Es dehnt sich, löst sich mit Wurzelballen, wird ausgeschüttelt und fliegt zur Seite.
  async function zupfen(id,h,yaw,ux,uz){const Z=CHARS.ZUPF,y0=h.y,klein=h.art==='distel',gy=klein?.4:.36,wr=klein?.34:.62,M=new THREE.Matrix4(),R=new THREE.Quaternion(),A=new THREE.Vector3(uz,0,-ux),E=new THREE.Vector3(1,1,1),P=new THREE.Vector3(),V=new THREE.Vector3(),H0=new THREE.Vector3(),hier=new THREE.Vector3(h.x,y0,h.z);
   // geworfen wird zu der Seite, auf der weniger herumsteht
@@ -1436,7 +1451,7 @@ const UI=(()=>{
   leisteInit();admInit();ichStart();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
-  $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
+  $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;if(qlAn()){if($('qliste'))qlZu();else qlBau(true);return}const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
   $('dock').addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(!b)return;const k=b.dataset.dock;openWin({nachbarn:'nachbarn',karte:'karte',auftraege:'orders',stand:'stall',lager:'lager',shop:'shop'}[k])});
   $('tip-x').addEventListener('click',tipClose);$('tip-open').addEventListener('click',tipSay);

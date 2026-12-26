@@ -1124,3 +1124,12 @@ body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visi
 .fi-s{position:absolute;inset:0;background:#120d10;opacity:0}
 .fi-w{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 12px);min-height:44px;padding:0 20px;border:0;border-radius:22px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 15px var(--font);pointer-events:auto;box-shadow:0 0 0 2px rgba(255,246,228,.4)}.fi-w:active{transform:translateY(1px)}
 
+/* Warteschlange als Liste */
+#qliste{position:fixed;right:calc(var(--sr) + 66px);top:calc(var(--st,0px) + 64px);z-index:24;width:min(372px,calc(100vw - 90px));max-height:calc(100vh - 78px);overflow:auto;padding:8px 10px 10px;border-radius:18px;background:var(--cream);box-shadow:0 0 0 3px var(--plum),0 7px 0 2px rgba(34,18,29,.35);animation:qlauf .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes qlauf{from{transform:translateX(26px) scale(.94);opacity:0}}
+#queue.auf .qi{box-shadow:0 0 0 3px var(--gold),0 3px 0 3px rgba(34,18,29,.35)}
+.ql-k{display:flex;align-items:center;gap:8px;padding:0 0 6px 4px}.ql-k b{font:900 17px var(--font)}.ql-k span{flex:1;font:800 13px var(--font);color:var(--mute)}.ql-k .xbtn{position:static;width:34px;height:34px;flex:none}
+#qliste ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}#qliste li{display:flex;align-items:center;gap:8px;min-height:41px;padding:2px 5px 2px 8px;border-radius:12px;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line)}
+#qliste li.work{background:#e4f0cf;box-shadow:inset 0 0 0 2px #9cc06a}#qliste li.walk{background:#fdf0c8;box-shadow:inset 0 0 0 2px #e2bd58}
+.ql-i .ic{width:28px;height:28px;display:block}.ql-n{flex:1;min-width:0}.ql-n b{display:block;font:900 14.5px/1.15 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ql-n small{font:800 12px var(--font);color:var(--mute)}
+.ql-v,.ql-x{flex:none;height:35px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:900 13px var(--font)}.ql-v{width:36px;background:var(--cream);box-shadow:0 0 0 2px var(--line)}.ql-v .ic{width:18px;height:18px;transform:rotate(180deg)}.ql-x{padding:0 10px 0 7px;background:var(--red2);color:#fff;box-shadow:0 0 0 2px #8d2420}.ql-x .ic{width:14px;height:14px}.ql-a{width:100%;margin:7px 0 3px;min-height:36px}

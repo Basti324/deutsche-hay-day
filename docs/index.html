@@ -1163,6 +1163,15 @@ body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visi
 .fi-s{position:absolute;inset:0;background:#120d10;opacity:0}
 .fi-w{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(max(7.5vh,26px) + 12px);min-height:44px;padding:0 20px;border:0;border-radius:22px;background:rgba(40,24,34,.62);color:#fff6e4;font:900 15px var(--font);pointer-events:auto;box-shadow:0 0 0 2px rgba(255,246,228,.4)}.fi-w:active{transform:translateY(1px)}
 
+/* Warteschlange als Liste */
+#qliste{position:fixed;right:calc(var(--sr) + 66px);top:calc(var(--st,0px) + 64px);z-index:24;width:min(372px,calc(100vw - 90px));max-height:calc(100vh - 78px);overflow:auto;padding:8px 10px 10px;border-radius:18px;background:var(--cream);box-shadow:0 0 0 3px var(--plum),0 7px 0 2px rgba(34,18,29,.35);animation:qlauf .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes qlauf{from{transform:translateX(26px) scale(.94);opacity:0}}
+#queue.auf .qi{box-shadow:0 0 0 3px var(--gold),0 3px 0 3px rgba(34,18,29,.35)}
+.ql-k{display:flex;align-items:center;gap:8px;padding:0 0 6px 4px}.ql-k b{font:900 17px var(--font)}.ql-k span{flex:1;font:800 13px var(--font);color:var(--mute)}.ql-k .xbtn{position:static;width:34px;height:34px;flex:none}
+#qliste ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}#qliste li{display:flex;align-items:center;gap:8px;min-height:41px;padding:2px 5px 2px 8px;border-radius:12px;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line)}
+#qliste li.work{background:#e4f0cf;box-shadow:inset 0 0 0 2px #9cc06a}#qliste li.walk{background:#fdf0c8;box-shadow:inset 0 0 0 2px #e2bd58}
+.ql-i .ic{width:28px;height:28px;display:block}.ql-n{flex:1;min-width:0}.ql-n b{display:block;font:900 14.5px/1.15 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ql-n small{font:800 12px var(--font);color:var(--mute)}
+.ql-v,.ql-x{flex:none;height:35px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:900 13px var(--font)}.ql-v{width:36px;background:var(--cream);box-shadow:0 0 0 2px var(--line)}.ql-v .ic{width:18px;height:18px;transform:rotate(180deg)}.ql-x{padding:0 10px 0 7px;background:var(--red2);color:#fff;box-shadow:0 0 0 2px #8d2420}.ql-x .ic{width:14px;height:14px}.ql-a{width:100%;margin:7px 0 3px;min-height:36px}
 
 </style>
 </head>
@@ -13142,6 +13151,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function cancel(u){const i=G.queue.findIndex(j=>j.uid===u);if(i<0)return{ok:false,msg:'Nicht gefunden.'};const j=G.queue[i];
   if(j.state==='work')return{ok:false,msg:'Das ist gleich fertig.'};
   j.cancel=true;G.queue.splice(i,1);emit('queue');refresh(j.id,true);for(const q of G.queue)refresh(q.id,true);return{ok:true}}
+ // Warteschlangen-Liste: eine Aufgabe eins nach vorn. Was gerade läuft, bleibt vorn
+ function vor(u){const L=G.queue,i=L.findIndex(j=>j.uid===u);if(i<2)return{ok:false};const j=L[i];if(/^weg:/.test(j.id)||/^weg:/.test(L[i-1].id))return{ok:false,msg:'Der Weg dorthin kommt zuerst.'};L[i]=L[i-1];L[i-1]=j;emit('queue');return{ok:true}}
  async function run(){if(running)return;running=true;const g=gen;
   try{while(G.queue.length&&g===gen){const j=G.queue[0];
     try{await doJob(j,g)}catch(e){console.error('Warteschlange',e);const v=S.vor;if(v&&!j.booked&&g===gen){delete S.vor;S.energy+=v.e||0;S.coins+=v.t||0;give(v.i||{});emit('energy');emit('coins');emit('inv')}   // misslungen: Einsatz zurück
@@ -14213,7 +14224,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   reset,state:()=>S};
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
- return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
+ return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,vor,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,reset,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
@@ -14652,9 +14663,24 @@ const UI=(()=>{
  function jobIcon(j){if(isNpc(j.id)&&j.action!=='schenken')return j.id;if(j.action==='schenken'&&j.item)return j.item;const k=j.icon;return k&&k!=='feld'?k:objIcon(j.id)}
  function renderQueue(){const q=GAME.queue||[],box=$('queue');if(!box)return;const n=Math.min(q.length,U.qMax);
   box.innerHTML=q.slice(0,n).map((j,i)=>{const st=i===0?(j.state==='work'?'work':j.state==='walk'?'walk':'wait'):'wait';
-   return`<button type="button" class="qi ${st}" role="listitem" data-uid="${esc(j.uid)}" aria-label="${esc(j.label||'Aufgabe')} – antippen zum Abbrechen">${i===0&&st!=='wait'?RING:''}${icon(jobIcon(j))}<span class="qx">${ic('i-kreuz')}</span></button>`}).join('')+
+   return`<button type="button" class="qi ${st}" role="listitem" data-uid="${esc(j.uid)}" aria-label="${esc(j.label||'Aufgabe')} ${qlAn()?' – antippen für die Liste':' – antippen zum Abbrechen'}">${i===0&&st!=='wait'?RING:''}${icon(jobIcon(j))}${qlAn()?'':`<span class="qx">${ic('i-kreuz')}</span>`}</button>`}).join('')+
    (q.length>n?`<span class="qmore">+${q.length-n}</span>`:'');
-  U.qRf=box.querySelector('.qi.work .rf');H.qp=-1}
+  U.qRf=box.querySelector('.qi.work .rf');H.qp=-1;qlBau()}
+ /* WARTESCHLANGE ALS LISTE (Wunsch vom 26.12.2026, Testhof und Probe): Ein Tipp auf die Reihe öffnet eine kleine Liste neben dem Hof. Alles steht mit Namen da,
+    jede Aufgabe lässt sich streichen oder eins nach vorn holen. Auch das Aufräumen (RW) steht mit drin, es kommt nach den anderen Aufgaben dran */
+ const qlAn=()=>!!(GAME.admin||GAME.probe),hiName=id=>{const h=WORLD.hindernis(id);return h?h.name+': '+h.tun:'Aufräumen'},hiIc=id=>{const h=WORLD.hindernis(id);return h&&h.zeug?h.zeug:h&&h.gross?'i-schere':'i-hand'};
+ function qlWas(){const q=GAME.queue||[],L=q.map((j,i)=>({uid:j.uid,name:j.label||'Aufgabe',ic:jobIcon(j),st:i===0?j.state:'wait',weg:/^weg:/.test(String(j.id))}));if(RW.id)L.unshift({hi:RW.id,name:hiName(RW.id),ic:hiIc(RW.id),st:'work'});for(const id of RW.L)L.push({hi:id,name:hiName(id),ic:hiIc(id),st:'wait'});return L}
+ function qlZu(){const e=$('qliste');if(e)e.remove();$('queue').classList.remove('auf')}
+ function qlBau(auf){let e=$('qliste');if(!e&&!auf)return;const L=qlWas();if(!L.length||WN){qlZu();return}if(!e){e=document.createElement('div');e.id='qliste';e.className='paper';e.setAttribute('role','dialog');e.setAttribute('aria-label','Das steht an');document.body.appendChild(e);$('queue').classList.add('auf');e.addEventListener('click',qlTipp)}
+  const erst=L.findIndex(x=>x.uid&&x.st!=='work'&&x.st!=='walk');
+  e.innerHTML=`<div class="ql-k"><b>Das steht an</b><span>${L.length} von 5</span><button type="button" class="xbtn" data-ql="zu" aria-label="Liste schließen">${ic('i-kreuz')}</button></div><ol>${L.map((x,i)=>{const w=x.st==='work',g=x.st==='walk',v=x.uid&&!w&&!g&&!x.weg&&i>0&&L[i-1].uid&&!L[i-1].weg&&i>erst&&L[i-1].st==='wait';
+   return`<li class="${w?'work':g?'walk':''}"><span class="ql-i">${icon(x.ic)}</span><span class="ql-n"><b>${esc(x.name)}</b><small>${w?'Läuft gerade':g?'Schon unterwegs':i===0?'Gleich':'Danach'}</small></span>${v?`<button type="button" class="ql-v" data-ql="vor" data-u="${x.uid}" aria-label="${esc(x.name)} eins nach vorn">${ic('i-runter')}</button>`:''}${w?'':`<button type="button" class="ql-x" data-ql="weg" data-u="${x.uid||''}" data-h="${esc(x.hi||'')}">${ic('i-kreuz')}<span>Streichen</span></button>`}</li>`}).join('')}</ol>${L.filter(x=>x.st!=='work').length>1?`<button type="button" class="btn-c ql-a" data-ql="alle">Alles streichen</button>`:''}`}
+ addEventListener('pointerdown',e=>{if($('qliste')&&!e.target.closest('#qliste,#queue'))qlZu()},true);
+ const rwWeg=id=>{const i=RW.L.indexOf(id);if(i<0)return;RW.L.splice(i,1);GAME.raeumN=RW.L.length+(RW.id?1:0)};
+ function qlTipp(ev){const b=ev.target.closest('[data-ql]');if(!b)return;ev.stopPropagation();const k=b.dataset.ql,u=+b.dataset.u;
+  if(k==='zu')qlZu();else if(k==='vor'){const r=G('vor',u);if(r&&r.msg)toast(r.msg)}
+  else if(k==='weg'){if(b.dataset.h){rwWeg(b.dataset.h);renderQueue()}else act(()=>G('cancel',u))}
+  else if(k==='alle'){RW.L.length=0;GAME.raeumN=RW.id?1:0;for(const j of(GAME.queue||[]).slice().reverse())if(j.state!=='work')G('cancel',j.uid);renderQueue();toast('Alles gestrichen.')}}
  function queueProg(){if(!U.qRf)return;const j=(GAME.queue||[])[0];if(!j||j.state!=='work')return;
   const a=U.job&&U.job.uid===j.uid?U.job:null;const dur=+pick(j.sec,j.dur,2);const p=a?clamp((now()-a.t0)/1000/dur,0,1):0;
   const v=Math.round(144.5*(1-p));if(v!==H.qp){H.qp=v;U.qRf.setAttribute('stroke-dashoffset',v)}}
@@ -15110,8 +15136,8 @@ const UI=(()=>{
  const RW={id:null,L:[],nr:0},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)},warte=ms=>new Promise(r=>setTimeout(r,ms));
  // eine kurze Bewegung laufen lassen: fn(0..1) je Bild
  const lauf=(sek,fn)=>new Promise(res=>{const t0=performance.now(),q=()=>{const u=Math.min(1,(performance.now()-t0)/sek/1000);fn(u);u<1?requestAnimationFrame(q):res()};requestAnimationFrame(q)});
- function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);if(!RW.id&&!RW.wart)rmLos()}
- async function rmLos(){while(RW.L.length){if(DL&&DL.ge){RW.wart=true;while(DL&&DL.ge)await warte(200);RW.wart=false;if(!RW.L.length)break}const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length}}
+ function rmWeg(id){rmZu();if(!WORLD.hindernis(id)||RW.L.includes(id)||RW.id===id)return;if(RW.L.length+(RW.id?1:0)+(GAME.queue||[]).length>=5){toast('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');return}RW.L.push(id);GAME.raeumN=RW.L.length+(RW.id?1:0);renderQueue();if(!RW.id&&!RW.wart)rmLos()}
+ async function rmLos(){while(RW.L.length){if(DL&&DL.ge){RW.wart=true;while(DL&&DL.ge)await warte(200);RW.wart=false;if(!RW.L.length)break}const id=RW.id=RW.L.shift();GAME.raeumN=RW.L.length+1;renderQueue();while(GAME.queue&&GAME.queue.length)await warte(150);GAME.raeumt=true;let ok=false;try{ok=await rmEins(id)}catch(e){console.error(e)}finally{GAME.raeumt=false}WORLD.hindForm(id,null);RW.id=null;if(!ok)RW.L.length=0;GAME.raeumN=RW.L.length;renderQueue()}}
  // Gestrüpp und Disteln: Die Figur packt zu und zieht. Das Gestrüpp folgt den Händen: Es dehnt sich, löst sich mit Wurzelballen, wird ausgeschüttelt und fliegt zur Seite.
  async function zupfen(id,h,yaw,ux,uz){const Z=CHARS.ZUPF,y0=h.y,klein=h.art==='distel',gy=klein?.4:.36,wr=klein?.34:.62,M=new THREE.Matrix4(),R=new THREE.Quaternion(),A=new THREE.Vector3(uz,0,-ux),E=new THREE.Vector3(1,1,1),P=new THREE.Vector3(),V=new THREE.Vector3(),H0=new THREE.Vector3(),hier=new THREE.Vector3(h.x,y0,h.z);
   // geworfen wird zu der Seite, auf der weniger herumsteht
@@ -15862,7 +15888,7 @@ const UI=(()=>{
   leisteInit();admInit();ichStart();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
   $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
-  $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
+  $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;if(qlAn()){if($('qliste'))qlZu();else qlBau(true);return}const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
   $('dock').addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(!b)return;const k=b.dataset.dock;openWin({nachbarn:'nachbarn',karte:'karte',auftraege:'orders',stand:'stall',lager:'lager',shop:'shop'}[k])});
   $('tip-x').addEventListener('click',tipClose);$('tip-open').addEventListener('click',tipSay);
