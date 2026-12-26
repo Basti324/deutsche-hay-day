@@ -11,7 +11,7 @@
  document.write('<body><plaintext style="display:none">');const D=document,E=D.documentElement;
  setTimeout(()=>{const s=D.createElement('style');s.textContent='html,body{margin:0;height:100%;overflow:hidden;background:#2b1d2e;overscroll-behavior:none;touch-action:none}#q{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#2b1d2e}#e{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}';
   (D.head||E).appendChild(s);let B=D.body;if(!B){B=D.createElement('body');E.appendChild(B)}B.innerHTML='<div id="e"></div>';
-  const f=D.createElement('iframe'),e=B.firstChild;f.id='q';f.title='Hövelkamp';f.allow='autoplay; fullscreen';let tippt=false,da=false;
+  const f=D.createElement('iframe'),e=B.firstChild;f.id='q';f.title='Deutsche Hay Day';f.allow='autoplay; fullscreen';let tippt=false,da=false;
   // Beim Eintippen von Namen steht das Spiel kurz hochkant, damit Tastatur und Schrift zusammenpassen
   function passt(){const w=innerWidth,h=innerHeight,r=h>w&&!tippt,S=f.style,p=getComputedStyle(e),[o,re,u,l]=[p.paddingTop,p.paddingRight,p.paddingBottom,p.paddingLeft];
    S.width=(r?h:w)+'px';S.height=(r?w:h)+'px';S.transform=r?'translateX('+w+'px) rotate(90deg)':'none';
@@ -23,13 +23,13 @@
   const ok=()=>{try{return f.contentWindow.document.getElementById('cv')}catch(_){return null}};setTimeout(()=>{if(!da&&!ok())location.replace(ziel)},15000);   // Rahmen kommt nicht: ohne Hülle weiter
  },0)})();
 </script>
-<title>Hövelkamp</title>
+<title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hövelkamp">
+<meta name="apple-mobile-web-app-title" content="Deutsche Hay Day">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex">
@@ -18101,7 +18101,7 @@ const INTRO=(()=>{
  function busFort(){if(!BU)return;BU.G.parent&&BU.G.parent.remove(BU.G);BU.weg();BU=null}
 
  /* ---------- ANZEIGE: Balken, Text, Titel ---------- */
- function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-ob"></i><i class="fi-u"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Hövelkamp</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();if(F&&!F.steht)NOTIZ.schluss(ende)});if(TEST())NOTIZ.an(E,{titel:F&&F.B===SONNTAG?'Sonntagabend':'Anfang',weg:!!w,halt:j=>{if(F)F.steht=j},i:()=>F?Math.min(F.i,F.B.length-1):-1,szenen:()=>{let z=0;return F.B.map(s=>{const q={z,k:s.k,t:s.t,w:s.w?s.w==='D'?'Du':WER[s.w][0]:''};z+=s.D;return q})}})}
+ function schirm(){if(E)return;E=document.createElement('div');E.id='film';E.innerHTML='<i class="fi-ob"></i><i class="fi-u"></i><div class="fi-k"></div><div class="fi-t" aria-live="polite"><b></b><span><u></u><s></s></span></div><div class="fi-n"><strong>Deutsche Hay Day</strong><em></em></div><div class="fi-s"></div>'+(GAME.admin?'<button type="button" class="fi-w" aria-label="Film schließen">Schließen</button>':'');document.body.appendChild(E);const w=E.querySelector('.fi-w');if(w)w.addEventListener('click',e=>{e.stopPropagation();if(F&&!F.steht)NOTIZ.schluss(ende)});if(TEST())NOTIZ.an(E,{titel:F&&F.B===SONNTAG?'Sonntagabend':'Anfang',weg:!!w,halt:j=>{if(F)F.steht=j},i:()=>F?Math.min(F.i,F.B.length-1):-1,szenen:()=>{let z=0;return F.B.map(s=>{const q={z,k:s.k,t:s.t,w:s.w?s.w==='D'?'Du':WER[s.w][0]:''};z+=s.D;return q})}})}
  const TEST=()=>!!(GAME.admin||GAME.probe),el=q=>E.querySelector(q),klasse=(e,k,an)=>{if(e.classList.contains(k)!==!!an)e.classList.toggle(k,!!an)};
  const schwarz=v=>{const e=el('.fi-s');v=v.toFixed(2);if(e.dataset.v!==v){e.dataset.v=v;e.style.opacity=v}};
  const WER={O:['Opa','opa'],W:['Oma','oma'],B:['Busfahrer','bus'],D:['Du','du']};

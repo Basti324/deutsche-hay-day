@@ -5,7 +5,7 @@
  document.write('<body><plaintext style="display:none">');const D=document,E=D.documentElement;
  setTimeout(()=>{const s=D.createElement('style');s.textContent='html,body{margin:0;height:100%;overflow:hidden;background:#2b1d2e;overscroll-behavior:none;touch-action:none}#q{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#2b1d2e}#e{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}';
   (D.head||E).appendChild(s);let B=D.body;if(!B){B=D.createElement('body');E.appendChild(B)}B.innerHTML='<div id="e"></div>';
-  const f=D.createElement('iframe'),e=B.firstChild;f.id='q';f.title='Hövelkamp';f.allow='autoplay; fullscreen';let tippt=false,da=false;
+  const f=D.createElement('iframe'),e=B.firstChild;f.id='q';f.title='Deutsche Hay Day';f.allow='autoplay; fullscreen';let tippt=false,da=false;
   // Beim Eintippen von Namen steht das Spiel kurz hochkant, damit Tastatur und Schrift zusammenpassen
   function passt(){const w=innerWidth,h=innerHeight,r=h>w&&!tippt,S=f.style,p=getComputedStyle(e),[o,re,u,l]=[p.paddingTop,p.paddingRight,p.paddingBottom,p.paddingLeft];
    S.width=(r?h:w)+'px';S.height=(r?w:h)+'px';S.transform=r?'translateX('+w+'px) rotate(90deg)':'none';
