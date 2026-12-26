@@ -943,11 +943,11 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
     Eine gelieferte Kiste steht auf der Milchbank neben dem Brett (milchbank.js), bis der Nachbar sie selbst abholt. Bezahlt ist sie schon beim Liefern.
     Mancher kommt bald, mancher erst nach ein paar Minuten (auf). Jeder Besuch ist anders: eilig und gleich wieder weg, geradewegs hin und zurück, erst noch gucken (ph: bummel),
     kurz ausruhen, auf seinen Zettel sehen oder mit der Kiste im Arm noch eine Runde drehen. Wer mehrere Kisten hat, kommt mit der Schubkarre und nimmt sie alle mit.
-    S.kisten: {id, from, p = Platz 0 bis 5 (erst drei nebeneinander, dann drei darauf), seit = geliefert, auf = frühestens abholen}. AB = wer gerade abholt.
+    S.kisten: {id, from, p = Platz 0 bis 5 (erst drei nebeneinander, dann drei darauf). Ist alles voll, geht die Kiste gleich mit dem Nachbarn weg, seit = geliefert, auf = frühestens abholen}. AB = wer gerade abholt.
     ph ohne Karre: deko, bummel, komm, hoch, (bummel mit Kiste,) weg. Mit Karre: hol (geht sie holen), park, dann je Kiste komm, hoch, trag, zuletzt greif, weg. Auftritt: tun.js */
  const KPL=6,FUHRE=4;let AB=null,abNext=0,abAlt=false;
- const kistenAn=()=>ADMIN&&okState(OBJ.brett);
- function kisteNeu(r){if(!kistenAn())return null;const L=S.kisten||(S.kisten=[]);let p=0;while(p<KPL&&L.some(k=>k.p===p))p++;if(p>=KPL)return null;const t=now(),W=(TAGE.KISTE[r.from]||{warte:[40,90]}).warte,k={id:r.id,from:r.from,p,w:{...r.items},seit:t,auf:t+(W[0]+Math.random()*(W[1]-W[0])+(Math.random()<.5?45+Math.random()*165:0))*1000};L.push(k);if(L.length>3){let i=0;for(const q of L)q.auf=Math.min(q.auf,t+(25+15*i++)*1000)}return k}   // höchstens knapp sechs echte Minuten; wird es voll, kommen alle bald
+ const kistenAn=()=>(ADMIN||PB&&!S.tut)&&okState(OBJ.brett);
+ function kisteNeu(r){if(!kistenAn())return null;const L=S.kisten||(S.kisten=[]);let p=0;while(p<KPL&&L.some(k=>k.p===p))p++;if(p>=KPL)return null;const t=now(),W=(TAGE.KISTE[r.from]||{warte:[40,90]}).warte,k={id:r.id,from:r.from,p,w:{...r.items},seit:t,auf:t+Math.min(180,W[0]+Math.random()*(W[1]-W[0])+(Math.random()<.5?30+Math.random()*90:0))*1000};L.push(k);if(L.length>3){let i=0;for(const q of L)q.auf=Math.min(q.auf,t+(25+15*i++)*1000)}return k}   // höchstens drei echte Minuten (Bastian, 26.12.2026); wird es voll, kommen alle bald
  // Was über der Kiste stand, rutscht nach
  function kisteWeg(kid){const L=S&&S.kisten,i=L?L.findIndex(k=>k.id===kid):-1;if(i<0)return;const[k]=L.splice(i,1);for(const q of L)if(q.p%3===k.p%3&&q.p>k.p)q.p-=3;markDirty()}
  const kistenOrt=p=>{const o=OBJ.brett,M=MILCHBANK,x=o.x+M.X+(p%3-1)*M.REIHE,z=o.z+M.Z+.05;return{x,y:M.DECK+(p/3|0)*.3,z,sx:x+(p%3?.6:-.6),sz:z+.62}};   // Mitte der Kiste und wo man davor steht
@@ -966,7 +966,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    if(!k||t>AB.bis){if(k){k.auf=t+90000;if((k.v=(k.v||0)+1)>3)kisteWeg(k.id)}if(AB.drauf)kisteHeim(AB.id);else{AB=null;abNext=t+15000}}return}
   const h=CORE.time(t).h;if(t<abNext||h<7||h>=20||sOpen||G.warten)return;
   const k=L.find(q=>(q.auf<t||aufHof(q.from,t)&&q.auf-t<9e4)&&S.npc[q.from]&&kennt(q.from)&&!(DG&&DG.id===q.from)&&!TAGE.FEST.test((npcPlan(q.from,t)||{}).label||''));if(!k)return;
-  const mein=L.filter(q=>q.from===k.from),K=TAGE.KISTE[k.from]||{},alt=Math.min(...mein.map(q=>q.seit||t));AB={id:k.from,kid:k.id,ph:'komm',war:[],spaet:t-alt>21e4,eil:Math.random()<(K.eile||0),l:mein.slice(0,FUHRE).map(q=>q.id),karre:mein.length>1?1:0,drauf:0,noch:0};
+  const mein=L.filter(q=>q.from===k.from),K=TAGE.KISTE[k.from]||{},alt=Math.min(...mein.map(q=>q.seit||t));AB={id:k.from,kid:k.id,ph:'komm',war:[],spaet:t-alt>15e4,eil:Math.random()<(K.eile||0),l:mein.slice(0,FUHRE).map(q=>q.id),karre:mein.length>1?1:0,drauf:0,noch:0};
   if(AB.karre){if(aufHof(k.from,t)&&CHARS.npcPos&&CHARS.npcPos(k.from)){AB.ph='hol';AB.bis=t+90000;AB.plan=abWeg('Holt erst noch seine Schubkarre'.replace('seine',(NPC(k.from)||{}).frau||/^(aenne|marlies)$/.test(k.from)?'ihre':'seine'))}else abPark(t);return}
   if(AB.eil){abKomm(k,t);return}
   if(dgNext&&t>=dgNext&&Math.random()<.5)dekoGast(t,null,k.from);if(DG&&DG.id===k.from){AB.ph='deko';return}
@@ -993,10 +993,10 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const fundSagt=(id,text)=>{if(!AB||AB.id!==id)return false;AB.sag={text,bis:now()+4500};return true};
  function abNaechste(){const k=S.kisten.find(q=>AB.l.includes(q.id)),q=karreOrt();if(k){abKomm(k,now());return}AB.ph='greif';AB.bis=now()+20000;AB.plan=abPlan(q.hx,q.hz,-Math.PI/2,'parken','Hat alles aufgeladen',[q.x,q.z])}
  // Mit der Kiste im Arm noch eine kleine Runde, sonst nach Hause
- function kisteHeim(id){if(!AB||AB.id!==id)return;AB.steht=0;const t=now();if(AB.ph==='hoch'&&AB.oben&&!AB.karre&&!AB.eil&&!AB.spaet&&CORE.time(t).h<19&&Math.random()<.2&&bummel(t))return;
+ function kisteHeim(id){if(!AB||AB.id!==id)return;AB.steht=0;const t=now();if(AB.ph==='hoch'&&AB.oben&&!AB.karre&&!AB.eil&&!AB.spaet&&CORE.time(t).h<19&&Math.random()<.06&&bummel(t))return;   // selten, die Kiste ist ja schwer
   AB.ph='weg';AB.bis=t+180000;AB.plan=abWeg(AB.karre?'Schiebt die Schubkarre nach Hause':'Bringt die Kiste nach Hause')}
  // Ein Satz dazu, als Sprechblase: Entschuldigung, wenn es gedauert hat, sonst nur manchmal etwas. Nie zweimal hintereinander derselbe
- function kisteSagt(id){if(!AB||AB.id!==id||AB.sag)return false;const X=TAGE.SAGT[id];if(!X)return false;const art=AB.spaet?'spaet':AB.eil?'eilig':AB.karre?'karre':'danke';if(art!=='spaet'&&Math.random()>(art==='danke'?.4:.7))return false;
+ function kisteSagt(id){if(!AB||AB.id!==id||AB.sag)return false;const X=TAGE.SAGT[id];if(!X)return false;const art=AB.spaet?'spaet':AB.eil?'eilig':AB.karre?'karre':'danke';if(Math.random()>({spaet:.5,danke:.35}[art]||.6))return false;
   const t=CORE.time(),tag=TAGE.tag(t.dayIndex),so=t.season==='sommer',gilt={schule:tag<5&&!so&&t.h>=12,ferien:so,amt:tag<5&&t.h>=12&&!S.mayor&&!['amt','fremd'].includes(elS().phase),regen:CORE.weather(t.dayIndex)==='regen',schnee:t.season==='winter'},D=S.abWort||(S.abWort={}),L=X[art].filter(e=>typeof e==='string'||gilt[e[1]]),E=art==='spaet'&&L.some(e=>typeof e!=='string')&&Math.random()<.6?L.filter(e=>typeof e!=='string'):L,
    T=E.map(e=>typeof e==='string'?e:e[0]),A=T.filter(x=>x!==D[id]),text=(A.length?A:T)[Math.floor(Math.random()*(A.length||T.length))];if(!text)return false;D[id]=text;AB.sag={text,bis:now()+6500};return true}
  // Nach dem Liefern hängt sofort ein neuer Zettel. Nur wer einen abnimmt, wartet, und das lässt sich mit Diamanten überspringen
@@ -1038,7 +1038,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
 
  /* ---------- NACHBARN ---------- */
  // Testhof: eigene Wochenpläne (tage.js), sonst der feste Tag der Figur
- function wochenplan(n,t){if(!ADMIN||typeof TAGE==='undefined')return n;const w=CORE.weather(t.dayIndex),L=TAGE.plan(n.id,{t:TAGE.tag(t.dayIndex),jahr:t.season,regen:w==='regen',zettel:S.orders.some(r=>r&&r.from===n.id),stand:standOk(),back:projDone('baeckerei'),linde:projDone('kneipe'),amt:!S.mayor&&!['amt','fremd'].includes(elS().phase)});return L?{id:n.id,plan:L}:n}
+ function wochenplan(n,t){if(!ADMIN&&!PB||typeof TAGE==='undefined')return n;const w=CORE.weather(t.dayIndex),L=TAGE.plan(n.id,{t:TAGE.tag(t.dayIndex),jahr:t.season,regen:w==='regen',zettel:S.orders.some(r=>r&&r.from===n.id),stand:standOk(),back:projDone('baeckerei'),linde:projDone('kneipe'),amt:!S.mayor&&!['amt','fremd'].includes(elS().phase)});return L?{id:n.id,plan:L}:n}
  function planIdx(n,h){let k=n.plan.length-1;for(let i=0;i<n.plan.length;i++)if(n.plan[i][0]<=h)k=i;return k}
  const planM=new Map();
  function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}if(c[k])return c[k];const e=n.plan[k],sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;

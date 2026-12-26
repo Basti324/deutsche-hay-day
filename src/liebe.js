@@ -6,7 +6,7 @@
 const LIEBE=(()=>{
  const TAU=Math.PI*2,PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,k)=>a+(b-a)*k,rr=(a,b)=>a+Math.random()*(b-a),sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},wi=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const hash=(s,n=0)=>{let h=2166136261^n;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296};
- let K=null,C=null,uhr=0;const an=()=>typeof GAME!=='undefined'&&!!GAME.admin;
+ let K=null,C=null,uhr=0;const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);
  const _v=new THREE.Vector3(),_w=new THREE.Vector3(),_q=new THREE.Quaternion(),_s=new THREE.Vector3(1,1,1),_m=new THREE.Matrix4(),_e=new THREE.Euler();
  const netz=(geo,mat)=>{const m=new THREE.Mesh(geo,mat);m.raycast=()=>{};m.visible=false;K.W.scene.add(m);return m};
 
