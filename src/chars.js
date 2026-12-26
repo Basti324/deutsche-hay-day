@@ -388,16 +388,22 @@ function hundBildEnde(){if(HB.S){HB.S.weg();HB.S=null}if(HB.r){HB.r.dispose();HB
 /* ---------- EIGENE FIGUR (Entwurf, vorerst nur im Testhof) ----------
    Auswahl als kleine Zahlen: f Frisur, hf Haarfarbe, h Haut, k Kleidung, kf Farbe, b Hosenfarbe, m Mütze, mf Mützenfarbe, br Brille, s Sommersprossen, w Wimpern, ba Bart, g 0 männlich, 1 weiblich (etwas schmalere Taille, vollerer Mund) */
 const ICH={
- frisur:[['short','Kurz'],['wuschel','Wuschelig'],['stoppel','Stoppeln'],['locken','Locken'],['afro','Afro'],['bob','Bob'],['lang','Lang'],['zopf','Zopf'],['zoepfe','Zöpfe'],['dutt','Dutt'],['sides','Haarkranz'],['none','Glatze']],
- haar:['#241a17','#4a2e1e','#6b4126','#9a5a2e','#c8743a','#d9b35a','#efdfb0','#b5afa6','#efece6','#a8324a','#3f6ea8','#7a4f9a'],
+ frisur:[['short','Kurz'],['wuschel','Wuschelig'],['stoppel','Stoppeln'],['locken','Locken'],['afro','Afro'],['bob','Bob'],['lang','Lang'],['zopf','Zopf'],['zoepfe','Zöpfe'],['dutt','Dutt'],['sides','Haarkranz'],['none','Glatze'],
+  ['scheitel','Seitenscheitel'],['tolle','Tolle'],['pilz','Pilzkopf'],['pixie','Pixie'],['iro','Irokese'],['nacken','Schulterlang'],['wellen','Wellen'],['llocken','Lange Locken'],['halb','Halb hoch'],['seitzopf','Seitenzopf'],['kranz','Flechtkranz'],['zweidutt','Zwei Dutts'],['rasta','Rastazöpfe']],
+ haar:['#241a17','#4a2e1e','#6b4126','#9a5a2e','#c8743a','#d9b35a','#efdfb0','#b5afa6','#efece6','#a8324a','#3f6ea8','#7a4f9a','#e29ab4','#3f8f7a'],
  haut:['#f8dcc6','#f2c49e','#e2a97c','#c98a5e','#a56a43','#7d4b2e','#5a3522'],
- kleid:[['jacke','Hofjacke'],['latz','Latzhose'],['karo','Karohemd'],['strick','Strickpulli'],['kleid','Kleid'],['regen','Regenmantel']],
- farbe:['#3d5a3a','#2f6a9a','#a8323a','#d9822b','#e2b53a','#7a4f9a','#d98aa0','#3f8f86','#8a5a36','#f2ece0','#5f666e'],
- hose:['#3b5a8a','#2f3a4f','#6a4a30','#4f6a3e','#8d8478','#3a3632'],
- hut:[['','Ohne'],['flatcap','Schiebermütze'],['schlapp','Strohhut'],['bobble','Bommelmütze'],['scarf','Kopftuch']],
- bart:[['','Kein Bart'],['mous','Schnauzer'],['beard','Vollbart']]};
-const ICH0={g:0,f:0,hf:2,h:1,k:0,kf:0,b:0,m:0,mf:2,br:0,s:1,w:0,ba:0};
-function ichLook(c,cell){const g=(L,i)=>L[clamp(i|0,0,L.length-1)],haar=(ichKit(),FIGUR.look(c).haar),haut=g(ICH.haut,c.h),fa=g(ICH.farbe,c.kf),ho=g(ICH.hose,c.b),kl=g(ICH.kleid,c.k)[0],hu=g(ICH.hut,c.m)[0],ba=g(ICH.bart,c.ba)[0],fr=g(ICH.frisur,c.f)[0],dunkel=c.h>3;
+ kleid:[['jacke','Hofjacke'],['latz','Latzhose'],['karo','Karohemd'],['strick','Strickpulli'],['kleid','Kleid'],['regen','Regenmantel'],
+  ['tshirt','T-Shirt'],['ringel','Ringelshirt'],['hoodie','Kapuzenpulli'],['weste','Steppweste'],['norweger','Norweger'],['overall','Overall'],['schuerze','Schürze'],['kittel','Blauer Kittel'],['anzug','Sonntagsanzug'],['rock','Rock und Bluse'],['blumen','Blumenkleid'],['latzrock','Latzrock']],
+ farbe:['#3d5a3a','#2f6a9a','#a8323a','#d9822b','#e2b53a','#7a4f9a','#d98aa0','#3f8f86','#8a5a36','#f2ece0','#5f666e','#22344f','#2b2a2d','#7a2436','#8fb8d8','#a3bf96'],
+ hose:['#3b5a8a','#2f3a4f','#6a4a30','#4f6a3e','#8d8478','#3a3632','#e2d6be','#7a2f36','#1f2230','#c29a62'],
+ hut:[['','Ohne'],['flatcap','Schiebermütze'],['schlapp','Strohhut'],['bobble','Bommelmütze'],['scarf','Kopftuch'],['cap','Schirmmütze'],['angler','Anglerhut'],['filz','Filzhut'],['ohr','Fellmütze'],['stirn','Stirnband'],['blumen','Blumenkranz']],
+ bart:[['','Kein Bart'],['mous','Schnauzer'],['beard','Vollbart'],['drei','Dreitagebart'],['kinn','Kinnbart'],['backen','Backenbart'],['rausch','Rauschebart']],
+ brille:[['','Ohne'],['rund','Rund'],['eckig','Eckig'],['sonne','Sonnenbrille'],['gold','Klein und golden']],
+ schuh:[['','Passend'],['halb','Halbschuhe'],['turn','Turnschuhe'],['gummi','Gummistiefel'],['gelb','Gelbe Stiefel'],['reit','Reitstiefel'],['holz','Holzschuhe']],
+ // so viele davon gibt es schon im normalen Spiel; der Rest steht erst in Probe und Testhof
+ alt:{frisur:12,haar:12,kleid:6,farbe:11,hose:6,hut:5,bart:3}};
+const ICH0={g:0,f:0,hf:2,h:1,k:0,kf:0,b:0,m:0,mf:2,br:0,s:1,w:0,ba:0,sc:0};
+function ichLook(c,cell){{const A=ICH.alt,v=(k,n,e)=>(c[k]|0)>=n?e:c[k];c={...c,f:v('f',A.frisur,0),k:v('k',A.kleid,(c.k|0)>=15?4:0),m:v('m',A.hut,0),ba:v('ba',A.bart,0)}}const g=(L,i)=>L[clamp(i|0,0,L.length-1)],haar=(ichKit(),FIGUR.look(c).haar),haut=g(ICH.haut,c.h),fa=g(ICH.farbe,c.kf),ho=g(ICH.hose,c.b),kl=g(ICH.kleid,c.k)[0],hu=g(ICH.hut,c.m)[0],ba=g(ICH.bart,c.ba)[0],fr=g(ICH.frisur,c.f)[0],dunkel=c.h>3;
  const L={cell,skin:haut,hair:hu==='scarf'?null:[hu&&(fr==='short'||fr==='dutt')?'sides':fr,haar],legs:ho,shoes:'#5a3a22',
   face:{brow:haar,bw:.05,freck:c.s&&!dunkel?1:0,lash:c.w,glass:c.br?'#3a2a2a':null,ch:dunkel?'190,70,70':'238,120,128',ca:dunkel?.34:.6}};
  if(fr==='bob'&&hu)L.hair=['sides',haar];if(hu)L.hat=[hu,hu==='schlapp'?'#dcb765':g(ICH.farbe,c.mf)];if(ba==='mous')L.mous=haar;if(ba==='beard')L.beard=haar;
@@ -417,7 +423,7 @@ function ibSzene(c,fein,podest,wer='ich'){ichKit();const{geo,bones,mat}=FIGUR.ba
  FIGUR.licht(s);return{s,m,B:bones.B,c:new THREE.PerspectiveCamera(20,1,.1,30),weg(){geo.dispose();sk.dispose();if(G)G.weg()}}}
 const IB={S:null,k:'',t:0};
 // Kleines Bild für die Auswahl: kopf 1 = nur der Kopf, 2 = nur die Augen, sonst die ganze Figur
-function ichBild(c,kopf){const S=ibSzene(c,.5,0,'bild'),z=document.createElement('canvas');z.width=z.height=192;S.m.rotation.y=kopf===2?.2:.42;const y=kopf===2?1.34:kopf?1.36:.9,d=kopf===2?1.75:kopf?3.55:5.7;S.c.position.set(0,y+(kopf===2?.06:.25),d);S.c.lookAt(0,y,0);FIGUR.male(S,z,384);S.weg();return z.toDataURL('image/png')}
+function ichBild(c,kopf){const S=ibSzene(c,.5,0,'bild'),z=document.createElement('canvas');z.width=z.height=192;S.m.rotation.y=kopf===2?.2:kopf===3?.7:.42;const y=[.9,1.36,1.34,.14][kopf|0],d=[5.7,3.55,1.75,1.9][kopf|0];S.c.position.set(0,y+[.25,.25,.06,.5][kopf|0],d);S.c.lookAt(0,y,0);FIGUR.male(S,z,384);S.weg();return z.toDataURL('image/png')}
 // Lebendige Vorschau: atmet, schaut sich um, winkt nach jeder Änderung. dreh = vom Spieler gedreht, nah = 1 zeigt den Kopf groß
 function ichSchau(ziel,c,dt,dreh=0,nah=0){const k=JSON.stringify(c);if(!IB.S||IB.k!==k){const neu=!IB.S;if(IB.S)IB.S.weg();IB.S=ibSzene(c,1,1);IB.k=k;if(neu)IB.t=0;else IB.t=Math.max(IB.t%6,2.6)}IB.t+=dt;const S=IB.S,B=S.B,t=IB.t,q=t%6,w=sst(3,3.35,q)*(1-sst(4.7,5.1,q));IB.nah=neuWert(IB.nah,nah,dt);
  S.m.rotation.y=.3+Math.sin(t*.7)*.2+dreh;B.torso.scale.y=1+.012*Math.sin(t*2.2);B.head.rotation.set(-.04,Math.sin(t*.9)*.12,Math.sin(t*.6)*.05-.1*w);B.armL.rotation.set(Math.sin(t*1.1)*.06,0,.14);B.armR.rotation.set(-.2*w,0,-.14-2.35*w-.28*Math.sin(t*11)*w);const bl=(t+1)%3.7<.13;B.lids.scale.setScalar(bl?1:.001);

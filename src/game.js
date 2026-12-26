@@ -1099,7 +1099,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function condOk(w,id){if(!w||!S)return false;const t=CORE.time();
   for(const k in w){const v=w[k];switch(k){
    case'start':if(!v)return false;break;
-   case'bus':if(S.bus!==v)return false;break;
+   case'bus':if(S.bus!==v||v===1&&t.dayIndex<=S.busTag)return false;break;   // 1 = am Tag, nachdem der Bus ohne einen gefahren ist
    case'level':if(S.lv<v)return false;break;
    case'repaired':if(!(OBJ[v]?OBJ[v].state==='ok':v==='beet'&&S.obj.beet&&S.obj.beet.st==='ok'))return false;break;
    case'tiere':if(!OBJS.some(o=>o.type===v&&tierN(o)>0))return false;break;
