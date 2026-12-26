@@ -1,10 +1,10 @@
 /* ===== HEINZ GUCKT NACH DEM RECHTEN (Testhof und Probe, seit 26.12.2026) =====
    Opa hat ihn heimlich angerufen: „Guck mal, ob dat Kind klarkommt.“ Darum ist Heinz morgens ab und zu „grad zufällig in der Gegend“, bleibt vor dem Neuesten stehen und sagt etwas dazu, das nebenbei auch erklärt, wie es geht.
-   Am Tor hängt seine alte Glocke: Läuten holt Rat. Seine Katze findet deinen Hof schöner. Und sonntags ruft Opa an und weiß schon alles.
-   S.hz = {s: was er schon kennt {id:Sterne}, tag: letzter Besuch, n: Besuche, gl: Glocke hängt, w: gefundene Werkzeuge, wd: zurückgegeben, wo: Zählerstand vom letzten Sonntag, ruf: letzter Anruf, kz: letzter Katzentag, z: welche Sätze schon dran waren} */
+   Am Tor hängt seine alte Glocke: Läuten holt Rat, wenn er Zeit hat. Er läuft dann wirklich her (komm in game.js). Seine Katze bleibt auf seinem Hof, und Opa ruft sonntags nicht mehr an (Bastian, 26.12.2026).
+   S.hz = {s: was er schon kennt {id:Sterne}, tag: letzter Besuch, n: Besuche, gl: Glocke hängt, w: gefundene Werkzeuge, wd: zurückgegeben, lt: hat schon einmal geläutet, z: welche Sätze schon dran waren} */
 const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length);
- let modus='',P=null,L=[],KA=null,G=null,dr=0,uhr=0,laeut=0,wL=0,nr=0,zwang=0;
- const start=m=>{modus=m},an=()=>(GAME.admin||GAME.probe)&&!!P&&!!P.S(),st=()=>{const S=P.S();return S.hz||(S.hz={s:null,tag:-9,n:0,gl:GAME.admin?1:0,w:0,wd:0,wo:null,ruf:-9,kz:-9,z:{}})};
+ let modus='',P=null,L=[],G=null,dr=0,uhr=0,laeut=0,wL=0,nr=0,zwang=0;
+ const start=m=>{modus=m},an=()=>(GAME.admin||GAME.probe)&&!!P&&!!P.S(),st=()=>{const S=P.S();return S.hz||(S.hz={s:null,tag:-9,n:0,gl:GAME.admin?1:0,w:0,wd:0,z:{}})};
  const spiel=p=>{P=p};
  // reihum, damit nichts zweimal hintereinander kommt
  const einer=(k,a)=>{const z=st().z,i=(z[k]||0)%a.length;z[k]=i+1;return a[i]};
@@ -38,8 +38,9 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  const NIX=['Nix Neues. Dat is auch ma schön.','Ich guck nur. Lass dich nich stören.','Alles wie gestern. Gut so.','Ich such … meine Brille. Ja. Die auf meiner Nase.','Wollt nur sehen, ob die Sonne bei dir auch scheint. Tut se.'];
  const WINTER=['Alles zugeschneit. Da kannste nix falsch machen.','Friert’s dir im Kotten? Nein? Ich frag für ’n Freund. An der Nordsee.'];
  const RUFEN=['Ich komm ja schon! Wo brennt’s?','Dat hört man bis in meine Badewanne!','Ja, ja. Die Glocke geht noch. Leider.','Ich war eh grad am Zaun. Zufällig.'];
- const GENUCH=['Schon wieder! Ich hab die Suppe auf ’m Herd. Mach erst dat, wat ich gesacht hab.','Dreimal in einer Stunde. Dein Opa hat dat Ding damals abgeschraubt, und getz weiß ich wieder, warum.'];
- const KATZE=['Hier bist du! Komm, zu Hause gibt et auch Futter. Dat gleiche. Nur beleidigter serviert.','Dreizehn Jahre füttere ich die. Und wo sitzt se? Bei dir.','Se sacht, bei dir is et wärmer. Hat se nich gesacht. Aber geguckt.','Na los, Mimi. Wir gehen. … Mimi. Wir gehen!'];
+ const DA=['So. Da bin ich. Wat gibt et?','Da bin ich. Wo brennt’s?','So, getz lass mich ma gucken.','Bin ja schon da. Dat Knie wollt erst nich.'];
+ const NEIN=['Getz nich! Ich hab die Suppe auf ’m Herd!','Später! Die Katze sitzt auf mir, da steh ich nich auf!','Geht nich! Meine Frau hat grad gewischt!','Nachher! Ich hab beide Hände voll Kleister!','Eine Stunde noch! Et läuft Fußball!'];
+ const GENUCH=['Ich hab dat gehört! Dat ganze Dorf hat dat gehört!','Dein Opa hat dat Ding damals abgeschraubt, und getz weiß ich wieder, warum.'];
  // Opa hat sich vor elf Jahren alles Mögliche „für ’n Nachmittag“ geliehen
  const ZEUG=[['eine Wasserwaage','Meine Wasserwaage! Die hat sich dein Opa geliehen. Für ’n Nachmittag. Vor elf Jahren.','Und seitdem hängt bei Ihnen alles schief?','Seitdem sacht meine Frau, ich wär schuld.'],['eine Rohrzange','Ach! Meine Rohrzange! Ich hab damals ’n Suchzettel an die Kirche gehängt.','Und Opa?','Der hat den Zettel gelesen und gesacht: „Schlimm, so wat.“'],['einen Kuhfuß','Mein Kuhfuß! Den hab ich deinem Opa nie geliehen. Den hat er sich genommen.','Er lässt sicher schön grüßen.','Ich ruf ihn heute Abend an. Der soll Zinsen zahlen. In Fischbrötchen.']];
 
@@ -57,7 +58,6 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
   if(S.energy<12)return['Du siehst müde aus. Ab neun kannste schlafen, oder du backst dir wat Ordentliches.',O.find(o=>o.id==='haus')];
   const au=P.ausbau();if(au)return[P.name(au)+' könntest du ausbauen. Dat lohnt sich immer.',au];
   return[einer('ruhe',['Nix. Läuft doch. Setz dich hin und guck den Hühnern zu.','Weißte wat? Mach ma Pause. Dat is auch Arbeit.','Geh angeln. Da störste keinen. Und mich auch nich.']),null]}
- const oft=n=>n===1?'einmal':n>12?n+'-mal':zahl(n)+'mal';
  const zahl=(n,g)=>{const w=['null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][n]||String(n);return g?w[0].toUpperCase()+w.slice(1):w};
 
  /* ---------- WAS IST NEU SEIT GESTERN ---------- */
@@ -69,52 +69,40 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  const satz=([o,auf,w])=>{if(auf)return MEHR[o.type]?einer('m_'+o.type,MEHR[o.type]):einer('m',MEHR.sonst);return w===1?einer('deko',NEU.deko):NEU[o.type]?einer('n_'+o.type,NEU[o.type]):einer('sonst',NEU.sonst)};
 
  /* ---------- TAKT ----------  einmal je Spielschritt, aufgerufen aus game.js */
- const ruhig=()=>!!P.ruhig(),H_=t=>'heinz',sag=(a,b)=>a==='opa_tel'?{who:a,name:'Opa am Telefon',text:b}:({who:a,text:b});
+ const ruhig=()=>!!P.ruhig(),sag=(a,b)=>({who:a,text:b});
  const abst=lv=>lv<6?1:lv<12?3:6;   // so viele Tage liegen mindestens zwischen zwei Besuchen
- function takt(t){if(!an())return;const S=P.S(),h=st();if(S.tut)return;const T=CORE.time(t),tag=T.dayIndex;if(!h.s)merk();if(!h.wo)h.wo=woche();
-  if(GAME.probe&&!h.gl){if((S.lv>2||S.lv===2&&P.xp()>.55)&&T.h>8&&T.h<20&&ruhig())glocke();return}
+ function takt(t){if(!an())return;const S=P.S(),h=st();if(S.tut)return;const T=CORE.time(t),tag=T.dayIndex;if(!h.s)merk();
+  if(GAME.probe&&!h.gl){if((S.lv>2||S.lv===2&&P.xp()>.55)&&T.h>8&&T.h<20&&ruhig()&&P.frei())glocke();return}
   if(L.length&&P.frei()){const q=L.shift();if(P.objs().includes(q[1]))P.hin(q[0],q[1],q[2]||'Is grad zufällig in der Gegend')}
-  if(KA)kaTakt(t,T);
-  if(h.w>h.wd&&h.gl&&T.h>7&&T.h<19&&ruhig()&&t>wL+90000){wL=t;if(h.w>h.wd){werkzeug();return}}
-  if(T.dayIndex%7===0&&h.ruf!==tag&&tag>21&&(T.h>=16.5&&T.h<17.7||T.h>=18.6&&T.h<21)&&ruhig()&&S.lv>=2){h.ruf=tag;anruf();return}
-  if(S.lv<3&&GAME.probe||tag%7===0||h.tag===tag||L.length||KA||T.h<7||T.h>=9.2||!ruhig()||!P.frei())return;
+  if(h.w>h.wd&&h.gl&&T.h>7&&T.h<19&&ruhig()&&t>wL+90000&&P.frei()){wL=t;werkzeug();return}
+  if(S.lv<3&&GAME.probe||tag%7===0||h.tag===tag||L.length||T.h<7||T.h>=9.2||!ruhig()||!P.frei())return;
   const w=CORE.weather(tag);if(['regen','gewitter','hagel'].includes(w))return;   // bei dem Wetter bleibt er mit seinem Knie zu Hause
-  const N=neues().filter(q=>S.lv<12||q[2]>=3),d=tag-h.tag;if(!(N.length?d>=abst(S.lv):d>=(S.lv<6?3:S.lv<12?7:12))){if(tag-h.kz>=6+(tag*7%5)&&S.lv>=4&&h.n>2)katzeHer();return}
+  const N=neues().filter(q=>S.lv<12||q[2]>=3),d=tag-h.tag;if(!(N.length?d>=abst(S.lv):d>=(S.lv<6?3:S.lv<12?7:12)))return;
   kontrolle(N,tag)}
  function kontrolle(N,tag){const h=st();h.tag=tag;h.n++;
-  if(h.n===1&&N.length&&!GAME.admin){const o=N[0][0];merk();P.dialog({ort:o.id,lines:[sag('heinz','Moin! Ich war grad zufällig in der Gegend.'),sag('du','Du wohnst nebenan.'),{...sag('heinz','Sach ich doch. Zufällig. '+satz(N[0])),mood:'froh'},sag('du','Schreibst du das gerade auf?'),{...sag('heinz','Einkaufszettel.'),mood:'lacht'}]});P.dirty();return}
+  if(h.n===1&&N.length&&!GAME.admin){const o=N[0][0],was=satz(N[0]);merk();P.dirty();P.komm(()=>P.dialog({ort:o.id,lines:[sag('heinz','Moin! Ich war grad zufällig in der Gegend.'),sag('du','Du wohnst nebenan.'),{...sag('heinz','Sach ich doch. Zufällig. '+was),mood:'froh'},sag('du','Schreibst du das gerade auf?'),{...sag('heinz','Einkaufszettel.'),mood:'lacht'}]}),'Is grad zufällig in der Gegend');return}
   const O=P.objs(),R=N.slice(0,2).map(q=>[satz(q),q[0]]);
   if(!R.length){const r=rat(),win=CORE.time().season==='winter';if(r[1]&&(r[1].area||'hof')==='hof'&&r[1].state==='ok'&&Math.random()<.6)R.push(r);else{const o=O.filter(q=>guck(q)&&q.type!=='feld')[0]||O.find(guck);if(o)R.push([win&&Math.random()<.5?einer('winter',WINTER):einer('nix',NIX),o])}}
   merk();L=R;P.dirty()}
 
  /* ---------- GLOCKE ---------- */
  const GX=-1.9,GZ=31.2;
- function glocke(){const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty();
-  P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir.'),{...sag('heinz','Leider.'),mood:'lacht'},sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})}
+ function glocke(){P.komm(()=>{const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty();
+  P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir, und wenn ich Zeit hab, komm ich rüber.'),{...sag('heinz','Leider.'),mood:'lacht'},sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})},'Hängt die Glocke ans Tor')}
  function tipp(){if(!an()||!st().gl)return;const S=P.S(),t=CORE.now();if(t<laeut+1500)return;dr=1;uhr=0;LIFE.play('hofglocke');
-  if(S.tut)return;if(t>wL2+60000){wL2=t;nr=0}laeut=t;nr++;const g=nr>3,r=rat();setTimeout(()=>{if(!P||!ruhig())return;P.dialog({lines:g?[sag('heinz',einer('genug',GENUCH))]:[sag('heinz',einer('ruf',RUFEN)),{...sag('heinz',r[0]),mood:'froh'}],ort:!g&&r[1]?r[1].id:undefined})},900)}
+  if(S.tut)return;if(t>wL2+60000){wL2=t;nr=0}laeut=t;nr++;const h=st(),nein=zwang?'':keineZeit(CORE.time(t)),genuch=nr>3;zwang=0;h.lt=1;P.dirty();
+  setTimeout(()=>{if(!P||!an())return;const w=P.tut_();if(w){P.toast(genuch?'Heinz ruft: „'+einer('genug',GENUCH)+'“':w==='kiste'?'Heinz holt gerade seine Kiste ab.':'Heinz ist schon unterwegs.','i-reden');return}
+   if(nein){P.toast(nein,'i-reden');return}P.toast('Heinz ruft: „'+einer('ruf',RUFEN)+'“','i-reden');
+   P.komm(()=>{const r=rat();P.dialog({lines:genuch?[sag('heinz',einer('genug',GENUCH))]:[sag('heinz',einer('da',DA)),{...sag('heinz',r[0]),mood:'froh'}],ort:!genuch&&r[1]?r[1].id:undefined})},'Kommt, weil du geläutet hast',rat()[0])},900)}
+ // Hat er Zeit? Nachts, im Dorf und bei Unwetter nicht, und auch sonst hat er alle paar Stunden gerade etwas vor. Beim ersten Läuten kommt er immer
+ function keineZeit(T){const h=st();if(T.h<6.5||T.h>=21)return'Bei Heinz ist alles dunkel. Er schläft schon.';if(P.wo()!=='hof')return'Keine Antwort. Heinz ist gerade im Dorf.';if(/gewitter|hagel/.test(CORE.weather(T.dayIndex,T.h)))return'Bei dem Wetter geht Heinz nicht vor die Tür.';
+  return h.lt&&(T.dayIndex*5+Math.floor(T.h/2)*3)%4===1?'Heinz ruft: „'+einer('nein',NEIN)+'“':''}
  let wL2=0;
 
  /* ---------- WERKZEUG ---------- */
  const FUND=/^(schrott|schuppen|stammgross|stamm|zaun|totgross)$/;
  function fund(art){if(!an()||GAME.admin&&!zwang)return;const h=st();if(h.w>=3||!zwang&&(h.w>h.wd||!FUND.test(art)||art!=='schrott'&&art!=='schuppen'&&Math.random()>.12))return;const z=ZEUG[h.w];h.w++;wL=CORE.now()-60000;P.toast('Da lag noch '+z[0]+' drunter. Auf dem Griff steht: HEINZ.','i-hammer');P.dirty()}
- function werkzeug(){const h=st(),z=ZEUG[h.wd++];P.dirty();P.dialog({lines:[{...sag('heinz',z[1]),mood:'froh'},sag('du',z[2]),{...sag('heinz',z[3]),mood:'lacht'},...(h.wd===1?[sag('heinz','Finderlohn. Und sach deinem Opa nix, dat mach ich selber.')]:[])]});P.lohn(15)}
-
- /* ---------- KATZE ----------  Sie sitzt bei dir, Heinz holt sie ab */
- function katzeHer(){const O=P.objs().filter(o=>guck(o)&&/^(haus|ofen|huehner|stand|futtermuehle|brunnen|d_heu|d_bank|hundehuette)$/.test(o.type==='deko'?o.key:o.type));for(let n=0;n<14&&O.length;n++){const o=O[mo('k',O)],w=(o.w||2)/2+1,d=(o.d||2)/2+.9,x=o.x+(Math.random()<.5?-1:1)*w*(.3+Math.random()*.7),z=o.z+d;if(z<32&&P.raw(x,z)===0&&P.raw(x-.9,z+.3)===0){st().kz=CORE.time().dayIndex;KA={x,z,t:0,ph:'sitzt',o};P.dirty();return true}}return false}
- function kaTakt(t,T){if(!KA.t)KA.t=t;if(KA.ph==='sitzt'){if((T.h>=8.6||zwang)&&t>KA.t+45000&&P.frei()&&P.S()&&!L.length){KA.ph='holt';KA.bis=t+180000;P.hinXZ(einer('katze',KATZE),KA.o,KA.x-1.15,KA.z+.35,KA.x,KA.z,'Sucht seine Katze')}else if(T.h>19){KA=null}}
-  else if(P.frei()||t>KA.bis){KA.ph='folgt';KA=null;zwang=0}}
- const katzeOrt=()=>KA&&KA.ph!=='folgt'?KA:null;
-
- /* ---------- SONNTAGSANRUF ----------  Heinz hat vorher mit Opa telefoniert, darum weiß der schon alles */
- const woche=()=>{const c=P.S().stats;return{ernte:c.ernte||0,auftrag:c.auftrag||0,backen:c.backen||0,fisch:c.fisch||0,gebaut:(c.gebaut||0)+(c.repariert||0)+(c.ausbau||0),geraeumt:c.geraeumt||0}};
- function rueckblick(){const a=st().wo||woche(),b=woche(),d={},R=[];for(const k in b)d[k]=b[k]-(a[k]||0);const z=(n,e,m)=>n===1?e:zahl(n)+' '+m;
-  if(d.auftrag>0)R.push(z(d.auftrag,'einen Zettel','Zettel')+' abgearbeitet');if(d.ernte>0)R.push(oft(d.ernte)+' geerntet');if(d.backen>0)R.push(oft(d.backen)+' gebacken');if(d.gebaut>0)R.push(z(d.gebaut,'eine Sache','Sachen')+' gebaut');if(d.fisch>0)R.push(z(d.fisch,'einen Fisch','Fische')+' gefangen');if(d.geraeumt>4&&R.length<3)R.push(zahl(d.geraeumt)+' Stellen aufgeräumt');
-  return{d,R:R.slice(0,3)}}
- function anruf(){const h=st(),{d,R}=rueckblick(),erst=!h.an1;h.an1=1;h.wo=woche();P.dirty();const t=R.length>1?R.slice(0,-1).join(', ')+' und '+R[R.length-1]:R[0],spruch=einer('opa',[
-   ['Woher weißt du das denn?','Ich hab da so meine Quellen. Der steht meistens am Zaun.'],['Hat Heinz wieder angerufen?','Der Heinz? Nie. Der ruft nur jeden Sonntag nie an.'],['Du könntest auch mal selbst gucken kommen.','Könnt ich. Aber dann hätt der Heinz ja nix mehr zu tun.'],['Schreibt der eigentlich mit?','Einkaufszettel, sacht er.'],['Und, bist du zufrieden?','Ich sach ma so: Ich hab schon Schlimmeres nich gesehen.'],['Isst du auch genug, Opa?','Dat fragt sonst Oma. Aber ja. Fisch. Immer Fisch.']]);
-  P.dialog({lines:[sag('erzaehler',erst?'Sonntagabend. Das Telefon klingelt.':'Sonntag. Das Telefon klingelt, pünktlich wie immer.'),sag('opa_tel',R.length?'Na? Diese Woche haste '+t+', hab ich gehört.':'Na? Ruhige Woche, hab ich gehört. Dat muss auch ma sein.'),sag('du',spruch[0]),{...sag('opa_tel',spruch[1]),mood:'lacht'},...(d.auftrag>=8||d.ernte>=40?[sag('opa_tel','Dat war ’ne gute Woche. Ich hab dem Heinz gesacht, er soll dir wat rüberbringen.')]:[])]});
-  if(d.auftrag>=8||d.ernte>=40)P.lohn(40+P.S().lv*6)}
+ function werkzeug(){P.komm(()=>{const h=st(),z=ZEUG[h.wd++];if(!z)return;P.dirty();P.dialog({lines:[{...sag('heinz',z[1]),mood:'froh'},sag('du',z[2]),{...sag('heinz',z[3]),mood:'lacht'},...(h.wd===1?[sag('heinz','Finderlohn. Und sach deinem Opa nix, dat mach ich selber.')]:[])]});P.lohn(15)},'Vermisst sein Werkzeug')}
 
  /* ---------- GLOCKE AM TOR: BILD ----------  zwei Eichenpfosten mit kleinem Dach, darunter Heinz’ Messingglocke mit Seil */
  let K=null;const RING=[];
@@ -133,5 +121,5 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
   g.add(fest,gl,kl);const h=new THREE.Mesh(new THREE.BoxGeometry(2,2.7,1.5));h.material.visible=false;h.position.y=1.3;g.add(h);K.W.scene.add(g);K.W.addPickable(h,'glocke');G={g,gl,kl,h,m:[fest,gl,kl],sea:K.SEA}}
  function update(dt,area){if(!K||!an()||!K.W.addPickable)return;const da=area==='hof'&&!!st().gl;if(!da){if(G)G.g.visible=false;if(G)G.h.position.y=-60;return}bild();G.g.visible=true;G.h.position.y=1.3;
   if(dr>.004){uhr+=dt;dr*=Math.exp(-.95*dt);const s=Math.sin(uhr*6.4);G.gl.rotation.x=.62*dr*s;G.kl.rotation.x=.62*dr*s+.4*dr*Math.sin(uhr*6.4+1.3);if(TUN._k)try{TUN._k().K.wach(60)}catch(e){}}else if(G.gl.rotation.x){dr=0;G.gl.rotation.x=G.kl.rotation.x=0}}
- const test={kontrolle(){L=[];const N=neues();kontrolle(N.length?N:P.objs().filter(o=>guck(o)&&o.type!=='feld').sort(()=>Math.random()-.5).slice(0,2).map(o=>[o,0,/^d_/.test(o.key||o.type)?1:4]),CORE.time().dayIndex);return'Heinz ist grad zufällig in der Gegend. Er kommt gleich um die Ecke.'},glocke(){st().gl=1;return'Die Glocke hängt unten am Hoftor. Tipp sie an.'},katze(){zwang=1;KA=null;const r=katzeHer();if(r)KA.t=CORE.now()-38000;return r?'Heinz’ Katze sitzt bei dir. Gleich kommt er sie holen.':'Gerade ist kein Platz für die Katze'},werkzeug(){zwang=1;const h=st();if(h.w>=3){h.w=h.wd=0}h.wd=h.w;fund('schrott');zwang=0;wL=0;return''},anruf(){anruf();return''}};
- return{start,spiel,an,takt,tipp,fund,bau,update,katzeOrt,rat,test,ort:[GX,GZ],_dbg:{hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,rueckblick,kontrolle,glocke,anruf,merk,get L(){return L},get KA(){return KA},NEU,MEHR}}})();
+ const test={kontrolle(){L=[];const N=neues();kontrolle(N.length?N:P.objs().filter(o=>guck(o)&&o.type!=='feld').sort(()=>Math.random()-.5).slice(0,2).map(o=>[o,0,/^d_/.test(o.key||o.type)?1:4]),CORE.time().dayIndex);return'Heinz ist grad zufällig in der Gegend. Er kommt gleich um die Ecke.'},glocke(){st().gl=1;zwang=1;laeut=0;try{WORLD.focus(GX,GZ)}catch(e){}tipp();return''},werkzeug(){zwang=1;const h=st();if(h.w>=3){h.w=h.wd=0}h.wd=h.w;fund('schrott');zwang=0;wL=0;return''}};
+ return{start,spiel,an,takt,tipp,fund,bau,update,rat,test,ort:[GX,GZ],_dbg:{hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,kontrolle,glocke,keineZeit,merk,get L(){return L},NEU,MEHR}}})();

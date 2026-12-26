@@ -17,7 +17,7 @@ const CFG={
  avSpeed:3.7,      // Spielfigur m/s
  npcSpeed:1.9,     // Nachbarn m/s
  cell:.5,          // Raster der Wegsuche (m)
- costPath:1,costGrass:1.7,costWall:.45,costTouch:2.2,   // Wegkosten: Pättken, Wiese, Zuschlag 2 Zellen / direkt neben Hindernissen
+ costPath:1,costGrass:1.7,costLeute:4.5,costWall:.45,costTouch:2.2,   // Wegkosten: Pättken, Wiese für dich, Wiese für alle anderen (die bleiben auf den Wegen, Bastian, 26.12.2026), Zuschlag 2 Zellen / direkt neben Hindernissen
  waterY:-.1,bobDist:3.3,   // Wasserhöhe des Bachs (world.js) und Abstand der Pose vor der Figur (m)
  planEvery:2.5,    // Nachbar-Tagesplan alle x s neu abfragen
  blobs:120,zMax:48,ringY:2.3,ring:true,   // ring: 3D-Fortschrittsring über dem Kopf (CHARS.showRing(false), falls die UI selbst einen zeigt)
@@ -530,16 +530,16 @@ function segsOf(area){if(SEGS[area])return SEGS[area];const segs=[];for(const p 
 // Raster (neu) aufbauen; mit vorhandenem G werden dessen Puffer wiederverwendet (keine neuen Objekte beim Neu-Einlesen)
 function buildGrid(area,G0){const t0=performance.now();
  const b=(WORLD.bounds&&WORLD.bounds(area))||LAYOUT.areas[area].bounds,cs=CFG.cell,x0=b[0],z0=b[2],nx=Math.max(4,Math.round((b[1]-b[0])/cs)),nz=Math.max(4,Math.round((b[3]-b[2])/cs)),N=nx*nz;
- const re=G0&&G0.nx===nx&&G0.nz===nz,raw=re?G0.raw:new Uint8Array(N),blk=re?G0.blk:new Uint8Array(N),cost=re?G0.cost:new Float32Array(N),q=cs*.32;
+ const re=G0&&G0.nx===nx&&G0.nz===nz,raw=re?G0.raw:new Uint8Array(N),blk=re?G0.blk:new Uint8Array(N),cost=re?G0.cost:new Float32Array(N),costN=re?G0.costN:new Float32Array(N),q=cs*.32;
  const isB=(x,z)=>{try{return !!WORLD.isBlocked(area,x,z)}catch(e){return false}};
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const x=x0+(i+.5)*cs,z=z0+(j+.5)*cs;raw[j*nx+i]=(isB(x,z)||isB(x-q,z-q)||isB(x+q,z-q)||isB(x-q,z+q)||isB(x+q,z+q))?1:0}
  const segs=segsOf(area);
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const m=j*nx+i;let v=raw[m],near=0;
   if(!v)for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=nx||jj>=nz)continue;if(raw[jj*nx+ii])near=Math.max(near,Math.max(Math.abs(di),Math.abs(dj))<=1?2:1)}
   blk[m]=v;let onP=false;const x=x0+(i+.5)*cs,z=z0+(j+.5)*cs;for(const s of segs)if(segDist(x,z,s[0],s[1],s[2],s[3])<s[4]){onP=true;break}
-  cost[m]=(onP?CFG.costPath:CFG.costGrass)+(near===2?CFG.costTouch:near?CFG.costWall:0)*(onP?.3:1)}
+  const eng=(near===2?CFG.costTouch:near?CFG.costWall:0)*(onP?.3:1);cost[m]=(onP?CFG.costPath:CFG.costGrass)+eng;costN[m]=(onP?CFG.costPath:CFG.costLeute)+eng}
  if(re){G0.ms=Math.round(performance.now()-t0);G0.n=(G0.n||1)+1;return G0}
- const G={area,x0,z0,nx,nz,cs,raw,blk,cost,g:new Float32Array(N),par:new Int32Array(N),seen:new Uint32Array(N),done:new Uint32Array(N),gen:0,heap:new Int32Array(N*8),hk:new Float32Array(N*8),hn:0,n:1};
+ const G={area,x0,z0,nx,nz,cs,raw,blk,cost,costN,g:new Float32Array(N),par:new Int32Array(N),seen:new Uint32Array(N),done:new Uint32Array(N),gen:0,heap:new Int32Array(N*8),hk:new Float32Array(N*8),hn:0,n:1};
  G.ms=Math.round(performance.now()-t0);return G}
 // Nach Kauf/Verschieben/Reparatur: Raster neu einlesen, laufende Wege neu planen, Figuren aus neu belegten Zellen sanft herausschieben
 const GRT={};
@@ -556,7 +556,7 @@ function hpush(G,n,k){let i=G.hn;if(i>=G.heap.length)return;G.hn++;const h=G.hea
 function hpop(G){const h=G.heap,kk=G.hk,top=h[0],n=--G.hn;if(n>0){const ln=h[n],lk=kk[n];let i=0;
  for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&kk[c+1]<kk[c])c++;if(kk[c]>=lk)break;h[i]=h[c];kk[i]=kk[c];i=c}h[i]=ln;kk[i]=lk}return top}
 const hdist=(i,j,ti,tj,cs)=>{const dx=Math.abs(i-ti),dz=Math.abs(j-tj);return cs*(Math.max(dx,dz)+.4142*Math.min(dx,dz))*CFG.costPath};
-function astar(G,s,t){const nx=G.nx,nz=G.nz,blk=G.blk,cost=G.cost,g=G.g,par=G.par,seen=G.seen,done=G.done,cs=G.cs,gen=++G.gen,tx=t%nx,tz=(t/nx)|0;G.hn=0;
+function astar(G,s,t,cost){const nx=G.nx,nz=G.nz,blk=G.blk,g=G.g,par=G.par,seen=G.seen,done=G.done,cs=G.cs,gen=++G.gen,tx=t%nx,tz=(t/nx)|0;G.hn=0;
  g[s]=0;seen[s]=gen;par[s]=-1;hpush(G,s,hdist(s%nx,(s/nx)|0,tx,tz,cs));let best=s,bh=1e9;
  while(G.hn){const n=hpop(G);if(done[n]===gen)continue;done[n]=gen;if(n===t)return t;
   const ni=n%nx,nj=(n/nx)|0,hh=hdist(ni,nj,tx,tz,cs);if(hh<bh){bh=hh;best=n}
@@ -571,13 +571,13 @@ function nearestFree(G,x,z){const nx=G.nx,nz=G.nz,cs=G.cs,ci=clamp(Math.floor((x
    if(ii<0||jj<0||ii>=nx||jj>=nz)continue;const m=jj*nx+ii;if(G.blk[m])continue;const d=(G.x0+(ii+.5)*cs-x)**2+(G.z0+(jj+.5)*cs-z)**2;if(d<bd){bd=d;best=m}}if(best>=0)return best}
  return cj*nx+ci}
 // Kosten der geraden Strecke (−1 = blockiert); raw=true prüft nur echte Hindernisse
-function lineCost(G,ax,az,bx,bz,raw){const d=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(d/(G.cs*.3))),st=d/n,A=raw?G.raw:G.blk;let c=0;
- for(let k=0;k<=n;k++){const t=k/n,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(!inGrid(G,x,z))return -1;const m=cellAt(G,x,z);if(A[m])return -1;if(k)c+=G.cost[m]*st}return c}
+function lineCost(G,ax,az,bx,bz,raw,cost=G.cost){const d=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(d/(G.cs*.3))),st=d/n,A=raw?G.raw:G.blk;let c=0;
+ for(let k=0;k<=n;k++){const t=k/n,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(!inGrid(G,x,z))return -1;const m=cellAt(G,x,z);if(A[m])return -1;if(k)c+=cost[m]*st}return c}
 /* Weg von (sx,sz) nach (gx,gz) in out schreiben (x,z-Paare). exact: Endpunkt auch in blockierter Zelle (Bank). Rückgabe: Punktanzahl. */
-function findPath(area,sx,sz,gx,gz,exact,out){const G=grid(area),nx=G.nx,cs=G.cs,cost=G.cost;
+function findPath(area,sx,sz,gx,gz,exact,out,leute){const G=grid(area),nx=G.nx,cs=G.cs,cost=leute?G.costN:G.cost;
  const sIn=inGrid(G,sx,sz),sc=cellAt(G,sx,sz),sFree=sIn&&!G.blk[sc],s=sFree?sc:nearestFree(G,sx,sz);
  const tIn=inGrid(G,gx,gz),tc=cellAt(G,gx,gz),tFree=tIn&&!G.blk[tc],tRaw=tIn&&!G.raw[tc],t=tFree?tc:nearestFree(G,gx,gz);
- const e=astar(G,s,t);let n=0;for(let c=e;c!==-1&&n<TMP.length;c=G.par[c])TMP[n++]=c;
+ const e=astar(G,s,t,cost);let n=0;for(let c=e;c!==-1&&n<TMP.length;c=G.par[c])TMP[n++]=c;
  let k=0;PX[0]=sx;PX[1]=sz;PC[0]=sIn?cost[sc]:CFG.costGrass;k=1;
  for(let q=n-1;q>=0;q--){const c=TMP[q];if(q===n-1&&sFree&&c===sc)continue;if(k>=PC.length-2)break;PX[k*2]=G.x0+(c%nx+.5)*cs;PX[k*2+1]=G.z0+(((c/nx)|0)+.5)*cs;PC[k]=cost[c];k++}
  let tail=false;
@@ -587,14 +587,14 @@ function findPath(area,sx,sz,gx,gz,exact,out){const G=grid(area),nx=G.nx,cs=G.cs
  // Glätten
  CUM[0]=0;for(let i=1;i<k;i++)CUM[i]=CUM[i-1]+Math.hypot(PX[i*2]-PX[i*2-2],PX[i*2+1]-PX[i*2-1])*.5*(PC[i]+PC[i-1]);
  let m=1,i=0;out[0]=PX[0];out[1]=PX[1];
- while(i<k-1){let j=i+1;while(j+1<k){const lc=lineCost(G,PX[i*2],PX[i*2+1],PX[(j+1)*2],PX[(j+1)*2+1],false);if(lc<0||lc>CUM[j+1]-CUM[i]+.05)break;j++}
+ while(i<k-1){let j=i+1;while(j+1<k){const lc=lineCost(G,PX[i*2],PX[i*2+1],PX[(j+1)*2],PX[(j+1)*2+1],false,cost);if(lc<0||lc>CUM[j+1]-CUM[i]+.05)break;j++}
   if(m*2+1<out.length){out[m*2]=PX[j*2];out[m*2+1]=PX[j*2+1];m++}i=j}
  if(tail&&m*2+1<out.length){out[m*2]=gx;out[m*2+1]=gz;m++}
  return m}
 
 /* ---------- BEWEGUNG ---------- */
 function mkMover(area,x,z,vmax){return{area,x,z,yaw:0,tyaw:0,v:0,vmax,path:new Float32Array(1024),pn:0,pi:0,moving:false,dist:0}}
-function moverGo(m,x,z,exact){m.gx=x;m.gz=z;m.gex=!!exact;m.line=false;m.pn=m===(AV.H&&AV.H.m)&&TUN.weg(m,x,z)||findPath(m.area,m.x,m.z,x,z,exact,m.path);m.pi=1;m.moving=m.pn>1&&Math.hypot(m.path[m.pn*2-2]-m.x,m.path[m.pn*2-1]-m.z)>.03;return m.moving}
+function moverGo(m,x,z,exact){m.gx=x;m.gz=z;m.gex=!!exact;m.line=false;m.pn=m===(AV.H&&AV.H.m)&&TUN.weg(m,x,z)||findPath(m.area,m.x,m.z,x,z,exact,m.path,m.leute);m.pi=1;m.moving=m.pn>1&&Math.hypot(m.path[m.pn*2-2]-m.x,m.path[m.pn*2-1]-m.z)>.03;return m.moving}
 function moverLine(m,x,z){m.line=true;m.path[0]=m.x;m.path[1]=m.z;m.path[2]=x;m.path[3]=z;m.pn=2;m.pi=1;m.moving=true}
 function moverStep(m,dt){if(!m.moving){m.v=damp(m.v,0,12,dt);return false}
  let tx=m.path[m.pi*2],tz=m.path[m.pi*2+1],dx=tx-m.x,dz=tz-m.z,d=Math.hypot(dx,dz);
@@ -1107,11 +1107,11 @@ const GS={L:[],wer:null,an:false};
 const trocken=(x,z)=>{try{return!WORLD.hindernisse().some(id=>{const h=WORLD.hindernis(id);return h&&Math.hypot(h.x-x,h.z-z)<(h.r||.8)+.35})}catch(e){return true}};
 const freiHier=(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)&&!G.blk[cellAt(G,x,z)]&&trocken(x,z)};
 function holeHer(N,x,z,weit){const m=N.H.m,A=AV.H.m;N.gast={x,z};N.hold=0;N.wave=0;N.away=false;
- if(N.mode==='gone'||m.area!==A.area||Math.hypot(m.x-x,m.z-z)>weit){m.area=A.area;let q=null;const s=Math.sign(x-A.x)||1;for(const r of N.fern?[12,10.5,9,7,5.5,4,2.5]:[7,5.5,4,2.5])for(const w of N.fern?[-1.2,-1,-.8,1,.6,0]:[0,.5,-.5,1,-1]){const u=x+s*Math.cos(w)*r,v=z+Math.sin(w)*r;if(!q&&freiHier(A.area,u,v)&&lineCost(grid(A.area),u,v,x,z,true)>=0)q=[u,v]}q=q||[x,z];m.x=q[0];m.z=q[1];npcShow(N,true)}
+ if(N.mode==='gone'||m.area!==A.area||Math.hypot(m.x-x,m.z-z)>weit){m.area=A.area;let q=null;const s=Math.sign(x-A.x)||1;for(const r of N.fern?[12,10.5,9,7,5.5,4,2.5]:[9.5,8.5,7,5.5,4,2.5])for(const w of N.fern?[-1.2,-1,-.8,1,.6,0]:[0,.5,-.5,1,-1]){const u=x+s*Math.cos(w)*r,v=z+Math.sin(w)*r;if(!q&&freiHier(A.area,u,v)&&lineCost(grid(A.area),u,v,x,z,true)>=0)q=[u,v]}q=q||[x,z];m.x=q[0];m.z=q[1];npcShow(N,false);N.erst=.7}   // kommt erst ins Bild gelaufen, wenn die Kamera nah dran ist. Niemand taucht vor deinen Augen auf
  N.mode='idle';N.v0=N.v0||m.vmax;m.vmax=BESUCH.istGast(N.id)?2.1:3.3;moverGo(m,x,z,false)}
 // Besuch: hinstellen, hingehen lassen, verschwinden (Ablauf: besuch.js). genau = ohne freien Platz zu suchen
 function gast(id,x,z,von,genau){const N=NPCID[id];if(!N)return;const m=N.H.m,O=NPCID[id==='opa'?'oma':'opa'];let b=genau?[x,z]:null;for(const r of[0,.7,1.4,2.1,3])for(let w=0;w<(r?8:1);w++){const u=x+Math.cos(w*PI/4)*r,v=z+Math.sin(w*PI/4)*r;if(!b&&freiHier('hof',u,v)&&!(O&&O.gast&&Math.hypot(O.gast.x-u,O.gast.z-v)<1.2))b=[u,v]}b=b||[x,z];
- N.gast={x:b[0],z:b[1]};N.bleibt=true;N.hold=0;N.away=false;if(von||N.mode==='gone'||m.area!=='hof'){const p=von||b;m.area='hof';m.x=p[0];m.z=p[1];m.v=0;npcShow(N,true)}N.mode='idle';N.v0=N.v0||m.vmax;m.vmax=1.9;moverGo(m,b[0],b[1],false)}
+ N.gast={x:b[0],z:b[1]};N.erst=0;N.bleibt=true;N.hold=0;N.away=false;if(von||N.mode==='gone'||m.area!=='hof'){const p=von||b;m.area='hof';m.x=p[0];m.z=p[1];m.v=0;npcShow(N,true)}N.mode='idle';N.v0=N.v0||m.vmax;m.vmax=1.9;moverGo(m,b[0],b[1],false)}
 const gastHier=id=>{const N=NPCID[id];return N&&N.gast&&N.mode!=='gone'?[N.H.m.x,N.H.m.z]:null},gastDa=id=>{const N=NPCID[id];return!!(N&&N.gast&&!N.H.m.moving)},gastFort=id=>{const N=NPCID[id];if(!N)return;N.gast=null;N.bleibt=false;npcVanish(N)};
 function gespraech(ids,mitZ){if(!ids){GS.an=false;GS.wer=null;for(const X of ZL.L)if(X.da&&X.mode==='gast'){X.mode='winken';X.t=0;X.H.m.moving=false}for(const N of GS.L)if(!N.bleibt)gastWeg(N);GS.L.length=0;return}
  if(ids.includes('heinz'))heinzFrei();const A=AV.H.m,Y=WORLD.camAngles().yaw*PI/180,rx=Math.cos(Y),rz=-Math.sin(Y),vx=Math.sin(Y),vz=Math.cos(Y);GS.an=true;AV.idleT=0;if(A.moving&&!AV.res){A.moving=false;A.v=0}
@@ -1121,14 +1121,14 @@ function gespraech(ids,mitZ){if(!ids){GS.an=false;GS.wer=null;for(const X of ZL.
   let b=null,bs=1e9;for(const s of[1,-1])for(const r of neu.length>2?[1.9,2.2,1.6,2.6,3.1,3.6]:[1.9,2.2,1.6,2.6])for(const k of[0,.35,-.35,.7,1.05,-.7]){const x=A.x+(rx*Math.cos(k)*s+vx*Math.sin(k))*r,z=A.z+(rz*Math.cos(k)*s+vz*Math.sin(k))*r;
    if(!freiHier(A.area,x,z)||GS.L.some(O=>Math.hypot(O.gast.x-x,O.gast.z-z)<1.5)||lineCost(grid(A.area),A.x,A.z,x,z,true)<0)continue;const m=N.H.m,w=Math.abs(r-1.9)*2+Math.abs(k)*1.6+(m.area===A.area&&N.mode!=='gone'?Math.min(12,Math.hypot(m.x-x,m.z-z))*.12:0)+(hx!=null&&Math.abs((x-A.x)*rx+(z-A.z)*rz-hx)<1.3?6:0)+(GS.L.some(O=>Math.abs((x-O.gast.x)*rx+(z-O.gast.z)*rz)<1.15)?5:0);if(w<bs){bs=w;b=[x,z]}}
   if(!b)b=[A.x+rx*1.8,A.z+rz*1.8];GS.L.push(N);holeHer(N,b[0],b[1],9)}if(mitZ)zlGast()}
-function gastWeg(N){if(!N.gast)return;N.gast=null;N.bleibt=false;N.H.lookAt=null;if(N.v0){N.H.m.vmax=N.v0;N.v0=0}N.px=1e9;N.planT=0;N.mode='idle'}
+function gastWeg(N){if(!N.gast)return;if(N.erst>0){N.erst=0;npcShow(N,true)}N.gast=null;N.bleibt=false;N.H.lookAt=null;if(N.v0){N.H.m.vmax=N.v0;N.v0=0}N.px=1e9;N.planT=0;N.mode='idle'}
 function begleite(id,ort){const N=NPCID[id];if(!N)return;if(N.weg){N.bleibt=!!ort;return}if(!ort){N.bleibt=false;if(!GS.an)gastWeg(N);return}N.bleibt=true;if(GS.an&&GS.L.includes(N))return;let b=null;const[x0,z0,w]=ort;for(const r of[0,.7,1.4])for(const s of[1,-1])for(const k of[0,.5,-.5,1,-1]){const x=x0+s*((w||0)/2+1.5+r),z=z0+k*1.6;if(!b&&freiHier('hof',x,z)&&Math.hypot(x-AV.H.m.x,z-AV.H.m.z)>1.5)b=[x,z]}if(b&&AV.H.m.area==='hof')holeHer(N,b[0],b[1],26)}
 // Sind alle da? Dann beginnt das Gespräch
 const allesDa=()=>GS.L.every(N=>!N.H.m.moving||Math.hypot(N.H.m.x-N.gast.x,N.H.m.z-N.gast.z)<1.2)&&!ZL.L.some(X=>X.da&&X.mode==='gast'&&X.H.m.moving);
 function kopfOrt(id,v){const H=id==='du'?AV.H:NPCID[id]?NPCID[id].H:id==='zimmerer'&&ZL.L[0]&&ZL.L[0].da?ZL.L[0].H:null;if(!H||!H.grp.visible||H.m.area!==AV.H.m.area)return null;return v.set(H.m.x,H.gy+1.74*H.s,H.m.z)}
 // Blick zum anderen, dabei ein Stück zur Kamera gedreht, damit man beide Gesichter sieht
 function zugewandt(m,x,z){const c=WORLD.camera.position,d=Math.atan2(x-m.x,z-m.z);return GS.an?d+clamp(wrapA(Math.atan2(c.x-m.x,c.z-m.z)-d),-.62,.62):d}
-function gastSchritt(N,dt){const H=N.H,m=H.m,A=AV.H.m;H.act=null;H.lookAt=null;moverStep(m,dt);sidestep(m,dt);abstand(m,dt);
+function gastSchritt(N,dt){const H=N.H,m=H.m,A=AV.H.m;if(N.erst>0){N.erst-=dt;if(N.erst>0)return;npcShow(N,true)}H.act=null;H.lookAt=null;moverStep(m,dt);sidestep(m,dt);abstand(m,dt);
  if(!m.moving){m.tyaw=zugewandt(m,A.x,A.z);if(GS.an){H.lookAt=0;if(GS.wer===N.id)H.act='plaudern';if(N.id==='heinz'&&GS.gabel===2)H.act='drohen'}}
  if(N.id==='heinz')setProps(H,GS.gabel?['forke']:null);
  m.yaw=dampA(m.yaw,m.tyaw,m.moving?10:7,dt);if(HAGEL.an()&&!m.moving&&!H.act)H.act='schutz';poseHuman(H,dt);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
@@ -1600,7 +1600,7 @@ function init(){try{
  list.forEach((id,idx)=>{const H=mkHuman(id,id==='heinz'?['forke']:[]),n=(DATA.npcs||[]).find(x=>x.id===id)||{};const home=LAYOUT.spots[n.home]||{x:idx%2?-40:40};
   const zyl=(r,h)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),MAT.hit);q.position.y=h/2;H.grp.add(q);return q},hit=zyl(.75,2.1);try{WORLD.addPickable(hit,'npc:'+id,zyl(1,2.6))}catch(e){}   // im engen Zylinder zählt der echte Körper (world.js koerper); der weite zählt nur, wenn dort sonst nichts zu treffen ist
   const N={id,pid:'npc:'+id,idx,H,hit,chk:0,away:false,then:'idle',tarea:'hof',exact:false,camLook:false,mode:'gone',tx:0,tz:0,px:1e9,pz:1e9,parea:'',tact:null,faceYaw:null,planT:rr(.5,2),hold:0,holdYaw:0,wave:0,talk:0,homeX:edgeX(home.x<0?-1:1)+(home.x<0?-5:5),plan:null};
-  H.grp.visible=false;hit.visible=false;NPCS.push(N);NPCID[id]=N;
+  H.grp.visible=false;hit.visible=false;H.m.leute=true;NPCS.push(N);NPCID[id]=N;
   let p=null;try{p=GAME.npcPlan(id,CORE.time())}catch(e){}if(p)applyPlan(N,p,true)});
  // Reisende
  [['wanderer',0,1,-18,1.25],['frau',0,-1,24,1.1],['radler1',1,1,-46,4.3],['radler2',1,-1,40,3.4]].forEach(([k,bike,dir,x,v],i)=>{
@@ -1666,7 +1666,7 @@ function debug(){const m=AV.H.m,pts=[];for(let i=0;i<m.pn;i++)pts.push([+m.path[
   npcs:NPCS.map(N=>({id:N.id,mode:N.mode,act:N.H.act,x:+N.H.m.x.toFixed(1),z:+N.H.m.z.toFixed(1)})),dog:DOG.state,
   pens:PENS.map(P=>({id:P.id,kind:P.kind,n:P.n,piglets:P.np,asleep:P.asleep,area:[+P.info.x0.toFixed(1),+P.info.x1.toFixed(1),+P.info.z0.toFixed(1),+P.info.z1.toFixed(1)],
    A:P.A.slice(0,P.n+P.np).map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.mode||'',+(a.lie||a.sit||a.side||0).toFixed(2),+(a.mud||0).toFixed(2)])}))}}
-const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
+const _TP=new Float32Array(1024);function testPath(area,sx,sz,gx,gz,exact,leute){const n=findPath(area,sx,sz,gx,gz,!!exact,_TP,leute),r=[];for(let i=0;i<n;i++)r.push([+_TP[i*2].toFixed(2),+_TP[i*2+1].toFixed(2)]);return r}
 function blockedAt(area,x,z){const G=grid(area);if(!inGrid(G,x,z))return null;const c=cellAt(G,x,z);return{raw:G.raw[c],blk:G.blk[c],cost:G.cost[c]}}
 // Steht gerade jemand auf der Fläche, auf die etwas gebaut oder geschoben werden soll? Wer länger im Weg steht, geht von allein zur Seite
 const WG={k:'',t:0};

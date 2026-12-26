@@ -86,11 +86,11 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   S1.played=true;S1.lv=4;S1.coins=55;E1.GAME.save();const E2=boot(st);await E2.GAME.init(null,'normal');ok(E2.GAME.wild&&E2.GAME.S.lv===4&&E2.GAME.S.coins===55,'danach bleibt der neue Hof, wie er ist');
   const voll=boot({...makeStore(),getItem:k=>k==='hof2-spielstand'?JSON.stringify({...S1,wild:null,lv:8}):null,setItem:()=>{throw new Error('voll')}});await voll.GAME.init(null,'normal');ok(voll.GAME.wild&&voll.GAME.S.lv===1,'Speicher voll: startet trotzdem')}
 
- // Heinz guckt nach dem Rechten (heinz.js): Glocke am Ende von Level 2, dann Besuch, wenn etwas neu ist, sonntags der Anruf
- {const E=boot(makeStore());await E.GAME.init(null,'probe');const G=E.GAME,s=G.S,W=E.WORLD,D=[];W.area='hof';W.hindernisse=W.hindernisse||(()=>[]);s.tut=null;for(const q of E.STORY.scenes)s.story.seen[q.id]=1;s.story.task=null;s.bus=1;s.visit=null;E.CORE.on('dialog',d=>D.push(d.lines.map(l=>l.text||l).join(' ')));
-  const stunde=h=>{const t=E.CORE.time();E.CORE.offset+=((h-t.h+24)%24)*60000;s.story.q=[];s.orders.forEach((_,i)=>{s.orders[i]=null});G.update(.6)};
+ // Heinz guckt nach dem Rechten (heinz.js): Glocke am Ende von Level 2, dann Besuch, wenn etwas neu ist, kein Anruf am Sonntag
+ {const E=boot(makeStore());await E.GAME.init(null,'probe');const G=E.GAME,s=G.S,W=E.WORLD,D=[];W.area='hof';W.hindernisse=W.hindernisse||(()=>[]);E.CHARS.npcPos=id=>id==='heinz'?{area:'hof',x:E.CHARS.x+1,z:E.CHARS.z}:null;s.tut=null;for(const q of E.STORY.scenes)s.story.seen[q.id]=1;s.story.task=null;s.bus=1;s.visit=null;E.CORE.on('dialog',d=>D.push(d.lines.map(l=>l.text||l).join(' ')));
+  const stunde=h=>{const t=E.CORE.time();E.CORE.offset+=((h-t.h+24)%24)*60000;s.story.q=[];s.orders.forEach((_,i)=>{s.orders[i]=null});G.update(.6);G.update(.6)};
   G.dev.setLevel(2);s.xp=0;stunde(10);const vor=D.length;G.dev.setLevel(3);stunde(11);ok(!vor&&s.hz.gl===1&&D.some(x=>/Dann läute/.test(x)),'Heinz: Glocke hängt erst am Ende von Level 2');
   s.coins=9999;s.inv={holz:40,stein:20};buyAt(E,'huehner');G.update(.6);D.length=0;let da=0,ruf=0,bes=0;for(let i=0;i<10*24;i++){const t=E.CORE.time();stunde((Math.floor(t.h)+1.2)%24);while(D.length){const x=D.shift();if(/Sach ich doch/.test(x))da=1;if(/Telefon klingelt/.test(x))ruf++}bes=s.hz.n}
-  ok(da&&bes>=1&&bes<=4,'Heinz: Kontrollgang beim neuen Hühnerhof, in zehn Tagen '+bes+' Besuche');ok(ruf===1||ruf===2,'Heinz: Opa ruft sonntags an ('+ruf+'-mal in zehn Tagen)');
+  ok(da&&bes>=1&&bes<=4,'Heinz: Kontrollgang beim neuen Hühnerhof, in zehn Tagen '+bes+' Besuche');ok(!ruf,'Heinz: Opa ruft sonntags nicht mehr an');
   s.hz.w=0;s.hz.wd=0;E.HEINZ.fund('schrott');const w=s.hz.w;stunde(10);stunde(12);ok(w===1&&s.hz.wd===1&&D.some(x=>/Wasserwaage/.test(x)),'Heinz: bekommt seine Wasserwaage zurück')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
