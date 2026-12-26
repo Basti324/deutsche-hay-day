@@ -402,4 +402,4 @@ const HOLZ=(()=>{
  function strauch(o,v,j){const blitz=!!(v&&v.tot&&!v.alt),T=obstTeile(o,blitz);if(blitz)T.forEach((q,i)=>{q.rolle=i===0?'boden':i===1?'steht':'liegt'});return los({j,art:'axt',modus:'strauch',T,x:o.x,z:o.z,kohle:blitz,aus:an=>verstecke(o.id,an)})}
  function baum(o,v,saege,j){if(o.type==='hasel')return strauch(o,v,j);
   const blitz=!!(v&&v.tot&&!v.alt),T=obstTeile(o,blitz);return los({j,art:saege?'saege':'axt',modus:'baum',T,x:o.x,y:0,z:o.z,h:.5,r:.8,laub:false,schlaege:4,kohle:blitz,aus:an=>verstecke(o.id,an)})}
- return{welt:k=>{K=k},pose,nach,update,hind,kann,platz,baum,gern,get szene(){return S},_rest:()=>[!!S,Object.values(NZ).reduce((a,d)=>a+d.m.count,0),WORLD.scene.children.filter(m=>m.name==='holz-teil').length]}})();
+ return{staub:puff,staubLauf:puffLauf,welt:k=>{K=k},pose,nach,update,hind,kann,platz,baum,gern,get szene(){return S},_rest:()=>[!!S,Object.values(NZ).reduce((a,d)=>a+d.m.count,0),WORLD.scene.children.filter(m=>m.name==='holz-teil').length]}})();

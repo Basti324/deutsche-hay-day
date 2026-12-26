@@ -860,9 +860,9 @@ diffuseColor.rgb*=col;`);
    // Giebel: links fehlen Bretter
    seed(45);for(const z of[fz+.03,-fz])for(let i=0,n=16;i<n;i++){const x=-w/2+(i+.5)*w/n,hh=rise*(1-Math.abs(x)/(w/2))-.1,q=rnd();if(hh<.15||z>0&&(i===4||i===5||i===10)||q<.05)continue;const k=z>0&&(i===3||i===6)?.55:1;b.boxC(w/n-.035,hh*k,.07,C.wd,x,H+hh*k/2,z,0,0,(rnd()-.5)*.05,mgrau(),.015)}
    const P=morschDach(b,H,w+.1,d+.1,rise,.4,.5,46,(s,u,v)=>s>0?(u>.18&&u<.8&&v>.36&&v<.74)||(u>.85&&v>.7):(u<.62&&v>.55&&v<.88)||(u>.5&&v<.32)||(u>.85&&v>.4&&v<.6));
-   // Tür hängt schief an einer Angel
+   // Tür hängt schief an einer Angel. In der Einführung ist sie ein eigenes Teil und erst zu (tuerBau)
    for(const q of[-1,1])b.boxC(.14,2.1,.13,C.wd2,q*.68,1.28,fz+.06,0,0,q*.03,[1,.95,.9],.02);b.boxC(1.6,.15,.13,C.wd2,0,2.32,fz+.06,0,0,.05,[1,.95,.9],.02);
-   b.sub(-.56,.2,fz+.1,-.75,c=>{seed(47);for(let i=0;i<5;i++){const hh=i===4?1.15:1.85-rnd()*.12;c.boxC(.22,hh,.07,C.wd,.12+i*.235,hh/2+.06,0,0,0,.07,mgrau(.8),.015)}for(const y of[.5,1.45])c.boxC(1.1,.13,.05,C.wd2,.56,y,.06,0,0,.07,[1,.95,.9],.015)});
+   if(tuerN()==null)b.sub(-.56,.2,fz+.1,-.75,c=>{seed(47);for(let i=0;i<5;i++){const hh=i===4?1.15:1.85-rnd()*.12;c.boxC(.22,hh,.07,C.wd,.12+i*.235,hh/2+.06,0,0,0,.07,mgrau(.8),.015)}for(const y of[.5,1.45])c.boxC(1.1,.13,.05,C.wd2,.56,y,.06,0,0,.07,[1,.95,.9],.015)});
    b.box(1.9,.14,.75,C.sn,0,0,fz+.42,.05,.7,.04);
    // Fenster: leere Rahmen, eins vernagelt
    const fr=(c,x,y,ww,hh,z,nagel)=>{for(const q of[-1,1])c.boxC(.09,hh+.18,.12,C.wh,x+q*(ww/2+.04),y,z,0,0,.03*q,[.72,.7,.62],.015);c.boxC(ww+.2,.09,.12,C.wh,x,y+hh/2+.05,z,0,0,-.03,[.72,.7,.62],.015);c.boxC(ww+.3,.08,.18,C.wh,x,y-hh/2-.05,z+.02,0,0,.05,[.68,.66,.6],.015);c.boxC(.05,hh*.9,.05,C.wh,x+.02,y,z,0,0,.12,[.7,.68,.6]);if(nagel)for(const q of[-1,1])c.boxC(ww+.55,.17,.05,C.wd,x,y+q*.2,z+.09,0,0,q*.16+.05,mgrau(1.1),.015)};
@@ -2019,6 +2019,20 @@ diffuseColor.rgb*=col;`);
  function eimerStell(k,w=0){const y=1.38-k*1.1;EI.e.position.y=y;EI.e.rotation.z=w;EI.s.scale.y=Math.max(.05,1.6-y+.02);EI.w.rotation.x=k*Math.PI*2*3;
   /* Wasser im Eimer: steigt vom Boden bis kurz unter den Rand, bleibt beim Schaukeln waagerecht */const q=EI.q,h=EI.v*.235;q.visible=EI.v>.02;q.position.y=-.385+h;const r=.137+h*.145;q.scale.set(r,1,r);q.rotation.z=cl(-w*.8,-.3,.3)}
  function brunnenTipp(){if(!EI.g||EI.t>=0)return false;EI.t=EI.v>.5?0:.9;EI.n=0;return true}
+ /* HAUSTÜR am verfallenen Kotten (Bastian, 26.12.2026: „die tür ist auf bevor man den schlüssel benutzt“). null = keine Einführung, 0 = zu, 1 = liegt drinnen.
+    Der Drehpunkt sitzt unten an der Schwelle, die Tür kippt nach innen. Den Auftritt dazu spielt TUN.haustuer */
+ const TUE={g:null,t:null},tuerN=()=>GAME.tuer?GAME.tuer():null;
+ function tuerBau(o){if(TUE.g){A.hof.grp.remove(TUE.g);TUE.g.traverse(m=>m.geometry&&m.geometry.dispose());TUE.g=TUE.t=null}const n=tuerN();if(n==null||geoState(o)!=='ruine')return;
+  const b=new Bd();b.sp=1;seed(47);for(let i=0;i<5;i++){const hh=i===3?1.62:1.9-rnd()*.07;b.boxC(.222,hh,.07,C.wd,-.468+i*.234,hh/2+.02,0,0,0,(rnd()-.5)*.02,mgrau(.8),.015)}
+  for(const y of[.42,1.42])b.boxC(1.1,.14,.05,C.wd2,0,y,.058,0,0,y>1?.02:-.015,[1,.95,.9],.015);b.boxC(1.24,.12,.045,C.wd2,0,.92,.055,0,0,.72,[.92,.87,.82],.015);
+  for(const y of[.42,1.42]){b.boxC(.62,.06,.02,C.dk,-.24,y,.094,0,0,0,[1.5,1.05,.8],.008);b.cylC(.035,.035,.14,C.dk,-.565,y,.07,0,0,0,10,[1.5,1.05,.8])}
+  b.boxC(.17,.3,.025,C.dk,.4,.95,.092,0,0,0,[1.9,1.4,1.05],.012);b.cylC(.026,.026,.012,C.dk,.4,.95,.108,Math.PI/2,0,0,12,.25);b.boxC(.022,.07,.012,C.dk,.4,.915,.108,0,0,0,.25,.003);
+  b.g(new THREE.TorusGeometry(.055,.012,8,18),C.dk,.4,1.16,.115,0,0,0,1,1,1,[1.7,1.25,.95]);b.orb(.022,C.dk,.4,1.215,.11,1,1,1,[1.7,1.25,.95],8);
+  const G=new THREE.Group(),m=new THREE.Mesh(b.geo(),W.mats.world);m.castShadow=m.receiveShadow=true;m.rotation.order='YXZ';m.position.set(0,.27,3.99);G.add(m);G.position.set(o.x,0,o.z);G.rotation.y=angOf(o);G.name='haustuer';A.hof.grp.add(G);TUE.g=G;TUE.t=m;tuerStell(n?1:0)}
+ // k: 0 = steht, 1 = liegt; wa = Wackeln
+ function tuerStell(k,wa=0){const m=TUE.t;if(!m)return null;m.rotation.set(-1.545*k-.02*wa,.07*k+.012*wa,.02*wa);m.position.y=.27+.07*k;W.shDirty=true;return m}
+ // Ort des Schlüssellochs und der Schwelle in der Welt
+ function tuerOrt(){const m=TUE.t;if(!m)return null;TUE.g.updateMatrixWorld(true);const v=new THREE.Vector3(.4,.95,.11).applyMatrix4(m.matrixWorld),s=new THREE.Vector3(0,.27,3.99).applyMatrix4(TUE.g.matrixWorld);return{loch:[v.x,v.y,v.z],x:s.x,y:s.y,z:s.z,yaw:TUE.g.rotation.y}}
  // Ablauf: (voll? erst ausgießen, 0.9 s) · hinunter · volllaufen · hoch, es tropft noch nach. Danach bleibt der Eimer voll hängen
  function brunnenLauf(dt){if(EI.t<0||!EI.g)return;const t=(EI.t+=dt)-.9,q=(a,b)=>{const u=cl((t-a)/(b-a),0,1);return u*u*(3-2*u)},tropf=(n,y,r)=>{if(typeof CHARS!=='undefined'&&CHARS.staub)CHARS.staub(BRU.x,BRU.z+.1,r,n,'wasser',y)};W.shDirty=true;
   if(t<0){const u=t+.9,k=cl(u/.45,0,1);EI.v=1-cl((u-.2)/.35,0,1);eimerStell(0,2*k*k*(3-2*k)*(1-cl((u-.6)/.3,0,1)));if(!EI.n&&u>.34){EI.n=1;CORE.emit('platsch',{x:BRU.x,y:.9,z:BRU.z})}return}
@@ -2275,7 +2289,7 @@ diffuseColor.rgb*=col;`);
  const istTot=o=>{try{const v=GAME.view(o.id);return!!(v&&v.tot&&!v.alt)}catch(e){return false}};const altOf=o=>{try{const v=GAME.view(o.id);return v&&v.alt||0}catch(e){return 0}};   // Obstbaum, den der Blitz getroffen hat
  const geoKey=o=>geoKey0(o)+'|'+SEA+(o.type==='d_mein'?SCHNEEMANN.objSig():'');
  const STUFIG={rastplatz:1,wassermuehle:1,brett:1,lager:1,stand:1,haus:1,angel:1};
- function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
+ function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(o.type==='haus'&&gs==='ruine'&&tuerN()!=null?'|t':'')+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
   if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'||o.type==='fischerhuette'||o.type==='ententeich'||o.type==='rastplatz'?'|s'+starsOf(o)+(o.type==='ententeich'&&TEICH.kurz(o)?'k':''):o.type==='feld'?(o.crop?'|'+o.crop:'')+'|s'+starsOf(o):'')}
  const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
@@ -2366,7 +2380,7 @@ diffuseColor.rgb*=col;`);
    else for(const g of gs){const m=new THREE.Mesh(g,R.clip);m.castShadow=true;m.receiveShadow=true;R.grp.add(m);R.mB.push(m)}}
   else if(R.clip){R.clip.dispose();R.clip=null}
   R.st=st;R.grp.position.set(o.x,0,o.z);R.grp.rotation.y=angOf(o);R.grp.updateMatrixWorld(true);R.grp.visible=!R.hidden;
-  R.fx=fxWorld(R.e.X.fx,o.x,o.z,angOf(o),st==='ok');if(up)hinDazu(R,o);markTile(R)}
+  R.fx=fxWorld(R.e.X.fx,o.x,o.z,angOf(o),st==='ok');if(up)hinDazu(R,o);markTile(R);if(o.type==='haus'&&o.area==='hof')tuerBau(o)}
  const BATCH={},dirtyT=new Set();
  function markTile(R){if(R.tileKey)dirtyT.add(R.tileKey);R.tileKey=R.area+'|'+tileOf(R.area,R.o.x,R.o.z);dirtyT.add(R.tileKey)}
  function rebuildBatches(){const MAT={B:W.mats.world,T:W.mats.tree,K:W.mats.crownOrch,P:W.mats.plant,S:W.mats.sign};
@@ -2971,7 +2985,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   if(old!==CAM.def){const r=CAM.td/old;CAM.td=CAM.cd=cl(CAM.def*(isFinite(r)?r:1),CAM.min,CAM.max)}}
  function clampT(){const b=LAYOUT.areas[W.area].bounds,m=3;CAM.tx=cl(CAM.tx,b[0]+m,b[1]-m);CAM.tz=cl(CAM.tz,b[2]+m,b[3]-m);CAM.td=cl(CAM.td,CAM.nah?6:CAM.min,CAM.max)}
  /* Nahaufnahme bei Gesprächen: q = {x,z,d,el}, null = zurück zur Entfernung und Neigung von vorher */
- function nah(q){if(!q){const v=CAM.nah;if(!v)return;CAM.nah=null;CAM.td=v.td;ANG.tel=v.el;return}if(!CAM.nah)CAM.nah={td:CAM.td,el:ANG.tel};CAM.vx=CAM.vz=0;CAM.tx=q.x;CAM.tz=q.z;CAM.td=q.d;ANG.tel=q.el*Math.PI/180;clampT()}
+ function nah(q){if(!q){const v=CAM.nah;if(!v)return;CAM.nah=null;CAM.td=v.td;ANG.tel=v.el;if(v.yaw!=null)CAM.yz=v.yaw;return}if(!CAM.nah)CAM.nah={td:CAM.td,el:ANG.tel};if(q.yaw!=null){if(CAM.nah.yaw==null)CAM.nah.yaw=ANG.tyaw;CAM.yz=q.yaw*Math.PI/180}CAM.vx=CAM.vz=0;CAM.tx=q.x;CAM.tz=q.z;CAM.td=q.d;ANG.tel=q.el*Math.PI/180;clampT()}
  /* Bildschirm-Versatz: Der Zielpunkt liegt in der Mitte der freien Fläche zwischen HUD (oben) und Dock/Karte (unten). setInset(top,bottom) in CSS-px. */
  const INS={top:0,bottom:0,cur:0,want:0,set:false};
  function setInset(top,bottom){INS.top=top||0;INS.bottom=bottom||0;INS.set=true;INS.want=(INS.top-INS.bottom)/2}
@@ -2986,7 +3000,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   const u=W.mats.weather.uniforms;u.uCenter.value.set(CAM.cx,0,CAM.cz-6);u.uScale.value=W.renderer.domElement.height/(2*Math.tan(FOV/2*Math.PI/180))}
  // Kamera geht mit der Figur mit (nur am Anfang, chars.js). Wer selbst schiebt, bekommt sie sofort zurück: Rückgabe false
  function mitgehen(x,z,los){if(CAM.drag||GH.g)return false;if(CAM.nah)return true;if(los&&CAM.td>17)CAM.td=17;CAM.vx=CAM.vz=0;CAM.tx=x;CAM.tz=z-(innerHeight<560?.6:.2);clampT();return true}
- function camStep(dt){ghostEdgePan(dt);if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
+ function camStep(dt){ghostEdgePan(dt);if(CAM.yz!=null){const d=CAM.yz-ANG.tyaw;if(Math.abs(d)<.004||CAM.drag){if(!CAM.drag)ANG.tyaw=CAM.yz;CAM.yz=null}else ANG.tyaw+=d*(1-Math.exp(-dt*2.8))}if(Math.abs(INS.want-INS.cur)>.5){INS.cur+=(INS.want-INS.cur)*(1-Math.exp(-dt*6));if(Math.abs(INS.want-INS.cur)<.6)INS.cur=INS.want;applyOffset();placeCam();CAM.moving=true}
   if(!CAM.drag&&Math.abs(CAM.vx)+Math.abs(CAM.vz)>.05){CAM.tx+=CAM.vx*dt;CAM.tz+=CAM.vz*dt;const f=Math.exp(-dt*4.2);CAM.vx*=f;CAM.vz*=f;CORE.emit('input')}
   else if(!CAM.drag){CAM.vx=CAM.vz=0}clampT();const k=1-Math.exp(-dt*(CAM.drag?22:8)),dx=CAM.tx-CAM.cx,dz=CAM.tz-CAM.cz,dd=CAM.td-CAM.cd;
   ANG.tel=cl(ANG.tel,ELMIN,ELMAX);ANG.tyaw=cl(ANG.tyaw,-YAWMAX,YAWMAX);const de=ANG.tel-ANG.el,dy=ANG.tyaw-ANG.yaw;
@@ -3261,4 +3275,4 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}for(const T of BAUT)if(T.n===2)L.push({id:T.id,type:T.id,area:'hof',x:T.x,z:T.z,w:T.w,d:T.d,h:T.h});return L};   // auch an Brunnen und Beet arbeiten die Zimmerleute
  return Object.assign(W,{schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  schaustuecke,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  tuerStell,tuerOrt,schaustuecke,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

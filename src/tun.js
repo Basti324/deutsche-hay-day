@@ -340,10 +340,11 @@ const TUN=(()=>{
  let LOCH=0;
  function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0'&&!/^kiste/.test(k)&&!RQ[k].ofen)RQ[k].visible=false}
 
- function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov)||TEICH.pose(H,t,w,ov)||RAST.poseIch(H,t,w,ov)||MUEHLE.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ function pose(H,t,w,on,bt,ov){if(HT){htPose(HT,t,w,ov);return}if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov)||TEICH.pose(H,t,w,ov)||RAST.poseIch(H,t,w,ov)||MUEHLE.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
  let EX=null;
  // nach der Haltung: Hände an die Dinge legen, Teile mitführen
  function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
+  if(HT){htNach(HT,H,dt);return}
   if(LF){lfNach(LF,H,dt);return}
   if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt)||TEICH.nach(H,dt)||RAST.nach(H)||MUEHLE.nach(H))return;
   if(BF||BK){H.grp.updateMatrixWorld(true);bfNach(H,dt);if(BF)return}
@@ -396,6 +397,35 @@ const TUN=(()=>{
   for(let i=0;i<P.n&&!zu;i++){const b=P.A[i];if(!b||b===a)continue;const s=Math.sin(b.yaw)*S,c=Math.cos(b.yaw)*S,L=Q.v*S,v=I.nah(a.x,a.z,a.x+ux*(L+.5*S),a.z+uz*(L+.5*S),b.x+s*Q.h,b.z+c*Q.h,b.x+s*Q.v,b.z+c*Q.v);if(v<2*Q.R*S&&(b.x-a.x)*ux+(b.z-a.z)*uz>0)zu=true}
   if(zu&&(h.i||h.t<6)){if(h.i&&(h.zu=(h.zu||0)+dt)>.8)h.t2=9;return false}
   const s=Math.min(d,h.v*dt);a.x+=ux*s;a.z+=uz*s;a.yaw+=wi(Math.atan2(ux,uz)-a.yaw)*(1-Math.exp(-(h.i?3.2:6)*dt));return true}
+
+/* ---------- DIE HAUSTÜR VOM KOTTEN (Einführung) ----------
+    Hingehen, den großen Schlüssel aus der Tasche holen, aufschließen, die Tür zittert und kippt nach innen. sag(1) beim Aufschließen, sag(2), wenn sie liegt. */
+ let HT=null,SL=null;const HTS={hoch:.55,loch:1.35,rein:1.75,dreh:2.75,raus:3.15,zit:3.35,kipp:4.15,da:4.85,ende:6.7};
+ function schluessel(){if(SL)return SL;const G=SL=new THREE.Group(),e=new THREE.MeshPhongMaterial({color:0x8a6a42,shininess:60,specular:0x806a48}),r=new THREE.MeshLambertMaterial({color:0xb8322c}),mk=(g,m,x,y,z,rx=0,ry=0,rz=0)=>{const q=new THREE.Mesh(g,m);q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=true;G.add(q);return q};
+  // Spitze zeigt nach +z, die Griffringe liegen in der Hand
+  for(let i=0;i<3;i++){const a=PI/2+i/3*TAU;mk(new THREE.TorusGeometry(.034,.0115,8,18),e,Math.cos(a)*.037,0,-.02-Math.sin(a)*.037,PI/2)}
+  mk(new THREE.CylinderGeometry(.015,.015,.25,12),e,0,0,.145,PI/2);mk(new THREE.TorusGeometry(.021,.0095,8,16),e,0,0,.045);mk(new THREE.BoxGeometry(.02,.085,.024),e,0,-.045,.245);mk(new THREE.BoxGeometry(.02,.06,.022),e,0,-.034,.205);
+  // rotes Band, hängt am hinteren Ring
+  mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,.01,-.07],[.022,-.06,-.085],[.03,-.15,-.08],[0,-.19,-.075],[-.03,-.15,-.08],[-.02,-.06,-.075]].map(p=>new THREE.Vector3(...p)),true),30,.0075,7,true),r,0,0,0);G.scale.setScalar(1.9);G.visible=false;WORLD.scene.add(G);return G}
+ async function haustuer(sag){const o=WORLD.tuerOrt(),fert=()=>{WORLD.tuerStell(1);GAME.tuerAuf();if(SL)SL.visible=false;HT=null};if(!o||WORLD.area!=='hof'){sag(2);fert();return}
+  const m=inn().AV.H.m,c=Math.cos(o.yaw),s=Math.sin(o.yaw),P=(x,z)=>[o.x+x*c+z*s,o.z-x*s+z*c],vor=P(1.05,1.75),st=P(.92,.86);
+  await CHARS.avatarGo('hof',vor[0],vor[1]);await CHARS.hinSprung({x:st[0],z:st[1]},st[0],st[1]);inn().AV.ein=null;const b=Math.atan2(o.loch[0]-m.x,o.loch[2]-m.z),S=HT={o,sag,n:0,pu:[],x:m.x,z:m.z,weg:P(1.2,1.95),yaw:b};
+  await Promise.race([CHARS.avatarDo('tun',HTS.ende,{yaw:b}),new Promise(r=>setTimeout(r,(HTS.ende+4)*1000))]);if(S.n<8)sag(2);fert()}
+ function htPose(S,t,w,ov){const T=HTS,k=berg(.7,T.loch,T.raus,T.zit,t),sch=berg(T.kipp+.35,T.da-.05,T.da+.7,T.da+1.3,t),nach=sst(T.da+.6,T.da+1.4,t);
+  ov[TP]+=(.13*k-.2*sch+.07*nach)*w;ov[NP]+=(.16*k-.12*sch+.2*nach)*w;ov[LLP]+=-.12*sch*w;ov[LRP]+=.22*sch*w;ov[NR]+=.1*berg(T.zit+.1,T.zit+.4,T.kipp,T.kipp+.3,t)*w}
+ function htNach(S,H,dt){const T=HTS,t=H.actT,m=H.m,L=S.o.loch,f=H.s,y=m.yaw,ort=(r,h,v)=>[m.x+(Math.cos(y)*r+Math.sin(y)*v)*f,H.gy+h*f,m.z+(-Math.sin(y)*r+Math.cos(y)*v)*f],G=schluessel(),A=I.AV;H.grp.updateMatrixWorld(true);
+  const ein=(n,b,fn)=>{if(S.n===n&&t>=b){S.n++;fn()}},wolk=(x,z,n,h,r,raus=0)=>{const a=S.pu.length;HOLZ.staub(S,{x,y:h,z},n,r);for(let i=a;i<S.pu.length;i++){const c=S.pu[i];c.v.z+=raus*rr(.5,1.2);c.v.y*=rr(.6,2);c.s*=rr(1,1.5);c.t=-rr(0,.14)}};HOLZ.staubLauf(S,dt*.6);
+  // Schlüssel: Tasche, vor die Brust, ans Loch, hinein, drehen (er hakt erst), wieder heraus
+  const ya=S.o.yaw,nx=Math.sin(ya),nz=Math.cos(ya),steck=sst(T.loch,T.rein,t)-sst(T.dreh+.1,T.raus,t),an=sst(.75,T.loch,t)*(1-sst(T.raus,T.raus+.5,t)),da=sst(.3,T.hoch,t)*(1-sst(T.raus+.45,T.raus+.7,t)),
+   dr=.55*sst(T.rein+.1,T.rein+.35,t)-.15*sst(T.rein+.35,T.rein+.5,t)+(PI-.4)*sst(T.rein+.62,T.dreh,t),ab=.62-.24*steck,p0=ort(.24,.62,.12),p1=ort(.14,.98,.3),h=sst(.3,.8,t)*(1-sst(T.raus+.25,T.raus+.6,t)),z=[0,1,2].map(i=>mix(mix(p0[i],p1[i],h),L[i]+(i===0?nx*ab:i===2?nz*ab:0),an));
+  const gw=sst(.05,.3,t)*(1-sst(T.raus+.55,T.raus+.85,t));greif(H,S.q||1,z[0],z[1],z[2],gw);G.visible=da>.02;G.position.set(z[0],z[1],z[2]);G.rotation.order='YXZ';G.rotation.set((1-an)*(.9-1.6*h),mix(y,wi(ya+PI-y)+y,an),dr);G.scale.setScalar(1.9*Math.max(.01,da));
+  // schützend die Arme vors Gesicht, wenn es staubt
+  const sb=berg(T.kipp+.4,T.da,T.da+.6,T.da+1.15,t);if(sb>.01)for(const q of[1,-1]){const u=ort(.1*q,1.3,.3);greif(H,q,u[0],u[1],u[2],sb)}
+  // Tür: ruckt beim Drehen, zittert, kippt immer schneller und federt einmal nach
+  const zi=berg(T.zit,T.zit+.35,T.kipp+.1,T.kipp+.3,t),fk=cl((t-T.kipp)/(T.da-T.kipp),0,1),u=t-T.da,fe=u>0?.075*Math.abs(Math.sin(u*9))*Math.exp(-u*5.5):0;if(t<T.da+1)WORLD.tuerStell(Math.pow(fk,2.6)-fe,zi*(Math.sin(t*43)+.6*Math.sin(t*27))+.5*berg(T.dreh-.08,T.dreh,T.dreh+.02,T.dreh+.16,t));
+  ein(0,.35,()=>laut('tipp'));ein(1,T.rein-.12,()=>{laut('tipp');S.sag(1)});ein(2,T.rein+.3,()=>laut('tipp'));ein(3,T.dreh-.05,()=>laut('klopf'));
+  ein(4,T.zit+.2,()=>{laut('heben');CHARS.staub(S.o.x,S.o.z+.1,.4,6,'holz',2);wolk(S.o.x,S.o.z+.1,3,2,.4)});ein(5,T.kipp+.05,()=>{laut('heben');const g=S.weg;A.gang={von:[m.x,m.z],nach:g,sek:.8,t:-.25,yaw:Math.atan2(S.o.x-g[0],S.o.z-.6-g[1])}});
+  ein(6,T.da,()=>{laut('fall');for(const q of[-.4,0,.4])wolk(S.o.x+q,S.o.z+.1,5,.45,.35,1.9);wolk(S.o.x,S.o.z-1,8,.7,.6,1.2);CHARS.staub(S.o.x,S.o.z+.2,.4,9,'holz',.4)});ein(7,T.da+.35,()=>{S.sag(2);wolk(S.o.x,S.o.z+.4,6,.7,.5,1)})}
 
 /* ---------- LIEFERUNG AM AUFTRAGSBRETT ----------
     Gebucht ist beim Tipp auf „Liefern“; das hier ist nur der Auftritt danach, sobald der Hof wieder zu sehen ist: Kiste hinstellen, Zettel abnehmen. */
@@ -587,4 +617,4 @@ const TUN=(()=>{
     else if(g==='r')b.g(new THREE.TorusGeometry(.031,.0095,6,16),C.wh,x,y+.01,z,PI/2+.15*(i%3-1),0,0,1,1,1,c);else if(g==='b'){for(let q=0;q<3;q++)b.orb(.024,C.wh,x+Math.cos(q*2.1+a)*.018,y+.012,z+Math.sin(q*2.1+a)*.018,1.1,.7,1.1,c.map(v=>v*(.85+.15*q)),7)}
     else if(g==='h'){b.orb(.036,C.wh,x,y+.008,z,1,.62,1,c,10);b.orb(.021,C.wh,x,y+.028,z,1,.9,1,c.map(v=>v*1.03),9)}else{b.orb(.032,C.wh,x,y+.014,z,1,.9,1,c,11);if(c0[0]>.8&&c0[1]<.3)b.cylC(.004,.004,.035,C.lf,x+.006,y+.05,z,0,0,-.3,5,1)}})};
   for(const k of['_'+n,'_'+n+'R'])delete RQ[k];RB[n]=mach(false);RB[n+'R']=mach(true);BKS[n]=BKS[n+'R']=1;BKR[rec]=[n,1,1,'R']}
- return{kuchenForm,latten:b=>RB.latten(b),_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();
+ return{haustuer,get anTuer(){return HT},kuchenForm,latten:b=>RB.latten(b),_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();

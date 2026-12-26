@@ -1351,7 +1351,7 @@ const UI=(()=>{
  // Einträge vereinheitlichen: {who, name, text} | {gift} | {chapter}
  function normLines(d){const out=[],ch=d.chapter!=null&&d.showChapter!==false?chapterOf(d.chapter):null;if(ch&&d.scene)out.push({chapter:ch});
   const w0=d.who||d.portrait||(d.name&&String(d.name).toLowerCase())||'heinz';
-  for(const L of(d.lines||[d.text]))if(L!=null){if(typeof L==='object'){if(L.gift){out.push(L);continue}const w=L.who||w0;out.push({who:w,name:L.name||(w===w0&&d.name)||whoName(w),text:String(L.text||''),mood:L.mood})}
+  for(const L of(d.lines||[d.text]))if(L!=null){if(typeof L==='object'){if(L.gift){out.push(L);continue}const w=L.who||w0;out.push({who:w,name:L.name||(w===w0&&d.name)||whoName(w),text:String(L.text||''),mood:L.mood,tu:L.tu})}
    else if(String(L))out.push({who:w0,name:d.name||whoName(w0),text:String(L)})}
   return out}
  function onDialog(d){if(!d||!(d.lines||d.text))return;U.dlgN=(U.dlgN||0)+1;DQ.push(d);if(!DL&&!POP.on){if(ruhig(d))nextDialog();else dlgWarten()}}
@@ -1370,8 +1370,9 @@ const UI=(()=>{
   if(!GE.los){if((RW.id||GAME.queue.length||CHARS.beschaeftigt())&&performance.now()-GE.t0<25000){if(CHARS.guckt())WORLD.nah({x:ax,z:az-(innerHeight<560?1.4:.6),d:16,el:35});return}GE.los=performance.now();GE.t0=performance.now();if(GE.abend)CHARS.lagerfeuer(true);CHARS.fern('heinz',DL.d.id==='tut:heinz');if(DL.d.id==='tut:heinz')CHARS.mistgabel(1);CHARS.gespraech(GE.ids,DL.lines.some(l=>l.who==='zimmerer'))}
   if(L.who==='zimmerer'&&CHARS.kopfOrt('zimmerer',v)){const e=Math.hypot(v.x-ax,v.z-az);if(e<10){x=(v.x+ax)/2;z=(v.z+az)/2;n=1+e/14}else{x=v.x;z=v.z}}else{for(const id of new Set(DL.lines.map(l=>l.who)))if(id&&CHARS.spricht(id)&&CHARS.kopfOrt(id,v)&&Math.hypot(v.x-ax,v.z-az)<5){x+=v.x;z+=v.z;n++}x/=n;z/=n}
   {const g=CHARS.guckt();if(g){x=(ax+g.x)/2;z=(az+g.z)/2+.4;n=1+Math.min(4,Math.hypot(ax-g.x,az-g.z))/11}}   // Umsehen: Figur und Ding zusammen im Bild
-  if(GE.ort){if(!GE.ot)GE.ot=performance.now();const o=GE.ort,nr=DL.i===0&&DL.lines[0].who==='erzaehler';if(o.area!==WORLD.area)GE.ort=null;else if(nr||DL.i===0&&performance.now()-GE.ot<2100){WORLD.nah({x:o.x,z:o.z+1,d:22+Math.max(o.w||3,o.d||3),el:36});if(nr&&performance.now()-GE.ot>900&&!GE.da){GE.da=true;$('dlg').classList.remove('wart');showLine();const bx=$('dl-box');if(bx){bx.style.transform='';bx.classList.add('ohne')}}return}else GE.ort=null}
-  WORLD.nah({x,z:z-(innerHeight<560?3.1:1)+(GE.abend?1.3:0),d:GE.abend?(innerWidth<innerHeight?25:18):n>2?16:n>1&&n<2?14+(n-1)*11:14,el:33});
+  if(DL.nahTuer){const T=WORLD.tuerOrt();if(T){const u=innerHeight<560;WORLD.nah({x:(ax+T.x)/2+.1,z:T.z-(u?1.5:1)+Math.max(0,az-T.z-1.6)*.5,d:(u?9.4:10)+Math.min(4,Math.hypot(ax-T.x,az-T.z-1)*.6),el:22,yaw:-38})}}
+  else if(GE.ort){if(!GE.ot)GE.ot=performance.now();const o=GE.ort,nr=DL.i===0&&DL.lines[0].who==='erzaehler';if(o.area!==WORLD.area)GE.ort=null;else if(nr||DL.i===0&&performance.now()-GE.ot<2100){WORLD.nah({x:o.x,z:o.z+1,d:22+Math.max(o.w||3,o.d||3),el:36});if(nr&&performance.now()-GE.ot>900&&!GE.da){GE.da=true;$('dlg').classList.remove('wart');showLine();const bx=$('dl-box');if(bx){bx.style.transform='';bx.classList.add('ohne')}}return}else GE.ort=null}
+  if(!DL.nahTuer)WORLD.nah({x,z:z-(innerHeight<560?3.1:1)+(GE.abend?1.3:0),d:GE.abend?(innerWidth<innerHeight?25:18):n>2?16:n>1&&n<2?14+(n-1)*11:14,el:33});
   if(!GE.da){const s=performance.now()-GE.t0;if(s>500&&(CHARS.allesDa()||s>3500)){GE.da=true;$('dlg').classList.remove('wart');showLine()}else return}
   if(!GE.ids.length)CHARS.zurKamera(DL.i===0&&!!DL.d.ort&&performance.now()-GE.los<1400);
   const b=$('dl-box'),w=L.who&&L.who!=='erzaehler'?L.who:null,p=w&&CHARS.kopfOrt(w,v)&&WORLD.project(v,PO);if(!b)return;
@@ -1395,9 +1396,13 @@ const UI=(()=>{
    if(g.from&&pfId(g.from)!==DL.pid)speaker({who:g.from,name:whoName(g.from)});
    t.innerHTML=`<span class="dl-gift"><span class="dl-gic">${ic('i-geschenk')}</span><span class="dl-gt"><b>${esc(g.title||'Ein Geschenk für dich!')}</b>${g.text?`<small>${esc(g.text)}</small>`:''}${rw?`<span class="rw">${rw}</span>`:''}</span></span>`;
    more.classList.remove('hide');const hc=$('dl-hearts'),n=NPCN(DL.pid);if(n&&n.hearts!=null){hc.hidden=false;hc.innerHTML=ic('i-herz')+n.hearts}return}
+  if(L.tu==='tuer'&&TUN.haustuer){tuSzene(L,t,more);return}
   speaker(L);const s=L.text;let k=0;DL.typing=true;t.textContent='';more.classList.add('hide');
   U.typeT=setInterval(()=>{k+=2;if(DL&&DL.ge){t.innerHTML=esc(s.slice(0,k))+`<i class="nochn">${esc(s.slice(k))}</i>`}else t.textContent=s.slice(0,k);if(k>=s.length){clearInterval(U.typeT);DL.typing=false;more.classList.remove('hide')}},22)}
- function dlgTap(){if(!DL)return;if(DL.ge&&!GE.da)return;if(DL.typing){clearInterval(U.typeT);$('dl-txt').textContent=DL.lines[DL.i].text;DL.typing=false;$('dl-more').classList.remove('hide');return}
+ // Eine Zeile, zu der die Figur etwas tut: erster Satz mittendrin, zweiter am Ende. Weitertippen geht erst, wenn alles passiert ist
+ function tuSzene(L,t,more){const D=DL,s=L.text,c=s.indexOf('. ')+1,bis=n=>{clearInterval(U.typeT);let k=n===1?0:c;const e=n===1?c:s.length;$('dlg').classList.remove('wart');U.typeT=setInterval(()=>{k=Math.min(e,k+2);t.innerHTML=esc(s.slice(0,k))+`<i class="nochn">${esc(s.slice(k))}</i>`;if(k>=e)clearInterval(U.typeT)},22)};
+  D.tu=1;D.nahTuer=1;D.typing=true;L.tu=null;t.textContent='';more.classList.add('hide');$('dlg').classList.add('wart');TUN.haustuer(n=>{if(DL!==D)return;if(n===1)speaker(L);bis(n)}).then(()=>{if(DL!==D)return;D.tu=0;setTimeout(()=>{if(DL!==D)return;D.typing=false;more.classList.remove('hide')},350)})}
+ function dlgTap(){if(!DL||DL.tu)return;if(DL.ge&&!GE.da)return;if(DL.typing){clearInterval(U.typeT);$('dl-txt').textContent=DL.lines[DL.i].text;DL.typing=false;$('dl-more').classList.remove('hide');return}
   DL.i++;if(DL.i<DL.lines.length)showLine();else{const d=DL.d;nextDialog();if(d.scene&&d.scene!==true)G('sceneDone',d.scene);storyTick(true);CORE.emit('dialog:end',{name:d.name,ende:d.ende||null,portrait:d.portrait,scene:d.scene||null})}}
 
  /* ---------- ANGELN ---------- */

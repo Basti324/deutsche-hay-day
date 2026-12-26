@@ -711,7 +711,7 @@ const STORY=(()=>{
     D('Na gut. Ich seh mich erst mal um.')]},
   {id:'umsehen',uhr:8.25,ziel:{guck:3},guck:{
     haus:[D('Opas Kotten. Hier hat Oma jeden Sonntag Pfannkuchen gemacht.'),
-      E('Der Schlüssel passt sofort. Die Tür fällt trotzdem um.'),
+      Object.assign(E('Der Schlüssel passt sofort. Die Tür fällt trotzdem um.'),{tu:'tuer'}),   // dazu spielt TUN.haustuer: erster Satz beim Aufschließen, zweiter, wenn sie liegt
       D('Oh. … Das reparier ich. Glaub ich.','ernst')],
     beet:[D('Das alte Beet. Da hab ich immer Omas Erdbeeren stibitzt.'),
       D('Und die Schnecken waren schuld.','lacht')],
