@@ -3163,7 +3163,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function stufeAuf(i){const[l,p]=LEITER[i],pr=Math.min(devicePixelRatio||1,p);if(Q.lvl!==l){Q.lvl=l;applyQuality()}Q.pr=pr;W.renderer.setPixelRatio(pr);resize();Q.low=0;Q.grace=performance.now()+2500}
  function tiefer(n){const d=devicePixelRatio||1,k=stufeJetzt();let i=k;while(n>0&&i<LEITER.length-1){i++;if(LEITER[i][0]!==Q.lvl||Math.min(d,LEITER[i][1])<Q.pr-.01||i>k+1)n--}return i}
  function perf(now){Q.frames++;if(!Q.t0)Q.t0=now;if(now-Q.t0<1000)return;Q.fps=Q.frames*1000/(now-Q.t0);Q.frames=0;Q.t0=now;
-  if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25)return;
+  if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25||W.filmBild&&Q.fps>28)return;
   // Nur wenn das Gerät selbst auf etwa 30 Bilder begrenzt (Stromsparmodus) und Absenken nichts bringt: zurück auf scharf und so lassen
   if(Q.vor){const v=Q.vor;Q.vor=null;if(v.fps>26&&v.fps<33&&Q.fps<v.fps*1.12){Q.fest=true;stufeAuf(v.k);return}}
   if(Q.basis==null)Q.basis=stufeJetzt();
