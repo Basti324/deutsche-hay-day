@@ -734,7 +734,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function mei(o){if(!o||!(ADMIN||PB)||!NUTZ[o.type])return 0;const s=S.obj[o.id];if(!s)return 0;const n=nutzN(o,s);let i=0;while(i<3&&n>=MEI.ab[i])i++;return i}
  function meiZ(o){return 1-MEI.zeit[mei(o)]}
  // Von welchem Gebäude eine Ware kommt; gibt es mehrere davon, zählt das beste
- function meiW(k){if(!(ADMIN||PB))return 0;const ty=DATA.crops[k]?'feld':DATA.recipes[k]||Object.values(DATA.recipes).some(r=>r.item===k)?'ofen':k==='fisch'||(DATA.fische||[]).some(f=>f.k===k)?'angel':DATA.futter&&DATA.futter[k]?'futtermuehle':null;let b=0;for(const o of OBJS)if(NUTZ[o.type]&&(ty?o.type===ty:TY(o).item===k))b=Math.max(b,mei(o));return b}
+ function meiW(k){if(!(ADMIN||PB))return 0;const ty=DATA.crops[k]?'feld':DATA.recipes[k]||Object.values(DATA.recipes).some(r=>r.item===k)?'ofen':k==='fisch'||(DATA.fische||[]).some(f=>f.k===k)?'angel':DATA.futter&&DATA.futter[k]?'futtermuehle':/^(mehl|schrot|nussoel)$/.test(k)?'wassermuehle':/^(entenei|schilf|federn)$/.test(k)?'ententeich':null;let b=0;for(const o of OBJS)if(NUTZ[o.type]&&(ty?o.type===ty:TY(o).item===k))b=Math.max(b,mei(o));return b}
  function meiXp(o,xp){const p=MEI.xp[mei(o)]*xp;if(!p)return 0;const v=(S.mr||0)+p,n=Math.floor(v+1e-9);S.mr=v-n;return n}   // Bruchteile sammeln sich an
  function meiTaler(r){let w=0,p=0;for(const k in r.items){const q=I(k).price,m=(q[0]+q[1])/2*r.items[k];w+=m;p+=m*MEI.taler[meiW(k)]}const f=(w?p/w:0)+MEI.taler[mei(OBJ.brett)];return f?Math.max(1,Math.round(r.coins*f)):0}
  function meiNeu(o){const s=o&&S.obj[o.id],m=mei(o);if(!m||(s.ms||0)>=m)return;s.ms=m;markDirty();emit('stern',{id:o.id,st:m,name:MEI.name[m],title:title(o)})}
@@ -928,7 +928,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':S.lv<3||q<.35?'klein':S.lv<6||q<.78?'normal':'gross';
   for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?1.1:1.3)*(hat.has(k)?.15:1);
    for(const k in w)if(!w[k])delete w[k];if(!Object.keys(w).length)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
-   while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?rnd(1,A.back(S.lv)):Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
+   while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?rnd(1,A.back(S.lv)):m[1]===1?1:Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
    const r=makeOrder(S,slot,f,items),fa=(n<A[art].waren&&!gold?1:A[art].f)*(Object.keys(items).some(FISCHEREI.seltenAuf)?1.4:1);r.coins=Math.round(r.coins*fa*(gold?A.gold.f:1)*(Object.keys(items).some(k=>frucht(k)&&!wannOk(k,now()))?1.25:1));r.xp=Math.round(r.xp*fa*(gold?1.5:1));if(gold){S.gz=0;r.gold=1;{const G0=go.schatz.filter(g=>S.lv>=g.lv&&(g.zeug?S.wild||ADMIN:!(S.wild||ADMIN)));let q=Math.random()*G0.reduce((a,g)=>a+g.w,0);const g=G0.find(g=>(q-=g.w)<0)||G0[0];r.zeug=g.zeug||g.ware;r.zeugN=g.n;return r}}if(!S.wild)return r;
    const Z=Object.keys(DATA.zeug).filter(z=>zeugLv(z)<=S.lv&&zeugN(z)<DATA.wild.zeugVoll);if(Z.length&&Math.random()<A.zeug+(f==='heinz'?.15:0))r.zeug=Z.sort((a,b)=>zeugN(a)-zeugN(b))[0];return r}
   return null}
@@ -937,7 +937,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function brettSync(s,t){const n=ordersN(s);let ch=s.orders.length!==n;if(s.orders.length>n)s.orders.length=n;
   for(let i=0;i<n;i++)if(!s.orders[i]){const f=!s.erste&&!s.tut&&DATA.orderFirst[i];s.orders[i]=f&&S===s?makeOrder(s,i,f.from,Object.assign({},f.items)):{slot:i,wait:t};ch=true}
   if(n&&S===s)s.erste=1;return ch}
- function ordersTick(t,quiet){let ch=brettSync(S,t);
+ // Neue Jahreszeit: Zettel, die man jetzt monatelang nicht mehr erfüllen kann (Schilf im Frühling, Enteneier im Winter), werden sofort gegen neue getauscht
+ function ordersJahr(t){const j=CORE.time(t).season;if(S.oj===j||S.tut)return false;S.oj=j;let ch=false;S.orders.forEach((r,i)=>{if(r&&r.from&&Object.keys(r.items).some(k=>have(k)<r.items[k]&&!srcOk(k))){S.orders[i]={slot:i,wait:t};ch=true}});return ch}
+ function ordersTick(t,quiet){let ch=brettSync(S,t);if(ordersJahr(t))ch=true;
   for(let i=0;i<S.orders.length;i++){const r=S.orders[i];if(r&&!r.from&&t>=(r.wait||0)){const n=genOrder(i);if(n){S.orders[i]=n;ch=true}}}
   if(ch&&!quiet){emit('orders');emit('npcs')}}
  function orders(){if(!S)return[];const t=now();return S.orders.map((r,i)=>{

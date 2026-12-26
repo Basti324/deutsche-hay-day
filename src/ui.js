@@ -576,8 +576,6 @@ const UI=(()=>{
   if(rs==='ok')h+=vieHtml(c);const mei=rs==='ok'?meiHtml(c.meister):'';
   if(c.trog){const g=c.trog;let p='';for(let i=0;i<g.max;i++)p+=`<i class="${i<g.voll?'on':''}">${itemIc(g.k)}</i>`;h+=`<div class="cd-ng cd-trog"><div><span>${g.wort}: ${g.voll} von ${g.max} Säcken</span><div class="trog">${p}<em>${itemIc(g.k)} 1 Sack gibt ${itemIc(g.item)} ${g.je}</em></div></div></div>`}
   if(c.fisteg||c.fibuch)h+=c.fisteg?FISCHEREI.karte(c):'';
-  if(c.vorrat)h+=`<div class="cd-ng"><div><span>${c.vorratN||'Dein Vorrat'}</span><div class="chips">${c.vorrat.map(([k,n])=>`<span class="chip">${itemIc(k)}${fmtN(n)}</span>`).join('')}</div></div></div>`;
-  if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt mit dem Ausbau</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
   if(c.wahl)h+=`<p class="sd-h">${esc(c.wahl.titel)}</p><div class="wahl3" role="group">${c.wahl.L.map(([k,l,i])=>`<button type="button" class="btn-c${c.wahl.an===k?' on':''}" aria-pressed="${c.wahl.an===k}" data-wahl="${k}">${ic(i)}<span>${esc(l)}</span></button>`).join('')}</div>`;
   const cv=npc?null:G('view',CD.id),cool=cv&&+cv.cooldown>0?+cv.cooldown:0;
   if(cool)h+=`<div class="cd-bau cool">${ic('i-uhr')}<span class="bar"><i id="cd-cool" style="width:${(clamp(1-cool/+pick(cv.cooldownMax,180),0,1)*100).toFixed(1)}%"></i></span><small id="cd-cleft">Wieder in ${fmtT(cool)}</small></div>`;
@@ -587,6 +585,9 @@ const UI=(()=>{
   const acts=acts0.map(x=>x[0]),multi=npc||acts.filter(a=>a.need&&(toList(a.need.items).length||a.get)).length>1;
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}${a.need&&toList(a.need.items).length>3?' viel':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(arbeitet()&&a.need&&!off&&!npc&&acts.filter(x=>x.need).length<2?'Zur Warteschlange':a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub&&a.need&&toList(a.need.items).length>3?'<i class="umb"></i>'+sub:sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
+  // Erst die Knöpfe, dann Vorrat und Schlösser: Auf dem Handy muss man sofort sehen, was man tun kann
+  if(c.vorrat)h+=`<div class="cd-ng"><div><span>${c.vorratN||'Dein Vorrat'}</span><div class="chips">${c.vorrat.map(([k,n])=>`<span class="chip">${itemIc(k)}${fmtN(n)}</span>`).join('')}</div></div></div>`;
+  if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt mit dem Ausbau</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
   if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=HOFBUCH.knopf();if(c.fibuch||c.fisteg)h+=FISCHEREI.buchKnopf();if(c.rast)h+=RAST.karte(c);if(c.rezept)h+=REZEPT.karte(c);
   h+=mei;if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
