@@ -167,7 +167,7 @@ const INTRO=(()=>{
  function musik(dt){const L=LIED[F.mu];if(!L)return;F.mz-=dt;if(F.mz>0)return;F.mz+=L[0];const n=L[1][F.mn%L[1].length];if(n!=='-'){laut('note',fr(n));if(F.mn%4===0)laut('bass',fr(n)/(n[1]>4?4:2))}F.mn++}
 
  /* ---------- ABLAUF ---------- */
- function starte(o={}){if(F)return false;fahrtEnde();const B=BUCH[o.buch]||ANFANG;F={B,i:-1,t:0,ges:0,o,vor:0,mz:.6,mn:0};schirm();document.body.classList.add('film');if(o.figur)frage();GAME.warten=true;klasse(el('.fi-n'),'an',0);if(WORLD.area!=='hof')WORLD.showArea('hof');if(B===HEINZ){F.auf=.001;schwarz(0)}else{schwarz(1);WORLD.film(bild)}return true}
+ function starte(o={}){if(F)return false;fahrtEnde();const B=BUCH[o.buch]||ANFANG;F={B,i:-1,t:0,ges:0,o,vor:0,mz:.6,mn:0};schirm();document.body.classList.add('film');if(o.figur)frage();GAME.warten=true;klasse(el('.fi-n'),'an',0);if(WORLD.area!=='hof')WORLD.showArea('hof');if(B===HEINZ){F.auf=.001;schwarz(0)}else{schwarz(o.figur?0:1);WORLD.film(bild)}return true}
  // Bühnen nacheinander aufbauen, solange das Bild noch dunkel ist
  const braucht=(S,o)=>S.o===o||S.o==='beide'&&(o==='stadt'||o==='stube'),kommt=o=>F.B.slice(Math.max(0,F.i,F.ziel||0)).some(s=>braucht(s,o)),da=o=>({stadt:ST,stube:SU,strasse:AS,nordsee:NS})[o];
  const weg=o=>{const Z=da(o);if(!Z)return;if(IC&&IC.m.parent===Z.s)IC.m.removeFromParent();Z.weg();if(o==='stadt')ST=null;else if(o==='stube')SU=null;else if(o==='strasse')AS=null;else NS=null};
@@ -189,7 +189,7 @@ const INTRO=(()=>{
  // Der Kasten ist nur so breit wie die längste Zeile
  function breite(t){const x=el('.fi-t span'),u=el('.fi-t u');x.style.width='';el('.fi-t s').textContent='';u.textContent=t;const R=document.createRange();R.selectNodeContents(u);const L=[...R.getClientRects()];if(L.length>1){const w=Math.max(...L.map(q=>q.right))-Math.min(...L.map(q=>q.left)),c=getComputedStyle(x);x.style.width=Math.ceil(w+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+3)+'px'}}
  const alle=()=>[SU&&SU.opa,SU&&SU.oma,BU&&BU.fa,HZ,IC].filter(Boolean),wer=w=>w==='O'?SU&&SU.opa:w==='W'?SU&&SU.oma:w==='B'?BU&&BU.fa:w==='H'?HZ:IC&&IC.m.visible?IC:null;
- function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');F.ab=()=>{if(!F)return;F.pause=false;document.body.classList.remove('film-halt')}}
+ function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');F.ab=()=>{if(!F)return;F.pause=false;F.auf=.001;document.body.classList.remove('film-halt')}}
  CORE.on('ui:close',e=>{if(F&&F.ab&&e&&e.kind==='ich'){const f=F.ab;F.ab=null;setTimeout(f,0)}});
  function ende(){const o=F.o,B=F.B,da=F.da;F=null;document.body.classList.remove('film','film-halt');if(E){const e=E;E=null;if(TEST())NOTIZ.weg();e.classList.add('fi-weg');document.body.classList.add('film-nach');setTimeout(()=>e.remove(),1100);setTimeout(()=>document.body.classList.remove('film-nach'),1700)}for(const q of['strasse','stadt','nordsee','stube'])weg(q);if(TF){TF.weg();TF=null}if(HS){HS.weg();HS=null}if(LS){LS.weg();LS=null}busFort();if(HZ){HZ.weg();HZ=null}if(IC){IC.weg();IC=null}WORLD.film(null);CHARS._tun.AV.H.grp.visible=true;
   if(B===ANFANG&&!da){amTor();amTorKam()}GAME.warten=false;if(o.fertig)o.fertig()}
@@ -213,7 +213,11 @@ const INTRO=(()=>{
  const K=new THREE.PerspectiveCamera(34,1,.05,60);
  const ton=(r,innen)=>{r.toneMapping=innen?TM[0]:THREE.ACESFilmicToneMapping;r.toneMappingExposure=innen?TM[1]:1.3},TM=[THREE.ACESFilmicToneMapping,1.04];
  function innenBild(r,Z,p,q,f,a,hoch,teil){if(Z.foto)Z.foto(r);K.aspect=a;K.fov=f;K.position.set(...p);K.lookAt(...q);ton(r,1);const h=r.domElement.clientHeight||innerHeight,w=h*a;if(hoch)K.setViewOffset(w,h,0,h*hoch,w,h);else if(K.view)K.clearViewOffset();K.updateProjectionMatrix();r.shadowMap.needsUpdate=teil==null||F.t<.1||(F.gb=(F.gb||0)+(teil?0:1))%2===teil;if(teil!=null){const W2=Math.round(w)+(teil?0:0),x=teil?Math.ceil(w):0;r.setScissorTest(true);r.setViewport(x,0,W2,h);r.setScissor(x,0,W2,h);r.render(Z.s,K);r.setScissorTest(false);r.setViewport(0,0,w*2,h);r.setScissor(0,0,w*2,h);return true}r.render(Z.s,K);return true}
+ /* Hinter dem Fenster „Wer zieht auf den Hof?“ (Bastian, 26.12.2026: „muss ein hintergrund noch gemacht werden hinter dem fenster“): die Landschaft am Samstagmorgen, die Kamera schwebt ganz langsam. Der Hof selbst ist nicht im Bild, den sieht man erst am Ende vom Film */
+ const HG=[[-7,3.3,45.3],[-60,3,61.5],50,[-.8,.6,.16]];
+ function hinten(r,a){const[p,q,f,s]=HG,t=F.hg=(F.hg||0)+1/60,x=Math.sin(t*.07),y=Math.sin(t*.11);WORLD.filmSonne=s;WORLD.filmFest=[q[0],q[2],34];ton(r,0);r.toneMappingExposure=1.28;WORLD.filmCam([p[0]+x*1.2,p[1]+y*.25,p[2]],[q[0]+x*.5,q[1],q[2]],f);return false}
  function bild(r){if(!F)return false;const b=r.domElement,a=(b.clientWidth||innerWidth)/(b.clientHeight||innerHeight),weit=f=>a<1.6?2*Math.atan(Math.tan(f*PI/360)*1.6/a)*180/PI:f;
+  if(F.pause||F.auf)return hinten(r,a);
   if(F.i<0){// noch dunkel: jede Bühne einmal zeichnen, damit später nichts stockt
    // Die eigene Figur sitzt dabei in jeder Bühne und alles Versteckte ist zu sehen: So ist beim ersten Umschalten nichts mehr zu laden
    const n=F.vor-1-bauen.length,Z=[AS,ST,NS,SU][n];if(IC&&n>=0){IC.m.visible=IC.tasche.visible=true;IC.handy(1);if(Z){Z.s.add(IC.m);if(Z===ST)ST.schl.visible=ST.umschlag.visible=ST.stift.visible=true;IC.m.position.set(0,Z===NS||Z===AS?2:.2,0)}else if(BU){BU.G.add(IC.m);platz();BU.gaeste(1)}}

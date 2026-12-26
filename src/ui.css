@@ -1118,7 +1118,7 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
  .ihw .ih-s{margin:0;align-self:end;gap:5px;padding:2px;overflow:visible;display:grid;grid-template-columns:1fr 1fr}.ihw .ih-s button{min-width:0;padding:0;font-size:0;gap:0;justify-content:center}.ihw .ih-t,.ihw .ih-l{grid-column:1/-1;min-width:0}.ihw .ih-t{margin-top:9px}.ih-l .ih-h:first-child{margin-top:7px}}
 /* ---------- Intro: Film im Breitbild ---------- */
 body.film:not(.film-halt)>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}
-body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}
+body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}body.film-halt #film .fi-ob{transform:translateY(-102%)}body.film-halt #film .fi-u{transform:translateY(102%)}body.film-halt #wins{background:radial-gradient(ellipse at 50% 45%,rgba(40,22,16,.08) 40%,rgba(40,22,16,.26))}
 /* Filmende: Die Balken fahren weich hinaus, die Anzeigen kommen erst danach */
 body.film-nach .hud,body.film-nach #dock,body.film-nach #tip,body.film-nach #marks{opacity:0!important;transition:none!important}
 body.film-nach #atmo{animation:filmAtmo 1.6s ease-in-out both}@keyframes filmAtmo{from{opacity:0}}
