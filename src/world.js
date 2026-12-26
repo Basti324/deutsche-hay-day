@@ -2981,9 +2981,11 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tv=new THREE.Vector3();
  function camLimits(){const cv=W.renderer.domElement,asp=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),k=2*Math.tan(FOV/2*Math.PI/180)*asp;
   // Figuren (Spielzeugmaßstab ×1,5 ≈ 2,7 m) sollen bei Standardzoom ≥ 34 px (Handy hoch) bzw. ≥ 6 % der Bildhöhe (quer) sein
-  const old=CAM.def;CAM.min=Math.max(14,(asp<1?6:11)/k);CAM.max=Math.min(130,(asp<1?40:72)/k);CAM.def=cl((asp<1?19:46)/k,CAM.min,CAM.max);
+  const old=CAM.def;CAM.min=Math.max(14,(asp<1?6:11)/k);CAM.asp=asp;CAM.alt=Math.min(130,(asp<1?40:72)/k);CAM.max=Math.min(130,(asp<1?60:138)/k);   // seit 26.12.2026 fast doppelt so weit hinaus (Bastian: „weiter rauszoomen dass man mehr von der map sieht“)
+  CAM.def=cl((asp<1?19:46)/k,CAM.min,CAM.max);
   if(old!==CAM.def){const r=CAM.td/old;CAM.td=CAM.cd=cl(CAM.def*(isFinite(r)?r:1),CAM.min,CAM.max)}}
- function clampT(){const b=LAYOUT.areas[W.area].bounds,m=3;CAM.tx=cl(CAM.tx,b[0]+m,b[1]-m);CAM.tz=cl(CAM.tz,b[2]+m,b[3]-m);CAM.td=cl(CAM.td,CAM.nah?6:CAM.min,CAM.max)}
+ // Über den früheren Zoom (CAM.alt) hinaus rückt die Grenze zur Mitte, damit man mehr Karte sieht, aber nie mehr vom Rand
+ function clampT(){CAM.td=cl(CAM.td,CAM.nah?6:CAM.min,CAM.max);const b=LAYOUT.areas[W.area].bounds,m=3,u=Math.max(0,CAM.td-(CAM.alt||999)),q=(v,a,e)=>a>e?(a+e)/2:cl(v,a,e),x=u*.315*(CAM.asp||1);CAM.tx=q(CAM.tx,b[0]+m+x,b[1]-m-x);CAM.tz=q(CAM.tz,b[2]+m+u*.59,b[3]-m-u*.33)}
  /* Nahaufnahme bei Gesprächen: q = {x,z,d,el}, null = zurück zur Entfernung und Neigung von vorher */
  function nah(q){if(!q){const v=CAM.nah;if(!v)return;CAM.nah=null;CAM.td=v.td;ANG.tel=v.el;if(v.yaw!=null)CAM.yz=v.yaw;return}if(!CAM.nah)CAM.nah={td:CAM.td,el:ANG.tel};if(q.yaw!=null){if(CAM.nah.yaw==null)CAM.nah.yaw=ANG.tyaw;CAM.yz=q.yaw*Math.PI/180}CAM.vx=CAM.vz=0;CAM.tx=q.x;CAM.tz=q.z;CAM.td=q.d;ANG.tel=q.el*Math.PI/180;clampT()}
  /* Bildschirm-Versatz: Der Zielpunkt liegt in der Mitte der freien Fläche zwischen HUD (oben) und Dock/Karte (unten). setInset(top,bottom) in CSS-px. */
