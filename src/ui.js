@@ -162,7 +162,7 @@ const UI=(()=>{
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen',fressen:'Fressen'};
  function admRender(){const t=CORE.time(),row=(n,k,L,cur)=>`<h4>${n}</h4><div class="ad-r">${L.map(([v,l])=>`<button type="button" class="btn-c${cur===v?' on':''}" data-ad="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('adm-in').innerHTML='<div class="ad-h"><b>Testhof</b><button type="button" class="ad-x" data-ad="zu" aria-label="Tafel schließen">'+ic('i-kreuz')+'</button></div>'+`<h4>Hund</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hund">Anderen Hund aussuchen</button><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="buddeln">Hund findet etwas</button></div>`+row('Intro ansehen','intro',[['0','Nur der Film'],['1','Mit Figur'],['s','Sonntagabend']])+row('Kleine Details','detail',[['apfel','Willis Apfel'],['kater','Heinz’ Kater'],['spatzen','Spatzen']],'')+`<h4>Eigene Figur</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="ich">Figur gestalten</button></div>`+row('Brunnen','brunnen',[['1','Ruine'],['2','Baustelle'],['3','Fertig']],String(WORLD.brunnen()))+row('Verlassener Hof','wild',[['1','Wie am Anfang'],['0','Alles aufgeräumt']],WORLD.wild()?'1':'0')+(WORLD.wild()?row('Level zum Testen','testlv',[['1','1'],['3','3'],['6','6'],['8','8'],['30','30']],String(TLV())).replace('ad-r','ad-r f5')+row('Werkzeuge','testzeug',[['20','Je 20'],['0','Keine']],store.get('hof2-testzeugs',null)?'':String(ZGL()))+'<div class="ad-r" style="margin-top:7px"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="hinstellen">Alles wieder hinstellen</button></div>':'')+(WORLD.wild()?'<h4>So wächst der Hof zu</h4><p class="ad-p">Wähle oben „Alles aufgeräumt“, dann kannst du es hier ansehen.</p>':row('So wächst der Hof zu','nach',[['0','Aufgeräumt'],['1','1 Tag'],['3','3 Tage'],['7','1 Woche'],['14','2 Wochen'],['30','1 Monat']],String(AN)))+row('Tiere im Wald','vertrau',[['0','Kennen dich nicht'],['1','Vertrauen dir']],FORST.vertrauen()<.2?'0':FORST.vertrauen()>.8?'1':'')+'<h4>Großlieferung</h4><div class="ad-r"><button type="button" class="btn-c" style="grid-column:1/-1" data-ad="gross">Hubert jetzt kommen lassen</button></div>'+row('Hofbuch','hofbuch',[['fund','Etwas finden'],['pracht','Prachtstück'],['leer','Leeren']],'').replace('ad-r','ad-r f3')+row('Überraschungen im Wald','wunder',[['ring','Pilzkreis'],['kitz','Rehkitz'],['kiste','Kiste'],['herz','Herz im Baum']],(GAME.wunder()||{}).art||'')+row('Jahreszeit','season',AZ,t.season)+row('Tageszeit','hour',AH)+row('Wetter','wetter',AW,CORE.wetter||'')+row('Blitz einschlagen lassen','blitz',[['wiese','In die Wiese'],['baum','In einen Obstbaum'],['strauch','In einen Strauch']],'')+
-   row('Angeln','fi',[['dose','Köderdose füllen'],['pracht','Nur Prachtstücke'],['buch','Fischbuch voll'],['leer','Fischbuch leeren']])+`<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div><h4>Futter</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="futter">Futter auffüllen</button><button type="button" class="btn-c" data-ad="hunger">Tiere hungrig machen</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
+   row('Angeln','fi',[['dose','Köderdose füllen'],['pracht','Nur Prachtstücke'],['buch','Fischbuch voll'],['leer','Fischbuch leeren']])+row('Rastplatz','ra',[['radler','Radler kommt'],['karte','Karte aufhängen'],['alle','Alle Karten'],['leer','Leine leeren']])+`<h4>Hof</h4><div class="ad-r"><button type="button" class="btn-c${GAME.halt?' on':''}" data-ad="hold">Uhr anhalten</button><button type="button" class="btn-c" data-ad="reif">Alles reif</button><button type="button" class="btn-c" data-ad="leer">${admAsk?'Wirklich leeren?':'Hof leeren'}</button><button type="button" class="btn-c" data-ad="wahl">Zur Auswahl</button></div><h4>Futter</h4><div class="ad-r"><button type="button" class="btn-c" data-ad="futter">Futter auffüllen</button><button type="button" class="btn-c" data-ad="hunger">Tiere hungrig machen</button></div>`+[['Hühner','hen','hen'],['Kühe','cow','cow'],['Schweine','pig','pigB']].map(([n,a,k])=>row(n+' bewegen','tier:'+a,Object.keys(CHARS.BEW[k]).map(x=>[x,ATN[x]||x]))).join('')}
  /* Eigene Figur: ein neues Spiel fragt am Anfang danach, bis dahin wartet die Geschichte. Später geht es über das Menü */
  function ichStart(){if(GAME.admin&&!G('ich')){const g=store.get('hof2-testich',null);if(g&&g.c)GAME.ich(g);try{localStorage.removeItem('hof2-testich')}catch(e){}}const g=G('ich');if(g&&g.c)try{CHARS.ichSetz(g.c)}catch(e){console.warn('Figur',e)}
   // In der Probe fängt ein neues Spiel mit dem Film an, der an der Bustür nach der Figur fragt
@@ -175,6 +175,7 @@ const UI=(()=>{
    if(k==='futter'){A.futter();toast('Von jedem Futter sind wieder 99 Säcke da','huehnerfutter');return}
    if(k==='hunger'){const n=A.hunger();toast(n?'Jetzt haben alle Tiere Hunger':'Noch steht kein Stall mit Tieren auf dem Hof','huehnerfutter');return}
    if(k==='fi'){const r=FISCHEREI.test[v]();toast(v==='dose'?'Die Köderdose ist voll':v==='pracht'?(r?'Ab jetzt ist jeder Fang ein Prachtstück. Nochmal tippen schaltet es aus.':'Jetzt entscheidet wieder das Glück'):v==='buch'?'Alle zwölf Fische sind im Buch, mit goldener Angel und Brunnen':'Das Fischbuch ist wieder leer','i-fischbuch');return}
+   if(k==='ra'){toast(RAST.test[v](),'i-postkarte');return}
    if(k==='hund'){b.click();openWin('hund');return}
    if(k==='buddeln'){toast(A.hundFund()?'Gleich buddelt dein Hund etwas aus. Dafür muss es Tag sein.':'Dein Hund hat schon etwas für dich. Tipp auf die Sprechblase.','i-pfote');if(innerWidth<700)b.click();return}
    if(k==='ich'){b.click();openWin('ich');return}
@@ -308,7 +309,7 @@ const UI=(()=>{
   addEventListener('pointermove',e=>{if(MT.id===null||e.pointerId!==MT.id||MT.drag)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true},true);
   addEventListener('pointerup',e=>{if(e.pointerId!==MT.id)return;if(Math.hypot(e.clientX-MT.x,e.clientY-MT.y)>8)MT.drag=true;MT.up=now();MT.id=null},true);
   addEventListener('pointercancel',()=>{MT.drag=true;MT.up=now();MT.id=null},true)}
- function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);if(GAME.hundFund)a.push('hund');if(GAME.grossFuell)a.push('gross');return a}
+ function mkIds(){const a=objList().map(o=>o.id);for(const n of DATA.npcs||[])a.push('npc:'+n.id);if(GAME.hundFund)a.push('hund');if(GAME.grossFuell)a.push('gross');if(RAST.an())for(let i=0;i<6;i++)a.push('rast:'+i);return a}
  /* SYMBOLE A (am 24.12.2026 von Bastian abgenommen): Sprechblase mit der Ware, nur wenn etwas fertig ist.
     Keine Erinnerung an leere Felder, hungrige Tiere, Baustellen oder Ruinen. Rücken gleiche Symbole beim Herauszoomen übereinander, bleibt eins mit Anzahl. */
  const SYMJA=/^(harke|hand|taler|auftrag|reden|pfote|warte|kiste)$/;
@@ -342,6 +343,7 @@ const UI=(()=>{
    if(isNpc(m.id)){const p=typeof CHARS!=='undefined'&&CHARS.npcPos?CHARS.npcPos(m.id.slice(4)):null;
     if(p&&(!p.area||p.area===area)){a=WORLD.anchor?WORLD.anchor(m.id):null;
      if(!a){const x=Array.isArray(p)?p[0]:p.x,z=Array.isArray(p)?p[1]:p.z;if(typeof x==='number'){MV.set(x,typeof p.top==='number'?p.top:2.9*(+(CHARS.scale||1)),z);a=MV}}}}
+   else if(m.id.startsWith('rast:')){const p=RAST.ortP(+m.id.slice(5));if(p&&area==='hof'){MV.set(p[0],p[1],p[2]);a=MV}}
    else if(m.id==='gross'){const p=GROSS.ort();if(p&&area==='hof'){MV.set(p[0],p[1],p[2]);a=MV}}
    else if(m.id==='hund'){const p=CHARS.hundOrt();if(p&&p.area===area){MV.set(p.x,p.y,p.z);a=MV}}
    else{const o=OBJ(m.id);if(o&&o.area===area){a=WORLD.anchor(m.id);if(!a&&typeof o.x==='number'){MV.set(o.x,Math.min(+o.h||2,5)+.7,o.z);a=MV}if(a&&m.d===BAUZ){const h=WORLD.oben(m.id);if(h)a=MV.set(a.x,h+.25,a.z)}}}
@@ -428,7 +430,7 @@ const UI=(()=>{
   if(id==='hund'){if(ED.on)return;const f=G('hundFund');if(f&&!f.ok)toast(f.msg);CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
   if(isNpc(id)&&BESUCH.istGast(id.slice(4))){if(!ED.on)BESUCH.tipp(id.slice(4));return}
-  if(id==='gross'){if(!ED.on)openWin('gross');return}
+  if(id==='gross'){if(!ED.on)openWin('gross');return}if(id.startsWith('rast:')){if(!ED.on)openCard('rastplatz');return}
   if(id.startsWith('wu:')){if(!ED.on)WUNDER.tipp(id);return}
   if(id==='sm:haufen'){if(!ED.on)SCHNEEMANN.tipp(id);return}
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
@@ -581,7 +583,7 @@ const UI=(()=>{
   const acts=acts0.map(x=>x[0]),multi=npc||acts.filter(a=>a.need&&(toList(a.need.items).length||a.get)).length>1;
   h+=`<div class="cd-acts${npc&&acts.length===2?' two':''}">`+acts0.map(([a,i])=>{const off=a.enabled===false;const sub=multi?chipsNeedMini(a.need)+(a.get?chipsGetMini(a.get):''):'';
    return`<button type="button" class="btn-g ${off?'off':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(arbeitet()&&a.need&&!off&&!npc?'Zur Warteschlange':a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
-  if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=HOFBUCH.knopf();if(c.fibuch||c.fisteg)h+=FISCHEREI.buchKnopf();
+  if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=HOFBUCH.knopf();if(c.fibuch||c.fisteg)h+=FISCHEREI.buchKnopf();if(c.rast)h+=RAST.karte(c);
   h+=mei;if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
   if(!npc)h+=admHtml(CD.id);
@@ -597,7 +599,7 @@ const UI=(()=>{
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
   if(b.dataset.a==='buch'){openWin('buch');return}
-  if(b.dataset.a==='fischbuch'){openWin('fischbuch');return}
+  if(b.dataset.a==='fischbuch'||b.dataset.a==='rastkarten'){openWin(b.dataset.a);return}
   if(b.dataset.koe!=null){if(FISCHEREI.waehl(b.dataset.koe)){CD.key='';cardRefresh()}return}
   if(b.dataset.a==='verschieben'){moveFromCard(CD.id);return}
   if(b.dataset.wahl!=null){hundWahl(b.dataset.wahl);CD.key='';cardRefresh();return}
@@ -1015,6 +1017,7 @@ const UI=(()=>{
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text transform="translate(150 160) scale(${uwK()} 1)">${uhrz(tag?a:b)}</text><text transform="translate(450 160) scale(${uwK()} 1)">${uhrz(tag?b:a)}</text></g></svg>`}
  /* GROSSLIEFERUNG: neun Kisten, jede zahlt sofort */
  WINS.buch=(a,st)=>HOFBUCH.fenster(a,st);
+ WINS.rastkarten=(a,st)=>RAST.fenster(a,st);ACT.rakarte=d=>{WN.st.k=+d.k;WN.st.r=0;renderWin(false)};ACT.razur=()=>{WN.st.k=null;renderWin(false)};ACT.radreh=()=>{const e=$('wins').querySelector('.ra-b');if(e)e.classList.toggle('um')};
  WINS.fischbuch=(a,st)=>FISCHEREI.fenster(a,st);ACT.fbwahl=d=>{WN.st.k=d.k;renderWin(false)};ACT.fbbrunnen=()=>{const p=G('findSpot','d_fischbrunnen')||null,id=p&&G('smStell',p.x,p.z,'d_fischbrunnen');if(!id){toast('Dafür ist gerade kein Platz auf dem Hof. Der Brunnen braucht fünf mal fünf Schritte.');return}closeWin();toast('Der goldene Wels steht! Mit „Verschieben“ bekommt er seinen Platz.','i-fischbrunnen');WORLD.focus(p.x,p.z)};
  ACT.hbseite=d=>{const alt=HOFBUCH.merken(),von=WN.st.i;HOFBUCH.gesehen(WN.st);WN.st.i=+d.i;WN.st.note=0;if(typeof LIFE!=='undefined'&&von!==WN.st.i)LIFE.play('blatt');renderWin(true);HOFBUCH.wenden(alt,von,WN.st.i)};
  WINS.gross=(a,st)=>{const g=G('gross');if(!g)return null;st.s=g.st;const inv=invMap(),voll=g.kisten.filter(c=>c.ok).length,alle=voll===9,zug=g.zug,kopf={title:'Großlieferung',icon:ic('i-kiste'),cls:'mid'};

@@ -7,12 +7,12 @@ const MAIN=(()=>{
   let mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
-  await GAME.init(d,mode);
+  RAST.start(mode);await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

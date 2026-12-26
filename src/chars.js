@@ -193,7 +193,11 @@ const LOOKS={
  frau:{cell:6,skin:SK,hat:['scarf','#e6b84a'],top:['coatTop','#8fb8d8'],skirt:['coat','#8fb8d8'],legs:'#4a4450',shoes:'#5a3a2a',basket:1,face:{brow:'#7a4a2a',lash:1}},
  radler1:{cell:7,skin:SK,hat:['helmet','#3f8fd0'],hair:['sides','#3a2a1e'],top:['jacket','#e8c23a'],legs:'#3a3f4a',shoes:'#2c2826',bike:['#3e8a5a',0],face:{brow:'#3a2a1e'}},
  radler2:{cell:8,skin:'#efbd96',hair:['bun','#cfcac2'],top:['coatTop','#8a5a9a'],skirt:['coat','#8a5a9a'],legs:'#4a4450',shoes:'#3a2a2a',bike:['#c0453a',1],
-  face:{brow:'#bdb8b0',lash:1,old:1}}};
+  face:{brow:'#bdb8b0',lash:1,old:1}},
+ radler3:{cell:7,skin:SK,hat:['helmet','#d0483a'],hair:['sides','#8a4a24'],top:['jacket','#2f7a8a'],legs:'#2f3440',shoes:'#e8e2d4',beard:'#8a4a24',bike:['#2f5f8a',0],face:{brow:'#6a3618',ca:.7}},
+ radler4:{cell:16,skin:'#c98f62',hat:['helmet','#f2ead8'],hair:['bob','#2e211c'],top:['jacket','#d9663a'],legs:'#3b4a6a',shoes:'#5a3a22',bike:['#e6b13a',0],face:{brow:'#2a1c16',lash:1,ca:.7}},
+ radler5:{cell:14,skin:'#efbd96',hat:['flatcap','#6a7a5a'],hair:['sides','#ebe8e2'],top:['cardigan','#8a9a6a','knit'],sleeve:['#8a9a6a','knit'],blouse:'#f7f4ee',legs:'#6a5a48',shoes:'#3a2a20',mou:'#ebe8e2',bike:['#2b2a30',0],face:{brow:'#d8d4cc',old:1}},
+ radler6:{cell:16,skin:SK,hat:['helmet','#e88aa0'],hair:['bun','#c8803a'],top:['jacket','#6a9a4a'],legs:'#4a4a5a',shoes:'#c8463a',schal:'#f2c23e',bike:['#7fb8a8',1],face:{brow:'#9a5a28',lash:1,freck:1,ca:.75}}};
 // Rumpf-Profile [Radius, Höhe] von unten nach oben (Drehkörper, vorne/hinten auf 86 % abgeflacht)
 const PROF={
  jacket:[[0,.39],[.2,.392],[.245,.43],[.265,.53],[.272,.66],[.265,.78],[.24,.88],[.19,.955],[.11,.99],[0,1]],
@@ -650,7 +654,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'eis':TEICH.poseEis(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov,H);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'eis':TEICH.poseEis(H,t,w,on,bt,ov);break;case'rasten':RAST.pose(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov,H);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}

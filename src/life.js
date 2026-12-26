@@ -282,7 +282,7 @@ const LIFE=(()=>{
  const moo=()=>{tone(150,118,1.1,.07,'sawtooth');tone(300,236,1.1,.025,'sine')};
  const oink=()=>{for(let i=0;i<2;i++){tone(190,120,.14,.06,'sawtooth',i*.2);thud(.05,500,.1,i*.2)}};
  const cricket=()=>{for(let i=0;i<5;i++)tone(4300,4300,.03,.02,'sine',i*.055)};
- const SFX={tropf:()=>tone(900+Math.random()*500,1500,.06,.035,'sine'),knirsch:()=>thud(.09,1500+Math.random()*700,.05),stern:()=>[784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>{tone(f,f,.34,.09,'triangle');tone(f*2,f*2,.2,.03,'sine')},i*85)),platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
+ const SFX={klingel:()=>[0,1,2,5,6,7].forEach(i=>setTimeout(()=>{tone(i%2?2350:2090,i%2?2350:2090,.16,.022,'triangle');tone(4180,4180,.09,.008,'sine')},i*62)),tropf:()=>tone(900+Math.random()*500,1500,.06,.035,'sine'),knirsch:()=>thud(.09,1500+Math.random()*700,.05),stern:()=>[784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>{tone(f,f,.34,.09,'triangle');tone(f*2,f*2,.2,.03,'sine')},i*85)),platsch:()=>{thud(.22,900,.1);tone(300,140,.16,.07);tone(620,980,.07,.04,'sine',.1)},plop:()=>tone(420,760,.09,.1),pop:()=>{tone(520,980,.1,.11);tone(980,1300,.08,.06,'sine',.07)},coin:()=>{tone(1320,1320,.07,.08,'triangle');tone(1760,1760,.16,.08,'triangle',.07)},
   level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,.1,'triangle',i*.11)),talk:()=>{tone(300,380,.06,.05,'triangle');tone(380,330,.07,.05,'triangle',.07)},
   step:()=>thud(.05,300,.05),
   // Waldtiere (nur im neuen Wald): Specht, Waldkauz, Frosch

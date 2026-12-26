@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -397,6 +397,14 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
      g.enqueue(o.id,'teich:korn',{silent:true});await drain(Ef);ok(s.inv.weizen===2&&!g.enqueue(o.id,'teich:korn').ok,'Körner streuen: einmal am Tag');ok(!g.enqueue(o.id,'teich:schilf').ok,'im Sommer bleibt das Schilf stehen');
      zu('winter',15);g.enqueue(o.id,'teich:schilf',{silent:true});await drain(Ef);ok(s.inv.schilf===2,'im Winter zwei Bündel Schilf');const m0=s.inv.milch;g.enqueue(o.id,'teich:milch',{silent:true});await drain(Ef);ok(s.inv.milch===m0-1,'warme Milch für die Schulkinder')}}
    const mk=F.L.every(f=>{const G=F.grenzen(f);return G[1]<G[2]&&G[2]<G[3]});ok(mk&&F.L.length===12,'zwölf Fische, jede Medaille braucht mehr Gewicht als die davor');
+   // Rastplatz: nur in Testhof und Probe, Gast bekommt sein Essen, zahlt, geht; unbedient wird der Ruf langsam schlechter
+   {const sr=makeStore(),Er=boot(sr);Er.RAST.start('admin');await Er.GAME.init(null,'admin');const G=Er.GAME,s=G.S,R=Er.RAST,rs=()=>s.rast,um=h=>{for(let i=0;i<h*20;i++){Er.CORE.offset+=3e3;R.takt()}};G.adminDo.season('sommer');G.adminDo.hour(10);G.adminDo.wetter&&G.adminDo.wetter('sonne');G.update(.6);
+    for(let i=0;i<4;i++)G.adminDo.stufe('rastplatz',-1);ok(G.view('rastplatz').state==='ruine','Rastplatz: erst eine Ruine');s.coins=9999;s.inv.holz=99;s.inv.stein=99;s.energy=70;ok(G.enqueue('rastplatz','reparieren',{silent:true}).ok,'Rastplatz lässt sich reparieren');await drain(Er);Er.CORE.offset+=400e3;G.update(.6);G.update(.6);ok(G.view('rastplatz').state==='ok','Rastplatz steht');
+    G.adminDo.hour(10);R.takt();R.takt();const echt=Math.random;Math.random=()=>.99;const g=R.gastNeu(0);ok(!!g&&g.ph==='an','ein Radler kommt');um(.5);ok(g.ph==='wart','er sitzt und hat Hunger');s.inv[g.w]=3;s.coins=500;const c0=s.coins,ak=G.card('rastplatz').actions;ok(ak&&ak.some(a=>/bringen/.test(a.label)),'Karte zeigt, was er möchte');const r=G.enqueue('rastplatz','rast:'+g.i,{silent:true});ok(r.ok,'bringen: '+(r.msg||''));Math.random=echt;await drain(Er);Math.random=()=>.99;ok(s.inv[g.w]===2&&s.coins>c0&&g.ph==='iss','Essen gebracht, '+(s.coins-c0)+' Taler');um(2.2);ok(!rs().g.length,'danach ist der Platz wieder frei');
+    G.adminDo.hour(10);R.takt();R.takt();const r0=rs().ruf;R.gastNeu(0);um(4);ok(!rs().g.length&&rs().ruf<r0&&rs().ruf>r0-.05,'nicht bedient: fährt weiter, es kommen nur ein klein wenig weniger');rs().n=4;rs().seit=4;rs().k=[];G.adminDo.hour(10);R.takt();R.takt();{const q=R.gastNeu(0);q.ph='iss';um(2.5)}ok(rs().k.length===1&&rs().k[0]===0,'fünfter Gast: Husum hängt an der Leine');
+    rs().seit=50;ok(!R._dbg.karteFaellig(rs()),'höchstens eine Karte am echten Tag');rs().tag='';ok(R._dbg.karteFaellig(rs()),'spätestens nach dreißig Gästen die nächste');Math.random=echt;const W=j=>R.lust({season:j,h:13,dayIndex:3},'sonne',1,.5);ok(W('sommer')>W('fruehling')&&W('fruehling')>W('herbst')&&W('herbst')>W('winter')&&R.lust({season:'sommer',h:13,dayIndex:3},'regen',1,.5)===0&&R.lust({season:'sommer',h:13,dayIndex:3},'regen',2,.5)>0,'Sommer viel, Winter wenig, bei Regen nur unter das Dach');
+    s.coins=9999;s.lv=20;const u=G.upgrade?G.upgrade('rastplatz'):null;ok(!u||u.ok!==false,'Ausbau geht: '+JSON.stringify(u||'').slice(0,80));Er.CORE.offset+=2e6;G.update(.6);G.update(.6);
+    const Nr=boot(makeStore());Nr.RAST.start('normal');await Nr.GAME.init(null,'normal');ok(!Nr.GAME.objects().some(o=>o.type==='rastplatz'),'normales Spiel: kein Rastplatz')}
    const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(!En.DATA.fische&&!En.DATA.items.hecht,'normales Spiel: nur Forellen')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
