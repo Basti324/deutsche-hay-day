@@ -145,6 +145,7 @@ const TUN=(()=>{
   schuessel(b){const g=new THREE.SphereGeometry(.27,22,9,0,TAU,PI/2,PI/2);b.g(g,C.wd2,0,.215,0,0,0,0,1,.8,1,[1.5,1.25,.95]);const h=new THREE.SphereGeometry(.25,22,9,0,TAU,PI/2,PI/2);h.scale(-1,1,1);b.g(h,C.wd2,0,.218,0,0,0,0,1,.78,1,[1.15,.95,.72]);b.g(new THREE.TorusGeometry(.26,.017,7,28),C.wd2,0,.215,0,PI/2,0,0,1,1,1,[1.65,1.38,1.05]);b.cyl(.12,.13,.03,C.wd2,0,0,0,16,1.1)},
   teig:b=>teigF(b,TEIG),teigM:b=>teigF(b,[.36,.1,.3],1),teigG:b=>teigF(b,[.92,.12,.12],1),teigA:b=>teigF(b,[1,.86,.38],1),teigK:b=>teigF(b,[1,.84,.44]),
   loeffel(b){b.cylC(.017,.02,.46,C.wd,0,-.13,0,0,0,0,8,[1.2,.98,.7]);b.orb(.05,C.wd,0,-.38,0,1,1.3,.45,[1.15,.92,.66],10)},
+  pumperR:b=>pumperF(b,[.72,.5,.3]),pumperH:b=>pumperF(b,[.42,.25,.14]),pumper:b=>pumperF(b,[.25,.14,.08]),
   laibR:b=>laibF(b,C.wh,TEIG,[.94,.86,.68]),laibH:b=>laibF(b,C.wh,[.9,.68,.4],[1,.88,.66]),laib:b=>laibF(b,C.wh,[.54,.3,.13],[.95,.76,.48]),
   stutenR:b=>stutenF(b,C.wh,TEIG),stutenH:b=>stutenF(b,C.wh,[.92,.73,.46]),stuten:b=>stutenF(b,C.wh,[.6,.35,.15]),
   kuchenR:b=>kuchenF(b,C.wh,TEIG,[.8,.85,.42]),kuchen:b=>kuchenF(b,C.wh,[.78,.51,.24],[.82,.45,.14]),
@@ -171,6 +172,7 @@ const TUN=(()=>{
   loch(b){b.cyl(.27,.27,.012,C.dk,0,.004,0,20,[.75,.5,.36]);for(let i=0;i<14;i++){const a=i/14*TAU;b.blob(.09+.03*(i%3),C.so,Math.cos(a)*.31,.02,Math.sin(a)*.29,1.2,.7,1.1,i%2?[.66,.5,.38]:[.55,.41,.31],.3,i,1)}}};
  // Backwaren: gemeinsame Formen
  const TEIG=[1.02,.95,.8],teigF=(b,t,fr)=>{b.blob(.19,C.wh,0,0,0,1.1,.5,1.05,t,.12,4,3);if(!fr)b.orb(.07,C.wh,.06,.07,.03,1.2,.6,1,t.map(v=>v*1.02),9);else for(let i=0;i<9;i++)b.orb(.045,C.wh,Math.cos(i*2.4)*.04*Math.sqrt(i),.085-.006*i,Math.sin(i*2.4)*.04*Math.sqrt(i),1,.9,1,t.map(v=>v*(i%2?1.25:.9)),8)},
+  pumperF=(b,t)=>{b.boxC(.5,.25,.27,C.wh,0,.13,0,0,0,0,t,.045);b.boxC(.4,.012,.2,C.wh,0,.256,0,0,0,0,t.map(v=>v*1.35),.005);for(let i=0;i<26;i++){const x=-.21+((i*37)%43)/100,z=-.1+((i*17)%21)/100;b.orb(.011,C.wh,x,.262,z,1.4,.6,1,[.86,.62,.36],5);if(i<16)b.orb(.011,C.wh,-.21+i*.028,.05+((i*7)%16)/100,.137,1.4,1,.5,[.72,.5,.28],5)}},
   laibF=(b,p,t,u)=>{b.orb(.2,p,0,.11,0,1.25,.62,.9,t,18);for(let i=-1;i<2;i++)b.boxC(.035,.022,.22,C.wh,i*.11,.226-Math.abs(i)*.022,0,0,.45,-i*.25,u,.01)},
   stutenF=(b,p,t)=>{for(let i=0;i<7;i++){const x=-.2+i*.067,h=1-.32*Math.abs(i-3)/3;for(const q of[-1,1])b.orb(.085*h,p,x,.075*h+(i%2===(q>0?1:0)?.025:0),q*.055*h,1.1,.95,1.05,i%2?t:t.map(v=>v*1.1),10)}for(let i=0;i<7;i++)b.orb(.018,C.wd,-.17+i*.056,.165-.02*Math.abs(i-3)/3,(i%2?1:-1)*.03,1.3,.8,1,[.95,.62,.36],6)},
   kuchenF=(b,p,t,f)=>{b.cyl(.255,.22,.075,C.sn,0,0,0,24,[.66,.7,.76]);b.cyl(.238,.238,.02,p,0,.068,0,24,t);b.cyl(.205,.205,.014,C.st,0,.08,0,22,f);for(let i=-1;i<2;i++){const l=2*Math.sqrt(.044-(i*.12)**2);b.boxC(.036,.02,l,p,i*.12,.102,0,0,0,0,t,.006);b.boxC(l,.02,.036,p,0,.108,i*.12,0,0,0,t.map(v=>v*1.05),.006)}for(let i=0;i<14;i++){const a=i/14*TAU;b.orb(.036,p,Math.cos(a)*.226,.095,Math.sin(a)*.226,1,.75,1,t,7)}},
@@ -327,7 +329,7 @@ const TUN=(()=>{
   S.phase='rein';S.zielAn=true;S.uh=uhr;const ok=await CHARS.avatarGo(o.area,S.ziel.x,S.ziel.z);if(SZ!==S||!da(j)||ok===false){if(SZ===S)aus();return false}
   await new Promise(r=>{S.warte=r});if(SZ!==S||!da(j)){if(SZ===S)aus();return false}
   const v=GAME.view(o.id)||{};S.n=Math.max(1,Math.min(v.ready|0,frei||99));S.da0=Math.min(6,Math.max(S.n>6?6:0,v.ready|0));S.sek=S.A.sek(S);j.sec=S.sek;j.anim='tun';S.phase='arbeit';S.t=0;S.an=true;K.wach(80);return true}
- const dreh=()=>FUTTER.dreh()||FISCHEREI.dreh()||TEICH.dreh()||RAST.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
+ const dreh=()=>FUTTER.dreh()||FISCHEREI.dreh()||TEICH.dreh()||RAST.dreh()||MUEHLE.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
  function sprung(x,z){const D=I.DOG.H.m,p=[D.x,D.z],A=I.AV,s=[A.H.m.x,A.H.m.z];CHARS.plopp(x,z,x-(x-s[0]),z);D.x=p[0];D.z=p[1]}
  function loslassen(S){for(const a of S.P.A){if(a.halt&&a.halt.fr)continue;if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
  // Auftritt beenden: Tiere frei, Teile weg; was in den Händen ist, trägt die Figur noch hinaus
@@ -337,12 +339,12 @@ const TUN=(()=>{
  let LOCH=0;
  function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0'&&!/^kiste/.test(k)&&!RQ[k].ofen)RQ[k].visible=false}
 
- function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov)||TEICH.pose(H,t,w,ov)||RAST.poseIch(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov)||TEICH.pose(H,t,w,ov)||RAST.poseIch(H,t,w,ov)||MUEHLE.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
  let EX=null;
  // nach der Haltung: Hände an die Dinge legen, Teile mitführen
  function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
   if(LF){lfNach(LF,H,dt);return}
-  if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt)||TEICH.nach(H,dt)||RAST.nach(H))return;
+  if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt)||TEICH.nach(H,dt)||RAST.nach(H)||MUEHLE.nach(H))return;
   if(BF||BK){H.grp.updateMatrixWorld(true);bfNach(H,dt);if(BF)return}
   if(SZ&&SZ.phase==='arbeit'&&I.AV.anim==='tun'){H.grp.updateMatrixWorld(true);SZ.t=H.actT;SZ.A.nach(SZ,H,Math.min(H.actT,SZ.sek),dt);return}
   if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);if(SZ.A.trage)SZ.A.trage(H,SZ);else trage(SZ.o.type,H,null);return}
@@ -477,7 +479,7 @@ const TUN=(()=>{
     Backen: Teig rühren, Schüssel auf die Ofenbank, mit dem Brotschieber in den Ofen, Mehl von den Händen klatschen.
     Herausholen: das Fertige mit dem Schieber von der Ofenbank nehmen, daran riechen, in den Korb. Was im Ofen liegt, sieht man die ganze Backzeit (ofenBild). */
  // Rezept → [Form, wie viele höchstens zu sehen sind, Größe, Zwischenstufen beim Backen, was in der Schüssel ist (leer = Teig)]
- const BKR={brot:['laib',2,.8,'RH'],stuten:['stuten',2,.85,'RH'],apfelkuchen:['kuchen',1,1,'R'],butterkuchen:['blech',1,.95,'R'],marmelade:['topfM',1,1,'','M'],rotegruetze:['topfG',1,1,'','G'],apfelmus:['topfA',1,1,'','A'],bratkartoffeln:['pfanneB',1,1.05,'','K'],pickert:['pfanneP',1,1.05,'','K'],fruehstueck:['pfanneF',1,1.05,'','K'],raeucherfisch:['fisch',1,1,'','K'],brotzeit:['brett',1,1,'','K'],kaffeetafel:['kaffee',1,1,'',''],festtafel:['fest',1,1,'','K']};
+ const BKR={brot:['laib',2,.8,'RH'],pumpernickel:['pumper',1,1,'RH'],stuten:['stuten',2,.85,'RH'],apfelkuchen:['kuchen',1,1,'R'],butterkuchen:['blech',1,.95,'R'],marmelade:['topfM',1,1,'','M'],rotegruetze:['topfG',1,1,'','G'],apfelmus:['topfA',1,1,'','A'],bratkartoffeln:['pfanneB',1,1.05,'','K'],pickert:['pfanneP',1,1.05,'','K'],fruehstueck:['pfanneF',1,1.05,'','K'],raeucherfisch:['fisch',1,1,'','K'],brotzeit:['brett',1,1,'','K'],kaffeetafel:['kaffee',1,1,'',''],festtafel:['fest',1,1,'','K']};
  const BKS={};for(const k in BKR){BKS[BKR[k][0]]=1;for(const e of BKR[k][3])BKS[BKR[k][0]+e]=1}
  const bkForm=(r,p)=>{const F=BKR[r]||BKR.brot;return F[0]+(p>=.8||!F[3]?'':p>=.42&&F[3].length>1?'H':p>=.6?'':'R')};
  let BF=null,BK=null;   // BF Auftritt am Ofen, BK Korb, den die Figur danach noch in der Hand hat
@@ -560,7 +562,7 @@ const TUN=(()=>{
  const hundP={x:0,z:0,area:'hof',moving:false,v:0};
  // Der Hund geht nicht mit ins Gehege, er wartet am Tor
  function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
- function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);TEICH.update(dt);RAST.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+ function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);TEICH.update(dt);RAST.update(dt);MUEHLE.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
   const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
    else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
    else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}

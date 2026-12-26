@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST,REZEPT})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST,REZEPT,MUEHLE})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -419,6 +419,14 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
     let mit=0,zwei=0;s.lv=20;s.inv.hausrezept=5;for(let i=0;i<400;i++){s.stats.auftrag=(s.stats.auftrag||0)+1;s.orders=s.orders.map((r,k)=>({slot:k,wait:0}));G.update(.6);Er.CORE.offset+=1e3;const m=s.orders.filter(r=>r&&r.items&&r.items.hausrezept).length;if(m)mit++;if(m>1)zwei++}ok(mit>20&&mit<150&&!zwei,'auf Zetteln ab und zu, nie zwei zugleich ('+mit+' von 400 Runden)');
     R.umbenennen(1,'Oma <b>Gerdas</b> Kuchen');ok(Er.DATA.items.hausrezept.name==='Oma bGerdas/b Kuchen','umbenennen ohne Sonderzeichen');s.inv.hausrezept=2;G.save&&G.save();await new Promise(r=>setTimeout(r,30));
     const Ez=boot(sr);Ez.REZEPT.start('admin');await Ez.GAME.init(null,'admin');ok(Ez.DATA.items.hausrezept&&Ez.GAME.S.hr.h.length===2,'nach dem Laden ist das Rezept noch da');const Nr=boot(makeStore());Nr.REZEPT.start('normal');await Nr.GAME.init(null,'normal');Nr.REZEPT.takt();ok(!Nr.GAME.S.hr,'normales Spiel: kein Rezeptheft')}
+   {const sw=makeStore(),Ew=boot(sw);Ew.MUEHLE.start('admin');await Ew.GAME.init(null,'admin');const G=Ew.GAME,s=G.S,M=Ew.MUEHLE,o=()=>G.objects().find(q=>q.id==='wassermuehle');
+    ok(!!o(),'die Wassermühle steht am Bach');s.obj.wassermuehle.st='ruine';o().state='ruine';M.takt();ok(Ew.DATA.recipes.brot.in.weizen===3,'ohne Mühle backt man mit Weizen');ok(!G.canPlace('feld',-19,18,0).ok,'auf der Mühle kann man nichts bauen');
+    s.obj.wassermuehle.st='ok';o().state='ok';M.takt();ok(Ew.DATA.recipes.brot.in.mehl===1&&!Ew.DATA.recipes.brot.in.weizen,'mit Mühle backt man mit Mehl');
+    s.inv.weizen=20;s.inv.mehl=0;const A=()=>G.card('wassermuehle').actions,ob=o(),q=s.obj.wassermuehle;ok(A().length===1&&A()[0].key==='wmahlen:mehl','auf Stufe 1 gibt es nur Mehl');
+    const j={kind:'wmahlen',rec:'mehl'};ok(M.einsatz(j).weizen===9,'neun Weizen gehen hinein');M.book(j,ob,q,Ew.CORE.now());ok(q.rec==='mehl'&&q.end>Ew.CORE.now(),'das Rad dreht sich');ok(!M.check(j,ob,q,Ew.CORE.now()).ok,'nicht zweimal gleichzeitig');ok(!M.check({kind:'wsaecke'},ob,q,Ew.CORE.now()).ok,'erst abholen, wenn es fertig ist');
+    ok(M.marker(ob,q,Ew.CORE.now()).icon==='uhr','beim Mahlen zeigt eine Uhr die Zeit');q.end=1;ok(M.marker(ob,q,Ew.CORE.now()).ready,'fertig: Zeichen über der Mühle');M.book({kind:'wsaecke'},ob,q,Ew.CORE.now());ok(s.inv.mehl===3&&!q.rec,'drei Säcke Mehl aus neun Weizen');
+    ok(M.quelle('mehl')&&!M.quelle('schrot')&&!M.quelle('nussoel'),'Zettel fragen nur nach dem, was die Mühle kann');q.stars=3;ok(A().length===3&&M.quelle('nussoel'),'auf Stufe 3 gibt es Mehl, Schrot und Nussöl');
+    const En=boot(makeStore());En.MUEHLE.start('normal');await En.GAME.init(null,'normal');ok(!En.GAME.objects().some(x=>x.id==='wassermuehle')&&!En.DATA.items.mehl&&En.DATA.recipes.brot.in.weizen===3,'normales Spiel: keine Mühle, Brot wie immer')}
    const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(!En.DATA.fische&&!En.DATA.items.hecht,'normales Spiel: nur Forellen')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
   let nr=0;E1.WORLD.nachPlatz=()=>({x:nr++,z:5});const wie=tage=>{while(E1.CORE.time().dayIndex%120!==0)E1.CORE.offset+=1440e3;S1.nach.L=[];S1.nach.t=E1.CORE.now()+288e5;E1.CORE.offset+=tage*864e5;G.update(.6);return S1.nach.L.length};
