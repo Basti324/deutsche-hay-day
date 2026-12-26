@@ -30,3 +30,9 @@ Alle Gebäude zeichnen in einen Baukasten: `NAME.gebaeude(B,h,stufe)`. `B` ist e
 4. Land: `LAYOUT` um die Grundstücke erweitern, Bebauung und Wege dort erst nach dem Kauf erlauben, Spielstand merkt sich gekaufte Stücke.
 5. Fische: `DATA.fische` aus `src/probe.js` durch `FISCHE.L` ersetzen, Gewicht beim Fang würfeln, Seite im Hofbuch (`src/hofbuch.js`) damit füllen.
 6. Regel Mühlen: Keine Ware gibt es in beiden. Vorhandene Rezepte bleiben, Mehl nur für neue.
+
+## 26.12.2026: Küche, Butterhaus, Hof von Heinz
+
+- `kueche_butter_modelle.js`: Modelle Deelenküche (`kuecheD`), Gartenküche (`kuecheE`), Spieker (`kuecheF`), Butterstube (`butterC`), Milchkeller (`butterD`) und der Hof von Heinz (`heinz`). `kueche_butter_modelle_alt.js` ist die erste Runde mit Grillhütte, Hofküche und Küchenwagen, die gestrichen sind.
+- `kueche_butter_bilder.js` und `hof_heinz.js`: Skripte, die die Bilder für den Bericht gemacht haben.
+- Noch nichts davon ist abgenommen. Erst Bastians Antwort im Bericht abwarten.
