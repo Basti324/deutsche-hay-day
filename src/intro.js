@@ -189,14 +189,14 @@ const INTRO=(()=>{
  // Der Kasten ist nur so breit wie die längste Zeile
  function breite(t){const x=el('.fi-t span'),u=el('.fi-t u');x.style.width='';el('.fi-t s').textContent='';u.textContent=t;const R=document.createRange();R.selectNodeContents(u);const L=[...R.getClientRects()];if(L.length>1){const w=Math.max(...L.map(q=>q.right))-Math.min(...L.map(q=>q.left)),c=getComputedStyle(x);x.style.width=Math.ceil(w+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+3)+'px'}}
  const alle=()=>[SU&&SU.opa,SU&&SU.oma,BU&&BU.fa,HZ,IC].filter(Boolean),wer=w=>w==='O'?SU&&SU.opa:w==='W'?SU&&SU.oma:w==='B'?BU&&BU.fa:w==='H'?HZ:IC&&IC.m.visible?IC:null;
- function frage(){F.pause=true;document.body.classList.add('film-halt');UI.open('ich');F.ab=()=>{if(!F)return;F.pause=false;F.auf=.001;document.body.classList.remove('film-halt')}}
+ function frage(){F.pause=true;EMPFANG.an();document.body.classList.add('film-halt');UI.open('ich');F.ab=()=>{if(!F)return;F.pause=false;F.auf=.001;document.body.classList.remove('film-halt')}}
  CORE.on('ui:close',e=>{if(F&&F.ab&&e&&e.kind==='ich'){const f=F.ab;F.ab=null;setTimeout(f,0)}});
- function ende(){const o=F.o,B=F.B,da=F.da;F=null;document.body.classList.remove('film','film-halt');if(E){const e=E;E=null;if(TEST())NOTIZ.weg();e.classList.add('fi-weg');document.body.classList.add('film-nach');setTimeout(()=>e.remove(),1100);setTimeout(()=>document.body.classList.remove('film-nach'),1700)}for(const q of['strasse','stadt','nordsee','stube'])weg(q);if(TF){TF.weg();TF=null}if(HS){HS.weg();HS=null}if(LS){LS.weg();LS=null}busFort();if(HZ){HZ.weg();HZ=null}if(IC){IC.weg();IC=null}WORLD.film(null);CHARS._tun.AV.H.grp.visible=true;
+ function ende(){EMPFANG.weg();const o=F.o,B=F.B,da=F.da;F=null;document.body.classList.remove('film','film-halt');if(E){const e=E;E=null;if(TEST())NOTIZ.weg();e.classList.add('fi-weg');document.body.classList.add('film-nach');setTimeout(()=>e.remove(),1100);setTimeout(()=>document.body.classList.remove('film-nach'),1700)}for(const q of['strasse','stadt','nordsee','stube'])weg(q);if(TF){TF.weg();TF=null}if(HS){HS.weg();HS=null}if(LS){LS.weg();LS=null}busFort();if(HZ){HZ.weg();HZ=null}if(IC){IC.weg();IC=null}WORLD.film(null);CHARS._tun.AV.H.grp.visible=true;
   if(B===ANFANG&&!da){amTor();amTorKam()}GAME.warten=false;if(o.fertig)o.fertig()}
  // Am Ende steht die Spielfigur genau da, wo die Filmfigur stehen geblieben ist: am kaputten Tor. Getauscht wird, solange beide nicht im Bild sind
  const TOR=32.5;function amTor(){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5,TOR);const m=CHARS._tun.AV.H.m;m.yaw=m.tyaw=PI}
  const amTorKam=()=>WORLD.camHier(-5,30,(GAME.tut()||{}).schritt==='ankunft'||!GAME.tut()?{x:-5,z:TOR-(innerHeight<560?3.1:1),d:14,el:33}:null);
- function takt(dt){vorbeiTakt(dt);if(!F||F.pause)return;GAME.warten=true;if(F.B===ANFANG&&GAME.filmUhr)GAME.filmUhr(dt);if(F.auf){F.auf+=dt;schwarz(sst(0,.45,F.auf));if(F.auf<.5)return;F.auf=0;schwarz(1);WORLD.film(bild)}CHARS._tun.AV.H.grp.visible=!!F.da;
+ function takt(dt){vorbeiTakt(dt);if(F&&(F.pause||F.auf))EMPFANG.takt(dt);if(!F||F.pause)return;GAME.warten=true;if(F.B===ANFANG&&GAME.filmUhr)GAME.filmUhr(dt);if(F.auf){F.auf+=dt;schwarz(sst(0,.45,F.auf));if(F.auf<.5)return;F.auf=0;EMPFANG.weg();schwarz(1);WORLD.film(bild)}CHARS._tun.AV.H.grp.visible=!!F.da;
   if(F.vor<=bauen.length+5){const n=F.vor++;try{if(n<bauen.length)bauen[n]()}catch(e){console.error(e);ende();return}if(n===bauen.length+5){if(BU)BU.gaeste(0);if(F.ziel!=null){const z=F.ziel;F.ziel=null;springe(z)}else naechste()}else return}
   if(!F)return;if(TEST())NOTIZ.takt(F.i>=0&&!F.steht);if(F.steht)return;   // angehalten zum Kommentieren
   F.ges+=dt;let S=F.B[F.i];
@@ -213,11 +213,10 @@ const INTRO=(()=>{
  const K=new THREE.PerspectiveCamera(34,1,.05,60);
  const ton=(r,innen)=>{r.toneMapping=innen?TM[0]:THREE.ACESFilmicToneMapping;r.toneMappingExposure=innen?TM[1]:1.3},TM=[THREE.ACESFilmicToneMapping,1.04];
  function innenBild(r,Z,p,q,f,a,hoch,teil){if(Z.foto)Z.foto(r);K.aspect=a;K.fov=f;K.position.set(...p);K.lookAt(...q);ton(r,1);const h=r.domElement.clientHeight||innerHeight,w=h*a;if(hoch)K.setViewOffset(w,h,0,h*hoch,w,h);else if(K.view)K.clearViewOffset();K.updateProjectionMatrix();r.shadowMap.needsUpdate=teil==null||F.t<.1||(F.gb=(F.gb||0)+(teil?0:1))%2===teil;if(teil!=null){const W2=Math.round(w)+(teil?0:0),x=teil?Math.ceil(w):0;r.setScissorTest(true);r.setViewport(x,0,W2,h);r.setScissor(x,0,W2,h);r.render(Z.s,K);r.setScissorTest(false);r.setViewport(0,0,w*2,h);r.setScissor(0,0,w*2,h);return true}r.render(Z.s,K);return true}
- /* Hinter dem Fenster „Wer zieht auf den Hof?“ (Bastian, 26.12.2026: „muss ein hintergrund noch gemacht werden hinter dem fenster“): die Landschaft am Samstagmorgen, die Kamera schwebt ganz langsam. Der Hof selbst ist nicht im Bild, den sieht man erst am Ende vom Film */
- const HG=[[-7,3.3,45.3],[-60,3,61.5],50,[-.8,.6,.16]];
- function hinten(r,a){const[p,q,f,s]=HG,t=F.hg=(F.hg||0)+1/60,x=Math.sin(t*.07),y=Math.sin(t*.11);WORLD.filmSonne=s;WORLD.filmFest=[q[0],q[2],34];ton(r,0);r.toneMappingExposure=1.28;WORLD.filmCam([p[0]+x*1.2,p[1]+y*.25,p[2]],[q[0]+x*.5,q[1],q[2]],f);return false}
+ /* Hinter dem Fenster „Wer zieht auf den Hof?“: Bühne und Kamera stehen in empfang.js */
+ function hinten(r,a,weit){ton(r,0);r.toneMappingExposure=1.12;EMPFANG.bild(a,weit);return false}
  function bild(r){if(!F)return false;const b=r.domElement,a=(b.clientWidth||innerWidth)/(b.clientHeight||innerHeight),weit=f=>a<1.6?2*Math.atan(Math.tan(f*PI/360)*1.6/a)*180/PI:f;
-  if(F.pause||F.auf)return hinten(r,a);
+  if(F.pause||F.auf)return hinten(r,a,weit);
   if(F.i<0){// noch dunkel: jede Bühne einmal zeichnen, damit später nichts stockt
    // Die eigene Figur sitzt dabei in jeder Bühne und alles Versteckte ist zu sehen: So ist beim ersten Umschalten nichts mehr zu laden
    const n=F.vor-1-bauen.length,Z=[AS,ST,NS,SU][n];if(IC&&n>=0){IC.m.visible=IC.tasche.visible=true;IC.handy(1);if(Z){Z.s.add(IC.m);if(Z===ST)ST.schl.visible=ST.umschlag.visible=ST.stift.visible=true;IC.m.position.set(0,Z===NS||Z===AS?2:.2,0)}else if(BU){BU.G.add(IC.m);platz();BU.gaeste(1)}}
@@ -229,7 +228,7 @@ const INTRO=(()=>{
   ton(r,0);r.toneMappingExposure=mix(F.B===SONNTAG?1.04:1.28,WORLD.licht||1.02,k||0);if(S.o==='bus'){const x=bx,z=spur(),y=BU.G.position.y*.6;WORLD.filmFest=[x-7,42,24];WORLD.filmCam([p[0]+x,p[1]+y,p[2]+z],[q[0]+x,q[1]+y*.6,q[2]+z],fov,LI.map(l=>[l[0]+x,l[1],l[2]+z,l[3],l[4]]),0,hoch);return false}
   WORLD.filmCam(p,q,fov,S.h,k,hoch);return false}
  // Am Anfang steht die Welt auf Samstagmorgen, egal wie spät es im Spiel ist; der Sonntagabend spielt zu seiner echten Zeit
- const zeit=t=>F&&F.B!==HEINZ&&!GAME.halt?CORE.time(CORE.now()+((F.B===SONNTAG?18.9:F.i===F.B.length-1&&t.h>7&&t.h<18?t.h:9.2)-t.h)*60000):t;
+ const zeit=t=>F&&F.pause?CORE.time(CORE.now()+(EMPFANG.UHR-t.h)*60000):F&&F.B!==HEINZ&&!GAME.halt?CORE.time(CORE.now()+((F.B===SONNTAG?18.9:F.i===F.B.length-1&&t.h>7&&t.h<18?t.h:9.2)-t.h)*60000):t;
 
  /* ---------- Jeden Sonntag um sechs fährt der Bus vorbei und hupt ---------- */
  let VB=null;function vorbei(){if(F||VB||BU||WORLD.area!=='hof')return false;busDa();BU.G.scale.setScalar(.86);VB={t:0};return true}

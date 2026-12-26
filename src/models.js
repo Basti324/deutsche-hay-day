@@ -186,4 +186,4 @@ const MODELS=(()=>{
  const wackeln=(id,w)=>{const t=trees[id];if(t&&t.g)t.g.rotation.z=w};
  // für das Fällen (holz.js, gewitter.js): der stehende Baum, und ihn so lange ausblenden
  const baum=id=>trees[id]&&trees[id].g||null,zeig=(id,an)=>{const t=trees[id];if(t&&t.g){t.weg=!an;t.g.visible=an;WORLD.shDirty=true}};
- return{wackeln,baum,zeig,LITE,init,sync:()=>sync(),get on(){return on}}})();
+ return{wackeln,baum,zeig,vorlage:f=>ready&&on?loadTree(f):null,LITE,init,sync:()=>sync(),get on(){return on}}})();
