@@ -6095,8 +6095,8 @@ diffuseColor.rgb*=col;`);
     Wald-Objekte, Brett und Wegweiser sind unveränderlich und stecken in den Kacheln. */
  const STATIC_T={weg:1,pilze:1,holz:1,beeren:1},PEN={huehner:dHuehner,kuehe:dKuehe,schweine:dSchweine,trueffel:dTrueffel};
  const DEF_FP={feld:[4.4,4.4],huehner:[8.6,7.6],kuehe:[11.6,10.2],schweine:[9,8],trueffel:[9.4,8.2],apfel:[3.4,3.4],hasel:[2.6,2.6],kirsche:[3.4,3.4],
-  ofen:[4.6,4],futtermuehle:[5,4.4],fischerhuette:[5.6,4.4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
- const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1,ladestelle:1},EIGEN={hundehuette:HUETTE,ladestelle:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9],futtermuehle:[4.4,3.6,4.3],fischerhuette:[5,3.8,4]};
+  ofen:[4.6,4],futtermuehle:[5,4.4],fischerhuette:[5.6,4.4],ententeich:[9.6,7.4],d_bank:[1.8,.8],d_laterne:[.8,.8],d_kuebel:[1,1],d_zaun:[3,.5],d_vogelhaus:[.8,.8],d_heu:[2.4,1.4],d_karre:[2,1.4],d_lavendel:[1.4,1.2],d_sitz:[2.4,2],d_geraet:[2.2,.8]};
+ const PLANT={apfel:1,kirsche:1,hasel:1},NOCLIP={bruecke:1,angel:1,hundehuette:1,ladestelle:1},EIGEN={hundehuette:HUETTE,ladestelle:1},SCAF={brett:[3,1,3],haus:[10.4,8.4,8.6],lager:[9.4,8.4,8.4],ofen:[4.2,3.6,4.3],stand:[4.6,1.6,2.9],futtermuehle:[4.4,3.6,4.3],fischerhuette:[5,3.8,4],ententeich:[2.4,2.2,2.4]};
  // Gerüst passend zur Stufe: Breite, Tiefe, Höhe, Mitte in z (die kleinen Hütten stehen vorn an der Grundstückskante)
  const SCAFST={haus:[[7,6,4.6,1.2],[8.4,7.2,5.6,.6]],lager:[[6,5.2,3.6,1.6],[6,5.2,3.6,1.6],[7.2,6.2,4.4,1.1],[8.4,7.2,5.2,.6]]};
  const scafOf=o=>{const a=SCAFST[o.type];return a&&a[starsOf(o)-1]||SCAF[o.type]};
@@ -6164,11 +6164,11 @@ diffuseColor.rgb*=col;`);
  const STUFIG={brett:1,lager:1,stand:1,haus:1,angel:1};
  function geoKey0(o){const gs=geoState(o);if(isFixed(o))return o.id+'|'+gs+(STUFIG[o.type]&&gs!=='ruine'?'|s'+starsOf(o):'')+(o.type==='brett'&&gs!=='ruine'?'|z'+zettelAn(o):'')+(o.type==='baeckerei'||o.type==='kneipe'?(projOpen(o.type)?'|auf':'|zu'):'');const[w0,d0]=dims0(o),k=typeKey(o);
   if(PEN[o.type]){const[g,gz]=penGate(o,w0,d0);return k+'|'+w0+'x'+d0+'|'+g+'|'+gz+'|s'+starsOf(o)}
-  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'||o.type==='fischerhuette'?'|s'+starsOf(o):o.type==='feld'?(o.crop?'|'+o.crop:'')+'|s'+starsOf(o):'')}
+  if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche')return k+(istTot(o)?'|tot':'|v'+(hashId(o.id)%3));return k+'|'+w0+'x'+d0+(o.type==='ofen'||o.type==='futtermuehle'||o.type==='fischerhuette'||o.type==='ententeich'?'|s'+starsOf(o)+(o.type==='ententeich'&&TEICH.kurz(o)?'k':''):o.type==='feld'?(o.crop?'|'+o.crop:'')+'|s'+starsOf(o):'')}
  const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
-  switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'fischerhuette':FISCHEREI.haus(X,R,Math.min(3,starsOf(o)),{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster});break;case'stand':bStand(X,R,starsOf(o));break;
+  switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'fischerhuette':FISCHEREI.haus(X,R,Math.min(3,starsOf(o)),{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster});break;case'ententeich':TEICH.haus(X,R,Math.min(3,starsOf(o)),{SEA,xR,xC,xAO,xDirt,tufts,flor,lantern,planks,ab:TEICH.kurz(o)});break;case'stand':bStand(X,R,starsOf(o));break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'ladestelle':X.B.sp=1;GROSS.haus(X,{ruine:1,bau:2}[geoState(o)]||3,{...WKIT(),xR,xAO,xDirt,xPool,efeu,unkraut,stamm,bund,leiter,ziegelKuebel,pflock,wimpelSeil,richtkranz,LAUB,flor,pflaster,kranz});break;
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
@@ -6202,7 +6202,7 @@ diffuseColor.rgb*=col;`);
  function mkClipMat(){const m=mkMat('world',{noGlow:1,det:1});m.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),0)];m.clipShadows=true;return m}
  // Fertige Objekte werden je Kachel (30 m) und Material zu wenigen Meshes zusammengefasst (rebuildBatches);
  // eigene Meshes hat ein Objekt nur im Bau: Bodenplatte (Schnittebene) + Gerüst. Bis zum Schluss bleibt es beim Gerüst, dann steht das Gebäude auf einmal da (Staubwolke: 'ausbau').
- const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3,futtermuehle:5,fischerhuette:3},STEIN={fischerhuette:3,futtermuehle:2,haus:3,lager:5,ofen:1,brett:3};
+ const VOLL={haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3,futtermuehle:5,fischerhuette:3,ententeich:3},STEIN={ententeich:3,fischerhuette:3,futtermuehle:2,haus:3,lager:5,ofen:1,brett:3};
  // Als Schritte gebaut (yield): Beim Ausbau wird je Bild nur ein Schritt gerechnet, damit das Spiel nicht hakt
  function*geruestSchritte(B,R,o){
   if(o.type==='futtermuehle'){yield*FUTTER.geruest(B,imAusbau(o)?Math.min(5,starsOf(o)+1):1,{stamm,bund,leiter,balken,baustoff,holzVorrat,ziegelKuebel,pflock,wimpelSeil,richtkranz});return}   // eigenes Gerüst rund um den Turm
@@ -6524,7 +6524,7 @@ diffuseColor.rgb*=col;`);
  const ITEM_COL={mais:0xf0bd35,zwiebel:0xd98a3d,erdbeere:0xd8322f,kuerbis:0xe8791e,weizen:0xe2b84a,moehre:0xf07a24,kartoffel:0xc9a064,gruenkohl:0x3d7a45,ei:0xf6efe0,milch:0xf4f4f0,apfel:0xd8402c,haselnuss:0x8a5a32,pilze:0xe0c49a,
   holz:0x8a5a36,brombeeren:0x4a2448,fisch:0x9fb4c4,brot:0xb87838,apfelkuchen:0xd99a4a,speck:0xe39a8c,trueffel:0x4a3a30,kirschen:0xb0101e,
   butterkuchen:0xe6bb5a,bratkartoffeln:0xc98f3c,marmelade:0x6a2350,pickert:0xcf9440,raeucherfisch:0xc98a34,stuten:0xb9793a,fruehstueck:0xe9c35c,rotegruetze:0xa81c3c,apfelmus:0xe3c46a,brotzeit:0xa9683a,kaffeetafel:0xd9a45a,festtafel:0xb8442e,
-  rotauge:0xb9ced3,stichling:0xa8b7a0,rotfeder:0xe2c564,schleie:0x8c9a3c,quappe:0xa68452,zander:0xa8b592,wels:0x6a6a58,barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
+  entenei:0xd6ead9,schilf:0xc9a24e,federn:0xf7f3ea,rotauge:0xb9ced3,stichling:0xa8b7a0,rotfeder:0xe2c564,schleie:0x8c9a3c,quappe:0xa68452,zander:0xa8b592,wels:0x6a6a58,barsch:0xa9b45c,karpfen:0xd49a45,aal:0x55695a,hecht:0x8fa14a};
  const DYN={};
  function geoCherry(){const B=new Bd(false);for(const s of[-1,1]){B.orb(.075,C.wh,s*.05,0,0,1,1,1,1,6);B.twig(.008,.008,.14,C.lf,s*.025,.07,0,0,0,-s*.35,3,.7)}return B.geo()}
  function geoBlossom(){const B=new Bd(false);for(let i=0;i<4;i++){const a=i*1.57;B.orb(.11,C.wh,Math.cos(a)*.09,(i%2)*.04,Math.sin(a)*.09,1,.7,1,1,5)}return B.geo()}
@@ -8871,6 +8871,8 @@ const LOOKS={
  geselle:{cell:19,skin:SK,hat:['schlapp','#5a4632'],hair:['short','#3a2a1e'],top:['shirt','#f4f0e6'],rolled:1,vest:'#4a3a2c',legs:'#3a342e',shoes:'#3a2a20',schal:'#2f6a9a',
   face:{brow:'#33241a',ca:.7}},
  kind:{cell:15,skin:SK,hair:['short','#d9b35a'],top:['jacket','#d0483a'],legs:'#3b5a8a',shoes:'#5a3a22',face:{brow:'#b8923a',freck:1,ca:.75}},
+ kind2:{cell:15,skin:SK,hat:['bobble','#3f8f7a'],hair:['bun','#b8743a'],top:['coatTop','#e6b13a'],skirt:['coat','#e6b13a'],legs:'#5a4a6a',shoes:'#4a3020',schal:'#d0483a',face:{brow:'#b8923a',freck:1,ca:.75}},
+ kind3:{cell:15,skin:SK,hat:['bobble','#c8463a'],hair:['short','#5a3a22'],top:['jacket','#3e6fa0'],legs:'#4a4a44',shoes:'#3a2a20',schal:'#f0e6d0',face:{brow:'#b8923a',freck:1,ca:.75}},
  wanderer:{cell:5,skin:SK,hat:['bobble','#c8463a'],hair:['sides','#7a4a2a'],top:['jacket','#3e6fa0'],legs:'#8a7a5a',shoes:'#5a3a22',beard:'#7a4a2a',pack:'#d9822b',
   cuffs:1,face:{brow:'#6a3e22'}},
  frau:{cell:6,skin:SK,hat:['scarf','#e6b84a'],top:['coatTop','#8fb8d8'],skirt:['coat','#8fb8d8'],legs:'#4a4450',shoes:'#5a3a2a',basket:1,face:{brow:'#7a4a2a',lash:1}},
@@ -9333,7 +9335,7 @@ function mkHuman(key,props=[]){const{geo,bones}=buildPerson(key,props),rad=props
 function setProps(H,list){for(let i=0;i<H.propN.length;i++){const p=H.propN[i];H.propOn[p]=!!list&&list.indexOf(p)>=0}}
 function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
  switch(a){
-  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov,H);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
+  case'tun':TUN.pose(H,t,w,on,bt,ov);break;case'eis':TEICH.poseEis(H,t,w,on,bt,ov);break;case'heben':TUN.hebPose(t,w,ov,H);break;case'szene':ERNTE.pose(H,t,w,on,bt,ov);break;case'holz':HOLZ.pose(H,t,w,on,bt,ov);break;
   case'ernten':case'buecken':case'arbeiten':{const c=Math.sin(t*6.5),basket=a!=='arbeiten';
    if(on){bt[TP]=.7;bt[HY]=-.07;bt[HZ]=-.04;bt[NP]=-.2;bt[LLA]=.1;bt[LRA]=.1;bt[LLP]=.08;bt[LRP]=-.05;if(basket){bt[ALP]=.35;bt[ALA]=.12}}
    ov[ARP]+=(.8+.45*(.5+.5*c))*w;ov[ARA]-=.22*(.5-.5*c)*w;ov[TP]+=.05*c*w;ov[NY]+=.15*Math.sin(t*1.3)*w;if(!basket)ov[ALP]+=(.8+.45*(.5-.5*c))*w;break}
@@ -10343,7 +10345,7 @@ function stehtDa(x,z,w,d){if(!AV.H||WORLD.area!=='hof')return null;const drin=m=
  for(const N of NPCS){const m=N.H.m;if(N.mode==='gone'||!drin(m))continue;wer=N.id;if(N.mode==='idle'&&!N.gast)zur(m,p=>npcGoto(N,'hof',p[0],p[1],false,'idle'))}
  for(const X of ZL.L)if(X.da&&X.H.grp.visible&&drin(X.H.m))wer='zimmerer';
  return wer}
-return{herzen,hinnerk,ausWeg,stehtDa,halt:avatarStop,_tun:{MAT,AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,filmFigur:(c,wer)=>{ichKit();return FIGUR.film({...ICH0,...c},wer)},ichSetz,ichBild,ichSchau,ichEnde,_licht:s=>FIGUR.licht(s),_male:(S,z,g)=>FIGUR.male(S,z,g),_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,mistgabel:n=>{if(GS.gabel&&!n&&NPCID.heinz)setProps(NPCID.heinz.H,null);GS.gabel=n},sagt:id=>{GS.wer=id},begleite,gast,gastHier,gastDa,gastFort,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundSucht,hundOrt,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{herzen,hinnerk,ausWeg,stehtDa,halt:avatarStop,_tun:{mkHuman,poseHuman,POSE:{HY,HZ,TP,TY,TR,NP,NY,NR,ALP,ALA,ARP,ARA,LLP,LLA,LRP,LRA},MAT,AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,filmFigur:(c,wer)=>{ichKit();return FIGUR.film({...ICH0,...c},wer)},ichSetz,ichBild,ichSchau,ichEnde,_licht:s=>FIGUR.licht(s),_male:(S,z,g)=>FIGUR.male(S,z,g),_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuerPlatz,mistgabel:n=>{if(GS.gabel&&!n&&NPCID.heinz)setProps(NPCID.heinz.H,null);GS.gabel=n},sagt:id=>{GS.wer=id},begleite,gast,gastHier,gastDa,gastFort,allesDa,kopfOrt,spricht:id=>!!NPCID[id],menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundSucht,hundOrt,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
 
 /* ==== src/tun.js ==== */
@@ -10676,7 +10678,7 @@ const TUN=(()=>{
   S.phase='rein';S.zielAn=true;S.uh=uhr;const ok=await CHARS.avatarGo(o.area,S.ziel.x,S.ziel.z);if(SZ!==S||!da(j)||ok===false){if(SZ===S)aus();return false}
   await new Promise(r=>{S.warte=r});if(SZ!==S||!da(j)){if(SZ===S)aus();return false}
   const v=GAME.view(o.id)||{};S.n=Math.max(1,Math.min(v.ready|0,frei||99));S.da0=Math.min(6,Math.max(S.n>6?6:0,v.ready|0));S.sek=S.A.sek(S);j.sec=S.sek;j.anim='tun';S.phase='arbeit';S.t=0;S.an=true;K.wach(80);return true}
- const dreh=()=>FUTTER.dreh()||FISCHEREI.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
+ const dreh=()=>FUTTER.dreh()||FISCHEREI.dreh()||TEICH.dreh()||(BF&&BF.phase==='arbeit'?{yaw:BF.y0}:SZ&&SZ.phase==='arbeit'?{yaw:SZ.ziel.yaw}:null);
  function sprung(x,z){const D=I.DOG.H.m,p=[D.x,D.z],A=I.AV,s=[A.H.m.x,A.H.m.z];CHARS.plopp(x,z,x-(x-s[0]),z);D.x=p[0];D.z=p[1]}
  function loslassen(S){for(const a of S.P.A){if(a.halt&&a.halt.fr)continue;if(a.halt&&!a.halt.frei){a.halt=null;if(a.akt==='schauen')a.akt=null;a.unter=a.toMud=false;a.q=1+(Math.random()*2|0);a.wait=rr(.2,1.2)}a.blick=null;a.wedel=0;a.neig=0;a.eilig=false}}
  // Auftritt beenden: Tiere frei, Teile weg; was in den Händen ist, trägt die Figur noch hinaus
@@ -10686,12 +10688,12 @@ const TUN=(()=>{
  let LOCH=0;
  function teileWeg(){for(const k in RQ)if(RQ[k].isMesh&&k!=='loch0'&&!/^kiste/.test(k)&&!RQ[k].ofen)RQ[k].visible=false}
 
- function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
+ function pose(H,t,w,on,bt,ov){if(FUTTER.pose(H,t,w,ov)||FISCHEREI.pose(H,t,w,ov)||TEICH.pose(H,t,w,ov))return;if(LF&&LF.phase==='arbeit'){lfPose(LF,t,w,ov);return}if(BF){if(BF.phase==='arbeit')bfPose(BF,Math.min(t,BF.sek),w,ov);return}const S=SZ||EX;if(S&&S.phase==='arbeit')S.A.pose(S,t,w,ov,bt,on)}
  let EX=null;
  // nach der Haltung: Hände an die Dinge legen, Teile mitführen
  function nach(H,dt){if(H.armLang){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1);H.armLang=0}
   if(LF){lfNach(LF,H,dt);return}
-  if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt))return;
+  if(FUTTER.nach(H,dt)||FISCHEREI.nach(H,dt)||TEICH.nach(H,dt))return;
   if(BF||BK){H.grp.updateMatrixWorld(true);bfNach(H,dt);if(BF)return}
   if(SZ&&SZ.phase==='arbeit'&&I.AV.anim==='tun'){H.grp.updateMatrixWorld(true);SZ.t=H.actT;SZ.A.nach(SZ,H,Math.min(H.actT,SZ.sek),dt);return}
   if(SZ&&SZ.phase==='rein'){H.grp.updateMatrixWorld(true);if(SZ.A.trage)SZ.A.trage(H,SZ);else trage(SZ.o.type,H,null);return}
@@ -10909,7 +10911,7 @@ const TUN=(()=>{
  const hundP={x:0,z:0,area:'hof',moving:false,v:0};
  // Der Hund geht nicht mit ins Gehege, er wartet am Tor
  function hund(m){const P=innen(m),R=P&&rahmen(P);if(!R)return m;hundP.area=m.area;hundP.x=R.vor[0]+R.ax*.7-R.az*.9;hundP.z=R.vor[1]+R.az*.7+R.ax*.9;return hundP}
- function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
+ function update(dt,area){uhr+=dt;if(!K||!inn().AV.H)return;bfUpdate(dt);FUTTER.update(dt);FISCHEREI.update(dt);TEICH.update(dt);lfUpdate(dt);const m=I.AV.H.m,P=innen(m),L=I.PENS;for(let i=0;i<L.length;i++){const q=L[i];if(!q.info)continue;if(q===P){const g=q.info.gast||(q.info.gast=[0,0,.5]);g[0]=m.x;g[1]=m.z}else if(q.info.gast){q.info.gast=null;for(const a of q.A)a.blick=null}}
   const S=SZ;if(S){if(!da(S.j)&&(S.phase!=='hin'||S.j.state==='done'||S.j.cancel)||S.P.hidden||L.indexOf(S.P)<0||S.P.asleep&&S.phase==='hin'){if(S.phase==='rein'&&I.AV.res)CHARS.halt();EX=null;aus()}
    else if(S.phase==='arbeit'&&I.AV.anim!=='tun'&&S.t>S.sek*.5&&S.j.booked)aus();
    else if(S.warte){const a=S.tierA;if(!a||a.halt&&a.halt.da||uhr-S.uh>9){if(a&&a.halt&&!a.halt.da){a.halt.da=true}m.tyaw=S.ziel.yaw;const r=S.warte;S.warte=null;r()}else m.tyaw=Math.atan2(a.x-m.x,a.z-m.z)}}
@@ -11782,6 +11784,213 @@ const FISCHEREI=(()=>{
  /* ---------- TESTHOF ---------- */
  const test={dose(){const s=st();for(const q of KO)s.dose[q.k]=Math.max(3,Math.floor(platz()/4));s.an=s.an||'k_wurm'},pracht(){testMed=testMed===3?null:3;return testMed===3},buch(){const s=st();for(const f of L){const G=grenzen(f);s.buch[f.k]={n:9,g:G[3]*1.03,m:[4,3,1,1]}}s.rute=1;s.brunnen=1},leer(){GAME.S.fi={dose:{},an:'',buch:{},pech:0,wurf:0};testMed=null;testK=null},fisch(k){testK=k||null},med(m){testMed=m}};
  return{daten,spiel,an,bild,L,KO,jetzt,chancen,ziehen,wiegen,wurf,kennt,seltenAuf,actions,check,einsatz,book,card,karte,buchKnopf,waehl,fenster,med,kg,grenzen,spielAn,spielAus,get laeuft(){return!!SP},haus,brunnen,HOEHE,back,hat:hatJ,rein,dreh,pose,nach,update,test,steg,platz,drin,_dbg:{get SP(){return SP},schritt,karteZu,tipp,get MF(){return MF}}}})();
+
+/* ==== src/teich.js ==== */
+/* ===== ENTENTEICH (Testhof und Probe, seit 26.12.2026) =====
+   Ein Teich zum Hinstellen: Wilde Enten fliegen von selbst ein und bleiben. Morgens liegen Eier im Entenhaus, einmal am Tag darf man Körner streuen,
+   Schilf wird wie in echt nur im Herbst und im Winter geschnitten (vorher brüten Vögel darin). Im Winter ist der Teich zu, die Enten sitzen am Eisloch, und nachmittags laufen drei Schulkinder Schlittschuh.
+   Stand: S.obj[id] = {eier, tag (letzter gezählter Tag), korn (Tag), schilf (Tag), milch (Tag), da (Enten schon eingezogen)} */
+const TEICH=(()=>{
+ const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},rr=(a,b)=>a+Math.random()*(b-a),berg=(a,b,c,d,t)=>sst(a,b,t)*(1-sst(c,d,t)),wi=a=>{a=(a+PI)%TAU;return(a<0?a+TAU:a)-PI};
+ const laut=(n,v)=>{if(typeof LIFE!=='undefined')try{LIFE.play(n,v)}catch(e){}};
+ const ENTEN=[3,5,7],GELEGE={fruehling:1,sommer:.8,herbst:.45,winter:0},HOCH=[0,2.2,2.6,3.1];let c=null;
+ // Teich: Mitte und Halbachsen, links; das Entenhaus steht rechts am Ufer, die Eierklappe zeigt nach vorn
+ const TM=[-.95,-.15],RX=3.35,RZ=2.45,HA=[3.45,-1],R0=a=>1+.055*Math.sin(a*3+1)+.04*Math.sin(a*5);
+ const PL={eier:[3.45,.75,PI],korn:[-.7,3.35,PI],schilf:[-3.55,2.75,2.75],milch:[1.2,3.35,PI]};
+ const SYM={entenei:'<path d="M20 5c7 0 12 11 12 18.500a12 11.500 0 0 1-24 0C8 16 13 5 20 5z" fill="#d6ead9" stroke="#4b2a1c" stroke-width="2.200"/><path d="M14.500 15q2-5 5.500-6.500" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M27 20q1.500 9-6 11.500" stroke="#a9cbb2" stroke-width="2.400" fill="none" stroke-linecap="round"/>',
+  schilf:'<path d="M12 37L10 13M20 37V9M28 37l2-22M16 37l-1.500-19M24 37l1.500-20" stroke="#c9a24e" stroke-width="2.600" stroke-linecap="round" fill="none"/><path d="M20 3v11M10 8l.8 10M30 10l-.8 9" stroke="#4b2a1c" stroke-width="6.400" stroke-linecap="round"/><path d="M20 3v11M10 8l.8 10M30 10l-.8 9" stroke="#8a5530" stroke-width="3.400" stroke-linecap="round"/><path d="M9 27q11 4 22 0" stroke="#c23a34" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  federn:'<path d="M7 35C8 20 17 6 34 5c0 14-8 24-21 25" fill="#f7f3ea" stroke="#4b2a1c" stroke-width="2.200" stroke-linejoin="round"/><path d="M7 35Q15 19 29 10" stroke="#4b2a1c" stroke-width="1.800" fill="none"/><path d="M17 20l-1-6M22 15l-1-6M17 20l8 .500M22 15l8 .500" stroke="#b9ad9b" stroke-width="1.600" stroke-linecap="round"/>',
+  ententeich:'<ellipse cx="20" cy="29" rx="18" ry="8.500" fill="#4aa3b5" stroke="#4b2a1c" stroke-width="2"/><path d="M5 31q6 3 12 0M22 33q6 3 11-1" stroke="#c8eef2" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M9 22q0 8 10 8t12-8l-5 2q-6 1-8-3l-1-9z" fill="#fffaf0" stroke="#4b2a1c" stroke-width="2" stroke-linejoin="round"/><circle cx="13.500" cy="12.500" r="6" fill="#fffaf0" stroke="#4b2a1c" stroke-width="2"/><path d="M8 13l-5.500 2.500L8 17z" fill="#f29a2e" stroke="#4b2a1c" stroke-width="1.500" stroke-linejoin="round"/><circle cx="12" cy="11.500" r="1.300" fill="#1d1613"/>'};
+ function daten(D){if(D.types.ententeich)return;const I=(k,name,one,many,art,preis,xp)=>{D.items[k]={name,one,many,price:preis,xp,art,src:'Ententeich'};D.order.push(k)};
+  I('entenei','Enteneier','Entenei','Enteneier','das',[7,10],4);I('schilf','Schilf','Bündel Schilf','Bündel Schilf','das',[9,13],4);I('federn','Federn','Handvoll Federn','Handvoll Federn','die',[16,22],6);
+  D.types.ententeich={act:['teich:<tun>'],kind:'teich',name:'Ententeich',verb:'nach den Enten sehen',done:'Enten versorgt',anim:'sammeln',sec:3,sub:'Hier wohnen Enten. Um ihr Futter kümmern sie sich selbst, sie fressen Schnecken.',
+   up:[{lv:14,n:0,taler:900,items:{holz:14,stein:8,schilf:6},eff:'Das Entenhaus bekommt ein Dach aus Schilf, und zwei Enten ziehen dazu',zeit:900},{lv:18,n:0,taler:2600,items:{holz:26,stein:20,schilf:14},eff:'Ein großes Entenhaus mit Steg, noch zwei Enten, und im Frühling gibt es Küken',zeit:3600}]};
+  D.foot.ententeich=[9.6,7.4,HOCH[1]];D.standOff.ententeich=.5;D.icons.ententeich='s-ententeich';
+  const G=D.shop.find(q=>q.items.some(i=>i.key==='huehner'));if(G)G.items.push({key:'ententeich',type:'ententeich',name:'Ententeich',price:520,step:0,lv:12,time:240,max:[[12,1]],xp:18,desc:'Die Enten kommen von selbst. Sie legen Eier, und am Ufer wächst Schilf. Der Teich braucht viel Platz.'});
+  const W={aenne:{entenei:1.4,federn:.7},heinz:{entenei:.8},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},sabine:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
+  try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
+ const spiel=x=>{c=x};const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
+
+ /* ---------- SPIELREGELN ---------- */
+ const stufe=o=>Math.max(1,Math.min(3,GAME.S.obj[o.id].stars||1)),zahl=o=>ENTEN[stufe(o)-1],maxEier=o=>zahl(o)*2,T_=()=>CORE.time(),tagX=()=>T_().dayIndex,kinderDa=()=>{const t=T_(),so=t.dayIndex%7===0||t.dayIndex%7===6;return t.season==='winter'&&t.h>=(so?11:14)&&t.h<17.5&&!/gewitter|hagel/.test(CORE.weather(t.dayIndex,t.h))};
+ const mausZeit=()=>{const s=T_().season;return s==='herbst'||s==='winter'};
+ // Eier: Jeden Morgen um sechs zählt der neue Tag. Haben die Enten am Tag davor Körner bekommen, legt eine mehr
+ function zaehl(o,s){const t=T_(),d=t.h>=6?t.dayIndex:t.dayIndex-1;if(s.tag==null){s.tag=d-1;s.eier=0}if(s.tag>=d)return;for(let i=Math.max(s.tag+1,d-2);i<=d;i++){const q=GELEGE[t.season],n=zahl(o)*q;let k=Math.floor(n)+(Math.random()<n%1?1:0);if(q&&s.korn!=null&&s.korn===i-1)k++;s.eier=Math.min(maxEier(o),(s.eier||0)+k)}s.tag=d;c.dirty()}
+ const A={eier:{label:'Eier holen',anim:'tun',sec:4,energy:1,icon:'entenei'},korn:{label:'Körner streuen',anim:'tun',sec:4.4,energy:1,icon:'weizen',items:{weizen:1}},schilf:{label:'Schilf schneiden',anim:'tun',sec:6,energy:2,icon:'schilf'},milch:{label:'Warme Milch bringen',anim:'tun',sec:4,energy:1,icon:'milch',items:{milch:1}}};
+ function actions(o,s){if(o.type!=='ententeich')return null;zaehl(o,s);const w=T_().season==='winter',L=[];if(!w||s.eier>0)L.push('eier');if(!w)L.push('korn');if(mausZeit())L.push('schilf');if(w)L.push('milch');
+  return L.map(k=>({key:'teich:'+k,label:A[k].label,job:A[k].label,kind:'teich',anim:A[k].anim,sec:A[k].sec,energy:A[k].energy,item:null,n:0,icon:A[k].icon,rec:k,items:A[k].items,out:0}))}
+ function check(j,o,s){if(j.kind!=='teich')return null;const k=j.rec,N=(msg,why)=>({ok:false,msg,why});if(s.up)return N('Am Ententeich wird gerade gebaut. Danach geht es weiter.','Wird ausgebaut');
+  if(k==='eier'&&!(s.eier>0))return N('Im Entenhaus liegt gerade nichts. Enten legen in der Nacht, morgen früh ab sechs lohnt es sich wieder.','Morgen früh wieder');
+  if(k==='korn'&&s.korn===tagX())return N('Die Enten sind satt. Morgen freuen sie sich wieder.','Heute schon gestreut');
+  if(k==='schilf'&&s.schilf===tagX())return N('Für heute ist genug Schilf geschnitten. Morgen steht wieder welches da.','Morgen wieder');
+  if(k==='milch'){if(!kinderDa())return N('Gerade läuft niemand Schlittschuh. Die Schulkinder kommen am Nachmittag.','Die Kinder kommen nachmittags');if(s.milch===tagX())return N('Die Kinder haben heute schon ihre warme Milch bekommen.','Heute schon gebracht')}
+  if(A[k].items){const m=c.missing(A[k].items);if(m)return N(`Dir fehlt ${c.list(m)}.`,`Es fehlt ${c.list(m)}`)}return null}
+ const einsatz=j=>j.kind==='teich'?{...(A[j.rec].items||{})}:null;
+ function book(j,o,s){if(j.kind!=='teich')return false;const k=j.rec;let xp=3;if(k==='eier'){const n=Math.min(s.eier||0,c.free());s.eier-=n;if(n){c.give({entenei:n});c.float(o.id,'+'+n,'entenei');c.count('enteneier',n)}xp=1+n;if(n&&Math.random()<.25&&c.free()>0){c.give({federn:1});setTimeout(()=>c.float(o.id,'+1','federn'),500)}}
+  else if(k==='korn'){s.korn=tagX();c.float(o.id,'Morgen ein Ei mehr','entenei');xp=2}
+  else if(k==='schilf'){const n=Math.min(1+stufe(o),c.free());s.schilf=tagX();if(n){c.give({schilf:n});c.float(o.id,'+'+n,'schilf');c.count('schilf',n)}xp=4;GAME.refreshObj&&GAME.refreshObj(o.id)}
+  else{s.milch=tagX();froh=6;xp=9}c.addXp(xp+c.meiXp(o,xp),o.id);c.meiNeu(o);
+  if(k==='eier'&&!s.ei1){s.ei1=1;c.dialog({who:'aenne',name:'Martina',lines:['Enteneier! Die sind ja grün.','Das gehört so. Im Kuchen nimmst du von denen eins weniger, die sind größer und haben mehr Dotter.','Nur roh essen, das lass mal. Die kommen immer in den Ofen.']})}
+  c.dirty();return true}
+ function card(k,o,s){if(o.type!=='ententeich'||o.state!=='ok')return;zaehl(o,s);const t=T_(),w=t.season==='winter',n=zahl(o);k.status=w?(kinderDa()?'Der Teich ist zu. Die Schulkinder laufen Schlittschuh, und die Enten gucken vom Eisloch aus zu.':'Der Teich ist zugefroren. Die Enten bleiben hier und sitzen am Eisloch. Eier legen sie erst wieder im Frühling.'):t.h>=21||t.h<6?`Die ${n} Enten schlafen im Entenhaus. Da kommt kein Fuchs hinein.`:!s.da?'Noch ist es still. Die ersten Enten sind bestimmt schon unterwegs.':s.eier>0?(s.eier===1?'Im Entenhaus liegt ein Ei.':`Im Entenhaus liegen ${s.eier} Eier.`):`${n} Enten schwimmen auf dem Teich.`;
+  if(!mausZeit())k.tipp='Das Schilf bleibt jetzt stehen, darin brüten Vögel. Geschnitten wird ab Herbst.'}
+ function marker(o,s){if(o.type!=='ententeich'||o.state!=='ok'||s.up)return undefined;zaehl(o,s);if(s.eier>=zahl(o))return{icon:'entenei',text:null,ready:true,item:'entenei'};if(mausZeit()&&s.schilf!==tagX())return{icon:'schilf',text:null,ready:true,item:'schilf'};return null}
+ const ansicht=(o,v,s)=>{if(o.type==='ententeich'){v.kurz=s.schilf===tagX()&&mausZeit()}},kurz=o=>{const s=GAME.S&&GAME.S.obj[o.id];return!!(s&&s.schilf===tagX()&&mausZeit())};
+
+ /* ---------- BAUEN ---------- */
+ const C={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15},HELL=[1.2,1.05,.82],HOLZ=[1.02,.86,.66],CREME=[1,.96,.86],REET=[.95,.78,.5];
+ // Schilf: Halme mit braunen Kolben. ho = Höhe, kurz = nach dem Schneiden nur Stoppeln
+ function schilf(B,x,z,n,ho,SEA,sd,ab){const G=SEA==='winter'?[.86,.7,.4]:SEA==='herbst'?[.74,.62,.28]:[.36,.56,.2];for(let i=0;i<n;i++){const a=i*2.4+sd,r=.1+.36*Math.sqrt((i+.5)/n),px=x+Math.cos(a)*r*1.15,pz=z+Math.sin(a)*r*.8,H=(ab?.24:ho*(.72+.36*((i*7+sd)%5)/4)),kx=.09*Math.cos(a),kz=.09*Math.sin(a);
+   B.cylC(.014,.02,H,C.wh,px,H/2,pz,kz,0,-kx,5,G);if(ab)continue;for(let k=0;k<2;k++){const w=a+k*2.6,L=H*(.62+.1*k);B.boxC(.05,L,.012,C.wh,px+Math.cos(w)*.09,H*.18+L/2,pz+Math.sin(w)*.09,.2*Math.sin(w),-w,-.2*Math.cos(w),G.map(v=>v*(.88+.12*k)),.004)}
+   if(i%3!==1)B.cylC(.044,.044,.25,C.wd2,px+kx*H*.5,H+.06,pz+kz*H*.5,kz,0,-kx,10,[.78,.52,.36]),B.cylC(.007,.01,.16,C.wh,px+kx*H*.56,H+.25,pz+kz*H*.56,kz,0,-kx,4,G)}}
+ const REETP=[[-3.35,.95,26,1.7],[-3.55,1.95,20,1.45],[-2.7,-2.05,22,1.75],[-1.6,-2.45,16,1.5]];
+ function haus(X,R,L,h){const B=X.B,{SEA,xR,xC,xAO,xDirt,tufts,flor,lantern,planks,ab}=h,W=SEA==='winter',[mx,mz]=TM;X.h=HOCH[L];
+  // Ufer: Sandstreifen und Feldsteine
+  const S=new THREE.Shape();for(let i=0;i<=52;i++){const a=i/52*TAU,k=R0(a)*1.1,x=Math.cos(a)*RX*k,z=Math.sin(a)*RZ*k;i?S.lineTo(x,-z):S.moveTo(x,-z)}B.g(new THREE.ShapeGeometry(S,20).rotateX(-PI/2),C.wh,mx,.018,mz,0,0,0,1,1,1,W?[.86,.92,1]:[.62,.5,.3]);
+  for(let i=0;i<44;i++){const a=i/44*TAU,k=R0(a)*(1.045+.03*((i*5)%3));if(i%7===3||Math.abs(wi(a-PI*.5))<.34)continue;const s=.17+.075*((i*7)%4);B.orb(s,C.sn,mx+Math.cos(a)*RX*k,.04,mz+Math.sin(a)*RZ*k,1.15,.72,1,.84+.07*(i%4),12)}
+  for(const[x,z,n,H]of REETP.slice(0,L>1?4:3))schilf(B,x+.0,z,n,H,SEA,x*3,ab);if(!W)for(const[x,z]of[[-2.9,-1.5],[.6,-2.45]])schilf(B,x,z,7,1.1,SEA,z*5,ab);
+  // Seerosen
+  if(!W)for(const[i,[x,z,r]]of[[-2.1,.75,.3],[-2.55,.3,.25],[-1.8,1.15,.22],[.9,-1.35,.28],[1.25,-.9,.22],[.35,-1.6,.2]].slice(0,L*2+1).entries()){B.g(new THREE.CircleGeometry(r,20,.35+i,TAU-.55).rotateX(-PI/2),C.lf,x,.105,z,0,0,0,1,1,1,[.72,1.05,.55]);if(i%2===0&&SEA!=='herbst')for(let q=0;q<3;q++)for(let k=0;k<6;k++){const a=k/6*TAU+q*.5,e=.1-.026*q;B.g(new THREE.ConeGeometry(.034,.13,5),C.wh,x+Math.cos(a)*e,.15+.022*q,z+Math.sin(a)*e,Math.sin(a)*(.9-.28*q),0,-Math.cos(a)*(.9-.28*q),1,1,1,q===2?[1.2,.95,.45]:[1.12,.7+.12*q,.84+.06*q])}}
+  // Eisloch
+  if(W){for(let i=0;i<13;i++){const a=i/13*TAU;B.g(new THREE.IcosahedronGeometry(.11+.03*(i%3),0),C.wh,mx+2.0+Math.cos(a)*.66,.1,mz-.55+Math.sin(a)*.5,i,i*2,0,1.2,.6,1,[.86,.98,1.08])}B.g(new THREE.CircleGeometry(.62,22).rotateX(-PI/2),C.gl,mx+2.0,.092,mz-.55,0,0,0,1,1,.78,[.18,.42,.55])}
+  // Entenhaus: Stufe 1 aus Brettern, Stufe 2 mit Reetdach, Stufe 3 größer mit Steg
+  const g=L===3?1.22:1,hw=1.25*g,hd=1.15*g,hh=.86*g,y=.34;B.sub(HA[0],0,HA[1],0,b=>{for(const u of[-1,1])for(const v of[-1,1])b.box(.12,y+.02,.12,C.wd2,u*(hw/2-.12),0,v*(hd/2-.12),0,1,.02);b.box(hw+.14,.08,hd+.14,C.wd,0,y,0,0,HELL,.02);
+   const t=L===1?HOLZ:L===2?[1.02,.93,.72]:[.62,.8,.72],P=L===1?C.wd:C.wh;for(let i=0;i<4;i++)b.box(hw-.02,hh/4+.006,hd-.02,P,0,y+.08+i*hh/4,0,0,t.map(v=>v*(i%2?1:.93)),.018);for(const u of[-1,1])for(const v of[-1,1])b.box(.09,hh+.04,.09,C.wh,u*(hw/2-.02),y+.08,v*(hd/2-.02),0,CREME,.014);
+   // Giebel zeigen nach links und rechts, das Dach läuft quer
+   for(const u of[-1,1]){const s=new THREE.Shape();s.moveTo(-hd/2,0);s.lineTo(hd/2,0);s.lineTo(0,.52*g);s.closePath();b.g(new THREE.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false}),P,u*(hw/2-.03)-(u>0?0:0),y+.08+hh,0,0,u>0?PI/2:-PI/2,0,1,1,1,t)}
+   const dy=y+.08+hh,nei=Math.atan2(.52,.5*1.15);if(L===1){for(const s of[-1,1])for(let i=0;i<4;i++)b.boxC(hw+.34,.05,.24*g,C.wd,0,dy+.48*g-(i+.35)*.155*g,s*(i+.35)*.18*g,s*nei,0,0,[.8,.66,.54].map(v=>v*(i%2?1:.92)),.012);b.boxC(hw+.36,.07,.12,C.wd2,0,dy+.55*g,0,0,0,0,.95,.02)}
+   else{const sn=W;// Reet: drei Lagen, jede aus dicht liegenden dünnen Halmbündeln mit ungleichen Enden, oben ein geflochtener First
+    const LA=.66*g,cn=Math.cos(nei),si=Math.sin(nei),ST=[.82,.66,.38];for(const s of[-1,1])for(let i=0;i<3;i++){const d0=.02+i*.2*g,l=LA*.52,mz=(d0+l/2),x0=-hw/2-.17;b.boxC(hw+.32,.1,l,C.wh,0,dy+.56*g-mz*si-.02-.012*i,s*mz*cn,s*nei,0,0,ST.map(v=>v*(.8+.06*i)),.035);for(let k=0;k<Math.round((hw+.34)/.05);k++){const e=l*(1.02+.14*Math.sin(k*2.7+i*2)),m2=d0+e/2;b.cylC(.022,.027,e,C.wh,x0+k*.05,dy+.61*g-m2*si-.012*i+.008*Math.sin(k*5),s*(m2*cn+.03),s*(PI/2-nei)*-1+PI*0+(s>0?PI:0),0,0,5,ST.map(v=>v*(.86+.26*((k*7+i*5)%6)/5)))}}for(let k=0;k<Math.round((hw+.36)/.09);k++)b.cylC(.085,.085,.1,C.wh,-hw/2-.14+k*.09,dy+.62*g,0,0,.35*(k%2?1:-1),PI/2,8,ST.map(v=>v*(k%2?.82:1)));for(const s of[-1,1])b.cylC(.018,.018,hw+.3,C.wd2,0,dy+.52*g,s*.13,0,0,PI/2,5,.9);
+    if(sn)for(const s of[-1,1])b.boxC(hw+.3,.06,.6*g,C.wh,0,dy+.47*g,s*.3*g,s*nei,0,0,[1,1.04,1.1],.03)}
+   // Schlupfloch zum Teich, Rampe ins Wasser
+   b.g(new THREE.CircleGeometry(.2*g,22),C.dk,-hw/2-.012,y+.36*g,0,0,-PI/2,0,1,1,1,.4);b.box(.02,.24*g,.4*g,C.dk,-hw/2-.004,y+.1,0,0,.4,0);b.g(new THREE.TorusGeometry(.215*g,.035,8,20,PI),C.wh,-hw/2-.02,y+.36*g,0,0,-PI/2,0,1,1,1,CREME);b.boxC(1.05,.045,.44,C.wd,-hw/2-.5,y-.1,0,0,0,.3,HELL,.012);for(let i=0;i<5;i++)b.boxC(.035,.03,.42,C.wd2,-hw/2-.16-i*.18,y-.0-i*.052,0,0,0,.3,1.05,.005);
+   // Eierklappe vorn mit Riemen, Stroh lugt heraus
+   planks(b,.62*g,.36*g,.05,C.wd,0,y+.2,hd/2+.02,4,L===3?[.86,.5,.42]:HELL);b.boxC(.66*g,.05,.05,C.wd2,0,y+.2+.38*g,hd/2+.045,0,0,0,1,.01);b.boxC(.06,.16,.03,C.dk,0,y+.23,hd/2+.09,0,0,0,[1.4,.9,.6],.008);for(let i=0;i<9;i++)b.cylC(.008,.008,.16,C.st,-.24+i*.06,y+.19,hd/2+.07,.9+.3*Math.sin(i*3),0,.4*Math.sin(i*5),4,[1.2,1.05,.6]);
+   if(L>1){b.g(new THREE.CircleGeometry(.11,16),C.wh,hw/2+.034,dy+.2*g,0,0,PI/2,0,1,1,1,CREME);b.boxC(.5,.17,.03,C.wd,0,dy-.12*g+.0,hd/2+.02,0,0,0,CREME,.02);b.sub(0,dy-.12*g,hd/2+.05,0,q=>{q.orb(.05,C.wh,.0,-.005,0,1.4,.8,.3,[1.3,.9,.4]);q.orb(.028,C.wh,-.08,.03,0,1,1,.4,[1.3,.9,.4]);q.boxC(.03,.012,.01,C.st,-.115,.028,0,0,0,0,[1.2,.55,.15])})}});
+  if(L===3){// Steg mit Bank und Laterne, dazu ein Kahn am Ufer
+   B.sub(mx+.35,0,mz+RZ+.05,0,b=>{for(let i=0;i<7;i++)b.boxC(.95,.055,.2,C.wd,0,.28,.55-i*.215,0,0,0,HELL.map(v=>v*(i%2?1:.92)),.012);for(const s of[-1,1])for(const z of[.5,-.75])b.cyl(.055,.06,.42,C.wd2,s*.42,-.05,z,9);b.cyl(.05,.055,.95,C.wd2,-.47,.1,-.8,9);lantern(b,-.47,1.18,-.8)});X.fx.lamps.push({x:mx-.12,y:1.2,z:mz+RZ-.75});X.fx.pools.push({x:mx-.1,z:mz+RZ-.6,r:2.2,k:.7});
+   B.sub(-2.2,0,3.1,.0,b=>{b.boxC(1.35,.06,.36,C.wd,0,.42,0,0,0,0,HELL,.02);for(const s of[-1,1])b.box(.09,.4,.3,C.wd2,s*.5,0,0,0,1,.02);b.boxC(1.35,.2,.05,C.wd,0,.78,.2,.12,0,0,HELL,.02);for(const s of[-1,1])b.boxC(.07,.5,.05,C.wd2,s*.5,.6,.2,.12,0,0,1,.01)})}
+  if(ab)for(let i=0;i<Math.min(3,L+1);i++)B.sub(-4.15+i*.34,0,3.0-.1*i,.35*i,b=>{for(let k=0;k<13;k++)b.cylC(.018,.024,1.15,C.wh,Math.cos(k*2.4)*.1,.57,Math.sin(k*2.4)*.1,Math.sin(k*2.4)*.1,0,-Math.cos(k*2.4)*.1,5,[.84,.7,.4]);b.cylC(.135,.135,.08,C.rd,0,.52,0,0,0,0,14,1)});
+  if(!W){tufts(B,-4.4,-3.9,-2.4,2.6,20,6,.25,.55);tufts(B,1.9,4.4,-3.2,-2.4,14,9,.25,.55);flor(B,1.4,2.7,2.4,3.1,12,4);flor(B,-4.3,-3.7,-1.2,.5,8,7)}
+  xC(X,mx-1.45,mz,RZ*.92);xC(X,mx,mz,RZ*1.02);xC(X,mx+1.45,mz,RZ*.92);xR(X,HA[0],HA[1],hw+.2,hd+.2);xAO(X,HA[0],HA[1],hw+.6,hd+.6,.55);xAO(X,mx,mz,RX*2+.6,RZ*2+.6,.35,1.2);if(!W)xDirt(X,HA[0],.55,1.2,.6,.5)}
+
+ /* ---------- ENTEN: Körper aus einem Guss wie Kater und Spatz ---------- */
+ const Q=2.6,lin=h=>{const q=new THREE.Color(h);return[q.r,q.g,q.b]},mi=(a,b,t)=>{if(t>0){t=Math.min(1,t);for(let e=0;e<3;e++)a[e]=mix(a[e],b[e],t)}};
+ const FARB={weiss:{leib:'#f7f3ea',kopf:'#fbf8f0',brust:'#fffdf6',schwinge:'#e9e2d4',spitze:'#ddd4c2',schnabel:'#f2982c'},erpel:{leib:'#b9b4aa',kopf:'#12603c',brust:'#6e3a22',schwinge:'#8d8579',spitze:'#3b3632',schnabel:'#e8b63a',ring:1},braun:{leib:'#a9794c',kopf:'#a47a52',brust:'#b98a5a',schwinge:'#8a5f3a',spitze:'#6b472b',schnabel:'#d98a3a',tupf:1}};
+ function form(teil,art){const F=FARB[art],G=new HUND.Guss(),v=(x,y,z)=>[x*Q,y*Q,z*Q],r=(...a)=>a.map(q=>q*Q),ra=HUND.rausch,LE=lin(F.leib),KO=lin(F.kopf),BRU=lin(F.brust),SW=lin(F.schwinge),SP=lin(F.spitze),WE=lin('#fbf8f0'),DU=lin('#4e2f1c'),BL=lin('#2f5fb0'),GR=lin('#1f8a5a'),out=[],ix={a:0};
+  const fest=(g,col)=>{if(!g.index){const n=g.attributes.position.count,a=new Uint32Array(n);for(let i=0;i<n;i++)a[i]=i;g.setIndex(new THREE.BufferAttribute(a,1))}for(const a of Object.keys(g.attributes))if(a!=='position'&&a!=='normal')g.deleteAttribute(a);const n=g.attributes.position.count,K=new Float32Array(n*3),S=new Uint16Array(n*4),W=new Float32Array(n*4),A=new Float32Array(n*4),q=lin(col);for(let i=0;i<n;i++){K.set(q,i*3);W[i*4]=1;A[i*4+3]=-1}g.setAttribute('color',new THREE.BufferAttribute(K,3));g.setAttribute('skinIndex',new THREE.BufferAttribute(S,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W,4));g.setAttribute('aF',new THREE.BufferAttribute(A,4));out.push(g)},kug=(rad,p,s=[1,1,1],w=[0,0,0],a=16,b=12)=>new THREE.SphereGeometry(rad,a,b).applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...w)),new THREE.Vector3(...s)));
+  const fertig=()=>{const g=mergeGeometries(out);out.forEach(q=>q.dispose());g.scale(1/Q,1/Q,1/Q);g.computeBoundingSphere();return g};
+  if(teil==='kopf'){// Ursprung = Halsansatz. Hals schwingt sanft nach vorn
+   G.c('a',KO,v(0,-.02,-.02),v(0,.11,.02),.062*Q,.047*Q,.04);G.c('a',KO,v(0,.1,.018),v(0,.17,.035),.047*Q,.05*Q,.04);G.e('a',KO,v(0,.205,.05),r(.078,.074,.084),.05);for(const s of[-1,1])G.e('a',KO,v(s*.03,.187,.078),r(.044,.042,.046),.04);
+   const f=HUND.netz(G,.03,null,(x,y,z,nx,ny,nz,b,q)=>{x=Math.abs(x)/Q;y/=Q;z/=Q;if(F.ring){mi(q,WE,sst(.028,.04,y)*(1-sst(.062,.074,y)));mi(q,BRU,1-sst(.02,.034,y));mi(q,GR,sst(.4,.9,ny*.6+nx*.3)*.5*sst(.08,.1,y))}else if(F.tupf){mi(q,DU,sst(.018,.006,Math.abs(y-.215+(z-.05)*.12))*sst(.05,.066,x)*.85);mi(q,DU,sst(.23,.262,y)*.7);mi(q,WE,sst(.02,.008,Math.abs(y-.236))*sst(.05,.064,x)*.5);mi(q,DU,sst(.55,.8,ra(x*60,y*60,z*60))*.35)}return 0},ix,out);
+   // Schnabel: breiter Löffel, Nasenlöcher, dunkler Rand
+   {const G2=new HUND.Guss(),K=lin(F.schnabel);G2.e('a',K,v(0,.192,.122),r(.031,.02,.032),.02);G2.e('a',K,v(0,.18,.158),r(.036,.0125,.038),.03);G2.e('a',K,v(0,.17,.14),r(.028,.0095,.044),.012);HUND.netz(G2,.018,null,(x,y,z,nx,ny,nz,b,q)=>{mi(q,lin('#8a4a16'),sst(.6,.95,-ny)*.4);if(art==='braun')mi(q,DU,sst(.4,.9,ny)*.55*sst(.17,.13,z/Q));return 0},ix,out)}
+   for(const s of[-1,1]){let x=.09;for(let i=0;i<90&&f(s*x*Q,.215*Q,.083*Q)>0;i++)x-=.0006;fest(kug(.0165*Q,v(s*(x-.0035),.215,.083)),'#0d0907');fest(kug(.0052*Q,v(s*(x+.0095),.2215,.0885),[1,1,1],[0,0,0],8,6),'#ffffff');fest(kug(.003*Q,v(s*.012,.2,.147),[1,.7,1.4],[0,0,0],8,6),'#7a4212')}
+   return fertig()}
+  if(teil==='fl'||teil==='fr'){const s=teil==='fl'?1:-1;G.e('a',SW,v(s*.09,.004,-.0),r(.115,.02,.075),.05);for(let i=0;i<8;i++){const u=i/7,x=.05+.2*u,l=.15-.02*u,a=-.1+.95*u;G.c('a',SP,v(s*x*.9,0,-.01),v(s*(x+Math.sin(a)*l),-.002,-.01-Math.cos(a)*l),.026*Q,.013*Q,.03,1.1)}
+   HUND.netz(G,.05,null,(x,y,z,nx,ny,nz,b,q)=>{x=s*x/Q;z/=Q;mi(q,SW,sst(-.05,-.02,z));if(F.ring||F.tupf)mi(q,BL,sst(-.045,-.058,z)*sst(-.105,-.092,z)*sst(.03,.06,x)*sst(.22,.17,x));return 0},ix,out);return fertig()}
+  // Leib: Boot mit runder Brust, Bürzel nach oben. Wasserlinie bei y=.085
+  G.e('a',LE,v(0,.15,-.02),r(.15,.122,.215),.08,[.06,0,0]);G.e('a',BRU,v(0,.155,.13),r(.118,.116,.115),.09);G.c('a',LE,v(0,.18,-.17),v(0,.235,-.285),.075*Q,.03*Q,.07);G.c('a',BRU,v(0,.2,.15),v(0,.26,.165),.075*Q,.062*Q,.06);
+  if(teil==='leib')for(const s of[-1,1]){G.e('a',SW,v(s*.118,.182,-.045),r(.045,.075,.165),.035,[-.1,s*.07,s*-.12]);for(const i of[0,1,2])G.c('a',SP,v(s*(.108-i*.012),.2+i*.012,-.12),v(s*(.05-.008*i),.224+i*.014,-.255-.012*i),.026*Q,.011*Q,.02)}
+  if(F.ring)G.c('a',lin('#1d1b1c'),v(0,.262,-.255),v(0,.315,-.245),.019*Q,.012*Q,.02);
+  HUND.netz(G,.046,null,(x,y,z,nx,ny,nz,b,q)=>{const ax=Math.abs(x)/Q;y/=Q;z/=Q;const w=ra(x*9,y*22,z*22)-.5;if(F.ring){mi(q,BRU,sst(.05,.09,z-(y-.15)*.2));mi(q,lin('#26211f'),sst(-.2,-.235,z));mi(q,WE,sst(-.255,-.285,z)*.9)}
+   if(F.tupf)mi(q,DU,sst(.5,.78,ra(x*13+2,y*24,z*17))*.55*sst(-.6,.1,ny));if(teil==='leib'&&ax>.095&&z<.09&&z>-.2){if(F.ring||F.tupf){const u=sst(.024,.014,Math.abs(z+.12+(y-.18)*.5))*sst(.125,.135,ax+.02);mi(q,BL,u);mi(q,WE,sst(.009,.004,Math.abs(Math.abs(z+.12+(y-.18)*.5)-.028))*u*0)}mi(q,SP,sst(.55,.95,Math.sin((z*1.0+y*.55)*125))*(F.ring?.14:.42))}
+   mi(q,F.tupf?lin('#d3ab7a'):WE,sst(-.2,-.8,ny)*(F.ring?.2:.6));for(let e=0;e<3;e++)q[e]*=1+w*.1;return 0},ix,out);
+  return fertig()}
+ // orangefarbene Watschelfüße (Ursprung = Hüfte)
+ function fussForm(){const L=[],mm=(g,p,w,s=[1,1,1])=>L.push(g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...w)),new THREE.Vector3(...s))));mm(new THREE.CylinderGeometry(.013,.015,.085,8),[0,-.042,0],[0,0,0]);const s=new THREE.Shape();s.moveTo(0,-.012);s.lineTo(-.05,.075);s.quadraticCurveTo(-.026,.07,-.018,.092);s.quadraticCurveTo(0,.08,.018,.092);s.quadraticCurveTo(.026,.07,.05,.075);s.closePath();mm(new THREE.ExtrudeGeometry(s,{depth:.008,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:1}).rotateX(PI/2),[0,-.074,-.008],[0,0,0]);
+  const g=mergeGeometries(L.map(q=>{q=q.index?q.toNonIndexed():q;q.deleteAttribute('uv');return q}));return g}
+
+ /* ---------- WASSER, ENTEN, KINDER: alles, was sich bewegt ---------- */
+ const NM=11;let G_=null,uhr=0,TO=null,suchT=0,froh=0,EIN=0,korn=null;const _m=new THREE.Matrix4(),_n=new THREE.Matrix4(),_v=new THREE.Vector3(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3(),_f=new THREE.Color();
+ function bauWelt(){const g=new THREE.CircleGeometry(1,56,0,TAU);g.rotateX(-PI/2);const ring=8,P=[],aw=[],as=[],I=[];for(let r=0;r<=ring;r++)for(let i=0;i<=56;i++){const a=i/56*TAU,k=R0(a)*r/ring*1.03,x=Math.cos(a)*RX*k,z=Math.sin(a)*RZ*k;P.push(x,0,z);aw.push(.3+.685*r/ring,z,x,0);as.push(0)}for(let r=0;r<ring;r++)for(let i=0;i<56;i++){const a=r*57+i,b=a+57;I.push(a,a+1,b,a+1,b+1,b)}g.dispose();
+  const w=new THREE.BufferGeometry();w.setAttribute('position',new THREE.Float32BufferAttribute(P,3));w.setAttribute('aW',new THREE.Float32BufferAttribute(aw,4));w.setAttribute('aS',new THREE.Float32BufferAttribute(as,1));w.setIndex(I);const wa=new THREE.Mesh(w,WORLD.mats.water);wa.raycast=()=>{};wa.name='ententeich';WORLD.scene.add(wa);
+  const stoff=KLEIN.stoff(),mk=(geo,n,m=stoff)=>{const q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;q.raycast=()=>{};q.castShadow=q.receiveShadow=true;q.count=0;WORLD.scene.add(q);return q};G_={wa,art:{},ring:mk(new THREE.RingGeometry(.93,1,34).rotateX(-PI/2),26,new THREE.MeshBasicMaterial({color:0xeafcff,transparent:true,opacity:.26,depthWrite:false})),fuss:mk(fussForm(),NM*2,new THREE.MeshLambertMaterial({color:0xf08a28})),L:[],R:[],K:null};G_.ring.castShadow=G_.ring.receiveShadow=false;
+  for(const a of['weiss','erpel','braun'])G_.art[a]={leib:mk(form('leib',a),NM),rumpf:mk(form('rumpf',a),NM),kopf:mk(form('kopf',a),NM),fl:mk(form('fl',a),NM),fr:mk(form('fr',a),NM)}}
+ const ARTEN=['weiss','erpel','braun','weiss','braun','weiss','erpel'];
+ const im=(x,z,k=1)=>{const u=(x-TM[0])/(RX*k),w=(z-TM[1])/(RZ*k);return u*u+w*w<1},zufall=(k=.72)=>{const a=rr(0,TAU),r=Math.sqrt(Math.random())*k;return[TM[0]+Math.cos(a)*RX*r,TM[1]+Math.sin(a)*RZ*r]};
+ const LOCH=[TM[0]+2.0,TM[1]-.55];
+ function neu(i,L){const kl=i>=ENTEN[L-1],d={i,kl,art:kl?'weiss':ARTEN[i],x:0,z:0,y:0,yaw:rr(0,TAU),v:0,ph:'ruhe',t:0,w:rr(.4,2),zi:null,pi:0,ro:0,hals:0,hy:0,gr:kl?.42:ARTEN[i]==='braun'?1.02:1.1,p:rr(0,6),fl:0,land:false};[d.x,d.z]=zufall();return d}
+ // Einzug: Die Enten kommen aus der Luft und bremsen auf dem Wasser
+ function einzug(L){G_.L.forEach((d,i)=>{if(d.kl)return;d.ph='anflug';d.t=-1.1*i-rr(0,.6);const z=zufall(.55),a=rr(-.6,.6)+PI*.5;d.b=z;d.a=[z[0]-Math.cos(a)*13,z[1]-9-rr(0,3)];d.y=8;d.x=d.a[0];d.z=d.a[1]})}
+ function ring(x,z,g,l=1.1){G_.R.push({x,z,g,t:0,l});if(G_.R.length>26)G_.R.shift()}
+ function denk(d,dt,X){d.t+=dt;const{winter,nacht,L}=X;let ziel=0;
+  if(d.ph==='anflug'){if(d.t<0){d.y=99;return}const u=cl(d.t/3.1,0,1),e=1-Math.pow(1-u,1.7);d.x=mix(d.a[0],d.b[0],e);d.z=mix(d.a[1],d.b[1],e);d.y=7.5*Math.pow(1-u,1.45);d.yaw=Math.atan2(d.b[0]-d.a[0],d.b[1]-d.a[1]);d.fl=1;d.pi=u>.75?-.45*sst(.75,.92,u):.05;d.hals=.4;if(u>.9&&Math.random()<dt*14)ring(d.x,d.z,.5,.7);if(u>=1){d.ph='ruhe';d.t=0;d.w=1.5;d.y=0;d.fl=.8;ring(d.x,d.z,1.1,1.3);ring(d.x,d.z,.7,1);laut('platsch',.5)}return}
+  d.fl=Math.max(0,d.fl-dt*2.2);
+  const gehZu=(x,z,v)=>{const dx=x-d.x,dz=z-d.z,e=Math.hypot(dx,dz);if(e<.12)return true;const w=wi(Math.atan2(dx,dz)-d.yaw);d.yaw+=cl(w,-1,1)*Math.min(1,dt*(d.schnell?5:2.4));ziel=v*Math.max(.15,Math.cos(w))*Math.min(1,e*1.6+.15);return false};
+  if(d.kl&&!winter){// Küken schwimmen in einer Reihe hinter der ersten Ente her
+   const f=d.i===ENTEN[L-1]?G_.L[2]||G_.L[0]:G_.L[d.i-1],q=f.kl?.3:.5;gehZu(f.x-Math.sin(f.yaw)*q,f.z-Math.cos(f.yaw)*q,.85)}
+  else if(korn&&!winter&&korn.t<9&&d.ph!=='schlaf'){const k=korn.P[d.i%korn.P.length];d.schnell=true;if(d.ph!=='pick'||Math.hypot(k[0]-d.x,k[1]-d.z)>.55){d.ph='eil';if(gehZu(k[0],k[1],1.5)){d.ph='pick';d.t=0}}if(d.ph==='pick'){d.hals=1.5*(.5+.5*Math.sin(uhr*13+d.p));if(Math.random()<dt*1.6)ring(d.x+Math.sin(d.yaw)*.35,d.z+Math.cos(d.yaw)*.35,.3,.7);if(d.t>rr(1.2,2.4)){d.ph='ruhe';d.t=0;d.w=.1;korn.P[d.i%korn.P.length]=[TM[0]+rr(-1.3,1.5),TM[1]+rr(.5,1.7)]}}}
+  else{d.schnell=false;if(d.ph==='pick'||d.ph==='eil'){d.ph='ruhe';d.t=0;d.w=rr(.5,2)}
+   if(d.ph==='ruhe'){d.hals+=(0-d.hals)*Math.min(1,dt*5);if(d.t>d.w){d.t=0;const r=Math.random();if(winter){if(r<.35){const a=rr(0,TAU);d.zi=[LOCH[0]+Math.cos(a)*rr(.85,1.15),LOCH[1]+Math.sin(a)*rr(.7,.95)];d.ph='zu'}else if(r<.7){d.ph='putz';d.w=rr(2.4,4)}else{d.w=rr(2,5)}}
+      else if(r<.52){d.zi=zufall();d.ph='zu'}else if(r<.76&&im(d.x,d.z,.8)){d.ph='grund';d.w=rr(1.8,3)}else if(r<.9){d.ph='putz';d.w=rr(2,3.6)}else{d.ph='flatter';d.w=1.3;laut('blatt',.25)}}}
+   else if(d.ph==='zu'){if(gehZu(d.zi[0],d.zi[1],winter?.38:.55)||d.t>9){d.ph='ruhe';d.t=0;d.w=rr(.6,3.4)}}
+   else if(d.t>d.w){d.ph='ruhe';d.t=0;d.w=rr(.8,3)}}
+  d.v+=(ziel-d.v)*Math.min(1,dt*2.6);d.x+=Math.sin(d.yaw)*d.v*dt;d.z+=Math.cos(d.yaw)*d.v*dt;
+  // Abstand halten, im Teich bleiben
+  for(const o of G_.L)if(o!==d&&!(o.kl&&d.kl)){const dx=d.x-o.x,dz=d.z-o.z,e=Math.hypot(dx,dz)||.01,m=.27*(d.gr+o.gr);if(e<m){d.x+=dx/e*(m-e)*.5;d.z+=dz/e*(m-e)*.5}}
+  if(!winter){const u=(d.x-TM[0])/(RX*.86),w=(d.z-TM[1])/(RZ*.84),e=Math.hypot(u,w);if(e>1){d.x=TM[0]+(d.x-TM[0])/e;d.z=TM[1]+(d.z-TM[1])/e}if(d.v>.3&&Math.random()<dt*2.2*d.v)ring(d.x-Math.sin(d.yaw)*.15,d.z-Math.cos(d.yaw)*.15,.5*d.gr,1.2)}
+  d.y=winter?.085:0;
+  // Haltung
+  const g=d.ph==='grund'?berg(0,.35,d.w-.4,d.w,d.t):0,pu=d.ph==='putz'?berg(0,.4,d.w-.4,d.w,d.t):0,fl=d.ph==='flatter'?berg(0,.2,d.w-.3,d.w,d.t):0;if(fl>.1)d.fl=Math.max(d.fl,fl);if(g>.5&&Math.random()<dt*2)ring(d.x+Math.sin(d.yaw)*.2,d.z+Math.cos(d.yaw)*.2,.4,.9);
+  d.pi=g*1.25-fl*.55+(winter?0:.025*Math.sin(uhr*1.7+d.p));d.ta=g;d.pu=pu;d.ro=winter?.13*Math.sin(uhr*9+d.p)*Math.min(1,d.v*3):.03*Math.sin(uhr*1.3+d.p*2)}
+ function malen(o,L,X){const a0=(o.rot|0)*PI/2,ca=Math.cos(a0),sa=Math.sin(a0),{winter}=X,Z={};for(const k in G_.art)Z[k]={leib:0,rumpf:0,kopf:0,fl:0};let nf=0;
+  for(const d of G_.L){if(d.y>50||d.weg)continue;const M=G_.art[d.art],z=Z[d.art],fg=d.fl>.12,wx=o.x+d.x*ca+d.z*sa,wz=o.z-d.x*sa+d.z*ca,yw=d.yaw+a0,g=d.gr,hoch=winter?.075*g:d.ph==='anflug'?0:-.005*g+.012*Math.sin(uhr*1.9+d.p),ta=(d.ta||0)*.06;
+   _m.compose(_v.set(wx,d.y+(winter?0:.02)+hoch-ta,wz),_q.setFromEuler(_e.set(d.pi,yw,d.ro,'YXZ')),_s.set(g,g,g));_f.setRGB(...(d.kl?[1,.83,.3]:[1,1,1]));const nr=fg?z.rumpf++:z.leib++,mesh=fg?M.rumpf:M.leib;mesh.setMatrixAt(nr,_m);mesh.setColorAt(nr,_f);
+   const ks=d.kl?1.35:1;_n.compose(_v.set(0,.215,.155),_q.setFromEuler(_e.set((d.hals||0)*.75+(d.ta||0)*.4+.05*Math.sin(uhr*2+d.p)+(d.v>.25&&!winter?.07*Math.sin(uhr*7+d.p):0),d.pu?2.5*d.pu*(d.i%2?1:-1)+.12*Math.sin(uhr*12)*d.pu:.5*Math.sin(uhr*.55+d.p*3)*(1-(d.hals||0)),(d.pu||0)*.5,'YXZ')),_s.set(ks,ks*(d.kl?.8:1),ks)).premultiply(_m);M.kopf.setMatrixAt(z.kopf,_n);M.kopf.setColorAt(z.kopf,_f);z.kopf++;
+   if(fg){const f=d.ph==='anflug'?.15+.85*Math.sin(uhr*(d.pi<-.1?24:17)+d.p):.35+.8*Math.sin(uhr*21+d.p);for(const s of[1,-1]){_n.compose(_v.set(s*.095,.235,.03),_q.setFromEuler(_e.set(-.1,0,s*f,'ZYX')),_s.set(1.15,1,1.15)).premultiply(_m);const W=s>0?M.fl:M.fr;W.setMatrixAt(z.fl,_n);W.setColorAt(z.fl,_f)}z.fl++}
+   if(winter||d.ph==='anflug'||d.pi>.7)for(const s of[1,-1]){const sch=winter?Math.sin(uhr*9+d.p+(s>0?0:PI))*Math.min(1,d.v*3):0;_n.compose(_v.set(s*.058,.045,-.02-(d.ph==='anflug'?.05:0)),_q.setFromEuler(_e.set(d.ph==='anflug'?(d.pi<-.1?-.7:1.3):d.pi>.7?.9+.5*Math.sin(uhr*11+s):.6*sch,0,0)),_s.set(1.15,1.15,1.15)).premultiply(_m);G_.fuss.setMatrixAt(nf++,_n)}}
+  for(const k in G_.art){const M=G_.art[k],z=Z[k];for(const[q,n]of[[M.leib,z.leib],[M.rumpf,z.rumpf],[M.kopf,z.kopf],[M.fl,z.fl],[M.fr,z.fl]]){q.count=n;q.visible=n>0;if(n){q.instanceMatrix.needsUpdate=true;if(q.instanceColor)q.instanceColor.needsUpdate=true}}}G_.fuss.count=nf;G_.fuss.visible=nf>0;G_.fuss.instanceMatrix.needsUpdate=true;
+  let n=0;for(const r of G_.R){const u=r.t/r.l,k=r.g*(.3+u);_m.compose(_v.set(o.x+r.x*ca+r.z*sa,.092+n*.0003,o.z-r.x*sa+r.z*ca),_q.identity(),_s.set(k,1,k));G_.ring.setMatrixAt(n++,_m)}G_.ring.count=n;G_.ring.visible=n>0;G_.ring.instanceMatrix.needsUpdate=true}
+
+ // Schulkinder auf dem Eis: gleiten Bögen, eins dreht Pirouetten, ab und zu landet eins auf dem Hosenboden
+ const KIN=[['kind',.76,0],['kind2',.7,2.1],['kind3',.8,4.2]];
+ function kinder(o,dt,da){const I=CHARS._tun;if(!da&&(!G_.K||!G_.K.some(k=>k.a>0)))return;if(!G_.K){G_.K=KIN.map(([key,s,p],i)=>{const H=I.mkHuman(key);H.s=s;H.grp.scale.setScalar(s);H.grp.visible=false;H.m.area='hof';for(const l of['legL','legR']){const b=new THREE.Mesh(new THREE.BoxGeometry(.022,.05,.3),new THREE.MeshLambertMaterial({color:0xdfe8ee}));b.position.set(0,-I.HIP+.0,.045);b.raycast=()=>{};b.castShadow=true;H.B[l].add(b)}return{H,s,p,i,a:0,u:p,sturz:-1,w:rr(8,16)}})}
+  const a0=(o.rot|0)*PI/2,ca=Math.cos(a0),sa=Math.sin(a0);for(const k of G_.K){const H=k.H,m=H.m;k.a=cl(k.a+(da?dt:-dt)*.9,0,1);H.grp.visible=k.a>.02;if(!H.grp.visible)continue;
+   let v=.62+.16*Math.sin(uhr*.4+k.p);k.w-=dt;if(k.sturz<0&&k.w<0&&!froh){k.sturz=0;k.w=rr(14,26);laut('plop',.4)}if(k.sturz>=0){k.sturz+=dt;v*=Math.max(0,1-k.sturz*2.2);if(k.sturz>3.4)k.sturz=-1}if(froh>0)v*=.25;
+   k.u+=v*dt*(k.i===1?-1:1)*.62;const r=[.74,.56,.66][k.i]+.07*Math.sin(k.u*2+k.p),f=u=>[TM[0]-.55+Math.cos(u)*RX*.56*r*1.2,TM[1]+.12+Math.sin(u*(k.i===1?2:1))*RZ*(k.i===1?.42:.86*r)],[x,z]=f(k.u),[x1,z1]=f(k.u+.02*(k.i===1?-1:1));m.x=o.x+x*ca+z*sa;m.z=o.z-x*sa+z*ca;const yw=Math.atan2(x1-x,z1-z)+a0;const dre=k.i===2&&froh<=0&&k.sturz<0?sst(.72,.8,Math.sin(uhr*.37+k.p)):0;k.dr=(k.dr||0)+dt*dre*7;if(dre<.05&&k.dr){const e=wi(k.dr);k.dr=Math.abs(e)<.05?0:e*Math.exp(-dt*5)}
+   if(m.yaw==null||!isFinite(m.yaw))m.yaw=yw;const kam=froh>0?WORLD.camAngles().yaw*PI/180:yw;m.yaw+=wi(kam+(froh>0?0:k.dr)-m.yaw)*Math.min(1,dt*(dre?30:6));m.v=0;H.eis=k;H.act=froh>0?'jubeln':'eis';I.poseHuman(H,dt);H.grp.position.y+=.095;H.grp.scale.setScalar(k.s*Math.max(.02,k.a))}}
+ function poseEis(H,t,w,on,bt,ov){const k=H.eis;if(!k)return;const s=Math.sin(uhr*2.5+k.p),st=k.sturz>=0?berg(0,.32,2.5,3.2,k.sturz):0,g=1-st,P=I_();
+  ov[P.TP]+=(.26*g-.3*st)*w;ov[P.TY]+=.22*s*g*w;ov[P.TR]+=.09*s*g*w;ov[P.LLP]+=(.55*Math.max(0,s)*-1*g+.12*g+1.45*st)*w;ov[P.LRP]+=(.55*Math.max(0,-s)*-1*g+.12*g+1.4*st)*w;ov[P.LLA]+=(.3*Math.max(0,s)*g+.24*st)*w;ov[P.LRA]+=(.3*Math.max(0,-s)*g+.24*st)*w;
+  ov[P.ALP]+=(.75*s*g-.6*st)*w;ov[P.ARP]+=(-.75*s*g-.6*st)*w;ov[P.ALA]+=(.42*g+.35*st)*w;ov[P.ARA]+=(.42*g+.35*st)*w;ov[P.HY]-=(.05*g+.42*st)*w;ov[P.NP]-=.16*g*w;ov[P.NY]+=.3*Math.sin(uhr*9)*st*w}
+ let PI_=null;const I_=()=>PI_||(PI_=CHARS._tun.POSE);
+
+ function update(dt){if(!an())return;uhr+=dt;suchT-=dt;if(suchT<=0){suchT=.5;const o=GAME.objects().find(q=>q.type==='ententeich'&&q.state==='ok');if(o!==TO)TO=o||null}const o=TO,s=o&&GAME.S.obj[o.id],hier=o&&s&&WORLD.area==='hof';
+  if(!hier){if(G_&&!G_.aus){G_.aus=1;G_.wa.visible=G_.ring.visible=G_.fuss.visible=false;for(const k in G_.art)for(const q of Object.values(G_.art[k]))q.visible=false;if(G_.K)for(const k of G_.K){k.a=0;k.H.grp.visible=false}}return}
+  if(!G_)bauWelt();G_.aus=0;const t=CORE.time(),L=stufe(o),winter=t.season==='winter',nacht=t.h>=21||t.h<6,kn=L===3&&t.season==='fruehling'?4:0,n=ENTEN[L-1]+kn;
+  G_.wa.visible=true;G_.wa.position.set(o.x+TM[0]*Math.cos((o.rot|0)*PI/2)+TM[1]*Math.sin((o.rot|0)*PI/2),.075,o.z-TM[0]*Math.sin((o.rot|0)*PI/2)+TM[1]*Math.cos((o.rot|0)*PI/2));G_.wa.rotation.y=(o.rot|0)*PI/2;
+  if(G_.L.length!==n||G_.st!==o.id+L+t.season){G_.st=o.id+L+t.season;const alt=G_.L;G_.L=Array.from({length:n},(_,i)=>{const d=alt[i]&&!alt[i].kl&&i<ENTEN[L-1]?alt[i]:neu(i,L);if(winter){const a=i/n*TAU;d.x=LOCH[0]+Math.cos(a)*1.0;d.z=LOCH[1]+Math.sin(a)*.85;d.ph='ruhe'}else if(!im(d.x,d.z,.85))[d.x,d.z]=zufall();return d});if(!s.da&&!winter&&!nacht){s.da=1;c.dirty();einzug(L)}else if(!s.da)G_.L.forEach(d=>d.weg=!winter)}
+  if(!s.da&&!winter&&!nacht){s.da=1;c.dirty();einzug(L)}
+  for(const d of G_.L){// nachts ins Haus, morgens wieder heraus
+   const rein=nacht&&d.ph!=='anflug';if(rein&&!d.weg){const x=HA[0]-1.0,z=HA[1];d.schnell=true;const e=Math.hypot(x-d.x,z-d.z);if(e<.3||d.nt>14)d.weg=true;else{d.nt=(d.nt||0)+dt;d.yaw+=wi(Math.atan2(x-d.x,z-d.z)-d.yaw)*Math.min(1,dt*3);d.v=.7;d.x+=Math.sin(d.yaw)*d.v*dt;d.z+=Math.cos(d.yaw)*d.v*dt;d.pi=0;d.ph='heim'}}else if(!nacht){if(d.weg&&s.da){d.weg=false;d.nt=0;d.ph='ruhe';d.t=0;d.w=rr(0,3)}if(d.ph==='heim')d.ph='ruhe';denk(d,Math.min(dt,.05),{winter,nacht,L})}}
+  for(const r of G_.R)r.t+=dt;G_.R=G_.R.filter(r=>r.t<r.l);if(winter)G_.R.length=0;if(korn){korn.t+=dt;if(korn.t>9)korn=null}froh=Math.max(0,froh-dt);
+  malen(o,L,{winter});kinder(o,Math.min(dt,.05),kinderDa()&&s.da!==undefined||kinderDa());tu(dt)}
+
+ /* ---------- AUFTRITTE DER SPIELFIGUR ---------- */
+ let KF=null,MF=null,req=false;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),rahmen=o=>{const a=(o.rot|0)*PI/2,k=Math.cos(a),s=Math.sin(a);return{a,P:(x,z)=>[o.x+x*k+z*s,o.z-x*s+z*k]}},SEK={eier:4.6,korn:4.2,schilf:6.4,milch:4.2},TEILE=['tEi','tHalm','tBund','tSichel','tSack','tKanne'];
+ function requisiten(){if(req)return;req=true;const RB=kit().RB;RB.tEi=b=>b.orb(.062,C.wh,0,0,0,.82,1.12,.82,[.8,.94,.84],14);RB.tHalm=b=>{for(let i=0;i<9;i++){const a=i*2.4,r=.03+.05*(i/9);b.cylC(.012,.017,1.35,C.wh,Math.cos(a)*r,.67,Math.sin(a)*r,.06*Math.sin(a),0,-.06*Math.cos(a),5,[.8,.66,.38]);if(i%3!==1)b.cylC(.04,.04,.22,C.wd2,Math.cos(a)*r*1.8,1.4+.04*(i%3),Math.sin(a)*r*1.8,0,0,0,9,[.78,.52,.36])}};
+  RB.tBund=b=>{for(let k=0;k<20;k++)b.cylC(.016,.022,1.3,C.wh,Math.cos(k*2.4)*.11*Math.sqrt(k/20+.1),.65,Math.sin(k*2.4)*.11*Math.sqrt(k/20+.1),Math.sin(k*2.4)*.07,0,-Math.cos(k*2.4)*.07,5,[.8,.66,.38]);for(let k=0;k<7;k++)b.cylC(.04,.04,.22,C.wd2,Math.cos(k*.9)*.12,1.36+.05*(k%3),Math.sin(k*.9)*.12,0,0,0,9,[.78,.52,.36]);b.cylC(.125,.125,.07,C.rd,0,.55,0,0,0,0,14,1)};
+  RB.tSichel=b=>{b.cylC(.02,.018,.15,C.wd2,0,0,0,0,0,0,8,[1.3,.85,.6]);b.g(new THREE.TorusGeometry(.15,.013,6,20,PI*1.15),C.sl,.15,.09,0,0,0,PI*.02+.0,1,1,.6,[1.5,1.55,1.6])};
+  RB.tSack=b=>{b.orb(.17,C.wh,0,.13,0,1,.95,.9,[1.02,.86,.6],14);b.cylC(.11,.15,.12,C.wh,0,.27,0,0,0,0,14,[1.02,.86,.6]);b.cylC(.095,.095,.02,C.st,0,.325,0,0,0,0,14,[1.25,.95,.4])};RB.tKanne=b=>{b.cyl(.12,.15,.26,C.wh,0,0,0,16,[.36,.6,.78]);b.cyl(.08,.12,.09,C.wh,0,.26,0,16,[.36,.6,.78]);b.cyl(.09,.09,.03,C.wh,0,.35,0,16,CREME);b.g(new THREE.TorusGeometry(.11,.014,6,18,PI),C.dk,0,.3,0,0,0,0,1,1,1,1.4)}}
+ const back=(o,j)=>{const K=kit();if(!K.K||!K.I.AV.H||o.area!==WORLD.area)return null;requisiten();const R=rahmen(o),q=PL[j.rec],p=R.P(q[0],q[1]);MF={o,j,R,k:j.rec,phase:'hin',t:0,x:p[0],z:p[1],yaw:R.a+q[2],n:Math.max(1,Math.min(5,GAME.S.obj[o.id].eier||1)),w:0};return p},hatJ=j=>!!(MF&&MF.j===j);
+ function rein(j){const M=MF,m=kit().I.AV.H.m;if(!M||M.j!==j)return true;if(Math.hypot(m.x-M.x,m.z-M.z)>.8){MF=null;return true}M.sek=j.sec=SEK[M.k];j.anim='tun';M.phase='arbeit';return true}
+ const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.yaw}:null;
+ function ende(){if(!MF)return;MF=null;for(const n of TEILE)kit().weg_(n);kit().weg_('korb');kit().K.wach(200)}
+ const schnitt=t=>{for(let i=0;i<3;i++){const u=t-.5-i*1.25;if(u>=0&&u<1.25)return[i,u]}return[3,0]};
+ function pose(H,t,w,ov){const M=MF;if(!M||M.phase!=='arbeit')return false;const E=M.sek,a=berg(0,.4,E-.45,E-.05,t),P=I_();if(M.k==='eier'){ov[P.TP]+=.42*a*w;ov[P.HY]-=.05*a*w;ov[P.NP]+=.1*a*w}
+  else if(M.k==='korn'){const u=(t-.5)%1,s=t>.5&&t<3.5?berg(.1,.4,.5,.9,u):0;ov[P.TY]+=(.25-.6*s)*a*w;ov[P.TP]+=.1*s*a*w}else if(M.k==='schilf'){const[i,u]=schnitt(t),b=i<3?berg(0,.3,.85,1.2,u):.0;ov[P.TP]+=(.2+.38*b)*a*w;ov[P.HY]-=.09*b*a*w;ov[P.LLP]+=.25*b*w;ov[P.LRP]-=.15*b*w}else{ov[P.TP]+=.06*a*w;ov[P.NP]-=.1*a*w}return true}
+ function nach(H,dt){const M=MF;if(!M)return false;H.grp.updateMatrixWorld(true);const K=kit();if(M.phase!=='arbeit'||K.I.AV.anim!=='tun')return true;const E=M.sek,t=M.t=Math.min(H.actT,E),R=M.R,q=PL[M.k],an_=berg(.05,.35,E-.4,E-.1,t),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=R.P(x,z);return K.stell(n,i,p[0],y,p[1],R.a+ry,rx,rz,s)},Gr=(sd,x,y,z,w)=>{const p=R.P(x,z);K.greif(H,sd,p[0],y,p[1],w)};
+  if(M.k==='eier'){// Figur schaut zur Klappe (-z): rechte Hand liegt bei größerem x
+   const kx=q[0]-.5,kz=q[1]-.28,s=berg(0,.35,E-.3,E,t);St('korb',0,kx,0,kz,.3,0,0,Math.max(.02,s));Gr(-1,kx+.12,.42,kz+.02,an_*.8);const N=M.n,t0=.7,je=(E-1.4)/N,i=Math.floor((t-t0)/je),u=((t-t0)/je)%1;for(let e=0;e<5;e++){if(e<i&&e<N&&t>t0)St('tEi',e,kx-.09+.09*(e%3),.17+.05*(e>2),kz-.05+.09*(e%2),0,.4*e,1,s);else K.weg_('tEi',e,e+1)}
+   if(t>t0&&i<N){const hz=mix(q[1]-1.05,kz,sst(.35,.8,u)),hx=mix(q[0]+.05,kx,sst(.35,.8,u)),hy=mix(.62,.34,sst(.35,.9,u))+.22*Math.sin(cl((u-.35)/.5,0,1)*PI),z=u<.35?mix(q[1]-.45,q[1]-1.05,sst(0,.3,u)):hz;Gr(1,hx,hy+.05,z,an_);if(u>.32)St('tEi',i,hx,hy,z,0,0,.3);if(i!==M.kl&&u>.85){M.kl=i;laut('tipp',.6)}}}
+  else if(M.k==='korn'){const s=an_;St('tSack',0,q[0]-.24,.72,q[1]-.28,0,.12,0,Math.max(.02,s));Gr(-1,q[0]-.34,.86,q[1]-.2,an_);const w=Math.floor(t-.5),u=(t-.5)-w,f=t>.5&&t<3.5?berg(.3,.45,.6,.95,u):0;Gr(1,mix(q[0]-.18,q[0]+.55,f),mix(1.05,1.15,f),mix(q[1]-.3,q[1]-.75,f),an_);if(t>.5&&t<3.5&&u>.42&&M.kl!==w){M.kl=w;laut('knirsch',.4);if(!korn||korn.t>.6+w)korn={t:0,P:Array.from({length:7},()=>[TM[0]+rr(-1.3,1.6),TM[1]+rr(.35,1.65)])};korn.t=0;const p=R.P(q[0]+.4,q[1]-.7);for(let i=0;i<16;i++){const z=R.P(TM[0]+rr(-1.2,1.6),TM[1]+rr(.4,1.6)),T=.62;K.I.kruemel(p[0],1.2,p[1],(z[0]-p[0])/T,2.6,(z[1]-p[1])/T,rr(.025,.04),K.farbe(0xf0c65a),T+.05,0)}}}
+  else if(M.k==='schilf'){const[i,u]=schnitt(t),W=M.yaw-R.a,fx=Math.sin(W),fz=Math.cos(W),rx=-fz,rz=fx,at=(v,r)=>[q[0]+fx*v+rx*r,q[1]+fz*v+rz*r];if(i<3){const s=berg(0,.25,.95,1.2,u),sw=Math.sin(sst(.28,.62,u)*PI),c0=at(.72,(i-1)*.22),h=at(.62,(i-1)*.22-.08);Gr(-1,h[0],.95,h[1],an_*(1-sst(1,1.2,u)));const sx=at(.62-.1*sw,(i-1)*.22+mix(.42,-.08,sw));Gr(1,sx[0],.42,sx[1],an_);St('tSichel',0,sx[0],.38,sx[1],W+PI/2+.6*sw,PI/2,0,1);const ab=sst(.6,.75,u),bx=mix(c0[0],at(.36,-.34)[0],ab),bz=mix(c0[1],at(.36,-.34)[1],ab);St('tHalm',0,bx,mix(.0,.42,ab)+.02*Math.sin(u*40)*(sw>.3?1:0),bz,i*2,.08*ab,.3*ab,1-sst(1.05,1.22,u));if(u>.55&&M.kl!==i){M.kl=i;laut('rupf',.8);for(let k=0;k<9;k++){const p=R.P(...c0);K.I.kruemel(p[0],.4,p[1],rr(-.7,.7),rr(.5,1.4),rr(-.7,.7),rr(.02,.04),K.farbe(0xd8b45a),.7,1)}}if(i>0){const b=at(.55,-.62);St('tBund',0,b[0],0,b[1],0,0,0,.45+.22*i)}}
+   else{K.weg_('tHalm');K.weg_('tSichel');const b=at(.5,-.1),k=sst(4.25,4.55,t),h=.35*sst(5.1,5.6,t);St('tBund',0,mix(at(.55,-.62)[0],b[0],k),h,mix(at(.55,-.62)[1],b[1],k),0,0,.1*Math.sin(t*9)*(t<5?1:0),1-sst(E-.25,E,t)*.98);const o1=at(.42,.1),o2=at(.42,-.3),zu=.1*Math.sin(t*10)*(t<5?1:0);Gr(1,o1[0],.6+h+zu,o1[1],an_);Gr(-1,o2[0],.6+h-zu,o2[1],an_);if(M.kl!==9){M.kl=9;laut('blatt',.6)}}}
+  else{const f=berg(.6,1.3,2.9,3.5,t);St('tKanne',0,q[0],mix(.72,.98,f),q[1]-.42,0,0,.0,Math.max(.02,an_));Gr(1,q[0]+.15,mix(.86,1.1,f),q[1]-.4,an_);Gr(-1,q[0]-.15,mix(.86,1.1,f),q[1]-.4,an_);if(t>1.2&&M.kl!==1){M.kl=1;froh=4.5;laut('xp',.5)}if(t>1&&t<3.4&&Math.random()<dt*9){const p=R.P(q[0],q[1]-.42);K.I.kruemel(p[0]+rr(-.05,.05),mix(1.1,1.36,f),p[1],rr(-.06,.06),rr(.35,.6),0,rr(.04,.07),K.farbe(0xffffff),.9,2)}}
+  return true}
+ function tu(){const K=kit();if(!K.K||!K.I.AV.H||!MF)return;const q=GAME.queue,da=q&&q.includes(MF.j)&&!MF.j.cancel;if(!da||MF.phase==='arbeit'&&K.I.AV.anim!=='tun'&&(MF.t>.3||MF.j.booked)||K.I.wohnt()||WORLD.area!=='hof')ende();else K.K.wach(80)}
+ const test={eier(){for(const o of GAME.objects())if(o.type==='ententeich'){const s=GAME.S.obj[o.id];s.eier=maxEier(o);s.korn=s.schilf=s.milch=null;s.tag=tagX()}},einzug(){if(TO&&G_){GAME.S.obj[TO.id].da=1;einzug(stufe(TO))}}};
+ return{daten,spiel,an,actions,check,einsatz,book,card,marker,ansicht,kurz,haus,HOCH,back,hat:hatJ,rein,dreh,pose,poseEis,nach,update,test,mausZeit,kinderDa,_dbg:{get G(){return G_},get MF(){return MF},form,zaehl}}})();
 
 /* ==== src/sorten.js ==== */
 /* ===== SORTEN: Jahreszeiten für die Felder und drei neue Feldfrüchte (seit 26.12.2026 in allen Versionen, Zwiebeln und Erdbeeren erst im Testhof und in der Probe) =====
@@ -13338,7 +13547,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='intro';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA)}SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),meiXp,meiNeu,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='intro';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA)}SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});TEICH.spiel({S:()=>S,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,free,give(x){give(x);emit('inv')},dirty:markDirty,dialog:d=>emit('dialog',d)});FUTTER.spiel({S:()=>S,TY,tierN,tierMax,locked,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),meiXp,meiNeu,isDay,dayMs,ovenState,ofenRest,have,missing,list,fmt,free,give(x){give(x);emit('inv')},addXp,float,count,muehle:()=>OBJS.some(o=>o.type==='futtermuehle'&&o.state==='ok')});KEY=KEYS[mode]||KEYS.normal;if(KEY!==KEYS.normal)d=null;if(ADMIN){try{const u=/[?&]wild=(\d)/.exec(location.search);WILD=u?u[1]==='1':JSON.parse(localStorage.getItem('hof2-testwild'))===true}catch(e){}}
   const t=now();
   const c=[d,loadLocal()].filter(x=>x&&x.v===VER&&x.obj).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   if(mode==='normal'&&c[0]&&!c[0].wild){neuAnfang(c[0]);c.length=0}
@@ -13431,7 +13640,7 @@ const GAME=(()=>{
  const tierN=o=>(S.obj[o.id]&&S.obj[o.id].tiere)||0,tierPl=o=>Math.max(TY(o).cap[Math.min(S.obj[o.id].stars,TY(o).cap.length)-1],tierN(o));   // Tiere im Stall, Plätze im Stall
  function tierMax(o){return tierN(o)*TY(o).perAnimal}
  // AUSBAU: So lange gebaut wird, steht die Produktion still (Ställe, Backhaus, Angelstelle). Was schon fertig ist, kann man abholen
- const baut=o=>{const s=S.obj[o.id];return!!(s&&s.up)},STEHT={tier:1,ofen:1,angel:1,muehle:1,koeder:1},steht=o=>baut(o)&&!!STEHT[TY(o).kind];
+ const baut=o=>{const s=S.obj[o.id];return!!(s&&s.up)},STEHT={tier:1,ofen:1,angel:1,muehle:1,koeder:1,teich:1},steht=o=>baut(o)&&!!STEHT[TY(o).kind];
  const ofenRest=(o,t)=>{const s=S.obj[o.id];return s.up&&s.rest>0?s.rest:s.end-t};   // ms, die im Ofen noch fehlen; der Teig wartet, bis der Ausbau fertig ist
  function weiter(o,s,t){const e=s.ue?Math.min(t,s.ue):t;if(TY(o).kind==='tier')s.last=Math.max(s.last||0,e);if(s.rest>0)s.end=e+s.rest;delete s.rest}
  function tierTick(o,t){const s=S.obj[o.id],T=TY(o);
@@ -13463,7 +13672,7 @@ const GAME=(()=>{
   if(o.type==='feld'&&o.state==='ok')v.state=v.field;else v.state=o.state;delete v.field;      // Feld: 'leer'|'waechst'|'reif'
   if(o.state==='bau'){v.progress=Math.floor(buildProg(o,t)*20)/20;v.left=Math.ceil(Math.max(0,(s.be-t)/1000)/5)*5}
   if(s&&s.up){v.upgrading=true;v.upProgress=Math.floor(CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1)*20)/20}
-  if(s)FUTTER.view(o,v,s,t);const ex=extView(o,t);if(ex)Object.assign(v,ex);return v}
+  if(s)FUTTER.view(o,v,s,t);if(s&&o.type==='ententeich')TEICH.ansicht(o,v,s);const ex=extView(o,t);if(ex)Object.assign(v,ex);return v}
  function same(a,b){if(!a||!b)return a===b;for(const k in a){const x=a[k],y=b[k];
    if(Array.isArray(x)){if(!Array.isArray(y)||x.length!==y.length)return false;for(let i=0;i<x.length;i++)if(!same(x[i],y[i]))return false}
    else if(x&&typeof x==='object'){if(!same(x,y))return false}else if(x!==y)return false}
@@ -13679,7 +13888,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(o.state==='ruine'){const R=REP(o),a=[{key:'reparieren',label:'Reparieren',job:title(o)+' reparieren',kind:'reparieren',anim:DATA.repairAnim||'bauen',sec:DATA.repairSec||3,energy:R.energy,n:0,icon:'hammer',items:R.items,taler:R.taler}];
    if(o.type==='lager'&&!S.wild)a.push({key:'oeffnen',label:'Scheune ansehen',panel:'lager'});return a}
   if(o.state==='bau')return o.type==='lager'?[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}]:[];
-  if(s){const a=FUTTER.actions(o,s)||FISCHEREI.actions(o);if(a)return a}
+  if(s){const a=FUTTER.actions(o,s)||FISCHEREI.actions(o)||TEICH.actions(o,s);if(a)return a}
   switch(T.kind){
    case'grow':{if(o.type==='feld'&&!o.crop)return Object.keys(DATA.crops).filter(k=>!S.tut||k==='weizen').map(k=>{const C=DATA.crops[k];
      return{key:'saeen:'+k,label:I(k).name+' säen',job:I(k).name+' säen',kind:'saeen',anim:'saeen',sec:1.6,energy:0,crop:k,taler:C.seed,n:0,icon:k}});
@@ -13720,7 +13929,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(j.kind==='schlafen'){const c=canSleep(j);return c.ok?c:{ok:false,msg:c.why,why:c.why}}
   if(j.kind==='reisen'&&o.to==='dorf'&&S.lv<DATA.village.dorfLv)return{ok:false,msg:`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`,why:'Ab Level '+DATA.village.dorfLv};
   if(locked(o))return{ok:false,msg:`Das gibt es erst ab Level ${o.lv}.`,why:'Ab Level '+o.lv};
-  {const r=FUTTER.check(j,o,s,t)||FISCHEREI.check(j,o,s);if(r)return r}
+  {const r=FUTTER.check(j,o,s,t)||FISCHEREI.check(j,o,s)||TEICH.check(j,o,s);if(r)return r}
   switch(j.kind){
    case'saeen':{const C=DATA.crops[j.crop];if(!C)return{ok:false,msg:'Diese Sorte kenne ich nicht.'};if(o.crop)return{ok:false,msg:'Auf dem Feld wächst schon etwas.',why:'Schon eingesät'};
     if(S.lv<C.lv)return{ok:false,msg:`${I(j.crop).name} kannst du ab Level ${C.lv} säen.`,why:'Ab Level '+C.lv};
@@ -13798,17 +14007,17 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
   const HZ=typeof HOLZ==='undefined'?null:HOLZ;if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.5,HZ&&HZ.gern());if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
   if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}}
-  const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):TU&&o?j.kind==='fuettern'?TU.plan(o,j):j.kind==='mahlen'||j.kind==='saecke'?FUTTER.back(o,j):j.kind==='koedern'?FISCHEREI.back(o,j):null:null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
+  const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):TU&&o?j.kind==='fuettern'?TU.plan(o,j):j.kind==='mahlen'||j.kind==='saecke'?FUTTER.back(o,j):j.kind==='koedern'?FISCHEREI.back(o,j):j.kind==='teich'?TEICH.back(o,j):null:null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
   const ok=await within(CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
   if(ok===false){toast('Da komme ich gerade nicht hin.');return}
-  if(tn&&!await within(FUTTER.hat(j)?FUTTER.rein(j):FISCHEREI.hat(j)?FISCHEREI.rein(j):TU.rein(o,j,free()),20000)||g!==gen)return;
+  if(tn&&!await within(FUTTER.hat(j)?FUTTER.rein(j):FISCHEREI.hat(j)?FISCHEREI.rein(j):TEICH.hat(j)?TEICH.rein(j):TU.rein(o,j,free()),20000)||g!==gen)return;
   const c=check(j,true);if(!c.ok){toast(c.msg);return}
   spend(j.energy);j.paid=true;const V=S.vor={e:j.energy||0,t:0,i:{}};   // bezahlt, aber noch nicht fertig: Geht das Spiel jetzt zu, gibt es beim Laden alles zurück
 
   if(j.kind==='backen'){V.i={...DATA.recipes[j.rec].in};take(V.i);emit('inv')}
-  if(o){const q=FUTTER.einsatz(j,o)||FISCHEREI.einsatz(j);if(q){V.i=q;take(q);emit('inv')}}
+  if(o){const q=FUTTER.einsatz(j,o)||FISCHEREI.einsatz(j)||TEICH.einsatz(j);if(q){V.i=q;take(q);emit('inv')}}
   if(j.kind==='reparieren'){const R=REP(o);V.t=R.taler;V.i={...R.items};S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){V.t=j.taler;S.coins-=j.taler;emit('coins')}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
@@ -13839,7 +14048,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(j.kind==='reden'){const r=talk(j.id.slice(4));emit('dialog',r);return}
   if(j.kind==='schenken'){gift(j.id.slice(4),j.item);return}
   const o=O(j.id);if(!o)return;const s=S.obj[o.id],T=TY(o);let item=j.item,n=0,xp=0;
-  if(FUTTER.book(j,o,s,t)||FISCHEREI.book(j,o,s)){refresh(o.id,false);refresh('lager',false);markDirty();return}
+  if(FUTTER.book(j,o,s,t)||FISCHEREI.book(j,o,s)||TEICH.book(j,o,s)){refresh(o.id,false);refresh('lager',false);markDirty();return}
   switch(j.kind){
    case'reparieren':repairStart(o);return;
    case'ausbau':upgrade(o.id,true);return;
@@ -13866,7 +14075,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  /* STERNE (Bastian, 26.12.2026, Testhof und Probe): Statt „erst benutzen, dann ausbauen“ sammelt jedes Gebäude beim Benutzen drei Sterne.
     Jeder Stern macht ein bisschen schneller, gibt etwas mehr Erfahrung, und was von dort kommt, bringt etwas mehr Taler. Gezählt wird immer, auch im normalen Spiel. */
  const MEI={ab:[100,250,500],zeit:[0,.03,.06,.1],xp:[0,.05,.1,.15],taler:[0,.03,.06,.1],name:['','Bronze','Silber','Gold']};
- const NUTZ={feld:'ernten',huehner:'Eier holen',kuehe:'melken',schweine:'Speck holen',trueffel:'Trüffel holen',angel:'angeln',ofen:'backen',futtermuehle:'mahlen',fischerhuette:'Köder machen',brett:'liefern',stand:'verkaufen',holz:'Holz holen',pilze:'sammeln',beeren:'pflücken'};
+ const NUTZ={feld:'ernten',huehner:'Eier holen',kuehe:'melken',schweine:'Speck holen',trueffel:'Trüffel holen',angel:'angeln',ofen:'backen',futtermuehle:'mahlen',fischerhuette:'Köder machen',ententeich:'Teich versorgen',brett:'liefern',stand:'verkaufen',holz:'Holz holen',pilze:'sammeln',beeren:'pflücken'};
  // Testhof (Bastian, 25.12.2026, zum Ausprobieren): Ab Stufe 3 darf ein Gebäude dem Kotten höchstens eine Stufe voraus sein. Das ersetzt dort das Level, damit es nie mehr als zwei Bedingungen sind.
  // Die Scheune hat zehn eigene Stufen, das Trüffelgehege kommt erst nach dem fertigen Kotten: Für beide gilt weiter das Level
  const kottenFuer=(o,st)=>ADMIN&&st>2&&!['haus','lager','trueffel'].includes(o.type)&&S.obj.haus?st-1:0;
@@ -14050,7 +14259,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Ware ist „verfügbar“, wenn es eine fertige, freigeschaltete Quelle gibt (Feld, Stall, Baum, Wald, Steg, Backhaus mit Rezept)
  const fischArt=k=>(DATA.fische||[]).some(f=>f.k===k);
  function srcOk(k){for(const o of OBJS){if(o.state!=='ok'||locked(o)||S.obj[o.id].tot||ruht(o,now()))continue;const T=TY(o);
-   if((T.kind==='grow'||T.kind==='tier'&&tierN(o)>0)&&itemOf(o)===k)return true;if(T.kind==='angel'&&(k==='fisch'||FISCHEREI.an()&&fischArt(k)&&FISCHEREI.kennt(k)&&FISCHEREI.jetzt().some(f=>f.k===k)))return true}
+   if((T.kind==='grow'||T.kind==='tier'&&tierN(o)>0)&&itemOf(o)===k)return true;if(o.type==='ententeich'&&o.state==='ok'&&(k==='entenei'&&CORE.time().season!=='winter'||k==='schilf'&&TEICH.mausZeit()||k==='federn'&&S.inv.federn>0))return true;if(T.kind==='angel'&&(k==='fisch'||FISCHEREI.an()&&fischArt(k)&&FISCHEREI.kennt(k)&&FISCHEREI.jetzt().some(f=>f.k===k)))return true}
   for(const r in DATA.recipes){const R=DATA.recipes[r];if(R.item===k&&rezOk(R)&&(!R.project||projDone(R.project))&&Object.keys(R.in).every(srcOk))return true}
   return false}
  // Rezepte hängen an der Stufe des Backhauses (st) und am Level. Ein zweites Backhaus fängt wieder bei Stufe 1 an
@@ -14476,6 +14685,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   case'rathaus':return{mayor:!!S.mayor,election:elS().phase};case'schuetzenplatz':return{ready:investDone('schuetzenplatz'),fest:!!S.fest};default:return null}}
  function extMarker(o,t){if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);if(!p||p.locked||p.done)return null;
    return p.state==='bau'?{icon:'uhr',text:fmt(p.left),ready:false,bau:true}:{icon:'hammer',text:null,ready:p.can}}
+  if(o.type==='ententeich')return TEICH.marker(o,S.obj[o.id]);
   if(o.type==='rathaus'){const ph=elS().phase;if(ph==='offen'||ph==='wahl')return{icon:'wahl',text:null,ready:true};return S.mayor&&invests().some(v=>v.can)?{icon:'taler',text:null,ready:true}:null}
   return undefined}
  function extActions(o){if(o.type==='baeckerei'||o.type==='kneipe')return[{key:'oeffnen',label:'Dorfprojekt ansehen',panel:'projekt'}];
@@ -14734,7 +14944,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='schule')c.status='Die Dorfschule. Sabine unterrichtet hier und wohnt oben unterm Dach.';
     else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Werners Tomaten.';
     else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
-  FUTTER.card(c,o,s,t);if(FISCHEREI.an())FISCHEREI.card(c,o);
+  FUTTER.card(c,o,s,t);if(FISCHEREI.an())FISCHEREI.card(c,o);if(TEICH.an()&&s)TEICH.card(c,o,s);
   if(steht(o)&&T.kind!=='muehle'){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange bleibt der Ofen kalt.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
    c.status='Wird gerade ausgebaut. '+W+(da?' Was fertig ist, kannst du noch abholen.':'');c.progress=c.left=null}
   if(!L){const W=wetterFuer(o);if(W)c.wetter={icon:W.icon,text:W.kurz}}
@@ -17723,7 +17933,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
   const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length),fps=idle?M.idleFps:M.maxFps;

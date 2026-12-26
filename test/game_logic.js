@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/futter.js','src/hofbuch.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -392,6 +392,10 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
    ok(!g.objects().some(o=>o.type==='fischerhuette')&&F.platz()>=0&&g.card('angel').fisteg,'Steg-Karte kennt Köder und Fischbuch');
    const da={};for(let i=0;i<60;i++){s.energy=70;s.obj.angel.cd=0;s.inv={};const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t);for(const k in s.inv)da[k]=1}ok(da.aal&&!da.barsch&&!da.karpfen&&Object.keys(s.fi.buch).length>=3,'nachts gefangen: '+Object.keys(da).join(', '));
    s.fi.dose={k_wurm:1};s.fi.an='k_wurm';s.energy=70;s.obj.angel.cd=0;{const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t)}ok(!(s.fi.dose.k_wurm>0),'ein Wurf verbraucht einen Köder');
+   // Ententeich: Eier am Morgen, Schilf nur im Herbst und Winter, warme Milch nur für Schlittschuhkinder
+   {s.coins=99999;s.lv=20;const b=buyAt(Ef,'ententeich');const o=g.objects().find(q=>q.type==='ententeich');ok(b.ok&&o,'Ententeich gekauft'+(b.ok?'':': '+b.msg));if(o){const so=s.obj[o.id],zu=(jz,h)=>was(jz,h);zu('sommer',9);s.inv={weizen:3,milch:2};s.energy=70;so.eier=3;g.enqueue(o.id,'teich:eier',{silent:true});await drain(Ef);ok(s.inv.entenei>=3&&so.eier===0,'Enteneier geholt: '+s.inv.entenei);
+     g.enqueue(o.id,'teich:korn',{silent:true});await drain(Ef);ok(s.inv.weizen===2&&!g.enqueue(o.id,'teich:korn').ok,'Körner streuen: einmal am Tag');ok(!g.enqueue(o.id,'teich:schilf').ok,'im Sommer bleibt das Schilf stehen');
+     zu('winter',15);g.enqueue(o.id,'teich:schilf',{silent:true});await drain(Ef);ok(s.inv.schilf===2,'im Winter zwei Bündel Schilf');const m0=s.inv.milch;g.enqueue(o.id,'teich:milch',{silent:true});await drain(Ef);ok(s.inv.milch===m0-1,'warme Milch für die Schulkinder')}}
    const mk=F.L.every(f=>{const G=F.grenzen(f);return G[1]<G[2]&&G[2]<G[3]});ok(mk&&F.L.length===12,'zwölf Fische, jede Medaille braucht mehr Gewicht als die davor');
    const En=boot(makeStore());await En.GAME.init(null,'zahm');ok(!En.DATA.fische&&!En.DATA.items.hecht,'normales Spiel: nur Forellen')}
   // Unkraut wächst wie bei Clash of Clans: alle 8 echte Stunden eins, höchstens 45, im Winter nichts
