@@ -1062,12 +1062,13 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 .sk-rad{animation:skRad 16s linear infinite}@keyframes skRad{to{transform:rotate(360deg)}}
 .sk-fl{transform-box:fill-box;transform-origin:50% 100%;animation:skFl .9s ease-in-out infinite alternate}.sk-fl.b{animation-duration:.62s;animation-delay:-.3s}@keyframes skFl{from{transform:scaleY(.86)}to{transform:scaleY(1.1)}}
 .sk-gl{transform-box:fill-box;transform-origin:50% 0;animation:skGl 4.5s ease-in-out infinite}@keyframes skGl{0%,60%,100%{transform:none}66%{transform:rotate(9deg)}74%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.sk-we{animation:skWe 3.2s linear infinite}@keyframes skWe{to{transform:translateX(26px)}}
 .sk-ra{transform-box:fill-box;transform-origin:0 100%;animation:skRa 3.4s ease-in-out infinite alternate}@keyframes skRa{from{transform:scale(.88)}to{transform:scale(1.08) translate(3px,-4px)}}
 .sk-fi{animation:skFi 6s ease-in-out infinite}@keyframes skFi{0%,58%,100%{transform:translateY(34px)}70%,78%{transform:translateY(0)}90%{transform:translateY(34px)}}
 .sk-ei{transform-box:fill-box;transform-origin:50% 0;animation:skEi 5s ease-in-out infinite alternate}@keyframes skEi{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(4px)}}
 @media (min-width:700px){#card.sk{border-radius:12px!important;padding-bottom:14px;max-height:calc(100vh - 100px - var(--sh) - var(--st) - var(--sb))}#card.sk>.sk-in{bottom:11px;border-radius:9px}}
 @media (max-height:520px){.win.sk .wh{padding-top:14px}#card.sk{max-height:calc(100vh - 53px - var(--sh) - var(--st) - var(--sb));padding-top:14px}body:has(#card.sk:not([hidden])) .t-cap{opacity:0}#card.sk .cd-ic{width:44px;height:44px}#card.sk .cd-head{margin-bottom:2px}}
-@media (prefers-reduced-motion:reduce){.sk-rad,.sk-fl,.sk-gl,.sk-ra,.sk-fi,.sk-ei{animation:none}}
+@media (prefers-reduced-motion:reduce){.sk-rad,.sk-fl,.sk-gl,.sk-ra,.sk-fi,.sk-ei,.sk-we{animation:none}}
 /* Auftragsbrett: die Zettel hängen direkt auf den Brettern. Scheune: je eine Reihe Waren steht auf einem Regalbrett */
 .sk-orders .board{background:none;box-shadow:none;padding:10px 2px 6px}
 .sk-lager .grid{column-gap:0;row-gap:9px}.sk-lager .cell{background:none;box-shadow:none;border-radius:0;border-bottom:9px solid #a9682f;position:relative;padding-bottom:5px}.sk-lager .cell::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:3px;background:#d99a56}
@@ -1110,7 +1111,9 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 /* Großlieferung im Querformat: neun flache Kisten, alles ohne Schieben zu sehen */
 @media (min-width:600px) and (max-height:500px){.gl-k{gap:6px}.gl-c{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1px 7px;padding:4px 6px;min-height:50px}.gl-c i{width:38px;height:38px;grid-row:span 2}.gl-c b{font-size:14.5px;padding:0 8px}.gl-c small{font-size:12.5px}.gl-c:not(.ok){display:grid;grid-template-columns:auto auto;align-content:center;justify-items:center}.gl-z{margin-top:7px;padding:6px 10px;display:flex;align-items:center;gap:12px}.gl-z>.gl-b{flex:0 0 34%}.gl-z>div{margin-top:0;flex:1}}
 @media (max-width:599px){.ih-li{top:-2px;z-index:3}.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:min(28vh,250px)}}
-@media (min-width:600px) and (max-height:500px){.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:calc(100vh - 226px)}.ih-li .ih-al{padding-top:0}.ih-al input{height:38px}}
+@media (min-width:600px) and (max-height:500px){.ihw .ih-li:has(.ih-al) .hd-b{min-height:0;height:calc(100vh - 226px)}.ih-li .ih-al{padding-top:0}.ih-al input{height:38px}
+ .ihw>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;gap:0 8px;align-content:start}.ihw .ih-e{display:contents}.ihw .ih-e label{gap:2px;font-size:11.5px}.ihw .ih-e input{font-size:15px;padding:0 9px}
+ .ihw .ih-s{margin:0;align-self:end;gap:5px;padding:2px;overflow:visible;display:grid;grid-template-columns:1fr 1fr}.ihw .ih-s button{min-width:0;padding:0;font-size:0;gap:0;justify-content:center}.ihw .ih-t,.ihw .ih-l{grid-column:1/-1;min-width:0}.ihw .ih-t{margin-top:9px}.ih-l .ih-h:first-child{margin-top:7px}}
 /* ---------- Intro: Film im Breitbild ---------- */
 body.film:not(.film-halt)>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}
 body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}

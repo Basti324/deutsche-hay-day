@@ -1528,7 +1528,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    need:{energy:0,items:{}},get:{},actions:[],upgrade:null,repair:null,state:o.state,movable:o.movable,locked:L,lv:o.lv||1,progress:null,left:null,energy:S.energy,
    queued:G.queue.some(j=>j.id===id)};
   const qd=c.queued;
-  const acts=actionsOf(o).map(a=>{const x={key:a.key,label:a.label,enabled:true,why:null};
+  const acts=actionsOf(o).map(a=>{const x={key:a.key,label:a.label,enabled:true,why:null};if(a.icon)x.icon=a.icon;
    if(a.panel){x.panel=a.panel;return x}
    x.need={energy:a.energy||0,items:Object.assign({},a.items||{})};if(a.taler)x.need.taler=a.taler;
    x.get=a.kind==='backen'||a.kind==='mahlen'?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
