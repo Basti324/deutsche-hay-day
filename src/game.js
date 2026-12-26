@@ -107,7 +107,7 @@ const GAME=(()=>{
  function newGame(t,wild){const s={v:VER,savedAt:0,played:false,epoch:t-CORE.VORLAUF,last:t,lv:DATA.start.lv,xp:0,coins:DATA.start.coins,energy:DATA.energy.start,
    inv:Object.assign({},DATA.start.inv),obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},daily:null,stats:{},tips:{},tipOff:false,area:'hof',seq:1,ichFrage:1};
   // Verlassener Hof: in der Probe mit der Einführung vom ersten Tag, sonst mit Startgeld und der bisherigen Geschichte
-  if(wild){s.wild={weg:[],zeug:{},pech:0};if(PB){s.bus=0;const a=STORY.anfang.start;s.coins=a.taler;s.energy=a.energie;s.inv={...a.inv};s.tut={i:0,v:3}}}else for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
+  if(wild){s.wild={weg:[],zeug:{},pech:0};if(PB){s.bus=0;const a=STORY.anfang.start;s.coins=a.taler;s.energy=a.energie;s.inv={...a.inv};s.tut={i:0,v:4}}}else for(const p of LAYOUT.start){const id='p'+(s.pseq++);s.placed.push({id,key:p.key,x:p.x,z:p.z,rot:ROT(p.rot)})}
   return fix(s)}
  function fix(s){const t=now();REZEPT.sync(s);
   const d={lv:1,xp:0,coins:0,energy:0,inv:{},obj:{},placed:[],pseq:1,orders:[],stall:[],npc:{},stats:{},tips:{},tipOff:false,area:'hof',seq:1,played:false,savedAt:0,epoch:t,last:t};
@@ -119,9 +119,11 @@ const GAME=(()=>{
   if(s.tut)s.tut.sagt=null;   // beim Gespräch geschlossen: Es wird noch einmal gezeigt
   if(!s.brettNeu){s.brettNeu=1;const a=s.obj.brett;if(a&&!a.st){a.st='ok';a.stars=3}}
   // Einführung vom 23.12.2026, erste Fassung: Wer mittendrin ist, macht an der passenden Stelle der neuen weiter
-  if(s.tut&&!s.tut.v){const id=['ankunft','dach','kraut','fertig','beet','saat'][s.tut.i]||'wald';s.tut={v:3,i:STORY.anfang.schritte.findIndex(q=>q.id===id),k0:s.tut.k0,gab:s.tut.gab,h:s.tut.h}}
+  if(s.tut&&!s.tut.v){const id=['ankunft','dach','umsehen','fertig','beet','saat'][s.tut.i]||'wald';s.tut={v:4,i:STORY.anfang.schritte.findIndex(q=>q.id===id),k0:s.tut.k0,gab:s.tut.gab,h:s.tut.h}}
   // Bis zum 24.12.2026 kam erst das Dach und dann das Unkraut: Wer mittendrin war, macht an derselben Stelle weiter
-  if(s.tut&&s.tut.v===2){const id=['ankunft','dach','kraut'][s.tut.i];s.tut.v=3;s.tut.i=id?STORY.anfang.schritte.findIndex(q=>q.id===(id==='kraut'?'fertig':id)):s.tut.i+1}
+  if(s.tut&&s.tut.v===2){s.tut.v=3;s.tut.i=[0,3,4][s.tut.i]??s.tut.i+1}
+  // Seit dem 26.12.2026 kommt erst das Umsehen, das Unkraut später: gleiche Stelle im neuen Ablauf
+  if(s.tut&&s.tut.v===3){const A=STORY.anfang.schritte,id=['ankunft','umsehen','heinz','dach','fertig','beet','saat','wald','heim','scheune','ernte','brett','auftrag','saat2','abend','schlafen','morgen','ausbau','ende'][s.tut.i],i=A.findIndex(q=>q.id===id);s.tut.v=4;s.tut.i=i<0?A.length:i}
   if(!s.nach)s.nach={L:[],n:0,t:0};   // nachgewachsenes Unkraut: L = Liste, n = laufende Nummer, t = wann das nächste kommt
   for(const q of s.nach.L)if(!q.t)q.t=t;
   for(const o of feste(s)){const x=mkFixed(o);if(!s.obj[o.id])s.obj[o.id]=objInit(x,t,false);if(x.ruin&&!s.obj[o.id].st)s.obj[o.id].st='ruine'}
@@ -1157,7 +1159,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'fertig':{const sc=sceneById(v),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!S.story.seen[v]||ta&&!condOk(ta.goal,v))return false;break}
    default:return false}}
   return true}
- function goalProg(g,id){if(!g)return null;if(g.seit){const k=Object.keys(g.seit)[0];return{have:Math.max(0,Math.min((S.stats[k]||0)-(basis(id)[k]||0),g.seit[k])),need:g.seit[k]}}if(g.kraut)return{have:tutKraut(),need:g.kraut};if(g.hab){const k=Object.keys(g.hab)[0];return{have:Math.min(have(k),g.hab[k]),need:g.hab[k],item:k}}if(g.stufe){const k=Object.keys(g.stufe)[0];return{have:Math.min((S.obj[k]||{}).stars||1,g.stufe[k]),need:g.stufe[k]}}if(g.level)return{have:Math.min(S.lv,g.level),need:g.level};if(g.invests)return{have:Math.min(Math.max(investCount(),gehalten()),g.invests),need:g.invests};
+ function goalProg(g,id){if(!g)return null;if(g.seit){const k=Object.keys(g.seit)[0];return{have:Math.max(0,Math.min((S.stats[k]||0)-(basis(id)[k]||0),g.seit[k])),need:g.seit[k]}}if(g.kraut)return{have:tutKraut(),need:g.kraut};if(g.guck)return{have:Math.min(g.guck,Object.keys((S.tut||{}).gs||{}).length),need:g.guck};if(g.hab){const k=Object.keys(g.hab)[0];return{have:Math.min(have(k),g.hab[k]),need:g.hab[k],item:k}}if(g.stufe){const k=Object.keys(g.stufe)[0];return{have:Math.min((S.obj[k]||{}).stars||1,g.stufe[k]),need:g.stufe[k]}}if(g.level)return{have:Math.min(S.lv,g.level),need:g.level};if(g.invests)return{have:Math.min(Math.max(investCount(),gehalten()),g.invests),need:g.invests};
   if(g.have){const k=Object.keys(g.have)[0];return{have:Math.min(have(k),g.have[k]),need:g.have[k],item:k}}
   if(g.count){const k=Object.keys(g.count)[0];return{have:Math.min(S.stats[k]||0,g.count[k]),need:g.count[k]}}
   if(g.unlocked==='wahl'){const n=NPCIDS().filter(id=>S.npc[id].hearts>=DATA.village.mayor.hearts).length;return{have:Math.min(n,DATA.village.mayor.npcs),need:DATA.village.mayor.npcs}}
@@ -1174,6 +1176,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function tutZiel(z){for(const k in z){const v=z[k];
    if(k==='bau'){const s=S.obj[v];if(!s||s.st==='ruine')return false}
    else if(k==='kraut'){if(tutKraut()<v)return false}
+   else if(k==='guck'){if(Object.keys(S.tut.gs||{}).length<v)return false}
    else if(k==='feld'){if(!OBJS.some(o=>o.type==='feld'&&o.crop))return false}
    else if(k==='ernte'||k==='auftrag'||k==='schlafen'){if(!(S.stats[k]>=v))return false}
    else if(k==='hab'){if(missing(v))return false}
@@ -1182,11 +1185,14 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    else if(!condOk({[k]:v}))return false}return true}
  // Darf man das gerade? art = Objektart oder 'kraut', key = Aktion, id = genau dieses Objekt (Wegweiser)
  function tutDarf(art,key,id){const st=tutS();if(!st)return true;if(S.tut.p!=='tun')return false;if(art==='weg')return!!id&&(st.darf||[]).includes(id+':reisen');return(st.darf||[]).some(d=>d===art||key&&(d===art+':'+key)||!key&&d.startsWith(art+':'))}
+ // Umsehen: Angetippte Dinge von früher, die Figur geht hin und erzählt etwas dazu. Rückgabe: ob der Tipp dafür war
+ function tutGuck(id){const st=tutS();if(!st||!st.guck||S.tut.p!=='tun'||!st.guck[id])return false;const T=S.tut,gs=T.gs||(T.gs={});if(sOpen)return true;const o=OBJ[id],C=typeof CHARS!=='undefined'?CHARS:null;
+  if(!gs[id]){gs[id]=1;markDirty();emit('story')}if(C&&C.avatarGo)C.avatarGo('hof',o.x+.4,o.z+(o.d||2)/2+1.5);emitScene({id:'tut:guck:'+id,lines:st.guck[id],ort:id});return true}
  const tutHilfe=()=>{const st=tutS();return st&&st.hilfe||'Einen Moment noch.'};
  function tutUhr(dt){if(!S||!S.tut||ADMIN)return;const st=tutS(),T=S.tut,ziel=st?st.uhr:T.h,n=now();if(T.h==null)T.h=ziel;else if(T.h<ziel&&!(st&&st.ziel&&st.ziel.schlafen&&tutZiel(st.ziel)))T.h=Math.min(ziel,T.h+((ziel-T.h)*1.6+.02)*dt);
   const c=CORE.time(n);S.epoch=CORE.epoch+(c.h-T.h-.004)*60/CORE.SPEED*1000;CORE.setEpoch(S.epoch)}
  function tutTick(){const st=tutS();if(!st){tutEnde();return}const T=S.tut;
-  if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');setTimeout(()=>{try{storyTick()}catch(e){}},700);return}
+  if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}if(st.guck&&sOpen)return;T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');setTimeout(()=>{try{storyTick()}catch(e){}},700);return}
   if(T.k0==null||T.i&&STORY.anfang.schritte[T.i].id==='kraut')T.k0=S.stats.unkraut||0;
   if(st.ziel&&!st.ziel.kraut&&tutZiel(st.ziel)){T.i++;return tutTick()}   // schon erledigt: überspringen
   if(st.lines&&T.sagt!==st.id){T.sagt=st.id;emitScene({id:'tut:'+st.id,lines:st.lines});return}tutLos()}
@@ -1204,7 +1210,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(S.nach)S.nach.t=0;S.visit={next:z+12*60000,cur:null};markDirty();save();emit('tut',{ende:true});emit('story');emit('orders');for(const o of OBJS)refresh(o.id,false)}
  // Worauf der Pfeil zeigt: Objekt, Hindernis, 'kraut' (nächstes Büschel) oder ein Knopf unten ('dock:shop')
  function pfeil(){if(!S||sOpen||G.queue.some(j=>j.state==='work'))return null;const obj=t=>{const o=OBJ[t]||OBJS.find(o=>o.type===t&&o.area===((apos()||{}).area||'hof'))||OBJS.find(o=>o.type===t);return o?o.id:null};
-  if(S.tut){const st=tutS();if(!st||S.tut.p!=='tun'||!st.pfeil)return null;const ar=(apos()||{}).area||'hof',hz=st.pfeil==='holz'&&ar==='wald'&&OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1),z=st.pfeil==='kraut'?'kraut':st.pfeil==='holz'?(ar==='wald'?hz?hz.id:null:'weg:hof-wald'):obj(st.pfeil),o=OBJ[z];if(!z||o&&(o.state==='bau'||o.type==='feld'&&o.crop&&prog(o,now())<1))return{ziel:null,ort:z,tut:true};return{ziel:z,ort:z,tut:true}}
+  if(S.tut){const st=tutS();if(!st||S.tut.p!=='tun'||!st.pfeil)return null;const ar=(apos()||{}).area||'hof',hz=st.pfeil==='holz'&&ar==='wald'&&OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1),z=st.pfeil==='kraut'?'kraut':st.pfeil==='guck'?Object.keys(st.guck).find(k=>!(S.tut.gs||{})[k])||null:st.pfeil==='holz'?(ar==='wald'?hz?hz.id:null:'weg:hof-wald'):obj(st.pfeil),o=OBJ[z];if(!z||o&&(o.state==='bau'||o.type==='feld'&&o.crop&&prog(o,now())<1))return{ziel:null,ort:z,tut:true};return{ziel:z,ort:z,tut:true}}
   if(!S.wild||ADMIN)return null;if(typeof BESUCH!=='undefined'&&BESUCH.ziel()){const ar=(apos()||{}).area||'hof';return{ziel:ar==='hof'?BESUCH.ziel():ar==='wald'?'weg:wald-hof':'weg:dorf-hof'}}const tk=S.story.task;if(!tk||tk.done)return null;const g=tk.goal,ar=(apos()||{}).area||'hof',nach=(a,z)=>ar===a?z:'weg:'+ar+'-'+a;let z=null;
   if(g.repaired){const o=OBJ[g.repaired],R=REP(o);if(!o||o.state!=='ruine')return null;const f=R&&R.items||{};
    if((f.holz||0)>have('holz')){if(ar!=='wald')z='weg:'+ar+'-wald';else{const h=OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1);z=h?h.id:null}}else z=nach(o.area,o.id)}
@@ -1233,7 +1239,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function neben(){if(!S.wild||S.tut)return null;let b=null,z=1/0;for(const sc of scenesAll()){const n=S.story.seen[sc.id];if(n&&sc.side&&sc.task&&n<z&&!condOk(sc.task.goal,sc.id)){z=sc.id==='n12_da'?0:n;b=sc}}return b}
  // „Später“: Die Aufgabe macht Platz und kommt beim nächsten Level wieder
  function spaeter(){const tk=S&&S.story.task;if(!tk||tk.done||S.tut)return{ok:false};(S.story.spaeter=S.story.spaeter||[]).push(tk.scene);S.story.task=null;toast('Gut, das machst du später. Beim nächsten Level fragt dich wieder jemand.');emit('story');markDirty();save();setTimeout(()=>{try{storyTick()}catch(e){}},400);return{ok:true}}
- function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut)tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
+ function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut&&!String(id).startsWith('tut:guck:'))tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
   if(sOpen&&sOpen.id===id)sOpen=null;{const Q=S.story.q||[],i=Q.indexOf(id);if(i>=0)Q.splice(i,1)}if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
   if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
   const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
@@ -1714,5 +1720,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,vor,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),smStell,smNeu,smRaus,datum,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,tutDarf,tutGuck,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),smStell,smNeu,smRaus,datum,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,reset,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();

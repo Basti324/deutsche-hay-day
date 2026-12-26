@@ -442,7 +442,7 @@ const UI=(()=>{
   if(TB[id]&&ED.on){toast('Das bleibt hier stehen.');return}
   if(id==='brunnen'&&WORLD.brunnen()===3)WORLD.brunnenTipp();   // der Eimer geht hinunter und kommt voll wieder hoch, dazu öffnet sich die Karte
   if(ED.on){if(!ED.P&&!isNpc(id))startMove(id);return}
-  const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';if(G('tut')&&!(ty&&GAME.tutDarf(ty,ty==='weg'?'reisen':null,id))){tutNein();return}
+  const o=OBJ(id),ty=o&&o.type,ok=objState(id)==='ok';if(G('tut')&&GAME.tutGuck(id))return;if(G('tut')&&!(ty&&GAME.tutDarf(ty,ty==='weg'?'reisen':null,id))){tutNein();return}
   if(ty==='hundehuette'&&ok&&!GAME.admin&&!G('hund')){openWin('hund');return}   // Hundewahl weggeklickt? Ein Tipp auf die Hütte holt sie zurück
   if(ty==='d_mein'){SCHNEEMANN.tipp(id);return}
   if(ty==='brett'&&ok){openWin('orders');return}if(ty==='ladestelle'&&ok&&G('gross')){openWin('gross');return}if(ty==='stand'&&ok){openWin('stall');return}if(ty==='lager'&&ok){openWin('lager');return}
@@ -476,7 +476,7 @@ const UI=(()=>{
  function onTut(d){if(!d)return;if(d.gib)for(const[k,n]of Object.entries(d.gib))toast('+'+n+' '+(k==='taler'?'Taler':itemName(k)),k==='taler'?'i-taler':k);
   if(d.fertig)closeCard();   // Schritt geschafft: alte Karte weg, sonst verdeckt sie das nächste Ziel
   if(d.ende)CHARS.begleite('heinz',null)}
- function tutBild(){const t=G('tut'),k=t&&t.tun?t.schritt:'';if(U.tutK===k)return;U.tutK=k;const q=k&&G('pfeil');if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+.4,Math.min(o.w||2,4)]);if(WORLD.area==='hof')WORLD.focus(o.x+1,o.z+3)}}}
+ function tutBild(){const t=G('tut'),k=t&&t.tun?t.schritt:'';if(U.tutK===k)return;U.tutK=k;const q=k&&G('pfeil'),solo=k&&(STORY.anfang.schritte.find(z=>z.id===k)||{});if(solo&&solo.allein)CHARS.begleite('heinz',null);if(q&&q.ort&&k==='umsehen')return;if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){if(!solo.allein)CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+.4,Math.min(o.w||2,4)]);if(WORLD.area==='hof')WORLD.focus(o.x+1,o.z+3)}}}
  function openCard(id){let c=G('card',id);if(!c&&isNpc(id))c=npcFallback(id);if(!c)return;if(WN)closeWin();if(id==='kneipe'&&c.project&&c.project.done)G('gesehen','linde');
   CD={id,key:'',upOpen:false};const el=$('card');el.hidden=false;body().classList.add('card-open');W('highlight',id);renderCard(c);toastPlace();
   requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id)},60))}
@@ -1359,11 +1359,12 @@ const UI=(()=>{
  function geAus(){cancelAnimationFrame(GE.raf);GE.raf=0;CHARS.mistgabel(0);CHARS.gespraech(null);WORLD.nah(null);$('dlg').classList.remove('ge','wart')}
  function geLauf(){if(!DL||!DL.ge)return;GE.raf=requestAnimationFrame(geLauf);const L=DL.lines[DL.i]||{},v=GE.v||(GE.v=new THREE.Vector3()),A=CHARS.kopfOrt('du',v);let n=1,x=v.x,z=v.z;if(!A)return;const ax=x,az=z;
   // erst die laufende Arbeit zu Ende machen lassen, dann kommt der Nachbar dazu
-  if(!GE.los){if((RW.id||GAME.queue.length||CHARS.beschaeftigt())&&performance.now()-GE.t0<25000)return;GE.los=true;GE.t0=performance.now();if(GE.abend)CHARS.lagerfeuer(true);CHARS.gespraech(GE.ids,DL.lines.some(l=>l.who==='zimmerer'))}
+  if(!GE.los){if((RW.id||GAME.queue.length||CHARS.beschaeftigt())&&performance.now()-GE.t0<25000)return;GE.los=performance.now();GE.t0=performance.now();if(GE.abend)CHARS.lagerfeuer(true);CHARS.fern('heinz',DL.d.id==='tut:heinz');CHARS.gespraech(GE.ids,DL.lines.some(l=>l.who==='zimmerer'))}
   if(L.who==='zimmerer'&&CHARS.kopfOrt('zimmerer',v)){const e=Math.hypot(v.x-ax,v.z-az);if(e<10){x=(v.x+ax)/2;z=(v.z+az)/2;n=1+e/14}else{x=v.x;z=v.z}}else{for(const id of new Set(DL.lines.map(l=>l.who)))if(id&&CHARS.spricht(id)&&CHARS.kopfOrt(id,v)&&Math.hypot(v.x-ax,v.z-az)<5){x+=v.x;z+=v.z;n++}x/=n;z/=n}
   if(GE.ort){if(!GE.ot)GE.ot=performance.now();const o=GE.ort,nr=DL.i===0&&DL.lines[0].who==='erzaehler';if(o.area!==WORLD.area)GE.ort=null;else if(nr||DL.i===0&&performance.now()-GE.ot<2100){WORLD.nah({x:o.x,z:o.z+1,d:22+Math.max(o.w||3,o.d||3),el:36});if(nr&&performance.now()-GE.ot>900&&!GE.da){GE.da=true;$('dlg').classList.remove('wart');showLine();const bx=$('dl-box');if(bx){bx.style.transform='';bx.classList.add('ohne')}}return}else GE.ort=null}
   WORLD.nah({x,z:z-(innerHeight<560?3.1:1)+(GE.abend?1.3:0),d:GE.abend?(innerWidth<innerHeight?25:18):n>2?16:n>1&&n<2?14+(n-1)*11:14,el:33});
   if(!GE.da){const s=performance.now()-GE.t0;if(s>500&&(CHARS.allesDa()||s>3500)){GE.da=true;$('dlg').classList.remove('wart');showLine()}else return}
+  if(!GE.ids.length)CHARS.zurKamera(DL.i===0&&!!DL.d.ort&&performance.now()-GE.los<1400);
   const b=$('dl-box'),w=L.who&&L.who!=='erzaehler'?L.who:null,p=w&&CHARS.kopfOrt(w,v)&&WORLD.project(v,PO);if(!b)return;
   if(!p){b.style.transform='';b.style.setProperty('--sp','50%');b.classList.add('ohne');return}b.classList.remove('ohne');
   const bw=b.offsetWidth,bh=b.offsetHeight,X=clamp(p.x-bw/2,10,innerWidth-bw-10),Y=clamp(p.y-bh-30,16,innerHeight-bh-20);b.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;b.style.setProperty('--sp',clamp(p.x-X,30,bw-30).toFixed(1)+'px')}
@@ -1374,7 +1375,7 @@ const UI=(()=>{
    `<div class="dl-box paper" id="dl-box" role="dialog" aria-live="polite"><span class="dl-name" id="dl-name"></span><span class="dl-hearts pchip" id="dl-hearts" hidden></span>`+
    `<p class="dl-txt" id="dl-txt"></p><span class="dl-hint">Tippen zum Weiterlesen</span><svg class="ic dl-more" id="dl-more" aria-hidden="true"><use href="#i-runter"/></svg></div>`;
   el.hidden=false;if(DL.ge)geAn(lines);else showLine()}
- function speaker(L){if(DL.ge){CHARS.sagt(L.who);CHARS.mistgabel(DL.d.id!=='tut:heinz'?0:DL.i<3?2:1)}const el=$('dlg'),nar=L.who==='erzaehler'||L.chapter,pid=nar?null:pfId(L.who);el.classList.toggle('nar',!!nar);
+ function speaker(L){if(DL.ge){CHARS.sagt(L.who);CHARS.mistgabel(DL.d.id==='tut:heinz'?1:0)}const el=$('dlg'),nar=L.who==='erzaehler'||L.chapter,pid=nar?null:pfId(L.who);el.classList.toggle('nar',!!nar);
   if(pid&&pid!==DL.pid){const pt=$('dl-pt'),im=$('dl-img');let url=null;if(typeof CHARS!=='undefined'&&pid!=='gast'){const u=call(CHARS,'portrait',pid,256);if(typeof u==='string'&&u.startsWith('data:'))url=u}
    pt.firstElementChild.setAttribute('href','#pf-'+pid);pt.hidden=!!url;im.hidden=!url;if(url&&im.src!==url)im.src=url;const cur=url?im:pt;cur.classList.remove('swap');void cur.getBoundingClientRect();cur.classList.add('swap')}DL.pid=pid;
   const nm=$('dl-name');nm.hidden=!!nar||!L.name;nm.textContent=L.name||'';

@@ -94,7 +94,7 @@ const LIFE=(()=>{
    if(p.y>.05){// schaukeln: an den Umkehrpunkten fast stehen, dazwischen gleiten
     p.ph+=dt*2.1;const g=Math.cos(p.ph);p.y=Math.max(.05,p.y-(ganz?.8:.34+.5*g*g)*dt);const a=ganz?.25:.95*g;p.x+=(.38+Math.cos(p.h)*a)*dt;p.z+=(.1-Math.sin(p.h)*a)*dt;p.h+=p.dr*dt*(ganz?2.6:.6);roll=(ganz?.18:.75)*Math.sin(p.ph);pit=.15+.25*Math.sin(p.ph*.7);p.r0=roll;p.p0=pit}
    else{p.li+=dt;const e=Math.min(1,p.li*3);roll=p.r0*(1-e);pit=p.p0*(1-e);sk=Math.min(1,Math.max(0,(p.ld-p.li)/1.2));if(p.li>p.ld){p.da=0;p.w=rnd(1,6);hide(M,n);return}}
-   if(vorCam(p.x,p.y,p.z,2.5)){hide(M,n);return}D.position.set(p.x,p.y,p.z);D.rotation.set(pit,p.h,roll);D.scale.setScalar(p.s*sk);D.updateMatrix();M.setMatrixAt(n,D.matrix);M.setColorAt(n,COL.set(p.f))});
+   if(vorCam(p.x,p.y,p.z,2.5)){hide(M,n);return}D.position.set(p.x,p.y,p.z);D.rotation.set(pit,p.h,roll);D.scale.setScalar(p.s*sk*klein(p.x,p.y,p.z));D.updateMatrix();M.setMatrixAt(n,D.matrix);M.setColorAt(n,COL.set(p.f))});
   for(const M of[ML,MGB]){M.instanceMatrix.needsUpdate=true;M.instanceColor.needsUpdate=true}}
  // Instanz-Wolke mit Bildausschnitt je Instanz (aCell = Spalte, Spaltenzahl)
  function cloud(t,n,cols,o={}){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(.5,0,0);const cell=new Float32Array(n);g.setAttribute('aCell',new THREE.InstancedBufferAttribute(cell,1));
@@ -146,18 +146,20 @@ const LIFE=(()=>{
   flock.x=c.x+rnd(-8,8);flock.z=c.z+rnd(-4,10);for(const g of gb){g.x=g.tx=flock.x+rnd(-4,4);g.z=g.tz=flock.z+rnd(-3,3);g.air=0}
   for(const p of pet){p.x=c.x+rnd(-1.2,1.2)*SI.w;p.z=c.z+rnd(-1.1,1.1)*SI.t;p.y=rnd(0,9)}}
  // Was direkt vor der Kamera vorbeifliegt, würde das ganze Bild verdecken und wird deshalb ausgeblendet
- const vorCam=(x,y,z,r)=>{const c=WORLD.camera.position;return(x-c.x)**2+(y-c.y)**2+(z-c.z)**2<r*r};
- function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){if(M!==MSh&&vorCam(x,y,z,2.5)){hide(M,i);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
+ // Im Gespräch und beim Umsehen ist die Kamera ganz nah: Dann verschwindet weich alles, was zwischen Kamera und Figuren fliegt, sonst wirkt ein Falter so groß wie ein Kopf
+ let nahR=0;const vorCam=(x,y,z,r)=>{const c=WORLD.camera.position;r=Math.max(r,nahR);return(x-c.x)**2+(y-c.y)**2+(z-c.z)**2<r*r},
+  klein=(x,y,z)=>{if(!nahR)return 1;const c=WORLD.camera.position;return CORE.clamp((Math.hypot(x-c.x,y-c.y,z-c.z)-nahR)/1.6,0,1)};
+ function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){if(M!==MSh&&vorCam(x,y,z,2.5)){hide(M,i);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);if(M===MB){const g=klein(x,y,z);sx*=g;sz*=g}D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
   if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);M.setColorAt(i,COL)}}
  const hide=(M,i)=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();M.setMatrixAt(i,D.matrix)};
  // Ein Vogel = Rumpf + zwei Flügel (echte 3D-Teile) + weicher Schatten am Boden. fl = Flügelschlag (rad), bank = Schräglage, pitch = Nase hoch/runter
- function drawBird(k,x,y,z,h,fl,sc,col,kd,bank,pitch){if(vorCam(x,y,z,4.5)){hideBird(k);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,bank||0);D.scale.set(sc,sc,sc);D.updateMatrix();MVb.setMatrixAt(k,D.matrix);MVb.setColorAt(k,COL.set(col));
+ function drawBird(k,x,y,z,h,fl,sc,col,kd,bank,pitch){if(vorCam(x,y,z,4.5)||nahR&&vorCam(x,y,z,nahR+9)){hideBird(k);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,bank||0);D.scale.set(sc,sc,sc);D.updateMatrix();MVb.setMatrixAt(k,D.matrix);MVb.setColorAt(k,COL.set(col));
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  nahR=WORLD.nahAb?WORLD.nahAb():0;const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind';HAGEL.update(dt,wet==='hagel',c,SI);GEWITTER.update(dt,wet==='gewitter',c,SI);HAGEL.schirme(dt,HAGEL.an());L.hail=HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
