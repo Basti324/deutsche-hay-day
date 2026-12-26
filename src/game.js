@@ -652,7 +652,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    await goArea(o.to,g);if(g!==gen)return;arrived(o.to);markDirty();return}
   const area=npc?npcPlan(j.id.slice(4)).area:o.area,p=apos();
   if(p&&p.area&&p.area!==area){await goArea(area,g);if(g!==gen)return;arrived(area);if(j.cancel)return}
-  let x,z;
+  let x,z,spr=null;
   if(npc){const id=j.id.slice(4),pl=npcPlan(id);if(pl.act==='weg'){toast(`${NPC(id).name} ist gerade nicht auf dem Hof.`);return}
    const q=npcXZ(id)||[pl.x,pl.z],a=apos()||{x:q[0],z:q[1]+2};let dx=a.x-q[0],dz=a.z-q[1];const d=Math.hypot(dx,dz);if(d<.01){dx=0;dz=1}else{dx/=d;dz/=d}
    x=q[0]+dx*1.3;z=q[1]+dz*1.3}
@@ -662,10 +662,10 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   // Pilze, Holz, Beeren und Obst werden Stück für Stück eingesammelt
   const stk=o&&j.kind==='grow'?FORST.sekunden(o):null;if(stk){j.sec=stk;const s=FORST.stehplatz(o);if(s)[x,z]=s}
   // Bauen: gleich an die Stelle der Wand gehen, an der gehämmert wird
-  const HZ=typeof HOLZ==='undefined'?null:HOLZ;if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.5,HZ&&HZ.gern());if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
-  if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung)CHARS.plopp(x,z,o.x,o.z)}}
+  const HZ=typeof HOLZ==='undefined'?null:HOLZ;if(j.kind==='faellen'){const P=CHARS.arbeitsPlatz(o.x,o.z,1.5,HZ&&HZ.gern());if(P){x=P.x;z=P.z;if(P.sprung){if(!CHARS.zuFuss())CHARS.plopp(x,z,o.x,o.z);else spr=P}}j.sec=CHARS.taktDauer(j.anim==='saegen'?'saegen':'faellen',4)}
+  if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung){if(!CHARS.zuFuss())CHARS.plopp(x,z,o.x,o.z);else spr=P}}}
   const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):TU&&o?j.kind==='fuettern'?TU.plan(o,j):j.kind==='mahlen'||j.kind==='saecke'?FUTTER.back(o,j):j.kind==='koedern'?FISCHEREI.back(o,j):j.kind==='teich'?TEICH.back(o,j):j.kind==='rast'?RAST.back(o,j):j.kind==='wmahlen'||j.kind==='wsaecke'?MUEHLE.back(o,j):null:null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
-  const ok=await within(CHARS.avatarGo(area,x,z),90000);
+  const ok=await within(spr&&!tn?CHARS.hinSprung(spr,o.x,o.z):CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
   if(ok===false){toast('Da komme ich gerade nicht hin.');return}
@@ -1204,10 +1204,12 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function tutDarf(art,key,id){const st=tutS();if(!st)return true;if(S.tut.p!=='tun')return false;if(art==='weg')return!!id&&(st.darf||[]).includes(id+':reisen');return(st.darf||[]).some(d=>d===art||key&&(d===art+':'+key)||!key&&d.startsWith(art+':'))}
  // Umsehen: Angetippte Dinge von früher, die Figur geht hin und erzählt etwas dazu. Rückgabe: ob der Tipp dafür war
  function tutGuck(id){const st=tutS();if(!st||!st.guck||S.tut.p!=='tun'||!st.guck[id])return false;const T=S.tut,gs=T.gs||(T.gs={});if(sOpen)return true;const o=OBJ[id],C=typeof CHARS!=='undefined'?CHARS:null;
-  if(!gs[id]){gs[id]=1;markDirty();emit('story')}if(C&&C.avatarGo)C.avatarGo('hof',o.x+.4,o.z+(o.d||2)/2+1.5);emitScene({id:'tut:guck:'+id,lines:st.guck[id],ort:id});return true}
+  if(!gs[id]){gs[id]=1;markDirty();emit('story')}if(C&&C.ansehen)C.ansehen(o);emitScene({id:'tut:guck:'+id,lines:st.guck[id],ort:id});return true}
  const tutHilfe=()=>{const st=tutS();return st&&st.hilfe||'Einen Moment noch.'};
  function tutUhr(dt){if(!S||!S.tut||ADMIN)return;const st=tutS(),T=S.tut,ziel=st?st.uhr:T.h,n=now();if(T.h==null)T.h=ziel;else if(T.h<ziel&&!(st&&st.ziel&&st.ziel.schlafen&&tutZiel(st.ziel)))T.h=Math.min(ziel,T.h+((ziel-T.h)*1.6+.02)*dt);
   const c=CORE.time(n);S.epoch=CORE.epoch+(c.h-T.h-.004)*60/CORE.SPEED*1000;CORE.setEpoch(S.epoch)}
+ // Bis die Einführung vorbei ist, geht die Figur jeden Weg zu Fuß (chars.js). Im normalen Spiel ohne Einführung gilt das, bis der Kotten repariert ist
+ const zuFuss=()=>!!S&&!ADMIN&&(!!S.tut||!PB&&!!S.wild&&!!OBJ.haus&&OBJ.haus.state!=='ok');
  function tutTick(){const st=tutS();if(!st){tutEnde();return}const T=S.tut;
   if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}if(st.guck&&sOpen)return;T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');setTimeout(()=>{try{storyTick()}catch(e){}},700);return}
   if(T.k0==null||T.i&&STORY.anfang.schritte[T.i].id==='kraut')T.k0=S.stats.unkraut||0;
@@ -1739,5 +1741,5 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,vor,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
   shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
-  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,filmUhr(dt){if(S&&S.tut)tutUhr(dt);else if(S&&S.wild&&!ADMIN){S.epoch=now()-CORE.VORLAUF;CORE.setEpoch(S.epoch)}},filmDa(){if(S){S.film=9;markDirty();save()}},tutDarf,tutGuck,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),smStell,smNeu,smRaus,datum,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,nachbarSagt,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
+  tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun'}:null,zuFuss,filmUhr(dt){if(S&&S.tut)tutUhr(dt);else if(S&&S.wild&&!ADMIN){S.epoch=now()-CORE.VORLAUF;CORE.setEpoch(S.epoch)}},filmDa(){if(S){S.film=9;markDirty();save()}},tutDarf,tutGuck,tutHilfe,ladeSt,ich,hundFund,bauRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),smStell,smNeu,smRaus,datum,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,nachbarSagt,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,reset,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
