@@ -402,13 +402,9 @@ const PROBE_STORY=ST=>{
  Object.assign(ST.projects.kneipe.suggest,{lv:8,taler:400,items:{holz:15,kartoffel:12,mais:8,fisch:3,speck:4},time:300});
  // Wer ab wann da ist: Vorher ist die Figur nirgends zu sehen und kommt auch nicht zu Besuch
  ST.kennt={jupp:'n3_haelt',aenne:'n4_weizen',marlies:'n6_schule',alfons:'n10_schild'};
- // Der Kotten ist geerbt, nicht für einen Taler gekauft: alle Sätze, die noch die alte Geschichte erzählen
- const TAUSCH=[['Hövelkamp! Vor ein paar Jahren gab’s hier einen Kotten für einen Taler. Guckt euch an, was daraus geworden ist.','Hövelkamp! Als ich hier ankam, hatte der Kotten ein Loch im Dach, und in der „Linde“ war es dunkel. Guckt euch an, was daraus geworden ist.'],
-  ['Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!','Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!'],
-  ['Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus neunzehn Haushaltsplänen.'],
-  ['Der Werner hat den Kotten jedem angeboten. Nur du hast nicht gelacht.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
-  ['Die Gemeindekasse? Da liegt ein Taler drin. Deiner.','Die Gemeindekasse? Da liegt ein Taler drin. Den hab ich reingelegt, damit et klimpert.'],
-  ['Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.','Der beste Beschluss in neunzehn Jahren war die Zweiundfünfzig auf dem Schild.'],
+ // Sätze, die in der Probe anders sind. Dass der Kotten von Opa kommt, erzählt seit dem 26.12.2026 auch das normale Spiel (story.js)
+ const TAUSCH=[['Du hast aus einem kaputten Dach mehr gemacht als ich aus dreißig Haushaltsplänen.','Du hast aus einem kaputten Dach mehr gemacht als ich aus neunzehn Haushaltsplänen.'],
+  ['Dat Beste in all den Jahren? Dat du hier aus’m Bus gestiegen bist.','Der beste Beschluss in neunzehn Jahren war die Zweiundfünfzig auf dem Schild.'],
   // Verlorene Wahl: zehn Tage Probezeit statt ein ganzes Jahr
   ['Kopf hoch. Dat Dorf kennt dich getz. In einem Jahr wird wieder gewählt – und Renate baut bis dahin garantiert nix.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Steht so in der Satzung. Und Renate baut bis dahin garantiert nix.'],
   ['Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.','Kopf hoch. Erst kommt die Probezeit, zehn Tage, dann wird noch mal abgestimmt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'],

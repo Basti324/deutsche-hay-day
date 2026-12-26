@@ -16,7 +16,7 @@ const STORY=(()=>{
 
  // ---------- Kapitel ----------
  const chapters=[
-  {id:1,title:'Ankommen',intro:'Ein Kotten für einen einzigen Taler – und ein Dorf, das schon lange auf jemanden wartet.'},
+  {id:1,title:'Ankommen',intro:'Opas alter Hof – und ein Dorf, das schon lange auf jemanden wartet.'},
   {id:2,title:'Der Hof lebt',intro:'Die ersten Hühner gackern, am Brett hängen Zettel. Auf dem alten Hof tut sich wat.'},
   {id:3,title:'Brot für Hövelkamp',intro:'Seit sechs Jahren ist Martinas Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
   {id:4,title:'Der Hofstand',intro:'An der Landstraße kommen wieder Leute vorbei. Zeit, ihnen etwas anzubieten.'},
@@ -29,11 +29,13 @@ const STORY=(()=>{
  const scenes=[
   // ===== Kapitel 1 – Ankommen (Level 1) =====
   {id:'k1_ankunft',chapter:1,when:{start:true},once:true,lines:[
-    E('Hövelkamp, Münsterland. Der Dorfladen ist zu, in der Kneipe brennt kein Licht. Und du stehst vor einem Kotten mit Loch im Dach.'),
-    B('Da sind Sie ja! Tenbrink, Bürgermeister. Ach wat – ich bin der Werner. Hier duzt sich alles.','froh'),
-    B('Ein Taler für den Kotten, so war et abgemacht. Und die Bedingung kennst du: Bring wieder Leben nach Hövelkamp.'),
+    // Seit 26.12.2026 läuft vorher das Intro (intro.js): Der Hof kommt von Opa, der Schlüssel auch. Der Bürgermeister hat nichts mehr zu verkaufen
+    E('Das Tor klemmt. Dahinter steht das Gras so hoch wie der Zaun. Elf Jahre war hier keiner mehr.'),
+    B('Nanu, steht da einer am Tor? Tenbrink, Bürgermeister. Ach wat – ich bin der Werner. Hier duzt sich alles.','froh'),
+    D('Der Hof hat meinem Opa gehört. Jetzt hat er ihn mir geschenkt.'),
+    B('Deinem Opa? Dann kommt ja doch noch einer! Im Dorf is der Laden zu, und in der Kneipe brennt kein Licht. Wir könnten wieder ’n bissken Leben brauchen.'),
     D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
-    B('Jau, so reden hier die Richtigen. Hier is der Schlüssel. Er klemmt – wie alles in Hövelkamp.','lacht')]},
+    B('Jau, so reden hier die Richtigen. Und nich wundern, wenn wat klemmt. Dat is in Hövelkamp mit allem so.','lacht')]},
   // nurWild = nur auf dem verlassenen Hof. whenWild, linesWild und taskWild ersetzen dort when, lines und task.
   // In der Probe läuft vorher die Einführung (STORY.anfang); die Szenen in STORY.anfangWeg entfallen deshalb. Im normalen Spiel fängt auch der verlassene Hof mit Werner und Heinz an.
   {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},linesWild:[
@@ -319,7 +321,7 @@ const STORY=(()=>{
   {id:'k8_fest',chapter:8,event:'schuetzenfest',when:{unlocked:'schuetzenfest',mayor:true},once:true,lines:[
     E('Samstagmorgen. Fahnen an jedem Haus, die Blaskapelle aus dem Nachbardorf, und über dem Platz hängt wieder ein Holzvogel.'),
     B('Neun Jahre hat die Stange leer gestanden. Und du hast se wieder aufgestellt. Also eröffnest du auch dat Fest!','stolz'),
-    D('Hövelkamp! Vor ein paar Jahren gab’s hier einen Kotten für einen Taler. Guckt euch an, was daraus geworden ist.'),
+    D('Hövelkamp! Als ich hier ankam, hatte der Kotten ein Loch im Dach, und in der „Linde“ war es dunkel. Guckt euch an, was daraus geworden ist.'),
     J('Schön gesacht! Und getz wird geschossen, gegessen und getanzt. In der Reihenfolge, sonst gibt et Verletzte.','lacht'),
     A('Butterkuchen für alle! Ich hab seit drei Uhr gebacken.','froh'),
     E('Der Vogel fällt beim 214. Schuss. Wer ihn getroffen hat? Darüber streitet Hövelkamp noch in zwanzig Jahren.')],
@@ -422,13 +424,13 @@ const STORY=(()=>{
    greet:['Moin! Na, wat macht der Kotten?','Tach auch! Schön, dich zu sehen.','Moin, moin. Haste ’n Moment?'],
    lines:[
     ['Dreißig Jahre Bürgermeister. Am Anfang hab ich Bänder durchgeschnitten, am Ende nur noch Läden zugemacht.',
-     'Den Kotten wollt keiner haben, nicht mal geschenkt. Und dann kommst du. Für einen Taler!',
-     'Die Gemeindekasse? Da liegt ein Taler drin. Deiner.','Hövelkamp is nicht tot. Et hält bloß ’n sehr langen Mittagsschlaf.'],
+     'Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!',
+     'Die Gemeindekasse? Da liegt ein Taler drin. Den hab ich reingelegt, damit et klimpert.','Hövelkamp is nicht tot. Et hält bloß ’n sehr langen Mittagsschlaf.'],
     ['Die grüne Krawatte is vom Schützenverein. Ich trag se jeden Tag, damit se nicht aus der Übung kommt.',
      'Meine Tomaten sind dat Einzige im Dorf, wat jedes Jahr pünktlich fertig wird.','Früher hab ich jeden Samstag auf dem Platz die Hände geschüttelt. Getz schüttel ich den Kopf.',
      'Heinz und ich waren zusammen in der Schule. Er hat abgeschrieben. Von mir! Dat erklärt einiges.'],
     ['Weißt du, wat mich am meisten freut? Dat wieder Kinder auf dem Dorfplatz Krach machen.','Ich war dreimal Schützenkönig. Beim dritten Mal hat meine Frau gesacht: Getz reicht et.',
-     'Wenn ich mal nicht mehr kann, soll dat Dorf in guten Händen sein. Ich wüsste da schon welche.','Du hast aus einem Taler mehr gemacht als ich aus dreißig Haushaltsplänen.']],
+     'Wenn ich mal nicht mehr kann, soll dat Dorf in guten Händen sein. Ich wüsste da schon welche.','Du hast aus einem kaputten Dach mehr gemacht als ich aus dreißig Haushaltsplänen.']],
    order:['Ich hab wat ans Brett gehängt: {items}. Ganz amtlich, mit Stempel.'],
    gift:{liked:['{item}! Mein lieber Scholli, woher weißt du dat? Danke dir!','Och, {item}. Dat is Bestechung. Ich nehm se an.'],ok:['Dat is aber aufmerksam. Dankeschön!','Für mich? Dat hat lange keiner mehr gemacht. Danke!']},
    notes:['Für die Ratssitzung – mit vollem Magen stimmt et sich besser ab','Für den Seniorenkaffee','Für meine Frau, die hat Besuch','Für den Schützenverein']}};
@@ -444,7 +446,7 @@ const STORY=(()=>{
      [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']],
     lines:[
      ['Schön, dat auf dem Kotten wieder Licht brennt. Der stand ja lange leer.','Wenn du wat brauchst – ich bin nebenan. Musst nur rufen.',
-      'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Der Werner hat den Kotten jedem angeboten. Nur du hast nicht gelacht.'],
+      'Denk dran: Nach der Ernte is dat Feld leer. Neu einsäen, sonst guckst du auf Erde.','Dein Opa hat den Schlüssel elf Jahre in der Jacke gehabt. Getz is er da, wo er hingehört.'],
      ['Weißt du, wat ich mag? Bratkartoffeln mit Speck. Da sach ich nie nein.','Im Geisterholz liegt genug Bruchholz. Damit kannst du die Scheune ausbauen.',
       'Früher hatten wir hier zwölf Kühe. Getz hab ich nur noch meine Katzen.','Am Bildstock hab ich schon als Junge gesessen und Kastanien sortiert.'],
      ['Aus dir is ’n richtiger Münsterländer geworden. Wat mutt, dat mutt!','Ohne dich wär et hier ganz schön still. Dat mein ich ernst.',
@@ -551,7 +553,7 @@ const STORY=(()=>{
      ['Die grüne Krawatte trag ich weiter. Die gehört zum Schützenverein, nicht zum Amt.','Meine Tomaten kriegen getz die Aufmerksamkeit, die früher der Kreistag hatte. Se danken et mir mehr.',
       'Heinz sacht, ich bin getz Rentner wie er. Ich sach: Ich bin Altbürgermeister. Dat is Rentner mit Titel.'],
      ['Ich war dreimal Schützenkönig. Wenn der Vogel wieder hängt, schieß ich mit. Aber nur zum Spaß. Wahrscheinlich.','Wen ich wähle, sach ich keinem. Aber ich hab da einen Kotten im Verdacht.',
-      'Der beste Beschluss in dreißig Jahren war ein Kotten für einen Taler.']],
+      'Dat Beste in all den Jahren? Dat du hier aus’m Bus gestiegen bist.']],
     notes:['Für meine Frau, die hat Besuch','Für den Seniorenkaffee','Für den Schützenverein','Zum Einkochen – ich hab getz Zeit']}}};
 
  // ---------- Weitere Wahlversprechen (Dorfziele, keine Bauwerke) ----------

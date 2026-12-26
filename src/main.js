@@ -1,15 +1,15 @@
 /* ===== MAIN: Start und Hauptschleife (Projektleitung) ===== */
 const MAIN=(()=>{
  const M={lastIn:0,lastF:0,idleFps:30,maxFps:60};
- // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=intro: ganz neues Probespiel mit eigenem Spielstand, zum Ansehen von Film und erstem Tag
- async function wahl(d){const q=(/[?&]start=(normal|probe|admin|intro)/.exec(location.search)||[])[1];if(q)return q;if(d||!UI.wahl)return'normal';return UI.wahl()}
+ // Startauswahl: normales Spiel, neuer Anfang (Probe) oder Testhof. Mit ?start=normal, ?start=probe bzw. ?start=admin direkt hinein. ?start=einfuehrung: nur zum Testen, der erste Tag direkt nach dem Intro, jedes Mal von vorn und mit eigenem Spielstand (alte Links mit ?start=intro führen auch dahin)
+ async function wahl(d){const q=(/[?&]start=(normal|probe|admin|intro|einfuehrung)/.exec(location.search)||[])[1];if(q)return q==='intro'?'einfuehrung':q;if(d||!UI.wahl)return'normal';return UI.wahl()}
  async function boot(d){
   let mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
   RAST.start(mode);HEINZ.start(mode);REZEPT.start(mode);MUEHLE.start(mode);await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
-  CHARS.init();UI.init();
+  CHARS.init();UI.init();if(mode==='einfuehrung')INTRO.tor();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
   if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};

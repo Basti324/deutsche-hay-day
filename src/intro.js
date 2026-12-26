@@ -1,4 +1,4 @@
-/* ===== INTRO: der Film vor dem ersten Spieltag und der Sonntagabend (neu seit 26.12.2026, Probe und Testhof) =====
+/* ===== INTRO: der Film vor dem ersten Spieltag und der Sonntagabend (neu seit 26.12.2026, abgenommen und in allen Versionen) =====
    Bastian: „es soll ein wirklich hochwertiges intro sein, mit einem dialog den man versteht und schöner animation … es soll einen ja quasi ins spiel führen“,
    „Opa gibt einem erst später die Schlüssel, … weil er es körperlich nicht mehr schafft, aber den Hof auch nicht loslassen will“, „ohne überspringen“, „nicht einsprechen“.
    Zweite Runde nach Bastians Kommentaren vom 26.12.2026: erst die eigene Figur gestalten, dann der Film („für die szenen“) · ruhiger Anfang („startet etwas zu schnell“) · vor jedem Haus ein Blick von draußen, am Telefon beide
@@ -195,7 +195,7 @@ const INTRO=(()=>{
   if(B===ANFANG&&!da){amTor();amTorKam()}GAME.warten=false;if(o.fertig)o.fertig()}
  // Am Ende steht die Spielfigur genau da, wo die Filmfigur stehen geblieben ist: am kaputten Tor. Getauscht wird, solange beide nicht im Bild sind
  const TOR=32.5;function amTor(){CHARS.halt&&CHARS.halt();CHARS.place('hof',-5,TOR);const m=CHARS._tun.AV.H.m;m.yaw=m.tyaw=PI}
- const amTorKam=()=>WORLD.camHier(-5,30,(GAME.tut()||{}).schritt==='ankunft'?{x:-5,z:TOR-(innerHeight<560?3.1:1),d:14,el:33}:null);
+ const amTorKam=()=>WORLD.camHier(-5,30,(GAME.tut()||{}).schritt==='ankunft'||!GAME.tut()?{x:-5,z:TOR-(innerHeight<560?3.1:1),d:14,el:33}:null);
  function takt(dt){vorbeiTakt(dt);if(!F||F.pause)return;GAME.warten=true;if(F.B===ANFANG&&GAME.filmUhr)GAME.filmUhr(dt);if(F.auf){F.auf+=dt;schwarz(sst(0,.45,F.auf));if(F.auf<.5)return;F.auf=0;schwarz(1);WORLD.film(bild)}CHARS._tun.AV.H.grp.visible=!!F.da;
   if(F.vor<=bauen.length+5){const n=F.vor++;try{if(n<bauen.length)bauen[n]()}catch(e){console.error(e);ende();return}if(n===bauen.length+5){if(BU)BU.gaeste(0);if(F.ziel!=null){const z=F.ziel;F.ziel=null;springe(z)}else naechste()}else return}
   if(!F)return;if(TEST())NOTIZ.takt(F.i>=0&&!F.steht);if(F.steht)return;   // angehalten zum Kommentieren
@@ -231,4 +231,4 @@ const INTRO=(()=>{
  let VB=null;function vorbei(){if(F||VB||BU||WORLD.area!=='hof')return false;busDa();BU.G.scale.setScalar(.86);VB={t:0};return true}
  function fahrtEnde(){if(VB){VB=null;busFort()}}
  function vorbeiTakt(dt){if(!VB)return;if(WORLD.area!=='hof'){fahrtEnde();return}VB.t+=dt;const x=122-VB.t*9;if(x<-118){fahrtEnde();return}busStell(x,0,VB.t,dt);if(x<24&&!VB.h){VB.h=1;laut('hupe')}if(Math.abs(x)<50&&VB.t>(VB.m||0)){VB.m=VB.t+.17;laut('diesel')}}
- return{an:starte,takt,zeit,vorbei,get laeuft(){return!!F},get DAU(){return dauer(ANFANG)},_dbg:{BUCH,dauer,get F(){return F},get BU(){return BU},get SU(){return SU},get ST(){return ST},get AS(){return AS},get NS(){return NS},get IC(){return IC},get HZ(){return HZ},neu(){if(IC){IC.weg();IC=null}figur()},spring}}})();
+ return{an:starte,tor(){amTor();amTorKam()},ab(){if(F)ende()},takt,zeit,vorbei,get laeuft(){return!!F},get DAU(){return dauer(ANFANG)},_dbg:{BUCH,dauer,get F(){return F},get BU(){return BU},get SU(){return SU},get ST(){return ST},get AS(){return AS},get NS(){return NS},get IC(){return IC},get HZ(){return HZ},neu(){if(IC){IC.weg();IC=null}figur()},spring}}})();
