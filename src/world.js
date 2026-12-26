@@ -2027,7 +2027,7 @@ diffuseColor.rgb*=col;`);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
  function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(GAME.admin||GAME.probe){const b=GAME.objects().find(o=>o.type==='brett');if(b&&b.state!=='ruine')blockR(D,b.x+MILCHBANK.X-.1,b.z+MILCHBANK.Z,2.2,.6)}if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
-   B.cyl(.06,.06,1.1,C.wd2,-7.6,0,38.4,6);B.box(.42,.36,.55,C.gn,-7.6,1.05,38.4,0,.85,.06);B.box(.06,.25,.05,C.rd,-7.36,1.2,38.2);blockC(D,-7.6,38.4,.3);
+   B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);blockC(D,-10.1,38.65,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
     for(const x of[-1,1])for(const z of[-1,1])ast(b,[[x*1.02,-.1,z*1.02],[x*.86,1.7,z*.86],[x*.72,3.25,z*.72]],.1,.08,C.wd2,k,8);
@@ -2123,7 +2123,7 @@ diffuseColor.rgb*=col;`);
   for(const p of X.fx.lamps){const[x,z]=P2(p.x,p.z);D.lamps.push({x,y:p.y,z})}for(const p of X.fx.pools){const[x,z]=P2(p.x,p.z);pool(D,x,z,p.r,p.k)}for(const p of X.fx.smoke){const[x,z]=P2(p.x,p.z);D.smoke.push({x,y:p.y,z,k:p.k,on:true})}}
  function bMuehle(d,D){const B=new Bd();B.cyl(2.4,3.2,7,C.br,0,0,0,12,[.95,.85,.8]);B.cyl(2.5,2.5,.3,C.wd2,0,7,0,12,1);B.orb(2.5,C.rf,0,7.2,0,1,.9,1.15,[.85,.8,.8],12);
   B.sub(0,8,2.6,0,b=>{b.cylC(.3,.3,.4,C.dk,0,0,0,Math.PI/2,0,0,8);for(let k=0;k<4;k++){const a=k*Math.PI/2+.3,ca=Math.cos(a),sa=Math.sin(a);b.boxC(.22,7,.15,C.wd2,-sa*3.5,ca*3.5,.2,0,0,a);b.boxC(1.3,5,.06,C.wh,-sa*4+ca*.8,ca*4+sa*.8,.28,0,0,a,.95)}});
-  B.box(1.2,2,.1,C.wd2,0,0,3.1,0,1);D.base.put(B.geo(),d.x,d.z,0)}
+  B.box(1.2,2,.1,C.wd2,0,0,3.1,0,1);const m=new THREE.Mesh(B.geo(),W.mats.world);m.position.set(d.x,0,d.z);m.name='windmuehle';m.castShadow=m.receiveShadow=true;D.grp.add(m);D.muehle=m}   // eigenes Teil, weil im Film nur ein einzelner Flügel über die Bäume ragen würde
  const DECO2={kirche:bKirche,linde:bLinde,brunnen:bBrunnen,dorfhaus:bDorfhaus,windmuehle:bMuehle};
  function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of(LAYOUT.scenery||{}).felder||[]){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
   const w=f.x1-f.x0,dz=f.z1-f.z0,cx=(f.x0+f.x1)/2,cz=(f.z0+f.z1)/2,tt=[[C.so,.95],[C.st,[1.05,1,.7]],[C.lf,[.95,1.05,.8]],[C.gr,[1,1.08,.75]]][Math.floor(rnd()*4)];
@@ -2757,9 +2757,9 @@ diffuseColor.rgb*=col;`);
    const putR=(B,geo,p,sy)=>{const g=put(B,geo,p,sy),n=g.attributes.position.count,r=new Float32Array(n);r.fill(p.rv??(p.rv=rnd()));g.setAttribute('aRnd',new THREE.BufferAttribute(r,1))};
    const crS=new Bd(),crW=new Bd();seed(a.length*31);
    // Waldbäume in Hofnähe kommen als Modelle aus dem Stylized Nature MegaKit (MODELS baut sie), weiter draußen bleiben die leichten eigenen
-   const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+PKM||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,y:p.y||0,s:p.s||1,ry:p.ry||0,sy:p.sy||1,k});return true};D.packTrees=(D.packBeere||[]).slice();
+   const bb=LAYOUT.areas[a].bounds,PKM=34,pk=(p,k)=>{if(!OBST_ON||p.x<bb[0]-PKM||p.x>bb[1]+(p.al?70:PKM)||p.z<bb[2]-PKM||p.z>bb[3]+PKM)return false;D.packTrees.push({x:p.x,z:p.z,y:p.y||0,s:p.s||1,ry:p.ry||0,sy:p.sy||1,k});return true};D.packTrees=(D.packBeere||[]).slice();
    for(const p of T.fichte)if(!pk(p,'fichte'))put(D.soft,G.fichte,p);for(const p of T.kiefer)if(!pk(p,'kiefer'))put(D.soft,G.kiefer,p);
-   for(const p of T.eiche){if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p,p.sy);putR(crS,G.eicheK,p,p.sy);putR(crW,G.eicheKW,p,p.sy)}
+   for(const p of T.eiche){if(p.al&&p.x>94){p.rv=rnd();if(p.z<40&&(p.x<99||p.x>102&&p.x<110))continue}/* an der Haltestelle aus dem Intro: schöne Bäume, und keiner direkt vor der Kamera oder am Bus */if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p,p.sy);putR(crS,G.eicheK,p,p.sy);putR(crW,G.eicheKW,p,p.sy)}
    for(const p of T.birke){if(pk(p,'birke'))continue;put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
    for(const p of T.weide){if(pk(p,'weide'))continue;put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
    for(const p of D.hedge)if(!pk(p,'busch'))put(D.soft,G.hecke,p);
@@ -2897,7 +2897,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   ENV.sunKT=wx==='sonne'?1:wx==='gewitter'?.05:wx==='wolken'?.5:wx==='nebel'?.14:wx==='schnee'?.55:wx==='wind'?.75:wx==='hagel'?.06:.42;ENV.fogKT=wx==='nebel'?.5:wx==='gewitter'||wx==='regen'||wx==='schnee'||wx==='hagel'?.8:1;
   ENV.windT=wx==='wind'?3.4:wx==='gewitter'?3:wx==='hagel'?2.2:wx==='regen'?1.5:1}
  function applyTime(t,dt){const k=Math.min(1,dt*1.5);
-  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);ENV.day=t.dayIndex;{const wx=CORE.weather(t.dayIndex,t.h);if(wx!==ENV.wx)weatherParams(wx)}
+  const jump=ENV.day>=0&&Math.abs(t.dayIndex-ENV.day)>1;if(jump)dt=0;if(t.season!==ENV.season)applySeason(t.season,ENV.season===null||jump);ENV.day=t.dayIndex;{const wx=W.filmBild?'sonne':CORE.weather(t.dayIndex,t.h);if(wx!==ENV.wx)weatherParams(wx)}   // Im Film scheint immer die Sonne, sonst sähe er bei jedem anders aus
   if(dt===0){ENV.neb=ENV.nebT;ENV.sunK=ENV.sunKT;ENV.fogK=ENV.fogKT;ENV.precip=ENV.precipT;ENV.wet=ENV.wetT;ENV.snow=ENV.snowT}
   if(ENV.wx==='schnee'&&ENV.season!=='winter')ENV.mode=0;
   ENV.neb=(ENV.neb||0)+((ENV.nebT||0)-(ENV.neb||0))*Math.min(1,dt*.22);/* zieht langsam auf und wieder ab */ENV.snow+=(ENV.snowT-ENV.snow)*k;ENV.sunK+=(ENV.sunKT-ENV.sunK)*k;ENV.fogK+=(ENV.fogKT-ENV.fogK)*k;ENV.precip+=(ENV.precipT-ENV.precip)*k;ENV.wet+=(ENV.wetT-ENV.wet)*k*.5;
@@ -2920,7 +2920,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
   GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
-  {const w=GEWITTER.staerke()*(1-night),bl=GEWITTER.hell();if(w>.01)H.color.lerp(COL.tmp.set(0x8794c4),.8*w);const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g)*(1-.36*w)*(1+(.75+.5*night)*bl);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
+  {const w=GEWITTER.staerke()*(1-night),bl=GEWITTER.hell();if(w>.01)H.color.lerp(COL.tmp.set(0x8794c4),.8*w);const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=W.licht=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g)*(1-.36*w)*(1+(.75+.5*night)*bl);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);
@@ -3011,7 +3011,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* Schattenkamera eng um die sichtbare Bodenfläche, an Texel gerastet (gegen Flimmern) */
  const LR=new THREE.Vector3(),LU=new THREE.Vector3(),_corn=[0,1,2,3].map(()=>new THREE.Vector3()),_ndc=[[-1,-1],[1,-1],[1,1],[-1,1]],_sd=new THREE.Vector3();
  const SH={cu:0,cv:0,hu:0,hv:0,nu:0,want:false,last:0};
- function fitShadow(force){const S=LT.sun;if(!S||!W.renderer.shadowMap.enabled)return;_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
+ function fitShadow(force){const S=LT.sun;if(!S||!W.renderer.shadowMap.enabled)return;{const n=!!(W.filmBild&&W.filmNah);S.shadow.bias=n?-.00004:-.0004;S.shadow.normalBias=n?.022:.045}_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
+  if(W.filmBild&&W.filmNah){SH.ncu=_V2.set(CAM.cx,1.5,CAM.cz).dot(LR);SH.ncv=_V2.dot(LU);SH.nhu=SH.nhv=W.filmNah;SH.hu=0;applyShadow();return}   // Nahaufnahme im Film: kleine, scharfe Schattenkarte rund um die Figuren
   for(let i=0;i<4;i++){ndc.set(_ndc[i][0],_ndc[i][1]*(i<2?1.06:1));rc.setFromCamera(ndc,W.camera);if(!rc.ray.intersectPlane(gpl,_corn[i]))_corn[i].set(CAM.cx,0,CAM.cz-CAM.cd*1.5)}
   _V.set(0,0,0);for(const p of _corn)_V.add(p);_V.multiplyScalar(.25);let hu=0,hv=0;const cu=_V.dot(LR),cv=_V.dot(LU);
   for(const p of _corn){hu=Math.max(hu,Math.abs(p.dot(LR)-cu));hv=Math.max(hv,Math.abs(p.dot(LU)-cv),Math.abs(p.dot(LU)+10*LU.y-cv))}hu+=3;hv+=3;
@@ -3163,7 +3164,9 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function stufeAuf(i){const[l,p]=LEITER[i],pr=Math.min(devicePixelRatio||1,p);if(Q.lvl!==l){Q.lvl=l;applyQuality()}Q.pr=pr;W.renderer.setPixelRatio(pr);resize();Q.low=0;Q.grace=performance.now()+2500}
  function tiefer(n){const d=devicePixelRatio||1,k=stufeJetzt();let i=k;while(n>0&&i<LEITER.length-1){i++;if(LEITER[i][0]!==Q.lvl||Math.min(d,LEITER[i][1])<Q.pr-.01||i>k+1)n--}return i}
  function perf(now){Q.frames++;if(!Q.t0)Q.t0=now;if(now-Q.t0<1000)return;Q.fps=Q.frames*1000/(now-Q.t0);Q.frames=0;Q.t0=now;
-  if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25||W.filmBild&&Q.fps>28)return;
+  // Mitten im Film wird die Grafikstufe nie gewechselt (das ruckelt und das Licht springt), nur die Auflösung darf sanft sinken
+  if(W.filmBild){if(Q.pick==='auto'&&!document.hidden&&now>Q.grace&&Q.fps<34&&Q.pr>1){if(++Q.low>=3){Q.low=0;Q.pr=Math.max(1,Q.pr*.85);W.renderer.setPixelRatio(Q.pr);resize();Q.grace=now+2500}}else Q.low=0;return}
+  if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25)return;
   // Nur wenn das Gerät selbst auf etwa 30 Bilder begrenzt (Stromsparmodus) und Absenken nichts bringt: zurück auf scharf und so lassen
   if(Q.vor){const v=Q.vor;Q.vor=null;if(v.fps>26&&v.fps<33&&Q.fps<v.fps*1.12){Q.fest=true;stufeAuf(v.k);return}}
   if(Q.basis==null)Q.basis=stufeJetzt();
@@ -3203,10 +3206,10 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* Filmkamera (intro.js): frei gesetzt nach der Spielkamera, eigener Dunst und Schatten dort, wo sie hinschaut. film(null) stellt alles zurück */
  // hell = Lampen [x,y,z,Stärke,Reichweite] (höchstens zwei) · k = 0 Filmbild bis 1 Spielbild, für den Übergang ins Spiel
  function filmCam(p,q,fov,hell,k,hoch){k=k||0;if(LT.pts){const H=!hell?[]:Array.isArray(hell[0])?hell:[hell];LT.pts.forEach((l,i)=>{const h=H[i];l.visible=true;l.intensity=0;if(h){l.position.set(h[0],h[1],h[2]);l.color.set('#ffe9cc');l.distance=h[4]||16;l.intensity=34*h[3]}})}   // beide Lampen bleiben die ganze Zeit an, sonst müsste die Grafik mitten im Film neu rechnen
-  const c=W.camera,f=W.scene.fog,m=[CAM.cx,CAM.cz,CAM.cd],cv=W.renderer.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(hoch)c.setViewOffset(w,h,0,h*hoch,w,h);else if(k>0&&Math.abs(INS.cur*k)>.2)c.setViewOffset(w,h,0,-INS.cur*k,w,h);else if(c.view&&c.view.enabled)c.clearViewOffset();c.position.set(...p);c.near=.12+k*11;c.fov=fov;c.lookAt(...q);c.updateProjectionMatrix();c.updateMatrixWorld(true);{const g=k>0&&W.fg||[46,250];f.near=lerp(46,g[0],k);f.far=lerp(250,g[1],k)}CAM.cx=q[0];CAM.cz=q[2];CAM.cd=lerp(46,m[2],k);fitShadow(true);[CAM.cx,CAM.cz,CAM.cd]=m;W.shDirty=true}
+  const c=W.camera,f=W.scene.fog,m=[CAM.cx,CAM.cz,CAM.cd],cv=W.renderer.domElement,w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(hoch)c.setViewOffset(w,h,0,h*hoch,w,h);else if(k>0&&Math.abs(INS.cur*k)>.2)c.setViewOffset(w,h,0,-INS.cur*k,w,h);else if(c.view&&c.view.enabled)c.clearViewOffset();c.position.set(...p);c.near=.12+k*.88;c.fov=fov;c.lookAt(...q);c.updateProjectionMatrix();c.updateMatrixWorld(true);{const g=k>0&&W.fg||[46,250];f.near=lerp(46,g[0],k);f.far=lerp(250,g[1],k)}CAM.cx=q[0];CAM.cz=q[2];CAM.cd=lerp(46,m[2],k);fitShadow(true);[CAM.cx,CAM.cz,CAM.cd]=m;W.shDirty=true}
  // Wo die Spielkamera steht, wenn der Film vorbei ist
  function filmZiel(){const c=W.camera,f=W.scene.fog;placeCam();W.fg=[f.near,f.far];return{p:c.position.toArray(),q:[CAM.cx,0,CAM.cz],fov:FOV}}
- function film(f){W.filmBild=f;if(f)return;W.filmSonne=null;const c=W.camera;W.renderer.toneMappingExposure=1.02;if(LT.pts)for(const p of LT.pts){p.color.set(0xffb060);p.distance=13;p.intensity=0}placePointLights();c.fov=FOV;c.near=1;applyOffset();c.updateProjectionMatrix();placeCam();fitShadow(true);W.shDirty=true}
+ function film(f){W.filmBild=f;if(A.hof.muehle)A.hof.muehle.visible=!f;if(f)return;W.filmSonne=null;W.filmNah=0;const c=W.camera;W.renderer.toneMapping=THREE.ACESFilmicToneMapping;W.renderer.toneMappingExposure=W.licht||1.02;if(LT.pts)for(const p of LT.pts){p.color.set(0xffb060);p.distance=13;p.intensity=0}placePointLights();c.fov=FOV;c.near=1;applyOffset();c.updateProjectionMatrix();placeCam();fitShadow(true);W.shDirty=true}
  function showArea(a,x,z){if(!A[a])return;W.area=a;for(const k of AREAS)A[k].grp.visible=k===a;const c=LAYOUT.areas[a].cam;
   CAM.tx=CAM.cx=x??c[0];CAM.tz=CAM.cz=z??c[1];CAM.vx=CAM.vz=0;clampT();CAM.cx=CAM.tx;CAM.cz=CAM.tz;CAM.cd=CAM.td;
   if(HL.id&&objById(HL.id))highlight(HL.id);if(GH.g)setGhost(GH.g);if(EDIT.mesh)EDIT.mesh.visible=EDIT.on&&a==='hof';placeCam();placePointLights();fitShadow(true)}
@@ -3231,6 +3234,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Kamerawinkel setzen (Grad) – ohne Angaben zurück auf Standard
  function camAngle(yaw,el){ANG.tyaw=cl((yaw||0)*Math.PI/180,-YAWMAX,YAWMAX);ANG.tel=el==null?EL0:cl(el*Math.PI/180,ELMIN,ELMAX);CORE.emit('input')}
  // Blick zurücksetzen: gerader Winkel, normale Entfernung, zurück zur eigenen Figur
+ // Kamera sofort hierhin; mit q wie im Gespräch (nah), dann geht der Film ohne Ruck in das erste Gespräch über
+ function camHier(x,z,q){camAngle();focus(x,z);CAM.td=CAM.def;if(q)nah(q);ANG.el=ANG.tel;ANG.yaw=ANG.tyaw;CAM.cx=CAM.tx;CAM.cz=CAM.tz;CAM.cd=CAM.td}
  function camHeim(){camAngle();CAM.td=CAM.def;const p=typeof CHARS!=='undefined'&&CHARS.ort&&CHARS.ort();if(p)focus(p[0],p[1])}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  // Dreiecke eines Gebäudes in Weltlage, für Hammer und Zimmerleute: [Geometrie, Lage]; mit = auch das Gerüst
@@ -3239,6 +3244,6 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* Oberkante von Gebäude samt Gerüst, für das Ausbau-Schild */
  const oben=id=>{const R=REC[id];if(!R)return null;let h=+R.e.X.h||0;const g=R.scaf;if(g){if(!g.boundingBox)g.computeBoundingBox();h=Math.max(h,g.boundingBox.max.y)}return h||null};
  const geruestDa=()=>{const L=[];for(const id in REC){const R=REC[id];if(R.scaf&&!R.gw&&!R.hidden&&!PLANT[R.o.type]&&!NOCLIP[R.o.type]&&(R.o.w>=3||R.o.d>=3)||EIGEN[R.o.type]&&R.o.state==='bau'&&!R.hidden)L.push(R.o)}for(const T of BAUT)if(T.n===2)L.push({id:T.id,type:T.id,area:'hof',x:T.x,z:T.z,w:T.w,d:T.d,h:T.h});return L};   // auch an Brunnen und Beet arbeiten die Zimmerleute
- return Object.assign(W,{schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   film,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();

@@ -147,19 +147,19 @@ const LIFE=(()=>{
   for(const p of pet){p.x=c.x+rnd(-1.2,1.2)*SI.w;p.z=c.z+rnd(-1.1,1.1)*SI.t;p.y=rnd(0,9)}}
  // Was direkt vor der Kamera vorbeifliegt, würde das ganze Bild verdecken und wird deshalb ausgeblendet
  // Im Gespräch und beim Umsehen ist die Kamera ganz nah: Dann verschwindet weich alles, was zwischen Kamera und Figuren fliegt, sonst wirkt ein Falter so groß wie ein Kopf
- let nahR=0;const vorCam=(x,y,z,r)=>{const c=WORLD.camera.position;r=Math.max(r,nahR);return(x-c.x)**2+(y-c.y)**2+(z-c.z)**2<r*r},
+ let nahR=0,nachF=0;const vorCam=(x,y,z,r)=>{const c=WORLD.camera.position;r=Math.max(r,nahR);return(x-c.x)**2+(y-c.y)**2+(z-c.z)**2<r*r},
   klein=(x,y,z)=>{if(!nahR)return 1;const c=WORLD.camera.position;return CORE.clamp((Math.hypot(x-c.x,y-c.y,z-c.z)-nahR)/1.6,0,1)};
  function put(M,i,x,y,z,h,roll,sx,sz,col,k,pitch){if(M!==MSh&&vorCam(x,y,z,2.5)){hide(M,i);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,roll);if(M===MB){const g=klein(x,y,z);sx*=g;sz*=g}D.scale.set(sx,1,sz);D.updateMatrix();M.setMatrixAt(i,D.matrix);
   if(col!==undefined){COL.set(col);if(k!==undefined)COL.multiplyScalar(k);M.setColorAt(i,COL)}}
  const hide=(M,i)=>{D.position.set(0,-50,0);D.scale.set(0,0,0);D.updateMatrix();M.setMatrixAt(i,D.matrix)};
  // Ein Vogel = Rumpf + zwei Flügel (echte 3D-Teile) + weicher Schatten am Boden. fl = Flügelschlag (rad), bank = Schräglage, pitch = Nase hoch/runter
- function drawBird(k,x,y,z,h,fl,sc,col,kd,bank,pitch){if(vorCam(x,y,z,4.5)||nahR&&vorCam(x,y,z,nahR+9)){hideBird(k);return}D.position.set(x,y,z);D.rotation.set(pitch||0,h,bank||0);D.scale.set(sc,sc,sc);D.updateMatrix();MVb.setMatrixAt(k,D.matrix);MVb.setColorAt(k,COL.set(col));
+ function drawBird(k,x,y,z,h,fl,sc,col,kd,bank,pitch){if(vorCam(x,y,z,4.5)||nahR&&vorCam(x,y,z,nahR+9)){hideBird(k);return}if(nahR){const c=WORLD.camera.position;sc*=CORE.clamp((Math.hypot(x-c.x,y-c.y,z-c.z)-nahR-9)/4,.001,1)}D.position.set(x,y,z);D.rotation.set(pitch||0,h,bank||0);D.scale.set(sc,sc,sc);D.updateMatrix();MVb.setMatrixAt(k,D.matrix);MVb.setColorAt(k,COL.set(col));
   for(const s of[1,-1]){D.position.set(x,y+.03*sc,z);D.rotation.set(pitch||0,h,(bank||0)+s*fl);D.scale.set(s*sc,sc,sc);D.updateMatrix();MVw.setMatrixAt(k*2+(s>0?0:1),D.matrix);MVw.setColorAt(k*2+(s>0?0:1),COL.set(col))}
   const ss=sc*(1.6+y*.12);D.position.set(x-ss/2,.07,z);D.rotation.set(0,0,0);D.scale.set(ss,1,ss*.7);D.updateMatrix();MSh.setMatrixAt(k,D.matrix);MSh.setColorAt(k,COL.set(0x000000))}
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  nahR=WORLD.nahAb?WORLD.nahAb():0;const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  if(WORLD.filmBild)nachF=14;else if(nachF>0)nachF-=dt;nahR=WORLD.filmBild?9:WORLD.nahAb?WORLD.nahAb():0;const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=WORLD.filmBild?'sonne':CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind';HAGEL.update(dt,wet==='hagel',c,SI);GEWITTER.update(dt,wet==='gewitter',c,SI);HAGEL.schirme(dt,HAGEL.an());L.hail=HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
@@ -172,14 +172,14 @@ const LIFE=(()=>{
   for(let i=0;i<NT;i++){const q=tp[i];if(q.t>q.d){hide(MT,i);continue}q.t+=dt;if(q.t<0){hide(MT,i);continue}const u=q.t/q.d,sz=q.s*(1-u)*(1+u);q.x+=q.vx*dt*(1-u);q.z+=q.vz*dt*(1-u);q.y+=q.vy*dt;put(MT,i,q.x-sz/2,q.y,q.z,0,0,sz,sz,q.c,1,-1.1)}
   MT.instanceMatrix.needsUpdate=true;if(MT.instanceColor)MT.instanceColor.needsUpdate=true;
   // Zugvögel: ein Keil zieht ab und zu hoch über den Hof, mit Flügelschlag und Gleitphasen
-  bird.t-=dt;if(bird.t<=0&&bird.t>-900){if(day&&!rain&&!nebel&&t.season!=='winter'){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
-  for(let k=0;k<NV;k++){if(bird.t>-900||k>4||nebel||t.season==='winter'){hideBird(k);continue}   // im Winter sind keine Zugvögel unterwegs
+  bird.t-=dt;if(nachF>0)bird.t=Math.max(bird.t,8);if(bird.t<=0&&bird.t>-900){if(day&&!rain&&!nebel&&t.season!=='winter'){const a=t.season==='herbst'?Math.PI/2+rnd(-.5,.5):t.season==='fruehling'?-Math.PI/2+rnd(-.5,.5):rnd(0,6.283);bird.dx=Math.cos(a);bird.dz=Math.sin(a);bird.x=c.x-bird.dx*75;bird.z=c.z-bird.dz*75;bird.y=rnd(13,18);bird.t=-1000;snd.flock=1}else bird.t=rnd(6,14)}
+  for(let k=0;k<NV;k++){if(bird.t>-900||nachF>0||k>4||nebel||t.season==='winter'){hideBird(k);continue}   // im Winter sind keine Zugvögel unterwegs
   
    const row=Math.ceil(k/2),side=k%2?1:-1,bx=bird.x-bird.dx*row*2.6+(-bird.dz)*side*row*2,bz=bird.z-bird.dz*row*2.6+bird.dx*side*row*2,h=Math.atan2(bird.dx,bird.dz);
    const ga=Math.min(1,Math.max(0,(.55-Math.sin(T*.5+k*1.3))*2.5)),fl=.1+ga*Math.sin(T*4.2+k*1.7)*.4;drawBird(k,bx,bird.y+Math.sin(T*.9+k)*.2,bz,h,fl,1.05,0xd8d2c4,kd,0,0)}
   if(bird.t<-900){bird.x+=bird.dx*11*dt;bird.z+=bird.dz*11*dt;if(Math.hypot(bird.x-c.x,bird.z-c.z)>85&&(bird.x-c.x)*bird.dx+(bird.z-c.z)*bird.dz>0)bird.t=t.season==='herbst'?rnd(25,45):t.season==='fruehling'?rnd(40,70):rnd(80,140)}
   // Schwalben: jagen tagsüber in weiten Schleifen dicht über Hof und Feldern
-  sw.forEach((s,n)=>{const k=NV+n;if(n>1||!day||rain||nebel||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
+  sw.forEach((s,n)=>{const k=NV+n;if(n>1||nachF>0||!day||rain||nebel||t.season==='winter'||t.season==='herbst'){hideBird(k);return}   // Schwalben sind Sommergäste
    s.cx+=(c.x-s.cx)*Math.min(1,dt*.25);s.cz+=(c.z-s.cz)*Math.min(1,dt*.25);s.a+=s.w*.6*dt;const rr=s.r*(1+.35*Math.sin(s.a*1.7+s.ph)),x=s.cx+Math.cos(s.a)*rr,z=s.cz+Math.sin(s.a)*rr*.8;
    const y=4.4+Math.sin(s.a*1.3+s.ph)*1.1+Math.sin(T*.3+s.ph)*.4,h=Math.atan2(-Math.sin(s.a)*s.w,Math.cos(s.a)*s.w),ga=Math.min(1,Math.max(0,(.3-Math.sin(T*.7+s.ph))*2.5)),fl=.12+ga*Math.sin(T*8+s.ph)*.45,pt=-Math.cos(s.a*1.3+s.ph)*.08;
    drawBird(k,x,y,z,h,fl,.55,0xffffff,kd,s.w>0?-.22:.22,pt)});
@@ -300,7 +300,7 @@ const LIFE=(()=>{
   axt:()=>{thud(.3,620,.07);thud(.12,1900,.03)},pick:()=>{thud(.2,2400,.04);tone(2100,1700,.09,.045,'triangle');thud(.14,700,.06,.02)},saege:()=>thud(.13,1500,.16),schaufel:()=>{thud(.14,1100,.12);thud(.16,380,.12,.16)},tipp:()=>{thud(.12,1100,.04)},klopf:()=>{thud(.26,820,.06);tone(210,150,.08,.07,'triangle')},blatt:()=>{thud(.06,3600,.16);thud(.075,2300,.24,.13);thud(.04,3000,.1,.38);thud(.09,700,.05,.56)},wisch:()=>{thud(.11,2300,.2);thud(.07,1300,.16,.08)},schnipp:()=>{thud(.1,3400,.05);tone(2600,1900,.06,.03,'triangle');thud(.12,2500,.05,.05)},schnapp:()=>{thud(.2,2700,.07);tone(2200,1300,.12,.05,'triangle');thud(.2,1100,.1,.05);thud(.12,2600,.14,.09)},rupf:()=>{thud(.12,2600,.09);thud(.08,1500,.06,.05)},fall:()=>{thud(.42,190,.28);thud(.22,900,.16,.03);thud(.12,2300,.2,.06)},bruch:()=>{thud(.26,520,.12);thud(.2,1200,.08,.07);thud(.16,760,.1,.15)},heben:()=>{thud(.1,500,.07);tone(330,520,.12,.05,'sine',.05)},build:()=>{thud(.2,700,.09);tone(660,880,.14,.08,'triangle',.08);tone(880,1320,.2,.08,'triangle',.2)},sleep:()=>[392,330,262].forEach((f,i)=>tone(f,f,.5,.07,'sine',i*.35))};
  const play=(n,v)=>{audio();if(AC&&AC.state==='suspended')AC.resume();SFX[n]&&SFX[n](v)};
  function snd(dt,t){if(!AC||!L.sound){if(windG)windG.gain.value=0;return}
-  const wet=CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='gewitter'?.3+.05*Math.sin(T*.6):wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
+  const wet=WORLD.filmBild?'sonne':CORE.weather(t.dayIndex,t.h);const gu=wet==='wind'?.2+.14*Math.sin(T*.7)*Math.sin(T*.23+1):0;windG.gain.value+=((wet==='gewitter'?.3+.05*Math.sin(T*.6):wet==='regen'?.16:wet==='hagel'?.2:wet==='wind'?.22+gu:wet==='schnee'?.05:.035)-windG.gain.value)*Math.min(1,dt*2);
   if(L.hail&&L.on){snd.h=(snd.h||0)-dt;if(snd.h<=0){snd.h=rnd(.035,.1);const k=HAGEL.staerke();if(Math.random()<.22)tone(rnd(1900,2900),rnd(1500,1800),.035,.028*k,'triangle');else if(Math.random()<.3)thud(rnd(.05,.11)*k,rnd(500,800),.045);else thud(rnd(.04,.12)*k,rnd(2400,4800),.022)}}   // Klackern auf Holz, Ziegeln und Boden
   nextChirp-=dt;if(nextChirp<=0){if(t.isNight){if(t.season!=='winter')cricket();nextChirp=rnd(.5,1.6)}else{if(wet!=='regen'&&t.season!=='winter'||Math.random()<.3)chirp();nextChirp=t.season==='fruehling'?rnd(.8,3):t.season==='sommer'?rnd(1.2,5):t.season==='herbst'?rnd(3,8):rnd(5,12)}}
   nextAnimal-=dt;if(nextAnimal<=0){nextAnimal=rnd(9,22);if(!t.isNight&&WORLD.area==='hof'&&typeof GAME!=='undefined'&&GAME.objects){const o=GAME.objects().filter(x=>x.state==='ok'&&['huehner','kuehe','schweine','trueffel'].includes(x.type));

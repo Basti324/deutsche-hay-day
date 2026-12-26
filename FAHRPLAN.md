@@ -186,7 +186,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
 - [ ] A71. **Neuer Name statt Hövelkamp** (Bastian, 26.12.: „ich versteh es auch immernoch nicht was ist hövelkamp“, „Bin ich noch kein fan von dem namen“): Dorf und Spiel hießen beide so, das verwirrt. **Spielname, entschieden am 26.12.:** vorerst „Deutsche Hay Day“ als Platzhalter („Nehm erstmal als Spielnamen den Projekt Namen als Platzhalter“), gebaut in (68). **Vor dem Veröffentlichen zwingend ändern**, „Hay Day“ ist ein fremder Name. **Offen ist nur noch der Dorfname:** Lindenbrook ist raus („finde ich noch nicht so gut“), der Beiname fürs Ortsschild auch („ne das würde ich nicht machen“). Der Name ist für alle gleich, benannt wird nur der eigene Hof. Die Frage steht im Bericht mit sechs neuen Vorschlägen (Kornbeck, Entenbach, Kirschwinkel, Fuchsloh, Wiesentrup, Dösdorf). Ideen für den späteren Spielnamen: Opas Hof, Nur übers Wochenende, Kottenglück. **Wartet auf Bastians Wahl**, vorher nichts umbenennen. Danach in allen Texten ändern. **Im Intro deutlich erklären** (Bastian: „Fände ich gut aber lass mich erst mit den kommentaren das ganze intro bewerten“): Opa nennt das Dorf gleich am Anfang, gelbes Ortsschild an der Haltestelle groß im Bild, am Ende unter dem Titel „Dein Hof im Münsterland“ und der Hofname. **Erst bauen, wenn Bastians Kommentare zum ganzen Intro da sind**, dann alles zusammen.
 - [ ] A72. **Intro, zweite Runde: gebaut am 26.12. (69) im Testhof und in der Probe, Story abgenommen am 26.12., Grafik geht in A75 weiter.** (Bastians Kommentare vom 26.12.): (1) startet zu schnell, „man wir direkt ins Gespräch geworfen“; (2, 5, 6) Figur doch vor dem Intro gestalten, damit sie in den Szenen zu sehen ist, sonst „weiß man teilweise nicht in welchem Haus man ist“; (3) der Hund vorne im Bus sieht komisch aus, „fährt sonst keiner mit im Bus?“; (4) Hände und Lenkrad passen nicht; (7) beim Aussteigen geht der Kopf durch die Decke; (8) „Muss es nicht eher erschreckend sein den Hof in so einem Zustand zu sehen?“. Dazu aus A71: Dorf am Anfang erklären, Ortsschild, Untertitel.
 - **Story vom Intro von Bastian abgenommen (26.12.):** „Die Story ausm Intro gefällt mir gut … Die Story aus dem Intro kannst du so auch nehmen. Intro Story wirklich cool.“ An Ablauf und Texten nichts mehr ändern, nur noch Grafik und Bewegung. Lenkrad und Hund „sind viel besser geworden“.
-- [ ] A75. **Intro, dritte Runde (Grafik und Bewegung): gebaut am 26.12. (70) im Testhof und in der Probe, wartet auf Bastians Urteil.** Bastians Maßstab: „Es soll aussehen wie mit Liebe und professionell gemacht“, „mach sonst selber analysen und überprüfe deine arbeit“, Animationen, die mir selbst nicht gefallen, neu machen. Seine acht Kommentare: (1) sitzt im Stuhl statt darauf, (2) Opa und Oma sitzen komisch, (3) telefoniert ohne Handy, (4) Stricken sieht verbuggt aus, (5) Ruckler und Grafikfehler beim Szenenwechsel, (6) Stift ist einen Meter vom Kalender weg, (7) Fahrgäste sind plötzlich verschwunden (jetzt eigene Szene „Drei Dörfer weiter“), (8) Lenkrad schwebt in der Luft.
+- [ ] A75. **Intro, dritte Runde (Grafik und Bewegung): gebaut am 26.12. (70), von Bastian nicht abgenommen („halbfertige scheiße“), geht in A88 weiter.** Bastians Maßstab: „Es soll aussehen wie mit Liebe und professionell gemacht“, „mach sonst selber analysen und überprüfe deine arbeit“, Animationen, die mir selbst nicht gefallen, neu machen. Seine acht Kommentare: (1) sitzt im Stuhl statt darauf, (2) Opa und Oma sitzen komisch, (3) telefoniert ohne Handy, (4) Stricken sieht verbuggt aus, (5) Ruckler und Grafikfehler beim Szenenwechsel, (6) Stift ist einen Meter vom Kalender weg, (7) Fahrgäste sind plötzlich verschwunden (jetzt eigene Szene „Drei Dörfer weiter“), (8) Lenkrad schwebt in der Luft.
+- [ ] A88. **Intro, vierte Runde: gebaut am 26.12. (71) im Testhof und in der Probe, wartet auf Bastians Urteil** (Bastian, 26.12.: „lass dir doch Zeit“, alle 21 Kommentare beheben, ein unabhängiger Prüfer bewertet streng Optik, Design, Animation und Grafik, nachbessern bis er zufrieden ist, Vorher-Nachher-Bild von jedem Fehler in den Bericht). Dazu die Vorschau beim Charakter erstellen: Nichts ragt mehr aus dem Bild, und sie ist nie mehr leer. Der Prüfer war nach sieben Runden zufrieden (Optik 1,5, Design 1,4, Animation 1,6, Grafik 1,6). Neue Regel für mich: Den Film immer am Stück durchlaufen lassen und prüfen, nicht nur einzelne Stellen anspringen.
 - [ ] A76. **Mützen und Haare noch einmal durchgesehen: gebaut am 26.12. (70), wartet auf Bastians Urteil** (Bastian, 26.12.: „Musst du nochmal drüber schauen, bei mützen und haaren“). Alle 25 Frisuren mit allen 10 Kopfbedeckungen von vorn, seitlich und hinten geprüft: Rastazöpfe nicht mehr vor dem Gesicht, Fellmütze mit hochgebundenen Klappen bei vollem Haar, Haare kommen unter dem Kopftuch hervor, Stirnband und Blumenkranz drücken den Afro ein.
 - [ ] A73. **Der erste Tag mit Heinz: gebaut am 26.12. (69) in der Probe, wartet auf Bastians Urteil** (Bastian, 26.12.): nicht mit Unkraut anfangen, sondern mit dem Kotten („auf dem Weg zum kotten liegt nichts“). Erst schaut sich die Figur um, irgendwann kommt Heinz rüber: Er hat dich aussteigen sehen, da steigt seit Jahren keiner aus, wie kann er helfen? Du erzählst deine Geschichte, er ist überrascht und erkennt dich von früher („dich hab ich ja gar nicht wieder erkannt“). Weil er dich und Opa kennt, hilft er mit, auch beim Kotten, zeigt die Grundsachen und geht, sobald es Abend ist. **Danach offen:** wie die Story weitergeht und wie die restlichen Personen dazukommen, Konzept in den Bericht.
 - [ ] A74. **So geht die Geschichte nach dem ersten Abend weiter** (Bastian, 26.12.: „Weiter muss man sich dann die story überlegen und wie die restlichen personen eingefügt werden“): Konzept mit drei Richtungen im Bericht: A einer nach dem anderen (wie jetzt), B das alte Hoffoto (quietscht unter Opas Bett, jeder bekommt beim Wiedersehen seine Farbe zurück), C das große Hoffest. **Empfehlung: B mit dem Ende von C** auf Level 20. Alle Nachbarn kennen dich von früher (Willi: Würmer freigelassen, Martina: Teig genascht, Sabine: Schwimmen im Bach, Werner: aus dem Dorfbrunnen gezogen, Benno sagt es erst später). Dazu Montagmorgen kurz das Handy wegen der Arbeit („Resturlaub“). **Wartet auf Bastians Antwort, vorher nichts bauen.**
@@ -234,6 +235,189 @@ Dorf mit Läden (Fachgeschäft: „Grundkonzept ist gut“), Bürgermeisterwahl 
 Klang und Musik (15), mit anderen spielen (16), Sprachen (17), Battle Pass (18).
 
 **Abgenommen am 24.12. nachmittags:** Sägen und Fällen („sehen gut aus“), verkohlte Bäume („sehen gut aus“), Lieferung und Tierszenen („top“), Verschieben mit Rot, Hagel (Aussehen), sechs Felder („passt fürs erste“), Rezepte über Stufe und Level („top“), Blitz-Erklärung („sehr gut“), Ernte je Frucht außer Kartoffel und Grünkohl, Mahl-Bewegung, eigene Figur („find ich gut“).
+
+### Antworten aus dem Bericht vom 26.12. mittags (Runde i)
+Bastian hat den Bericht am 26.12. um 12:00 abgeschickt. Reihenfolge, von Bastian: **erst Intro und Tutorial**, „die beiden sachen haben prio um auch in grundgerüst dafür zu bauen“, danach Schritt für Schritt der Rest.
+- [ ] A77. **Bericht selbst verbessern:** Bilder antippen und groß sehen („die sind teilweise etwas klein und man erkennt nicht alles“), zu jedem Punkt kurz erklären, worum es geht („manchmal wäre etwas kontext gut“), die beantworteten Fragen nicht so versteckt („irgendwie unscheinbar“). Stand: im Bericht seit 26.12. (71): Bilder werden beim Antippen groß, Zusammenhang steht dabei, Fragen stehen groß beim Thema. Abhaken macht Bastian.
+- [ ] A78. **Fragen von Bastian beantworten** (alle Punkte unten mit Fragezeichen, dazu „Check ich nicht“ und „Versteh ich nicht“). Stand: beantwortet im Bericht vom 26.12. (71), jeweils beim Thema. Abhaken macht Bastian.
+- [ ] A79. **Kleine Korrekturen:** Sonntagsanruf von Opa raus; Heinz und Glocke: er teleportiert sich nicht und hat nicht immer Zeit; Heinz’ Katze bleibt auf seinem Hof; Willi erklärt die Spatzen kurz in einer Sprechblase; Figuren gehen über die Wege statt quer übers Feld; Sprechblasen verschwinden früher; „Es steigt wieder einer aus“: Es wird häufiger, weil der Hof wächst und schöner wird.
+- [ ] A80. **Dorfnamen, die nach echten Dörfern klingen** (Muster: Sünninghausen, Ennigerloh, Telgte, Stromberg; Endungen -rode, -ingen, -hausen, -hofen, -dorf, -burg, -stein).
+- [ ] A81. **Angeln:** Fischerhütte und Steg gehören zusammen und werden zusammen ausgebaut, neue Entwürfe für die Hütte, keine Münzen beim Fang, Erfahrung nach Sorte und Gewicht, Diamanten nur beim ersten Fang und das erklären, Wartezeit je Köder, schwererer Drill je nach Fisch, Übung mit einem einfachen Fisch beim ersten Mal, Verkauf an einen Fischer im Dorf, Fangchancen besprechen.
+- [ ] A82. **Mühle:** neue Entwürfe ohne rotes Dach, Tür und Rad sitzen richtig, bessere Gründe für die Stufen (Hafer, Haferflocken, spätere Waren), kein Nussöl.
+- [ ] A83. **Ententeich und Schilf:** Teich bei der Erweiterung zum Ententeich machen, Enten im Winter, Schlittschuhe erst besprechen, Schilf braucht einen echten Nutzen, keine selbst gebaute Deko, keine Winterdecke fürs Feld.
+- [ ] A84. **Hausrezept in der eigenen Küche im Kotten**, fünf Sterne müssen schwer sein.
+- [ ] A85. **Küche und Butter:** neue Entwürfe, nicht wieder das gleiche rote Dach und die gleiche Bauart. Namen in Richtung „Molkerei“. Backhaus: Brot und Kuchen, kein Eingekochtes.
+- [ ] A86. **Heinz’ Hof:** mit unseren Gebäuden, weiter als wir, passend zu Gesamtlevel und Kottenlevel; halbes Haus am Rand weg; Hofladen ohne Saatgut, weniger starke Waren, Werkzeug nur einzeln.
+- [ ] A87. **Hofbuch und Hofschild im Spiel zeigen:** Hofbuch mit echtem Nutzen, Hofschild: beide gefallen, ich entscheide.
+
+Alle Antworten im Wortlaut:
+
+**Das Intro, dritte Runde**
+  - Namen → Gut so
+  - Sonntagabend um sechs → Verschieben: „Muss ich mir auch noch ingame anschauen wie es aussieht“
+  - Neu, anhalten und kommentieren → Gut so
+  - Der Grund → Gut so
+  - Notiert, kommt nach deinen Kommentaren → Verschieben: „Zeig nen Bild“
+  - Der Schlüssel → Gut so
+
+**Wie soll das Dorf heißen?**
+  - Dorfname, insgesamt → Verschieben: „Mach mal vorschläge mit so deutschen Dorfnamen als Muster, Sünninghausen, Ennigerloh, Telgte, Stromberg und keine ahnung was es alles gibt, das sind Dorfnamen, deine Dorfnamen hören sich nicht nach einem Dorf an In Deutschland gibt es je nach Blickwinkel ganz unterschiedliche Dorfnamen – von typischen historischen Endungen über kuriose Namen bis hin zu fiktiven Orten. Typische Namensbestandteile (Herkunft) • -rode / -roda / -rad / -reuth: weist meist auf eine Rodungssiedlung im Wald hin. • -ingen / -ing: geht historisch oft auf Besitz- oder Sippenbezüge zurück. • -hausen / -hofen / -dorf: klassische Siedlungs- und Gehöftnamen. • -burg / -stein: oft Lage- oder Herrschaftsbezüge (nicht immer mit einer erhaltenen Burg).“
+
+**Geschichte: neu bewertet und ausgebessert**
+  - „Am nächsten Tag“ kam nach einer Sekunde → Gut so
+  - Gibt es zu viele Aufträge nur mit Gekochtem? → Gut so: „Sonst schau dir nochmal an wie hayday das macht falls es dazu infos gibt“
+  - Eine Karte vom Meer → Verschieben: „Versteh ich nicht, manchmal wäre etwas kontext gut“
+  - Unbekannte hängten Zettel auf → Gut so
+  - Ist Level 11 zu voll? → Gut so: „Werd ich mir beim durchspielen noch anschauen“
+  - Heinz hat mehr getan als gemäht → Verschieben: „Versteh ich nicht, manchmal wäre etwas kontext gut“
+  - Szenen mitten in der Nacht → Gut so
+  - Es steigt wieder einer aus → Gut so: „Oder er sagt es wird immer häufiger, da der Hof ja auch immer weiter wächst und wieder schöner wird, iwas so in die Richtung“
+  - Wer hat den alten Wels gesehen? → Gut so: „Ist er selten, muss man dafür iwas besonderes machen?“
+  - Martina klang in neuen Texten wie eine andere Frau → Gut so
+  - Der helle Fleck an der Wand → Verschieben: „Wo und wie soll sich das ins Spiel einfügen?“
+
+**Der Testspieler hat alles Neue gespielt**
+  - Testspieler, insgesamt → Gut so: „Rezept vom Struwen? Was macht man sonst noch mit Enteneiern? Steht wahrscheinlich da aber noch mehr zu bei dem Ententeich“
+  - Zettel → Kommentar: „Wie sieht der Übergang zwischen den Jahreszeiten aus, gibt es da eine animation? Wegen den Zetteln, ist okay, muss aber nicht und man kann sie ja auch selber löschen“
+  - Bild: Vorher war hier auf dem Handy kein Knopf zu sehen → Gut so
+  - Hausrezept → Gut so: „Muss man testen wie es sich verhält“
+  - Bild: Neu: Struwen, kleine Hefepfannkuchen mit Rosinen aus dem … → Gut so: „Und Rosinen dann auch oder?“
+  - Rastplatz → Gut so: „Was passiert wenn Radler da sind und man ausbaut?“
+  - Mühle → Gut so: „In Zukunft kommen ja auch noch neue Produkte in die Mühle die man dann freischalten kann“
+  - Volle Scheune am Teich → Kommentar: „Check ich nicht“
+  - Handy → Kommentar: „Im hochkant modus oder wie?“
+
+**Heinz guckt nach dem Rechten**
+  - Heinz guckt, insgesamt → Bitte ändern
+  - Bild: Läuten hilft: Er kommt und sagt dir, was gerade am sinnvollsten … → Gut so: „Er hat aber nicht immer Zeit oder, und er soll sich nicht teleportieren, wird die Glocke ingame erklärt? Würde ich gerne ausprobieren und schauen wie sie aussieht, wo kommt sie denn hin und ist sie beweglich?“
+  - Die Katze kommt etwa alle sechs bis zehn Tage und setzt sich jedes … → Gut so: „Kommt er sie dann jedes mal holen? Wie ist das zwischen Katze und Hund? Bekommt man nicht später selber eine Katze? Glaube vielleicht einfach lassen, Lass sie auf seinem Hof“
+  - Bild: Kontrollgang: Heinz sieht etwas Neues, geht hin und erklärt es … → Verschieben: „Passt das noch zum neuen intro und zur story?“
+  - Damit er nicht nervt → Verschieben: „Wer jetzt? Du musst auch immer bitte bei so Sachen kontext geben, das versteht man sonst nicht“
+  - Geliehenes Werkzeug → Verschieben: „Keine ahnung muss man ingame schauen aber sehe den Sinn nicht, kriegt man dafür was sonst eher unnötig“
+  - Bild: Sonntags ruft Opa an und fragt nach deiner Woche. So sieht man … → Bitte ändern: „Ne das ist nervig bitte raus nehmen“
+  - Noch nicht gebaut → Verschieben: „Passt das noch zur story?“
+  - Bild: Die Glocke am Tor: Heinz bringt sie dir am Ende von Level 2 und … → Verschieben: „Muss man ingame sehen“
+  - Bild: Seine Katze besucht dich ab und zu, und er holt sie wieder ab → Verschieben: „Muss man ingame schauen“
+
+**Angeln mit Ködern und Fischbuch**
+  - Kann man mit jedem Fisch kochen? → Kommentar: „Was macht man mit den restlichen Fischen, gibt es einen Fischer der die abkaufen will später im Dorf? Vielleicht mögliche Konzepte entiwckeln“
+  - Wo wird geangelt? → Gut so
+  - Bild: Drill: halten zum Einholen, loslassen, wenn er zieht → Kommentar: „Sollte etwas schwerer sein, muss aber auf auf den Fisch ankommen, es soll noch möglich sein aber etwas schwerer, man muss sich schon konzentrieren, beim ersten mal sollte es ein tutorial geben mit einem simpelen Standard Fisch. Schwere und seltenere Exemplare sollten schwerer einzuholen sein.“
+  - Bild: Köder machst du selbst: Würmer, Teig, Mais und Fischhappen → Gut so: „Animationen müssen zur Fischerhütte passen, schaue ich mir an wenn das Konzept mit Fischerhütte und angelsteg fertig ist“
+  - Wie lange dauert es bis zu allen Medaillen? → Gut so
+  - Bild: Das Fischbuch liegt in der Fischerhütte → Gut so
+  - Bild: Am Steg: Du siehst, was gerade beißt, und wählst den Köder → Kommentar: „Ist okay, und das es ausgegraut ist wenn man es noch nicht gefangen hat finde ich auch gut“
+  - Bild: Gefangen: Gewicht, Medaille und Diamanten beim ersten Mal → Gut so
+  - Beißen Fische auf Mais? → Gut so
+  - Warum wiegen Stichlinge immer fast gleich viel? → Gut so: „Okay dann mach das auch so“
+  - Bild: Der goldene Wels: Den Brunnen gibt es erst, wenn du jeden Fisch … → Gut so: „Geb ihm coole animationen und mach daraus was besonderes“
+  - Angeln, insgesamt → Kommentar: „Finde die Fischerhütte sollte zum Angelsteg gehören, und man upgraded beides zusammen, finde das design der Fischerhütte noch sehr langweilig, hau da mal konzepte raus. Man sollte keine Münzen als Belohnung beim angeln bekommen, nur wenn man später den Fisch verkauft, etwas XP ist gut, würde ich an Fischsorte und Gewicht anpassen, Diamanten für erstmaliges neues Angeln finde ich auch gut, sollte aber auch iwie erklärt werden das man nicht immer Diamanten bekommt, Fangrate bei Fischen muss nochmal besprochen werden bei seltenheit der Fische und in Bezug auf das Gewicht Der Cooldown beim Angeln sollte finde ich auch abhängig sein von dem Köder mit dem man angelt, Köder mit denen man seltenere Sachen angeln kann sollten finde ich einen längeren Cooldown haben, wie ist der aktuelle Cooldown eigentlich geregelt?“
+
+**Die Wassermühle**
+  - Am Anfang geben drei Weizen ein Mehl, später brauchst du etwas … → Bitte ändern: „Sie sollte immer nur Mehl brauchen, das mit dem mehr Mehl, siehe oben mein Kommentar dazu“
+  - Der Witz mit dem Hebel, erklärt → Verschieben: „Was denn für nen Brett im Bach, ich checke gar nichts und wieso sollte da ein Brett sein??“
+  - Zweite Stufe → Bitte ändern: „Weiß nicht, man könnte Hafer einführen und daraus dann hafermehl oder Haferflocken machen in der Theorie oder“
+  - Repariert → Gut so
+  - Bild: Am Anfang eine Ruine → Bitte ändern: „Die tür liegt in der mauer, geh da nochmal genauer durch und achte auf die Details und mach es besser“
+  - Bild: Repariert, hier im Herbst → Bitte ändern: „Andere Designkonzepte, es hat auch wieder das gleiche rote Dach wie alles andere?“
+  - Bild: Abends brennt Licht → Bitte ändern: „Das Rad steckt voll in den Steinen drin.“
+  - Dritte Stufe → Bitte ändern: „Ne Nussöl nicht so ne coole Idee und das er nur mehr Mehl produzieren kann auch iwie low, also es kann ein effekt sein vor allem wenn man später mehr mehl braucht sollte aber nicht der hauptgrund zu sein um das gebäude upgraden zu wollen“
+  - Wassermühle, insgesamt → Bitte ändern: „Siehe Kommentare oben“
+
+**Der Ententeich**
+  - Ententeich, insgesamt → Bitte ändern: „Idee: Könnte man den Teich bei der Erweiterung nicht zum Ententeich machen?“
+  - Bild: Im Winter laufen die Kinder Schlittschuh → Bitte ändern: „Und was machen die Enten im Winter, der Teich müsste dann etwas größer sein wenn die Kinder da Schlittschuhfahren und iwie muss das auch erklärt werden und gut designed und animiert werden“
+  - Bild: Im Sommer: Enten, Seerosen, Steg und Schilf → Gut so
+  - Schilf kannst du im Herbst und Winter schneiden → Bitte ändern: „Funktion von Schilf?“
+  - Eier gibt es morgens im Entenhaus, im Winter nicht → Gut so: „Muss man sehen und ausprobieren“
+  - Bild: Warme Milch: Bringst du ihnen welche, freuen sie sich → Bitte ändern: „Weiß nicht, too much, lass erstmal die Schlittschufahr idee überhaupt besprechen“
+  - Bild: Das Entenhaus hat ein Dach aus Schilf → Gut so
+  - Aus Enteneiern backst du Struwen → Gut so: „Einzige Funktion?“
+
+**Wozu ist das Schilf gut?**
+  - Schilf, insgesamt → Bitte ändern
+  - Aufträge → Gut so: „Kann man machen, kann als Auftrag kommen, Aufträge brauchen in der Regel keine erklärung, so ist es aber ganz cool umgesetzt“
+  - Bienenkorb → Verschieben: „Ist das realistisch, sonst interessante idee aber auch einmalig“
+  - Futterhaus für Vögel → Verschieben: „Bringt es was? oder nur deko?“
+  - Sichtschutz als Deko → Bitte ändern: „Nein keine Deko in der Form selber bauen, nur aus dem Shop mit münzen, der schneemann soll aktuell die ausnahme sein und diese ist auch nur saisonal und aus keinen Produkten stand jetzt sondern nur aus dem schnee der rum liegt.“
+  - Decke für den Winter → Bitte ändern: „Nein, das versperrt dann auch nur das Feld für Winterfeldfrüchte und generell die Felder“
+  - Dach aus Schilf → Verschieben: „Hm weiß nicht ist beides dann einmalig oder? Vielleicht irgendwelche Produkte? Und welche neue Küche und welches Vogelhaus?“
+
+**Dein Hausrezept**
+  - Bild: Alle Versuche kleben im Heft → Gut so
+  - Warum drei und nicht vier Zutaten? → Gut so
+  - Bild: Dein Rezept backst du danach im Backhaus → Kommentar: „Fände glaube im Kotten cooler, in der eigenen Küche, oder? Kannst du da ein Konzept entwickeln“
+  - Du gibst ihm einen Namen, und je mehr du verkaufst, desto bekannter … → Gut so
+  - Bild: Drei Zutaten aussuchen → Gut so
+  - Bild: Martina probiert und gibt bis zu fünf Sterne → Kommentar: „Wie schwer ist es fünf Sterne zu bekommen? Man sollte sich schon anstrengen müssen was gutes zu machen und es muss auch wirklich lecker sein und gute zutaten haben“
+  - Einmal gewählt ist gewählt → Gut so
+  - Hausrezept, insgesamt → Gut so
+
+**Dein Hofschild**
+  - Bild: Wagenrad mit Rosen, ab Level 6, 240 Taler → Gut so: „Sieht beides cool aus, überleg dir was“
+  - Bild: Eichenbrett, ab Level 3, 180 Taler. Darauf sitzt ein … → Gut so: „Sieht beides cool aus, überleg dir was“
+  - Hofschild, insgesamt → Gut so: „Sieht beides cool aus, überleg dir was“
+
+**Mehr Haare, Kleidung und Mützen**
+  - Deine Figur, insgesamt → Kommentar: „Ist das aktuell, wir hatten ja als wir beim intro waren da auch noch was geändert“
+
+**Unsere Schneemänner im Hofbuch**
+  - Damit es nicht nervt, macht der Hund das nur einmal im Winter → Verschieben: „Was nochmal genau?“
+  - Bild: Bild, Größe, Hut, Nase und was die Nachbarn gesagt haben → Verschieben: „Hm, bin ich mir noch unsicher“
+  - Bild: Dein Hund macht mit: Ist der Schneemann fertig, rollt er mit … → Gut so: „Könnte süß aussehen, muss man ingame sehen“
+  - Schneemann, insgesamt → Verschieben
+
+**Kochen: zwei Gebäude, klar getrennt**
+  - Küche, insgesamt → Bitte ändern: „Noch kein zu 100% gutes gebäude gefunden“
+  - Bild: Deelenküche: ein altes Dielentor steht offen, drinnen brennt … → Bitte ändern: „Ne gefällt mir noch nicht, geht aber in eine Richtung“
+  - Bild: Deelenküche im Winter → Bitte ändern: „Ne gefällt mir noch nicht, geht aber in eine Richtung“
+  - Neue Küche → Gut so: „Fehlt nur noch ein gutes Konzept dafür“
+  - Bild: Gartenküche: ein Glashaus mit gemauertem Herd, innen hängen … → Bitte ändern: „Abgelehnt, es sieht aus wie ein Gewächshaus“
+  - Bild: Gartenküche im Winter → Bitte ändern: „Abgelehnt, es sieht aus wie ein Gewächshaus“
+  - Ohne Feuer → Kommentar: „Check ich immernoch nicht, also ohne das man etwas produziert oder wie? Es sollte schon ein Gericht sein welches auch Zeit braucht, nur vielleicht kein Holz oder Kohle bei der Produktion“
+  - Backhaus → Bitte ändern: „Brot, Kuchen ja Marmelade, Apfelmus, Rote Grütze passt da nicht rein, das kocht man ja auch eigentlich mehr“
+  - Bild: Spieker im Winter → Kommentar: „Weiß nicht, geht aber in eine Richtung“
+  - Bild: Spieker: ein kleiner Speicher, unten Herd, oben Vorräte → Kommentar: „Weiß nicht, geht aber in eine Richtung“
+
+**Butter: neue Entwürfe und Namen**
+  - Butter, insgesamt → Bitte ändern: „Siehe Kommentare“
+  - Milchkeller → Bitte ändern: „Ne eher nicht“
+  - Molkerei → Gut so: „Etwas in die Richtung eher“
+  - Butterstube → Bitte ändern: „Ne eher nicht“
+  - Bild: Milchkeller im Winter → Bitte ändern: „Abgelehnt“
+  - Butterkate → Bitte ändern: „Ne eher nicht“
+  - Bild: Milchkeller: in den Hügel gebaut, bleibt im Sommer kühl → Bitte ändern: „Abgelehnt“
+  - Bild: Offene Butterstube: Du siehst das Butterfass von außen … → Bitte ändern: „Geht in eine gute Richtung aber auch wieder das gleiche rote Dach und die gleoche Bauart“
+  - Bild: Butterstube im Winter → Bitte ändern: „Geht in eine gute Richtung aber auch wieder das gleiche rote Dach und die gleoche Bauart“
+  - Rahmstube → Bitte ändern: „Ne eher nicht“
+
+**Heinz' Hof, ganz neu gedacht**
+  - Heinz → Kommentar: „Würde ich gerne ingame sehen wie du das umsetzt, klar es fehlen noch viele neue Gebäude aber mal so ein Konzept, mit den Gebäuden die es schon gibt, achte dabei auf das Gesamtlevel und das Kottenlevel“
+  - Der Hofladen → Gut so: „Es gibt Saatgut nicht als Item oder, die Waren sollten auch nicht so stark sein, es darf auch mal Werkzeug im Shop liegen dann aber auch nur einzeln“
+  - Abgucken → Gut so
+  - Besuchen geht über „Nachbarn“, dann auf Heinz und „Besuchen“ → Gut so: „Sollte man ihn grob in der Ferne sehen? Dann sollte dieses Haus was halb auf dem eigenen Grundstück von ihm steht aber weg.“
+  - Er wächst mit → Kommentar: „Das Design gefällt mir noch nicht, er muss ja die gleichen Gebäude wie wir besitzen nur nicht zu 100% alle und er muss weiter als wir sein.“
+  - Silo, Windrad und Wasserturm kannst du dir später selbst bauen → Kommentar: „Weiß ja nicht, das muss man noch dann bauen wenn man die neuen Gebäude hat“
+
+**Levelplan, noch einmal durchdacht**
+  - Levelplan, insgesamt → Verschieben: „Muss man alles ingame einmal durchspielen um da was zu sagen zu können, will das erst aber nach intro und tutorial angehen, schritt für schritt, die beiden sachen haben prio um auch in grundgerüst dafür zu bauen“
+
+**Hofbuch: schöner, und was noch drinsteht**
+  - Hofbuch, insgesamt → Bitte ändern: „Will ich mal ingame sehen, wie registriert man die wilden Tiere? Muss man ausprobieren und gucken was es bringt, es sollte schon einen nutzen haben“
+
+**Deine übrigen Fragen, kurz beantwortet**
+  - Deine Fragen, insgesamt → Kommentar: „ah okay, ist irgendwie unscheinbar hab sie selber nicht gesehen“
+
+**Verschoben: hier musst du nichts tun**
+  - Weihnachtsmarkt → Verschieben
+  - Golddorf → Verschieben
+  - Wasserschloss → Verschieben
+  - Bürgermeisterwahl → Verschieben
+  - Schützenfest → Verschieben
+  - Mine und Schmelzofen → Verschieben
+  - Kaffeetafel und Pilzpastete → Verschieben
+  - Stufen der Fischerhütte → Verschieben
+  - Verschoben, insgesamt → Kommentar: „Sollte man irgendwann kein Level mehr aufsteigen können wenn man sein Kotten nicht upgraded? Mach bei dem nächsten Bericht es so dass man auf die Bilder drücken kann und die größer werden, die sind teilweise etwas klein und man erkennt nicht alles Das mit den Spatzen bei willi muss er auch erklären woher soll man sonst wissen warum die hinter ihm her fliegen, vielleicht kann der das in einer sprechblase oder so sagen Die Figuren sollten schon einigermaßen die Wege nehmen und nicht ohne Grund querfeld ein laufen, die Sprechblasen müssen auch nicht ewig angezeigt werden“
 
 ### Neu seit dem Bericht vom 24.12.
 - **N1. Geschichte, neuer Rahmen** (24.12.): Keines der sechs Konzepte gefällt zu 100 %, am ehesten das zweite. Vorgaben von Bastian: Es ist **mehr Grind-Game als Story-Game**, wie Hay Day und Ninem. Die Geschichte passt sich dem Spiel an, nicht umgekehrt, sie soll aber sinnig sein. Es braucht eine Erklärung, warum man den Hof hat, und persönliche Geschichten mit den Figuren. Am Anfang kennt man die meisten nicht, also laufen sie auch nicht alle gleich über den Hof. Ziel beim Bürgermeisteramt: das Dorf attraktiver machen, damit mehr Leute herziehen und es wächst. Jede neue Sache (Amt, Freischaltungen, Mine, Mühle, Angeln, goldene Zettel, Blitz) wird in der Geschichte erklärt, und es muss jederzeit Neues dazupassen. Später Beziehungen, vielleicht Heiraten. **Geschichten geben keine XP** (24.12., in der Probe umgesetzt, dafür Taler).
@@ -464,6 +648,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026 (47): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (48): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (49): 6,22 MB (unter 1 KB mehr)
+- 26.12.2026 (71): 7,11 MB (70 KB mehr)
 - 26.12.2026 (70): 7,04 MB (32 KB mehr)
 - 26.12.2026 (69): 7,01 MB (36 KB mehr)
 - 26.12.2026 (68): 6,97 MB (unter 1 KB mehr)
@@ -505,6 +690,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 26.12. (71): **7,11 MB** (70 KB mehr). **Testhof und Probe:** Intro, vierte Runde: alle 21 Kommentare von Bastian behoben (kleine Ziegel, Zimmer von Opa und Oma durchs Fenster zu sehen, Hörer und Handy richtig herum, Kabel neben Opa, Strickzeug vor Oma, Bild zeigt den echten Hof, eine durchlaufende Kamera im Gespräch, Brief liegt auf dem Tisch, Kalender ganz nah, breitere Straße, neue Armbewegungen, Fahrer fragt nach der Endstation, Aussteigen erst nach dem Gespräch, Schreck beim Aussteigen), dazu alles, was der unabhängige Prüfer gefunden hat. Neues Ende: Die Figur geht ans kaputte Tor, die Kamera steigt über den Hof und kommt bei ihr wieder herunter, dort beginnt ohne Ruck das Spiel. Wetter, Uhr und Licht springen im Film nicht mehr. **Alle Versionen:** Vorschau beim Charakter erstellen schneidet nichts mehr ab und ist nie leer, Sohlen und Fingerkuppen geschlossen, Lider verdecken beim Blinzeln die Wimpern, Straße breiter, schöne Bäume auch weit draußen an der Allee.
 - 26.12. (70): **7,04 MB** (32 KB mehr). **Testhof und Probe:** Intro, dritte Runde: Stadtzimmer neu eingerichtet, alle sitzen richtig auf ihren Plätzen, Handy und Hörer liegen am Ohr, Hände greifen wirklich zu, neues Strickzeug, Kreis im Kalender wird mit dem Stift gemalt, neue Szene „Drei Dörfer weiter“ mit Haltestelle, Lenksäule und Armaturen im Bus, saubere Schnitte ohne Aufblitzen, Film läuft mit voller Bildrate. **Alle Versionen:** Mützen und Haare in allen Kombinationen ausgebessert.
 - 26.12. (69): **7,01 MB** (36 KB mehr). **Testhof und Probe:** Intro, zweite Runde: Figur zuerst, ruhiger Anfang, beide Häuser im geteilten Bild, drei Fahrgäste, echter Dackel als Wackeldackel, Hände am Lenkrad, Aussteigen ohne Kopf durch die Decke, Ortsschild, Schreck beim Anblick vom Hof, Untertitel „Dein Hof im Münsterland“, knapp vier Minuten. **Probe:** erster Tag neu: umsehen (Kotten, Beet, Scheune, Brunnen; drei antippen), Heinz kommt mit der Mistgabel rüber, erkennt dich am Schlüssel, nagelt selbst am Kotten, Unkraut erst nach dem Säen, Kalle und Benno erst zur Scheune, abends geht Heinz heim, morgens bist du allein. Alte Spielstände machen an derselben Stelle weiter. **Alle Versionen:** Im Gespräch fliegen keine Schmetterlinge, Blüten und Schwalben mehr riesengroß vor der Kamera. **Bericht:** Auswahl „Bitte ändern“ hinter jedem Punkt, neues Konzept „So geht es weiter“.
 - 26.12. (68): **6,97 MB** (unter 1 KB mehr). **Alle Versionen:** Der Spielname ist vorerst „Deutsche Hay Day“ (Platzhalter): Titel am Ende des Intros, Name im Browser und auf dem Home-Bildschirm. Das Dorf heißt noch Hövelkamp.
