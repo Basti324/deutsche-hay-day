@@ -1135,16 +1135,16 @@ const UI=(()=>{
  ACT.tips=()=>{tipsSet(!U.tipsOn);renderWin(false)};
  function dbgSet(on){U.dbg=on;store.set('hof2-dbg',on);$('dbg').hidden=!on;body().classList.toggle('dbg-on',on);statsTick()}
  // --- Shop (Runde 4): Kategorien, Preis, Level-Sperre, Anzahl/Max → „Kaufen“ startet das Platzieren ---
- const CATN={gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume & Sträucher',deko:'Deko',zeug:'Werkzeug und Holz'},CATS={zeug:'Werkzeug',gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume',deko:'Deko'},
-  CATI={zeug:'i-axt',gebaeude:'i-ofen',tiere:'s-huehner',vieh:'s-t_kuh',felder:'s-feldbeet',baeume:'s-apfel',deko:'s-laterne'};
- function shopData(){const r=G('shop');return Array.isArray(r)?r.filter(c=>c&&Array.isArray(c.items)):[]}
+ const CATN={gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume & Sträucher',deko:'Deko',zeug:'Werkzeug und Holz',wege:'Wege'},CATS={zeug:'Werkzeug',gebaeude:'Gebäude',tiere:'Ställe',vieh:'Tiere',felder:'Felder',baeume:'Bäume',deko:'Deko',wege:'Wege'},
+  CATI={zeug:'i-axt',gebaeude:'i-ofen',tiere:'s-huehner',vieh:'s-t_kuh',felder:'s-feldbeet',baeume:'s-apfel',deko:'s-laterne',wege:'i-weg'};
+ function shopData(){const r=G('shop');const L=Array.isArray(r)?r.filter(c=>c&&Array.isArray(c.items)):[];if(WEGE.an()&&L.length)L.push({cat:'wege',name:'Wege',items:WEGE.waren()});return L}
  function shopItem(k){for(const c of shopData())for(const it of c.items)if(it.key===k)return it;return null}
  function shopState(it,h){const lv=+it.lv||1,lock=lv>h.lv,max=it.max==null?null:+it.max,own=+it.owned||0,full=!lock&&((max!=null&&own>=max)||it.locked===true),price=+it.price||0,
    poor=it.afford===false||price>h.coins;
   const why=lock?(it.why||'Ab Level '+lv):full?(it.why||'Höchstzahl erreicht'):poor?'Dir fehlen '+fmtN(Math.max(1,price-h.coins))+' Taler':(it.why||null);
   return{lock,full,poor,price,own,max,lv,why,can:!lock&&!full&&!poor&&it.can!==false}}
  function shopCard(it,h){const s=shopState(it,h),sym=shopSym(it.key,it.type,it.crop);
-  return`<div class="si${s.lock?' lock':''}${s.can?'':' off'}"><div class="si-ic">${ic(sym)}${s.lock?`<span class="si-lv">${ic('i-schloss')}Lv ${s.lv}</span>`:''}${it.seaName?`<span class="si-jz ${esc(it.sea)}">${esc(it.seaName)}</span>`:''}</div>`+
+  return`<div class="si${s.lock?' lock':''}${s.can?'':' off'}"><div class="si-ic">${it.bild?`<i class="si-weg" style="background-image:url(${it.bild})"></i>`:ic(sym)}${s.lock?`<span class="si-lv">${ic('i-schloss')}Lv ${s.lv}</span>`:''}${it.seaName?`<span class="si-jz ${esc(it.sea)}">${esc(it.seaName)}</span>`:''}</div>`+
    `<b class="si-n">${esc(it.name||it.key)}</b>${it.desc?`<small class="si-d">${esc(it.desc)}</small>`:''}`+
    `<span class="si-meta">${it.zeug?`<span class="si-own">Du hast ${it.habe}</span><span class="si-own">Heute noch ${it.max-it.owned}${it.echt?(it.max-it.owned===1?' Werkzeug':' Werkzeuge'):''}</span>`:s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
    `<button type="button" class="btn-g si-b${s.can?'':' off'}" data-a="shopbuy" data-k="${esc(it.key)}" aria-label="${esc((it.name||it.key)+(s.can?' kaufen für '+s.price+' Taler':' – '+(s.why||'nicht verfügbar')))}">${s.lock?ic('i-schloss')+'<span>Lv '+s.lv+'</span>':s.full?`<span>${it.zeug?'Morgen wieder':it.vieh?(s.max?'Kein Platz':'Kein Stall'):it.seaName&&s.own<s.max?'Im '+esc(it.seaName):'Alle da'}</span>`:ic('i-taler')+'<span>'+fmtN(s.price)+'</span>'}</button>`+
@@ -1156,7 +1156,7 @@ const UI=(()=>{
     return`<button type="button" role="tab" aria-selected="${c.cat===st.cat}" class="tab${c.cat===st.cat?' on':''}" data-a="cat" data-c="${esc(c.cat)}">${ic(ci&&symOk(ci)?ci:'i-shop')}<span>${esc(CATS[c.cat]||c.name||c.cat)}</span>${n?`<b class="tb-n">${n}</b>`:''}</button>`}).join('')}</div>`;
   return{...base,body:tabs+`<h3 class="shop-h">${esc(C.name||CATN[C.cat]||'')}</h3><div class="shop-grid">${(C.items||[]).map(it=>shopCard(it,h)).join('')||'<div class="empty">Hier gibt es noch nichts.</div>'}</div>`}};
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
- ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.vieh||it.zeug){const r=G(it.zeug?'buyZeug':'buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
+ ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.weg){closeWin();WEGE.beginn(it.weg);return}if(it.vieh||it.zeug){const r=G(it.zeug?'buyZeug':'buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
  const LVPLAN=[[1,'Felder bestellen, Kotten, Scheune und Auftragsbrett reparieren'],[2,'Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
  WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
@@ -1271,7 +1271,7 @@ const UI=(()=>{
  function editSet(on){on=!!on;if(on===ED.on)return;
   if(on){if((WORLD.area||'hof')!=='hof'){toast('Bauen geht nur auf dem Hof.','i-hammer');return}closeCard();if(WN)closeWin()}
   else{if(ED.P)placeCancel(true);ED.fromShop=false}
-  ED.on=on;body().classList.toggle('edit-mode',on);W('setEdit',on);$('editbar').hidden=!on;toastPlace();for(const m of MKL)m.key='';markerData();ebHint();setTimeout(()=>{zoneRefresh();fitQueue()},30)}
+  ED.on=on;body().classList.toggle('edit-mode',on);W('setEdit',on);$('editbar').hidden=!on;$('eb-wege').hidden=!WEGE.an();toastPlace();for(const m of MKL)m.key='';markerData();ebHint();setTimeout(()=>{zoneRefresh();fitQueue()},30)}
  function ebHint(){const P=ED.P,t=$('eb-title'),h=$('eb-hint');if(!t)return;
   t.textContent=P?(P.mode==='buy'?'Neu: '+P.name:P.name+' verschieben'):'Bearbeiten';
   h.textContent=P?'Zieh die Vorschau oder tipp auf eine freie Stelle.':'Tippe ein Objekt an, um es zu verschieben oder zu drehen.'}
@@ -1520,7 +1520,7 @@ const UI=(()=>{
   // HUD-Bedienung
   $('btn-menu').addEventListener('click',()=>openWin('menu'));if($('btn-gem'))$('btn-gem').addEventListener('click',()=>openWin('gems'));$('btn-cap').addEventListener('click',()=>openWin('lager'));
   leisteInit();admInit();ichStart();hdSetz();$('btn-edit').addEventListener('click',()=>editSet(!ED.on));$('placebar').addEventListener('click',pbClick);
-  $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else editSet(false)});
+  $('editbar').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;if(b.dataset.eb==='shop')openWin('shop');else if(b.dataset.eb==='wege')WEGE.beginn();else editSet(false)});
   $('flags').addEventListener('click',e=>{if(e.target.closest('.flag'))openWin('daily')});
   $('queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(!b)return;if(qlAn()){if($('qliste'))qlZu();else qlBau(true);return}const j=(GAME.queue||[]).find(x=>String(x.uid)===b.dataset.uid);
    if(j){const r=act(()=>G('cancel',j.uid));if(r.ok!==false)toast('Aus der Warteschlange genommen.')}});
@@ -1569,5 +1569,5 @@ const UI=(()=>{
  function liveTimers(){HOFBUCH.takt();if(!WN)return;if(WN.kind==='gross'){const g=G('gross');if(g&&WN.st.s!==g.st)renderWin(false)}for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
  // Nichts offen, nichts in der Hand: Dann darf ein Film anfangen
  const filmFrei=()=>!WN&&!CD&&!DL&&!FS&&!POP.on&&!ED.on&&!ED.P;
- return{filmFrei,icon,boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
+ return{filmFrei,bauen:editSet,icon,boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();

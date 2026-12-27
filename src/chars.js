@@ -537,7 +537,7 @@ function buildGrid(area,G0){const t0=performance.now();
  const segs=segsOf(area);
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const m=j*nx+i;let v=raw[m],near=0;
   if(!v)for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=nx||jj>=nz)continue;if(raw[jj*nx+ii])near=Math.max(near,Math.max(Math.abs(di),Math.abs(dj))<=1?2:1)}
-  blk[m]=v;let onP=false;const x=x0+(i+.5)*cs,z=z0+(j+.5)*cs;for(const s of segs)if(segDist(x,z,s[0],s[1],s[2],s[3])<s[4]){onP=true;break}
+  blk[m]=v;let onP=false;const x=x0+(i+.5)*cs,z=z0+(j+.5)*cs;for(const s of segs)if(segDist(x,z,s[0],s[1],s[2],s[3])<s[4]){onP=true;break}if(area==='hof'){if(onP&&WEGE.auf(x,z))onP=false;else if(!onP&&WEGE.liegt(x,z))onP=true}
   const eng=(near===2?CFG.costTouch:near?CFG.costWall:0)*(onP?.3:1);cost[m]=(onP?CFG.costPath:CFG.costGrass)+eng;costN[m]=(onP?CFG.costPath:CFG.costLeute)+eng}
  if(re){G0.ms=Math.round(performance.now()-t0);G0.n=(G0.n||1)+1;return G0}
  const G={area,x0,z0,nx,nz,cs,raw,blk,cost,costN,g:new Float32Array(N),par:new Int32Array(N),seen:new Uint32Array(N),done:new Uint32Array(N),gen:0,heap:new Int32Array(N*8),hk:new Float32Array(N*8),hn:0,n:1};
