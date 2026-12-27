@@ -34,7 +34,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 
 ## Aufbau
 - `src/` Module als IIFE mit globalen Namen: core, layout, data (alle Werte, Preise, Stufen), story (Geschichte, Einführung `STORY.anfang`), meshes, world (Welt, Gebäude, Boden), hunde (Hunderassen: Form, Farben, Bewegung), chars (Figuren, Tiere), game (Regeln, Spielstand), ui, hagel, gewitter, life (Töne, Funken), models (Paketmodelle), main.
-- `python3 build.py` baut `dist/index.html` und `docs/index.html`. Danach `node --check dist/_module.mjs`.
+- `python3 build.py` baut `dist/index.html` und `docs/index.html`. `docs/index.html` nie aus `dist` kopieren, nur `docs` hat die Hülle fürs Querformat und das App-Symbol. Danach `node --check dist/_module.mjs`.
 - `node test/game_logic.js`, `node test/geschichte.js` und `node test/aufrufe.js` müssen 0 Fehler melden.
 - Nach Änderungen an `src/models.js` die Datei nach `stubs/models.js` kopieren.
 - Three.js 0.170.0 per Importmap von jsdelivr.
