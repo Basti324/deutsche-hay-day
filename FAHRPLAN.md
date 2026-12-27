@@ -263,6 +263,8 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
   8. **Sicherheit je Fund** und Abgleich, wie oft sie stimmt. Auch Gelobtes merken
   9. **Im Bericht die fünf wichtigsten Funde von Jarvis** mit „Stimmt“ und „Stört mich nicht“
   Reihenfolge: 1, dann 7 und 5
+  - **Regel (Bastian, 27.12.): „Trainiere Jarvis weiter wenn du Zeit hast und ich nicht da bin“.** Ist Bastian da, geht Bastian vor und das Training ruht.
+  - **Stand 27.12. abends:** Prüfung mit Note steht (`pruefer/PRUEFUNG.md`), erste echte Note 30 % an Fassung (87). Drei Blicke, Zeitlupe für Hände, Körper und Gesicht und Meldung von Kamerafahrten sind gebaut. Offen: die neue Ansicht beim Laufen und Arbeiten im Spiel, danach die nächste Prüfung an (93).
 - [ ] A111. **Bastians Antworten auf den Bericht (27.12., 13:28 Uhr UTC, 126 Felder). Wird nach der Einführung (94) abgearbeitet, eins nach dem anderen:**
   - **Spiel, Korrekturen:**
     1. **Fischerhütte raus aus dem Shop**, sie gehört automatisch zum Angelsteg: Steg antippen = angeln, Hütte antippen = Fischbuch und Köder, beide werden zusammen ausgebaut, nicht zu eng an die Mühle. („jetzt zum achten mal“)
