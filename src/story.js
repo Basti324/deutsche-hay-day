@@ -713,8 +713,8 @@ const STORY=(()=>{
     haus:[D('Opas Kotten. Hier hat Oma jeden Sonntag Pfannkuchen gemacht.'),
       Object.assign(E('Der Schlüssel passt sofort. Die Tür fällt trotzdem um.'),{tu:'tuer'}),   // dazu spielt TUN.haustuer: erster Satz beim Aufschließen, zweiter, wenn sie liegt
       D('Oh. … Das reparier ich. Glaub ich.','ernst')],
-    beet:[D('Das alte Beet. Da hab ich immer Omas Erdbeeren stibitzt.'),
-      D('Und die Schnecken waren schuld.','lacht')],
+    beet:[D('Das alte Beet. Das sah auch schon mal besser aus.','ernst'),
+       D('Hier hab ich immer Omas Erdbeeren stibitzt. Und die Schnecken waren schuld.','lacht')],
     lager:[D('Die Scheune! Da hab ich mich immer versteckt.','froh'),
       D('Opa hat jedes Mal so getan, als ob er mich nicht findet.')],
     brunnen:[D('Der Brunnen. Opa hat immer gesagt, unten wohnt ein Frosch, der heißt Günter.'),

@@ -63,8 +63,14 @@ open(os.path.join(os.path.dirname(out), '_module.mjs'), 'w', encoding='utf-8').w
 # Webseiten-Fassung (docs/): dieselbe Seite mit App-Angaben für den Startbildschirm (Vollbild, Querformat)
 if os.path.abspath(out) == os.path.join(ROOT, 'dist', 'index.html'):
     web = head.replace('<title>Deutsche Hay Day</title>', '<title>Deutsche Hay Day</title>\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2b1d2e">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Deutsche Hay Day">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<meta name="robots" content="noindex">', 1)
-    # Immer quer: die Hülle läuft vor allem anderen (src/huelle.js)
-    web = web.replace('user-scalable=no">\n', 'user-scalable=no">\n<script>\n' + open(os.path.join(SRC, 'huelle.js'), encoding='utf-8').read() + '</script>\n', 1)
-    os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
-    open(os.path.join(ROOT, 'docs', 'index.html'), 'w', encoding='utf-8').write(web)
+    import hashlib
+    nr = open(os.path.join(SRC, 'version.txt'), encoding='utf-8').read().strip()
+    kenn = hashlib.sha256(web.encode()).hexdigest()[:10]
+    D = os.path.join(ROOT, 'docs'); os.makedirs(D, exist_ok=True)
+    schreib = lambda n, t: open(os.path.join(D, n), 'w', encoding='utf-8').write(t)
+    # Das Spiel. Wer es am Handy ohne Hülle öffnet, landet wieder in der Hülle
+    schreib('spiel.html', web.replace('user-scalable=no">\n', 'user-scalable=no">\n<script>window.__V=["%s","%s"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>\n' % (nr, kenn), 1))
+    # Die kleine Startseite: Hülle fürs Querformat, holt immer die neueste Fassung (src/huelle.js)
+    schreib('index.html', web[:web.index('<link rel="preconnect"')] + '<style>html,body{margin:0;height:100%;background:#2b1d2e}</style>\n</head>\n<body>\n<script>\n' + open(os.path.join(SRC, 'huelle.js'), encoding='utf-8').read() + '</script>\n</body>\n</html>\n')
+    schreib('version.txt', nr + ' ' + kenn + '\n')
 print('gebaut:', out, f'{len(head)//1024} KB', '| Quellen:', ', '.join(used))

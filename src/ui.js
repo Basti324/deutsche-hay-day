@@ -156,7 +156,7 @@ const UI=(()=>{
  // Startauswahl auf dem Ladebild: liefert 'normal' oder 'admin'
  function wahl(){return new Promise(r=>{const w=$('ld-wahl'),l=$('loading');if(!w){r('normal');return}window.__hofWahl=true;
   const n=GAME.peek&&GAME.peek('normal'),pr=GAME.peek&&GAME.peek('probe'),a=GAME.peek&&GAME.peek('admin');if(n)$('lw-n').textContent='Weiterspielen: Level '+n.lv+', '+fmtN(n.coins)+' Taler';if(pr)$('lw-p').textContent='Weiterspielen: Level '+pr.lv+', '+fmtN(pr.coins)+' Taler';if(a&&a.placed)$('lw-a').textContent='Level 30, '+(a.placed===1?'1 Objekt steht':a.placed+' Objekte stehen')+' schon da';
-  w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
+  if(window.__V){const q=document.createElement('small');q.className='ld-v';q.textContent='Version '+window.__V[0];l.appendChild(q)}w.hidden=false;l.classList.add('wahl');w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||w.hidden)return;w.hidden=true;l.classList.remove('wahl');window.__hofWahl=false;r(b.dataset.m)})})}
  // Testhof: kleine Tafel links, das Spiel bleibt dabei sichtbar und bedienbar
  const AZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']],AH=[[7,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23,'Nacht']],AW=[['','Zufall'],['sonne','Sonne'],['wolken','Wolken'],['regen','Regen'],['schnee','Schnee'],['nebel','Nebel'],['wind','Wind'],['hagel','Hagel'],['gewitter','Gewitter']];let admAsk=0,AN=-1;
  const ATN={picken:'Picken',scharren:'Scharren',gucken:'Gucken',putzen:'Putzen',flattern:'Flattern',staubbad:'Staubbad',schuetteln:'Schütteln',grasen:'Grasen',kauen:'Kauen',umsehen:'Umsehen',fliegen:'Fliegen verscheuchen',lecken:'Lecken',muhen:'Muhen',liegen:'Hinlegen',hopsen:'Hopsen',wuehlen:'Wühlen',schnuppern:'Schnuppern',sitzen:'Sitzen',kratzen:'Kratzen',suhlen:'Suhlen',fressen:'Fressen'};
@@ -203,6 +203,11 @@ const UI=(()=>{
   U.ldT=setInterval(()=>{U.ldP+=(93-U.ldP)*.05;setLd(U.ldP)},140);
   U.ldTip=setInterval(()=>{ti=(ti+1)%TIPS.length;if(tt)tt.textContent=TIPS[ti]},4200)}
  function setLd(p){const f=$('ld-fill');if(f)f.style.width=p.toFixed(1)+'%';const t=$('ld-txt');if(t)t.textContent='Der Hof wird geladen … '+Math.round(p)+' %'}
+ /* Neue Fassung online? Wird geprüft, wenn man zur Seite zurückkommt, und sonst alle halbe Stunde. Dann erscheint ein kleiner Hinweis, neu geladen wird erst auf Tippen. window.__V setzt build.py nur in der Online-Fassung */
+ let nvT=0;async function neuPruefen(){if(!window.__V||document.hidden||$('neuv')||Date.now()-nvT<60000)return;nvT=Date.now();try{const a=(await(await fetch('version.txt?t='+nvT,{cache:'no-store'})).text()).trim().split(' ');if(!/^[0-9a-f]{6,16}$/.test(a[1]||'')||a[1]===window.__V[1])return;
+   if(typeof INTRO!=='undefined'&&(INTRO.laeuft||KUECHE.laeuft)){nvT=0;setTimeout(neuPruefen,60000);return}const b=document.createElement('div');b.id='neuv';b.innerHTML='<span>Es gibt eine neue Version vom Spiel.</span><button type="button" class="btn-g">Neu laden</button><button type="button" class="nv-x" aria-label="Später">'+ic('i-kreuz')+'</button>';document.body.appendChild(b);
+   b.querySelector('.btn-g').onclick=()=>{try{GAME.save&&GAME.save()}catch(e){}const W=self!==top?top:self;if(W===top&&self!==top)top.location.reload();else location.replace('./'+location.search.replace(/([?&])(v|quer)=[^&]*/g,'$1').replace(/&{2,}/g,'&').replace(/[?&]+$/,''))};b.querySelector('.nv-x').onclick=()=>b.remove()}catch(e){}}
+ document.addEventListener('visibilitychange',neuPruefen);setInterval(neuPruefen,1800000);
  function hideLoading(){clearInterval(U.ldT);clearInterval(U.ldTip);setLd(100);const l=$('loading');if(!l)return;
   setTimeout(()=>{l.classList.add('out');setTimeout(()=>l.remove(),650)},280)}
  function fatal(text){clearInterval(U.ldT);clearInterval(U.ldTip);const e=$('ld-err'),t=$('ld-errtext');

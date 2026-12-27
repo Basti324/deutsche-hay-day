@@ -34,7 +34,8 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 
 ## Aufbau
 - `src/` Module als IIFE mit globalen Namen: core, layout, data (alle Werte, Preise, Stufen), story (Geschichte, Einführung `STORY.anfang`), meshes, world (Welt, Gebäude, Boden), hunde (Hunderassen: Form, Farben, Bewegung), chars (Figuren, Tiere), game (Regeln, Spielstand), ui, hagel, gewitter, life (Töne, Funken), models (Paketmodelle), main.
-- `python3 build.py` baut `dist/index.html` und `docs/index.html`. `docs/index.html` nie aus `dist` kopieren, nur `docs` hat die Hülle fürs Querformat und das App-Symbol. Danach `node --check dist/_module.mjs`.
+- `python3 build.py` baut `dist/index.html`, `docs/spiel.html` (das Spiel), `docs/index.html` (kleine Startseite mit der Querformat-Hülle, `src/huelle.js`) und `docs/version.txt`. Die Dateien in `docs` nie aus `dist` kopieren. **Vor jeder neuen Fassung `src/version.txt` um eins erhöhen** (Nummer steht auf der Startseite, offene Spiele melden die neue Version). Danach `node --check dist/_module.mjs`.
+- **Flüssig bleiben:** Pflanzen und Unkraut gibt es nur für die aktuelle Jahreszeit (`jahrBau/jahrDa` in `world.js`, die nächste wird am letzten Tag nebenbei gebaut). Die zwei Lampen (`LT.pts`) nie unsichtbar schalten, nur auf Stärke 0, sonst rechnet die Grafikkarte alles neu. Vor einem Film oder einer neuen Ansicht `WORLD.vorab(szene,kamera,fertig)`. Filmfiguren bleiben in `figur.js` gemerkt (`FNETZ`), ihre Netze darum nie verändern.
 - `node test/game_logic.js`, `node test/geschichte.js` und `node test/aufrufe.js` müssen 0 Fehler melden.
 - Nach Änderungen an `src/models.js` die Datei nach `stubs/models.js` kopieren.
 - Three.js 0.170.0 per Importmap von jsdelivr.

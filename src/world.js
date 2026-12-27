@@ -1898,9 +1898,10 @@ diffuseColor.rgb*=col;`);
  function nachLauf(dt){const n=NA.neu;if(!n)return;n.t+=dt;const u=Math.min(1,n.t/1.4),k=u*u*(3-2*u);if(!HI[n.id]||HI[n.id].weg){NA.neu=null;return}hindForm(n.id,u<1?{s:Math.max(.02,k*(1+.12*Math.sin(u*Math.PI)))}:null);if(u>=1)NA.neu=null}
  // Wo gebaut wird, verschwindet kleines Zeug von selbst
  function bauRaum(){for(const id of HNR.slice()){const h=HI[id];if(h.weg||!/unkraut|distel|pfuetze/.test(h.art)&&!h.nach)continue;if(GAME.objects().some(o=>o.movable&&o.area==='hof'&&Math.abs(h.x-o.x)<o.w/2+h.r*.6&&Math.abs(h.z-o.z)<o.d/2+h.r*.6)&&hindWeg(id))GAME.wegMerken(id)}}
+ // Alle Punkte dieser Hindernisse unter den Boden klappen
+ function teileWeg(L,ist){for(const m of L){const g=m.geometry,t=g.userData.teil;if(!t)continue;const P=g.attributes.position.array;let an=false;for(let i=0;i<t.length;i+=3){if(!ist(t[i]))continue;an=true;const s=t[i+1],e=s+t[i+2],x=P[s*3],z=P[s*3+2];for(let k=s;k<e;k++){P[k*3]=x;P[k*3+1]=-3;P[k*3+2]=z}const H=g.userData.halm;if(H)for(let k=0;k<H.length;k+=2)if(H[k]>=s&&H[k]<e){H[k+1]=0;g.userData.weg&&g.userData.weg.delete(k)}}if(an)g.attributes.position.needsUpdate=true}}
  // Wegräumen: Netze einklappen, Weg freigeben, Bäume und Seen aus der Karte nehmen
- function hindWeg(id){const h=HI[id],D=A.hof;if(!h||h.weg)return false;h.weg=1;HWEG.add(id);const L=[...D.fest,...Object.values(D.jahrM).flat()];
-  for(const m of L){const g=m.geometry,t=g.userData.teil;if(!t)continue;const P=g.attributes.position.array;let an=false;for(let i=0;i<t.length;i+=3){if(t[i]!==h.nr)continue;an=true;const s=t[i+1],e=s+t[i+2],x=P[s*3],z=P[s*3+2];for(let k=s;k<e;k++){P[k*3]=x;P[k*3+1]=-3;P[k*3+2]=z}const H=g.userData.halm;if(H)for(let k=0;k<H.length;k+=2)if(H[k]>=s&&H[k]<e){H[k+1]=0;g.userData.weg&&g.userData.weg.delete(k)}}if(an)g.attributes.position.needsUpdate=true}
+ function hindWeg(id){const h=HI[id],D=A.hof;if(!h||h.weg)return false;h.weg=1;HWEG.add(id);teileWeg([...D.fest,...Object.values(D.jahrM).flat()],n=>n===h.nr);
   D.blk=D.blk.filter(b=>b.hi!==id);for(const p of D.pfuetzen||[])if(p.hi===id)p.weg=1;if(/pfuetze|see|tuempel/.test(h.art))D.grundV=(D.grundV|0)+1;if(/^baum/.test(h.art))D.packTrees=D.packTrees.filter(p=>Math.abs(p.x-h.x)>.01||Math.abs(p.z-h.z)>.01);if(/^baum|hecke/.test(h.art))CORE.emit('baum:weg',{area:'hof',x:h.x,z:h.z});
   if(h.art==='see'){const i=LAYOUT.ponds.findIndex(p=>p.x===h.x&&p.z===h.z&&p.wild);if(i>=0)LAYOUT.ponds.splice(i,1);for(const m of D.grp.children.slice())if(m.name==='teich'&&m.position.x===h.x&&m.position.z===h.z){D.grp.remove(m);m.geometry.dispose()}
    const g=D.ground.geometry,p=g.attributes.position;for(let i=0;i<p.count;i++)if(Math.hypot(p.getX(i)-h.x,p.getZ(i)-h.z)<h.r+3)p.setY(i,hoehe('hof',p.getX(i),p.getZ(i))-depth('hof',p.getX(i),p.getZ(i)));p.needsUpdate=true;g.computeVertexNormals()}
@@ -2754,6 +2755,21 @@ diffuseColor.rgb*=col;`);
    m.castShadow=!!cast;m.receiveShadow=true;m.name=name+'-'+k;m.computeBoundingSphere();D.grp.add(m);out.push(m)}return out}
  function finishMesh(D,B,mat,cast,name){const by=new Map(),out=[];for(const g of B.list){g.computeBoundingBox();g.boundingBox.getCenter(_V);const k=tileOf(D.name,_V.x,_V.z);(by.get(k)||by.set(k,[]).get(k)).push(g)}
   for(const[k,L]of by){const g=verschmelze(L);L.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat);m.castShadow=cast;m.receiveShadow=true;m.name=name+'-'+k;D.grp.add(m);out.push(m)}B.list=[];return out}
+ // Wie finishMesh, aber eine Kachel je Schritt. Neue Teile sind erst zu sehen, wenn ihre Jahreszeit dran ist
+ function*meshBau(D,B,mat,cast,name){const by=new Map(),out=[];for(const g of B.list){g.computeBoundingBox();g.boundingBox.getCenter(_V);const k=tileOf(D.name,_V.x,_V.z);(by.get(k)||by.set(k,[]).get(k)).push(g)}B.list=[];
+  for(const[k,L]of by){yield;const g=verschmelze(L);L.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat);m.castShadow=cast;m.receiveShadow=true;m.name=name+'-'+k;m.visible=false;D.grp.add(m);out.push(m)}return out}
+ /* ---------- JAHRESZEITEN BEI BEDARF (27.12.2026) ----------
+    Früher lagen alle vier Jahreszeiten von Hof, Wald und Dorf gleichzeitig im Speicher (fast 1 GB). Jetzt nur die, die man sieht. Am letzten Tag einer Jahreszeit
+    entsteht die nächste nebenbei in kleinen Schritten, die alte fliegt danach raus. Zufall und Kennzahlen der Bauteile werden gesichert, damit alles jedes Mal gleich aussieht. */
+ const JZ={da:[],lauf:null};
+ function*jahrBau(q){for(const a of AREAS){const D=A[a];if(!D||!D.jahrM)continue;yield*D.blumenBau(q);const jb=new Bd();for(const fn of D.jahrL||[]){fn(jb);yield}D.jahrM[q]=yield*meshBau(D,jb,W.mats.world,true,'jahr-'+q+'-'+a);
+   // Was während des Bauens weggeräumt wurde, bleibt weg
+   if(a==='hof'&&HWEG.size)teileWeg(D.jahrM[q],n=>HWEG.has(HNR[n]))}}
+ // ms = so lange darf ein Schwung dauern; ohne Angabe wird alles sofort fertig
+ function jahrDa(q,ms){if(JZ.da.includes(q))return true;if(!JZ.lauf||JZ.lauf.q!==q){if(JZ.lauf)jahrWeg(JZ.lauf.q);JZ.lauf={q,g:jahrBau(q),n:11,ag:0}}const L=JZ.lauf,s0=SEA,n0=seedN,a0=agN,t0=performance.now();let fertig=false;SEA=q;seedN=L.n;agN=L.ag;
+  try{do fertig=L.g.next().done;while(!fertig&&(ms==null||performance.now()-t0<ms))}finally{L.n=seedN;L.ag=agN;SEA=s0;seedN=n0;agN=a0}
+  if(fertig){JZ.lauf=null;JZ.da.push(q)}return fertig}
+ function jahrWeg(q){for(const a of AREAS){const D=A[a];if(!D)continue;for(const X of[D.jahrM,D.flowS]){for(const m of X&&X[q]||[]){D.grp.remove(m);m.geometry.dispose()}if(X)delete X[q]}for(const m of D.grp.children.filter(m=>m.isMesh&&(m.name.startsWith('jahr-'+q+'-')||m.name.startsWith('blumen-'+q+'-')))){D.grp.remove(m);m.geometry.dispose()}if(FLUG[a]&&FLUG[a].bl)delete FLUG[a].bl[q]}JZ.da=JZ.da.filter(k=>k!==q)}
  function geoPost(){const B=new Bd();B.box(.15,1,.15,C.wd2,0,0,0,0,1.1,.03);B.orb(.09,C.wd2,0,1,0,1,.55,1,1.1,6);return B.geo()}
  function geoPicket(){const B=new Bd();B.box(.08,.82,.035,C.wd,0,0,0,0,[1.15,1.05,.9]);B.g(new THREE.ConeGeometry(.057,.14,4,1,true),C.wd,0,.89,0,0,Math.PI/4,0,1,1,.45,[1.15,1.05,.9]);return B.geo()}
  const TREE_GEO={};
@@ -2792,14 +2808,15 @@ diffuseColor.rgb*=col;`);
    for(const p of D.posts)put(D.base,G.post,{x:p.x,z:p.z,ry:p.ry,s:1},p.h);for(const p of D.pickets)put(D.base,G.picket,p);for(const[i,p]of(D.bachS||[]).entries())put(D.base,G.fels[(i*3+1)%5],{x:p.x,y:p.y,z:p.z,s:p.s,ry:i*2.1});D.stones.forEach((p,j)=>p.weg||hiTeil(put(D.base,(p.y<0?G.fels:G.felsG)[(j>=(D.stAb??1e9)?j+12:j)%5],{x:p.x,y:p.y,z:p.z,s:p.s*(p.y<0?.95:1.05),ry:(j>=(D.stAb??1e9)?j+12:j)*2.4}),p.nr));
    D.flowS={};{const wo=[];if(a==='wald'||a==='hof')for(const k of['fichte','kiefer','eiche'])T[k].forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*9.7+p.z*4.1)*811.3)%1;if(h<(a==='wald'?.42:p.z<-30?.35:.05)){const x=p.x+Math.cos(h*40)*1.5,z=p.z+Math.sin(h*40)*1.5;if(pathDist(a,x,z)>.7&&free(a,x,z,.2))wo.push({x,z,s:.95+h*.7,ry:h*50})}});
     const b0=LAYOUT.areas[a].bounds,inn=p=>p.x>b0[0]-26&&p.x<b0[1]+26&&p.z>b0[2]-26&&p.z<b0[3]+26;
-    for(const q of['fruehling','sommer','herbst','winter']){SEA=q;const fw=new Bd(),TG={},tg=(art,v)=>TG[art+v]||(TG[art+v]=tuff(art,v));for(const p of wo)if(inn(p))put(fw,tg('farn',1),p);
-     for(const p of D.flowerPts){const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];const g=tg(art,1+Math.floor(h2*97)%2);put(fw,g,{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5});bluete(D,q,g,p,h2*40,.95+h2*.5)}
-     if(a==='wald')FORST.stauden(fw);
-     D.flowS[q]=finishMesh(D,fw,M.plant,false,'blumen-'+q+'-'+a);for(const k in TG)TG[k].dispose()}SEA='sommer'}
+    // Blumen einer Jahreszeit: Schritt für Schritt (jedes yield ist eine Pause), damit im Spiel nichts stockt
+    D.blumenBau=function*(q){if(D.blu)delete D.blu[q];const fw=new Bd(),TG={},tg=(art,v)=>TG[art+v]||(TG[art+v]=tuff(art,v));let n=0;for(const p of wo)if(inn(p)){put(fw,tg('farn',1),p);if(!(++n%40))yield}
+     for(const p of D.flowerPts){if(!(++n%40))yield;const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];const g=tg(art,1+Math.floor(h2*97)%2);put(fw,g,{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5});bluete(D,q,g,p,h2*40,.95+h2*.5)}
+     if(a==='wald'){yield;FORST.stauden(fw)}
+     D.flowS[q]=yield*meshBau(D,fw,M.plant,false,'blumen-'+q+'-'+a);for(const k in TG)TG[k].dispose()}}
    umland(a);for(const p of T.fichteF)D.fernB.push({x:p.x,z:p.z,y:0,s:p.s*.95,k:rnd()<.5?'fichte':'fichte1'});D.fernB.sort((p,q)=>q.z-p.z);
    D.fest=finishMesh(D,D.base,M.world,true,'bauten-'+a);finishMesh(D,D.soft,M.tree,true,'gehoelz-'+a);D.fest.push(...finishMesh(D,D.plant,M.plant,false,'stauden-'+a));
    D.crownMesh=finishMesh(D,D.crownB,M.crownOrch,true,'obstkronen-'+a);D.crS=finishMesh(D,crS,M.crown,true,'kronen-'+a);D.crWm=finishMesh(D,crW,M.crown,true,'winterkronen-'+a);
-   D.jahrM={};if(D.jahrL){for(const q of['fruehling','sommer','herbst','winter']){SEA=q;const jb=new Bd();for(const fn of D.jahrL)fn(jb);D.jahrM[q]=finishMesh(D,jb,M.world,true,'jahr-'+q+'-'+a)||[]}SEA='sommer'}
+   D.jahrM={};
    if(D.signs.length){const sm=new THREE.Mesh(mergeGeometries(D.signs),M.sign);D.signs.forEach(g=>g.dispose());sm.name='schilder-'+a;D.grp.add(sm)}
    buildTufts(a);buildGround(a);
    }
@@ -2879,7 +2896,8 @@ diffuseColor.rgb*=col;`);
   LT.sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),m);LT.sky.renderOrder=-100;LT.sky.frustumCulled=false;W.scene.add(LT.sky)}
  function setupLights(){const sc=W.scene;setupSky();LT.hemi=new THREE.HemisphereLight(0xdde9f6,0x7f9a5c,1.3);sc.add(LT.hemi);
   const s=LT.sun=new THREE.DirectionalLight(0xfff0da,2.3);s.castShadow=true;s.shadow.bias=-.0004;s.shadow.normalBias=.045;s.shadow.camera.near=1;s.shadow.camera.far=420;sc.add(s,s.target);
-  LT.pts=[0,1].map(()=>{const p=new THREE.PointLight(0xffb060,0,13,1.6);p.visible=false;sc.add(p);return p});
+  // Beide Lampen sind immer da, tagsüber mit Stärke 0: Käme eine erst abends oder im Film dazu, müsste die Grafikkarte jedes Material neu übersetzen, und das Spiel stünde kurz still
+  LT.pts=[0,1].map(()=>{const p=new THREE.PointLight(0xffb060,0,13,1.6);sc.add(p);return p});
   // Glut im Backhaus (Billboard, additiv)
   LT.emberMat=W.mats.glow.clone();LT.emberMat.color.set(0xff6a20);LT.ember=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),LT.emberMat);LT.ember.renderOrder=4;LT.ember.frustumCulled=false;A.hof.grp.add(LT.ember);
   LT.ember.visible=false;
@@ -2891,6 +2909,7 @@ diffuseColor.rgb*=col;`);
  function applySeason(s,instant){const S=SEASON[s]||SEASON.sommer;ENV.season=s;ENV.snowT=s==='winter'?1:0;if(instant)ENV.snow=ENV.snowT;
   GU.g1.value.set(S.g1);GU.g2.value.set(S.g2);GU.p1.value.set(0xdcc28e);GU.p2.value.set(0xc6a26a);GU.d1.value.set(0x8a6a48);GU.bank.value.set(0x6a5642);GU.wiese.value.set(s==='fruehling'?1:s==='sommer'?.75:s==='herbst'?.12:0,s==='herbst'?1:0);
   W.mats.grass.color.setRGB(...S.tuft);W.mats.crown.color.setRGB(1,1,1);
+  jahrDa(s);for(const k of JZ.da.slice())if(k!==s)jahrWeg(k);
   const win=s==='winter';for(const a of AREAS){const D=A[a];if(D.karte)D.karte.jahr(SEASON[s]?s:'sommer');for(const q in D.jahrM||{})for(const m of D.jahrM[q])m.visible=q===s;for(const m of D.crS||[])m.visible=!win;for(const m of D.crWm||[])m.visible=win;for(const m of D.crownMesh||[])m.visible=!win;for(const q in D.flowS||{})for(const m of D.flowS[q])m.visible=q===s}
   const cu=W.mats.crown.userData.U;cu.uAut.value=s==='herbst'?1:0;AUT.slice(0,4).forEach((c,i)=>GU.autC.value[i].copy(c));
   W.mats.crown.color.copy(s==='winter'?WINT:s==='fruehling'?SPRG:_C.setRGB(1,1,1));
@@ -2945,7 +2964,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
    u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
-  GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=Q.lvl!=='niedrig'&&night>(LT.pts[0].visible?.03:.08);for(const p of LT.pts){if(p.visible!==pon)p.visible=pon;p.intensity=night*5.5}
+  GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=LT.pon=Q.lvl!=='niedrig'&&night>(LT.pon?.03:.08);for(const p of LT.pts)p.intensity=pon?night*5.5:0;
   {const w=GEWITTER.staerke()*(1-night),bl=GEWITTER.hell();if(w>.01)H.color.lerp(COL.tmp.set(0x8794c4),.8*w);const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=W.licht=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g)*(1-.36*w)*(1+(.75+.5*night)*bl);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
   // Wasser und Wetter
   const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
@@ -3246,7 +3265,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* ---------- SCHLEIFE ---------- */
  let grasT=0,dynT=0,dynDirty=true,objDirty=false,lastSun=new THREE.Vector3();
  function update(dt,t,idle){Q.idle=!!idle;t=t||CORE.time();W.uTime.value+=dt;W.mats.water.uniforms.uTime.value=W.uTime.value;W.mats.weather.uniforms.uTime.value=W.uTime.value;
-  camStep(dt);applyTime(t,dt);nebelTakt();sonneWandert();stepShadow();
+  camStep(dt);applyTime(t,dt);if(!W.filmBild&&t.h>9){const n=CORE.seasonOf(t.dayIndex+1);if(n!==ENV.season)jahrDa(n,3)}nebelTakt();sonneWandert();stepShadow();
   const nowMs=performance.now(),rd=nowMs-objCheckT>1000;if(rd)checkInvest();if(rd||objDirty){objCheckT=nowMs;objDirty=false;syncObjects(false)}else gwSchritt();stepBau(dt,rd);
   if(nowMs<FBis&&nowMs-dynT>15){dynT=nowMs;syncDyn();if(nowMs-(W.fbS||0)>180){W.fbS=nowMs;W.shDirty=true}}else if(dynDirty||nowMs-dynT>1000){dynT=nowMs;dynDirty=false;checkDyn(false)}if(rd&&ENV.night>.05)placePointLights();
   // Büschel und Blumen nur dort zeichnen, wo man sie erkennt
@@ -3267,6 +3286,11 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function filmZiel(){const c=W.camera,f=W.scene.fog;placeCam();W.fg=[f.near,f.far];return{p:c.position.toArray(),q:[CAM.cx,0,CAM.cz],fov:FOV}}
  /* Die Landstraße ist im Film breiter als im Spiel: Solange rückt die Randhecke zurück, und auf dem Asphalt wächst kein Gras */
  function filmStrasse(an){const D=A.hof;if(!D||!!W.filmStr===!!an)return;W.filmStr=an?[]:null;if(an)D.grp.traverse(m=>{if(!m.isInstancedMesh||/^gras/.test(m.name))return;const a=m.instanceMatrix.array;let L=null;for(let i=0;i<m.count;i++){const z=a[i*16+14];if(z>39.3&&z<39.8){(L=L||{m,a:a.slice()});a[i*16+14]=38.5+(z-39.5)*.5;for(const k of[0,1,2,4,5,6,8,9,10])a[i*16+k]*=.62}}if(L){m.instanceMatrix.needsUpdate=true;W.filmHk=W.filmHk||[];W.filmHk.push(L)}});else{for(const L of W.filmHk||[]){L.m.instanceMatrix.array.set(L.a);L.m.instanceMatrix.needsUpdate=true}W.filmHk=null}buildTufts('hof');W.shDirty=true}
+ /* Material-Programme vorab und nebenher übersetzen lassen (27.12.2026): Das Spiel läuft dabei weiter, statt beim ersten Bild stillzustehen. fertig() kommt spätestens nach 4 Sekunden */
+ function vorab(sc,cam,fertig){const r=W.renderer,t0=performance.now(),alt=r&&r.getRenderTarget();if(!r){fertig&&fertig();return}let M=new Set();
+  try{if(POST.comp&&QS[Q.lvl].post)r.setRenderTarget(POST.comp.renderTarget1);M=r.compile(sc||W.scene,cam||W.camera)}catch(e){console.warn('Vorab',e)}r.setRenderTarget(alt);
+  // Selbst nachsehen statt compileAsync: Das stolpert über Materialien, die inzwischen wieder weg sind (Film abgebrochen)
+  const geht=!!r.extensions.get('KHR_parallel_shader_compile'),nach=()=>{if(geht)for(const m of M){const p=r.properties.get(m).currentProgram;if(!p||p.isReady())M.delete(m)}if(!geht||!M.size||performance.now()-t0>4000)fertig&&fertig();else setTimeout(nach,16)};setTimeout(nach,geht?16:0)}
  function film(f){if(!f)filmStrasse(false);W.filmBild=f;if(A.hof.muehle)A.hof.muehle.visible=!f;if(f)return;W.filmSonne=null;W.filmNah=0;W.filmFest=null;W.filmTief=0;const c=W.camera;W.renderer.toneMapping=THREE.ACESFilmicToneMapping;W.renderer.toneMappingExposure=W.licht||1.02;if(LT.pts)for(const p of LT.pts){p.color.set(0xffb060);p.distance=13;p.intensity=0}placePointLights();c.fov=FOV;c.near=1;applyOffset();c.updateProjectionMatrix();placeCam();fitShadow(true);W.shDirty=true}
  function showArea(a,x,z){if(!A[a])return;W.area=a;for(const k of AREAS)A[k].grp.visible=k===a;const c=LAYOUT.areas[a].cam;
   CAM.tx=CAM.cx=x??c[0];CAM.tz=CAM.cz=z??c[1];CAM.vx=CAM.vz=0;clampT();CAM.cx=CAM.tx;CAM.cz=CAM.tz;CAM.cd=CAM.td;
@@ -3274,6 +3298,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function focus(x,z){CAM.tx=x;CAM.tz=z;CAM.vx=CAM.vz=0;clampT()}
  function init(cv){const r=W.renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
   r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
+  r.debug.checkShaderErrors=/^(127\.|localhost)/.test(location.hostname);   // online ohne Fehlerabfrage: Die wartet sonst bei jedem neuen Material auf die Grafikkarte
   r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.info.autoReset=false;
   {const sm=r.shadowMap,orig=sm.render.bind(sm);sm.render=(l,sc,cam)=>{const run=sm.enabled&&(sm.autoUpdate||sm.needsUpdate);if(run){PS.c0=r.info.render.calls;PS.t0=r.info.render.triangles}orig(l,sc,cam);if(run){PS.c1=r.info.render.calls;PS.t1=r.info.render.triangles}}}
   const sc=W.scene=new THREE.Scene();sc.background=new THREE.Color(0xcfe0e6);sc.fog=new THREE.Fog(0xcfe0e6,80,200);W.camera=new THREE.PerspectiveCamera(FOV,1,1,1100);
@@ -3307,4 +3332,4 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const pfuetzeBei=(a,x,z,r=.3)=>(A[a].pfuetzen||[]).some(p=>!p.weg&&Math.hypot(x-p.x,z-p.z)<p.r+r);
  return Object.assign(W,{malen,nass,wegNeu,lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
-  tuerStell,tuerOrt,schaustuecke,clipMat:mkClipMat,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
+  tuerStell,tuerOrt,schaustuecke,clipMat:mkClipMat,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,vorab,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects,JZ,jahrDa}})})();
