@@ -707,6 +707,7 @@ Regel vom 23.12.: Neues kommt erst in den Testhof. Nach Bastians Abnahme vollst�
 - 24.12.2026 (47): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (48): 6,22 MB (unter 1 KB mehr)
 - 24.12.2026 (49): 6,22 MB (unter 1 KB mehr)
+- 27.12.2026 (88): @@MB@@ MB (@@PLUS@@ mehr)
 - 26.12.2026 (87): 7,19 MB (13 KB mehr)
 - 26.12.2026 (86): 7,18 MB (2 KB mehr)
 - 26.12.2026 (85): 7,18 MB (weniger als 1 KB mehr)
@@ -765,6 +766,7 @@ Immer nach passenden Paketen Ausschau halten, gern kostenlos, bezahlte vorschlag
 - 22.12. nachts (5): Klickfläche, gelber Ring und Symbol vom Auftragsbrett passen sich jeder Stufe an, auch Dach, Briefkasten und Blumenkübel lassen sich antippen.
 - 22.12. nachts (6): Am PC dreht Strg + Mausrad den Blick, mit Umschalt dazu kippt er (steht auch im Menü unter „So geht’s“).
 - 23.12. (12): **5,29 MB** (+0,03 MB). Beide Versionen: Tippen trifft das, was man sieht (vorher verdeckten Personen alles hinter und unter sich), Warteschlange höchstens 5, Gebäude wachsen beim Bauen nicht mehr langsam hoch, es bleibt beim Gerüst; am Ende eine Sternenwolke. Testhof: Hunde ohne heraushängende Zunge, „Sofort fertig“ blieb bei angehaltener Uhr bei 1 Sekunde stehen (behoben, der Knopf zeigt jetzt „Uhr steht“), Wasserflitsche, Holzhammer, Eimer füllt sich, neue Bewegungen beim Säen, Wachsen und Ernten, schönere Gegenstände. Moos auf den Dächern und Steine im Fluss sind für Bastian „okay“ (23.12.).
+- 27.12. (88): **@@MB@@ MB** (@@PLUS@@ mehr). **Einführung, große Runde:** alle 16 Punkte aus A102, von zwei Agenten geprüft (einer sieht jedes Bild streng durch, einer spielt alles). **Testhof und Probe:** Hausrezept als eigene Küche mit Animation (`src/kueche.js`), Film mit dem Brett am Wehr, Tafel am letzten Tag und vier Filme zum Jahreszeitenwechsel (`src/jahr.js`). **Alle Versionen, behobene Fehler:** Wurden zwei Bauten im selben Moment fertig, blieb das Spiel hängen. Auf der Grafikstufe „Niedrig“ stand die Sonne den ganzen Tag still, die Figuren waren dunkel. Baustaub dichter bei breiten Gebäuden, Lider beim Blinzeln mit Bogen.
 - 26.12. (87): **7,19 MB** (13 KB mehr). **Einführung, neun Punkte von Bastian:** Blick aufs Haus vor der Haustür, Heinz-Szene neu gestellt (ohne zweiten Heinz, ohne Weg durch die Karre), Gespräch neu („vererbt“, bunte Hühner, Hilfe im Dorf), ruhige Kamera in Gesprächen, Heinz weicht aus statt ins Haus geschoben zu werden, neuer Film „Zusammen bauen“.
 - 26.12. (86): **7,18 MB** (2 KB mehr). **Einführung:** Beim Pfeil zeigt die Kamera Figur und Haus zusammen, nach dem Antippen geht sie wieder nah heran und mit.
 - 26.12. (85): **7,18 MB** (weniger als 1 KB mehr). **Alle Versionen:** Man kann fast doppelt so weit rauszoomen und sieht den ganzen Hof auf einmal.
