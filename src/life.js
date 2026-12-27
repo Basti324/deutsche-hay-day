@@ -159,7 +159,7 @@ const LIFE=(()=>{
  function hideBird(k){hide(MVb,k);hide(MVw,k*2);hide(MVw,k*2+1);hide(MSh,k)}
  function update(dt,t){if(!ready){init();if(!ready)return}for(const m of[MB,MVb,MVw,MSh,MP,MG,MT])m.visible=L.on;if(!L.on){WORLD.cloudShade&&WORLD.cloudShade(null);snd(dt,t);fx(dt);return}
   T+=dt;if(WORLD.area!==area){area=WORLD.area;respawn();bird.t=rnd(3,8)}
-  if(WORLD.filmBild)nachF=14;else if(nachF>0)nachF-=dt;nahR=WORLD.filmBild?9:WORLD.nahAb?WORLD.nahAb():0;const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=WORLD.filmBild?'sonne':CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
+  if(WORLD.filmBild)nachF=14;else if(nachF>0)nachF-=dt;nahR=WORLD.filmBild?9:WORLD.filmt&&WORLD.filmt()?6:WORLD.nahAb?WORLD.nahAb():0;const c=center();sicht(c);const lit=CORE.clamp(t.light,0,1),day=lit>.45,night=t.isNight,wet=WORLD.filmBild?'sonne':CORE.weather(t.dayIndex,t.h),rain=wet==='regen'||wet==='gewitter'||wet==='schnee'||wet==='hagel',kd=.45+.55*lit;
   const windy=wet==='wind';HAGEL.update(dt,wet==='hagel',c,SI);GEWITTER.update(dt,wet==='gewitter',c,SI);HAGEL.schirme(dt,HAGEL.an());L.hail=HAGEL.staerke()>.25;L.windy=windy;const nebel=wet==='nebel';   // im Nebel fliegt niemand
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
