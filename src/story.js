@@ -12,7 +12,7 @@ const STORY=(()=>{
  const H=say('heinz'),A=say('aenne'),J=say('jupp'),M=say('marlies'),B=say('alfons'),D=say('du'),E=say('erzaehler'),G=say('gisela'),L=say('ludger');
 
  // ---------- Sprecher ----------
- const who={heinz:'Heinz',aenne:'Martina',jupp:'Willi',marlies:'Sabine',alfons:'Werner',du:'Du',erzaehler:'',gisela:'Renate',ludger:'Jürgen'};
+ const who={heinz:'Heinz',aenne:'Martina',jupp:'Willi',marlies:'Sabine',alfons:'Werner',du:'Du',erzaehler:'',gisela:'Renate',ludger:'Jürgen',geselle:'Benno'};
 
  // ---------- Kapitel ----------
  const chapters=[
@@ -699,7 +699,7 @@ const STORY=(()=>{
     gib = Material, das Heinz mitbringt; mind = wird nur aufgefüllt, wenn etwas fehlt; reward = Geschenk; ziel = wann der Schritt geschafft ist; darf = erlaubte Handgriffe (Art:Aktion);
     film = kleine Filmszene davor (Buch in intro.js); pfeil = worauf der Pfeil zeigt; hilfe = Hinweis, wenn man etwas anderes antippt.
     kosten = Preis und Erfahrung während der Einführung. Den Lohn der Zimmerleute zahlt hier Heinz, deshalb keine Taler. */
- const Z=(text,mood)=>({who:'zimmerer',text,mood});
+ const Z=(text,mood)=>({who:'zimmerer',text,mood}),BE=(text,mood)=>({who:'geselle',text,mood});
  const anfang={start:{taler:0,energie:25,inv:{}},
   kosten:{haus:{taler:0,items:{holz:6},xp:1,time:18},beet:{taler:0,items:{holz:2},xp:0,time:8},lager:{taler:0,items:{holz:4},xp:1,time:20},brett:{taler:0,items:{holz:2},xp:0,time:12},brunnen:{taler:12,items:{stein:5,holz:4},xp:2,time:24}},
   auftrag:{from:'aenne',items:{weizen:3},taler:16},   // fester Lohn, damit Heinz ihn beim Namen nennen kann
@@ -717,7 +717,7 @@ const STORY=(()=>{
        D('Hier hab ich immer Omas Erdbeeren stibitzt. Und die Schnecken waren schuld.','lacht')],
     lager:[D('Die Scheune! Da hab ich mich immer versteckt.','froh'),
       D('Opa hat jedes Mal so getan, als ob er mich nicht findet.')],
-    brunnen:[D('Der Brunnen. Opa hat immer gesagt, unten wohnt ein Frosch, der heißt Günter.'),
+    brunnen:[D('Der Brunnen. Opa hat immer gesagt, da unten wohnt ein Frosch. Günter heißt der, und er passt aufs Wasser auf.'),
       E('Aus der Tiefe kommt ein leises Quak.')]},
    darf:[],pfeil:'guck',aufgabe:'Sieh dich um: Tipp drei Dinge auf dem Hof an',hilfe:'Sieh dich erst mal um. Der Pfeil zeigt dir etwas von früher.'},
   // Neu am 26.12.2026 (Bastian: „eher über vererbt“, „Komische Geschichte mit dem Tracker und dem eis“, „hier hilft man sich immer gegenseitig im Dorf“). Alles ein Gespräch, damit die Kamera ruhig bleibt
@@ -730,13 +730,18 @@ const STORY=(()=>{
     // Bastian am 27.12.2026: warum die Figur hier ist, ob Heinz und Opa noch Kontakt haben, und erst sagt die Figur, was sie vorhat, dann bietet Heinz Hilfe an
     D('Nein, nein! Opa geht es gut, er wohnt mit Oma an der Nordsee. Ich wollte mir nur mal ansehen, wie es dem Hof geht.','froh'),
     H('Gott sei Dank! Ich bin der Heinz von nebenan. Dein Opa und ich, wir waren vierzig Jahre die besten Freunde.','froh'),
-    D('Waren? Habt ihr euch gestritten?'),
+    // Bastian am 27.12.2026: „Mit wievielen Jahren und warum ist man selber überhaupt dahin weggezogen und erinnern wir uns noch an Heinz und ein paar Leute aus den Dorf?“
+    D('Moment … Heinz? Der Heinz mit der Schubkarre? Da bin ich mal drin eingeschlafen!','froh'),
+    H('Dat warst du? Dat halbe Dorf hat dich gesucht! Ich hab dich samt Karre nach Hause geschoben, und du hast weitergeschnarcht.','lacht'),
+    D('Bis ich sieben war, hab ich hier gewohnt. Dann hat Mama Arbeit in der Stadt gefunden, und wir sind weggezogen.','ernst'),
+    H('Dat weiß ich noch. Du hast am Tor gestanden und wolltest nich ins Auto. Mensch, wat bist du groß geworden!'),
+    D('An ein paar Leute erinnere ich mich noch. An dich. Und an die Bäckerin, bei der gab es immer Streuselkuchen.','froh'),
+    H('Die Martina! Die is noch da. Die wird Augen machen.','lacht'),
+    D('Und Opa? Ihr wart Freunde? Habt ihr euch gestritten?'),
     H('Nie! Aber dann war er weg. Erst haben wir jeden Sonntag telefoniert, dann nur noch zu Weihnachten, und irgendwann gar nich mehr. Wie dat so geht.','ernst'),
     D('Ich hab seine Nummer. Ruf ihn doch an, da freut er sich bestimmt!','froh'),
-    H('Dat mach ich. Heute Abend noch! … Moment ma. Dann bist du dat Kind, dat bei mir in der Schubkarre eingeschlafen is! Dat halbe Dorf hat dich gesucht.','lacht'),
-    D('Da lag frisches Heu drin. Das war so gemütlich.'),
-    H('Ich hab dich samt Karre nach Hause geschoben, und du hast weitergeschnarcht. Mensch, wat bist du groß geworden!','lacht'),
-    D('Damals war hier alles heil. Und jetzt fällt mir fast die Scheune auf den Kopf.','traurig'),
+    H('Dat mach ich. Heute Abend noch!','froh'),
+    D('Früher war hier alles heil. Und jetzt fällt mir fast die Scheune auf den Kopf.','traurig'),
     D('Eigentlich wollte ich nur übers Wochenende gucken. Aber so kann ich Opas Hof nicht zurücklassen. Wenigstens der Kotten soll wieder dicht sein.','ernst'),
     H('Dat is ’n Wort! Dann pack ich mit an. Hier im Dorf hilft man sich gegenseitig.','froh'),
     D('Wirklich? Danke, Heinz! Ich hab nämlich noch nie ein Dach repariert.','froh'),
@@ -765,23 +770,28 @@ const STORY=(()=>{
     D('Das macht ja richtig Spaß. Ein bisschen jedenfalls.','lacht'),
     H('Und getz die Scheune. Da regnet et rein, und dein Weizen muss bald irgendwo hin.','ernst'),
     H('Meine Balken sind alle. Aber im Geisterholz liegt genug: Folg dem Wegweiser und hack zwei Stapel. Hier, meine Axt leih ich dir.'),
+    H('Und leg dat Holz auf meine Karre. In der Scheune wird et ja nass, solang dat Dach hin is.'),
     H('Dat kostet Kraft. Wie viel du noch hast, siehst du oben links am Blitz.')],
    ziel:{ort:'wald'},darf:['weg:hof-wald:reisen'],pfeil:'weg:hof-wald',aufgabe:'Folg dem Wegweiser ins Geisterholz',hilfe:'Oben am Wegweiser geht es ins Geisterholz.'},
   // Erst einmal alles zeigen (Film „wald“), dann hacken
   {id:'holz',uhr:11.8,film:'wald',ziel:{hab:{holz:6}},darf:['weg:hof-wald:reisen','holz:ernten'],pfeil:'holz',aufgabe:'Hack zwei Stapel Holz im Geisterholz',hilfe:'Erst brauchen wir zwei Stapel Holz aus dem Geisterholz.'},
   {id:'heim',uhr:12.75,ziel:{ort:'hof'},darf:['weg:wald-hof:reisen'],pfeil:'weg:wald-hof',aufgabe:'Bring das Holz zurück zum Hof',hilfe:'Das reicht! Der Wegweiser bringt dich zurück zum Hof.'},
   {id:'scheune',uhr:13,hin:'lager',lines:[
-    H('Guter Stapel! Die Axt nehm ich wieder mit. Und ich hab dir auch noch ’n Arm voll gehackt, den Rest legst du dir weg.','froh'),
+    H('Guter Stapel! Die Axt nehm ich wieder mit. Und ich hab dir auch noch ’n Arm voll dazugelegt.','froh'),
     H('Kotten und Beet, dat ging zu zweit. Aber die Scheune is ’ne Nummer zu groß für uns, da müssen richtige Zimmerleute ran.'),
-    H('Dat sind Kalle und Benno aus’m Dorf. Die beiden bauen dir ab getz alles, wat kaputt is oder größer werden soll.'),
-    Z('Moin! Ich bin der Kalle. Der Benno neben mir redet nich viel, aber der trägt für zwei.','froh'),
-    Z('Du gibst uns dat Holz und ’n ehrlichen Lohn, und wir bauen.'),
+    H('Darum hab ich dir wen mitgebracht: Dat sind Kalle und Benno. Die haben im Dorf schon jedes zweite Dach geflickt.','froh'),
+    Z('Moin! Ich bin der Kalle, und dat is mein Geselle, der Benno. Sach ma wat, Benno!','froh'),
+    BE('Moin.'),
+    Z('Für Benno war dat ’ne lange Rede. Aber der trägt für zwei.','lacht'),
+    Z('Du gibst uns dat Holz und ’n ehrlichen Lohn, und wir bauen dir alles, wat kaputt is oder größer werden soll.'),
     D('Lohn? Ich hab kaum einen Taler in der Tasche.','ernst'),
     H('Dat hier zahl ich. Tipp die Scheune an und lass se reparieren.')],
    gib:{holz:4},ziel:{repaired:'lager'},darf:['lager:reparieren'],pfeil:'lager',aufgabe:'Repariere die Scheune',hilfe:'Erst die Scheune, sonst wird die Ernte nass!'},
-  {id:'ernte',uhr:14.5,hin:'lager',lines:[
-    H('Trocken bis in die letzte Ecke! Hier hat im Herbst dat halbe Dorf seinen Weizen untergestellt. Getz is Platz für deinen.','froh'),
-    H('Und kiek, dein Weizen is goldgelb. Tipp dat Feld an und ernte.')],
+  {id:'ernte',uhr:14.5,hin:'lager',leer:1,lines:[
+    D('Wahnsinn, wie schnell die waren! … Oh. Wo sind die beiden denn auf einmal hin?'),
+    H('Kalle und Benno? Schon wieder unterwegs, die nächste Baustelle wartet. Wenn du wat zu bauen hast, sind se sofort wieder da.','lacht'),
+    H('Und kiek ma: trocken bis in die letzte Ecke! Hier hat im Herbst dat halbe Dorf seinen Weizen untergestellt. Getz is Platz für deinen.','froh'),
+    H('Dein Weizen is auch schon goldgelb. Tipp dat Feld an und ernte.')],
    ziel:{ernte:1},darf:['feld:ernten'],pfeil:'feld',aufgabe:'Ernte den reifen Weizen',hilfe:'Erst den reifen Weizen ernten!'},
   {id:'brett',uhr:15.5,lines:[
     D('So viel, aus einer Handvoll Körner! Und das hab ich gemacht?','froh'),
@@ -789,7 +799,7 @@ const STORY=(()=>{
     H('Dat is auch umgekippt. Zwei Bretter kann ich dir noch geben, den Rest machen Kalle und Benno.')],
    gib:{holz:2},ziel:{repaired:'brett'},darf:['brett:reparieren'],pfeil:'brett',aufgabe:'Repariere das Auftragsbrett',hilfe:'Erst das Auftragsbrett neben dem Beet!'},
   {id:'auftrag',uhr:16.5,lines:[
-    H('Steht wie ’ne Eins. Und kiek, da hängt schon ’n Zettel dran! Von der Martina aus’m Dorf, drei Weizen.','froh'),
+    H('Steht wie ’ne Eins. Und kiek, da hängt schon ’n Zettel dran! Von der Martina, der Bäckerin. Drei Weizen will se.','froh'),
     D('Woher weiß die denn, dass ich hier bin?'),
     H('Dat is ’n Dorf. Die wusste dat vor dir. Tipp aufs Brett und liefer ihr den Weizen. Sechzehn Taler zahlt se.','lacht')],
    ziel:{auftrag:1},darf:['brett:oeffnen','brett:liefern'],pfeil:'brett',aufgabe:'Liefere Martina den Weizen',hilfe:'Erst Martinas Auftrag am Brett!'},
@@ -815,27 +825,43 @@ const STORY=(()=>{
   {id:'steine',uhr:7,fest:1,lines:[
     H('Moin! Ich soll dich schön grüßen, von deinem Opa. Bis Mitternacht haben wir telefoniert!','froh'),
     D('Und? Was hat er gesagt?','froh'),
-    H('Ob der Brunnen noch steht, wollt er wissen. Da hat er jeden Morgen den ersten Eimer hochgeholt. Vor dem Kaffee.'),
-    D('Eingestürzt. … Kriegen wir den wieder hin, bevor der Bus kommt?','ernst'),
-    H('Dat is ’n Wort! Dafür brauchst du Steine. Für die dicken Brocken brauchst du ’ne Spitzhacke, die hat noch Zeit.'),
-    H('Aber die kleinen, die hier überall rumliegen, hebst du einfach mit der Hand auf. Fünf Stück reichen.','froh')],
+    // Bastian am 27.12.2026: „Das einzige was Opa gesagt hat war dass er nach dem Brunnen gefragt hat???“
+    H('Erst ma gar nix. Dann hat er sich dreimal geschnäuzt, und ich mich auch.','lacht'),
+    H('Dann musst ich alles erzählen: wie du aufm Hof standst, wie du genagelt hast, dat dein Weizen steht. „Dat Kind kann wat“, hat er gesacht. Dreimal.','froh'),
+    H('Und nächsten Sonntag rufen wir wieder an. So wie früher.','froh'),
+    D('Das ist ja schön. Hat er sonst noch was gefragt?','froh'),
+    H('Ob der Brunnen noch steht. Da hat er jeden Morgen den ersten Eimer hochgeholt, vor dem Kaffee. Und wat der Günter macht.'),
+    D('Günter? Ach, der Frosch! Opa hat immer erzählt, unten im Brunnen wohnt ein Frosch, der Günter heißt. Aber der Brunnen ist eingestürzt …','ernst'),
+    H('Dann bauen wir ihn wieder auf, bevor dein Bus kommt! Dafür brauchen wir Steine. Die dicken Brocken bleiben liegen, dafür brauchst du später ’ne Spitzhacke.'),
+    H('Aber die kleinen, die hier überall rumliegen, hebst du einfach mit der Hand auf. Fünf Stück reichen. Ich mach solang den Brunnenrand frei.','froh')],
    ziel:{hab:{stein:5}},darf:['kiesel'],pfeil:'kiesel',aufgabe:'Heb fünf kleine Steine auf',hilfe:'Tipp einen kleinen Stein an und dann auf die Hand darüber.'},
-  {id:'brunnen',uhr:8,hin:'brunnen',lines:[
-    Z('Moin! Fünf Steine, vier Holz, und zwölf Taler für uns. Dann steht der Brunnen wieder.','froh'),
+  // spaet = Kalle und Benno kommen erst dazu, wenn Heinz sie gerufen hat
+  {id:'brunnen',uhr:8,hin:'brunnen',spaet:1,lines:[
+    H('Fünf Steine, dat reicht! Mauern überlassen wir aber den beiden, die ich gestern mitgebracht hab. Moment …'),
+    H('KALLE! BENNO! Kommt ihr ma rüber?','froh'),
+    Z('Sind ja schon da! Fünf Steine, vier Holz, und zwölf Taler für uns. Dann steht der Brunnen wieder.','froh'),
     D('Zwölf Taler? Die hab ich! Von meinem ersten Lohn.','froh'),
     Z('Der Benno nickt. Dat heißt: Schönes Gefühl, wa?','lacht')],
    mind:{taler:12,holz:4},ziel:{repaired:'brunnen'},darf:['brunnen:reparieren'],pfeil:'brunnen',aufgabe:'Lass den Brunnen reparieren',hilfe:'Erst der Brunnen neben dem Kotten!'},
   {id:'ende',uhr:8.75,hin:'brunnen',eimer:1,lines:[
     E('Die Kurbel quietscht, der Eimer sinkt. Unten platscht es. Und dann, ganz leise: Quak.'),
-    D('Günter?! … Den gibt es wirklich! Das muss ich Opa erzählen.','lacht'),
+    D('Hast du das gehört? Der Frosch! Opa hat gar nicht geflunkert, den Günter gibt es wirklich!','lacht'),
+    H('Dat muss ich deinem Opa am Sonntag erzählen.','lacht'),
     Z('So läuft dat ab getz immer: Material von dir, Lohn für uns. Und wat schon steht, machen wir dir auch größer. Dat heißt dann „Ausbauen“.'),
-    Z('Dafür brauchen wir Taler und Holz, für wat Größeres auch ma Steine. Und später noch ganz andere Sachen.'),
+    Z('Dafür brauchen wir Taler und Holz, für wat Größeres auch ma Steine. So, wir müssen weiter. Benno guckt schon.')],
+   aufgabe:null},
+  // Bastian am 27.12.2026: „Nach der Szene sollte Heinz das mit der glocke machen“. Erst reden die beiden am Brunnen, dann zeigt Heinz am Tor die Glocke (Film „glocke“ in intro.js)
+  {id:'bleiben',uhr:9,hin:'brunnen',leer:5,lines:[
     H('Und? Wann fährst du wieder?'),
     D('Heute Abend um sechs kommt der Bus. … Eigentlich schade. Ich fang ja gerade erst an.','ernst'),
     H('„Eigentlich“! Dat hat mein Urgroßvater auch gesacht. Vor hundert Jahren.','lacht'),
-    H('Dann mach bis sechs, worauf du Lust hast. Säen, Unkraut zupfen, Zettel am Brett, Holz holen. Getz redet dir keiner mehr rein.','froh'),
-    H('Und wenn du nicht weiterweißt: Ich hab die alte Glocke wieder ans Hoftor geschraubt. Läute, dann komm ich rüber.'),
-    H('Hier, dat is für die Fahrkarte. Falls du se brauchst.','lacht')],
+    H('Kiek dich ma um: So schlimm wie gestern sieht et hier schon gar nich mehr aus. Dat warst du!','froh'),
+    H('Und du kannst doch öfter ma kommen. Am nächsten Wochenende, oder wann du willst. Ich guck solang nach dem Rechten.'),
+    D('Öfter mal kommen … Ja. Das wär schön.','froh'),
+    H('Dann komm ma mit ans Tor. Ich hab da noch wat für dich.')],aufgabe:null},
+  {id:'glocke',uhr:9.5,film:'glocke',lines:[
+    H('Dann kannste bis sechs ja noch ’n bisschen Unkraut ziehen und den Hof schöner machen. Oder säen, Holz holen, Zettel am Brett. Wie du Lust hast, getz redet dir keiner mehr rein.','froh'),
+    H('Und hier, fünfzehn Taler für die Fahrkarte. Falls du se brauchst.','lacht')],
    reward:{taler:15},aufgabe:null}]};
  // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
  const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau','n2_eimer','n2_platsch'],anfangDanach='k1_scheune';

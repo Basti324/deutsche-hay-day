@@ -461,8 +461,18 @@ const TUN=(()=>{
  function lfUpdate(dt){if(LW){if(uiZu()){if(UI.state.win)LW.ende=uhr+40;if(uhr<LW.ende)LW.auf=Math.max(LW.auf,uhr+.3)}   /* Fenster zu, Gespräch zu Ende: dann erst */
    if(LW.auf<uhr){if(lfFrei()){const s=LW;LW=null;liefern(s.slot,s.kiste)}else if(LW.auf<uhr-1.2)LW=null}}
   if(LF){if((GAME.queue||[]).length||SZ||I.wohnt()||WORLD.area!=='hof')lfAus();else K.wach(80)}
-  milchbank();
+  milchbank();holzkarre();
   if(KI){KI.t-=dt;const m=RQ.kiste0;if(!m||KI.t<=0||WORLD.area!=='hof'){KI=null;if(m)m.visible=false}else{const g=cl(KI.t/.25,0,1);if(!KI.mit){m.position.set(KI.x,.01,KI.z);if(KI.t<.25&&!KI.f){KI.f=1;laut('plop');wolke(KI.x,.2,KI.z,6,F.gold,.05,.8,1,.7)}}m.scale.setScalar(Math.max(.01,g))}}}
+ /* Heinz' Schubkarre für das Holz, solange die Scheune kaputt ist (Bastian, 27.12.2026: „wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist lass dir für diese kurze Frequenz vor dem Bau der Scheune etwas einfallen“).
+    Im Geisterholz steht sie neben dem Holzplatz, danach neben der Scheune. Man sieht jedes Scheit, das man wirklich hat. Kalle und Benno verbauen es, dann ist sie weg */
+ const HK={n:0,w:null};
+ function holzkarre(){const T=GAME.probe&&GAME.S&&GAME.S.tut?GAME.tut():null,o=T&&/^(wald|holz|heim|scheune)$/.test(T.schritt)&&GAME.objects().find(q=>q.id==='lager'),an=o&&o.state!=='ok'&&!GAME.kistenAn(),wa=WORLD.area==='wald';
+  if(!an){if(HK.w){HK.w=null;HK.n=0;weg_('karre',0,1);weg_('karrerad',0,1);weg_('karrholz',0,12)}return}
+  const h=wa&&GAME.objects().find(q=>q.id==='holz1'),x=wa?h.x-4.2:o.x-o.w/2-.75,z=wa?h.z+.5:o.z+o.d/2-1.1,ry=wa?2.3:2.95,n=Math.min(10,GAME.S.inv.holz||0),s=Math.sin(ry),c=Math.cos(ry);
+  if(HK.w!==WORLD.area){HK.w=WORLD.area;HK.n=n;HK.t=0}if(n>HK.n){HK.t=K.t;HK.n=n;K.wach(700)}else if(n<HK.n&&o.state!=='ruine')HK.n=n;
+  if(!RB.karrholz)RB.karrholz=b=>{b.cylC(.105,.11,.86,C.wd2,0,0,0,PI/2,0,0,11,[1.05,.95,.85]);for(const q of[-1,1]){b.cylC(.092,.092,.012,C.wd,0,0,q*.432,PI/2,0,0,14,[1.55,1.38,1.05]);b.cylC(.05,.05,.014,C.wd,0,0,q*.433,PI/2,0,0,12,[1.3,1.1,.8])}};
+  stell('karre',0,x,0,z,ry);stell('karrerad',0,x+s*.74,.2,z+c*.74,ry);
+  const L=[4,3,2,1];let i=0;for(let e=0;e<4;e++)for(let k=0;k<L[e];k++,i++){if(i>=HK.n){weg_('karrholz',i,i+1);continue}const u=(k-(L[e]-1)/2)*.19,v=((i*7)%5-2)*.018-.05;stell('karrholz',i,x+c*u+s*v,.55+e*.165,z-s*u+c*v,ry+((i*3)%5-2)*.02,0,i*.9)}}
  // Milchbank neben dem Brett: wird je Jahreszeit und Stufe des Brettes neu gebaut. kiste1 bis kiste6 sind die Plätze, kiste7 trägt der Nachbar. Fällt eine weg, rutscht die darüber nach
  const PH={},BM={m:null,key:''};let NB=null;
  function milchbank(){if(!GAME.admin&&!GAME.probe||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn()&&!(GAME.probe&&GAME.S.tut&&o.state==='ok'))return;   // steht, sobald das Brett steht, auch in der Einführung; wird das Brett gerade ausgebaut, bleibt alles stehen

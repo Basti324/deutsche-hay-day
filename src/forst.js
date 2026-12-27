@@ -178,7 +178,7 @@ const FORST=(()=>{
 
  /* ---------- SAMMELN: Pilze, Holz, Beeren; Obst und Nüsse auf dem Hof ----------
     ARB[id] = laufende Arbeit {art, t0, sek, …}. Jedes Teil wird einzeln genommen und fliegt in den Korb. */
- const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:3.75,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6};
+ const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:4.05,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6};
  const SORTE={pilz1:'wpS',pilz2:'wpP',pilz3:'wpM',pilz4:'wpR'};
  const zufall=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);
@@ -215,7 +215,7 @@ const FORST=(()=>{
  // Beim Obstpflücken steht die Figur seitlich vor dem Baum, damit man Hände, Früchte und Korb sieht
  function stehplatz(o){if(!/^(apfel|kirsche|hasel)$/.test(o.type))return null;const p=CHARS.ort(),b=o.type==='hasel'?1.95:1.55,q=o.type==='hasel'?.75:.95,W=K.W,s0=p[2]===o.area&&p[0]>o.x?1:-1;for(const s of[s0,-s0]){const x=o.x+s*b,z=o.z+q;if(!W.isBlocked(o.area,x,z)&&!W.isBlocked(o.area,x+s*.3,z+.3))return[x,z]}return null}
  function start(o,sek){if(!sekunden(o))return;const p=CHARS.ort();ARB[o.id]={t0:performance.now(),sek,da:{},av:[p[0],p[1]],type:o.type};K.wach(sek*1000+900)}
- const lauf=o=>{const A=ARB[o.id];if(!A)return null;const t=(performance.now()-A.t0)/1000;if(t>A.sek+.45){delete ARB[o.id];return null}return[A,t]};
+ const lauf=o=>{const A=ARB[o.id];if(!A)return null;let t=(performance.now()-A.t0)/1000;/* Beim Holz zählt die Bewegung der Figur: Der Klotz springt genau dann auseinander, wenn die Axt trifft */if(A.type==='holz'){const h=CHARS.hieb();if(h!=null)A.off=t-h;if(A.off!=null)t-=A.off}if(t>A.sek+.45){delete ARB[o.id];return null}return[A,t]};
  // Ein Teil auf dem Weg in den Korb: u = Zeit seit dem Griff. Liefert [x,y,z,Größe] oder null, wenn es im Korb liegt
  function flug(x,y,z,u,T,hoch){const w=u/T;if(w>=1)return null;const k=korb(),e=sst(0,1,w);return[mix(x,k[0],e),mix(y,k[1],e)+Math.sin(w*PI)*hoch,mix(z,k[2],e),1-.55*e*e]}
  const erst=(A,i,f)=>{if(!A.da[i]){A.da[i]=1;f()}},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
@@ -231,8 +231,8 @@ const FORST=(()=>{
    const bank=(i,f=1)=>{const r=Math.floor(i/4);return[o.x+s*2+(i%4-1.5)*.29,.23+r*.255,o.z-.04+(r%2)*.03,i%2?PI:0,PI/2+.06*Math.sin(i*3)]},leg=(n)=>{for(let i=0;i<n;i++){const p=bank(i);K.stell('wScheit',p[0],p[1]+(i%2?-.02:.03),p[2],0,p[4],p[3],1,1,1)}};
    if(v.locked){leg(5);return true}
    if(L){const[A,t]=L;let da=0;const h=CHARS.haltung(),bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575;
-    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=i?.5:.55;if(t<th-vor){K.stell('wRund',rx,.6,o.z,0,0,0,.985,1,1);continue}
-     if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.12)),y=mix(.6,1.0,w)+Math.sin(w*PI)*.5;K.stell('wRund',mix(rx,bx,w),y,mix(o.z,bz,w),0,h.yaw*w,PI/2*w,1-.22*w,1-.22*w,1-.22*w);continue}
+    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=.62;if(t<th-vor){K.stell('wRund',rx,.6,o.z,0,0,0,.985,1,1);continue}
+     if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.27)),y=mix(.6,1.0,w)+Math.sin(w*PI)*.5;K.stell('wRund',mix(rx,bx,w),y,mix(o.z,bz,w),0,h.yaw*w,PI/2*w,1-.22*w,1-.22*w,1-.22*w);continue}
      erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=bank(8+i*2+k);if(u>=1){da++;K.stell('wScheit',p[0],p[1]+((8+i*2+k)%2?-.02:.03),p[2],0,p[4],p[3],1,1,1);continue}const e=sst(0,1,u),q=k?1:-1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),1,1,1)}}
     leg(8);return true}
    leg(v.ready?8:8+Math.round(8*(1-sst(.15,.95,a))));

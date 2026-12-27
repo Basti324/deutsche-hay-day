@@ -66,6 +66,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 23.12. · scheue Waldtiere · Chat · „eig sind die tiere ja scheu vor allem wenn man da mit hund rum läuft und die müssten ja abhauen aber iwie wäre es auch schade wenn die Tiere die ganze zeit vor einem weglaufen“
 - 23.12. · Zugvögel · Chat · „Im Winter sind eigentlich keine Zugvögel unterwegs oder“
 - 22.12. · ferne Bäume · Chat · „Die fernen Bäume und die ferne Umgebung sieht sehr gut aus.“
+- 27.12. · Rehe im Geisterholz · Chat · „Thema Rehe und Waldtiere, und wer deren Vertrauen gewinnt, vor Hunden haben sie angst, Sonst gefällt mir die Animation gut wie das im Wald erklärt wird.“
 
 ## Fenster, Zeichen und Bücher
 - 23.12. · Anzeige oben links, erster Versuch · Chat · „No front aber das kannst du alles schöner und übersichtlicher gestalten, da habe ich mehr erwartet“
@@ -186,6 +187,11 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 23.12. · Wald · Chat · „ne mit Busch iwie nicht so geil im namen, weitere vorschläge“
 - 22.12. · Trüffelgehege · Chat · „Trüffelgehege ist ein komischer Name“
 - 25.12. · Schützenfest · Chat · „grundidee cool, umsetzung bis jetzt scheiße“
+- 27.12. · eigene Vergangenheit · Chat · „Mit wievielen Jahren und warum ist man selber überhaupt dahin weggezogen und erinnern wir uns noch an Heinz und ein paar Leute aus den Dorf?“
+- 27.12. · Zimmerleute sind nach dem Bauen weg · Chat · „Lass meinen Charakter fragen, oh wo sind sie denn aufeinmal hin … Lass Benno und den anderen aber auch über wege aus dem Bild gehen“
+- 27.12. · Zimmerleute kommen ungerufen · Chat · „Wieso kommen die beiden Zimmerleute bevor ich bescheid gegeben habe oder überhaupt auf den Brunnen gedrückt habe und wieso stehen wir mitten auf der Wiese.“
+- 27.12. · Gruß vom Opa · Chat · „Das einzige was Opa gesagt hat war dass er nach dem Brunnen gefragt hat???“
+- 27.12. · Frosch im Brunnen · Chat · „Wer ist günter?“
 
 ## Erklären und Führen
 - 23.12. · Einführung, erster Versuch · Chat · „Das tutorial ist scheiße, wieso repariert man das beet vor seinem Haus?“
@@ -201,6 +207,9 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 26.12. · Übungsfisch · nur Kommentar · „beim ersten mal sollte es ein tutorial geben mit einem simpelen Standard Fisch“
 - 26.12. · Pfeil · Chat · „es wurde trotzdem noch ein vierter Pfeil auf ein Büschel angezeigt“
 - 25.12. · Intro überspringen · nur Kommentar · „ich sag ohne überspringen“
+- 27.12. · Pfeil auf die kleinen Steine · Chat · „Der Pfeil zeigt auf einen großen Stein, ah ne darunter lag ein kleiner aber das geht si nicht das ist kacke, wieso ist Heinz dabei abgehauen wir wollten doch noch den Brunnen reparieren oder?“
+- 27.12. · Pfeil · Chat · „Der Pfeil sollte verschwinden wenn man es ausgewählt hat“
+- 27.12. · Fund ohne Grund · Chat · „Wieso habe ich gerade beim ernten einen Stein bekommen?“
 
 ## Bewegungen, Hände und Kamera
 - 23.12. · Gebäude fährt langsam hoch · Chat · „Das sich das gebäude so langsam nach oben lädt find ich sieht auch nicht so gut aus“
@@ -224,6 +233,14 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 26.12. · Augen beim Bauen · Chat · „Wieso macht mein charakter eigentlich beim bauen die Augen zu das auch bisschen komisch“
 - 27.12. · Türen · Chat · „wenn man aus dem Haus geht wäre eine Tür auf und danach zu animation cool“
 - 24.12. · Backen · Chat · „Die Backen animationen sehen sehr gut aus“
+- 27.12. · Heinz am Werktisch, eine Faust in der Luft · Chat · „Wieder Thema Hände siehe bei Heinz. Woran hält er fest?“
+- 27.12. · Abklatschen, zweites Mal · Chat · „Das abklatschen funktioniert immernoch nicht , das kannste doch wohl besser.“
+- 27.12. · Heinz trägt den Topf ohne sichtbare Henkel · Chat · „Wieder Thema Hände als Heinz mit dem Topf kommt“
+- 27.12. · Hände überall · Chat · „Lass dich und Jarvis eine nachhaltige Lösung mit den Händen finden die man immer wieder benutzen kann, Jarvis soll das okay geben wenn er zufrieden ist und dann schau ich mir das nochmal an“
+- 27.12. · Essen am Feuer · Chat · „Die Eintopf Szene vom generellen Ding her gefällt mir sehr gut, bis auf die hände mal wieder“
+- 27.12. · Holz spalten · Chat · „Die Spaltanimationen passen manchmal nicht zum Axtschwung, wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist“
+- 27.12. · alter Pflug mit losem Griff · Chat · „Ab und zu sind in Objeken noch Grafikfehler“
+- 27.12. · Scheune wird gebaut · Chat · „Die Bauanimation der Scheune gefällt mir, das einzelne Sachen immer ausgetauscht werden, gerne generell so beibehalten“
 
 ## Bedienen
 - 23.12. · Pfütze · Chat · „Ich kann nicht auf die Pfütze drücken, treten so fehler öfter auf bei den hit boxen?“

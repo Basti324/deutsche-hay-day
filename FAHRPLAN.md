@@ -252,6 +252,32 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
   1. „Also so vom Ding her klemmt das Tor nichht wie er sagt, es ist ineinander zerfallen“: seit (88) „Das Tor ist kaputt.“ Bastian hatte noch die Fassung vom Vortag offen. Darum merkt das Spiel jetzt selbst, wenn es eine neue Version gibt, und die Startseite zeigt die Versionsnummer.
   2. „Kann er beim Feld von sowasin die Richtung sage, wie, dass sah auch schonmal besser aus“: am alten Beet geändert.
   3. „Kann es sein dass das Spiel mittlerweile viel für ein Browserspiel ist … es hat sich an jeder zweiten Stelle aufgehangen, fallen dir dafür Lösungen ein?“: Ursachen gemessen und behoben: immer nur eine Jahreszeit im Speicher (970 auf 331 MB), Figuren und Farben fürs erste Mal schon beim Laden vorbereitet, Lampen lösen kein Neuberechnen mehr aus, Seite lädt nur noch einmal. Weitere Möglichkeit: leichteres Unkraut auf schwachen Geräten.
+- [ ] A110. **Einführung (93) gespielt, 25 Punkte (Bastian, 27.12., wird gebaut für (94)):**
+  - 1. Mit wievielen Jahren und warum ist man selber überhaupt dahin weggezogen und erinnern wir uns noch an Heinz und ein paar Leute aus den Dorf?
+  - 2. Wieder Thema Hände siehe bei Heinz. Woran hält er fest? (Bild: Heinz am Werktisch, eine Faust liegt auf dem Brett, die andere hängt als Faust daneben in der Luft)
+  - 3. Das abklatschen funktioniert immernoch nicht , das kannste doch wohl besser. (Bild: Hände stecken schief ineinander, Handgelenke gekreuzt)
+  - 4. Lasse Jarvis das am Ende prüfen und verbesser das was er meint
+  - 5. Ab und zu sind in Objeken noch Grafikfehler (Bild: alter Pflug auf dem verlassenen Hof, ein Griff schwebt lose neben dem anderen, Teile hängen nicht zusammen)
+  - 6. Thema Rehe und Waldtiere, und wer deren Vertrauen gewinnt, vor Hunden haben sie angst, Sonst gefällt mir die Animation gut wie das im Wald erklärt wird. (Bild: Satz „Noch ganz scheu. Wer langsam geht, darf mit der Zeit näher ran.“)
+  - 7. Die Hinteren Stellen sollten erst mit höheren Leveln freigeschaltet werden, setzte das um und erkläre das auch
+  - 8. Die Spaltanimationen passen manchmal nicht zum Axtschwung, wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist lass dir für diese kurze Frequenz vor dem Bau der Scheune etwas einfallen
+  - 9. Auf dem Wegweiser sollte zukünftig der Name des Hofes stehen, daher muss es auch eine Buchstabenbegrenzung geben bei de Hofbenennung, mach mal 15 buchstaben
+  - 10. lass Heinz bei der ankunft der zimmerleute sagen dass er die beiden mitgebracht hat und lass sie ihn die kurz vorstellen, danach können sie selber kurz was sagen
+  - 11. Die Bauanimation der Scheune gefällt mir, das einzelne Sachen immer ausgetauscht werden, gerne generell so beibehalten
+  - 12. Lass meinen Charakter fragen, oh wo sind sie denn aufeinmal hin, und dann eine erklärtung von heinz, also nachdem sie mit dem bauen fertig sind, Lass Benno und den anderen aber auch über wege aus dem Bild gehen
+  - 13. Wieder Thema Hände als Heinz mit dem Topf kommt (Bild: Heinz trägt den Topf, die Fäuste halten nichts, Henkel fehlen, Hände seitlich neben dem Topf)
+  - 14. Lass dich und Jarvis eine nachhaltige Lösung mit den Händen finden die man immer wieder benutzen kann, Jarvis soll das okay geben wenn er zufrieden ist und dann schau ich mir das nochmal an, auch bei der Eintopf szene, wieder Thema Hände
+  - 15. Die Eintopf Szene vom generellen Ding her gefällt mir sehr gut, bis auf die hände mal wieder
+  - 16. Sollten wir vor dem Schlafen gehen die Eintopfstelle nicht noch aufräumen, baue dafür eine kurze animation und lasse sie von jarvis absegnen
+  - 17. Der Pfeil sollte verschwinden wenn man es ausgewählt hat
+  - 18. Wieso habe ich gerade beim ernten einen Stein bekommen?
+  - 19. Das einzige was Opa gesagt hat war dass er nach dem Brunnen gefragt hat???
+  - 20. Der Pfeil zeigt auf einen großen Stein, ah ne darunter lag ein kleiner aber das geht si nicht das ist kacke, wieso ist Heinz dabei abgehauen wir wollten doch noch den Brunnen reparieren oder?
+  - 21. Die Stein animation gefällt mir noch nicht die kannst du besser
+  - 22. Wieso kommen die beiden Zimmerleute bevor ich bescheid gegeben habe oder überhaupt auf den Brunnen gedrückt habe und wieso stehen wir mitten auf der Wiese. WIeso gehen Benno und der andere wieder nach dem Gespräch um dann für den neuen Bau wieder angelaufen zu kommen, änder das (Bild: Kalle und die Figur auf der Wiese, Benno halb hinter einem Busch vorn im Bild)
+  - 23. Wer ist günter? (Bild: Sprecher heißt „Du“, Satz „Günter?! … Den gibt es wirklich! Das muss ich Opa erzählen.“)
+  - 24. lass Heinz sagen, dann kannste bis 6 uhr ja noch ein bisschen unkraut ziehen und den Hof wieder schöner pflegen oder sowas in die richtung dass er ja öfter wieder besuchen kommen kann und es nicht mehr so schlimm aussieht
+  - 25. Nach der Szene sollte Heinz das mit der glocke machen
 - [ ] A109. **Eigener Prüfer, der so hinsieht wie Bastian (27.12., gebaut, wartet auf Bastians Urteil):** „Du hast ja jetzt mehrere Beispiele gehabt wie ich dinge anschaue und welche fehler ich prüfe und was mir immer so auffällt und was ich für kriterien und so habe, kannst du einen agenten entcikeln der wie ich prüft, er soll immer dann zum einsatz kommen wenn ich sage es soll von einem agenten gegengeprüft werden und solange verbessert werden bis er zufrieden ist, er soll sich selber weiterentwickeln und aus meinen entscheidungen und kommentaren lernen“. Prüfer: `.claude/agents/jarvis.md`, sein Wissen: `pruefer/WISSEN.md`, sein Lernbuch: `pruefer/LERNBUCH.md`, sein Werkzeug: `pruefer/schau.js`. **Name: Jarvis** („Finde es sollte Jarvis heißen“). „kannst du für den agenten zum anlernen auch die kommentare aus den alten berichten nehmen oder geht das nicht mehr weil die schon weg sind?“: gemacht, rund 1.100 Bemerkungen gelesen, die 223 lehrreichsten im Wortlaut in `pruefer/ARCHIV.md`. Erster Versuch an (92) ohne Bastians Liste: 3 ganz und 4 halb von etwa 20 Punkten getroffen, dazu gut 10 eigene echte Funde (Einzelheiten im Lernbuch). „Er soll gerne immer auf die bewegungen der figuren achten und auf die hände das sind häufige fehler, logik sollte er auch immer betrachten“: steht als feste Pflicht ganz oben in seiner Anleitung.
 - [ ] A108. **Einführung bis nach der 18-Uhr-Szene gespielt (Bastian, 27.12., gebaut in (93), wartet auf Bastians Urteil):**
   **Film**

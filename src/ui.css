@@ -483,7 +483,9 @@ button.cell:active{transform:translateY(2px)}
 .pop-in{gap:6px;max-height:100%}
 .pop-big{width:84px;height:84px}.pop-big>.ic{width:84px;height:84px}.pop-big b{font-size:26px;padding-top:6px}
 .pop-t{font-size:24px}.pop-in .btn-g{min-height:44px;font-size:17px}
-.pop-card{min-height:0;overflow:auto;padding:16px 14px 10px}
+.pop-card{min-height:0;overflow:auto;padding:29px 18px 14px}
+.pop-card ul{gap:3px;margin-bottom:7px}
+.pop-card h4{margin-bottom:4px}
 .pop-levelup{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;justify-items:center;column-gap:18px;width:min(720px,100%)}
 .pop-levelup>.pop-big{grid-area:1/1}.pop-levelup>.pop-t{grid-area:2/1}.pop-levelup>.pop-s{grid-area:3/1}.pop-levelup>.btn-g{grid-area:4/1}
 .pop-levelup>.pop-card{grid-area:1/2/5/3;max-height:calc(100vh - 24px)}
