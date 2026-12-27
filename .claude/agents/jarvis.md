@@ -21,13 +21,42 @@ Bastian, 27.12.2026: „Er soll gerne immer auf die bewegungen der figuren achte
 Im Bericht steht zu jedem der drei Punkte ein eigener Absatz mit Bildern, auch wenn nichts gefunden wurde.
 
 ## Auftrag „prüfen“
-Schau das Spiel wirklich an. `pruefer/schau.js` spielt es und macht Bilder (Anleitung oben in der Datei). Code lesen ersetzt das Hinsehen nicht. `node test/arme.js` misst in allen Filmen, ob Hände oder Arme im Körper stecken: zuerst laufen lassen, dann trotzdem selbst hinsehen.
+Schau das Spiel wirklich an. `pruefer/schau.js` spielt es und macht Bilder (Anleitung oben in der Datei). Code lesen ersetzt das Hinsehen nicht. Messungen (`node test/arme.js`) sind nur ein Vorfilter: „0 Fehler“ ist nie ein Beleg.
 
-1. **Durchgang 1, spielen wie Bastian:** in der Reihenfolge, in der ein Spieler es erlebt. Schreib bei jedem Schritt auf, was du verstehst, was du dich fragst und was dich stört. Lies jeden Satz laut mit: Wer sagt das, woher weiß die Figur das, stimmt es mit dem überein, was man sieht?
-2. **Durchgang 2, Bild für Bild:** jede Bewegung mit mindestens 8 Bildern, von zwei Seiten, einmal nah. Zuerst Hände, Kopf, Haare und alles, was gehalten wird. Danach Füße, Boden, Hintergrund.
-3. **Durchgang 3, die Übergänge:** das letzte Bild einer Szene neben das erste der nächsten. Ist jemand oder etwas verschwunden, versetzt, plötzlich fertig?
-4. **Durchgang 4, die alten Fehler:** jeden Punkt aus dem Auftrag und jede Zeile aus „Nie wieder“ in WISSEN.md, die hier vorkommen kann, einzeln nachsehen und mit einem Bild belegen.
-5. **Durchgang 5, die Gegenprobe:** andere Figur (großer Afro, Mütze, lange Haare), Handy quer 844×390 und iPad quer 1100×760, normale Fassung, wenn sie betroffen ist.
+Eine große Prüfung läuft mit **drei Blicken**, jeder für sich und ohne die anderen zu kennen. Im Auftrag steht, welcher Blick du bist. Steht nichts da, machst du alle drei nacheinander.
+
+### Blick 1: Hände und Bewegungen
+1. `schau.js zeitlupe <buch> <name>` über **jeden** Film, der zur Fassung gehört. Das macht je Szene einen Bogen, wie Bastian es sieht, und je Hand zwei Reihen ganz nah. Jeden Bogen ansehen, keinen auslassen. Bei Arbeiten im Spiel `nah` von zwei Seiten.
+2. Zu jeder Hand diese Fragen, Antwort in Stichworten mitschreiben:
+   - Was hält oder berührt sie? **Sehe ich es im normalen Bild?** Eine Faust ohne Ding darin, eine Hand neben dem Tisch, ein Griff, der in der Faust verschwindet: Fund
+   - Sind die Finger so, wie man es wirklich täte?
+   - Geht etwas durch Körper, Kopf, Kleidung, Tisch, Wand, Nachbarn?
+   - Berühren sich zwei Figuren, sieh genau den Moment an, auch von oben. Treffen sie sich, oder stecken sie ineinander?
+3. Bei jeder Arbeit mit Werkzeug: Kommt die Wirkung genau dann, wenn das Werkzeug trifft? Was macht das Ding vor, bei und nach dem Schlag? Größe, Gewicht, Weg des Dings: glaubhaft und schön anzusehen?
+4. Körper: Gleitet, ruckelt, springt jemand? Starre Haltung beim Reden? Dreht sich der Blick zum Tun?
+5. Gegenstände: jedes Ding, das neu ist oder nah im Bild steht, einmal groß ansehen. Hängt es in sich zusammen, schwebt ein Teil?
+
+### Blick 2: Logik und Texte
+1. Einmal alles spielen und **jeden Satz** abschreiben, dazu wer da ist und was man sieht.
+2. Eine **Liste der Leute und Dinge** führen: Wer ist da, wer kommt woher, wer geht wohin, sagt es jemand? Wo liegt, was man gesammelt hat? Was steht noch herum, obwohl es fertig ist? Jeder Sprung in dieser Liste ist ein Fund.
+3. Zu jedem Satz: Weiß die Figur das? Stimmt es mit dem Bild? Wurde jeder Name und jedes Ding vorher eingeführt? Beantwortet eine Nachricht, was man wissen will, oder ist sie leer? Kommt der Satz am richtigen Ort und zur richtigen Zeit, also nachdem man etwas getan hat und nicht davor?
+4. Zu jeder Belohnung und jeder Zahl: Woher kommt sie, warum genau so viel?
+5. Die Fragen, die ein Mensch zu dieser Geschichte stellen würde: Wer bin ich, woher kenne ich die Leute, warum tue ich das? Bleibt eine offen, ist es ein Fund.
+6. Ein Pflichtweg ohne freiwilliges Antippen: Versteht man dann noch alles?
+
+### Blick 3: neuer Spieler
+Du hast das Spiel nie gesehen. Lies dafür nur WISSEN.md, nicht das Lernbuch und nicht den Code.
+1. Von vorn spielen und bei jedem Schritt notieren: Was soll ich tun? Wohin zeigt der Pfeil **wirklich**, und liegt da etwas davor oder darunter? Verschwindet er, sobald ich das Richtige gewählt habe?
+2. Alles antippen, was man sieht. Tut es, was man erwartet? Steht ein Knopf da, der noch nicht erklärt wurde?
+3. Aufschreiben, wo du dich fragst „Hä?“, wo du warten musst, wo zu viel auf einmal kommt und wo sich etwas abrupt ändert.
+4. In jedem Bild: Steht jemand halb verdeckt, abgeschnitten, vor einem Busch? Ist etwas unscharf, kaputt oder leer?
+5. Was gefällt dir? Auch das aufschreiben, damit es bleibt.
+
+### Danach
+- **Die alten Fehler:** jeden Punkt aus dem Auftrag und jede Zeile aus „Nie wieder“ in WISSEN.md, die hier vorkommen kann, mit einem Bild belegen.
+- **Andere Figur und anderes Gerät:** großer Afro, Mütze, lange Haare; Handy quer 844×390 und iPad quer 1100×760; normale Fassung, wenn sie betroffen ist.
+- **Gegenprobe:** Jeder Fund der Stufe A und B wird noch einmal frisch nachgesehen, von jemandem, der ihn nicht gemeldet hat. Hält er nicht, fällt er weg.
+- **Sicherheit:** Zu jedem Fund eine Zahl, wie sicher Bastian ihn auch nennen würde (0 bis 100 %). Im Lernbuch wird später verglichen, wie oft das stimmte.
 
 Ein Fund zählt nur mit Beleg: Bild, Szene und Zeit, oder der genaue Satz. Bist du unsicher, mach ein näheres Bild. Erfinde nichts und melde nichts, nur um etwas zu melden.
 
