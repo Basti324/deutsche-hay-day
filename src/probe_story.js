@@ -21,20 +21,21 @@ const PROBE_STORY=ST=>{
    {statt:'k2_auftrag',task:T('Ernte noch einmal Weizen',{seit:{ernte:1}}),reward:{taler:10}}),
   N('n2_stumpf',{fertig:'n2_zettel'},[
     H('Getz brauchst du Platz für Viecher. Der Baumstumpf auf der Wiese muss weg.'),
-    H('Hier, meine olle Axt. Einen Stumpf schafft se noch, dann hat se Feierabend. Wie ich.','lacht')],
-   {statt:'w_axt',task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:1}}}),
+    H('Hier, meine olle Axt. Einen Stumpf schafft se noch, dann hat se Feierabend. Wie ich.','lacht'),
+    H('Und zwei neue leg ich dir dazu. So is dat mit Werkzeug: Jedes hält einmal, dann is et hin. Neue gibt’s bei jedem Level.')],
+   {statt:'w_axt',task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:3}}}),
   N('n2_stall',{fertig:'n2_stumpf'},[
     H('Da passt getz ’n Hühnerhof hin! Den gibt’s im Shop. Steht noch Gestrüpp im Weg, leuchtet et rot. Dat räumst du gleich mit weg.','froh'),
     Z('Dat Aufbauen machen wir. Zwei Minuten. Benno sacht, anderthalb.'),
     D('Benno hat doch gar nichts gesagt.')],
-   {statt:'e_shop',task:T('Kaufe im Shop einen Hühnerhof und stell ihn auf',{bought:'huehner'})}),
+   {klar:{bought:'huehner'},statt:'e_shop',task:T('Kaufe im Shop einen Hühnerhof und stell ihn auf',{bought:'huehner'})}),
   N('n2_huehner',{fertig:'n2_stall'},[
     H('’n leerer Stall legt keine Eier. Hol dir im Shop zwei Hühner dazu, braune oder weiße.','froh'),
     H('Legen tun se nur am Tag. Nachts wollen se ihre Ruhe. Da haben wir wat gemeinsam, die Hühner und ich.','lacht')],
-   {statt:'e_huehner',task:T('Kaufe im Shop dein erstes Huhn',{tiere:'huehner'}),reward:{xp:3}}),
+   {klar:{tiere:'huehner'},statt:'e_huehner',task:T('Kaufe im Shop dein erstes Huhn',{tiere:'huehner'}),reward:{xp:3}}),
   N('n2_eimer',{after:'n2_huehner',count:{eier:1}},[
     H('Die ollen Steine neben dem Kotten, dat war der Brunnen. Da hat dein Opa jeden Morgen den ersten Eimer hochgeholt. Vor dem Kaffee.'),
-    H('Fünf Steine und vier Holz, dann steht er wieder. Die Steine kommen beim Ernten aus dem Acker. Die wachsen hier praktisch mit.','lacht')],
+    H('Fünf Steine und vier Holz, dann steht er wieder. Die kleinen Steine auf der Wiese hebst du einfach auf. Und beim Ernten kommen auch welche aus dem Acker, die wachsen hier praktisch mit.','lacht')],
    {side:true,klar:{repaired:'brunnen'},statt:'w_brunnen',task:T('Repariere den Brunnen',{repaired:'brunnen'})}),
   N('n2_platsch',{repaired:'brunnen'},[
     E('Die Kurbel quietscht, der Eimer sinkt. Ganz unten platscht es.'),

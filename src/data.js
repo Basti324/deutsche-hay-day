@@ -395,11 +395,11 @@ const DATA=(()=>{
 
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr
  // Was beim Wegräumen abfällt, was man beim Ernten findet und wie das Unkraut nachwächst (Vorschlag vom 23.12.2026)
- const raeumFund={tot:{holz:1},baum:{holz:2},totgross:{holz:2},baumgross:{holz:4},stumpf:{holz:1},stamm:{holz:2},stammgross:{holz:4},zaun:{holz:1},schrott:{holz:2},schuppen:{holz:5},stein:{stein:1},fels:{stein:2},felsen:{stein:4}};
+ const raeumFund={kiesel:{stein:1},tot:{holz:1},baum:{holz:2},totgross:{holz:2},baumgross:{holz:4},stumpf:{holz:1},stamm:{holz:2},stammgross:{holz:4},zaun:{holz:1},schrott:{holz:2},schuppen:{holz:5},stein:{stein:1},fels:{stein:2},felsen:{stein:4}};
  const zeug={axt:{lv:2,name:'Axt',many:'Äxte'},spitzhacke:{lv:4,name:'Spitzhacke',many:'Spitzhacken'},saege:{lv:3,name:'Säge',many:'Sägen'},schaufel:{lv:6,name:'Schaufel',many:'Schaufeln'}};
  // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
  const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
- const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
+ const raeumXp={kiesel:1,unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
  const tutAusbau={lv:1,n:0,taler:40,items:{holz:4},zeit:14};   // erster Ausbau in der Einführung (Auftragsbrett): noch ohne Steine und ohne Benutzen
  return{auftrag,tutAusbau,raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();

@@ -485,4 +485,4 @@ const FORST=(()=>{
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
  function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&typeof HOFBUCH!=='undefined'&&HOFBUCH.tier(id.slice(3),T))return;if(T&&!T.zahm)T.schreck=1}
- return{korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
+ return{reh:()=>TI.reh&&TI.kitz?[(TI.reh.x+TI.kitz.x)/2,(TI.reh.z+TI.kitz.z)/2]:[LAYOUT.W-11,10],korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();

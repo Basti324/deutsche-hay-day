@@ -33,13 +33,13 @@ const CORE=(()=>{
  /* Wetter eines Tages, einmal gewürfelt und gemerkt: w = Wetter, neb = [von, bis] in Stunden, wenn an dem Tag Nebel kommt.
     Nebel ist selten (nur jeder zweite Nebelwurf zählt, etwa drei- bis viermal im Jahr) und bleibt 3 bis 4 Spielstunden, meist morgens, manchmal abends. */
  const TW=new Map();
- function tagWetter(dayIndex){let q=TW.get(dayIndex);if(q)return q;q={w:'wolken',neb:null};if(dayIndex===20)q.w='sonne';   // erster Spieltag: immer Sonne
+ function tagWetter(dayIndex){let q=TW.get(dayIndex);if(q)return q;q={w:'wolken',neb:null};if(dayIndex===20||dayIndex===21)q.w='sonne';   // erster und zweiter Spieltag: immer Sonne
   else{const R=rng(dayIndex*7919+13),r=R();let a=0;for(const[k,p]of WT[seasonOf(dayIndex)]){a+=p;if(r<a){q.w=k;break}}
    if(q.w==='nebel'){R();const da=R()<.5,ab=R()<.28,von=ab?18.2+R()*1.6:5+R()*1.6;q.w=R()<.55?'sonne':'wolken';if(da)q.neb=[von,von+3+R()]}}
   // Hagel ist ein kurzer Schauer am Nachmittag, etwa zwei- bis dreimal im Jahr: vorher ziehen Wolken auf, danach scheint wieder die Sonne (hag = [von, bis])
   if(q.w==='hagel'){const R=rng(dayIndex*6151+5),von=13+R()*3.6;q.hag=[von,von+1.1+R()*.4]}
   // Sommergewitter am Nachmittag oder Abend, etwa drei- bis viermal im Jahr an einem sonnigen Tag (gew = [von, bis])
-  if(q.w==='sonne'&&dayIndex!==20&&seasonOf(dayIndex)==='sommer'){const R=rng(dayIndex*4483+29);R();if(R()<.2){const von=15+R()*4;q.gew=[von,von+.75+R()*.35]}}
+  if(q.w==='sonne'&&dayIndex>21&&seasonOf(dayIndex)==='sommer'){const R=rng(dayIndex*4483+29);R();if(R()<.2){const von=15+R()*4;q.gew=[von,von+.75+R()*.35]}}
   if(TW.size>400)TW.clear();TW.set(dayIndex,q);return q}
  // h = Uhrzeit in Stunden; ohne h kommt das Wetter des Tages ohne Nebel
  function weather(dayIndex,h){if(C.wetter)return C.wetter;const q=tagWetter(dayIndex);if(q.hag&&h!=null){const[a,b]=q.hag;return h>=a&&h<b?'hagel':h>=a-2&&h<b+.4?'wolken':'sonne'}if(q.gew&&h!=null){const[a,b]=q.gew;if(h>=a&&h<b)return'gewitter';if(h>=a-1.6&&h<b+.4)return'wolken'}return q.neb&&h>=q.neb[0]&&h<q.neb[1]?'nebel':q.w}

@@ -121,7 +121,7 @@ const HOLZ=(()=>{
  const HAND=.375;
  // Punkt auf der Rinde, der der Schulter am nächsten liegt
  function stuetz(H,s,c,r){const a=(s>0?H.B.armR:H.B.armL).getWorldPosition(V()),d=V(a.x-c.x,0,a.z-c.z).normalize(),p=add(c,d,r+.02);return p}
- function greif(H,s,p,w=1,mx=1.75){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_w.copy(p);H.B.torso.worldToLocal(_w).sub(A.position);const L=_w.length()||1;_w.divideScalar(L);_q.setFromUnitVectors(_u,_w);A.quaternion.slerp(_q,w);(s>0?H.B.ellR:H.B.ellL).rotation.x*=1-w;const k=mix(1,cl(L/HAND,.72,mx),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
+ const greif=(H,s,p,w=1,mx=1.75)=>ARME.greif(H,s,p.x,p.y,p.z,w,mx);
  // Punkt vor der Figur: r nach rechts, f nach vorn, y über dem Boden
  const vf=(H,r,y,f)=>{const a=S.yaw;return V(H.m.x-Math.cos(a)*r+Math.sin(a)*f,H.gy+y,H.m.z+Math.sin(a)*r+Math.cos(a)*f)};
 

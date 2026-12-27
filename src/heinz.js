@@ -37,7 +37,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
   sonst:['Haste dat ausgebaut? Dat war doch gestern noch kleiner.','Stück für Stück. So hat dein Opa dat auch gemacht. Nur langsamer.']};
  const NIX=['Nix Neues. Dat is auch ma schön.','Ich guck nur. Lass dich nich stören.','Alles wie gestern. Gut so.','Ich such … meine Brille. Ja. Die auf meiner Nase.','Wollt nur sehen, ob die Sonne bei dir auch scheint. Tut se.'];
  const WINTER=['Alles zugeschneit. Da kannste nix falsch machen.','Friert’s dir im Kotten? Nein? Ich frag für ’n Freund. An der Nordsee.'];
- const RUFEN=['Ich komm ja schon! Wo brennt’s?','Dat hört man bis in meine Badewanne!','Ja, ja. Die Glocke geht noch. Leider.','Ich war eh grad am Zaun. Zufällig.'];
+ const RUFEN=['Ich komm ja schon! Wo brennt’s?','Dat hört man bis in meine Badewanne!','Ja, ja, ich hör dich! Die Glocke geht noch.','Ich war eh grad am Zaun. Zufällig.'];
  const DA=['So. Da bin ich. Wat gibt et?','Da bin ich. Wo brennt’s?','So, getz lass mich ma gucken.','Bin ja schon da. Dat Knie wollt erst nich.'];
  // So fragt die eigene Figur, reihum und immer in dieselbe Richtung: Was ist als Nächstes dran?
  const FRAG=['Was mach ich als Nächstes?','Ich steh hier so rum. Womit würdest du anfangen?','Was würdest du heute zuerst machen?','Hast du einen Tipp für mich?','Hab ich irgendwas vergessen?','Wo lohnt es sich gerade am meisten?','Was hätte Opa jetzt gemacht?','Ich seh vor lauter Hof den Hof nicht mehr. Was ist dran?'];
@@ -72,7 +72,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  const ruhig=()=>!!P.ruhig(),sag=(a,b)=>({who:a,text:b});
  const abst=lv=>lv<6?1:lv<12?3:6;   // so viele Tage liegen mindestens zwischen zwei Besuchen
  function takt(t){if(!an())return;const S=P.S(),h=st();if(S.tut)return;const T=CORE.time(t),tag=T.dayIndex;if(!h.s)merk();
-  if(GAME.probe&&!h.gl){if((S.lv>2||S.lv===2&&P.xp()>.55)&&T.h>8&&T.h<20&&ruhig()&&P.frei())glocke();return}
+  if(GAME.probe&&!h.gl){if((S.lv>2||S.lv===2&&P.xp()>.55)&&T.h>7&&T.h<12&&ruhig()&&P.frei())glocke();return}
   if(L.length&&P.frei()){const q=L.shift();if(P.objs().includes(q[1]))P.hin(q[0],q[1],q[2]||'Is grad zufällig in der Gegend')}
   if(S.lv<3&&GAME.probe||tag%7===0||h.tag===tag||L.length||T.h<7||T.h>=9.2||!ruhig()||!P.frei())return;
   const w=CORE.weather(tag);if(['regen','gewitter','hagel'].includes(w))return;   // bei dem Wetter bleibt er mit seinem Knie zu Hause
@@ -87,7 +87,8 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  /* ---------- GLOCKE ---------- */
  const GX=-1.9,GZ=31.2;
  function glocke(){P.komm(()=>{const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty();
-  P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir, und wenn ich Zeit hab, komm ich rüber.'),{...sag('heinz','Leider.'),mood:'lacht'},sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})},'Hängt die Glocke ans Tor')}
+  P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir, und wenn ich Zeit hab, komm ich rüber.'),sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})},'Hängt die Glocke ans Tor')}
+ function haeng(){const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty()}   // am Ende der Einführung erzählt Heinz selbst davon (story.js)
  function tipp(){if(!an()||!st().gl)return;const S=P.S(),t=CORE.now();if(t<laeut+1500)return;dr=1;uhr=0;LIFE.play('hofglocke');
   if(S.tut)return;if(t>wL2+60000){wL2=t;nr=0}laeut=t;nr++;const h=st(),nein=zwang?'':keineZeit(CORE.time(t)),genuch=nr>3;zwang=0;h.lt=1;P.dirty();
   setTimeout(()=>{if(!P||!an())return;const w=P.tut_();if(w){P.toast(genuch?'Heinz ruft: „'+einer('genug',GENUCH)+'“':w==='kiste'?'Heinz holt gerade seine Kiste ab.':'Heinz ist schon unterwegs.','i-reden');return}
@@ -116,4 +117,4 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  function update(dt,area){if(!K||!an()||!K.W.addPickable)return;const da=area==='hof'&&!!st().gl;if(!da){if(G)G.g.visible=false;if(G)G.h.position.y=-60;return}bild();G.g.visible=true;G.h.position.y=1.3;
   if(dr>.004){uhr+=dt;dr*=Math.exp(-.95*dt);const s=Math.sin(uhr*6.4);G.gl.rotation.x=.62*dr*s;G.kl.rotation.x=.62*dr*s+.4*dr*Math.sin(uhr*6.4+1.3);if(TUN._k)try{TUN._k().K.wach(60)}catch(e){}}else if(G.gl.rotation.x){dr=0;G.gl.rotation.x=G.kl.rotation.x=0}}
  const test={kontrolle(){L=[];const N=neues();kontrolle(N.length?N:P.objs().filter(o=>guck(o)&&o.type!=='feld').sort(()=>Math.random()-.5).slice(0,2).map(o=>[o,0,/^d_/.test(o.key||o.type)?1:4]),CORE.time().dayIndex);return'Heinz ist grad zufällig in der Gegend. Er kommt gleich um die Ecke.'},glocke(){st().gl=1;zwang=1;laeut=0;try{WORLD.focus(GX,GZ)}catch(e){}tipp();return''}};
- return{start,spiel,an,takt,tipp,bau,update,rat,test,ort:[GX,GZ],_dbg:{hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,kontrolle,glocke,keineZeit,merk,get L(){return L},NEU,MEHR}}})();
+ return{start,spiel,an,takt,tipp,haeng,bau,update,rat,test,ort:[GX,GZ],_dbg:{hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,kontrolle,glocke,keineZeit,merk,get L(){return L},NEU,MEHR}}})();

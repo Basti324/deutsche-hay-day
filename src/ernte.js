@@ -63,8 +63,8 @@ const ERNTE=(()=>{
 
  /* ---------- HÄNDE ---------- */
  const HAND=.375;
- function greif(H,s,x,y,z,w=1){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);(s>0?H.B.ellR:H.B.ellL).rotation.x*=1-w;const k=mix(1,cl(L/HAND,.72,1.75),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
- const hand=(H,s)=>{_w.set(0,-HAND,0).applyMatrix4((s>0?H.B.armR:H.B.armL).matrixWorld);return[_w.x,_w.y,_w.z]};
+ const greif=(H,s,x,y,z,w=1)=>ARME.greif(H,s,x,y,z,w,1.75);
+ const hand=(H,s)=>{ARME.hand(H,s,_w);return[_w.x,_w.y,_w.z]};
  // Punkt vor der Figur: r nach rechts, f nach vorn
  const vf=(H,r,f)=>{const y=H.m.yaw;return[H.m.x-Math.cos(y)*r+Math.sin(y)*f,H.m.z+Math.sin(y)*r+Math.cos(y)*f]};
 

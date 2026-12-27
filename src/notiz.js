@@ -6,9 +6,10 @@
    schluss(f)  am Ende des Films noch einmal alle Kommentare zeigen, danach f(). Gibt es keine neuen, geht es sofort weiter
    Zum Ausbauen: diese Datei, die Aufrufe von NOTIZ in intro.js und der Block .nz- in ui.css. */
 const NOTIZ=(()=>{
- const KEY='hof2-filmnotizen',esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ // Kommentare gehören zu der Fassung, in der sie geschrieben wurden (Bastian, 27.12.2026: „wieso stehen die kommentare vom letzten mal noch drin“). Kommt eine neue, wandern die alten nach KEY-alt und die Liste fängt leer an
+ const KEY='hof2-filmnotizen',FASSUNG=String((window.__V||[])[0]||''),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let E=null,o=null,B=null,K=null,L=[],st=0,max=0,liste=false,neu=false,danach=null;
- const lade=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));L=Array.isArray(a)?a:[]}catch(e){}},sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+ const lade=()=>{try{const s=localStorage,a=JSON.parse(s.getItem(KEY));L=Array.isArray(a)?a:[];if(FASSUNG&&s.getItem(KEY+'-v')!==FASSUNG){if(L.length)s.setItem(KEY+'-alt',JSON.stringify(L));L=[];s.setItem(KEY,'[]');s.setItem(KEY+'-v',FASSUNG)}}catch(e){}},sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
  const uhr=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),kurz=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
  const stelle=i=>{const s=o.szenen()[i];return{b:o.titel,i,z:uhr(s.z),s:s.t?s.w+': „'+s.t+'“':s.k||'Szene ohne Text'}};
  const alles=()=>'Kommentare zum Film\n\n'+L.map((n,j)=>(j+1)+'. '+n.b+' '+n.z+', '+n.s+'\n→ '+n.t).join('\n\n');

@@ -26,6 +26,13 @@ const AUSBAU=D=>{const T={
   haus:    [[5,220,6,6,4],[9,780,11,12,20],[13,2700,18,22,90],[18,8200,28,36,240]]};
  for(const k in T){const U=(D.types[k]||{}).up;if(U)D.types[k].up=T[k].slice(0,Math.max(U.length,1)).map(([lv,taler,holz,stein,m],i)=>({...(U[i]||U[U.length-1]),lv,taler,items:{holz,stein},zeit:m*60,n:0}))}
  D.ausbauNeu=true};
+/* SANFTER START (Probe, Bastian am 27.12.2026: „Was man ab Level 2 freischaltet ist übringens alles zuviel das ist völlig unveerhältnismäßig für den Start“).
+   Level 2 bringt nur noch Hühnerhof, Huhn und den ersten Ausbau. Der Brunnen gehört zur Einführung (Level 1), der Rest rückt auf Level 3 bis 6. Wird als Letztes angewandt, weil manches erst andere Dateien eintragen */
+const SANFT=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.key]=i;const L=(k,o)=>it[k]&&Object.assign(it[k],o);
+ D.koerner=1;D.repair.brunnen.lv=1;D.next[1]=28;L('feld',{max:[[1,2],[4,3],[6,4],[9,5],[14,6]]});L('w_axt',{lv:3,max:[[3,3]]});L('futtermuehle',{lv:4,max:[[4,(it.futtermuehle&&it.futtermuehle.max||[[2,1]])[0][1]]]});
+ if(D.types.futtermuehle&&D.types.futtermuehle.up){const u=D.types.futtermuehle.up;if(u[0].lv<5)u[0].lv=5}
+ L('d_bank',{lv:3});L('d_heu',{lv:5});L('d_lavendel',{lv:6});D.levelExtra={3:['Im Shop: Werkzeug, höchstens drei am Tag']};
+ const p=D.plan&&D.plan.find(q=>q[0]===2);if(p)p[1]='Hühnerhof, die ersten Hühner und die Axt von Heinz'};
 /* ---------- ZAHLEN: Preise, Bauzeiten, Erfahrung, Werkzeug, alternde Obstbäume ---------- */
 const ZAHLEN=D=>{
  const min=60,std=3600;

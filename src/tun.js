@@ -190,8 +190,8 @@ const TUN=(()=>{
  /* ---------- HÄNDE ---------- */
  const _v=new THREE.Vector3(),_q=new THREE.Quaternion(),_u=new THREE.Vector3(0,-1,0),HAND=.375;
  // Hand (1 = rechts, −1 = links) greift nach einem Punkt in der Welt; w = 0…1. Der Arm dreht sich in der Schulter und streckt sich ein wenig
- function greif(H,s,x,y,z,w){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);(s>0?H.B.ellR:H.B.ellL).rotation.x*=1-w;const k=mix(1,cl(L/HAND,.72,1.6),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
- const hand=(H,s)=>_v.set(0,-HAND,0).applyMatrix4((s>0?H.B.armR:H.B.armL).matrixWorld);
+ const greif=ARME.greif;
+ const hand=(H,s)=>ARME.hand(H,s,_v);
  // Punkt vor der Figur: r = zur Seite der Arbeitshand (q, der Kamera zugewandt), f = nach vorn (Rahmen des Standplatzes, nicht der gerade drehenden Figur)
  const vor=(Z,r,f)=>[Z.x-Math.cos(Z.yaw)*r*Z.q+Math.sin(Z.yaw)*f,Z.z+Math.sin(Z.yaw)*r*Z.q+Math.cos(Z.yaw)*f];
  const wolke=(x,y,z,n,col,s,v,art,life=.7)=>{for(let i=0;i<n;i++){const a=rr(0,TAU),q=rr(.3,1)*v;I.kruemel(x+Math.sin(a)*.06,y,z+Math.cos(a)*.06,Math.sin(a)*q,rr(.5,1.4)*v,Math.cos(a)*q,s*rr(.7,1.3),col,life*rr(.7,1.2),art)}};
@@ -417,10 +417,10 @@ const TUN=(()=>{
   const ein=(n,b,fn)=>{if(S.n===n&&t>=b){S.n++;fn()}},wolk=(x,z,n,h,r,raus=0)=>{const a=S.pu.length;HOLZ.staub(S,{x,y:h,z},n,r);for(let i=a;i<S.pu.length;i++){const c=S.pu[i];c.v.z+=raus*rr(.5,1.2);c.v.y*=rr(.6,2);c.s*=rr(1,1.5);c.t=-rr(0,.14)}};HOLZ.staubLauf(S,dt*.6);
   // Schlüssel: Tasche, vor die Brust, ans Loch, hinein, drehen (er hakt erst), wieder heraus
   const ya=S.o.yaw,nx=Math.sin(ya),nz=Math.cos(ya),steck=sst(T.loch,T.rein,t)-sst(T.dreh+.1,T.raus,t),an=sst(.75,T.loch,t)*(1-sst(T.raus,T.raus+.5,t)),da=sst(.3,T.hoch,t)*(1-sst(T.raus+.45,T.raus+.7,t)),
-   dr=.55*sst(T.rein+.1,T.rein+.35,t)-.15*sst(T.rein+.35,T.rein+.5,t)+(PI-.4)*sst(T.rein+.62,T.dreh,t),ab=.62-.24*steck,p0=ort(.24,.62,.12),p1=ort(.14,.98,.3),h=sst(.3,.8,t)*(1-sst(T.raus+.25,T.raus+.6,t)),z=[0,1,2].map(i=>mix(mix(p0[i],p1[i],h),L[i]+(i===0?nx*ab:i===2?nz*ab:0),an));
+   dr=.55*sst(T.rein+.1,T.rein+.35,t)-.15*sst(T.rein+.35,T.rein+.5,t)+(PI-.4)*sst(T.rein+.62,T.dreh,t),ab=.62-.24*steck,p0=ort(-.36,.5,.06),p1=ort(-.2,.82,.4),h=sst(.3,.8,t)*(1-sst(T.raus+.25,T.raus+.6,t)),z=[0,1,2].map(i=>mix(mix(p0[i],p1[i],h),L[i]+(i===0?nx*ab:i===2?nz*ab:0),an));
   const gw=sst(.05,.3,t)*(1-sst(T.raus+.55,T.raus+.85,t));greif(H,S.q||1,z[0],z[1],z[2],gw);G.visible=da>.02;G.position.set(z[0],z[1],z[2]);G.rotation.order='YXZ';G.rotation.set((1-an)*(.9-1.6*h),mix(y,wi(ya+PI-y)+y,an),dr);G.scale.setScalar(1.9*Math.max(.01,da));
   // schützend die Arme vors Gesicht, wenn es staubt
-  const sb=berg(T.kipp+.4,T.da,T.da+.6,T.da+1.15,t);if(sb>.01)for(const q of[1,-1]){const u=ort(.1*q,1.3,.3);greif(H,q,u[0],u[1],u[2],sb)}
+  const sb=berg(T.kipp+.4,T.da,T.da+.6,T.da+1.15,t);if(sb>.01)for(const q of[1,-1]){const u=ort(-.2*q,1.0,.42);greif(H,q,u[0],u[1],u[2],sb)}
   // Tür: ruckt beim Drehen, zittert, kippt immer schneller und federt einmal nach
   const zi=berg(T.zit,T.zit+.35,T.kipp+.1,T.kipp+.3,t),fk=cl((t-T.kipp)/(T.da-T.kipp),0,1),u=t-T.da,fe=u>0?.075*Math.abs(Math.sin(u*9))*Math.exp(-u*5.5):0;if(t<T.da+1)WORLD.tuerStell(Math.pow(fk,2.6)-fe,zi*(Math.sin(t*43)+.6*Math.sin(t*27))+.5*berg(T.dreh-.08,T.dreh,T.dreh+.02,T.dreh+.16,t));
   ein(0,.35,()=>laut('tipp'));ein(1,T.rein-.12,()=>{laut('tipp');S.sag(1)});ein(2,T.rein+.3,()=>laut('tipp'));ein(3,T.dreh-.05,()=>laut('klopf'));
@@ -465,7 +465,7 @@ const TUN=(()=>{
   if(KI){KI.t-=dt;const m=RQ.kiste0;if(!m||KI.t<=0||WORLD.area!=='hof'){KI=null;if(m)m.visible=false}else{const g=cl(KI.t/.25,0,1);if(!KI.mit){m.position.set(KI.x,.01,KI.z);if(KI.t<.25&&!KI.f){KI.f=1;laut('plop');wolke(KI.x,.2,KI.z,6,F.gold,.05,.8,1,.7)}}m.scale.setScalar(Math.max(.01,g))}}}
  // Milchbank neben dem Brett: wird je Jahreszeit und Stufe des Brettes neu gebaut. kiste1 bis kiste6 sind die Plätze, kiste7 trägt der Nachbar. Fällt eine weg, rutscht die darüber nach
  const PH={},BM={m:null,key:''};let NB=null;
- function milchbank(){if(!GAME.admin&&!GAME.probe||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn())return;   // wird das Brett gerade ausgebaut, bleibt alles stehen
+ function milchbank(){if(!GAME.admin&&!GAME.probe||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn()&&!(GAME.probe&&GAME.S.tut&&o.state==='ok'))return;   // steht, sobald das Brett steht, auch in der Einführung; wird das Brett gerade ausgebaut, bleibt alles stehen
   const st=cl((GAME.view('brett')||{}).stars||1,1,5),key=K.SEA+st;if(BM.key!==key){BM.key=key;const b=new K.Bd();MILCHBANK.bau(b,{C,THREE,SEA:K.SEA},st);const g=b.geo();if(BM.m){WORLD.scene.remove(BM.m);BM.m.geometry.dispose()}const m=BM.m=new THREE.Mesh(g,K.W.mats.world);m.name='milchbank';m.castShadow=m.receiveShadow=true;m.raycast=()=>{};m.position.set(o.x+MILCHBANK.X,0,o.z+MILCHBANK.Z);m.updateMatrixWorld(true);WORLD.scene.add(m);WORLD.festDazu(m,'hof')}BM.m.visible=true;
   const L=GAME.kisten();for(let p=0;p<6;p++){const k=L.find(q=>q.p===p),da=k&&!(LW&&LW.kiste===k.id)&&!(LF&&LF.kid===k.id&&!LF.steht);if(!da){weg_('kiste',p+1,p+2);weg_('kistes',p+1,p+2);continue}
    const q=GAME.kistenOrt(p);let y=PH[k.id]??q.y;if(y>q.y+.004){y=Math.max(q.y,y-.035);K.wach(20);if(y<=q.y+.004)laut('plop')}else y=q.y;const sn=GAME.kisteSchnee(k);weg_(sn?'kiste':'kistes',p+1,p+2);PH[k.id]=y;stell(sn?'kistes':'kiste',p+1,q.x,y,q.z,[.06,-.05,-.09,.08,.05,-.07][p]);LIEBE.kiste(RQ[(sn?'kistes':'kiste')+(p+1)],k.w,sn)}
