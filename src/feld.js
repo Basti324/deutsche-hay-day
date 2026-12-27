@@ -8,7 +8,7 @@ const FELD=(()=>{
  // Erde: dunkler und feiner, je besser das Feld ist
  function erde(B,C,w,d,k,st,h=.26,rand=.26){const t=ERDE[st-1];B.box(w-rand,h,d-rand,C.so,0,0,0,0,t,.04);
   for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-rand-.24,C.so,(-1.6+i*.8)*k,h+.02,0,0,0,0,t*(i%2?1.08:1.02),.06)}
- const schild=(B,C,x,z,mk,schoen)=>{B.box(.07,.8,.07,C.wd2,x,0,z,0,1);B.boxC(.5,.36,.04,C.wd,x,.78,z+.02,-.25,0,0,1.1,.02);if(schoen)for(const s of[-1,1])B.boxC(.34,.05,.1,C.rf,x+s*.13,1.02,z-.03,0,0,s*-.5,1,.02);if(mk)B.sub(x,.785,z+.052,0,mk)};
+ const schild=(B,C,x,z,mk,schoen)=>{B.box(.07,.8,.07,C.wd2,x,0,z,0,1);B.boxC(.5,.36,.04,C.wd,x,.78,z+.02,-.25,0,0,mk?[.95,.86,.76]:[.72,.62,.54],.02);if(schoen)for(const s of[-1,1])B.boxC(.34,.05,.1,C.rf,x+s*.13,1.02,z-.03,0,0,s*-.5,1,.02);if(mk)B.sub(x,.785,z+.052,0,mk)};
  // vier Seiten: f(b,Länge,Seite) zeichnet eine Seite entlang x, außen ist +z
  const seiten=(B,w,d,f,nur=[0,1,2,3])=>{for(const s of nur)B.sub([0,w/2,0,-w/2][s],0,[d/2,0,-d/2,0][s],s*PI/2,b=>f(b,s%2?d:w,s))};
 

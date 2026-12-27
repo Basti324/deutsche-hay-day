@@ -190,7 +190,7 @@ const TUN=(()=>{
  /* ---------- HÄNDE ---------- */
  const _v=new THREE.Vector3(),_q=new THREE.Quaternion(),_u=new THREE.Vector3(0,-1,0),HAND=.375;
  // Hand (1 = rechts, −1 = links) greift nach einem Punkt in der Welt; w = 0…1. Der Arm dreht sich in der Schulter und streckt sich ein wenig
- function greif(H,s,x,y,z,w){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);const k=mix(1,cl(L/HAND,.72,1.6),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
+ function greif(H,s,x,y,z,w){if(w<.002)return;const A=s>0?H.B.armR:H.B.armL;_v.set(x,y,z);H.B.torso.worldToLocal(_v).sub(A.position);const L=_v.length()||1;_v.divideScalar(L);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);(s>0?H.B.ellR:H.B.ellL).rotation.x*=1-w;const k=mix(1,cl(L/HAND,.72,1.6),w);A.scale.set(1,k,1);H.armLang=1;A.updateMatrixWorld(true)}
  const hand=(H,s)=>_v.set(0,-HAND,0).applyMatrix4((s>0?H.B.armR:H.B.armL).matrixWorld);
  // Punkt vor der Figur: r = zur Seite der Arbeitshand (q, der Kamera zugewandt), f = nach vorn (Rahmen des Standplatzes, nicht der gerade drehenden Figur)
  const vor=(Z,r,f)=>[Z.x-Math.cos(Z.yaw)*r*Z.q+Math.sin(Z.yaw)*f,Z.z+Math.sin(Z.yaw)*r*Z.q+Math.cos(Z.yaw)*f];

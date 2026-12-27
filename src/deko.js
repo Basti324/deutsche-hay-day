@@ -130,7 +130,7 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
    +s('schlitten',p('M5 28q-3-5 2-6M5 31h28M9 31v-6M20 31v-6M30 31v-6','none',2.200)+p('M6 23h28v3H6z','#c98446')+p('M8 13h10v10H8z','#e0483c')+p('M13 13v10M8 17.500h10','none',1.8).replace(/#4b2a1c/g,'#ffd047')+p('M19 15h13v8H19z','#4f9d43')+p('M25.500 15v8M19 18.800h13','none',1.8).replace(/#4b2a1c/g,'#fff6ea')+p('M10 11.500q3-3 3 1.500 0-4.500 3-1.500','none',1.800))
    +s('feuer',p('M20 4c1 5 7 7 7 13a7 7 0 01-14 0c0-3 2-4.500 3-7 1 2 2 2.500 2.500 3C19 10 19 7 20 4z','#ff8a2a')+p('M20 13c.6 2.600 3 3.600 3 6a3 3 0 01-6 0c0-2 2-3 3-6z','#ffd047',1)+p('M10 18l3 14h14l3-14M9 18h22M11 24h18M14.500 18l1.500 14M25.500 18L24 32M20 20v12M15 32l-2 4M25 32l2 4','none',2).replace(/#4b2a1c/g,'#3a3340'))};
  function daten(D){if(D.types.d_bogen)return;const L=D.shop.find(c=>c.cat==='deko').items;
-  for(const k in STUECK){const[se,name,desc,price,lv,mx,xp,w,d,h]=STUECK[k];D.types[k]={kind:'deko',name,sub:desc};D.foot[k]=[w,d,h];L.push({key:k,type:k,time:0,name,price,step:0,lv,max:[[lv,mx]],xp,desc,sea:se,seaName:SETS[se]})}
+  for(const k in STUECK){const[se,name,desc,price,lv,mx,xp,w,d,h]=STUECK[k];D.types[k]={kind:'deko',name,sub:desc};D.foot[k]=[w,d,h];L.push({key:k,type:k,time:0,name,price,step:0,lv,max:[[lv,mx]],xp:0,desc,sea:se,seaName:SETS[se]})}
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',SYM())}catch(e){}}
  // Set fertig? da = Liste der aufgestellten Stücke (key), hat = schon gemeldete Sets
  const neuFertig=(da,hat)=>Object.keys(IDX).filter(s=>!hat[s]&&IDX[s].every(k=>da.includes(k)));

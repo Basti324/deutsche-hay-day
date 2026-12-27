@@ -165,16 +165,16 @@ const DATA=(()=>{
   {cat:'gebaeude',name:'Gebäude',items:[
    {key:'ofen',type:'ofen',name:'Backhaus',price:300,step:0,lv:4,time:300,max:[[4,1]],xp:20,desc:'Ein Backhaus mit Steinofen. Hier backst du Brot und Kuchen.'}]},
   {cat:'deko',name:'Deko',items:[
-   {key:'d_kuebel',type:'d_kuebel',time:0,name:'Blumenkübel',price:15,step:0,lv:1,max:[[1,10]],xp:1,desc:'Bunte Blumen im Holzkübel.'},
-   {key:'d_zaun',type:'d_zaun',time:0,name:'Zaunstück',price:8,step:0,lv:1,max:[[1,30]],xp:1,desc:'Weißer Lattenzaun, 3 m lang.'},
-   {key:'d_bank',type:'d_bank',time:0,name:'Gartenbank',price:30,step:0,lv:2,max:[[2,4]],xp:2,desc:'Ein Plätzchen für eine Pause.'},
-   {key:'d_heu',type:'d_heu',time:0,name:'Heuballen',price:20,step:0,lv:2,max:[[2,6]],xp:1,desc:'Riecht nach Sommer.'},
-   {key:'d_laterne',type:'d_laterne',time:0,name:'Laterne',price:45,step:0,lv:3,max:[[3,8]],xp:2,desc:'Leuchtet abends warm.'},
-   {key:'d_vogelhaus',type:'d_vogelhaus',time:0,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:2,desc:'Für Meisen und Spatzen.'},
-   {key:'d_lavendel',type:'d_lavendel',time:0,name:'Lavendeltöpfe',price:25,step:0,lv:2,max:[[2,6]],xp:1,desc:'Drei Tontöpfe mit Lavendel und Klee.'},
-   {key:'d_geraet',type:'d_geraet',time:0,name:'Gerätezaun',price:40,step:0,lv:3,max:[[3,3]],xp:2,desc:'Schaufel, Harke und Hacke griffbereit.'},
-   {key:'d_sitz',type:'d_sitz',time:0,name:'Hockerrunde',price:60,step:0,lv:5,max:[[5,3]],xp:2,desc:'Drei Hocker um eine Kiste, für den Kaffee mit Nachbarn.'},
-   {key:'d_karre',type:'d_karre',time:0,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:3,desc:'Jede Jahreszeit anders beladen.'}]}];
+   {key:'d_kuebel',type:'d_kuebel',time:0,name:'Blumenkübel',price:15,step:0,lv:1,max:[[1,10]],xp:0,desc:'Bunte Blumen im Holzkübel.'},
+   {key:'d_zaun',type:'d_zaun',time:0,name:'Zaunstück',price:8,step:0,lv:1,max:[[1,30]],xp:0,desc:'Weißer Lattenzaun, 3 m lang.'},
+   {key:'d_bank',type:'d_bank',time:0,name:'Gartenbank',price:30,step:0,lv:2,max:[[2,4]],xp:0,desc:'Ein Plätzchen für eine Pause.'},
+   {key:'d_heu',type:'d_heu',time:0,name:'Heuballen',price:20,step:0,lv:2,max:[[2,6]],xp:0,desc:'Riecht nach Sommer.'},
+   {key:'d_laterne',type:'d_laterne',time:0,name:'Laterne',price:45,step:0,lv:3,max:[[3,8]],xp:0,desc:'Leuchtet abends warm.'},
+   {key:'d_vogelhaus',type:'d_vogelhaus',time:0,name:'Vogelhaus',price:35,step:0,lv:4,max:[[4,3]],xp:0,desc:'Für Meisen und Spatzen.'},
+   {key:'d_lavendel',type:'d_lavendel',time:0,name:'Lavendeltöpfe',price:25,step:0,lv:2,max:[[2,6]],xp:0,desc:'Drei Tontöpfe mit Lavendel und Klee.'},
+   {key:'d_geraet',type:'d_geraet',time:0,name:'Gerätezaun',price:40,step:0,lv:3,max:[[3,3]],xp:0,desc:'Schaufel, Harke und Hacke griffbereit.'},
+   {key:'d_sitz',type:'d_sitz',time:0,name:'Hockerrunde',price:60,step:0,lv:5,max:[[5,3]],xp:0,desc:'Drei Hocker um eine Kiste, für den Kaffee mit Nachbarn.'},
+   {key:'d_karre',type:'d_karre',time:0,name:'Handkarren',price:75,step:0,lv:6,max:[[6,2]],xp:0,desc:'Jede Jahreszeit anders beladen.'}]}];
  const placeGap=.4;
  // Bauzeit für Ausbaustufen in s (★2, ★3, ★4, ★5) – das Objekt bleibt währenddessen nutzbar
  const upTime=[30,90,240,600,900,1200,1500,1800,2400];                       // Mindestabstand zwischen Objekten in m
@@ -400,6 +400,6 @@ const DATA=(()=>{
  // zeugLevel = Werkzeuge je Levelaufstieg, zeugFund = Chance je Ernte, steinFund = Chance je Feldernte (spätestens jedes dritte Mal), krautFund = Chance beim Jäten; nach = Pause (Spielminuten), Höchstzahl
  const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
  const raeumXp={unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
- const tutAusbau={lv:1,n:0,taler:40,items:{holz:4},zeit:45};   // erster Ausbau in der Einführung (Auftragsbrett): noch ohne Steine und ohne Benutzen
+ const tutAusbau={lv:1,n:0,taler:40,items:{holz:4},zeit:14};   // erster Ausbau in der Einführung (Auftragsbrett): noch ohne Steine und ohne Benutzen
  return{auftrag,tutAusbau,raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
   orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();
