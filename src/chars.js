@@ -1673,7 +1673,8 @@ function initAnimals(){const hg=henGeos(),cg=cowGeos(),pg=pigGeos();
 /* ---------- SCHATTEN & ZEICHEN ---------- */
 let BL=null,Z=null,RING=null,nb=0;
 function gY(area,x,z){try{return WORLD.groundY?WORLD.groundY(area,x,z)||0:0}catch(e){return 0}}
-function blob(x,z,sx,sz,yaw,y=0){if(nb>=CFG.blobs)return;_M.compose(_P.set(x,y+.05,z),_Q.setFromAxisAngle(_Y,yaw),_S.set(sx,1,sz));BL.setMatrixAt(nb++,_M)}
+let FLB=false;   // im Film sind die Nachbarn weg, also auch ihre Schatten
+function blob(x,z,sx,sz,yaw,y=0){if(FLB)return;if(nb>=CFG.blobs)return;_M.compose(_P.set(x,y+.05,z),_Q.setFromAxisAngle(_Y,yaw),_S.set(sx,1,sz));BL.setMatrixAt(nb++,_M)}
 function initMarks(){const pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-PI/2);
  BL=new THREE.InstancedMesh(pg,MAT.blob,CFG.blobs);BL.frustumCulled=false;BL.renderOrder=1;BL.raycast=()=>{};BL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);WORLD.scene.add(BL);
  Z=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),MAT.z,CFG.zMax);Z.frustumCulled=false;Z.renderOrder=35;Z.raycast=()=>{};Z.count=0;Z.visible=false;WORLD.scene.add(Z);
@@ -1716,7 +1717,7 @@ function init(){try{
  }catch(e){console.error('CHARS.init',e)}}
 function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  const area=WORLD.area||'hof';
- updAvatar(dt);updDog(dt);updZimmer(dt);for(let i=0;i<NPCS.length;i++)updNpc(NPCS[i],dt,t);{const fi=WORLD.filmt();for(let i=0;i<TRV.length;i++){const X=TRV[i];if(fi){X.fi=1;X.H.grp.visible=false;continue}if(X.fi){X.fi=0;X.H.grp.visible=!X.off}updTrav(X,dt,t)}}   // im Intro ist die Straße frei
+ updAvatar(dt);updDog(dt);updZimmer(dt);{const fi=WORLD.filmt();for(let i=0;i<NPCS.length;i++){const N=NPCS[i],g=N.H.grp;if(N.fi){N.fi=0;g.visible=g.visible||N.fv}FLB=fi;updNpc(N,dt,t);FLB=false;if(fi){N.fi=1;N.fv=g.visible;g.visible=false}}for(let i=0;i<TRV.length;i++){const X=TRV[i];if(fi){X.fi=1;X.H.grp.visible=false;continue}if(X.fi){X.fi=0;X.H.grp.visible=!X.off}updTrav(X,dt,t)}}   // im Film ist die Straße frei, und kein Nachbar läuft vor die Kamera
  if(pendingKunde>0&&Math.random()<dt){pendingKunde--;kundeKommt()}
  if(penDirty){penT-=dt;if(penT<=0){penDirty=false;syncPens();pollPens()}}
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
