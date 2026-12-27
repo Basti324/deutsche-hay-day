@@ -71,15 +71,17 @@ const PROBE_STORY=ST=>{
     J('Hält. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
     J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
     D('Das ist doch Opas Steg.'),
-    J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann zeig ich dir, wie dat geht.','lacht')],
+    J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],
    {ort:'bruecke',statt:'e_bruecke',task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
   N('n3_saege',{level:3,repaired:'bruecke',after:'n3_haelt'},[
     Z('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du die Axt.'),
     Z('Benno sacht, du sollst zur Seite gehen, bevor der Baum fällt. Dat war wichtig, dat hat er sogar gezeigt.')],
    {side:true,statt:'n8_baeume',reward:{zeug:{saege:1}}}),
   N('n3_forellen',{fertig:'n3_haelt'},[
-    J('Angel raus, Pose angucken. Erst wenn se abtaucht, packst du zu und hältst fest. Zieht der Fisch, lässt du los. Sonst reißt die Schnur.'),
-    J('Danach is zwei Minuten Ruhe. Die Fische müssen sich erst wieder einreden, dat da keiner steht.')],
+    {who:'fischer',text:'Moin. Schön leise hier.'},
+    D('Hallo! Hat Willi dich geschickt?'),
+    {who:'fischer',text:'Der Willi redet mir zu laut für die Fische. Da bin ich lieber selbst gekommen. Ich hab den Fischladen im Dorf.'},
+    {who:'fischer',text:'Da vorne steht ein Rotauge. Tipp den Steg an, ich sag dir, wann du ziehen musst.'}],
    {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
   N('n3_platz',{fertig:'n3_forellen'},[
     J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht'),

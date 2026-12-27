@@ -1,7 +1,8 @@
 /* ===== ANGELN: Fische, Köder, Fischerhütte, Fischbuch (Testhof und Probe, seit 26.12.2026) =====
    Ablauf: Steg antippen, Köder wählen, auswerfen. Die Pose zuckt, taucht ab: antippen. Dann einholen: gedrückt halten, und loslassen, wenn der Fisch zieht. Zum Schluss wird gewogen.
    Alle zwölf Fische beißen am einen Steg am Bach. Jede Stufe des Stegs macht das Wasser tiefer und die Angel stärker, dann kommen neue Fische dazu.
-   Köder macht man in der Fischerhütte (fischerhuette, drei Stufen). Sie liegen in der Köderdose, nicht in der Scheune.
+   Die Fischerhütte (fischerhuette) gehört zum Angelsteg: feste Stelle daneben, wird mit ihm repariert und ausgebaut (gleich(), Stufe je Steg-Stufe in MIT). Steg antippen = angeln, Hütte antippen = Köder und Fischbuch.
+   Köder macht man in der Hütte. Sie liegen in der Köderdose, nicht in der Scheune.
    Stand: S.fi={dose:{k_wurm:n}, an:'k_wurm'|'', buch:{fisch:{n,g,m:[Bronze,Silber,Gold,Pracht]}}, pech, rute, brunnen, wurf}. Fang bis zum Verbuchen: P.
    game.js: daten, spiel, actions/check/einsatz/book/card/view/marker, wiegen(). ui.js: spielAn(), karte(), fenster(). world.js: haus(), brunnen(). tun.js: back/rein/dreh/pose/nach/update. */
 const FISCHEREI=(()=>{
@@ -98,9 +99,9 @@ const FISCHEREI=(()=>{
   T.up.forEach((u,i)=>{const n=L.filter(f=>f.st===i+2).map(f=>f.name),l=n.pop();u.eff=`${RUTE[i+1][0]}. Neu: ${n.length?n.join(', ')+' und '+l:l}`});
   D.types.fischerhuette={act:['koedern:<sorte>'],kind:'koeder',name:'Fischerhütte',verb:'Köder machen',done:'Köder gemacht',anim:'backen',sec:4,
    sub:'Hier machst du Köder, und hier liegt dein Fischbuch.',
-   up:[{lv:7,n:0,taler:260,items:{holz:10,stein:3},eff:'Neu: Maiskörner und Fischhappen, in die Dose passen 20',zeit:420},{lv:12,n:0,taler:950,items:{holz:18,stein:10},eff:'In die Dose passen 30, und jedes Mal wird es ein Köder mehr',zeit:1800}]};
+   up:[{lv:99,n:0,taler:0,items:{},eff:'',zeit:60},{lv:99,n:0,taler:0,items:{},eff:'',zeit:60}]};Object.assign(D.repair.angel,{ruin:'Vom Steg sind die Bretter weggefault, und von der Fischerhütte daneben stehen noch zwei Wände. Beides gehört zusammen.',bau:'Steg und Fischerhütte bekommen neues Holz',done:'Steg und Fischerhütte sind fertig. Petri Heil!'});D.repair.fischerhuette={...D.repair.angel};
+  T.up[1].eff+='. In der Hütte: Maiskörner und Fischhappen, 20 Köder in der Dose';T.up[2].eff+='. In der Hütte: 30 Köder in der Dose, und jedes Mal wird es einer mehr';
   D.foot.fischerhuette=[5.6,4.4,HOEHE[1]];D.standOff.fischerhuette=.9;D.icons.fischerhuette='s-fischerhuette';
-  const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'fischerhuette',type:'fischerhuette',name:'Fischerhütte',price:80,step:0,lv:4,time:90,max:[[4,1]],xp:10,desc:'Hier machst du Köder zum Angeln. Dein Fischbuch liegt auch hier. Am schönsten steht sie nah am Bach.'});
   D.types.d_fischbrunnen={kind:'deko',name:'Brunnen „Der goldene Wels“',sub:'Alle zwölf Fische als Prachtstück gefangen. Das hat vor dir noch niemand geschafft.'};D.foot.d_fischbrunnen=[5,5,3.6];
   Object.assign(D.items.fisch,{name:'Bachforelle',one:'Bachforelle',many:'Bachforellen'});
   // Fische stehen nur auf dem Zettel, wenn man sie schon kennt und sie gerade beißen (srcOk). Seltene werden selten bestellt
@@ -109,6 +110,11 @@ const FISCHEREI=(()=>{
   try{const S=document.getElementById('ui-sprite');S.insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join('')+
    L.filter(f=>!document.getElementById('i-'+f.k)).map(f=>`<symbol id="i-${f.k}" viewBox="-1 0 66 40">${bild(f.k,{id:'s'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x};
+ /* Feste Stelle neben dem Steg. gleich() hält Zustand und Stufe der Hütte auf dem Stand vom Steg (game.js ruft es bei jedem Takt) */
+ const ID='fischerhuette',OX=-17.9,OZ=8.3,MIT=[1,1,2,3,3];
+ function an_(mode){if(mode==='normal'||LAYOUT.byId[ID])return;const o={id:ID,type:ID,area:'hof',x:OX,z:OZ,w:5.6,d:4.4,h:HOEHE[1],stand:[OX,OZ+3.1],name:'Fischerhütte',ruin:true};LAYOUT.objects.push(o);LAYOUT.byId[ID]=o;
+  LAYOUT.frei=LAYOUT.frei.filter(f=>!/Angelhäuschen/.test(f.why));LAYOUT.frei.push({area:'hof',x0:OX-3.6,x1:OX+3.1,z0:OZ-2.4,z1:OZ+4.4,why:'Hier steht die Fischerhütte.'})}
+ function gleich(S){const a=S.obj.angel,h=S.obj[ID];if(!a||!h)return false;const st=MIT[(a.stars||1)-1],up=a.up&&MIT[a.up-1]!==st?MIT[a.up-1]:0,neu=h.st!==a.st||h.stars!==st||h.up!==up;h.st=a.st;h.stars=st;h.up=up;h.bs=a.bs;h.be=a.be;h.ub=a.ub;h.ue=a.ue;return neu}
  const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
  const st=()=>{const S=GAME.S;return S.fi||(S.fi={dose:{},an:'',buch:{},pech:0,wurf:0})};
  const huette=()=>GAME.objects().find(o=>o.type==='fischerhuette'&&(o.state||'ok')==='ok'),stufe=o=>Math.max(1,Math.min(3,o&&c.S().obj[o.id].stars||1));
@@ -130,28 +136,31 @@ const FISCHEREI=(()=>{
   const CM=chMed(f,(st().buch[f.k]||{n:0}).n);let q=Math.random(),m=0;for(let i=3;i>0;i--)if((q-=CM[i])<0){m=i;break}if(testMed!=null)m=testMed;
   const G=grenzen(f),a=m?0:.35*Math.random(),u=m?Math.pow(Math.random(),m===3?1.8:1.3):cl(a+Math.random()*.65,0,.999);return{f,g:mix(G[m],G[m+1],u*.995),m}}
  /* Einen Wurf anfangen: Der Köder ist weg, sobald die Schnur im Wasser liegt */
- let P=null;const wurf=()=>{const s=st(),k=s.an&&hat(s.an)?s.an:'';if(k){s.dose[k]--;if(s.dose[k]<1)delete s.dose[k]}s.wurf=(s.wurf||0)+1;P=ziehen(k);P.koe=k;P.neu=P.f&&!kennt(P.f.k);P.alt=P.f&&st().buch[P.f.k]?st().buch[P.f.k].g:0;c.dirty();return P};
+ // Der allererste Fang: ein Rotauge, der Fischer hilft (fischer.js). Es darf entwischen, dann geht es sofort noch einmal los
+ const lern=()=>!!(an()&&GAME.S&&!(GAME.S.stats.fisch>0)&&!st().lern);
+ let P=null;const wurf=()=>{const s=st();if(lern()){s.wurf=(s.wurf||0)+1;return P={f:AR.rotauge,g:140+Math.random()*50,m:0,koe:'',neu:!kennt('rotauge'),alt:0}}const k=s.an&&hat(s.an)?s.an:'';if(k){s.dose[k]--;if(s.dose[k]<1)delete s.dose[k]}s.wurf=(s.wurf||0)+1;P=ziehen(k);P.koe=k;P.neu=P.f&&!kennt(P.f.k);P.alt=P.f&&st().buch[P.f.k]?st().buch[P.f.k].g:0;c.dirty();return P};
  /* Beim Wiegen verbuchen (game.js, case angeln). Den Aufschlag für eine Medaille gibt es sofort in Talern, in der Scheune liegt dann ein ganz normaler Fisch */
  function wiegen(o){const p=P||wurf();P=null;const S=GAME.S,s=st();if(p.stiefel){c.count('stiefel',1);c.toast(S.stats.stiefel%2?'Ein alter Gummistiefel! Linker Fuß, Größe 43.':'Noch ein Gummistiefel. Wieder der linke!');return{xp:2}}
-  const f=p.f,b=s.buch[f.k]||(s.buch[f.k]={n:0,g:0,m:[0,0,0,0]}),erst=!b.m[p.m],neu=!b.n;b.n++;b.m[p.m]++;b.g=Math.max(b.g,p.g);s.pech=neu?0:(s.pech||0)+1;c.count('f_'+f.k,1);
+  const f=p.f,b=s.buch[f.k]||(s.buch[f.k]={n:0,g:0,m:[0,0,0,0]}),erst=!b.m[p.m],neu=!b.n;b.n++;b.m[p.m]++;b.g=Math.max(b.g,p.g);s.pech=neu?0:(s.pech||0)+1;c.count('f_'+f.k,1);if(!s.lern)s.lern=s.moin?1:2;if(p.m===3&&erst&&s.zeig)s.zeig.push(f.k);
   const pr=(f.preis[0]+f.preis[1])/2,t=Math.round(pr*MEHR[p.m]);if(t){c.taler(t)}if(erst)c.gems(GEMS[p.m]);const E={item:f.k,xp:f.xp+(p.m===3?6:p.m*1),taler:t,gems:erst?GEMS[p.m]:0,neu};
-  // Alle zwölf in Gold: die goldene Angel. Alle zwölf als Prachtstück: der Brunnen
+  // Alle zwölf in Gold: die goldene Angel. Den Brunnen für zwölf Prachtstücke bringt der Fischer (fischer.js)
   if(!s.rute&&L.every(q=>{const z=s.buch[q.k];return z&&(z.m[2]||z.m[3])})){s.rute=1;E.dialog={who:'jupp',name:'Willi',lines:['Alle zwölf in Gold. Alle. Zwölf.','Ich hab da wat für dich. Lag dreißig Jahre im Schrank, weil keiner gut genug war. Ich auch nich.','Die goldene Angel. Damit zieht dich so schnell keiner mehr in den Bach.']}}
-  else if(!s.brunnen&&L.every(q=>s.buch[q.k]&&s.buch[q.k].m[3])){s.brunnen=1;E.dialog={who:'jupp',name:'Willi',lines:['Zwölf Prachtstücke. Ich muss mich mal setzen.','Dat muss man sich merken können. In Stein. Mit Wasser drin.','Guck ins Fischbuch, da liegt wat für dich. Aber such dir ’n großen Platz aus!']}}
   c.dirty();return E}
+ // Für die Zettel am Brett zählt die Jahreszeit, nicht die Uhrzeit: Ein Auftrag hat Zeit, bis der Fisch wieder beißt
+ const saison=k=>{const f=AR[k];return!!f&&!f.legende&&kennt(k)&&steg()>=f.st&&(!f.jahr||f.jahr.includes(CORE.time().season))};
  const seltenAuf=k=>AR[k]&&AR[k].w<=3;
 
  /* ---------- FISCHERHÜTTE: SPIELREGELN ---------- */
  const zutat=q=>q.oder&&Object.keys(q.oder).every(k=>c.have(k)>=q.oder[k])&&!Object.keys(q.aus).every(k=>c.have(k)>=q.aus[k])?q.oder:q.aus,menge=(o,q)=>q.n+(stufe(o)>=3?1:0);
  function actions(o){if(o.type!=='fischerhuette')return null;return KO.map(q=>({key:'koedern:'+q.k,label:q.tun,job:q.tun,kind:'koedern',anim:'backen',sec:4.6,energy:1,item:null,n:0,icon:q.k,rec:q.k,items:zutat(q),out:0}))}
- function check(j,o,s){if(j.kind!=='koedern')return null;const q=KM[j.rec];if(s.up)return{ok:false,msg:'Die Fischerhütte wird gerade ausgebaut. Danach geht es weiter.',why:'Wird ausgebaut'};if(stufe(o)<q.st)return{ok:false,msg:`${q.name} gibt es, sobald die Fischerhütte Stufe ${q.st} hat.`,why:'Ab Stufe '+q.st};
+ function check(j,o,s){if(j.kind!=='koedern')return null;const q=KM[j.rec];if(s.up)return{ok:false,msg:'Die Fischerhütte wird gerade ausgebaut. Danach geht es weiter.',why:'Wird ausgebaut'};if(stufe(o)<q.st)return{ok:false,msg:`${q.name} gibt es, sobald der Angelsteg auf Stufe ${q.st+1} ist.`,why:'Ab Steg-Stufe '+(q.st+1)};
   if(drin()+menge(o,q)>platz())return{ok:false,msg:'Die Köderdose ist voll. Geh erst ein bisschen angeln.',why:'Köderdose ist voll'};const m=c.missing(zutat(q));if(m)return{ok:false,msg:`Dir fehlen ${c.list(m)}.`,why:`Es fehlen ${c.list(m)}`};return null}
  const einsatz=j=>j.kind==='koedern'?{...zutat(KM[j.rec])}:null;
  function book(j,o,s){if(j.kind!=='koedern')return false;const q=KM[j.rec],f=st(),n=Math.min(menge(o,q),platz()-drin());if(n>0)f.dose[q.k]=hat(q.k)+n;s.n=(s.n||0)+1;if(!f.an)f.an=q.k;c.count('koeder',1);c.float(o.id,'+'+n,q.k);c.addXp(1+c.meiXp(o,1),o.id);c.meiNeu(o);
   if(!f.willi){f.willi=1;c.dialog({who:'jupp',name:'Willi',lines:['Ah, Köder! Endlich mal einer, der mitdenkt.','Ohne Köder is wie Kneipe ohne Schild. Da kommt nur rein, wer sich verlaufen hat.','Jeder Fisch mag wat anderes. Hast du einen gefangen, steht dat im Fischbuch. Leg los.']})}c.dirty();return true}
  function card(k,o){if(o.type==='fischerhuette'){k.sub=DATA.types.fischerhuette.sub;if(o.state&&o.state!=='ok'||c.locked(o))return;const S=stufe(o),n=drin();k.need=k.get=null;
    k.status=S.up?'Wird gerade ausgebaut.':n?`In der Köderdose liegen ${n} von ${platz()} Ködern.`:'Die Köderdose ist leer. Was möchtest du machen?';k.actions=(k.actions||[]).filter(a=>{const m=/^koedern:(.+)/.exec(a.key);if(m){a.icon=m[1];if(a.need)a.get=null;a.get={[m[1]]:menge(o,KM[m[1]])}}return!m||KM[m[1]].st<=S});
-   k.vorrat=KO.filter(q=>q.st<=S||hat(q.k)).map(q=>[q.k,hat(q.k)]);k.vorratN='In deiner Köderdose';k.gesperrt=KO.filter(q=>q.st>S).map(q=>[q.k,q.name,'Ab Stufe '+q.st]);k.fibuch=1}
+   k.vorrat=KO.filter(q=>q.st<=S||hat(q.k)).map(q=>[q.k,hat(q.k)]);k.vorratN='In deiner Köderdose';k.gesperrt=KO.filter(q=>q.st>S).map(q=>[q.k,q.name,'Ab Steg-Stufe '+(q.st+1)]);k.fibuch=1}
   else if(o.type==='angel'&&(!o.state||o.state==='ok')&&!c.locked(o)){k.need=k.get=null;const N=Object.keys(st().buch).length,J=jetzt();k.fisteg={koe:st().an,b:J.map(f=>f.k+(kennt(f.k)?1:0)).join(),d:JSON.stringify(st().dose),N};k.sub=`${RUTE[steg()-1][0]}, hält ${String(RUTE[steg()-1][1]).replace('.',',')} Kilo`;
    if(st().rute)k.sub='Die goldene Angel. Fische ziehen damit ein Viertel weniger.';if(!/verscheucht|ausgebaut/.test(k.status||''))k.status=J.length?`Gerade ${J.length===1?'beißt eine Art':'beißen '+J.length+' Arten'}. Womit möchtest du angeln?`:'Gerade beißt nichts.'}}
  // Zusatz in der Karte vom Steg: wer gerade beißt und welcher Köder dran ist (ui.js, renderCard)
@@ -159,10 +168,10 @@ const FISCHEREI=(()=>{
  function karte(k){let h='';if(k.fisteg){const s=st(),J=jetzt(),da=!!huette();
    h+=`<div class="fi-j">${J.map(f=>`<span class="${kennt(f.k)?'':'zu'}" title="${kennt(f.k)?f.name:'Noch nicht gefangen'}">${bild(f.k,{schatten:kennt(f.k)?0:1,id:'j'})}</span>`).join('')}</div>`+
     `<div class="fi-kd" role="group" aria-label="Köder"><button type="button" class="btn-c${s.an&&hat(s.an)?'':' on'}" data-koe=""><i class="fi-o"></i><small>ohne</small></button>${KO.map(q=>`<button type="button" class="btn-c${s.an===q.k&&hat(q.k)?' on':''}${hat(q.k)?'':' off'}" data-koe="${q.k}" aria-label="${q.name}">${ic(q.k)}<small>${hat(q.k)}</small></button>`).join('')}</div>`;
-   const w=KM[s.an];h+=`<p class="fi-m">${w&&hat(w.k)?`Mögen gern: ${w.mag}`:da?drin()?'Mit dem richtigen Köder beißen die Fische viel öfter.':'Köder machst du in der Fischerhütte.':'Köder gibt es, sobald du eine Fischerhütte hast (Shop, Gebäude).'}</p>`}
+   const w=KM[s.an];h+=`<p class="fi-m">${w&&hat(w.k)?`Mögen gern: ${w.mag}`:da?drin()?'Mit dem richtigen Köder beißen die Fische viel öfter.':'Köder machst du nebenan in der Hütte, da liegt auch dein Fischbuch.':'Köder machst du in der Fischerhütte neben dem Steg.'}</p>`}
   return h}
  const buchKnopf=()=>`<button type="button" class="btn-c fi-b" data-a="fischbuch">${ic('fischbuch')}<span>Fischbuch</span><small>${L.filter(f=>kennt(f.k)).length} von ${L.length}</small></button>`;
- function waehl(k){const s=st();if(k&&!hat(k)){c.toast(huette()?`Du hast keine ${KM[k].name} mehr. In der Fischerhütte machst du neue.`:'Köder machst du in der Fischerhütte. Die gibt es im Shop bei den Gebäuden.');return false}s.an=k;laut('tipp');c.dirty();return true}
+ function waehl(k){const s=st();if(k&&!hat(k)){c.toast(huette()?`Du hast keine ${KM[k].name} mehr. In der Fischerhütte machst du neue.`:'Köder machst du in der Fischerhütte neben dem Steg.');return false}s.an=k;laut('tipp');c.dirty();return true}
 
  /* ---------- MEDAILLEN ---------- */
  const MEF=[['#e0a06a','#c07a42','#8a4f26','#f3cfa8'],['#eef4f7','#c3d0d8','#7d8b94','#ffffff'],['#ffe27a','#f2b632','#b07812','#fff6cf'],['#fff0a8','#ffc83a','#c8362c','#ffffff']];
@@ -200,33 +209,34 @@ const FISCHEREI=(()=>{
  const STIEFEL='<path d="M20 4h16v18q0 5 6 7 8 3 8 9H20z" fill="#c0553c" stroke="#4b2a1c" stroke-width="1.800" stroke-linejoin="round"/><path d="M20 10h16M19 38h32" stroke="#4b2a1c" stroke-width="1.800"/>';
  const HAKEN=k=>`<path d="M0 -10v13a6 6 0 0 1-11 2" fill="none" stroke="#e6eef2" stroke-width="2" stroke-linecap="round"/>${k?`<svg x="-14" y="-8" width="20" height="20" viewBox="0 0 40 40">${SYM[k]}</svg>`:''}`;
  // zu(gefangen) ruft die Oberfläche zurück, sobald alles vorbei ist
- function spielAn(el,zu){spielAus();const p=wurf(),gold=!!st().rute,t=RUTE[steg()-1][1]*1000;const s=SP={el,zu,p,ph:'wurf',t:0,ges:0,nah:0,zug:0,halt:false,zieht:0,zt:rr(1.1,2),los:0,fx:720,fy:200,H:[],lt:performance.now(),dicht:0,bl:.25+.75*Math.sqrt(cl(p.g/t,0,1)),kr:gold?.75:1,klein:p.g<45,beiss:p.koe&&p.f&&p.f.mag.includes(p.koe)?rr(1.5,3):rr(2,4.6),nib:0};
-  el.innerHTML=`<div class="fn"><div class="fn-r">${bildUnten()}<div class="fn-zg" id="fnG" hidden><span>Schnur</span><i><b id="fnGb"></b></i></div><div class="fn-ein" id="fnE" hidden><i><b id="fnEb"></b></i></div></div><div class="fs-msg" id="fs-msg">Auswerfen …</div><div class="fn-hint" id="fnHint"></div><button type="button" class="xbtn fn-x" id="fn-x" aria-label="Angeln abbrechen"><svg class="ic" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>`;
+ function spielAn(el,zu){spielAus();const p=wurf(),gold=!!st().rute,t=RUTE[steg()-1][1]*1000;const s=SP={el,zu,p,ph:'wurf',t:0,ges:0,nah:0,zug:0,halt:false,zieht:0,zt:rr(1.1,2),los:0,fx:720,fy:200,H:[],lt:performance.now(),dicht:0,bl:.25+.75*Math.sqrt(cl(p.g/t,0,1)),kr:lern()?.7:gold?.75:1,klein:p.g<45,lern:lern(),beiss:p.koe&&p.f&&p.f.mag.includes(p.koe)?rr(1.5,3):rr(2,4.6),nib:0};
+  el.innerHTML=`<div class="fn${s.lern?' fn-lern':''}"><div class="fn-r">${bildUnten()}<div class="fn-zg" id="fnG" hidden><span>Schnur</span><i><b id="fnGb"></b></i></div><div class="fn-ein" id="fnE" hidden><i><b id="fnEb"></b></i></div></div><div class="fs-msg" id="fs-msg">Auswerfen …</div><div class="fn-hint" id="fnHint"${s.lern?' hidden':''}></div>${s.lern?`<div class="fn-coach"><img src="${CHARS.portrait('fischer',160)}" alt=""><p><b>Der Fischer</b><span id="fnC">${nochmal?'Gleich noch einmal.':'Schön weit raus. Und leise.'}</span></p></div>`:''}<button type="button" class="xbtn fn-x" id="fn-x" aria-label="Angeln abbrechen"><svg class="ic" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>`;
   el.hidden=false;el.className='neu';const J=jetzt().filter(f=>f!==p.f);el.querySelectorAll('.fnH').forEach((g,i)=>{const f=J[(i*7+st().wurf)%Math.max(1,J.length)]||AR.fisch;g.innerHTML=inner(f.k);s.H.push({g,x:rr(0,640),y:130+i*48,v:(i%2?1:-1)*rr(16,30),s:.5+.25*i})});
   $q('fnZ').innerHTML=p.stiefel?STIEFEL:inner(p.f.k);$q('fnK').innerHTML=HAKEN(p.koe);
   el.onpointerdown=e=>{if(!SP)return;if(e.target.closest('#fn-x')){ende(null,'Angeln abgebrochen.');return}if(e.target.closest('.fn-ok'))return;tipp()};el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{if(SP)SP.halt=false};
   if(!spielAn.tasten){spielAn.tasten=1;addEventListener('keydown',e=>{if(SP&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();if(!e.repeat){if(SP.ph==='karte')karteZu();else tipp()}}});addEventListener('keyup',e=>{if(SP&&e.code==='Space')SP.halt=false})}
   s.raf=requestAnimationFrame(takt);return p}
- const $q=id=>document.getElementById(id),sag=(t,gut)=>{const m=$q('fs-msg');if(m){m.hidden=!t;m.textContent=t;m.classList.toggle('good',!!gut)}},rat=t=>{const h=$q('fnHint');if(h&&h.textContent!==t){h.textContent=t;h.hidden=!t}};
+ const $q=id=>document.getElementById(id),sag=(t,gut)=>{const m=$q('fs-msg');if(m){m.hidden=!t;m.textContent=t;m.classList.toggle('good',!!gut)}},rat=t=>{if(SP&&SP.lern)return;const h=$q('fnHint');if(h&&h.textContent!==t){h.textContent=t;h.hidden=!t}},/* der Fischer neben dem Wasser, nur beim ersten Fang */rede=t=>{const e=$q('fnC');if(e&&e.textContent!==t)e.textContent=t};
+ const TROST=['Macht nichts. Der ist mir auch schon entwischt.','Den kriegen wir noch.','Kein Problem. Wir haben den ganzen Tag Zeit.','Der kommt wieder. Der ist neugierig.'];let nochmal=0;
  function spielAus(){if(!SP)return;cancelAnimationFrame(SP.raf);const el=SP.el;el.onpointerdown=el.onpointerup=el.onpointercancel=el.onpointerleave=null;SP=null}
  function tipp(){const s=SP;if(s.ph==='warten'){if(s.nibT>0)ende(false,'Zu früh! Er hat nur mal geknabbert.');else ende(false,'Zu früh, noch hängt keiner dran.')}else if(s.ph==='biss'){s.halt=true;laut('plop');if(s.klein||s.p.stiefel){s.ph='hoch';s.t=0;sag('Dran!',true);rat('')}else{s.ph='drill';s.t=0;sag('Er hängt! Hol ihn ein.',true);$q('fnG').hidden=$q('fnE').hidden=false;rat('Gedrückt halten. Zieht der Fisch, kurz loslassen.')}}else if(s.ph==='drill')s.halt=true}
- function ende(ok,text){const s=SP;if(!s||s.ph==='aus'||s.ph==='karte')return;if(ok){zeigFang();return}s.ph='aus';s.t=0;s.ok=ok;sag(text);rat('');$q('fnG').hidden=$q('fnE').hidden=true;P=null;setTimeout(()=>{if(SP===s){spielAus();s.zu(ok)}},1400)}
+ function ende(ok,text){const s=SP;if(!s||s.ph==='aus'||s.ph==='karte')return;if(ok){nochmal=0;zeigFang();return}s.ph='aus';s.t=0;s.ok=ok;sag(text);rat('');$q('fnG').hidden=$q('fnE').hidden=true;P=null;const wieder=s.lern&&ok===false;if(wieder)rede(TROST[nochmal++%TROST.length]);else nochmal=0;setTimeout(()=>{if(SP===s){spielAus();if(wieder)spielAn(s.el,s.zu);else s.zu(ok)}},wieder?2300:1400)}
  // Jedes Bild
  function takt(t){const s=SP;if(!s)return;s.raf=requestAnimationFrame(takt);const dt=Math.min(.05,(t-s.lt)/1000);s.lt=t;schritt(s,dt)}
  function schritt(s,dt){s.t+=dt;s.ges+=dt;const p=s.p,q=sz(p);let px=PO[0],py=PO[1],hx=HA[0],hy=HA[1],zu=0,ring=0;
   for(const h of s.H){h.x+=h.v*dt;if(h.x<-90)h.x=700;if(h.x>720)h.x=-80;h.g.setAttribute('transform',`translate(${h.x.toFixed(1)} ${(h.y+4*Math.sin(s.ges*.9+h.y)).toFixed(1)}) scale(${h.v>0?-h.s:h.s} ${h.s})`)}
-  if(s.ph==='wurf'){const u=cl(s.t/.85,0,1);px=mix(RT[0],PO[0],u);py=mix(RT[1]+20,PO[1],u*u)-70*Math.sin(u*PI)*(1-u*.3);hx=px;hy=py+14;if(u>=1&&!s.pl){s.pl=1;laut('plop');spritz(PO[0],74,9)}if(s.t>.85){const v=sst(.85,1.5,s.t);hx=PO[0];hy=mix(88,HA[1],v);py=PO[1]}if(s.t>1.5){s.ph='warten';s.t=0;sag('Abwarten …');rat('Tippe, wenn die Pose abtaucht.')}}
+  if(s.ph==='wurf'){const u=cl(s.t/.85,0,1);px=mix(RT[0],PO[0],u);py=mix(RT[1]+20,PO[1],u*u)-70*Math.sin(u*PI)*(1-u*.3);hx=px;hy=py+14;if(u>=1&&!s.pl){s.pl=1;laut('plop');spritz(PO[0],74,9)}if(s.t>.85){const v=sst(.85,1.5,s.t);hx=PO[0];hy=mix(88,HA[1],v);py=PO[1]}if(s.t>1.5){s.ph='warten';s.t=0;sag('Abwarten …');rat('Tippe, wenn die Pose abtaucht.');rede('Siehst du die Pose? Warte, bis sie ganz abtaucht.')}}
   if(s.ph==='warten'){// anschwimmen, knabbern, Pause, dann richtig zubeißen
-   const w=s.beiss,z=[.42,.62,.8],a=z.map(k=>k*w);let nah=sst(0,a[0],s.t),kn=0;s.nibT=0;a.forEach((k,i)=>{if(i<(s.anz||(s.anz=1+(Math.random()*3|0)))){const e=berg(k,k+.07,k+.16,k+.3,s.t);if(e>.05){kn=Math.max(kn,e);s.nibT=1}if(s.t>k&&!(s.nib>i)){s.nib=i+1;laut('tropf');ring=1;s.rg=0}}});
-   const ab=(1-kn)*16+2;s.fx=mix(720,HA[0]+4+ab,nah);s.fy=mix(214,HA[1]+2,nah)+5*Math.sin(s.ges*2.2)*(1-kn);py+=kn*7*Math.abs(Math.sin(s.t*22));hy+=kn*4;if(s.t>=w){s.ph='biss';s.t=0;sag('Jetzt!',true);rat('');laut('plop');s.el.classList.add('biss');spritz(PO[0],74,12)}}
-  if(s.ph==='biss'){const e=sst(0,.16,s.t);py+=e*34+3*Math.sin(s.t*30);hy+=e*30;hx+=e*16;s.fx=hx+4;s.fy=hy+2;zu=1;if(s.t>1.15)ende(false,'Zu spät, der Fisch ist weg.')}
+   const w=s.beiss,z=[.42,.62,.8],a=z.map(k=>k*w);let nah=sst(0,a[0],s.t),kn=0;s.nibT=0;a.forEach((k,i)=>{if(i<(s.anz||(s.anz=s.lern?1:1+(Math.random()*3|0)))){const e=berg(k,k+.07,k+.16,k+.3,s.t);if(e>.05){kn=Math.max(kn,e);s.nibT=1}if(s.t>k&&!(s.nib>i)){s.nib=i+1;laut('tropf');ring=1;s.rg=0}}});
+   const ab=(1-kn)*16+2;s.fx=mix(720,HA[0]+4+ab,nah);s.fy=mix(214,HA[1]+2,nah)+5*Math.sin(s.ges*2.2)*(1-kn);py+=kn*7*Math.abs(Math.sin(s.t*22));hy+=kn*4;if(s.lern&&s.nib)rede(s.nibT?'Er knabbert nur. Noch nicht.':'Gleich. Ruhig bleiben.');if(s.t>=w){s.ph='biss';s.t=0;sag('Jetzt!',true);rat('');laut('plop');s.el.classList.add('biss');spritz(PO[0],74,12)}}
+  if(s.ph==='biss'){const e=sst(0,.16,s.t);py+=e*34+3*Math.sin(s.t*30);hy+=e*30;hx+=e*16;s.fx=hx+4;s.fy=hy+2;zu=1;if(s.lern)rede('Jetzt! Tippen!');if(s.t>(s.lern?1.9:1.15))ende(false,'Zu spät, der Fisch ist weg.')}
   if(s.ph==='drill'){// ruhig oder zieht im Wechsel, große Fische öfter und länger
    s.zt-=dt;if(s.zt<=0){s.zieht=s.zieht?0:1;s.zt=s.zieht?rr(.6,.75+.7*s.bl):rr(1,2.3-.8*s.bl);if(s.zieht){laut('plop');spritz(mix(HA[0],96,s.nah),82,7)}}
    const m=Math.max(.55,1-s.t/40);if(s.halt){s.nah+=dt/(1.5+7.5*s.bl)*(s.zieht?.45:1);s.zug+=dt*(s.zieht?.75+.75*s.bl:.12+.16*s.bl)*s.kr*m}else{s.zug-=dt*1.15;if(s.zieht)s.nah=Math.max(0,s.nah-dt*.05*s.bl)}
    s.zug=cl(s.zug,0,1.08);s.dicht=s.zug>=1?s.dicht+dt:0;const wk=s.zieht?1:.25,x=mix(HA[0]+20,104,s.nah)+Math.sin(s.ges*(s.zieht?7:2.3))*26*wk*(1-s.nah*.6),y=mix(HA[1]+18,92,s.nah)+Math.sin(s.ges*(s.zieht?9:3.1)+1)*15*wk*(1-s.nah*.6);s.dx=x-s.fx;s.fx+=(x-s.fx)*Math.min(1,dt*9);s.fy+=(y-s.fy)*Math.min(1,dt*9);hx=s.fx;hy=s.fy;px=mix(PO[0],70,s.nah);py=mix(108,64,s.nah);zu=1;
    const G=$q('fnGb'),E=$q('fnEb');if(G){G.style.height=(s.zug*100).toFixed(1)+'%';G.className=s.zug>.8?'rot':s.zug>.55?'gelb':'';$q('fnG').classList.toggle('alarm',s.zug>.8)}if(E)E.style.width=(s.nah*100).toFixed(1)+'%';
-   sag(s.zieht?'Er zieht! Loslassen!':s.halt?'Weiter einholen …':'Jetzt halten!',!s.zieht);
-   if(s.dicht>.22){laut('rupf');ende(false,'Die Schnur ist gerissen!')}else if(s.nah>=1){s.ph='hoch';s.t=0;s.hx=s.fx;s.hy=s.fy;$q('fnG').hidden=$q('fnE').hidden=true;rat('')}}
+   if(s.lern)rede(s.zieht?'Er zieht. Loslassen, sonst reißt die Schnur.':'Gedrückt halten. Dann kommt er näher.');sag(s.zieht?'Er zieht! Loslassen!':s.halt?'Weiter einholen …':'Jetzt halten!',!s.zieht);
+   if(s.dicht>.22){laut('rupf');ende(false,'Die Schnur ist gerissen!')}else if(s.nah>=1){s.ph='hoch';s.t=0;s.hx=s.fx;s.hy=s.fy;$q('fnG').hidden=$q('fnE').hidden=true;rat('');rede('Da ist er!')}}
   if(s.ph==='hoch'){const u=cl(s.t/.7,0,1),x0=s.hx==null?s.fx:s.hx,y0=s.hy==null?s.fy:s.hy;if(s.hx==null){s.hx=s.fx;s.hy=s.fy}hx=mix(x0,150,u);hy=mix(y0,20,sst(0,1,u))-24*Math.sin(u*PI);s.fx=hx;s.fy=hy;px=mix(150,90,u);py=mix(80,20,u);zu=1;if(hy<78&&!s.sp){s.sp=1;laut('plop');spritz(hx,74,16)}if(u>=1)ende(true)}
   if(s.ph==='karte')return;if(s.ph==='aus'){const u=s.t;s.fx+=dt*(s.ok===null?0:240);s.fy+=dt*20;py-=sst(0,.5,u)*0;hy=mix(HA[1],96,sst(.3,1.1,u))}
   // Zeichnen
@@ -238,7 +248,7 @@ const FISCHEREI=(()=>{
   const st0=s.zug||0,bg=s.ph==='drill'?mix(26,-2,cl(st0*1.4,0,1)):18;$q('fnL').setAttribute('d',`M${RT[0]} ${RT[1]}Q${(RT[0]+px)/2} ${((RT[1]+py)/2+bg).toFixed(1)} ${px.toFixed(1)} ${(py-20).toFixed(1)}M${px.toFixed(1)} ${(py+5).toFixed(1)}L${hx.toFixed(1)} ${(hy-9).toFixed(1)}`)}
  function spritz(x,y,n){const T=$q('fnT');if(!T)return;let h='';for(let i=0;i<n;i++){const a=-PI/2+rr(-1.1,1.1),v=rr(18,52);h+=`<circle class="fnt" cx="${x}" cy="${y}" r="${rr(1.6,4).toFixed(1)}" fill="#eafcff" style="--x:${(Math.cos(a)*v).toFixed(0)}px;--y:${(Math.sin(a)*v).toFixed(0)}px"/>`}const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;T.append(g);setTimeout(()=>g.remove(),700);SP.rg=0}
  /* Auf der Waage: Der Fisch wird gleich verbucht, die Karte bleibt stehen, bis man weiter tippt */
- function zeigFang(){const s=SP,p=s.p;s.ph='karte';rat('');sag('');$q('fnZ').setAttribute('display','none');$q('fn-x').hidden=true;const nm=p.stiefel?'Ein Gummistiefel':p.f.name,b=p.f&&st().buch[p.f.k],erst=p.f&&!(b&&b.m[p.m]),rek=p.f&&!p.neu&&p.g>p.alt,pr=p.f?Math.round((p.f.preis[0]+p.f.preis[1])/2*MEHR[p.m]):0;s.zu(true);
+ function zeigFang(){const s=SP,p=s.p;s.ph='karte';rat('');sag('');$q('fnZ').setAttribute('display','none');$q('fn-x').hidden=true;{const c=s.el.querySelector('.fn-coach');if(c)c.remove()}const nm=p.stiefel?'Ein Gummistiefel':p.f.name,b=p.f&&st().buch[p.f.k],erst=p.f&&!(b&&b.m[p.m]),rek=p.f&&!p.neu&&p.g>p.alt,pr=p.f?Math.round((p.f.preis[0]+p.f.preis[1])/2*MEHR[p.m]):0;s.zu(true);
   const D=document.createElement('div');D.className='fn-fang'+(p.m===3?' pra':'');D.innerHTML=`${p.m>=2?'<i class="fn-str"></i>':''}<div class="fn-ka"><div class="fn-fi">${p.stiefel?`<svg viewBox="10 0 46 42">${STIEFEL}</svg>`:bild(p.f.k,{id:'k'})}</div><h3>${p.neu?'<em>Neu!</em>':''}${nm}</h3>${p.stiefel?'<p>Niemand weiß, wem er gehört. Wieder.</p>':`<div class="fn-wg"><b id="fnKg">0 g</b>${rek?'<small>Dein größter!</small>':''}</div><div class="fn-md">${med(p.m,{gross:1,id:'k'})}<b>${MED[p.m]}</b></div>`}<div class="fn-gab">${p.stiefel?'':`<span>${ic(p.f.k)}+1</span>`}${pr?`<span>${ic('taler')}+${pr}</span>`:''}${erst?`<span class="g">${ic('diamant')}+${GEMS[p.m]}</span>`:''}</div><button type="button" class="btn-g fn-ok"><span>${p.m===3?'Was für ein Fang!':'Weiter'}</span></button></div>`;
   s.el.querySelector('.fn').append(D);D.querySelector('.fn-ok').onclick=e=>{e.stopPropagation();karteZu()};laut(p.m>=2?'level':p.neu?'coin':'plop');if(p.f){const t0=performance.now(),lauf=()=>{const u=cl((performance.now()-t0)/800,0,1),z=$q('fnKg');if(!z)return;z.textContent=kg(p.g*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(lauf)};lauf()}}
  function karteZu(){const s=SP;if(!s||s.ph!=='karte'||s.t<.35)return;spielAus();s.zu('fertig')}
@@ -256,7 +266,22 @@ const FISCHEREI=(()=>{
   B.boxC(.5,.035,.34,C.wd,x-.02,TH+.017,z,0,0,0,[1.3,1.12,.85],.012);dose(B,DO[0],TH,DO[1])}
  const dose=(B,x,y,z)=>{B.cyl(.155,.14,.2,C.wh,x,y,z,18,[.32,.56,.7]);B.cyl(.158,.158,.028,C.wh,x,y+.06,z,18,CREME);B.g(new THREE.TorusGeometry(.155,.014,6,22),C.wh,x,y+.2,z,PI/2,0,0,1,1,1,[.25,.45,.58]);B.cyl(.14,.14,.012,C.so,x,y+.165,z,16,.9)};
  const KISTE=b=>{b.box(.62,.26,.4,C.wd,0,0,0,0,[.98,.8,.6],.015);b.box(.54,.03,.32,C.so,0,.24,0,0,.95,.01);for(let i=0;i<7;i++)b.blob(.05,C.so,-.21+i*.07,.265,((i*5)%3-1)*.07,1.2,.6,1,i%2?1.1:.8,.15,i,1)};
+ // Solange der Steg kaputt ist: Von der Hütte stehen noch Sockel, Rückwand und zwei Pfosten, das Dach liegt daneben
+ function ruine(X,h){const B=X.B,{tufts,SEA,xR,xAO,xDirt}=h,w=2.7,d=2.3,ALT=[.74,.68,.62],MO=[.62,.74,.42];X.h=1.7;
+  for(let i=0;i<9;i++)if(i!==3)B.orb(.2,C.sn,HX-w/2+.1+i*(w-.2)/8,.08,HZ+d/2+.02+.05*Math.sin(i*3),1.05,.8,.8,.8+.12*Math.sin(i*4),10);B.box(w-.05,.2,d-.05,C.sn,HX,0,HZ,0,.68,.05);
+  for(const[x,z,H,k]of[[-w/2,-d/2,1.75,.03],[w/2,-d/2,1.45,-.06],[-w/2,d/2,1.05,.1],[w/2,d/2,.55,-.08]])B.boxC(.16,H,.16,C.wd2,HX+x,.18+H/2,HZ+z,k*.6,0,k,.86,.02);
+  for(let i=0;i<8;i++){const H=[1.6,1.55,0,1.1,1.42,.7,1.3,.5][i];if(H)B.boxC(.29,H,.07,C.wd,HX-w/2+.24+i*.32,.2+H/2,HZ-d/2+.03,0,0,.02*Math.sin(i*5),ALT.map(v=>v*(i%2?1:.92)),.012)}
+  for(let i=0;i<5;i++){const H=[1.25,.9,.62,0,.4][i];if(H)B.boxC(.07,H,.32,C.wd,HX-w/2+.02,.2+H/2,HZ-d/2+.32+i*.38,.02*Math.sin(i*7),0,0,ALT.map(v=>v*(i%2?.94:1)),.012)}
+  B.boxC(w+.1,.12,.12,C.wd2,HX,1.83,HZ-d/2+.02,0,0,-.1,.82,.02);
+  // Dach liegt schräg auf dem Sockel, daneben die Tür und das Fischschild
+  B.sub(HX+.35,.62,HZ+.12,.12,b=>b.sub(0,0,0,0,q=>{for(let i=0;i<6;i++)if(i!==4)q.boxC(.36,.05,1.9-.18*(i%3),C.wd,-1+i*.39,.12-.02*i,.03*(i%2),.42,.03*Math.sin(i*4),.03,ALT.map(v=>v*(i%2?.9:1.02)),.012);for(const z of[-.45,.4])q.boxC(2.3,.08,.1,C.wd2,-.05,-.02-z*.42,z,.42,0,.03,.8,.015)}));
+  B.sub(1.05,.06,.75,.5,b=>{for(let i=0;i<4;i++)b.boxC(.2,.05,1.35,C.wd,-.32+i*.21,.03,.03*(i%2),0,0,0,ALT.map(v=>v*(i%2?1.02:.93)),.01);for(const z of[-.42,.42])b.boxC(.8,.04,.12,C.wd2,0,.075,z,0,.04,0,.85,.01)});
+  B.sub(-.15,.2,1.15,-.35,b=>{b.boxC(.74,.4,.05,C.wh,0,.09,0,-1.05,0,.12,[.9,.8,.64],.03);b.sub(0,.14,.05,0,q=>q.sub(0,0,0,0,z=>fisch3(z,.62,[.7,.55,.42])))});
+  B.sub(1.9,0,-.7,.3,b=>{b.cylC(.27,.24,.62,C.wd,0,.25,0,0,0,1.5,18,[.8,.7,.58]);for(const q of[-.17,.17])b.g(new THREE.TorusGeometry(.268,.02,6,24),C.dk,q,.26,0,0,PI/2,0,1,1,1,1)});
+  for(let i=0;i<5;i++)B.orb(.13,C.lf,HX-w/2+.3+i*.55,.24,HZ+.3*Math.sin(i*3),1.5,.35,1.1,SEA==='winter'?1:MO,9);
+  tufts(B,HX-w/2-.35,HX+w/2+.3,HZ+d/2+.12,HZ+d/2+.5,12,6,.3,.55);tufts(B,HX-w/2-.4,HX-w/2-.12,-1.7,.4,9,6,.3,.55);tufts(B,1.3,2.5,-1.3,-.1,8,9,.25,.5);xR(X,HX,HZ,w+.2,d+.2);xAO(X,HX,HZ,w+.5,d+.5,.5);xDirt(X,HX+1.2,HZ+d/2+.8,1.7,.7,.6)}
  function haus(X,R,L,h){const B=X.B,{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster}=h,w=L===1?2.7:3.1,d=L===1?2.3:2.5,H=L===1?1.75:L===2?1.95:2.05,y=.26,t=L===1?HOLZ:BLAU;X.h=HOEHE[L];
+  if(R){ruine(X,h);return}
   // Sockel aus Feldsteinen und Vorplatz aus Bohlen
   for(let i=0;i<9;i++)B.orb(.2,C.sn,HX-w/2+.1+i*(w-.2)/8,.1,HZ+d/2+.02,1.05,.8,.8,.85+.12*Math.sin(i*4),10);B.box(w-.05,y,d-.05,C.sn,HX,0,HZ,0,.8,.05);
   for(let i=0;i<8;i++)B.boxC(w+.1,.07,.17,C.wd,HX,.1,HZ+d/2+.3+i*.175,.0,0,0,(L===1?GRAU:HELL).map(v=>v*(i%2?1:.93)),.012);
@@ -349,4 +374,4 @@ const FISCHEREI=(()=>{
 
  /* ---------- TESTHOF ---------- */
  const test={dose(){const s=st();for(const q of KO)s.dose[q.k]=Math.max(3,Math.floor(platz()/4));s.an=s.an||'k_wurm'},pracht(){testMed=testMed===3?null:3;return testMed===3},buch(){const s=st();for(const f of L){const G=grenzen(f);s.buch[f.k]={n:9,g:G[3]*1.03,m:[4,3,1,1]}}s.rute=1;s.brunnen=1},leer(){GAME.S.fi={dose:{},an:'',buch:{},pech:0,wurf:0};testMed=null;testK=null},fisch(k){testK=k||null},med(m){testMed=m}};
- return{daten,spiel,an,bild,L,KO,jetzt,chancen,ziehen,wiegen,wurf,kennt,seltenAuf,actions,check,einsatz,book,card,karte,buchKnopf,waehl,fenster,med,kg,grenzen,spielAn,spielAus,get laeuft(){return!!SP},haus,brunnen,HOEHE,back,hat:hatJ,rein,dreh,pose,nach,update,test,steg,platz,drin,_dbg:{get SP(){return SP},schritt,karteZu,tipp,get MF(){return MF}}}})();
+ return{lern,saison,daten,spiel,an_,gleich,an,bild,L,KO,jetzt,chancen,ziehen,wiegen,wurf,kennt,seltenAuf,actions,check,einsatz,book,card,karte,buchKnopf,waehl,fenster,med,kg,grenzen,spielAn,spielAus,get laeuft(){return!!SP},haus,brunnen,HOEHE,back,hat:hatJ,rein,dreh,pose,nach,update,test,steg,platz,drin,_dbg:{get SP(){return SP},schritt,karteZu,tipp,get MF(){return MF}}}})();

@@ -25,6 +25,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
   brunnen:['Der Brunnen läuft! Elf Jahre stand da nur ’n Frosch drin.'],
   hundehuette:['’Ne Hundehütte. Sach dem Hund, meine Katze beißt zuerst.'],
   ladestelle:['Die Ladestelle steht! Da hält der Hubert. Neun Kisten, und voll zahlt er noch wat obendrauf.'],
+  hofschild:['Kiek an, ’n neues Schild! Dein Opa hat an seinem drei Tage gemalt. Dat O war trotzdem schief.'],
   rastplatz:['’N Rastplatz für Radfahrer! Leg wat zu essen hin, dann halten se auch an.'],
   wassermuehle:['Dat Rad dreht sich! Mit eigenem Mehl geht dat Backen schneller. Den Hebel … ja. Der hat gepasst, ne?'],
   ententeich:['Enten! Die fressen Schnecken, die brauchen kein Futter von dir. Nur Eier musst du suchen.'],

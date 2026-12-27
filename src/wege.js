@@ -7,15 +7,25 @@
 const WEGE=(()=>{
  const ART=[null,{k:'sand',name:'Sandweg',text:'Wie deine alten Hofwege.',preis:1,lv:1},{k:'mulch',name:'Rindenmulch',text:'Weich, mit Rundhölzern am Rand.',preis:2,lv:3},{k:'platten',name:'Trittplatten',text:'Dazwischen wächst Gras.',preis:3,lv:5},{k:'kies',name:'Kiesweg',text:'Knirscht so schön, mit Steinkante.',preis:4,lv:7},{k:'holz',name:'Holzbohlen',text:'Schön am Wasser.',preis:5,lv:9},{k:'klinker',name:'Klinkerweg',text:'Fischgrät, wie im Münsterland.',preis:6,lv:12},{k:'feld',name:'Feldsteine',text:'Runde Findlinge vom Acker.',preis:8,lv:16}];
  const N=168,H=84,key=(x,z)=>x+','+z,ganz=k=>k.split(',').map(Number),bild=k=>'models/wege/'+ART[k].k+'.jpg';
- let S=null,AN=false,adm=false,F={},C={};   // C = was liegt (Spielstand), F = Zugriff aufs Spiel
+ let S=null,AN=false,adm=false,F={},C={},AS=new Set();   // AS = fester Belag, der von selbst bis ans Haus läuft: auch dort wächst kein Gras durch   // C = was liegt (Spielstand), F = Zugriff aufs Spiel
  const alt=(()=>{const m=new Map();return(x,z)=>{const k=key(x,z);let v=m.get(k);if(v==null){v=0;const px=x+.5,pz=z+.5;for(const p of LAYOUT.paths)if(p.area==='hof')for(let i=1;i<p.pts.length&&!v;i++){const[ax,az]=p.pts[i-1],[bx,bz]=p.pts[i],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l)):0;if(Math.hypot(px-ax-dx*t,pz-az-dz*t)<p.w/2+.15)v=1}m.set(k,v)}return v}})();
  const fest=(x,z)=>x>=-8&&x<-4&&z>=-11&&z<-7;
  const roh=(x,z)=>{const k=key(x,z);if(M.on&&M.plan.has(k))return M.plan.get(k);return C[k]},da=(x,z)=>{const v=roh(x,z);return v==null?alt(x,z):v};
  // Fragen aus der Welt (Meter statt Felder)
- const f=Math.floor,hart=(x,z)=>AN&&(roh(f(x),f(z))||0)>1,liegt=(x,z)=>AN&&(C[key(f(x),f(z))]||0)>0,auf=(x,z)=>AN&&C[key(f(x),f(z))]===0,weg=(x,z)=>AN?(C[key(f(x),f(z))]??alt(f(x),f(z)))>0:!!alt(f(x),f(z));
+ const f=Math.floor,hart=(x,z)=>AN&&((roh(f(x),f(z))||0)>1||AS.has(key(f(x),f(z)))),liegt=(x,z)=>AN&&(C[key(f(x),f(z))]||0)>0,auf=(x,z)=>AN&&C[key(f(x),f(z))]===0,weg=(x,z)=>AN?(C[key(f(x),f(z))]??alt(f(x),f(z)))>0:!!alt(f(x),f(z));
+
+ /* ---------- ANSCHLUSS (Bastian, 27.12.2026: „Übergang zu Hundehütte und Kotten unschön“) ----------
+    Liegt ein Weg direkt vor einem Haus, läuft er von selbst bis unter die Hauswand weiter, statt vorher mit einem Grasstreifen aufzuhören. Kostet nichts und steht nicht im Stand */
+ const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
+ function anschluss(art){const H=[],R=new Map();for(const o of GAME.objects())if(o.area==='hof'&&WAND[o.type]&&typeof o.x==='number')H.push([o.x,o.z,(o.w||1)/2+.36,(o.d||1)/2+.36,WAND[o.type]-.36]);if(!H.length)return R;
+  const L=new Map();for(const k of Object.keys(C)){const v=roh(...ganz(k));if(v>0)L.set(k,v)}if(M.on)for(const[k,v]of M.plan)if(v>0)L.set(k,v);
+  for(const[k,v]of L){const[x,z]=ganz(k);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const q=key(x+a,z+b),e=!!(a&&b);if(L.has(q)||e&&R.has(q))continue;const px=x+a+.5,pz=z+b+.5;if(H.some(h=>{const m=Math.max(Math.abs(px-h[0])-h[2],Math.abs(pz-h[1])-h[3]);return m<0||m<h[4]&&grund(x+a,z+b)}))R.set(q,v)}}
+  return R}
 
  /* ---------- BODENMASKE: Sand dazu, Aufgenommenes weg ---------- */
- function male(g,X,Z,s){if(!AN)return;const L=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z))W1.push([x,z])}
+ // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen
+ const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
+ function male(g,X,Z,s){if(!AN)return;const L=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&!sandNeben(x,z))W1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
   g.globalCompositeOperation='source-over';for(const[x,z]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,.42-i*.1)}
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1)}
@@ -39,37 +49,44 @@ void kante(float e,vec2 dir,float b,float st){gN.xz+=dir*st*(1.-smoothstep(0.,b,
 vec4 VO(vec2 p,float j){vec2 n=floor(p),f=fract(p),mg,mr;float md=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=.5+(H2(n+g)-.5)*j,r=g+o-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;}}
  md=8.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=mg+vec2(x,y),o=.5+(H2(n+g)-.5)*j,r=g+o-f;if(dot(mr-r,mr-r)>1e-5)md=min(md,dot(.5*(mr+r),normalize(r-mr)));}return vec4(md,p+mr,H1(n+mg+19.));}
 vec3 S(float r,float g,float b){return pow(vec3(r,g,b)/255.,vec3(2.2));}
-vec4 ziegel(vec2 l,vec2 sz,float id,vec2 ax){vec2 e2=min(l,sz-l);float e=min(e2.x,e2.y);vec2 dl=e2.x<e2.y?vec2(l.x<sz.x*.5?-1.:1.,0.):vec2(0.,l.y<sz.y*.5?-1.:1.);dl=vec2(dl.x*ax.x-dl.y*ax.y,dl.x*ax.y+dl.y*ax.x);float a=smoothstep(.008,.022,e+(NN(l*30.+id*9.)-.5)*.012);kante(e-.012,dl,.05,.6);
- vec3 c=id<.3?S(170.,98.,78.):id<.55?S(184.,118.,92.):id<.75?S(152.,84.,70.):id<.9?S(196.,140.,110.):S(128.,80.,74.);return vec4(c,a);}
+float AA;
+// Halme vom Rand legen sich über die Kante, daneben ein weicher Schatten: so liegt der Belag im Gras und nicht darauf. x = Deckkraft, y = Belag (1) oder Schatten (0)
+vec2 rand(float d,float w){float hz=NN(vec2(gT*30.,3.7)),h2=NN(vec2(gT*71.,8.3)),l=w*(.18+.82*hz*hz)*(.55+.75*h2),x=d+l,i=smoothstep(AA,-AA,x);return vec2(mix(.42*(1.-smoothstep(0.,.075,x)),1.,i),i);}
+float eck(vec2 p,vec2 h,float r){vec2 k=abs(p)-h+r;return length(max(k,0.))+min(max(k.x,k.y),0.)-r;}
+vec3 sandf(vec2 q){return mix(S(196.,170.,128.),S(172.,146.,106.),NN(q*19.))*(.9+.16*step(.8,H1(floor(q*85.))));}
+vec4 ziegel(vec2 l,vec2 sz,float id,vec2 ax){vec2 p=l-sz*.5;float e=eck(p,sz*.5-.0075,.02)+(NN(l*12.+id*40.)-.5)*.007;vec2 k=abs(p)-sz*.5,dl=k.x>k.y?vec2(sign(p.x),0.):vec2(0.,sign(p.y));dl=vec2(dl.x*ax.x-dl.y*ax.y,dl.x*ax.y+dl.y*ax.x);kante(-e,dl,.03,.32);gN.xz+=(vec2(id,fract(id*7.3))-.5)*.10;
+ vec3 c=id<.34?S(166.,98.,80.):id<.62?S(176.,110.,88.):id<.82?S(152.,88.,74.):id<.94?S(186.,126.,102.):S(134.,84.,76.);c*=.88+.2*NN(l*22.+id*31.)+.06*step(.86,H1(floor(l*90.+id*9.)));c*=1.-.2*(1.-smoothstep(0.,.022,-e));return vec4(c,smoothstep(AA*.7,-AA*.7,e));}
 `;
  const MUSTER={
- 6:`if(d>0.)discard;const float bw=.24;if(d>-bw){float bl=.25,id=floor(gT/bl);vec2 l=vec2(gT-id*bl,d+bw);vec4 z=ziegel(l,vec2(bl,bw),H1(vec2(id,3.)),vec2(1.,0.));gN.xz*=.5;col=mix(fuge,z.rgb*.86,z.a);}
+ 6:`const float bw=.24;if(d>-bw){float bl=.25,id=floor(gT/bl);vec2 l=vec2(gT-id*bl,d+bw);vec4 z=ziegel(l,vec2(bl,bw),H1(vec2(id,3.)),vec2(1.,0.));gN.xz*=.5;col=mix(fuge,z.rgb*.9,z.a);}
  else{float bs=.235;vec2 r=mat2(.7071,.7071,-.7071,.7071)*q/bs,i=floor(r);float m=mod(i.x-i.y,4.);vec2 o,sz;if(m<1.5){o=vec2(i.x-m,i.y);sz=vec2(2.,1.);}else{o=vec2(i.x,i.y-(m<2.5?1.:0.));sz=vec2(1.,2.);}vec4 z=ziegel((r-o)*bs,sz*bs,H1(o+(m<1.5?0.:41.)),vec2(.7071,-.7071));col=mix(fuge,z.rgb,z.a);}
- col*=.86+.3*NN(q*31.)*NN(q*9.)+.18*n1;`,
- 7:`float sc=.40;vec4 v=VO(q/sc,.82);vec2 wc=WD(v.yz*sc);if(wc.x>-.05||wc.y<.5)discard;vec2 zr=q-v.yz*sc;float e=min(v.x*sc-.006,(.245-length(zr*vec2(1.,1.08)))*.9);e+=(NN(q*9.)-.5)*.02;vec2 dl=normalize(zr+1e-4);float a=smoothstep(.0,.02,e);float id=v.w;gN.xz+=dl*.8*(1.-smoothstep(.0,.15,e));
- vec3 c=id<.35?S(158.,154.,148.):id<.55?S(186.,176.,160.):id<.7?S(176.,142.,124.):id<.85?S(126.,126.,130.):S(196.,184.,150.);c*=.8+.34*NN(q*26.+id*50.)*1.05+.12*step(.86,H1(floor(q*60.)));col=mix(mix(S(120.,104.,76.),S(84.,112.,46.),moos*.9)*(.7+.4*NN(q*21.)),c,a);col*=mix(.8,1.,smoothstep(0.,.05,e));if(d>-.16)al=max(smoothstep(-.02,.0,e),1.-smoothstep(-.3,-.12,d+(NN(q*7.)-.5)*.2));`,
- 4:`if(d>0.)discard;if(d>-.19){float bl=.5,id=floor(gT/bl);vec2 l=vec2(gT-id*bl,d+.19);float h=H1(vec2(id,8.));vec2 e2=min(l,vec2(bl,.19)-l);float e=min(e2.x,e2.y);kante(e-.01,vec2(l.x<bl*.5?-.7:.7,l.y<.1?-.5:.5),.05,.5);vec3 c=mix(S(148.,146.,142.),S(186.,180.,168.),h)*(.86+.24*NN(q*30.));col=mix(fuge*.7,c,smoothstep(.008,.026,e));}
- else{vec4 v=VO(q/.115,.9),v2=VO(q/.062+5.,.9);float e=v.x*.115;vec2 dl=normalize(q-v.yz*.115+1e-4);gN.xz+=dl*.5*(1.-smoothstep(0.,.045,e));float id=v.w;vec3 c=id<.4?S(206.,200.,188.):id<.65?S(178.,172.,164.):id<.85?S(222.,212.,192.):S(150.,144.,140.);vec3 c2=mix(S(160.,150.,136.),S(196.,188.,172.),v2.w)*(.6+.5*smoothstep(0.,.15,v2.x));col=mix(c2,c*(.8+.25*smoothstep(0.,.03,e)),step(.3,H1(vec2(id*91.,4.)))*smoothstep(.0,.012,e));col*=.88+.22*n1;col*=1.-.16*(1.-smoothstep(0.,.3,-d-.19));}`,
- 3:`vec2 ce=floor(q),m0=ce+.5+(H2(ce)-.5)*.16;float id=H1(ce+19.);vec2 zr=q-m0;float an=atan(zr.y,zr.x)+id*6.28,ra=.405+.03*cos(an*3.+id*9.)+.028*cos(an*5.+id*31.)-.02*cos(an*2.);vec2 az=abs(mat2(cos(id*.7-.35),sin(id*.7-.35),-sin(id*.7-.35),cos(id*.7-.35))*zr);float r4=pow(pow(az.x,4.)+pow(az.y*1.05,4.),.25);if(KU(ce).x!=KK)discard;float e=ra-r4+(NN(q*5.)-.5)*.05;if(e<-.09)discard;vec2 dl=normalize(zr+1e-4);if(e<0.){col=S(38.,52.,22.);al=smoothstep(-.09,0.,e)*.62;}else{gN.xz+=dl*.85*(1.-smoothstep(0.,.07,e));vec3 c=id<.4?S(192.,184.,166.):id<.7?S(174.,170.,162.):S(204.,186.,156.);float ri=abs(NN(q*vec2(1.6,2.3)+id*30.)-.5);c*=.84+.24*NN(q*17.)+.1*NN(q*52.);c*=1.-.22*(1.-smoothstep(.004,.018,ri))*step(.4,H1(vec2(id*77.,2.)));c=mix(c,S(104.,122.,60.),moos*.55*(1.-smoothstep(.02,.2,e)));col=c;}`,
- 2:`if(d>0.)discard;float R=.11,sp=.25,id=floor(gT/sp);vec2 l=vec2(gT-(id+.5)*sp,d+R);float rr=length(l),h=H1(vec2(id,5.));if(d>-2.*R-.01&&rr<R){vec3 c=mix(S(208.,178.,134.),S(184.,150.,108.),h);c*=.84+.2*smoothstep(-.2,.6,sin(rr*150.+h*6.));c=mix(c,S(98.,66.,42.),smoothstep(R*.80,R*.86,rr));col=c;}
- else{col=S(82.,64.,50.)*(.75+.6*NN(q*14.));for(int k=0;k<4;k++){float an=float(k)*.83+.3;mat2 M=mat2(cos(an),sin(an),-sin(an),cos(an));vec2 p=M*q*vec2(6.2,15.)+float(k)*13.;vec2 i=floor(p);p.x+=H1(vec2(i.y,float(k)))*1.;i=floor(p);vec2 f=fract(p);float h2=H1(i+float(k)*7.);if(h2>.42){vec2 e2=min(f,1.-f)*vec2(1./6.2,1./15.);float e=min(e2.x,e2.y);float a=smoothstep(.002,.010,e);vec3 c=h2<.6?S(128.,98.,74.):h2<.78?S(104.,78.,60.):h2<.92?S(152.,120.,90.):S(180.,148.,112.);c*=.8+.4*NN(vec2(p.x*2.,p.y*7.));col=mix(col*(1.-.35*smoothstep(0.,.008,e+.006)),c,a);gN.xz=mix(gN.xz,(vec2(h2,H1(i+5.))-.5)*.6,a);}}col*=.85+.3*n1;col*=1.-.3*(1.-smoothstep(0.,.25,-d-2.*R));}`,
- 5:`if(d>0.)discard;vec2 u=gD>.5?q.yx:q;float bl=.3333,id=floor(u.x/bl),h=H1(vec2(id,2.)),lx=u.x-id*bl,s=u.y;float e=min(min(lx,bl-lx)-.012,-d-.03*H1(vec2(id,9.)));vec3 c=h<.35?S(172.,140.,106.):h<.65?S(154.,122.,92.):h<.85?S(188.,156.,120.):S(140.,114.,90.);
- float mas=NN(vec2(s*1.3+h*20.,lx*38.+3.*NN(vec2(s*2.,h*9.))));c*=.78+.34*mas;float ast=length((vec2(fract(s*.37+h)-.5,lx-bl*.5)-vec2(0.,.04))*vec2(2.7,1.7));c*=1.-.45*(1.-smoothstep(.02,.045,ast))*step(.45,h);
- float quer=gD>.5?abs(gE.x):abs(gE.y),na=abs(d+.17),n2=min(abs(lx-bl*.28),abs(lx-bl*.72));if(quer>.7)c=mix(c,S(58.,52.,50.),1.-smoothstep(.014,.024,length(vec2(na,n2))));col=mix(S(40.,28.,20.),c,smoothstep(-.002,.012,e));`};
- const RAND={6:1,4:1,2:1};
+ col*=.9+.2*n1;`,
+ 7:`const float sc=.37;vec4 v=VO(q/sc,.7);vec2 wc=WD(v.yz*sc);if(wc.x>-.05||wc.y<.5)discard;vec2 zr=q-v.yz*sc;float e=-log(exp(-15.*max(v.x*sc-.012,-.05))+exp(-15.*(.255-length(zr))))/15.+.02+(NN(q*7.)-.5)*.014;vec2 dl=normalize(zr+1e-4);float id=v.w,a=smoothstep(-AA,AA,e);gN.xz+=dl*(.62*(1.-smoothstep(0.,.13,e))+.12)*a;
+ vec3 c=id<.35?S(172.,168.,160.):id<.6?S(190.,182.,166.):id<.76?S(182.,160.,144.):id<.9?S(150.,150.,152.):S(200.,188.,160.);c*=.86+.2*NN(q*17.+id*50.)+.1*step(.88,H1(floor(q*70.)));c=mix(c,S(120.,132.,82.),.35*moos*(1.-smoothstep(.0,.09,e)));
+ vec4 k2=VO(q/.075+9.,.9);vec3 bo=mix(sandf(q)*.86,mix(S(160.,150.,134.),S(196.,184.,160.),k2.w),smoothstep(.10,.2,k2.x)*step(.45,k2.w));bo=mix(bo,S(96.,122.,56.)*(.75+.4*NN(q*21.)),moos*.8);bo*=.62+.38*smoothstep(0.,.05,-e);col=mix(bo,c*mix(.82,1.,smoothstep(0.,.05,e)),a);al=max(a,smoothstep(.0,-.2,d+(NN(q*6.)-.5)*.16));`,
+ 4:`if(d>-.19){float bl=.5,id=floor(gT/bl),h=H1(vec2(id,8.));vec2 p=vec2(gT-(id+.5)*bl,d+.095);float e=eck(p,vec2(bl*.5-.009,.086),.03)+(NN(q*13.)-.5)*.012;kante(-e,abs(p.x)-bl*.5>abs(p.y)-.095?vec2(sign(p.x)*.7,.0):vec2(0.,sign(p.y)*.7),.045,.5);vec3 c=mix(S(164.,160.,152.),S(190.,184.,170.),h)*(.88+.2*NN(q*24.));c*=1.-.2*(1.-smoothstep(0.,.03,-e));col=mix(fuge*.8,c,smoothstep(AA*.7,-AA*.7,e));}
+ else{vec4 v=VO(q/.105,.85),v2=VO(q/.055+5.,.9);float e=v.x*.105;vec2 dl=normalize(q-v.yz*.105+1e-4);gN.xz+=dl*.42*(1.-smoothstep(0.,.045,e));float id=v.w;vec3 c=id<.45?S(208.,200.,184.):id<.7?S(190.,182.,168.):id<.88?S(222.,212.,190.):S(172.,164.,154.);vec3 c2=mix(S(176.,164.,146.),S(204.,194.,174.),v2.w)*(.74+.34*smoothstep(0.,.15,v2.x));col=mix(c2,c*(.86+.18*smoothstep(0.,.03,e)),step(.3,H1(vec2(id*91.,4.)))*smoothstep(-.002,.010+AA*.5,e));col*=.92+.14*n1;col*=1.-.14*(1.-smoothstep(0.,.3,-d-.19));}`,
+ 3:`vec2 ce=floor(q),m0=ce+.5+(H2(ce)-.5)*.14;float id=H1(ce+19.);vec2 zr=q-m0;float an=atan(zr.y,zr.x)+id*6.28,ra=.415+.022*cos(an*3.+id*9.)+.018*cos(an*5.+id*31.)-.016*cos(an*2.);vec2 az=abs(mat2(cos(id*.7-.35),sin(id*.7-.35),-sin(id*.7-.35),cos(id*.7-.35))*zr);float r4=pow(pow(az.x,4.)+pow(az.y*1.05,4.),.25);if(KU(ce).x!=KK)discard;float e=ra-r4+(NN(q*4.)-.5)*.03,hz=NN(vec2(an*9.,id*30.));e-=.05*hz*hz*hz;if(e<-.10)discard;vec2 dl=normalize(zr+1e-4);float a=smoothstep(-AA,AA,e);gN.xz+=dl*.7*(1.-smoothstep(0.,.075,e))*a;
+ vec3 c=id<.4?S(196.,188.,170.):id<.7?S(180.,176.,166.):S(206.,190.,162.);float ri=abs(NN(q*vec2(1.6,2.3)+id*30.)-.5);c*=.88+.18*NN(q*15.)+.07*NN(q*44.);c*=1.-.12*(1.-smoothstep(.004,.02+AA,ri))*step(.55,H1(vec2(id*77.,2.)));c=mix(c,S(112.,130.,66.),moos*.5*(1.-smoothstep(.02,.18,e)));c*=mix(.84,1.,smoothstep(0.,.045,e));col=mix(S(40.,56.,24.),c,a);al=mix(smoothstep(-.10,0.,e)*.5,1.,a);`,
+ 2:`float R=.11,sp=.25,id=floor(gT/sp);vec2 l=vec2(gT-(id+.5)*sp,d+R);float h=H1(vec2(id,5.)),rr=length(l)+(h-.5)*.012;{col=S(96.,74.,56.)*(.82+.4*NN(q*14.));for(int k=0;k<4;k++){float an=float(k)*.83+.3;mat2 M=mat2(cos(an),sin(an),-sin(an),cos(an));vec2 p=M*q*vec2(6.2,15.)+float(k)*13.;vec2 i=floor(p);p.x+=H1(vec2(i.y,float(k)))*1.;i=floor(p);vec2 f=fract(p);float h2=H1(i+float(k)*7.);if(h2>.42){vec2 b=(f-.5)/vec2(6.2,15.);float e=-eck(b,vec2(.5/6.2,.5/15.)*(.8+.2*H1(i+3.)),.016);float a=smoothstep(-AA*.5,.004+AA*.5,e);vec3 c=h2<.6?S(134.,102.,78.):h2<.78?S(116.,88.,68.):h2<.92?S(152.,120.,92.):S(172.,142.,110.);c*=.86+.28*NN(vec2(p.x*2.,p.y*7.));col=mix(col*(1.-.28*smoothstep(-.006,.004,e)),c,a);gN.xz=mix(gN.xz,(vec2(h2,H1(i+5.))-.5)*.42,a);}}col*=.9+.2*n1;col*=1.-.25*(1.-smoothstep(0.,.25,-d-2.*R));}
+ if(d>-2.*R-.01){float a=smoothstep(R-.006+AA,R-.006-AA,rr);vec3 c=mix(S(206.,176.,134.),S(186.,154.,114.),h);c*=.9+.12*smoothstep(-.2,.6,sin(rr*150.+h*6.));c=mix(c,S(110.,78.,54.),smoothstep(R*.76,R*.84,rr));vec2 dl=l/max(rr,.001);gN.xz=mix(gN.xz,vec2(0.),a);col=mix(col*(1.-.4*(1.-smoothstep(R,R+.04,rr))),c,a);}`,
+ 5:`vec2 u=gD>.5?q.yx:q;float bl=.3333,id=floor(u.x/bl),h=H1(vec2(id,2.)),lx=u.x-id*bl,s=u.y+h*2.6,st=floor(s/2.6),h3=H1(vec2(id,st+7.)),ls=s-st*2.6;float quer=gD>.5?abs(gE.x):abs(gE.y),e=min(min(lx,bl-lx)-.007,min(ls,2.6-ls)-.006);h=fract(h+h3);vec3 c=h<.35?S(178.,148.,114.):h<.65?S(164.,134.,102.):h<.85?S(190.,160.,126.):S(152.,126.,100.);
+ float mas=NN(vec2(s*1.3+h*20.,lx*38.+3.*NN(vec2(s*2.,h*9.))));c*=.84+.24*mas;float ast=length((vec2(fract(s*.37+h)-.5,lx-bl*.5)-vec2(0.,.04))*vec2(2.7,1.7));c*=1.-.32*(1.-smoothstep(.02,.045,ast))*step(.45,h);c*=1.-.16*(1.-smoothstep(0.,.03,e));
+ gN.xz+=(gD>.5?vec2(0.,1.):vec2(1.,0.))*(lx<bl*.5?-1.:1.)*.3*(1.-smoothstep(0.,.03,min(lx,bl-lx)));float na=min(abs(d+.16),min(abs(ls-.1),abs(2.5-ls))),n2=min(abs(lx-bl*.25),abs(lx-bl*.75));if(quer>.7||min(ls,2.6-ls)<.2)c=mix(c,S(88.,78.,70.),1.-smoothstep(.011,.011+AA,length(vec2(na,n2))));col=mix(S(92.,70.,50.),c,smoothstep(-AA*.8,AA*.8,e));`};
+ const RAND={6:.10,4:.09,2:.06,5:.04};
  function stoff(a){const G=WORLD._dbg.GU,m=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uW:{value:tex()},uSnowW:G.snow,uWetW:G.wet,uLaub:G.wiese});sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xyz;');
    sh.fragmentShader='#define KK '+a+'.\n'+KOPF+sh.fragmentShader.replace('#include <map_fragment>',`
-vec2 q=vWp.xz;gN=vec3(0.,1.,0.);vec2 w=WD(q);if(w.y<.5)discard;float d=w.x,al=1.;vec3 col=vec3(1.),gE0=gE;float n1=FB(q*.6),moos=smoothstep(.5,.72,FB(q*.45+9.)+.22*smoothstep(-.6,0.,d));
-vec3 fuge=mix(S(168.,142.,104.),S(92.,112.,52.),moos*.8)*(.75+.4*NN(q*23.));
+vec2 q=vWp.xz;AA=clamp(max(fwidth(q.x),fwidth(q.y)),.0015,.09);gN=vec3(0.,1.,0.);vec2 w=WD(q);if(w.y<.5)discard;float d=w.x,al=1.;vec3 col=vec3(1.),gE0=gE;float n1=FB(q*.6),moos=smoothstep(.5,.72,FB(q*.45+9.)+.22*smoothstep(-.6,0.,d));
+vec3 fuge=mix(sandf(q),S(100.,122.,60.),moos*.7)*(.80+.2*NN(q*23.));
 ${MUSTER[a]}
-${RAND[a]?`{float gr=NN(q*vec2(9.,4.))*.6+NN(q*21.)*.4;al*=1.-smoothstep(.55,.62,gr+.25*smoothstep(-.12,.02,d)-.12)*smoothstep(-.17,-.02,d);}`:''}
+${RAND[a]?`{vec2 ra=rand(d,${RAND[a].toFixed(2)});if(ra.x<.01)discard;al*=ra.x;col=mix(S(34.,50.,20.),col,ra.y);gN=mix(vec3(0.,1.,0.),gN,ra.y);}`:''}
 if(uLaub.y>.01)for(int i=0;i<2;i++){vec2 b=(i==0?q:mat2(.8,-.6,.6,.8)*q)*(i==0?2.3:3.1)+float(i)*21.,c=floor(b);float h=H1(c+5.),k=H1(c+31.);if(h>1.-uLaub.y*(.1+.3*smoothstep(-.5,0.,d))){vec2 fr=(fract(b)-.5-(vec2(k,fract(k*17.))-.5)*.7)/(i==0?2.3:3.1);float wi=k*6.28;fr=mat2(cos(wi),-sin(wi),sin(wi),cos(wi))*fr;float e=length(fr*vec2(1.,1.9+2.5*abs(fr.x)/.09));vec3 lc=k<.35?S(222.,140.,60.):k<.7?S(238.,190.,80.):S(188.,100.,70.);col*=1.-.3*(1.-smoothstep(.09,.14,e));col=mix(col,lc*(1.-.3*(1.-smoothstep(.003,.007,abs(fr.y)))),1.-smoothstep(.075,.09,e));}}
 col*=1.-uWetW*.2;
-if(uSnowW>0.){float sf=smoothstep(.40,.68,FB(q*.9+4.)*.75+.42*smoothstep(-.5,-.05,d)+.1)*uSnowW;col=mix(col,vec3(.72,.84,1.05),sf*.88);gN.xz*=1.-sf*.7;}
+if(uSnowW>0.){float hell=dot(col,vec3(.33)),sf=smoothstep(.52,.86,FB(q*.8+4.)*.62+.42*smoothstep(-.55,-.02,d)+.16*NN(q*5.))*uSnowW,ko=.5+.5*NN(q*26.);col=mix(col,vec3(.72,.84,1.05),sf*(.45+.4*ko)*al);gN.xz*=1.-sf*.5;}
 diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize((viewMatrix*vec4(normalize(gN),0.)).xyz);')};
   m.customProgramCacheKey=()=>'wege'+a;return m}
- function netz(){const L={};if(AN){const K=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())K.add(k);if(!K.size&&!TX)return;tex();TD.fill(0);const V=new Map();for(const k of K){const[x,z]=ganz(k),v=roh(x,z);if(v>1)V.set(k,[x,z,v])}
+ function netz(){const L={};if(AN){const K=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())K.add(k);if(!K.size&&!TX)return;tex();TD.fill(0);const V=new Map();for(const k of K){const[x,z]=ganz(k),v=roh(x,z);if(v>1)V.set(k,[x,z,v])}AS=new Set();for(const[k,v]of anschluss())if(v>1&&!V.has(k)){V.set(k,[...ganz(k),v]);AS.add(k)}
    const lauf=(x,z,v,dx,dz)=>{let n=0;for(let i=1;i<9;i++){const q=V.get(key(x+dx*i,z+dz*i));if(!q||q[2]!==v)break;n++}return n};
    for(const[x,z,v]of V.values()){const i=((z+H)*N+x+H)*4;TD[i]=v;if(v===5)TD[i+1]=lauf(x,z,v,1,0)+lauf(x,z,v,-1,0)>=lauf(x,z,v,0,1)+lauf(x,z,v,0,-1)?0:1;const s=L[v]||(L[v]=new Set());for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)s.add(key(x+a,z+b))}TX.needsUpdate=true}
   for(let a=2;a<8;a++){const s=L[a];let m=NE[a];if(!s){if(m)m.visible=false;continue}if(!m){m=NE[a]=new THREE.Mesh(new THREE.BufferGeometry(),stoff(a));m.receiveShadow=true;m.renderOrder=-9;m.name='weg-'+a;m.raycast=()=>{};WORLD._dbg.A.hof.grp.add(m)}
@@ -77,7 +94,7 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
    m.geometry.dispose();const g=m.geometry=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(No,3));g.setIndex(I);g.computeBoundingSphere();m.visible=true}}
 
  /* ---------- LEGEN ---------- */
- const M={on:false,plan:new Map(),art:6,breit:2,art0:6,stueck:false,zug:[],akt:null,last:null,G:null};
+ const M={on:false,karte:false,plan:new Map(),art:6,breit:2,art0:6,stueck:false,zug:[],akt:null,last:null,G:null};
  const STUECK={gerade:['Gerade',[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2],[0,3],[1,3]]],kurve:['Kurve',[[0,0],[1,0],[0,1],[1,1],[1,2],[2,1],[2,2],[3,1],[3,2]]],abzweig:['Abzweig',[[0,0],[1,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2],[3,1],[3,2],[0,3],[1,3]]],kreuzung:['Kreuzung',[[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3]]],platz:['Platz',[0,1,2,3].flatMap(x=>[0,1,2,3].map(z=>[x,z]))],einzel:['Einzeln',[[0,0]]]};
  const stk=()=>M.stueck&&!M.weg,preis=k=>ART[k].preis,zurueck=v=>v>0?preis(v)/2:0;
  function rechnung(){let k=0,r=0,neu=0,weg=0;for(const[q,v]of M.plan){const a=C[q];if(a>0)r+=zurueck(a);if(v>0){k+=preis(v);neu++}else weg++}return{taler:k-Math.floor(r),neu,weg}}
@@ -101,14 +118,19 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  let VS=null;function vorschau(){if(!VS){VS=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));VS.renderOrder=4;VS.frustumCulled=false;VS.raycast=()=>{};WORLD._dbg.A.hof.grp.add(VS)}
   VS.visible=M.on;if(!M.on)return;const P=[],K=[],I=[],q=(x,z,c)=>{const o=P.length/3;P.push(x+.05,.06,z+.05,x+.95,.06,z+.05,x+.05,.06,z+.95,x+.95,.06,z+.95);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)};
   for(const[k,v]of M.plan){const[x,z]=ganz(k);q(x,z,v?[.04,.32,.02,.2]:[.7,.03,.02,.5])}
-  if(stk()&&M.G)for(const[x,z]of felder()){const g=grund(x,z);q(x,z,g?[.7,.03,.02,.5]:[.8,.8,.8,.38])}
+  if(stk()&&M.G&&!M.karte)for(const[x,z]of felder()){const g=grund(x,z);q(x,z,g?[.7,.03,.02,.5]:[.8,.8,.8,.38])}
   VS.geometry.dispose();const g=VS.geometry=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,4));g.setIndex(I)}
+ // Raster beim Legen: ganz zart über dem Hof, das feste Stück vor der Kottentür deutlich mit goldenen Linien
+ let RS=null;function raster(){if(!M.on){if(RS)RS.visible=false;return}if(!RS){const P=[],K=[],I=[],b=(x0,z0,x1,z1,c)=>{const o=P.length/3;P.push(x0,.05,z0,x1,.05,z0,x0,.05,z1,x1,.05,z1);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)},w=.016,zart=[.95,.97,.85,.2],gold=[1,.72,.12,.95];
+   for(let x=-58;x<=40;x++)b(x-w,-47,x+w,47,zart);for(let z=-47;z<=47;z++)b(-58,z-w,40,z+w,zart);
+   for(let i=0;i<=4;i++){const e=i%4?.022:.05,c=i%4?[1,.8,.3,.75]:gold;b(-8+i-e,-11-.05,-8+i+e,-7+.05,c);b(-8-.05,-11+i-e,-4+.05,-11+i+e,c)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,4));g.setIndex(I);RS=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7}));RS.renderOrder=3;RS.frustumCulled=false;RS.raycast=()=>{};WORLD._dbg.A.hof.grp.add(RS)}RS.visible=true}
  // Stück am Finger: M.G = {art, x, z, dreh}
  function felder(){const G=M.G,L=STUECK[G.art][1],w=Math.max(...L.map(c=>c[0]))+1,d=Math.max(...L.map(c=>c[1]))+1;let R=L.map(([x,z])=>[x-w/2+.5,z-d/2+.5]);for(let i=0;i<G.dreh;i++)R=R.map(([x,z])=>[-z,x]);const x0=Math.min(...R.map(c=>c[0])),z0=Math.min(...R.map(c=>c[1])),W=G.dreh%2?d:w,D=G.dreh%2?w:d,ox=Math.round(G.x-W/2),oz=Math.round(G.z-D/2);return R.map(([x,z])=>[Math.round(x-x0)+ox,Math.round(z-z0)+oz])}
  function hinlegen(){const L=felder(),n=M.zug.length;M.akt=[];for(const[x,z]of L)setz(x,z,M.art);fertigStrich();if(M.zug.length===n){if(!M.sagt)hinweis('Hier liegt schon '+ART[M.art].name+'.');return}
   // Das nächste Stück liegt schon in Verlängerung bereit
   const l=M.G.art==='einzel'?1:4,r=M.G.dreh%4;if(M.G.art==='gerade'||M.G.art==='einzel'){const s=M.rueck?-1:1;if(r%2)M.G.x-=l*s;else M.G.z-=l*s}zeige()}
- function finger(art,p){if(!M.on)return false;
+ function finger(art,p){if(!M.on)return false;if(M.karte&&art!=='halt')return false;
   if(art==='an'){if(!p)return false;M.sagt=0;if(stk()){const L=felder();if(!L.some(([x,z])=>Math.hypot(x+.5-p.x,z+.5-p.z)<1.1))return false;M.zieh=[M.G.x-p.x,M.G.z-p.z];return true}M.akt=[];M.last=null;strich(p);return true}
   if(art==='zug'){if(!p)return true;if(stk()){if(M.zieh){M.G.x=p.x+M.zieh[0];M.G.z=p.z+M.zieh[1];vorschau()}}else if(M.akt)strich(p);return true}
   if(art==='ab'){if(stk()){M.zieh=null}else if(M.akt)fertigStrich();return true}
@@ -118,32 +140,35 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  /* ---------- LEISTE ---------- */
  let E=null,ht=0;const ic=n=>'<svg class="ic"><use href="#'+n+'"/></svg>';
  function hinweis(t){M.sagt=1;if(!E)return;const h=E.querySelector('.wg-h');h.textContent=t;h.classList.add('da');clearTimeout(ht);ht=setTimeout(()=>h.classList.remove('da'),2600)}
+ const MODI=[['karte','i-verschieben','Karte'],['legen','i-hammer','Legen'],['weg','i-muell','Entfernen']],modus=()=>M.karte?'karte':M.weg?'weg':'legen';
  const symb=k=>{const L=STUECK[k][1],w=Math.max(...L.map(c=>c[0]))+1,d=Math.max(...L.map(c=>c[1]))+1,s=22/Math.max(w,d,3);return`<svg viewBox="0 0 24 24" class="wg-s">${L.map(([x,z])=>`<rect x="${(12-w*s/2+x*s).toFixed(1)}" y="${(12-d*s/2+z*s).toFixed(1)}" width="${(s+.3).toFixed(1)}" height="${(s+.3).toFixed(1)}"/>`).join('')}</svg>`};
  const frei=k=>adm||S&&S.lv>=ART[k].lv;
  function leiste(){if(!E){E=document.createElement('div');E.id='wegleiste';document.body.append(E);E.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)klick(b.dataset.w,b.dataset.v)})}
-  const r=rechnung(),t=S.coins,mein=M.weg?'Weg aufnehmen':ART[M.art].name,arm=r.taler>t;
-  const txt=M.plan.size?[r.neu?r.neu+(r.neu===1?' Stück':' Stücke'):'',r.weg?r.weg+' aufnehmen':''].filter(Boolean).join(', '):M.weg?'Zieh über den Weg':M.stueck?'Schieb es an seinen Platz':'Zieh mit dem Finger über den Boden';
-  E.innerHTML=`<div class="wg-h${E.querySelector('.wg-h.da')?' da':''}">${E.querySelector('.wg-h')?E.querySelector('.wg-h').textContent:''}</div>
-<div class="wg-o"><div class="wg-i"><b>${mein}</b><small>${txt}</small>${M.plan.size?`<span class="wg-t${arm?' arm':''}">${ic('i-taler')}${r.taler<0?'+'+-r.taler:r.taler}</span>`:!M.weg?`<span class="wg-t">${ic('i-taler')}${ART[M.art].preis} je Stück</span>`:''}</div>
-${stk()?`<div class="wg-st">${Object.keys(STUECK).map(k=>`<button type="button" data-w="form" data-v="${k}" class="${M.G.art===k?'an':''}" aria-label="${STUECK[k][0]}">${symb(k)}</button>`).join('')}<button type="button" class="wg-dr" data-w="dreh" aria-label="Drehen">${ic('i-drehen')}</button><button type="button" class="wg-hin" data-w="hin">${ic('i-haken')}Hinlegen</button></div>`:''}</div>
+  const r=rechnung(),t=S.coins,m=modus(),st=stk()&&!M.karte,arm=r.taler>t,mein=m==='karte'?'Karte verschieben':m==='weg'?'Wege entfernen':ART[M.art].name;
+  const txt=M.plan.size?stand(r):m==='karte'?'Zieh die Karte, wohin du willst':m==='weg'?'Tipp auf einen Weg oder zieh darüber':M.stueck?'':'Zieh mit dem Finger über den Boden';
+  const breite=`<button type="button" class="wg-b" data-w="breit" aria-label="Breite ${M.breit}"><i style="height:${M.breit*5+1}px"></i><small>${M.breit} m</small></button>`;
+  E.className=m;E.innerHTML=`<div class="wg-h${E.querySelector('.wg-h.da')?' da':''}">${E.querySelector('.wg-h')?E.querySelector('.wg-h').textContent:''}</div>
+<div class="wg-o"><div class="wg-mo" role="group" aria-label="Was willst du tun?">${MODI.map(q=>`<button type="button" data-w="${q[0]}" class="${m===q[0]?'an':''}">${ic(q[1])}${q[2]}</button>`).join('')}</div>
+${st?`<div class="wg-st">${Object.keys(STUECK).map(k=>`<button type="button" data-w="form" data-v="${k}" class="${M.G.art===k?'an':''}" aria-label="${STUECK[k][0]}">${symb(k)}</button>`).join('')}<button type="button" class="wg-dr" data-w="dreh" aria-label="Drehen">${ic('i-drehen')}</button><button type="button" class="wg-hin" data-w="hin">${ic('i-haken')}Hinlegen</button></div>`:''}
+${st&&!M.plan.size?'':`<div class="wg-i">${st?'':`<b>${mein}</b><small>${txt}</small>`}${M.plan.size?`<span class="wg-t${arm?' arm':''}">${ic('i-taler')}${r.taler<0?'+'+-r.taler:r.taler}</span>`:m==='legen'?`<span class="wg-t">${ic('i-taler')}${ART[M.art].preis} je Stück</span>`:''}</div>`}</div>
 <div class="wg-l"><button type="button" class="wg-x" data-w="ab" aria-label="Abbrechen">${ic('i-kreuz')}</button>
-<div class="wg-a">${ART.map((a,k)=>k?`<button type="button" data-w="art" data-v="${k}" class="wg-k${!M.weg&&M.art===k?' an':''}${frei(k)?'':' zu'}" style="background-image:url(${bild(k)})" aria-label="${a.name}">${frei(k)?'':`<i>Lv ${a.lv}</i>`}</button>`:'').join('')}<button type="button" data-w="weg" class="wg-k wg-weg${M.weg?' an':''}" aria-label="Weg aufnehmen">${ic('i-muell')}</button></div>
-<div class="wg-m"><button type="button" data-w="malen" class="${stk()?'':'an'}">Malen</button><button type="button" data-w="stueck" class="${stk()?'an':''}">Stück</button></div>
-${stk()?'':`<button type="button" class="wg-b" data-w="breit" aria-label="Breite ${M.breit}"><i style="height:${M.breit*5+1}px"></i><small>${M.breit} m</small></button>`}
+${m==='legen'?`<div class="wg-a">${ART.map((a,k)=>k?`<button type="button" data-w="art" data-v="${k}" class="wg-k${M.art===k?' an':''}${frei(k)?'':' zu'}" style="background-image:url(${bild(k)})" aria-label="${a.name}">${frei(k)?'':`<i>Lv ${a.lv}</i>`}</button>`:'').join('')}</div>
+<div class="wg-m"><button type="button" data-w="malen" class="${st?'':'an'}">Malen</button><button type="button" data-w="stueck" class="${st?'an':''}">Stück</button></div>${st?'':breite}`:m==='weg'?breite:''}
 <button type="button" class="wg-z${M.zug.length?'':' off'}" data-w="zurueck" aria-label="Einen Schritt zurück">${ic('i-zurueck')}</button>
 <button type="button" class="btn-g wg-f${arm?' off':''}" data-w="fertig">${ic('i-haken')}Fertig</button></div>`}
- function zeige(){if(!M.akt)leiste();else if(E){const r=rechnung(),s=E.querySelector('.wg-i small');if(s)s.textContent=[r.neu?r.neu+(r.neu===1?' Stück':' Stücke'):'',r.weg?r.weg+' aufnehmen':''].filter(Boolean).join(', ')}
+ const stand=r=>[r.neu?r.neu+(r.neu===1?' Stück':' Stücke'):'',r.weg?r.weg+(r.weg===1?' kommt weg':' kommen weg'):''].filter(Boolean).join(', ');
+ function zeige(){if(!M.akt)leiste();else if(E){const r=rechnung(),s=E.querySelector('.wg-i small');if(s)s.textContent=stand(r)}
   vorschau();if(M.akt)netz()}
  function klick(w,v){if(!M.on)return;if(w==='art'){v=+v;if(!frei(v)){hinweis(ART[v].name+' gibt es ab Level '+ART[v].lv+'.');return}M.art=v;M.weg=false}
-  else if(w==='weg')M.weg=!M.weg;else if(w==='malen'){M.stueck=false;M.weg=false}else if(w==='stueck'){M.weg=false;M.stueck=true;stueckDa()}
+  else if(w==='karte')M.karte=true;else if(w==='legen'){M.karte=M.weg=false}else if(w==='weg'){M.weg=true;M.karte=false}else if(w==='malen'){M.stueck=false;M.weg=false}else if(w==='stueck'){M.weg=false;M.stueck=true;stueckDa()}
   else if(w==='form'){M.G.art=v}else if(w==='dreh')M.G.dreh=(M.G.dreh+1)%4;else if(w==='hin'){M.sagt=0;hinlegen();return}
   else if(w==='breit')M.breit=M.breit%3+1;else if(w==='zurueck'){zurueckStrich();return}else if(w==='ab'){ende(false);return}else if(w==='fertig'){ende(true);return}zeige()}
  function stueckDa(){const m=WORLD.mitte();M.G={art:M.G?M.G.art:'gerade',x:Math.round(m.x),z:Math.round(m.z),dreh:M.G?M.G.dreh:0}}
- function beginn(k){if(!AN||M.on)return;if((WORLD.area||'hof')!=='hof'){F.toast('Wege legen geht nur auf dem Hof.');return}M.on=true;M.plan=new Map();M.zug=[];M.akt=null;M.weg=false;M.art=k&&frei(k)?k:frei(M.art)?M.art:1;M.G=null;if(M.stueck)stueckDa();document.body.classList.add('wegbau');UI.bauen(true);WORLD.malen(finger);zeige()}
+ function beginn(k){if(!AN||M.on)return;if((WORLD.area||'hof')!=='hof'){F.toast('Wege legen geht nur auf dem Hof.');return}M.on=true;M.plan=new Map();M.zug=[];M.akt=null;M.weg=M.karte=false;M.art=k&&frei(k)?k:frei(M.art)?M.art:1;M.G=null;if(M.stueck)stueckDa();document.body.classList.add('wegbau');UI.bauen(true);WORLD.malen(finger,120);raster();zeige()}
  function ende(ja){if(!M.on)return;if(M.akt)fertigStrich();const r=rechnung(),L=[...M.plan.keys()];
   if(ja&&r.taler>S.coins){hinweis('Dafür fehlen dir '+(r.taler-S.coins)+' Taler.');return}
   if(ja&&L.length){for(const[k,v]of M.plan){const[x,z]=ganz(k);if(v===-1||v===0&&!alt(x,z)||v===1&&alt(x,z))delete C[k];else C[k]=v}S.coins-=r.taler;F.taler();S.wege=C;F.dirty()}
-  M.on=false;M.plan=new Map();M.zug=[];document.body.classList.remove('wegbau');if(E){E.remove();E=null}WORLD.malen(null);UI.bauen(false);vorschau();
+  M.on=false;M.plan=new Map();M.zug=[];document.body.classList.remove('wegbau');if(E){E.remove();E=null}WORLD.malen(null);UI.bauen(false);vorschau();raster();
   if(L.length){boden(L);netz();WORLD.wegNeu(null);if(ja&&r.neu>=8)lob()}}
  // Wer gerade auf dem Hof ist, freut sich über den neuen Weg (höchstens einmal am Tag, jeder auf seine Art)
  const LOB={heinz:['Dat is wat anderes als durch den Matsch, Junge.','Kerl, da rollt die Schubkarre ja wie von selbst.'],marlies:['Endlich komme ich mit sauberen Schuhen zu dir.'],aenne:['So kriege ich den Kuchen heile über den Hof.'],jupp:['Da stolper ich abends wenigstens nicht mehr.'],alfons:['Sehr ordentlich. Fast wie im Rathaus.']};

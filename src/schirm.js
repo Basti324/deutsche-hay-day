@@ -82,8 +82,12 @@ const SCHIRM=(()=>{
  function tropf(q,dt,eis){const wo=(a,v)=>{const[r,y]=prof(v,1);return _v.set(Math.cos(a)*r,HK+y+.02,Math.sin(a)*r).applyMatrix4(q.g.matrixWorld)},kr=CHARS._tun.kruemel;
   if(eis>.25){q.tick-=dt;if(q.tick<=0){q.tick=rr(.12,.55);const a=rr(0,TAU),v=rr(.2,.95),k=rr(.5,1);q.vx+=Math.sin(a)*v*k*.9;q.vz-=Math.cos(a)*v*k*.9;q.vy-=.22*k;const p=wo(a,v),n=1+(Math.random()<.4);for(let i=0;i<n;i++)kr(p.x,p.y,p.z,Math.cos(a)*rr(.4,1.3)+rr(-.3,.3),rr(1.2,2.4),Math.sin(a)*rr(.4,1.3)+rr(-.3,.3),rr(.03,.05),EIS,.6,0)}}
   else if(Math.random()<dt*5){const p=wo(Math.floor(rr(0,N))/N*TAU,1);kr(p.x,p.y-.04,p.z,0,-.2,0,rr(.022,.034),NASS,.55,0)}}
- function update(dt,an){const M=CHARS.menschen();dt=Math.min(dt,.05);for(let i=0;i<M.length;i++){const H=M[i];if(!H)continue;let q=L[i];if(!q||q.H!==H){if(!an)continue;q=L[i]=bau(H,i)}
-   const auf=an&&(!H.act||H.act==='schutz')&&!H.bike&&!(i&&GEWITTER.an());   // bei der Arbeit bleibt er zu; bei Gewitter rennen die anderen lieber heim
+ /* Gewitter: Kein Schirm, der zieht den Blitz an (Bastian, 27.12.2026). Beide Hände halten den Kragen zu, der Kopf geht ein */
+ const KRAGEN=[-.13,1.04,.36];let ducken=0;
+ function kragen(H,w){const y=KRAGEN[1]+(H.B.hips.position.y-H.B.hips.userData.rest.y)-.05*w;H.B.neck&&(H.B.neck.rotation.x+=.2*w);H.B.torso.rotation.x+=.1*w;H.grp.updateMatrixWorld(true);for(const s of[1,-1]){_v.set(KRAGEN[0]*s,y,KRAGEN[2]).applyMatrix4(H.grp.matrixWorld);ARME.greif(H,s,_v.x,_v.y,_v.z,w,1.5)}}
+ function update(dt,an){const blitzt=GEWITTER.an();const M=CHARS.menschen();dt=Math.min(dt,.05);for(let i=0;i<M.length;i++){const H=M[i];if(!H)continue;let q=L[i];if(!q||q.H!==H){if(!an)continue;q=L[i]=bau(H,i)}
+   const auf=an&&(!H.act||H.act==='schutz')&&!H.bike&&!blitzt;   // bei der Arbeit bleibt er zu
+   if(!i){const v=ducken;ducken=cl(ducken+dt*(blitzt&&(!H.act||H.act==='schutz')&&!H.bike?2.2:-3),0,1);if(ducken>0)kragen(H,sst(0,1,ducken));else if(v){H.B.armR.scale.set(1,1,1);H.B.armL.scale.set(1,1,1)}}
    q.s=cl(q.s+dt*(auf?1.25:-2.4),0,1);q.t=(q.t||0)+dt;if(q.s<=0||!H.grp.visible){if(q.g.visible||q.arm){q.g.visible=false;q.arm=0;H.B.armR.scale.set(1,1,1)}continue}
    q.g.visible=true;halt(q,dt,H.walkW||0);if(q.s>=1)tropf(q,dt,HAGEL.staerke())}}
  return{update,_dbg:{L,MUSTER,prof}}})();

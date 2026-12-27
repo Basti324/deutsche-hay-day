@@ -40,7 +40,7 @@ const BESUCH=(()=>{
  function taxi(dt){if(!F){if(V)V.G.visible=false;return}if(!V)teile();F.t+=dt;let x=HALT;
   if(F.art==='her'){const u=Math.min(1,F.t/9);x=HALT+75*Math.pow(1-u,1.7);if(u>=1){F={art:'steht',t:0};laut('hupe');V.nick=1}}
   else if(F.art==='weg'){const u=Math.min(1,Math.max(0,F.t-.5)/10);x=HALT-85*Math.pow(u,1.8);if(u>=1){F=null;V.G.visible=false;V.x0=null;return}}
-  V.nick=Math.max(0,(V.nick||0)-dt*1.6);const fahrt=V.x0==null?0:x-V.x0;V.G.visible=(K.W.area||'hof')==='hof';V.G.position.set(x,F.art==='steht'?0:.01*Math.sin(F.t*27),spur());V.G.rotation.z=.03*Math.sin(V.nick*7)*V.nick;for(const o of V.R)o.rotation.z-=fahrt/.45;V.x0=x;
+  V.nick=Math.max(0,(V.nick||0)-dt*1.6);const fahrt=V.x0==null?0:x-V.x0;V.G.visible=(K.W.area||'hof')==='hof';V.G.position.set(x,F.art==='steht'?0:.01*Math.sin(F.t*27),spur());V.G.rotation.z=.03*Math.sin(V.nick*7)*V.nick;K.W.wirft(V.G);for(const o of V.R)o.rotation.z-=fahrt/.45;V.x0=x;
   if(F.art!=='steht')CHARS.ausWeg(x,spur(),2.3)}
  const tuer=i=>[HALT+.1+i*1.15,LAYOUT.road.z-2.75];
 
@@ -61,5 +61,5 @@ const BESUCH=(()=>{
  // Wohin der Pfeil zeigt, bis man bei den beiden steht
  const ziel=()=>{const r=dran();if(!r||r.taxi||da||st!==r.id)return null;const o=r.ziel&&r.ziel();return o?o.id:null};
  // Antippen: hingehen
- function tipp(id){const p=CHARS.gastHier(id);if(p)CHARS.avatarGo('hof',p[0],p[1]+1.3)}
- return{bau(k){K=k;D=k.A.hof},update,ist,ziel,tipp,istGast:id=>PAAR.includes(id),_dbg:{get F(){return F},get V(){return V},get st(){return[st,t,da,ab]},los(){t=99}}}})();
+ function tipp(id){if(id==='fischer'){FISCHER.tipp();return}const p=CHARS.gastHier(id);if(p)CHARS.avatarGo('hof',p[0],p[1]+1.3)}
+ return{bau(k){K=k;D=k.A.hof},update,ist,ziel,tipp,istGast:id=>PAAR.includes(id)||id==='fischer',_dbg:{get F(){return F},get V(){return V},get st(){return[st,t,da,ab]},los(){t=99}}}})();

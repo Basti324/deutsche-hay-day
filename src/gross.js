@@ -161,7 +161,7 @@ const GROSS=(()=>{
   // Bremsen und Anfahren: Der Trecker nickt, der Anhänger schiebt nach, dazu Hupe und Rauch
   if(V.f0===1&&!jetzt.f){V.ni=1;V.nt=0;sv+=.5;for(const q of[-1,1])CHARS.staub(x+.6,z+q*.9,.3,6,'erde',.1);laut('hupe')}else if(V.f0===0&&jetzt.f){V.ni=-1;V.nt=0;laut('hupe');sv-=.35;for(let i=0;i<5;i++)rauch(x-.95,2.5+i*.1,z,.3,0,1.5)}V.f0=jetzt.f;if(V.ni){V.nt+=dt;if(V.nt>1.6)V.ni=0}const nick=V.ni?V.ni*Math.exp(-3.2*V.nt)*Math.cos(V.nt*9.5):0;
   V.G.position.set(x,rue,z);V.G.rotation.y=Math.atan2(-dz,dx);V.G.rotation.z=-.045*nick;LAD.imp=Math.max(0,LAD.imp-dt*2.6);const fed=LAD.imp?Math.sin(LAD.imp*PI*2)*LAD.imp:0;V.A.position.set(hx+qx*3.25-.09*Math.max(0,nick),rue*.5+.035*fed,hz+qz*3.25);V.A.rotation.z=.02*nick+.012*fed;V.A.rotation.y=Math.atan2(qz,-qx);
-  if(V.x0!=null){const w=Math.abs(x-V.x0);for(const[o,r]of V.R)o.rotation.z-=w/r}V.x0=x;
+  K.W.wirft(V.G);if(LAD.Q.length)K.W.shDirty=true;if(V.x0!=null){const w=Math.abs(x-V.x0);for(const[o,r]of V.R)o.rotation.z-=w/r}V.x0=x;
   // Was gerade voll geworden ist, steht erst neben Hubert und wird von ihm aufgeladen
   const KI=jetzt.s.kisten;if(V.nr!==jetzt.s.nr||!V.ok||jetzt.f||jetzt.s.st!=='da'){V.nr=jetzt.s.nr;V.ok=KI.map(c=>c.ok)}else KI.forEach((c,i)=>{if(c.ok&&!V.ok[i]){V.ok[i]=1;if(HI.m!=='neu')kisteNeu(i,c.k);if(KI.every(q=>q.ok))LAD.fest=1}});
   CHARS.hinnerk(V,dt,hinn(dt));if(HI.m!=='sitz'&&HI.m!=='ab')CHARS.ausWeg(HI.x,HI.z,.8);

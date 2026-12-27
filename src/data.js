@@ -96,7 +96,7 @@ const DATA=(()=>{
   stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende',slots:[5,6,7,8,9],
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
   haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
-   up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
+   up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80, andere Gebäude bis Stufe 3'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90, andere Gebäude bis Stufe 4'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105, andere Gebäude bis Stufe 5'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
   ladestelle:{kind:'info',name:'Ladestelle',sub:'Unten an der Landstraße',panel:'gross'},
   hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
   brunnen:{kind:'info',name:'Brunnen',sub:'Neben dem Kotten'},

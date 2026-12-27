@@ -68,7 +68,7 @@ const FUTTER=(()=>{
  // Was die Aufgabe kostet. Geht das Spiel mittendrin zu, legt game.js es beim Laden zurück (S.vor)
  function einsatz(j,o){if(j.kind==='mahlen')return{...zutat(o,DATA.futter[j.rec])};if(j.kind==='fuettern'){const k=futterart(o);j.fn=Math.max(1,Math.min(platz(o,S().obj[o.id]),c.have(k)));return{[k]:j.fn}}return null}
  function book(j,o,s,t){if(j.kind==='fuettern'){const T=c.TY(o);const rest=Math.max(0,satt(o,s));s.satt=rest+Math.max(1,j.fn||c.tierN(o))*T.perAnimal;if(!rest){s.acc=0;s.last=t}s.fg=t;c.count('fuettern',1);c.float(o.id,'Mahlzeit!',futterart(o));if(!rest)c.addXp(1,o.id);if(!FR[o.id])frissLos(o.id,1.2);return true}
-  if(j.kind==='mahlen'){const r=DATA.futter[j.rec];s.rec=j.rec;s.end=t+r.time*1000*c.mul(o);c.float(o.id,'In der Mühle',r.item);return true}
+  if(j.kind==='mahlen'){const r=DATA.futter[j.rec];s.rec=j.rec;s.end=t+(s.dau=r.time*1000*c.mul(o));c.float(o.id,'In der Mühle',r.item);return true}
   if(j.kind==='saecke'){const r=DATA.futter[s.rec];if(!r)return true;const n=Math.min(ertrag(o,r),c.free());s.rec=null;s.end=0;s.n++;c.count('mahlen',1);if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.addXp(r.xp+c.meiXp(o,r.xp),o.id);c.meiNeu(o);return true}return false}
  const HT={huehner:'Die Hühner haben Hunger und warten auf ihre Körner.',kuehe:'Die Kühe haben Hunger. Der Trog ist leer.',schweine:'Die Bentheimer haben Hunger und stupsen gegen den Trog.',trueffel:'Mit leerem Bauch sucht hier niemand Trüffel. Die Schweine haben Hunger.'},
   FT={huehner:'Die Hühner picken gerade.',kuehe:'Die Kühe fressen gerade.',schweine:'Die Bentheimer schmatzen gerade.',trueffel:'Die Schweine fressen sich satt. Trüffel finden sie danach selbst.'};

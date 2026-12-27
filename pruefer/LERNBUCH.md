@@ -14,6 +14,64 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 11 · Fassung (95), letzte Abnahme · 27.12.2026 · Nachprüfung der fünf Punkte für Bastian
+Geprüft: Herd hinein und heraus, Rastplatz-Gespräch mit zwei Radlerinnen, Wels mit dem Fischer rechts (links nur auf fremdem Bild), dazu Aal und Zander, Opa Heinz nach dem Gespräch am Briefkasten. Brust vom Schneemann nur zum Teil selbst, das ganze Aufsetzen auf fremden Bildern.
+Urteil: zufrieden mit diesen fünf Punkten, alle behoben. Kein A und kein B davon offen.
+Nicht geprüft: iPad, echtes Handy, Ton, Nacht und Winter an Rastplatz und Steg. Der Knopf für die erste Karte nur im Quelltext gelesen.
+### Vorhersagen: Was sagt Bastian zu den fünf Punkten?
+1. Gesicht auf der heißen Herdplatte: „Stimmt“, 85 %
+2. Radler fährt durchs Gespräch: „Stimmt“, 85 %
+3. Schneemann, Brust: Kopf abgeschnitten, Kugel unter dem Schild: „Stimmt“, 60 %
+4. Wels stößt dem Fischer ins Gesicht: „Stimmt“, 65 %
+5. Opa Heinz läuft in Kalle und Benno: „Stimmt“, 60 %
+Bastian sieht sie als „gefunden und schon behoben“. Das kann die Antwort milder machen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 10 · Fassung (95), nachgebessert · 27.12.2026 · Nachprüfung der neun Funde aus Runde 9
+Geprüft: alle neun Funde und die Kleinigkeiten, Handy quer, größter Schneemann mit allen Hüten, alle zwölf Fische, alle drei Radlerinnen.
+Urteil: nicht zufrieden. 6 behoben, 3 halb (Ofen, Kugel aufsetzen, Wels).
+Meine Funde: 1. Gesicht liegt beim Hineinschieben auf der heißen Herdplatte, Kinn steckt darin (A) 2. Der nächste Gast fährt oder läuft durch die beiden, die reden (B) 3. Brust aufsetzen: Kopf der Figur abgeschnitten, Kugel unter dem Schild (B, war schon in Runde 9 so, dort von mir „gut“ genannt) 4. Schwanzflosse vom Wels im Gesicht des Fischers (B, neu) 5. Ärmel schaut kurz an der Ofentür vorbei (B) · Kleinigkeiten (C): Opa Heinz läuft in Kalle und Benno, Figur läuft vor dem Schneemann durchs Bild, „Schnur“ winzig, im Testhof redet ein Mann als „Radlerin“
+Nicht geprüft: iPad, echtes Handy, Nacht und Winter.
+Selbst gelernt:
+- „Hatte ich gut genannt, war es nicht“ ist auch eine Lehre. „Gut“ schreibe ich nur, wenn ich das Bild groß angesehen habe und alle vier Ränder frei sind.
+- Nach jeder neuen Kamera die ganze Bewegung noch einmal ansehen, vom ersten bis zum letzten Bild. Ich hatte auf die Tür geschaut, das Gesicht lag im Herd.
+- Bekommt eine Hand etwas Neues zu halten, das größte Stück zuerst prüfen und den Nachbarn mit ansehen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 9 · Fassung (95), nachgebessert · 27.12.2026 · alte Funde, dazu Hofschild, Fischer und Rastplatz
+Geprüft: Funde aus Runde 8, Hofschild in vier Jahreszeiten und nachts, Fischer mit Einführung, Prachtstücken und Brunnen, Fischaufträge im Testhof, Karte vom Meer mit der Radlerin, nah und aus der Ferne.
+Urteil: nicht zufrieden. Die meisten alten Funde behoben, 1 A und 8 B offen.
+Meine Funde: 1. Handschuh und Ärmel gehen durch die Ofentür (A, durch die neue Kamera zu sehen) 2. Hut beim größten Schneemann auf dem Handy abgeschnitten (B) 3. Radlerin schaut beim Reden auf den Boden, Augen nicht zu sehen (B) 4. Meldung liegt beim Fischer auf den Köpfen, während beide reden (B) 5. Tortenheber ohne sichtbaren Griff (B) 6. Kopf vom Schneemann sitzt unter dem Schild (B) 7. Hammer schlägt am Hofschild in die Luft (B) 8. „Guck mal!“ ohne Fisch in der Hand (B) 9. Karte an der Leine plötzlich da, Hände leer (B)
+Noten: Küche 7, Schneemann 7,5, Hofbuch 8,5, Bauen 8,5, Jahreszeiten 8, Hofschild 8, Fischer 7,5, Rastplatz 7,5.
+Nicht geprüft: Fischer in der Probe, Hofschild-Fenster auf dem iPad, Handytastatur, Brunnen im Winter, Fische abliefern, echtes Gerät.
+Selbst gelernt:
+- Den Bildausschnitt immer mit der größten Figur und dem höchsten Hut auf dem Handy prüfen.
+- Während eines Gesprächs liegt keine Meldung über den Köpfen, und niemand läuft oder fährt durch.
+- Wer redet, schaut den anderen an, die Augen sind zu sehen, und das Gesicht gehört zur richtigen Person.
+- Die Messung prüft nur Hand und Körper. Türen, Herd, Pfosten und Nachbarn sieht sie nicht.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 8 · Fassung (95) · 27.12.2026 · Hausrezept, Jahreszeiten, Schneemann, Hofbuch, Teich, Bauen, Wege
+Geprüft: alle sieben Themen im Testhof und in der Probe, Handy und einzelne Stellen auf dem iPad.
+Urteil: nicht zufrieden mit Hausrezept, Schneemann und Bauen, Hofbuch fast. Jahreszeiten, Teich und Wege zufrieden. Kein A gesehen, mehrere B.
+Meine Funde (wichtigste): 1. Hand verdeckt das Messer beim Schneiden (B) 2. Kochlöffel steckt durchs Brett und berührt die Wange (B) 3. Kuchen anschneiden: Messer verdeckt, Hand wie ein Stumpf (B) 4. am Ofen nur Hinterköpfe (B) 5. langer Gerichtname auf dem iPad abgeschnitten (B) 6. Text verdeckt den fertigen Schneemann (B) · Kleinigkeiten (C): Vögel wie eine Krone hinter dem Rotkehlchen, „Die letzte Sommernacht“ über hellem Abend
+Noten: Hausrezept 6, Jahreszeiten 8,5, Schneemann 7, Hofbuch 8, Teich 8, Bauen 7, Wege 8,5.
+Nicht geprüft: Hofschild, Fischer, Rastplatz, echtes Gerät, Ton.
+Selbst gelernt: Werkzeug immer aus der Kamera prüfen, die der Spieler sieht. Und was die Hand vorher hielt, wird erst abgelegt, bevor sie etwas Neues nimmt.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Runde 7 · Fassung (94), Kamera an der Glocke · 27.12.2026 · kurze Nachprüfung des Fundes aus Runde 6
 Geprüft: Film glocke Szenen 0 bis 2 in Bewegung (Handy: normal, Mütze, Afro, lange Haare; iPad: normal und Afro alle drei Szenen, Mütze und lange Haare Szene 0 und 2), Schnitt danach, Übergang ins Spiel mit normaler Figur
 Urteil: zufrieden mit dem geprüften Teil. Der Fund aus Runde 6 ist behoben, kein A und kein B offen.
