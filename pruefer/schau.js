@@ -9,6 +9,7 @@
      skript <datei.js> <name> [werte]  eigenes kleines Drehbuch: module.exports=async({p,ev,lauf,foto,tipp,log,Z,rest,arg,N,sicher,film})=>{…}. Zum Vorspulen, Antippen, Nachfragen
      tippen <name>                     tippt jedes Ding im Bild an und hält fest, welche Karte aufgeht (mit LADE)
    Umgebung: DOCS=ordner der Fassung (Vorgabe docs/) · START=probe|normal|admin|einfuehrung · LADE=stand.json · W=844 H=390 · FIGUR='{"f":4}' (f Frisur, hf Haarfarbe, h Haut, m Mütze, k Kleid/Oberteil, b Hose, ba Bart, br Brille, sc Schuh, g Frau; Listen in src/ui.js und src/figur.js; braucht LADE) · ZEIT=sekunden bis Schluss (Vorgabe 85) · FILM=0 spult Filme beim Spielen vor · PORT · AUS
+   FIG=muetze|afro setzt die eigene Figur in Filmszenen (für den Kopfabstand).
    Ein geladener Spielstand kennt nur, was vor ihm passiert ist: Filme und Zettel, die davon abhängen, sehen dann manchmal anders aus als im echten Ablauf. Im Zweifel von vorn spielen.
    Nie dieselbe PORT-Nummer zweimal gleichzeitig. Höchstens zwei Läufe auf einmal. */
 const fs=require('fs'),os=require('os'),path=require('path'),{spawn,execSync}=require('child_process');

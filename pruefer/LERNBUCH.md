@@ -14,6 +14,66 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 7 · Fassung (94), Kamera an der Glocke · 27.12.2026 · kurze Nachprüfung des Fundes aus Runde 6
+Geprüft: Film glocke Szenen 0 bis 2 in Bewegung (Handy: normal, Mütze, Afro, lange Haare; iPad: normal und Afro alle drei Szenen, Mütze und lange Haare Szene 0 und 2), Schnitt danach, Übergang ins Spiel mit normaler Figur
+Urteil: zufrieden mit dem geprüften Teil. Der Fund aus Runde 6 ist behoben, kein A und kein B offen.
+Meine Funde: 1. Beide tauschen beim Schnitt wieder die Seiten (C, in Runde 6 schon angekündigt) 2. Beim Läuten zuckt oben auf der Glocke ein kleiner schwarzer Fleck, vermutlich der Schatten vom Holzhalter (C)
+Noten: Aussehen 8, Bewegung 9, Logik 9, Führung 9, Detail 9.
+Nicht geprüft: Übergang ins Spiel auf dem iPad und mit anderen Frisuren (in dieser Runde), die übrigen Filme (nur diese eine Kamera wurde geändert), drittes Hacken von nah, Kleinigkeiten mit Afro an Mühle und Gerüststange, Ton, echtes Gerät.
+Selbst gelernt: Auch den eigenen Vorschlag wie einen fremden prüfen, und zwar in Bewegung. Im Standbild war der zuckende Fleck nicht aufgefallen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 6 · Fassung (94), zum vierten Mal nachgebessert · 27.12.2026 · Nachprüfung der Funde aus Runde 5
+Geprüft: Glocke Szenen 0 bis 2 (normal, Afro, Mütze, lange Haare auf dem Handy, Afro auf dem iPad), Flug der Scheite im Spielbild und von mehreren Seiten (normal, Afro), Beet mit Afro, Locken, Wuschel und normaler Figur, Platz nach der Glocke (normal, lange Haare), Anfangsfilm Szenen 27 bis 41 am Schnitt
+Urteil: nicht zufrieden, wegen einer einzigen Stelle. Schubkarre, Beet und Platz nach der Glocke sind behoben, der Seitentausch an der Glocke auch.
+Meine Funde: 1. Glocke Szene 0 bis 2: Der Pfosten ist weg, aber jetzt hängen die zwei Seile vor dem Gesicht und der Holzhalter der Glocke verdeckt Nase und Mund, der Kopf ist oben abgeschnitten (B)
+Noten: Aussehen 8, Bewegung 9, Logik 9, Führung 9, Detail 9.
+Nicht geprüft: Glocke auf dem iPad mit normaler Figur, Mütze und langen Haaren, drittes Hacken von nah, Kleinigkeiten mit Afro an Mühle und Gerüststange, Ton, echtes Gerät.
+Selbst gelernt: Wenn eine Kamera zum zweiten Mal nicht passt, nicht nur bemängeln, sondern selbst Blickwinkel durchprobieren und einen mitliefern, der nachweislich klappt.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 5 · Fassung (94), zum dritten Mal nachgebessert · 27.12.2026 · Nachprüfung der Funde aus Runde 4
+Geprüft: Übergang nach der Glocke (normal, Mütze, Afro, iPad), Film an der Glocke (normal, Mütze, Afro, lange Haare, iPad mit Mütze), Abend ganz und Szene 2 mit Mütze, Afro und iPad, Schubkarre im Spielbild und von nah, erstes Hacken mit Mütze und Afro, Beet mit Mütze, Afro und langen Haaren, Licht nach den Schnitten in anfang (Stichproben), wald, heinz, sonntag, bau, wehr und glocke
+Urteil: nicht zufrieden. Beide B aus Runde 4 behoben, das Licht nach den Schnitten ist ruhig. Die zwei C (Glocke, Schubkarre) sind nur halb gelöst.
+Meine Funde: 1. Glocke Szene 0 bis 2: Solange geläutet wird, steht der vordere Pfosten vor dem Gesicht (B, neu durch die neue Kamera) 2. Schubkarre: Die Scheite kommen aus Rücken und Hinterkopf der eigenen Figur, auch im normalen Spielbild zu sehen (B, neu durch das Fliegen) 3. Beet mit Afro: Der Hammer steckt beim Ausholen in den Haaren (B, nur mit Afro, vorher nie geprüft) 4. Nach der Glocke endet ein Balken vom umgefallenen Zaun im Schuh der eigenen Figur (C) 5. An der Glocke tauschen beide bei jedem Schnitt die Seiten (C)
+Noten: Aussehen 8, Bewegung 7, Logik 8, Führung 9, Detail 9.
+Nicht geprüft: einige Szenen im Anfangsfilm direkt am Schnitt (27, 29, 31, 33, 37, 39, 41), drittes Hacken von nah (erst ab Level 5, Level nur im Test hochgesetzt), zweites Hacken mit Afro, Übergang nach der Glocke mit langen Haaren, Ton, echtes Gerät.
+Selbst gelernt: Fliegt etwas „von der Figur aus“, immer den Startpunkt ansehen: Hand oder Hacke, nicht Körpermitte. Nach einer neuen Kamera zuerst fragen, was jetzt davor steht.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 4 · Fassung (94), zum zweiten Mal nachgebessert · 27.12.2026 · Nachprüfung der Funde aus Runde 3
+Geprüft: Holzhacken an beiden Stapeln in beiden Reihenfolgen, Schubkarre, Werktisch, Gerüst, ganzer Film an der Glocke und der Übergang ins Spiel, Beet reparieren, Schatten im Film „bau“, Abend Szenen 1, 2 und 7, Wehr Szene 3. Filmstellen mit normaler Figur, Afro und Schiebermütze, dazu nah von mehreren Seiten.
+Urteil: nicht zufrieden. Alle 6 Funde aus Runde 3 behoben. Von den Zusatzpunkten sind 4 behoben und 1 halb (Wehr mit Afro). 2 Funde der Stufe B offen.
+Meine Funde: 1. Nach dem Film an der Glocke stehen beide hinter der Glocke, das rote Dach verdeckt das Gesicht der eigenen Figur ganz, auch danach im freien Spiel (B, neu durch das Spiegeln) 2. Abend Szene 2: Die eigene Figur sitzt genau hinter Heinz und ist fast nicht zu sehen, Afro oder Mütze schauen oben aus Heinz’ Mütze heraus (B, war schon in Runde 3 so, von mir übersehen) · Kleinigkeiten (C): Haken der Mühle taucht beim Afro noch leicht ins Haar, Gerüststange stößt in „bau“ Szene 3 an den Mund, beides im normalen Bild verdeckt. Die Glocke ist beim Läuten hinter dem Kopf fast verdeckt. Scheite erscheinen in der Luft über der Karre
+Noten: Aussehen 7, Bewegung 8, Logik 9, Führung 8, Detail 9.
+Nicht geprüft: Schatten in anderen Filmen als „bau“, drittes Holzhacken, Holz und Beet mit Afro und Schiebermütze, lange Haare, Übergang nach der Glocke mit Schiebermütze, Ton, echtes Gerät. Aus gespeicherten Ständen gespielt, nicht in einem Zug.
+Selbst gelernt: Nicht nur fragen, ob etwas im Körper steckt, sondern in jeder Szene zuerst: Wo bin ich, und sehe ich mein Gesicht? Wird eine Szene gespiegelt, auch die Kamera danach im Spiel ansehen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: Dauerregel vom 27.12. (über die Hauptsitzung bekommen, steht auch in CLAUDE.md): „Benutze sonst andere Kameraeinstellungen um schwierige Bewegungen zu vermeiden auch für die Zukunft“. Für mich heißt das: Ist eine Bewegung schwierig, schlage ich zuerst Blickwinkel, Nahaufnahme oder Schnitt vor. Und ich prüfe jede neue Kamera genauso streng wie eine Bewegung: Gesicht frei, nichts davor, keine vertauschten Seiten.
+Treffer: x von y
+Gelernt: …
+
+## Runde 3 · Fassung (94), nachgebessert · 27.12.2026 · Nachprüfung der Funde aus Runde 2
+Geprüft: alle 16 Funde und die Kleinigkeiten einzeln. Glocke, Schüssel, Werktisch und Abklatschen von mehreren Seiten mit Afro, Schiebermütze und langen Haaren. Holz an beiden Stapeln, auch am freien Tag. Säen, Unkraut, Beet reparieren, Ende vom Brunnenbau, Tor, Zaun und Schild, Handy am Ohr.
+Urteil: nicht zufrieden. Von 16 Funden 14 behoben, 1 halb (12 Holzhacken), 1 offen (13 Schatten).
+Meine Funde: 1. Beim zweiten Holzhacken steht die Figur rund 4 Sekunden still, die Axt steckt im Holz, „+3“ kommt trotzdem (A, neu durch den Umbau) 2. Hammer verschwindet am Werktisch beim Ausholen im Gesicht, bei Heinz und der eigenen Figur (A, war schon in Runde 2 so, von mir übersehen) 3. Schatten ohne Besitzer gehört der ausgeblendeten Spielfigur, nicht dem Auftragsbrett (B) 4. Torpfosten steckt an der Glocke von hinten in Heinz’ Haar und im Afro (B, im normalen Bild verdeckt) 5. Hammer geht beim Beet am Pfosten vorbei (B) · Kleinigkeiten (C): Pfeil und „+3“, während die Axt noch im Klotz steckt, Ladung liegt plötzlich in der Karre, Hutkrempen berühren sich fast
+Noten: Aussehen 8, Bewegung 6, Logik 9, Führung 9, Detail 9.
+Nicht geprüft: Weg an der Karre bei der Scheune (nur gesehen, dass sie steht), Karten am ersten Tag nur Feld und Kotten am Abend und Feld am Morgen, langsames Gehen bei den Rehen, iPad in dieser Runde, Ton, echtes Gerät. Aus gespeicherten Ständen gespielt, nicht in einem Zug.
+Selbst gelernt: In Runde 2 habe ich beim Hämmern nur den Schlag angesehen, nicht das Ausholen. Bei jedem Werkzeug immer beide Enden der Bewegung ansehen. Nach einem Umbau jede Arbeit zweimal hintereinander machen, der Fehler saß erst im zweiten Mal.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Runde 2 · Fassung (94) · 27.12.2026 · ganze Einführung bis zum freien Tag
 Geprüft: alle 25 Punkte einzeln, Einführung in Stücken von vorn bis hinten gespielt, jeder Satz gelesen. Hände in „bau“ und „abend“ mit der Lupe, Glocke, Abklatschen und Schüsselübergabe von mehreren Seiten und von oben. Arbeiten nah: Unkraut, Säen, Ernten, Holz, Steine, Beet reparieren. Gegenprobe mit Afro (Abend, Glocke, Steine) und Schiebermütze (Bau) auf dem iPad quer 1100×760. Freier Tag: jedes Ding auf dem Hof und im Wald angetippt.
 Urteil: nicht zufrieden. 21 behoben, 4 halb (4, 8, 14, 17).

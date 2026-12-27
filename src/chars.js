@@ -425,7 +425,7 @@ function ichGesicht(k){const L=LOOKS[k];drawFace(MAT.g2,L.cell,Object.assign({sk
 // Aussehen der Spielfigur ändern: neues Netz auf dieselben Knochen
 // Das feine Modell der eigenen Figur steht in figur.js
 function ichKit(){FIGUR.kit({ICH,MAT,personBones,propParts})}
-function ichSetz(c){LOOKS.du=ichLook({...ICH0,...c},CELL.du);ichGesicht('du');const H=AV.H,alt=H.mesh.geometry;H.L=LOOKS.du;ichKit();{const F=FIGUR.baue({...ICH0,...c},H.propN,.62,'du');H.mesh.geometry=gelenke(F.geo,H.bones);H.mesh.material=F.mat}alt.dispose();delete PORT.du}
+function ichSetz(c){LOOKS.du=ichLook({...ICH0,...c},CELL.du);ichGesicht('du');const H=AV.H,alt=H.mesh.geometry;H.L=LOOKS.du;ichKit();{const F=FIGUR.baue({...ICH0,...c},H.propN,.62,'du');{const p=F.geo.attributes.position;let b=0;for(let i=0;i<p.count;i++)if(p.getY(i)>1.05&&p.getY(i)<1.5)b=Math.max(b,-p.getX(i));H.haarB=b}H.mesh.geometry=gelenke(F.geo,H.bones);H.mesh.material=F.mat}alt.dispose();delete PORT.du}
 function ibSzene(c,fein,podest,wer='ich'){ichKit();const{geo,bones,mat}=FIGUR.baue({...ICH0,...c},[],fein,wer),s=new THREE.Scene(),m=new THREE.SkinnedMesh(geo,mat),sk=new THREE.Skeleton(bones.list),G=podest?FIGUR.sockel():null;m.add(bones.list[0]);m.updateMatrixWorld(true);m.bind(sk);m.frustumCulled=false;s.add(m);if(G)s.add(G);bones.B.lids.scale.setScalar(.001);
  FIGUR.licht(s);return{s,m,B:bones.B,c:new THREE.PerspectiveCamera(20,1,.1,30),weg(){geo.dispose();sk.dispose();if(G)G.weg()}}}
 const IB={S:null,k:'',t:0,z:0,d:0};
@@ -636,7 +636,7 @@ const TAKT={faellen:[1.15,.74],spalten:[1.15,.74],picken:[1.1,.74],saegen:[2.4,.
 // Zimmern: Dauer je Holznagel und Zeitpunkt der drei Schläge
 const ZIM={T:1.85,s:[.42,.9,1.38]},zimHieb=i=>Math.floor(i/3)*ZIM.T+ZIM.s[i%3];
 // Schwung eines Schlags: Zeit im Takt, Ausholen 0…1 (0 = Treffer), Nachfedern, Nagel
-function schwung(t){const n=Math.floor(t/ZIM.T),c=t-n*ZIM.T;let k=.16,pr=0;for(let i=0;i<3;i++){const s=ZIM.s[i],q=i?1:.42,a=i?.44:.3;if(c>s-a&&c<s){const u=(c-s+a)/a;k=Math.max(k,q*(u<.68?sst(0,.68,u):1-Math.pow((u-.68)/.32,2.2)))}if(c>s-.02&&c<s+.02)k=0;if(c>=s&&c<s+.2){const u=(c-s)/.2;k=Math.max(.16*u,(.1+.16*q)*Math.sin(u*PI));pr=Math.max(pr,q*Math.exp(-(c-s)*16))}else if(c>s-.12&&c<s)k=q*(1-Math.pow(Math.max(0,(c-s+a)/a-.68)/.32,2.2))}return[c,k,pr,n]}
+function schwung(t){const n=Math.floor(t/ZIM.T),c=t-n*ZIM.T;let k=.16,pr=0;for(let i=0;i<3;i++){const s=ZIM.s[i],q=i?1:n?.5:.42,a=i?.44:.3;if(c>s-a&&c<s){const u=(c-s+a)/a;k=Math.max(k,q*(u<.68?sst(0,.68,u):1-Math.pow((u-.68)/.32,2.2)))}if(c>s-.02&&c<s+.02)k=0;if(c>=s&&c<s+.2){const u=(c-s)/.2;k=Math.max(.16*u,(.1+.16*q)*Math.sin(u*PI));pr=Math.max(pr,q*Math.exp(-(c-s)*16))}else if(c>s-.12&&c<s)k=q*(1-Math.pow(Math.max(0,(c-s+a)/a-.68)/.32,2.2))}if(c>1.42)k=Math.max(k,.5*sst(1.42,1.54,c));else if(n&&c<.32)k=.5;return[c,k,pr,n]}   // zum nächsten Nagel oder Pfosten geht der Hammer oben mit
 // So weit (m) schaut der Holznagel noch heraus: vor dem ersten, zweiten, dritten Schlag und danach
 const NAGEL=[.24,.19,.13,.09],nagelRest=c=>{let i=0;for(const s of ZIM.s)if(c>=s+.015)i++;return i>=3?NAGEL[3]:NAGEL[Math.min(3,i+1)]};
 const nagelSitz=c=>{let y=NAGEL[0];for(let i=0;i<3;i++)y=lerp(y,NAGEL[i+1],sst(ZIM.s[i]-.005,ZIM.s[i]+.03,c));return y};
@@ -686,7 +686,7 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   case'pilzen':{const c=((t-.1)*2.03)%1,r=c<.3?sst(0,.3,c):c<.5?1:1-sst(.5,.82,c);   // greifen, drehen, in den Korb legen
    if(on){bt[TP]=.82;bt[HY]=-.13;bt[HZ]=-.06;bt[NP]=-.12;bt[LLP]=.42;bt[LRP]=-.34;bt[LLA]=.12;bt[LRA]=.1;bt[ALP]=.75;bt[ALA]=.2}
    ov[ARP]+=lerp(.55,1.42,r)*w;ov[ARA]+=lerp(-.55,.06,r)*w;ov[TP]+=.13*r*w;ov[TR]+=.07*Math.sin(t*3.1)*w;ov[NY]+=lerp(-.3,.16,r)*w;ov[NP]+=.1*r*w;break}
-  case'hacken':{const fertig=H===AV.H&&AV.animDur>4&&t*1.15>=3.99,c=fertig?.9:(t*1.15)%1,k=c<.62?sst(0,.62,c):1-sst(.62,.76,c),hit=c>.72&&c<.84?1:0,armP=lerp(1.6,1.86,k);
+  case'hacken':{const fertig=H===AV.H&&AV.animDur>4&&t*1.15>=3.99,c=fertig?.9:(t*1.15)%1,k=fertig?.42*sst(.05,.5,t-3.47):c<.62?sst(0,.62,c):1-sst(.62,.76,c),hit=c>.72&&c<.84&&!fertig?1:0,armP=lerp(1.6,1.86,k);   // nach dem letzten Schlag zieht sie die Axt aus dem Klotz, dann erst kommt der Lohn
    if(on){bt[LLA]=.13;bt[LRA]=.13;bt[LLP]=.14;bt[LRP]=-.1;bt[HY]=-.03}
    {const sh=H.L.shX||.29;   // beide Hände am Stiel: Die Arme treffen sich vor dem Bauch, die Axt zeigt gerade nach vorn (Bastian: Hände müssen greifen)
     H.axtZ=Math.asin(clamp((sh-.025)/.37,0,.95));H.axtP=lerp(.27,.62,k)*w;H.axtS=.75*sst(.12,.8,k)*w;ov[ARP]+=armP*w;ov[ALP]+=armP*w;ov[ARA]-=(H.axtZ+.1)*w;ov[ALA]-=(Math.asin(clamp((sh+.012)/.37,0,.97))+.1)*w}ov[TP]+=lerp(.5,-.14,k)*w;ov[HZ]+=lerp(.07,-.03,k)*w;ov[NP]+=lerp(.05,-.2,k)*w;ov[HY]-=.035*hit*w;break}
@@ -739,7 +739,7 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
   // Pfahl neben Beeten, Gehegen und Bauplätzen in den Boden schlagen
   case'klopfen':{const[c,k,pr]=schwung(t),e=nagelRest(c)/H.s/.9;
    if(on){bt[LLP]=.3;bt[LRP]=-.26;bt[LLA]=.13;bt[LRA]=.13}
-   ov[ARP]+=lerp(1.35+e,2.62,k)*w;ov[ARA]+=lerp(-.02,.16,k)*w;ov[ALP]+=lerp(.75,.95,k)*w;ov[ALA]+=.1*w;ov[TP]+=lerp(.3,-.06,k)*w;ov[TY]-=.2*k*w;ov[NP]+=.1*w;ov[NY]+=.16*k*w;ov[HY]+=.03*k*w;H.hamK=lerp(-.6,-.72,k);break}
+   ov[ARP]+=lerp(1.35+e,2.62,k)*w;ov[ARA]+=(lerp(-.02,.16,k)+.5*k*clamp(((H.haarB||0)-.5)/.15,0,1))*w;ov[ALP]+=lerp(.75,.95,k)*w;ov[ALA]+=.1*w;ov[TP]+=lerp(.3,-.06,k)*w;ov[TY]-=.2*k*w;ov[NP]+=.1*w;ov[NY]+=.16*k*w;ov[HY]+=.03*k*w;H.hamK=lerp(-.6,-.72,k);break}
   case'fuettern':{const c=(t*1.5)%1,k=c<.4?sst(0,.4,c):1-sst(.5,1,c);
    if(on){bt[ALP]=.45;bt[ALA]=.1;bt[TP]=.08;bt[NP]=.1}
    ov[ARP]+=lerp(.35,1.55,k)*w;ov[ARA]+=lerp(-.25,.35,k)*w;ov[TY]+=lerp(.12,-.12,k)*w;ov[TP]+=.04*k*w;break}
@@ -876,7 +876,7 @@ const ANIM_ALIAS={saen:'saeen',saat:'saeen',einsaeen:'saeen',aussaat:'saeen',rep
 function avatarDo(anim,sek,mehr,ziel){if(!ready)return Promise.resolve(false);wake();const m=AV.H.m;
  return new Promise(res=>{if(AV.doRes){const r=AV.doRes;AV.doRes=null;r(false)}if(AV.res){const r=AV.res;AV.res=null;r(false)}
   m.moving=false;const al=ANIM_ALIAS[anim]||anim,hz=al==='bauen'?hammerStelle():null,a=hz?hz.art:al==='buecken'&&m.area==='wald'?'pilzen':PROPS[al]?al:'ernten';if(hz)mehr={hieb:hammerSchlag,yaw:hz.yaw};const same=AV.lastAnim===a&&AV.gap<.5;
-  AV.anim=a;AV.lastAnim=a;AV.animT=0;AV.animDur=Math.max(.2,+sek||1.5);if(!same)AV.ringT=0;AV.doRes=res;AV.faceYaw=mehr&&mehr.yaw!=null?mehr.yaw:ziel?Math.atan2(ziel[0]-m.x,ziel[1]-m.z):faceFor(m,a);AV.mehr=mehr||null;if(mehr){AV.hz=0;AV.H.actT=0;AV.H.lastAct=a}{const kb=a==='saeen'?'saat':PROPS[a].includes('basket')&&FORST.korbArt();setProps(AV.H,kb?['korb']:PROPS[a]);if(kb)korbFuell(kb,kb==='saat'?1:0)}})}
+  AV.anim=a;AV.lastAnim=a;AV.animT=0;AV.animDur=Math.max(.2,+sek||1.5);if(!same)AV.ringT=0;AV.doRes=res;AV.faceYaw=mehr&&mehr.yaw!=null?mehr.yaw:ziel?Math.atan2(ziel[0]-m.x,ziel[1]-m.z):faceFor(m,a);AV.mehr=mehr||null;if(mehr||a==='hacken'){AV.hz=0;AV.H.actT=0;AV.H.lastAct=a}{const kb=a==='saeen'?'saat':PROPS[a].includes('basket')&&FORST.korbArt();setProps(AV.H,kb?['korb']:PROPS[a]);if(kb)korbFuell(kb,kb==='saat'?1:0)}})}
 // Sammelkorb: Inhalt wächst mit der Ernte (n = 0…1); korbOrt = Öffnung des Korbs in der Welt
 function korbFuell(art,n){const B=AV.H.B;if(!B.korb)return;for(const k of KORBART)B['in_'+k].scale.setScalar(k===art&&n>.02?.62+.38*Math.min(1,n):.001)}
 function korbOrt(){const b=AV.H.B.korb;return b&&AV.H.propS.korb>.05?_V.set(AV.H.L.shX||.29,SHY-.37-.12,0).sub(_Vk.set(AV.H.L.shX||.29,SHY-.37,0)).applyMatrix4(b.matrixWorld).toArray():null}
@@ -995,7 +995,7 @@ function updAvatar(dt){const H=AV.H,m=H.m;
   const sc=H.s,wy=(CFG.waterY-H.gy)/sc,bz=CFG.bobDist/sc,u=(AV.ringT||0)%3.4,bob=.02*Math.sin(clk*2.3)-(u>3.05?.07:0);B.bobber.position.set(0,wy+bob,bz);B.ripple.position.set(0,wy,bz);
   const rp=.6+.6*((clk*.8)%1);B.ripple.scale.set(rp*H.propS.ripple,H.propS.ripple,rp*H.propS.ripple);
   _V2.set(0,wy+bob+.1,bz).sub(_V);const L=_V2.length();B.line.position.copy(_V);B.line.quaternion.setFromUnitVectors(_Y,_V2.divideScalar(L||1));B.line.scale.set(H.propS.line,L,H.propS.line)}
- blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}
+ if(!WORLD.filmt())blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy)}   // im Film ist sie unsichtbar, ihr Schatten auch
 
 /* ---------- HUND ---------- */
 const DOG={H:null,weg:true,rig:null,hit:null,fern:0,dreh:0,trick:0,akt:null,at:0,ad:0,na:5,state:'idle',st:0,ti:0,sniffT:6,sx:0,sz:0,g:1};

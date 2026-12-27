@@ -150,7 +150,7 @@ const MUEHLE=(()=>{
    if(Math.random()<dt*2.2*AW.v)K.I.kruemel(OX+x+rr(-.4,.4),.02,OZ+rr(.9,1.5),rr(-.1,.1),rr(.12,.3),.3,rr(.1,.18),K.farbe(0xf4fbff),1.1,1);if(busy&&Math.random()<dt*1.8)K.I.kruemel(OX+HX+rr(-.2,.2),HK[L]+.4,OZ+FZ+.15,rr(-.1,.1),rr(.1,.25),rr(.2,.4),rr(.06,.12),K.farbe(0xfaf0d8),1.5,1);
    if((AW.t-=dt)<=0){AW.t=1.9;const A=K.I.AV.H&&K.I.AV.H.m;if(A){const e=Math.hypot(A.x-OX,A.z-OZ);if(e<13)laut('knirsch',.16*(1-e/13))}}}
   // Seil und Haken, wenn gerade niemand zieht: Das lose Ende hängt über dem Balken
-  if(!(ar&&ar.k==='mahlen')){K.weg_('wKorn',0,1);K.weg_('wNuss',0,1);const u=BK[L]-1.05+.02*Math.sin(uhr*.9);seil(St,0,HX,LZ,u,BK[L]-.1,.03*Math.sin(uhr*1.1));St('wHaken',0,HX,u-.02,LZ,0,.05*Math.sin(uhr*1.1));seil(St,1,HX-.27,LZ+.06,.75,BK[L]-.1,.02*Math.sin(uhr*.8+1))}
+  if(!(ar&&ar.k==='mahlen')){K.weg_('wKorn',0,1);K.weg_('wNuss',0,1);const u=BK[L]-(FM?.5:1.05)+.02*Math.sin(uhr*.9);seil(St,0,HX,LZ,u,BK[L]-.1,.03*Math.sin(uhr*1.1));St('wHaken',0,HX,u-.02,LZ,0,.05*Math.sin(uhr*1.1));seil(St,1,HX-.27,LZ+.06,FM?2.75:.75,BK[L]-.1,.02*Math.sin(uhr*.8+1))}
   // fertige Säcke vor der Tür
   const n=Math.min(6,v.out||0),zu=busy?Math.min(n,Math.floor(v.progress*(n+.2))):v.ready?n:0,W=v.recipe==='nussoel'?'wOel':v.recipe==='schrot'?'wSchrot':'wMehl';for(const q of['wMehl','wSchrot','wOel'])for(let i=0;i<6;i++){if(ar&&ar.k==='saecke')break;if(q===W&&i<zu){if(!(AW.zu>i)&&busy)laut('plop',.4);St(q,i,OUT[i][0],.01,OUT[i][1],.3*Math.sin(i*2.1),0,0,1)}else K.weg_(q,i,i+1)}AW.zu=zu}
  const seil=(St,i,x,z,y0,y1,rz=0)=>{const m=St('wSeil',i,x,y0,z,0,0,rz);m.scale.set(1,Math.max(.02,y1-y0),1);return m};
