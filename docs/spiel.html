@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["94","87d2b7c5f0"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["94","4d15a046f2"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -19673,7 +19673,7 @@ const INTRO=(()=>{
  const WE=MUEHLE.WEHR,Wx=WE.x,Wz=WE.z,Hx=WE.hx,Hz=WE.hz,WL=[-.45,.78,-.15],wst=(b,h)=>MUEHLE.film({b,h});
  let BL=null;const blatt=(x,y,z,ry,rz=0)=>{if(!BL){const g=new THREE.SphereGeometry(.17,14,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/.17;p.setXYZ(i,p.getX(i),p.getY(i)*.1+.035*u*u,p.getZ(i)*.52*(1-.35*u))}g.computeVertexNormals();BL=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:{winter:'#a8642c',herbst:'#e0912c'}[CORE.time().season]||'#a9c944'}));BL.castShadow=true;BL.raycast=()=>{};WORLD.bausatz().A.hof.grp.add(BL)}BL.visible=true;BL.position.set(x,y,z);BL.rotation.set(0,ry,rz)},blattWeg=()=>{if(BL){BL.removeFromParent();BL.geometry.dispose();BL.material.dispose();BL=null}};
  // Beide Hände am Hebel: h = 0 vorn am Haus, 1 herübergezogen. Die Figur geht dabei rückwärts mit und legt sich hinein
- const amHebel=(h,leg)=>{const w=mix(-.5,.55,h),D=[0,Math.cos(w),Math.sin(w)],P=k=>new THREE.Vector3(Hx,.42+D[1]*k,Hz+D[2]*k);for(const[s2,k]of[['R',.95],['L',.73]]){const f=()=>({p:P(k),a:new THREE.Vector3(...D),k:[s2==='L'?1:-1,-.5,-.3]});f.n='hebel';IC.gest(s2,null);IC.griff[s2]=f;IC.offen[s2]=0}
+ const amHebel=(h,leg)=>{const w=mix(-.5,.55,h),D=[0,Math.cos(w),Math.sin(w)],P=k=>new THREE.Vector3(Hx,.42+D[1]*k,Hz+D[2]*k);for(const[s2,k]of[['R',.965],['L',.755]]){const f=()=>({p:P(k),a:new THREE.Vector3(...D),k:[s2==='L'?1:-1,-.5,-.3]});f.n='hebel';IC.gest(s2,null);IC.griff[s2]=f;IC.offen[s2]=0}
    IC.m.position.set(Hx+.36,0,Hz+D[2]*.88+.55);IC.m.rotation.y=PI+.5;IC.ziel({torso:[.12-.42*leg,-.1,0],head:[-.05+.2*leg,0,0],legL:[-.34*leg-.05,0,.05],legR:[.26*leg,0,-.05],knieL:[.42*leg,0,0],knieR:[.12*leg,0,0]});IC.B.hips.position.y=IC.B.hips.userData.rest.y-.05*leg};
  const WEHR=[
   {o:'welt',ich:1,s:WL,sn:9,k:'An der Wassermühle',bl:.5,m:'hof',w:'D',t:'Das Rad steht still. Der Bach läuft einfach daran vorbei.',d:6.2,c:fahrt([[Wx-3.3,2.0,Wz+7.9],[Wx+1.75,1.62,Wz+3.2],48],[[Wx-3.6,1.8,Wz+7.3],[Wx+1.65,1.6,Wz+3.4],47]),an(){wst(0,0);IC.m.position.set(Wx+1.95,0,Wz+6.9);IC.m.rotation.y=-2.2;IC.gest('L','huefte')},im(t){wst(0,0);IC.miene=[.6,.3];IC.blick(.25*sst(.5,1,t)-.5*sst(2.6,3.4,t),.05);IC.gest('R',t>3.4?'kinn':'huefte')}},
