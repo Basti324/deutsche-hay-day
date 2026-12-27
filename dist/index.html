@@ -7081,7 +7081,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* Schattenkamera eng um die sichtbare Bodenfläche, an Texel gerastet (gegen Flimmern) */
  const LR=new THREE.Vector3(),LU=new THREE.Vector3(),_corn=[0,1,2,3].map(()=>new THREE.Vector3()),_ndc=[[-1,-1],[1,-1],[1,1],[-1,1]],_sd=new THREE.Vector3();
  const SH={cu:0,cv:0,hu:0,hv:0,nu:0,want:false,last:0};
- function fitShadow(force){const S=LT.sun;if(!S||!W.renderer.shadowMap.enabled)return;{const n=!!(W.filmBild&&W.filmNah);S.shadow.bias=n?-.00004:-.0004;S.shadow.normalBias=n?.022:.045}_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
+ function fitShadow(force){const S=LT.sun;if(!S)return;if(!W.renderer.shadowMap.enabled){S.target.position.set(CAM.cx,0,CAM.cz);S.position.copy(sunDir).multiplyScalar(180).add(S.target.position);S.target.updateMatrixWorld();S.updateMatrixWorld();return}   // ohne Schatten (Grafik „Niedrig“) muss die Sonne trotzdem wandern
+  {const n=!!(W.filmBild&&W.filmNah);S.shadow.bias=n?-.00004:-.0004;S.shadow.normalBias=n?.022:.045}_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
   if(W.filmBild&&W.filmFest){const[x,z,h]=W.filmFest;SH.ncu=_V2.set(x,1.5,z).dot(LR);SH.ncv=_V2.dot(LU);SH.nhu=SH.nhv=h;SH.hu=0;applyShadow();return}   // Fester Ausschnitt für die ganze Einstellung: Schatten springen nicht, wenn die Kamera fährt
   if(W.filmBild&&W.filmNah){SH.ncu=_V2.set(CAM.cx,1.5,CAM.cz).dot(LR);SH.ncv=_V2.dot(LU);SH.nhu=SH.nhv=W.filmNah;SH.hu=0;applyShadow();return}   // Nahaufnahme im Film: kleine, scharfe Schattenkarte rund um die Figuren
   for(let i=0;i<4;i++){ndc.set(_ndc[i][0],_ndc[i][1]*(i<2?1.06:1));rc.setFromCamera(ndc,W.camera);if(!rc.ray.intersectPlane(gpl,_corn[i]))_corn[i].set(CAM.cx,0,CAM.cz-CAM.cd*1.5)}
@@ -18970,7 +18971,7 @@ const INTRO=(()=>{
     // Du läufst erst aus dem Takt, dann kommt der Wechselschritt
     const v=1.5,x=2.2-v*t,wz=2.9,ws=.55;HZ.gang(dt,v);IC.gang(dt,v);if(t>wz&&t<wz+ws)IC.gangAb(PI*dt/ws,1);HZ.m.position.x=x;IC.m.position.x=x+3.2;IC.m.position.y=.1*Math.sin(PI*cl((t-wz)/ws,0,1));const w=.025*Math.sin(t*8.6),w2=.03*Math.sin(t*8.6+2)+.05*Math.sin(PI*cl((t-wz)/ws,0,1)),y=.83;
     BW.balken.position.set(x+1.6,y+(w+w2)/2,-8.22);BW.balken.rotation.set(0,PI/2,0);BW.balken.rotateX((w-w2)/3.2);BW.unter(HZ,'L',[x-.12,y+w-.125,-8.28],[-.25,0,1],[-.2,-1,.35]);BW.unter(IC,'L',[x+3.08,y+w2-.125,-8.28],[-.25,0,1],[-.2,-1,.35]);HZ.blick(t>1.2&&t<3?.45:0,.02);IC.freut=t>3.3?.3:0;IC.blick(0,t>1.4&&t<3.3?.22:.03)}},
-  {o:'welt',ich:1,w:'H',t:'Sitzt. Da wackelt nix mehr.',t0:2.6,d:6.4,s:[-.45,.7,.55],sn:9,h:[[-5,2.5,-13.4,.3,9]],c:fahrt([[-7.45,1.3,-13.95],[-6.35,1.36,-10],45],[[-7.3,1.3,-13.9],[-6.35,1.36,-10],44]),an(){beide();hausTeil(0);stell(HZ,-5.54,-9.78,PI);stell(IC,-7.26,-9.84,PI-.12);BW.brett.visible=BW.nagel.visible=true;BW.brett.position.set(-6.7,BZ[1],BZ[2]);BW.brett.rotation.set(0,0,0)},im(t){const h=t<2.4;if(h)klopft(HZ,0,[-5.11,BZ[1],BZ[2]+.06],t,1);else{const q=sst(2.4,2.95,t),o=[mix(-5.11,-4.95,q),mix(BZ[1]-.42,.98,q),mix(BZ[2]+.23,-10.2,q)],w=-.35*q;BW.haelt(HZ,o,[0,Math.cos(w),Math.sin(w)]);BW.HA[0].visible=true;BW.HA[0].position.set(...o);BW.HA[0].rotation.set(w,PI*(1-q)*0+PI,0,'YXZ')}
+  {o:'welt',ich:1,w:'H',t:'Sitzt. Da wackelt nix mehr.',t0:2.6,d:6.4,s:[-.45,.7,.55],sn:9,h:[[-5,2.5,-13.4,.3,9]],c:fahrt([[-8.2,1.3,-13.95],[-6.4,1.36,-10],44],[[-8.05,1.3,-13.9],[-6.4,1.36,-10],43]),an(){beide();hausTeil(0);stell(HZ,-5.54,-9.78,PI);stell(IC,-7.26,-9.84,PI-.12);BW.brett.visible=BW.nagel.visible=true;BW.brett.position.set(-6.7,BZ[1],BZ[2]);BW.brett.rotation.set(0,0,0)},im(t){const h=t<2.4;if(h)klopft(HZ,0,[-5.11,BZ[1],BZ[2]+.06],t,1);else{const q=sst(2.4,2.95,t),o=[mix(-5.11,-4.95,q),mix(BZ[1]-.42,.98,q),mix(BZ[2]+.23,-10.2,q)],w=-.35*q;BW.haelt(HZ,o,[0,Math.cos(w),Math.sin(w)]);BW.HA[0].visible=true;BW.HA[0].position.set(...o);BW.HA[0].rotation.set(w,PI*(1-q)*0+PI,0,'YXZ')}
     BW.nagel.position.set(-5.11,BZ[1],BZ[2]+.12-.03*Math.min(3,Math.floor(t/.8+.4)));BW.fasst(IC,[-7.2,BZ[1]+.16,BZ[2]+.03],[1,0,0],.42);IC.miene=h?[.35,.25]:null;const zk=h?Math.max(0,1-Math.abs(((t/.8)%1)-.66)*7):0;IC.ziel({head:[.03*zk,0,0],torso:[.03*zk,0,0]});IC.freut=t>2.9?.3:0;IC.blick(t>2.7?-.5:-.42,t>2.7?0:.1);HZ.blick(t>2.5?.5:.05,t>2.5?.02:.12);HZ.freut=t>3?.3:0}},
   // Die Wände wachsen Brett für Brett: Heinz nagelt, du bringst Nachschub
   {o:'welt',ich:1,d:3.6,s:[-.3,.76,.5],c:fahrt([[-7.6,2.15,-4.0],[-6.6,1.45,-11.2],42],[[-7.3,2.1,-4.3],[-6.4,1.45,-11.2],42]),an(){beide();hausTeil(1);stell(HZ,-4.28,-11.05,PI);stell(IC,-12.2,-8.7,PI/2);BW.brett.visible=BW.stapel.visible=true;BW.brett.position.set(-5.1,1.29,WAND)},im(t,u,dt){klopft(HZ,0,[-3.85,1.29,WAND+.06],t,1);const v=1.3;IC.gang(dt,v);IC.m.position.x=-12.2+v*t;const x=IC.m.position.x+.6,y=.9+.018*Math.sin(t*9);BW.stapel.position.set(x,y,-8.7);BW.stapel.rotation.set(0,PI/2,0);for(const[s,z]of[['L',-.34],['R',.34]])BW.unter(IC,s,[x-.05,y-.04,-8.7+z],[1,0,0],[-.4,-1,.1]);IC.blick(.12,.02);HZ.nickt=0}},
@@ -19128,7 +19129,7 @@ const KUECHE=(()=>{
  const PI=Math.PI,TAU=PI*2,V=(x,y,z)=>new THREE.Vector3(x,y,z);let cl,mix,sst;
  let B=null,E=null,F=null,K=null;
  /* Maße: Regal links hinten, Fenster in der Mitte, Herd rechts hinten, Tisch vorn. Die Kamera schaut nach −z */
- const TH=.045,RW=-1.95,REG={x:-2.62,dx:.36,z:-1.72,y:[.635,.985,1.325]},TI={x:.55,z:.15,w:2.4,d:.84,y:.6},HERD={x:1.42,z:-1.5,v:-1.12,ox:1.12,oy:.55},WM=.828,WB=.8,SCH=[.55,.03],FO=[1.07,.1],HIN=[.55,-.52],TEL=[1.42,.1];
+ const RW=-1.95,REG={x:-2.62,dx:.36,z:-1.72,y:[.635,.985,1.325]},TI={x:.55,z:.15,w:2.4,d:.84,y:.6},HERD={x:1.42,z:-1.5,v:-1.12,ox:1.12,oy:.55},WM=.828,WB=.8,SCH=[.55,.03],FO=[1.07,.1],HIN=[.55,-.52],TEL=[1.42,.1];
  const PLATZ={apfel:[0,1],kirschen:[1,2],erdbeere:[2,2],brombeeren:[3,2],haselnuss:[4,2],kuerbis:[0,0],moehre:[1,0],kartoffel:[2,0],gruenkohl:[3,0],speck:[5,2],zwiebel:[1,1],pilze:[2,1],mais:[3,1],fisch:[5,1],trueffel:[0,2],milch:[4,1]};
  const ortVon=k=>{const[i,j]=PLATZ[k];return[REG.x+.2+i*REG.dx,REG.y[j],REG.z]};
 
@@ -19273,9 +19274,9 @@ const KUECHE=(()=>{
 
   /* ---------- LEUTE ---------- */
   const ich=FILM.ich({...CHARS.ICH0,...((GAME.ich()||{}).c||{})},false);s.add(ich.m);ich.m.scale.setScalar(1);ich.boden=0;ich.steht();ich.m.position.set(HIN[0],0,HIN[1]);
-  const mar=FILM.darsteller({g:1,al:46,w:2,h:0,s:0,hf:3,L:{haar:'#c8743a',haut:'#f3c7a4',kleid:'schuerze',fa:'#d98aa0',ho:'#f1e7d3',fris:'dutt',hut:null,band:'#f7f4ee'}},'aenne');s.add(mar.m);FILM.setz(mar,2.12,.44,-.02,-PI/2+.2);mar.ziel(FILM.SITZ,1);mar.hart();
+  const mar=FILM.darsteller({g:1,al:46,w:2,h:0,s:0,hf:3,L:{haar:'#c8743a',haut:'#f3c7a4',kleid:'schuerze',fa:'#d98aa0',ho:'#f1e7d3',fris:'dutt',hut:null,band:'#f7f4ee'}},'aenne');s.add(mar.m);FILM.setz(mar,2.02,.44,-.02,-PI/2+.2);mar.ziel(FILM.SITZ,1);mar.hart();
   // Martinas Hände liegen fest auf der Tischplatte, auch wenn sie sich zurücklehnt
-  {const g0=mar.gest;mar.gest=(s,n,an)=>{g0(s,n,an);if(n!=='tisch')return;const G=mar.griff[s],f=()=>{const o=G();o.p.set(1.67,TI.y+TH,s==='L'?.36:-.27);for(const q of[o.a,o.f]){q.y=q===o.a?-.05:0;q.normalize()}return o};f.n='tischfest'+s;mar.griff[s]=f}}
+  {const g0=mar.gest;mar.gest=(s,n,an)=>{g0(s,n,an);if(n!=='tisch')return;const G=mar.griff[s],f=()=>{const o=G();s==='L'?o.p.set(1.6,TI.y+.002,.34):o.p.set(1.59,TI.y+.016,-.19);for(const q of[o.a,o.f]){q.y=q===o.a?-.05:0;q.normalize()}return o};f.n='tischfest'+s;mar.griff[s]=f}}
   // Topflappen über den Händen, wenn die Form heiß ist
   const handsch=['L','R'].map(q=>teil(ich.B['hand'+q],()=>{const v=q==='L'?1:-1,k=M('#c8453c');W.sph(.072,k,-v*.012,-.066,.004,.86,1.28,1.02);W.sph(.034,k,-v*.022,-.045,.068,.85,1.3,.85,-.5);W.cyl(.063,.058,.05,'#fbf4e4',0,.012,0);W.tor(.061,.006,'#c8453c',0,.032,0,PI/2)}));handsch.forEach(h=>h.visible=false);
   let hs=0;

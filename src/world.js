@@ -3056,7 +3056,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  /* Schattenkamera eng um die sichtbare Bodenfläche, an Texel gerastet (gegen Flimmern) */
  const LR=new THREE.Vector3(),LU=new THREE.Vector3(),_corn=[0,1,2,3].map(()=>new THREE.Vector3()),_ndc=[[-1,-1],[1,-1],[1,1],[-1,1]],_sd=new THREE.Vector3();
  const SH={cu:0,cv:0,hu:0,hv:0,nu:0,want:false,last:0};
- function fitShadow(force){const S=LT.sun;if(!S||!W.renderer.shadowMap.enabled)return;{const n=!!(W.filmBild&&W.filmNah);S.shadow.bias=n?-.00004:-.0004;S.shadow.normalBias=n?.022:.045}_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
+ function fitShadow(force){const S=LT.sun;if(!S)return;if(!W.renderer.shadowMap.enabled){S.target.position.set(CAM.cx,0,CAM.cz);S.position.copy(sunDir).multiplyScalar(180).add(S.target.position);S.target.updateMatrixWorld();S.updateMatrixWorld();return}   // ohne Schatten (Grafik „Niedrig“) muss die Sonne trotzdem wandern
+  {const n=!!(W.filmBild&&W.filmNah);S.shadow.bias=n?-.00004:-.0004;S.shadow.normalBias=n?.022:.045}_sd.copy(sunDir);_V.copy(_sd).negate();LR.crossVectors(_V,_Y).normalize();LU.crossVectors(LR,_V).normalize();
   if(W.filmBild&&W.filmFest){const[x,z,h]=W.filmFest;SH.ncu=_V2.set(x,1.5,z).dot(LR);SH.ncv=_V2.dot(LU);SH.nhu=SH.nhv=h;SH.hu=0;applyShadow();return}   // Fester Ausschnitt für die ganze Einstellung: Schatten springen nicht, wenn die Kamera fährt
   if(W.filmBild&&W.filmNah){SH.ncu=_V2.set(CAM.cx,1.5,CAM.cz).dot(LR);SH.ncv=_V2.dot(LU);SH.nhu=SH.nhv=W.filmNah;SH.hu=0;applyShadow();return}   // Nahaufnahme im Film: kleine, scharfe Schattenkarte rund um die Figuren
   for(let i=0;i<4;i++){ndc.set(_ndc[i][0],_ndc[i][1]*(i<2?1.06:1));rc.setFromCamera(ndc,W.camera);if(!rc.ray.intersectPlane(gpl,_corn[i]))_corn[i].set(CAM.cx,0,CAM.cz-CAM.cd*1.5)}
