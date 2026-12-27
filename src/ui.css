@@ -1060,6 +1060,7 @@ body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-u
 #xpflug .xpz em{font:900 17px/1 var(--font);margin-left:4px}
 #xpzahl{position:fixed;z-index:49;pointer-events:none;transform:translate(-8px,-50%) scale(.8);transform-origin:0 50%;opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:4px;padding:4px 11px 4px 6px;border-radius:999px;background:#fff3d2;color:#3a1a16;font:900 16px/1 var(--font);white-space:nowrap;box-shadow:0 0 0 2.5px #f2a71d,0 0 0 4.5px #3a1a16,0 5px 8px rgba(34,18,29,.4)}
 #xpzahl .ic{width:20px;height:20px}#xpzahl.an{opacity:1;transform:translate(0,-50%)}#xpzahl.hupf{animation:xpZH .24s ease-out}@keyframes xpZH{40%{transform:translate(0,-50%) scale(1.14)}}
+.dlg-open #xpzahl{opacity:0!important}.ord .oact .btn-g{gap:6px}.ord .oact .lf{font-size:16px}
 .gl-z small{display:flex;align-items:center;gap:4px;font:800 12.5px/1.25 var(--font);opacity:.85;width:100%}.gl-z small .ic{width:16px;height:16px;flex:none}
 
 /* ---------- FENSTERRAHMEN JE GEBÄUDE (rahmen.js, nur im Testhof) ---------- */

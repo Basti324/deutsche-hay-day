@@ -480,7 +480,7 @@ const UI=(()=>{
   let x,y,r=0,rand=false;if(Z.dom){if(PFL.sd!==Z.dom){PFL.sd=Z.dom;PFL.ss=n}if(PFL.ss&&n-PFL.ss>350){PFL.ss=0;let q=Z.dom.parentElement;while(q&&q!==document.body&&!(q.scrollHeight>q.clientHeight+4&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;if(q&&q!==document.body){const u=Z.dom.getBoundingClientRect().bottom+12-q.getBoundingClientRect().bottom;if(u>0)q.scrollTop+=u}}   // der gezeigte Knopf ist immer ganz zu sehen
    const b=Z.dom.getBoundingClientRect(),kb=Z.dom.closest('#card,#wins');x=b.left+b.width/2;y=b.top-4-(Z.auf||0);if(b.width>150&&b.left>64&&kb){x=b.left-6;y=b.top+b.height/2;r=-90}   // breiter Knopf: der Pfeil steht links daneben und verdeckt keinen Text
    else if(y<74){if(b.left>62&&b.width<90){x=b.left-4;y=b.top+b.height/2;r=-90}else{y=b.bottom+4;r=180}}}   // runder Knopf weit oben: von der Seite, sonst verdeckt der Pfeil die Schrift darunter
-  else{const v=PFL.v||(PFL.v=new THREE.Vector3()),p=WORLD.project(v.set(Z.x,Z.y,Z.z),PO);x=p.x;y=p.y;const m=54,W=innerWidth,H=innerHeight;const q=!p.hinten&&y<90&&x>m&&x<W-m?WORLD.project(v.set(Z.x,0,Z.z+2.6),PO):null;if(q&&!q.hinten&&q.y>40&&q.y<H-120&&q.x>m&&q.x<W-m){x=q.x;y=q.y+4;r=180}   // oben zu wenig Platz: der Pfeil steht darunter und zeigt hinauf
+  else{const v=PFL.v||(PFL.v=new THREE.Vector3()),p=WORLD.project(v.set(Z.x,Z.y,Z.z),PO);x=p.x;y=p.y;const m=54,W=innerWidth,H=innerHeight;const q=!p.hinten&&y<90&&x>m&&x<W-m?WORLD.project(v.set(Z.x,0,Z.z+2.6),PO):null;if(q&&!q.hinten&&q.y>40&&q.y<H-120&&q.x>m&&q.x<W-m){x=q.x;y=q.y+4;r=180;const f=CHARS.kopfOrt('du',v)&&WORLD.project(v,PO);if(f&&!f.hinten&&f.y<y+60&&f.y>y-110){const s=innerHeight*.13+26;if(Math.abs(f.x-x)<s)x=f.x+(x<=f.x?-s:s)}}   // oben zu wenig Platz: der Pfeil steht darunter und zeigt hinauf
    else if(p.hinten||x<m||x>W-m||y<90||y>H-70){rand=true;const cx=W/2,cy=H/2,um=p.hinten?-1:1,dx=(x-cx)*um,dy=p.hinten?Math.max(H,Math.abs(y-cy)):y-cy,k=Math.min((W/2-m)/Math.max(1,Math.abs(dx)),(H/2-96)/Math.max(1,Math.abs(dy)));x=cx+dx*k;y=cy+dy*k;r=Math.atan2(dy,dx)*180/Math.PI-90}}
   e.hidden=false;e.classList.toggle('rand',rand);e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${r.toFixed(0)}deg)`}
  // Material von Heinz fliegt sichtbar ein; Heinz wartet neben dem, worum es gerade geht
@@ -512,7 +512,8 @@ const UI=(()=>{
   const frei=(a0,a1,f0,f1)=>Math.max(0,Math.min(a1,f1)-Math.max(a0,f0))/Math.max(1,Math.min(a1-a0,f1-f0));
   // kleinster Weg, bis das mittlere Stück (zwei Drittel) in die freie Fläche passt; schon gut zu sehen: gar nicht
   const weg=(a0,a1,f0,f1,gut)=>{if(frei(a0,a1,f0,f1)>=gut)return 0;const c=(a0+a1)/2,k=Math.min((a1-a0)*.33,(f1-f0)/2);return c-k<f0?f0-c+k:c+k>f1?f1-c-k:0};
-  const dx=weg(m.x0,m.x1,l,r,.6),dy=weg(m.y0,m.y1,t,b,.55);if(Math.abs(dx)+Math.abs(dy)<6)return;
+  // Im Querformat deckt die Leiste nur die linke obere Ecke zu: Daneben ist der ganze Bildschirm frei
+  const dx=weg(m.x0,m.x1,l,r,.6),dy=weg(m.y0,m.y1,wide&&(m.x0+m.x1)/2+dx>hl.right+30?8:t,b,.55);if(Math.abs(dx)+Math.abs(dy)<6)return;
   // genau um das Stück Boden, das unter dem Ding liegt: vorn und hinten im Bild ist derselbe Weg verschieden lang
   const px=Math.max(0,Math.min(w,(m.x0+m.x1)/2)),py=Math.max(0,Math.min(h,m.y0*.3+m.y1*.7)),A=groundAt(px,py,RV.c),B=groundAt(px+dx,py+dy,RV.e);if(!A||!B)return;const z=WORLD.mitte(),nx=z.x+A.x-B.x,nz=z.z+A.z-B.z;WORLD.focus(nx,nz);
   if(!nochmal){const q=WORLD.ziel();setTimeout(()=>{const p=WORLD.ziel();if(Math.hypot(p.x-q.x,p.z-q.z)<.1)reveal(id,1)},900)}}   // war die Kamera gerade noch unterwegs, einmal nachsehen
@@ -687,7 +688,7 @@ const UI=(()=>{
     (o.left!=null?`<div class="tleft">${ic('i-uhr')}${fmtT(o.left)}</div>`:'')+
     `<div class="rew">${o.coins?`<span>${ic('i-taler')}${fmtN(o.coins)}${o.mehr?`<em class="schn" title="Bei Schnee zahlen die Nachbarn für warmes Essen mehr">${ic('w-schnee')}+${o.mehr}</em>`:''}${o.stern?`<em class="mst" title="Mehr Taler, weil deine Gebäude Sterne haben">+${o.stern}</em>`:''}</span>`:''}${o.xp?`<span>${ic('i-stern')}${o.xp}</span>`:''}${o.gems?`<span title="Diamant">${ic('i-diamant')}${o.gems}</span>`:''}${o.zeug?`<span title="${esc((DATA.zeug[o.zeug]||{}).name||itemName(o.zeug))} dazu">${ic(symFor(o.zeug))}+${o.zeugN||1}</span>`:''}</div>`+
     `<div class="oact"><button type="button" class="rnd${conf?' conf':''}" data-a="discard" data-id="${esc(o.id)}" aria-label="Auftrag ablehnen">${conf?'<b>Abnehmen?</b>':ic('i-muell')}</button>`+
-    `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}</button></div></div>`});
+    `<button type="button" class="btn-g ${o.can?'':'off'}" data-a="deliver" data-id="${esc(o.id)}" aria-label="Auftrag liefern">${ic('i-haken')}<span class="lf">Liefern</span></button></div></div>`});
   const list=cards.length?cards.join(''):`<div class="ord wait" style="grid-column:1/-1;min-height:120px">${ic('i-uhr')}<b>Gerade hängen keine Aufträge am Brett.</b></div>`;
   const nbr=nb.length?`<p class="sec">Von den Nachbarn</p><div class="nbrs">${nb.map(n=>{const o=os.find(x=>x.who===n.id&&!x.wait);
     return`<div class="nb">${pt(n.id)}<div><b>${esc(n.name)}${o?` <span style="font-size:12px;color:${o.can?'#2e6a22':'#b3262b'}">${o.items.map(([k,c])=>`${fmtN(Math.min(inv[k]||0,c))}/${c}`).join(' · ')}</span>`:''}</b><small>${esc(n.status||n.doing||'')}</small></div></div>`}).join('')}</div>`:'';
@@ -1400,7 +1401,11 @@ const UI=(()=>{
   if(!GE.ids.length)CHARS.zurKamera(DL.i===0&&!!DL.d.ort&&performance.now()-GE.los<1400);
   const b=$('dl-box'),w=L.who&&L.who!=='erzaehler'?L.who:null,p=w&&CHARS.kopfOrt(w,v)&&WORLD.project(v,PO);if(!b)return;
   if(!p){b.style.transform='';b.style.setProperty('--sp','50%');b.classList.add('ohne');return}b.classList.remove('ohne');
-  const bw=b.offsetWidth,bh=b.offsetHeight,X=clamp(p.x-bw/2,10,innerWidth-bw-10),Y=clamp(p.y-bh-30,16,innerHeight-bh-20);b.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;b.style.setProperty('--sp',clamp(p.x-X,30,bw-30).toFixed(1)+'px')}
+  const bw=b.offsetWidth,bh=b.offsetHeight,Y=clamp(p.y-bh-30,16,innerHeight-bh-20);let X=clamp(p.x-bw/2,10,innerWidth-bw-10);const px=p.x;
+  // Die Blase rückt zur Seite, wenn sie sonst jemandem das Gesicht verdeckt
+  {const hw=innerHeight*.1;for(const id of new Set(['du',...DL.lines.map(l=>l.who)])){if(!id||id===w||id==='erzaehler'||!CHARS.kopfOrt(id,v))continue;const q=WORLD.project(v,PO);if(!q||q.hinten||q.y+hw*1.7<Y||q.y+hw*.3>Y+bh||q.x+hw<X||q.x-hw>X+bw)continue;const l=q.x-hw-bw-4,r=q.x+hw+4;if(q.x>px&&l>=10&&px-l<=bw-26)X=l;else if(q.x<=px&&r+bw<=innerWidth-10&&px-r>=26)X=r}
+   if(GE.bi===DL.i&&GE.bx!=null)X=GE.bx+(X-GE.bx)*.2;GE.bi=DL.i;GE.bx=X}
+  b.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;b.style.setProperty('--sp',clamp(px-X,26,bw-26).toFixed(1)+'px')}
  function nextDialog(){clearInterval(U.typeT);if(DL){U.dlgEnde=performance.now();if(DQ.length&&!ruhig(DQ[0])){const el=$('dlg');if(DL.ge)geAus();DL=null;el.hidden=true;body().classList.remove('dlg-open');setTimeout(tryPop,120);dlgWarten();return}}const d=DQ.shift(),el=$('dlg');if(!d){if(DL&&DL.ge)geAus();DL=null;el.hidden=true;body().classList.remove('dlg-open');setTimeout(tryPop,120);return}
   closeCard();if(ED.P)placeCancel(true);const lines=normLines(d);if(!lines.length){nextDialog();return}
   if(DL&&DL.ge)geAus();DL={d,lines,i:0,typing:false,pid:null,ge:geOk(lines)};body().classList.add('dlg-open');el.classList.toggle('ge',DL.ge);
@@ -1412,13 +1417,13 @@ const UI=(()=>{
   if(pid&&pid!==DL.pid){const pt=$('dl-pt'),im=$('dl-img');let url=null;if(typeof CHARS!=='undefined'&&pid!=='gast'){const u=call(CHARS,'portrait',pid,256);if(typeof u==='string'&&u.startsWith('data:'))url=u}
    pt.firstElementChild.setAttribute('href','#pf-'+pid);pt.hidden=!!url;im.hidden=!url;if(url&&im.src!==url)im.src=url;const cur=url?im:pt;cur.classList.remove('swap');void cur.getBoundingClientRect();cur.classList.add('swap')}DL.pid=pid;
   const nm=$('dl-name');nm.hidden=!!nar||!L.name;nm.textContent=L.name||'';
-  const n=pid&&NPCN(pid),hc=$('dl-hearts'),hs=n&&n.hearts!=null?n.hearts:(DL.d.hearts!=null&&L.who===(DL.d.who||DL.d.portrait)?DL.d.hearts:null);hc.hidden=hs==null;if(hs!=null)hc.innerHTML=ic('i-herz')+hs}
+  const n=pid&&NPCN(pid),hc=$('dl-hearts'),hs=n&&n.hearts!=null?n.hearts:(DL.d.hearts!=null&&L.who===(DL.d.who||DL.d.portrait)?DL.d.hearts:null);hc.hidden=hs==null||!hs&&!!G('tut');if(hs!=null)hc.innerHTML=ic('i-herz')+hs}
  function showLine(){const t=$('dl-txt'),L=DL.lines[DL.i];clearInterval(U.typeT);const more=$('dl-more');
   if(L.chapter){speaker(L);const c=L.chapter;DL.typing=false;t.innerHTML=`<span class="dl-chap"><small>Kapitel ${esc(c.n||'')}</small><b>${esc(c.title||'')}</b>${c.intro?`<em>${esc(c.intro)}</em>`:''}</span>`;more.classList.remove('hide');return}
   if(L.gift){const g=L.gift,rw=toList(g.rewards||g.items).map(([k,v])=>`<span class="chip">${itemIc(k)}+${fmtN(v)}</span>`).join('');DL.typing=false;
    if(g.from&&pfId(g.from)!==DL.pid)speaker({who:g.from,name:whoName(g.from)});
    t.innerHTML=`<span class="dl-gift"><span class="dl-gic">${ic('i-geschenk')}</span><span class="dl-gt"><b>${esc(g.title||'Ein Geschenk für dich!')}</b>${g.text?`<small>${esc(g.text)}</small>`:''}${rw?`<span class="rw">${rw}</span>`:''}</span></span>`;
-   more.classList.remove('hide');const hc=$('dl-hearts'),n=NPCN(DL.pid);if(n&&n.hearts!=null){hc.hidden=false;hc.innerHTML=ic('i-herz')+n.hearts}return}
+   more.classList.remove('hide');const hc=$('dl-hearts'),n=NPCN(DL.pid);if(n&&n.hearts!=null){hc.hidden=!n.hearts&&!!G('tut');hc.innerHTML=ic('i-herz')+n.hearts}return}
   if(L.tu==='tuer'&&TUN.haustuer){tuSzene(L,t,more);return}
   speaker(L);const s=L.text;let k=0;DL.typing=true;t.textContent='';more.classList.add('hide');
   U.typeT=setInterval(()=>{k+=2;if(DL&&DL.ge){t.innerHTML=esc(s.slice(0,k))+`<i class="nochn">${esc(s.slice(k))}</i>`}else t.textContent=s.slice(0,k);if(k>=s.length){clearInterval(U.typeT);DL.typing=false;more.classList.remove('hide')}},22)}
