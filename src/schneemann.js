@@ -166,4 +166,4 @@ const SCHNEEMANN=(()=>{
  const NPCN=id=>{const n=DATA.npcs.find?DATA.npcs.find(q=>q.id===id):DATA.npcs[id];return n&&n.name};
  // Für das Hofbuch: alle bisherigen und der jetzige
  const buch=()=>{const S=GAME.S,s=st(),L=(S.smBuch||[]).slice();if(s&&s.r&&s.r.length===3&&s.id&&!L.some(q=>q.w===s.w))L.push({...s,cm:hoehe(s.r)});return L.map(q=>({...q,hutName:(HUT.find(h=>h[0]===q.hut)||[])[1]}))};
- return{daten,schmelzA,objBau,objSig,update,tipp,gast,buch,bild,an,aktiv:()=>!!B,_dbg:{hundDran,get B(){return B},st,start,takt,X,platz},_neu(){const s=st();if(B)ende();if(s.id)GAME.smRaus(s.id);GAME.S.sm={ph:null};GAME.S.smWilli=0;takt();return st()}}})();
+ return{sicht:v=>{if(X.m)X.m.visible=v},daten,schmelzA,objBau,objSig,update,tipp,gast,buch,bild,an,aktiv:()=>!!B,_dbg:{hundDran,get B(){return B},st,start,takt,X,platz},_neu(){const s=st();if(B)ende();if(s.id)GAME.smRaus(s.id);GAME.S.sm={ph:null};GAME.S.smWilli=0;takt();return st()}}})();

@@ -32,7 +32,7 @@ const FISCHEREI=(()=>{
   {k:'k_teig',name:'Teigkugeln',einer:'Teigkugel',aus:{brot:1},n:5,st:1,tun:'Teigkugeln rollen',satz:'Aus einem Brot, mit etwas Bachwasser geknetet.',mag:'Rotauge, Stichling, Rotfeder, Karpfen'},
   {k:'k_mais',name:'Maiskörner',einer:'Maiskorn',aus:{mais:1},n:5,st:2,tun:'Mais abrubbeln',satz:'Mit Mais angelt man wirklich. Friedfische mögen ihn süß und weich.',mag:'Karpfen, Schleie, Rotauge'},
   {k:'k_happen',name:'Fischhappen',einer:'Fischhappen',aus:{rotauge:1},oder:{stichling:2},n:3,st:2,tun:'Fischhappen schneiden',satz:'Aus einem Rotauge oder zwei Stichlingen. Damit lockt man die Räuber.',mag:'Hecht, Zander, Wels, Aal, Quappe, Barsch'}],KM=Object.fromEntries(KO.map(q=>[q.k,q]));
- const DOSE=[12,20,30],MED=['Bronze','Silber','Gold','Prachtstück'],GEMS=[1,2,3,5],MEHR=[0,.25,.5,1],CH=[.6,.29,.09,.02],
+ const DOSE=[12,20,30],MED=['Bronze','Silber','Gold','Prachtstück'],GEMS=[1,2,5,10],MEHR=[0,.25,.5,1],CH=[.6,.29,.09,.02],
   /* Je öfter man einen Fisch fängt, desto eher ist ein schwerer dabei: je Fang derselben Art ein halber Punkt mehr für Prachtstück (höchstens 10 von 100) und einer mehr für Gold (höchstens 20). Seltene starten höher */
   chMed=(f,n)=>{const s=f.w<=3,p=Math.min(s?.15:.1,CH[3]+(s?.03:0)+.005*n*(s?2:1)),g=Math.min(.2,CH[2]+(s?.04:0)+.01*n);return[1-p-g-CH[1],CH[1],g,p]};
  const O='stroke="#4b2a1c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';

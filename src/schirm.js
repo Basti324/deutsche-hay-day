@@ -78,7 +78,7 @@ const SCHIRM=(()=>{
   // aufspannen: schnappt am Ende kurz über
   const u=cl((s-.42)/.58,0,1),k=u>=1?1:cl(sst(0,.62,u)*1.05-.05*sst(.62,1,u),0,1.05);if(Math.abs(k-q.auf)>.002){q.auf=k;stoffForm(q.G,k);q.hu.position.y=gestForm(q.Q,k)-.02}
   // der Arm greift den Griff
-  const A=B.armR,w=sst(0,.18,s);H.grp.updateMatrixWorld(true);_v.set(0,.0,0).applyMatrix4(q.g.matrixWorld);B.torso.worldToLocal(_v).sub(A.position);const l=_v.length()||1;_v.divideScalar(l);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);A.scale.set(1,mix(1,cl(l/HAND,.75,1.5),w),1);q.arm=1}
+  const A=B.armR,w=sst(0,.18,s);H.grp.updateMatrixWorld(true);_v.set(0,.0,0).applyMatrix4(q.g.matrixWorld);B.torso.worldToLocal(_v).sub(A.position);const l=_v.length()||1;_v.divideScalar(l);_q.setFromUnitVectors(_u,_v);A.quaternion.slerp(_q,w);B.ellR.rotation.x*=1-w;A.scale.set(1,mix(1,cl(l/HAND,.75,1.5),w),1);q.arm=1}
  function tropf(q,dt,eis){const wo=(a,v)=>{const[r,y]=prof(v,1);return _v.set(Math.cos(a)*r,HK+y+.02,Math.sin(a)*r).applyMatrix4(q.g.matrixWorld)},kr=CHARS._tun.kruemel;
   if(eis>.25){q.tick-=dt;if(q.tick<=0){q.tick=rr(.12,.55);const a=rr(0,TAU),v=rr(.2,.95),k=rr(.5,1);q.vx+=Math.sin(a)*v*k*.9;q.vz-=Math.cos(a)*v*k*.9;q.vy-=.22*k;const p=wo(a,v),n=1+(Math.random()<.4);for(let i=0;i<n;i++)kr(p.x,p.y,p.z,Math.cos(a)*rr(.4,1.3)+rr(-.3,.3),rr(1.2,2.4),Math.sin(a)*rr(.4,1.3)+rr(-.3,.3),rr(.03,.05),EIS,.6,0)}}
   else if(Math.random()<dt*5){const p=wo(Math.floor(rr(0,N))/N*TAU,1);kr(p.x,p.y-.04,p.z,0,-.2,0,rr(.022,.034),NASS,.55,0)}}

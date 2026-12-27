@@ -92,5 +92,5 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
   G.dev.setLevel(2);s.xp=0;stunde(10);const vor=D.length;G.dev.setLevel(3);stunde(11);ok(!vor&&s.hz.gl===1&&D.some(x=>/Dann läute/.test(x)),'Heinz: Glocke hängt erst am Ende von Level 2');
   s.coins=9999;s.inv={holz:40,stein:20};buyAt(E,'huehner');G.update(.6);D.length=0;let da=0,ruf=0,bes=0;for(let i=0;i<10*24;i++){const t=E.CORE.time();stunde((Math.floor(t.h)+1.2)%24);while(D.length){const x=D.shift();if(/Sach ich doch/.test(x))da=1;if(/Telefon klingelt/.test(x))ruf++}bes=s.hz.n}
   ok(da&&bes>=1&&bes<=4,'Heinz: Kontrollgang beim neuen Hühnerhof, in zehn Tagen '+bes+' Besuche');ok(!ruf,'Heinz: Opa ruft sonntags nicht mehr an');
-  s.hz.w=0;s.hz.wd=0;E.HEINZ.fund('schrott');const w=s.hz.w;stunde(10);stunde(12);ok(w===1&&s.hz.wd===1&&D.some(x=>/Wasserwaage/.test(x)),'Heinz: bekommt seine Wasserwaage zurück')}
+  ok(!E.HEINZ.fund&&!('w' in s.hz),'Heinz: kein geliehenes Werkzeug mehr')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
