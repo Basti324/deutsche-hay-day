@@ -526,7 +526,7 @@ diffuseColor.rgb*=col;`);
   for(const p of LAYOUT.paths)if(p.area===a){if(p.kind==='hofplatz'){line(p.pts,p.w+2.2,'g',1.6,.55);line(p.pts,p.w,'r',.9,.9)}else line(p.pts,p.w-.5,'r',.7,1);
    seed(p.pts.length*13+p.w*7);for(let i=0;i<p.pts.length-1;i++){const[ax,az]=p.pts[i],[bx,bz]=p.pts[i+1],L=Math.hypot(bx-ax,bz-az);
     for(let s=0;s<L;s+=1.1){const t=s/L,nx=-(bz-az)/L,nzz=(bx-ax)/L,sd=(rnd()<.5?-1:1)*(p.w/2-.1+rnd()*.3);circ(ax+(bx-ax)*t+nx*sd,az+(bz-az)*t+nzz*sd,.35+rnd()*.45,'r',.35)}}}
-  for(const p of D.extraPaths)line(p.pts,p.w,'r',.7,p.amt||1);
+  for(const p of D.extraPaths)line(p.pts,p.w,'r',.7,p.amt||1);if(a==='hof')WEGE.male(g,X,Z,S);
   for(const r of D.dirt)rect(r.x,r.z,r.w,r.d,'g',r.soft??1,r.amt??.8);
   for(const r of D.dirtC)circ(r.x,r.z,r.r,'g',r.amt??.7);
   // Bachufer: nasse Erde
@@ -2186,7 +2186,7 @@ diffuseColor.rgb*=col;`);
   const n=Math.floor(L/.6);for(let k=0;k<n;k++){const t=(k+.5)/n;B.boxC(.05,.012,w*.96,p,ax+(bx-ax)*t,.055,az+(bz-az)*t,0,ang,0,tint.map(v=>v*.78))}}}
  function buildInvest(){const Dx=LAYOUT.D,M=W.mats;const mk=(id,a,fn)=>{const B=new Bd(),x={lamps:[],pools:[]};fn(B,x);const g=B.geo();if(!g)return;const m=new THREE.Mesh(g,M.world);m.castShadow=true;m.receiveShadow=true;m.visible=false;m.name='invest-'+id;A[a].grp.add(m);INV[id]={m,a,on:false,...x}};
   mk('strasse_dorf','dorf',B=>{for(const p of LAYOUT.paths)if(p.area==='dorf'&&p.street)pave(B,p.pts,p.w,[1.12,1.02,.98]);});
-  mk('strasse_hof','hof',B=>{pave(B,[[-5,40],[-5,-6.6]],3,[1.12,1.02,.98]);pave(B,[[-12,-8.5],[15,-8.5]],4,[1.05,.95,.9])});
+  mk('strasse_hof','hof',B=>{const z=LAYOUT.road.z-LAYOUT.road.w/2-1.05;pave(B,[[-60,z],[60,z]],1.3,[1.12,.86,.78])});
   mk('laternen','dorf',(B,x)=>{for(const[px,pz]of DORF_LAMPS(Dx)){lantern(B,px,2.8,pz,false);x.lamps.push({x:px,y:3,z:pz,pole:1});x.pools.push({x:px,y:.06,z:pz,r:3.2,k:.9})}});
   mk('markt','dorf',B=>{for(const[i,cc]of[[0,C.rd],[1,C.gn],[2,C.st]]){const x=LAYOUT.invest.markt.x+i*4.6,z=LAYOUT.invest.markt.z;B.box(3,.85,1.2,C.wd,x,0,z,0,1.05,.04);for(const s of[-1,1])B.box(.1,2.4,.1,C.wd2,x+s*1.45,0,z-.5,0,1);
     for(let k=0;k<5;k++)B.boxC(.62,.06,1.8,k%2?C.wh:cc,x-1.25+k*.62,2.35,z,-.25,0,0,1,.02);for(let k=0;k<6;k++)B.orb(.16,[C.rd,C.st,C.lf,C.wd][(k+i)%4],x-1.1+k*.44,.98,z+.2,1,.8,1,1,6)}});
@@ -2455,7 +2455,7 @@ diffuseColor.rgb*=col;`);
   const blk=D.blk.filter(q=>q.t===0?(q.x1>zx0&&q.x0<zx1&&q.z1>zz0&&q.z0<zz1):(q.x+q.r>zx0&&q.x-q.r<zx1&&q.z+q.r>zz0&&q.z-q.r<zz1));
   // Wege, Bach, Gebäude und Plätze ändern sich nicht: einmal rechnen und merken, danach nur noch die Hindernisse eintragen
   if(!NBF){NBF=new Uint8Array(nx*nzz).fill(1);for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const x=b[0]+(i+.5)*RS,z=b[2]+(j+.5)*RS;if(!inZone(a,x,z))continue;
-   if(pathDist(a,x,z)<.1)continue;if(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.4)continue;if(brookQ(x,z)<BR.w/2+1.1)continue;
+   if(pathDist(a,x,z)<.1&&!WEGE.auf(x,z))continue;if(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.4)continue;if(brookQ(x,z)<BR.w/2+1.1)continue;
    let bad=false;for(const o of LAYOUT.objects)if(o.area===a){if(Math.abs(x-o.x)<o.w/2+.4&&Math.abs(z-o.z)<o.d/2+.4){bad=true;break}if(o.stand&&Math.hypot(x-o.stand[0],z-o.stand[1])<1.1){bad=true;break}}
    if(!bad)for(const s of Object.values(LAYOUT.spots))if(s.area===a&&Math.hypot(x-s.x,z-s.z)<.9){bad=true;break}
    if(!bad)NBF[j*nx+i]=0}}
@@ -2466,7 +2466,7 @@ diffuseColor.rgb*=col;`);
  function grundFrei(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);return i>=0&&j>=0&&i<R.nx&&j<R.nz&&R.f[j*R.nx+i]===0}
  function imWeg(x,z,w,d){const L=[],x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;for(const q of A.hof.blk){if(!q.hi||!HI[q.hi]||HI[q.hi].weg||L.includes(q.hi))continue;
   if(q.t===0?q.x1>x0&&q.x0<x1&&q.z1>z0&&q.z0<z1:Math.hypot(q.x-cl(q.x,x0,x1),q.z-cl(q.z,z0,z1))<q.r)L.push(q.hi)}return L}
- function buildable(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return false;return R.g[j*R.nx+i]===0}
+ function buildable(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz||area==='hof'&&WEGE.liegt(x,z))return false;return R.g[j*R.nx+i]===0}
 
  /* ---------- PFLANZEN & WALD ----------
     Baumarten als Instanzen: Fichte (Sterne aus hängenden Zweigetagen, nah + fern), Kiefer, Eiche, Birke, Kopfweide.
@@ -2826,7 +2826,7 @@ diffuseColor.rgb*=col;`);
   F.g.set(F.s);const da={};for(const tk in BATCH){if(tk.split('|')[0]!==a)continue;for(const m of BATCH[tk]){if(!/-[BT]$/.test(m.name))continue;const id=m.geometry.uuid;da[id]=1;let L=F.K[id];if(!L){const M1=new Map();festIn(m.geometry,null,F,(i,b)=>M1.set(i,(M1.get(i)||0)|b));L=F.K[id]=new Int32Array(M1.size*2);let q=0;for(const[i,b]of M1){L[q++]=i;L[q++]=b}}for(let i=0;i<L.length;i+=2)F.g[L[i]]|=L[i+1]}}
   for(const id in F.K)if(!da[id])delete F.K[id];return F}
  /* WO DARF GRAS WACHSEN? Eine einzige Stelle für alle Halme und Büschel: nicht auf Wegen (gelesen aus dem gemalten Boden, gilt also auch für neue Wege), nicht auf der Straße, nicht im Wasser und in Pfützen */
- const sandWert=(a,x,z)=>{const D=A[a];if(!D.maskBase)return 0;if(D.sandB!==D.maskBase){D.sandB=D.maskBase;D.grundV++;D.sand=D.maskBase.getContext('2d').getImageData(0,0,1024,1024).data}const S=1024/MS(a),i=(x-D.maskX0)*S|0,j=(z-D.maskZ0)*S|0;return i<0||j<0||i>1023||j>1023?0:D.sand[(j*1024+i)*4]/255};
+ const sandWert=(a,x,z)=>{const D=A[a];if(!D.maskBase)return 0;if(a==='hof'&&WEGE.hart(x,z))return 1;if(D.sandB!==D.maskBase){D.sandB=D.maskBase;D.grundV++;D.sand=D.maskBase.getContext('2d').getImageData(0,0,1024,1024).data}const S=1024/MS(a),i=(x-D.maskX0)*S|0,j=(z-D.maskZ0)*S|0;return i<0||j<0||i>1023||j>1023?0:D.sand[(j*1024+i)*4]/255};
  function grasGrund(a,x,z,r=0){const g=r?.2:.27;if(sandWert(a,x,z)>g)return false;if(r)for(let i=0;i<6;i++)if(sandWert(a,x+Math.cos(i*1.047)*r,z+Math.sin(i*1.047)*r)>g)return false;
   if(a==='hof'&&(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.12+r||x<-15&&x>-36&&brookQ(x,z)<BR.w/2+.4))return false;for(const p of LAYOUT.ponds)if(p.area===a&&Math.hypot(x-p.x,z-p.z)<p.r+.5)return false;for(const p of A[a].pfuetzen||[])if(!p.weg&&Math.hypot(x-p.x,z-p.z)<p.r+r)return false;return true}
  function halmPruefen(m,F,a){const g=m.geometry,H=g.userData.halm;if(!H||!H.length)return;const pa=g.attributes.position,P=pa.array,W0=g.userData.weg||(g.userData.weg=new Map());let neu=false;
@@ -3026,11 +3026,17 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   if(Math.abs(de)+Math.abs(dy)>.0005){const ka=1-Math.exp(-dt*(CAM.lang>0&&!CAM.drag?4:14));ANG.el+=de*ka;ANG.yaw+=dy*ka}else{ANG.el=ANG.tel;ANG.yaw=ANG.tyaw}
   if(Math.abs(dx)+Math.abs(dz)+Math.abs(dd)<.002){if(CAM.cx!==CAM.px||CAM.cz!==CAM.pz||CAM.cd!==CAM.pd||ANG.el!==ANG.pel||ANG.yaw!==ANG.pyaw){placeCam();return true}CAM.moving=false;return false}CAM.cx+=dx*k;CAM.cz+=dz*k;CAM.cd+=dd*k;placeCam();CAM.moving=true;return true}
  function panBy(px,py){const ch=W.renderer.domElement.clientHeight||innerHeight,upp=2*CAM.cd*Math.tan(FOV/2*Math.PI/180)/ch,a=-px*upp,b=py*upp/Math.sin(ANG.el),cy=Math.cos(ANG.yaw),sy=Math.sin(ANG.yaw),dx=a*cy-b*sy,dz=-a*sy-b*cy;CAM.tx+=dx;CAM.tz+=dz;return[dx,dz]}
+ // Wege legen (wege.js): Der Finger malt, zwei Finger verschieben die Karte. fn(was, Bodenpunkt) sagt true, wenn die Berührung verbraucht ist
+ const MAL={fn:null,id:null},bodenPt=(x,y)=>{const r=W.renderer.domElement.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);rc.setFromCamera(ndc,W.camera);return rc.ray.intersectPlane(gpl,_V)?{x:_V.x,z:_V.z}:null},malen=fn=>{MAL.fn=fn;MAL.id=null};
+ const nass=(x,z)=>brookQ(x,z)<BR.w/2+.55||LAYOUT.ponds.some(p=>p.area==='hof'&&Math.hypot(x-p.x,z-p.z)<p.r+.5);
+ // Wege geändert: mit teil nur den Boden dort neu malen, ohne teil Gras, Bauland und Laufwege neu rechnen
+ function wegNeu(teil){const D=A.hof;if(!D.maskCv)return;if(teil){drawMask('hof',D.maskX0,D.maskZ0,teil);composeMask('hof');D.sandB=null;return}D.sandB=null;NBF=null;buildBuildable();if(D.tuftPts){D.grundV=(D.grundV||0)+1;buildTufts('hof');grasPruefen('hof')}W.shDirty=true;CORE.emit('gehweg',{area:'hof'})}
  function setupControls(cv){const pts=new Map();let st=null,pinch=null,moved=0,last=null,onMark=false;
   // Startet auch, wenn der Finger auf einem Hinweis-Symbol der Oberfläche (#marks) landet: Ziehen verschiebt dann trotzdem die Karte,
   // ein reiner Tipp bleibt beim Symbol (die Oberfläche bekommt ihren click wie gewohnt).
   const down=(e,mark)=>{if(pts.has(e.pointerId)||INTRO.laeuft||KUECHE.laeuft)return;if(!mark){try{cv.setPointerCapture(e.pointerId)}catch(_){}}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    // Ziehen, das auf der Vorschau beginnt, verschiebt die Vorschau (1-m-Raster) statt der Kamera
+   if(MAL.fn){if(pts.size===1&&!mark&&!(e.buttons&2)&&MAL.fn('an',bodenPt(e.clientX,e.clientY))){MAL.id=e.pointerId;st=null;CAM.vx=CAM.vz=0;CAM.drag=false;return}if(MAL.id!=null){MAL.fn('halt');MAL.id=null}}
    if(pts.size===1&&!mark&&GH.g){const h=ghostHit(e.clientX,e.clientY);if(h){GH.drag=h;GH.pid=e.pointerId;st=null;CAM.vx=CAM.vz=0;CAM.drag=false;return}}
    if(GH.drag)return;
    if(pts.size===1){onMark=mark;st={x:e.clientX,y:e.clientY,t:performance.now()};last={t:performance.now()};moved=0;CAM.vx=CAM.vz=0;CAM.drag=true}
@@ -3039,13 +3045,15 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t!==cv&&t.closest&&t.closest('#marks'))down(e,true)},true);
   addEventListener('pointermove',e=>{const p0=pts.get(e.pointerId);if(!p0)return;const px=e.clientX-p0.x,py=e.clientY-p0.y;p0.x=e.clientX;p0.y=e.clientY;
    if(GH.drag){if(e.pointerId===GH.pid)ghostMove(e.clientX,e.clientY);return}
-   if(pts.size>=2&&pinch){const[a,b]=[...pts.values()];CAM.td=cl(pinch.td*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),CAM.min,CAM.max);
-    if(ANG.free){let da=Math.atan2(b.y-a.y,b.x-a.x)-pinch.a;da=Math.atan2(Math.sin(da),Math.cos(da));const dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-1);   // kleine Totzone, damit Zoomen nicht versehentlich dreht/neigt
+   if(MAL.id===e.pointerId){MAL.fn('zug',bodenPt(e.clientX,e.clientY));return}
+   if(pts.size>=2&&pinch){if(MAL.fn)panBy(px/2,py/2);const[a,b]=[...pts.values()];CAM.td=cl(pinch.td*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),CAM.min,CAM.max);
+    if(ANG.free&&!MAL.fn){let da=Math.atan2(b.y-a.y,b.x-a.x)-pinch.a;da=Math.atan2(Math.sin(da),Math.cos(da));const dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-1);   // kleine Totzone, damit Zoomen nicht versehentlich dreht/neigt
      ANG.tyaw=cl(pinch.yaw+dz(da/.1)*.1,-YAWMAX,YAWMAX);ANG.tel=cl(pinch.el+dz(((a.y+b.y)/2-pinch.my)/22)*22*.006,ELMIN,ELMAX)}CORE.emit('input');return}
    if(pts.size===1&&st&&ANG.free&&(e.buttons===2||e.shiftKey)){moved=99;ANG.tyaw=cl(ANG.tyaw-px*.006,-YAWMAX,YAWMAX);ANG.tel=cl(ANG.tel+py*.005,ELMIN,ELMAX);CORE.emit('input');return}
    if(pts.size===1&&st){moved=Math.max(moved,Math.hypot(e.clientX-st.x,e.clientY-st.y));if(moved<7)return;const[dx,dz]=panBy(px,py),n=performance.now(),dt=Math.max(8,n-last.t)/1000;
     CAM.vx=CAM.vx*.55+dx/dt*.45;CAM.vz=CAM.vz*.55+dz/dt*.45;last.t=n;CORE.emit('input')}});
   const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+   if(MAL.id===e.pointerId){MAL.id=null;if(MAL.fn)MAL.fn('ab');CORE.emit('input');return}
    if(GH.drag){if(e.pointerId===GH.pid){GH.drag=null;CORE.emit('input')}if(pts.size===0){st=null;pinch=null}return}
    if(pts.size===0){CAM.drag=false;if(st&&!onMark&&e.type==='pointerup'&&moved<8&&performance.now()-st.t<650){CAM.vx=CAM.vz=0;tap(e.clientX,e.clientY)}if(!last||performance.now()-last.t>90||e.type!=='pointerup'){CAM.vx=CAM.vz=0}st=null;pinch=null;onMark=false}
    else if(pts.size===1){st={x:0,y:0,t:0};last={t:performance.now()};pinch=null;moved=99}};
@@ -3297,6 +3305,6 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Wo liegt an dieser Baustelle Holz bereit? Dort heben die Zimmerleute ihre Bretter auf
  const lagerBei=id=>{const R=REC[id];if(!R||!R.lager)return[];const o=R.o,t=angOf(o),c=Math.cos(t),n=Math.sin(t);return R.lager.map(q=>({x:o.x+q[0]*c+q[1]*n,z:o.z-q[0]*n+q[1]*c,w:Math.abs(c)*q[2]+Math.abs(n)*q[3],d:Math.abs(n)*q[2]+Math.abs(c)*q[3]}))};
  const pfuetzeBei=(a,x,z,r=.3)=>(A[a].pfuetzen||[]).some(p=>!p.weg&&Math.hypot(x-p.x,z-p.z)<p.r+r);
- return Object.assign(W,{lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{malen,nass,wegNeu,lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   tuerStell,tuerOrt,schaustuecke,clipMat:mkClipMat,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects}})})();
