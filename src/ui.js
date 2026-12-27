@@ -513,7 +513,7 @@ const UI=(()=>{
   // kleinster Weg, bis das mittlere Stück (zwei Drittel) in die freie Fläche passt; schon gut zu sehen: gar nicht
   const weg=(a0,a1,f0,f1,gut)=>{if(frei(a0,a1,f0,f1)>=gut)return 0;const c=(a0+a1)/2,k=Math.min((a1-a0)*.33,(f1-f0)/2);return c-k<f0?f0-c+k:c+k>f1?f1-c-k:0};
   // Im Querformat deckt die Leiste nur die linke obere Ecke zu: Daneben ist der ganze Bildschirm frei
-  const dx=weg(m.x0,m.x1,l,r,.6),dy=weg(m.y0,m.y1,wide&&(m.x0+m.x1)/2+dx>hl.right+30?8:t,b,.55);if(Math.abs(dx)+Math.abs(dy)<6)return;
+  const dx=weg(m.x0,m.x1,l,r,.6),dy=weg(m.y0,m.y1,wide?(m.x0+m.x1)/2+dx>hl.right-10?8:Math.min(t,h*.28):t,b,.55);if(Math.abs(dx)+Math.abs(dy)<6)return;
   // genau um das Stück Boden, das unter dem Ding liegt: vorn und hinten im Bild ist derselbe Weg verschieden lang
   const px=Math.max(0,Math.min(w,(m.x0+m.x1)/2)),py=Math.max(0,Math.min(h,m.y0*.3+m.y1*.7)),A=groundAt(px,py,RV.c),B=groundAt(px+dx,py+dy,RV.e);if(!A||!B)return;const z=WORLD.mitte(),nx=z.x+A.x-B.x,nz=z.z+A.z-B.z;WORLD.focus(nx,nz);
   if(!nochmal){const q=WORLD.ziel();setTimeout(()=>{const p=WORLD.ziel();if(Math.hypot(p.x-q.x,p.z-q.z)<.1)reveal(id,1)},900)}}   // war die Kamera gerade noch unterwegs, einmal nachsehen
