@@ -900,7 +900,13 @@ function schere(ziel,da=1,hoch=0){if(!ziel){if(SCH.g)SCH.g.visible=false;return}
  SCH.h[0].rotation.y=-SCH.a;SCH.h[1].rotation.y=SCH.a}
 const HM={nageln:1,klopfen:1},HMASS={nageln:[-.32,1.84,1.56],klopfen:[-.525,.78,1.44]};   // Treffpunkt in Metern: seitlich, hoch, nach vorn
 let HST=null,HPL=null;
-function hammerPlatz(o,E){const m=E||AV.H.m,G=grid(m.area),R=Math.max(o.w||2,o.d||2)/2+1.4,ST=.125,N=Math.ceil(R*2/ST),Y=[.4,.9,1.35,1.72,1.85,1.98,2.3,2.7,1.5,1.6,2.1,1.2],W4=[[0,1],[1,0],[-1,0],[0,-1]];
+/* Altes Beet: Beide stecken den neuen Rahmen fest, Pflock an Pflock an der Kante entlang (Bastian, 27.12.2026: „Bauanimation“; vorher schlugen sie irgendwo daneben Pflöcke in die Wiese).
+   Je Seite: erster Pflock neben der Beetmitte und Blickrichtung. Danach geht es immer ein Stück weiter, die fertigen bleiben stehen (HZ_M.fest) */
+const BEET_S=[[-2.29,-.875,PI/2],[2.29,.8,-PI/2],[-1.8,2.29,PI]];let BP=null;
+function beetPlatz(o,E){const G=grid(AV.H.m.area),T=HMASS.klopfen,m=E||AV.H.m;for(const[i,[u,v,y]]of BEET_S.entries()){if(E&&BP&&BP.seite===i)continue;const s=Math.sin(y),c=Math.cos(y),w=[o.x+u,o.z+v],x=w[0]-s*T[2]-c*T[0],z=w[1]-c*T[2]+s*T[0];let ok=1;for(let k=0;k<(E?3:4)&&ok;k++){const a=x-c*.55*k,b=z+s*.55*k;if(!inGrid(G,a,b)||G.raw[cellAt(G,a,b)]||E&&E.weg.some(p=>Math.hypot(p[0]-a,p[1]-b)<1.2))ok=0}
+  if(ok&&(E||erreicht(m.x,m.z,x,z)))return{x,z,yaw:y,art:'klopfen',sb:.55,w,t:[c,-s],seite:i,beet:1}}return null}
+const pflockSteht=(x,z)=>{const n=HZ_M.pfahl0||(HZ_M.pfahl0=(()=>{const mt=new THREE.MeshLambertMaterial({color:'#e2b67c'}),mk=new THREE.MeshLambertMaterial({color:'#a5713f'});return()=>{const n=new THREE.Group();n.add(new THREE.Mesh(new THREE.CylinderGeometry(.085,.075,1.1,9).translate(0,-.55,0),mt),new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.09,10).translate(0,-.1,0),mk));n.traverse(q=>{q.raycast=()=>{};if(q.isMesh)q.castShadow=true});return n}})()),L=HZ_M.fest||(HZ_M.fest=[]);if(L.some(q=>Math.hypot(q.position.x-x,q.position.z-z)<.1))return;const g=n();g.position.set(x,HMASS.klopfen[1]+NAGEL[3]+gY('hof',x,z),z);WORLD.scene.add(g);L.push(g)},pfloeckeWeg=()=>{for(const g of HZ_M.fest||[]){WORLD.scene.remove(g);g.traverse(q=>q.geometry&&q.geometry.dispose())}HZ_M.fest=[];BP=null};
+function hammerPlatz(o,E){if(o.id==='beet'){if(!E)pfloeckeWeg();const q=beetPlatz(o,E);if(E)return q;if(q)return BP=HPL={...q,id:o.id}}const m=E||AV.H.m,G=grid(m.area),R=Math.max(o.w||2,o.d||2)/2+1.4,ST=.125,N=Math.ceil(R*2/ST),Y=[.4,.9,1.35,1.72,1.85,1.98,2.3,2.7,1.5,1.6,2.1,1.2],W4=[[0,1],[1,0],[-1,0],[0,-1]];
  const A=W4.map(()=>Y.map(()=>new Float32Array(N).fill(-99))),v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
  for(const[g,M]of WORLD.teile(o.id,!!E)){const p=g.attributes.position,ix=g.index,n=(ix?ix.count:p.count)/3|0;
   for(let t=0;t<n;t++){for(let i=0;i<3;i++)v[i].fromBufferAttribute(p,ix?ix.getX(t*3+i):t*3+i).applyMatrix4(M);const lo=Math.min(v[0].y,v[1].y,v[2].y),hi=Math.max(v[0].y,v[1].y,v[2].y);if(hi<.4||lo>2.7)continue;
@@ -923,19 +929,19 @@ function pfahlBei(x,z,o){const G=grid(AV.H.m.area),T=HMASS.klopfen,b=o?Math.atan
   for(const a of[0,2,4]){const u=q[0]-c*.55+Math.sin(a)*.25,v=q[1]+s*.55+Math.cos(a)*.25;if(!inGrid(G,u,v)||G.raw[cellAt(G,u,v)])zu+=.4}
   const w=zu*3+Math.abs(Math.atan2(Math.sin(y-b),Math.cos(y-b)))+(1-c)*.3;if(w<bs){bs=w;best={x,z,yaw:y,art:'klopfen',sb:.55,w:q,t:[c,-s]}}}return best}
 // Zum Arbeitsbeginn: der gemerkte Platz, sonst (Figur steht woanders) ein Pfahl genau hier
-function hammerStelle(){const m=AV.H.m;hammerWeg();HST=HPL&&Math.hypot(HPL.x-m.x,HPL.z-m.z)<1.3?HPL:pfahlBei(m.x,m.z,null);HPL=null;HST={...HST,von:[m.x,m.z],n:0};
+function hammerStelle(){const m=AV.H.m;hammerWeg();if(BP&&!HPL){const k=.55*2*(BP.runde=(BP.runde||0)+1),q={...BP,x:BP.x-BP.t[0]*k,z:BP.z-BP.t[1]*k,w:[BP.w[0]-BP.t[0]*k,BP.w[1]-BP.t[1]*k]};if(Math.hypot(q.x-m.x,q.z-m.z)<1.3&&BP.runde<3)HPL=q;else BP.runde--}HST=HPL&&Math.hypot(HPL.x-m.x,HPL.z-m.z)<1.3?HPL:pfahlBei(m.x,m.z,null);HPL=null;HST={...HST,von:[m.x,m.z],n:0};
  if(!HZ_M.g){const g=HZ_M.g=new THREE.Group(),mt=new THREE.MeshLambertMaterial({color:'#e2b67c'}),mk=new THREE.MeshLambertMaterial({color:'#a5713f'});HZ_M.nagel=[0,1,2].map(()=>{const n=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.045,.035,.32,9).rotateX(PI/2).translate(0,0,-.16),mt),b=new THREE.Mesh(new THREE.CylinderGeometry(.062,.056,.035,9).rotateX(PI/2).translate(0,0,-.0175),mk);n.add(a,b);g.add(n);return n});
   HZ_M.pfahl=[0,1,2].map(()=>{const n=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.085,.075,1.1,9).translate(0,-.55,0),mt),b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.09,10).translate(0,-.1,0),mk);n.add(a,b);g.add(n);return n});g.traverse(x=>{x.raycast=()=>{};if(x.isMesh)x.castShadow=true});WORLD.scene.add(g)}
  HZ_M.g.visible=true;for(const n of[...HZ_M.nagel,...HZ_M.pfahl])n.visible=false;return HST}
 const HZ_M={g:null,nagel:[],pfahl:[]};
-function hammerWeg(){HST=null;if(HZ_M.g)HZ_M.g.visible=false}
+function hammerWeg(){if(HST&&HST.beet&&HST.zu)for(let i=0;i<HST.zu;i++)pflockSteht(HST.w[0]-HST.t[0]*HST.sb*i,HST.w[1]-HST.t[1]*HST.sb*i);HST=null;if(HZ_M.g)HZ_M.g.visible=false}
 // Nagel oder Pfahl sinkt mit jedem Schlag; nach drei Schlägen einen Schritt zur Seite zum nächsten
 function hammerLauf(H,dt){if(!HST)return;const m=H.m,t=H.actT,n=Math.floor(t/ZIM.T),c=t-n*ZIM.T,W=HST.art==='nageln',SB=HST.sb,off=n*SB+(n<1?sst(1.5,1.8,c)*SB:0),an=sst(0,.25,AV.animT),lz=n<2?off:SB;H.festNagel=!SB&&n>0;
  const zx=HST.x+HST.t[0]*-lz,zz=HST.z+HST.t[1]*-lz;m.x=lerp(HST.von[0],zx,an);m.z=lerp(HST.von[1],zz,an);if(SB&&n<1&&c>1.5&&c<1.8)m.v=1.1;
  const L=W?HZ_M.nagel:HZ_M.pfahl,gy=W?gY(m.area,HST.x,HST.z):0;for(let i=0;i<L.length;i++){const g=L[i];g.visible=i<=n&&i<2&&(SB||!i);if(!g.visible)continue;const r=i<n&&SB?NAGEL[3]:!SB&&n?NAGEL[3]:nagelSitz(c),px=HST.w[0]-HST.t[0]*SB*i,pz=HST.w[1]-HST.t[1]*SB*i,s=Math.sin(HST.yaw),k=Math.cos(HST.yaw),da=i===n&&i>0?sst(0,.2,c):1;
   if(W)g.position.set(px-s*r,HMASS.nageln[1]+gy,pz-k*r);else g.position.set(px,HMASS.klopfen[1]+gY(m.area,px,pz)+r,pz);g.rotation.y=W?HST.yaw+PI:0;g.scale.setScalar(Math.max(.001,da))}}
 // Holzhammer trifft: Klopfen und ein paar Späne am Nagel
-function hammerSchlag(i=1){if(!HST)return;const n=Math.floor(i/3),leise=i%3===0,W=HST.art==='nageln',x=HST.w[0]-HST.t[0]*HST.sb*n,z=HST.w[1]-HST.t[1]*HST.sb*n;if(typeof LIFE!=='undefined')LIFE.play(leise?'tipp':'klopf');if(!leise)CHARS.staub(x-Math.sin(HST.yaw)*.12,z-Math.cos(HST.yaw)*.12,.12,5,'saege',W?HMASS.nageln[1]-.05:HMASS.klopfen[1])}
+function hammerSchlag(i=1){if(!HST)return;if(i%3===2)HST.zu=Math.floor(i/3)+1;const n=Math.floor(i/3),leise=i%3===0,W=HST.art==='nageln',x=HST.w[0]-HST.t[0]*HST.sb*n,z=HST.w[1]-HST.t[1]*HST.sb*n;if(typeof LIFE!=='undefined')LIFE.play(leise?'tipp':'klopf');if(!leise)CHARS.staub(x-Math.sin(HST.yaw)*.12,z-Math.cos(HST.yaw)*.12,.12,5,'saege',W?HMASS.nageln[1]-.05:HMASS.klopfen[1])}
 // Nach dem Hämmern ein paar Schritte zurück, damit das Gerüst nicht um die Figur herum entsteht; danach schaut sie auf den Bau
 function hammerZurueck(){const m=AV.H.m,G=grid(m.area),b=m.yaw,s=Math.sin(b),c=Math.cos(b);for(const w of[0,.5,-.5,.9,-.9])for(const d of[2.3,1.8]){const a=b+PI+w,x=m.x+Math.sin(a)*d,z=m.z+Math.cos(a)*d;if(lineCost(G,m.x,m.z,x,z,true)<0)continue;
   return new Promise(res=>{if(AV.res){const r=AV.res;AV.res=null;r(false)}moverLine(m,x,z);AV.res=ok=>{if(ok)m.tyaw=b;res(ok)}})}return Promise.resolve(false)}
@@ -1282,7 +1288,10 @@ function zlStart(o){const area=o.area||'hof',A=AV.H.m,raum=zlFrei(o,area),weg=[]
  if(A.area===area&&!A.moving&&!AV.anim&&!raum(A.x,A.z,.6)){const y=Math.atan2(o.x-A.x,o.z-A.z),hin=()=>{A.tyaw=Math.atan2(o.x-A.x,o.z-A.z)};let ok=0,not=null;for(let r=.5;r<4.5&&!ok;r+=.5)for(let i=0;i<16&&!ok;i++){const a=y+PI+(i%2?1:-1)*Math.ceil(i/2)/8*PI,x=A.x+Math.sin(a)*r,z=A.z+Math.cos(a)*r;if(!frei(x,z,.65))continue;not=not||[x,z];if(lineCost(grid(area),A.x,A.z,x,z,true)>=0){ok=1;weg.push([x,z]);moverLine(A,x,z);if(!AV.res)AV.res=k=>{if(k)hin()}}}
   if(!ok&&not){plopp(not[0],not[1],o.x,o.z);hin()}}
  if(A.area===area)weg.push([A.x,A.z]);if(DOG.H&&DOG.H.m.area===area)weg.push([DOG.H.m.x,DOG.H.m.z]);
- const hb=heinzBaut(o)&&NPCID.heinz&&!NPCID.heinz.weg;zlHer(hb);const da0=hb?[]:ZL.L.map(X=>X.da&&X.H.grp.visible&&X.H.m.area===area&&(X.mode==='gast'||X.mode==='winken'&&!X.rein||X.mode==='heim')?[X.H.m.x,X.H.m.z,X.H.m.yaw]:null);if(!hb)for(const N of NPCS)if(N.gast&&N.mode!=='gone'&&N.H.m.area===area)weg.push([N.gast.x,N.gast.z],[N.H.m.x,N.H.m.z]);let vonHeinz=null;if(hb){const N=NPCID.heinz,q=N.H.m;if(N.mode!=='gone'&&N.H.grp.visible&&q.area===area)vonHeinz=[q.x,q.z,q.yaw];N.weg=true;N.gast=null;npcShow(N,false)}
+ const hb=heinzBaut(o)&&NPCID.heinz&&!NPCID.heinz.weg;zlHer(hb);
+ // Auch wer zu Besuch danebensteht (Heinz), geht aus dem Gerüst heraus auf die nächste freie Stelle
+ if(!hb)for(const N of NPCS){const m=N.H.m;if(!N.gast||N.mode==='gone'||m.area!==area||raum(N.gast.x,N.gast.z,.6))continue;let b=null;for(let r=.5;r<5&&!b;r+=.5)for(let i=0;i<16&&!b;i++){const a=i/16*TAU,x=N.gast.x+Math.sin(a)*r,z=N.gast.z+Math.cos(a)*r;if(frei(x,z,.65)&&Math.hypot(x-A.x,z-A.z)>1.3&&lineCost(grid(area),m.x,m.z,x,z,true)>=0)b=[x,z]}if(b){N.gast={...N.gast,x:b[0],z:b[1]};moverLine(m,b[0],b[1])}}
+ const da0=hb?[]:ZL.L.map(X=>X.da&&X.H.grp.visible&&X.H.m.area===area&&(X.mode==='gast'||X.mode==='winken'&&!X.rein||X.mode==='heim')?[X.H.m.x,X.H.m.z,X.H.m.yaw]:null);if(!hb)for(const N of NPCS)if(N.gast&&N.mode!=='gone'&&N.H.m.area===area)weg.push([N.gast.x,N.gast.z],[N.H.m.x,N.H.m.z]);let vonHeinz=null;if(hb){const N=NPCID.heinz,q=N.H.m;if(N.mode!=='gone'&&N.H.grp.visible&&q.area===area)vonHeinz=[q.x,q.z,q.yaw];N.weg=true;N.gast=null;npcShow(N,false)}
  const Z=ZL.L[0],T=ZL.L[1]||{};ZL.id=o.id;
  // Träger: gerader freier Weg vor dem Gerüst, sonst daneben
  let W=null;for(const[nx,nz]of[[0,1],[1,0],[-1,0]]){const e0=(nx?o.w:o.d)/2,hb=(nx?o.d:o.w)/2+2;for(let f=e0+.6;f<e0+4.6;f+=.3){let st=null;const zu=u=>{if(st!==null&&u-st>2.6){const L=Math.min(7.5,u-st),q=L-Math.abs(f-e0-1.6)*.7-(nz?0:3.5);if(!W||q>W.q)W={q,a:[st+(u-st-L)/2,f],b:[st+(u-st+L)/2,f],n:[nx,nz]}}st=null};
@@ -1320,7 +1329,7 @@ function zlFlucht(){if(ZL.H&&ZL.L===ZL.H)return;const h=LAYOUT.byId.haus,z=h&&h.
 // Die Figur hämmert beim Beet mit, solange Heinz daran baut. Jede andere Aufgabe geht vor
 function duMit(dt){const D=ZL.du;if(!D)return;const m=AV.H.m;if(!ZL.id||GS.an||(GAME.queue||[]).length){if(D.an&&AV.doRes&&HST)avatarStop();D.an=0;if(!ZL.id)ZL.du=null;return}
  if(AV.anim||AV.res||m.moving){D.t=0;return}D.t+=dt;if(D.t<.3)return;D.t=0;D.an=1;avatarDo('bauen',ZIM.T*2-.05)}
-function updZimmer(dt){updFeuer(dt);if(FILMP){ZL.du=null;return}duMit(dt);ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;
+function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().some(o=>o.id==='beet'))pfloeckeWeg();if(FILMP){ZL.du=null;return}duMit(dt);ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;
  if(ZL.chk<=0){ZL.chk=.25;const L=WORLD.geruestDa?WORLD.geruestDa():[],area=AV.H.m.area,o=L.find(q=>q.id===ZL.id)||L.find(q=>(q.area||'hof')===area&&!(GS.an&&heinzBaut(q)));if(GEWITTER.flucht()){if(ZL.L.some(X=>X.da&&X.mode!=='flucht'&&X.mode!=='winken'))zlFlucht()}else if(ZL.id&&(!o||o.id!==ZL.id))zlEnde();else if(o&&!ZL.id&&!GS.an&&!ZL.L.some(X=>X.da&&X.mode!=='gast'))try{zlStart(o)}catch(e){console.error(e)}}
  for(const X of ZL.L){if(!X.da)continue;const H=X.H,m=H.m,Z=X===ZL.L[0];X.t+=dt;const auf=X.mode==='winken'&&X.rein?1-sst(1.7,2.05,X.t):X.mode==='arbeit'&&X.da<2?sst(0,.32,X.t):1;if(X.t>.4&&X.mode==='arbeit')X.da=2;
   H.act=null;
@@ -1333,10 +1342,11 @@ function updZimmer(dt){updFeuer(dt);if(FILMP){ZL.du=null;return}duMit(dt);ZL.chk
   else if(Z&&GS.an&&GS.wer==='zimmerer'){// redet gerade: Hammer ruhen lassen und zur Spielfigur schauen
    X.t=0;X.lu=undefined;ZL.nagel.visible=ZL.pfahl.visible=false;H.act='plaudern';H.lookAt=0;m.tyaw=zugewandt(m,AV.H.m.x,AV.H.m.z);m.v=damp(m.v,0,12,dt)}
   else if(Z){// drei Nägel, dann kurz verschnaufen und das Werk ansehen
-   const T=ZIM.T*3+1.6,u=Math.max(0,X.t)%T,ruh=u>ZIM.T*3;H.act=ruh?null:X.P.art;H.festNagel=false;const n=Math.floor(u/ZIM.T),c=u-n*ZIM.T,W=X.P.art==='nageln',ny=HMASS[X.P.art][1],q=W?ZL.nagel:ZL.pfahl;if(!ruh&&H.act&&H.lastAct===X.P.art)H.prevAct=X.P.art;
-   if(!ruh)H.actT=u-dt;q.visible=!ruh&&X.t>.1;if(q.visible){const r=nagelSitz(c),s=Math.sin(X.P.yaw),k=Math.cos(X.P.yaw);if(W){q.position.set(X.P.w[0]-s*r,ny,X.P.w[1]-k*r);q.rotation.y=X.P.yaw+PI}else q.position.set(X.P.w[0],ny+r,X.P.w[1]);q.scale.setScalar(Math.max(.001,sst(0,.15,c)))}
+   const T=ZIM.T*3+1.6,SB=X.P.beet?X.P.sb:0,u=SB?Math.min(Math.max(0,X.t),T-.05):Math.max(0,X.t)%T,ruh=u>ZIM.T*3;H.act=ruh?null:X.P.art;H.festNagel=false;const n=Math.floor(u/ZIM.T),c=u-n*ZIM.T,W=X.P.art==='nageln',ny=HMASS[X.P.art][1],q=W?ZL.nagel:ZL.pfahl;if(!ruh&&H.act&&H.lastAct===X.P.art)H.prevAct=X.P.art;
+   if(!ruh)H.actT=u-dt;q.visible=!ruh&&X.t>.1;if(q.visible){const r=nagelSitz(c),s=Math.sin(X.P.yaw),k=Math.cos(X.P.yaw);if(W){q.position.set(X.P.w[0]-s*r,ny,X.P.w[1]-k*r);q.rotation.y=X.P.yaw+PI}else q.position.set(X.P.w[0]-X.P.t[0]*SB*n,ny+r,X.P.w[1]-X.P.t[1]*SB*n);q.scale.setScalar(Math.max(.001,sst(0,.15,c)))}
+   if(SB){const k=(Math.min(n,2)+(n<2?sst(1.5,1.8,c):0))*SB;m.x=X.P.x-X.P.t[0]*k;m.z=X.P.z-X.P.t[1]*k;for(let i=0;i<Math.min(3,n);i++)pflockSteht(X.P.w[0]-X.P.t[0]*SB*i,X.P.w[1]-X.P.t[1]*SB*i)}
    H.lookAt=ruh?.45*Math.sin((u-ZIM.T*3)*3):null;m.tyaw=X.P.yaw;m.v=damp(m.v,0,12,dt);
-   if(!ruh&&X.lu!==undefined)for(let i=1;i<3;i++){const h=ZIM.s[i];if(X.lc<h&&c>=h&&X.ln===n){CHARS.staub(X.P.w[0]-Math.sin(X.P.yaw)*.12,X.P.w[1]-Math.cos(X.P.yaw)*.12,.1,3,'saege',ny-.05);if(ZL.zeit<25&&zlNah(m)&&typeof LIFE!=='undefined')LIFE.play('tipp')}}X.lu=u;X.lc=c;X.ln=n}
+   if(!ruh&&X.lu!==undefined)for(let i=1;i<3;i++){const h=ZIM.s[i];if(X.lc<h&&c>=h&&X.ln===n){CHARS.staub(X.P.w[0]-X.P.t[0]*SB*n-Math.sin(X.P.yaw)*.12,X.P.w[1]-X.P.t[1]*SB*n-Math.cos(X.P.yaw)*.12,.1,3,'saege',ny-.05);if(ZL.zeit<25&&zlNah(m)&&typeof LIFE!=='undefined')LIFE.play('tipp')}}X.lu=u;X.lc=c;X.ln=n}
   else{// 0 aufheben, 1 hintragen, 2 ablegen, 3 zurück
    const st=X.schritt;if(st===0||st===2){X.st=(X.st||0)+dt;m.tyaw=X.yaw[st===0?0:1];H.act='heben';const auf1=X.st>.45;setProps(H,(st===0)===auf1?['bohle']:null);m.v=damp(m.v,0,12,dt);if(X.st>1.05){X.st=0;X.schritt=st+1;const z=X.P[st===0?1:0];moverLine(m,z[0],z[1])}}
    else{if(st===1)H.act='schleppen';const A=AV.H.m,D=DOG.H.m,vx=Math.sin(m.tyaw),vz=Math.cos(m.tyaw),im=q=>{const dx=q.x-m.x,dz=q.z-m.z;return q.area===m.area&&dx*vx+dz*vz>0&&Math.hypot(dx,dz)<1.35&&Math.abs(dx*vz-dz*vx)<.7};

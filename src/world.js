@@ -601,7 +601,9 @@ diffuseColor.rgb*=col;`);
   const parts=hole?[[0,0,1,1,0],[.25*pw,.3*pd,.55,.6,.4],[-.3*pw,-.25*pd,.5,.55,-.5]]:[[0,0,1,1,.2],[.3*pw,-.25*pd,.6,.6,-.6],[-.25*pw,.3*pd,.55,.5,.9]];
   for(const[du,ddz,sw,sd,r]of parts){const[x,y,z]=at(du,ddz,hole?.24:.235);B.boxC(pw*sw,.05,pd*sd,p,x,y,z,0,r*.3,rz,hole?[.42,.34,.3]:t,.02)}
   if(hole)for(const k of[-.3,.3]){const[x,y,z]=at(0,k*pd,.27);B.boxC(pw*1.15,.09,.09,C.wd2,x,y,z,0,0,rz,[.8,.7,.62])}}
- function boards(B,x0,x1,z0,z1,n,sd,p=C.wd2,t=[.85,.78,.72]){seed(sd);for(let i=0;i<n;i++){const L=1.2+rnd()*1.4;B.boxC(L,.06,.22,p,x0+rnd()*(x1-x0),.05+i*.035,z0+rnd()*(z1-z0),0,rnd()*3.14,(rnd()-.5)*.15,t,.015)}}
+ // Herumliegende Bretter sind ein Hindernis: Kreise entlang der Länge ins Laufraster (Bastian, 27.12.2026: „Heinz steht in den Brettern“). ry wie bei boxC
+ const liegt=(X,x,z,L,ry=0)=>{const n=Math.max(1,Math.round(L/.4));for(let i=0;i<=n;i++){const k=(i/n-.5)*(L-.2);xC(X,x+Math.cos(ry)*k,z-Math.sin(ry)*k,.3)}};
+ function boards(B,x0,x1,z0,z1,n,sd,p=C.wd2,t=[.85,.78,.72],X=null,zc=0){seed(sd);for(let i=0;i<n;i++){const L=1.2+rnd()*1.4,x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0),ry=rnd()*3.14;B.boxC(L,.06,.22,p,x,.05+i*.035,z,0,ry,(rnd()-.5)*.15,t,.015);if(X)liegt(X,x,z+zc,L,ry)}}
  function rubble(B,x0,x1,z0,z1,n,sd,p=C.br,t=OLD){seed(sd);for(let i=0;i<n;i++){B.boxC(.36+rnd()*.2,.16,.2,p,x0+rnd()*(x1-x0),.08,z0+rnd()*(z1-z0),rnd()*.4,rnd()*3,rnd()*.4,t)}}
  function nettles(B,x0,x1,z0,z1,n,sd){seed(sd);if(WILD){for(let i=0;i<n;i++){const r=.24+rnd()*.16;polster(B,x0+rnd()*(x1-x0),r*.5,z0+rnd()*(z1-z0),r,16,SEA==='winter'?[.8,.7,.55]:BUSCH(i),i+sd,{l:.24})}}else for(let i=0;i<n;i++)B.blob(.32+rnd()*.25,C.lf,x0+rnd()*(x1-x0),.18,z0+rnd()*(z1-z0),1.1,.75,1,[.72,.86,.62],.3,i+sd,0);tufts(B,x0,x1,z0,z1,n*2,sd+1,.35,.9)}
  function winRuin(B,x,y,z,w=1,h=1.1){B.box(w+.22,h+.22,.12,C.wh,x,y-h/2-.11,z,0,[.72,.7,.64]);B.box(w,h,.1,C.dk,x,y-h/2,z+.04,0,.55);
@@ -653,7 +655,7 @@ diffuseColor.rgb*=col;`);
   // Leitern vorn: dort, wo vor der Wand nichts steht
   if(V1){const lt=(d,y0,ends)=>{for(const u of ends){const a0=y0?d.a-.12:d.a+.72,a1=y0?d.a-.3:d.a+.12;if(y0||kasten(S.vorn,u-.32,u+.32,d.a,d.a+.85,.4,d.y+.4)){const p=S.vorn.P(u,a0),q=S.vorn.P(u,a1);leiter(B,p[0],y0,p[1],d.y+(y0?0:.02),q[1],y0?.17:.21);return true}}};const d=V1[0];lt(d,0,[d.u0+.5,d.u1-.5,d.u0+1.1,d.u1-1.1,mitte[0]]);
    // Seilzug am rechten Ende
-   const e=V1[V1.length-1],u=e.u1-.06,p=S.vorn.P(u,e.a+.03),y=e.y+1.05;stamm(B,p[0],y-.12,p[1]-.25,p[0],y,p[1]+.62,.045,2);B.g(new THREE.TorusGeometry(.09,.028,6,12),C.dk,p[0],y-.16,p[1]+.5,0,Math.PI/2,0,1,1,1,.9);const h=e.y*.45;stamm(B,p[0],h+.36,p[1]+.5,p[0],y-.2,p[1]+.5,.012,0);B.cyl(.14,.11,.22,C.wd,p[0],h,p[1]+.5,10,[1.05,.9,.75]);B.cyl(.145,.14,.025,C.dk,p[0],h+.15,p[1]+.5,10,.8);for(const s of[-1,1])stamm(B,p[0]+s*.12,h+.2,p[1]+.5,p[0],h+.38,p[1]+.5,.01,0)}
+   if(!V.film){const e=V1[V1.length-1],u=e.u1-.06,p=S.vorn.P(u,e.a+.03),y=e.y+1.05;stamm(B,p[0],y-.12,p[1]-.25,p[0],y,p[1]+.62,.045,2);B.g(new THREE.TorusGeometry(.09,.028,6,12),C.dk,p[0],y-.16,p[1]+.5,0,Math.PI/2,0,1,1,1,.9);const h=e.y*.45;stamm(B,p[0],h+.36,p[1]+.5,p[0],y-.2,p[1]+.5,.012,0);B.cyl(.14,.11,.22,C.wd,p[0],h,p[1]+.5,10,[1.05,.9,.75]);B.cyl(.145,.14,.025,C.dk,p[0],h+.15,p[1]+.5,10,.8);for(const s of[-1,1])stamm(B,p[0]+s*.12,h+.2,p[1]+.5,p[0],h+.38,p[1]+.5,.01,0)}}
   // Dachleiter liegt genau auf der Schräge
   if(H>2.6&&o.dach!==0){const tz=(x,z)=>V.top(x,z);let L=null;const pr=(f,lo,hi,ac)=>{for(const w of ac){let pk=lo,py=0;for(let u=lo;u<=hi;u+=.12){const t=f(u,w);if(t>py+.02){py=t;pk=u}}const e=hi-.22,ey=f(e,w),m=(pk+e)/2+.12,my=f(m,w),glatt=[-.3,.3].every(k=>Math.abs(f(m,w+k)-my)<.2)&&[.25,.5,.75].every(k=>{const u=e+(pk+.35-e)*k;return Math.abs(f(u,w)-(ey+(py-.2-ey)*k))<.3});if(py-ey>.7&&hi-pk>.8&&glatt)return{pk,py,e,ey,w}}};
    const dz=E.z1-E.z0,dx=E.x1-E.x0;L=pr((u,w)=>tz(w,u),E.z0,E.z1,[.72,.28,.6,.4].map(k=>E.x0+dx*k));const quer=!!L;if(!L)L=pr(tz,E.x0,E.x1,[.68,.5,.35].map(k=>E.z0+dz*k));
@@ -874,7 +876,7 @@ diffuseColor.rgb*=col;`);
    // Moos, Efeu, junger Baum im Loch
    for(const[s,u,v]of[[1,.12,.3],[1,.86,.45],[1,.3,.85],[-1,.3,.35],[-1,.78,.72],[-1,.15,.95],[1,.55,.15]]){const q=P(s,u,v);moosAuf(b,q[0],q[2],.36,u*20+v*9,{lz:1.35})}
    efeu(b,-w/2+.2,.2,2.9,fz+.18,2);efeu(b,-w/2+.55,.2,1.5,fz+.2,5);b.sub(w/2,0,0,Math.PI/2,c=>{efeu(c,-2.3,.2,2.6,.14,3);efeu(c,2.2,.2,1.7,.14,6)});wildling(b,1.7,.3,.4,4.1);
-   boards(b,-3.2,3.2,fz+.7,fz+1.7,6,51);nettles(b,-w/2-.2,-1.1,fz+.3,fz+.9,6,52);nettles(b,1.2,w/2+.3,fz+.3,fz+.9,6,53);nettles(b,w/2+.2,w/2+.9,-2.4,2.6,6,54);nettles(b,-w/2-.8,-w/2-.2,-2.4,2.6,5,55);
+   boards(b,-3.2,3.2,fz+.7,fz+1.7,6,51,undefined,undefined,X,zc);nettles(b,-w/2-.2,-1.1,fz+.3,fz+.9,6,52);nettles(b,1.2,w/2+.3,fz+.3,fz+.9,6,53);nettles(b,w/2+.2,w/2+.9,-2.4,2.6,6,54);nettles(b,-w/2-.8,-w/2-.2,-2.4,2.6,5,55);
    tufts(b,-w/2-.2,w/2+.2,fz+.3,fz+1.1,16,7,.45,.95);tufts(b,w/2+.2,w/2+.9,-2.6,2.6,8,8,.45,.9);tufts(b,-w/2-.9,-w/2-.2,-2.6,2.6,8,9,.45,.9);tufts(b,-2.4,2.4,-1.6,1.6,6,10,.4,.8)});
   X.h=H+rise+.9;xR(X,0,zc,w+.4,d+.4);xAO(X,0,zc,w+.6,d+.6,.72);xDirt(X,0,5.2,3.6,2.2,.75)}
  function barnRuine(X){const B=X.B,w=5.6,d=4.8,h=2.3,rise=1.7,fz=d/2,zc=4-fz,H=h+.25,dx=-.5,dw=1.5,dh=1.9;
@@ -897,9 +899,9 @@ diffuseColor.rgb*=col;`);
    b.blob(.55,C.st,w/2-.6,.2,fz+.7,1.4,.55,1,[.72,.66,.5],.25,3);b.blob(.4,C.st,.2,.4,-.4,1.8,.5,1.3,[.7,.64,.48],.25,4);
    b.g(new THREE.TorusGeometry(.42,.06,7,18),C.wd2,-w/2+.35,.47,fz+.22,-.22,0,0,1,1,1,[1.05,1,.95]);for(let i=0;i<4;i++)if(i!==1)b.boxC(.8,.06,.05,C.wd2,-w/2+.35,.47,fz+.22,-.22,0,i*Math.PI/4,[1.05,1,.95]);
    efeu(b,w/2-.15,.2,2.7,fz+.16,2);efeu(b,w/2-.5,.2,1.3,fz+.18,4);b.sub(-w/2,0,0,-Math.PI/2,c=>{efeu(c,-1.6,.2,2.4,.12,3);efeu(c,.9,.2,1.5,.12,6)});wildling(b,1,.3,-.2,3.3);
-   boards(b,-2.6,2.8,fz+.8,fz+1.6,6,71);rubble(b,w/2+.2,w/2+1,-1,1,6,72);nettles(b,-w/2-.8,-w/2-.2,-2,2,5,73);nettles(b,w/2+.2,w/2+.8,-2,2,5,74);nettles(b,.6,w/2+.2,fz+.3,fz+.8,4,75);
+   boards(b,-2.6,2.8,fz+.8,fz+1.6,6,71,undefined,undefined,X,zc);rubble(b,w/2+.2,w/2+1,-1,1,6,72);nettles(b,-w/2-.8,-w/2-.2,-2,2,5,73);nettles(b,w/2+.2,w/2+.8,-2,2,5,74);nettles(b,.6,w/2+.2,fz+.3,fz+.8,4,75);
    tufts(b,-w/2-.2,w/2+.2,fz+.3,fz+1.1,14,21,.45,.95);tufts(b,-w/2-.9,-w/2-.2,-2.3,2.3,8,22,.45,.9);tufts(b,w/2+.2,w/2+.9,-2.3,2.3,8,23,.45,.9)});
-  X.h=H+rise+.8;xR(X,0,zc,w+.4,d+.4);xAO(X,0,zc,w+.6,d+.6,.72);xDirt(X,-.5,5.1,3,2,.75)}
+  X.h=H+rise+.8;xR(X,0,zc,w+.4,d+.4);xAO(X,0,zc,w+.6,d+.6,.72);xDirt(X,-.5,5.1,3,2,.75);liegt(X,-w/2-.1,zc+fz+.95,2.4,.35);xC(X,w/2-.6,zc+fz+.7,.75);xC(X,-w/2+.35,zc+fz+.3,.45)}
  // STUFE 1 und 2, passend zur Scheune: 1 schlichte Holzkate mit Bretterdach · 2 rotes Holzhaus auf Klinkersockel mit Ziegeldach. Vorderwand immer bei z = +4
  function hausKlein(X,L){const B=X.B,g=L===2,w=g?8:6.6,d=g?6.8:5.6,h=g?3:2.45,rise=g?3.2:2.5,fz=d/2,zc=4-fz,wt=g?[1.12,.6,.5]:[.95,.82,.66],cr=TI.cream,y0=g?1.35:.25,ph=g?h-1.1:h,H=h+.25;
   B.sub(0,0,zc,0,b=>{b.box(w+.25,.28,d+.25,C.sn,0,0,0,0,.74,.05);
@@ -1637,7 +1639,7 @@ diffuseColor.rgb*=col;`);
   // m = was wirklich hängt, ein Zeichen je Platz: 1 Zettel, g goldener Zettel, 0 leer (dann steckt dort nur die Nadel)
   const m=b.zettel;o.forEach(([u,v],i)=>{const x=u*w,y=v?((y1+y2)/2+v*(y1-y2)/2):(y1+y2)/2+(i%2?-.05:.05),k=n>3?.92:1.02;if(m&&m[i]==='0'){b.orb(.045,i%2?C.st:C.rd,x,y+.26*k,z+.012,1,1,1,1,7);return}zettel(b,x,y,z,i,k,m&&m[i]==='g')})}
  const zettelAn=o=>{const v=typeof GAME!=='undefined'&&GAME.view&&o.id==='brett'?GAME.view(o.id):null;return v&&v.zettel||''};
- function bBrett(X,L){const B=X.B;if(L===0){brettRuine(X);X.fx.blk.push({x:0,z:0,w:2.6,d:.7});X.fx.dirt.push({x:0,z:.2,w:3,d:1.4,amt:.4});return}
+ function bBrett(X,L){const B=X.B;if(L===0){brettRuine(X);X.fx.blk.push({x:0,z:0,w:2.6,d:.7});liegt(X,.75,.85,1.7,.5);liegt(X,-.35,1,1.3,-.35);X.fx.dirt.push({x:0,z:.2,w:3,d:1.4,amt:.4});return}
   const n=L+1;seed(80+L);
   if(L===1){for(const q of[-1,1]){B.cylC(.1,.13,2.15,C.wd2,q*1.05,1.05,0,0,0,q*-.02,9,[1.15,1.02,.9]);B.cylC(.105,.105,.03,C.wd,q*1.03,2.13,0,0,0,0,9,[1.2,1.05,.85]);B.blob(.2,C.sn,q*1.2,.06,.14,1.1,.6,1,.85,.2,q+4)}
    for(let i=0;i<3;i++)B.boxC(2.5-(i===1?.14:0),.38,.07,C.wd,(i-1)*.04,.95+i*.4,.13,0,0,(i-1)*.012,[1.12-i*.05,.98-i*.04,.8],.02);for(const q of[-1,1])for(let i=0;i<3;i++)B.orb(.03,C.dk,q*1.04,.95+i*.4,.18,1,1,.6,1,6);
@@ -1840,7 +1842,9 @@ diffuseColor.rgb*=col;`);
  // Der Wildwuchs wird mit dem ersten Platz des Beets (0/2.5) ausgewürfelt, damit er überall sonst bleibt, wie er ist. Danach wird der neue Platz neben der Tafel frei gemacht und der alte zugewuchert
  const BEE0={id:'beet',x:0,z:2.5,frei:3.4},ALT=[];
  function verfall(D){for(const v of VERFALL){if(nahBau(v[1],v[2],.2))continue;const[art,x,z,r,h,fn,gross]=v;if(/unkraut|distel/.test(art)&&pathDist('hof',x,z)<.35)continue;if(hiNeu(art,x,z,r,h,gross?{gross:1}:null)==null)continue;v.an=1;if(art==='pfuetze')(D.pfuetzen||(D.pfuetzen=[])).push({x,z,r:r*.95,hi:hiKey(art,x,z)});if(!/unkraut|distel|pfuetze/.test(art))D.dirtC.push({x,z,r:Math.min(3,r+1.1),amt:.55});
-   if(art==='stammgross')for(const q of[-2,0,2])hiBlock(D,x+q,z+q*-.42,.5,hiKey(art,x,z));else if(!/unkraut|distel|pfuetze|tor|zaun|leine/.test(art))hiBlock(D,x,z,Math.min(1.7,r*.7),hiKey(art,x,z))}
+   if(art==='stammgross')for(const q of[-2,0,2])hiBlock(D,x+q,z+q*-.42,.5,hiKey(art,x,z));else if(!/unkraut|distel|pfuetze|tor|zaun|leine/.test(art))hiBlock(D,x,z,Math.min(1.7,r*.7),hiKey(art,x,z))
+   // vor dem Schuppen liegen Bretter und Pfannen: auch da geht niemand hindurch
+   if(art==='schuppen'&&x<30)for(const[u,w,q]of[[.3,2.35,.35],[-.3,2.5,.35],[.9,2.4,.4],[1.35,2.8,.35],[1.6,2.1,.75],[3.1,1.2,.6],[-1.2,2.5,.55]])hiBlock(D,x+u*Math.cos(.6)-w*Math.sin(.6),z+u*Math.sin(.6)+w*Math.cos(.6),q,hiKey(art,x,z))}
   jahr(D,b=>{b.sp=1;for(const v of VERFALL)if(v.an)hi(b,v[0],v[1],v[2],v[3],v[4],v[5])})}
  const hiBlock=(D,x,z,r,id)=>D.blk.push({t:1,x,z,r,hi:id});
  const SEEN=[[21.5,20.5,3],[33.5,10,4.6],[-15,13,2.3],[13.4,29,2],[46,25,4],[2.6,8.6,1.5]];
@@ -1999,7 +2003,7 @@ diffuseColor.rgb*=col;`);
    /* neuer Rahmen aus doppelten Bohlen mit Eckpfosten und Winkeln */const bohle=(w,d,x,z)=>{B.box(w,.19,d,C.wd,x,0,z,0,N,.025);B.box(w,.18,d,C.wd,x,.195,z,0,N2,.025)};bohle(4.36,.15,0,-2.13);bohle(.15,4.1,-2.13,0);bohle(.15,4.1,2.13,0);bohle(1.7,.15,-1.3,2.13);for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){B.box(.21,.52,.21,C.wd2,a*2.13,0,b*2.13,0,[1.35,1.12,.85],.04);for(const y of[.1,.29]){B.orb(.024,C.dk,a*2.13-a*.24,y,b*2.215,1,1,.5,1.6,6);B.orb(.024,C.dk,a*2.215,y,b*2.13-b*.24,.5,1,1,1.6,6)}}
    /* letzte Bohle auf zwei kleinen Böcken, Hammer, Säge und Nägel */B.sub(.75,0,3.05,.06,b=>{for(const x of[-.75,.75]){for(const q of[-1,1])b.boxC(.07,.5,.07,C.wd2,x,.2,q*.17,q*-.42,0,0,[1.25,1.05,.8],.01);b.boxC(.09,.08,.5,C.wd2,x,.4,0,0,0,0,[1.25,1.05,.8],.01)}b.boxC(2.45,.09,.36,C.wd,0,.49,0,0,0,0,N,.02);b.cylC(.022,.022,.4,C.wd,.35,.56,.03,0,.5,Math.PI/2,7,[1.3,.95,.6]);b.boxC(.08,.08,.2,C.sl,.17,.57,.13,0,.5,0,[1.3,1.3,1.35],.015);b.boxC(.5,.012,.13,C.sl,-.5,.545,0,0,.25,0,[2,2,2.05]);b.boxC(.15,.03,.15,C.wd,-.8,.55,.07,0,.25,0,[1.3,.9,.55],.02);for(let i=0;i<5;i++)b.orb(.014,C.dk,.72+(i%3)*.05,.545,-.06+(i>>1)*.05,1,1,1,1.6,5)});
    /* Schnur dort, wo die Bohle noch fehlt */pflock(B,-.3,2.28,.62);pflock(B,2.3,2.4,.62);wimpelSeil(B,-.3,2.28,2.3,2.4,.52,0);
-   /* Schubkarre mit Erde, Eimer, Saatsäckchen */B.sub(3.0,0,-.35,-1.9,b=>{b.g(new THREE.TorusGeometry(.19,.055,8,18),C.dk,0,.22,.78,0,Math.PI/2,0,1,1,1,.8);b.cylC(.05,.05,.12,C.sl,0,.22,.78,0,0,Math.PI/2,8,1.3);for(const q of[-1,1]){b.boxC(.06,.06,1.75,C.wd,q*.25,.36,-.05,-.1,q*.09,0,N2,.015);b.boxC(.05,.4,.05,C.wd2,q*.27,.18,-.42,0,0,0,[1.2,1,.8],.01)}b.boxC(.62,.05,.78,C.gn,0,.44,.08,-.1,0,0,[.9,1.2,.95],.02);for(const q of[-1,1])b.boxC(.05,.28,.84,C.gn,q*.34,.57,.08,-.1,0,q*-.28,[.9,1.2,.95],.02);b.boxC(.7,.28,.05,C.gn,0,.62,.52,.35,0,0,[.9,1.2,.95],.02);b.boxC(.66,.26,.05,C.gn,0,.53,-.33,-.25,0,0,[.9,1.2,.95],.02);b.blob(.32,C.so,0,.58,.08,1,.62,1.2,so,.15,3,2)});
+   /* Schubkarre mit Erde, Eimer, Saatsäckchen */B.sub(3.0,0,-1.45,-1.9,b=>{b.g(new THREE.TorusGeometry(.19,.055,8,18),C.dk,0,.22,.78,0,Math.PI/2,0,1,1,1,.8);b.cylC(.05,.05,.12,C.sl,0,.22,.78,0,0,Math.PI/2,8,1.3);for(const q of[-1,1]){b.boxC(.06,.06,1.75,C.wd,q*.25,.36,-.05,-.1,q*.09,0,N2,.015);b.boxC(.05,.4,.05,C.wd2,q*.27,.18,-.42,0,0,0,[1.2,1,.8],.01)}b.boxC(.62,.05,.78,C.gn,0,.44,.08,-.1,0,0,[.9,1.2,.95],.02);for(const q of[-1,1])b.boxC(.05,.28,.84,C.gn,q*.34,.57,.08,-.1,0,q*-.28,[.9,1.2,.95],.02);b.boxC(.7,.28,.05,C.gn,0,.62,.52,.35,0,0,[.9,1.2,.95],.02);b.boxC(.66,.26,.05,C.gn,0,.53,-.33,-.25,0,0,[.9,1.2,.95],.02);b.blob(.32,C.so,0,.58,.08,1,.62,1.2,so,.15,3,2)});
    B.sub(-2.75,0,1.5,.4,b=>{b.cyl(.2,.155,.3,C.sl,0,0,0,16,[1.6,1.65,1.7]);b.cyl(.205,.2,.03,C.sl,0,.29,0,16,[1.9,1.9,1.95]);b.cyl(.175,.175,.02,C.gl,0,.27,0,14,1)});for(const[x,z,k,t]of[[-2.8,.75,1,[1.1,.95,.68]],[-2.95,.35,.85,[1.05,.9,.62]]]){B.blob(.2*k,C.st,x,.17*k,z,1,1.05,.85,t,.08,x*9|0,2);B.cylC(.05*k,.09*k,.1*k,C.st,x,.4*k,z,.1,0,.1,8,t);B.g(new THREE.TorusGeometry(.055*k,.016,5,10),C.rd,x,.37*k,z,Math.PI/2,0,0,1,1,1,1)}}};
  // Hütte links neben dem Kotten; der Holzstapel rückt dafür an die Scheune
  const HU={id:'hundehuette',x:-12.9,z:-11.5,r:.1,frei:3.2},BRU={id:'brunnen',x:-13.5,z:-6.5,r:0,n:0,m:[],S:BRUNNEN,w:2.9,h:3.5,d:2.6,dz:0,ring:1.7,frei:2.4},BEE={id:'beet',x:6.4,z:-2.9,r:0,n:0,m:[],S:BEET,w:4.8,h:1.2,d:4.8,dz:0,ring:3.1,frei:3.4},BAUT=[BRU,BEE],ORTE=[HU,...BAUT];   // ORTE: hier darf nichts anderes stehen; BAUT: nur auf dem verlassenen Hof und im Testhof
@@ -2286,7 +2290,9 @@ diffuseColor.rgb*=col;`);
  function dims0(o){if(isFixed(o))return[o.w,o.d];const fp=DEF_FP[o.key]||DEF_FP[o.type]||[2,2],odd=((o.rot|0)%2)===1,w=o.w||(odd?fp[1]:fp[0]),d=o.d||(odd?fp[0]:fp[1]);return odd?[d,w]:[w,d]}
  const hashId=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
  const typeKey=o=>o.key||(o.type+(o.crop?':'+o.crop:''));
- function geoState(o){const st=o.state||'ok';return st==='ruine'?'ruine':st==='bau'&&EIGEN[o.type]?'bau':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
+ // Repariert wird das alte Gebäude: Es bleibt unter dem Gerüst stehen (Bastian, 27.12.2026: Bauanimation; vorher war es weg und man sah nur Balken auf der Wiese)
+ function repariert(o){return(o.state||'ok')==='bau'&&!!o.ruin&&!NOCLIP[o.type]&&!EIGEN[o.type]}
+ function geoState(o){const st=o.state||'ok';return st==='ruine'||repariert(o)?'ruine':st==='bau'&&EIGEN[o.type]?'bau':st==='bau'&&NOCLIP[o.type]?'ruine':'ok'}
  let STPLUS=0;   // 1 = so tun, als wäre die nächste Stufe schon fertig (Gerüst misst beide Stufen)
  function starsOf(o){try{const v=GAME.view(o.id);return((v&&v.stars)||1)+STPLUS}catch(e){return 1+STPLUS}}
  const istTot=o=>{try{const v=GAME.view(o.id);return!!(v&&v.tot&&!v.alt)}catch(e){return false}};const altOf=o=>{try{const v=GAME.view(o.id);return v&&v.alt||0}catch(e){return 0}};   // Obstbaum, den der Blitz getroffen hat
@@ -2351,14 +2357,34 @@ diffuseColor.rgb*=col;`);
   const H=[da,N&&N.X.fx.pen&&N.X.fx.pen.house].filter(Boolean),F=H.length?{x0:Math.min(...H.map(h=>h.x-h.w/2))-1.4,x1:Math.max(...H.map(h=>h.x+h.w/2))+1.4,z0:Math.min(...H.map(h=>h.z-h.d/2))-1.2,z1:Math.max(...H.map(h=>h.z+h.d/2))+1.5}:{x0:-9.5,x1:9.5,z0:-7.5,z1:7.5};
   const V=vermessen(gs(R.e),F),ziel=up?S+1:1;let roh=null;if(N){yield;const V1=vermessen(gs(N),F);yield;roh=rohbau(B,V,V1);V.plus(V1);yield}
   // Neubau: das ganze Balkenwerk steht schon auf der Bodenplatte
-  if(!up)rohbau(B,vermessen([],F),V);
+  if(repariert(o)){N=acquire({...o,state:'ok'});V.plus(vermessen(gs(N),F));V.film=o.film}else if(!up)rohbau(B,vermessen([],F),V);
   if(o.type==='haus'){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),x=HU.x-o.x,z=HU.z-o.z,u=x*c+z*n,v=-x*n+z*c;V.sperr=[[u-1.95,u+1.85,v-1.75,v+3.1]]}
+  // Kein Holz und kein Pfosten in Pfützen oder Feldern nebenan (Bastian, 27.12.2026: „Bauanimation … viele bugs“)
+  if((o.area||'hof')==='hof'){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),zu=(X,Z,w,d)=>{const x=X-o.x,z=Z-o.z,u=x*c+z*n,v=-x*n+z*c,q=Math.abs(n)>.5,a=q?d:w,b=q?w:d;if(Math.hypot(u,v)<13)(V.sperr||(V.sperr=[])).push([u-a,u+a,v-b,v+b])};
+   for(const p of A.hof.pfuetzen||[])if(!p.weg)zu(p.x,p.z,p.r+.12,p.r*.72+.12);for(const q of objList())if((q.type==='feld'||q.type==='beet')&&q.id!==o.id&&(q.area||'hof')==='hof')zu(q.x,q.z,(q.w||4)/2+.15,(q.d||4)/2+.15)}
   massGeruest(B,V,{vorn:o.type==='stand'?2:0,dach:up?1:0,lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
   if(up&&da&&N){yield;gehegeBau(B,R,N,o,F,ziel)}
   if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
    const E=V.mass(1.15,12);let b=null;for(let x=E.x0+.4;x<E.x1-.4;x+=.12)for(let z=E.z0+.4;z<E.z1-.4;z+=.12){const t=V.top(x,z)-Math.abs(x-(E.x0+E.x1)/2)*.02-Math.abs(z-E.z1)*.45;if(!b||t>b[1])b=[x,t,z]}const h=roh&&roh.hoch;if(h)b=[h[0],h[1],h[2]];if(b)richtkranz(B,b[0],h?h[1]+.1:V.top(b[0],b[2]),b[2],da||o.type==='brett'||o.type==='stand'?.7:1.35)}
   }finally{release(N)}}
  function geruestFuer(B,R,o){const g=geruestSchritte(B,R,o);while(!g.next().done);}
+ /* Umbau: altes und neues Gebäude zugleich, an einer Höhe geschnitten. schnitt(M,T,h,x): Unten ist schon neu, darüber noch alt; links von x (Weltkoordinate) ist auch das Dach neu */
+ const umMat=()=>[0,1].map(i=>{const m=mkMat('world',{noGlow:1,det:1});m.clippingPlanes=[0,1].map(()=>new THREE.Plane(new THREE.Vector3(0,1,0),0));m.clipIntersection=i===1;m.clipShadows=true;return m});
+ const umTeil=(e,m)=>['B','T','K','P'].filter(k=>e.G[k]).map(k=>{const q=new THREE.Mesh(e.G[k],k==='P'?W.mats.plant:m);q.castShadow=k!=='P';q.receiveShadow=true;q.userData.k=k;q.raycast=()=>{};return q});
+ function schnitt(M,alt,neu,h,x){for(const q of neu)q.visible=h>0;for(const q of alt)q.visible=h<90&&(q.userData.k!=='P'||h<=0);const a=M[0].clippingPlanes,n=M[1].clippingPlanes;
+  a[0].normal.set(0,1,0);a[0].constant=-h;a[1].normal.set(1,0,0);a[1].constant=x==null?999:-x;n[0].normal.set(0,-1,0);n[0].constant=h;n[1].normal.set(-1,0,0);n[1].constant=x==null?-999:x;W.shDirty=true}
+ // Im Spiel geht die Reparatur in drei Schritten voran, jeder in einer kleinen Staubwolke: untere Bretter, ganze Wand, linke Dachhälfte. Ganz fertig wird es wie immer in der großen Wolke
+ const umStufe=p=>p>.7?3:p>.42?2:p>.14?1:0;
+ function umZeig(R){const H=R.um.e.X.h||3,n=R.um.n;schnitt(R.um.M,R.um.alt,R.um.neu,[0,.27*H,.5*H,.5*H][n],n>2?R.o.x:null)}
+ function umWeg(R){if(!R.um)return;for(const m of R.um.M)m.dispose();release(R.um.e);R.um=null}
+ /* Für den Film „Zusammen bauen“: Gerüst, altes und neues Gebäude als einzelne Teile am echten Ort. zeig(n) schneidet: Unten ist schon neu, darüber noch alt.
+    n = [Höhe, bis zu der die Wände neu sind, Dach neu links von x (oder null)] · null = nur das Gerüst weg und das echte Gebäude wieder da */
+ function baubild(id){const R=REC[id];if(!R)return null;const o=R.o,E=[acquire({...o,state:'ruine'}),acquire({...o,state:'ok'})],G=new THREE.Group(),B=new Bd(),weg=[];geruestFuer(B,{e:E[0],fx:R.fx},{...o,state:'bau',ruin:true,film:1});
+  const M=umMat(),T=E.map((e,i)=>umTeil(e,M[i])),TG=T.map(t=>{const g=new THREE.Group();g.add(...t);G.add(g);return g});weg.push(...M);
+  const gg=B.geo(),ger=new THREE.Mesh(gg,W.mats.world);ger.castShadow=ger.receiveShadow=true;G.add(ger);weg.push(gg);G.position.copy(R.grp.position);G.rotation.copy(R.grp.rotation);G.traverse(m=>{m.raycast=()=>{}});A[o.area].grp.add(G);const war=R.hidden;
+  const echt=h=>{if(R.hidden===h)return;R.hidden=h;R.grp.visible=!h;markTile(R);rebuildBatches();W.shDirty=true};
+  return{G,ger,alt:TG[0],neu:TG[1],zeig(h,x,ohne){echt(true);G.visible=true;ger.visible=!ohne;schnitt(M,T[0],T[1],h,x)},
+   aus(){G.visible=false;echt(war)},weg(){G.removeFromParent();for(const q of weg)q.dispose();E.forEach(release);echt(war)}}}
  const bauSteg=(B,o)=>{const br=o.type==='bruecke';if(br){bauWasser(B,-2.6,2.6,1.2,[.2,.02,2.7]);baustoff(B,2.6,2.6,1,1)}else{bauWasser(B,-1.7,1.2,.75,starsOf(o)>=4?null:[-.75,.02,2.15])   /* ab Stufe 4 liegt dort das Ruderboot */;baustoff(B,.9,1.5,1,1)}};
  const imAusbau=o=>{if((o.state||'ok')!=='ok')return false;try{const v=GAME.view(o.id);return!!(v&&v.upgrading)}catch(e){return false}};
  function hinDazu(R,o){if(R.hinBau&&R.fx.pen&&R.fx.pen.hin){const t=angOf(o),c=Math.cos(t),n=Math.sin(t);R.fx.pen={...R.fx.pen,hin:R.fx.pen.hin.concat(R.hinBau.map(q=>[o.x+q[0]*c+q[1]*n,o.z-q[0]*n+q[1]*c,q[2]]))}}}
@@ -2374,14 +2400,15 @@ diffuseColor.rgb*=col;`);
   if(!bau&&!up){if(R.gw){R.gw.g.return();R.gw=null}if(R.scaf){R.scaf.dispose();R.scaf=null}R.hinBau=null}
   if(R.mB){for(const m of R.mB)R.grp.remove(m);R.mB=null}
   if(R.bG){R.bG.dispose();R.bG=null}
-  if(bau&&!NOCLIP[o.type]){if(!R.clip){R.clip=mkClipMat();R.prog=0;R.clip.clippingPlanes[0].constant=.15}
+  if(bau&&!NOCLIP[o.type]&&!repariert(o)){if(!R.clip){R.clip=mkClipMat();R.prog=0;R.clip.clippingPlanes[0].constant=.15}
    // alle Teile des Rohbaus zu EINER Geometrie (ein Draw Call je Baustelle)
    const gs=[];for(const k of['B','T','K','P']){const g=R.e.G[k];if(g)gs.push(g)}let mg=null;
    if(gs.length>1){const nm=Object.keys(gs[0].attributes);const ok=gs.every(g=>{const n=Object.keys(g.attributes);return n.length===nm.length&&nm.every(a=>g.attributes[a])&&!!g.index===!!gs[0].index});
     if(ok)try{mg=mergeGeometries(gs.map(mitAG))}catch(e){mg=null}}
    R.mB=[];if(mg){R.bG=mg;const m=new THREE.Mesh(mg,R.clip);m.castShadow=true;m.receiveShadow=true;R.grp.add(m);R.mB.push(m)}
    else for(const g of gs){const m=new THREE.Mesh(g,R.clip);m.castShadow=true;m.receiveShadow=true;R.grp.add(m);R.mB.push(m)}}
-  else if(R.clip){R.clip.dispose();R.clip=null}
+  else{if(R.clip){R.clip.dispose();R.clip=null}
+   if(repariert(o)&&(R.scaf||o.type==='brett')){if(!R.um){R.um={M:umMat(),e:acquire({...o,state:'ok'}),n:0};let v=null;try{v=GAME.view(o.id)}catch(e){}R.um.n=umStufe(v&&v.progress)}R.um.alt=umTeil(R.e,R.um.M[0]);R.um.neu=umTeil(R.um.e,R.um.M[1]);R.mB=[...R.um.alt,...R.um.neu];R.grp.add(...R.mB);umZeig(R)}else umWeg(R)}
   R.st=st;R.grp.position.set(o.x,0,o.z);R.grp.rotation.y=angOf(o);R.grp.updateMatrixWorld(true);R.grp.visible=!R.hidden;
   R.fx=fxWorld(R.e.X.fx,o.x,o.z,angOf(o),st==='ok');if(up)hinDazu(R,o);markTile(R);if(o.type==='haus'&&o.area==='hof')tuerBau(o)}
  const BATCH={},dirtyT=new Set();
@@ -2395,7 +2422,7 @@ diffuseColor.rgb*=col;`);
    BATCH[tk]=out}dirtyT.clear()}
  function makeRec(o){const R={id:o.id,o,area:o.area,grp:new THREE.Group(),tileKey:null,e:null,mB:null,bG:null,st:null,hidden:false,clip:null,scaf:null,prog:0,progT:0,fx:null,sig:''};
   R.grp.name='obj-'+o.id;A[o.area].grp.add(R.grp);REC[o.id]=R;return R}
- function removeRec(R){A[R.area].grp.remove(R.grp);if(R.tileKey)dirtyT.add(R.tileKey);release(R.e);if(R.gw)R.gw.g.return();if(R.scaf)R.scaf.dispose();if(R.bG)R.bG.dispose();if(R.clip)R.clip.dispose();delete REC[R.id];delete ANCH[R.id]}
+ function removeRec(R){A[R.area].grp.remove(R.grp);if(R.tileKey)dirtyT.add(R.tileKey);release(R.e);umWeg(R);if(R.gw)R.gw.g.return();if(R.scaf)R.scaf.dispose();if(R.bG)R.bG.dispose();if(R.clip)R.clip.dispose();delete REC[R.id];delete ANCH[R.id]}
  let objCheckT=0;
  function syncObjects(force){const list=objList(),seen=new Set();let changed=!!force;
   for(const o of list){seen.add(o.id);OBJ_BY[o.id]=o;if(STATIC_T[o.type]&&isFixed(o)||BAUT.some(T=>T.id===o.id))continue;if(!A[o.area])continue;
@@ -2404,6 +2431,7 @@ diffuseColor.rgb*=col;`);
   for(const id in REC)if(!seen.has(id)){removeRec(REC[id]);changed=true}
   for(const id in OBJ_BY)if(!seen.has(id)){delete OBJ_BY[id];delete ANCH[id]}
   if(dirtyT.size)rebuildBatches();bauStand(true);
+  for(const id in REC){const R=REC[id];if(!R.um)continue;let v=null;try{v=GAME.view(id)}catch(e){}const n=umStufe(v&&v.progress);if(n>R.um.n){R.um.n=n;umZeig(R);if(!R.hidden&&W.area===R.area&&CHARS.staub){const o=R.o,w=(o.w||4)/2,d=(o.d||4)/2,y=[0,.5,1.5,2.3][n];for(let i=0;i<5;i++)CHARS.staub(o.x+(i/2-1)*w*(n>2?.5:.9)-(n>2?w*.5:0),o.z+d+.15,.5,4,'saege',y)}}}
   if(changed){if(A.hof.fest&&(WILD||HNR.length))bauRaum();rebuildHits();stampBlocked();for(const a of AREAS)composeMask(a);rebuildLights();for(const a of AREAS)if(A[a].tuftPts){grasPruefen(a);buildTufts(a)}belegen();dynDirty=true;W.shDirty=true;W.objVer=(W.objVer|0)+1}
   return changed}
  // Frisch Gepflanztes wächst gleitend; Gebäude bleiben beim Gerüst (23.12.2026)
@@ -3195,7 +3223,9 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   for(const s of STEGS[a])raus(s.x0,s.x1,s.z0,s.z1);for(const q of LAYOUT.bridges||[])if(q.area===a){const w=Math.abs(Math.sin(q.rot||0))>.5;raus(q.x-(w?q.len:q.w)/2,q.x+(w?q.len:q.w)/2,q.z-(w?q.w:q.len)/2,q.z+(w?q.w:q.len)/2)}
   for(const o of objList())if(o.area===a&&o.stand)raus(o.stand[0]-.45,o.stand[0]+.45,o.stand[1]-.45,o.stand[1]+.45);for(const s of Object.values(LAYOUT.spots)){if(s.area!==a)continue;for(const[x,z]of s.plaetze||[[s.x,s.z]])raus(x-.45,x+.45,z-.45,z+.45)}
   for(let i=0;i<n.length;i++)if(n[i]>1)g[i]=1}
- function belegen(){stampBlocked();for(const a of AREAS){festSperren(a);const R=RA[a];if(!R)continue;let h=7;for(let i=0;i<R.g.length;i++)h=Math.imul(h,31)+R.g[i]|0;if(R.gh!==h){R.gh=h;CORE.emit('gehweg',{area:a})}}}
+ // Pfützen sind ein Hindernis, so breit wie das Wasser (Bastian, 27.12.2026: „eine pfütze ist auch ein hindernis“). Ist sie weggewischt, ist der Weg wieder frei
+ const pfSperren=a=>{const R=RA[a];if(R)for(const p of A[a].pfuetzen||[]){if(p.weg)continue;const u=p.r+.15,v=p.r*.72+.15,{g,nx,nz,b}=R;for(let j=Math.max(0,Math.floor((p.z-v-b[2])/RS));j<=Math.min(nz-1,Math.floor((p.z+v-b[2])/RS));j++)for(let i=Math.max(0,Math.floor((p.x-u-b[0])/RS));i<=Math.min(nx-1,Math.floor((p.x+u-b[0])/RS));i++){const x=(b[0]+(i+.5)*RS-p.x)/u,z=(b[2]+(j+.5)*RS-p.z)/v;if(x*x+z*z<1)g[j*nx+i]=1}}};
+ function belegen(){stampBlocked();for(const a of AREAS){festSperren(a);pfSperren(a);const R=RA[a];if(!R)continue;let h=7;for(let i=0;i<R.g.length;i++)h=Math.imul(h,31)+R.g[i]|0;if(R.gh!==h){R.gh=h;CORE.emit('gehweg',{area:a})}}}
  function isBlocked(area,x,z){const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
  const STEGS={hof:[],wald:[],dorf:[]};
  /* FLUGHÖHEN für die Schmetterlinge: 50-cm-Raster mit der Oberkante von allem Festen (aus festRaster, dazu Baumkronen, Büsche und Pflanzen auf den Beeten).
@@ -3238,8 +3268,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function stufeAuf(i){const[l,p]=LEITER[i],pr=Math.min(devicePixelRatio||1,p);if(Q.lvl!==l){Q.lvl=l;applyQuality()}Q.pr=pr;W.renderer.setPixelRatio(pr);resize();Q.low=0;Q.grace=performance.now()+2500}
  function tiefer(n){const d=devicePixelRatio||1,k=stufeJetzt();let i=k;while(n>0&&i<LEITER.length-1){i++;if(LEITER[i][0]!==Q.lvl||Math.min(d,LEITER[i][1])<Q.pr-.01||i>k+1)n--}return i}
  function perf(now){Q.frames++;if(!Q.t0)Q.t0=now;if(now-Q.t0<1000)return;Q.fps=Q.frames*1000/(now-Q.t0);Q.frames=0;Q.t0=now;
-  // Mitten im Film wird die Grafikstufe nie gewechselt (das ruckelt und das Licht springt), nur die Auflösung darf sanft sinken
-  if(W.filmBild){if(Q.pick==='auto'&&!document.hidden&&now>Q.grace&&Q.fps<34&&Q.pr>1){if(++Q.low>=3){Q.low=0;Q.pr=Math.max(1,Q.pr*.85);W.renderer.setPixelRatio(Q.pr);resize();Q.grace=now+2500}}else Q.low=0;return}
+  // Mitten im Film wird die Grafikstufe nie gewechselt (das ruckelt und das Licht springt). Auch die Auflösung bleibt: Sie sank hier bis auf die Hälfte, dann war Heinz’ Hof ganz verschwommen (Bastian, 27.12.2026: „sieht sehr unscharf aus“, „ich will keine Grafik schlechter machen“)
+  if(W.filmBild){Q.low=0;Q.grace=now+4000;return}
   if(Q.pick!=='auto'||document.hidden||now<Q.grace||Q.idle&&Q.fps>25)return;
   // Nur wenn das Gerät selbst auf etwa 30 Bilder begrenzt (Stromsparmodus) und Absenken nichts bringt: zurück auf scharf und so lassen
   if(Q.vor){const v=Q.vor;Q.vor=null;if(v.fps>26&&v.fps<33&&Q.fps<v.fps*1.12){Q.fest=true;stufeAuf(v.k);return}}
@@ -3322,7 +3352,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function camHeim(){camAngle();CAM.td=CAM.def;const p=typeof CHARS!=='undefined'&&CHARS.ort&&CHARS.ort();if(p)focus(p[0],p[1])}
  function camFree(on){if(on===undefined)return ANG.free;ANG.free=!!on;try{localStorage.setItem('hof2-kamfrei',on?'1':'0')}catch(e){}if(!on)camAngle();return ANG.free}
  // Dreiecke eines Gebäudes in Weltlage, für Hammer und Zimmerleute: [Geometrie, Lage]; mit = auch das Gerüst
- const teile=(id,mit)=>{const R=REC[id],L=[];if(R&&R.e&&R.grp){R.grp.updateMatrixWorld(true);for(const k in R.e.G)if(R.e.G[k])L.push([R.e.G[k],R.grp.matrixWorld]);if(mit&&R.scaf)L.push([R.scaf,R.grp.matrixWorld])}else W.scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.name.startsWith(id)&&m.visible)L.push([m.geometry,m.matrixWorld])});return L};
+ const teile=(id,mit)=>{const R=REC[id],L=[];if(R&&R.e&&R.grp){R.grp.updateMatrixWorld(true);const E=(R.um||R).e;/* bei der Reparatur zählt das neue Gebäude, nicht Efeu und Trümmer am alten */for(const k in E.G)if(E.G[k])L.push([E.G[k],R.grp.matrixWorld]);if(mit&&R.scaf)L.push([R.scaf,R.grp.matrixWorld])}else W.scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.name.startsWith(id)&&m.visible)L.push([m.geometry,m.matrixWorld])});return L};
  // Gebäude, an denen gerade ein fertiges Gerüst steht
  /* Oberkante von Gebäude samt Gerüst, für das Ausbau-Schild */
  const oben=id=>{const R=REC[id];if(!R)return null;let h=+R.e.X.h||0;const g=R.scaf;if(g){if(!g.boundingBox)g.computeBoundingBox();h=Math.max(h,g.boundingBox.max.y)}return h||null};
@@ -3330,6 +3360,6 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Wo liegt an dieser Baustelle Holz bereit? Dort heben die Zimmerleute ihre Bretter auf
  const lagerBei=id=>{const R=REC[id];if(!R||!R.lager)return[];const o=R.o,t=angOf(o),c=Math.cos(t),n=Math.sin(t);return R.lager.map(q=>({x:o.x+q[0]*c+q[1]*n,z:o.z-q[0]*n+q[1]*c,w:Math.abs(c)*q[2]+Math.abs(n)*q[3],d:Math.abs(n)*q[2]+Math.abs(c)*q[3]}))};
  const pfuetzeBei=(a,x,z,r=.3)=>(A[a].pfuetzen||[]).some(p=>!p.weg&&Math.hypot(x-p.x,z-p.z)<p.r+r);
- return Object.assign(W,{malen,nass,wegNeu,lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{malen,baubild,nass,wegNeu,lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   tuerStell,tuerOrt,schaustuecke,clipMat:mkClipMat,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,vorab,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects,JZ,jahrDa}})})();

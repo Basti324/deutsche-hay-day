@@ -425,7 +425,7 @@ const GAME=(()=>{
   reqs.push({label:R.taler+' Taler',done:S.coins>=R.taler});reqs.push({label:'Energie '+R.energy,done:S.energy>=R.energy});
   const c=repairCheck(o,true);return{lv:R.lv,cost:R.taler,items:Object.assign({},R.items),energy:R.energy,time:R.time,xp:R.xp,reqs,can:c.ok&&o.state==='ruine',why:c.ok?null:(c.why||c.msg)}}
  function repairStart(o){const R=REP(o),s=S.obj[o.id],t=now();s.st='bau';s.bs=t;s.be=t+R.time*1000;syncState(o);count('reparatur',1);
-  toast(`${title(o)}: Die Reparatur läuft – fertig in ${fmt(R.time)}.`);refresh(o.id,false);markDirty();save()}
+  if(!(S.tut&&!ADMIN&&o.id==='haus'))toast(`${title(o)}: Die Reparatur läuft – fertig in ${fmt(R.time)}.`);refresh(o.id,false);markDirty();save()}
  let sofort=null;const bauFertig=id=>{const s=S&&S.obj[id];if(!s||s.st!=='bau')return;sofort=id;s.be=now()-1;try{repairTick(now())}finally{sofort=null}};   // der Film „Zusammen bauen“ macht den Kotten fertig
  // Kurz bevor etwas fertig wird, steigt schon der Staub auf; erst darin verschwindet das Gerüst
  const staubt=o=>(o.w||0)>=2&&typeof LIFE!=='undefined'&&LIFE.staubVor?LIFE.staubVor(o,()=>repairTick(now())):false;
@@ -669,7 +669,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(o&&j.anim==='bauen'){const P=CHARS.hammerPlatz(o);if(P){x=P.x;z=P.z;if(P.sprung){if(!CHARS.zuFuss())CHARS.plopp(x,z,o.x,o.z);else spr=P}}}
   const TU=typeof TUN==='undefined'?null:TUN,tn=TU&&o&&j.kind==='tier'?TU.plan(o,j):TU&&o&&(j.kind==='backen'||j.kind==='holen')?TU.back(o,j):TU&&o?j.kind==='fuettern'?TU.plan(o,j):j.kind==='mahlen'||j.kind==='saecke'?FUTTER.back(o,j):j.kind==='koedern'?FISCHEREI.back(o,j):j.kind==='teich'?TEICH.back(o,j):j.kind==='rast'?RAST.back(o,j):j.kind==='wmahlen'||j.kind==='wsaecke'?MUEHLE.back(o,j):null:null;if(tn)[x,z]=tn;   // ins Gehege hinein (tun.js)
   // Einführung: Ab der Scheune bauen Kalle und Benno. Die Figur gibt nur den Auftrag und hämmert nicht selbst
-  const zimmer=S.tut&&!ADMIN&&j.anim==='bauen'&&o&&o.id!=='haus'&&o.id!=='beet';
+  const zimmer=S.tut&&!ADMIN&&j.anim==='bauen'&&o&&o.id!=='haus'&&o.id!=='beet',film=S.tut&&!ADMIN&&j.anim==='bauen'&&(j.id==='haus'||j.id==='beet');   // Kotten: Das gemeinsame Bauen zeigt der Film „Zusammen bauen“. Beet: Heinz hämmert von Anfang an mit, der neue Rahmen erscheint im Staub
   const ok=zimmer||await within(spr&&!tn?CHARS.hinSprung(spr,o.x,o.z):CHARS.avatarGo(area,x,z),90000);
   if(g!==gen||j.cancel)return;
   if(!npc&&!O(j.id))return;                                   // inzwischen entfernt
@@ -683,9 +683,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(j.kind==='reparieren'){const R=REP(o);V.t=R.taler;V.i={...R.items};S.coins-=R.taler;take(R.items);emit('coins');emit('inv')}
   if(j.kind==='saeen'&&j.taler){V.t=j.taler;S.coins-=j.taler;emit('coins')}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
-  const ab=j.kind==='faellen',a0=ab&&apos(),hz=zimmer?await sleep(700):await within(ab&&HZ?HZ.baum(o,GAME.view(o.id),j.anim==='saegen',j):CHARS.avatarDo(j.anim,j.sec,TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
+  const ab=j.kind==='faellen',a0=ab&&apos(),hz=zimmer?await sleep(700):film?await sleep(j.id==='beet'&&typeof LIFE!=='undefined'&&LIFE.staubVor&&LIFE.staubVor(o,()=>{})?520:150):await within(ab&&HZ?HZ.baum(o,GAME.view(o.id),j.anim==='saegen',j):CHARS.avatarDo(j.anim,j.sec,TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
   if(ab&&!(hz&&hz.ganz)&&!j.cancel&&g===gen&&typeof GEWITTER!=='undefined'){const dx=o.x-a0.x,dz=o.z-a0.z,d=Math.hypot(dx,dz)||1;await within(GEWITTER.umfallen(o,dx/d,dz/d),4000)}
-  if(j.anim==='bauen'&&!zimmer&&!(S.tut&&!ADMIN&&j.id==='beet')&&!j.cancel&&g===gen)await within(CHARS.hammerZurueck(),2500);
+  if(j.anim==='bauen'&&!zimmer&&!film&&!j.cancel&&g===gen)await within(CHARS.hammerZurueck(),2500);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);
   if(g!==gen)return;

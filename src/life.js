@@ -164,7 +164,8 @@ const LIFE=(()=>{
   // Schmetterlinge: flattern in Bögen, setzen sich zwischendurch kurz hin und klappen die Flügel langsam auf und zu
   const bOn=day&&!rain&&!windy&&!nebel&&t.season!=='winter',bN=t.season==='fruehling'?3:t.season==='sommer'?4:1;     // nur ein paar (Wunsch vom 23.12.), im Winter keine
   if(bOn){if((FRt-=dt)<0){FRt=1;FR=WORLD.flugRaster?WORLD.flugRaster(area):null}leut=CHARS.gruppen().filter(g=>g.visible).map(g=>g.position)}
-  bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN){hide(MB,i);hide(MB,i+1);return}
+  const fk=WORLD.filmt&&WORLD.filmt()?WORLD.camera.position:null;   // Im Film nie direkt vor der Kamera: Dort wäre ein Falter so groß wie eine Figur
+  bf.forEach((f,n)=>{const i=n*2;if(!bOn||n>=bN||fk&&Math.hypot(f.x-fk.x,f.y-fk.y,f.z-fk.z)<4.5){hide(MB,i);hide(MB,i+1);return}
    if(f.rest>0&&f.bl&&mensch(f.x,f.z)<1.1)f.rest=0;if(f.rest>0){f.rest-=dt;if(f.rest<=0)bfZiel(f,c);f.y+=((f.bl?f.bl[1]:f.y)+.05-f.y)*Math.min(1,dt*5);const fl=1.15+Math.sin(T*2.2+f.ph)*.35;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd);return}
    bfFlug(f,c,dt);
    const fl=.15+Math.abs(Math.sin(T*13+f.ph))*1.2;put(MB,i,f.x,f.y,f.z,f.h,fl,f.s,f.s,0xffffff,kd);put(MB,i+1,f.x,f.y,f.z,f.h,-fl,-f.s,f.s,0xffffff,kd)});

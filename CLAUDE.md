@@ -46,6 +46,8 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - Bauteile über die Klasse `Bd` (box, cyl, orb, blob, sub …), Farben `C.*` mal Tönung, Jahreszeit `SEA`. Ställe: `dKuehe, dSchweine, dHuehner, dTrueffel(Y,W,D,gz,Stufe)`, Scheune `barnSmall/bLager`, Hofladen `bStand`.
 - Feine Oberflächen (Holz, Ziegel, Putz, Stroh) entstehen im Shader `F_DET` aus dem Attribut `aG`; neue Teile über `Bd` bekommen es von selbst.
 - `Y.fx.pen` beschreibt den Laufbereich der Tiere, `hin` die Hindernisse `[x,z,Radius]`. Neue Gegenstände im Gehege dort eintragen, sonst laufen Tiere hindurch.
+- Pfützen (`pfSperren`) und herumliegende Bretter (`liegt`) sperren den Weg. Neue Trümmer mit `liegt` eintragen.
+- Reparatur (`repariert(o)` in world.js): altes und neues Gebäude stehen zugleich da und werden mit `schnitt` in drei Schritten getauscht (`umStufe`, `umZeig`). Filme nutzen dafür `WORLD.baubild(id)`. `V.sperr` hält Gerüst und Holz aus Pfützen und Feldern heraus.
 - Testhof: `?start=admin`, normal: `?start=normal`, erster Tag direkt nach dem Intro, immer von vorn: `?start=einfuehrung`, getrennte Spielstände `hof2-testhof` und `hof2-spielstand`. Spielstände bei Änderungen immer übernehmen (`fix()` in game.js).
 
 ## Veröffentlichen
