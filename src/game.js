@@ -297,7 +297,9 @@ const GAME=(()=>{
   // Vorher Bescheid sagen, eine Viertelstunde und noch einmal drei Minuten
   if(!quiet){let n=1e16;const L=new Set();for(const o of OBJS){const s=S.obj[o.id];if(o.type==='feld'&&o.crop&&!s.welk&&s.we&&s.we-t<9e5){n=Math.min(n,s.we);L.add(I(o.crop).name)}}
    if(L.size){const st=n-t<18e4?2:1,key=Math.round(n/6e5)*10+st;if(S.saisonW!==key){S.saisonW=key;markDirty();toast(`In ${fmt((n-t)/1000)} ist ${CORE.SEASON_NAME[CORE.seasonOf(CORE.time(n+6e4).dayIndex)]}. ${liste([...L])} vorher ernten, sonst geht alles ein.`)}}}}
- function prog(o,t){const s=S.obj[o.id];if(s.welk)return 0;if(s.tot||o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(1,Math.max(0,(t-s.t0)/growMs(o)))}
+ function prog(o,t){const s=S.obj[o.id];if(s.welk)return 0;if(s.tot||o.type==='feld'&&!o.crop)return 0;if(ruht(o,t))return 0;return Math.min(o.type==='feld'&&nochGruen()?.7:1,Math.max(0,(t-s.t0)/growMs(o)))}
+ // Der Weizen vom ersten Abend wird erst über Nacht reif, so sagt es deine Figur am Morgen
+ const nochGruen=()=>!!S.tut&&!ADMIN&&/^(abend|schlafen)$/.test((tutS()||{}).id);
  function leftS(o,t){const s=S.obj[o.id];if(ruht(o,t))return bisFruehling(t)+growMs(o)/1000;return Math.max(0,(s.t0+growMs(o)-t)/1000)}
  const maxSt=o=>{const u=TY(o).up;return u?u.length+1:0};
  const tierN=o=>(S.obj[o.id]&&S.obj[o.id].tiere)||0,tierPl=o=>Math.max(TY(o).cap[Math.min(S.obj[o.id].stars,TY(o).cap.length)-1],tierN(o));   // Tiere im Stall, Plätze im Stall
@@ -549,7 +551,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function unlock(lv){for(const o of OBJS){if(!o.movable&&!o.ruin&&(o.lv||1)===lv){if(TY(o).kind==='grow')S.obj[o.id].t0=0;refresh(o.id,false)}else if(REP(o)&&REP(o).lv===lv&&o.state==='ruine')refresh(o.id,false)}
   return levelNeu(lv).filter(x=>x.art!=='rep'||lv>1&&x.ruine).map(x=>NEUTXT[x.art](x))}
  function levelUp(lv){if(S.story.spaeter)S.story.spaeter=[];const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;gems();S.gems+=2;emit('gems');
-  const un=unlock(lv),zg=zeugLevel(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,energie:r.energie,...zg}});markDirty()}
+  const un=unlock(lv),zg=zeugLevel(lv);emit('coins');emit('energy');emit('levelup',{lv,unlocks:un,rewards:{taler:r.taler,diamant:2,energie:r.energie,...zg}});markDirty()}
 
  /* ---------- WARTESCHLANGE ---------- */
  function actionsOf(o){const T=TY(o),s=S.obj[o.id];
@@ -758,8 +760,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function meiTaler(r){let w=0,p=0;for(const k in r.items){const q=I(k).price,m=(q[0]+q[1])/2*r.items[k];w+=m;p+=m*MEI.taler[meiW(k)]}const f=(w?p/w:0)+MEI.taler[mei(OBJ.brett)];return f?Math.max(1,Math.round(r.coins*f)):0}
  function meiNeu(o){const s=o&&S.obj[o.id],m=mei(o);if(!m||(s.ms||0)>=m)return;s.ms=m;markDirty();emit('stern',{id:o.id,st:m,name:MEI.name[m],title:title(o)})}
  function meiInfo(o){const s=S.obj[o.id];if(!(ADMIN||PB)||!NUTZ[o.type]||o.state!=='ok')return null;const m=mei(o),n=nutzN(o,s),b=MEI.ab[m];return{st:m,n,ab:b||0,von:m?MEI.ab[m-1]:0,naechster:MEI.name[m+1]||null,name:MEI.name[m],tun:NUTZ[o.type],jetzt:m?[MEI.zeit[m],MEI.xp[m],MEI.taler[m]].map(v=>Math.round(v*100)):null,dann:m<3?[MEI.zeit[m+1],MEI.xp[m+1],MEI.taler[m+1]].map(v=>Math.round(v*100)):null}}
- function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;
-  if(DATA.ausbauNeu&&!s.up){const u=S.tut&&!ADMIN?{...T.up[s.stars-1],...DATA.tutAusbau}:T.up[s.stars-1],kt=kottenFuer(o,s.stars+1),kd=!kt||S.obj.haus.stars>=kt,reqs=kt?[{label:'Kotten auf Stufe '+kt,done:kd,ort:'haus'}]:ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=kt?kd:ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
+ function upInfo(o){const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;if(S.tut&&!ADMIN&&!s.up)return null;   // was „Ausbauen“ heißt, erklärt Kalle erst ganz am Schluss der Einführung
+  if(DATA.ausbauNeu&&!s.up){const u=T.up[s.stars-1],kt=kottenFuer(o,s.stars+1),kd=!kt||S.obj.haus.stars>=kt,reqs=kt?[{label:'Kotten auf Stufe '+kt,done:kd,ort:'haus'}]:ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=kt?kd:ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
    return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit,cost:u.taler,items:{...u.items},effect:u.eff,reqs,kosten:true,can:lv&&mat&&tal,
     why:!lv?(kt?'Erst den Kotten auf Stufe '+kt+' ausbauen':'Ab Level '+u.lv):!mat?'Dir fehlt noch Baustoff':!tal?`Dir fehlen ${u.taler-S.coins} Taler`:null}}
   if(s.up){const t=now();return{toStars:s.up,label:'Wird ausgebaut auf Stufe '+s.up,busy:true,left:Math.ceil(Math.max(0,s.ue-t)/1000),progress:CORE.clamp((t-s.ub)/(s.ue-s.ub),0,1),reqs:[],can:false,why:'Wird gerade ausgebaut',cost:0,items:{},effect:T.up[s.up-2].eff,time:(s.ue-s.ub)/1000}}const u=T.up[s.stars-1],reqs=[];
@@ -1250,7 +1252,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(PB){S.orders.forEach((r,i)=>{const f=DATA.orderFirst[i];if(f)S.orders[i]=makeOrder(S,i,f.from,{...f.items})});const h=S.npc.heinz;if(h&&!h.hearts){h.hearts=1;h.pts=0}emit('npcs')}
   if(S.nach)S.nach.t=0;S.visit={next:z+20*60000,cur:null};if(PB&&typeof HEINZ!=='undefined'&&HEINZ.haeng)HEINZ.haeng();markDirty();save();emit('tut',{ende:true});emit('story');emit('orders');for(const o of OBJS)refresh(o.id,false)}
  // Worauf der Pfeil zeigt: Objekt, Hindernis, 'kraut' (nächstes Büschel) oder ein Knopf unten ('dock:shop')
- function pfeil(){if(!S||sOpen||G.queue.some(j=>j.state==='work')||S.tut&&G.queue.length&&!/^k(raut|iesel)$/.test((tutS()||{}).pfeil))return null;const obj=t=>{const o=OBJ[t]||OBJS.find(o=>o.type===t&&o.area===((apos()||{}).area||'hof'))||OBJS.find(o=>o.type===t);return o?o.id:null};
+ function pfeil(){if(!S||sOpen||G.bett||G.queue.some(j=>j.state==='work')||S.tut&&G.queue.length&&!/^k(raut|iesel)$/.test((tutS()||{}).pfeil))return null;const obj=t=>{const o=OBJ[t]||OBJS.find(o=>o.type===t&&o.area===((apos()||{}).area||'hof'))||OBJS.find(o=>o.type===t);return o?o.id:null};
   if(S.tut){const st=tutS();if(!st||S.tut.p!=='tun'||!st.pfeil)return null;const ar=(apos()||{}).area||'hof',hz=st.pfeil==='holz'&&ar==='wald'&&OBJS.find(q=>q.type==='holz'&&prog(q,now())>=1),z=st.pfeil==='kraut'||st.pfeil==='kiesel'?st.pfeil:st.pfeil==='guck'?Object.keys(st.guck).find(k=>!(S.tut.gs||{})[k])||null:st.pfeil==='holz'?(ar==='wald'?hz?hz.id:null:'weg:hof-wald'):obj(st.pfeil),o=OBJ[z];if(!z||o&&(o.state==='bau'||S.obj[z]&&S.obj[z].up||o.type==='feld'&&o.crop&&prog(o,now())<1))return{ziel:null,ort:z,tut:true};return{ziel:z,ort:z,tut:true}}
   if(!S.wild||ADMIN||freierTag())return null;if(typeof BESUCH!=='undefined'&&BESUCH.ziel()){const ar=(apos()||{}).area||'hof';return{ziel:ar==='hof'?BESUCH.ziel():ar==='wald'?'weg:wald-hof':'weg:dorf-hof'}}const tk=S.story.task;if(!tk||tk.done)return null;const g=tk.goal,ar=(apos()||{}).area||'hof',nach=(a,z)=>ar===a?z:'weg:'+ar+'-'+a;let z=null;
   if(g.repaired){const o=OBJ[g.repaired],R=REP(o);if(!o||o.state!=='ruine')return null;const f=R&&R.items||{};

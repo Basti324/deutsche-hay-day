@@ -14,6 +14,17 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 2 · Fassung (94) · 27.12.2026 · ganze Einführung bis zum freien Tag
+Geprüft: alle 25 Punkte einzeln, Einführung in Stücken von vorn bis hinten gespielt, jeder Satz gelesen. Hände in „bau“ und „abend“ mit der Lupe, Glocke, Abklatschen und Schüsselübergabe von mehreren Seiten und von oben. Arbeiten nah: Unkraut, Säen, Ernten, Holz, Steine, Beet reparieren. Gegenprobe mit Afro (Abend, Glocke, Steine) und Schiebermütze (Bau) auf dem iPad quer 1100×760. Freier Tag: jedes Ding auf dem Hof und im Wald angetippt.
+Urteil: nicht zufrieden. 21 behoben, 4 halb (4, 8, 14, 17).
+Meine Funde: 1. Figur läuft im Wald durch die beladene Schubkarre (A) 2. Pfeil kommt nach „Schlafen gehen“ für rund 2 Sekunden wieder (A) 3. Schüssel abgeben: Gesicht und Haare stecken in Kalles Gesicht und Hut (A) 4. Dach der Glocke geht durch Heinz’ Stirn und Haare, beim Afro ganz durch (A) 5. Schiebermütze steckt am Werktisch und beim Abklatschen in Heinz’ Mütze (A) 6. Heinz nimmt die Axt mit, am freien Tag hackt man trotzdem mit einer (B) 7. Kotten auf Stufe 2: abends 40 Taler, morgens 220 (B) 8. Weizen abends schon golden, morgens „über Nacht reif“ (B) 9. Lohn „den rahm ich mir ein“, am nächsten Morgen ausgegeben (B) 10. Unkraut: Wurzelballen steckt in der Wange (B) 11. Körner beim Säen faustgroß, im Korb liegen Tomaten (B) 12. Holz: „+3“, bevor die Axt fertig ist, Ladung springt in die Karre (B) 13. Schatten ohne Besitzer neben der Hundehütte (B) 14. nach der Glocke steht die Figur hinter dem Glockendach (B) 15. helle Kugeln statt Späne beim Hämmern, schon vor dem Schlag (B) 16. „Ausbauen“ steht auf Karten, bevor Kalle es erklärt (B) · dazu Kleinigkeiten (C): Kalender zeigt am Freitag schon März, Topf mal da, mal weg, zweimal „So, …“, Wäsche von hinten unsichtbar, 15 Buchstaben auf dem Wegweiser sehr klein
+Noten: Aussehen 8, Bewegung 6, Logik 7, Führung 8, Detail 9.
+Nicht geprüft: Schläge beim Reparieren (Hammer lag außerhalb des Bildes), Scheune und Brunnen nur in der normalen Ansicht, Zaun, Tor und Schild nah, Handy am Ohr mit der Lupe, langsames Gehen bei den Rehen, lange Haare, Ton, echtes Gerät. Teile liefen aus gespeicherten Ständen, nicht in einem Zug.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Zur Fassung (93) · 27.12.2026 · keine eigene Runde, nur die Messung
 Geprüft: Ich wurde nicht gerufen. Es lief nur `test/arme.js` und meldete „0 Fehler“. Das wurde wie eine Prüfung behandelt, war aber keine. Nach Bastians Kommentaren habe ich Tisch, Abklatschen, Topf, Essen, Stein, Holz, Pflug und den zweiten Tag selbst nah angesehen.
 ### Danach von Bastian (24 Punkte)

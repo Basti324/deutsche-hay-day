@@ -21,7 +21,7 @@ const PROBE_STORY=ST=>{
    {statt:'k2_auftrag',task:T('Ernte noch einmal Weizen',{seit:{ernte:1}}),reward:{taler:10}}),
   N('n2_stumpf',{fertig:'n2_zettel'},[
     H('Getz brauchst du Platz für Viecher. Der Baumstumpf auf der Wiese muss weg.'),
-    H('Hier, meine olle Axt. Einen Stumpf schafft se noch, dann hat se Feierabend. Wie ich.','lacht'),
+    H('Hier, noch ’ne olle Axt. Einen Stumpf schafft se noch, dann hat se Feierabend. Wie ich.','lacht'),
     H('Und zwei neue leg ich dir dazu. So is dat mit Werkzeug: Jedes hält einmal, dann is et hin. Neue gibt’s bei jedem Level.')],
    {statt:'w_axt',task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:3}}}),
   N('n2_stall',{fertig:'n2_stumpf'},[

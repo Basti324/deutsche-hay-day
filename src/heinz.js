@@ -90,7 +90,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
   P.dialog({lines:[sag('heinz','So. Ich muss getz ma nach Hause, die Katzen haben Hunger. Und meine Frau glaubt langsam, ich wohn hier.'),sag('du','Und wenn ich eine Frage hab?'),sag('heinz','Dann läute. Ich hab die alte Glocke wieder ans Tor geschraubt. Die hört man bis zu mir, und wenn ich Zeit hab, komm ich rüber.'),sag('erzaehler','Unten am Hoftor hängt jetzt Heinz’ Glocke. Tipp sie an, wenn du nicht weiterweißt.')]})},'Hängt die Glocke ans Tor')}
  function haeng(){const h=st();h.gl=1;h.tag=CORE.time().dayIndex;merk();P.dirty()}   // am Ende der Einführung erzählt Heinz selbst davon (story.js)
  /* Für den Film „glocke“ (intro.js): w = Ausschlag der Glocke, k = Ausschlag des Seils, x y z = Glocke noch in Heinz’ Händen. Liefert, wo man das Seil und die Glocke anfasst */
- let FI=null;function film(q){FI=q;if(!q)return null;if(!st().gl)haeng();const c=Math.cos(.12),s=Math.sin(.12),wo=(x,y,z)=>[GX+x*c+z*s,y,GZ-x*s+z*c],k=q.k||0,X=q.x||0,Y=1.86+(q.y||0),Z=q.z||0;return{seil:wo(X,Y-.98*Math.cos(k),Z-.98*Math.sin(k)),d:[s*Math.sin(k),Math.cos(k),c*Math.sin(k)],glocke:wo(X,Y-.3,Z),li:[c,0,-s]}}
+ let FI=null;function film(q){FI=q;if(!q)return null;if(!st().gl)haeng();const c=Math.cos(.12),s=Math.sin(.12),wo=(x,y,z)=>[GX+x*c+z*s,y,GZ-x*s+z*c],k=q.k||0,X=q.x||0,Y=GY+(q.y||0),Z=q.z||0;return{seil:wo(X,Y-.98*Math.cos(k),Z-.98*Math.sin(k)),d:[s*Math.sin(k),Math.cos(k),c*Math.sin(k)],glocke:wo(X,Y-.3,Z),li:[c,0,-s]}}
  function tipp(){if(!an()||!st().gl)return;const S=P.S(),t=CORE.now();if(t<laeut+1500)return;dr=1;uhr=0;LIFE.play('hofglocke');
   if(S.tut)return;if(t>wL2+60000){wL2=t;nr=0}laeut=t;nr++;const h=st(),nein=zwang?'':keineZeit(CORE.time(t)),genuch=nr>3;zwang=0;h.lt=1;P.dirty();
   setTimeout(()=>{if(!P||!an())return;const w=P.tut_();if(w){P.toast(genuch?'Heinz ruft: „'+einer('genug',GENUCH)+'“':w==='kiste'?'Heinz holt gerade seine Kiste ab.':'Heinz ist schon unterwegs.','i-reden');return}
@@ -102,22 +102,23 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  let wL2=0;
 
  /* ---------- GLOCKE AM TOR: BILD ----------  zwei Eichenpfosten mit kleinem Dach, darunter Heinz’ Messingglocke mit Seil */
- let K=null;const RING=[];
+ // DH: Das Dach sitzt höher als jede Mütze und jeder Lockenkopf (Jarvis, 27.12.2026), die Glocke hängt darunter an zwei Eisen. GY = Drehpunkt der Glocke
+ let K=null;const RING=[],DH=.8,GY=2.06;
  function bau(k){K=k;if(!(GAME.admin||GAME.probe))return;const D=K.A.hof;K.blockR(D,GX,GZ,1.3,.7)}
  function mesh(f){const b=new K.Bd(false);f(b,K.C);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};return m}
  function bild(){const w=K.SEA==='winter';if(G&&G.sea===K.SEA)return;if(G){K.W.scene.remove(G.g);for(const q of G.m)q.geometry.dispose()}
   const g=new THREE.Group(),EI=[.98,.84,.68];g.position.set(GX,0,GZ);g.rotation.y=.12;
-  const fest=mesh((b,C)=>{for(const s of[-1,1]){b.box(.15,1.95,.15,C.wd2,s*.48,0,0,s*.03,EI,.025);b.cyl(.15,.19,.13,C.sn,s*.48,0,0,10,.9);b.boxC(.1,.42,.09,C.wd2,s*.34,1.72,0,0,0,s*.72,[.9,.76,.6],.015)}
-    b.boxC(1.34,.13,.14,C.wd2,0,1.94,0,0,0,0,[1.02,.86,.68],.025);
-    for(const s of[-1,1])for(let i=0;i<5;i++)for(let r=0;r<2;r++)b.boxC(.3,.045,.24,C.rf,-.58+i*.29+(r?.03:0),2.24-r*.12,s*(.1+r*.17),s*.62,0,(i%2-.5)*.03,[.98+.06*(i%3-1),.92,.88],.012);b.boxC(1.5,.06,.13,C.rf,0,2.32,0,0,0,0,[.86,.8,.78],.02);
-    if(w)for(const s of[-1,1])b.blob(.3,C.wh,s*.34,2.34,0,1.9,.24,.8,[1.04,1.07,1.12],.05,3+s,2);
+  const fest=mesh((b,C)=>{for(const s of[-1,1]){b.box(.16,1.95+DH,.16,C.wd2,s*.5,0,0,s*.03,EI,.025);b.cyl(.15,.19,.13,C.sn,s*.5,0,0,10,.9);b.boxC(.1,.42,.09,C.wd2,s*.36,1.72+DH,0,0,0,s*.72,[.9,.76,.6],.015)}
+    b.boxC(1.38,.13,.14,C.wd2,0,1.94+DH,0,0,0,0,[1.02,.86,.68],.025);
+    for(const s of[-1,1])for(let i=0;i<5;i++)for(let r=0;r<2;r++)b.boxC(.3,.045,.24,C.rf,-.58+i*.29+(r?.03:0),2.24+DH-r*.12,s*(.1+r*.17),s*.62,0,(i%2-.5)*.03,[.98+.06*(i%3-1),.92,.88],.012);for(const s of[-1,1])b.cyl(.013,.013,1.94+DH-GY,C.dk,s*.07,GY-.02,0,6,.9);b.boxC(1.5,.06,.13,C.rf,0,2.32+DH,0,0,0,0,[.86,.8,.78],.02);
+    if(w)for(const s of[-1,1])b.blob(.3,C.wh,s*.34,2.34+DH,0,1.9,.24,.8,[1.04,1.07,1.12],.05,3+s,2);
     b.orb(.2,C.sn,-.78,.08,.12,1.2,.75,1,.86,10);b.orb(.13,C.sn,.76,.06,.18,1.2,.75,1,.98,10);if(!w){K.tufts(b,-.75,.75,-.25,.1,10,7,.08,.16);K.flowers(b,-.85,-.5,.12,.4,5,4);K.flowers(b,.55,.9,-.1,.3,4,9)}else for(const s of[-1,1])b.blob(.24,C.wh,s*.5,.05,.05,1.6,.4,1.3,[1.02,1.06,1.12],.05,6+s,2)});
   // Drehpunkt der Glocke am Balken; der Schwengel mit dem Seil hängt daran
-  const gl=mesh((b,C)=>{const M=[1.42,1.05,.42];b.boxC(.2,.07,.1,C.wd2,0,-.03,0,0,0,0,[.8,.62,.46],.015);b.g(new THREE.LatheGeometry([[.0,-.07],[.05,-.08],[.09,-.12],[.115,-.2],[.13,-.3],[.17,-.38],[.215,-.43],[.205,-.445],[.16,-.4],[.115,-.3],[.09,-.18],[0,-.12]].map(p=>new THREE.Vector2(p[0],p[1])),26),C.st,0,0,0,0,0,0,1,1,1,M);b.g(new THREE.TorusGeometry(.137,.011,7,26),C.st,0,-.31,0,PI/2,0,0,1,1,1,[1.5,1.15,.5])});gl.position.y=1.86;
-  const kl=mesh((b,C)=>{b.cyl(.012,.012,.3,C.dk,0,-.44,0,6,.7);b.orb(.045,C.dk,0,-.46,0,1,1.1,1,.8,10);b.cyl(.011,.011,.52,C.wd2,0,-1.0,0,6,[1.35,1.12,.78]);b.orb(.035,C.wd2,0,-1.02,0,1,1.3,1,[1.3,1.05,.72],8)});kl.position.y=1.86;
-  g.add(fest,gl,kl);const h=new THREE.Mesh(new THREE.BoxGeometry(2,2.7,1.5));h.material.visible=false;h.position.y=1.3;g.add(h);K.W.scene.add(g);K.W.addPickable(h,'glocke');G={g,gl,kl,h,m:[fest,gl,kl],sea:K.SEA}}
- function update(dt,area){if(!K||!an()||!K.W.addPickable)return;const da=area==='hof'&&!!st().gl;if(!da){if(G)G.g.visible=false;if(G)G.h.position.y=-60;return}bild();G.g.visible=true;G.h.position.y=1.3;
-  if(FI){const q=FI;G.gl.rotation.x=q.w||0;G.kl.rotation.x=q.k||0;for(const m of[G.gl,G.kl])m.position.set(q.x||0,1.86+(q.y||0),q.z||0);return}G.gl.position.set(0,1.86,0);G.kl.position.set(0,1.86,0);
+  const gl=mesh((b,C)=>{const M=[1.42,1.05,.42];b.boxC(.2,.07,.1,C.wd2,0,-.03,0,0,0,0,[.8,.62,.46],.015);b.g(new THREE.LatheGeometry([[.0,-.07],[.05,-.08],[.09,-.12],[.115,-.2],[.13,-.3],[.17,-.38],[.215,-.43],[.205,-.445],[.16,-.4],[.115,-.3],[.09,-.18],[0,-.12]].map(p=>new THREE.Vector2(p[0],p[1])),26),C.st,0,0,0,0,0,0,1,1,1,M);b.g(new THREE.TorusGeometry(.137,.011,7,26),C.st,0,-.31,0,PI/2,0,0,1,1,1,[1.5,1.15,.5])});gl.position.y=GY;
+  const kl=mesh((b,C)=>{b.cyl(.012,.012,.3,C.dk,0,-.44,0,6,.7);b.orb(.045,C.dk,0,-.46,0,1,1.1,1,.8,10);b.cyl(.011,.011,.52,C.wd2,0,-1.0,0,6,[1.35,1.12,.78]);b.orb(.035,C.wd2,0,-1.02,0,1,1.3,1,[1.3,1.05,.72],8)});kl.position.y=GY;
+  g.add(fest,gl,kl);const h=new THREE.Mesh(new THREE.BoxGeometry(2,2.7+DH,1.5));h.material.visible=false;h.position.y=1.3+DH/2;g.add(h);K.W.scene.add(g);K.W.addPickable(h,'glocke');G={g,gl,kl,h,m:[fest,gl,kl],sea:K.SEA}}
+ function update(dt,area){if(!K||!an()||!K.W.addPickable)return;const da=area==='hof'&&!!st().gl;if(!da){if(G)G.g.visible=false;if(G)G.h.position.y=-60;return}bild();G.g.visible=true;G.h.position.y=1.3+DH/2;
+  if(FI){const q=FI;G.gl.rotation.x=q.w||0;G.kl.rotation.x=q.k||0;for(const m of[G.gl,G.kl])m.position.set(q.x||0,GY+(q.y||0),q.z||0);return}G.gl.position.set(0,GY,0);G.kl.position.set(0,GY,0);
   if(dr>.004){uhr+=dt;dr*=Math.exp(-.95*dt);const s=Math.sin(uhr*6.4);G.gl.rotation.x=.62*dr*s;G.kl.rotation.x=.62*dr*s+.4*dr*Math.sin(uhr*6.4+1.3);if(TUN._k)try{TUN._k().K.wach(60)}catch(e){}}else if(G.gl.rotation.x){dr=0;G.gl.rotation.x=G.kl.rotation.x=0}}
  const test={kontrolle(){L=[];const N=neues();kontrolle(N.length?N:P.objs().filter(o=>guck(o)&&o.type!=='feld').sort(()=>Math.random()-.5).slice(0,2).map(o=>[o,0,/^d_/.test(o.key||o.type)?1:4]),CORE.time().dayIndex);return'Heinz ist grad zufällig in der Gegend. Er kommt gleich um die Ecke.'},glocke(){st().gl=1;zwang=1;laeut=0;try{WORLD.focus(GX,GZ)}catch(e){}tipp();return''}};
- return{start,spiel,an,takt,tipp,haeng,film,bau,update,rat,test,ort:[GX,GZ],_dbg:{hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,kontrolle,glocke,keineZeit,merk,get L(){return L},NEU,MEHR}}})();
+ return{start,spiel,an,takt,tipp,haeng,film,bau,update,rat,test,ort:[GX,GZ],_dbg:{dach:()=>G&&G.g.visible?G.m[0]:null,hin:(a,b,c)=>P.hin(a,b,c),st,neues,satz,kontrolle,glocke,keineZeit,merk,get L(){return L},NEU,MEHR}}})();

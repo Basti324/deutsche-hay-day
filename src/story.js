@@ -91,7 +91,7 @@ const STORY=(()=>{
     D('Dann hol ich mal den ersten Eimer hoch.')],reward:{taler:15}},
   {id:'w_axt',nurWild:true,chapter:1,when:{after:'k2_auftrag'},once:true,lines:[
     H('Getz brauchst du Platz für Viecher. Auf der Wiese steht ’n Baumstumpf im Weg.'),
-    H('Hier, meine olle Axt. Die hält genau einen Stumpf, dann is se hin. Neue gibt’s bei jedem Level, und im Shop is auch welche.')],
+    H('Hier, noch ’ne olle Axt. Die hält genau einen Stumpf, dann is se hin. Neue gibt’s bei jedem Level, und im Shop is auch welche.')],
    task:{text:'Räum den Baumstumpf auf der Wiese weg',goal:{weg:'hi:stumpf:12.8:9.0'}},reward:{zeug:{axt:1}}},
   {id:'w_saege',nurWild:true,chapter:2,side:true,when:{level:3,after:'k2_bruecke'},once:true,lines:[
     H('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du weiter die Axt.'),
@@ -777,7 +777,7 @@ const STORY=(()=>{
   {id:'holz',uhr:11.8,film:'wald',ziel:{hab:{holz:6}},darf:['weg:hof-wald:reisen','holz:ernten'],pfeil:'holz',aufgabe:'Hack zwei Stapel Holz im Geisterholz',hilfe:'Erst brauchen wir zwei Stapel Holz aus dem Geisterholz.'},
   {id:'heim',uhr:12.75,ziel:{ort:'hof'},darf:['weg:wald-hof:reisen'],pfeil:'weg:wald-hof',aufgabe:'Bring das Holz zurück zum Hof',hilfe:'Das reicht! Der Wegweiser bringt dich zurück zum Hof.'},
   {id:'scheune',uhr:13,hin:'lager',lines:[
-    H('Guter Stapel! Die Axt nehm ich wieder mit. Und ich hab dir auch noch ’n Arm voll dazugelegt.','froh'),
+    H('Guter Stapel! Die Axt lass ich dir da, die brauchst du noch. Und ich hab dir auch noch ’n Arm voll dazugelegt.','froh'),
     H('Kotten und Beet, dat ging zu zweit. Aber die Scheune is ’ne Nummer zu groß für uns, da müssen richtige Zimmerleute ran.'),
     H('Darum hab ich dir wen mitgebracht: Dat sind Kalle und Benno. Die haben im Dorf schon jedes zweite Dach geflickt.','froh'),
     Z('Moin! Ich bin der Kalle, und dat is mein Geselle, der Benno. Sach ma wat, Benno!','froh'),
@@ -840,7 +840,7 @@ const STORY=(()=>{
     H('Fünf Steine, dat reicht! Mauern überlassen wir aber den beiden, die ich gestern mitgebracht hab. Moment …'),
     H('KALLE! BENNO! Kommt ihr ma rüber?','froh'),
     Z('Sind ja schon da! Fünf Steine, vier Holz, und zwölf Taler für uns. Dann steht der Brunnen wieder.','froh'),
-    D('Zwölf Taler? Die hab ich! Von meinem ersten Lohn.','froh'),
+    D('Zwölf Taler … Eigentlich wollt ich meinen ersten Lohn ja einrahmen. Aber für Opas Brunnen geb ich ihn gern her!','froh'),
     Z('Der Benno nickt. Dat heißt: Schönes Gefühl, wa?','lacht')],
    mind:{taler:12,holz:4},ziel:{repaired:'brunnen'},darf:['brunnen:reparieren'],pfeil:'brunnen',aufgabe:'Lass den Brunnen reparieren',hilfe:'Erst der Brunnen neben dem Kotten!'},
   {id:'ende',uhr:8.75,hin:'brunnen',eimer:1,lines:[

@@ -178,7 +178,7 @@ const FORST=(()=>{
 
  /* ---------- SAMMELN: Pilze, Holz, Beeren; Obst und Nüsse auf dem Hof ----------
     ARB[id] = laufende Arbeit {art, t0, sek, …}. Jedes Teil wird einzeln genommen und fliegt in den Korb. */
- const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:4.05,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6};
+ const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:4.4,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6};
  const SORTE={pilz1:'wpS',pilz2:'wpP',pilz3:'wpM',pilz4:'wpR'};
  const zufall=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);

@@ -467,9 +467,9 @@ const TUN=(()=>{
     Im Geisterholz steht sie neben dem Holzplatz, danach neben der Scheune. Man sieht jedes Scheit, das man wirklich hat. Kalle und Benno verbauen es, dann ist sie weg */
  const HK={n:0,w:null};
  function holzkarre(){const T=GAME.probe&&GAME.S&&GAME.S.tut?GAME.tut():null,o=T&&/^(wald|holz|heim|scheune)$/.test(T.schritt)&&GAME.objects().find(q=>q.id==='lager'),an=o&&o.state!=='ok'&&!GAME.kistenAn(),wa=WORLD.area==='wald';
-  if(!an){if(HK.w){HK.w=null;HK.n=0;weg_('karre',0,1);weg_('karrerad',0,1);weg_('karrholz',0,12)}return}
+  if(!an){if(HK.w){HK.w=null;HK.n=0;WORLD.sperre('holz');weg_('karre',0,1);weg_('karrerad',0,1);weg_('karrholz',0,12)}return}
   const h=wa&&GAME.objects().find(q=>q.id==='holz1'),x=wa?h.x-4.2:o.x-o.w/2-.75,z=wa?h.z+.5:o.z+o.d/2-1.1,ry=wa?2.3:2.95,n=Math.min(10,GAME.S.inv.holz||0),s=Math.sin(ry),c=Math.cos(ry);
-  if(HK.w!==WORLD.area){HK.w=WORLD.area;HK.n=n;HK.t=0}if(n>HK.n){HK.t=K.t;HK.n=n;K.wach(700)}else if(n<HK.n&&o.state!=='ruine')HK.n=n;
+  if(HK.w!==WORLD.area){HK.w=WORLD.area;HK.n=n;HK.t=0;WORLD.sperre('holz',{a:HK.w,x,z,r:.95})}if(n>HK.n){HK.t=K.t;HK.n=n;K.wach(700)}else if(n<HK.n&&o.state!=='ruine')HK.n=n;
   if(!RB.karrholz)RB.karrholz=b=>{b.cylC(.105,.11,.86,C.wd2,0,0,0,PI/2,0,0,11,[1.05,.95,.85]);for(const q of[-1,1]){b.cylC(.092,.092,.012,C.wd,0,0,q*.432,PI/2,0,0,14,[1.55,1.38,1.05]);b.cylC(.05,.05,.014,C.wd,0,0,q*.433,PI/2,0,0,12,[1.3,1.1,.8])}};
   stell('karre',0,x,0,z,ry);stell('karrerad',0,x+s*.74,.2,z+c*.74,ry);
   const L=[4,3,2,1];let i=0;for(let e=0;e<4;e++)for(let k=0;k<L[e];k++,i++){if(i>=HK.n){weg_('karrholz',i,i+1);continue}const u=(k-(L[e]-1)/2)*.19,v=((i*7)%5-2)*.018-.05;stell('karrholz',i,x+c*u+s*v,.55+e*.165,z-s*u+c*v,ry+((i*3)%5-2)*.02,0,i*.9)}}
