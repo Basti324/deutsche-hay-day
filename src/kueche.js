@@ -6,7 +6,7 @@ const KUECHE=(()=>{
  const PI=Math.PI,TAU=PI*2,V=(x,y,z)=>new THREE.Vector3(x,y,z);let cl,mix,sst;
  let B=null,E=null,F=null,K=null;
  /* Maße: Regal links hinten, Fenster in der Mitte, Herd rechts hinten, Tisch vorn. Die Kamera schaut nach −z */
- const RW=-1.95,REG={x:-2.62,dx:.36,z:-1.72,y:[.635,.985,1.325]},TI={x:.55,z:.15,w:2.4,d:.84,y:.6},HERD={x:1.42,z:-1.5,v:-1.12,ox:1.12,oy:.55},WM=.828,WB=.8,SCH=[.55,.03],FO=[1.07,.1],HIN=[.55,-.52],TEL=[1.42,.1];
+ const TH=.045,RW=-1.95,REG={x:-2.62,dx:.36,z:-1.72,y:[.635,.985,1.325]},TI={x:.55,z:.15,w:2.4,d:.84,y:.6},HERD={x:1.42,z:-1.5,v:-1.12,ox:1.12,oy:.55},WM=.828,WB=.8,SCH=[.55,.03],FO=[1.07,.1],HIN=[.55,-.52],TEL=[1.42,.1];
  const PLATZ={apfel:[0,1],kirschen:[1,2],erdbeere:[2,2],brombeeren:[3,2],haselnuss:[4,2],kuerbis:[0,0],moehre:[1,0],kartoffel:[2,0],gruenkohl:[3,0],speck:[5,2],zwiebel:[1,1],pilze:[2,1],mais:[3,1],fisch:[5,1],trueffel:[0,2],milch:[4,1]};
  const ortVon=k=>{const[i,j]=PLATZ[k];return[REG.x+.2+i*REG.dx,REG.y[j],REG.z]};
 
@@ -151,7 +151,9 @@ const KUECHE=(()=>{
 
   /* ---------- LEUTE ---------- */
   const ich=FILM.ich({...CHARS.ICH0,...((GAME.ich()||{}).c||{})},false);s.add(ich.m);ich.m.scale.setScalar(1);ich.boden=0;ich.steht();ich.m.position.set(HIN[0],0,HIN[1]);
-  const mar=FILM.darsteller({g:1,al:46,w:2,h:0,s:0,hf:3,L:{haar:'#c8743a',haut:'#f3c7a4',kleid:'schuerze',fa:'#d98aa0',ho:'#d98aa0',fris:'dutt',hut:null,band:'#f7f4ee'}},'aenne');s.add(mar.m);FILM.setz(mar,2.12,.44,-.02,-PI/2+.2);mar.ziel(FILM.SITZ,1);mar.hart();
+  const mar=FILM.darsteller({g:1,al:46,w:2,h:0,s:0,hf:3,L:{haar:'#c8743a',haut:'#f3c7a4',kleid:'schuerze',fa:'#d98aa0',ho:'#f1e7d3',fris:'dutt',hut:null,band:'#f7f4ee'}},'aenne');s.add(mar.m);FILM.setz(mar,2.12,.44,-.02,-PI/2+.2);mar.ziel(FILM.SITZ,1);mar.hart();
+  // Martinas Hände liegen fest auf der Tischplatte, auch wenn sie sich zurücklehnt
+  {const g0=mar.gest;mar.gest=(s,n,an)=>{g0(s,n,an);if(n!=='tisch')return;const G=mar.griff[s],f=()=>{const o=G();o.p.set(1.67,TI.y+TH,s==='L'?.36:-.27);for(const q of[o.a,o.f]){q.y=q===o.a?-.05:0;q.normalize()}return o};f.n='tischfest'+s;mar.griff[s]=f}}
   // Topflappen über den Händen, wenn die Form heiß ist
   const handsch=['L','R'].map(q=>teil(ich.B['hand'+q],()=>{const v=q==='L'?1:-1,k=M('#c8453c');W.sph(.072,k,-v*.012,-.066,.004,.86,1.28,1.02);W.sph(.034,k,-v*.022,-.045,.068,.85,1.3,.85,-.5);W.cyl(.063,.058,.05,'#fbf4e4',0,.012,0);W.tor(.061,.006,'#c8453c',0,.032,0,PI/2)}));handsch.forEach(h=>h.visible=false);
   let hs=0;
