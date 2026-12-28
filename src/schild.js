@@ -1,5 +1,5 @@
 /* ===== HOFSCHILD MIT DEINEM HOFNAMEN (Testhof und Probe, seit 26.12.2026) =====
-   Vorn am Hoftor liegt Opas altes Schild als Ruine (hofschild, Bastian, 27.12.2026). Beim Aufbauen sucht man sich eins von zwei Schildern aus: Eichenbrett (b) oder Wagenrad (c).
+   Vorn an der Straße (seit 28.12.2026, vorher weiter hinten) liegt Opas altes Schild als Ruine (hofschild, Bastian, 27.12.2026). Beim Aufbauen sucht man sich eins von zwei Schildern aus: Eichenbrett (b) oder Wagenrad (c).
    Umgestalten geht später für die Hälfte. Stand: S.obj.hofschild = {st, w (b|c), wn (nächstes), um (1 = wird umgestaltet)}. Die beiden Deko-Stücke d_schildb und d_schildc gibt es nicht mehr zu kaufen, schon aufgestellte bleiben stehen. Die Schrift ist ein eigenes Bild vor dem Brett und zeigt den Hofnamen aus der Charaktererstellung.
    bau(B,key): Vorderseite +z, Boden y=0. */
 const SCHILD=(()=>{const PI=Math.PI;
@@ -45,7 +45,7 @@ const SCHILD=(()=>{const PI=Math.PI;
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const hat=k=>!!M[k],bau=(B,k)=>{const K=WORLD.bausatz();K.seedN=5;M[k](K,B)};
  /* ---------- DAS SCHILD VORN AM TOR: Ruine, Auswahl, Umgestalten ---------- */
- const ID='hofschild',OX=-9.6,OZ=28.4,BREIT=4.2,TIEF=1.6,UM={taler:90,holz:3,zeit:60};
+ const ID='hofschild',OX=-12.4,OZ=36.2,BREIT=4.2,TIEF=1.6,UM={taler:90,holz:3,zeit:60};
  function an_(mode){if(mode==='normal'||LAYOUT.byId[ID])return;const o={id:ID,type:ID,area:'hof',x:OX,z:OZ,rot:0,w:BREIT,d:TIEF,h:2.4,stand:[OX,OZ+1.5],lv:1,name:'Hofschild',ruin:true};LAYOUT.objects.push(o);LAYOUT.byId[ID]=o;LAYOUT.frei.push({area:'hof',x0:OX-2.3,x1:OX+2.3,z0:OZ-1,z1:OZ+1.9,why:'Hier steht das Hofschild.'})}
  const so=()=>GAME.S&&GAME.S.obj&&GAME.S.obj[ID]||{},wahl=s=>s.w==='c'?'c':'b';
  // Kennung fürs Bild: alt = was jetzt steht, neu = was gebaut wird

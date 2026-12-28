@@ -1691,7 +1691,7 @@ function poseHuhn(P,h,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=h.at,e=h.akt?hu
 function updHenPen(P,dt,base){const n=Math.min(P.n,ACAP.hen-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
  for(let i=0;i<n;i++){const h=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,h,n,1.1,8,dt,h.sit>.4)?'da':null;else if(h.sit>.35&&!h.akt)h.wait=Math.max(h.wait,.1);
   if(!P.asleep)ein=lebe(P,h,n,dt,h.v,10);schreite(h,dt,.56,ein);poseHuhn(P,h,base+i,dt,da)}return base+n}
-function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3)return;for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
+function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3||typeof JAHR!=='undefined'&&JAHR.laeuft)return;/* im Film der Jahreszeiten ist niemand auf dem Hof: kein Schnarchen aus der leeren Hütte (Bastian, 28.12.2026) */for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
  _M.compose(_P.set(hx+.25*s0*3*Math.sin(k*5+i)+k*s0,hy+k*1.2*s0*3,hz),WORLD.camera.quaternion,_S.set(s,s,s));Z.setMatrixAt(zN++,_M)}}
 
 /* KUH: 0 Höhe, 1 Neigung, 2 Rollen, 3 Hals (− hoch, + runter), 4 Hals drehen, 5 Kopf (absolut), 6 Kopf drehen, 7 Kopf schief, 8–11 Beine, 12 vorn liegen, 13 hinten liegen, 14 Schwanz seitlich, 15 Schwanz heben, 16 Bauch */

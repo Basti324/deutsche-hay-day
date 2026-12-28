@@ -200,7 +200,7 @@ const GAME=(()=>{
  function adopt(s){if(!ADMIN&&!!s.wild!==WILD&&typeof location!=='undefined'){try{localStorage.setItem(KEY,JSON.stringify({...s,savedAt:now()}))}catch(e){}zu=true;location.reload();return}   // anderer Hof: Die Landschaft entsteht beim Laden
   gen++;G.queue.length=0;restored=false;areaHold=false;tipUntil=0;tipPid=null;if(fishWait){const r=fishWait;fishWait=null;r(null)}
   const old=OBJS.filter(o=>o.movable).map(o=>o.id);
-  if((s.off||0)>CORE.offset)CORE.offset=s.off;S=fix(s);CORE.setEpoch(S.epoch);for(const k in planC)delete planC[k];for(const k in npcC)delete npcC[k];sOpen=null;sQ.length=0;buildObjs();tick(true);
+  if((s.off||0)>CORE.offset)CORE.offset=s.off;S=fix(s);CORE.setEpoch(S.epoch);for(const k in planC)delete planC[k];for(const k in npcC)delete npcC[k];sOpen=null;sQ.length=0;buildObjs();if(typeof WEGE!=='undefined'&&WEGE.an())WEGE.start(S,ADMIN,true);/* gelegte Wege gehören zum Spielstand */tick(true);
   emit('objs',{added:OBJS.filter(o=>o.movable).map(o=>o.id),removed:old,moved:[]});
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
@@ -1078,7 +1078,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const t=CORE.time(),tag=TAGE.tag(t.dayIndex),so=t.season==='sommer',gilt={schule:tag<5&&!so&&t.h>=12,ferien:so,amt:tag<5&&t.h>=12&&!S.mayor&&!['amt','fremd'].includes(elS().phase),regen:CORE.weather(t.dayIndex)==='regen',schnee:t.season==='winter'},D=S.abWort||(S.abWort={}),L=X[art].filter(e=>typeof e==='string'||gilt[e[1]]),E=art==='spaet'&&L.some(e=>typeof e!=='string')&&Math.random()<.6?L.filter(e=>typeof e!=='string'):L,
    T=E.map(e=>typeof e==='string'?e:e[0]),A=T.filter(x=>x!==D[id]),text=(A.length?A:T)[Math.floor(Math.random()*(A.length||T.length))];if(!text)return false;D[id]=text;AB.sag={text,bis:now()+lesen(text)};return true}
  /* Den Hof umbenennen (Bastian, 28.12.2026: „einmal kostenlos, danach Diamanten“). S.hofNeu zählt mit. Ohne zweites Argument fragt man nur nach dem Preis */
- const HOFPREIS=10;function hofName(n,frei){const g=S&&S.ich||{},alt=(g.hof||'').trim(),p=frei||!alt||!S.hofNeu?0:HOFPREIS;if(n===undefined)return p;if(!n||n===alt)return{ok:false};if(gems()<p)return{ok:false,msg:`Dafür brauchst du ${p} Diamanten.`};if(p){S.gems-=p;emit('gems')}if(alt&&!frei)S.hofNeu=(S.hofNeu||0)+1;ich({...g,hof:n});return{ok:true}}
+ const HOFPREIS=50;function hofName(n,frei){const g=S&&S.ich||{},alt=(g.hof||'').trim(),p=frei||!alt||!S.hofNeu?0:HOFPREIS;if(n===undefined)return p;if(!n||n===alt)return{ok:false};if(gems()<p)return{ok:false,msg:`Dafür brauchst du ${p} Diamanten.`};if(p){S.gems-=p;emit('gems')}if(alt&&!frei)S.hofNeu=(S.hofNeu||0)+1;ich({...g,hof:n});return{ok:true}}
  // Nach dem Liefern hängt sofort ein neuer Zettel. Nur wer einen abnimmt, wartet, und das lässt sich mit Diamanten überspringen
  function auftragSofort(slot){const r=S&&S.orders[slot],t=now(),sec=r&&!r.from?((r.wait||0)-t)/1000:0;if(!(sec>0))return{ok:false};const n=gemZeit(sec);if(gems()<n)return{ok:false,msg:`Dafür brauchst du ${n} Diamanten.`};
   S.gems-=n;r.wait=0;ordersTick(t,false);emit('gems');refresh('brett',false);markDirty();save();return{ok:true,gems:n}}

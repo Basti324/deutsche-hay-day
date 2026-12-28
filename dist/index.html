@@ -7864,8 +7864,9 @@ const WEGE=(()=>{
  const alt=(()=>{const m=new Map();return(x,z)=>{const k=key(x,z);let v=m.get(k);if(v==null){v=0;const px=x+.5,pz=z+.5;for(const p of LAYOUT.paths)if(p.area==='hof')for(let i=1;i<p.pts.length&&!v;i++){const[ax,az]=p.pts[i-1],[bx,bz]=p.pts[i],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l)):0;if(Math.hypot(px-ax-dx*t,pz-az-dz*t)<p.w/2+.15)v=1}m.set(k,v)}return v}})();
  /* Vor jedem Haus bleibt vor der Tür ein Weg liegen: Dort lässt sich nur das Material tauschen. Früher galt das nur vor dem Kotten, und das goldene Viereck dort war unverständlich (Bastian, 28.12.2026: „muss es größer sein und Scheune, Hundehütte und Brunnen einschließen“). FT = alle festen Felder, neu berechnet, sobald das Legen beginnt */
  const TUER={haus:1,lager:1,hundehuette:1,brunnen:1};let FT=new Set(),ZU=new Set();
- /* ZU = Felder unter Bäumen, Sträuchern, Feldern und Gehegen: Dort sieht man den Weg nicht. Unter richtigen Häusern (WAND) liegt er einfach weiter, die Wand steht darauf. Deko steht auf dem Weg */
- function zuNeu(){const Z=new Set();if(AN)for(const o of GAME.objects())if(o.area==='hof'&&o.movable&&!WAND[o.type]&&String(o.key||'').slice(0,2)!=='d_'&&typeof o.x==='number'){const a=(o.w||1)/2+.1,b=(o.d||1)/2+.1;for(let x=Math.floor(o.x-a);x<o.x+a;x++)for(let z=Math.floor(o.z-b);z<o.z+b;z++)if(Math.abs(x+.5-o.x)<a&&Math.abs(z+.5-o.z)<b&&(alt(x,z)||(C[key(x,z)]||0)>0))Z.add(key(x,z))}
+ /* ZU = Felder unter Bäumen, Sträuchern, Feldern und Gehegen: Dort sieht man den Weg nicht. Unter richtigen Häusern (WAND) ist er auch weg, läuft aber noch bis unter die Wand (Bastian, 28.12.2026: „der Weg unter dem Gebäude sollte weg da es sonst zu Bugs kommen kann“), ZW = diese Felder. Deko steht auf dem Weg */
+ let ZW=new Set();
+ function zuNeu(){const Z=new Set();ZW=new Set();if(AN)for(const o of GAME.objects())if(o.area==='hof'&&(o.movable||WAND[o.type])&&String(o.key||'').slice(0,2)!=='d_'&&typeof o.x==='number'){const hs=WAND[o.type],i=hs?-.75:.1,a=(o.w||1)/2+i,b=(o.d||1)/2+i;for(let x=Math.floor(o.x-a);x<o.x+a;x++)for(let z=Math.floor(o.z-b);z<o.z+b;z++)if(Math.abs(x+.5-o.x)<a&&Math.abs(z+.5-o.z)<b&&(alt(x,z)||(C[key(x,z)]||0)>0)){Z.add(key(x,z));if(hs)ZW.add(key(x,z))}}
   const L=[...Z].filter(k=>!ZU.has(k)).concat([...ZU].filter(k=>!Z.has(k)));ZU=Z;return L}
  function festNeu(){FT=new Set();if(!AN)return;const O=GAME.objects().filter(o=>o.area==='hof'&&TUER[o.id]&&typeof o.x==='number'),B=WORLD.bauOrt&&WORLD.bauOrt('brunnen');if(B&&!O.some(o=>o.id==='brunnen'))O.push({id:'brunnen',x:B.x,z:B.z,w:B.w,d:B.d});
   for(const o of O){const st=o.stand||[o.x,o.z+(o.d||1)/2+1],w=o.id==='haus'||o.id==='lager'?4:o.id==='brunnen'?0:2;if(!w){/* rund um den Brunnen */for(let x=Math.floor(o.x-2.5);x<=o.x+2;x++)for(let z=Math.floor(o.z-2.5);z<=o.z+2;z++)if(alt(x,z)||(C[key(x,z)]||0)>0)FT.add(key(x,z));continue}
@@ -7881,18 +7882,20 @@ const WEGE=(()=>{
  const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,hofkueche:.7,molkerei:.7,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
  function anschluss(art){const H=[],R=new Map();for(const o of GAME.objects())if(o.area==='hof'&&WAND[o.type]&&typeof o.x==='number')H.push([o.x,o.z,(o.w||1)/2+.36,(o.d||1)/2+.36,WAND[o.type]-.36]);if(!H.length)return R;
   const L=new Map();for(const k of Object.keys(C)){const v=roh(...ganz(k));if(v>0)L.set(k,v)}if(M.on)for(const[k,v]of M.plan)if(v>0)L.set(k,v);
-  for(const[k,v]of L){const[x,z]=ganz(k);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const q=key(x+a,z+b),e=!!(a&&b);if(L.has(q)||e&&R.has(q))continue;const px=x+a+.5,pz=z+b+.5;if(H.some(h=>{const m=Math.max(Math.abs(px-h[0])-h[2],Math.abs(pz-h[1])-h[3]);return m<0||m<h[4]&&grund(x+a,z+b)}))R.set(q,v)}}
+  for(const[k,v]of L){const[x,z]=ganz(k);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const q=key(x+a,z+b),e=!!(a&&b);if(L.has(q)||e&&R.has(q))continue;const px=x+a+.5,pz=z+b+.5;if(H.some(h=>{const ab=(X,Z)=>Math.max(Math.abs(X-h[0])-h[2],Math.abs(Z-h[1])-h[3]),m=ab(px,pz);/* nur auf das Haus zu oder unter der Wand, sonst wurde der Weg am Haus breiter */return(m<0||m<h[4]&&grund(x+a,z+b))&&(m<-.86||!e&&m<ab(x+.5,z+.5)-.3)}))R.set(q,v)}}
   return R}
 
  /* ---------- BODENMASKE: Sand dazu, Aufgenommenes weg ---------- */
  // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen. Nur Trittplatten (3) haben überall Gras zwischen den Steinen, auch am Rand zum Sand
  const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
- function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&(v===3||!sandNeben(x,z)))W1.push([x,z,v===3&&sandNeben(x,z)])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
+ function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[],U1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&(v===3||!sandNeben(x,z)))W1.push([x,z,v===3&&sandNeben(x,z)||ZW.has(k)]);if(v>1&&v!==3&&sandNeben(x,z))U1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
   // Der alte Hofweg ist etwas breiter als seine Felder: Neben festem Belag bliebe sonst ein Grasstreifen mit Sandflecken dahinter liegen (Bastian, 28.12.2026). Direkt neben offenem Sand bleibt alles, wie es ist
   const R1=new Map();for(const[x,z,eng]of W1)if(!eng)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
   g.globalCompositeOperation='source-over';for(const[x,z,eng]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,eng?.17-i*.04:.42-i*.1)}
-  g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1)}
+  g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1);
+  // Selbst gelegter Sand läuft unter festen Belag durch, sonst blieb zwischen beiden ein Grasstreifen (Bastian, 28.12.2026: „verschiedene Wegtypen verknüpfen sich nicht miteinander“)
+  for(const[x,z]of U1)for(let i=0;i<4;i++)feld(x,z,.04-i*.05)}
 
  /* ---------- NETZE: je Material eins, Muster entstehen im Shader ---------- */
  let TX=null,TD=null;const NE={};
@@ -7925,7 +7928,7 @@ vec4 ziegel(vec2 l,vec2 sz,float id,vec2 ax){vec2 p=l-sz*.5;float e=eck(p,sz*.5-
  6:`const float bw=.24;if(d>-bw){float bl=.25,id=floor(gT/bl);vec2 l=vec2(gT-id*bl,d+bw);vec4 z=ziegel(l,vec2(bl,bw),H1(vec2(id,3.)),vec2(1.,0.));gN.xz*=.5;col=mix(fuge,z.rgb*.9,z.a);}
  else{float bs=.235;vec2 r=mat2(.7071,.7071,-.7071,.7071)*q/bs,i=floor(r);float m=mod(i.x-i.y,4.);vec2 o,sz;if(m<1.5){o=vec2(i.x-m,i.y);sz=vec2(2.,1.);}else{o=vec2(i.x,i.y-(m<2.5?1.:0.));sz=vec2(1.,2.);}vec4 z=ziegel((r-o)*bs,sz*bs,H1(o+(m<1.5?0.:41.)),vec2(.7071,-.7071));col=mix(fuge,z.rgb,z.a);}
  col*=.9+.2*n1;`,
- 7:`const float sc=.37;vec4 v=VO(q/sc,.7);vec2 wc=WD(v.yz*sc);if(wc.x>-.05||wc.y<.5)discard;vec2 zr=q-v.yz*sc;float e=-log(exp(-15.*max(v.x*sc-.012,-.05))+exp(-15.*(.255-length(zr))))/15.+.02+(NN(q*7.)-.5)*.014;vec2 dl=normalize(zr+1e-4);float id=v.w,a=smoothstep(-AA,AA,e);gN.xz+=dl*(.62*(1.-smoothstep(0.,.13,e))+.12)*a;
+ 7:`const float sc=.37;vec4 v=VO(q/sc,.7);vec2 wc=WD(v.yz*sc);/* Liegt daneben ein anderer Belag, füllt feiner Kies die Naht statt Gras */float na=step(wc.y,.5);if(wc.x>-.05)discard;vec2 zr=q-v.yz*sc;float e=-log(exp(-15.*max(v.x*sc-.012,-.05))+exp(-15.*(.255-length(zr))))/15.+.02+(NN(q*7.)-.5)*.014;vec2 dl=normalize(zr+1e-4);float id=v.w,a=smoothstep(-AA,AA,e);a*=1.-na;e=mix(e,-.1,na);gN.xz+=dl*(.62*(1.-smoothstep(0.,.13,e))+.12)*a;
  vec3 c=id<.35?S(172.,168.,160.):id<.6?S(190.,182.,166.):id<.76?S(182.,160.,144.):id<.9?S(150.,150.,152.):S(200.,188.,160.);c*=.86+.2*NN(q*17.+id*50.)+.1*step(.88,H1(floor(q*70.)));c=mix(c,S(120.,132.,82.),.35*moos*(1.-smoothstep(.0,.09,e)));
  vec4 k2=VO(q/.075+9.,.9);vec3 bo=mix(sandf(q)*.86,mix(S(160.,150.,134.),S(196.,184.,160.),k2.w),smoothstep(.10,.2,k2.x)*step(.45,k2.w));bo=mix(bo,S(96.,122.,56.)*(.75+.4*NN(q*21.)),moos*.8);bo*=.62+.38*smoothstep(0.,.05,-e);col=mix(bo,c*mix(.82,1.,smoothstep(0.,.05,e)),a);al=max(a,smoothstep(.0,-.2,d+(NN(q*6.)-.5)*.16));`,
  4:`if(d>-.19){float bl=.5,id=floor(gT/bl),h=H1(vec2(id,8.));vec2 p=vec2(gT-(id+.5)*bl,d+.095);float e=eck(p,vec2(bl*.5-.009,.086),.03)+(NN(q*13.)-.5)*.012;kante(-e,abs(p.x)-bl*.5>abs(p.y)-.095?vec2(sign(p.x)*.7,.0):vec2(0.,sign(p.y)*.7),.045,.5);vec3 c=mix(S(164.,160.,152.),S(190.,184.,170.),h)*(.88+.2*NN(q*24.));c*=1.-.2*(1.-smoothstep(0.,.03,-e));col=mix(fuge*.8,c,smoothstep(AA*.7,-AA*.7,e));}
@@ -8043,7 +8046,7 @@ ${m==='legen'?`<div class="wg-a">${ART.map((a,k)=>k?`<button type="button" data-
  // Ein Gebäude ist dazugekommen, umgezogen oder weg: Der Weg darunter verschwindet oder kommt wieder
  let S0=0;function umbau(){if(!AN||M.on||!S)return;const L=zuNeu();festNeu();if(!L.length)return;boden(L);netz();WORLD.wegNeu(null)}
  function spiel(o){F=o}
- function start(s,admin,an){S=s;adm=admin;AN=an;C=S.wege||{};if(M.on)ende(false);ZU=new Set();FT=new Set();zuNeu();festNeu();if(!S0){S0=1;CORE.on('objs',()=>setTimeout(umbau,0))}if(AN&&Object.keys(C).length){boden(Object.keys(C));netz();WORLD.wegNeu(null)}}
+ function start(s,admin,an){/* vor = was bis eben lag: „Hof leeren“ im Testhof muss auch das wegräumen */const vor=S?[...Object.keys(C),...ZU]:[];S=s;adm=admin;AN=an;C=S.wege||{};if(M.on)ende(false);ZU=new Set();FT=new Set();zuNeu();festNeu();if(!S0){S0=1;CORE.on('objs',()=>setTimeout(umbau,0))}const L=[...Object.keys(C),...ZU,...vor];if(AN&&L.length){boden(L);netz();WORLD.wegNeu(null)}}
  const waren=()=>ART.map((a,k)=>k?{key:'w_'+a.k,weg:k,bild:bild(k),name:a.name,desc:a.text,price:a.preis,lv:a.lv,locked:!frei(k),why:frei(k)?null:'Ab Level '+a.lv,max:null,owned:0,afford:S.coins>=a.preis,w:1,d:1,h:1,time:0,xp:0}:null).filter(Boolean);
  return{an:()=>AN,start,spiel,waren,beginn,ende,male,hart,liegt,auf,weg,fest:festBei,get laeuft(){return M.on},_dbg:{M,ART,klick,finger,grund,felder,netz,get C(){return C}}}})();
 
@@ -11555,7 +11558,7 @@ function poseHuhn(P,h,i,dt,asleep){ZI.fill(0);OV.fill(0);const t=h.at,e=h.akt?hu
 function updHenPen(P,dt,base){const n=Math.min(P.n,ACAP.hen-base),A=P.A;if(n<=0)return base;nacht(P,n);platz(P,n,dt);
  for(let i=0;i<n;i++){const h=A[i];let da=null,ein=false;if(P.asleep)da=insBett(P,h,n,1.1,8,dt,h.sit>.4)?'da':null;else if(h.sit>.35&&!h.akt)h.wait=Math.max(h.wait,.1);
   if(!P.asleep)ein=lebe(P,h,n,dt,h.v,10);schreite(h,dt,.56,ein);poseHuhn(P,h,base+i,dt,da)}return base+n}
-function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3)return;for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
+function zzz(hx,hy,hz,i,s0){if(zN>=CFG.zMax-3||typeof JAHR!=='undefined'&&JAHR.laeuft)return;/* im Film der Jahreszeiten ist niemand auf dem Hof: kein Schnarchen aus der leeren Hütte (Bastian, 28.12.2026) */for(let q=0;q<3;q++){const k=(clk*.32+q/3+i*.17)%1,s=s0*(k<.15?k/.15:k>.8?(1-k)/.2:1)*(.7+.5*k);
  _M.compose(_P.set(hx+.25*s0*3*Math.sin(k*5+i)+k*s0,hy+k*1.2*s0*3,hz),WORLD.camera.quaternion,_S.set(s,s,s));Z.setMatrixAt(zN++,_M)}}
 
 /* KUH: 0 Höhe, 1 Neigung, 2 Rollen, 3 Hals (− hoch, + runter), 4 Hals drehen, 5 Kopf (absolut), 6 Kopf drehen, 7 Kopf schief, 8–11 Beine, 12 vorn liegen, 13 hinten liegen, 14 Schwanz seitlich, 15 Schwanz heben, 16 Bauch */
@@ -12944,7 +12947,7 @@ const SCHNEEMANN=(()=>{
 
 /* ==== src/schild.js ==== */
 /* ===== HOFSCHILD MIT DEINEM HOFNAMEN (Testhof und Probe, seit 26.12.2026) =====
-   Vorn am Hoftor liegt Opas altes Schild als Ruine (hofschild, Bastian, 27.12.2026). Beim Aufbauen sucht man sich eins von zwei Schildern aus: Eichenbrett (b) oder Wagenrad (c).
+   Vorn an der Straße (seit 28.12.2026, vorher weiter hinten) liegt Opas altes Schild als Ruine (hofschild, Bastian, 27.12.2026). Beim Aufbauen sucht man sich eins von zwei Schildern aus: Eichenbrett (b) oder Wagenrad (c).
    Umgestalten geht später für die Hälfte. Stand: S.obj.hofschild = {st, w (b|c), wn (nächstes), um (1 = wird umgestaltet)}. Die beiden Deko-Stücke d_schildb und d_schildc gibt es nicht mehr zu kaufen, schon aufgestellte bleiben stehen. Die Schrift ist ein eigenes Bild vor dem Brett und zeigt den Hofnamen aus der Charaktererstellung.
    bau(B,key): Vorderseite +z, Boden y=0. */
 const SCHILD=(()=>{const PI=Math.PI;
@@ -12990,7 +12993,7 @@ const SCHILD=(()=>{const PI=Math.PI;
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const hat=k=>!!M[k],bau=(B,k)=>{const K=WORLD.bausatz();K.seedN=5;M[k](K,B)};
  /* ---------- DAS SCHILD VORN AM TOR: Ruine, Auswahl, Umgestalten ---------- */
- const ID='hofschild',OX=-9.6,OZ=28.4,BREIT=4.2,TIEF=1.6,UM={taler:90,holz:3,zeit:60};
+ const ID='hofschild',OX=-12.4,OZ=36.2,BREIT=4.2,TIEF=1.6,UM={taler:90,holz:3,zeit:60};
  function an_(mode){if(mode==='normal'||LAYOUT.byId[ID])return;const o={id:ID,type:ID,area:'hof',x:OX,z:OZ,rot:0,w:BREIT,d:TIEF,h:2.4,stand:[OX,OZ+1.5],lv:1,name:'Hofschild',ruin:true};LAYOUT.objects.push(o);LAYOUT.byId[ID]=o;LAYOUT.frei.push({area:'hof',x0:OX-2.3,x1:OX+2.3,z0:OZ-1,z1:OZ+1.9,why:'Hier steht das Hofschild.'})}
  const so=()=>GAME.S&&GAME.S.obj&&GAME.S.obj[ID]||{},wahl=s=>s.w==='c'?'c':'b';
  // Kennung fürs Bild: alt = was jetzt steht, neu = was gebaut wird
@@ -16274,7 +16277,7 @@ const GAME=(()=>{
  function adopt(s){if(!ADMIN&&!!s.wild!==WILD&&typeof location!=='undefined'){try{localStorage.setItem(KEY,JSON.stringify({...s,savedAt:now()}))}catch(e){}zu=true;location.reload();return}   // anderer Hof: Die Landschaft entsteht beim Laden
   gen++;G.queue.length=0;restored=false;areaHold=false;tipUntil=0;tipPid=null;if(fishWait){const r=fishWait;fishWait=null;r(null)}
   const old=OBJS.filter(o=>o.movable).map(o=>o.id);
-  if((s.off||0)>CORE.offset)CORE.offset=s.off;S=fix(s);CORE.setEpoch(S.epoch);for(const k in planC)delete planC[k];for(const k in npcC)delete npcC[k];sOpen=null;sQ.length=0;buildObjs();tick(true);
+  if((s.off||0)>CORE.offset)CORE.offset=s.off;S=fix(s);CORE.setEpoch(S.epoch);for(const k in planC)delete planC[k];for(const k in npcC)delete npcC[k];sOpen=null;sQ.length=0;buildObjs();if(typeof WEGE!=='undefined'&&WEGE.an())WEGE.start(S,ADMIN,true);/* gelegte Wege gehören zum Spielstand */tick(true);
   emit('objs',{added:OBJS.filter(o=>o.movable).map(o=>o.id),removed:old,moved:[]});
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
@@ -17152,7 +17155,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const t=CORE.time(),tag=TAGE.tag(t.dayIndex),so=t.season==='sommer',gilt={schule:tag<5&&!so&&t.h>=12,ferien:so,amt:tag<5&&t.h>=12&&!S.mayor&&!['amt','fremd'].includes(elS().phase),regen:CORE.weather(t.dayIndex)==='regen',schnee:t.season==='winter'},D=S.abWort||(S.abWort={}),L=X[art].filter(e=>typeof e==='string'||gilt[e[1]]),E=art==='spaet'&&L.some(e=>typeof e!=='string')&&Math.random()<.6?L.filter(e=>typeof e!=='string'):L,
    T=E.map(e=>typeof e==='string'?e:e[0]),A=T.filter(x=>x!==D[id]),text=(A.length?A:T)[Math.floor(Math.random()*(A.length||T.length))];if(!text)return false;D[id]=text;AB.sag={text,bis:now()+lesen(text)};return true}
  /* Den Hof umbenennen (Bastian, 28.12.2026: „einmal kostenlos, danach Diamanten“). S.hofNeu zählt mit. Ohne zweites Argument fragt man nur nach dem Preis */
- const HOFPREIS=10;function hofName(n,frei){const g=S&&S.ich||{},alt=(g.hof||'').trim(),p=frei||!alt||!S.hofNeu?0:HOFPREIS;if(n===undefined)return p;if(!n||n===alt)return{ok:false};if(gems()<p)return{ok:false,msg:`Dafür brauchst du ${p} Diamanten.`};if(p){S.gems-=p;emit('gems')}if(alt&&!frei)S.hofNeu=(S.hofNeu||0)+1;ich({...g,hof:n});return{ok:true}}
+ const HOFPREIS=50;function hofName(n,frei){const g=S&&S.ich||{},alt=(g.hof||'').trim(),p=frei||!alt||!S.hofNeu?0:HOFPREIS;if(n===undefined)return p;if(!n||n===alt)return{ok:false};if(gems()<p)return{ok:false,msg:`Dafür brauchst du ${p} Diamanten.`};if(p){S.gems-=p;emit('gems')}if(alt&&!frei)S.hofNeu=(S.hofNeu||0)+1;ich({...g,hof:n});return{ok:true}}
  // Nach dem Liefern hängt sofort ein neuer Zettel. Nur wer einen abnimmt, wartet, und das lässt sich mit Diamanten überspringen
  function auftragSofort(slot){const r=S&&S.orders[slot],t=now(),sec=r&&!r.from?((r.wait||0)-t)/1000:0;if(!(sec>0))return{ok:false};const n=gemZeit(sec);if(gems()<n)return{ok:false,msg:`Dafür brauchst du ${n} Diamanten.`};
   S.gems-=n;r.wait=0;ordersTick(t,false);emit('gems');refresh('brett',false);markDirty();save();return{ok:true,gems:n}}
