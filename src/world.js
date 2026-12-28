@@ -482,7 +482,9 @@ diffuseColor.rgb*=col;`);
   BR.N=N;BR.x=new Float32Array(N+1);BR.z=new Float32Array(N+1);BR.f=new Float32Array(N+1);BR.w=b.w;
   for(let i=0;i<=N;i++){BR.x[i]=sp[i].x;BR.z[i]=sp[i].z;BR.f[i]=i*L/N}
   // Stromschnellen (Gischt): Fließkoordinaten bei z ≈ −15 und z ≈ 18
-  BR.rap=[-15,18].map(zz=>{let i=0;while(i<N&&BR.z[i]<zz)i++;return BR.f[i]})}
+  // Steht die Wassermühle auf dem Hof, liegt die zweite Stromschnelle bachabwärts vom Wehr. Vorher lagen ihre Steine genau vor dem Brett, da käme kaum Wasser durch (Bastian, 28.12.2026)
+  BR.wehr=LAYOUT.byId.wassermuehle&&typeof MUEHLE!=='undefined'?MUEHLE.WEHR.z:null;
+  BR.rap=[-15,BR.wehr!=null?29:18].map(zz=>{let i=0;while(i<N&&BR.z[i]<zz)i++;return BR.f[i]})}
  const BQ={d:0,f:0,u:0,x:0,z:0};
  function brookQ(x,z){let lo=0,hi=BR.N;while(hi-lo>1){const m=(lo+hi)>>1;if(BR.z[m]<z)lo=m;else hi=m}
   let best=1e9;for(let i=Math.max(0,lo-16);i<Math.min(BR.N,lo+16);i++){const ax=BR.x[i],az=BR.z[i],bx=BR.x[i+1]-ax,bz=BR.z[i+1]-az,l2=bx*bx+bz*bz;
@@ -554,10 +556,13 @@ diffuseColor.rgb*=col;`);
 
  /* Wasser-Geometrie: Band entlang des Bachs bzw. Scheibe für den Teich */
  function buildBrook(){const D=A.hof,hw=BR.w/2+.75,shore=BR.w/2+.54,N=BR.N,cols=7,pos=[],aw=[],as=[],idx=[];
-  for(let i=0;i<=N;i+=2){const x=BR.x[i],z=BR.z[i],i2=Math.min(N,i+1),i1=Math.max(0,i-1),tx=BR.x[i2]-BR.x[i1],tz=BR.z[i2]-BR.z[i1],tl=Math.hypot(tx,tz),nx=-tz/tl,nzz=tx/tl;
-   let rap=0;for(const fr of BR.rap)rap=Math.max(rap,Math.exp(-Math.pow((BR.f[i]-fr-.3)/1.9,2)));
-   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04,z+nzz*u);aw.push(Math.abs(u)/shore,BR.f[i],u,rap);as.push(1+rap*.8)}}
-  const NR=Math.floor(N/2);for(let i=0;i<NR;i++)for(let k=0;k<cols-1;k++){const q=i*cols+k;idx.push(q,q+1,q+cols,q+1,q+cols+1,q+cols)}
+  // Am Wehr staut sich der Bach: davor steht er wie immer, dahinter 17 cm tiefer, und nach ein paar Metern läuft das wieder aus. Die Stufe selbst steckt hinter den Bohlen
+  const Wz=BR.wehr,tief=z=>Wz==null||z<Wz?0:.17*sst(Wz-.02,Wz+.12,z)*(1-sst(Wz+4,Wz+13,z)),RE=[];for(let i=0;i<=N;i+=2)RE.push(i);if(Wz!=null){const k=RE.findIndex(i=>BR.z[i]>Wz);if(k>0){const a=RE[k-1],b=RE[k],bei=z=>a+(b-a)*(z-BR.z[a])/(BR.z[b]-BR.z[a]);RE.splice(k,0,...[Wz-.03,Wz+.13].filter(z=>z>BR.z[a]+.01&&z<BR.z[b]-.01).map(bei))}}
+  const wert=(A,i)=>{const e=Math.floor(i),t=i-e;return t?A[e]*(1-t)+A[e+1]*t:A[e]};
+  for(const ir of RE){const i=Math.floor(ir),x=wert(BR.x,ir),z=wert(BR.z,ir),fi=wert(BR.f,ir),i2=Math.min(N,i+1),i1=Math.max(0,i-1),tx=BR.x[i2]-BR.x[i1],tz=BR.z[i2]-BR.z[i1],tl=Math.hypot(tx,tz),nx=-tz/tl,nzz=tx/tl;
+   let rap=0;for(const fr of BR.rap)rap=Math.max(rap,Math.exp(-Math.pow((fi-fr-.3)/1.9,2)));
+   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04-tief(z),z+nzz*u);aw.push(Math.abs(u)/shore,fi,u,rap);as.push(1+rap*.8)}}
+  const NR=RE.length-1;for(let i=0;i<NR;i++)for(let k=0;k<cols-1;k++){const q=i*cols+k;idx.push(q,q+1,q+cols,q+1,q+cols+1,q+cols)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(aw,4));
   g.setAttribute('aS',new THREE.Float32BufferAttribute(as,1));g.setIndex(idx);const m=new THREE.Mesh(g,W.mats.water);m.name='bach';D.grp.add(m);
   // Steine an Ufer und Stromschnellen, Kopfweiden
@@ -2540,7 +2545,7 @@ diffuseColor.rgb*=col;`);
   const blk=D.blk.filter(q=>q.t===0?(q.x1>zx0&&q.x0<zx1&&q.z1>zz0&&q.z0<zz1):(q.x+q.r>zx0&&q.x-q.r<zx1&&q.z+q.r>zz0&&q.z-q.r<zz1));
   // Wege, Bach, Gebäude und Plätze ändern sich nicht: einmal rechnen und merken, danach nur noch die Hindernisse eintragen
   if(!NBF){NBF=new Uint8Array(nx*nzz).fill(1);for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const x=b[0]+(i+.5)*RS,z=b[2]+(j+.5)*RS;if(!inZone(a,x,z))continue;
-   if(pathDist(a,x,z)<.1&&!WEGE.auf(x,z))continue;if(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.4)continue;if(brookQ(x,z)<BR.w/2+1.1)continue;
+   if(WEGE.an()?WEGE.fest(x,z):pathDist(a,x,z)<.1)continue;if(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.4)continue;if(brookQ(x,z)<BR.w/2+1.1)continue;
    let bad=false;for(const o of LAYOUT.objects)if(o.area===a){if(Math.abs(x-o.x)<o.w/2+.4&&Math.abs(z-o.z)<o.d/2+.4){bad=true;break}if(o.stand&&Math.hypot(x-o.stand[0],z-o.stand[1])<1.1){bad=true;break}}
    if(!bad)for(const s of Object.values(LAYOUT.spots))if(s.area===a&&Math.hypot(x-s.x,z-s.z)<.9){bad=true;break}
    if(!bad)NBF[j*nx+i]=0}}
@@ -2551,7 +2556,7 @@ diffuseColor.rgb*=col;`);
  function grundFrei(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);return i>=0&&j>=0&&i<R.nx&&j<R.nz&&R.f[j*R.nx+i]===0}
  function imWeg(x,z,w,d){const L=[],x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;for(const q of A.hof.blk){if(!q.hi||!HI[q.hi]||HI[q.hi].weg||L.includes(q.hi))continue;
   if(q.t===0?q.x1>x0&&q.x0<x1&&q.z1>z0&&q.z0<z1:Math.hypot(q.x-cl(q.x,x0,x1),q.z-cl(q.z,z0,z1))<q.r)L.push(q.hi)}return L}
- function buildable(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz||area==='hof'&&WEGE.liegt(x,z))return false;return R.g[j*R.nx+i]===0}
+ function buildable(area,x,z){const R=NB[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return false;return R.g[j*R.nx+i]===0}
 
  /* ---------- PFLANZEN & WALD ----------
     Baumarten als Instanzen: Fichte (Sterne aus hängenden Zweigetagen, nah + fern), Kiefer, Eiche, Birke, Kopfweide.

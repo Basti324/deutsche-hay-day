@@ -3,16 +3,26 @@
    A Malen: mit dem Finger über den Boden ziehen (Breite 1 bis 3). B Stück: Gerade, Kurve, Abzweig, Kreuzung, Platz oder Einzelstück hinschieben, drehen, hinlegen.
    Bezahlt wird erst mit „Fertig“. Drüberlegen tauscht das Material. Aufnehmen bringt die Hälfte zurück, wie bei der Deko, die alten Hofwege bringen nichts. Liegt der eigene Belag auf einem alten Hofweg, kommt der darunter wieder zum Vorschein.
    Stand: S.wege = {"x,z":Art}, 0 = alter Hofweg aufgenommen. Art 1 (Sand) wird in die Bodenmaske gemalt und sieht aus wie die alten Hofwege, 2 bis 7 sind eigene Netze (netz()).
-   Vor der Kottentür bleibt immer ein Weg liegen, dort lässt sich nur das Material tauschen (fest()). */
+   Vor Kotten, Scheune, Hundehütte und Brunnen bleibt immer ein Weg liegen, dort lässt sich nur das Material tauschen (fest()).
+   Gebäude dürfen auf einem Weg stehen (Bastian, 28.12.2026: Vorschlag A). Der Weg hört am Haus auf und ist wieder da, sobald man das Gebäude woanders hinstellt (ZU). */
 const WEGE=(()=>{
  const ART=[null,{k:'sand',name:'Sandweg',text:'Wie deine alten Hofwege.',preis:1,lv:1},{k:'mulch',name:'Rindenmulch',text:'Weich, mit Rundhölzern am Rand.',preis:2,lv:3},{k:'platten',name:'Trittplatten',text:'Dazwischen wächst Gras.',preis:3,lv:5},{k:'kies',name:'Kiesweg',text:'Knirscht so schön, mit Steinkante.',preis:4,lv:7},{k:'holz',name:'Holzbohlen',text:'Schön am Wasser.',preis:5,lv:9},{k:'klinker',name:'Klinkerweg',text:'Fischgrät, wie im Münsterland.',preis:6,lv:12},{k:'feld',name:'Feldsteine',text:'Runde Findlinge vom Acker.',preis:8,lv:16}];
  const N=168,H=84,key=(x,z)=>x+','+z,ganz=k=>k.split(',').map(Number),bild=k=>'models/wege/'+ART[k].k+'.jpg';
  let S=null,AN=false,adm=false,F={},C={},AS=new Set();   // AS = fester Belag, der von selbst bis ans Haus läuft: auch dort wächst kein Gras durch   // C = was liegt (Spielstand), F = Zugriff aufs Spiel
  const alt=(()=>{const m=new Map();return(x,z)=>{const k=key(x,z);let v=m.get(k);if(v==null){v=0;const px=x+.5,pz=z+.5;for(const p of LAYOUT.paths)if(p.area==='hof')for(let i=1;i<p.pts.length&&!v;i++){const[ax,az]=p.pts[i-1],[bx,bz]=p.pts[i],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l)):0;if(Math.hypot(px-ax-dx*t,pz-az-dz*t)<p.w/2+.15)v=1}m.set(k,v)}return v}})();
- const fest=(x,z)=>x>=-8&&x<-4&&z>=-11&&z<-7;
- const roh=(x,z)=>{const k=key(x,z);if(M.on&&M.plan.has(k))return M.plan.get(k);return C[k]},da=(x,z)=>{const v=roh(x,z);return v==null?alt(x,z):v};
+ /* Vor jedem Haus bleibt vor der Tür ein Weg liegen: Dort lässt sich nur das Material tauschen. Früher galt das nur vor dem Kotten, und das goldene Viereck dort war unverständlich (Bastian, 28.12.2026: „muss es größer sein und Scheune, Hundehütte und Brunnen einschließen“). FT = alle festen Felder, neu berechnet, sobald das Legen beginnt */
+ const TUER={haus:1,lager:1,hundehuette:1,brunnen:1};let FT=new Set(),ZU=new Set();
+ /* ZU = Felder unter Bäumen, Sträuchern, Feldern und Gehegen: Dort sieht man den Weg nicht. Unter richtigen Häusern (WAND) liegt er einfach weiter, die Wand steht darauf. Deko steht auf dem Weg */
+ function zuNeu(){const Z=new Set();if(AN)for(const o of GAME.objects())if(o.area==='hof'&&o.movable&&!WAND[o.type]&&String(o.key||'').slice(0,2)!=='d_'&&typeof o.x==='number'){const a=(o.w||1)/2+.1,b=(o.d||1)/2+.1;for(let x=Math.floor(o.x-a);x<o.x+a;x++)for(let z=Math.floor(o.z-b);z<o.z+b;z++)if(Math.abs(x+.5-o.x)<a&&Math.abs(z+.5-o.z)<b&&(alt(x,z)||(C[key(x,z)]||0)>0))Z.add(key(x,z))}
+  const L=[...Z].filter(k=>!ZU.has(k)).concat([...ZU].filter(k=>!Z.has(k)));ZU=Z;return L}
+ function festNeu(){FT=new Set();if(!AN)return;const O=GAME.objects().filter(o=>o.area==='hof'&&TUER[o.id]&&typeof o.x==='number'),B=WORLD.bauOrt&&WORLD.bauOrt('brunnen');if(B&&!O.some(o=>o.id==='brunnen'))O.push({id:'brunnen',x:B.x,z:B.z,w:B.w,d:B.d});
+  for(const o of O){const st=o.stand||[o.x,o.z+(o.d||1)/2+1],w=o.id==='haus'||o.id==='lager'?4:o.id==='brunnen'?0:2;if(!w){/* rund um den Brunnen */for(let x=Math.floor(o.x-2.5);x<=o.x+2;x++)for(let z=Math.floor(o.z-2.5);z<=o.z+2;z++)if(alt(x,z)||(C[key(x,z)]||0)>0)FT.add(key(x,z));continue}
+   const x0=Math.round(st[0]-w/2),z0=Math.floor(o.z+(o.d||1)/2-.2),L=(x,z)=>alt(x,z)||(C[key(x,z)]||0)>0;/* drei Reihen ab da, wo der Weg vor der Tür wirklich beginnt */let n=0;for(let z=z0;z<z0+7&&n<3;z++){let da=0;for(let x=x0;x<x0+w;x++)if(L(x,z)){FT.add(key(x,z));da=1}n+=da}}}
+ const fest=(x,z)=>FT.has(key(x,z));
+ const roh=(x,z)=>{const k=key(x,z);if(ZU.has(k))return alt(x,z)?0:undefined;if(M.on&&M.plan.get(k)>0)return M.plan.get(k);return C[k]};/* was weg soll, bleibt bis „Fertig“ liegen und ist rot */
+ const da=(x,z)=>{const v=roh(x,z);return v==null?alt(x,z):v};
  // Fragen aus der Welt (Meter statt Felder)
- const f=Math.floor,hart=(x,z)=>AN&&((roh(f(x),f(z))||0)>1||AS.has(key(f(x),f(z)))),liegt=(x,z)=>AN&&(C[key(f(x),f(z))]||0)>0,auf=(x,z)=>AN&&C[key(f(x),f(z))]===0,weg=(x,z)=>AN?(C[key(f(x),f(z))]??alt(f(x),f(z)))>0:!!alt(f(x),f(z));
+ const f=Math.floor,hart=(x,z)=>AN&&((roh(f(x),f(z))||0)>1||AS.has(key(f(x),f(z)))),liegt=(x,z)=>AN&&(C[key(f(x),f(z))]||0)>0&&!ZU.has(key(f(x),f(z))),auf=(x,z)=>AN&&(C[key(f(x),f(z))]===0||ZU.has(key(f(x),f(z)))),festBei=(x,z)=>AN&&fest(f(x),f(z)),weg=(x,z)=>AN?(C[key(f(x),f(z))]??alt(f(x),f(z)))>0:!!alt(f(x),f(z));
 
  /* ---------- ANSCHLUSS (Bastian, 27.12.2026: „Übergang zu Hundehütte und Kotten unschön“) ----------
     Liegt ein Weg direkt vor einem Haus, läuft er von selbst bis unter die Hauswand weiter, statt vorher mit einem Grasstreifen aufzuhören. Kostet nichts und steht nicht im Stand */
@@ -25,7 +35,7 @@ const WEGE=(()=>{
  /* ---------- BODENMASKE: Sand dazu, Aufgenommenes weg ---------- */
  // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen
  const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
- function male(g,X,Z,s){if(!AN)return;const L=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&!sandNeben(x,z))W1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
+ function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&!sandNeben(x,z))W1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
   g.globalCompositeOperation='source-over';for(const[x,z]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,.42-i*.1)}
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1)}
@@ -116,15 +126,17 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  function zurueckStrich(){const L=M.zug.pop();if(!L)return;for(let i=L.length-1;i>=0;i--){const[k,v]=L[i];v===undefined?M.plan.delete(k):M.plan.set(k,v)}boden(L.map(q=>q[0]));netz();zeige()}
  // Vorschau: grün = kommt hin, rot = wird aufgenommen, weiß = Stück am Finger
  let VS=null;function vorschau(){if(!VS){VS=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));VS.renderOrder=4;VS.frustumCulled=false;VS.raycast=()=>{};WORLD._dbg.A.hof.grp.add(VS)}
-  VS.visible=M.on;if(!M.on)return;const P=[],K=[],I=[],q=(x,z,c)=>{const o=P.length/3;P.push(x+.05,.06,z+.05,x+.95,.06,z+.05,x+.05,.06,z+.95,x+.95,.06,z+.95);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)};
-  for(const[k,v]of M.plan){const[x,z]=ganz(k);q(x,z,v?[.04,.32,.02,.2]:[.7,.03,.02,.5])}
+  VS.visible=M.on;if(!M.on)return;const P=[],K=[],I=[],q=(x,z,c)=>{const o=P.length/3;P.push(x,.06,z,x+1,.06,z,x,.06,z+1,x+1,.06,z+1);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)};
+  // eine durchgezogene Kante um alles, was zusammengehört
+  const kant=(x0,z0,x1,z1,c)=>{const o=P.length/3;P.push(x0,.065,z0,x1,.065,z0,x0,.065,z1,x1,.065,z1);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)},rahmen=(x,z,da,c)=>{const e=.13;if(!da(key(x-1,z)))kant(x,z,x+e,z+1,c);if(!da(key(x+1,z)))kant(x+1-e,z,x+1,z+1,c);if(!da(key(x,z-1)))kant(x,z,x+1,z+e,c);if(!da(key(x,z+1)))kant(x,z+1-e,x+1,z+1,c)};
+  for(const[k,v]of M.plan){const[x,z]=ganz(k);if(v>0){q(x,z,[0,.68,.07,.38]);rahmen(x,z,k2=>(M.plan.get(k2)||0)>0,[0,.32,.03,1])}else{q(x,z,[.85,0,.01,.5]);rahmen(x,z,k2=>M.plan.has(k2)&&!(M.plan.get(k2)>0),[.5,0,0,1])}}
   if(stk()&&M.G&&!M.karte)for(const[x,z]of felder()){const g=grund(x,z);q(x,z,g?[.7,.03,.02,.5]:[.8,.8,.8,.38])}
   VS.geometry.dispose();const g=VS.geometry=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,4));g.setIndex(I)}
- // Raster beim Legen: ganz zart über dem Hof, das feste Stück vor der Kottentür deutlich mit goldenen Linien
- let RS=null;function raster(){if(!M.on){if(RS)RS.visible=false;return}if(!RS){const P=[],K=[],I=[],b=(x0,z0,x1,z1,c)=>{const o=P.length/3;P.push(x0,.05,z0,x1,.05,z0,x0,.05,z1,x1,.05,z1);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)},w=.016,zart=[.95,.97,.85,.2],gold=[1,.72,.12,.95];
-   for(let x=-58;x<=40;x++)b(x-w,-47,x+w,47,zart);for(let z=-47;z<=47;z++)b(-58,z-w,40,z+w,zart);
-   for(let i=0;i<=4;i++){const e=i%4?.022:.05,c=i%4?[1,.8,.3,.75]:gold;b(-8+i-e,-11-.05,-8+i+e,-7+.05,c);b(-8-.05,-11+i-e,-4+.05,-11+i+e,c)}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,4));g.setIndex(I);RS=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7}));RS.renderOrder=3;RS.frustumCulled=false;RS.raycast=()=>{};WORLD._dbg.A.hof.grp.add(RS)}RS.visible=true}
+ // Raster beim Legen: ganz zart über dem Hof. Die festen Stücke vor den Türen sind golden umrandet
+ let RS=null,RF=null;function raster(){if(!M.on){if(RS)RS.visible=false;if(RF){RF.geometry.dispose();WORLD._dbg.A.hof.grp.remove(RF);RF=null}return}
+  const bau=(fn,off)=>{const P=[],K=[],I=[];fn((x0,z0,x1,z1,c)=>{const o=P.length/3;P.push(x0,.05,z0,x1,.05,z0,x0,.05,z1,x1,.05,z1);for(let i=0;i<4;i++)K.push(...c);I.push(o,o+2,o+1,o+1,o+2,o+3)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,4));g.setIndex(I);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-off,polygonOffsetUnits:-off}));m.renderOrder=3;m.frustumCulled=false;m.raycast=()=>{};WORLD._dbg.A.hof.grp.add(m);return m};
+  if(!RS)RS=bau(b=>{const w=.016,zart=[.95,.97,.85,.2];for(let x=-58;x<=40;x++)b(x-w,-47,x+w,47,zart);for(let z=-47;z<=47;z++)b(-58,z-w,40,z+w,zart)},7);RS.visible=true;
+  RF=bau(b=>{const e=.16,c=[1,.36,0,1],n=[1,.55,.03,.38];for(const k of FT){const[x,z]=ganz(k);b(x,z,x+1,z+1,n);if(!FT.has(key(x-1,z)))b(x-e/2,z-e/2,x+e/2,z+1+e/2,c);if(!FT.has(key(x+1,z)))b(x+1-e/2,z-e/2,x+1+e/2,z+1+e/2,c);if(!FT.has(key(x,z-1)))b(x-e/2,z-e/2,x+1+e/2,z+e/2,c);if(!FT.has(key(x,z+1)))b(x-e/2,z+1-e/2,x+1+e/2,z+1+e/2,c)}},7.5)}
  // Stück am Finger: M.G = {art, x, z, dreh}
  function felder(){const G=M.G,L=STUECK[G.art][1],w=Math.max(...L.map(c=>c[0]))+1,d=Math.max(...L.map(c=>c[1]))+1;let R=L.map(([x,z])=>[x-w/2+.5,z-d/2+.5]);for(let i=0;i<G.dreh;i++)R=R.map(([x,z])=>[-z,x]);const x0=Math.min(...R.map(c=>c[0])),z0=Math.min(...R.map(c=>c[1])),W=G.dreh%2?d:w,D=G.dreh%2?w:d,ox=Math.round(G.x-W/2),oz=Math.round(G.z-D/2);return R.map(([x,z])=>[Math.round(x-x0)+ox,Math.round(z-z0)+oz])}
  function hinlegen(){const L=felder(),n=M.zug.length;M.akt=[];for(const[x,z]of L)setz(x,z,M.art);fertigStrich();if(M.zug.length===n){if(!M.sagt)hinweis('Hier liegt schon '+ART[M.art].name+'.');return}
@@ -145,7 +157,7 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  const frei=k=>adm||S&&S.lv>=ART[k].lv;
  function leiste(){if(!E){E=document.createElement('div');E.id='wegleiste';document.body.append(E);E.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)klick(b.dataset.w,b.dataset.v)})}
   const r=rechnung(),t=S.coins,m=modus(),st=stk()&&!M.karte,arm=r.taler>t,mein=m==='karte'?'Karte verschieben':m==='weg'?'Wege entfernen':ART[M.art].name;
-  const txt=M.plan.size?stand(r):m==='karte'?'Zieh die Karte, wohin du willst':m==='weg'?'Tipp auf einen Weg oder zieh darüber':M.stueck?'':'Zieh mit dem Finger über den Boden';
+  const txt=M.plan.size?stand(r):m==='karte'?'Zieh die Karte, wohin du willst':m==='weg'?'Tipp auf einen Weg. Golden umrandet bleibt liegen':M.stueck?'':'Zieh mit dem Finger über den Boden';
   const breite=`<button type="button" class="wg-b" data-w="breit" aria-label="Breite ${M.breit}"><i style="height:${M.breit*5+1}px"></i><small>${M.breit} m</small></button>`;
   E.className=m;E.innerHTML=`<div class="wg-h${E.querySelector('.wg-h.da')?' da':''}">${E.querySelector('.wg-h')?E.querySelector('.wg-h').textContent:''}</div>
 <div class="wg-o"><div class="wg-mo" role="group" aria-label="Was willst du tun?">${MODI.map(q=>`<button type="button" data-w="${q[0]}" class="${m===q[0]?'an':''}">${ic(q[1])}${q[2]}</button>`).join('')}</div>
@@ -164,7 +176,7 @@ ${m==='legen'?`<div class="wg-a">${ART.map((a,k)=>k?`<button type="button" data-
   else if(w==='form'){M.G.art=v}else if(w==='dreh')M.G.dreh=(M.G.dreh+1)%4;else if(w==='hin'){M.sagt=0;hinlegen();return}
   else if(w==='breit')M.breit=M.breit%3+1;else if(w==='zurueck'){zurueckStrich();return}else if(w==='ab'){ende(false);return}else if(w==='fertig'){ende(true);return}zeige()}
  function stueckDa(){const m=WORLD.mitte();M.G={art:M.G?M.G.art:'gerade',x:Math.round(m.x),z:Math.round(m.z),dreh:M.G?M.G.dreh:0}}
- function beginn(k){if(!AN||M.on)return;if((WORLD.area||'hof')!=='hof'){F.toast('Wege legen geht nur auf dem Hof.');return}M.on=true;M.plan=new Map();M.zug=[];M.akt=null;M.weg=M.karte=false;M.art=k&&frei(k)?k:frei(M.art)?M.art:1;M.G=null;if(M.stueck)stueckDa();document.body.classList.add('wegbau');UI.bauen(true);WORLD.malen(finger,120);raster();zeige()}
+ function beginn(k){if(!AN||M.on)return;if((WORLD.area||'hof')!=='hof'){F.toast('Wege legen geht nur auf dem Hof.');return}M.on=true;M.plan=new Map();M.zug=[];M.akt=null;M.weg=M.karte=false;M.art=k&&frei(k)?k:frei(M.art)?M.art:1;M.G=null;if(M.stueck)stueckDa();festNeu();document.body.classList.add('wegbau');UI.bauen(true);WORLD.malen(finger,120);raster();zeige()}
  function ende(ja){if(!M.on)return;if(M.akt)fertigStrich();const r=rechnung(),L=[...M.plan.keys()];
   if(ja&&r.taler>S.coins){hinweis('Dafür fehlen dir '+(r.taler-S.coins)+' Taler.');return}
   if(ja&&L.length){for(const[k,v]of M.plan){const[x,z]=ganz(k);if(v===-1||v===0&&!alt(x,z)||v===1&&alt(x,z))delete C[k];else C[k]=v}S.coins-=r.taler;F.taler();S.wege=C;F.dirty()}
@@ -174,7 +186,9 @@ ${m==='legen'?`<div class="wg-a">${ART.map((a,k)=>k?`<button type="button" data-
  const LOB={heinz:['Dat is wat anderes als durch den Matsch, Junge.','Kerl, da rollt die Schubkarre ja wie von selbst.'],marlies:['Endlich komme ich mit sauberen Schuhen zu dir.'],aenne:['So kriege ich den Kuchen heile über den Hof.'],jupp:['Da stolper ich abends wenigstens nicht mehr.'],alfons:['Sehr ordentlich. Fast wie im Rathaus.']};
  function lob(){const t=CORE.time().dayIndex;if(S.wegLob===t)return;const L=Object.keys(LOB).filter(k=>{const p=typeof CHARS!=='undefined'&&CHARS.npcPos&&CHARS.npcPos(k);return p&&p.area==='hof'});if(!L.length)return;const k=L[f(Math.random()*L.length)],s=LOB[k];setTimeout(()=>{if(F.sagt(k,s[f(Math.random()*s.length)]))S.wegLob=t},1600)}
 
+ // Ein Gebäude ist dazugekommen, umgezogen oder weg: Der Weg darunter verschwindet oder kommt wieder
+ let S0=0;function umbau(){if(!AN||M.on||!S)return;const L=zuNeu();festNeu();if(!L.length)return;boden(L);netz();WORLD.wegNeu(null)}
  function spiel(o){F=o}
- function start(s,admin,an){S=s;adm=admin;AN=an;C=S.wege||{};if(M.on)ende(false);if(AN&&Object.keys(C).length){boden(Object.keys(C));netz();WORLD.wegNeu(null)}}
+ function start(s,admin,an){S=s;adm=admin;AN=an;C=S.wege||{};if(M.on)ende(false);ZU=new Set();FT=new Set();zuNeu();festNeu();if(!S0){S0=1;CORE.on('objs',()=>setTimeout(umbau,0))}if(AN&&Object.keys(C).length){boden(Object.keys(C));netz();WORLD.wegNeu(null)}}
  const waren=()=>ART.map((a,k)=>k?{key:'w_'+a.k,weg:k,bild:bild(k),name:a.name,desc:a.text,price:a.preis,lv:a.lv,locked:!frei(k),why:frei(k)?null:'Ab Level '+a.lv,max:null,owned:0,afford:S.coins>=a.preis,w:1,d:1,h:1,time:0,xp:0}:null).filter(Boolean);
- return{an:()=>AN,start,spiel,waren,beginn,ende,male,hart,liegt,auf,weg,get laeuft(){return M.on},_dbg:{M,ART,klick,finger,grund,felder,netz,get C(){return C}}}})();
+ return{an:()=>AN,start,spiel,waren,beginn,ende,male,hart,liegt,auf,weg,fest:festBei,get laeuft(){return M.on},_dbg:{M,ART,klick,finger,grund,felder,netz,get C(){return C}}}})();
