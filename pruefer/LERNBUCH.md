@@ -14,6 +14,9 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 22 · Fassung (105), Schritt 5 aus A118 und Nachschau, Kopie s14 · 28.12.2026
+Vorher geschrieben, 15:10 UTC, noch kein Bild gesehen. Was Bastian wohl sagt: 1. Rosinen: Die Harke geht durch Trauben oder Hände, sieht noch nach Bug aus (55 %) 2. Beim Stampfen stecken Füße oder Wannenrand ineinander, der Hüpfer hinein sieht komisch aus (50 %) 3. Beim Übergang springt etwas oder taucht einfach auf, etwa die Flasche neben dem Eimer (50 %) 4. Während das Haus allein arbeitet, bewegt sich zu wenig (35 %) 5. Ententeich gefällt als Ruine, das Gerüst sieht verloren aus (35 %) 6. Hände greifen beim Flechten neben den Korb (40 %) 7. Weinstock im Winter zu kahl oder unklar, warum nichts wächst (25 %)
+
 ## Runde 21 · Fassung (101), Schritte 2 bis 4 aus A118, Kopie s3 · 28.12.2026
 Geprüft: Wege: alle 21 Paare mit Kreuz, T und Ecke (Sommer und Winter, Herbst teilweise angesehen), auf und neben dem alten Sandweg, ganzer Hofplatz mit Klinker und Holz, acht Gebäude auf Wegen, drei davon versetzt, Zaun, Feld, Teich, ein Feld breit, Neuladen, „Hof leeren“, Hofschild, Film Herbst und Winter. Angeln viermal von der Ruine bis zum ersten Fisch, einmal bis zum Fischbuch. Küche mit drei Mischungen, Schneiden und Kauen alle 110 ms.
 Urteil: noch nicht, wegen des Angelns. Der Rest ist klein.
