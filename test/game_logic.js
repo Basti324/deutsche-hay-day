@@ -297,6 +297,13 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
   g.S.gross={st:'',zeit:0,kisten:[]};g.update(.6);const v=g.gross();ok(v&&v.st==='da'&&v.kisten.length===9,m+': Hubert kommt');
   const f=g.objects().find(q=>q.type==='feld'&&q.state==='ok');if(f){const fs=g.S.obj[f.id];fs.crop='weizen';fs.t0=N.CORE.now();f.crop='weizen';g.update(.6);ok(!g.bauRest(f.id),m+': kein Schild, solange nur Weizen wächst')}}
 
+ console.log('\n19e) Aufträge: Feldfrüchte und Vorrat');
+ {const E3=boot(makeStore());await E3.GAME.init(null,'admin');const G3=E3.GAME,S3=G3.S,wann=j=>{let n=0;while(E3.CORE.time().season!==j&&n++<500)E3.CORE.offset+=60000*24};S3.lv=20;S3.tut=0;
+  const zaehl=(k,n=300)=>{let z=0;S3.orders=[0,1,2,3].map(i=>({slot:i,wait:0}));for(let i=0;i<n;i++){S3.orders[i%4]={slot:i%4,wait:0};G3.update(.6);const r=S3.orders[i%4];if(r&&r.items&&r.items[k])z++}return z};
+  {wann('sommer');S3.inv.kuerbis=0;ok(zaehl('kuerbis')===0,'Kürbis im Sommer ohne Vorrat: kein Zettel');S3.inv.kuerbis=20;ok(zaehl('kuerbis')>0,'Kürbis im Sommer mit Vorrat: ab und zu ein Zettel');
+   for(const o of G3.objects())if(o.type==='feld')o.crop=null;wann('sommer');ok(zaehl('kartoffel')>0,'Kartoffeln im Sommer stehen auch dann auf einem Zettel, wenn gerade kein Feld davon wächst');
+   wann('winter');S3.inv.kartoffel=0;ok(zaehl('kartoffel')===0&&zaehl('mais')>=0,'Kartoffeln im Winter ohne Vorrat: kein Zettel')}}
+
  console.log('\n20) Balancing: Spieler-Simulation 10 und 30 Minuten');
  for(const mins of[10,30]){const Eb=boot(makeStore());await Eb.GAME.init(null,'zahm');const Gb=Eb.GAME,t0=Eb.CORE.now(),lvAt={};let acts=0,lastWald=-1e9;
   const prio=['huehner','t_huhn','t_kuh','feld','apfel','kuehe','ofen'];

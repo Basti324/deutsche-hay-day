@@ -34,7 +34,7 @@ const MUEHLE=(()=>{
  const spiel=x=>{c=x},an=()=>AN&&typeof GAME!=='undefined'&&!!GAME.S,obj=()=>GAME.objects().find(o=>o.id===ID),laeuft=()=>{const o=an()&&obj();return!!(o&&o.state==='ok')},stufe=()=>Math.max(1,Math.min(3,(GAME.S.obj[ID]||{}).stars||1));
  // Backen mit Mehl: drei Weizen werden ein Mehl. Der Teig ist damit schneller fertig
  const MIT={brot:{mehl:1},apfelkuchen:{apfel:2,mehl:1,ei:2},butterkuchen:{mehl:1,milch:2,ei:1},stuten:{mehl:1,milch:2,haselnuss:2},struwen:{mehl:1,entenei:2,milch:1}};
- function rezepte(){if(!DD)return;const ja=laeuft()&&!(GAME.S.obj[ID]||{}).up;if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
+ function rezepte(){if(!DD)return;const ja=laeuft();if(DD._mit===ja)return;DD._mit=ja;for(const k in MIT){const r=DD.recipes[k];if(!r)continue;if(!ALT[k])ALT[k]=[r.in,r.time];r.in=ja?MIT[k]:ALT[k][0];r.time=ja?Math.round(ALT[k][1]*.85/10)*10:ALT[k][1]}try{c.neu()}catch(e){}}
 
  /* ---------- SPIELREGELN ---------- */
  const zutat=r=>r.in[Math.max(stufe(),r.st)-1],ertrag=r=>r.out[Math.max(stufe(),r.st)-1],kannSorte=k=>laeuft()&&stufe()>=SORTEN_[k].st;
