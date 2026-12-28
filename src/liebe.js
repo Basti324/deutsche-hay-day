@@ -44,7 +44,7 @@ const LIEBE=(()=>{
  function fuelle(b,w,schnee){const L=Object.keys(w).slice(0,4),Z=zellen(L.length);
   b.box(.45,.1,.3,C.st,0,.1,0,0,[.95,.8,.48],.02);for(let i=0;i<16;i++)b.boxC(.12,.01,.014,C.st,-.2+(i*.137)%.4,.2+(i%3)*.004,((i*.271)%1-.5)*.24,0,i*1.3,(i%2?1:-1)*.12,i%2?[1.15,1,.6]:[1,.85,.5],.003);
   if(L.length>1&&L.length<4)for(let i=1;i<L.length;i++)b.box(.012,.24,.32,C.wd,Z[i][0]-.23/L.length,.03,0,0,[1.1,.92,.68],.003);
-  L.forEach((k,j)=>{const[x,z,wd,d]=Z[j],D=W[k]||W.korb,n=w[k];if(D.v){D.v(b,x,z,wd,d,n);return}if(D.unter)D.unter(b,x,z,wd,d);
+  L.forEach((k,j)=>{const[x,z,wd,d]=Z[j],D=W[k]||W.korb,n=w[k];if(!W[k]&&HOFK.kiste(b,k,x,Y0,z,wd,n))return;if(D.v){D.v(b,x,z,wd,d,n);return}if(D.unter)D.unter(b,x,z,wd,d);
    const[a,c,h]=D.stk,nx=Math.max(1,Math.floor(wd/a+.08)),nz=Math.max(1,Math.floor(d/c+.08));let N=Math.min(D.max?Math.max(n*3,12):n,D.max||40),i=0;
    for(let l=0;l<(h?3:1)&&i<N;l++){const X=nx-(l>1?1:0),Q=nz-(l>0?1:0);if(X<1||Q<1)break;const voll=Math.min(N-i,X*Q),reihen=Math.ceil(voll/X);for(let r=0;r<reihen&&i<N;r++){const m=Math.min(X,voll-r*X);for(let q=0;q<m;q++,i++)D.f(b,x+(q-(m-1)/2)*a+((i*.37)%1-.5)*.008,Y0+l*h,z+(r-(reihen-1)/2)*c+((i*.73)%1-.5)*.008,i)}}});
   if(schnee){for(const[x,z,r]of[[-.17,.1,.07],[.04,-.11,.08],[.19,.02,.06],[-.05,.12,.055],[-.2,-.07,.06]])b.orb(r,C.wh,x,.29,z,1.3,.5,1,[1.02,1.03,1.06],12);for(const q of[-1,1])b.boxC(.5,.03,.04,C.wh,0,.3,q*.175,0,0,0,[1.02,1.03,1.06],.014)}}

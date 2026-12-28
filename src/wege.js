@@ -26,7 +26,7 @@ const WEGE=(()=>{
 
  /* ---------- ANSCHLUSS (Bastian, 27.12.2026: „Übergang zu Hundehütte und Kotten unschön“) ----------
     Liegt ein Weg direkt vor einem Haus, läuft er von selbst bis unter die Hauswand weiter, statt vorher mit einem Grasstreifen aufzuhören. Kostet nichts und steht nicht im Stand */
- const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
+ const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,hofkueche:.7,molkerei:.7,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
  function anschluss(art){const H=[],R=new Map();for(const o of GAME.objects())if(o.area==='hof'&&WAND[o.type]&&typeof o.x==='number')H.push([o.x,o.z,(o.w||1)/2+.36,(o.d||1)/2+.36,WAND[o.type]-.36]);if(!H.length)return R;
   const L=new Map();for(const k of Object.keys(C)){const v=roh(...ganz(k));if(v>0)L.set(k,v)}if(M.on)for(const[k,v]of M.plan)if(v>0)L.set(k,v);
   for(const[k,v]of L){const[x,z]=ganz(k);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const q=key(x+a,z+b),e=!!(a&&b);if(L.has(q)||e&&R.has(q))continue;const px=x+a+.5,pz=z+b+.5;if(H.some(h=>{const m=Math.max(Math.abs(px-h[0])-h[2],Math.abs(pz-h[1])-h[3]);return m<0||m<h[4]&&grund(x+a,z+b)}))R.set(q,v)}}

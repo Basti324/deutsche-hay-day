@@ -14,6 +14,17 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 13 · Fassung (97), Küche „Hausrezept“, zwei Durchgänge · 28.12.2026
+Geprüft: Durchgang 1 mit 20 Funden, danach Umbau. Durchgang 2: 12 Kuchen von 1 bis 5 Sternen, dreimal Milch, iPad, Zurücklegen, Afro und Strohhut, erstes Backen, Überspringen.
+Urteil: nicht zufrieden. Alte Punkte: 17 behoben, 2 halb, 1 nicht.
+Meine Funde mit Vorhersage: 1. Löffel geht beim Rühren durch die Stücke (85 %) 2. Pilz nach dem Schnitt hohl, Lappen in der Luft (75 %) 3. Apfelstücke flimmern (60 %) 4. Martinas Stuhl leer, wenn man auf den Teller schaut (55 %) 5. Fischkopf mit Augen wird zu Filet (55 %) 6. Ofen ohne Rückwand (50 %) 7. niemand isst sichtbar (50 %) 8. Martina lächelt bei 1 Stern (45 %) 9. halbe Faust ohne Ding (45 %)
+Nicht geprüft: echtes Handy, Tempo, Ton, Rezeptheft
+Fürs nächste Mal: `kue2.js` blendet Texte und Knöpfe aus, für die Texte einen eigenen Lauf mit Anzeige machen. Der Umbau hat Neues kaputt gemacht (Deckel für Kürbis und Zwiebel, Pilz vergessen), darum jede Zutat einzeln schneiden sehen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Runde 12 · Fassung (97), Testhof · 28.12.2026
 Geprüft: Film „Brett am Wehr“, Wege legen und entfernen in allen Jahreszeiten, Benno an der zweiten Baustelle, erster Fang, Fischbuch, Köder, Hütte in allen Stufen, Radlerin mit der Karte aus Husum, Testhof-Tafel. Handy quer, dazu nah.
 Urteil: noch nicht zufrieden. Kein A, acht B.

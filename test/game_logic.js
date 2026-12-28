@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sammel.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/heinz.js','src/futter.js','src/hofbuch.js','src/wege.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sammel.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/hofkueche.js','src/heinz.js','src/futter.js','src/hofbuch.js','src/wege.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -22,7 +22,7 @@ function boot(store,extra,noStory){
  const ctx={THREE:NIX,console,setTimeout,clearTimeout,setImmediate,Date,Math,JSON,Promise,localStorage:store,...(extra||{})};
  vm.createContext(ctx);
  const code=noStory?src.replace(/const STORY=\(\(\)=>\{[\s\S]*(?=\/\* DEKO-SETS)/,'const STORY={chapters:[],scenes:[],npcs:{}};'):src;
- return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST,REZEPT,MUEHLE,HEINZ})',ctx)}
+ return vm.runInContext(code+FAKE+gsrc+'\n;({CORE,LAYOUT,DATA,STORY,GAME,CHARS,WORLD,HOFBUCH,DEKO,TAGE,FISCHEREI,TEICH,RAST,REZEPT,MUEHLE,HOFK,HEINZ})',ctx)}
 let fails=0,oks=0;
 const ok=(c,m)=>{if(c){oks++;console.log('  ✓',m)}else{fails++;console.log('  ✗ FEHLER:',m)}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -508,4 +508,11 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
   g.adminDo.season('winter');g.update(.6);g.update(.6);ok(g.view(F[0].id).welk&&!g.view(F[1].id).welk,'Winter: Mais ist eingegangen, Weizen steht');ok(!g.card(F[0].id).actions.some(a=>a.key==='ernten')&&g.card(F[0].id).actions[0].key==='raeumen','Verwelktes kann man nur abräumen, nicht ernten');
   const e0=g.S.energy,m0=g.S.inv.mais||0,r=g.enqueue(F[0].id,'raeumen');await drain(A);ok(r.ok&&!g.S.obj[F[0].id].crop&&g.S.energy>=e0&&(g.S.inv.mais||0)===m0,'Abräumen: Beet frei, kostet keine Kraft, bringt keinen Mais');ok(!(await sae(F[0],'mais')).ok&&(await sae(F[0],'gruenkohl')).ok,'im Winter kein Mais, aber Grünkohl');
   const N=boot(makeStore());await N.GAME.init(null,'zahm');ok(!N.DATA.crops.zwiebel&&!N.DATA.items.erdbeere&&N.DATA.crops.kuerbis&&N.DATA.crops.mais.wann.length===3,'normales Spiel: Jahreszeiten und Kürbis, Zwiebeln und Erdbeeren noch nicht')}
+ // Hofküche und Hofmolkerei (Testhof + Probe, seit 28.12.2026)
+ {const A=boot(makeStore());await A.GAME.init(null,'admin');const g=A.GAME,Z=A.HOFK.REZ;g.update(.6);g.adminDo.hour(10);const L=g.shop().flatMap(c=>c.items),bau=t=>{const it=L.find(i=>i.type===t);buyAt(A,it.key,0,false);g.dev.finishBuild();const o=g.objects().find(o=>o.type===t);g.S.obj[o.id].be=1;g.update(.6);return o.id};
+  const h=bau('hofkueche'),m=bau('molkerei');ok(h&&m,'Hofküche und Hofmolkerei lassen sich bauen');for(const k in Z){for(const i of Object.keys(Z[k].use||Z[k].need||{}))g.S.inv[i]=50}
+  const kann=id=>g.card(id).actions.map(a=>a.key.split(':')[1]).join();ok(kann(h)==='bratkartoffeln,gruenkohlspeck'&&kann(m)==='butter','Stufe 1: '+kann(h)+' | '+kann(m));
+  for(const[id,k]of[[h,'gruenkohlspeck'],[m,'butter']]){g.S.energy=50;const i0=JSON.stringify(g.S.inv),r=g.enqueue(id,'hkochen:'+k);await drain(A);ok(r.ok&&JSON.stringify(g.S.inv)!==i0&&g.view(id).busy,k+' läuft, Zutaten sind ab');ok(!g.enqueue(id,'hkochen:'+k).ok,'zweimal gleichzeitig geht nicht');g.S.obj[id].end=1;g.update(.6);const v=g.S.inv[k]||0;ok(g.view(id).ready&&g.enqueue(id,'hteller').ok,k+' ist fertig');await drain(A);ok((g.S.inv[k]||0)>v&&!g.view(id).busy,k+' liegt in der Scheune: +'+((g.S.inv[k]||0)-v))}
+  for(let i=0;i<2;i++){g.adminDo.stufe(h,1);g.adminDo.stufe(m,1)}ok(kann(h).split(',').length===5&&kann(m)==='butter,quark,kaese','Stufe 3: '+kann(h)+' | '+kann(m));
+  const N=boot(makeStore());await N.GAME.init(null,'zahm');ok(!N.GAME.shop().flatMap(c=>c.items).some(i=>/hofkueche|molkerei/.test(i.type))&&!N.DATA.items.butter,'normales Spiel: beide noch nicht da')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
