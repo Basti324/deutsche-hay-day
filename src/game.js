@@ -117,6 +117,7 @@ const GAME=(()=>{
   // (95): Fischerhütte und Ententeich stehen nicht mehr im Shop, sie gehören fest zum Hof. Wer sie gekauft hat, bekommt den Kaufpreis zurück, die Stufe vom Teich bleibt
   // Aus Nussöl wurde Grieß (95): Flaschen im Lager werden bezahlt, offene Zettel und Kisten wollen jetzt Grieß
   if(s.inv&&s.inv.nussoel){s.coins+=33*s.inv.nussoel;delete s.inv.nussoel}{const w=s.obj.wassermuehle;if(w&&w.rec==='nussoel')w.rec='griess'}for(const r of s.orders||[])if(r&&r.items&&r.items.nussoel){r.items.griess=r.items.nussoel;delete r.items.nussoel}for(const k of(s.gross&&s.gross.kisten)||[])if(k.k==='nussoel')k.k='griess';if(s.stall)s.stall.forEach((x,i)=>{if(x&&x.item==='nussoel')x.item='griess'});
+  {const a=s.obj.ententeich;if(a&&!a.st&&(a.tiere||a.da||(a.stars||1)>1))a.st='ok'}   // seit (104) ist der Teich am Anfang zugewachsen: Wer schon Enten hat, behält ihn
   for(const p of s.placed){const w={fischerhuette:80,ententeich:520}[p&&p.key];if(!w)continue;s.coins+=w;const a=s.obj[p.id];if(a&&p.key==='ententeich'&&LAYOUT.byId.ententeich&&!s.obj.ententeich)s.obj.ententeich={...a,st:'ok',tiere:[3,5,7][(a.stars||1)-1],da:7};delete s.obj[p.id]}
   s.placed=s.placed.filter(p=>p&&SHOP[p.key]);for(const p of s.placed){p.rot=ROT(p.rot);const n=+String(p.id).slice(1);if(n>=s.pseq)s.pseq=n+1}
   // Umstellung 22.12.2026: Auftragsbrett hat Ruine und 5 Stufen. Wer schon spielt, behält seine 4 Aufträge (Stufe 3)
@@ -436,6 +437,7 @@ const GAME=(()=>{
  function repairCheck(o,pending){const R=REP(o);if(!R)return{ok:false,msg:'Hier gibt es nichts zu reparieren.'};
   if(o.state!=='ruine')return{ok:false,msg:o.state==='bau'?'Wird schon repariert.':'Ist schon repariert.',why:'Schon in Arbeit'};
   if(S.lv<R.lv)return{ok:false,msg:`${title(o)} kannst du ab Level ${R.lv} reparieren.`,why:'Ab Level '+R.lv};
+  if(teichZu(o))return{ok:false,msg:'Der Teich liegt drüben hinter dem Bach. Erst muss die Brücke wieder halten.',why:'Erst die Brücke reparieren'};
   const bv=!SELBST[o.type]&&bauVoll(o.id);if(bv)return{ok:false,msg:bv.msg,why:bv.why};
   if(S.coins<R.taler)return{ok:false,msg:`Dafür fehlen dir ${R.taler-S.coins} Taler.`,why:'Zu wenig Taler'};
   const m=missing(R.items);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Material fehlt'};
