@@ -244,6 +244,8 @@ const FORST=(()=>{
  // Ein Teil auf dem Weg in den Korb: u = Zeit seit dem Griff. Liefert [x,y,z,Größe] oder null, wenn es im Korb liegt
  function flug(x,y,z,u,T,hoch){const w=u/T;if(w>=1)return null;const k=korb(),e=sst(0,1,w);return[mix(x,k[0],e),mix(y,k[1],e)+Math.sin(w*PI)*hoch,mix(z,k[2],e),1-.55*e*e]}
  const erst=(A,i,f)=>{if(!A.da[i]){A.da[i]=1;f()}},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
+ // Kleiner Haufen neben dem Hackklotz: fünf unten, drei obenauf, jedes liegt ein wenig anders
+ const hauf=(x,z,i)=>{const o=i>4,n=o?i-5:i;return[x+(o?(n-1)*.27+.03:(n-2)*.27),.09+(o?.2:0),z+((i*7)%5-2)*.035,i%2?PI:0,PI/2+((i*5)%7-3)*.07]};
  // Zeichnet den Stand einer Sammelstelle; true = erledigt, world.js zeichnet nichts eigenes
  function zeig(o,v){if(o.area!=='wald')return false;
   if(o.type==='pilze'){if(v.locked)return true;const a=v.ready?1:cl(v.amount??0,0,1),P=PLAETZE[o.id],L=lauf(o),so=SORTE[o.id]||'wpS';
@@ -255,12 +257,12 @@ const FORST=(()=>{
    if(neuR.r===false&&v.ready){neuR.t=performance.now();CHARS.staub(X,o.z,1.2,10,'laub',.4);K.wach(700)}neuR.r=!!v.ready;const pop=neuR.t?feder((performance.now()-neuR.t)/650):1;
    const bank=(i,f=1)=>{const r=Math.floor(i/4);return[o.x+s*2+(i%4-1.5)*.29,.23+r*.255,o.z-.04+(r%2)*.03,i%2?PI:0,PI/2+.06*Math.sin(i*3)]},leg=(n)=>{for(let i=0;i<n;i++){const p=bank(i);K.stell('wScheit',p[0],p[1]+(i%2?-.02:.03),p[2],0,p[4],p[3],1,1,1)}};
    if(v.locked){leg(5);return true}
-   if(L){const[A,t]=L;let da=0;const h=CHARS.haltung(),bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575,KA=TUN.karreHolz(o.id),ziel=(i,k)=>KA?KA.platz(Math.min(29,A.k0+i*2+k)):bank(8+i*2+k);if(A.k0==null)A.k0=KA?KA.n:0;   // Steht Heinz' Karre daneben, fliegen die Scheite gleich dort hinein
+   if(L){const[A,t]=L;let da=0;const h=CHARS.haltung(),bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575,ziel=(i,k)=>hauf(bx+Math.sin(h.yaw)*.3,bz+1.0,i*2+k),fort=sst(A.sek-.02,A.sek+.42,t);   // Die Scheite fallen auf einen kleinen Haufen neben dem Hackklotz. Ist der letzte Schlag getan, springen sie von dort in die Leiste (Bastian, 28.12.2026: „wo die item dann so hinfliegen wie in die XP Leiste“)
     for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=.62;if(t<th-vor){K.stell('wRund',rx,HY(),o.z,RD(i),i%2&&HNEU()?PI:0,0,.985,RG(i),RG(i));continue}
      if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.27)),y=mix(HY(),1.0,w)+Math.sin(w*PI)*.5;K.stell('wRund',mix(rx,bx,w),y,mix(o.z,bz,w),0,h.yaw*w,PI/2*w,1-.22*w,1-.22*w,1-.22*w);continue}
-     erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=ziel(i,k);if(u>=1){da++;if(KA){if(KA.n<=A.k0)K.stell('wScheit',p[0],p[1],p[2],0,p[4],p[3],KA.g,KA.g,KA.g)}else K.stell('wScheit',p[0],p[1]+((8+i*2+k)%2?-.02:.03),p[2],0,p[4],p[3],1,1,1);continue}const e=sst(0,1,u),q=k?1:-1,g=KA?mix(1,KA.g,e):1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),g,g,g)}}
+     erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=ziel(i,k);if(u>=1){da++;const f=1-fort;if(f>.03)K.stell('wScheit',p[0],p[1]+fort*.9,p[2],0,p[4],p[3],f,f,f);continue}const e=sst(0,1,u),q=k?1:-1,g=1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),g,g,g)}}
     leg(8);return true}
-   leg(v.ready||TUN.karreHolz(o.id)?8:8+Math.round(8*(1-sst(.15,.95,a))));
+   leg(8);
    if(v.ready)for(let i=0;i<NH;i++)K.stell('wRund',X+s*(1.13-.755*i),HY()*pop,o.z,RD(i),i%2&&HNEU()?PI:0,0,.985*pop,pop*RG(i),pop*RG(i));
    else for(let i=0;i<3;i++){const w=feder(cl((a-.2-i*.24)/.12,0,1));if(w>.02)K.stell('wAst',X+(i-1)*.45,.1*i+(HNEU()?.62:.12),o.z+(i-1)*.12,0,i*2.4+.3,.05*(i-1),w*1.05,w*1.05,w*1.05)}
    return true}

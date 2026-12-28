@@ -743,7 +743,7 @@ const STORY=(()=>{
     D('Ich hab seine Nummer. Ruf ihn doch an, da freut er sich bestimmt!','froh'),
     H('Dat mach ich. Heute Abend noch!','froh'),
     D('Früher war hier alles heil. Und jetzt fällt mir fast die Scheune auf den Kopf.','traurig'),
-    D('Eigentlich wollte ich nur übers Wochenende gucken. Aber so kann ich Opas Hof nicht zurücklassen. Wenigstens der Kotten soll wieder dicht sein.','ernst'),
+    D('Eigentlich wollte ich nur mal gucken. Aber so kann ich Opas Hof nicht zurücklassen. Wenigstens der Kotten soll wieder dicht sein.','ernst'),
     H('Dat is ’n Wort! Dann pack ich mit an. Hier im Dorf hilft man sich gegenseitig.','froh'),
     D('Wirklich? Danke, Heinz! Ich hab nämlich noch nie ein Dach repariert.','froh'),
     H('Da nich für. Dat zeig ich dir, und Material kann ich dir geben. Tipp den Kotten an und dann auf „Reparieren“.')],aufgabe:null},
@@ -758,8 +758,8 @@ const STORY=(()=>{
    gib:{holz:2},ziel:{repaired:'beet'},darf:['beet:reparieren'],pfeil:'beet',aufgabe:'Repariere das alte Beet',hilfe:'Erst das alte Beet vor dem Kotten!'},
   {id:'saat',uhr:10.75,lines:[
     H('Dein erstes Feld! Tipp et an und säe Weizen. Die Saat kriegst du von mir umsonst.','froh'),
-    D('Ich bin aber nur übers Wochenende da.'),
-    H('Dat weiß der Weizen ja nich.','lacht')],
+    D('Und wann kann ich ernten?'),
+    H('Heut Nachmittag! Hier im Münsterland wächst dat ruckzuck.','lacht')],
    ziel:{feld:1},darf:['feld:saeen:weizen'],pfeil:'feld',aufgabe:'Säe Weizen aufs Feld',hilfe:'Erst muss Weizen aufs Feld!'},
   {id:'kraut',uhr:11.1,lines:[
     H('Der wächst getz von allein. Und bis dahin … guck dich ma um. Hier sieht et ja schlimm aus!','ernst'),
@@ -770,7 +770,7 @@ const STORY=(()=>{
     D('Drei Büschel. Und noch ungefähr dreihundert übrig.','lacht'),
     H('Den Rest machen wir später. Getz müssen wir uns erst ma um die Scheune kümmern: Da regnet et rein, und dein Weizen muss bald irgendwo hin.'),
     H('Meine Balken sind alle. Aber im Geisterholz liegt genug: Folg dem Wegweiser und hack zwei Stapel. Hier, meine Axt leih ich dir.'),
-    H('Und leg dat Holz auf meine Karre. In der Scheune wird et ja nass, solang dat Dach hin is.'),
+    H('Dat Holz kommt solang auf meine Karre. In der Scheune wird et ja nass, solang dat Dach hin is.'),
     H('Dat kostet Kraft. Wie viel du noch hast, siehst du oben links am Blitz.')],
    ziel:{ort:'wald'},darf:['weg:hof-wald:reisen'],pfeil:'weg:hof-wald',aufgabe:'Folg dem Wegweiser ins Geisterholz',hilfe:'Oben am Wegweiser geht es ins Geisterholz.'},
   // Erst einmal alles zeigen (Film „wald“), dann hacken
@@ -826,7 +826,7 @@ const STORY=(()=>{
   {id:'steine',uhr:7,fest:1,lines:[
     // Bastian am 27.12.2026: „Heinz muss nicht so ausführlich über das telefonat reden, aussedem sind die infos komisch“, und den Frosch versteht keiner
     H('Moin! Schönen Gruß von deinem Opa. Der hat sich vielleicht gefreut! Getz telefonieren wir wieder jeden Sonntag, so wie früher.','froh'),
-    D('Das ist ja schön! Dann hat sich das Wochenende schon gelohnt.','froh'),
+    D('Das ist ja schön! Dann hat sich die Fahrt schon gelohnt.','froh'),
     H('Und et gibt noch wat zu tun: der Brunnen. Ohne Wasser läuft aufm Hof gar nix.'),
     D('Der ist aber ganz eingestürzt …','ernst'),
     H('Dann bauen wir ihn wieder auf, bevor dein Bus kommt! Dafür brauchen wir Steine. Die dicken Brocken bleiben liegen, dafür brauchst du später ’ne Spitzhacke.'),
@@ -854,8 +854,8 @@ const STORY=(()=>{
     D('Heute Abend um sechs kommt der Bus. … Eigentlich schade. Ich fang ja gerade erst an.','ernst'),
     H('„Eigentlich“! Dat hat mein Urgroßvater auch gesacht. Vor hundert Jahren.','lacht'),
     H('Kiek dich ma um: So schlimm wie gestern sieht et hier schon gar nich mehr aus. Dat warst du!','froh'),
-    H('Und du kannst doch öfter ma kommen. Am nächsten Wochenende, oder wann du willst. Ich guck solang nach dem Rechten.'),
-    D('Öfter mal kommen … Ja. Das wär schön.','froh'),
+    H('Und du kommst ja getz öfter. Dein Bett steht im Kotten, und ich guck solang nach dem Rechten.'),
+    D('Und ob ich wiederkomme! Den Hof krieg ich wieder hin.','froh'),
     H('Dann komm ma mit ans Tor. Ich hab da noch wat für dich.')],aufgabe:null},
   {id:'glocke',uhr:9.5,film:'glocke',lines:[
     H('Dann kannste bis sechs ja noch ’n bisschen Unkraut ziehen und den Hof schöner machen. Oder säen, Holz holen, Zettel am Brett. Wie du Lust hast, getz redet dir keiner mehr rein.','froh'),

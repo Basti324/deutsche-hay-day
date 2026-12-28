@@ -14,6 +14,40 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 18 · Fassung (98), ganze Einführung, j15, dann j19 und j20 · 28.12.2026
+Geprüft: Bastians 16 Punkte aus der (97), die Einführung in Abschnitten von der Ankunft bis zum freien Spiel, Nähte alle 100 bis 350 ms, Handy quer, Stichproben iPad, Mütze und Afro.
+Urteil: „noch nicht“. 16 von 16 Punkten im Bild weg, drei neue mittlere Funde.
+Meine Funde mit Vorhersage: 1. Dreibeinstange geht beim Löschen durch die Hand (B, 50 %) 2. Kalle und Benno laufen ineinander, wenn sie kommen (B, 45 %) 3. Nach dem Löschen wird es kurz wieder Abendrot, dann erst Nacht (B, 40 %) 4. Lücke zwischen Bart und Haar bei Kalle von der Seite (C, 20 %) 5. Glocke halb hinter dem Torpfosten (C, 20 %) 6. Schlammhaufen liegt an der Wäscheleine (C, 15 %) 7. „sind unterwegs“, obwohl beide neben einem stehen (C, 15 %)
+Nicht geprüft: am Stück ohne Spielstand, Ton, echtes Gerät, Vogel 10 s lang am Boden, Hinweistext beim Neubau nur im Text gelesen
+### Danach von Bastian
+(offen)
+
+## Runde 17 · Fassung (96), Einführung, zwei Durchgänge · 27. und 28.12.2026 · nachgetragen am 28.12.
+Diese Runde fehlte hier, weil ich damals nichts in pruefer/ ändern sollte. Eingetragen aus meinen zwei Berichten von damals.
+Geprüft: Durchgang 1 alle 17 Punkte aus der (95) und das Neue drumherum, Durchgang 2 die Nachbesserung. Gespielt aus Spielständen, nicht in einem Zug.
+Urteil: Durchgang 1 „noch nicht zufrieden“, 16 von 17 Punkten „erfüllt“, einer teilweise. Durchgang 2: 7 von 11 erfüllt, 4 teilweise.
+Meine Funde mit Vorhersage: 1. Kalle und Benno laufen durchs Gespräch (75 %) 2. Benno läuft am Brunnen durch die Figur (65 %) 3. Pfosten vor dem Gesicht an der Glocke (60 %, danach 40 %) 4. „wir müssen weiter“ und bleiben stehen (55 %) 5. Eimer sinkt nicht zum Satz (50 %) 6. Wasser wie Schläuche, danach blaue Kugeln (45 %, 40 %) 7. Reden auf der Wiese (40 %) 8. Scheite fliegen in den Unterstand (40 %) 9. Pfeil auf Kraft und Uhr (40 %) 10. Stein mit dem Fuß anstupsen wirkt komisch (35 %)
+Nicht geprüft: Anfangsfilm, freies Spiel nach der Glocke, Zeitlupe nur bei 7 Szenen, Ton, echtes Gerät
+### Danach von Bastian (28.12., Einführung in der (97), 16 Punkte)
+Gesamt: „all in all gefällt es mir schon sehr gut“, der Rest „nur Kleinigkeiten“.
+**Treffer: 0 ganz, 1 halb von 12**, die ich hätte finden können. Die meisten eigenen Funde wurden vorher behoben und sind darum nicht messbar.
+- halb: 9 Feuer löschen. Das Wasser hatte ich, den vollen Eimer nicht
+- übersehen, auf meinen eigenen Bildern zu sehen (beim Lernen nachgeschaut): 3 Leitern stehen genau in der Bahn vom Brett · 10 Handgelenk von Heinz am Topf · 11 Dreibein geht über den Topfrand, und das Bild war mein Beleg für „Eintopf erfüllt“ · 5 zwei Karren
+- übersehen, nicht angesehen: 4 Vögel ohne Bewegung · 13 Kalle und Benno während der Bauzeit am Brunnen, ich hatte nur vorher und nachher · 15 Heinz verschwindet kurz vor der Glocke · 16 Glocke von innen · 7 Baustelle halb fertig, bevor die beiden da sind, ich hatte dort nur die Sekunden gezählt
+- übersehen, gelesen und nicht gestutzt: 8 „nur übers Wochenende“ zu oft
+- falsch abgehakt: 12 Haustür („erfüllt“). Aus meiner Nahansicht ging sie auf, in welchem Moment Bastian sie zu sah, weiß ich nicht
+- neu oder Geschmack (3): 1 Baum schöner · 2 weiter herauszoomen · 6 Satz mit der Erfahrung, von mir „erfüllt“ genannt, weil das Wort stimmte
+- Fehlalarm, leicht: 14 Steine. Ich warnte mit 35 %, Bastian: „Die neue Steinanimation gefällt mir“
+**Die Lösung für meinen Fund wurde zum Fehler:** Auf Fund 8 hin kam an jeden Holzplatz eine Karre, und ich nannte es „erfüllt“. Bastian: „sieht ja schrecklich aus … ausserdem stehen dann da zwei und man lässt die stehen?“.
+Warum: Wieder habe ich nur die alte Frage beantwortet (Löffel weg? Hände weg? Tür geht zu?) und das Bild danach weggelegt. Aus Spielständen geladen sieht man die Nähte zwischen Spiel und Film nicht.
+Welche Regel fehlte: Ding gegen Ding · Naht zwischen Spiel und Film · Ding sieht danach benutzt aus · Kulisse beobachten · einen Gedanken zählen. Zu ungenau: Handgelenk (nur nach dem Griff gefragt) · Bauzeit (stand seit Runde 1 hier und in WISSEN.md, wieder nicht getan).
+Gelernt, für die Abnahme der (98):
+- Jedes Belegbild zweimal ansehen: erst der alte Punkt, dann alles andere darauf.
+- Lange Dinge von Ende zu Ende verfolgen.
+- Die Bauzeit an Kotten, Scheune und Brunnen in Bildern alle halbe Sekunde ansehen.
+- Einmal in einem Zug durchspielen, mit Bildern alle 100 ms um jeden Filmanfang und jedes Filmende.
+- Alle Sätze hintereinander lesen und zählen, was sich wiederholt.
+
 ## Runde 16 · Fassung (97), Abnahme Hofküche, Hofmolkerei, Hausküche · 28.12.2026
 Geprüft: Reste aus Runde 15. Stufe 1 bis 3, ohne Mütze, Mütze, Afro, lange Haare, eine neue Drehung. 8 Läufe.
 Urteil: nicht zufrieden. Fast alles behoben, ein neuer Fehler am Butterfass. Danach letzter Blick mit 3 Läufen: Butterfass behoben, zufrieden. Rest: obere Hand am Stab etwas offen (30 %).

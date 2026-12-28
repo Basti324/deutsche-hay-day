@@ -161,11 +161,19 @@ const TUN=(()=>{
   fest(b){brettF(b);b.cyl(.12,.1,.05,C.dk,-.13,.03,.02,16,1);for(let i=0;i<8;i++){const a=i*2.4,q=.032*Math.sqrt(i);b.cyl(.04,.04,.02,C.st,-.13+Math.cos(a)*q,.075,.02+Math.sin(a)*q,9,[1.2,.92,.4])}b.orb(.11,C.wd,.1,.06,-.09,1.3,.34,.42,[1.15,.78,.36],12);b.cyl(.075,.05,.075,C.wh,.12,.03,.09,14,1.05);b.cyl(.066,.066,.008,C.rd,.12,.1,.09,14,[1,.3,.28])},
   // Kiste, auf der Schnee liegen geblieben ist
   kistes(b){RB.kiste(b);for(const[x,z,r]of[[-.15,.04,.13],[.03,-.05,.15],[.17,.05,.12],[-.02,.09,.11]])b.orb(r,C.wh,x,.3,z,1.2,.42,.95,[1.02,1.03,1.06],12);for(const q of[-1,1])b.boxC(.5,.03,.04,C.wh,0,.3,q*.175,0,0,0,[1.02,1.03,1.06],.014)},
-  // Schubkarre: Ursprung am Boden unter der Mitte der Mulde, vorn (+z) das Rad, hinten die Griffe
-  karre(b){const g=[.62,.92,.6],h=[1.25,1,.74];for(const q of[-1,1]){b.boxC(.055,.055,1.72,C.wd,q*.27,.43,-.24,.06,q*-.07,0,h,.016);b.cylC(.036,.036,.2,C.dk,q*.33,.48,-1.02,PI/2+.06,0,0,10,1.5);b.boxC(.05,.42,.05,C.wd2,q*.27,.2,-.34,.12,0,0,[1.1,.95,.75],.012);b.boxC(.045,.055,.42,C.wd,q*.15,.3,.6,.5,q*-.3,0,h,.012);
-    b.boxC(.045,.2,1.0,C.gn,q*.36,.56,.02,0,0,q*-.2,g,.016);b.boxC(.052,.03,1.02,C.wd,q*.38,.665,.02,0,0,q*-.2,h,.01)}
-   b.boxC(.68,.045,.98,C.gn,0,.465,.02,0,0,0,g,.016);for(const[z,a]of[[.52,.2],[-.48,-.2]])b.boxC(.7,.2,.045,C.gn,0,.56,z,a,0,0,g,.016);b.boxC(.5,.05,.05,C.wd2,0,.12,-.33,0,0,0,1,.01);b.cylC(.028,.028,.3,C.dk,0,.2,.74,0,0,PI/2,8,1.4)},
-  karrerad(b){b.g(new THREE.TorusGeometry(.165,.036,8,22),C.dk,0,0,0,0,PI/2,0,1,1,1,1.05);b.cylC(.05,.05,.09,C.wd2,0,0,0,0,0,PI/2,10,1.2);for(let i=0;i<4;i++)b.boxC(.03,.3,.028,C.wd,0,0,0,i*PI/4,0,0,[1.2,1,.78],.006)},
+  /* Schubkarre: Ursprung am Boden unter der Mitte der Mulde, vorn (+z) das Rad, hinten die Griffe.
+     Neu am 28.12.2026 (Bastian: „überlege dir noch was mit dem Design der Schubkarre, das geht so nicht“): tiefe Mulde aus einzelnen Brettern, die sich nach oben öffnet, Eisenbänder mit Nieten, runde Holme mit abgenutzten Griffen, Speichenrad mit Eisenreifen */
+  karre(b){const h=[1.16,.98,.76],h2=[1.02,.84,.62],hg=[1.32,1.12,.86],ei=[.62,.64,.7];
+   for(const q of[-1,1]){b.cylC(.03,.034,1.5,C.wd,q*.262,.425,-.09,PI/2-.055,0,q*.075,10,h2);b.cylC(.027,.031,.3,C.wd,q*.316,.482,-.95,PI/2-.16,0,q*.05,10,hg);b.orb(.034,C.wd,q*.323,.508,-1.1,1,1,1,hg,9);b.cylC(.036,.036,.03,C.dk,q*.309,.465,-.8,PI/2-.08,0,0,10,1.3);   // Holm, Griff, Endknauf, Eisenring
+    b.boxC(.05,.45,.06,C.wd,q*.29,.205,-.36,.16,0,q*.12,h2,.014);b.boxC(.075,.03,.11,C.dk,q*.318,.015,-.395,0,0,0,1.3,.01);b.boxC(.03,.3,.035,C.wd,q*.275,.27,-.19,-.75,0,q*.06,h2,.01);   // Stützbein mit Fuß und Strebe
+    b.boxC(.022,.2,.06,C.dk,q*.215,.29,.68,.55,0,0,1.25,.006);   // Radhalter aus Eisen
+    for(let i=0;i<3;i++)b.boxC(.03,.112,1.02+.05*i,C.wd,q*(.345+.034*i),.53+.112*i,.01+.012*i,0,0,-q*.3,i===1?h2:h.map(v=>v*(1+.05*i)),.008);
+    for(const z of[-.36,.4]){b.boxC(.012,.36,.05,C.dk,q*.402,.645,z,0,0,-q*.3,ei.map(v=>v*2),.004);for(const y of[-.1,.02,.13])b.orb(.013,C.dk,q*(.412+y*.3),.645+y,z,1,1,1,2,6)}}
+   for(let i=0;i<5;i++)b.boxC(.128,.03,1.0,C.wd,-.264+i*.132,.47,.01,0,0,0,i%2?h2:h,.006);
+   for(let i=0;i<3;i++){b.boxC(.7+.07*i,.118,.03,C.wd,0,.53+.112*i,.525+.045*i,.38,0,0,i===1?h2:h.map(v=>v*(1+.05*i)),.008);if(i<2)b.boxC(.7+.07*i,.118,.03,C.wd,0,.53+.112*i,-.5-.02*i,-.18,0,0,i?h2:h,.008)}
+   for(const x of[-.2,.2])b.boxC(.05,.36,.012,C.dk,x,.65,.585,.38,0,0,ei.map(v=>v*2),.004);
+   b.cylC(.022,.022,.56,C.wd,0,.16,-.375,0,0,PI/2,8,h2);b.cylC(.024,.024,.46,C.dk,0,.2,.74,0,0,PI/2,8,1.5)},
+  karrerad(b){b.g(new THREE.TorusGeometry(.183,.02,8,28),C.dk,0,0,0,0,PI/2,0,1,1,1.7,1.7);b.g(new THREE.TorusGeometry(.158,.022,8,28),C.wd,0,0,0,0,PI/2,0,1,1,1.6,[1.1,.9,.68]);b.cylC(.045,.045,.11,C.wd,0,0,0,0,0,PI/2,12,[1.25,1.05,.8]);b.cylC(.05,.05,.02,C.dk,.05,0,0,0,0,PI/2,12,1.6);b.cylC(.05,.05,.02,C.dk,-.05,0,0,0,0,PI/2,12,1.6);for(let i=0;i<4;i++)b.cylC(.015,.015,.3,C.wd,0,0,0,i*PI/4,0,0,7,[1.3,1.08,.82])},
   zettel(b){b.boxC(.5,.62,.014,C.wh,0,-.24,0,0,0,0,[1,.97,.86],.004);b.orb(.085,C.rd,0,-.14,.008,1,1,.2,1,9);for(let q=0;q<3;q++)b.boxC(q===2?.2:.34,.028,.008,C.wd2,q===2?-.07:0,-.31-q*.075,.009,0,0,0,.9)},
   ei0:b=>eiForm(b,0),ei1:b=>eiForm(b,1),speck:speckForm,
   schippe(b){b.cylC(.026,.03,.2,C.wd2,0,.02,0,0,0,0,8,[1.2,.95,.7]);b.cylC(.012,.012,.12,C.dk,0,-.13,0,0,0,0,6,1.2);const s=new THREE.Shape();s.moveTo(-.065,0);s.lineTo(.065,0);s.lineTo(.06,-.14);s.quadraticCurveTo(0,-.27,-.06,-.14);b.g(new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),C.sn,0,-.17,-.006,0,0,0,1,1,1,[.82,.88,.95])},
@@ -461,25 +469,8 @@ const TUN=(()=>{
  function lfUpdate(dt){if(LW){if(uiZu()){if(UI.state.win)LW.ende=uhr+40;if(uhr<LW.ende)LW.auf=Math.max(LW.auf,uhr+.3)}   /* Fenster zu, Gespräch zu Ende: dann erst */
    if(LW.auf<uhr){if(lfFrei()){const s=LW;LW=null;liefern(s.slot,s.kiste)}else if(LW.auf<uhr-1.2)LW=null}}
   if(LF){if((GAME.queue||[]).length||SZ||I.wohnt()||WORLD.area!=='hof')lfAus();else K.wach(80)}
-  milchbank();holzkarre();
+  milchbank();
   if(KI){KI.t-=dt;const m=RQ.kiste0;if(!m||KI.t<=0||WORLD.area!=='hof'){KI=null;if(m)m.visible=false}else{const g=cl(KI.t/.25,0,1);if(!KI.mit){m.position.set(KI.x,.01,KI.z);if(KI.t<.25&&!KI.f){KI.f=1;laut('plop');wolke(KI.x,.2,KI.z,6,F.gold,.05,.8,1,.7)}}m.scale.setScalar(Math.max(.01,g))}}}
- /* Heinz' Schubkarre für das Holz, solange die Scheune kaputt ist (Bastian, 27.12.2026: „wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist lass dir für diese kurze Frequenz vor dem Bau der Scheune etwas einfallen“).
-    Im Geisterholz steht sie neben dem Holzplatz, danach neben der Scheune. Man sieht jedes Scheit, das man wirklich hat. Kalle und Benno verbauen es, dann ist sie weg */
- // Jedes Holz sind knapp drei gespaltene Scheite: Ein Stapel ergibt acht, und genau die fliegen beim Hacken hinein (forst.js). Vorher flogen die Scheite in den Unterstand und danach ganze Stämme aus dem leeren Hackklotz (Jarvis, 28.12.2026)
- // Im Geisterholz stehen zwei Karren, an jedem Holzplatz eine: Die Plätze liegen 25 Meter auseinander
- const HK={n:0,w:null,L:[],je:[0,0]},scheite=n=>Math.round(n*8/3),KG=.55;
- function holzkarre(){const T=GAME.probe&&GAME.S&&GAME.S.tut?GAME.tut():null,o=T&&/^(wald|holz|heim|scheune)$/.test(T.schritt)&&GAME.objects().find(q=>q.id==='lager'),an=o&&o.state!=='ok'&&!GAME.kistenAn(),wa=WORLD.area==='wald';
-  if(!an){if(HK.w){HK.w=null;HK.n=0;WORLD.sperre('holz');WORLD.sperre('holz2');weg_('karre',0,2);weg_('karrerad',0,2);weg_('karrholz',0,60)}HK.L=[];return}
-  const n=Math.min(30,scheite(GAME.S.inv.holz||0));
-  if(HK.w!==WORLD.area){HK.w=WORLD.area;HK.n=HK.v=n;HK.t=-9;HK.je=[n,0];const P=wa?['holz1','holz2'].map(id=>GAME.objects().find(q=>q.id===id)).filter(Boolean):null;HK.L=P?P.map(h=>{const s=h.stand&&h.stand[0]>h.x?-1:1;return{id:h.id,x:h.x-4.2*s,z:h.z+.5,ry:2.3*s}}):[{x:o.x-o.w/2-.75,z:o.z+o.d/2-1.1,ry:2.95}];
-   ['holz','holz2'].forEach((k,i)=>HK.L[i]?WORLD.sperre(k,{a:HK.w,x:HK.L[i].x,z:HK.L[i].z,r:.95}):WORLD.sperre(k));weg_('karre',HK.L.length,2);weg_('karrerad',HK.L.length,2);weg_('karrholz',30,60)}
-  if(n>HK.n){if(wa){const a=CHARS.avatarPos(),d=HK.L.map(k=>Math.hypot(a.x-k.x,a.z-k.z));HK.je[d[1]<d[0]?1:0]+=n-HK.n;HK.v=n}else{HK.v=HK.v0=HK.n;HK.t=uhr}HK.n=n;K.wach(1800)}else if(n<HK.n&&o.state!=='ruine')HK.n=n;
-  if(!RB.karrholz)RB.karrholz=b=>FORST.scheit(b);
-  HK.L.forEach((k,q)=>{stell('karre',q,k.x,0,k.z,k.ry);stell('karrerad',q,k.x+Math.sin(k.ry)*.74,.2,k.z+Math.cos(k.ry)*.74,k.ry);
-   for(let i=0;i<30;i++){const f=wa?i<HK.je[q]?1:0:i>=HK.n?0:i<HK.v?1:cl((uhr-HK.t-.1-(i-HK.v0)*.13)/.6,0,1);if(f<=0){weg_('karrholz',q*30+i,q*30+i+1);continue}if(!wa&&f>=1&&i>=HK.v){HK.v=i+1;if(i%2)laut('plop')}const p=karrePlatz(k,i);stell('karrholz',q*30+i,p[0],p[1]+.75*(1-f*f),p[2],p[4],0,p[3],KG)}})}
- // Wo Scheit i in der Karre liegt: acht je Lage, abwechselnd mit der Rinde nach oben und unten. [x, y, z, gewendet, Winkel]
- function karrePlatz(k0,i){const{x,z,ry}=k0,s=Math.sin(ry),c=Math.cos(ry),e=Math.floor(i/8),r=i%8,k=r%4,j=r>>2,u=(k-1.5)*(.2-.012*e),v=(j-.5)*.42+((i*7)%5-2)*.012-.05,f=(k+e)%2;return[x+c*u+s*v,.55+e*.135+(f?-.012:.012),z-s*u+c*v,f?PI:0,ry+PI/2+((i*3)%5-2)*.025]}
- const karreHolz=id=>{const q=HK.w==='wald'?HK.L.findIndex(k=>k.id===id):-1;return q<0?null:{n:HK.je[q],g:KG,platz:i=>karrePlatz(HK.L[q],i)}};
  // Milchbank neben dem Brett: wird je Jahreszeit und Stufe des Brettes neu gebaut. kiste1 bis kiste6 sind die Plätze, kiste7 trägt der Nachbar. Fällt eine weg, rutscht die darüber nach
  const PH={},BM={m:null,key:''};let NB=null;
  function milchbank(){if(!GAME.admin&&!GAME.probe||!GAME.kistenOrt)return;const o=GAME.objects().find(q=>q.id==='brett');if(!o||o.state==='ruine'){if(BM.m&&BM.m.visible){BM.m.visible=false;weg_('kiste',1,14);weg_('kistes',1,8);weg_('karre',0,1);weg_('karrerad',0,1)}return}if(!GAME.kistenAn()&&!(GAME.probe&&GAME.S.tut&&o.state==='ok'))return;   // steht, sobald das Brett steht, auch in der Einführung; wird das Brett gerade ausgebaut, bleibt alles stehen
@@ -634,4 +625,4 @@ const TUN=(()=>{
     else if(g==='r')b.g(new THREE.TorusGeometry(.031,.0095,6,16),C.wh,x,y+.01,z,PI/2+.15*(i%3-1),0,0,1,1,1,c);else if(g==='b'){for(let q=0;q<3;q++)b.orb(.024,C.wh,x+Math.cos(q*2.1+a)*.018,y+.012,z+Math.sin(q*2.1+a)*.018,1.1,.7,1.1,c.map(v=>v*(.85+.15*q)),7)}
     else if(g==='h'){b.orb(.036,C.wh,x,y+.008,z,1,.62,1,c,10);b.orb(.021,C.wh,x,y+.028,z,1,.9,1,c.map(v=>v*1.03),9)}else{b.orb(.032,C.wh,x,y+.014,z,1,.9,1,c,11);if(c0[0]>.8&&c0[1]<.3)b.cylC(.004,.004,.035,C.lf,x+.006,y+.05,z,0,0,-.3,5,1)}})};
   for(const k of['_'+n,'_'+n+'R'])delete RQ[k];RB[n]=mach(false);RB[n+'R']=mach(true);BKS[n]=BKS[n+'R']=1;BKR[rec]=[n,1,1,'R']}
- return{haustuer,karreHolz,get anTuer(){return HT},kuchenForm,latten:b=>RB.latten(b),_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();
+ return{haustuer,get anTuer(){return HT},kuchenForm,latten:b=>RB.latten(b),_k:()=>({get K(){return K},I:inn(),RB,RQ,GH,F,farbe,rq,stell,weg_,greif,hand,haengen,vor,wolke,kam,verdeckt,gesperrt,platzAn,tierFrei}),back,get backen(){return BF},KAMMER,legenest,welt,zeig,vorschau,weg,schritt,zuFuss:()=>!!(SZ&&SZ.phase==='rein'),innen,plan,rein,dreh,pose,nach,tier,einzug,hund,update,aus,herz,get szene(){return SZ},hebPose,nachbar,get liefer(){return LF},get wartet(){return!!(LW||LF)},_rq:RQ,_innen:()=>({SZ,TRG,TOR,SR,PFV,pfad,gesperrt}),rahmen}})();

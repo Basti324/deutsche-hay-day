@@ -1025,6 +1025,8 @@ body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tu
 body.tut.dlg-open #toasts{opacity:0}
 body.tut:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}@media(min-width:700px){body.tut.card-open:not(.win-open) #toasts{left:25%}}   /* nicht mitten auf das, worauf der Pfeil zeigt */
 body.kein-lager #btn-cap{display:none!important}
+body.karre #btn-cap .cap-bar{display:none}
+body.karre #btn-cap .ic{width:34px;height:34px;margin:-5px 0}
 body.tut .cd-mei,body.tut .rbadge.stf,body.tut .cd-mv,body.tut:not(.tut-ausbau) .cd-up,body.tut:not(.tut-ausbau) .cd-uprow,body.tut [data-a="discard"]{display:none!important}
 /* Bauen: Gerümpel wegräumen */
 .pb-frei{display:flex;align-items:center;gap:7px;border:0;border-radius:22px;padding:6px 13px 6px 8px;background:linear-gradient(#f5b63f,#e0901c);color:#3b2208;font:900 14.5px var(--font);box-shadow:0 0 0 2px #8a5310,0 3px 0 2px #8a5310;cursor:pointer;white-space:nowrap}
