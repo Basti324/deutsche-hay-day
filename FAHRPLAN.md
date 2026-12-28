@@ -300,8 +300,19 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - 9 Feuer: Wasserstrahl aus dem Eimer, Glut geht nach und nach aus, Dampf, Eimer danach leer. 10 Topf in beiden Händen, gerade Handgelenke. 11 Dreibein weiter, Stangen gehen am Topf vorbei. 12 Tür geht auf, dann erst hinein
     - 13 Brunnen neu: Benno kurbelt Schlamm hoch und kippt ihn auf die Rutsche, Kalle setzt Stein für Stein den Rand, bis er zu ist. Kamera geht in der Einführung näher heran
     - 15 Heinz bleibt stehen, bis das Bild schwarz ist. 16 Klöppel hängt frei in der Glocke, Kamera zeigt beide Gesichter ohne Pfosten davor
-    - Von Jarvis beim Prüfen gefunden und behoben: Stange ging beim Löschen durch die Hand; Kalle und Benno liefen ineinander und durch dich hindurch; nach dem Löschen kurz noch einmal Abendrot. Dazu bleibst du nach dem Film da stehen, wo du gelöscht hast
+    - Von Jarvis beim Prüfen gefunden und behoben: Stange ging beim Löschen durch die Hand; Kalle und Benno liefen ineinander und durch dich hindurch; nach dem Löschen kurz noch einmal Abendrot; Heinz stellte sich vor der Brunnenreparatur mitten in Kalle. Dazu bleibst du nach dem Film da stehen, wo du gelöscht hast
     - Klein, kann warten (Jarvis): Lücke zwischen Bart und Haar bei Kalle von der Seite; Glocke halb hinter dem Torpfosten; Schlammhaufen dicht an der Wäscheleine; „sind unterwegs“, obwohl beide schon neben dir stehen
+- [ ] A117. **Bugs von Bastian (28.12., 12:41 UTC, zwei Videos und sechs Bilder; kommt nach (98) dran, für (99)).** Wörtlich: „Hier ein paar Bugs, kann leider keine Datein in den Bericht anhängen, wäre vielleicht auch eine Idee“
+    1. Video Hofküche: Bratkartoffeln fertig, dann springt für eine halbe Sekunde der Suppentopf an die Stelle der Pfanne und das Feuer geht neu an
+    2. Video Hofmolkerei: Butter ist aufgenommen, liegt dann kurz wieder auf der Bank und verschwindet erneut
+    3. Bild Küche: „Bei dem Bild mit Martina passt die position der Sprechblase iwie nicht so gut, sieht komisch aus“ (Blase ganz unten, Zipfel zeigt weit weg vom Kopf)
+    4. Bild Kuchenteller: Gabel liegt schräg in der Luft und ist nicht in der Hand
+    5. Bild Strohdach: Firstbalken mit abstehenden Pflöcken, an der Giebelseite schwebt ein leerer Ring
+    6. Bild gepflasterter Weg über Sandweg: Rand passt nicht, Grasstreifen und Sandflecken daneben
+    7. Film an der Wassermühle, 0:06 „Da steckt ja ein Brett davor!“: „Wann wird dieser Film eigentlich gezeigt? Wenn man die Mühle wieder aufgebaut hat? Oder wenn man das erste mal etwas mahlen will?“ und „Bei dem Bild mit der Mühle, siehst du wie komisch das auch mit dem Wasserspiegel aussieht“
+    8. Film an der Wassermühle, 0:10 „Und die Kette hier geht … bis zum Hebel.“: „Die Kette hängt in der Luft“
+    9. Film an der Wassermühle, 0:21, Szene ohne Text: „Warum liegen da schon fertige Mehlsäcke“
+    10. Idee: Bilder und Videos direkt im Bericht anhängen können
 - [ ] A115. **Bastians Antworten auf den Bericht zu (95) (27.12., 23:33 UTC). Kommt nach (96), eins nach dem anderen. Vor dem Bauen lernt Jarvis daraus:**
   - **1. Jahreszeiten:** gefallen („Gefällt mir“), alle vier Übergänge „laggen sehr stark“: das zuerst beheben. **Behoben in (96):** Die schweren Bilder werden vorher im Dunkeln vorbereitet, die Schatten nur einmal gerechnet und der Hof läuft im Film nicht mehr auf halber Bildrate. Wartet auf Bastians Urteil. Frage: Zeigt der Übergang den Kotten so, wie er im Spiel gerade aussieht? (Soll er.)
   - **2. Küche (Hausrezept):** „deutlich besser geworden aber es treten viele Fehler auf, ich finde du suchst dir auch sehr schwierige Videos raus zum machen, oftmals bugt immernoch ein Gegenstand durch den anderen oder die Schneide anitmation passt nicht oder der Löffel geht durch die Person durch, finde eine Lösung, lasse Jarvis das am Ende kontrollieren“. Also nach der Handregel neu denken: einfachere Szenen, andere Blickwinkel. Zurücklegen, blasse 0 und „erst fertig werden“: gut so. Frage: Ab welchem Level gibt es das Hausrezept im Backhaus?
