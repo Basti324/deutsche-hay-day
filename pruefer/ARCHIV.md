@@ -292,3 +292,8 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 26.12. · halbfertige Arbeit · Chat · „lass dir doch Zeit und mach nicht so ne halbfertige scheiße“
 - 23.12. · große Wünsche · Chat · „hau was raus und nutz die zeit“
 - 25.12. · Liebe zum Detail · Chat · „Das besondere an der app soll auch die lieber am detail sein, das ist mir auch wichtig“
+- 28.12. · Hofküche und Hofmolkerei · Bitte ändern (sinngemäß aus A118) · Topf leer als Standard, es rührt und wendet sich von selbst, Fertiges springt nicht auf den Tisch, Molkerei bewegt sich bei der Herstellung, Sahne fehlt
+- 28.12. · Stufe 1 der Hofküche · Frage (aus A118) · Wieso ist in der Hofküche auf Stufe 1 alles freigeschaltet?
+- 28.12. · Küche im Kotten · Gut so · „Die Szenen gefallen mir sehr gut und die neuen Kamerawinkel, behalte diesen Style bei“
+- 28.12. · Themen · Ansage · „lass uns sonst auch Sachen merken und dann erst die einen Themen fertig machen“
+- 28.12. · Jarvis · Ansage · „Immer weiter entwickeln und verbessern“

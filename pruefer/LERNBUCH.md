@@ -14,13 +14,28 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 20 · Fassung (100), Hofküche und Hofmolkerei, Kopie k6 · 28.12.2026
+Geprüft: alle 9 Rezepte einmal ganz (dazu Bratkartoffeln, Forelle und Butter auf einer zweiten Stufe), 8 s Kochen ohne Figur, Neuladen beim Kochen und bei fertigem Essen, zwei Gerichte nacheinander, Abbrechen, vier Drehungen, Afro, Ausbau mit fertigem und mit kochendem Essen, Karten auf Stufe 1 bis 3, 164 Auftragszettel auf Stufe 1 und 2, Hofbuch.
+Urteil: noch nicht. Bastians Wünsche aus Schritt 1 sind im Bild erfüllt, vier mittlere Fehler sind neu.
+Meine Funde mit Vorhersage: 1. Ausbau: Essen, Pfanne und Teller verschwinden sofort, „Abholen“ geht trotzdem, geschöpft wird aus einem Kessel, der nicht da ist (B, 55 %) 2. Grünkohl Stufe 1: Kelle schwebt neben der Hand (B, 55 %) 3. Butterstab fliegt nach dem Abholen allein zurück ins Fass (B, 60 %) 4. Teller Stufe 1: zweite Hand steckt in der Jacke, Haut schaut heraus (B, 35 %) 5. Hofbuch nennt nur das Level, nicht die Stufe (C, 25 %) 6. „Kommt mit dem Ausbau“ steht auch über Sachen, die nur ein Level brauchen (C, 15 %) 7. Kellenstiel reicht bis ans Gesicht, Stufe 1 und 2 (C, 30 %) 8. Butter in den Händen kaum zu sehen (C, 25 %) 9. Dampf hört schlagartig auf (C, 15 %) 10. Suppe auf flachem Teller (C, 20 %)
+Nicht geprüft: Zettel auf Stufe 3, Ton, echtes Gerät, echte Bildrate, normaler Hof, Winter und Nacht, Mütze und lange Haare, Ausbau 2 auf 3, Neuladen beim Einfüllen
+### Danach von Bastian
+(offen)
+
 ## Runde 19 · Fassung (99), Kopie k2 bis k6 · 28.12.2026
 Geprüft: Bastians 9 Punkte vom 28.12. und die gleichen Stellen an Futtermühle, Backhaus und Wassermühle, je 50 ms um das Ende jeder Arbeit. Film am Wehr mit fertigem Mehl, Küche mit Martina in drei Fenstergrößen, Reetdächer Sommer und Winter, Beläge 2 bis 7 auf Sandwegen, Film mit der Glocke mit Mütze und Afro, Kalle und Heinz rundherum. Verglichen mit der (98).
 Urteil: nicht zufrieden, wegen einer Sache. 8 von 9 Punkten im Bild weg, der Weg nur bei fünf von sechs Belägen.
 Meine Funde mit Vorhersage: 1. Futtermühle: Säcke liegen nach dem Abholen 0,4 s wieder da (A, 70 %, in k5 behoben) 2. Backhaus: Brot liegt wieder im Ofen, Teig kurz weg (A, 70 %, in k6 behoben) 3. Trittsteine auf dem Sandweg: Zwischen den Steinen wächst ein Stück Wiese, daneben bleibt Sand (B, 40 %, war schon in der (98) so) 4. Molkerei: leeres Brett liegt nach dem Buttern plötzlich auf dem Tisch (C, 25 %) 5. Hofküche Stufe 1: nach dem Fertigwerden hängt der Kessel statt der Pfanne (C, 25 %) 6. Kalle und Heinz von der Seite: Haar endet als eckiges Stück am Ohr, der Bart hört stumpf vor dem Ohr auf (C, 25 %) 7. Schräge Holzwege reißen im Winter im Schnee auf (C, 15 %) 8. Rolle der Kette klebt ohne Halter am Stein (C, 10 %)
 Nicht geprüft: Ton, echtes Gerät, echte Bildrate, normaler Hof, Frühling und Herbst, Trittsteine, Kies und Ziegel im Winter, Benno einzeln von hinten, Meldung beim Bauen, Film am Wehr in k6 noch einmal, Fischerhütte im Winter nur aus mittlerer Nähe
-### Danach von Bastian
-(offen)
+### Danach von Bastian (A118, Antworten vom 28.12. auf den Bericht zur (97); gilt auch für Runde 16 und 18, dort lag dasselbe vor mir)
+**Treffer: 0 ganz, 3 halb von etwa 15**, die ich hätte sehen können.
+- halb: „Fertiges springt auf den Tisch“, ich hatte nur das leere Brett der Molkerei (25 %) · Topf und Pfanne brauchen beide einen Platz, ich hatte nur den Wechsel nach dem Kochen (25 %) · Reste vom Sandweg, ich hatte nur die Trittsteine (40 %)
+- übersehen, an Hofküche und Molkerei: voller Topf hängt da, obwohl niemand kocht · während es kocht, bewegt sich nichts · während der Herstellung bewegt sich nichts · der Topf blitzt nach dem Braten auf (in (98) übersehen, für (99) behoben) · Stufe 1, „alles freigeschaltet“: Karte nie auf jeder Stufe gelesen
+- übersehen, Küche im Kotten: Martina kaut, obwohl der Kuchen noch ganz ist · zwei Münder beim Kauen · Schneiden abgehackt · Kürbis wie Karamell · Zutaten färben den Teig · Gespräch am Backhaus zu plötzlich. In (99) stand ich davor und sah nur nach Blase und Gabel
+- übersehen, Rest: verschiedene Wege verbinden sich nicht · Fischer steckt im Haus · „Sofort fertig“ geht bei der Hütte nicht
+- neu, kein Fehler: Sahne · Molkerei auf dem Level der Kühe · Fischer heißt Fiete
+Warum: Ich prüfte die Bewegung der Figur. Was das Gebäude tut, wenn niemand etwas tut, habe ich nie angesehen.
+Gelernt: An jeder Arbeitsstelle vier Zustände ansehen: leer, in Arbeit ohne Figur (8 s), fertig, danach. Und die eigenen Zahlen waren zu niedrig: Was springt oder plötzlich da ist, bekommt mindestens 50 %.
 
 ## Runde 18 · Fassung (98), ganze Einführung, j15, dann j19 und j20 · 28.12.2026
 Geprüft: Bastians 16 Punkte aus der (97), die Einführung in Abschnitten von der Ankunft bis zum freien Spiel, Nähte alle 100 bis 350 ms, Handy quer, Stichproben iPad, Mütze und Afro.

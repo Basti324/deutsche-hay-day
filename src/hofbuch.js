@@ -43,7 +43,7 @@ const HOFBUCH=(()=>{
   {k:'fische',t:'Fische',u:'Was im Mühlenbach schwimmt. Tipp einen Fisch an, dann geht das Fischbuch auf.',i:'i-fisch',L:[],eigen:fische},
   {k:'alles',t:'Sammelstücke',u:'Für jede volle Seite gibt es ein Stück für den Hof und fünf Diamanten.',i:'i-geschenk',L:[],eigen:album}];
  // Gerichte kommen aus den Rezepten des Spiels, also genau die, die man kochen kann
- const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus==='molkerei'?' in der Hofmolkerei':r.haus?' in der Hofküche':' im Backhaus')]);
+ const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus&&r.st>1?' und Stufe '+r.st:'')+(r.haus==='molkerei'?' in der Hofmolkerei':r.haus?' in der Hofküche':' im Backhaus')]);
  const felder=p=>p.L||(p.L=kueche()),alle=()=>SEITEN.flatMap(felder),FD={};
  const feld=k=>{if(!FD.da){for(const f of alle())FD[f[0]]=f;FD.da=1}return FD[k]};
  // Besondere Stücke beim Ernten: [aus welcher Pflanze, Chance je Ernte]. pech zählt mit, damit es irgendwann klappt

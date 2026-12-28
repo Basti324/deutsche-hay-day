@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["101","6f0b6acd38"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["101","df7fea5bfb"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -7478,7 +7478,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   const fl=.8+.2*Math.sin(W.uTime.value*7.3)*Math.sin(W.uTime.value*3.1+1);LT.emberMat.opacity=(ST.busy?.95:ST.ovenReady?.45:.22)*fl*(.65+.35*night)}
  // Rauch aus Schornsteinen (Billboards, keine neuen Objekte)
  function stepPuffs(){const m=LT.puff,D=A[W.area],q=W.camera.quaternion,tt=W.uTime.value;let n=0;
-  for(const s of D.smokeL||[]){if(!s.on||s.blitz&&!GEWITTER.raucht(s.id)||s.hk&&!HOFK.raucht(s.id,s.g))continue;const h=s.h||1;for(let i=0;i<11&&n<m.instanceMatrix.count;i++){const t=(tt*.14+i/11)%1,sc=(.7+t*1.6)*(t<.08?t/.08:t>.75?(1-t)/.25:1)*(s.k||1);
+  for(const s of D.smokeL||[]){if(!s.on||s.blitz&&!GEWITTER.raucht(s.id))continue;const hr=s.hk?HOFK.raucht(s.id,s.g):1;if(!hr)continue;const h=s.h||1;for(let i=0;i<11&&n<m.instanceMatrix.count;i++){const t=(tt*.14+i/11)%1,sc=(.7+t*1.6)*(t<.08?t/.08:t>.75?(1-t)/.25:1)*(s.k||1)*hr;
     m.setMatrixAt(n++,_M.compose(_P.set(s.x+(t*(s.g?.5:2.6)+Math.sin(tt*.6+i*1.7)*.3)*h,s.y+(t*2.6+Math.sin(t*3)*.3)*(h<1?h*1.5:1),s.z-t*.5*h),q,_S.set(sc,sc,sc)))}}
   m.count=n;m.instanceMatrix.needsUpdate=true;if(LT.ember.visible)LT.ember.quaternion.copy(q)}
 
@@ -14361,10 +14361,10 @@ const HOFK=(()=>{
   bratforelle:R_('hofkueche','bratforelle','Bratforelle',11,2,'p',{fisch:1,kartoffel:2,milch:1},[0,1,2],300,13,'Die Forelle brutzelt in der Pfanne','Die Bratforelle ist fertig!',[0xc9b08a,0xe8c25a]),
   pilzpfanne:R_('hofkueche','pilzpfanne','Pilzpfanne',13,2,'p',{pilze:3,zwiebel:2},[0,1,2],420,16,'Pilze und Zwiebeln werden braun','Die Pilzpfanne ist fertig!',[0xc79a63,0xf0dfe8]),
   kuerbissuppe:R_('hofkueche','kuerbissuppe','Kürbissuppe',17,3,'k',{kuerbis:2,moehre:2,milch:1},[0,0,2],480,20,'Die Suppe köchelt','Die Kürbissuppe ist fertig!',[0xf08a24,0xf6a13c]),
-  butter:R_('molkerei','butter','Butter',12,1,'f',{milch:3},[1,2,2],240,9,'Der Rahm wird fest','Die Butter ist fertig!',[0xfff6dc]),
-  sahne:R_('molkerei','sahne','Sahne',15,2,'b',{milch:3},[0,1,2],300,10,'Der Rahm setzt sich oben ab','Die Sahne ist fertig!',[0xfffaf0]),
-  quark:R_('molkerei','quark','Quark',16,2,'b',{milch:4},[0,1,2],420,12,'Die Milch wird dick, dann tropft der Quark ab','Der Quark ist fertig!',[0xffffff]),
-  kaese:R_('molkerei','kaese','Käse',19,3,'b',{milch:6},[0,0,1],900,20,'Der Käse reift auf seinem Brett','Der Käse ist fertig!',[0xffffff])};
+  butter:R_('molkerei','butter','Butter',5,1,'f',{milch:3},[1,2,2],240,9,'Der Rahm wird fest','Die Butter ist fertig!',[0xfff6dc]),
+  sahne:R_('molkerei','sahne','Sahne',9,2,'b',{milch:3},[0,1,2],300,10,'Der Rahm setzt sich oben ab','Die Sahne ist fertig!',[0xfffaf0]),
+  quark:R_('molkerei','quark','Quark',10,2,'b',{milch:4},[0,1,2],420,12,'Die Milch wird dick, dann tropft der Quark ab','Der Quark ist fertig!',[0xffffff]),
+  kaese:R_('molkerei','kaese','Käse',15,3,'b',{milch:6},[0,0,1],900,20,'Der Käse reift auf seinem Brett','Der Käse ist fertig!',[0xffffff])};
  const HAUS={hofkueche:1,molkerei:1},HOCH={hofkueche:[0,4.7,4.8,5.6],molkerei:[0,4.4,5.3,6.6]},von=t=>Object.keys(REZ).filter(k=>REZ[k].haus===t);
  let c=null,KF=null,MF=null,req=false,uhr=0;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),AW={};
 
@@ -14375,9 +14375,9 @@ const HOFK=(()=>{
   W('butter','Butter','Stück Butter','Stück Butter',[34,44],6,'die','Hofmolkerei');W('sahne','Sahne','Krug Sahne','Krüge Sahne',[40,52],7,'die','Hofmolkerei');W('quark','Quark','Schüssel Quark','Schüsseln Quark',[46,60],8,'der','Hofmolkerei');W('kaese','Käse','Laib Käse','Laibe Käse',[128,164],14,'der','Hofmolkerei');
   const T=(k,name,verb,done,sub,up)=>{D.types[k]={act:['hkochen:<sorte>','hteller'],kind:'muehle',name,verb,done,anim:'tun',sec:6,mul:[1,.9,.8],add:[0,0,0],ripe:name+': fertig',sub,up};D.icons[k]='s-'+k;D.standOff[k]=.7};
   T('hofkueche','Hofküche','kochen','gekocht','Hier wird gekocht und gebraten, draußen am Feuer.',[{lv:11,n:0,taler:1400,items:{holz:16,stein:18},eff:'Gemauerter Herd mit Vordach. Neu: Bratforelle und Pilzpfanne, schneller',zeit:1800},{lv:17,n:0,taler:4800,items:{holz:28,stein:30},eff:'Dazu eine Bratstelle. Immer zwei Portionen auf einmal, neu: Kürbissuppe',zeit:7200}]);
-  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Quark und Käse.',[{lv:15,n:0,taler:3200,items:{holz:26,stein:20},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne und Quark, 2 Stück Butter auf einmal',zeit:3600},{lv:19,n:0,taler:7200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse, am schnellsten',zeit:9000}]);
+  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Quark und Käse.',[{lv:9,n:0,taler:1500,items:{holz:18,stein:14},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne und Quark, 2 Stück Butter auf einmal',zeit:3000},{lv:15,n:0,taler:5200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse, am schnellsten',zeit:9000}]);
   D.foot.hofkueche=[7,5.8,HOCH.hofkueche[1]];D.foot.molkerei=[7.4,6.8,HOCH.molkerei[1]];
-  const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'hofkueche',type:'hofkueche',name:'Hofküche',price:420,step:0,lv:8,time:480,max:[[8,1]],xp:24,desc:'Kochen und braten am offenen Feuer: Bratkartoffeln, Grünkohl und mit jeder Stufe mehr.'},{key:'molkerei',type:'molkerei',name:'Hofmolkerei',price:1300,step:0,lv:12,time:900,max:[[12,1]],xp:40,desc:'Ein achteckiges Milchhaus. Hier stampfst du Butter, später gibt es auch Sahne, Quark und Käse.'});
+  const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'hofkueche',type:'hofkueche',name:'Hofküche',price:420,step:0,lv:8,time:480,max:[[8,1]],xp:24,desc:'Kochen und braten am offenen Feuer: Bratkartoffeln, Grünkohl und mit jeder Stufe mehr.'},{key:'molkerei',type:'molkerei',name:'Hofmolkerei',price:380,step:0,lv:5,time:420,max:[[5,1]],xp:20,desc:'Ein achteckiges Milchhaus. Hier stampfst du Butter, später gibt es auch Sahne, Quark und Käse.'});
   const B={jupp:{gruenkohlspeck:3,bratforelle:2,pilzpfanne:2,kaese:2,bratkartoffeln:3},heinz:{gruenkohlspeck:2,pilzpfanne:1,kaese:1,bratkartoffeln:1},alfons:{bratforelle:1,kuerbissuppe:1,kaese:3,gruenkohlspeck:1},marlies:{pilzpfanne:2,kuerbissuppe:2,quark:2,sahne:2,butter:1},aenne:{kuerbissuppe:1,butter:3,quark:2,sahne:2}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);for(const k in REZ)D.orderQty[k]=[1,1];
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
 
@@ -14463,7 +14463,7 @@ const HOFK=(()=>{
   RB.hkSchale=b=>{b.g(new THREE.LatheGeometry([[0,0],[.11,.005],[.17,.05],[.205,.12],[.215,.125],[.2,.128],[.16,.06],[.1,.022],[0,.02]].map(q=>new THREE.Vector2(...q)),28),C.wd,0,0,0,0,0,0,1,1,1,[1.2,.82,.52])};
   RB.hkKanne=b=>{b.cyl(.125,.135,.27,C.sn,0,-.2,0,20,[.92,1,1.08]);b.cyl(.085,.125,.08,C.sn,0,.07,0,20,[.92,1,1.08]);b.cyl(.098,.085,.05,C.sn,0,.15,0,20,[1,1.08,1.16]);b.cyl(.08,.08,.006,C.wh,0,.196,0,20,WE);for(const y of[-.17,.04])b.g(new THREE.TorusGeometry(.134,.007,6,26),C.sn,0,y,0,PI/2,0,0,1,1,1,.8);for(const q of[-1,1])b.g(new THREE.TorusGeometry(.055,.012,6,14),C.dk,0,.03,q*.14,0,PI/2,0,1,1.2,1,1.4)};
   RB.hkStrahl=b=>{b.cylC(.026,.036,1,C.wh,0,-.5,0,0,0,0,10,WE)};// Suppenkelle: Spitze (Schöpfer) bei 0, Stiel nach oben
-  RB.hkKelle=b=>{b.g(new THREE.LatheGeometry([[0,0],[.05,.008],[.085,.045],[.095,.08],[.088,.08],[.075,.045],[.04,.018],[0,.014]].map(q=>new THREE.Vector2(...q)),20),C.dk,0,-.03,0,0,0,0,1,1,1,1.5);b.cylC(.012,.013,.62,C.dk,.09,.34,0,0,0,0,8,1.5);b.cylC(.022,.02,.3,C.wd,.09,.78,0,0,0,0,10,[1.15,.78,.5]);b.orb(.024,C.wd,.09,.93,0,1,1,1,[1.15,.78,.5],8)};
+  RB.hkKelle=b=>{b.g(new THREE.LatheGeometry([[0,0],[.05,.008],[.085,.045],[.095,.08],[.088,.08],[.075,.045],[.04,.018],[0,.014]].map(q=>new THREE.Vector2(...q)),20),C.dk,0,-.03,0,0,0,0,1,1,1,1.5);b.cylC(.012,.013,.44,C.dk,.09,.25,0,0,0,0,8,1.5);b.cylC(.022,.02,.28,C.wd,.09,.6,0,0,0,0,10,[1.15,.78,.5]);b.orb(.024,C.wd,.09,.74,0,1,1,1,[1.15,.78,.5],8)};
   RB.hkBlase=b=>{b.g(new THREE.SphereGeometry(.05,14,8,0,TAU,0,PI/2),C.wh,0,0,0,0,0,0,1,.8,1,[1.1,1.02,.82])};
   RB.hkBruch=b=>viele(26,.36,(x,z,i)=>b.orb(.05,C.wh,x,.012,z,1.2,.5,1,i%2?[1.07,1.05,.98]:[1.0,.98,.9],8));
   RB.hkRost=b=>{for(let i=-3;i<4;i++)b.cylC(.016,.016,2*Math.sqrt(.5*.5-(i*.14)**2)+.12,C.dk,i*.14,0,0,PI/2,0,0,7,.75);for(const q of[-1,1])b.boxC(1,.022,.03,C.dk,0,-.012,q*.2,0,0,0,.7,.004)};
@@ -14481,7 +14481,7 @@ const HOFK=(()=>{
   inh('kuerbissuppe',b=>{scheibe(b,.29,[1.25,.66,.2]);b.g(new THREE.TorusGeometry(.13,.011,5,28,PI*1.6),C.wh,0,.021,0,PI/2,0,.4,1,1,.5,[1.05,1,.9]);viele(7,.23,(x,z,i)=>b.orb(.018,C.lf,x,.024,z,1.3,.35,.9,[.8,1,.5],7))});
   inh('wasser',b=>scheibe(b,.29,[.62,.8,.88]));
   // Fertiges auf dem Tisch: Teller, Napf, Butterstück, Quarkschüssel, Käselaib
-  const teller=(b,r=.2)=>{b.cyl(r,r*.72,.03,C.wh,0,0,0,26,WE);b.g(new THREE.TorusGeometry(r*.97,.009,6,30),C.wh,0,.032,0,PI/2,0,0,1,1,1,[.55,.72,.95])},napf=b=>{b.cyl(.17,.1,.1,C.wh,0,0,0,24,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.168,.011,6,28),C.wh,0,.1,0,PI/2,0,0,1,1,1,[.8,.92,1.05])};RB.hkTeller=b=>teller(b);const auf=(k,s,y)=>b=>{(y>.05?napf:teller)(b);const e=new b.constructor(false);RB['hkI_'+k](e);const g=e.geo();g.scale(s,s,s);g.translate(0,y,0);b.list.push(g)};
+  const teller=(b,r=.2)=>{b.cyl(r,r*.72,.03,C.wh,0,0,0,26,WE);b.g(new THREE.TorusGeometry(r*.97,.009,6,30),C.wh,0,.032,0,PI/2,0,0,1,1,1,[.55,.72,.95])},napf=b=>{b.cyl(.17,.1,.1,C.wh,0,0,0,24,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.168,.011,6,28),C.wh,0,.1,0,PI/2,0,0,1,1,1,[.8,.92,1.05])};RB.hkTeller=b=>teller(b);RB.hkNapf=b=>{b.g(new THREE.LatheGeometry([[0,0],[.1,0],[.13,.03],[.172,.1],[.16,.105],[.115,.035],[.08,.018],[0,.016]].map(q=>new THREE.Vector2(...q)),28),C.wh,0,0,0,0,0,0,1,1,1,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.167,.009,6,28),C.wh,0,.102,0,PI/2,0,0,1,1,1,[.8,.92,1.05])};const auf=(k,s,y)=>b=>{(y>.05?napf:teller)(b);const e=new b.constructor(false);RB['hkI_'+k](e);const g=e.geo();g.scale(s,s,s);g.translate(0,y,0);b.list.push(g)};
   for(const k of['bratkartoffeln','pilzpfanne','bratforelle'])RB['hkT_'+k]=auf(k,.56,.03);for(const k of['gruenkohlspeck','kuerbissuppe'])RB['hkT_'+k]=auf(k,.56,.09);
   RB.hkT_butter=b=>{b.box(.32,.025,.24,C.wd,0,0,0,0,HELL,.008);b.box(.24,.12,.16,C.st,0,.025,0,0,[1.62,1.36,.62],.02);b.g(new THREE.TorusGeometry(.036,.006,5,18),C.st,0,.147,0,PI/2,0,0,1.2,1,1,[1.3,1,.4]);for(let i=0;i<5;i++)b.orb(.012,C.st,Math.cos(i*1.257)*.02,.146,Math.sin(i*1.257)*.02,1,.4,1,[1.35,1.05,.42],6)};
   RB.hkT_quark=b=>{b.cyl(.18,.12,.12,C.wd,0,0,0,24,[1.2,.72,.42]);b.g(new THREE.TorusGeometry(.178,.012,6,28),C.wd,0,.12,0,PI/2,0,0,1,1,1,[1.35,.85,.52]);b.blob(.155,C.wh,0,.115,0,1,.42,1,[1.07,1.06,1.02],.1,4,3);for(let i=0;i<9;i++)b.boxC(.03,.006,.008,C.lf,.08*Math.cos(i*2.4)*Math.sqrt(i/9),.183-.02*i/9,.08*Math.sin(i*2.4)*Math.sqrt(i/9),0,i,0,[.7,1.1,.5],.002)};
@@ -14492,7 +14492,7 @@ const HOFK=(()=>{
  const neben=(n,i)=>n<2?0:i?.155:-.155,klein=n=>n>1?.74:1,TL=.054;
  function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
   const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;weg(typ)}continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K)}}
- function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
+ function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
  /* Zwischen dem Ende der Bewegung und dem Verbuchen vergeht ein Augenblick. Solange bleibt das Bild, wie die Figur es hinterlassen hat: Sonst hing kurz der Suppentopf statt der Pfanne da, und die Butter lag noch einmal auf der Bank (Bastian, 28.12.2026) */
  const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
  function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,hol=ar&&ar.k==='holen'?ar:null,hl=halt(A,v),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m};
@@ -14512,13 +14512,13 @@ const HOFK=(()=>{
    // Teller: ein kleiner Stapel steht immer auf der Anrichte, der oberste wird genommen
    const ne=L===3?2:1;for(let j=0;j<2;j++)for(let i=0;i<4;i++){const n=j*4+i;if(j>=ne||i===3&&hol){if(!(i===3&&hol))K.weg_('hkTeller',n,n+1);continue}St('hkTeller',n,s.ax+neben(ne,j),s.ay+i*.018,s.az,0,0,0,.74)}
    // Feuer: brennt nur, wenn gekocht wird
-   A.rg=drin>.5&&feuer?g:null;A.gl+=((feuer?1:0)-A.gl)*(1-Math.exp(-dt*(feuer?3:1.2)));if(pfan!==A.wp&&rec)A.wp=pfan;const f=A.gl*(1+.07*Math.sin(uhr*13)+.05*Math.sin(uhr*21)),offen=L===1,glutP=L===3&&A.wp,ho=A.wp?p:s;
+   A.rg=drin>.5&&feuer?g:null;A.gl+=((feuer?1:0)-A.gl)*(1-Math.exp(-dt*(feuer?3:1.2)));A.ra=A.gl>.35&&A.rg?1:Math.max(0,(A.ra||0)-dt/3.5);if(A.rg)A.rz=A.rg;if(pfan!==A.wp&&rec)A.wp=pfan;const f=A.gl*(1+.07*Math.sin(uhr*13)+.05*Math.sin(uhr*21)),offen=L===1,glutP=L===3&&A.wp,ho=A.wp?p:s;
    if(A.gl>.05){const y=.12*Math.sin(uhr*9),m=offen?St('hkGlut',0,ho.x,A.wp?.16:.3,ho.z,y,0,0,f*(A.wp?.72:1.05)):L===3?St('hkGlutK',0,p.x,.35,p.z+.44,y,0,0,f):St('hkGlutK',0,s.x,.36,.86,y,0,0,f*1.1);m.scale.y*=(A.wp&&offen?.6:1)*(1+.16*Math.sin(uhr*11)+.1*Math.sin(uhr*17.3));if(glutP)St('hkGlut',0,p.x,p.y-.09,p.z,y,0,0,f*.62).scale.y*=.28}for(const[n,j]of[['hkGlut',offen||glutP],['hkGlutK',!offen]])if(!j||A.gl<=.05)K.weg_(n,0,1);
    if(feuer&&A.gl>.3&&Math.random()<dt*5){const e=ort(o,offen?ho.x+rr(-.25,.25):s.x+rr(-.12,.12),offen?ho.z+rr(-.22,.22):L===3?p.z+.5:.95);K.I.kruemel(e[0],offen?ho.y-.1:.5,e[1],rr(-.1,.1),rr(.5,1.1),rr(-.1,.1),rr(.012,.022),K.farbe(0xffb040),rr(.4,.8),0)}
    if(feuer&&(A.br=(A.br||0)-dt)<=0){A.br=pfan?1.4:2.6;ton(o,pfan?'rupf':'platsch',.1,K)}}
   else{const F=platz(typ,'f',L),V=platz(typ,'b',L),but=g==='f';St('hkFass',0,F.x,.05,F.z);
    // Butterfass: Der Stab stampft von selbst weiter, solange die Butter in Arbeit ist. Zum Herausholen kommt er mit dem Deckel zur Seite
-   const u=A.ph*TAU*.55,hub=koch&&but?koch.hub:selbst&&but?.085+.085*Math.sin(u):0,zi=hol&&but?hol.dk:0;A.dk=hol&&but?zi:(A.dk||0)*Math.exp(-dt*5);const d=A.dk<.01?0:A.dk,auf=sst(0,.45,d),ab=sst(.4,1,d),dx=F.x-.46*ab,dz=F.z-.3*ab,dy=.62*auf-.58*ab*ab;St('hkDeckel',0,dx,.7+dy,dz,0,0,.0);St('hkStab',0,dx,.75+hub+dy,dz);
+   const u=A.ph*TAU*.55,hub=koch&&but?koch.hub:selbst&&but?.085+.085*Math.sin(u):0,zi=hol&&but?hol.dk:0;A.dk=hol&&but?zi:0;const[dx,dz,dy]=stabWeg(F,A.dk);St('hkDeckel',0,dx,.7+dy,dz,0,0,.0);St('hkStab',0,dx,.75+hub+dy,dz);
    if(selbst&&but){const n=Math.floor(u/TAU+.25);if(n!==A.kl){A.kl=n;ton(o,'klopf',.12,K)}if(Math.random()<dt*2.5){const q=ort(o,F.x,F.z);K.I.kruemel(q[0]+rr(-.05,.05),.8,q[1]+rr(-.05,.05),rr(-.25,.25),rr(.4,.8),rr(-.25,.25),rr(.01,.016),K.F.milch,.5,0)}}
    if(L>1){St('hkBottich',0,V.x,.05,V.z);const b=g==='b',voll=b?koch?koch.drin:hol?1-.65*hol.aus:1:0,pr=!b||koch?0:v.ready||hol?1:v.progress||0,h=.1+.34*voll;if(voll>.02)St('hkMilch',0,V.x,h,V.z);else K.weg_('hkMilch',0,1);
     // Die Milch dreht sich mit dem Löffel, nach und nach schwimmt oben, was daraus wird
@@ -14531,7 +14531,7 @@ const HOFK=(()=>{
  const imPf=(ein,n,i)=>ein?n<2?[0,0,1]:[0,i?.11:-.11,.74]:[.085*Math.cos(i*2.09+.4),.085*Math.sin(i*2.09+.4),.72];
  // Kelle mit dem Schöpfer an der Stelle t, der Stiel zeigt in Richtung r. Gibt den Griffpunkt zurück
  const KD=new THREE.Vector3();
- function kelleAn(o,t,r,kipp=0){const K=kit(),p=ort(o,t[0],t[2]),q=ort(o,t[0]+r[0],t[2]+r[2]),m=K.rq('hkKelle',0);KD.set(q[0]-p[0],r[1],q[1]-p[1]).normalize();m.visible=true;m.castShadow=true;m.position.set(p[0],t[1],p[1]);m.scale.setScalar(1);m.quaternion.setFromUnitVectors(UP,KD);if(kipp)m.rotateY(kipp);return[p[0]+KD.x*.6,t[1]+KD.y*.6,p[1]+KD.z*.6]}
+ function kelleAn(o,t,r,kipp=0){const K=kit(),p=ort(o,t[0],t[2]),q=ort(o,t[0]+r[0],t[2]+r[2]),m=K.rq('hkKelle',0);KD.set(q[0]-p[0],r[1],q[1]-p[1]).normalize();m.visible=true;m.castShadow=true;m.position.set(p[0],t[1],p[1]);m.scale.setScalar(1);m.quaternion.setFromUnitVectors(UP,KD);if(kipp)m.rotateY(kipp);return[p[0]+KD.x*.52,t[1]+KD.y*.52,p[1]+KD.z*.52]}
  const neig=s=>s.y>.9?[.74,.67]:[.5,.866];
  const kelle=(o,s,w)=>{const n=neig(s),k=s.r*.3;return kelleAn(o,[s.x+.06+Math.cos(w)*k,s.y+(s.y>.9?.07:.14),s.z+Math.sin(w)*k],[n[0]+.1*Math.cos(w),n[1],-.12+.12*Math.sin(w)])};
  // Rührlöffel: Spitze kreist im Topf, der Stiel liegt zur Figur hin über dem Rand. w = Winkel, gibt Griffpunkte zurück
@@ -14545,10 +14545,12 @@ const HOFK=(()=>{
  const back=(o,j)=>{const K=kit();if(!K.K||!K.I.AV.H||(o.area||'hof')!==WORLD.area)return null;requisiten();const v=GAME.view(o.id)||{},L=cl(v.stars||1,1,3),hol=j.kind==='hteller',rec=hol?v.recipe:j.rec,r=REZ[rec];if(!r)return null;const s=platz(o.type,r.g,L),p=ort(o,s.px,s.pz);MF={o,j,rec,g:r.g,k:hol?'holen':'kochen',phase:'hin',t:0,x:p[0],z:p[1],s,L,n:hol?v.out||1:0,aus:0,dk:0,yaw:dre(o)+(s.d<0?-PI/2:PI/2),fa:r.fa,drin:0,w0:.6,hub:0};return p},hatJ=j=>!!(MF&&MF.j===j);
  const SEK=6.2,T1=1.75,sekF=M=>M.g==='f'||M.g==='p'?SEK:2.15,
   // Abholen: TS = Augenblick, in dem alles auf dem Teller ist oder die Butter frei liegt
-  tsF=M=>M.g==='k'?.45+Math.max(2,M.n)*1.1:M.g==='p'?2.15:M.g==='f'?1.3:.1,holF=M=>tsF(M)+(M.g==='f'||M.g==='b'?1.5:1.55);
+  tsF=M=>M.g==='k'?.45+Math.max(2,M.n)*1.1:M.g==='p'?2.15:M.g==='f'?1.3:.1,holF=M=>tsF(M)+(M.g==='f'?2.75:M.g==='b'?1.5:1.55),
+  // Stab mit Deckel: kurz anheben, dann steht er neben dem Fass auf dem Boden
+  stabWeg=(F,d)=>{const q=sst(.3,.8,d);return[F.x+.1*q,F.z-.46*q,.27*sst(0,.35,d)-.72*sst(.62,1,d)]};
  function rein(j){const M=MF,m=kit().I.AV.H.m;if(!M||M.j!==j)return true;if(Math.hypot(m.x-M.x,m.z-M.z)>.8){MF=null;return true}M.sek=j.sec=M.k==='kochen'?sekF(M):holF(M);j.anim='tun';M.phase='arbeit';if(M.k==='kochen'&&M.g!=='f')laut('knirsch',.25);return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.yaw}:null;
- function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A){A.tr=0;if(M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)A.hl={k:M.k,rec:M.rec,bis:uhr+2.5}}const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);for(const n of INH)K.weg_(n,3,12);if(M){for(const k in REZ)K.weg_('hkT_'+k,0,4);if(M.k==='holen')for(let j=0;j<2;j++)K.weg_('hkTeller',j*4+3,j*4+4)}K.K.wach(200)}}
+ function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A){A.tr=0;if(M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)A.hl={k:M.k,rec:M.rec,bis:uhr+2.5}}const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);K.weg_('hkNapf',0,2);for(const n of INH)K.weg_(n,3,12);if(M){for(const k in REZ)K.weg_('hkT_'+k,0,4);if(M.k==='holen')for(let j=0;j<2;j++)K.weg_('hkTeller',j*4+3,j*4+4)}K.K.wach(200)}}
  // Stampfen: ein ruhiger Takt, der Körper geht mit. Am Kessel und am Bottich wird nicht gerührt (Handregel): Zutaten hinein, dann hineinschauen und schnuppern
  const TAKT=TAU*1.25,vh0=s=>s.d<0?-1:1;
  function pose(H,t,w,ov){const M=MF;if(!M||M.phase!=='arbeit')return false;const P=CHARS._tun.POSE;if(M.k==='holen'){const T=tsF(M),a=berg(0,.35,T+.55,T+1.0,t),v=berg(T,T+.3,T+.45,T+.95,t);ov[P.TP]+=(.1*a+.16*v)*w;ov[P.NP]+=(.14*a+.08*v)*w;return true}
@@ -14560,27 +14562,27 @@ const HOFK=(()=>{
   if(M.k==='holen'){const T=tsF(M),ein=M.rec==='bratforelle',St=(n,i,x,y,z,ry=0,rx=0,rz=0,sc=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],dre(o)+ry,rx,rz,sc);m.castShadow=true;return m};
    const weck=(x,y,z)=>{if(!M.wg){M.wg=1;laut('plop',.8);const p=ort(o,x,z);K.wolke(p[0],y,p[1],8,K.F.gold,.05,.7,1,.7)}};
    if(o.type==='molkerei'){// Butter: Stab und Deckel zur Seite, dann mit beiden Händen herausheben. Aus dem Bottich kommt es direkt hoch
-    const b=M.g==='b';if(!b){const d=M.dk=cl((t-.4)/.8,0,1),w=berg(.1,.38,1.05,1.3,t),au=sst(0,.45,d),ab=sst(.4,1,d),x=s.x-.46*ab,z=s.z-.3*ab,y=.62*au-.58*ab*ab;G(1,lo(x+.03,1.2+y,z),w*(1-ab*.6));G(-1,lo(x+.03,1.04+y,z),w*(1-ab*.6))}
+    const b=M.g==='b';if(!b){const d=M.dk=cl((t-.35)/.8,0,1)*(1-cl((t-T-1.6)/.75,0,1)),w=berg(.08,.33,1.15,1.35,t)+berg(T+1.36,T+1.6,T+2.36,T+2.65,t),[x,z,y]=stabWeg(s,d);G(1,lo(x+.03,1.06+y,z),w);G(-1,lo(x+.03,.92+y,z),w);if(t>T+2.3&&!M.zu){M.zu=1;laut('klopf',.4)}}
     const h=sst(T+.3,T+.85,t),v=sst(T+.5,T+1.0,t),weg=sst(T+1.12,T+1.32,t),fx=s.px+s.d*.6,x0=b?s.x-s.d*.14:s.x,x=mix(x0,fx,v),z=mix(s.z,s.pz,v),y0=b?.36:.42,y=mix(y0,b?1.0:1.02,h),k=1-.96*weg,m=klein(M.n);M.aus=sst(T+.3,T+.6,t);
-    if(t>T+.15&&weg<1)for(let i=0;i<M.n;i++){const q=b?[0,neben(M.n,i)]:[0,0];St('hkT_'+M.rec,i,x+q[0]*k,y+(b?0:i*.115)*k,z+q[1]*k,b?.25*Math.sin(i*2+1):PI/2,0,0,k*(b?m:.78))}else K.weg_('hkT_'+M.rec,0,4);if(weg>.3)weck(x,1.1,z);
-    const w=berg(T,T+.28,T+1.2,T+1.45,t),br=b?(M.n>1?.3:M.rec==='sahne'?.13:.2):.13,gy=Math.max(y,b?.66:.76)+.06;G(1,lo(x,gy,z-s.d*br),w);G(-1,lo(x,gy,z+s.d*br),w);return true}
+    if(t>T+.15&&weg<1)for(let i=0;i<M.n;i++){const q=b?[0,neben(M.n,i)]:[0,0];St('hkT_'+M.rec,i,x+q[0]*k,y+(b?0:i*.115)*k,z+q[1]*k,b?.25*Math.sin(i*2+1):PI/2,0,0,k*(b?m:1))}else K.weg_('hkT_'+M.rec,0,4);if(weg>.3)weck(x,1.1,z);
+    const w=berg(T,T+.28,T+1.2,T+1.45,t),br=b?(M.n>1?.3:M.rec==='sahne'?.13:.2):.16,gy=Math.max(y,b?.66:.76)+.06;G(-1,lo(x,gy,z-s.d*br),w);G(1,lo(x,gy,z+s.d*br),w);return true}
    // Hofküche: erst auf den Teller tun, dann zur Anrichte drehen und beide Teller nehmen
    const ne=stufe(o)===3?2:1,tx=i=>s.ax+neben(ne,i),ty=s.ay+TL,voll=[0,0];
-   if(M.g==='k'){const n=neig(s),ke=Math.max(2,M.n),i=cl(Math.floor((t-.35)/1.1),0,ke-1),q=cl((t-.35-i*1.1)/1.1,0,1),ni=i%M.n,ru=sst(.24,.5,q)*(1-sst(.74,.98,q)),hu=berg(.12,.27,.42,.56,q)+berg(.66,.74,.84,.95,q),x=mix(s.x+.1,tx(ni),ru),z=mix(s.z+.04,s.az,ru),y=mix(s.y+(s.y>.9?.07:.14),ty+.13,ru)+hu*Math.max(.1,s.rand-.02),ka=berg(.5,.6,.66,.74,q);
-    const an_=t<T-.1?1:0,dx=s.px-tx(ni),dz=s.pz-s.az,l=Math.hypot(dx,dz),gr=kelleAn(o,[x,y,z],[mix(n[0],n[0]*.8*dx/l+.0,ru),n[1],mix(-.06,n[0]*.8*dz/l,ru)],ka*1.4);G(1,gr,berg(.08,.35,T-.15,T+.1,t));
+   if(M.g==='k'){const n=neig(s),ke=Math.max(2,M.n),i=cl(Math.floor((t-.35)/1.1),0,ke-1),q=cl((t-.35-i*1.1)/1.1,0,1),ni=i%M.n,ru=sst(.24,.5,q)*(1-sst(.74,.98,q)),hu=berg(.12,.27,.42,.56,q)+berg(.66,.74,.84,.95,q),x=mix(s.x+.1,tx(ni),ru),z=mix(s.z+.04,s.az,ru),y=mix(s.y+(s.y>.9?.07:.14),ty+.19,ru)+hu*Math.max(.1,s.rand-(s.y>.9?.02:.09)),ka=berg(.5,.6,.66,.74,q);
+    const an_=t<T-.1?1:0,dx=s.px-tx(ni),dz=s.pz-s.az,l=Math.hypot(dx,dz),gr=kelleAn(o,[x,y,z],[mix(n[0],n[0]*.8*dx/l+.0,ru),n[1]-.3*hu,mix(-.06,n[0]*.8*dz/l,ru)],ka*1.4);G(vh0(s),gr,berg(.08,.35,T-.15,T+.1,t));
     for(let j=0;j<M.n;j++)voll[j]=M.n<2?.5*i+.5*sst(.5,.68,q):j<i?1:j===i?sst(.5,.68,q):0;const inK=berg(.06,.12,.52,.66,q);if(inK>.05&&an_){const p=ort(o,x,z);K.stell('hkI_'+M.rec,8,p[0],y+.03,p[1],0,0,0,.27*inK)}else K.weg_('hkI_'+M.rec,8,9);M.aus=(i+sst(.1,.26,q))/ke;
     if(q>.08&&q<.3&&M.kl!==i){M.kl=i;laut('platsch',.4)}}
    else{const L=stufe(o),ph=[0,.87,.87,1.22][L],sw=berg(.42,.95,1.55,2.0,t),f=ph*sw,hy=[0,.2,.34,.16][L]*sw,hx=s.x+.78,cx=hx-.78*Math.cos(f),cz=s.z-.78*Math.sin(f),ro=berg(1.0,1.3,1.42,1.65,t),y=s.y+hy;St('hkPfanne',0,cx,y,cz,-f,-.95*ro);const n=ein?cl(M.n,1,2):3;
     for(let i=0;i<3;i++){const g=i<n?sst(1.05+i*.06,1.42+i*.06,t):1,ziel=i%M.n;if(g<1){const q=imPf(ein,n,i),ox=q[0]*Math.cos(f)-q[1]*Math.sin(f)*1,oz=q[0]*Math.sin(f)+q[1]*Math.cos(f);St('hkI_'+M.rec,i,mix(cx+ox,tx(ziel),g),mix(y+.066,ty+.04,g)+.1*Math.sin(g*PI),mix(cz+oz,s.az,g),i*2.1*(ein?0:1)-f*(1-g),-.7*ro*(1-g),0,q[2]*mix(1,.62,g))}else K.weg_('hkI_'+M.rec,i,i+1);if(i<n)voll[ziel]=Math.max(voll[ziel],sst(.8,1,g))}
     M.aus=sst(1.1,1.5,t);G(vh0(s),lo(hx-.02,y+.115,s.z),berg(.12,.42,2.0,2.2,t));if(t>1.15&&!M.kl){M.kl=1;laut('rupf',.6)}}
    const e=sst(T+.35,T+.9,t),v=sst(T+1.1,T+1.32,t),dx=s.ax-s.px,dz=s.az-s.pz,l=Math.hypot(dx,dz),fx=dx/l,fz=dz/l,sg=fz<0?-1:1,zx=s.px+fx*.58,zz=s.pz+fz*.58,y=mix(ty,1.06,e),k=1-.96*v,mx=mix(s.ax,zx,e),mz=mix(s.az,zz,e);
-   for(let i=0;i<2;i++){const da=i<ne,mit=i<M.n,nn=neben(ne,i),c=mit?e:0,ax=mix(1,sg*fz,c),az=mix(0,-sg*fx,c),x=mit?mx+nn*ax*k:tx(i),z=mit?mz+nn*az*k:s.az,yy=mit?y:ty,kk=mit?k:1;if(!da||kk<.06){K.weg_('hkTeller',i*4+3,i*4+4);K.weg_('hkI_'+M.rec,6+i,7+i);continue}St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);if(voll[i]>.02)St('hkI_'+M.rec,6+i,x,yy+.028*kk,z,i,0,0,.46*(.5+.5*voll[i])*kk);else K.weg_('hkI_'+M.rec,6+i,7+i)}
-   if(v>.3)weck(mx,1.1,mz);const w=berg(T+.05,T+.33,T+1.2,T+1.48,t),br=M.n>1?.29:.14,ax=mix(1,sg*fz,e),az=mix(0,-sg*fx,e);G(sg,lo(mx+ax*br,y-.015,mz+az*br),w);G(-sg,lo(mx-ax*br,y-.015,mz-az*br),w);return true}
+   for(let i=0;i<2;i++){const da=i<ne,mit=i<M.n,nn=neben(ne,i),c=mit?e:0,ax=mix(1,sg*fz,c),az=mix(0,-sg*fx,c),x=mit?mx+nn*ax*k:tx(i),z=mit?mz+nn*az*k:s.az,yy=mit?y:ty,kk=mit?k:1;if(!da||kk<.06){K.weg_('hkTeller',i*4+3,i*4+4);K.weg_('hkNapf',i,i+1);K.weg_('hkI_'+M.rec,6+i,7+i);continue}if(M.g==='k'&&mit){const q=sst(.02,.3,t);St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);St('hkNapf',i,x,yy+.016*kk,z,0,0,0,Math.max(.02,.82*kk*q))}else St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);if(voll[i]>.02)St('hkI_'+M.rec,6+i,x,yy+(M.g==='k'?.035+.04*voll[i]:.028)*kk,z,i,0,0,(M.g==='k'?.3+.12*voll[i]:.46*(.5+.5*voll[i]))*kk);else K.weg_('hkI_'+M.rec,6+i,7+i)}
+   if(v>.3)weck(mx,1.1,mz);const w=berg(T+.05,T+.33,T+1.2,T+1.48,t),br=M.n>1?.29:.14,ax=mix(1,sg*fz,e),az=mix(0,-sg*fx,e);G(-sg,lo(mx+ax*br,y-.015,mz+az*br),w);G(sg,lo(mx-ax*br,y-.015,mz-az*br),w);return true}
   if(M.g==='f'){// Butterfass: beide Hände übereinander am Stab, gleichmäßig auf und ab
    const w=berg(.15,.5,SEK-.45,SEK-.12,t),u=(t-T1)*TAKT,k=berg(.45,.8,SEK-.9,SEK-.5,t),h=M.hub=k*(.085+.085*Math.sin(u));G(1,lo(s.x-s.d*.03,.75+h+.45,s.z),w);G(-1,lo(s.x-s.d*.03,.75+h+.29,s.z),w);const n=Math.floor(u/TAU+.25);if(k>.5&&n!==M.kl){M.kl=n;laut('klopf',.35)}if(k>.5&&Math.random()<.12){const p=ort(o,s.x,s.z);K.I.kruemel(p[0]+rr(-.05,.05),.78,p[1]+rr(-.05,.05),rr(-.3,.3),rr(.4,.9),rr(-.3,.3),rr(.01,.018),K.F.milch,.5,0)}M.drin=1;return true}
   // Zutaten kommen aus einer Schüssel, Milch aus der Kanne. Beide Hände halten sie an den Seiten
   const mil=M.g==='b',vh=s.d<0?-1:1,an_=sst(.08,.32,t)*(1-sst(1.5,1.66,t)),kp=berg(.6,1.0,1.35,1.6,t),ry=mil?.68:s.y+(M.g==='p'?.14:s.rand+.01),hoch=s.y>.9,bx=s.px+s.d*((hoch?.56:.5)+.12*kp),by=Math.max(ry+(mil?.3:hoch?.0:.12),.98)+(mil?.1:.06)*kp,rz=-s.d*(mil?1.45:1.15)*kp;
-  if(t<1.93){const sc=Math.max(.02,an_),n=mil?'hkKanne':'hkSchale',p=ort(o,bx,s.pz),m=K.stell(n,0,p[0],by,p[1],dre(o),0,rz,sc);m.castShadow=true;m.visible=an_>.03;const gw=berg(.05,.3,1.62,1.92,t),hz=mil?.15:.205;G(1,lo(bx,by+(mil?0:.09),s.pz-s.d*hz),gw);G(-1,lo(bx,by+(mil?0:.09),s.pz+s.d*hz),gw);
+  if(t<1.93){const sc=Math.max(.02,an_),n=mil?'hkKanne':'hkSchale',p=ort(o,bx,s.pz),m=K.stell(n,0,p[0],by,p[1],dre(o),0,rz,sc);m.castShadow=true;m.visible=an_>.03;const gw=berg(.05,.3,1.62,1.92,t),hz=mil?.15:.205;G(-1,lo(bx,by+(mil?0:.09),s.pz-s.d*hz),gw);G(1,lo(bx,by+(mil?0:.09),s.pz+s.d*hz),gw);
    if(mil){const f=berg(.85,.95,1.4,1.5,t);if(f>.05){const lx=bx-Math.sin(rz)*.2,ly=by+Math.cos(rz)*.2-.035,q=ort(o,lx+s.d*.012,s.pz),m2=K.stell('hkStrahl',0,q[0],ly,q[1],0,0,0,1);m2.scale.set(f,Math.max(.05,ly-(.1+.34*M.drin)),f)}else K.weg_('hkStrahl',0,1);M.drin=sst(.9,1.5,t)}
    else{const roh=M.rec==='kuerbissuppe',nm=roh?'hkRoh':'hkI_'+M.rec,ix=roh?0:3,f=sst(.8,1.12,t);if(f<1&&an_>.05){const ix0=bx-Math.sin(rz)*.05,iy0=by+Math.cos(rz)*.05,ein=M.rec==='bratforelle';for(let i=0;i<(ein||roh?1:3);i++){const g=ein||roh?f:cl(f*1.25-i*.125,0,1),e=(ein||roh?0:.05),a=i*2.1,q=ort(o,mix(ix0,s.x-s.d*.12,g)+e*Math.cos(a),mix(s.pz,s.z,g)+e*Math.sin(a)*(1+g)),mm=K.stell(nm,ix+i,q[0],mix(iy0,ry-.12,g)+.1*Math.sin(g*PI),q[1],dre(o)+i*2,0,rz*(1-g),(ein?.6:roh?.5+.25*f:.36+.12*g)*sc);mm.castShadow=true}}else K.weg_(nm,ix,ix+3);M.drin=sst(.95,1.3,t)}
    if(t>.95&&!M.pl){M.pl=1;laut(M.g==='p'?'rupf':'platsch',.5)}}else M.drin=1;
@@ -14589,7 +14591,7 @@ const HOFK=(()=>{
   return true}
  function tu(){const K=kit();if(!K.K||!K.I.AV.H||!MF)return;const q=GAME.queue,da=q&&q.includes(MF.j)&&!MF.j.cancel;if(!da||MF.phase==='arbeit'&&K.I.AV.anim!=='tun'&&(MF.t>.3||MF.j.booked)||K.I.wohnt()||WORLD.area!==(MF.o.area||'hof'))ende();else{K.K.wach(80);if(MF.phase==='arbeit'){const m=K.I.AV.H.m;m.x+=(MF.x-m.x)*.18;m.z+=(MF.z-m.z)*.18;if(MF.k==='holen'&&MF.s.ay){const s=MF.s,p=ort(MF.o,s.ax,s.az);m.tyaw=MF.t>tsF(MF)-.2?Math.atan2(p[0]-MF.x,p[1]-MF.z):MF.yaw}}}}
  function update(dt){if(!an())return;uhr+=dt;tu();welt(Math.min(dt,.1))}
- return{REZ,HAUS,HOCH,sorte,von,daten,spiel,an,mein,quelle,actions,check,einsatz,book,card,marker,ansicht,haus:bau,kiste,back,hat:hatJ,rein,dreh,pose,nach,update,platz,raucht:(id,g)=>{for(const t in AW){const A=AW[t];if(A.o&&A.o.id===id)return!!A.da&&A.gl>.35&&(!g||A.rg===g)}return false},_dbg:{AW,get MF(){return MF}}}})();
+ return{REZ,HAUS,HOCH,sorte,von,daten,spiel,an,mein,quelle,actions,check,einsatz,book,card,marker,ansicht,haus:bau,kiste,back,hat:hatJ,rein,dreh,pose,nach,update,platz,raucht:(id,g)=>{for(const t in AW){const A=AW[t];if(A.o&&A.o.id===id)return A.da&&(!g||A.rz===g)?A.ra||0:0}return 0},_dbg:{AW,get MF(){return MF}}}})();
 
 /* ==== src/heinz.js ==== */
 /* ===== HEINZ GUCKT NACH DEM RECHTEN (Testhof und Probe, seit 26.12.2026) =====
@@ -16873,7 +16875,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function meiTaler(r){let w=0,p=0;for(const k in r.items){const q=I(k).price,m=(q[0]+q[1])/2*r.items[k];w+=m;p+=m*MEI.taler[meiW(k)]}const f=(w?p/w:0)+MEI.taler[mei(OBJ.brett)];return f?Math.max(1,Math.round(r.coins*f)):0}
  function meiNeu(o){const s=o&&S.obj[o.id],m=mei(o);if(!m||(s.ms||0)>=m)return;s.ms=m;markDirty();emit('stern',{id:o.id,st:m,name:MEI.name[m],title:title(o)})}
  function meiInfo(o){const s=S.obj[o.id];if(!(ADMIN||PB)||!NUTZ[o.type]||o.state!=='ok')return null;const m=mei(o),n=nutzN(o,s),b=MEI.ab[m];return{st:m,n,ab:b||0,von:m?MEI.ab[m-1]:0,naechster:MEI.name[m+1]||null,name:MEI.name[m],tun:NUTZ[o.type],jetzt:m?[MEI.zeit[m],MEI.xp[m],MEI.taler[m]].map(v=>Math.round(v*100)):null,dann:m<3?[MEI.zeit[m+1],MEI.xp[m+1],MEI.taler[m+1]].map(v=>Math.round(v*100)):null}}
- function upInfo(o){const u=upInfo0(o);if(u&&u.can&&!u.busy&&!SELBST[o.type]){const v=bauVoll(o.id);if(v){u.can=false;u.why=v.why;u.voll=v.msg}}return u}
+ function upInfo(o){const u=upInfo0(o);if(u&&u.can&&!u.busy&&!SELBST[o.type]){const v=bauVoll(o.id);if(v){u.can=false;u.why=v.why;u.voll=v.msg}const r=HOFK.sorte((S.obj[o.id]||{}).rec);if(r&&HOFK.mein(o)){u.can=false;u.why='Erst abholen, dann ausbauen';u.voll=`Hier steht noch: ${r.name}. Wenn es fertig und abgeholt ist, können Kalle und Benno ausbauen.`}}return u}
  function upInfo0(o){if(o.id===HUETTE_)o=OBJ.angel;if(teichZu(o))return null;const T=TY(o),s=S.obj[o.id];if(!T.up||!s||s.stars>=maxSt(o)||locked(o)||o.state!=='ok')return null;if(S.tut&&!ADMIN&&!s.up)return null;   // was „Ausbauen“ heißt, erklärt Kalle erst ganz am Schluss der Einführung
   if(DATA.ausbauNeu&&!s.up){const u=T.up[s.stars-1],kt=kottenFuer(o,s.stars+1),kd=!kt||S.obj.haus.stars>=kt,reqs=kt?[{label:'Kotten auf Stufe '+kt,done:kd,ort:'haus'}]:ADMIN?[]:[{label:'Level '+u.lv,done:S.lv>=u.lv}],mat=Object.keys(u.items).every(k=>have(k)>=u.items[k]),lv=kt?kd:ADMIN||S.lv>=u.lv,tal=S.coins>=u.taler;
    return{toStars:s.stars+1,label:'Ausbauen auf Stufe '+(s.stars+1),time:u.zeit,cost:u.taler,items:{...u.items},effect:u.eff,reqs,kosten:true,can:lv&&mat&&tal,
@@ -18045,7 +18047,7 @@ const HOFBUCH=(()=>{
   {k:'fische',t:'Fische',u:'Was im Mühlenbach schwimmt. Tipp einen Fisch an, dann geht das Fischbuch auf.',i:'i-fisch',L:[],eigen:fische},
   {k:'alles',t:'Sammelstücke',u:'Für jede volle Seite gibt es ein Stück für den Hof und fünf Diamanten.',i:'i-geschenk',L:[],eigen:album}];
  // Gerichte kommen aus den Rezepten des Spiels, also genau die, die man kochen kann
- const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus==='molkerei'?' in der Hofmolkerei':r.haus?' in der Hofküche':' im Backhaus')]);
+ const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus&&r.st>1?' und Stufe '+r.st:'')+(r.haus==='molkerei'?' in der Hofmolkerei':r.haus?' in der Hofküche':' im Backhaus')]);
  const felder=p=>p.L||(p.L=kueche()),alle=()=>SEITEN.flatMap(felder),FD={};
  const feld=k=>{if(!FD.da){for(const f of alle())FD[f[0]]=f;FD.da=1}return FD[k]};
  // Besondere Stücke beim Ernten: [aus welcher Pflanze, Chance je Ernte]. pech zählt mit, damit es irgendwann klappt
@@ -18834,7 +18836,7 @@ const UI=(()=>{
    return`<button type="button" class="btn-g ${off?'off':''}${a.need&&toList(a.need.items).length>3?' viel':''}" data-ai="${i}">${icon(actIcon(a))}<span>${esc(arbeitet()&&a.need&&!off&&!npc&&acts.filter(x=>x.need).length<2?'Zur Warteschlange':a.label)}</span>${a.gem?`<span class="gem">${ic('i-diamant')}${a.gem}</span>`:''}${sub&&a.need&&toList(a.need.items).length>3?'<i class="umb"></i>'+sub:sub}</button>${off&&a.why?`<p class="why">${esc(a.why)}</p>`:''}`}).join('')+'</div>';
   // Erst die Knöpfe, dann Vorrat und Schlösser: Auf dem Handy muss man sofort sehen, was man tun kann
   if(c.vorrat)h+=`<div class="cd-ng"><div><span>${c.vorratN||'Dein Vorrat'}</span><div class="chips">${c.vorrat.map(([k,n])=>`<span class="chip">${itemIc(k)}${fmtN(n)}</span>`).join('')}</div></div>${c.fibuch?FISCHEREI.buchKnopf():''}</div>`;
-  if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt mit dem Ausbau</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
+  if(c.gesperrt&&c.gesperrt.length)h+=`<div class="cd-ng"><div><span>Kommt später dazu</span><div class="chips">${c.gesperrt.map(([k,n,w])=>`<span class="chip" style="opacity:.72">${ic('i-schloss')}${itemIc(k)}${esc(n)}<small style="font-weight:800">${esc(w)}</small></span>`).join('')}</div></div></div>`;
   if(CD.id==='haus'&&rs==='ok'&&HOFBUCH.an())h+=c.kueche?`<div class="hk-2">${HOFBUCH.knopf()}${KUECHE.knopf()}</div>`:HOFBUCH.knopf();if(c.rast)h+=RAST.karte(c);if(c.rezept)h+=REZEPT.karte(c);if(c.kueche&&!HOFBUCH.an())h+=KUECHE.knopf();
   h+=mei;if(c.upgrade)h+=upHtml(c.upgrade,CD.id,CD.upOpen?'auf':'zu');else if(c.maxed)h+=`<p class="cd-st mute" style="text-align:center;margin-top:10px">Voll ausgebaut – mehr geht nicht!</p>`;
   if(!npc&&c.movable)h+=`<button type="button" class="btn-c cd-mv" data-a="verschieben">${ic('i-verschieben')}<span>Verschieben</span></button>`;
