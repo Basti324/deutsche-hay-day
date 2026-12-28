@@ -3347,7 +3347,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Pfützen sind ein Hindernis, so breit wie das Wasser (Bastian, 27.12.2026: „eine pfütze ist auch ein hindernis“). Ist sie weggewischt, ist der Weg wieder frei
  const pfSperren=a=>{const R=RA[a];if(R)for(const p of A[a].pfuetzen||[]){if(p.weg)continue;const u=p.r+.15,v=p.r*.72+.15,{g,nx,nz,b}=R;for(let j=Math.max(0,Math.floor((p.z-v-b[2])/RS));j<=Math.min(nz-1,Math.floor((p.z+v-b[2])/RS));j++)for(let i=Math.max(0,Math.floor((p.x-u-b[0])/RS));i<=Math.min(nx-1,Math.floor((p.x+u-b[0])/RS));i++){const x=(b[0]+(i+.5)*RS-p.x)/u,z=(b[2]+(j+.5)*RS-p.z)/v;if(x*x+z*z<1)g[j*nx+i]=1}}};
  function belegen(){stampBlocked();for(const a of AREAS){festSperren(a);pfSperren(a);const R=RA[a];if(!R)continue;let h=7;for(let i=0;i<R.g.length;i++)h=Math.imul(h,31)+R.g[i]|0;if(R.gh!==h){R.gh=h;CORE.emit('gehweg',{area:a})}}}
- function isBlocked(area,x,z){const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
+ function isBlocked(area,x,z){if(typeof WPLATZ!=='undefined'&&WPLATZ.sperrt(area,x,z))return true;const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
  const STEGS={hof:[],wald:[],dorf:[]};
  /* FLUGHÖHEN für die Schmetterlinge: 50-cm-Raster mit der Oberkante von allem Festen (aus festRaster, dazu Baumkronen, Büsche und Pflanzen auf den Beeten).
     h = wirkliche Höhe, d = mit einem Feld Abstand ringsum, 9 = nicht zu überfliegen. Wird nur neu gerechnet, wenn sich am Hof etwas ändert */

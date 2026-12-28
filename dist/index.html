@@ -7711,7 +7711,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Pfützen sind ein Hindernis, so breit wie das Wasser (Bastian, 27.12.2026: „eine pfütze ist auch ein hindernis“). Ist sie weggewischt, ist der Weg wieder frei
  const pfSperren=a=>{const R=RA[a];if(R)for(const p of A[a].pfuetzen||[]){if(p.weg)continue;const u=p.r+.15,v=p.r*.72+.15,{g,nx,nz,b}=R;for(let j=Math.max(0,Math.floor((p.z-v-b[2])/RS));j<=Math.min(nz-1,Math.floor((p.z+v-b[2])/RS));j++)for(let i=Math.max(0,Math.floor((p.x-u-b[0])/RS));i<=Math.min(nx-1,Math.floor((p.x+u-b[0])/RS));i++){const x=(b[0]+(i+.5)*RS-p.x)/u,z=(b[2]+(j+.5)*RS-p.z)/v;if(x*x+z*z<1)g[j*nx+i]=1}}};
  function belegen(){stampBlocked();for(const a of AREAS){festSperren(a);pfSperren(a);const R=RA[a];if(!R)continue;let h=7;for(let i=0;i<R.g.length;i++)h=Math.imul(h,31)+R.g[i]|0;if(R.gh!==h){R.gh=h;CORE.emit('gehweg',{area:a})}}}
- function isBlocked(area,x,z){const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
+ function isBlocked(area,x,z){if(typeof WPLATZ!=='undefined'&&WPLATZ.sperrt(area,x,z))return true;const R=RA[area];if(!R)return false;const i=Math.floor((x-R.b[0])/RS),j=Math.floor((z-R.b[2])/RS);if(i<0||j<0||i>=R.nx||j>=R.nz)return true;return R.g[j*R.nx+i]===1}
  const STEGS={hof:[],wald:[],dorf:[]};
  /* FLUGHÖHEN für die Schmetterlinge: 50-cm-Raster mit der Oberkante von allem Festen (aus festRaster, dazu Baumkronen, Büsche und Pflanzen auf den Beeten).
     h = wirkliche Höhe, d = mit einem Feld Abstand ringsum, 9 = nicht zu überfliegen. Wird nur neu gerechnet, wenn sich am Hof etwas ändert */
@@ -9866,6 +9866,107 @@ const BRUNNENBAU=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t
  function aus(){if(!S)return;S=null;const k=TUN._k();if(!k.K||!RB||!RB.bstein)return;for(const n of['bstein','bmoertel','bhammer','bkuebel','bmatsch','bhaufen','bseil','bkurbel','btrommel'])k.weg_(n,0,30)}
  return{start,takt,nach,zeig,aus,da,plaetze,frei,LUECKE,_s:()=>S}})();
 
+/* ==== src/werkplatz.js ==== */
+/* ====== KALLES UND BENNOS WERKPLATZ ======
+ Bastian, 28.12.2026: „Kannst du Thema Benno und Kalle Bauanimationen mal aufmachen, wir müssen uns da ein neues Konzept ausdenken“
+ Vorher suchten sie sich bei jedem Gebäude neu eine Stelle an der Wand, das passte mal gut und mal gar nicht. Jetzt bringen sie ihren Werkplatz mit:
+ Zwei Böcke mit einem Balken, dahinter zwei Böcke mit dem Holzvorrat. Benno sägt den Balken auf Länge, Kalle schlägt die Holznägel ein,
+ dann tragen sie ihn zusammen zurück und nehmen den nächsten mit. Alles liegt immer an derselben Stelle, deshalb sitzt jeder Handgriff, egal welches Gebäude daneben steht.
+ Der Balken zeigt immer in die Tiefe (z), so sieht man beide von der Seite. Örtlich: 0/0 = Mitte des Balkens auf den vorderen Böcken, −z nach hinten zum Vorrat.
+ chars.js ruft suche(), start(), takt() für die Bewegung, nach() für die Hände, zeig() und aus() */
+const WPLATZ=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k;
+ const OB=.85,DI=.17,LG=2.1,AB=.3,HINTEN=-2.5,GASSE=.66,GRIFF=.6,SLOT=[-.2,0,.2],NG=[-.92,-.76,-.6,-.44],SCHN=LG/2-AB,SB=.16;
+ const KP=[1.44,NG[0]+.525],BP=[-.92,SCHN-.34],WK=[.5,0];   // Arbeitsplätze von Kalle und Benno
+ const FELD=[-1.45,1.95,HINTEN-1.25,1.45];                     // so viel Platz braucht alles zusammen
+ const ZEIT={arbeit:9.4,hin:1.5,heb:.55,trag:1.75,setz:.5,dreh:.75,pause:5.2};
+ let S=null,RB=null,NR=0;const SS=[null,null];   // 0 = Kalle (mit Benno), 1 = Benno allein an der zweiten Baustelle
+ const nimm=i=>{NR=i;return S=SS[i]};
+ const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
+ function kit(){const k=TUN._k();if(!k.K)return null;RB=k.RB;if(!RB.wbock){const C=k.K.C,H=[1.28,1.03,.74],R=[1.02,.84,.62];
+   RB.wbock=b=>{const h=OB-DI;b.boxC(.72,.1,.13,C.wd,0,h-.05,0,0,0,0,H,.02);for(const x of[-.27,.27])for(const s of[-1,1])b.boxC(.075,h+.02,.085,C.wd2,x+Math.sign(x)*.03,(h-.06)/2,s*.13,-s*.27,0,Math.sign(x)*.09,R,.015);for(const s of[-1,1])b.boxC(.56,.06,.045,C.wd2,0,.26,s*.18,0,0,0,R,.012)};
+   const balken=(b,l,z)=>b.boxC(DI,DI,l,C.wd,0,0,z,0,0,0,[1.42,1.1,.72],.018),stirn=(b,z,s)=>{for(const[r,c]of[[.066,.9],[.044,1.15],[.022,.85]])b.cylC(r,r,.006,C.wd,0,0,z+s*.002*(1+(.07-r)*20),PI/2,0,0,14,[1.5*c,1.2*c,.82*c])};
+   RB.wbalken=b=>{balken(b,LG-AB,-AB/2);stirn(b,-LG/2,-1);stirn(b,LG/2-AB,1)};
+   RB.wende=b=>{balken(b,AB-.012,0);stirn(b,AB/2,1);stirn(b,-AB/2,-1)};
+   RB.wnagel=b=>{b.cylC(.036,.03,.3,C.wd,0,-.15,0,0,0,0,9,[1.02,.72,.42])};
+   /* Handsäge: Ursprung in der Mitte des Blatts, Griff bei −x, Zähne unten */
+   RB.wsaege=b=>{const g=new THREE.Shape();g.moveTo(-.42,.13);g.lineTo(.44,.075);g.lineTo(.44,0);for(let i=0;i<22;i++){const x=.44-i*.039;g.lineTo(x-.02,-.02);g.lineTo(x-.039,0)}g.lineTo(-.42,.13);b.g(new THREE.ExtrudeGeometry(g,{depth:.012,bevelEnabled:false}).translate(0,0,-.006),C.wh,0,0,0,0,0,0,1,1,1,[.7,.76,.84]);
+    b.g(new THREE.TorusGeometry(.082,.03,8,18),C.wd2,-.5,.07,0,0,0,0,.8,1.2,1,[1.05,.62,.4]);b.boxC(.09,.17,.045,C.wd2,-.42,.07,0,0,0,0,[1.05,.62,.4],.015);for(const y of[.03,.1])b.cylC(.014,.014,.05,C.dk,-.42,y,0,PI/2,0,0,8,1.7)};
+   RB.wmehl=b=>{b.blob(.2,C.sn,0,.0,0,1.5,.34,1.1,[1.12,.92,.6],.1,5,2);b.blob(.11,C.sn,.2,.0,.1,1.3,.3,1,[1.16,.95,.62],.1,3,1)}}return k}
+ const ort=(x,z)=>[S.x+x,S.z+z];
+ // Freier Platz neben dem Gebäude: frei(x,z,r) kommt aus chars.js (Gebäude, Gerüst, Wege, Zäune), steht = wo schon jemand ist
+ function suche(o,frei,steht,vorn){const rw=(o.w||2)/2,rd=(o.d||2)/2,F=FELD,L=[];let b=null,bs=1e9;
+  for(let z=o.z-rd-2;z<=o.z+rd+6.5;z+=.5)for(let x=o.x-rw-5;x<=o.x+rw+5;x+=.5){const dx=Math.max(0,x+F[0]-(o.x+rw),o.x-rw-(x+F[1])),dz=Math.max(0,z+F[2]-(o.z+rd),o.z-rd-(z+F[3])),d=Math.hypot(dx,dz);if(d>4||!dx&&!dz)continue;
+   // vor dem Haus gut, daneben gut, dahinter sieht man nichts
+   let w=d+(z<o.z-rd*.3?6:0)+Math.abs(z-1-(o.z+rd))*.25+Math.abs(x-o.x)*.08;for(const p of steht){const u=Math.hypot(Math.max(0,x+F[0]-p[0],p[0]-x-F[1]),Math.max(0,z+F[2]-p[1],p[1]-z-F[3]));if(u<.5)w+=50;else if(u<1.5)w+=2}
+   if(w<48)L.push([w,x,z])}
+  L.sort((p,q)=>p[0]-q[0]);
+  for(const[w0,x,z]of L){if(w0>=bs)break;let ok=1,w=w0;for(let u=F[0]+.4;u<=F[1]-.3&&ok;u+=.45)for(let v=F[2]+.35;v<=F[3]-.3;v+=.45){if(!frei(x+u,z+v,.4)){ok=0;break}if(vorn)w+=vorn(x+u,z+v)*.12}if(ok&&w<bs){bs=w;b={x,z}}}return b}
+ const platz=(q,r)=>r==='wk'?{x:q.x+KP[0],z:q.z+KP[1],yaw:-PI/2}:{x:q.x+BP[0],z:q.z+BP[1],yaw:PI/2};
+ function start(o,q,nr=0){NR=nr;S=SS[nr]={id:o.id,area:o.area||'hof',x:q.x,z:q.z,k:0,ph:'arbeit',t:0,fertig:[0,0,0],n:0,an:0,holz:0,sage:0,by:0,bz:0,bx:0,da:{},wo:{},reste:0,mehl:.35,solo:0};CHARS.markGrid&&CHARS.markGrid(S.area)}
+ function aus(nr=0){if(!nimm(nr))return;const a=S.area,q=S;S=SS[nr]=null;CHARS.markGrid&&CHARS.markGrid(a);if(q.an&&(WORLD.area||'hof')===a)for(const z of[0,HINTEN])CHARS.staub(q.x,q.z+z,.7,16,'staub',.3);const k=TUN._k();if(!k.K||!RB||!RB.wbock)return;for(const n of['wbock','wbalken','wende','wnagel','wsaege','wmehl'])k.weg_(n,nr*30,nr*30+30)}
+ const sperrt=(a,x,z)=>SS.some(q=>q&&q.an&&a===q.area&&x-q.x>-.6&&x-q.x<.6&&z-q.z>HINTEN-1.2&&z-q.z<1.2);
+ // Steht inzwischen etwas Neues auf dem Platz? Dann zieht der Werkplatz um
+ const verbaut=()=>{const q=SS[0];return!!q&&GAME.objects().some(o=>o.id!==q.id&&(o.area||'hof')===q.area&&o.x+(o.w||1)/2>q.x+FELD[0]+.4&&o.x-(o.w||1)/2<q.x+FELD[1]-.4&&o.z+(o.d||1)/2>q.z+FELD[2]+.4&&o.z-(o.d||1)/2<q.z+FELD[3]-.4)};
+ // Benno geht an die zweite Baustelle: Kalle macht allein weiter
+ const allein=()=>{const q=SS[0];if(!q)return;q.benno=0;if(q.ph!=='arbeit'&&q.ph!=='roll'&&q.an){for(const z of[0,HINTEN])CHARS.staub(q.x,q.z+z,.5,10,'saege',.6);q.k=Math.min(2,q.k);q.ph='arbeit';q.t=0;q.n=0;q.ab=0;q.hoch=q.quer=q.bz=0;q.wo={}}};
+ // Ablauf. Kalles Uhr führt, Benno richtet sich danach
+ const naechste={arbeit:'antreten',antreten:'heb',heb:'trag',trag:'setz',setz:'dreh',dreh:'heb2',heb2:'trag2',trag2:'setz2',setz2:'platz',platz:'arbeit',pause:'dreh'};
+ function weiter(p){S.ph=p||naechste[S.ph];S.t=0;S.wo={};if(S.ph==='arbeit'){S.n=0;S.sage=0;S.ab=0;S.mehl=Math.min(1,S.mehl+.16)}}
+ function uhr(dt){const t0=S.t;S.t+=dt;const p=S.ph,t=S.t,Z=ZEIT,beide=S.benno;
+  if(p==='arbeit'){if(t>Z.arbeit){weiter(beide?0:'roll')}}
+  else if(p==='roll'){/* allein: Balken auf die nächste Seite drehen und dort weitermachen */S.rol=st(.75,1.5,t);if(t0<1.5&&t>=1.5&&S.nah)laut('klopf',.45);if(t>2.4){S.rol=0;weiter('arbeit')}}
+  else if(p==='antreten'||p==='platz'){if(S.wo.wk&&S.wo.ws&&t>.5||t>4)weiter()}
+  else if(p==='heb'||p==='heb2'){if(t0<.3&&t>=.3&&S.nah)laut('tipp',.5);if(t>Z.heb)weiter()}
+  else if(p==='trag'||p==='trag2'){if(t>Z.trag)weiter()}
+  else if(p==='setz'){if(t0<.32&&t>=.32){if(S.nah)laut('klopf',.6);CHARS.staub(S.x,S.z+HINTEN,.3,5,'saege',OB)}if(t>Z.setz){S.fertig[S.k]=1;S.k++;weiter(S.k>2?'pause':0)}}
+  else if(p==='setz2'){if(t0<.32&&t>=.32){if(S.nah)laut('klopf',.6);CHARS.staub(S.x,S.z,.3,5,'saege',OB)}if(t>Z.setz)weiter()}
+  else if(p==='dreh'){if(t>Z.dreh)weiter()}
+  else if(p==='pause'){/* drei Balken fertig: Das Holz wandert ins Gerüst, dafür liegt neues bereit */if(t0<3.6&&t>=3.6){S.fertig=[0,0,0];S.k=0;for(const z of[-.7,0,.7])CHARS.staub(S.x,S.z+HINTEN+z,.45,12,'staub',OB);if(S.nah)laut('plopp',.6)}if(t>Z.pause)weiter()}
+  // Wo der getragene Balken gerade ist
+  const h=S.ph,u=S.t,slot=SLOT[Math.min(2,S.k)];S.hoch=h==='heb'?st(.18,Z.heb,u):h==='heb2'?st(.18,Z.heb,u):h==='trag'||h==='trag2'?1:h==='setz'||h==='setz2'?1-st(0,.32,u):0;
+  const g=u=>{const a=.16,k=cl(u/Z.trag,0,1);return k<a?k*k/(2*a*(1-a)):k>1-a?1-(1-k)*(1-k)/(2*a*(1-a)):(k-a/2)/(1-a)};S.weg=h==='trag'?g(u):h==='trag2'?1-g(u):h==='setz'||h==='dreh'||h==='heb2'||h==='pause'?1:0;
+  S.bz=HINTEN*S.weg;S.quer=slot*(h==='setz'?st(0,.3,u):h==='heb2'?1-st(.15,Z.heb,u):0)}
+ function takt(X,rolle,dt,MT){if(!nimm(X.eigen?1:0))return;S.nah=MT.nah;const H=X.H,m=H.m,ich=rolle==='wk',s=ich?1:-1;if(ich){S.kalle=1;S.an=1;uhr(dt)}else{S.benno=2;if(!S.kalle)S.an=1}
+  H.lookAt=null;H.act=null;H.festNagel=false;const p=S.ph,t=S.t,A=platz(S,rolle),halt=y=>{m.tyaw=y;m.v=MT.damp(m.v,0,14,dt)},gx=S.x+s*GASSE,gz=(ich?-1:1)*GRIFF;
+  const stand=(w,y)=>{m.moving=false;m.x=gx;m.z=S.z+w+gz;halt(y)};
+  if(p==='arbeit'){m.moving=false;
+   if(ich){const u=t-.5,T=MT.ZIM.T,n=cl(Math.floor(u/T),0,3),c=u-n*T,k=(n+(n<3?st(1.5,1.8,c):0))*SB;m.x=A.x;m.z=A.z+k;halt(A.yaw);MT.setProps(H,['mallet']);if(u>=0&&u<T*4-.05){H.act='klopfen';H.actT=u-dt;S.n=n;S.c=c;for(let h=0;h<3;h++)if(c-dt<MT.ZIM.s[h]&&c>=MT.ZIM.s[h]){CHARS.staub(S.x,S.z+NG[n],.08,h?4:2,'saege',OB);if(S.nah)laut(h?'klopf':'tipp',.55)}}else{if(u>=0){S.n=4;S.c=0}H.lookAt=u<0?null:.3*Math.sin((u-T*4)*3)}}
+   else{m.x=A.x;m.z=A.z;halt(A.yaw);MT.setProps(H,null);const u=t-.7,D=6.6;if(u>0&&u<D){H.act='saegen';H.actT=u*.55}else H.lookAt=u<0?null:-.25;
+    const f=cl(u/D,0,1);S.sage=f;S.hub=u>0&&u<D?Math.sin(u*PI*2*1.15)*Math.min(1,u*2,(D-u)*3):0;const z=Math.floor(u*2.3);if(u>0&&u<D){if(z!==S.zz){S.zz=z;if(S.nah)laut('saege',.4)}if(Math.random()<dt*34)CHARS._tun.kruemel(S.x-.05+Math.random()*.12,OB-DI-.01,S.z+SCHN+(Math.random()-.5)*.05,(Math.random()-.6)*.5,.1,(Math.random()-.5)*.3,.02+Math.random()*.025,TUN._k().farbe(0xf0d08f),.7,0)}
+    if(u>=D&&!S.ab){S.ab=.001;if(S.nah)laut('klopf',.5)}if(S.ab)S.ab+=dt}}
+  else if(p==='roll'){if(ich){m.moving=false;const k=st(0,.65,t)*(1-st(1.65,2.3,t)),x0=A.x,z0=A.z+3*SB*(1-st(1.65,2.3,t));m.v=t<.65||t>1.65&&t<2.3?.9:0;m.x=mix(x0,S.x+.86,k);m.z=mix(z0,S.z-.1,k);m.tyaw=A.yaw;MT.setProps(H,t<.3||t>2?['mallet']:null)}else{stand(0,PI)}}
+  else if(p==='antreten'){MT.setProps(H,null);if(!S.wo[rolle]){const z=S.z+gz;if(S.wo['l'+rolle]===undefined){S.wo['l'+rolle]=1;MT.moverLine(m,gx,z)}if(MT.moverStep(m,dt)||!m.moving){m.moving=false;S.wo[rolle]=1}}if(S.wo[rolle])stand(0,PI)}
+  else if(p==='heb'||p==='setz'||p==='pause'){stand(p==='heb'?0:HINTEN,PI);if(p==='pause'){m.tyaw=t>.3&&t<4.6?(ich?-PI/2:PI/2):0;if(t>.5&&t<4.4)H.act=ich===(t<2.4)?'plaudern':null;H.lookAt=0}}
+  else if(p==='trag'||p==='trag2'){m.moving=false;m.tyaw=p==='trag'?PI:0;m.x=gx;const z=S.z+S.bz+gz;m.v=Math.abs(z-m.z)/Math.max(.001,dt);if(m.v>3)m.v=3;m.z=z}
+  else if(p==='dreh'||p==='heb2')stand(HINTEN,0);
+  else if(p==='setz2')stand(0,0);
+  else if(p==='platz'){if(!S.wo[rolle]){if(S.wo['l'+rolle]===undefined){S.wo['l'+rolle]=1;MT.moverLine(m,A.x,A.z)}if(MT.moverStep(m,dt)||!m.moving){m.moving=false;S.wo[rolle]=1}}if(S.wo[rolle]){m.x=A.x;m.z=A.z;halt(A.yaw);if(ich)MT.setProps(H,['mallet'])}}}
+ // Nach der Haltung: die Hände. Beim Tragen liegt nur die innere Hand am Balken, der Arm hängt fast gerade
+ function nach(X,rolle,dt){if(!nimm(X.eigen?1:0))return;const k=kit();if(!k)return;const H=X.H,ich=rolle==='wk',s=ich?1:-1,p=S.ph,t=S.t;
+  if(p==='arbeit'){if(ich)return;const w=st(.15,.6,t)*(1-st(ZEIT.arbeit-1.4,ZEIT.arbeit-.9,t));if(w<.01)return;H.grp.updateMatrixWorld(true);const g=saegeLage();k.greif(H,1,g.gx,g.gy,g.gz,w);k.greif(H,-1,S.x-.07,OB+.03,S.z+SCHN-.62,w);return}
+  if(p==='roll'){if(!ich)return;const w=st(.5,.72,t)*(1-st(1.5,1.72,t)),a=(S.rol||0)*1.1;if(w<.01)return;H.grp.updateMatrixWorld(true);for(const s of[1,-1])k.greif(H,s,S.x+DI*.5+.02-.05*a,OB-.02-.06*Math.cos(a*2),S.z-.1-s*.24,w);return}
+  const g=p==='heb'||p==='heb2'?st(0,.2,t):p==='trag'||p==='trag2'?1:p==='setz'||p==='setz2'?1-st(.32,.5,t):0;if(g<.01)return;H.grp.updateMatrixWorld(true);const vor=p==='heb2'||p==='trag2'||p==='setz2'?1:-1;
+  k.greif(H,ich?(vor<0?-1:1):(vor<0?1:-1),S.x+S.quer+s*(DI/2+.02),OB-DI*.55+S.hoch*.09,S.z+S.bz+(ich?-1:1)*GRIFF+vor*.1,g)}
+ // Säge: schräg im Schnitt, der Griff zeigt zu Benno
+ function saegeLage(){const f=S.sage||0,a=.36*(1-f*.75),x=S.x-.1+.17*(S.hub||0),y=OB+.02-DI*f,z=S.z+SCHN;return{x,y,z,a,gx:x-.5*Math.cos(a)-.0,gy:y+.5*Math.sin(a)+.07,gz:z}}
+ function zeig(){for(let i=0;i<2;i++)if(SS[i]){nimm(i);bild()}}
+ function bild(){const k=kit();if(!S||!k)return;const NO=NR*30;const an=S.an&&WORLD.area===S.area&&!(GAME.wartetBau&&GAME.wartetBau(S.id)),s=an?1:0;if(an&&!S.puff){S.puff=1;CHARS.markGrid&&CHARS.markGrid(S.area);for(const z of[0,HINTEN])CHARS.staub(S.x,S.z+z,.7,16,'staub',.3)}
+  const gy=WORLD.groundY?0:0,B=(n,i,x,y,z,ry=0,rx=0,rz=0,v=1)=>{const m=k.stell(n,NO+i,S.x+x,y,S.z+z,ry,rx,rz,v*s);m.castShadow=true;return m},p=S.ph,Y=OB-DI/2;
+  [.62,-.62,HINTEN+.62,HINTEN-.62].forEach((z,i)=>B('wbock',i,0,0,z));
+  // Vorrat und fertige Balken, dazu der, an dem gerade gearbeitet wird
+  const fertigK=p==='antreten'||p==='heb'||p==='trag'||p==='setz';
+  for(let i=0;i<3;i++){const vorn=i===S.k&&p!=='dreh'&&p!=='pause'&&p!=='setz_',W=vorn&&p==='roll'?(S.rol||0)*PI/2:0;let x=SLOT[i],y=Y,z=HINTEN;if(vorn){x=S.quer;y=Y+S.hoch*.09;z=S.bz;if(p==='heb2'&&S.t<.15)x=SLOT[i]}
+   B('wbalken',i,x,y,z,0,0,W);const roh=!(S.fertig[i]||vorn&&(fertigK||(p==='arbeit'||p==='roll')&&S.ab));B('wende',i,x,y,z+LG/2-AB/2+.006,0,0,W,roh?1:0);
+   for(let j=0;j<4;j++){let v=S.fertig[i]||vorn&&fertigK?1:0,r=.05;if(W||vorn&&p==='roll')v=1-st(.75,1,S.rol||0);if(vorn&&p==='arbeit'){if(j<S.n)v=1;else if(j===S.n&&S.t>.5){const c=S.c||0;v=st(0,.15,c);r=nagel(c)}}B('wnagel',i*4+j,x-Math.sin(W)*(DI/2+r),y+Math.cos(W)*(DI/2+r),z+NG[j],0,0,W,v)}}
+  // Das abgesägte Ende fällt herunter und bleibt liegen
+  const fall=S.ab?cl(S.ab/.42,0,1):0;if(S.ab&&!S.fiel&&fall>=1){S.fiel=1;S.reste=Math.min(3,S.reste+1);CHARS.staub(S.x+.1,S.z+LG/2+.1,.2,6,'saege',.1);if(S.nah)laut('klopf',.4)}if(!S.ab)S.fiel=0;
+  const RO=[[.12,.13,1.2,.9],[-.3,.13,1.08,-1.1],[-.08,.3,1.16,1.5]];B('wende',5,mix(0,.1,fall),mix(Y,.14,fall*fall),mix(LG/2-AB/2,1.2,fall),.9*fall,-.9*Math.sin(fall*PI),0,S.ab&&!S.fiel?1:0);RO.forEach((q,i)=>B('wende',6+i,q[0],q[1],q[2],q[3],0,0,i<S.reste?1:0));
+  B('wmehl',0,.02,.01,SCHN,.4,0,0,S.mehl);
+  // Säge: im Schnitt, sonst liegt sie auf dem hinteren Bock neben dem Holz
+  {const t=S.t,w=p==='arbeit'&&S.benno?st(.15,.6,t)*(1-st(ZEIT.arbeit-1.4,ZEIT.arbeit-.9,t)):0,g=saegeLage(),r=[-.33,.42,.62];if(w>0){const m=k.stell('wsaege',NO,mix(S.x+r[0],g.x,w),mix(r[1],g.y,w)+.12*Math.sin(w*PI),mix(S.z+r[2],g.z,w),0,0,mix(-PI*.5,-g.a,w),s);m.castShadow=true}else B('wsaege',0,r[0],r[1],r[2],0,0,-PI*.5)}}
+ const nagel=c=>{const N=[.2,.15,.1,.05];let y=N[0];const s=[.42,.9,1.38];for(let i=0;i<3;i++)y=mix(y,N[i+1],st(s[i]-.005,s[i]+.03,c));return y};
+ return{suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,da:(i=0)=>SS[i]&&SS[i].id,an:o=>!!(GAME.admin||GAME.probe)&&o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();
+
 /* ==== src/chars.js ==== */
 /* ===== CHARS: Figuren & Tiere (Rolle chars) =====
    Abschnitte: KONFIG · HILFEN · ATLAS & MATERIAL · BAUKASTEN · AUSSEHEN · MENSCHEN · HUND · TIERE · WEGSUCHE ·
@@ -11216,6 +11317,7 @@ function zlStart(o){const area=o.area||'hof',A=AV.H.m,raum0=zlFrei(o,area),raum=
  if(!hb)for(const N of NPCS){const m=N.H.m;if(!N.gast||N.mode==='gone'||m.area!==area||raum(N.gast.x,N.gast.z,.6))continue;let b=null;for(let r=.5;r<5&&!b;r+=.5)for(let i=0;i<16&&!b;i++){const a=i/16*TAU,x=N.gast.x+Math.sin(a)*r,z=N.gast.z+Math.cos(a)*r;if(frei(x,z,.65)&&Math.hypot(x-A.x,z-A.z)>1.3&&lineCost(grid(area),m.x,m.z,x,z,true)>=0)b=[x,z]}if(b){N.gast={...N.gast,x:b[0],z:b[1]};moverLine(m,b[0],b[1])}}
  const da0=hb?[]:ZL.L.map(X=>X.da&&!X.eigen&&X.H.grp.visible&&X.H.m.area===area&&(X.mode==='gast'||X.mode==='winken'&&!X.rein||X.mode==='heim')?[X.H.m.x,X.H.m.z,X.H.m.yaw]:null);if(!hb)for(const N of NPCS)if(N.gast&&N.mode!=='gone'&&N.H.m.area===area)weg.push([N.gast.x,N.gast.z],[N.H.m.x,N.H.m.z]);let vonHeinz=null;if(hb){const N=NPCID.heinz,q=N.H.m;if(N.mode!=='gone'&&N.H.grp.visible&&q.area===area)vonHeinz=[q.x,q.z,q.yaw];N.weg=true;N.gast=null;npcShow(N,false)}
  const Z=ZL.L[0],T=ZL.L[1]&&!ZL.L[1].eigen?ZL.L[1]:{};ZL.id=o.id;   // Benno arbeitet vielleicht gerade allein an der zweiten Baustelle
+ const steh0=weg.slice();
  // Träger: gerader freier Weg vor dem Gerüst, sonst daneben
  let W=null;for(const[nx,nz]of[[0,1],[1,0],[-1,0]]){const e0=(nx?o.w:o.d)/2,hb=(nx?o.d:o.w)/2+2;for(let f=e0+.6;f<e0+4.6;f+=.3){let st=null;const zu=u=>{if(st!==null&&u-st>2.6){const L=Math.min(7.5,u-st),q=L-Math.abs(f-e0-1.6)*.7-(nz?0:3.5);if(!W||q>W.q)W={q,a:[st+(u-st-L)/2,f],b:[st+(u-st+L)/2,f],n:[nx,nz]}}st=null};
    for(let u=-hb;u<=hb;u+=.25){const x=o.x+nx*f+nz*u,z=o.z+nz*f-nx*u;if(frei(x,z,.62)&&!weg.some(p=>Math.hypot(p[0]-x,p[1]-z)<1.5)&&!(A.area===area&&Math.abs(x-A.x)<1.4&&z>A.z&&z<A.z+3.2)){if(st===null)st=u}else zu(u-.25)}zu(hb)}}
@@ -11236,6 +11338,7 @@ function zlStart(o){const area=o.area||'hof',A=AV.H.m,raum0=zlFrei(o,area),raum=
  Z.Q=null;Z.ab=0;Z.wz=0;Z.um=0;if(h&&!h.beet&&!hb&&h.art==='nageln'){const q=hammerPlatz(o,{area,x:o.x,z:o.z+o.d/2,frei:(x,z)=>frei(x,z,.45)&&Math.hypot(x-h.x,z-h.z)>1.9,weg:weg.concat([[h.w[0],h.w[1]]])});if(q&&q.art==='nageln')Z.Q=q}
  // Am Brunnen hat jeder seinen festen Platz: Kalle mauert, Benno steht an der Winde (brunnenbau.js)
  Z.br=T.br=0;if(o.id==='brunnen'&&!hb){const q=BRUNNENBAU.plaetze(o);h=Z.P={...q.mauer,art:'klopfen',w:[q.mauer.x,q.mauer.z],t:[1,0]};Z.Q=null;Z.br='mauer';T.P=[[q.haspel.x,q.haspel.z],[q.haspel.x,q.haspel.z]];T.yaw=[0,0];T.br='haspel'}
+ /* Im Testhof bringen sie ihren eigenen Werkplatz mit (werkplatz.js) */{const q=!hb&&!Z.br&&WPLATZ.an(o)&&WPLATZ.suche(o,frei,steh0,area==='hof'?(x,z)=>WEGE.auf(x,z)||WORLD.wegBei(area,x,z)?1:0:null);if(q){const k=WPLATZ.platz(q,'wk'),b=WPLATZ.platz(q,'ws');h=Z.P={...k,art:'klopfen',w:[q.x,q.z],t:[0,1]};Z.Q=null;Z.br='wk';if(ZL.L[1]&&!ZL.L[1].eigen){T.P=[[b.x,b.z],[b.x,b.z]];T.yaw=[b.yaw,b.yaw];T.br='ws'}WPLATZ.start(o,q)}else WPLATZ.aus()}
  for(const X of ZL.L){if(X.eigen)continue;X.da=0;X.mode='weg';if(!X.P)continue;const m=X.H.m;m.area=area;m.moving=false;m.v=0;if(X===Z){m.x=h.x;m.z=h.z;m.yaw=m.tyaw=h.yaw;Z.t=0}else{m.x=T.P[0][0];m.z=T.P[0][1];m.yaw=m.tyaw=T.yaw[0];T.schritt=0}X.da=1;X.mode='arbeit';X.t=X===Z?-.15:-.35;X.H.grp.visible=true;setProps(X.H,X===Z?['mallet']:null);X.H.act=null;X.H.actT=0}
  // Heinz steht schon da: Er geht von dort zur Wand, statt plötzlich davor zu stehen
  if(vonHeinz&&Z.da){const m=Z.H.m;m.x=vonHeinz[0];m.z=vonHeinz[1];m.yaw=m.tyaw=vonHeinz[2];Z.da=2;Z.mode='kommt';Z.t=0;m.vmax=2.8;moverGo(m,h.x,h.z,false)}
@@ -11254,8 +11357,8 @@ const nagelNeu=()=>{const mt=new THREE.MeshLambertMaterial({color:'#e2b67c'}),q=
    X.eigen = seine Baustelle {id,nagel,pfahl,zeit}, X.tp = sein Weg mit den Brettern bei Kalle, dahin kommt er zurück, wenn Kalle noch baut */
 function bennoAllein(X,o){const area=o.area||'hof',A=AV.H.m,raum=zlFrei(o,area),weg=[],frei=(x,z,r)=>!(area==='hof'&&Math.abs(z-LAYOUT.road.z)<(LAYOUT.road.w||5)/2+.8)&&!WORLD.pfuetzeBei(area,x,z,.25)&&raum(x,z,r),E={area,x:o.x,z:o.z+o.d/2,frei:(x,z)=>frei(x,z,.45),weg},m=X.H.m;
  for(const H of[AV.H,DOG.H,...NPCS.filter(N=>N.mode!=='gone').map(N=>N.H)])if(H&&H.m.area===area)weg.push([H.m.x,H.m.z]);
- const bq=o.id==='brunnen'?BRUNNENBAU.plaetze(o).mauer:null,h=bq?{...bq,art:'klopfen',w:[bq.x,bq.z],t:[1,0]}:hammerPlatz(o,E)||pfahlPlatz(o,area,frei,weg,false,null);if(!h)return;
- if(!X.ng)X.ng=nagelNeu();X.tp=X.da&&X.P?{id:ZL.id,P:X.P,yaw:X.yaw,br:X.br}:null;X.br=bq?'mauer':0;X.eigen={id:o.id,zeit:0,...X.ng};X.P=h;X.Q=null;X.ab=X.wz=X.um=0;X.lu=undefined;
+ if(!X.br||X.br!=='haspel')WPLATZ.allein();const bq=o.id==='brunnen'?BRUNNENBAU.plaetze(o).mauer:null,wq=!bq&&WPLATZ.an(o)&&WPLATZ.suche(o,frei,weg,area==='hof'?(x,z)=>WEGE.auf(x,z)||WORLD.wegBei(area,x,z)?1:0:null),h=wq?{...WPLATZ.platz(wq,'wk'),art:'klopfen',w:[wq.x,wq.z],t:[0,1]}:bq?{...bq,art:'klopfen',w:[bq.x,bq.z],t:[1,0]}:hammerPlatz(o,E)||pfahlPlatz(o,area,frei,weg,false,null);if(!h)return;
+ if(!X.ng)X.ng=nagelNeu();X.tp=X.da&&X.P?{id:ZL.id,P:X.P,yaw:X.yaw,br:X.br}:null;X.br=wq?'wk':bq?'mauer':0;if(wq)WPLATZ.start(o,wq,1);X.eigen={id:o.id,zeit:0,...X.ng};X.P=h;X.Q=null;X.ab=X.wz=X.um=0;X.lu=undefined;
  if(h.art==='nageln'){const q=hammerPlatz(o,{...E,frei:(x,z)=>frei(x,z,.45)&&Math.hypot(x-h.x,z-h.z)>1.9,weg:weg.concat([[h.w[0],h.w[1]]])});if(q&&q.art==='nageln')X.Q=q}
  let p=X.da&&m.area===area?[m.x,m.z,m.yaw]:null;m.area=area;if(!p&&(WORLD.area||'hof')===area&&imBild(h.x,h.z,30))p=vomWeg(m,area,h.x,h.z,1)||vonAussen(m,area,h.x,h.z,Math.atan2(h.x-o.x,h.z-o.z),1);
  X.H.act=null;X.H.actT=0;X.H.grp.visible=true;X.rein=0;X.v0=0;
@@ -11292,8 +11395,9 @@ function zlSchritt(X,dt){const m=X.H.m;let k=1;if(m.moving&&!m.line){const fx=Ma
    const z=m.gx!==undefined&&Math.hypot(m.gx-m.x,m.gz-m.z)<.5;/* Liegt der nächste Wegpunkt dicht an jemandem, der da steht, geht es gleich zum übernächsten */if(!o.moving&&m.pi<m.pn-1&&Math.hypot(m.path[m.pi*2]-o.x,m.path[m.pi*2+1]-o.z)<R&&lineCost(G,m.x,m.z,m.path[m.pi*2+2],m.path[m.pi*2+3],true)>=0){m.pi++;break}const quer=Math.abs(dx*fz-dz*fx),lt=d<R?R-d:!o.moving&&vor>0&&quer<R?R-quer:0;if(lt<=0||z||vor<-.25)continue;const s=(d<.05?1:dx*fz-dz*fx>0?-1:1),q=Math.min(lt,2*dt);for(const w of[s,-s]){const nx=m.x+fz*w*q,nz=m.z-fx*w*q;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz;break}}}}
  return moverStep(m,dt*k)}
 const BMT={moverLine,moverStep,damp,setProps,ZIM,nah:false};
-function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().some(o=>o.id==='beet'))pfloeckeWeg();if(FILMP){ZL.du=null;return}duMit(dt);if(BRUNNENBAU.da()&&(GAME.view('brunnen')||{}).state!=='bau')BRUNNENBAU.aus();ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;const BN=ZL.L!==ZL.H?ZL.L[1]:null;if(BN&&BN.eigen)BN.eigen.zeit+=dt;
+function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().some(o=>o.id==='beet'))pfloeckeWeg();if(FILMP){ZL.du=null;return}duMit(dt);if(WPLATZ.da()&&WPLATZ.da()!==ZL.id)WPLATZ.aus();if(WPLATZ.da(1)&&!(ZL.L[1]&&ZL.L[1].eigen&&ZL.L[1].eigen.id===WPLATZ.da(1)))WPLATZ.aus(1);if(BRUNNENBAU.da()&&(GAME.view('brunnen')||{}).state!=='bau')BRUNNENBAU.aus();ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;const BN=ZL.L!==ZL.H?ZL.L[1]:null;if(BN&&BN.eigen)BN.eigen.zeit+=dt;
  if(ZL.chk<=0){ZL.chk=.25;if((!GS.an||(GAME.tut&&GAME.tut()||{}).schritt==='bleiben')&&!zlWartet())for(const X of ZL.L)if(X.da&&X.mode==='gast'&&ZL.L!==ZL.H){X.mode='winken';X.t=0;X.H.m.moving=false}   // ausgeredet: winken und gehen
+  if(ZL.id&&WPLATZ.da()&&!GS.an&&WPLATZ.verbaut()){WPLATZ.aus();ZL.id=null;for(const X of ZL.L)if(X.da&&!X.eigen){X.mode='gast';X.t=0;X.H.m.moving=false}}
   const L=WORLD.geruestDa?WORLD.geruestDa():[],area=AV.H.m.area,be=BN&&BN.eigen?BN.eigen.id:null,o=L.find(q=>q.id===ZL.id)||L.find(q=>q.id!==be&&(q.area||'hof')===area&&!(GS.an&&heinzBaut(q)));if(be&&!GEWITTER.flucht()&&!L.some(q=>q.id===be))bennoFertig(BN);if(GEWITTER.flucht()){if(ZL.L.some(X=>X.da&&X.mode!=='flucht'&&X.mode!=='winken'))zlFlucht()}else if(ZL.id&&(!o||o.id!==ZL.id))zlEnde();else if(o&&!ZL.id&&!GS.an&&!ZL.L.some(X=>X.da&&!X.eigen&&X.mode!=='gast'&&X.mode!=='heim'))try{zlStart(o)}catch(e){console.error(e)}
   else if(BN&&ZL.id&&!BN.eigen&&!GS.an&&(!BN.da||BN.mode==='arbeit')&&ZL.zeit>.5){const q=L.find(q=>q.id!==ZL.id&&(q.area||'hof')===area);if(q)try{bennoAllein(BN,q)}catch(e){console.error(e)}}}
  bauWarten(dt,BN);
@@ -11309,6 +11413,7 @@ function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().s
    X.t=0;X.lu=undefined;B.nagel.visible=B.pfahl.visible=false;H.act='plaudern';H.lookAt=0;m.tyaw=zugewandt(m,AV.H.m.x,AV.H.m.z);m.v=damp(m.v,0,12,dt)}
   // Der andere fehlt noch: warten und sich die Baustelle ansehen
   else if(X.mode==='arbeit'&&GAME.wartetBau&&GAME.wartetBau(B.id)){X.t=Math.min(X.t,.45);X.lu=undefined;H.act=null;setProps(H,null);const o=GAME.objects().find(q=>q.id===B.id);if(o)m.tyaw=Math.atan2(o.x-m.x,o.z-m.z);H.lookAt=.2*Math.sin(clk*1.3);m.v=damp(m.v,0,12,dt);if(X.wt!==1){X.wt=1}}
+  else if((X.br==='wk'||X.br==='ws')&&X.mode==='arbeit'){X.wt=0;BMT.nah=zlNah(m);WPLATZ.takt(X,X.br,dt,BMT);mitBr=2}
   else if(X.br&&X.mode==='arbeit'){if(X.wt){X.wt=0;if(Z)setProps(H,['mallet'])}const o=GAME.objects().find(q=>q.id==='brunnen'),v=GAME.view('brunnen')||{};if(!BRUNNENBAU.da()&&o&&v.state==='bau')BRUNNENBAU.start(o,GAME.bauZeit?GAME.bauZeit('brunnen'):30,v.progress||0);BMT.nah=zlNah(m);BRUNNENBAU.takt(X,X.br,dt,BMT);mitBr=1}
   else if(Z){// drei Nägel, dann kurz verschnaufen und das Werk ansehen
    if(X.Q){const v=GAME.view(B.id)||{},ab=Math.floor((v.progress??v.upProgress??0)*3);if(!X.um&&B.zeit-X.wz>5&&(ab>X.ab||B.zeit-X.wz>45)&&X.t>ZIM.T&&(X.t%(ZIM.T*3+1.6))%ZIM.T>1.6){X.um=1;X.t=ZIM.T*3+.01;X.lu=undefined;X.ab=ab}if(X.um&&X.t>ZIM.T*3+1.5){X.um=0;X.wz=B.zeit;const P=X.P;X.P=X.Q;X.Q=P;B.nagel.visible=B.pfahl.visible=false;H.act=null;H.lookAt=null;X.mode='kommt';X.t=0;X.rest=0;m.vmax=2.1;moverGo(m,X.P.x,X.P.z,false);m.yaw=dampA(m.yaw,m.tyaw,7,dt);poseHuman(H,dt);H.grp.scale.setScalar(H.s);blob(m.x,m.z,.95*H.s,.8*H.s,m.yaw,H.gy);continue}}
@@ -11321,8 +11426,8 @@ function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().s
    const st=X.schritt;if(st===0||st===2){X.st=(X.st||0)+dt;m.tyaw=X.yaw[st===0?0:1];H.act='heben';const auf1=X.st>.45;setProps(H,(st===0)===auf1?['bohle']:null);m.v=damp(m.v,0,12,dt);if(X.st>1.05){X.st=0;X.schritt=st+1;const z=X.P[st===0?1:0];moverLine(m,z[0],z[1])}}
    else{if(st===1)H.act='schleppen';const A=AV.H.m,D=DOG.H.m,vx=Math.sin(m.tyaw),vz=Math.cos(m.tyaw),im=q=>{const dx=q.x-m.x,dz=q.z-m.z;return q.area===m.area&&dx*vx+dz*vz>0&&Math.hypot(dx,dz)<1.35&&Math.abs(dx*vz-dz*vx)<.7};
     if(im(A)||im(D))m.v=damp(m.v,0,14,dt);else if(moverStep(m,dt)){X.schritt=(st+1)%4;X.st=0}}}
-  m.yaw=dampA(m.yaw,m.tyaw,7,dt);poseHuman(H,dt);H.grp.scale.setScalar(Math.max(.001,H.s*auf*(1+.12*Math.sin(auf*PI))));if(mitBr)BRUNNENBAU.nach(X,X.br,dt);blob(m.x,m.z,.95*H.s*auf,.8*H.s*auf,m.yaw,H.gy)}
- if(BRUNNENBAU.da())BRUNNENBAU.zeig()}
+  m.yaw=dampA(m.yaw,m.tyaw,7,dt);poseHuman(H,dt);H.grp.scale.setScalar(Math.max(.001,H.s*auf*(1+.12*Math.sin(auf*PI))));if(mitBr)(mitBr===2?WPLATZ:BRUNNENBAU).nach(X,X.br,dt);blob(m.x,m.z,.95*H.s*auf,.8*H.s*auf,m.yaw,H.gy)}
+ if(BRUNNENBAU.da())BRUNNENBAU.zeig();WPLATZ.zeig()}
 // Klopfen hört man nur, wenn man hinschaut, und nur am Anfang (im normalen Spiel dauert ein Bau Stunden)
 function zlNah(m){try{const c=WORLD.camera.position;return Math.hypot(c.x-m.x,c.y,c.z-m.z)<34}catch(e){return false}}
 
@@ -11756,7 +11861,7 @@ function stehtDa(x,z,w,d){if(!AV.H||WORLD.area!=='hof')return null;const drin=m=
  for(const N of NPCS){const m=N.H.m;if(N.mode==='gone'||!drin(m))continue;wer=N.id;if(N.mode==='idle'&&!N.gast)zur(m,p=>npcGoto(N,'hof',p[0],p[1],false,'idle'))}
  for(const X of ZL.L)if(X.da&&X.H.grp.visible&&drin(X.H.m))wer='zimmerer';
  return wer}
-return{bautGleich,brodelt:t=>LF.E&&LF.E.brodelt(t),bleib:id=>{const N=NPCID[id];if(N&&!N.weg)N.bleibt=true},zlDa:()=>ZL.L.filter(X=>X.da).map(X=>({mode:X.mode,x:X.H.m.x,z:X.H.m.z})),hieb:()=>AV.anim==='hacken'&&AV.H.lastAct==='hacken'?AV.H.actT:null,zlInfo:()=>ZL.L.map(X=>X.P&&{da:X.da,mode:X.mode,schritt:X.schritt,Q:X.Q,x:+X.H.m.x.toFixed(1),z:+X.H.m.z.toFixed(1),P:X.P}),filmPause,hinein,tuerlauf:()=>SL.mode,ansehen,guckt:()=>AV.guck,zuFuss,hinSprung,raus,zugewandt,hundRollt,herzen,hinnerk,ausWeg,stehtDa,halt:avatarStop,gang,_tun:{mkHuman,poseHuman,cowGeos,henGeos,POSE:{HY,HZ,TP,TY,TR,NP,NY,NR,ALP,ALA,ARP,ARA,LLP,LLA,LRP,LRA},MAT,AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,filmFigur:(c,wer)=>{ichKit();return FIGUR.film({...ICH0,...c},wer)},ichSetz,ichBild,ichSchau,ichEnde,_licht:s=>FIGUR.licht(s),_male:(S,z,g)=>FIGUR.male(S,z,g),_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuer,stumpf:i=>LF.S&&LF.S.children[i]&&LF.S.children[i].children,feuerPlatz,sagt:id=>{GS.wer=id},/* Selbstgespräch: erst das Ding ansehen, dann halb zur Kamera drehen */zurKamera:n=>{const m=AV.H.m;if(guckHin())return;if(!n&&!m.moving&&!AV.anim)m.tyaw=WORLD.camAngles().yaw*PI/180+.5},begleite,fern:(id,j)=>{const N=NPCID[id];if(N)N.fern=j},gast,gastHier,gastDa,gastFort,allesDa,kopfOrt,spricht:id=>!!NPCID[id]||!!FREMD[id],fremd:(id,H)=>{if(H)FREMD[id]={H};else delete FREMD[id]},werSpricht:()=>GS.an?GS.wer:null,menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art==='krume'?'erde':art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:art==='krume'?.38:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:art==='saege'||art==='holz'?3:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundSucht,hundOrt,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
+return{bautGleich,markGrid,brodelt:t=>LF.E&&LF.E.brodelt(t),bleib:id=>{const N=NPCID[id];if(N&&!N.weg)N.bleibt=true},zlDa:()=>ZL.L.filter(X=>X.da).map(X=>({mode:X.mode,x:X.H.m.x,z:X.H.m.z})),hieb:()=>AV.anim==='hacken'&&AV.H.lastAct==='hacken'?AV.H.actT:null,zlInfo:()=>ZL.L.map(X=>X.P&&{da:X.da,mode:X.mode,schritt:X.schritt,Q:X.Q,x:+X.H.m.x.toFixed(1),z:+X.H.m.z.toFixed(1),P:X.P}),filmPause,hinein,tuerlauf:()=>SL.mode,ansehen,guckt:()=>AV.guck,zuFuss,hinSprung,raus,zugewandt,hundRollt,herzen,hinnerk,ausWeg,stehtDa,halt:avatarStop,gang,_tun:{mkHuman,poseHuman,cowGeos,henGeos,POSE:{HY,HZ,TP,TY,TR,NP,NY,NR,ALP,ALA,ARP,ARA,LLP,LLA,LRP,LRA},MAT,AV,DOG,PENS,KO,kapS,nah,segD,starte,kruemel,findPath,moverGo,trailReset,wohnt:()=>!!SL.mode,CFG,HIP},ICH,ICH0,filmFigur:(c,wer)=>{ichKit();return FIGUR.film({...ICH0,...c},wer)},ichSetz,ichBild,ichSchau,ichEnde,_licht:s=>FIGUR.licht(s),_male:(S,z,g)=>FIGUR.male(S,z,g),_ichTri:c=>{ichKit();const F=FIGUR.baue({...ICH0,...c},[],.62,'ich'),n=F.geo.index.count/3;F.geo.dispose();return n},beschaeftigt:()=>!!(AV.anim||AV.res),gespraech,lagerfeuer,feuer,stumpf:i=>LF.S&&LF.S.children[i]&&LF.S.children[i].children,feuerPlatz,sagt:id=>{GS.wer=id},/* Selbstgespräch: erst das Ding ansehen, dann halb zur Kamera drehen */zurKamera:n=>{const m=AV.H.m;if(guckHin())return;if(!n&&!m.moving&&!AV.anim)m.tyaw=WORLD.camAngles().yaw*PI/180+.5},begleite,fern:(id,j)=>{const N=NPCID[id];if(N)N.fern=j},gast,gastHier,gastDa,gastFort,allesDa,kopfOrt,spricht:id=>!!NPCID[id]||!!FREMD[id],fremd:(id,H)=>{if(H)FREMD[id]={H};else delete FREMD[id]},werSpricht:()=>GS.an?GS.wer:null,menschen:()=>[AV.H,...NPCS.map(N=>N.H)],gruppen:()=>[AV.H,DOG.H,...NPCS.map(N=>N.H),...ZL.L.map(X=>X.H)].filter(Boolean).map(H=>H.grp),haende,hundWo,hundIst:()=>NA.wo,JAET,SCHERE,schere,plumps:an=>{AV.H.plumps=an},ZUPF,zupfZug,zupfSeite:q=>{AV.H.zupfSeite=q},hammerPlatz,hammerZurueck,_fein:v=>{HFEIN=v},_zl:()=>ZL.L.map(X=>[X.da,X.mode,X.schritt,+X.H.m.x.toFixed(1),+X.H.m.z.toFixed(1),X.H.act,X.P&&X.P.gut]),_hb:{hbSzene,hbRahmen,hbMal},_grid:grid,_weg:(a,x,z,u,v)=>{const o=new Float32Array(1024),n=findPath(a,x,z,u,v,false,o);return Array.from(o.slice(0,n*2))},_raw:(a,x,z)=>{const G=grid(a);return inGrid(G,x,z)?G.raw[cellAt(G,x,z)]:-1},/* Staub und Krümel beim Aufräumen, Tropfen am Brunnen */staub(x,z,r,n,art,y0){const F=F_ART[art==='krume'?'erde':art]||F_ART.alles,W=art==='wasser';for(let i=0;i<n;i++){const w=rr(0,TAU),q=rr(.4,1.5);kruemel(x+Math.sin(w)*r*rr(.1,.8),y0!=null?y0+rr(-.15,.15):W?.75:rr(.05,.5),z+Math.cos(w)*r*rr(.1,.8),Math.sin(w)*q,rr(1,2.6),Math.cos(w)*q,rr(.05,.13)*(art==='saege'?.55:art==='krume'?.38:1),F[i%F.length],rr(.5,.95),art==='laub'&&i%2?2:art==='saege'||art==='holz'?3:0)}},/* Körner oder Krümel im Bogen zu einem Ziel, T = Flugzeit */wurf(x,y,z,tx,ty,tz,T,s,col){kruemel(x,y,z,(tx-x)/T,(ty-y+3.5*T*T)/T,(tz-z)/T,s,col,T*1.12,0)},/* beim Arbeiten am Beet entlanggehen */feldGang(von,nach,sek,yaw){AV.gang={von,nach,sek,yaw,t:0}},gangStop(){AV.gang=null},taktDauer,hammerSchlag,arbeitsPlatz,erreicht,plopp,ort:()=>[AV.H.m.x,AV.H.m.z,AV.H.m.area],haltung:()=>AV.H.m,korbFuell,korbOrt,hundDa,HUNDE,setHund,hundStreicheln,hundSucht,hundOrt,hundAkt,get hundNacht(){return NA.m},hundBild,hundSchau,hundBildEnde,BEW,vorfuehren,_starte:starte,_pose:dt=>{clk+=dt;nb=zN=0;updAnimals(dt,WORLD.area);Z.count=zN;Z.visible=zN>0;Z.instanceMatrix.needsUpdate=true;BL.count=nb;BL.instanceMatrix.needsUpdate=true},_pens:()=>PENS,_geos:()=>({HEN,COW,PIG}),_M4:THREE.Matrix4,_tiere:dt=>updAnimals(dt,WORLD.area),init,update,dispose,hideAnimals,portrait,get sleeping(){return !!SL.mode},showRing:on=>{CFG.ring=!!on},get scale(){return CFG.scale},get topY(){return TOP()},avatarGo,avatarTravel,avatarDo,avatarPos,npcPos,avatarStop,place:placeApi,debug,blockedAt,testPath,
  get avatar(){return AV.H},get villagers(){return VIL},get pens(){return PENS},get dog(){return DOG.H},get npcs(){return NPCS},get travellers(){return TRV}}})();
 
 /* ==== src/tun.js ==== */
@@ -22743,7 +22848,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();WEGE.start(GAME.S,mode==='admin',mode!=='normal');if(mode==='einfuehrung')INTRO.tor();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={WERK,FISCHER,SAMMEL,WEGE,KUECHE,JAHR,HEINZHOF,SCHRITTE:STORY.anfang.schritte,STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HOFK,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={WERK,WPLATZ,FISCHER,SAMMEL,WEGE,KUECHE,JAHR,HEINZHOF,SCHRITTE:STORY.anfang.schritte,STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HOFK,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   // Alle Materialien übersetzen lassen, solange noch der Ladebalken läuft
   INTRO.bereit();await new Promise(r=>WORLD.vorab(null,null,r));
   window.__hofOk=true;requestAnimationFrame(loop)}
