@@ -468,7 +468,7 @@ const UI=(()=>{
 
   if(isNpc(id)&&BESUCH.istGast(id.slice(4))){if(!ED.on)BESUCH.tipp(id.slice(4));return}
   if(id==='gross'){if(!ED.on)openWin('gross');return}if(id.startsWith('rast:')){if(!ED.on)openCard('rastplatz');return}
-  if(id==='glocke'){if(!ED.on)HEINZ.tipp();return}
+  if(id==='glocke'){if(!ED.on)HEINZ.tipp();return}if(id.startsWith('bau:')){if(!ED.on)WPLATZ.tipp(+id.slice(4));return}
   if(id.startsWith('wu:')){if(!ED.on)WUNDER.tipp(id);return}
   if(id==='sm:haufen'){if(!ED.on)SCHNEEMANN.tipp(id);return}
   if(id.startsWith('wt:')){if(!ED.on)FORST.tipp(id);return}   // Waldtier reagiert, keine Meldung
