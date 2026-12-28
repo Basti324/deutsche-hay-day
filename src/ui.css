@@ -1376,7 +1376,7 @@ body.jahr>*:not(#cv):not(#jahr):not(script):not(style){visibility:hidden!importa
 #jtaf .jt-z{width:52px;height:52px;flex:none}#jtaf b{display:block;font:900 20px/1.15 var(--font)}#jtaf span{display:block;font:800 15px/1.25 var(--font);opacity:.96}#jtaf small{display:flex;align-items:center;gap:6px;margin-top:5px;font:800 14px/1.25 var(--font)}#jtaf b,#jtaf span,#jtaf small{text-wrap:balance}#jtaf small .ic{width:20px;height:20px;flex:none}
 #jtaf.j-winter{background:linear-gradient(#5b86b8,#40669a)}#jtaf.j-fruehling{background:linear-gradient(#7aa94e,#5a8a3a)}#jtaf.j-sommer{background:linear-gradient(#4f97b8,#347a9c)}#jtaf.j-herbst{background:linear-gradient(#a8693a,#874a26)}
 @media(max-height:560px){#jahr button{padding:7px 13px;font-size:14px;min-height:0}#jtaf{max-width:326px;top:calc(var(--st) + 52px);padding:7px 14px 8px 10px}#jtaf .jt-z{width:42px;height:42px}#jtaf b{font-size:17px}#jtaf span{font-size:14px}#jtaf small{font-size:13px;margin-top:3px}}
-.ku-kar .rz-nm input{font-size:22px}.rz-nm.l1 input{font-size:20px}.rz-nm.l2 input{font-size:16.500px;padding-top:5px}
+.ku-kar .rz-nm input{font-size:21px}.rz-nm.l1 input{font-size:20px}.rz-nm.l2 input{font-size:16.500px;padding-top:5px}
 
 #blende{position:fixed;inset:0;background:#0d1226;opacity:0;pointer-events:none;z-index:70;transition:opacity .45s ease}#blende.an{opacity:1}
 /* ---------- WEGE LEGEN (wege.js) ---------- */

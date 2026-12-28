@@ -157,7 +157,7 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  const frei=k=>adm||S&&S.lv>=ART[k].lv;
  function leiste(){if(!E){E=document.createElement('div');E.id='wegleiste';document.body.append(E);E.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)klick(b.dataset.w,b.dataset.v)})}
   const r=rechnung(),t=S.coins,m=modus(),st=stk()&&!M.karte,arm=r.taler>t,mein=m==='karte'?'Karte verschieben':m==='weg'?'Wege entfernen':ART[M.art].name;
-  const txt=M.plan.size?stand(r):m==='karte'?'Zieh die Karte, wohin du willst':m==='weg'?'Tipp auf einen Weg. Golden umrandet bleibt liegen':M.stueck?'':'Zieh mit dem Finger über den Boden';
+  const txt=M.plan.size?stand(r):m==='karte'?'Zieh die Karte, wohin du willst':m==='weg'?'Tipp auf einen Weg. Golden umrandet bleibt liegen':M.stueck?'':'Zieh über den Boden. Golden umrandet liegt schon fest';
   const breite=`<button type="button" class="wg-b" data-w="breit" aria-label="Breite ${M.breit}"><i style="height:${M.breit*5+1}px"></i><small>${M.breit} m</small></button>`;
   E.className=m;E.innerHTML=`<div class="wg-h${E.querySelector('.wg-h.da')?' da':''}">${E.querySelector('.wg-h')?E.querySelector('.wg-h').textContent:''}</div>
 <div class="wg-o"><div class="wg-mo" role="group" aria-label="Was willst du tun?">${MODI.map(q=>`<button type="button" data-w="${q[0]}" class="${m===q[0]?'an':''}">${ic(q[1])}${q[2]}</button>`).join('')}</div>

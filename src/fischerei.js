@@ -10,20 +10,20 @@ const FISCHEREI=(()=>{
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  const F=['fruehling','sommer','herbst'],
  /* st = ab dieser Steg-Stufe, w = wie oft im Vergleich, g = Gewicht in Gramm [kleinster, üblich, größter], von/bis Uhrzeit, jahr = Jahreszeiten (leer = immer),
-    mag = Köder, die er mag, tipp = was Willi sagt, solange er noch fehlt */
+    mag = Köder, die er mag, tipp = was der Fischer sagt, solange er noch fehlt */
  L=[
- {k:'fisch',name:'Bachforelle',st:1,w:10,preis:[10,15],xp:4,g:[180,350,1900],mag:['k_wurm'],wann:'Das ganze Jahr, den ganzen Tag.',tipp:'Die steht gern hinter der Brücke und guckt gegen die Strömung.'},
- {k:'rotauge',name:'Rotauge',mz:'Rotaugen',art:'das',st:1,w:9,preis:[8,12],xp:4,g:[60,160,900],mag:['k_teig','k_mais'],wann:'Das ganze Jahr, den ganzen Tag.',tipp:'Rote Augen. Wie ich am Sonntagmorgen.'},
- {k:'stichling',name:'Stichling',mz:'Stichlinge',st:1,w:7,preis:[6,9],xp:4,g:[1.8,4,9.5],jahr:['fruehling','sommer'],mag:['k_teig'],wann:'Frühling und Sommer.',tipp:'So klein, den siehste erst mit Brille.'},
- {k:'barsch',name:'Barsch',mz:'Barsche',st:2,w:7,preis:[16,22],xp:6,g:[90,260,1700],von:9,bis:19,jahr:['sommer','herbst','winter'],mag:['k_wurm','k_happen'],wann:'Sommer bis Winter, 9 bis 19 Uhr.',tipp:'Trägt Streifen. Frech wie Oskar und beißt nur bei Tag.'},
- {k:'rotfeder',name:'Rotfeder',mz:'Rotfedern',art:'die',st:2,w:7,preis:[12,18],xp:5,g:[80,190,1100],jahr:F,mag:['k_teig'],wann:'Frühling bis Herbst.',tipp:'Goldene Schuppen und knallrote Flossen. Wenn dat Wasser warm is, is die da.'},
- {k:'schleie',name:'Schleie',mz:'Schleien',art:'die',st:2,w:5,preis:[30,42],xp:9,g:[300,800,3200],von:4,bis:10,jahr:['sommer'],mag:['k_wurm','k_mais'],wann:'Im Sommer, 4 bis 10 Uhr.',tipp:'Die is Frühaufsteher. Ich nich. Darum kenn ich die nur vom Hörensagen.'},
- {k:'karpfen',name:'Karpfen',mz:'Karpfen',st:3,w:6,preis:[20,28],xp:7,g:[900,2600,8800],von:6,bis:20,jahr:['sommer','herbst'],mag:['k_mais','k_teig'],wann:'Sommer und Herbst, 6 bis 20 Uhr.',tipp:'Rund und gemütlich. Der frisst Mais, da kannste nebenbei ’n Bier trinken.'},
- {k:'aal',name:'Aal',mz:'Aale',st:3,w:6,preis:[28,38],xp:9,g:[250,600,2600],von:20,bis:5,jahr:F,mag:['k_wurm','k_happen'],wann:'Frühling bis Herbst, 20 bis 5 Uhr.',tipp:'Kommt erst raus, wenn es dunkel is. Wie meine Stammgäste.'},
- {k:'hecht',name:'Hecht',mz:'Hechte',st:3,w:3,preis:[40,54],xp:14,g:[900,2400,8200],von:5,bis:10,jahr:['herbst','winter'],mag:['k_happen'],wann:'Herbst und Winter, 5 bis 10 Uhr.',tipp:'Dat is der Räuber hier. Mit Teig brauchste dem nich kommen.'},
- {k:'quappe',name:'Quappe',mz:'Quappen',art:'die',st:4,w:5,preis:[34,46],xp:11,g:[300,700,2400],von:17,bis:8,jahr:['winter'],mag:['k_happen','k_wurm'],wann:'Nur im Winter, 17 bis 8 Uhr.',tipp:'Die einzige, die im Winter richtig wach wird. Verrückt, oder?'},
- {k:'zander',name:'Zander',mz:'Zander',st:4,w:3,preis:[46,62],xp:14,g:[700,1900,7400],von:18,bis:24,jahr:['fruehling','herbst'],mag:['k_happen'],wann:'Frühling und Herbst, 18 bis 24 Uhr.',tipp:'Glasaugen. Der sieht dich eher als du den.'},
- {k:'wels',name:'Der alte Wels',one:'Alter Wels',mz:'Alte Welse',st:5,w:1.6,preis:[150,190],xp:45,g:[4500,7500,14000],von:22,bis:4,jahr:['sommer'],mag:['k_happen'],legende:1,wann:'Im Sommer, 22 bis 4 Uhr.',tipp:'Ich hab den einmal gesehen. Glaubt mir keiner. Warme Sommernacht, und der Bach hat aufgehört zu plätschern.'}],
+ {k:'fisch',name:'Bachforelle',st:1,w:10,preis:[10,15],xp:4,g:[180,350,1900],mag:['k_wurm'],wann:'Das ganze Jahr, den ganzen Tag.',tipp:'Steht gern hinter der Brücke, den Kopf gegen die Strömung.'},
+ {k:'rotauge',name:'Rotauge',mz:'Rotaugen',art:'das',st:1,w:9,preis:[8,12],xp:4,g:[60,160,900],mag:['k_teig','k_mais'],wann:'Das ganze Jahr, den ganzen Tag.',tipp:'Rote Augen, silberne Seiten. Der Fisch, mit dem jeder anfängt.'},
+ {k:'stichling',name:'Stichling',mz:'Stichlinge',st:1,w:7,preis:[6,9],xp:4,g:[1.8,4,9.5],jahr:['fruehling','sommer'],mag:['k_teig'],wann:'Frühling und Sommer.',tipp:'Klein wie ein Finger. Aber Stacheln hat er.'},
+ {k:'barsch',name:'Barsch',mz:'Barsche',st:2,w:7,preis:[16,22],xp:6,g:[90,260,1700],von:9,bis:19,jahr:['sommer','herbst','winter'],mag:['k_wurm','k_happen'],wann:'Sommer bis Winter, 9 bis 19 Uhr.',tipp:'Trägt Streifen, ist frech und beißt nur bei Tag.'},
+ {k:'rotfeder',name:'Rotfeder',mz:'Rotfedern',art:'die',st:2,w:7,preis:[12,18],xp:5,g:[80,190,1100],jahr:F,mag:['k_teig'],wann:'Frühling bis Herbst.',tipp:'Goldene Schuppen, rote Flossen. Kommt, wenn das Wasser warm ist.'},
+ {k:'schleie',name:'Schleie',mz:'Schleien',art:'die',st:2,w:5,preis:[30,42],xp:9,g:[300,800,3200],von:4,bis:10,jahr:['sommer'],mag:['k_wurm','k_mais'],wann:'Im Sommer, 4 bis 10 Uhr.',tipp:'Eine Frühaufsteherin, wie ich. Nach zehn ist sie weg.'},
+ {k:'karpfen',name:'Karpfen',mz:'Karpfen',st:3,w:6,preis:[20,28],xp:7,g:[900,2600,8800],von:6,bis:20,jahr:['sommer','herbst'],mag:['k_mais','k_teig'],wann:'Sommer und Herbst, 6 bis 20 Uhr.',tipp:'Rund und gemütlich. Mais mag er am liebsten. Bring Zeit mit.'},
+ {k:'aal',name:'Aal',mz:'Aale',st:3,w:6,preis:[28,38],xp:9,g:[250,600,2600],von:20,bis:5,jahr:F,mag:['k_wurm','k_happen'],wann:'Frühling bis Herbst, 20 bis 5 Uhr.',tipp:'Kommt erst raus, wenn es dunkel ist.'},
+ {k:'hecht',name:'Hecht',mz:'Hechte',st:3,w:3,preis:[40,54],xp:14,g:[900,2400,8200],von:5,bis:10,jahr:['herbst','winter'],mag:['k_happen'],wann:'Herbst und Winter, 5 bis 10 Uhr.',tipp:'Der Räuber im Bach. Teig lässt er liegen.'},
+ {k:'quappe',name:'Quappe',mz:'Quappen',art:'die',st:4,w:5,preis:[34,46],xp:11,g:[300,700,2400],von:17,bis:8,jahr:['winter'],mag:['k_happen','k_wurm'],wann:'Nur im Winter, 17 bis 8 Uhr.',tipp:'Wird erst im Winter richtig wach. Zieh dich warm an.'},
+ {k:'zander',name:'Zander',mz:'Zander',st:4,w:3,preis:[46,62],xp:14,g:[700,1900,7400],von:18,bis:24,jahr:['fruehling','herbst'],mag:['k_happen'],wann:'Frühling und Herbst, 18 bis 24 Uhr.',tipp:'Augen wie Glas. Der sieht dich eher als du ihn.'},
+ {k:'wels',name:'Der alte Wels',one:'Alter Wels',mz:'Alte Welse',st:5,w:1.6,preis:[150,190],xp:45,g:[4500,7500,14000],von:22,bis:4,jahr:['sommer'],mag:['k_happen'],legende:1,wann:'Im Sommer, 22 bis 4 Uhr.',tipp:'Einmal hab ich ihn gesehen. Eine warme Sommernacht, und der Bach war auf einmal ganz still.'}],
  AR=Object.fromEntries(L.map(f=>[f.k,f])),JZ=[['fruehling','Frühling'],['sommer','Sommer'],['herbst','Herbst'],['winter','Winter']];
  // Angel je Steg-Stufe: Name und wie viele Kilo sie hält
  const RUTE=[['Haselrute',2.5],['Bambusrute',4],['Feste Rute',9.5],['Lange Rute',9.5],['Welsrute',16]];
@@ -144,7 +144,7 @@ const FISCHEREI=(()=>{
   const f=p.f,b=s.buch[f.k]||(s.buch[f.k]={n:0,g:0,m:[0,0,0,0]}),erst=!b.m[p.m],neu=!b.n;b.n++;b.m[p.m]++;b.g=Math.max(b.g,p.g);s.pech=neu?0:(s.pech||0)+1;c.count('f_'+f.k,1);if(!s.lern)s.lern=s.moin?1:2;if(p.m===3&&erst&&s.zeig)s.zeig.push(f.k);
   const pr=(f.preis[0]+f.preis[1])/2,t=Math.round(pr*MEHR[p.m]);if(t){c.taler(t)}if(erst)c.gems(GEMS[p.m]);const E={item:f.k,xp:f.xp+(p.m===3?6:p.m*1),taler:t,gems:erst?GEMS[p.m]:0,neu};
   // Alle zwölf in Gold: die goldene Angel. Den Brunnen für zwölf Prachtstücke bringt der Fischer (fischer.js)
-  if(!s.rute&&L.every(q=>{const z=s.buch[q.k];return z&&(z.m[2]||z.m[3])})){s.rute=1;E.dialog={who:'jupp',name:'Willi',lines:['Alle zwölf in Gold. Alle. Zwölf.','Ich hab da wat für dich. Lag dreißig Jahre im Schrank, weil keiner gut genug war. Ich auch nich.','Die goldene Angel. Damit zieht dich so schnell keiner mehr in den Bach.']}}
+  if(!s.rute&&L.every(q=>{const z=s.buch[q.k];return z&&(z.m[2]||z.m[3])})){s.rute=1;E.dialog={who:'fischer',name:'Der Fischer',lines:['Alle zwölf in Gold. Das hat hier noch keiner geschafft.','Ich hab was für dich. Die lag dreißig Jahre bei mir im Schrank, weil ich auf so jemanden gewartet hab.','Die goldene Angel. Damit ziehen die Fische ein Viertel weniger. Pass gut auf sie auf.']}}
   c.dirty();return E}
  // Für die Zettel am Brett zählt die Jahreszeit, nicht die Uhrzeit: Ein Auftrag hat Zeit, bis der Fisch wieder beißt
  const saison=k=>{const f=AR[k];return!!f&&!f.legende&&kennt(k)&&steg()>=f.st&&(!f.jahr||f.jahr.includes(CORE.time().season))};
@@ -157,7 +157,7 @@ const FISCHEREI=(()=>{
   {const f=platz()-drin();if(f<menge(o,q))return{ok:false,msg:f>0?`In der Köderdose ist nur noch Platz für ${f}. Geh erst ein bisschen angeln.`:'Die Köderdose ist voll. Geh erst ein bisschen angeln.',why:f>0?`Nur noch Platz für ${f}`:'Köderdose ist voll'}}const m=c.missing(zutat(q));if(m)return{ok:false,msg:`Dir fehlen ${c.list(m)}.`,why:`Es fehlen ${c.list(m)}`};return null}
  const einsatz=j=>j.kind==='koedern'?{...zutat(KM[j.rec])}:null;
  function book(j,o,s){if(j.kind!=='koedern')return false;const q=KM[j.rec],f=st(),n=Math.min(menge(o,q),platz()-drin());if(n>0)f.dose[q.k]=hat(q.k)+n;s.n=(s.n||0)+1;if(!f.an)f.an=q.k;c.count('koeder',1);c.float(o.id,'+'+n,q.k);c.addXp(1+c.meiXp(o,1),o.id);c.meiNeu(o);
-  if(!f.willi){f.willi=1;c.dialog({who:'jupp',name:'Willi',lines:['Ah, Köder! Endlich mal einer, der mitdenkt.','Ohne Köder is wie Kneipe ohne Schild. Da kommt nur rein, wer sich verlaufen hat.','Jeder Fisch mag wat anderes. Hast du einen gefangen, steht dat im Fischbuch. Leg los.']})}c.dirty();return true}
+  if(!f.willi){f.willi=1;c.dialog({who:'fischer',name:'Der Fischer',lines:['Ah, Köder. Gute Idee.','Jeder Fisch mag was anderes. Der eine Wurm, der andere Mais.','Hast du einen gefangen, steht im Fischbuch, was er mag. Dann weißt du es fürs nächste Mal.']})}c.dirty();return true}
  function card(k,o){if(o.type==='fischerhuette'){k.sub=DATA.types.fischerhuette.sub;if(o.state&&o.state!=='ok'||c.locked(o))return;const S=stufe(o),n=drin();k.need=k.get=null;
    k.status=S.up?'Wird gerade ausgebaut.':n?`In der Köderdose liegen ${n} von ${platz()} Ködern.`:'Die Köderdose ist leer. Was möchtest du machen?';k.actions=(k.actions||[]).filter(a=>{const m=/^koedern:(.+)/.exec(a.key);if(m){a.icon=m[1];if(a.need)a.get=null;a.get={[m[1]]:menge(o,KM[m[1]])}}return!m||KM[m[1]].st<=S});
    k.vorrat=KO.filter(q=>q.st<=S||hat(q.k)).map(q=>[q.k,hat(q.k)]);k.vorratN='In deiner Köderdose';k.gesperrt=KO.filter(q=>q.st>S).map(q=>[q.k,q.name,'Ab Steg-Stufe '+(q.st+1)]);k.fibuch=1}
@@ -186,7 +186,7 @@ const FISCHEREI=(()=>{
   const jz=JZ.map(([k,w])=>`<i class="${k}${!f.jahr||f.jahr.includes(k)?' an':''}" title="${w}">${w}</i>`).join('');
   const d=`<div class="fb-t${beste(f.k)===3?' pra':''}">${bild(f.k,{schatten:da?0:1,id:'t'})}</div><h3>${da?f.name:'???'}<small>${beisst?'Beißt gerade':f.st>steg()?`Ab Steg-Stufe ${f.st}`:da?'Beißt gerade nicht':''}</small></h3>`+
    (da?`<div class="fb-m">${[0,1,2,3].map(m=>`<span class="${b.m[m]?'':'leer'}">${med(m,{id:'d'})}<small>${MED[m]}<em>${m?'ab ':''}${kg(m?G[m]:G[0])}</em></small></span>`).join('')}</div><dl><dt>Gefangen</dt><dd>${b.n}-mal${b.g?`, der größte ${kg(b.g)}`:''}</dd><dt>Beißt</dt><dd>${f.wann}</dd><dt>Mag</dt><dd class="fb-ko">${f.mag.map(k=>`${ic(k)}${KM[k].name}`).join(' ')}</dd></dl>`
-    :`<p class="fb-w"><b>Willi:</b> „${f.tipp}“</p>`)+`<div class="fb-j">${da||f.st<=steg()?jz:''}</div>`;
+    :`<p class="fb-w"><b>Der Fischer:</b> „${f.tipp}“</p>`)+`<div class="fb-j">${da||f.st<=steg()?jz:''}</div>`;
   const z=st(),ziel=z.rute&&pr<L.length||go===L.length?['fischbrunnen',z.brunnen?'Der goldene Wels':'Alle als Prachtstück: etwas ganz Besonderes',pr]:['angel','Alle in Gold: die goldene Angel',go];
   const fuss=z.brunnen&&!GAME.objects().some(o=>o.type==='d_fischbrunnen')?`<button type="button" class="btn-g fb-br" data-a="fbbrunnen">${ic('fischbrunnen')}<span>Brunnen aufstellen</span></button>`:`<div class="fb-z">${ic(ziel[0])}<span>${ziel[1]}<i class="bar"><u style="width:${ziel[2]/L.length*100}%"></u></i></span><b>${ziel[2]} von ${L.length}</b></div>`;
   return{title:'Fischbuch',icon:ic('fischbuch'),cls:'fischbuch',body:`<div class="fb"><section><div class="fb-g">${gitter}</div>${fuss}</section><section class="fb-d">${d}</section></div>`}}
@@ -302,9 +302,9 @@ const FISCHEREI=(()=>{
   for(let i=0;i<3;i++)b.sub(.12+i*.56,1.86,d/2+.05,0,q=>{q.g(new THREE.CylinderGeometry(.2,.2,.05,20),C.wd2,0,0,0,PI/2,0,0,1.15,1,.8,[1.05,.92,.75]);q.sub(0,0,.06,0,z=>fisch3(z,.62,[[1.3,.6,.4],[.75,.95,.6],[1.5,1.05,.35]][i]))})
   for(const s of[-1,1]){const{SEA}=h;b.cyl(.2,.15,.3,C.sn,s*(x1-.02),-.2,z1+.3,14,[1.05,.62,.48]);b.blob(.24,C.lf,s*(x1-.02),.22,z1+.3,1,.85,1,SEA==='winter'?[.42,.68,.5]:1,.2,s+3,2);if(SEA!=='winter')for(let i=0;i<7;i++){const a=i*2.4;b.orb(.05,C.wh,s*(x1-.02)+.17*Math.sin(a),.3+.05*(i%3),z1+.3+.17*Math.cos(a),1,1,1,i%2?[1.2,.5,.45]:[1.15,1.05,.95],8)}}}
  // Räucherhaus aus Klinker mit Doppeltür, Kupferdach und zwei Schornsteinen
- function rauchhaus(X,B,h){const{klinker,planks}=h;B.sub(1.3,0,-1.45,0,b=>{b.box(1.36,1.75,.92,C.br,0,0,0,0,[.98,.92,.88],.03);klinker(b,1.3,1.68,0,.88,.468,14,.42);b.box(1.5,.09,1.04,C.sn,0,1.75,0,0,.95,.02);for(const s of[-1,1]){planks(b,.44,1.0,.06,C.wd,s*.235,.62,.48,3,[.95,.72,.52]);b.orb(.035,C.dk,s*.07,1.1,.55);for(const y of[.78,1.46])b.boxC(.36,.045,.03,C.dk,s*.26,y,.53,0,0,0,.7,.01)}
+ function rauchhaus(X,B,h){const{klinker,planks}=h;B.sub(1.3,0,-1.45,0,b=>{b.box(1.36,1.75,.92,C.br,0,0,0,0,[.98,.92,.88],.03);klinker(b,1.3,1.68,0,.04,.468,14,.42);b.box(1.5,.09,1.04,C.sn,0,1.75,0,0,.95,.02);for(const s of[-1,1]){planks(b,.44,1.0,.06,C.wd,s*.235,.62,.48,3,[.95,.72,.52]);b.orb(.035,C.dk,s*.07,1.1,.55);for(const y of[.78,1.46])b.boxC(.36,.045,.03,C.dk,s*.26,y,.53,0,0,0,.7,.01)}
    b.boxC(1.06,.12,.1,C.sn,0,1.69,.48,0,0,0,1.05,.02);b.boxC(.5,.28,.06,C.dk,0,.28,.49,0,0,0,.7,.03);b.boxC(.36,.1,.04,C.st,0,.22,.52,0,0,0,[1.7,.65,.18],.02);
-   for(const s of[-1,1])for(let i=0;i<3;i++)b.boxC(.34,.05,1.14,C.st,s*(.68-i*.27),1.94+i*.19,0,0,0,-s*.62,[1.25,.62+.03*i,.36],.015);b.boxC(.2,.07,1.16,C.st,0,2.5,0,0,0,0,[1.3,.66,.38],.02);b.g(new THREE.ConeGeometry(.78,.72,4,1),C.br,0,2.14,.36,0,PI/4,0,1,1,.14,[.98,.92,.88]);
+   h.gableZ(b,0,1.8,0,1.36,.92,.66,C.br,[.98,.92,.88],C.rf,[.92,.87,.85],.14,{barge:C.wh});
    for(const[x,H]of[[-.32,.62],[.36,.84]]){b.cyl(.1,.12,H,C.dk,x,2.2,-.24,12,1.2);b.cone(.2,.16,C.dk,x,2.2+H+.05,-.24,12)}});X.fx.smoke.push({x:1.66,y:3.35,z:-1.7,k:.55})}
  function haus(X,R,N,h){N=Math.max(1,Math.min(5,N||1));const L=MIT[N-1],B=X.B,{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster}=h,w=L===1?2.7:3.1,d=L===1?2.3:2.5,H=[1.75,1.75,1.95,2.05,2.3][N-1],y=.26,t=N===5?[.27,.45,.6]:L===1?HOLZ:BLAU;X.h=HOEHE[N];
   if(R){ruine(X,h);return}
