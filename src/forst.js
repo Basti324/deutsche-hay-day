@@ -182,13 +182,38 @@ const FORST=(()=>{
  const SORTE={pilz1:'wpS',pilz2:'wpP',pilz3:'wpM',pilz4:'wpR'};
  const zufall=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);
+ // jedes Stück vom Stamm liegt etwas anders gedreht und ist etwas anders dick
+ const RD=i=>HNEU()?[.14,-.2,.24,-.08][i%4]:0,RG=i=>HNEU()?[1.03,1,.985,.96][i%4]:1;
  const seite=o=>{const s=o.stand||[o.x,o.z+2];return s[0]<o.x?1:-1};
  // Fester Teil der Sammelstellen (je Jahreszeit)
  function pilzStelle(o){const P=PLAETZE[o.id]=[],nr=+o.id.slice(4)||1;for(let i=0;i<NP;i++){const a=i*TAU/NP+nr+.35*Math.sin(i*5),q=.5+.24*(i%2)+.08*Math.sin(i*3+nr);P.push([o.x+Math.cos(a)*q*1.12,o.z+Math.sin(a)*q*.95,.98+.34*zufall(i,nr),a*2.3])}
   K.jahr(D,b=>{const w=K.SEA==='winter';stumpf(b,o.x+.02,o.z-.12,.23,.3,nr);for(let i=0;i<6;i++){const a=i*1.05+nr;moos(b,o.x+Math.cos(a)*.62,.015,o.z+Math.sin(a)*.5,.36,i+nr)}streu(b,o.x,o.z+.1,1.35,w?10:22,nr*7);if(!w)schwaemmchen(b,o.x+.24,.02,o.z-.36,5,.13,nr);
    const f=K.tuff('farn',nr);for(const[u,v,s]of[[-.95,-.75,1.05],[.9,-.85,.9]])setz(b,f,o.x+u,o.z+v,u+nr,s);f.dispose();zapfen(b,o.x+1.05,o.z+.5,1);zapfen(b,o.x-1.1,o.z+.25,2.4)});
   K.erdeWeich(D,o.x,o.z,2,.7);K.blockC(D,o.x,o.z,.75)}
- function holzStelle(o){const s=seite(o);K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});
+/* Holzplatz schöner (Bastian, 27.12.2026: „Vielleicht könnte man auch das holz da noch schöner designen“), erst Probe, Testhof und Einführung:
+    Der Stamm liegt auf zwei Sägeböcken, mit furchiger Rinde, Moos, Aststummeln und hellen, rissigen Schnittflächen. Die Scheite liegen trocken unter einem bemoosten Bretterdach, davor lehnt die Bügelsäge */
+ const HNEU=()=>GAME.admin||GAME.probe,HY=()=>HNEU()?.87:.6;
+ const stab=(b,x0,y0,z0,x1,y1,z1,r0,f=RINDE)=>{const d=new THREE.Vector3(x1-x0,y1-y0,z1-z0),l=d.length(),g=new THREE.CylinderGeometry(r0*.88,r0,l,9);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(oben(),d.normalize()));b.g(g,C.wd2,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,0,0,1,1,1,f)};
+ function holzNeu(b,o,s){const X=o.x-s*.35,x=o.x+s*2,h=[2.1,2.05,1.9],Z=o.z;
+  // zwei Sägeböcke, unten mit einer Stange verbunden
+  for(const u of[-1.08,1.02]){for(const q of[-1,1])stab(b,X+u+q*.05,0,Z-q*.6,X+u+q*.05,.85,Z+q*.74,.062,[1.75,1.85,1.8]);b.cylC(.075,.075,.06,C.so,X+u,.35,Z,0,0,PI/2,10,[1.5,1.2,.85])}stab(b,X-1.3,.15,Z-.36,X+1.25,.15,Z-.36,.045);
+  // Unterstand: vier Pfosten, unten zwei Lager, oben ein schräges Bretterdach
+  for(const q of[-1,1]){stab(b,x+q*.68,0,Z-.42,x+q*.7,1.5,Z-.44,.06,[1.75,1.85,1.8]);stab(b,x+q*.68,0,Z+.42,x+q*.7,1.72,Z+.42,.06,[1.75,1.85,1.8]);b.boxC(1.35,.08,.1,C.wd2,x,.05,Z+q*.24,0,0,0,RINDE);b.boxC(.08,.08,1.2,C.wd2,x+q*.7,1.6,Z,-.255,0,0,h,.02)}
+  for(let i=0;i<5;i++){const w=(i-2)*.27;b.boxC(1.78+.09*(i%2),.045,.3,C.wd2,x+.03*(i%3-1),1.665+w*.255+.022*(i%2),Z+w,-.255,.012*(i%3-1),.008*(i%2),mal3(h,.86+.1*(i%3)),.012)}moos(b,x-.42,1.6,Z-.3,.33,o.x|0);moos(b,x+.45,1.75,Z+.2,.26,(o.z|0)+3);
+  // Bügelsäge lehnt am vorderen Pfosten
+  b.sub(x-s*.86,.02,Z+.62,-s*.35,k=>{k.g(new THREE.TorusGeometry(.36,.02,7,20,PI),C.rd,0,.36,.02,-.22,0,PI/2,1,1,1,[1.25,.85,.5]);k.boxC(.012,.74,.035,C.st,0,.36,.02,-.22,0,0,[.85,.92,1.05],.004)});
+  // Sägemehl, Späne, Moos und Laub
+  b.g(new THREE.SphereGeometry(.34,14,6,0,TAU,0,PI/2),C.wh,X-.38,0,Z+.1,0,0,0,1.5,.2,1,lin('#d8ae72'));K.seed(o.x);for(let i=0;i<22;i++)b.boxC(.13,.025,.08,C.wh,X+(K.rnd()-.5)*3.2,.015,Z+.55+K.rnd()*.95,0,K.rnd()*3,.2*(K.rnd()-.5),mal3(lin('#d9ae74'),.8+.3*K.rnd()));
+  moos(b,X-s*1.5,.02,Z-.55,.42,o.z|0);if(K.SEA!=='winter'&&K.SEA!=='fruehling')schwaemmchen(b,X-s*1.62,.02,Z-.2,5,.16,o.z|0);streu(b,o.x,Z+.6,2.1,9,o.x);const f=K.tuff('farn',o.x|0);setz(b,f,X-s*1.75,Z-.75,o.z,.95);setz(b,f,x+s*.95,Z-.7,o.x,.85);f.dispose()}
+ // Ein Stück vom Stamm: Rinde mit Längsfurchen, oben Moos, ein Aststummel, helle Schnittflächen mit Trockenrissen
+ function rundNeu(b){const g=new THREE.CylinderGeometry(.41,.41,.74,30,5,true);g.rotateZ(PI/2);const p=g.attributes.position,F=a=>.5+.5*Math.sin(a*11+Math.sin(a*3)*1.6);for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),a=Math.atan2(Z,Y),k=1+.045*(F(a+X*.35)-.5)+.02*Math.sin(X*9+a*4);p.setXYZ(i,X,Y*k,Z*k)}g.computeVertexNormals();
+  const h=lin('#8a6446'),d=lin('#4d3423'),m1=lin('#5f8a2c'),m2=lin('#86a83c');form(b,g,(X,Y,Z)=>{const a=Math.atan2(Z,Y),n=.5+.5*Math.sin(X*13+a*5)*Math.sin(X*7-a*9),c=mi3(d,h,cl(F(a+X*.35)*.8+n*.3,0,1)),m=sst(.3,.37,Y+.05*Math.sin(X*11+Z*9)+.03*Math.sin(Z*31));return mi3(c,mi3(m1,m2,n),m)});
+  for(const q of[-1,1]){{const k=new THREE.CircleGeometry(.395,20);k.rotateX(-PI/2);form(b,k,ringe(.395,1.75),q*.372,0,0,0,0,-q*PI/2)}for(const[a,l]of[[.7,.24],[2.9,.17],[4.6,.2]])b.boxC(.004,l,.012,C.dk,q*.376,Math.cos(a)*l*.62,Math.sin(a)*l*.62,a,0,0,[1.5,.95,.7],.002)}
+  b.cylC(.05,.07,.16,C.wd2,.12,.2,.4,1.12,0,0,10,RINDE);const e=new THREE.CircleGeometry(.05,10);e.rotateX(-PI/2);form(b,e,ringe(.05),.12,.235,.474,1.12,0,0)}
+ // Gespaltenes Scheit: außen Rinde, innen helles Holz mit Fasern, an den Enden Ringe
+ function scheitNeu(b){const f=new THREE.Shape(),w=.75;f.moveTo(0,0);for(let i=1;i<4;i++)f.lineTo(Math.cos(PI/2-w)*.075*i,Math.sin(PI/2-w)*.075*i);for(let i=0;i<=8;i++){const a=PI/2-w+w*i/4;f.lineTo(Math.cos(a)*.3,Math.sin(a)*.3)}for(let i=3;i>0;i--)f.lineTo(Math.cos(PI/2+w)*.075*i,Math.sin(PI/2+w)*.075*i);f.closePath();
+  const g=new THREE.ExtrudeGeometry(f,{depth:.74,steps:5,bevelEnabled:false});g.translate(0,0,-.37);g.rotateY(PI/2);form(b,g,(X,Y,Z,nx,ny,nz)=>{if(Math.abs(nx)>.8)return mi3(ringe(.3)(Y,0,Z),lin('#ecc890'),.5);if(Y*ny+Z*nz>.2)return mi3(lin('#5a3c28'),lin('#8d6647'),.5+.5*Math.sin(Z*46+X*3));return mi3(lin('#e6bd80'),lin('#c08a4c'),.3+.3*Math.sin(Math.hypot(Y,Z)*52+Math.sin(X*6)*1.4))},0,-.15,0)}
+ function holzStelle(o){const s=seite(o);if(HNEU()){K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});K.jahr(D,b=>holzNeu(b,o,s));return}K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});
   K.jahr(D,b=>{for(const u of[-1.25,.75])b.cylC(.1,.12,1.25,C.wd2,o.x-s*.35+u,.09,o.z,PI/2,0,0,8,RINDE);const x=o.x+s*2;for(const q of[-1,1]){b.cyl(.055,.07,.95,C.wd2,x+q*.64,0,o.z-.38,7,RINDE)}for(const q of[-1,1])b.boxC(1.25,.08,.09,C.wd2,x,.05,o.z+q*.24,0,0,0,RINDE);
    K.seed(o.x);for(let i=0;i<16;i++)b.boxC(.13,.025,.08,C.wd,o.x+(K.rnd()-.5)*3.4,.015,o.z+.75+K.rnd()*.8,0,K.rnd()*3,0,[1.15,1,.76]);moos(b,o.x-s*2,.02,o.z-.5,.4,o.z|0);streu(b,o.x,o.z+.6,2,8,o.x)})}
  // Brombeerhecke: lange, bogige Ranken in allen Höhen, dreiteilige gezähnte Blätter, Beeren in Trauben an den Ranken
@@ -202,8 +227,8 @@ const FORST=(()=>{
  // Teile, die sich ändern, als Instanzen
  function buildDyn(){const M=K.W.mats,mk=(n,f,cap,m=M.world)=>{const b=new K.Bd();f(b);const d=K.dyn(n,K.mitAG(b.geo()),m,cap,'wald');d.m.castShadow=true};
   mk('wpS',b=>steinpilz(b,0,0,1.12,1),8);mk('wpP',b=>{pfifferling(b,0,0,1.2,1);pfifferling(b,.17,.09,.85,3);pfifferling(b,-.1,.17,.7,5)},8);mk('wpM',b=>steinpilz(b,0,0,1.1,2,PF.ma,.72),8);mk('wpR',b=>parasol(b,0,0,1.15,1),8);mk('wpZ',b=>parasol(b,0,0,1.05,2,1),8);
-  mk('wRund',b=>{b.cylC(.42,.42,.74,C.wd2,0,0,0,0,0,PI/2,14,RINDE);schnitt(b,.41,.374,0,0,0,0,-PI/2);schnitt(b,.41,-.374,0,0,0,0,PI/2)},24);
-  mk('wScheit',b=>{const g=new THREE.CylinderGeometry(.3,.3,.74,7,1,false,-.75,1.5);g.rotateZ(PI/2);form(b,g,(X,Y,Z,nx,ny,nz)=>Math.abs(nx)>.8?ringe(.3)(Y,0,Z):RINDE.map((v,i)=>v*lin('#6e4528')[i]),0,-.15,0,-PI/2);const w=(a)=>{const h=new THREE.PlaneGeometry(.74,.3);form(b,h,(X,Y)=>mal3(lin('#ddb078'),.9+.12*Math.sin(Y*60+X*4)),0,-.15+Math.cos(a)*.15,Math.sin(a)*.15,-PI/2+(PI/2-a)*(1)+(a>0?0:PI),0,0)};w(.75);w(-.75)},120);
+  if(HNEU()){mk('wRund',rundNeu,24);mk('wScheit',scheitNeu,120)}else{mk('wRund',b=>{b.cylC(.42,.42,.74,C.wd2,0,0,0,0,0,PI/2,14,RINDE);schnitt(b,.41,.374,0,0,0,0,-PI/2);schnitt(b,.41,-.374,0,0,0,0,PI/2)},24);
+  mk('wScheit',b=>{const g=new THREE.CylinderGeometry(.3,.3,.74,7,1,false,-.75,1.5);g.rotateZ(PI/2);form(b,g,(X,Y,Z,nx,ny,nz)=>Math.abs(nx)>.8?ringe(.3)(Y,0,Z):RINDE.map((v,i)=>v*lin('#6e4528')[i]),0,-.15,0,-PI/2);const w=(a)=>{const h=new THREE.PlaneGeometry(.74,.3);form(b,h,(X,Y)=>mal3(lin('#ddb078'),.9+.12*Math.sin(Y*60+X*4)),0,-.15+Math.cos(a)*.15,Math.sin(a)*.15,-PI/2+(PI/2-a)*(1)+(a>0?0:PI),0,0)};w(.75);w(-.75)},120)}
   mk('wAst',b=>{K.ast(b,[[-.95,.1,0],[-.2,.16,.1],[.9,.09,-.05]],.075,.035,C.wd2,RINDE,7);K.ast(b,[[.1,.15,.08],[.4,.24,.4],[.75,.2,.62]],.04,.015,C.wd2,RINDE,5);K.ast(b,[[-.35,.14,.05],[-.1,.26,-.3],[.15,.2,-.55]],.035,.012,C.wd2,RINDE,5)},16);
   const b=new K.Bd(false);for(let j=0;j<3;j++)for(let i=0;i<(j===1?6:4);i++){const a=i*TAU/(j===1?6:4)+j*.5,q=j===1?.05:.03;b.orb(.036,C.wh,Math.cos(a)*q,(j-1)*.043,Math.sin(a)*q,1,1,1,[.72,1.05,1.5][j],7);if(j>0)b.orb(.011,C.wh,Math.cos(a)*q*1.35,(j-1)*.043+.027,Math.sin(a)*q*1.35+.006,1,1,1,5,5)}K.dyn('wBeere',b.geo(),M.base,130,'wald',true)}
  // Korb der Figur in der Welt
@@ -230,14 +255,14 @@ const FORST=(()=>{
    if(neuR.r===false&&v.ready){neuR.t=performance.now();CHARS.staub(X,o.z,1.2,10,'laub',.4);K.wach(700)}neuR.r=!!v.ready;const pop=neuR.t?feder((performance.now()-neuR.t)/650):1;
    const bank=(i,f=1)=>{const r=Math.floor(i/4);return[o.x+s*2+(i%4-1.5)*.29,.23+r*.255,o.z-.04+(r%2)*.03,i%2?PI:0,PI/2+.06*Math.sin(i*3)]},leg=(n)=>{for(let i=0;i<n;i++){const p=bank(i);K.stell('wScheit',p[0],p[1]+(i%2?-.02:.03),p[2],0,p[4],p[3],1,1,1)}};
    if(v.locked){leg(5);return true}
-   if(L){const[A,t]=L;let da=0;const h=CHARS.haltung(),bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575;
-    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=.62;if(t<th-vor){K.stell('wRund',rx,.6,o.z,0,0,0,.985,1,1);continue}
-     if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.27)),y=mix(.6,1.0,w)+Math.sin(w*PI)*.5;K.stell('wRund',mix(rx,bx,w),y,mix(o.z,bz,w),0,h.yaw*w,PI/2*w,1-.22*w,1-.22*w,1-.22*w);continue}
-     erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=bank(8+i*2+k);if(u>=1){da++;K.stell('wScheit',p[0],p[1]+((8+i*2+k)%2?-.02:.03),p[2],0,p[4],p[3],1,1,1);continue}const e=sst(0,1,u),q=k?1:-1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),1,1,1)}}
+   if(L){const[A,t]=L;let da=0;const h=CHARS.haltung(),bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575,KA=TUN.karreHolz(o.id),ziel=(i,k)=>KA?KA.platz(Math.min(29,A.k0+i*2+k)):bank(8+i*2+k);if(A.k0==null)A.k0=KA?KA.n:0;   // Steht Heinz' Karre daneben, fliegen die Scheite gleich dort hinein
+    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=.62;if(t<th-vor){K.stell('wRund',rx,HY(),o.z,RD(i),i%2&&HNEU()?PI:0,0,.985,RG(i),RG(i));continue}
+     if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.27)),y=mix(HY(),1.0,w)+Math.sin(w*PI)*.5;K.stell('wRund',mix(rx,bx,w),y,mix(o.z,bz,w),0,h.yaw*w,PI/2*w,1-.22*w,1-.22*w,1-.22*w);continue}
+     erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=ziel(i,k);if(u>=1){da++;if(KA){if(KA.n<=A.k0)K.stell('wScheit',p[0],p[1],p[2],0,p[4],p[3],KA.g,KA.g,KA.g)}else K.stell('wScheit',p[0],p[1]+((8+i*2+k)%2?-.02:.03),p[2],0,p[4],p[3],1,1,1);continue}const e=sst(0,1,u),q=k?1:-1,g=KA?mix(1,KA.g,e):1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),g,g,g)}}
     leg(8);return true}
-   leg(v.ready?8:8+Math.round(8*(1-sst(.15,.95,a))));
-   if(v.ready)for(let i=0;i<NH;i++)K.stell('wRund',X+s*(1.13-.755*i),.6*pop,o.z,0,0,0,.985*pop,pop,pop);
-   else for(let i=0;i<3;i++){const w=feder(cl((a-.2-i*.24)/.12,0,1));if(w>.02)K.stell('wAst',X+(i-1)*.45,.1*i+.12,o.z+(i-1)*.12,0,i*2.4+.3,.05*(i-1),w*1.05,w*1.05,w*1.05)}
+   leg(v.ready||TUN.karreHolz(o.id)?8:8+Math.round(8*(1-sst(.15,.95,a))));
+   if(v.ready)for(let i=0;i<NH;i++)K.stell('wRund',X+s*(1.13-.755*i),HY()*pop,o.z,RD(i),i%2&&HNEU()?PI:0,0,.985*pop,pop*RG(i),pop*RG(i));
+   else for(let i=0;i<3;i++){const w=feder(cl((a-.2-i*.24)/.12,0,1));if(w>.02)K.stell('wAst',X+(i-1)*.45,.1*i+(HNEU()?.62:.12),o.z+(i-1)*.12,0,i*2.4+.3,.05*(i-1),w*1.05,w*1.05,w*1.05)}
    return true}
   if(o.type==='beeren'){obst(o,v,D.fruit[o.id],'wBeere');return true}
   return false}
@@ -485,4 +510,4 @@ const FORST=(()=>{
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
  function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&typeof HOFBUCH!=='undefined'&&HOFBUCH.tier(id.slice(3),T))return;if(T&&!T.zahm)T.schreck=1}
- return{igel:igelBauen,reh:()=>TI.reh&&TI.kitz?[(TI.reh.x+TI.kitz.x)/2,(TI.reh.z+TI.kitz.z)/2]:[LAYOUT.W-11,10],korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
+ return{scheit:scheitNeu,igel:igelBauen,reh:()=>TI.reh&&TI.kitz?[(TI.reh.x+TI.kitz.x)/2,(TI.reh.z+TI.kitz.z)/2]:[LAYOUT.W-11,10],korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();

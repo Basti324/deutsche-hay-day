@@ -2,9 +2,11 @@
    sollte es eine Übergangsanimation geben … Es sollte zu jedem Jahreszeitenwechsel eine eigene animation geben“). Neu am 27.12.2026: „das kannst du viel besser“, der Ast vor dem Bild wackelte und steckte im Haus.
    Jetzt drei ruhige Einstellungen mit Schnitt, nichts liegt mehr über dem Hof:
    1. Nahaufnahme am alten Zaunpfahl am Feldrand: Die alte Jahreszeit geht (Eiszapfen tropfen, Pusteblume fliegt, ein Blatt landet, eine Pfütze friert zu)
-   2. Der echte Hof verwandelt sich. Das letzte Bild der alten Jahreszeit bleibt als Schleier stehen und löst sich auf, darunter ist schon die neue
+   2. Der echte Hof verwandelt sich, so wie er gerade aussieht. Ein Bild der alten Jahreszeit liegt als Schleier darüber und löst sich auf, darunter ist schon die neue
    3. Wieder derselbe Zaunpfahl, am ersten Morgen der neuen Jahreszeit, mit dem Rotkehlchen
-   Bis der kleine Film läuft, behält die Welt die alte Jahreszeit (fest). Vorerst Testhof und Probe */
+   Bis der kleine Film läuft, behält die Welt die alte Jahreszeit (fest). Vorerst Testhof und Probe.
+   Damit nichts ruckelt (Bastian, 27.12.2026: „laggen sehr stark“): Alles Schwere passiert vorher, solange der Schirm noch dunkel ist (VOR Bilder): der alte Hof wird aufgenommen, die Welt umgestellt, jede
+   Einstellung einmal gezeichnet. Im Film selbst steht die Sonne still, der Schatten vom Hof wird einmal gerechnet statt bei jedem Bild */
 const JAHR=(()=>{
  const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},FOLGE=['fruehling','sommer','herbst','winter'],vor=s=>FOLGE[(FOLGE.indexOf(s)+3)%4],rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
  const laut=(n,v=.6)=>{try{LIFE.play(n,v)}catch(e){}},V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -13,7 +15,7 @@ const JAHR=(()=>{
  const TEXT={fruehling:{n:'Frühling',s:'Der Schnee taut, die ersten Blumen blühen.',v:'Die letzte Winternacht',art:0,T:14.2,W:[4.8,8.0],farbe:'#bfe3a2'},sommer:{n:'Sommer',s:'Die Tage sind lang, alles steht hoch.',v:'Die letzte Frühlingsnacht',art:1,T:14.2,W:[4.8,8.0],farbe:'#ffe08a'},
   herbst:{n:'Herbst',s:'Der Wind dreht, die Blätter werden bunt.',v:'Der letzte Sommerabend',art:2,T:14.2,W:[4.8,8.0],farbe:'#ffc27a'},winter:{n:'Winter',s:'Über Nacht ist Schnee gefallen.',v:'Die letzte Herbstnacht',art:3,T:14.2,W:[4.8,8.0],farbe:'#dcefff'}};
  // Kamera auf den Hof: zieht nur ganz langsam näher, solange sich alles verwandelt
- const S1=4.2,S2=8.7,CAM=(t,T)=>{const k=sst(S1-.4,S2+.4,t);return[[mix(-9.6,-8.8,k),mix(7.0,6.3,k),mix(10.6,8.6,k)],[-5.4,mix(1.7,1.8,k),-13],36]};
+ const S1=4.2,S2=8.7,CAM=(t,T)=>{const k=sst(4.8,S2+.8,t);return[[mix(-9.6,-8.8,k),mix(7.0,6.3,k),mix(10.6,8.6,k)],[-5.4,mix(1.7,1.8,k),-13],36]};
 
  /* ---------- BÜHNE: der alte Zaunpfahl am Feldrand ---------- */
  const PH=1.06,RAIL=[.86,.45],FERN={fruehling:{h:['#8fc6ee','#dff1f7','#fff1d8'],b:['#a9c98f','#8dbb68'],w:['#8cc25a','#a7d36a','#f6c4d6','#fbe3ea','#79b04c'],g:'#93c95c',s:'#fff6d8'},sommer:{h:['#4fa9e6','#aadcf6','#fff2c8'],b:['#7fae72','#5f9a4c'],w:['#3f8a36','#549c3d','#6bb045','#35782f','#4b9140'],g:'#6fae3c',s:'#fffbe0'},
@@ -191,7 +193,7 @@ void main(){vec2 p=vec2(u.x*sv,u.y);float m,br=.05;
     return fahr([[.1,1.24,3.75],[.26,.94,0],33],[[.12,1.22,3.45],[.24,.97,0],33],sst(0,5.5,u))}}};
  // Eine Nahaufnahme zeichnen: eigene Bühne, die Welt bleibt solange stehen
  let schnitt=-1;
- function nah(r,t){const P=FILME[F.neu],b=t>=S2,a=(r.domElement.clientWidth||innerWidth)/(r.domElement.clientHeight||innerHeight);if(schnitt!==(b?1:0)){schnitt=b?1:0;leer();(b?P.bn:P.an)()}Z.G.visible=true;Z.flug.position.y=1.05;Z.wE.value=t;const[p,q,f]=b?P.b(t,t-S2):P.a(t);blick(p,q,f,a);r.shadowMap.needsUpdate=true;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.render(Z.s,K);WORLD.shDirty=true;return true}
+ function nah(r,t){if(F.n===5)t=S2+.1;const P=FILME[F.neu],b=t>=S2,a=(r.domElement.clientWidth||innerWidth)/(r.domElement.clientHeight||innerHeight);if(schnitt!==(b?1:0)){schnitt=b?1:0;leer();(b?P.bn:P.an)()}Z.G.visible=true;Z.flug.position.y=1.05;Z.wE.value=t;const[p,q,f]=b?P.b(t,t-S2):P.a(t);blick(p,q,f,a);r.shadowMap.needsUpdate=true;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;if(F.n<VOR)try{r.compile(Z.s,K)}catch(e){}r.render(Z.s,K);WORLD.shDirty=true;return true}
  const blick=(p,q,f,a)=>{K.aspect=a;K.fov=a<1.75?2*Math.atan(Math.tan(f*PI/360)*1.75/a)*180/PI:f;K.near=.05;K.far=40;K.position.set(...p);K.lookAt(...q);K.updateProjectionMatrix()};
 
  /* ---------- ABLAUF ---------- */
@@ -201,28 +203,30 @@ void main(){vec2 p=vec2(u.x*sv,u.y);float m,br=.05;
  function start(mode){ADM=mode==='admin';AN=ADM||mode==='probe'||mode==='einfuehrung'}
  function schirm(){const alt=document.getElementById('jtaf');if(alt)alt.remove();E=document.createElement('div');E.id='jahr';E.innerHTML='<i></i><p></p><h2><b></b><span></span></h2><button type="button" class="btn-c">Überspringen</button><u></u>';document.body.appendChild(E);E.querySelector('button').addEventListener('click',e=>{e.stopPropagation();if(F&&F.sk==null){F.sk=0;E.classList.remove('da')}});for(const n of['pointerdown','touchstart','wheel','mousedown'])E.addEventListener(n,e=>e.stopPropagation())}
  function an(neu,o={}){if(F||INTRO.laeuft||KUECHE.laeuft)return false;const T=TEXT[neu];if(!T)return false;schirm();E.style.setProperty('--jf',T.farbe);E.querySelector('p').textContent=T.v;E.querySelector('b').textContent=T.n;E.querySelector('span').textContent=T.s;document.body.classList.add('jahr');
-  F={neu,alt:vor(neu),T,t:0,ph:0,n:0,o,ar:WORLD.area};GAME.warten=true;const m=F;setTimeout(()=>{if(F!==m)return;try{if(WORLD.area!=='hof')WORLD.showArea('hof');K=K||new THREE.PerspectiveCamera(34,1,.05,80);Z=bauen();schnitt=-1;Z.U.art.value=T.art;Z.U.f.value.set(T.farbe);WORLD.filmNach=nach;WORLD.film(bild);F.ph=1}catch(e){console.error(e);ende()}},300);return true}
+  F={neu,alt:vor(neu),T,t:0,ph:0,n:0,dr:0,o,ar:WORLD.area};GAME.warten=true;const m=F;setTimeout(()=>{if(F!==m)return;try{if(WORLD.area!=='hof')WORLD.showArea('hof');K=K||new THREE.PerspectiveCamera(34,1,.05,80);Z=bauen();schnitt=-1;Z.U.art.value=T.art;Z.U.f.value.set(T.farbe);WORLD.filmNach=nach;WORLD.film(bild);F.ph=1}catch(e){console.error(e);ende()}},300);return true}
  function ende(){if(!F)return;SCHNEEMANN.sicht(true);const o=F,e=E;F=null;E=null;if(!ADM&&GAME.S)GAME.S.jz=o.neu;WORLD.filmNach=null;WORLD.film(null);if(WORLD.area!==o.ar||o.ar!=='hof'){const p=CHARS.ort();WORLD.showArea(o.ar,p&&p[0],p&&p[1])}else{const p=CHARS.ort();if(p)WORLD.showArea('hof',p[0],p[1]+2)}if(Z){Z.weg();Z=null}document.body.classList.remove('jahr');GAME.warten=false;WORLD.jahrHart=1;if(e){e.classList.add('weg');setTimeout(()=>e.remove(),700)}if(o.o.fertig)o.o.fertig()}
  /* Die Zeit, die die Welt zeigt: im Film erst die letzte Nacht, dann der erste Morgen. Davor bleibt alles, wie es war, bis der Film dran ist */
  function zeit(t){if(!F){const a=AN&&!ADM&&GAME.S&&!GAME.tut()&&merk();return a&&a!==t.season?{...t,season:a}:t}
   if(!F.ph)return t.season===F.alt||ADM?t:{...t,season:F.alt};const neu=F.ph>=3,basis=F.d0||(F.d0=(()=>{let d=CORE.time().dayIndex-CORE.time().dayIndex%CORE.YDAYS+CORE.YDAYS;while(!(CORE.seasonOf(d)===F.neu&&CORE.seasonOf(d-1)===F.alt))d++;return d})()),b=F.T.W,h=neu?mix(6.9,8.6,sst(b[0],F.T.T,F.t)):21.6+.5*F.t/6,q=CORE.time(CORE.epoch+((basis-(neu?0:1))*1440+h*60-540)*1000/CORE.SPEED);
   // Mond und Sonne so, dass man etwas sieht: Die Nacht ist hell, der Morgen golden
-  return{...q,season:neu?F.neu:F.alt,light:neu?mix(.62,1,sst(b[0],b[1]+1.5,F.t)):F.alt==='winter'?.13:.24,isNight:!neu,sunEl:neu?mix(.2,.42,sst(b[0],F.T.T,F.t)):q.sunEl,sunAz:neu?.75:q.sunAz}}
- function takt(dt){if(F){if(!F.ph)return;F.n++;if(F.sk!=null){if((F.sk+=dt)>.55){ende();return}}else if(F.n<4)return;else if(F.n===4&&E)E.classList.add('da');   // Überspringen: erst wird es dunkel, dann ist Schluss
-  const a=F.t;F.t+=Math.min(dt,.06);const T=F.T,t=F.t;if(F.ph===1&&t>=T.W[0]-.05)F.ph=2;   // dieses Bild wird der Schleier
+  if(neu&&F.n>VOR&&F.t<S1-.7){const a=CORE.time(CORE.epoch+((basis-1)*1440+21.6*60-540)*1000/CORE.SPEED);return{...a,season:F.neu,light:F.alt==='winter'?.13:.24,isNight:true}}   // die Nahaufnahme spielt noch in der Nacht
+  return{...q,season:neu?F.neu:F.alt,light:neu?mix(.62,1,sst(b[0],b[1]+1.5,F.t)):F.alt==='winter'?.13:.24,isNight:!neu,sunEl:neu?.31:q.sunEl,sunAz:neu?.75:q.sunAz}}
+ function takt(dt){if(F){if(!F.ph)return;if(F.n>=VOR||F.dr===F.n)F.n++;if(F.sk!=null){if((F.sk+=dt)>.55){ende();return}}else if(F.n<VOR)return;else if(F.n===VOR&&E)E.classList.add('da');   // Überspringen: erst wird es dunkel, dann ist Schluss
+  const a=F.t;F.t+=Math.min(dt,.06);const T=F.T,t=F.t;
    if(E){E.classList.toggle('vo',t>.6&&t<S1-.35);E.classList.toggle('ti',t>S2+.35&&t<T.T-.55);if(a<T.T-.5&&t>=T.T-.5)E.classList.remove('da')}if(t>=T.T)ende();return}
   if(!AN||!GAME.S)return;if(!ADM&&!GAME.tut()&&!merk()){GAME.S.jz=saison();return}
   if((wart-=dt)>0)return;wart=.5;if(faellig()&&frei())an(faellig());warnung()}
  const frei=()=>UI.filmFrei()&&!INTRO.laeuft&&!KUECHE.laeuft&&!GAME.warten&&!CHARS.beschaeftigt()&&!CHARS._tun.wohnt()&&!GAME.queue.some(j=>j.state==='work')&&!document.getElementById('night').className;
  // Nach dem Hof werden erst der Schleier, dann Zweig und Vogel gezeichnet
  function nach(r){for(const g of WEG)g.visible=true;WEG.length=0;if(!F||!Z||!F.ph||!hof())return;const cv=r.domElement,a=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),T=F.T,t=F.t,w0=T.W;Z.U.sv.value=a;Z.U.zeit.value=t;const auto=r.autoClear;r.autoClear=false;
-  if(F.ph===2){const g=r.getDrawingBufferSize(new THREE.Vector2()),x=new THREE.FramebufferTexture(g.x,g.y);x.colorSpace=THREE.NoColorSpace;r.copyFramebufferToTexture(x);Z.U.alt.value=x;F.ph=3;WORLD.jahrHart=1}
-  if(F.ph===3&&Z.U.alt.value){const k=cl((t-w0[0]-.12)/(w0[1]-w0[0]-.12),0,1);Z.U.k.value=T.art===2?k:k*k*(3-2*k)*.5+k*.5;if(k<1)r.render(Z.ds,Z.dk);else{Z.U.alt.value.dispose();Z.U.alt.value=null}}
+  if(F.ph===2){const g=r.getDrawingBufferSize(new THREE.Vector2()),x=new THREE.FramebufferTexture(g.x,g.y);x.colorSpace=THREE.NoColorSpace;r.copyFramebufferToTexture(x);Z.U.alt.value=x;F.ph=3;WORLD.jahrHart=1;r.autoClear=auto;return}
+  if(F.ph===3&&Z.U.alt.value){const k=F.n<VOR?.5:cl((t-w0[0]-.12)/(w0[1]-w0[0]-.12),0,1);Z.U.k.value=T.art===2?k:k*k*(3-2*k)*.5+k*.5;if(k<1)r.render(Z.ds,Z.dk);else{Z.U.alt.value.dispose();Z.U.alt.value=null}}
   // Was vor der Linse vorbeifliegt (Blütenblätter, Laub, Flocken), bleibt nie stehen und steckt in nichts
   if(schnitt!==2){schnitt=2;leer()}Z.G.visible=false;Z.flug.position.y=0;licht('morgen');FILME[F.neu].h(t);blick([0,0,3.1],[0,0,0],34,a);r.clearDepth();const sh=r.shadowMap.needsUpdate;r.render(Z.s,K);r.shadowMap.needsUpdate=sh;r.autoClear=auto}
- const hof=()=>F.n<4?F.n===2:F.t>=S1&&F.t<S2;   // ist gerade der Hof im Bild oder eine Nahaufnahme?
+ // Vorlauf im Dunkeln: 1 Nahaufnahme abends, 2 alter Hof (wird der Schleier), 3 und 4 neuer Hof, 5 Nahaufnahme morgens
+ const VOR=6,hof=()=>F.n<VOR?F.n>1&&F.n<5:F.t>=S1&&F.t<S2;   // ist gerade der Hof im Bild oder eine Nahaufnahme?
  const WEG=[];   // Im Film schläft der Hof: Figuren und Hund sind nicht zu sehen
- function bild(r){if(!F)return false;WEG.length=0;for(const g of CHARS.gruppen())if(g.visible){g.visible=false;WEG.push(g)}SCHNEEMANN.sicht(F.neu==='fruehling'&&F.ph<3);if(!hof()){for(const g of WEG)g.visible=true;WEG.length=0;return nah(r,F.t)}const a=(r.domElement.clientWidth||innerWidth)/(r.domElement.clientHeight||innerHeight),[p,q,f]=CAM(F.t,F.T);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.16;WORLD.filmCam(p,q,a<1.6?2*Math.atan(Math.tan(f*PI/360)*1.6/a)*180/PI:f);return false}
+ function bild(r){if(!F)return false;F.dr=F.n;if(F.n===2&&F.ph===1)F.ph=2;WEG.length=0;for(const g of CHARS.gruppen())if(g.visible){g.visible=false;WEG.push(g)}SCHNEEMANN.sicht(F.neu==='fruehling'&&F.ph<3);if(!hof()){for(const g of WEG)g.visible=true;WEG.length=0;return nah(r,F.t)}const a=(r.domElement.clientWidth||innerWidth)/(r.domElement.clientHeight||innerHeight),[p,q,f]=CAM(F.t,F.T);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.16;F.hn=F.n>=VOR?(F.hn||0)+1:0;WORLD.filmFest=[-5.4,-9,26];WORLD.filmCam(p,q,a<1.6?2*Math.atan(Math.tan(f*PI/360)*1.6/a)*180/PI:f);if(F.hn>2)WORLD.shDirty=false;return false}
 
  /* ---------- LETZTER TAG ---------- */
  const liste=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' und '+L[L.length-1];

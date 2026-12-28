@@ -20,6 +20,7 @@ Bastian, 27.12.2026: „will daraus ne richtig gute agenten ki machen“. Damit 
 |---|---|---|---|---|---|---|
 | 27.12.2026 | (92) | ein Durchgang, die erste Runde | 3 | 4 | 20 | 25 % |
 | 27.12.2026 | (87) | drei Blicke, Zeitlupe nur für Hände | 2 | 2 | 10 | 30 % |
+| 27.12.2026 | (94)/(95) | ein Prüfer, sieben Runden (Runden 2 bis 7), keine Blindprüfung | 0 | 0 | 16 | 0 % |
 
 ### (87), 27.12.2026, im Einzelnen
 Ganz: 1 Tor klemmt, 6 Hände im Balken. Halb: 5 Hintergrund im Baufilm (fremdes Dach vorn, Schatten ohne Besitzer), 8 Unkraut-Pfeil (falsch gezeigt, aber nicht das vierte Büschel). Übersehen: 2, 3, 4, 7, 9, 10.
@@ -30,3 +31,7 @@ Warum übersehen:
 - **„zufällig dabei“:** Zufall als Erklärung war keine Frage in Blick 2. → ergänzt
 - **viertes Büschel:** Niemand hat mehr getan als verlangt. → ergänzt in Blick 3
 
+### (94)/(95), 27.12.2026, im Einzelnen
+Echter Einsatz: Jarvis nahm die Einführung ab, danach spielte Bastian sie. Kommentare in FAHRPLAN A114, 17 Punkte, davon 16 auffindbar (8 ist ein Wunsch). Mit den Noten oben nur bedingt vergleichbar: Was Jarvis fand, war schon behoben und konnte nicht mehr auf Bastians Liste stehen. Die Zahl sagt also, wie viel nach „zufrieden“ noch übrig war: 16 Punkte.
+Fünf davon hatte Jarvis ausdrücklich „behoben“ genannt (Abklatschen, Hände beim Eintopf, Steine, Wiese, Günter). Acht waren auf seinen eigenen Bildern zu sehen. Gründe im Lernbuch, Runde 7. → Fragen in Blick 1 bis 3 und bei „Die alten Fehler“ ergänzt
+**Als Schlüssel für später:** (95), Stand `9fe7f05`, Wissen vom Stand `4694939`. 1 Laufweg · 2 Schlüssel durch die Wand · 3 Heinz’ erste Fragen · 4 Hände am Balken · 5 Heinz im Gerüst · 6 Abklatschen · 7 Büschel, Pfeile und Lob · 9 Holz nicht schön genug · 10 Warten ohne Handlung · 11 Eintopf und Arme · 12 Winken · 13 Haustür · 14 Telefonat · 15 Steine · 16 Wiese · 17 Günter

@@ -79,10 +79,30 @@ Meine Funde: 1. Beide tauschen beim Schnitt wieder die Seiten (C, in Runde 6 sch
 Noten: Aussehen 8, Bewegung 9, Logik 9, Führung 9, Detail 9.
 Nicht geprüft: Übergang ins Spiel auf dem iPad und mit anderen Frisuren (in dieser Runde), die übrigen Filme (nur diese eine Kamera wurde geändert), drittes Hacken von nah, Kleinigkeiten mit Afro an Mühle und Gerüststange, Ton, echtes Gerät.
 Selbst gelernt: Auch den eigenen Vorschlag wie einen fremden prüfen, und zwar in Bewegung. Im Standbild war der zuckende Fleck nicht aufgefallen.
-### Danach von Bastian
-getroffen: … · übersehen: … · Fehlalarm: … · neu: …
-Treffer: x von y
-Gelernt: …
+### Danach von Bastian (gilt für die Runden 2 bis 7 zusammen, 17 Punkte)
+Gespielt wurde (95) bis 10 Uhr am zweiten Tag. Texte und Filme dieser Strecke sind dieselben wie in der (94), der Vergleich ist also fair. Gesamturteil: „sieht aufjedenfall schon ganz gut aus“.
+**Treffer: 0 von 16.** Auch kein halber. Neu, nicht zu wissen: 1 (8 „mehr Erfahrung“ statt „höheres Level“). Fehlalarm: nicht messbar, meine Funde waren behoben, bevor Bastian spielte.
+Meine Runden waren nicht umsonst (Figur läuft durch die Karre, Pfeil kommt wieder, Köpfe ineinander), sie haben aber nichts von dem gefunden, was Bastian jetzt stört. Trotzdem stand da: „zufrieden“, Bewegung 9, Logik 9.
+**Falsch abgehakt, das wiegt am schwersten.** Fünf Punkte aus der Liste zur (93) nannte ich „behoben“, Bastian meldet sie wieder: Abklatschen · Hände beim Eintopf · Steine aufsammeln · mitten auf der Wiese · Günter.
+**Hatte ich im Bild und habe es nicht erkannt (8).** Beim Lernen die Bilder aus Runde 2 noch einmal angesehen, es ist auf allen acht zu erkennen:
+- 4 Balken: Hände liegen nur lose darunter. Gefragt hatte ich nur, ob sie ihn berühren
+- 5 Gerüst: Stangen laufen vor und hinter Heinz’ Beinen vorbei. Notiert hatte ich nur die Stange am Kopf der eigenen Figur (C, Runde 4), nicht Heinz daneben
+- 6 Abklatschen: nur Köpfe, Mützen und Abstand geprüft, nicht, ob es schön aussieht
+- 11 Eintopf: bunte Kugeln, Ärmelwulst, abgeknickter Unterarm. Ich fragte nur, ob der Löffel gehalten wird
+- 12 Winken: Hand klebt auf den meisten Bildern an der Wange. Nur als kleines Vorschaubild gesehen
+- 13 Haustür: Figur hängt in der Tür. Ich verfolgte dort nur den Pfeil
+- 15 Steine: Figur kippt steif um, Beine liegen lang nach hinten. 36 Bilder davon, notiert habe ich nichts
+- 16 Wiese: alle zwischen Stümpfen und Büschen. Ich sah nur nach, ob die Zimmerleute erst nach dem Rufen kommen
+**Gelesen und nicht gestutzt (4):** 3 Heinz fragt nicht zuerst, ob es einem gut geht · 7 „Sieht schon besser aus“ nach drei Büscheln, dazu fehlende Pfeile · 14 Telefonat zu lang, seltsame Auskünfte · 17 Günter: Der Name fällt vor der Erklärung, und der Witz trägt nicht
+**Nur Einzelbilder statt Bewegung (3):** 1 Laufweg zum Kotten · 2 Schlüssel durch die Wand · 10 Warten, bis die beiden weg sind. Dauer und Weg sieht man auf einzelnen Bildern nicht
+**Nie gefragt (1):** 9 Ist das Holz schön genug?
+Warum: Ich habe jeden Punkt auf eine kleine Technikfrage verkürzt (steckt etwas drin, ist es berührt, kommt es rechtzeitig) und die beantwortet. Bastian fragt: Sieht das gut aus, und würde ein Mensch das so tun? Ab Runde 3 sah ich fast nur noch meine eigenen Funde nach, nie wieder die ganze Strecke mit frischen Augen.
+Gelernt:
+- Zuerst das ganze Bild benennen, wie ein Fremder, dann erst messen.
+- „Behoben“ nur mit Bastians Wortlaut neben dem neuen Bild, groß. Beim zweiten Mal eine andere Idee verlangen, nicht noch eine Verbesserung.
+- Handszenen grundsätzlich in Frage stellen (neue Dauerregel vom 27.12.).
+- Vor „zufrieden“ die ganze Strecke noch einmal am Stück ansehen, als wäre sie neu, nicht nur die eigenen Funde.
+- Eine hohe Note braucht einen Grund, der im Bild zu sehen ist. „Kein Fehler gefunden“ ist höchstens eine 7.
 
 ## Runde 6 · Fassung (94), zum vierten Mal nachgebessert · 27.12.2026 · Nachprüfung der Funde aus Runde 5
 Geprüft: Glocke Szenen 0 bis 2 (normal, Afro, Mütze, lange Haare auf dem Handy, Afro auf dem iPad), Flug der Scheite im Spielbild und von mehreren Seiten (normal, Afro), Beet mit Afro, Locken, Wuschel und normaler Figur, Platz nach der Glocke (normal, lange Haare), Anfangsfilm Szenen 27 bis 41 am Schnitt

@@ -17,7 +17,7 @@ const MAIN=(()=>{
   INTRO.bereit();await new Promise(r=>WORLD.vorab(null,null,r));
   window.__hofOk=true;requestAnimationFrame(loop)}
  function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
-  const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length)&&!INTRO.laeuft,fps=idle?M.idleFps:M.maxFps;
+  const idle=now-M.lastIn>4000&&!(GAME.queue&&GAME.queue.length)&&!INTRO.laeuft&&!JAHR.laeuft&&!KUECHE.laeuft&&!WORLD.filmt(),fps=idle?M.idleFps:M.maxFps;
   if(now-M.lastF<1000/fps-1.5)return;const dt=Math.min(.05,(now-M.lastF)/1000||.016);M.lastF=now;
   const t0=CORE.time(),t=JAHR.zeit(INTRO.zeit(t0));
   try{GAME.update(dt,t0);CHARS.update(dt,t);INTRO.takt(dt);KUECHE.takt(dt);JAHR.takt(dt);WORLD.update(dt,t,idle);try{LIFE.update(dt,t)}catch(e){}try{MODELS.init()}catch(e){}WORLD.render();UI.update(dt,t)}catch(e){console.error(e)}}

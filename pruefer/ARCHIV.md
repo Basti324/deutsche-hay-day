@@ -67,6 +67,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 23.12. · Zugvögel · Chat · „Im Winter sind eigentlich keine Zugvögel unterwegs oder“
 - 22.12. · ferne Bäume · Chat · „Die fernen Bäume und die ferne Umgebung sieht sehr gut aus.“
 - 27.12. · Rehe im Geisterholz · Chat · „Thema Rehe und Waldtiere, und wer deren Vertrauen gewinnt, vor Hunden haben sie angst, Sonst gefällt mir die Animation gut wie das im Wald erklärt wird.“
+- 27.12. · Holz in der Einführung · Chat · „Ich sag das mit dem Holz kriegst du noch schöner designed, da kenn ich andere Level von dir“
 
 ## Fenster, Zeichen und Bücher
 - 23.12. · Anzeige oben links, erster Versuch · Chat · „No front aber das kannst du alles schöner und übersichtlicher gestalten, da habe ich mehr erwartet“
@@ -192,6 +193,10 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · Zimmerleute kommen ungerufen · Chat · „Wieso kommen die beiden Zimmerleute bevor ich bescheid gegeben habe oder überhaupt auf den Brunnen gedrückt habe und wieso stehen wir mitten auf der Wiese.“
 - 27.12. · Gruß vom Opa · Chat · „Das einzige was Opa gesagt hat war dass er nach dem Brunnen gefragt hat???“
 - 27.12. · Frosch im Brunnen · Chat · „Wer ist günter?“
+- 27.12. · Heinz kommt dazu · Chat · „Finde Heinz sollte wenn er kommt erst fragen ob es ihm gut geht er hat was krachen gehört und dann wer er ist ob er sich verlaufen hat , etwas sucht und das seit 11 Jahren keiner mehr da war“
+- 27.12. · Gruß vom Opa, neue Fassung · Chat · „Heinz muss nicht so ausführlich über das telefonat reden, aussedem sind die infos komisch“
+- 27.12. · Frosch im Brunnen, zweites Mal · Chat · „Und immernoch welcher Günter, und wie soll man den verstehen“
+- 27.12. · Gespräch zwischen Stümpfen und Büschen, zweites Mal · Chat · „Wieso stehen wir mitten auf der Wiese und nicht auf dem weg vor dem Brunnen“
 
 ## Erklären und Führen
 - 23.12. · Einführung, erster Versuch · Chat · „Das tutorial ist scheiße, wieso repariert man das beet vor seinem Haus?“
@@ -210,6 +215,8 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · Pfeil auf die kleinen Steine · Chat · „Der Pfeil zeigt auf einen großen Stein, ah ne darunter lag ein kleiner aber das geht si nicht das ist kacke, wieso ist Heinz dabei abgehauen wir wollten doch noch den Brunnen reparieren oder?“
 - 27.12. · Pfeil · Chat · „Der Pfeil sollte verschwinden wenn man es ausgewählt hat“
 - 27.12. · Fund ohne Grund · Chat · „Wieso habe ich gerade beim ernten einen Stein bekommen?“
+- 27.12. · drei Büschel ausreißen · Chat · „Es gibt gar keine Pfeile mehr beim Büschel rusreißen in der Szene wo man 3 rausreißen soll, man hat ja nur 3 rausgeriessen, das macht ja nich viel unterschied sag, den Rest machen wir später jetzt müssen wir uns um die Scheune kümmern“
+- 27.12. · hinterer Wald · Chat · „Sag vielleicht nicht beim Wald, mit einem höheren Level sondern mit mehr Erfahrung...“
 
 ## Bewegungen, Hände und Kamera
 - 23.12. · Gebäude fährt langsam hoch · Chat · „Das sich das gebäude so langsam nach oben lädt find ich sieht auch nicht so gut aus“
@@ -241,6 +248,16 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · Holz spalten · Chat · „Die Spaltanimationen passen manchmal nicht zum Axtschwung, wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist“
 - 27.12. · alter Pflug mit losem Griff · Chat · „Ab und zu sind in Objeken noch Grafikfehler“
 - 27.12. · Scheune wird gebaut · Chat · „Die Bauanimation der Scheune gefällt mir, das einzelne Sachen immer ausgetauscht werden, gerne generell so beibehalten“
+- 27.12. · Essen am Feuer in (95), **neue Dauerregel** · Chat · „Das sieht aus als wenn die smarties oder so essen, ausserdem sieht es wieder aus als hätte es sich alles gebrochen, versuche Szenen immer so zu bauen dass du möglichst wenige Szenen hast wo viel mit der Hand passierrt, das ist scheinbar schwierig gut hinzubekommen, überleg dir alternativen und andere Kamerawinkel sonst, oder Szenen wo es sich nicht viel bewegen muss“
+- 27.12. · Balken tragen · Chat · „Zu dem Bild, die Hand sieht besser aus aber in der Szene immernoch komisch, nehm sonst keinen Kamerawinkel wo man die Hand nicht sieht oder so“
+- 27.12. · Abklatschen, drittes Mal · Chat · „Überleg dir vielleicht was anderes für die Abklatschszene sieht immernoch komisch aus“
+- 27.12. · Winken am Abend · Chat · „Das winken sieht auch komisch aus“
+- 27.12. · Schlüssel an der Haustür · Chat · „Der Schlüssel geht mehrmals durch die Wand bevor er in die Tür gesteckt wird“
+- 27.12. · Heinz auf dem Gerüst · Chat · „Heinz steht beim Bau des Kotten im Gerüst drin, sonst sieht es gut aus“
+- 27.12. · ins Haus und wieder heraus · Chat · „Es sieht komisch aus wie er ins Haus und aus dem Haus geht, das kriegst du besser hin, der steht halb in der Tür wird kleiner und dann geht die Tür zu wenn er noch halb in der Tür steht“
+- 27.12. · Steine aufsammeln · Chat · „Was ist das für ne komische animation beim steine aufsammeln bitte, ich bitte dich das kriegst du viel besser hin lass dir was einfallen, auch gerne eine andere animation“
+- 27.12. · Warten, bis die Zimmerleute weg sind · Chat · „Das man in der Cutszene warten muss bis benno und der andere Weg sind ist komsich, man steht da so random rum und nichts passiert“
+- 27.12. · erster Weg zum Kotten · Chat · „Die Route die der Charakter am anfang zum Kotten läuft ist wild, aber geht wahrscheinlich auch nicht viel besser bei dem Durcheinander“
 
 ## Bedienen
 - 23.12. · Pfütze · Chat · „Ich kann nicht auf die Pfütze drücken, treten so fehler öfter auf bei den hit boxen?“

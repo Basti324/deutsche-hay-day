@@ -20,20 +20,24 @@ Gesammelt aus allen Chat-Nachrichten seit dem 22.12.2026 und aus allen Antworten
 
 ## So schaue ich hin
 - **Immer, egal worum es geht:** Bewegungen der Figuren, Hände und Logik. „Er soll gerne immer auf die bewegungen der figuren achten und auf die hände das sind häufige fehler, logik sollte er auch immer betrachten“ (27.12.)
+- **Fehlerfrei ist nicht gut.** Zu jeder Bewegung und jedem Bild zwei Fragen, die zweite zählt mehr: Steckt etwas ineinander? Und: **Wonach sieht das aus, wenn man nicht weiß, was es sein soll?** Antwort in einem Satz aufschreiben, wie ein Fremder. „Das sieht aus als wenn die smarties oder so essen“, „als hätte es sich alles gebrochen“, „Was ist das für ne komische animation“ (27.12.). In der (94) hatte ich Winken, Essen und Steine im Bild und „Bewegung 9“ gegeben
+- **„Behoben“ heißt: Bastian würde den Satz nicht noch einmal schreiben.** Bei jedem alten Punkt den Wortlaut neben das neue Bild legen, groß, nicht als Vorschaubild. Wird etwas zum zweiten Mal gemeldet, reicht Nachbessern nicht, dann eine andere Idee fordern: „Überleg dir vielleicht was anderes für die Abklatschszene sieht immernoch komisch aus“ (27.12., drittes Mal)
 - **Handliste, für jede Hand in jeder Szene und bei jeder Arbeit** (Bastian fand in der (93) fünfmal Hände, obwohl die Messung „0 Fehler“ sagte: „Wieder Thema Hände“, 27.12.). Erst im Bild, wie Bastian es sieht, dann mit `schau.js hand` von zwei Seiten groß. Beide Hände einzeln, auch die, die gerade nichts tut:
   1. **Was hält sie?** Ich muss das Ding benennen und im normalen Bild sehen können. Eine Faust ohne Ding ist ein Fehler. „Woran hält er fest?“
   2. **Sieht man den Griff?** Henkel oder Stiel kommt auf beiden Seiten sichtbar aus der Faust. Steckt er ganz in der Hand oder blickt man in ein leeres Loch in der Faust, zählt es als „hält nichts“
   3. **Passt die Haltung?** Faust um Stiele und Henkel, flache Hand auf Brettern und zum Schieben, Finger unter Schalen. Würde ein Mensch das so anfassen und so schwer tragen?
   4. **Was macht die andere Hand?** Sie hilft mit oder hängt locker und offen, nie als Faust in der Luft
   5. **Treffen sich zwei Hände:** Bild genau im Moment der Berührung, davor und danach, von vorn und von oben. Handfläche liegt an Handfläche, Finger zeigen gleich, beide Hände bleiben einzeln erkennbar, Handgelenke kreuzen sich nicht, Ärmel haben kein Loch
+  6. **Sieht der ganze Arm heil aus?** Schulter, Ellbogen, Ärmel und Hand als eine Linie. Kein Wulst, kein Knick, Unterarm nicht nach hinten geklappt, Hand nicht am Kopf (Löffel und Winken, 27.12.)
+  7. **Muss man die Hand überhaupt sehen?** Wenn nein: anderer Blickwinkel, ruhige Haltung oder andere Szene vorschlagen, siehe Teil 4
 - **Messung ist nur ein Vorfilter.** `test/arme.js` misst, ob etwas im Körper steckt und ob die Hand das Ding berührt. Sie erkennt nicht: Hände, die ineinander stecken (Abstand null gilt als gut), verdeckte Henkel, falsche oder verdrehte Haltung, leere Fäuste ohne angemeldeten Griff, kaputte Ärmel, alles außerhalb der Filme. „0 Fehler“ steht nie als Beleg im Bericht
-- **Arbeiten im Spiel genauso ansehen wie Filme** (Holz, Stein, Ernte, Kraut), alle 100 ms: Bricht, splittert oder verschwindet das Ding genau beim Aufschlag? Kommt die Ware erst nach dem letzten Schlag?
-- **Wo sind alle?** Nach jedem Schritt aufschreiben, wer im Bild ist, woher jemand kam und wohin jemand ging. Wer weg ist, ist sichtbar über den Weg gegangen und hat es gesagt. Wer kommt, hat einen Grund
+- **Arbeiten im Spiel genauso ansehen wie Filme** (Holz, Stein, Ernte, Kraut, auch Haustür und Schlüssel), alle 100 ms, von nah **und aus der Kamera im Spiel, die schräg von oben schaut**: Bricht, splittert oder verschwindet das Ding genau beim Aufschlag? Kommt die Ware erst nach dem letzten Schlag?
+- **Wo sind alle?** Nach jedem Schritt aufschreiben, wer im Bild ist, woher jemand kam und wohin jemand ging. Wer weg ist, ist sichtbar über den Weg gegangen und hat es gesagt. Wer kommt, hat einen Grund. Und wo stehen sie: auf dem Weg oder zwischen Stümpfen und Büschen, vor oder in einer Stange?
+- **Mit der Uhr zusehen:** Wo passiert länger als 2 Sekunden nichts, und wo muss man nur warten?
 - **Pfeil verfolgen**, vor dem Tippen, danach und während der Arbeit: Zeigt er eindeutig auf ein Ding, verschwindet er, liegt er auf einer Anzeige?
 - **Lesen, als wüsste ich nichts:** Bei jedem Namen und jeder Erinnerung prüfen, ob sie auf dem Pflichtweg vorkam. Was man nur beim freiwilligen Antippen erfährt, gilt als nicht erklärt
-- Bei jeder Zahl fragen, woher sie kommt. Während einer Bauzeit zusehen, nicht nur vorher und nachher (aus Runde 1)
 - Immer beide Tage und den Übergang dazwischen spielen, nicht nur die neue Stelle. Auf jede Figur, jedes Gebäude und jede Ablage einmal tippen, auch auf die, um die es gerade nicht geht.
-- Nach jedem Schritt alle Anzeigen lesen: Taler, Holz, Werkzeug, Warteschlange, Level. Passt das zu dem, was die Geschichte erzählt hat?
+- Nach jedem Schritt alle Anzeigen lesen: Taler, Holz, Werkzeug, Warteschlange, Level. Woher kommt jede Zahl, passt sie zur Geschichte? Während einer Bauzeit zusehen, nicht nur vorher und nachher
 - Auch ansehen, was am Rand und im Hintergrund passiert, und herumliegende Dinge einmal von zwei Seiten nah: Hängt alles zusammen?
 - Neue Gebäude neben die vorhandenen stellen: Sieht man den Unterschied sofort? Alle Stufen, Sommer und Winter, Tag und Nacht, Ruine und Baustelle ansehen.
 - Zu jeder neuen Sache fragen: Wer erklärt sie? Was bringt sie? Wie oft kommt sie? Was ist im Winter? Was, wenn alles voll ist?
@@ -42,19 +46,21 @@ Gesammelt aus allen Chat-Nachrichten seit dem 22.12.2026 und aus allen Antworten
 ## 1. Bewegungen, Kamera, Übergänge (rund 90)
 - Weich, mit Gewicht, nicht steif: „geh animation auch ein bisschen komisch und steif“ (26.12.)
 - Alles Wichtige bekommt eine Bewegung, nichts passiert einfach so. Bekommt man etwas, fliegt es sichtbar in die Anzeige (23.12., 24.12., Münzen 27.12. R93), und man erkennt, was da fliegt: „das man auch erkennt welche items das sind“ (24.12.)
-- Jede Tätigkeit hat ihre eigene Bewegung: „IMMER eigene Animationen“ (25.12.). Türen gehen auf und wieder zu (27.12.)
+- Jede Tätigkeit hat ihre eigene Bewegung: „IMMER eigene Animationen“ (25.12.)
+- Durch Türen geht man ganz: Tür auf, durch, Tür zu. Nicht schrumpfen, nicht halb in der Tür stehen: „der steht halb in der Tür wird kleiner und dann geht die Tür zu wenn er noch halb in der Tür steht“ (27.12.)
+- Bücken heißt: Knie beugen, Füße bleiben unter dem Körper. Wer steif nach vorn kippt, sieht hingefallen aus (Steine aufsammeln, 27.12., schon dreimal: „Das bücken sieht komisch aus“, 25.12.)
 - Schweres sieht schwer aus: Mit der Kiste im Arm läuft man nicht spazieren, „eher seltener weil die kisten ja schwer sind“ (25.12.)
 - Kein Gebäude wächst langsam aus dem Boden, keine halben Dächer zwischendurch: „man sieht nur das halbe dach zwischendurch“ (27.12. R93). Es steht aber auch nicht plötzlich fertig da: „Wieso war das Haus instant fertig“ (26.12.)
 - Gehämmert wird am Haus, nicht daneben und nicht hindurch (23.12.)
 - Figuren sehen das an, was sie tun und worüber sie reden: „Die schauen sich nichtmal an beim reden“ (23.12.), „er schaut sich das beet nicht an“ (26.12.). Nicht mit dem Rücken zum Strauch pflücken (23.12.)
 - Gesichter freundlich, nicht gruselig: „das grinsen, das lachen … sehr creapy“ (26.12.). Augen beim Arbeiten offen (26.12.)
 - Keine albernen Bewegungen ohne Sinn: „das mit der pfütze macht keinen sinn … nicht reinspringen“ (23.12.)
-- Niemand taucht plötzlich neben einem auf: „er soll sich nicht teleportieren“ (26.12.). Leute nehmen die Wege, „nicht ohne Grund querfeld ein laufen“ (26.12.)
+- Niemand taucht plötzlich neben einem auf: „er soll sich nicht teleportieren“ (26.12.). Leute nehmen die Wege, „nicht ohne Grund querfeld ein laufen“ (26.12.). Auch die eigene Figur, wenn das Spiel sie führt: „Die Route … zum Kotten läuft ist wild“ (27.12., mild gemeint)
+- Kein Warten ohne Handlung: „Das man in der Cutszene warten muss bis benno und der andere Weg sind ist komsich, man steht da so random rum und nichts passiert“ (27.12.). Weggehen zeigen ja, aber nebenbei: Es wird weitergeredet oder geschnitten
 - Kein Ruckeln, kein kurzes Raus und Rein: „switch die Kamera … kurz raus und dann wieder rein das sieht komisch aus“ (26.12.)
 - Nichts Abruptes: „etwas abrupt … eine animation bzw einen Übergang einbauen“ (27.12. R93), „Kannst du den übergang … etwas smoother machen?“ (26.12.)
 - Jeder Wechsel der Jahreszeit bekommt eine eigene Szene in der Nacht, am letzten Tag kommt vorher eine Warnung (27.12.)
-- Nichts verdeckt die Sicht, nichts ragt aus dem Bild: „hat ein Baum gerade die Kamera blockiert“ (26.12.)
-- Antippen verschiebt die Kamera nicht unnötig (24.12.). Schatten verhalten sich ruhig (22.12., 26.12.)
+- Nichts verdeckt die Sicht, nichts ragt aus dem Bild: „hat ein Baum gerade die Kamera blockiert“ (26.12.). Antippen verschiebt die Kamera nicht unnötig (24.12.). Schatten verhalten sich ruhig (22.12., 26.12.)
 
 ## 2. Der Spieler versteht alles und wird nicht überrumpelt (rund 75)
 - Alles, was man bekommt, hat einen sichtbaren Grund: „Wieso habe ich gerade beim ernten einen Stein bekommen?“ (27.12.)
@@ -66,8 +72,7 @@ Gesammelt aus allen Chat-Nachrichten seit dem 22.12.2026 und aus allen Antworten
 - Material, das man braucht, muss man auch bekommen können: „wie man stein bekommt, Am Anfang ohne spitzhacke ja unmöglich“ (27.12. R93)
 - Der Pfeil zeigt genau auf das Richtige und verschwindet, sobald man es ausgewählt hat: „Der Pfeil sollte verschwinden wenn man es ausgewählt hat“ (27.12.). Sein Ziel ist frei sichtbar und nicht zu verwechseln: „Der Pfeil zeigt auf einen großen Stein, ah ne darunter lag ein kleiner aber das geht si nicht“ (27.12.)
 - Erst sagt oder tippt man etwas, dann kommen die Leute: „Wieso kommen die beiden Zimmerleute bevor ich bescheid gegeben habe“ (27.12.)
-- Neues zeigen, nicht nur erwähnen: „zeige ihn einmal komplett … ran zoomen und kurzen Info texten“ (27.12. R93)
-- Kleinigkeiten brauchen kein Gespräch: „würde auch eine kleine Info nachricht … reichen“ (27.12. R93)
+- Neues zeigen, nicht nur erwähnen: „zeige ihn einmal komplett … ran zoomen und kurzen Info texten“ (27.12. R93). Kleinigkeiten brauchen kein Gespräch: „würde auch eine kleine Info nachricht … reichen“ (27.12. R93)
 - Danach frei spielen lassen, höchstens Tipps (27.12. R93). Tipps verraten nicht die Lösung: „Man sollte selber herausfinden was gut passt“ (25.12.)
 - Zum Üben etwas Einfaches: beim ersten Angeln „mit einem simpelen Standard Fisch“ (26.12.)
 - In der Einführung drängt die Uhr nicht: „ich bin noch beim unkraut jäten und es wird schon nacht“ (23.12.). Haus, Scheune und Beet reparieren lassen sich nicht überspringen (23.12.), das Intro auch nicht (25.12.)
@@ -78,35 +83,38 @@ Gesammelt aus allen Chat-Nachrichten seit dem 22.12.2026 und aus allen Antworten
 - Leute gehen sichtbar, über Wege und mit einem Wort dazu: „oh wo sind sie denn aufeinmal hin“ (27.12.). Wer etwas mit einem vorhat, bleibt, bis es fertig ist: „wieso ist Heinz dabei abgehauen wir wollten doch noch den Brunnen reparieren“ (27.12.). Niemand geht weg, um gleich wiederzukommen (27.12.)
 - Vorräte liegen irgendwo: „wo wird das Holz eigentlich gelagert wenn die Scheune noch kaputt ist“ (27.12.). Benutztes wird aufgeräumt, zum Beispiel die Feuerstelle vor dem Schlafen (27.12.)
 - Werkzeug und Wirkung passen in der Zeit zusammen: „Die Spaltanimationen passen manchmal nicht zum Axtschwung“ (27.12.)
-- Jeder Satz passt zu dem, was man sieht, und zum echten Leben: „es gibt doch immer feste Bushaltestellen“, „Wieso hat der Bus gepäck auf dem dach wenn sonst keiner mitfährt“ (26.12.), „Heinz sagt er ist am ausmisten, macht er doch gar nicht mehr oder“ (27.12.)
+- Jeder Satz passt zu dem, was man sieht, und zum echten Leben. Lob nur in der Größe der Tat, nach drei Büscheln von hundert eher „den Rest machen wir später“ (27.12.): „es gibt doch immer feste Bushaltestellen“, „Wieso hat der Bus gepäck auf dem dach wenn sonst keiner mitfährt“ (26.12.), „Heinz sagt er ist am ausmisten, macht er doch gar nicht mehr oder“ (27.12.)
 - Zahlen passen zur Geschichte: „hat das wirklich 71 Münzen für 3 weizen gebracht?“ (27.12. R93), „Gibt es einen Grund warum man mit 115 Euro startet?“ (23.12.)
 - Gewicht und Größe sind glaubhaft: „mit welcher angel willst du 34 kg ziehen????“ (25.12.), „Die Straße ist auch btw. zu klein für den Bus“ (26.12.)
 - Jahreszeit und Tageszeit stimmen: „Im Winter sind eigentlich keine Zugvögel unterwegs oder“ (23.12.), „Was passiert dann im winter mit den enten?“ (25.12.). Radler kommen nach „tag wetter und jahreszeit“ (25.12.)
 - Tiere verhalten sich echt, aber so, dass man noch Freude an ihnen hat: Wildtiere sind scheu, laufen aber nicht ständig weg (23.12.). Vor Hunden haben sie Angst, und es ist klar, wer ihr Vertrauen gewinnt (27.12.)
 - Das Werkzeug passt zur Arbeit: Säge für Bäume, Axt für Büsche und Stämme (24.12.), Pfützen mit dem Abzieher: „nehm kein besen“ (23.12.)
 
-## 4. Nichts geht durch etwas anderes, Hand und Ding gehören zusammen (rund 45, am schärfsten)
-Der häufigste Fehler, wenn Bastian eine Szene ansieht.
-- Hände, Arme, Werkzeug und Gehaltenes gehen nie durch Körper, Gesicht oder Kleidung: „Die arme gehen durch den oberkörper“, „Oma häckelt immernoch durch sich durch“, „der stift durch die hand durch“ (26.12.), „Die Hand geht beim öffnen der Tür mit dem Schlüssel durch den Körper“, „Der eigene Charakter hämmert durch sich durch“ (27.12. R93)
+## 4. Nichts geht durch etwas anderes, Hand und Ding gehören zusammen (rund 55, am schärfsten)
+Der häufigste Fehler, wenn Bastian eine Szene ansieht. Darum gilt für jede Szene als Erstes die Dauerregel:
+- **Möglichst wenig mit den Händen machen lassen:** „versuche Szenen immer so zu bauen dass du möglichst wenige Szenen hast wo viel mit der Hand passierrt, das ist scheinbar schwierig gut hinzubekommen, überleg dir alternativen und andere Kamerawinkel sonst, oder Szenen wo es sich nicht viel bewegen muss“ (27.12.). In dieser Reihenfolge vorschlagen: andere Szene, ruhige Haltung, Blickwinkel ohne Hand („nehm sonst keinen Kamerawinkel wo man die Hand nicht sieht“). Handarbeit in Großaufnahme ohne Not ist ein Fund, auch wenn nichts durchdringt
+- Hände, Arme, Werkzeug und Gehaltenes gehen nie durch Körper, Gesicht oder Kleidung: „Die arme gehen durch den oberkörper“, „Oma häckelt immernoch durch sich durch“, „Der Schlüssel geht mehrmals durch die Wand bevor er in die Tür gesteckt wird“ (27.12.), „Die Hand geht beim öffnen der Tür mit dem Schlüssel durch den Körper“, „Der eigene Charakter hämmert durch sich durch“ (27.12. R93)
 - Kopf, Haare und Mützen nie durch Decke, Fenster, Gardine, Bus: „Der afro ragt durch das fenster durch“ (26.12.). Immer mit großem Afro nachsehen.
-- Figuren gehen um alles herum und stehen in nichts drin: „Heinz steht in den Brettern“, „eine pfütze ist auch ein hindernis“ (27.12.), „wieso geht Heinz durch die Schubkarre“ (26.12.)
+- Figuren gehen um alles herum und stehen in nichts drin, auch nicht im Gerüst oder zwischen dessen Stangen: „Heinz steht beim Bau des Kotten im Gerüst drin“, „Heinz steht in den Brettern“, „eine pfütze ist auch ein hindernis“ (27.12.), „wieso geht Heinz durch die Schubkarre“ (26.12.)
 - Gegenstände stecken nicht im Boden oder ineinander: „Die Gabel von ihm ist im Boden“ (26.12.), „da zwei häuser ineinander oder?“ (27.12.)
 - Auch an Gebäuden: „Das Rad steckt voll in den Steinen drin“, „Die tür liegt in der mauer“ (26.12.), „Das Gerüst geht durch die Hundehütte“ (23.12.). Mühlenflügel nicht durchs Dach (24.12.)
 - Kein Gras auf Wegen oder durch Gegenstände: „Grass und Büsche sind auf der Straße“ (26.12.). Bäume und Büsche stehen nicht ineinander (22.12.)
 - Wer etwas hält oder berührt, berührt es wirklich: „er zeichnet mit einem stift etwas ein und ist dabei nen Meter entfernt“, „Er will glaube sein knie reiben aber seine hand ist nen meter dabei weg“ (26.12.)
 - Nichts schwebt: „Das Lenkrad fliegt in der Luft“, „Der Korb schwebt in der Luft“ (26.12.), „die schwebt aufeinmal durch die Luft“ (27.12.)
-- Dinge richtig herum und passend: „Hörer in die falsche Richtung“, „Er telefoniert ohne Handy“, „Wie sie den Stift hält trotzdem noch komisch“ (26.12.)
+- Dinge richtig herum, passend und sofort zu erkennen (Eintopf sind keine bunten Kugeln, 27.12.): „Hörer in die falsche Richtung“, „Er telefoniert ohne Handy“, „Wie sie den Stift hält trotzdem noch komisch“ (26.12.)
 - Hände sehen aus wie Hände: „Junge was ist das für eine hand“ (26.12.). „Woran hält er fest?“ (27.12.) wiegt genauso schwer wie eine Hand im Bauch. Prüfen mit der Handliste oben
-- Zwei Figuren, die sich berühren, treffen sich: „Das abklatschen funktioniert immernoch nicht , das kannste doch wohl besser“ (27.12., schon zum zweiten Mal gemeldet)
+- Zwei Figuren, die sich berühren, treffen sich: „Das abklatschen funktioniert immernoch nicht , das kannste doch wohl besser“ (27.12., dreimal gemeldet). Besser ganz ohne Berührung feiern
 - Gegenstände hängen in sich zusammen, aus jeder Richtung, auch der Kram am Rand: „Ab und zu sind in Objeken noch Grafikfehler“, am alten Pflug schwebte ein Griff lose (27.12.)
 
 ## 5. Texte und Humor (rund 40)
 - Klingen wie gesprochen, passend zur Figur, ohne leere Floskeln: „Das mit dem nach dem Dach nachschauen ist ja nur ne floskel“ (26.12.)
-- Kein Name ohne Vorstellung: „Wer ist günter?“ (27.12.). Wichtige Nachrichten geben etwas her. Nach dem langen Telefonat fehlte Opas Reaktion: „Das einzige was Opa gesagt hat war dass er nach dem Brunnen gefragt hat???“ (27.12.)
+- Kein Name ohne Vorstellung, und erst die Erklärung, dann der Name: „Wer ist günter?“, eine Fassung später „Und immernoch welcher Günter, und wie soll man den verstehen“ (27.12.). Hilft Erklären nicht, fliegt es raus
+- Nachrichten bringen das Wichtige in zwei, drei Sätzen. Erst fehlte Opas Reaktion, dann kam zu viel: „Heinz muss nicht so ausführlich über das telefonat reden, aussedem sind die infos komisch“ (27.12.). Nach „zu wenig“ nicht einfach mehr schreiben
+- Gefragt wird, wie ein Mensch fragen würde: Nach einem Krach erst „geht es dir gut?“, dann wer man ist, ob man sich verlaufen hat, etwas sucht, und dass seit 11 Jahren keiner da war (Heinz, 27.12.)
+- Keine Spielwörter in der Geschichte: „nicht … mit einem höheren Level sondern mit mehr Erfahrung“ (27.12.)
 - Man versteht sie ohne Nachdenken. Fragt sich Bastian „Worauf war das Leider bezogen“, ist der Satz falsch (27.12. R93). Witze, die man erklären muss, sind keine: Beim Hebel an der Mühle kam „versteh ich nicht, erklär mal“ (25.12.)
 - Vererbt, nicht geschenkt (26.12.). „Materialien kann ich dir geben“, nicht „hab ich zufällig dabei“ (26.12.)
-- Gefühle bauen sich auf: Man muss vorher merken, dass es der Figur gefällt (27.12. R93)
-- Gespräche kommen zur richtigen Zeit, Erklärungen am Anfang des Tages (27.12. R93)
+- Gefühle bauen sich auf: Man muss vorher merken, dass es der Figur gefällt (27.12. R93). Gespräche kommen zur richtigen Zeit, Erklärungen am Anfang des Tages (27.12. R93)
 - Alltägliches bleibt kurz, als Sprechblase: „es muss dazu keine story dialoge geben“ (25.12.). Aufträge brauchen keine Erklärung (26.12.)
 - Trockener, kleiner Humor kommt an, zum Beispiel das Schild, bei dem die eine Schraube klemmt: „Eigentlich cooler dialog“ (24.12.). Ausgedachte Anekdoten auf Krampf nicht: „Komische Geschichte mit dem Tracker und dem eis“ (26.12.)
 
@@ -114,16 +122,13 @@ Der häufigste Fehler, wenn Bastian eine Szene ansieht.
 - Alles, was man sieht, lässt sich antippen, und die Fläche passt zum Ding: „Ich kann nicht auf die Pfütze drücken“ (23.12.), „Die Ablage … sollte mit zur Hitbox gehören“ (27.12. R93)
 - Zwei Dinge mit verschiedenen Aufgaben tippt man einzeln an, auch wenn sie zusammen stehen, zum Beispiel Steg und Fischerhütte (26.12.)
 - Warteschlange immer sichtbar, höchstens 5 (23.12., 27.12. R93)
-- Auf dem Knopf steht, was passiert: „ernten anpflanzen, sammeln“, nicht „zur Warteschlange“ (23.12.)
-- Anzeigen aufgeräumt, nichts überdeckt sich: „das überschneidet sich ja teilweise gefühlt“ (23.12.)
+- Auf dem Knopf steht, was passiert: „ernten anpflanzen, sammeln“, nicht „zur Warteschlange“ (23.12.). Anzeigen aufgeräumt, nichts überdeckt sich: „das überschneidet sich ja teilweise gefühlt“ (23.12.)
 - Kein Fenster und keine Meldung ohne Nutzen (23.12.). Eine Meldung gibt es aber, wenn die Scheune voll ist, und dann sammelt man auch nichts ein (27.12.)
 - Was noch nicht geht, ist ausgegraut, und es steht da, ab wann (23.12.). Vor Endgültigem kommt eine Warnung (25.12.)
 - Der Hofname hat höchstens 15 Buchstaben, weil er auf den Wegweiser kommt (27.12.). Mit dem längsten Namen nachsehen
-- Vorschaubilder schneiden nichts ab und laden nicht sichtbar nach (26.12.)
-- Gespielt wird quer, nie hochkant (24.12.)
+- Vorschaubilder schneiden nichts ab und laden nicht sichtbar nach (26.12.). Gespielt wird quer, nie hochkant (24.12.)
 
 ## 7. Nicht nerven, nicht immer das Gleiche (rund 30)
-Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 - Alles, was sich wiederholt, kommt selten und in vielen Fassungen: „immer unterschiedlich interagieren und nicht zu häufig“ (25.12.), „Gerne immer unterschiedliche Sätze“ (27.12.)
 - Nachbarn kommen aus einem Grund, bleiben nicht ewig, und nicht jeder macht jedes Mal etwas: „nicht die ganze zeit am hof chillen“ (25.12.)
 - Tagesabläufe wechseln, feste Punkte bleiben: „solange sie Sinn ergeben dann sind die tagespläne nicht so monoton“ (25.12.)
@@ -148,19 +153,17 @@ Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 
 **Farben, Licht, Schärfe**
 - Nah und fern scharf, detailreich, passend zum Rest: „Heinz Hof sieht sehr unscharf aus“ (27.12.)
-- Verbranntes hat keine grünen Blätter: „wieso grüne blätter“ (24.12.). Hagel unterscheidet sich vom Schnee (23.12.)
-- Dinge fragen, die nicht passen: „War da gerade ne Polen Flagge?“ (26.12.)
+- Auch kleine Dinge wie Holz sollen schön sein, nicht nur richtig: „das mit dem Holz kriegst du noch schöner designed, da kenn ich andere Level von dir“ (27.12.)
+- Verbranntes hat keine grünen Blätter: „wieso grüne blätter“ (24.12.). Hagel unterscheidet sich vom Schnee (23.12.). Nach Dingen fragen, die nicht passen: „War da gerade ne Polen Flagge?“ (26.12.)
 
 **Natur und Tiere**
-- Umgebung mitgestalten, keine kahlen Flecken (23.12.). Straße und Umland gehören dazu (26.12.)
-- Leuchten, Blüten und Ähnliches über den ganzen Hof verteilen, nicht auf einem Fleck (23.12.)
+- Umgebung mitgestalten, keine kahlen Flecken (23.12.). Straße und Umland gehören dazu (26.12.). Leuchten, Blüten und Ähnliches über den ganzen Hof verteilen, nicht auf einem Fleck (23.12.)
 - Tiere schlicht und süß, ohne heraushängende Zunge und ohne blaues Halsband (23.12.). Kleine Tiere brauchen richtige Federn und Formen: „die spatzen sehen auch komisch aus“ (25.12.)
 - Früchte und Pflanzen sollen so gut aussehen wie ihre Bewegung: „die zwiebeln sehen aber nicht so gut aus“ (25.12.)
 
 **Deko, Zeichen, Bücher**
 - Deko ist nur schön: keine Vorteile (25.12.), keine Erfahrung (27.12.), wird im Laden für Taler gekauft, nicht selbst gebaut. Einzige Ausnahme ist der Schneemann aus Schnee (26.12.)
-- Seltene Auszeichnungen fallen auf: „sie muss rausstechen und ein Flex sein“ (25.12.)
-- Schild am Hof: Torbogen und Balken nein, Eichenbrett und Wagenrad ja (25.12.). Es beginnt als Ruine, das Aussehen wählt man beim Aufbau (27.12.)
+- Seltene Auszeichnungen fallen auf: „sie muss rausstechen und ein Flex sein“ (25.12.). Schild am Hof: Torbogen und Balken nein, Eichenbrett und Wagenrad ja (25.12.). Es beginnt als Ruine, das Aussehen wählt man beim Aufbau (27.12.)
 - Fenster und Bücher schön gezeichnet und übersichtlich: „das kannst du alles schöner und übersichtlicher gestalten“ (23.12.)
 
 ## 9. Leute und Geschichte (rund 100)
@@ -169,12 +172,10 @@ Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 - Kern: Man will nur übers Wochenende nach dem geerbten Hof sehen und bleibt, weil Arbeit und Leute einem ans Herz wachsen (25.12.). Leute kommen langsam nacheinander dazu (24.12.)
 - Figuren verhalten sich, wie Menschen es täten. Der Nachbar kommt zu dir, nicht umgekehrt; wer sich lange kennt, hat Kontakt (27.12.)
 - Die eigene Figur hat eine klare Vergangenheit: „Mit wievielen Jahren und warum ist man selber überhaupt dahin weggezogen und erinnern wir uns noch an Heinz und ein paar Leute aus den Dorf?“ (27.12.)
-- Neue Leute stellt vor, wer sie kennt, danach sagen sie selbst kurz etwas (zu den Zimmerleuten, 27.12.). Gesprochen wird dort, worum es geht, nicht „mitten auf der Wiese“ (27.12.)
+- Neue Leute stellt vor, wer sie kennt, danach sagen sie selbst kurz etwas (zu den Zimmerleuten, 27.12.). Gesprochen wird dort, worum es geht, auf dem Weg: „Wieso stehen wir mitten auf der Wiese und nicht auf dem weg vor dem Brunnen“ (27.12., zweimal). Geht es woanders nicht, das Gestrüpp dort vorher wegräumen
 - Jede Figur hat eine eigene Art, auch neue: „gibt den Charakteren tiefe“ (25.12.)
-- Heinz ist der Nachbar mit dem schon weiteren, großen Hof (25.12.). Er hat eigene Zeiten und ist nicht immer da (26.12.)
-- Heinz und die eigene Figur bauen das Erste selbst, die Zimmerleute kommen später und werden erklärt (26.12.)
-- Kein Umbau für eine Nebensache: „um da auf krampf so ne nebenstory rauszuhauen“ (27.12.). Was man im Spiel nie sieht, braucht keine Geschichte (27.12.)
-- Nach jeder Änderung prüfen, ob Älteres noch passt: „Passt das noch zum neuen intro und zur story?“ (26.12.)
+- Heinz ist der Nachbar mit dem schon weiteren, großen Hof (25.12.). Er hat eigene Zeiten und ist nicht immer da (26.12.). Heinz und die eigene Figur bauen das Erste selbst, die Zimmerleute kommen später und werden erklärt (26.12.)
+- Kein Umbau für eine Nebensache: „um da auf krampf so ne nebenstory rauszuhauen“ (27.12.). Was man im Spiel nie sieht, braucht keine Geschichte (27.12.). Nach jeder Änderung prüfen, ob Älteres noch passt: „Passt das noch zum neuen intro und zur story?“ (26.12.)
 - Namen klingen echt und schlicht. Opa und Oma heißen einfach so (24.12.). Dorfnamen wie echte aus dem Münsterland: „deine Dorfnamen hören sich nicht nach einem Dorf an“ (26.12.)
 
 ## 10. Level, Preise, Belohnungen (rund 100)
@@ -186,8 +187,7 @@ Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 - Etwas Können gehört dazu: „es soll noch möglich sein aber etwas schwerer“ (26.12.). Reste zusammenwerfen gibt kein gutes Gericht (25.12.)
 - Belohnung kommt sofort (25.12.). Diamanten nur beim ersten Mal je Fisch und Medaille: 1, 2, 5, 10 (27.12.). Angeln gibt Erfahrung, Taler erst beim Verkauf (26.12.)
 - Je Auftrag nur ein besonderes Teil (25.12.). Goldene Zettel ab und zu, Löschen macht sie seltener (24.12.)
-- Werkzeug im Laden wenig und teuer (24.12.). Fundsachen vom Hund etwa alle 30 echten Minuten (24.12.)
-- Strafen mild: „nur langsam verschlechtern und stärker verbessern“ (25.12.). Fehlt etwas, bleibt das Spiel spielbar (25.12.)
+- Werkzeug im Laden wenig und teuer (24.12.). Fundsachen vom Hund etwa alle 30 echten Minuten (24.12.). Strafen mild: „nur langsam verschlechtern und stärker verbessern“ (25.12.). Fehlt etwas, bleibt das Spiel spielbar (25.12.)
 - Kein Weg, der alles andere überflüssig macht: „sonst kann man ja nur bei weizen bleiben“ (25.12.)
 - Höchstens ein bis zwei Baustellen gleichzeitig (27.12., Bastians Vorschlag). Im Umbau stellt ein Gebäude nichts her (22.12.)
 
@@ -196,21 +196,18 @@ Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 - Lieber getrennte Gebäude als eines für alles: „immer trennen in verschiedenen Gebäuden“ (27.12.)
 - Brot und Kuchen brauchen Mehl, nicht Weizen: „wieso wieder drei weizen und kein mehl????“ (27.12.)
 - Jedes Gebäude hat das ganze Jahr einen Sinn: „Was macht man mit dem Gebäude ausserhalb des Sommers“ (25.12.)
-- Nicht jeder Fisch in jedes Gericht: „keine fischsuppe mit aal“ (25.12.)
 - Feldfrüchte haben ihre Jahreszeit und gehen danach ein, mit Ankündigung (25.12.). Aufträge fragen vor allem nach dem, was gerade wächst, ab und zu nach anderem (25.12.)
 - Tierfutter nach dem, was die Tiere wirklich fressen (24.12.)
-- Echtheit nachschlagen, bevor man es behauptet: „Ist das echt so das man mais als köder benutzt?“ (25.12.)
+- Nicht jeder Fisch in jedes Gericht: „keine fischsuppe mit aal“ (25.12.). Echtheit nachschlagen, bevor man es behauptet: „Ist das echt so das man mais als köder benutzt?“ (25.12.)
 - Jede Ware hat einen Zweck: „Das item braucht noch funktionen“ (25.12.). Offen bei Schilf und Enteneiern
 
 # Teil C: Berichte und Fassungen
 ## 12. Berichte (rund 150)
 - Jeder Punkt ist für sich verständlich: wer, was, wo. „bei so Sachen kontext geben, das versteht man sonst nicht“ (26.12.). „Check ich nicht“ heißt: neu erklären, nicht abhaken
 - Bild direkt daneben, groß genug und zum Vergrößern: „Pack die Bilder direkt dazu“ (25.12.), „die sind teilweise etwas klein“ (26.12.). Bei Fehlern vorher und nachher (26.12.)
-- Immer eine eigene Empfehlung dazu, bei Entwürfen mehrere Richtungen: „Wieso steht die Empfehlung nicht hier bei?“ (25.12.)
-- Ganze Konzepte statt Stichworte, mit Nutzen, Stufen und wo es steht (26.12.)
+- Ganze Konzepte statt Stichworte, mit Nutzen, Stufen und wo es steht (26.12.). Immer eine eigene Empfehlung dazu, bei Entwürfen mehrere Richtungen: „Wieso steht die Empfehlung nicht hier bei?“ (25.12.)
 - Beantwortetes, Doppeltes und Veraltetes raus, Zusammengehöriges zusammen: „pack sie dazu oder lösch sie“ (25.12.). Unbeantwortetes und Verschobenes kommt wieder hinein, ohne alte Auswahl (25.12.)
-- Dorf, Feste, Bürgermeister, Schmuck am Dorf: „hinten anstellen“ (25.12.). Erst Einführung und Grundgerüst
-- Am Ende: wie lange gedauert, wie groß das Spiel ist, wie viel dazukam (25.12.)
+- Dorf, Feste, Bürgermeister, Schmuck am Dorf: „hinten anstellen“ (25.12.). Erst Einführung und Grundgerüst. Am Ende: wie lange gedauert, wie groß das Spiel ist, wie viel dazukam (25.12.)
 - So sind Bastians Antworten zu lesen:
   - „Gut so“ mit „muss man ingame sehen“ ist nur vorläufig. Im Spiel noch einmal streng ansehen
   - „weiß ja nicht“, „bin ich mir noch unsicher“, „keine ahnung“: eher nein, anderer Vorschlag nötig
@@ -223,7 +220,7 @@ Oft der einzige Einwand gegen Ideen, die Bastian sonst gut findet.
 
 # Merklisten
 ## Nie wieder
-Schon einmal gemeldet, darf nicht zurückkommen: Heinz' Forke · Lenkrad ohne Hände · zweiter Mund bei Oma · Löcher in den Füßen · hängende Hundezungen · blaues Halsband · in Pfützen springen · Spitzhacke am Brunnen · Gebäude wächst langsam hoch · Blitz ins Feld · Heinz läuft durch Sachen oder wird ins Haus geschoben · fremde Figur im Bild · Tür offen vor dem Aufschließen · Augen zu beim Bauen · „das Tor klemmt“ · Heinz steht nach dem Läuten sofort neben einem · zwei Werkzeuge für einen Auftrag · Bäume und Sträucher ausbauen · Backen mit Weizen statt Mehl · Mühlrad in den Steinen · Abklatschen, bei dem die Hände ineinander stecken · Faust, die nichts hält · Topf ohne sichtbare Henkel in der Hand · Pfeil bleibt nach dem Auswählen · Zimmerleute kommen ungerufen oder gehen und kommen sofort wieder · Name, den niemand vorgestellt hat
+Schon einmal gemeldet, darf nicht zurückkommen: Heinz' Forke · Lenkrad ohne Hände · zweiter Mund bei Oma · Löcher in den Füßen · Heinz im Gerüst · hängende Hundezungen · blaues Halsband · in Pfützen springen · Spitzhacke am Brunnen · Gebäude wächst langsam hoch · Blitz ins Feld · Heinz läuft durch Sachen oder wird ins Haus geschoben · fremde Figur im Bild · Tür offen vor dem Aufschließen · Augen zu beim Bauen · „das Tor klemmt“ · Heinz steht nach dem Läuten sofort neben einem · zwei Werkzeuge für einen Auftrag · Bäume und Sträucher ausbauen · Backen mit Weizen statt Mehl · Mühlrad in den Steinen · Abklatschen, bei dem die Hände ineinander stecken · Faust, die nichts hält · Topf ohne sichtbare Henkel in der Hand · Pfeil bleibt nach dem Auswählen · Zimmerleute kommen ungerufen oder gehen und kommen sofort wieder · Name, den niemand vorgestellt hat · Günter · Reden mitten auf der Wiese · Hand am Kopf beim Winken · Arm, der wie gebrochen aussieht · steif nach vorn kippen beim Aufheben · Schlüssel durch die Wand · in der Tür schrumpfen
 
 ## Abgelehnt oder herausgenommen
 Opas Anruf am Sonntag · geliehenes Werkzeug · Heinz' Zettel für Opa · Heinz' Katze zu Besuch (bleibt auf seinem Hof) · Vertrauen in den Aufträgen · Trüffel und alter Stiefel als Hundefund · Hagelkörner sammeln · Buchweizen · Nussöl · Regenwürmer aus dem Beet · Schilfdecke fürs Feld · Sichtschutz aus Schilf · Milchkeller, Butterstube, Butterkate, Rahmstube, Meierei, Milchhof als Name · zweite Angelstelle · Teich ohne Aufgabe · gesprochene Stimmen im Intro · Punkte-Vorteile durch Deko
@@ -231,7 +228,6 @@ Opas Anruf am Sonntag · geliehenes Werkzeug · Heinz' Zettel für Opa · Heinz'
 ## Meinung geändert, das Neue gilt
 - Ausbau erst nach genug Benutzen: 24.12. zum Probieren, 25.12. nein, dafür Sterne
 - Schneemann: erst nur Teile aus dem Laden, seit 25.12. auch selbst rollen, mit Erklärung
-- Kiste zurückbringen: 25.12. erst „muss nicht sein“, in der nächsten Runde „Gut so“
 - Hausrezept backen: nicht im Backhaus, eher „in der eigenen Küche“ im Kotten (26.12.). Einmal gewählt ist gewählt, ein Wechsel gegen Diamanten vielleicht später (25.12.)
 - Ententeich: nicht als Kauf aus dem Laden, sondern der Teich auf dem neuen Land. Die Enten kauft man wie andere Tiere (27.12.)
 - Schlittschuhkinder: niedlich, aber „nur verschieben“ (27.12.)
@@ -241,6 +237,7 @@ Opas Anruf am Sonntag · geliehenes Werkzeug · Heinz' Zettel für Opa · Heinz'
 Animationen, in denen Leute wirklich etwas tun, zum Beispiel ausreißen, backen, ernten · kleine Details, die man erst beim Hinsehen entdeckt: Spuren und Atemwolken im Schnee, Licht nach Tagesablauf, der verlorene Apfel · Sachen, die in die Leiste fliegen · Hunde, Tiere mit eigenem Verhalten, der belebte Wald · Schmuck nach Jahreszeit · Eigenheiten der Nachbarn und Tage, an denen zwei etwas zusammen machen · Selbermachen mit Ergebnis: Hausrezept, Schneemann · Sammeln mit Medaille und Buch · Zeigen mit Pfeil und kurzem Heranzoomen · Heinz' trockener Humor · Nachbarschaft und Zusammenhalt · Blick auf den ganzen Hof · Hay Day als Vorbild für die Spielweise, aber mit eigenem Aussehen · versteckte Überraschungen wie der Bus um Punkt sechs · die Scheune wird Stück für Stück ausgetauscht, „gerne generell so beibehalten“ (27.12.) · der Rundgang durchs Geisterholz (27.12.) · das gemeinsame Essen am Feuer, „bis auf die hände“ (27.12.)
 
 ## Das stört Bastian nicht
+- Zur Einführung (95) insgesamt: „sieht aufjedenfall schon ganz gut aus“, das Bauen am Kotten „sonst sieht es gut aus“ (27.12.)
 - Moos auf Dächern, Steine im Bach (abgenommen 23.12.)
 - Zimmerleute, die am Gerüst weiterhämmern (abgenommen 23.12.)
 - Das „Plopp“ bei weiten Wegen, aber erst nach der Einführung und nur bei der eigenen Figur (26.12.)
