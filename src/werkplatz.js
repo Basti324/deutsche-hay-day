@@ -51,6 +51,8 @@ const WPLATZ=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl(
  const verbaut=()=>{const q=SS[0];return!!q&&GAME.objects().some(o=>o.id!==q.id&&(o.area||'hof')===q.area&&o.x+(o.w||1)/2>q.x+FELD[0]+.4&&o.x-(o.w||1)/2<q.x+FELD[1]-.4&&o.z+(o.d||1)/2>q.z+FELD[2]+.4&&o.z-(o.d||1)/2<q.z+FELD[3]-.4)};
  // Gewitter: Alles bleibt liegen, bis die beiden im Trockenen sind
  const ruhe=()=>{const q=SS[0];if(q&&!q.ruht){q.ruht=1;q.ph='arbeit';q.t=0;q.k=Math.min(2,q.k);q.n=q.ab=q.hoch=q.quer=q.bz=q.leer=0;q.wo={}}};
+ // Mitten beim Tragen lässt Benno nicht los: erst wenn beide wieder an ihrem Platz stehen, geht er an die zweite Baustelle
+ const mitten=dt=>{const q=SS[0];if(!q||!q.an||!q.benno||q.ph==='arbeit'||q.ph==='roll'){if(q)q.wart=0;return false}q.wart=(q.wart||0)+dt;return q.wart<45};
  // Benno geht an die zweite Baustelle: Kalle macht allein weiter
  const allein=()=>{const q=SS[0];if(!q)return;q.benno=0;if(q.ph!=='arbeit'&&q.ph!=='roll'&&q.an){for(const z of[0,HINTEN])CHARS.staub(q.x,q.z+z,.5,10,'saege',.6);q.k=Math.min(2,q.k);q.leer=0;q.ph='arbeit';q.t=0;q.n=0;q.ab=0;q.hoch=q.quer=q.bz=0;q.wo={}}};
  // Ablauf. Kalles Uhr führt, Benno richtet sich danach
@@ -127,4 +129,4 @@ const WPLATZ=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl(
  const SATZ=[['Hömma, nich so nah anne Säge!','Dat wird wat, wart ma ab.','Vier Nägel, und dat hält hundert Jahre.','Der Benno sägt, und ich pass auf.'],['Moment, ich bin gleich durch.','Riecht gut, so frisches Holz.','Kalle redet, ich säge.','Dat passt auf den Millimeter.']];
  const tipp=i=>{const q=SS[0]||SS[1];if(!q)return;const n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*4)-1)+1)%4;return GAME.nachbarSagt(i?'geselle':'zimmerer',SATZ[i][n])};
  const nagel=c=>{const N=[.2,.15,.1,.05];let y=N[0];const s=[.42,.9,1.38];for(let i=0;i<3;i++)y=mix(y,N[i+1],st(s[i]-.005,s[i]+.03,c));return y};
- return{suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>!!(GAME.admin||GAME.probe)&&o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();
+ return{suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,mitten,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>!!(GAME.admin||GAME.probe)&&o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();

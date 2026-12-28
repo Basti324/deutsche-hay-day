@@ -16,6 +16,21 @@ Gelernt: …
 
 ## Runde 22 · Fassung (105), Schritt 5 aus A118 und Nachschau, Kopie s14 · 28.12.2026
 Vorher geschrieben, 15:10 UTC, noch kein Bild gesehen. Was Bastian wohl sagt: 1. Rosinen: Die Harke geht durch Trauben oder Hände, sieht noch nach Bug aus (55 %) 2. Beim Stampfen stecken Füße oder Wannenrand ineinander, der Hüpfer hinein sieht komisch aus (50 %) 3. Beim Übergang springt etwas oder taucht einfach auf, etwa die Flasche neben dem Eimer (50 %) 4. Während das Haus allein arbeitet, bewegt sich zu wenig (35 %) 5. Ententeich gefällt als Ruine, das Gerüst sieht verloren aus (35 %) 6. Hände greifen beim Flechten neben den Korb (40 %) 7. Weinstock im Winter zu kahl oder unklar, warum nichts wächst (25 %)
+Geprüft: Korbhaus und Kelterei Stufe 1 bis 3 in Sommer, Herbst (gedreht) und Winter, alle sechs Rezepte mit Abholen in dichten Bildern, Abbrechen, Karte während der Arbeit, Neuladen beim Arbeiten, Ausbau mit Ware darin. Ententeich als Ruine, Gerüst, Stufe 1 bis 3 in vier Jahreszeiten, alle vier Arbeiten. Weinstock Reife, Ernte, Winter. Nachschau Angeln, Wege, Brett, Hofküche und Molkerei.
+Urteil: noch nicht, wegen Teich und Stampfen.
+Meine Funde mit Vorhersage: 1. Teich: vier Arbeiten ohne Bewegung, Figur steht 2 bis 3 m daneben (A, 85 %) 2. Stampfen: aus Maische werden wieder ganze Trauben, dann Sprung (B, 60 %) 3. Wanne bleibt nach dem Abholen voll (B, 40 %) 4. Halbreife Trauben graubraun (B, 35 %) 5. Karte nennt bei Stufe 2 und 3 die doppelte Menge nicht (B, 30 %) 6. Pfanne wirft ohne Hand (C, 25 %)
+Vorhersagen vor dem ersten Bild: 2 und 3 ungefähr richtig (Stampfen, Sprung), 1, 4 und 6 nicht gesehen, 5 und 7 offen.
+Nicht geprüft: Ton, echtes Gerät, echte Bildrate, normaler Hof, Afro, Nacht, Frühling an Korbhaus und Kelterei, Aufträge mit den neuen Waren, Küken
+Gelernt: Bei jeder Arbeit zuerst von weit weg schauen, ob die Figur überhaupt an der Stelle steht. Die Ware kommt auch, wenn gar keine Bewegung läuft.
+Nachschau in s20 (108), 15:54 bis 15:59 UTC: vier Teicharbeiten am richtigen Platz und mit Bewegung, Maische bleibt Maische, Wanne nach dem Abholen leer, Trauben grün, rötlich, blau, Karte „6 → 2“, Gerüst weiter um das Entenhaus. Alles im Bild gesehen, kein Fehler im Spiel gemeldet.
+Werkplatz von Kalle und Benno (s17, s20): Konzept gut, kein Muss. Vorhersage: 1. „Warum legen die den Balken wieder zurück?“ (B, 60 %) 2. Bei Scheune und Hofschild steht etwas davor (B, 40 %) 3. Kalle antippen, keine Reaktion (C, 30 %) 4. Nachts Arbeit ohne Licht (C, 25 %). Nicht geprüft: Ställe, mitten hindurchlaufen, Heinz’ Hof nah, die Änderungen danach.
+Berichtsentwurf (b107) gegen das Spiel gelesen. Was Bastian wohl fragt: 1. „Wie lange dauert dann ein Winter?“ (Zeit im Spiel, 60 %) 2. „Ab welchem Level kommen die neuen Früchte?“ (55 %) 3. „Und wer noch kein Korbhaus hat?“ (Winter, 40 %)
+Gelernt: Ein Konzept immer mit den Regeln durchrechnen, die es schon gibt. Kraft, Tiere und Enteneier hängen an der Uhr im Spiel, das steht in keinem Entwurf.
+Letzte Nachschau Werkplatz in s21, 16:04 bis 16:08 UTC, an Futtermühle und Hofküche: Bündel anheben, zum Gerüst tragen, hineinschieben und zurückgehen sauber. Fund: Kommt mitten beim Tragen eine zweite Baustelle dazu, springt Kalle von einem Bild zum nächsten 1,7 m an die Säge zurück, das Bündel mit ihm (B, 25 %, selten). Bei Gewitter springt nur das Bündel zurück auf die Böcke (C, 15 %). Nicht geprüft: Antippen und Laterne in s21.
+Stand am Abend des 28.12.: Trefferquote weiter 0 ganz und 3 halb von etwa 15, Runden 20 bis 22 warten auf Bastian.
+Gelernt: Bei jeder Unterbrechung den Ort der Figur alle 50 ms mitschreiben. In Bildern mit einer halben Sekunde Abstand sieht ein Sprung wie Gehen aus.
+### Danach von Bastian
+(offen)
 
 ## Runde 21 · Fassung (101), Schritte 2 bis 4 aus A118, Kopie s3 · 28.12.2026
 Geprüft: Wege: alle 21 Paare mit Kreuz, T und Ecke (Sommer und Winter, Herbst teilweise angesehen), auf und neben dem alten Sandweg, ganzer Hofplatz mit Klinker und Holz, acht Gebäude auf Wegen, drei davon versetzt, Zaun, Feld, Teich, ein Feld breit, Neuladen, „Hof leeren“, Hofschild, Film Herbst und Winter. Angeln viermal von der Ruine bis zum ersten Fisch, einmal bis zum Fischbuch. Küche mit drei Mischungen, Schneiden und Kauen alle 110 ms.

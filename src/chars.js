@@ -1429,7 +1429,7 @@ function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().s
  if(ZL.chk<=0){ZL.chk=.25;if((!GS.an||(GAME.tut&&GAME.tut()||{}).schritt==='bleiben')&&!zlWartet())for(const X of ZL.L)if(X.da&&X.mode==='gast'&&ZL.L!==ZL.H){X.mode='winken';X.t=0;X.H.m.moving=false}   // ausgeredet: winken und gehen
   if(ZL.id&&WPLATZ.da()&&!GS.an&&WPLATZ.verbaut()){WPLATZ.aus();ZL.id=null;for(const X of ZL.L)if(X.da&&!X.eigen){X.mode='gast';X.t=0;X.H.m.moving=false}}
   const L=WORLD.geruestDa?WORLD.geruestDa():[],area=AV.H.m.area,be=BN&&BN.eigen?BN.eigen.id:null,o=L.find(q=>q.id===ZL.id)||L.find(q=>q.id!==be&&(q.area||'hof')===area&&!(GS.an&&heinzBaut(q)));if(be&&!GEWITTER.flucht()&&!L.some(q=>q.id===be))bennoFertig(BN);if(GEWITTER.flucht()){if(ZL.L.some(X=>X.da&&X.mode!=='flucht'&&X.mode!=='winken'))zlFlucht()}else if(ZL.id&&(!o||o.id!==ZL.id))zlEnde();else if(o&&!ZL.id&&!GS.an&&!ZL.L.some(X=>X.da&&!X.eigen&&X.mode!=='gast'&&X.mode!=='heim'))try{zlStart(o)}catch(e){console.error(e)}
-  else if(BN&&ZL.id&&!BN.eigen&&!GS.an&&(!BN.da||BN.mode==='arbeit')&&ZL.zeit>.5){const q=L.find(q=>q.id!==ZL.id&&(q.area||'hof')===area);if(q)try{bennoAllein(BN,q)}catch(e){console.error(e)}}}
+  else if(BN&&ZL.id&&!BN.eigen&&!GS.an&&(!BN.da||BN.mode==='arbeit')&&ZL.zeit>.5){const q=L.find(q=>q.id!==ZL.id&&(q.area||'hof')===area);if(q&&!(BN.da&&BN.mode==='arbeit'&&WPLATZ.mitten(dt)))try{bennoAllein(BN,q)}catch(e){console.error(e)}}}
  bauWarten(dt,BN);
  for(const X of ZL.L){if(!X.da)continue;const H=X.H,m=H.m,Z=X===ZL.L[0]||!!X.eigen,B=X.eigen||ZL;let mitBr=0;X.t+=dt;const auf=X.mode==='winken'&&X.rein?1-sst(1.7,2.05,X.t):(X.mode==='arbeit'||X.mode==='kommt')&&X.da<2?sst(0,.32,X.t):1;if(X.t>.4&&(X.mode==='arbeit'||X.mode==='kommt'))X.da=2;
   H.act=null;
