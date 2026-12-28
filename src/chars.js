@@ -186,7 +186,7 @@ const LOOKS={
  fischer:{cell:24,skin:'#e9b48c',hat:['schlapp','#e9b62c'],hair:['sides','#c9c4bb'],top:['coatTop','#e9b62c'],skirt:['coat','#e9b62c'],legs:'#3f4a3a',shoes:'#2f5f46',beard:'#c9c4bb',
   face:{brow:'#a8a298',bw:.08,old:1,ca:.75}},
  // Die beiden Zimmerleute aus dem Dorf in ihrer Kluft
- zimmerer:{cell:18,skin:'#eab890',hat:['schlapp','#3a3632'],hair:['sides','#8a4a24'],top:['shirt','#f4f0e6'],vest:'#2b2a2c',legs:'#2b2a2c',shoes:'#3a2a20',beard:'#8a4a24',schal:'#c03a34',
+ zimmerer:{cell:18,skin:'#eab890',hat:['schlapp','#3a3632'],hair:['sides','#8a4a24'],top:['shirt','#f4f0e6'],vest:'#2b2a2c',legs:'#2b2a2c',shoes:'#3a2a20',beard:'#8a4a24',backe:1,schal:'#c03a34',
   face:{brow:'#7a3e1c',bw:.07,ca:.75}},
  geselle:{cell:19,skin:SK,hat:['schlapp','#5a4632'],hair:['short','#3a2a1e'],top:['shirt','#f4f0e6'],rolled:1,vest:'#4a3a2c',legs:'#3a342e',shoes:'#3a2a20',schal:'#2f6a9a',
   face:{brow:'#33241a',ca:.7}},
@@ -258,7 +258,7 @@ function hairParts(P,L,hy,hb){const R=HR,st=L.hair?L.hair[0]:'none',c=L.hair?L.h
   for(const[x,y,z,rz,s]of[[-.36,.5,.8,.45,1.25],[.0,.56,.83,-.08,1.35],[.36,.49,.8,-.5,1.15]])P.add(SPH(R*.2*s,x*R*HSX,hy+y*R,z*R,1,.58,.62,14,10,-.35,0,rz),c,hb);
   for(const s of[-1,1])P.add(SPH(R*.16,s*R*.95*HSX,hy+.06*R,.08*R,.6,1.3,.9,10,8),c,hb);
   P.add(SPH(R*.7,0,hy-.12*R,-.5*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.14,0,hy+1.05*R,-.15*R,.8,1.3,.8,8,6,-.7,0,0),c,hb)}
- else if(st==='sides'){for(const s of[-1,1])P.add(SPH(R*.24,s*R*.9*HSX,hy+.02*R,-.2*R,.7,1.1,1.25,10,8),c,hb);P.add(SPH(R*.68,0,hy-.12*R,-.5*R,1.05,.72,.72,14,10),c,hb)}
+ else if(st==='sides'){for(const s of[-1,1])P.add(SPH(R*.24,s*R*.9*HSX,hy+.02*R,-.2*R,.7,1.1,1.25,10,8),c,hb);const g=new THREE.SphereGeometry(R*1.05,24,10),q=g.attributes.position,n=g.attributes.normal;for(let i=0;i<q.count;i++){const u=(i%25)/24,v=Math.floor(i/25)/10,f=PI*(1.05+.9*u),t=PI*(.27+v*(.25+.125*Math.pow(Math.max(0,1-Math.pow(Math.abs(2*u-1),3)),.6))),x=-Math.cos(f)*Math.sin(t),y=Math.cos(t),z=Math.sin(f)*Math.sin(t);q.setXYZ(i,x*R*1.05,y*R*1.05,z*R*1.05);n.setXYZ(i,x,y,z)}P.add(xf(g,0,hy,0,0,0,0,HSX,HSY,1),c,hb)}   // Haarkranz von Ohr zu Ohr, vorher schauten hinten nur Splitter heraus
  else if(st==='bun'){cap(PI*.5,-.28,1.07,c);P.add(SPH(R*.34,-.2*R*HSX,hy+.36*R,.83*R,1.5,.42,.5,12,8,-.5,0,.35),c,hb);
   P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.3,0,hy+.12*R,-1.0*R,1,1,1,12,10),c,hb)}
  else if(st==='dutt'){cap(PI*.5,-.3,1.06,c);P.add(SPH(R*.36,.22*R,hy+.5*R,.8*R,1.35,.42,.5,12,8,-.5,0,-.4),c,hb);P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.4,0,hy+1.2*R,-.3*R,1,.88,1,14,10),c,hb);P.add(TOR(R*.24,R*.06,0,hy+.98*R,-.25*R,PI/2-.2,0,0,TAU,14,6),c,hb,{k:.8})}
@@ -291,6 +291,9 @@ function headParts(P,L,bi){const hy=NECK+HR*.93,hb=bi.head,fc={cell:L.cell,x:0,y
  P.add(SPH(HR*(L.noseR||.075),0,hy-.17*HR,HR*.975,1,.85,.8,10,8),L.noseC||L.skin,hb,{k:.97});
  if(L.mous)for(const s of[-1,1])P.add(SPH(HR*.2,s*.13*HR*HSX,hy-.31*HR,.92*HR,1,.45,.52,10,8,0,0,-s*.3),L.mous,hb);
  if(L.beard){P.add(SPH(HR*.5,0,hy-.52*HR,.48*HR,1.1,.82,.86,14,10),L.beard,hb);for(const s of[-1,1])P.add(SPH(HR*.17,s*.12*HR,hy-.3*HR,.93*HR,1,.45,.5,8,6,0,0,-s*.25),L.beard,hb)}
+ // Koteletten: der Bart wächst bis an die Haare vor dem Ohr, sonst klafft von der Seite Haut dazwischen (Jarvis, 28.12.2026: Kalle)
+ if(L.backe)for(const s of[-1,1]){const A=[];for(let i=0;i<7;i++){const t=i/6,x=.95-.52*t*t-.02*t,y=.04-.64*t,z=.08+.62*t,q=.9/Math.hypot(x,y,z);A.push(new THREE.Vector3(s*x*q*HR*HSX,hy+y*q*HR,z*q*HR))}
+  const n=18,g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(A),n,HR*.2,12),p=g.attributes.position,c=new THREE.CatmullRomCurve3(A);for(let i=0;i<=n;i++){const m=c.getPointAt(i/n),k=.72+.5*i/n;for(let j=0;j<=12;j++){const o=i*13+j;p.setXYZ(o,m.x+(p.getX(o)-m.x)*k,m.y+(p.getY(o)-m.y)*k,m.z+(p.getZ(o)-m.z)*k)}}P.add(g,L.beard,hb)}
  hairParts(P,L,hy,hb)}
 function basketParts(P,b,x,y,z,big=1,leer){const B=big;
  P.add(TOR(.13*B,.016,x,y-.13*B,z,0,PI/2,0,PI,14,6),'#a8743a',b);

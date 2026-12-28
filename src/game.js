@@ -450,7 +450,7 @@ const GAME=(()=>{
  const WARTE={},wartetBau=id=>!!WARTE[id],bauWarte=o=>{try{if(typeof CHARS!=='undefined'&&CHARS.bautGleich&&CHARS.bautGleich(o))WARTE[o.id]=Date.now()}catch(e){}return!!WARTE[o.id]};
  function bauLos(id){if(!WARTE[id])return;const ms=WARTE[id];delete WARTE[id];const s=S&&S.obj[id],o=OBJ[id];if(!s||!o)return;if(s.up&&ADMIN)ADM_UP[id]+=Date.now()-ms;refresh(id,false);if(typeof WORLD!=='undefined'&&WORLD.bauLos)WORLD.bauLos(id);emit('baulos',{id});markDirty()}
  function warteTakt(t){for(const id in WARTE){const s=S.obj[id];if(!s||!s.up&&s.st!=='bau'){delete WARTE[id];continue}const a=s.up?'ub':'bs',b=s.up?'ue':'be',d=t-s[a];if(d>0){s[a]+=d;s[b]+=d}if(d>2e4||Date.now()-WARTE[id]>45e3)bauLos(id)}}
- const kommenBau=(o,z)=>`${title(o)}: Kalle und Benno sind unterwegs. Der Bau dauert ${fmt(z)}.`;
+ const kommenBau=(o,z)=>`${title(o)}: Kalle und Benno übernehmen den Bau. Er dauert ${fmt(z)}.`;
  function repairStart(o){const R=REP(o),s=S.obj[o.id],t=now();s.st='bau';s.bs=t;s.be=t+R.time*1000;const wa=bauWarte(o);syncState(o);count('reparatur',1);
   if(!(S.tut&&!ADMIN&&o.id==='haus'))toast(wa?kommenBau(o,R.time):`${title(o)}: Die Reparatur läuft – fertig in ${fmt(R.time)}.`);refresh(o.id,false);markDirty();save()}
  let sofort=null;const bauFertig=id=>{const s=S&&S.obj[id];if(!s||s.st!=='bau')return;sofort=id;s.be=now()-1;try{repairTick(now())}finally{sofort=null}};   // der Film „Zusammen bauen“ macht den Kotten fertig

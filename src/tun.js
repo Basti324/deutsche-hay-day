@@ -534,7 +534,7 @@ const TUN=(()=>{
  function bfStart(j){const S=BF,m=I.AV.H.m,dx=S.M[0]-m.x,dz=S.M[1]-m.z,d=Math.hypot(dx,dz);if(d<(S.art==='backen'?1.4:1.1)||d>2.15||Math.abs(wi(Math.atan2(dx,dz)-S.B.yb))>.75){bfAus();return true}
   S.x=m.x;S.z=m.z;S.D=Math.sqrt(Math.max(.5,d*d-.0729));S.yb=Math.atan2(dx,dz)+Math.asin(.27/d);const k=kam(),ky=Math.atan2(k[0],k[1]);S.by=ky+(wi(S.yb-ky)<0?-1:1)*.95;
   S.q=-Math.cos(S.by)*k[0]+Math.sin(S.by)*k[1]<0?-1:1;S.y0=S.art==='backen'?S.by:S.yb;S.sek=j.sec=S.art==='backen'?4.7:4.2;j.anim='tun';S.phase='arbeit';S.t=0;S.da=0;K.wach(80);return true}
- function bfAus(){const S=BF;if(!S)return;BF=null;OF.t=0;for(const k in RQ)if(RQ[k].isMesh&&(k==='schuessel0'||k.startsWith('teig')||k==='loeffel0'||RQ[k].back))RQ[k].visible=false;
+ function bfAus(){const S=BF;if(!S)return;BF=null;OF.t=0;if(S.phase==='arbeit'&&!S.j.cancel&&S.t>(S.art==='backen'?3.3:.78))OF.hl={k:S.art==='backen'?'backen':'holen',r:S.r,bis:uhr+2.5};for(const k in RQ)if(RQ[k].isMesh&&(k==='schuessel0'||k.startsWith('teig')||k==='loeffel0'||RQ[k].back))RQ[k].visible=false;
   if(S.art==='holen'&&S.phase==='arbeit'&&S.trag)BK={S,g:1};else weg_('korb');K.wach(200)}
  // Punkt r nach rechts und f nach vorn, von der Figur aus in Blickrichtung y
  const vf=(S,y,r,f)=>[S.x-Math.cos(y)*r+Math.sin(y)*f,S.z+Math.sin(y)*r+Math.cos(y)*f];
@@ -587,11 +587,13 @@ const TUN=(()=>{
  const bkPlatz=(S,k,i)=>korbOrt(k,S.n<2?0:(i?1:-1)*.07,S.F[0]==='laib'||S.F[0]==='stuten'?.16+(i?0:.05):.21,S.n<2?0:(i?1:-1)*.06);
  function bkKorb(S,g){const k=rq('korb'),f=bkForm(S.r,1);for(let i=0;i<S.n;i++){const p=bkPlatz(S,k,i);ware(f,i,p[0],p[1],p[2],k.rotation.y-.5+(S.F[1]>1?0:0),0,0,S.F[2]*.82*g)}}
  // Was im Ofen liegt, und der Schieber an der Wand
+ // Zwischen dem Ende der Bewegung und dem Verbuchen bleibt alles, wie die Figur es hinterlassen hat: Sonst lag das abgeholte Brot kurz wieder im Ofen, und der Teig war kurz weg (Jarvis, 28.12.2026)
+ const ofenHalt=v=>{const h=OF.hl;if(!h||!v)return null;if(uhr>h.bis||(h.k==='backen'?v.busy||v.ready:!v.ready)){OF.hl=null;return null}return h};
  function ofenBild(dt){if((OF.t-=dt)<=0){OF.t=.4;const o=GAME.objects().find(q=>q.type==='ofen');OF.o=o&&(!o.state||o.state==='ok')?o:null;OF.v=OF.o?GAME.view(o.id)||{}:null;OF.B=OF.o?ofenRahmen(o):null}
   const o=OF.o,hof=WORLD.area==='hof'&&!(typeof UI!=='undefined'&&UI.state&&(UI.state.placing||UI.state.edit)),ar=BF&&BF.phase==='arbeit',v=OF.v;
   if(!o||!hof){if(OF.an){OF.an=0;for(const k in RQ)if(RQ[k].ofen)RQ[k].visible=false}return}OF.an=1;
   if(!(ar&&BF.sch)){const p=OF.B.P(-2.02,1.86),m=stell('schieber',0,p[0],1.72,p[1],OF.B.a,-(PI/2+.1),0,1);m.ofen=1}
-  const r=!ar&&(v.busy||v.ready)?v.recipe:null,fo=r?bkForm(r,v.ready?1:v.progress||0):'',n=r?bkZahl(r,o):0;
+  const hl=ar?null:ofenHalt(v),r=hl?hl.k==='backen'?hl.r:null:!ar&&(v.busy||v.ready)?v.recipe:null,fo=r?bkForm(r,hl?0:v.ready?1:v.progress||0):'',n=r?bkZahl(r,o):0;
   if(OF.f!==fo+n){for(const k in RQ)if(RQ[k].ofen&&k!=='schieber0')RQ[k].visible=false;OF.f=fo+n}
   if(r){const S={yb:OF.B.yb,n,F:BKR[r]||BKR.brot},M=OF.B.P(MUND[0],v.ready?BANK:MUND[1]);for(let i=0;i<n;i++){const a=aufS(S,M,i,.85),m=stell(fo,'o'+i,a[0],a[1],a[2],ladeRy(S),0,0,S.F[2]);m.ofen=1}
    if(v.ready&&(OF.d-=dt)<=0){OF.d=.28;I.kruemel(M[0]+rr(-.2,.2),1.02,M[1]+.08,rr(-.05,.05),rr(.4,.65),rr(-.05,.05),rr(.08,.13),F.rauch,1.5,1)}}}

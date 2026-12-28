@@ -11,6 +11,7 @@ Zuerst `FAHRPLAN.md` lesen: Reihenfolge, Abnahmen, Stand. Die Dateien `REPORT_*.
 - **Keine Fragen zum iPad** (Wunsch vom 23.12.2026): nicht nach Tempo oder Tests auf dem iPad fragen und nicht daran erinnern. Bastian meldet sich von allein, wenn etwas ruckelt.
 - Fertiges immer mit Bildern zeigen. Er testet selbst, keine großen Prüfrunden mit mehreren Agenten.
 - Bei jeder Version: aktuelle Größe und wie viel seit dem letzten Update dazugekommen ist (Größenverlauf im Fahrplan ergänzen).
+- Bei jedem Abschluss, wenn alles fertig ist, immer dazu (Bastian, 28.12.2026): Stand und Entwicklung von Jarvis (wo er steht, was er seit dem letzten Mal gelernt hat, Trefferquote), Dateigröße vorher und nachher, Startuhrzeit, Enduhrzeit und gebrauchte Zeit. Die Startzeit ist der Moment, in dem Bastians Nachricht kam, in deutscher Zeit.
 - Zu jedem neuen Gebäude gehört das Baugerüst von Anfang an dazu: für den Neubau und für jeden Ausbau mitentwerfen, an die nächste Stufe anpassen, im gleichen Holzstil, und zusammen mit den Stufen als Bild zeigen.
 - Alles Neue gleich für alle vier Jahreszeiten bauen. Jahreszeiten folgen den echten Monaten, Start am 1. März.
 - **Erst Testhof, dann normale Version** (Wunsch vom 23.12.2026): Neues kommt zuerst nur in den Testhof. Erst wenn Bastian es abnimmt, kommt es in die normale Version, und zwar vollständig (Übernahme-Liste im Fahrplan abarbeiten), und das Veraltete wird dabei gelöscht.

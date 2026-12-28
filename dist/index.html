@@ -4864,7 +4864,8 @@ diffuseColor.rgb*=col;`);
   while(x<b-1e-6){let s=Math.abs(x-mid)<mr?ms:cs;for(const[f0,f1]of fine){if(x>=f0-1e-6&&x<f1-1e-6)s=fs;else if(f0>x&&f0<x+s)s=f0-x}x=Math.min(b,x+s);out.push(x)}return out}
  function buildGround(a){const[cx,cz]=areaC(a),D=A[a];let xs,zs;
   if(a==='hof'){xs=axis(cx-460,cx+460,WILD?[[-48,56]]:[[-48,-35],[-34,-18]],.5,cx,70,3,14);zs=axis(cz-440,cz+440,WILD?[[-30,36]]:[[-150,70]],WILD?.6:1.6,cz,60,3,14)}
-  else{const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
+  /* Am Wehr sieht man das Ufer von ganz nah: dort ist der Boden feiner unterteilt, damit die Wasserkante rund läuft */if(a==='hof'&&BR.wehr!=null){const n=[];for(let i=0;i<zs.length;i++){n.push(zs[i]);const d=(zs[i+1]||0)-zs[i],k=Math.ceil(d/.32);if(i+1<zs.length&&zs[i]>BR.wehr-7&&zs[i+1]<BR.wehr+6)for(let q=1;q<k;q++)n.push(zs[i]+d*q/k)}zs=n}
+  if(a!=='hof'){const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
   const nx=xs.length,nzz=zs.length,pos=new Float32Array(nx*nzz*3),uv=new Float32Array(nx*nzz*2),M=MS(a),x0=cx-M/2,z0=cz-M/2;
   for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=xs[i],z=zs[j];pos[k*3]=x;pos[k*3+1]=hoehe(a,x,z)-depth(a,x,z);pos[k*3+2]=z;uv[k*2]=(x-x0)/M;uv[k*2+1]=1-(z-z0)/M}
   const idx=[];for(let j=0;j<nzz-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i;idx.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
@@ -4922,10 +4923,11 @@ diffuseColor.rgb*=col;`);
  function buildBrook(){const D=A.hof,hw=BR.w/2+.75,shore=BR.w/2+.54,N=BR.N,cols=7,pos=[],aw=[],as=[],idx=[];
   // Am Wehr staut sich der Bach: davor steht er wie immer, dahinter 17 cm tiefer, und nach ein paar Metern läuft das wieder aus. Die Stufe selbst steckt hinter den Bohlen
   const Wz=BR.wehr,tief=z=>Wz==null||z<Wz?0:.17*sst(Wz-.02,Wz+.12,z)*(1-sst(Wz+4,Wz+13,z)),RE=[];for(let i=0;i<=N;i+=2)RE.push(i);if(Wz!=null){const k=RE.findIndex(i=>BR.z[i]>Wz);if(k>0){const a=RE[k-1],b=RE[k],bei=z=>a+(b-a)*(z-BR.z[a])/(BR.z[b]-BR.z[a]);RE.splice(k,0,...[Wz-.03,Wz+.13].filter(z=>z>BR.z[a]+.01&&z<BR.z[b]-.01).map(bei))}}
+  const ruhig=z=>Wz==null?1:1-.13*sst(Wz-9,Wz-4,z)*(1-sst(Wz+2,Wz+6,z));   // gestautes Wasser: schmaler Schaumrand
   const wert=(A,i)=>{const e=Math.floor(i),t=i-e;return t?A[e]*(1-t)+A[e+1]*t:A[e]};
   for(const ir of RE){const i=Math.floor(ir),x=wert(BR.x,ir),z=wert(BR.z,ir),fi=wert(BR.f,ir),i2=Math.min(N,i+1),i1=Math.max(0,i-1),tx=BR.x[i2]-BR.x[i1],tz=BR.z[i2]-BR.z[i1],tl=Math.hypot(tx,tz),nx=-tz/tl,nzz=tx/tl;
    let rap=0;for(const fr of BR.rap)rap=Math.max(rap,Math.exp(-Math.pow((fi-fr-.3)/1.9,2)));
-   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04-tief(z),z+nzz*u);aw.push(Math.abs(u)/shore,fi,u,rap);as.push(1+rap*.8)}}
+   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04-tief(z),z+nzz*u);aw.push(Math.abs(u)/shore*ruhig(z),fi,u,rap);as.push(1+rap*.8)}}
   const NR=RE.length-1;for(let i=0;i<NR;i++)for(let k=0;k<cols-1;k++){const q=i*cols+k;idx.push(q,q+1,q+cols,q+1,q+cols+1,q+cols)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(aw,4));
   g.setAttribute('aS',new THREE.Float32BufferAttribute(as,1));g.setIndex(idx);const m=new THREE.Mesh(g,W.mats.water);m.name='bach';D.grp.add(m);
@@ -7886,6 +7888,8 @@ const WEGE=(()=>{
  // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen
  const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
  function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&!sandNeben(x,z))W1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
+  // Der alte Hofweg ist etwas breiter als seine Felder: Neben festem Belag bliebe sonst ein Grasstreifen mit Sandflecken dahinter liegen (Bastian, 28.12.2026). Direkt neben offenem Sand bleibt alles, wie es ist
+  const R1=new Map();for(const[x,z]of W1)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
   g.globalCompositeOperation='source-over';for(const[x,z]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,.42-i*.1)}
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1)}
@@ -10046,7 +10050,7 @@ const LOOKS={
  fischer:{cell:24,skin:'#e9b48c',hat:['schlapp','#e9b62c'],hair:['sides','#c9c4bb'],top:['coatTop','#e9b62c'],skirt:['coat','#e9b62c'],legs:'#3f4a3a',shoes:'#2f5f46',beard:'#c9c4bb',
   face:{brow:'#a8a298',bw:.08,old:1,ca:.75}},
  // Die beiden Zimmerleute aus dem Dorf in ihrer Kluft
- zimmerer:{cell:18,skin:'#eab890',hat:['schlapp','#3a3632'],hair:['sides','#8a4a24'],top:['shirt','#f4f0e6'],vest:'#2b2a2c',legs:'#2b2a2c',shoes:'#3a2a20',beard:'#8a4a24',schal:'#c03a34',
+ zimmerer:{cell:18,skin:'#eab890',hat:['schlapp','#3a3632'],hair:['sides','#8a4a24'],top:['shirt','#f4f0e6'],vest:'#2b2a2c',legs:'#2b2a2c',shoes:'#3a2a20',beard:'#8a4a24',backe:1,schal:'#c03a34',
   face:{brow:'#7a3e1c',bw:.07,ca:.75}},
  geselle:{cell:19,skin:SK,hat:['schlapp','#5a4632'],hair:['short','#3a2a1e'],top:['shirt','#f4f0e6'],rolled:1,vest:'#4a3a2c',legs:'#3a342e',shoes:'#3a2a20',schal:'#2f6a9a',
   face:{brow:'#33241a',ca:.7}},
@@ -10118,7 +10122,7 @@ function hairParts(P,L,hy,hb){const R=HR,st=L.hair?L.hair[0]:'none',c=L.hair?L.h
   for(const[x,y,z,rz,s]of[[-.36,.5,.8,.45,1.25],[.0,.56,.83,-.08,1.35],[.36,.49,.8,-.5,1.15]])P.add(SPH(R*.2*s,x*R*HSX,hy+y*R,z*R,1,.58,.62,14,10,-.35,0,rz),c,hb);
   for(const s of[-1,1])P.add(SPH(R*.16,s*R*.95*HSX,hy+.06*R,.08*R,.6,1.3,.9,10,8),c,hb);
   P.add(SPH(R*.7,0,hy-.12*R,-.5*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.14,0,hy+1.05*R,-.15*R,.8,1.3,.8,8,6,-.7,0,0),c,hb)}
- else if(st==='sides'){for(const s of[-1,1])P.add(SPH(R*.24,s*R*.9*HSX,hy+.02*R,-.2*R,.7,1.1,1.25,10,8),c,hb);P.add(SPH(R*.68,0,hy-.12*R,-.5*R,1.05,.72,.72,14,10),c,hb)}
+ else if(st==='sides'){for(const s of[-1,1])P.add(SPH(R*.24,s*R*.9*HSX,hy+.02*R,-.2*R,.7,1.1,1.25,10,8),c,hb);const g=new THREE.SphereGeometry(R*1.05,24,10),q=g.attributes.position,n=g.attributes.normal;for(let i=0;i<q.count;i++){const u=(i%25)/24,v=Math.floor(i/25)/10,f=PI*(1.05+.9*u),t=PI*(.27+v*(.25+.125*Math.pow(Math.max(0,1-Math.pow(Math.abs(2*u-1),3)),.6))),x=-Math.cos(f)*Math.sin(t),y=Math.cos(t),z=Math.sin(f)*Math.sin(t);q.setXYZ(i,x*R*1.05,y*R*1.05,z*R*1.05);n.setXYZ(i,x,y,z)}P.add(xf(g,0,hy,0,0,0,0,HSX,HSY,1),c,hb)}   // Haarkranz von Ohr zu Ohr, vorher schauten hinten nur Splitter heraus
  else if(st==='bun'){cap(PI*.5,-.28,1.07,c);P.add(SPH(R*.34,-.2*R*HSX,hy+.36*R,.83*R,1.5,.42,.5,12,8,-.5,0,.35),c,hb);
   P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.3,0,hy+.12*R,-1.0*R,1,1,1,12,10),c,hb)}
  else if(st==='dutt'){cap(PI*.5,-.3,1.06,c);P.add(SPH(R*.36,.22*R,hy+.5*R,.8*R,1.35,.42,.5,12,8,-.5,0,-.4),c,hb);P.add(SPH(R*.68,0,hy-.1*R,-.48*R,1.05,.8,.75,14,10),c,hb);P.add(SPH(R*.4,0,hy+1.2*R,-.3*R,1,.88,1,14,10),c,hb);P.add(TOR(R*.24,R*.06,0,hy+.98*R,-.25*R,PI/2-.2,0,0,TAU,14,6),c,hb,{k:.8})}
@@ -10151,6 +10155,9 @@ function headParts(P,L,bi){const hy=NECK+HR*.93,hb=bi.head,fc={cell:L.cell,x:0,y
  P.add(SPH(HR*(L.noseR||.075),0,hy-.17*HR,HR*.975,1,.85,.8,10,8),L.noseC||L.skin,hb,{k:.97});
  if(L.mous)for(const s of[-1,1])P.add(SPH(HR*.2,s*.13*HR*HSX,hy-.31*HR,.92*HR,1,.45,.52,10,8,0,0,-s*.3),L.mous,hb);
  if(L.beard){P.add(SPH(HR*.5,0,hy-.52*HR,.48*HR,1.1,.82,.86,14,10),L.beard,hb);for(const s of[-1,1])P.add(SPH(HR*.17,s*.12*HR,hy-.3*HR,.93*HR,1,.45,.5,8,6,0,0,-s*.25),L.beard,hb)}
+ // Koteletten: der Bart wächst bis an die Haare vor dem Ohr, sonst klafft von der Seite Haut dazwischen (Jarvis, 28.12.2026: Kalle)
+ if(L.backe)for(const s of[-1,1]){const A=[];for(let i=0;i<7;i++){const t=i/6,x=.95-.52*t*t-.02*t,y=.04-.64*t,z=.08+.62*t,q=.9/Math.hypot(x,y,z);A.push(new THREE.Vector3(s*x*q*HR*HSX,hy+y*q*HR,z*q*HR))}
+  const n=18,g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(A),n,HR*.2,12),p=g.attributes.position,c=new THREE.CatmullRomCurve3(A);for(let i=0;i<=n;i++){const m=c.getPointAt(i/n),k=.72+.5*i/n;for(let j=0;j<=12;j++){const o=i*13+j;p.setXYZ(o,m.x+(p.getX(o)-m.x)*k,m.y+(p.getY(o)-m.y)*k,m.z+(p.getZ(o)-m.z)*k)}}P.add(g,L.beard,hb)}
  hairParts(P,L,hy,hb)}
 function basketParts(P,b,x,y,z,big=1,leer){const B=big;
  P.add(TOR(.13*B,.016,x,y-.13*B,z,0,PI/2,0,PI,14,6),'#a8743a',b);
@@ -12284,7 +12291,7 @@ const TUN=(()=>{
  function bfStart(j){const S=BF,m=I.AV.H.m,dx=S.M[0]-m.x,dz=S.M[1]-m.z,d=Math.hypot(dx,dz);if(d<(S.art==='backen'?1.4:1.1)||d>2.15||Math.abs(wi(Math.atan2(dx,dz)-S.B.yb))>.75){bfAus();return true}
   S.x=m.x;S.z=m.z;S.D=Math.sqrt(Math.max(.5,d*d-.0729));S.yb=Math.atan2(dx,dz)+Math.asin(.27/d);const k=kam(),ky=Math.atan2(k[0],k[1]);S.by=ky+(wi(S.yb-ky)<0?-1:1)*.95;
   S.q=-Math.cos(S.by)*k[0]+Math.sin(S.by)*k[1]<0?-1:1;S.y0=S.art==='backen'?S.by:S.yb;S.sek=j.sec=S.art==='backen'?4.7:4.2;j.anim='tun';S.phase='arbeit';S.t=0;S.da=0;K.wach(80);return true}
- function bfAus(){const S=BF;if(!S)return;BF=null;OF.t=0;for(const k in RQ)if(RQ[k].isMesh&&(k==='schuessel0'||k.startsWith('teig')||k==='loeffel0'||RQ[k].back))RQ[k].visible=false;
+ function bfAus(){const S=BF;if(!S)return;BF=null;OF.t=0;if(S.phase==='arbeit'&&!S.j.cancel&&S.t>(S.art==='backen'?3.3:.78))OF.hl={k:S.art==='backen'?'backen':'holen',r:S.r,bis:uhr+2.5};for(const k in RQ)if(RQ[k].isMesh&&(k==='schuessel0'||k.startsWith('teig')||k==='loeffel0'||RQ[k].back))RQ[k].visible=false;
   if(S.art==='holen'&&S.phase==='arbeit'&&S.trag)BK={S,g:1};else weg_('korb');K.wach(200)}
  // Punkt r nach rechts und f nach vorn, von der Figur aus in Blickrichtung y
  const vf=(S,y,r,f)=>[S.x-Math.cos(y)*r+Math.sin(y)*f,S.z+Math.sin(y)*r+Math.cos(y)*f];
@@ -12337,11 +12344,13 @@ const TUN=(()=>{
  const bkPlatz=(S,k,i)=>korbOrt(k,S.n<2?0:(i?1:-1)*.07,S.F[0]==='laib'||S.F[0]==='stuten'?.16+(i?0:.05):.21,S.n<2?0:(i?1:-1)*.06);
  function bkKorb(S,g){const k=rq('korb'),f=bkForm(S.r,1);for(let i=0;i<S.n;i++){const p=bkPlatz(S,k,i);ware(f,i,p[0],p[1],p[2],k.rotation.y-.5+(S.F[1]>1?0:0),0,0,S.F[2]*.82*g)}}
  // Was im Ofen liegt, und der Schieber an der Wand
+ // Zwischen dem Ende der Bewegung und dem Verbuchen bleibt alles, wie die Figur es hinterlassen hat: Sonst lag das abgeholte Brot kurz wieder im Ofen, und der Teig war kurz weg (Jarvis, 28.12.2026)
+ const ofenHalt=v=>{const h=OF.hl;if(!h||!v)return null;if(uhr>h.bis||(h.k==='backen'?v.busy||v.ready:!v.ready)){OF.hl=null;return null}return h};
  function ofenBild(dt){if((OF.t-=dt)<=0){OF.t=.4;const o=GAME.objects().find(q=>q.type==='ofen');OF.o=o&&(!o.state||o.state==='ok')?o:null;OF.v=OF.o?GAME.view(o.id)||{}:null;OF.B=OF.o?ofenRahmen(o):null}
   const o=OF.o,hof=WORLD.area==='hof'&&!(typeof UI!=='undefined'&&UI.state&&(UI.state.placing||UI.state.edit)),ar=BF&&BF.phase==='arbeit',v=OF.v;
   if(!o||!hof){if(OF.an){OF.an=0;for(const k in RQ)if(RQ[k].ofen)RQ[k].visible=false}return}OF.an=1;
   if(!(ar&&BF.sch)){const p=OF.B.P(-2.02,1.86),m=stell('schieber',0,p[0],1.72,p[1],OF.B.a,-(PI/2+.1),0,1);m.ofen=1}
-  const r=!ar&&(v.busy||v.ready)?v.recipe:null,fo=r?bkForm(r,v.ready?1:v.progress||0):'',n=r?bkZahl(r,o):0;
+  const hl=ar?null:ofenHalt(v),r=hl?hl.k==='backen'?hl.r:null:!ar&&(v.busy||v.ready)?v.recipe:null,fo=r?bkForm(r,hl?0:v.ready?1:v.progress||0):'',n=r?bkZahl(r,o):0;
   if(OF.f!==fo+n){for(const k in RQ)if(RQ[k].ofen&&k!=='schieber0')RQ[k].visible=false;OF.f=fo+n}
   if(r){const S={yb:OF.B.yb,n,F:BKR[r]||BKR.brot},M=OF.B.P(MUND[0],v.ready?BANK:MUND[1]);for(let i=0;i<n;i++){const a=aufS(S,M,i,.85),m=stell(fo,'o'+i,a[0],a[1],a[2],ladeRy(S),0,0,S.F[2]);m.ofen=1}
    if(v.ready&&(OF.d-=dt)<=0){OF.d=.28;I.kruemel(M[0]+rr(-.2,.2),1.02,M[1]+.08,rr(-.05,.05),rr(.4,.65),rr(-.05,.05),rr(.08,.13),F.rauch,1.5,1)}}}
@@ -13315,8 +13324,8 @@ const FISCHEREI=(()=>{
   const s=new THREE.Shape(),y0=o.y0||-.42;s.moveTo(-W,y0);s.quadraticCurveTo(-W*.5,KY,-.34,RI+.34);s.quadraticCurveTo(0,RI+.64,.34,RI+.34);s.quadraticCurveTo(W*.5,KY,W,y0);s.quadraticCurveTo(W-.04,y0-.24,W-.32,y0-.18);s.lineTo(0,RI-.1);s.lineTo(-W+.32,y0-.18);s.quadraticCurveTo(-W+.04,y0-.24,-W,y0);
   b.g(new THREE.ExtrudeGeometry(s,{depth:D,bevelEnabled:true,bevelThickness:.1,bevelSize:.05,bevelSegments:3,curveSegments:12}),C.wh,0,H,-D/2,0,0,0,1,1,1,o.W?[1.02,1.03,1.06]:[.66,.52,.32]);
   const at=u=>{const a=1-u;return[a*a*.34+2*a*u*W*.5+u*u*W,a*a*(RI+.34)+2*a*u*KY+u*u*y0]};for(const q of[-1,1])for(let k=0;k<(o.fein?430:210);k++){const u=.03+(k*.5698%1)*.87;if(o.W&&u<.86)continue;const z=((k*.7549+.1)%1-.5)*(D+.06),p=at(u),n=at(u+.09),dx=n[0]-p[0],dy=n[1]-p[1],l=Math.hypot(dx,dy);b.boxC(l*(o.fein?1:1.5),o.fein?.026:.032,o.fein?.022+(k%3)*.007:.04+(k%3)*.014,C.wh,q*(p[0]+dx/2-dy/l*.055),H+p[1]+dy/2+dx/l*.055,z,0,0,q*Math.atan2(dy,dx),(o.fein?STROH:[[.86,.7,.45],[.46,.36,.21],[.74,.59,.37]])[k%3],.008)}
-  const f=H+RI+.46;b.cylC(.23,.23,D+.12,C.wd2,0,f,0,PI/2,0,0,14,[1.05,.95,.8]);for(let k=0;k<6;k++){const z=-D/2+.2+k*(D-.4)/5;for(const q of[-1,1])b.boxC(.8,.055,.055,C.wd,q*.14,f,z,0,0,q*-.7,[1.2,1.05,.8],.01)}
-  for(const zz of[D/2+.1,-D/2-.1])b.g(new THREE.TorusGeometry(.2,.03,7,18),C.wd,0,f,zz,0,0,0,1,1,1,[1.15,.95,.7]);
+  const f=H+RI+.46;/* Firstbalken schaut vorn und hinten heraus, darüber reiten gekreuzte Hölzer (Bastian, 28.12.2026: Pflöcke und ein leerer Ring) */b.cylC(.2,.2,D+.56,C.wd2,0,f,0,PI/2,0,0,14,[1.05,.95,.8]);for(const zz of[1,-1])b.cylC(.165,.165,.02,C.wd,0,f,zz*(D/2+.28),PI/2,0,0,14,[1.35,1.15,.85]);for(let k=0;k<6;k++){const z=-D/2+.3+k*(D-.6)/5;for(const q of[-1,1])b.boxC(1.02,.075,.075,C.wd,q*.31*Math.cos(.86),f+.34-.31*Math.sin(.86),z+q*.04,0,0,-q*.86,[1.0,.86,.64],.015)}
+  for(const zz of[D/2+.19,-D/2-.19])b.g(new THREE.TorusGeometry(.205,.03,7,18),C.wd,0,f,zz,0,0,0,1,1,1,[1.15,.95,.7]);
   if(o.fisch!==0){b.cyl(.028,.028,.75,C.dk,0,f+.1,D/2-.5,8,.8);b.boxC(.62,.03,.03,C.dk,0,f+.5,D/2-.5,0,.5,0,.8);b.boxC(.62,.03,.03,C.dk,0,f+.5,D/2-.5,0,.5+PI/2,0,.8);b.sub(0,f+.95,D/2-.5,.25,q=>fisch3(q,1.35,[1.55,1.08,.34],[1.35,.9,.25]))}}
  // Laube vor der Tür: Pfosten, Balken, Lichterkette, dazu drei Trophäen über dem Fenster
  function laube(b,H,w,d,h){const z1=d/2+1.42,yB=2.02,x1=w/2+.02;for(const s of[-1,1]){b.box(.13,yB+.1,.13,C.wh,s*x1,-.2,z1,0,CREME,.02);b.boxC(.1,.13,1.5,C.wh,s*x1,yB-.06,d/2+.72,0,0,0,CREME,.02);b.boxC(.55,.08,.08,C.wh,s*(x1-.2),yB-.24,z1,0,0,s*.75,CREME,.02)}
@@ -14175,7 +14184,7 @@ const MUEHLE=(()=>{
   B.boxC(.15,.16,1.35,C.wd2,HX-.0,BK[L],FZ+.42,0,0,0,1.05,.02);for(const s of[-1,1])B.boxC(.07,.5,.07,C.wd2,HX,BK[L]-.22,FZ+.2,.8,0,0,1,.01);B.cylC(.1,.1,.07,C.dk,HX,BK[L]-.13,LZ,PI/2*0,0,PI/2,16,1.2)}
  // Wehr: Bohlen quer durch den Bach, vor dem Rad ein Rahmen, in dem das Brett hoch und runter läuft
  function wehr(B,L,W,alt){const[r,b,y,x]=RAD[L],br=b/2+.22,t=alt?[.6,.62,.66]:HOLZ;for(const s of[-1,1]){B.boxC(.16,2.7,.18,C.wd2,x+s*br,.45,WZ,0,0,0,alt?t:1,.02);if(s<0)B.boxC(.12,1.5,.12,C.wd2,x+s*br-.5,.1,WZ,0,0,-.66,1,.015)}B.boxC(br*2+.5,.17,.2,C.wd2,x,1.72,WZ,0,0,0,1.05,.02);B.boxC(br*2+.2,.1,.12,C.wd2,x,-.2,WZ,0,0,0,.9,.015);
-  for(let i=0;i<4;i++)B.boxC(1.55,.17,.09,C.wd,x-br-.82,-.42+i*.16,WZ+.02*(i%2),0,0,.01*(i%3-1),t.map(v=>v*(.82+.06*(i%3))),.015);for(const q of[-.55,.1,.7])B.cylC(.06,.07,1.15,C.wd2,x-br-.85+q,.0,WZ-.1,0,0,0,8,.95);
+  /* Bohlen von Ufer zu Ufer: Vor dem Wehr steht das Wasser höher, die Stufe darf nirgends daneben herausschauen (Bastian, 28.12.2026: „wie komisch das auch mit dem Wasserspiegel aussieht“) */for(const[a,e]of[[-7.2,x-br-.04],[x+br+.04,-1.46]])for(let i=0;i<4;i++)B.boxC(e-a,.17,.09,C.wd,(a+e)/2,-.42+i*.16,WZ+.02*(i%2),0,0,0,t.map(v=>v*(.82+.06*(i%3))),.015);for(const q of[x-br-.62,x-br-1.35,x-br-2.1])B.cylC(.06,.07,1.15,C.wd2,q,.0,WZ-.1,0,0,0,8,.95);for(const q of[-7.12,-1.52])B.boxC(.19,1.05,.21,C.wd2,q,-.1,WZ,0,0,0,1.02,.025);
   // Vom Hebel läuft eine Kette über zwei Rollen an der Wand entlang zum Galgen über dem Wehr und dort herunter zur Stange am Brett. Die Glieder selbst zeichnet kette()
   if(!alt){for(const p of[[-2.66,.42,FZ+.2],[-2.66,1.94,WZ+.1]])B.cylC(.075,.075,.06,C.dk,p[0],p[1],p[2],0,0,PI/2,14,1.3);for(const s of[-1,1]){B.boxC(.12,1.02,.07,C.wd2,x+.03,2.3,WZ+s*.1,0,0,0,1.05,.012);B.boxC(.07,.5,.06,C.wd2,x-.13,1.98,WZ+s*.1,0,0,-.55,1,.01)}B.boxC(.2,.09,.32,C.wd2,x+.03,2.84,WZ,0,0,0,1.1,.015);B.cylC(.085,.085,.05,C.dk,x+.085,2.64,WZ,PI/2,0,0,16,1.3);B.cylC(.02,.02,.3,C.dk,x+.085,2.64,WZ,PI/2,0,0,8,1.5);B.boxC(.1,2.0,.1,C.wd2,-2.66,.95,WZ+.1,0,0,0,1,.01);
    B.box(.34,.34,.3,C.sn,HB[0],0,HB[1],0,.95,.04);for(const s of[-1,1])B.boxC(.05,.34,.16,C.dk,HB[0]+s*.09,.42,HB[1],0,0,0,1.2,.01)}
@@ -14239,16 +14248,18 @@ const MUEHLE=(()=>{
   // Siebkasten: Trichter oben, darunter drei schräge Siebe
   RB.wSieb=b=>{for(const s of[-1,1])b.boxC(.05,.5,1.7,C.wd,s*.47,0,0,.09,0,0,HELL,.012);for(let i=0;i<3;i++){b.boxC(.92,.02,1.62,C.st,0,.13-i*.15,0,.09,0,0,[1.15-.12*i,.95-.12*i,.62-.1*i],.004);for(let k=0;k<9;k++)b.boxC(.92,.026,.014,C.wd2,0,.13-i*.15-(-.72+k*.18)*.09,-.72+k*.18,.09,0,0,1.1,.002)}for(const z of[-.84,.84])b.boxC(.96,.09,.05,C.wd2,0,.2-z*.09,z,0,0,0,1,.01);b.g(new THREE.CylinderGeometry(.34,.13,.34,4,1,true),C.wd,0,.44,-.5,0,PI/4,0,1,1,1,HOLZ);b.g(new THREE.CylinderGeometry(.13,.34,.34,4,1,true).scale(-1,-1,1),C.wd,0,.44,-.5,0,PI/4,0,1,1,1,[.7,.6,.45]);b.orb(.2,C.st,0,.55,-.5,1.1,.35,1.1,[1.15,.85,.35],10)}}
  /* Die Kette: einzelne Glieder, vom Brett her abgezählt. Hebt sich das Brett, wandert die ganze Kette über die Rollen mit */
- let KE=null;function kette(x,yb,w){if(!KE){const g=new THREE.TorusGeometry(.021,.0068,5,10);g.scale(1,1.65,1);const m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({color:'#5d5f66',shininess:50,specular:0x777777}),140);m.position.set(OX,0,OZ);m.frustumCulled=false;m.raycast=()=>{};m.name='wehrkette';WORLD.scene.add(m);KE={m,o:new THREE.Object3D(),k:''}}
+ let KE=null;function kette(x,yb,w){if(!KE){const g=new THREE.TorusGeometry(.021,.0068,5,10);g.scale(1,1.65,1);const m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({color:'#5d5f66',shininess:50,specular:0x777777}),260);m.position.set(OX,0,OZ);m.frustumCulled=false;m.raycast=()=>{};m.name='wehrkette';WORLD.scene.add(m);KE={m,o:new THREE.Object3D(),k:''}}
   const k=[x,yb.toFixed(3),w.toFixed(3)].join();KE.m.visible=true;if(KE.k===k)return;KE.k=k;const V=(a,b,c)=>new THREE.Vector3(a,b,c),P=[V(x,yb+2.2,WZ),V(x,2.64,WZ),V(x+.03,2.71,WZ),V(x+.1,2.725,WZ),V(-2.7,2.02,WZ+.1),V(-2.66,2.0,WZ+.16),V(-2.66,.5,FZ+.14),V(-2.66,.36,FZ+.18),V(-2.62,.35,FZ+.24),V(HB[0]-.03,.42+Math.cos(w)*.4,HB[1]+Math.sin(w)*.4)],o=KE.o,up=V(0,1,0),q=new THREE.Quaternion();let n=0,r=0;
-  for(let i=1;i<P.length;i++){const d=P[i].clone().sub(P[i-1]),l=d.length();d.divideScalar(l);while(r<l&&n<140){o.position.copy(P[i-1]).addScaledVector(d,r);o.quaternion.setFromUnitVectors(up,d);o.quaternion.multiply(q.setFromAxisAngle(up,n%2?PI/2:0));o.updateMatrix();KE.m.setMatrixAt(n++,o.matrix);r+=.056}r-=l}KE.m.count=n;KE.m.instanceMatrix.needsUpdate=true}
+  for(let i=1;i<P.length;i++){const d=P[i].clone().sub(P[i-1]),l=d.length();d.divideScalar(l);while(r<l&&n<260){o.position.copy(P[i-1]).addScaledVector(d,r);o.quaternion.setFromUnitVectors(up,d);o.quaternion.multiply(q.setFromAxisAngle(up,n%2?PI/2:0));o.updateMatrix();KE.m.setMatrixAt(n++,o.matrix);r+=.056}r-=l}KE.m.count=n;KE.m.instanceMatrix.needsUpdate=true}
  // Wasser: laufende Streifen unter dem Rad und ein kleiner Schwall hinter dem Brett
  let WA=null;function wasser(){if(WA)return WA;const k=document.createElement('canvas');k.width=64;k.height=128;const g=k.getContext('2d');g.fillStyle='rgba(120,196,220,.5)';g.fillRect(0,0,64,128);for(let i=0;i<70;i++){const x=(i*37)%64,y=(i*53)%128,l=14+(i*13)%34;g.fillStyle=i%3?'rgba(255,255,255,.75)':'rgba(214,240,248,.8)';for(const q of[0,-128]){g.beginPath();g.ellipse(x,y+q,1.2+(i%4)*.55,l/2,0,0,TAU);g.fill()}}
   const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1,1.6);const N=14,pos=[],uv=[],ix=[];const al=[],Q=8;for(let i=0;i<=N;i++){const u=i/N,z=mix(WZ-.3,3.1,u),y=mix(-.01,-.172,sst(.03,.24,u))+.012*Math.sin(u*9),b=mix(.46,.84,u)+.05*Math.sin(u*7);for(let j=0;j<=Q;j++){const s=j/Q*2-1,e=1-Math.abs(s);pos.push(s*b+.05*Math.sin(u*11+j)*u,y,z);uv.push(j/Q,1-u);al.push(1,1,1,sst(0,.4,e)*(1-sst(.5+.12*Math.sin(j*2.3),1,u)))}if(i<N)for(let j=0;j<Q;j++){const a=i*(Q+1)+j,c=a+Q+1;ix.push(a,c,a+1,a+1,c,c+1)}}   // läuft an den Seiten und nach hinten weich aus
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setAttribute('color',new THREE.Float32BufferAttribute(al,4));G.setIndex(ix);G.computeVertexNormals();const m=new THREE.Mesh(G,new THREE.MeshLambertMaterial({map:t,vertexColors:true,transparent:true,depthWrite:false,opacity:0}));m.position.set(OX+RAD[1][3],-.075,OZ);m.renderOrder=3;m.raycast=()=>{};m.name='muehlenwasser';WORLD.scene.add(m);return WA={m,t}}
  const aus=()=>{const K=kit();for(const n of TEILE)K.weg_(n,0,12);if(WA)WA.m.visible=false;if(KE)KE.m.visible=false};
+ // Zwischen dem Ende der Bewegung und dem Verbuchen bleibt alles, wie die Figur es hinterlassen hat (siehe halt in hofkueche.js)
+ const halt=v=>{const h=AW.hl;if(!h)return null;if(uhr>h.bis||(h.k==='mahlen'?v.busy||v.ready:!v.ready)){AW.hl=null;return null}return h.k};
  function welt(dt){const K=kit();if(!K.K||!K.RB)return;AW.tr-=dt;if(AW.tr<=0){AW.tr=.3;const o=obj();AW.o=o&&o.state==='ok'?o:null;AW.view=AW.o?GAME.view(ID)||{}:null}const v=AW.view,o=AW.o;if(!o||WORLD.area!=='hof'||v.upgrading){if(AW.da){AW.da=AW.neu=0;AW.ru=[];aus()}AW.v=0;return}requisiten();AW.da=1;
-  const L=v.stars||1,ar=MF&&MF.phase==='arbeit'?MF:null,busy=v.busy,St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const m=K.stell(n,i,OX+x,y,OZ+z,ry,rx,rz,s);m.castShadow=true;return m},[r,b,y,x]=RAD[L],auf=ar&&ar.k==='mahlen'?ar.heb||0:busy?1:0;
+  const L=v.stars||1,ar=MF&&MF.phase==='arbeit'?MF:null,busy=v.busy,St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const m=K.stell(n,i,OX+x,y,OZ+z,ry,rx,rz,s);m.castShadow=true;return m},[r,b,y,x]=RAD[L],hl=halt(v),auf=ar&&ar.k==='mahlen'?ar.heb||0:busy||hl==='mahlen'?1:0;
   for(const q of[1,2,3])if(q!==L){K.weg_('wRad'+q,0,1);K.weg_('wBrett'+q,0,1)}
   if(FM)AW.b=FM.b;else AW.b+=(auf-AW.b)*(1-Math.exp(-dt*3.2));AW.v+=((AW.b>.4?1:0)-AW.v)*(1-Math.exp(-dt*(AW.b>.4?.8:.5)));AW.dr+=dt*(.05+AW.v*1.5)*(1.4/r);St('wRad'+L,0,x,y,-.1,0,-AW.dr);St('wBrett'+L,0,x,mix(-.32,.32,AW.b)+.004*Math.sin(uhr*17)*AW.v,WZ);
   if(FM)AW.h=FM.h;else AW.h+=(auf-AW.h)*(1-Math.exp(-dt*(ar?30:5)));St('wHebel',0,HB[0],.42,HB[1],0,mix(-.5,.55,AW.h));kette(x,mix(-.32,.32,AW.b),mix(-.5,.55,AW.h));
@@ -14263,7 +14274,7 @@ const MUEHLE=(()=>{
   if(L>2){const an=busy&&v.recipe==='griess'?AW.v:0;St('wSieb',0,3.45+.022*Math.sin(uhr*31)*an,1.27,-.45+.03*Math.cos(uhr*31)*an);if(an>.4&&Math.random()<dt*7)K.I.kruemel(OX+3.45+rr(-.2,.2),.95,OZ-.45+rr(-1,1)*.75,0,-.2,0,rr(.012,.022),K.farbe(0xf0d080),.32,0)}else K.weg_('wSieb',0,1);
   // Fertige Säcke: Die Klappe geht auf, der Sack rutscht die Rinne hinunter, richtet sich unten auf und bleibt stehen. Wer erst später dazukommt, sieht sie schon stehen
   const n=Math.min(6,v.out||0),zu=busy?Math.min(n,Math.floor(v.progress*(n+.2))):v.ready?n:0,W=v.recipe==='griess'?'wGriess':v.recipe==='schrot'?'wSchrot':'wMehl',R=AW.ru||(AW.ru=[]);if(!AW.neu){AW.neu=1;for(let i=0;i<zu;i++)R[i]=-99}if(R.length>zu)R.length=zu;while(R.length<zu)R.push(Math.max(uhr+.05,(R.length?R[R.length-1]:-99)+1.15));
-  let kl=0;for(const q of['wMehl','wSchrot','wGriess'])for(let i=0;i<6;i++){if(ar&&ar.k==='saecke')break;const s=q===W&&i<zu?uhr-R[i]:-1;if(s<0){K.weg_(q,i,i+1);continue}if(s<1.1)kl=Math.max(kl,berg(0,.18,.62,1.0,s));sack(St,q,i,s,K)}St('wKlappe',0,RX,RU.y0+.69,FZ+.1,0,-1.25*kl-.02);AW.zu=zu}
+  let kl=0;for(const q of['wMehl','wSchrot','wGriess'])for(let i=0;i<6;i++){if(ar&&ar.k==='saecke')break;const s=q===W&&i<zu&&hl!=='saecke'&&!FM?uhr-R[i]:-1;if(s<0){K.weg_(q,i,i+1);continue}if(s<1.1)kl=Math.max(kl,berg(0,.18,.62,1.0,s));sack(St,q,i,s,K)}St('wKlappe',0,RX,RU.y0+.69,FZ+.1,0,-1.25*kl-.02);AW.zu=zu}
  // Ein Sack auf dem Weg nach draußen, s = Sekunden seit dem Start: 0,2 bis 0,9 auf der Rinne, bis 1,5 auf dem Boden weiter, dabei richtet er sich auf
  function sack(St,q,i,s,K){const[x1,z1]=OUT[i],dr=.3*Math.sin(i*2.1);if(s>=2.1){St(q,i,x1,.01,z1,dr);return}const nei=Math.PI/2-Math.atan2(RU.y0-RU.y1,RU.z1-RU.z0),u=cl((s-.12)/.75,0,1),k=u*u,y=mix(RU.y0+.06,RU.y1-.02,k),z=mix(RU.z0-.42,RU.z1-.02,k);if(u<1){St(q,i,RX,y,z,0,-nei*.86);if(s>.3&&AW.kl!==R0(i)){AW.kl=R0(i);laut('knirsch',.28)}return}
   const v=cl((s-.87)/.62,0,1),e=1-(1-v)*(1-v),w=cl((s-1.05)/.95,0,1),auf=sst(0,.55,v),wk=.16*Math.exp(-w*4.5)*Math.sin(w*15)*sst(0,.1,w);St(q,i,mix(RX,x1,e),mix(RU.y1-.02,.01,sst(0,.2,v)),mix(RU.z1-.02,z1,e),dr*e,-nei*.86*(1-auf)+wk,.06*wk);
@@ -14275,7 +14286,7 @@ const MUEHLE=(()=>{
  const back=(o,j)=>{const K=kit();if(!K.K||!K.I.AV.H||o.area!==WORLD.area)return null;requisiten();const k=j.kind==='wsaecke'?'saecke':'mahlen',q=k==='mahlen'?PL:ABH,p=P_(q[0],q[1]),v=GAME.view(ID)||{};MF={o,j,k,phase:'hin',t:0,x:p[0],z:p[1],L:v.stars||1,n:Math.min(6,v.out||0),W:j.rec==='griess'?'wGriess':j.rec==='schrot'?'wSchrot':'wMehl',korn:(SORTEN_[j.rec]||{}).korn||'wKorn',heb:0};return p},hatJ=j=>!!(MF&&MF.j===j);
  function rein(j){const M=MF,m=kit().I.AV.H.m;if(!M||M.j!==j)return true;if(Math.hypot(m.x-M.x,m.z-M.z)>.8){MF=null;return true}M.sek=j.sec=M.k==='mahlen'?6.4:1.6+.34*M.n;j.anim='tun';M.phase='arbeit';return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:PI+(MF.k==='mahlen'?.35*berg(5.3,5.7,6.1,6.4,MF.t):0)}:null;
- function ende(){const M=MF;MF=null;if(M&&M.k==='mahlen'&&M.heb>.5){AW.h=1}kit().weg_('wKorn',0,1);kit().weg_('wNuss',0,1);AW.tr=0;kit().K.wach(200)}
+ function ende(){const M=MF;MF=null;if(M&&M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)AW.hl={k:M.k,bis:uhr+2.5};if(M&&M.k==='mahlen'&&M.heb>.5){AW.h=1}kit().weg_('wKorn',0,1);kit().weg_('wNuss',0,1);AW.tr=0;kit().K.wach(200)}
  const Z0=.45,ZJ=.78,ZN=4,ZE=Z0+ZJ*ZN,zug=t=>{const u=cl((t-Z0)/ZJ,0,ZN),i=Math.min(ZN-1,Math.floor(u));return[i,u-i]};
  function pose(H,t,w,ov){const M=MF;if(!M||M.phase!=='arbeit')return false;const P=CHARS._tun.POSE;if(M.k==='mahlen'){const[i,u]=zug(t),a=berg(.1,.4,ZE-.1,ZE+.3,t),s=t>Z0&&t<ZE?Math.sin(cl(u/.8,0,1)*PI):0,l=berg(ZE+.3,ZE+.65,5.3,5.6,t),g=sst(4.35,4.95,t);ov[P.TP]+=(-.1+.26*s)*a*w;ov[P.HY]-=.07*s*a*w;ov[P.NP]-=(.34-.12*s)*a*w;ov[P.TY]+=(i%2?.1:-.1)*s*a*w;ov[P.TP]+=(.12+.2*g)*l*w;ov[P.TY]+=(.18+.12*g)*l*w;ov[P.NP]+=.1*l*w;ov[P.LLP]+=.2*l*w;ov[P.LRP]-=.2*l*w;const z=berg(5.35,5.7,6.05,6.35,t);ov[P.NY]+=.75*z*w;ov[P.TY]+=.25*z*w}
   else{const a=berg(0,.35,M.sek-.45,M.sek-.05,t);ov[P.TP]+=.4*a*w;ov[P.HY]-=.05*a*w;ov[P.NP]-=.05*a*w}return true}
@@ -14453,7 +14464,9 @@ const HOFK=(()=>{
  function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
   const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;weg(typ)}continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K)}}
  function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkKette','hkGlut','hkGlutK','hkRuehr','hkRost',...INH]:['hkFass','hkStab','hkBottich','hkMilch','hkRuehr'];for(const n of N)K.weg_(n,typ==='molkerei'&&n==='hkRuehr'?1:0,n==='hkRuehr'&&typ==='hofkueche'?1:3);for(const k of von(typ))K.weg_('hkT_'+k,0,4);K.weg_('hkBrett',typ==='molkerei'?1:0,typ==='molkerei'?2:1)}
- function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m},rec=koch?koch.rec:v.busy?v.recipe:null,g=rec&&REZ[rec]?REZ[rec].g:null;
+ /* Zwischen dem Ende der Bewegung und dem Verbuchen vergeht ein Augenblick. Solange bleibt das Bild, wie die Figur es hinterlassen hat: Sonst hing kurz der Suppentopf statt der Pfanne da, und die Butter lag noch einmal auf der Bank (Bastian, 28.12.2026) */
+ const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
+ function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,hl=halt(A,v),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m},rec=koch?koch.rec:v.busy?v.recipe:hl==='kochen'?A.hl.rec:null,g=rec&&REZ[rec]?REZ[rec].g:null;
   if(v.busy||koch)K.K.wach(90);
   if(typ==='hofkueche'){const s=platz(typ,'k',L),p=platz(typ,'p',L),kn='hkKessel'+(L>1?2:1),pfan=g==='p',kDa=L===3||!pfan,drin=koch?koch.drin:rec?1:0;for(const n of INH)if(n!=='hkI_'+rec&&n!=='hkI_wasser')K.weg_(n,0,3);K.weg_('hkKessel'+(L>1?1:2),0,1);
    const wip=L===1?.02*Math.sin(uhr*1.1):0,ko=L>1?-.02:0;if(kDa){const m=St(kn,0,s.x,s.y+ko,s.z,0,wip,0);m.visible=true;const q=L>1?1.96:1.3;if(rec&&g==='k'){const u=sst(0,1,drin);if(u<1)St('hkI_wasser',0,s.x,s.y+(L>1?.21:.3),s.z,0,0,0,q);else K.weg_('hkI_wasser',0,1);if(u>.02)St('hkI_'+rec,0,s.x,s.y+(L>1?.185:.275)+.04*u,s.z,A.ph*.25,wip,0,q*(.6+.4*u))}else St('hkI_wasser',0,s.x,s.y+(L>1?.21:.3),s.z,0,0,0,q)}else{K.weg_(kn,0,1);K.weg_('hkI_wasser',0,1)}
@@ -14467,7 +14480,7 @@ const HOFK=(()=>{
   else{const F=platz(typ,'f',L),V=platz(typ,'b',L);St('hkFass',0,F.x,.05,F.z);const h=koch&&koch.g==='f'?koch.hub:0;St('hkStab',0,F.x,.75+h,F.z);
    if(L>1){St('hkBottich',0,V.x,.05,V.z);const voll=g==='b'?(koch?koch.drin:1):0;if(voll>.02)St('hkMilch',0,V.x,.1+.34*voll,V.z,0,0,0,1);else K.weg_('hkMilch',0,1);loeffel(o,V,A,.6,1,1)}else{K.weg_('hkBottich',0,1);K.weg_('hkMilch',0,1);K.weg_('hkRuehr',1,2)}}
   // Fertiges auf dem Tisch. Butter und Quark kommen nach und nach dazu, Gerichte erst zum Schluss
-  const T=platz(typ,'t',L),rk=v.recipe,n=rk?zahl(rk,v.out||1):0,da=v.ready?n:v.busy&&typ==='molkerei'?Math.min(n-1,Math.floor(v.progress*n)):0;for(const k of von(typ))for(let i=0;i<4;i++){if(ar&&ar.k==='holen')break;if(k!==rk||i>=da){K.weg_('hkT_'+k,i,i+1);continue}const q=fertigP(n,i,T.d);St('hkT_'+k,i,T.x+q[0],T.y+.024,T.z+q[1],.25*Math.sin(i*2+1),0,0,klein(n))}if(!(ar&&ar.k==='holen')){const bn=typ==='molkerei'?1:0;if(da>0||n>1&&v.busy&&typ==='molkerei')St('hkBrett',bn,T.x,T.y,T.z);else K.weg_('hkBrett',bn,bn+1)}}
+  const T=platz(typ,'t',L),rk=v.recipe,n=rk?zahl(rk,v.out||1):0,da=v.ready?n:v.busy&&typ==='molkerei'?Math.min(n-1,Math.floor(v.progress*n)):0;for(const k of von(typ))for(let i=0;i<4;i++){if(ar&&ar.k==='holen')break;if(hl==='holen'||k!==rk||i>=da){K.weg_('hkT_'+k,i,i+1);continue}const q=fertigP(n,i,T.d);St('hkT_'+k,i,T.x+q[0],T.y+.024,T.z+q[1],.25*Math.sin(i*2+1),0,0,klein(n))}if(!(ar&&ar.k==='holen')){const bn=typ==='molkerei'?1:0;if(hl!=='holen'&&(da>0||n>1&&v.busy&&typ==='molkerei'))St('hkBrett',bn,T.x,T.y,T.z);else K.weg_('hkBrett',bn,bn+1)}}
  // Rührlöffel: Spitze kreist im Topf, der Stiel liegt zur Figur hin über dem Rand. w = Winkel, gibt Griffpunkte zurück
  function loeffel(o,s,A,w,nr,sicht){const K=kit(),kr=s.r*.34,tx=s.x+Math.cos(w)*kr-s.d*0,tz=s.z+Math.sin(w)*kr,ty=s.r===.42&&nr===1?.3:s.y+(s.r>.5?.1:.16),ex=s.x+s.d*(s.r+.12)+Math.cos(w)*kr*.35,ez=s.z-.16+Math.sin(w)*kr*.45,ey=(nr===1?.62:s.y+(s.r>.5?.3:.49))+.46,p=ort(o,tx,tz),q=ort(o,ex,ez),m=K.rq('hkRuehr',nr);RI.set(q[0]-p[0],ey-ty,q[1]-p[1]);const l=RI.length();RI.divideScalar(l);m.visible=!!sicht;m.castShadow=true;m.position.set(p[0],ty,p[1]);m.scale.setScalar(1);m.quaternion.setFromUnitVectors(UP,RI);
   const G=e=>[p[0]+RI.x*e,ty+RI.y*e,p[1]+RI.z*e];return{l,G}}
@@ -14480,7 +14493,7 @@ const HOFK=(()=>{
  const SEK=6.2,T1=1.75,sekF=M=>M.g==='f'||M.g==='p'?SEK:3.2;
  function rein(j){const M=MF,m=kit().I.AV.H.m;if(!M||M.j!==j)return true;if(Math.hypot(m.x-M.x,m.z-M.z)>.8){MF=null;return true}M.sek=j.sec=M.k==='kochen'?sekF(M):1.9;j.anim='tun';M.phase='arbeit';if(M.k==='kochen'&&M.g!=='f')laut('knirsch',.25);return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.yaw}:null;
- function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A)A.tr=0;const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);for(const n of INH)K.weg_(n,3,6);K.weg_('hkBrett',2,3);K.K.wach(200)}}
+ function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A){A.tr=0;if(M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)A.hl={k:M.k,rec:M.rec,bis:uhr+2.5}}const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);for(const n of INH)K.weg_(n,3,6);K.weg_('hkBrett',2,3);K.K.wach(200)}}
  // Stampfen: ein ruhiger Takt, der Körper geht mit. Am Kessel und am Bottich wird nicht gerührt (Handregel): Zutaten hinein, dann hineinschauen und schnuppern
  const TAKT=TAU*1.25;
  function pose(H,t,w,ov){const M=MF;if(!M||M.phase!=='arbeit')return false;const P=CHARS._tun.POSE;if(M.k==='holen'){const a=berg(0,.35,M.sek-.45,M.sek-.05,t);ov[P.TP]+=.15*a*w;ov[P.NP]+=.06*a*w;return true}
@@ -15523,11 +15536,13 @@ const FUTTER=(()=>{
  const setz=(K,n,i,R,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=R.P(x,z),m=K.stell(n,i,p[0],y,p[1],R.a+ry,rx,rz,s);m.ofen=1;return m};
  // alles ausblenden, was nicht gerade zum Auftritt gehört (sz = Zeitpunkt, zu dem der Auftritt es zuletzt gestellt hat)
  const leeren=K=>{for(const k in K.RQ){const m=K.RQ[k];if(m&&m.futter&&!(uhr-m.sz<.2))m.visible=false}};
+ // Zwischen dem Ende der Bewegung und dem Verbuchen bleibt alles, wie die Figur es hinterlassen hat (siehe halt in hofkueche.js). Sonst lagen nach dem Abholen kurz alle Säcke wieder da (Jarvis, 28.12.2026)
+ const haltM=v=>{const h=MB.hl;if(!h)return null;if(uhr>h.bis||(h.k==='mahlen'?v.busy||v.ready:!v.ready)){MB.hl=null;return null}return h.k};
  function zeigMuehle(dt){const K=kit();if(!K.K)return;if((MB.t-=dt)<=0){MB.t=.35;const o=GAME.objects().find(q=>q.type==='futtermuehle');MB.o=o&&(!o.state||o.state==='ok')?o:null;MB.v=MB.o?GAME.view(o.id)||{}:null}
   const o=MB.o,v=MB.v,U=typeof UI!=='undefined'&&UI.state,da=o&&WORLD.area==='hof'&&!v.upgrading&&!(U&&(U.placing||U.edit));leeren(K);if(!da){MB.fahrt=0;return}requisiten();
-  const L=v.stars||1,R=rahmenM(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,busy=v.busy,set=(...q)=>{const m=setz(K,...q);m.futter=1;return m},nr=NR_[v.recipe]||0;
+  const L=v.stars||1,R=rahmenM(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,busy=v.busy,set=(...q)=>{const m=setz(K,...q);m.futter=1;return m},hl=ar?null:haltM(v),ma=ar&&ar.art==='mahlen'||hl==='mahlen',nr=ma?(ar||MB.hl).nr:NR_[v.recipe]||0;
   // Antrieb: fährt weich an und läuft weich aus
-  const soll=ar&&ar.art==='mahlen'?(L<3?ar.kur||0:ar.heb||0)*1:busy?1:0;MB.fahrt+=(soll-MB.fahrt)*(1-Math.exp(-dt*(soll?2.2:1.1)));if(ar&&ar.art==='mahlen'&&L<3){if(ar.kw!=null)MB.dr=ar.kw}else MB.dr+=dt*MB.fahrt*(L<3?2.6:4.6);MB.wd+=dt*(L<3?0:.2+MB.fahrt*1.15);
+  const soll=ar&&ar.art==='mahlen'?(L<3?ar.kur||0:ar.heb||0)*1:busy||hl==='mahlen'?1:0;MB.fahrt+=(soll-MB.fahrt)*(1-Math.exp(-dt*(soll?2.2:1.1)));if(ar&&ar.art==='mahlen'&&L<3){if(ar.kw!=null)MB.dr=ar.kw}else MB.dr+=dt*MB.fahrt*(L<3?2.6:4.6);MB.wd+=dt*(L<3?0:.2+MB.fahrt*1.15);
   if(L<3)set('fRad'+L,0,R,RK[0]+.02,RK[1],RK[2],0,MB.dr);
   else{const y1=RK[1],y0=RY(),z0=RZ,z1=RK[2],x=RK[0]+.02;set('fScheibe',0,R,x,y1,z1,0,MB.dr);set('fScheibe',1,R,x,y0,z0,0,MB.dr);
    // Riemen: 26 Glieder laufen im Kreis um beide Scheiben
@@ -15535,12 +15550,15 @@ const FUTTER=(()=>{
      if(s<l){yy=y1+cy*s-sy*r;zz=z1+sy*s+cy*r;rx=w}else if(s<l+PI*r){const a=(s-l)/r;yy=y0-sy*r*Math.cos(a)+cy*r*Math.sin(a);zz=z0+cy*r*Math.cos(a)+sy*r*Math.sin(a);rx=w-a}else if(s<2*l+PI*r){const q=s-l-PI*r;yy=y0-cy*q+sy*r;zz=z0-sy*q-cy*r;rx=w+PI}else{const a=(s-2*l-PI*r)/r;yy=y1+sy*r*Math.cos(a)-cy*r*Math.sin(a);zz=z1-cy*r*Math.cos(a)-sy*r*Math.sin(a);rx=w+PI-a}
      const m=set('fMarke',i,R,x,yy,zz,0,rx);m.scale.set(1,um/N/.055*1.04,1)}
    {const T=TURM[L],m=set('fFlug'+L,0,R,M0.x,T.hub,M0.z+T.zn,0,-NEIG,-MB.wd);m.castShadow=true;if(L>=5){const r=ROSE(T),q=set('fRose',0,R,r.x,r.y,r.z,r.w,0,-MB.wd*3.1);q.castShadow=true}}
-   const he=ar&&ar.heb!=null&&ar.art==='mahlen'?ar.heb:busy?1:0;set('fHebel',0,R,-.42,.6,1.28,0,mix(-.42,.42,he),0)
+   const he=ar&&ar.heb!=null&&ar.art==='mahlen'?ar.heb:busy||hl==='mahlen'?1:0;set('fHebel',0,R,-.42,.6,1.28,0,mix(-.42,.42,he),0)
    if(L>=4){const sw=.05*Math.sin(uhr*1.1)+.03*Math.sin(uhr*1.9);set('fSeil',0,R,AUFZ.x,AUFZ.y(L),M0.z,sw*2,0,sw*.6)}}
   // Korn im Trichter: steigt beim Einschütten, sinkt beim Mahlen
-  {const f=ar&&ar.art==='mahlen'?sst(1.15,1.8,ar.t):busy?1-.9*v.progress:0;if(f>.05)set('fFuell'+(ar?ar.nr:nr),0,R,MW[0],1.2+.17*f,MW[1],0,0,0,.42+.53*f)}
+  {const f=ar&&ar.art==='mahlen'?sst(1.15,1.8,ar.t):hl==='mahlen'?1:busy?1-.9*v.progress:0;if(f>.05)set('fFuell'+nr,0,R,MW[0],1.2+.17*f,MW[1],0,0,0,.42+.53*f)}
   // Säcke: fertige stehen rechts, der letzte füllt sich unter dem Auslauf
-  const n=SICHT(v.out||0);let zu=busy?Math.min(n-1,Math.floor(v.progress*n)):v.ready?n-1:0,fu=busy?cl(v.progress*n-zu,0,1):v.ready?1:0;if(ar&&ar.art==='saecke')return;if(n){for(let i=0;i<zu;i++){const p=REIHE[i%9];set('fSack'+nr,i,R,p[0],L>2?.035:.01,p[1],i*1.7)}
+  const n=SICHT(v.out||0);let zu=busy?Math.min(n-1,Math.floor(v.progress*n)):v.ready?n-1:0,fu=busy?cl(v.progress*n-zu,0,1):v.ready?1:0;if(ar&&ar.art==='saecke'||hl==='saecke')return;
+  // Beim Mahlen stellt sich der leere Sack schon unter den Auslauf, sobald das Mahlwerk läuft
+  if(ma&&!busy&&!v.ready){const g=ar?sst(2.5,2.9,ar.t):1;if(g>.02)set('fOffen'+nr,0,R,SACK[0],.01,SACK[1],.2).scale.set(.82*g,.4*g,.82*g)}
+  else if(n){for(let i=0;i<zu;i++){const p=REIHE[i%9];set('fSack'+nr,i,R,p[0],L>2?.035:.01,p[1],i*1.7)}
    const m=set(fu>.55?'fOffen'+nr:'fOffen'+nr,0,R,SACK[0],.01,SACK[1],.2);m.scale.set(.82+.12*fu,.4+.5*fu,.82+.12*fu)}
   if(MB.fahrt>.35&&(MB.d-=dt)<=0){MB.d=.1;const F=K.F,p=R.P(MW[0]+rr(-.1,.1),MW[1]+.98);K.I.kruemel(p[0],.54,p[1],rr(-.1,.1),rr(-.5,-.1),rr(-.05,.15),rr(.018,.03),K.farbe(KORN[nr]),.4,0);if(Math.random()<.4){const q=R.P(MW[0]+rr(-.35,.35),MW[1]+rr(-.2,.4));K.I.kruemel(q[0],rr(.95,1.15),q[1],rr(-.2,.2),rr(.15,.4),rr(0,.25),rr(.04,.09),MEHL,rr(.8,1.3),1)}}}
  const MEHL=new THREE.Color('#e9d8b0');
@@ -15549,7 +15567,7 @@ const FUTTER=(()=>{
  const hat=j=>!!(MF&&MF.j===j);
  function rein(j){const F=MF,K=kit(),m=K.I.AV.H.m;if(!F||F.j!==j)return true;if(Math.hypot(m.x-F.x,m.z-F.z)>.5){MF=null;return true}F.y0=F.R.a-PI/2+(F.art==='saecke'?-.06:.05);F.sek=j.sec=F.art==='saecke'?3.7:F.L<3?5.4:5;j.anim='tun';F.phase='arbeit';F.q=1;return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.y0}:null;
- function ende(){const F=MF;if(!F)return;MF=null;for(const n of['fKorn'+F.nr,'fOffen0','fOffen1','fOffen2','fOffen3'])kit().weg_(n);if(F.art==='saecke'&&F.trag)MT={F,g:1};MB.t=0;kit().K.wach(200)}
+ function ende(){const F=MF;if(!F)return;MF=null;if(F.phase==='arbeit'&&F.t>.3&&!F.j.cancel)MB.hl={k:F.art,nr:F.nr,bis:uhr+2.5};for(const n of['fKorn'+F.nr,'fOffen0','fOffen1','fOffen2','fOffen3'])kit().weg_(n);if(F.art==='saecke'&&F.trag)MT={F,g:1};MB.t=0;kit().K.wach(200)}
  function pose(H,t,w,ov){const F=MF;if(!F||F.phase!=='arbeit')return false;
   if(F.art==='mahlen'){const b=berg(0,.28,.42,.75,t),k=berg(.7,1.1,1.85,2.2,t);K_knie(ov,.85*b,w);/* in die Knie, damit der Kopf nicht an den Trichter kommt */ov[TP]+=(.2*b+.12*k)*w;ov[NP]+=(.1*b-.12*k)*w;ov[HY]+=.03*k*w;ov[LLP]+=.22*k*w;ov[LRP]-=.18*k*w;ov[LLA]+=.07*w;ov[LRA]+=.07*w;
    if(F.L<3){const a=berg(2.4,2.6,5,5.3,t),s=Math.sin(F.kw||0),c0=Math.cos(F.kw||0);ov[TP]+=(.2+.13*s)*a*w;ov[HY]-=(.03-.03*c0)*a*w;ov[TY]-=.14*a*w;ov[LLP]+=.22*a*w;ov[LRP]-=.2*a*w}
@@ -15558,7 +15576,7 @@ const FUTTER=(()=>{
  const K_knie=(ov,k,w)=>{ov[HY]-=.2*k*w;ov[LLP]+=.7*k*w;ov[LRP]-=.55*k*w;ov[LLA]+=.08*k*w;ov[LRA]+=.08*k*w};
  // liefert true, wenn die Figur gerade zur Mühle gehört
  function nach(H,dt){const K=kit();if(MT&&!MF){MT.g-=dt*1.1;const g=Math.min(1,MT.g*1.7);if(g<=.03){K.weg_('fSack'+MT.F.nr,20,21);MT=null}else{H.grp.updateMatrixWorld(true);arme(K,H,MT.F,1,g)}return false}
-  const F=MF;if(!F)return false;H.grp.updateMatrixWorld(true);if(F.phase!=='arbeit'||K.I.AV.anim!=='tun')return true;const t=F.t=Math.min(H.actT,F.sek),R=F.R;(F.art==='mahlen'?mahlen:saecke)(K,F,H,t,dt,R);return true}
+  const F=MF;if(!F)return false;H.grp.updateMatrixWorld(true);if(F.phase!=='arbeit'||K.I.AV.anim!=='tun'){if(F.phase==='arbeit'&&F.trag)arme(K,H,F,1);return true}const t=F.t=Math.min(H.actT,F.sek),R=F.R;(F.art==='mahlen'?mahlen:saecke)(K,F,H,t,dt,R);return true}
  function mahlen(K,F,H,t,dt,R){const y=H.m.yaw,sn=Math.sin(y),cs=Math.cos(y),P=(r,f)=>[H.m.x-cs*r+sn*f,H.m.z+sn*r+cs*f];
   // Kornsack vom Boden heben, über den Trichter halten, auskippen
   const g=sst(0,.12,t)*(1-sst(2.15,2.35,t)),he=sst(.3,.95,t)*(1-sst(1.85,2.2,t)),ki=berg(.95,1.25,1.75,1.95,t),u=P(.16,.46),o=P(0,.5),x=mix(u[0],o[0],he),z=mix(u[1],o[1],he),yy=mix(.02,1.32,he)+.36*ki+.012*Math.sin(t*24)*ki;
@@ -16454,7 +16472,7 @@ const GAME=(()=>{
  const WARTE={},wartetBau=id=>!!WARTE[id],bauWarte=o=>{try{if(typeof CHARS!=='undefined'&&CHARS.bautGleich&&CHARS.bautGleich(o))WARTE[o.id]=Date.now()}catch(e){}return!!WARTE[o.id]};
  function bauLos(id){if(!WARTE[id])return;const ms=WARTE[id];delete WARTE[id];const s=S&&S.obj[id],o=OBJ[id];if(!s||!o)return;if(s.up&&ADMIN)ADM_UP[id]+=Date.now()-ms;refresh(id,false);if(typeof WORLD!=='undefined'&&WORLD.bauLos)WORLD.bauLos(id);emit('baulos',{id});markDirty()}
  function warteTakt(t){for(const id in WARTE){const s=S.obj[id];if(!s||!s.up&&s.st!=='bau'){delete WARTE[id];continue}const a=s.up?'ub':'bs',b=s.up?'ue':'be',d=t-s[a];if(d>0){s[a]+=d;s[b]+=d}if(d>2e4||Date.now()-WARTE[id]>45e3)bauLos(id)}}
- const kommenBau=(o,z)=>`${title(o)}: Kalle und Benno sind unterwegs. Der Bau dauert ${fmt(z)}.`;
+ const kommenBau=(o,z)=>`${title(o)}: Kalle und Benno übernehmen den Bau. Er dauert ${fmt(z)}.`;
  function repairStart(o){const R=REP(o),s=S.obj[o.id],t=now();s.st='bau';s.bs=t;s.be=t+R.time*1000;const wa=bauWarte(o);syncState(o);count('reparatur',1);
   if(!(S.tut&&!ADMIN&&o.id==='haus'))toast(wa?kommenBau(o,R.time):`${title(o)}: Die Reparatur läuft – fertig in ${fmt(R.time)}.`);refresh(o.id,false);markDirty();save()}
  let sofort=null;const bauFertig=id=>{const s=S&&S.obj[id];if(!s||s.st!=='bau')return;sofort=id;s.be=now()-1;try{repairTick(now())}finally{sofort=null}};   // der Film „Zusammen bauen“ macht den Kotten fertig
@@ -20854,7 +20872,7 @@ const INTRO=(()=>{
  const WEHR=[
   {o:'welt',ich:1,s:WL,sn:9,k:'An der Wassermühle',bl:.5,m:'hof',w:'D',t:'Das Rad steht still. Der Bach läuft einfach daran vorbei.',d:6.2,c:fahrt([[Wx-3.3,2.0,Wz+7.9],[Wx+1.75,1.62,Wz+3.2],48],[[Wx-3.6,1.8,Wz+7.3],[Wx+1.65,1.6,Wz+3.4],47]),an(){wst(0,0);IC.m.position.set(Wx+1.95,0,Wz+6.9);IC.m.rotation.y=-2.2;IC.gest('L','huefte')},im(t){wst(0,0);IC.miene=[.6,.3];IC.blick(.25*sst(.5,1,t)-.5*sst(2.6,3.4,t),.05);IC.gest('R',t>3.4?'kinn':'huefte')}},
   {o:'welt',ich:1,s:WL,sn:9,w:'D',t:'Da steckt ja ein Brett davor!',t0:1.5,d:4.4,c:fahrt([[Wx-2.9,1.75,Wz-3.7],[Wx+.1,.25,Wz],37],[[Wx-2.3,1.45,Wz-3.1],[Wx+.1,.25,Wz],35]),an(){wst(0,0);IC.m.position.set(Hx-.6,0,Hz+2.4);IC.m.rotation.y=-2.7;IC.steht()},im(t){wst(0,0);const k=cl(t/1.55,0,1),n=t-1.55,d=n>0?.09*Math.sin(n*7)*Math.exp(-n*2.2):0;blatt(Wx-.15+.12*Math.sin(t*1.3),.0+.012*Math.sin(t*3),mix(Wz-2.4,Wz-.26,k)-Math.abs(d),t<1.55?.5+t*.5:1.28+d*2);if(n>0&&!F.w0){F.w0=1;laut('tipp')}}},
-  {o:'welt',ich:1,s:WL,sn:9,w:'D',t:'Und die Kette hier geht … bis zum Hebel.',t0:.6,d:5,c:(t,u)=>{const k=sst(.12,.72,u);return[[mix(Wx-2.6,Hx-3.5,k),mix(2.5,1.8,k),mix(Wz+1.9,Hz+2.9,k)],[mix(Wx+.1,Hx+.45,k),mix(1.75,1.58,k),mix(Wz,Hz+.55,k)],mix(40,46,k)]},an(){wst(0,0);IC.m.position.set(Hx+1.05,0,Hz+.75);IC.m.rotation.y=-1.75},im(t){wst(0,0);const k=sst(2.4,3.2,t);IC.m.rotation.y=mix(-1.75,-1.95,k);IC.blick(-.1*k,.1*k);IC.miene=[.6*(1-k),.1];IC.gest('R',t>3.3?'kinn':null);IC.freut=k*.3;if(BL)blatt(Wx-.15,.0,Wz-.27,1.3)}},
+  {o:'welt',ich:1,s:WL,sn:9,w:'D',t:'Und die Kette hier geht … bis zum Hebel.',t0:.6,d:5,c:(t,u)=>{const k=sst(.12,.72,u);return[[mix(Wx-2.6,Hx-3.5,k),mix(2.5,1.8,k),mix(Wz+1.9,Hz+2.9,k)],[mix(Wx+.1,Hx+.3,k),mix(1.75,1.12,k),mix(Wz,Hz+.4,k)],mix(40,51,k)]},an(){wst(0,0);IC.m.position.set(Hx+1.05,0,Hz+.75);IC.m.rotation.y=-1.75},im(t){wst(0,0);const k=sst(2.4,3.2,t);IC.m.rotation.y=mix(-1.75,-1.95,k);IC.blick(-.1*k,.1*k);IC.miene=[.6*(1-k),.1];IC.gest('R',t>3.3?'kinn':null);IC.freut=k*.3;if(BL)blatt(Wx-.15,.0,Wz-.27,1.3)}},
   {o:'welt',ich:1,s:WL,sn:9,d:5.4,c:fahrt([[Hx-3.25,1.62,Hz-.1],[Hx+.16,1.56,Hz+.62],50],[[Hx-3.1,1.55,Hz+.12],[Hx+.18,1.56,Hz+.85],50]),an(){amHebel(0,0);IC.hart()},im(t){
     // Erst rührt er sich nicht, dann mit dem ganzen Gewicht
     const a=sst(.35,.7,t)*(1-sst(1.35,1.6,t)),z=sst(2.35,2.7,t),r=sst(2.95,3.35,t),h=.1*a+.03*a*Math.sin(t*34)+.06*z*(1-r)+.94*r+.05*Math.sin(cl((t-3.35)/.4,0,1)*PI);wst(.05*a+.05*z*(1-r)+sst(3.05,3.6,t),h);amHebel(h,Math.max(a*.75,z*(1-.55*sst(3.5,4.1,t))));
@@ -20945,7 +20963,7 @@ const INTRO=(()=>{
   zurueck=(A,t,dt)=>{const k=sst(0,.75,t);A.m.position.x=mix(G0[0],G1[0],k);A.m.position.z=mix(gz0,G1[1],k);A.m.rotation.y=mix(G0[2],G1[2],sst(.1,.8,t));if(t>0&&t<.75)A.gang(dt||0,-.8);else if(t>=.75&&F.wg!==F.i){F.wg=F.i;A.steht()}};
  // Solange einer an Glocke oder Seil ist, schaut die Kamera von links am Torpfosten vorbei: Man sieht beide Gesichter, die Hand und die Glocke (Jarvis, 28.12.2026: vorher stand ein Pfosten vor dem Gesicht).
  // Beim Schnitt danach bleibt sie auf derselben Seite der beiden, niemand tauscht den Platz
- const GV=(bis,c)=>(t,u)=>t<bis?[[Gx-2.25+.04*t,2.5,Gz-.15],[Gx+.3,1.6,Gz-.85],50]:c(t,u);
+ const GV=(bis,c)=>(t,u)=>t<bis?[[Gx-2.3+.04*t,2.45,Gz-.6],[Gx+.3,1.6,Gz-.85],50]:c(t,u);
  let gz0=0;const HOL=.28;   // so weit holt man das Seil zu sich heran, damit der Kopf nicht an den Pfosten kommt
  const GLOCKE=[
   {o:'welt',ich:1,s:[-.7,.75,-.35],sn:9,k:'Am Hoftor',w:'H',t:'Kiek! Die alte Hofglocke. Lag elf Jahre bei mir in der Scheune.',t0:2.6,bl:.6,m:'hof',d:7.6,c:GV(2.36,GK[0]),an(){krautWeg(1);HZ.griff={};IC.griff={};HZ.m.visible=true;anGlocke(HZ,IC)},
@@ -21232,7 +21250,7 @@ const KUECHE=(()=>{
   const teller=teil(s,()=>{lat([[0,.004],[.07,.004],[.12,.016],[.125,.022],[.118,.022],[.068,.012],[0,.011]],M('#f6f3ea',{glanz:70}),0,0,0,40);tor(.108,.0028,'#c8453c',0,.0185,0,PI/2,0,0,TAU,40)});teller.position.set(1.56,TY,.2);const kst=new THREE.Group(),ksp=new THREE.Group();teller.add(kst);kst.scale.setScalar(FG);kst.add(ksp);
   const keil=(a,r0,r1,y0,y1)=>{const S=new THREE.Shape();if(r0)for(let i=12;i>=0;i--){const w=-a/2+a*i/12;S[i===12?'moveTo':'lineTo'](Math.cos(w)*r0,Math.sin(w)*r0)}else S.moveTo(0,0);for(let i=0;i<=12;i++){const w=-a/2+a*i/12;S.lineTo(Math.cos(w)*r1,Math.sin(w)*r1)}S.closePath();const q=new THREE.ExtrudeGeometry(S,{depth:y1-y0,bevelEnabled:false});q.rotateX(-PI/2);q.translate(-.075,y0,0);return q};W.extra(()=>{g(keil(WB,.048,.135,.012,.026),randM);g(keil(WB,.048,.13,.026,.072),fuelM);for(let i=0;i<5;i++){const w=-.3+.6*i/4;W.sph(.0195,randM,-.075+Math.cos(w)*.147,.076,Math.sin(w)*.147,1,.72,.62,0,-w)}g(keil(WB,.127,.15,.02,.074),randM);W.fertig(kst)});W.extra(()=>{g(keil(WB,0,.048,.012,.026),randM);g(keil(WB,0,.048,.026,.072),fuelM);W.fertig(ksp)});const kbel=new THREE.Group();kst.add(kbel);
   const kr_=teil(teller,()=>{for(let i=0;i<9;i++)W.sph(.0042+.002*(i%3),i%3?randM:fuelM,-.035+.028*Math.cos(i*2.4)*Math.sqrt(i/3),.0145,.05+.018*Math.sin(i*2.4)*Math.sqrt(i/3),1.2,.7,1)});kr_.visible=false;
-  const gabel=teil(s,()=>{const m=M('#cfd3d8',{glanz:90,spec:'#ffffff'});cyl(.0045,.006,.175,m,0,-.0975,0,0,0,0,10);box(.022,.02,.004,m,0,0,0,.002);for(let i=0;i<4;i++)box(.0032,.035,.003,m,-.009+i*.006,.026,0,.001)});const bissen=teil(gabel,()=>{});bissen.position.set(0,.048,0);const bis=new THREE.Mesh(new RoundedBoxGeometry(.034,.026,.028,2,.006),fuelM);bissen.add(bis);W.mit(fuelM);
+  const gabel=teil(s,()=>{const m=M('#aab1b9',{glanz:90,spec:'#ffffff'});cyl(.0045,.006,.175,m,0,-.0975,0,0,0,0,10);box(.022,.02,.004,m,0,0,0,.002);for(let i=0;i<4;i++)box(.0032,.035,.003,m,-.009+i*.006,.026,0,.001)});const bissen=teil(gabel,()=>{});bissen.position.set(0,.048,0);const bis=new THREE.Mesh(new RoundedBoxGeometry(.034,.026,.028,2,.006),fuelM);bissen.add(bis);W.mit(fuelM);
   // Ofentür, Backofenglut, Topflappen, Uhr, Dampf
   // Ofentür mit Angeln links: Sie schwingt zur Seite, davor bleibt Platz zum Stehen. Der Rost lässt sich an einer Stange herausziehen
   const tuer=new THREE.Group();s.add(tuer);tuer.position.set(HERD.ox-.235,HERD.oy-.17,HV+.035);teil(tuer,()=>{const m=.235;for(const[w,h,x,y]of[[.47,.062,m,.031],[.47,.062,m,.309],[.062,.34,.031,.17],[.09,.34,.425,.17]])box(w,h,.035,eisen,x,y,0,.01);for(const[w,h,x,y]of[[.342,.012,.222,.066],[.342,.012,.222,.274],[.012,.22,.057,.17],[.012,.22,.387,.17]])box(w,h,.012,messing,x,y,.018,.004);cyl(.0105,.0105,.18,messing,.425,.17,.062,0,0,0,12);for(const q of[-1,1]){box(.02,.018,.05,messing,.425,.17+q*.075,.037,.005);cyl(.014,.014,.06,messing,0,.17+q*.1,.004,0,0,0,12)}});
@@ -21399,7 +21417,7 @@ const KUECHE=(()=>{
   los(mit('martina',1.3,{an(){B.teller.visible=B.gabel.visible=true;B.gabel.position.set(1.4,TI.y+.006,.16);B.gabel.rotation.set(-PI/2,0,.08);stueckDa();A.m.rotation.y=.25;A.blick(.3,.2);M.miene=[.5,.2];M.ml=.6;M.blick(.15,.42);M.gest('L','tisch');M.gest('R','tisch');M.ziel({torso:[.02,0,0]})}}),
    nah('teller',1,{an(){B.st.visible=false},aus(){B.st.visible=true}}),
    mit('martina',1.7,{an(){M.gest('L','tisch');M.gest('R','tisch');M.blick(0,.02);M.miene=[.25,.1]},im(t,u){M.redet=u<.85?.16+.14*Math.max(0,Math.sin(t*11)):0;M.ml=.2;A.blick(.42,.03);A.ziel({torso:[.04*u,0,.03*Math.sin(t*1.3)]})},aus(){M.redet=0}}),
-   nah('teller',1,{an(){B.st.visible=false;B.ksp.visible=false;B.gabel.position.set(1.515,TI.y+.033,.262);B.gabel.rotation.set(-PI/2+.13,0,.5);B.kruemel(1)},aus(){B.st.visible=true}}),
+   nah('teller',1,{an(){B.st.visible=false;B.ksp.visible=false;/* Zinken auf dem Teller, Stiel auf dem Rand: Vorher schwebte sie (Bastian, 28.12.2026) */B.gabel.position.set(1.628,TI.y+.0195,.232);B.gabel.rotation.set(-PI/2-.11,0,.16);B.kruemel(1)},aus(){B.st.visible=true}}),
    {d:1.1,cam:'martina',schnitt:1,an(){leute(true);M.miene=[.1,.45];M.blick(-.12,-.2);M.ml=.1;A.miene=[.35,.5];F.r0=A.m.rotation.y},im(t,u){A.m.rotation.y=mix(F.r0,-.12,sst(0,.8,u))}},
    {d:2.2,halt:1,cam:'martina',an(){F.schnell=0;leute(true);A.m.rotation.y=-.12;M.griff.R=null;reagiert(st);laut(st>3?'level':st>2?'fertig':'step',.8)},im(t){M.blick(.36,st<2?.1:-.02);if(st>2)M.nickt=t<(st>4?1.6:1.1);if(st===2)M.ziel({head:[0,0,.16],torso:[-.03,0,.03*Math.sin(t*3)]});if(st===1)M.ziel({torso:[-.1,0,0],head:[.05,.22*Math.sin(t*7),0]});if(st===1)A.ziel({torso:[.12,0,.04],head:[.12,.12*Math.sin(t*5),.08]})}},
    {d:.05,cam:'ergebnis',an(){F.ph='fertig';ui()}});
@@ -21433,7 +21451,7 @@ const KUECHE=(()=>{
   if(F.ph==='waehlen'){const n=F.z.length;if(!n)sagt(F.gr?'regal':'hallo');else if(n===3)sagt(F.i<0?'drei':null);else if(F.i<0)sagt('eins');else sagt(null)}
   else if(F.ph==='fertig'){if(neuling()&&!F.hf&&(F.fz=(F.fz||0)+dt)>4.5){F.hf=1;sagt('heft')}}else sagt(null);
   if(F.sk&&F.cj){if(F.sd>0){F.sd-=dt;M.redet=.3+.3*Math.max(0,Math.sin(F.ges*10));if(F.sd<=0)M.redet=0}
-   const p=B.mar.B.head.localToWorld(V(0,.42,0)).project(K),e=E.querySelector('.ku-bl'),r=E.getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,x=(p.x+1)/2*r.width,l=F.ph==='fertig',X=l?Math.max(12,Math.min(r.width*.55-w,x-w/2)):cl(x-w*.86,12,r.width-w-12),Y=r.height-h-(l?12:(E.querySelector('.ku-li').offsetHeight||70)+10);e.style.transform=`translate(${Math.round(X)}px,${Math.round(Y)}px)`}}
+   const p=B.mar.B.head.localToWorld(V(0,.42,0)).project(K),e=E.querySelector('.ku-bl'),r=E.getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,x=(p.x+1)/2*r.width,l=F.ph==='fertig',X=l?Math.max(12,Math.min(r.width*.55-w,x-w/2)):cl(x-w*.86,12,r.width-w-12),/* dicht unter ihrem Kinn, auf kleinen Bildschirmen höchstens bis an die Leiste */kinn=(1-B.mar.B.head.localToWorld(V(0,-.02,0)).project(K).y)/2*r.height,Y=Math.min(r.height-h-(l?12:(E.querySelector('.ku-li').offsetHeight||70)+10),kinn+18);e.style.transform=`translate(${Math.round(X)}px,${Math.round(Y)}px)`}}
  function takt(dt){if(!F||!B)return;F.ges+=dt;schritt(dt);if(!F)return;fuehrt(dt);if(!F)return;const A=B.ich,M=B.mar;B.takt(F.ges,dt);
   // Martina guckt zu, was in die Schüssel kommt; ab und zu blinzelt und nickt sie
   if(F.ph==='waehlen'){{const p=A.m.position,q=M.m.position;let w=Math.atan2(p.x-q.x,p.z-q.z)-M.m.rotation.y;w=(w+3*PI)%TAU-PI;M.blick(F.i<0?.12:cl(w,-.22,.4),.05)};if(F.wa>0){F.wa-=dt;M.nickt=F.wa>.2;M.ml=.55}else{M.nickt=0;M.ml=.35}if(!M.griff.L)M.gest('L','tisch');if(!M.griff.R)M.gest('R','tisch')}

@@ -500,7 +500,8 @@ diffuseColor.rgb*=col;`);
   while(x<b-1e-6){let s=Math.abs(x-mid)<mr?ms:cs;for(const[f0,f1]of fine){if(x>=f0-1e-6&&x<f1-1e-6)s=fs;else if(f0>x&&f0<x+s)s=f0-x}x=Math.min(b,x+s);out.push(x)}return out}
  function buildGround(a){const[cx,cz]=areaC(a),D=A[a];let xs,zs;
   if(a==='hof'){xs=axis(cx-460,cx+460,WILD?[[-48,56]]:[[-48,-35],[-34,-18]],.5,cx,70,3,14);zs=axis(cz-440,cz+440,WILD?[[-30,36]]:[[-150,70]],WILD?.6:1.6,cz,60,3,14)}
-  else{const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
+  /* Am Wehr sieht man das Ufer von ganz nah: dort ist der Boden feiner unterteilt, damit die Wasserkante rund läuft */if(a==='hof'&&BR.wehr!=null){const n=[];for(let i=0;i<zs.length;i++){n.push(zs[i]);const d=(zs[i+1]||0)-zs[i],k=Math.ceil(d/.32);if(i+1<zs.length&&zs[i]>BR.wehr-7&&zs[i+1]<BR.wehr+6)for(let q=1;q<k;q++)n.push(zs[i]+d*q/k)}zs=n}
+  if(a!=='hof'){const p=LAYOUT.ponds.find(p=>p.area===a)||{x:cx,z:cz,r:0};xs=axis(cx-460,cx+460,[[p.x-p.r-3,p.x+p.r+3]],.5,cx,50,3,14);zs=axis(cz-440,cz+440,[[p.z-p.r-3,p.z+p.r+3]],.5,cz,50,3,14)}
   const nx=xs.length,nzz=zs.length,pos=new Float32Array(nx*nzz*3),uv=new Float32Array(nx*nzz*2),M=MS(a),x0=cx-M/2,z0=cz-M/2;
   for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=xs[i],z=zs[j];pos[k*3]=x;pos[k*3+1]=hoehe(a,x,z)-depth(a,x,z);pos[k*3+2]=z;uv[k*2]=(x-x0)/M;uv[k*2+1]=1-(z-z0)/M}
   const idx=[];for(let j=0;j<nzz-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i;idx.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
@@ -558,10 +559,11 @@ diffuseColor.rgb*=col;`);
  function buildBrook(){const D=A.hof,hw=BR.w/2+.75,shore=BR.w/2+.54,N=BR.N,cols=7,pos=[],aw=[],as=[],idx=[];
   // Am Wehr staut sich der Bach: davor steht er wie immer, dahinter 17 cm tiefer, und nach ein paar Metern läuft das wieder aus. Die Stufe selbst steckt hinter den Bohlen
   const Wz=BR.wehr,tief=z=>Wz==null||z<Wz?0:.17*sst(Wz-.02,Wz+.12,z)*(1-sst(Wz+4,Wz+13,z)),RE=[];for(let i=0;i<=N;i+=2)RE.push(i);if(Wz!=null){const k=RE.findIndex(i=>BR.z[i]>Wz);if(k>0){const a=RE[k-1],b=RE[k],bei=z=>a+(b-a)*(z-BR.z[a])/(BR.z[b]-BR.z[a]);RE.splice(k,0,...[Wz-.03,Wz+.13].filter(z=>z>BR.z[a]+.01&&z<BR.z[b]-.01).map(bei))}}
+  const ruhig=z=>Wz==null?1:1-.13*sst(Wz-9,Wz-4,z)*(1-sst(Wz+2,Wz+6,z));   // gestautes Wasser: schmaler Schaumrand
   const wert=(A,i)=>{const e=Math.floor(i),t=i-e;return t?A[e]*(1-t)+A[e+1]*t:A[e]};
   for(const ir of RE){const i=Math.floor(ir),x=wert(BR.x,ir),z=wert(BR.z,ir),fi=wert(BR.f,ir),i2=Math.min(N,i+1),i1=Math.max(0,i-1),tx=BR.x[i2]-BR.x[i1],tz=BR.z[i2]-BR.z[i1],tl=Math.hypot(tx,tz),nx=-tz/tl,nzz=tx/tl;
    let rap=0;for(const fr of BR.rap)rap=Math.max(rap,Math.exp(-Math.pow((fi-fr-.3)/1.9,2)));
-   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04-tief(z),z+nzz*u);aw.push(Math.abs(u)/shore,fi,u,rap);as.push(1+rap*.8)}}
+   for(let k=0;k<cols;k++){const u=(k/(cols-1)*2-1)*hw;pos.push(x+nx*u,-.1-rap*.04-tief(z),z+nzz*u);aw.push(Math.abs(u)/shore*ruhig(z),fi,u,rap);as.push(1+rap*.8)}}
   const NR=RE.length-1;for(let i=0;i<NR;i++)for(let k=0;k<cols-1;k++){const q=i*cols+k;idx.push(q,q+1,q+cols,q+1,q+cols+1,q+cols)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(aw,4));
   g.setAttribute('aS',new THREE.Float32BufferAttribute(as,1));g.setIndex(idx);const m=new THREE.Mesh(g,W.mats.water);m.name='bach';D.grp.add(m);

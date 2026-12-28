@@ -405,11 +405,13 @@ const FUTTER=(()=>{
  const setz=(K,n,i,R,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=R.P(x,z),m=K.stell(n,i,p[0],y,p[1],R.a+ry,rx,rz,s);m.ofen=1;return m};
  // alles ausblenden, was nicht gerade zum Auftritt gehört (sz = Zeitpunkt, zu dem der Auftritt es zuletzt gestellt hat)
  const leeren=K=>{for(const k in K.RQ){const m=K.RQ[k];if(m&&m.futter&&!(uhr-m.sz<.2))m.visible=false}};
+ // Zwischen dem Ende der Bewegung und dem Verbuchen bleibt alles, wie die Figur es hinterlassen hat (siehe halt in hofkueche.js). Sonst lagen nach dem Abholen kurz alle Säcke wieder da (Jarvis, 28.12.2026)
+ const haltM=v=>{const h=MB.hl;if(!h)return null;if(uhr>h.bis||(h.k==='mahlen'?v.busy||v.ready:!v.ready)){MB.hl=null;return null}return h.k};
  function zeigMuehle(dt){const K=kit();if(!K.K)return;if((MB.t-=dt)<=0){MB.t=.35;const o=GAME.objects().find(q=>q.type==='futtermuehle');MB.o=o&&(!o.state||o.state==='ok')?o:null;MB.v=MB.o?GAME.view(o.id)||{}:null}
   const o=MB.o,v=MB.v,U=typeof UI!=='undefined'&&UI.state,da=o&&WORLD.area==='hof'&&!v.upgrading&&!(U&&(U.placing||U.edit));leeren(K);if(!da){MB.fahrt=0;return}requisiten();
-  const L=v.stars||1,R=rahmenM(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,busy=v.busy,set=(...q)=>{const m=setz(K,...q);m.futter=1;return m},nr=NR_[v.recipe]||0;
+  const L=v.stars||1,R=rahmenM(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,busy=v.busy,set=(...q)=>{const m=setz(K,...q);m.futter=1;return m},hl=ar?null:haltM(v),ma=ar&&ar.art==='mahlen'||hl==='mahlen',nr=ma?(ar||MB.hl).nr:NR_[v.recipe]||0;
   // Antrieb: fährt weich an und läuft weich aus
-  const soll=ar&&ar.art==='mahlen'?(L<3?ar.kur||0:ar.heb||0)*1:busy?1:0;MB.fahrt+=(soll-MB.fahrt)*(1-Math.exp(-dt*(soll?2.2:1.1)));if(ar&&ar.art==='mahlen'&&L<3){if(ar.kw!=null)MB.dr=ar.kw}else MB.dr+=dt*MB.fahrt*(L<3?2.6:4.6);MB.wd+=dt*(L<3?0:.2+MB.fahrt*1.15);
+  const soll=ar&&ar.art==='mahlen'?(L<3?ar.kur||0:ar.heb||0)*1:busy||hl==='mahlen'?1:0;MB.fahrt+=(soll-MB.fahrt)*(1-Math.exp(-dt*(soll?2.2:1.1)));if(ar&&ar.art==='mahlen'&&L<3){if(ar.kw!=null)MB.dr=ar.kw}else MB.dr+=dt*MB.fahrt*(L<3?2.6:4.6);MB.wd+=dt*(L<3?0:.2+MB.fahrt*1.15);
   if(L<3)set('fRad'+L,0,R,RK[0]+.02,RK[1],RK[2],0,MB.dr);
   else{const y1=RK[1],y0=RY(),z0=RZ,z1=RK[2],x=RK[0]+.02;set('fScheibe',0,R,x,y1,z1,0,MB.dr);set('fScheibe',1,R,x,y0,z0,0,MB.dr);
    // Riemen: 26 Glieder laufen im Kreis um beide Scheiben
@@ -417,12 +419,15 @@ const FUTTER=(()=>{
      if(s<l){yy=y1+cy*s-sy*r;zz=z1+sy*s+cy*r;rx=w}else if(s<l+PI*r){const a=(s-l)/r;yy=y0-sy*r*Math.cos(a)+cy*r*Math.sin(a);zz=z0+cy*r*Math.cos(a)+sy*r*Math.sin(a);rx=w-a}else if(s<2*l+PI*r){const q=s-l-PI*r;yy=y0-cy*q+sy*r;zz=z0-sy*q-cy*r;rx=w+PI}else{const a=(s-2*l-PI*r)/r;yy=y1+sy*r*Math.cos(a)-cy*r*Math.sin(a);zz=z1-cy*r*Math.cos(a)-sy*r*Math.sin(a);rx=w+PI-a}
      const m=set('fMarke',i,R,x,yy,zz,0,rx);m.scale.set(1,um/N/.055*1.04,1)}
    {const T=TURM[L],m=set('fFlug'+L,0,R,M0.x,T.hub,M0.z+T.zn,0,-NEIG,-MB.wd);m.castShadow=true;if(L>=5){const r=ROSE(T),q=set('fRose',0,R,r.x,r.y,r.z,r.w,0,-MB.wd*3.1);q.castShadow=true}}
-   const he=ar&&ar.heb!=null&&ar.art==='mahlen'?ar.heb:busy?1:0;set('fHebel',0,R,-.42,.6,1.28,0,mix(-.42,.42,he),0)
+   const he=ar&&ar.heb!=null&&ar.art==='mahlen'?ar.heb:busy||hl==='mahlen'?1:0;set('fHebel',0,R,-.42,.6,1.28,0,mix(-.42,.42,he),0)
    if(L>=4){const sw=.05*Math.sin(uhr*1.1)+.03*Math.sin(uhr*1.9);set('fSeil',0,R,AUFZ.x,AUFZ.y(L),M0.z,sw*2,0,sw*.6)}}
   // Korn im Trichter: steigt beim Einschütten, sinkt beim Mahlen
-  {const f=ar&&ar.art==='mahlen'?sst(1.15,1.8,ar.t):busy?1-.9*v.progress:0;if(f>.05)set('fFuell'+(ar?ar.nr:nr),0,R,MW[0],1.2+.17*f,MW[1],0,0,0,.42+.53*f)}
+  {const f=ar&&ar.art==='mahlen'?sst(1.15,1.8,ar.t):hl==='mahlen'?1:busy?1-.9*v.progress:0;if(f>.05)set('fFuell'+nr,0,R,MW[0],1.2+.17*f,MW[1],0,0,0,.42+.53*f)}
   // Säcke: fertige stehen rechts, der letzte füllt sich unter dem Auslauf
-  const n=SICHT(v.out||0);let zu=busy?Math.min(n-1,Math.floor(v.progress*n)):v.ready?n-1:0,fu=busy?cl(v.progress*n-zu,0,1):v.ready?1:0;if(ar&&ar.art==='saecke')return;if(n){for(let i=0;i<zu;i++){const p=REIHE[i%9];set('fSack'+nr,i,R,p[0],L>2?.035:.01,p[1],i*1.7)}
+  const n=SICHT(v.out||0);let zu=busy?Math.min(n-1,Math.floor(v.progress*n)):v.ready?n-1:0,fu=busy?cl(v.progress*n-zu,0,1):v.ready?1:0;if(ar&&ar.art==='saecke'||hl==='saecke')return;
+  // Beim Mahlen stellt sich der leere Sack schon unter den Auslauf, sobald das Mahlwerk läuft
+  if(ma&&!busy&&!v.ready){const g=ar?sst(2.5,2.9,ar.t):1;if(g>.02)set('fOffen'+nr,0,R,SACK[0],.01,SACK[1],.2).scale.set(.82*g,.4*g,.82*g)}
+  else if(n){for(let i=0;i<zu;i++){const p=REIHE[i%9];set('fSack'+nr,i,R,p[0],L>2?.035:.01,p[1],i*1.7)}
    const m=set(fu>.55?'fOffen'+nr:'fOffen'+nr,0,R,SACK[0],.01,SACK[1],.2);m.scale.set(.82+.12*fu,.4+.5*fu,.82+.12*fu)}
   if(MB.fahrt>.35&&(MB.d-=dt)<=0){MB.d=.1;const F=K.F,p=R.P(MW[0]+rr(-.1,.1),MW[1]+.98);K.I.kruemel(p[0],.54,p[1],rr(-.1,.1),rr(-.5,-.1),rr(-.05,.15),rr(.018,.03),K.farbe(KORN[nr]),.4,0);if(Math.random()<.4){const q=R.P(MW[0]+rr(-.35,.35),MW[1]+rr(-.2,.4));K.I.kruemel(q[0],rr(.95,1.15),q[1],rr(-.2,.2),rr(.15,.4),rr(0,.25),rr(.04,.09),MEHL,rr(.8,1.3),1)}}}
  const MEHL=new THREE.Color('#e9d8b0');
@@ -431,7 +436,7 @@ const FUTTER=(()=>{
  const hat=j=>!!(MF&&MF.j===j);
  function rein(j){const F=MF,K=kit(),m=K.I.AV.H.m;if(!F||F.j!==j)return true;if(Math.hypot(m.x-F.x,m.z-F.z)>.5){MF=null;return true}F.y0=F.R.a-PI/2+(F.art==='saecke'?-.06:.05);F.sek=j.sec=F.art==='saecke'?3.7:F.L<3?5.4:5;j.anim='tun';F.phase='arbeit';F.q=1;return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.y0}:null;
- function ende(){const F=MF;if(!F)return;MF=null;for(const n of['fKorn'+F.nr,'fOffen0','fOffen1','fOffen2','fOffen3'])kit().weg_(n);if(F.art==='saecke'&&F.trag)MT={F,g:1};MB.t=0;kit().K.wach(200)}
+ function ende(){const F=MF;if(!F)return;MF=null;if(F.phase==='arbeit'&&F.t>.3&&!F.j.cancel)MB.hl={k:F.art,nr:F.nr,bis:uhr+2.5};for(const n of['fKorn'+F.nr,'fOffen0','fOffen1','fOffen2','fOffen3'])kit().weg_(n);if(F.art==='saecke'&&F.trag)MT={F,g:1};MB.t=0;kit().K.wach(200)}
  function pose(H,t,w,ov){const F=MF;if(!F||F.phase!=='arbeit')return false;
   if(F.art==='mahlen'){const b=berg(0,.28,.42,.75,t),k=berg(.7,1.1,1.85,2.2,t);K_knie(ov,.85*b,w);/* in die Knie, damit der Kopf nicht an den Trichter kommt */ov[TP]+=(.2*b+.12*k)*w;ov[NP]+=(.1*b-.12*k)*w;ov[HY]+=.03*k*w;ov[LLP]+=.22*k*w;ov[LRP]-=.18*k*w;ov[LLA]+=.07*w;ov[LRA]+=.07*w;
    if(F.L<3){const a=berg(2.4,2.6,5,5.3,t),s=Math.sin(F.kw||0),c0=Math.cos(F.kw||0);ov[TP]+=(.2+.13*s)*a*w;ov[HY]-=(.03-.03*c0)*a*w;ov[TY]-=.14*a*w;ov[LLP]+=.22*a*w;ov[LRP]-=.2*a*w}
@@ -440,7 +445,7 @@ const FUTTER=(()=>{
  const K_knie=(ov,k,w)=>{ov[HY]-=.2*k*w;ov[LLP]+=.7*k*w;ov[LRP]-=.55*k*w;ov[LLA]+=.08*k*w;ov[LRA]+=.08*k*w};
  // liefert true, wenn die Figur gerade zur Mühle gehört
  function nach(H,dt){const K=kit();if(MT&&!MF){MT.g-=dt*1.1;const g=Math.min(1,MT.g*1.7);if(g<=.03){K.weg_('fSack'+MT.F.nr,20,21);MT=null}else{H.grp.updateMatrixWorld(true);arme(K,H,MT.F,1,g)}return false}
-  const F=MF;if(!F)return false;H.grp.updateMatrixWorld(true);if(F.phase!=='arbeit'||K.I.AV.anim!=='tun')return true;const t=F.t=Math.min(H.actT,F.sek),R=F.R;(F.art==='mahlen'?mahlen:saecke)(K,F,H,t,dt,R);return true}
+  const F=MF;if(!F)return false;H.grp.updateMatrixWorld(true);if(F.phase!=='arbeit'||K.I.AV.anim!=='tun'){if(F.phase==='arbeit'&&F.trag)arme(K,H,F,1);return true}const t=F.t=Math.min(H.actT,F.sek),R=F.R;(F.art==='mahlen'?mahlen:saecke)(K,F,H,t,dt,R);return true}
  function mahlen(K,F,H,t,dt,R){const y=H.m.yaw,sn=Math.sin(y),cs=Math.cos(y),P=(r,f)=>[H.m.x-cs*r+sn*f,H.m.z+sn*r+cs*f];
   // Kornsack vom Boden heben, über den Trichter halten, auskippen
   const g=sst(0,.12,t)*(1-sst(2.15,2.35,t)),he=sst(.3,.95,t)*(1-sst(1.85,2.2,t)),ki=berg(.95,1.25,1.75,1.95,t),u=P(.16,.46),o=P(0,.5),x=mix(u[0],o[0],he),z=mix(u[1],o[1],he),yy=mix(.02,1.32,he)+.36*ki+.012*Math.sin(t*24)*ki;
