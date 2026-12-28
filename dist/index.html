@@ -7885,13 +7885,13 @@ const WEGE=(()=>{
   return R}
 
  /* ---------- BODENMASKE: Sand dazu, Aufgenommenes weg ---------- */
- // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen
+ // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen. Nur Trittplatten (3) haben überall Gras zwischen den Steinen, auch am Rand zum Sand
  const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
- function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&!sandNeben(x,z))W1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
+ function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&(v===3||!sandNeben(x,z)))W1.push([x,z,v===3&&sandNeben(x,z)])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
   // Der alte Hofweg ist etwas breiter als seine Felder: Neben festem Belag bliebe sonst ein Grasstreifen mit Sandflecken dahinter liegen (Bastian, 28.12.2026). Direkt neben offenem Sand bleibt alles, wie es ist
-  const R1=new Map();for(const[x,z]of W1)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
+  const R1=new Map();for(const[x,z,eng]of W1)if(!eng)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
-  g.globalCompositeOperation='source-over';for(const[x,z]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,.42-i*.1)}
+  g.globalCompositeOperation='source-over';for(const[x,z,eng]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,eng?.17-i*.04:.42-i*.1)}
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1)}
 
  /* ---------- NETZE: je Material eins, Muster entstehen im Shader ---------- */

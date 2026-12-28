@@ -14,13 +14,30 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 19 · Fassung (99), Kopie k2 bis k6 · 28.12.2026
+Geprüft: Bastians 9 Punkte vom 28.12. und die gleichen Stellen an Futtermühle, Backhaus und Wassermühle, je 50 ms um das Ende jeder Arbeit. Film am Wehr mit fertigem Mehl, Küche mit Martina in drei Fenstergrößen, Reetdächer Sommer und Winter, Beläge 2 bis 7 auf Sandwegen, Film mit der Glocke mit Mütze und Afro, Kalle und Heinz rundherum. Verglichen mit der (98).
+Urteil: nicht zufrieden, wegen einer Sache. 8 von 9 Punkten im Bild weg, der Weg nur bei fünf von sechs Belägen.
+Meine Funde mit Vorhersage: 1. Futtermühle: Säcke liegen nach dem Abholen 0,4 s wieder da (A, 70 %, in k5 behoben) 2. Backhaus: Brot liegt wieder im Ofen, Teig kurz weg (A, 70 %, in k6 behoben) 3. Trittsteine auf dem Sandweg: Zwischen den Steinen wächst ein Stück Wiese, daneben bleibt Sand (B, 40 %, war schon in der (98) so) 4. Molkerei: leeres Brett liegt nach dem Buttern plötzlich auf dem Tisch (C, 25 %) 5. Hofküche Stufe 1: nach dem Fertigwerden hängt der Kessel statt der Pfanne (C, 25 %) 6. Kalle und Heinz von der Seite: Haar endet als eckiges Stück am Ohr, der Bart hört stumpf vor dem Ohr auf (C, 25 %) 7. Schräge Holzwege reißen im Winter im Schnee auf (C, 15 %) 8. Rolle der Kette klebt ohne Halter am Stein (C, 10 %)
+Nicht geprüft: Ton, echtes Gerät, echte Bildrate, normaler Hof, Frühling und Herbst, Trittsteine, Kies und Ziegel im Winter, Benno einzeln von hinten, Meldung beim Bauen, Film am Wehr in k6 noch einmal, Fischerhütte im Winter nur aus mittlerer Nähe
+### Danach von Bastian
+(offen)
+
 ## Runde 18 · Fassung (98), ganze Einführung, j15, dann j19 und j20 · 28.12.2026
 Geprüft: Bastians 16 Punkte aus der (97), die Einführung in Abschnitten von der Ankunft bis zum freien Spiel, Nähte alle 100 bis 350 ms, Handy quer, Stichproben iPad, Mütze und Afro.
 Urteil: „noch nicht“. 16 von 16 Punkten im Bild weg, drei neue mittlere Funde.
 Meine Funde mit Vorhersage: 1. Dreibeinstange geht beim Löschen durch die Hand (B, 50 %) 2. Kalle und Benno laufen ineinander, wenn sie kommen (B, 45 %) 3. Nach dem Löschen wird es kurz wieder Abendrot, dann erst Nacht (B, 40 %) 4. Lücke zwischen Bart und Haar bei Kalle von der Seite (C, 20 %) 5. Glocke halb hinter dem Torpfosten (C, 20 %) 6. Schlammhaufen liegt an der Wäscheleine (C, 15 %) 7. „sind unterwegs“, obwohl beide neben einem stehen (C, 15 %)
 Nicht geprüft: am Stück ohne Spielstand, Ton, echtes Gerät, Vogel 10 s lang am Boden, Hinweistext beim Neubau nur im Text gelesen
-### Danach von Bastian
-(offen)
+### Danach von Bastian (28.12., 9 Punkte und eine Idee)
+**Treffer: 0 von 9.** Von meinen 7 Funden aus dieser Runde hat er keinen genannt, zwei davon (Glocke, Bart) wurden vor ihm behoben und sind nicht messbar.
+- übersehen, nur vorher und nachher angesehen: Hofküche, der Kessel flackert nach dem Kochen auf · Hofmolkerei, die Butter liegt nach dem Abholen wieder da. In den Runden 14 bis 16 hatte ich genau diese Arbeiten vor mir und schrieb zum Schluss „zufrieden“. „Übergang zum fertigen Gericht“ stand sogar unter „Nicht geprüft“, und ich bin nicht zurückgegangen
+- übersehen, mit dem falschen Spielstand angesehen: Mehlsäcke im Film am Wehr. Mein Hof war leer, seiner nicht
+- übersehen, nicht bis zum Ende verfolgt: Kette am Wehr · Wasserkante neben den Brettern (Runde 12, dort nur Schaum und Steine gemeldet)
+- übersehen, zu weit weg gestanden: leerer Ring am Reetdach · Grasstreifen und Sandflecken neben dem Steinweg (Wege hatte ich mit 8 bis 8,5 benotet)
+- übersehen, nur auf das Ding geschaut: Sprechblase von Martina · Gabel schwebt neben dem Teller
+- Frage statt Fehler: Wann kommt der Film mit der Mühle? Antwort: einmal, sobald sie wieder aufgebaut ist und läuft
+- neu: Dateien an den Bericht anhängen können
+Warum: Ich sehe Zustände, Bastian sieht den Ablauf. Zwischen Ende der Bewegung und Verbuchen lag eine knappe halbe Sekunde, in der das Gebäude den alten Zustand zeigte.
+Gelernt: Ende jeder Arbeit in 50-ms-Bildern, bis 1 s danach, und jeden Fehler sofort an allen Gebäuden derselben Art suchen. Das hat in Runde 19 gleich zwei weitere gefunden. „Nicht geprüft“ ist eine Liste für die nächste Runde, keine Entschuldigung.
 
 ## Runde 17 · Fassung (96), Einführung, zwei Durchgänge · 27. und 28.12.2026 · nachgetragen am 28.12.
 Diese Runde fehlte hier, weil ich damals nichts in pruefer/ ändern sollte. Eingetragen aus meinen zwei Berichten von damals.

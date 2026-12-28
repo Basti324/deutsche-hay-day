@@ -5,6 +5,8 @@ Die lehrreichsten Kommentare aus dem Chat und aus den alten Berichten seit dem 2
 Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was Bastian im Bericht angeklickt hat. „nur Kommentar“: im Bericht geschrieben, ohne etwas anzuklicken. „beim Zuschauen“: beim Ansehen des Intros oder der Einführung notiert. „Chat“: im Gespräch geschrieben. Bei Berichten ist das Datum der Tag, an dem die Antwort zum ersten Mal gelesen wurde.
 
 ## Häuser, Dächer und Größen
+- 28.12. · Wasser an der Mühle · Chat · „Bei dem Bild mit der Mühle, siehst du wie komisch das auch mit dem Wasserspiegel aussieht“
+- 28.12. · Reetdach, Steinweg über Sandweg, Gabel am Kuchenteller · Bilder ohne Text · leerer Ring am First, Grasstreifen und Sandflecken am Weg, Gabel schwebt
 - 25.12. · alle Häuser im selben Münsterland-Stil · Chat · „Checke ja das das alles in diesem Münsterland Style gemacht wird aber finde dadurch sehen die Häuser auch am Ende alle sehr gleich und eintönig aus. Ideen und Konzepte das zu ändern?“
 - 25.12. · Schweinestall, Backhaus, Hühnerhof und Scheune · Gut so · „Ja oder denk dir gerne immer mehrere mögliche design Richtungen aus uns mach mehrere Konzepte und dann gucken wir was am besten passt“
 - 25.12. · Haus-Entwürfe für neue Gebäude · Gut so · „Würde die erstmal lassen die sehen gut aus, nur für die zukunft“
@@ -219,6 +221,10 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · hinterer Wald · Chat · „Sag vielleicht nicht beim Wald, mit einem höheren Level sondern mit mehr Erfahrung...“
 
 ## Bewegungen, Hände und Kamera
+- 28.12. · Film an der Wassermühle, 0:06 „Da steckt ja ein Brett davor!“ · Chat · „Wann wird dieser Film eigentlich gezeigt? Wenn man die Mühle wieder aufgebaut hat? Oder wenn man das erste mal etwas mahlen will?“
+- 28.12. · Film an der Wassermühle, 0:10 „Und die Kette hier geht … bis zum Hebel.“ · Chat · „Die Kette hängt in der Luft“
+- 28.12. · Film an der Wassermühle, 0:21 · Chat · „Warum liegen da schon fertige Mehlsäcke“
+- 28.12. · Hofküche nach dem Kochen und Hofmolkerei nach dem Abholen · zwei Videos ohne Text · Kessel statt Pfanne flackert auf, Butter liegt kurz wieder da
 - 27.12. · Bewegungen in der Küche (Hausrezept) · Auswahl nicht überliefert · „deutlich besser geworden aber es treten viele Fehler auf, ich finde du suchst dir auch sehr schwierige Videos raus zum machen, oftmals bugt immernoch ein Gegenstand durch den anderen oder die Schneide anitmation passt nicht oder der Löffel geht durch die Person durch, finde eine Lösung, lasse Jarvis das am Ende kontrollieren“
 - 23.12. · Gebäude fährt langsam hoch · Chat · „Das sich das gebäude so langsam nach oben lädt find ich sieht auch nicht so gut aus“
 - 26.12. · Haus steht sofort · Chat · „Wieso war das Haus instant fertig, Mach eine kurze Animation wie die beiden zusammen daran bauen“
@@ -261,6 +267,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · erster Weg zum Kotten · Chat · „Die Route die der Charakter am anfang zum Kotten läuft ist wild, aber geht wahrscheinlich auch nicht viel besser bei dem Durcheinander“
 
 ## Bedienen
+- 28.12. · Sprechblase in der Küche · Chat · „Bei dem Bild mit Martina passt die position der Sprechblase iwie nicht so gut, sieht komisch aus“
 - 27.12. · Knöpfe im Testhof · Auswahl nicht überliefert · „es sind so viele und soviele die man nicht  mehr braucht, dadurch ist es so unübersichtlich“
 - 23.12. · Pfütze · Chat · „Ich kann nicht auf die Pfütze drücken, treten so fehler öfter auf bei den hit boxen?“
 - 27.12. · Fischerhütte und Steg · nur Kommentar · „man sollte sie einzeln antippen können da sie ja unterschiedliche Funktionen haben“
@@ -271,6 +278,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 24.12. · Zettel am Brett · Chat · „Wieso sind auf dem Brett in der Ansicht 5 Zettel wenn es nur 4 aufträge auf dem level gibt“
 
 ## Berichte
+- 28.12. · Anhänge · Chat · „Hier ein paar Bugs, kann leider keine Datein in den Bericht anhängen, wäre vielleicht auch eine Idee“
 - 26.12. · unklare Punkte · Verschieben · „Du musst auch immer bitte bei so Sachen kontext geben, das versteht man sonst nicht“
 - 26.12. · unklare Punkte · Verschieben · „Versteh ich nicht, manchmal wäre etwas kontext gut“
 - 25.12. · fehlende Empfehlung · nur Kommentar · „Wieso steht die Empfehlung nicht hier bei?“
