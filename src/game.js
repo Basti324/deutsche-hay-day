@@ -1737,8 +1737,9 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
   if((T.kind==='ofen'||T.kind==='muehle')&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
   if(s.up&&s.ue>t)return['up',(s.ue-t)/1000];return null}
- function gemCost(id){const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?gemZeit(w[1]):0}
- function gemSkip(id){const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
+ /* Die Fischerhütte wird mit dem Steg gebaut: „Sofort fertig“ an der Hütte gilt dem Steg, sonst waren die Diamanten weg und der Bau lief weiter (Bastian, 28.12.2026) */const gemId=id=>{const s=id===HUETTE_&&S&&S.obj[id];return s&&(s.st==='bau'||s.up)?'angel':id};
+ function gemCost(id){id=gemId(id);const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?gemZeit(w[1]):0}
+ function gemSkip(id){id=gemId(id);const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
   if(gems()<n){toast(`Dafür brauchst du ${n} Diamanten – du hast ${S.gems}.`);return{ok:false,msg:'Zu wenig Diamanten'}}
   const s=S.obj[o.id],v=t-1000;S.gems-=n;/* eine Sekunde Vorsprung: Bei angehaltener Uhr (Testhof) springt die Zeit je Bild ein paar Tausendstel zurück, sonst blieb es bei „1 s“ stehen */if(w[0]==='bau')s.be=v;else if(w[0]==='grow')s.t0=v-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=v;else if(w[0]==='up'){s.ue=v;delete ADM_UP[o.id]}
   emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
@@ -1782,6 +1783,8 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   stufe(id,d){if(id===HUETTE_)id='angel';const o=O(id);if(!ADMIN||!o||!maxSt(o)&&o.type!=='hundehuette'&&o.type!=='ladestelle'&&o.type!=='hofschild')return{ok:false};const s=S.obj[id];
    if(o.ruin&&(o.state==='ruine'&&d>0||o.state==='ok'&&d<0&&s.stars<=1)){s.up=0;s.stars=1;s.bs=s.be=0;s.um=0;s.st=d>0?'ok':'ruine';syncState(o);if(o.type==='brett')ordersTick(now(),false);emit('inv');emit('energy');refresh(id,true);markDirty();save();return{ok:true,stars:1,ruine:d<0}}
    if(o.state!=='ok')return{ok:false};if(s.up){s.ue=0;weiter(o,s,now())}s.up=0;s.stars=CORE.clamp(s.stars+(+d||0),1,maxSt(o));if(TY(o).kind==='tier'){s.tiere=Math.min(tierN(o),TY(o).cap[s.stars-1]);s.ready=Math.min(s.ready,tierMax(o))}if(o.type==='stand')slotSync();if(o.type==='brett')ordersTick(now(),false);emit('inv');refresh(id,false);markDirty();save();return{ok:true,stars:s.stars}},
+  // Ein einzelnes Gebäude wieder zur Ruine machen, auch mitten im Bau
+  ruine(id){const o=O(id);if(!ADMIN||!o||!o.ruin)return;const s=S.obj[id];s.up=0;s.ub=s.ue=0;s.bs=s.be=0;s.st='ruine';s.stars=1;delete ADM_UP[id];syncState(o);huetteMit();refresh(id,true);markDirty();save()},
   // Im verlassenen Hof wieder alles wie am ersten Tag: Ruinen, Stufe 1
   ruinen(){if(!ADMIN)return;if(!WILD){if(S.ansicht&&S.ansicht.b)delete S.ansicht.b.w;save();return}for(const o of OBJS)if(o.ruin){const s=S.obj[o.id];s.up=0;s.bs=s.be=0;s.st='ruine';s.stars=1;syncState(o)}markDirty();save()},
   // Repariertes Beet auf der Startfläche: wird ein ganz normales Feld. false = wieder wegnehmen

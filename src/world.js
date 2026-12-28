@@ -1946,7 +1946,7 @@ diffuseColor.rgb*=col;`);
  const hiBlock=(D,x,z,r,id)=>D.blk.push({t:1,x,z,r,hi:id});
  const SEEN=[[21.5,20.5,3],[33.5,10,4.6],[-15,13,2.3],[13.4,29,2],[46,25,4],[2.6,8.6,1.5]];
  // Vor dem alten Schild und dem Pflug steht ebenfalls kein Baum, sonst sieht man sie nicht
- const verdeckt=(x,z)=>Math.abs(x+.7)<3.8&&z>-5&&z<9||[[-9.6,28.4],[6,5.8],[-14.6,-3.4],/* Hofglocke am Tor: kein Baum davor */[-2.6,26],[-1,28.5]].some(q=>Math.abs(x-q[0])<2.8&&z>q[1]-1&&z<q[1]+6);
+ const verdeckt=(x,z)=>Math.abs(x+.7)<3.8&&z>-5&&z<9||[LAYOUT.byId.hofschild?[-12.4,36.2]:[-9.6,28.4],[6,5.8],[-14.6,-3.4],/* Hofglocke am Tor: kein Baum davor */[-2.6,26],[-1,28.5]].some(q=>Math.abs(x-q[0])<2.8&&z>q[1]-1&&z<q[1]+6);
  // Was schon gebaut ist, bleibt frei: kein Wildwuchs und kein See in Gebäuden, Feldern und Gehegen
  // beim Auswürfeln zählen nur die festen Gebäude (fest = true), sonst sähe der Wildwuchs nach jedem Bauen anders aus
  const gebaut=(x,z,r,fest)=>GAME.objects().some(o=>o.area==='hof'&&o.w&&!(fest&&o.movable)&&!BAUT.some(T=>T.id===o.id)&&Math.abs(x-o.x)<Math.max(o.w,o.d)/2+r&&Math.abs(z-o.z)<Math.max(o.w,o.d)/2+r);
