@@ -14,6 +14,15 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 21 · Fassung (101), Schritte 2 bis 4 aus A118, Kopie s3 · 28.12.2026
+Geprüft: Wege: alle 21 Paare mit Kreuz, T und Ecke (Sommer und Winter, Herbst teilweise angesehen), auf und neben dem alten Sandweg, ganzer Hofplatz mit Klinker und Holz, acht Gebäude auf Wegen, drei davon versetzt, Zaun, Feld, Teich, ein Feld breit, Neuladen, „Hof leeren“, Hofschild, Film Herbst und Winter. Angeln viermal von der Ruine bis zum ersten Fisch, einmal bis zum Fischbuch. Küche mit drei Mischungen, Schneiden und Kauen alle 110 ms.
+Urteil: noch nicht, wegen des Angelns. Der Rest ist klein.
+Meine Funde mit Vorhersage: 1. Fiete steht zu weit weg, beide Gespräche starten nicht von selbst (A, 75 %) 2. Ein Feld breite Wege versinken im Schnee (B, 45 %) 3. Sand schaut unter Feldsteinen heraus (B, 40 %) 4. Grasinsel am Schwarzen Brett (B, 40 %) 5. Kante neben Trittplatten wie abgeschnitten (B, 35 %) 6. Belag im Sandweg wirkt wie eine Matte (B, 35 %) 7. Figur angelt hinter dem Steg statt darauf (B, 35 %) 8. Fiete sagt „nicht losgelassen“, obwohl man loslassen soll, und „wo du jetzt stehst“ stimmt nicht (C, 25 %) 9. Martina beißt ohne Gabel und Bissen (C, 25 %)
+Nicht geprüft: Ton, echtes Gerät, echte Bildrate, normaler Hof, Weg am Bachufer mit dem Finger gelegt, Hütte Stufe 2, Schnarchen mit eigenem Hund im Film, Küche mit Milch, Fisch und Fleisch
+Gelernt: Wenn eine Person einen neuen Platz bekommt, danach stehen bleiben und warten, ob sie von selbst spricht. Mein Skript tippt sie sonst an und verdeckt den Fehler.
+### Danach von Bastian
+(offen)
+
 ## Runde 20 · Fassung (100), Hofküche und Hofmolkerei, Kopie k6 · 28.12.2026
 Geprüft: alle 9 Rezepte einmal ganz (dazu Bratkartoffeln, Forelle und Butter auf einer zweiten Stufe), 8 s Kochen ohne Figur, Neuladen beim Kochen und bei fertigem Essen, zwei Gerichte nacheinander, Abbrechen, vier Drehungen, Afro, Ausbau mit fertigem und mit kochendem Essen, Karten auf Stufe 1 bis 3, 164 Auftragszettel auf Stufe 1 und 2, Hofbuch.
 Urteil: noch nicht. Bastians Wünsche aus Schritt 1 sind im Bild erfüllt, vier mittlere Fehler sind neu.

@@ -2,7 +2,7 @@
 // Lädt core.js, layout.js, data.js, story.js, game.js in eine VM, ersetzt CHARS/WORLD durch Attrappen (virtuelle Zeit über CORE.offset).
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sammel.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/hofkueche.js','src/heinz.js','src/futter.js','src/hofbuch.js','src/wege.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
+const src=['src/core.js','src/layout.js','src/data.js','src/probe.js','src/story.js','src/probe_story.js','src/deko.js','src/sammel.js','src/sorten.js','src/milchbank.js','src/tage.js','src/schneemann.js','src/schild.js','src/fischerei.js','src/teich.js','src/rastkarten.js','src/rast.js','src/rezept.js','src/muehle.js','src/hofkueche.js','src/werkhaus.js','src/heinz.js','src/futter.js','src/hofbuch.js','src/wege.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 const gsrc=fs.readFileSync(path.join(R,'src/game.js'),'utf8');
 const FAKE=`
 const WORLD={anchor:()=>null,feldRand:()=>null};
@@ -521,5 +521,11 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
   const kann=id=>g.card(id).actions.map(a=>a.key.split(':')[1]).join();ok(kann(h)==='bratkartoffeln,gruenkohlspeck'&&kann(m)==='butter','Stufe 1: '+kann(h)+' | '+kann(m));
   for(const[id,k]of[[h,'gruenkohlspeck'],[m,'butter']]){g.S.energy=50;const i0=JSON.stringify(g.S.inv),r=g.enqueue(id,'hkochen:'+k);await drain(A);ok(r.ok&&JSON.stringify(g.S.inv)!==i0&&g.view(id).busy,k+' läuft, Zutaten sind ab');ok(!g.enqueue(id,'hkochen:'+k).ok,'zweimal gleichzeitig geht nicht');g.S.obj[id].end=1;g.update(.6);const v=g.S.inv[k]||0;ok(g.view(id).ready&&g.enqueue(id,'hteller').ok,k+' ist fertig');await drain(A);ok((g.S.inv[k]||0)>v&&!g.view(id).busy,k+' liegt in der Scheune: +'+((g.S.inv[k]||0)-v))}
   for(let i=0;i<2;i++){g.adminDo.stufe(h,1);g.adminDo.stufe(m,1)}ok(kann(h).split(',').length===5&&kann(m)==='butter,sahne,quark,kaese','Stufe 3: '+kann(h)+' | '+kann(m));
-  const N=boot(makeStore());await N.GAME.init(null,'zahm');ok(!N.GAME.shop().flatMap(c=>c.items).some(i=>/hofkueche|molkerei/.test(i.type))&&!N.DATA.items.butter,'normales Spiel: beide noch nicht da')}
+  // Korbhaus, Kelterei und Weinstock
+  g.S.lv=30;g.S.coins=99999;const kb=bau('korbhaus'),ke=bau('kelterei'),ws=bau('weinstock');ok(kb&&ke&&ws,'Korbhaus, Kelterei und Weinstock lassen sich bauen');
+  ok(kann(kb)==='eierkorb'&&kann(ke)==='traubensaft','Stufe 1: '+kann(kb)+' | '+kann(ke));for(let i=0;i<2;i++){g.adminDo.stufe(kb,1);g.adminDo.stufe(ke,1)}ok(kann(kb)==='eierkorb,kartoffelkorb,hundekorb'&&kann(ke)==='traubensaft,rosinen,wein','Stufe 3: '+kann(kb)+' | '+kann(ke));
+  for(const i of['schilf','holz','federn','trauben'])g.S.inv[i]=50;
+  for(const[id,k]of[[kb,'eierkorb'],[kb,'kartoffelkorb'],[kb,'hundekorb'],[ke,'traubensaft'],[ke,'rosinen'],[ke,'wein']]){g.S.energy=50;const i0=JSON.stringify(g.S.inv),r=g.enqueue(id,'hkochen:'+k);await drain(A);ok(r.ok&&JSON.stringify(g.S.inv)!==i0&&g.view(id).busy,k+' läuft, Zutaten sind ab');g.S.obj[id].end=1;g.update(.6);const v=g.S.inv[k]||0;ok(g.view(id).ready&&g.enqueue(id,'hteller').ok,k+' ist fertig');await drain(A);ok((g.S.inv[k]||0)>v&&!g.view(id).busy,k+' liegt in der Scheune: +'+((g.S.inv[k]||0)-v))}
+  {g.dev.ripeAll();g.update(.6);g.S.energy=60;const v=g.S.inv.trauben,r=g.enqueue(ws,'ernten');await drain(A);ok(r.ok&&g.S.inv.trauben>v,'Weinstock geerntet: +'+(g.S.inv.trauben-v)+' '+(r.msg||''))}
+  const N=boot(makeStore());await N.GAME.init(null,'zahm');ok(!N.GAME.shop().flatMap(c=>c.items).some(i=>/hofkueche|molkerei|korbhaus|kelterei|weinstock/.test(i.type))&&!N.DATA.items.butter&&!N.DATA.items.trauben,'normales Spiel: alle fünf noch nicht da')}
  console.log(`\nErgebnis: ${oks} ok, ${fails} Fehler`);process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});

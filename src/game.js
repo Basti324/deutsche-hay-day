@@ -288,7 +288,7 @@ const GAME=(()=>{
  function yieldOf(o){const T=TY(o),s=S.obj[o.id];if(o.type==='feld'&&!o.crop)return 0;return(o.type==='pilze'&&wetterJetzt()==='nebel'?1:0)+(o.type==='feld'?DATA.crops[o.crop].yield+(DATA.crops[o.crop].frost&&CORE.time().season==='winter'?1:0):T.yield)+T.add[s.stars-1]+(T.mehr?T.mehr.filter(l=>S.lv>=l).length:0)}
  function itemOf(o){return o.type==='feld'?(o.crop?DATA.crops[o.crop].item:null):TY(o).item}
  // WINTERRUHE: Obstbäume und Haselstrauch tragen von Frühling bis Herbst. Im Winter ruhen sie, im Frühling wächst das Obst neu heran
- const RUHT={apfel:1,kirsche:1,hasel:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
+ const RUHT={apfel:1,kirsche:1,hasel:1,weinstock:1},ruht=(o,t)=>!!RUHT[o.type]&&CORE.time(t).season==='winter';
  function bisFruehling(t){const c=CORE.time(t),d=((c.dayIndex%120)+120)%120;const w=d>=110?140-d:20-d;return Math.max(0,(w*1440-c.h*60)/CORE.SPEED)}   // Frühling beginnt am 1. März = Tag 20
 /* JAHRESZEITEN (crop.wann): s.we = wann die Frucht eingeht, s.welk = so weit war sie da. Ausgerechnet beim Säen, darum stimmt es auch nach einer Pause */
  const wannOk=(k,t)=>{const w=DATA.crops[k].wann;return!w||w.includes(CORE.time(t).season)};
@@ -325,7 +325,7 @@ const GAME=(()=>{
    case'grow':{const p=prog(o,t);
     if(s.welk)return{type:'feld',crop:o.crop,welk:true,field:'welk',stage:1,ripe:false,locked:L,lv:o.lv||1,stars:s.stars};
     if(o.type==='feld')return{type:'feld',crop:o.crop||null,field:!o.crop?'leer':p>=1?'reif':'waechst',stage:!o.crop?0:p>=1?3:p<.12?0:p<.55?1:2,ripe:!!o.crop&&p>=1,locked:L,lv:o.lv||1,stars:s.stars};
-    if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'){if(s.tot)return{type:o.type,tot:true,alt:s.alter?2:0,ripe:false,fruit:0,ruht:false,locked:false,lv:o.lv||1,stars:1};return{type:o.type,alt:altBaum(o)&&s.n>=DATA.alt.grau?1:0,ripe:p>=1,fruit:Math.floor(p*20)/20,ruht:ruht(o,t),locked:L,lv:o.lv||1,stars:s.stars}}
+    if(o.type==='apfel'||o.type==='hasel'||o.type==='kirsche'||o.type==='weinstock'){if(s.tot)return{type:o.type,tot:true,alt:s.alter?2:0,ripe:false,fruit:0,ruht:false,locked:false,lv:o.lv||1,stars:1};return{type:o.type,alt:altBaum(o)&&s.n>=DATA.alt.grau?1:0,ripe:p>=1,fruit:Math.floor(p*20)/20,ruht:ruht(o,t),locked:L,lv:o.lv||1,stars:s.stars}}
     return{type:o.type,ready:p>=1,amount:Math.floor(p*20)/20,locked:L,lv:o.lv||1,stars:s.stars}}
    case'tier':return{type:o.type,count:tierN(o),plaetze:tierPl(o),asleep:!isDay(t),ready:L?0:s.ready,full:s.ready>=tierMax(o),locked:L,lv:o.lv||1,stars:s.stars};
    case'ofen':{const st=ovenState(o,t);return{type:'ofen',busy:st==='backt',ready:st==='fertig',recipe:s.rec,
@@ -393,7 +393,7 @@ const GAME=(()=>{
   {k:'wind',icon:'w-wind',titel:'Wind',kurz:'Die Mühle mahlt schneller',text:'Die Futtermühle mahlt ein Viertel schneller.',heinz:'Ordentlich Wind heute! Gut für die Futtermühle, die mahlt jetzt ein Viertel schneller.'},
   {k:'schnee',icon:'w-schnee',titel:'Schnee',kurz:'Warmes Essen bringt mehr',text:'Für Aufträge mit Essen aus dem Ofen gibt es ein Fünftel mehr Taler.',heinz:'Bei Schnee wollen alle was Warmes. Lieferst du jetzt Sachen aus dem Backhaus, zahlen die Nachbarn mehr.'}];
  const wetterJetzt=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);return w==='gewitter'?'regen':w!=='sonne'||t.h>=11&&t.h<17?w:''};
- const OBSTIG={apfel:1,kirsche:1,hasel:1,beeren:1},warm=k=>!!DATA.recipes[k]||Object.keys(DATA.recipes).some(r=>DATA.recipes[r].item===k);
+ const OBSTIG={apfel:1,kirsche:1,hasel:1,weinstock:1,beeren:1},warm=k=>!!DATA.recipes[k]||Object.keys(DATA.recipes).some(r=>DATA.recipes[r].item===k);
  function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&OBSTIG[o.type]||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
  function wetterTick(t,quiet){const d=Math.min(2000,Math.max(0,t-(S.wt||t)));S.wt=t;if(quiet||!d)return;const w=wetterJetzt();if(!w)return;
   if(w==='regen'||w==='sonne')for(const o of OBJS){const s=S.obj[o.id];if(s&&o.state==='ok'&&!s.tot&&(w==='regen'?o.type==='feld'&&o.crop:OBSTIG[o.type])&&prog(o,t)<1)s.t0-=d*.1}
@@ -428,7 +428,7 @@ const GAME=(()=>{
  /* ---------- RUINEN ---------- */
  /* WIE VIEL GLEICHZEITIG (Bastian, 27.12.2026): bis Level 9 eine Baustelle, ab Level 10 zwei („Benno ist dann quasi ausgelernt“). Kein Vormerken: Auch was schon als Aufgabe
     in der Warteschlange steht, zählt mit. Felder, Bäume und Deko machst du selbst, die zählen nicht. */
- const SELBST={feld:1,beet:1,apfel:1,hasel:1,kirsche:1},bauMax=()=>S.lv>=10?2:1,amBau=o=>!SELBST[o.type]&&o.type.slice(0,2)!=='d_'&&(o.state==='bau'&&(S.obj[o.id]||{}).be>now()||!!(S.obj[o.id]||{}).up);
+ const SELBST={feld:1,beet:1,apfel:1,hasel:1,kirsche:1,weinstock:1},bauMax=()=>S.lv>=10?2:1,amBau=o=>!SELBST[o.type]&&o.type.slice(0,2)!=='d_'&&(o.state==='bau'&&(S.obj[o.id]||{}).be>now()||!!(S.obj[o.id]||{}).up);
  const bauVoll=id=>{if(!(ADMIN||PB)||!S||S.tut&&!ADMIN)return null;const L=OBJS.filter(o=>o.id!==id&&(amBau(o)||G.queue.some(j=>j.id===o.id&&(j.kind==='reparieren'||j.kind==='ausbau'))));if(L.length<bauMax())return null;
   return{why:L.length>1?'Kalle und Benno haben beide zu tun':'Kalle und Benno bauen gerade',msg:L.length>1?`Kalle und Benno haben beide schon zu tun: ${title(L[0])} und ${title(L[1])}.`:`Kalle und Benno bauen gerade noch: ${title(L[0])}. Danach kannst du hier anfangen.`}};
  // Einmal erzählen, dass ab jetzt zwei Baustellen gehen. Erst wenn gerade nichts gebaut wird, dann haben die beiden Zeit

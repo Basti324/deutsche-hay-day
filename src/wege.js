@@ -27,16 +27,18 @@ const WEGE=(()=>{
 
  /* ---------- ANSCHLUSS (Bastian, 27.12.2026: „Übergang zu Hundehütte und Kotten unschön“) ----------
     Liegt ein Weg direkt vor einem Haus, läuft er von selbst bis unter die Hauswand weiter, statt vorher mit einem Grasstreifen aufzuhören. Kostet nichts und steht nicht im Stand */
- const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,hofkueche:.7,molkerei:.7,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
+ const WAND={haus:1.9,scheune:.9,stand:.5,ofen:.6,futtermuehle:.6,hundehuette:.7,brunnen:1.3,wassermuehle:.6,hofkueche:.7,molkerei:.7,korbhaus:.7,kelterei:.7,brett:.5,fischerhuette:.6};   // Zahl: so weit vor der Wand (Stufe, Bank, Eimer) wird mit aufgefüllt, wo man selbst nichts legen kann
  function anschluss(art){const H=[],R=new Map();for(const o of GAME.objects())if(o.area==='hof'&&WAND[o.type]&&typeof o.x==='number')H.push([o.x,o.z,(o.w||1)/2+.36,(o.d||1)/2+.36,WAND[o.type]-.36]);if(!H.length)return R;
   const L=new Map();for(const k of Object.keys(C)){const v=roh(...ganz(k));if(v>0)L.set(k,v)}if(M.on)for(const[k,v]of M.plan)if(v>0)L.set(k,v);
   for(const[k,v]of L){const[x,z]=ganz(k);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const q=key(x+a,z+b),e=!!(a&&b);if(L.has(q)||e&&R.has(q))continue;const px=x+a+.5,pz=z+b+.5;if(H.some(h=>{const ab=(X,Z)=>Math.max(Math.abs(X-h[0])-h[2],Math.abs(Z-h[1])-h[3]),m=ab(px,pz);/* nur auf das Haus zu oder unter der Wand, sonst wurde der Weg am Haus breiter */return(m<0||m<h[4]&&grund(x+a,z+b))&&(m<-.86||!e&&m<ab(x+.5,z+.5)-.3)}))R.set(q,v)}}
+  // Rest neben einem Pfosten oder einer Hausecke: Liegt an drei Seiten schon ein Weg, wird das eine Feld mit gefüllt. Sonst blieb unter dem Schwarzen Brett eine kleine Grasinsel (Jarvis, 28.12.2026)
+  const um=q=>L.get(q)||R.get(q);for(let n=0;n<2;n++)for(const[k]of[...L,...R]){const[x,z]=ganz(k);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=x+a,w=z+b,q=key(u,w);if(um(q)||!H.some(h=>Math.max(Math.abs(u+.5-h[0])-h[2],Math.abs(w+.5-h[1])-h[3])<h[4]+.6))continue;const N4=[um(key(u+1,w)),um(key(u-1,w)),um(key(u,w+1)),um(key(u,w-1))].filter(Boolean);if(N4.length>3||N4.length>2&&grund(u,w))R.set(q,N4[0])}}
   return R}
 
  /* ---------- BODENMASKE: Sand dazu, Aufgenommenes weg ---------- */
  // Stößt fester Belag an einen Sandweg, bleibt der Sand darunter liegen: kein Grasstreifen dazwischen. Nur Trittplatten (3) haben überall Gras zwischen den Steinen, auch am Rand zum Sand
  const sandNeben=(x,z)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&da(x+a,z+b)===1)return true;return false};
- function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[],U1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&(v===3||!sandNeben(x,z)))W1.push([x,z,v===3&&sandNeben(x,z)||ZW.has(k)]);if(v>1&&v!==3&&sandNeben(x,z))U1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
+ function male(g,X,Z,s){if(!AN)return;const L=new Set([...Object.keys(C),...ZU]);if(M.on)for(const k of M.plan.keys())L.add(k);if(!L.size)return;const S1=[],W1=[],U1=[];for(const k of L){const[x,z]=ganz(k),v=roh(x,z);if(v===1)S1.push([x,z]);else if(v===0&&alt(x,z)||v>1&&alt(x,z)&&(v===3||!sandNeben(x,z)))W1.push([x,z,v===3&&sandNeben(x,z)||ZW.has(k)]);if(v>1&&v!==3&&v!==7&&sandNeben(x,z))U1.push([x,z])}for(const[k,v]of anschluss())if(v===1)S1.push(ganz(k));
   // Der alte Hofweg ist etwas breiter als seine Felder: Neben festem Belag bliebe sonst ein Grasstreifen mit Sandflecken dahinter liegen (Bastian, 28.12.2026). Direkt neben offenem Sand bleibt alles, wie es ist
   const R1=new Map();for(const[x,z,eng]of W1)if(!eng)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
@@ -56,7 +58,7 @@ float FB(vec2 p){return NN(p)*.5+NN(p*2.1+7.)*.3+NN(p*4.3+3.)*.2;}
 vec2 KU(vec2 c){return floor(texelFetch(uW,ivec2(c)+${H},0).rg*255.+.5);}
 vec3 gE;float gT,gD;
 // Abstand zum Rand (innen negativ) aus den vier nächsten Feldern: Kanten gerade, Ecken Viertelkreise. gE = Richtung nach außen, gT = Lauflänge am Rand, gD = Laufrichtung des Weges. Rückgabe .y: gehört die Stelle zu diesem Material?
-vec2 WD(vec2 q){vec2 p=q-.5,i=floor(p),f=fract(p),s=f*f*(3.-2.*f),ds=6.*f*(1.-f);vec2 A=KU(i),B=KU(i+vec2(1,0)),C=KU(i+vec2(0,1)),D=KU(i+vec2(1,1));vec4 w=vec4((1.-s.x)*(1.-s.y),s.x*(1.-s.y),(1.-s.x)*s.y,s.x*s.y),k=vec4(A.x,B.x,C.x,D.x),a=step(1.5,k),o=1.-min(vec4(1.),abs(k-KK));
+vec2 WD(vec2 q){vec2 p=q-.5,i=floor(p),f=fract(p),s=f*f*(3.-2.*f),ds=6.*f*(1.-f);vec2 A=KU(i),B=KU(i+vec2(1,0)),C=KU(i+vec2(0,1)),D=KU(i+vec2(1,1));vec4 w=vec4((1.-s.x)*(1.-s.y),s.x*(1.-s.y),(1.-s.x)*s.y,s.x*s.y),k=vec4(A.x,B.x,C.x,D.x),a=step(1.5,k)*(KK==3.?vec4(1.):step(.5,abs(k-3.))),o=1.-min(vec4(1.),abs(k-KK));
  float Fa=dot(w,a),Fo=dot(w,o);vec2 g=vec2(ds.x*mix(a.y-a.x,a.w-a.z,s.y),ds.y*mix(a.z-a.x,a.w-a.y,s.x));float d=-sin(asin(clamp(2.*Fa-1.,-1.,1.))/3.);gE=vec3(-g/max(length(g),1e-4),length(g));
  float ek=min(abs(g.x),abs(g.y))/max(max(abs(g.x),abs(g.y)),1e-4);gT=ek<.001?(abs(g.x)>abs(g.y)?q.y:q.x):atan(abs(g.y),abs(g.x))*.4775+dot(i,vec2(7.,3.));
  vec2 c=floor(q);gD=KU(c).y;return vec2(d,Fo>0.&&Fo>=Fa-Fo-.0001?1.:0.);}
@@ -98,7 +100,7 @@ ${MUSTER[a]}
 ${RAND[a]?`{vec2 ra=rand(d,${RAND[a].toFixed(2)});if(ra.x<.01)discard;al*=ra.x;col=mix(S(34.,50.,20.),col,ra.y);gN=mix(vec3(0.,1.,0.),gN,ra.y);}`:''}
 if(uLaub.y>.01)for(int i=0;i<2;i++){vec2 b=(i==0?q:mat2(.8,-.6,.6,.8)*q)*(i==0?2.3:3.1)+float(i)*21.,c=floor(b);float h=H1(c+5.),k=H1(c+31.);if(h>1.-uLaub.y*(.1+.3*smoothstep(-.5,0.,d))){vec2 fr=(fract(b)-.5-(vec2(k,fract(k*17.))-.5)*.7)/(i==0?2.3:3.1);float wi=k*6.28;fr=mat2(cos(wi),-sin(wi),sin(wi),cos(wi))*fr;float e=length(fr*vec2(1.,1.9+2.5*abs(fr.x)/.09));vec3 lc=k<.35?S(222.,140.,60.):k<.7?S(238.,190.,80.):S(188.,100.,70.);col*=1.-.3*(1.-smoothstep(.09,.14,e));col=mix(col,lc*(1.-.3*(1.-smoothstep(.003,.007,abs(fr.y)))),1.-smoothstep(.075,.09,e));}}
 col*=1.-uWetW*.2;
-if(uSnowW>0.){float hell=dot(col,vec3(.33)),sf=smoothstep(.52,.86,FB(q*.8+4.)*.62+.42*smoothstep(-.55,-.02,d)+.16*NN(q*5.))*uSnowW,ko=.5+.5*NN(q*26.);col=mix(col,vec3(.72,.84,1.05),sf*(.45+.4*ko)*al);gN.xz*=1.-sf*.5;}
+if(uSnowW>0.){float hell=dot(col,vec3(.33)),sf=smoothstep(.52,.86,FB(q*.8+4.)*.62+.36*smoothstep(-.3,.0,d)+.16*NN(q*5.))*uSnowW,ko=.5+.5*NN(q*26.);col=mix(col,vec3(.72,.84,1.05),sf*(.45+.4*ko)*al);gN.xz*=1.-sf*.5;}
 diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize((viewMatrix*vec4(normalize(gN),0.)).xyz);')};
   m.customProgramCacheKey=()=>'wege'+a;return m}
  function netz(){const L={};if(AN){const K=new Set(Object.keys(C));if(M.on)for(const k of M.plan.keys())K.add(k);if(!K.size&&!TX)return;tex();TD.fill(0);const V=new Map();for(const k of K){const[x,z]=ganz(k),v=roh(x,z);if(v>1)V.set(k,[x,z,v])}AS=new Set();for(const[k,v]of anschluss())if(v>1&&!V.has(k)){V.set(k,[...ganz(k),v]);AS.add(k)}

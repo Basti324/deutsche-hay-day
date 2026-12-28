@@ -30,7 +30,7 @@ const FISCHER=(()=>{
  const platz=()=>{const o=steg();return o?[o.x+7.6,o.z+.8]:null};
  function rede(w){const s=st();ruhe=24;
   if(w==='lern'){s.moin=1;CORE.emit('scene',{id:'fi_moin',side:true,ort:'angel',lines:[F('Moin. Schön leise hier.'),D('Hallo! Angelst du auch an diesem Steg?'),F('Früher, mit deinem Opa. Ich bin Fiete, mir gehört der Fischladen im Dorf.'),F('Da vorne steht ein Rotauge. Tipp den Steg an, ich sag dir, wann du ziehen musst.')]})}
-  else if(w==='fang'){s.lern=2;s.info=1;zeigt='rotauge';CORE.emit('scene',{id:'fi_fang',side:true,lines:[D('Ich hab einen! Guck mal!','froh'),F('Dein erstes Rotauge. Und beim ersten Mal nicht losgelassen!','froh'),D('Ganz schön klein.'),F('Mein erstes war kleiner. Ich hab trotzdem drei Tage davon erzählt.'),F('Dein Opa stand früher genau da, wo du jetzt stehst. Erzähl es ihm, der freut sich.')]})}
+  else if(w==='fang'){s.lern=2;s.info=1;zeigt='rotauge';CORE.emit('scene',{id:'fi_fang',side:true,lines:[D('Ich hab einen! Guck mal!','froh'),F('Dein erstes Rotauge. Das vergisst man nicht!','froh'),D('Ganz schön klein.'),F('Mein erstes war kleiner. Ich hab trotzdem drei Tage davon erzählt.'),F('Dein Opa hat früher auch an diesem Steg geangelt. Erzähl es ihm, der freut sich.')]})}
   else if(w==='zeig'){const k=s.zeig.shift(),n=s.gez=(s.gez||0)+1,L=[],b=s.buch[k]||{g:0},f=FISCHEREI.L.find(q=>q.k===k);L.push(D(`Guck mal! ${f.one||f.name}, ${FISCHEREI.kg(b.g)}.`));P[k].forEach((t,i)=>L.push(i%2?D(t):F(t,i?null:'froh')));
    const alle=FISCHEREI.L.every(q=>s.buch[q.k]&&s.buch[q.k].m[3])&&!s.zeig.length;if(k!=='wels'&&GR[n-1]&&!alle)L.push(F(GR[n-1]));
    if(alle&&!s.brunnen){s.brunnen=1;L.push(F('Zwölf Prachtstücke. Das hat vor dir noch keiner geschafft.'),F('Ich hab dir etwas gebaut. Einen Brunnen, mit dem alten Wels obendrauf. Such dir einen großen Platz aus.','froh'),D('Ich weiß gar nicht, was ich sagen soll.'),F('Dann sag nichts. Ist besser für die Fische.'))}
@@ -73,7 +73,7 @@ const FISCHER=(()=>{
   // Nur melden, wenn man nicht sowieso gleich bei ihm steht und mit ihm redet
   if(w==='zeig'&&!(a&&a[2]==='hof'&&Math.hypot(a[0]-p[0],a[1]-p[1])<9)&&gemeldet<(st().gez||0)+st().zeig.length){gemeldet=(st().gez||0)+st().zeig.length;UI.toast('Fiete steht am Steg. Zeig ihm dein Prachtstück!','i-'+st().zeig[0])}
   if(w==='lern'&&(st().moin||GAME.probe)){if(GAME.probe&&!st().moin&&(GAME.S.story.seen||{}).n3_forellen)st().moin=1;return}if(!hier||!a||a[2]!=='hof')return;
-  const d=Math.hypot(a[0]-hier[0],a[1]-hier[1]);if(d<5.5&&(ruhe<=0||w==='fang')||hin&&d<7){hin=0;
+  const d=Math.hypot(a[0]-hier[0],a[1]-hier[1]);if(d<9&&(ruhe<=0||w==='fang')||hin&&d<10){hin=0;
    // Neben der Hütte und vor der Wassermühle sieht man die beiden nicht: Geredet wird rechts daneben auf dem Weg
    if(a[0]<steg().x+7.8||a[1]<steg().z-1.6){if(vor>0){vor-=.4;return}vor=6;const o=steg();ruhe=3;Promise.resolve(CHARS.avatarGo('hof',o.x+9.4,o.z+1)).then(()=>{vor=0;if(wunsch()===w&&frei())rede(w)});return}
    rede(w)}}
