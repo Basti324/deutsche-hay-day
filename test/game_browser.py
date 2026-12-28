@@ -135,7 +135,7 @@ async def main():
         t = await ev("()=>({h:window.__G.CORE.time().h,e:(window.__ev.sleep||[]).length})")
         ok(r['ok'] and abs(t['h'] - 6) < .1, f"geschlafen bis {t['h']:.2f} Uhr")
         await ev("()=>window.__G.GAME.enqueue('weg:hof-dorf','reisen')"); await ev(WAITQ)
-        ok((await ev("()=>window.__G.GAME.S.area")) == 'dorf', 'im Dorf Hövelkamp')
+        ok((await ev("()=>window.__G.GAME.S.area")) == 'dorf', 'im Dorf Lindenbrook')
         await pg.screenshot(path=SHOTS + '/game_14_dorf.png')
         await ev("()=>window.__G.GAME.enqueue('weg:dorf-hof','reisen')"); await ev(WAITQ)
 

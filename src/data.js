@@ -19,12 +19,12 @@ const DATA=(()=>{
   brombeeren:{name:'Brombeeren',one:'Brombeere',many:'Brombeeren',price:[5,8],xp:2,art:'die',src:'Geisterholz'},
   fisch:{name:'Forellen',one:'Forelle',many:'Forellen',price:[10,15],xp:3,art:'die',src:'Bach'},
   brot:{name:'Brot',one:'Brot',many:'Brote',price:[14,20],xp:4,art:'das',src:'Backhaus'},
-  apfelkuchen:{name:'Apfelkuchen',one:'Apfelkuchen',many:'Apfelkuchen',price:[30,42],xp:8,art:'der',src:'Backhaus'},
+  apfelkuchen:{name:'Apfelkuchen',one:'Apfelkuchen',many:'Apfelkuchen',price:[42,56],xp:8,art:'der',src:'Backhaus'},
   speck:{name:'Speck',one:'Speck',many:'Speck',price:[12,18],xp:3,art:'der',src:'Schweinestall'},
   trueffel:{name:'Trüffel',one:'Trüffel',many:'Trüffel',price:[40,60],xp:8,art:'der',src:'Trüffelschweinehof'},
   kirschen:{name:'Kirschen',one:'Kirsche',many:'Kirschen',price:[5,8],xp:2,art:'die',src:'Kirschbaum'},
-  butterkuchen:{name:'Butterkuchen',one:'Butterkuchen',many:'Butterkuchen',price:[34,46],xp:9,art:'der',src:'Backhaus'},
-  bratkartoffeln:{name:'Bratkartoffeln',one:'Portion Bratkartoffeln',many:'Portionen Bratkartoffeln',price:[26,36],xp:7,art:'die',src:'Backhaus'}};
+  butterkuchen:{name:'Butterkuchen',one:'Butterkuchen',many:'Butterkuchen',price:[42,54],xp:9,art:'der',src:'Backhaus'},
+  bratkartoffeln:{name:'Bratkartoffeln',one:'Portion Bratkartoffeln',many:'Portionen Bratkartoffeln',price:[42,54],xp:7,art:'die',src:'Backhaus'}};
  const order=['weizen','moehre','kartoffel','gruenkohl','ei','milch','speck','trueffel','apfel','kirschen','haselnuss','pilze','holz','brombeeren','fisch','brot','apfelkuchen','butterkuchen','bratkartoffeln'];
 
  // ---------- Feldsorten ----------
@@ -95,7 +95,7 @@ const DATA=(()=>{
    up:[{lv:2,taler:40,items:{holz:4},eff:'3 Aufträge gleichzeitig'},{lv:4,taler:120,items:{holz:8},eff:'4 Aufträge gleichzeitig'},{lv:8,taler:400,items:{holz:18},eff:'5 Aufträge gleichzeitig'},{lv:13,taler:1000,items:{holz:32},eff:'6 Aufträge gleichzeitig'}]},
   stand:{act:'oeffnen',kind:'info',name:'Hofstand',panel:'stand',sub:'An der Landstraße halten Reisende',slots:[5,6,7,8,9],
    up:[{lv:8,taler:200,items:{holz:8},eff:'6 Verkaufsplätze'},{lv:10,taler:450,items:{holz:14},eff:'7 Verkaufsplätze'},{lv:13,taler:900,items:{holz:22},eff:'8 Verkaufsplätze'},{lv:16,taler:1600,items:{holz:35},eff:'9 Verkaufsplätze'}]},
-  haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Hövelkamp',energie:[70,80,90,105,120],   // höchste Energie je Stufe
+  haus:{kind:'info',name:'Kotten',sub:'Dein Zuhause in Lindenbrook',energie:[70,80,90,105,120],   // höchste Energie je Stufe
    up:[{lv:4,taler:150,items:{holz:8},eff:'Höchste Energie 80, andere Gebäude bis Stufe 3'},{lv:8,taler:400,items:{holz:16},eff:'Höchste Energie 90, andere Gebäude bis Stufe 4'},{lv:12,taler:900,items:{holz:28},eff:'Höchste Energie 105, andere Gebäude bis Stufe 5'},{lv:17,taler:2000,items:{holz:45},eff:'Höchste Energie 120'}]},
   ladestelle:{kind:'info',name:'Ladestelle',sub:'Unten an der Landstraße',panel:'gross'},
   hundehuette:{kind:'info',name:'Hundehütte',sub:'Neben dem Kotten'},
@@ -255,7 +255,7 @@ const DATA=(()=>{
     ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
      'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
     ['Bei mir is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
-     'Auf der Karte steht getz „Forelle vom Hövelkamp“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
+     'Auf der Karte steht getz „Forelle aus Lindenbrook“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
    order:['Die Küche braucht {items}. Steht am Brett, sei so gut.'],
    gift:{liked:['{item}! Da wird heut Abend gekocht. Danke, Kumpel!','Hömma, {item}! Du kennst mich aber gut.'],ok:['Na, dat is ja nett. Danke!','Für mich? Da sach ich nicht nein.']},
    notes:['Für die Kneipenküche','Fürs Schützenfest-Essen','Für den Stammtisch am Freitag','Für das Mittagsgericht']},

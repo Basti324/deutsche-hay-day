@@ -7,7 +7,7 @@ const LAYOUT=(()=>{
  const areas={
   hof:{name:'Hof',bounds:[-60,60,-48,48],cam:[1.5,-5],spawn:[3.6,-6.4]},
   wald:{name:'Geisterholz',bounds:[W-36,W+36,-36,36],cam:[W,6],spawn:[W,29]},
-  dorf:{name:'Hövelkamp',bounds:[D-50,D+50,-46,46],cam:[D,1],spawn:[D,2.6]}};
+  dorf:{name:'Lindenbrook',bounds:[D-50,D+50,-46,46],cam:[D,1],spawn:[D,2.6]}};
  const o=(id,type,area,x,z,w,d,h,stand,extra={})=>({id,type,area,x,z,rot:0,w,d,h,stand,lv:1,...extra});
  const objects=[
   // Hof – feste Objekte, teils als Ruine (ruin:true → zuerst reparieren)
@@ -34,7 +34,7 @@ const LAYOUT=(()=>{
   o('beere1','beeren','wald',W-8,27,3,2,1.3,[W-5.8,27.6]),
   o('beere2','beeren','wald',W+11,11,3,2,1.3,[W+8.8,11.6],{lv:3}),
   o('weg:wald-hof','weg','wald',W+2,31.6,1,1,2.6,[W,31.6],{name:'Wegweiser',to:'hof'}),
-  // Dorf Hövelkamp (Bäckerei und Kneipe: Optik „zu“/„offen“ je nach GAME.project(id).done)
+  // Dorf Lindenbrook (Bäckerei und Kneipe: Optik „zu“/„offen“ je nach GAME.project(id).done)
   o('rathaus','rathaus','dorf',D+9,-11,11,8,9,[D+9,-5.4],{name:'Rathaus'}),
   o('baeckerei','baeckerei','dorf',D-9,-10.5,9,7,8,[D-9,-5.4],{name:'Bäckerei Hölscher'}),
   o('kneipe','kneipe','dorf',D+10,10,10,8,8,[D+10,4.4],{name:'Gasthaus „Zur Linde“',rot:Math.PI}),

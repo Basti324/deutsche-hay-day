@@ -30,12 +30,12 @@ const FISCHER=(()=>{
  const platz=()=>{const o=steg();return o?[o.x+2.6,o.z+1.9]:null};
  function rede(w){const s=st();ruhe=24;
   if(w==='lern'){s.moin=1;CORE.emit('scene',{id:'fi_moin',side:true,ort:'angel',lines:[F('Moin. Schön leise hier.'),D('Hallo! Angelst du auch an diesem Steg?'),F('Früher, mit deinem Opa. Ich hab den Fischladen im Dorf.'),F('Da vorne steht ein Rotauge. Tipp den Steg an, ich sag dir, wann du ziehen musst.')]})}
-  else if(w==='fang'){s.lern=2;CORE.emit('scene',{id:'fi_fang',side:true,lines:[F('Dein erstes Rotauge. Gut gemacht.','froh'),D('Ganz schön klein.'),F('So hat es bei mir auch angefangen. Jetzt braucht der Bach zwei Minuten Ruhe.'),F('Und wenn du mal ein Prachtstück hast, zeig es mir.')]})}
+  else if(w==='fang'){s.lern=2;s.info=1;zeigt='rotauge';CORE.emit('scene',{id:'fi_fang',side:true,lines:[D('Ich hab einen! Guck mal!','froh'),F('Dein erstes Rotauge. Und beim ersten Mal nicht losgelassen!','froh'),D('Ganz schön klein.'),F('Mein erstes war kleiner. Ich hab trotzdem drei Tage davon erzählt.'),F('Dein Opa stand früher genau da, wo du jetzt stehst. Erzähl es ihm, der freut sich.')]})}
   else if(w==='zeig'){const k=s.zeig.shift(),n=s.gez=(s.gez||0)+1,L=[],b=s.buch[k]||{g:0},f=FISCHEREI.L.find(q=>q.k===k);L.push(D(`Guck mal! ${f.one||f.name}, ${FISCHEREI.kg(b.g)}.`));P[k].forEach((t,i)=>L.push(i%2?D(t):F(t,i?null:'froh')));
    const alle=FISCHEREI.L.every(q=>s.buch[q.k]&&s.buch[q.k].m[3])&&!s.zeig.length;if(k!=='wels'&&GR[n-1]&&!alle)L.push(F(GR[n-1]));
    if(alle&&!s.brunnen){s.brunnen=1;L.push(F('Zwölf Prachtstücke. Das hat vor dir noch keiner geschafft.'),F('Ich hab dir etwas gebaut. Einen Brunnen, mit dem alten Wels obendrauf. Such dir einen großen Platz aus.','froh'),D('Ich weiß gar nicht, was ich sagen soll.'),F('Dann sag nichts. Ist besser für die Fische.'))}
    zeigt=k;CORE.emit('scene',{id:'fi_'+k,side:true,lines:L})}
-  GAME.dirty&&GAME.dirty()}
+  GAME.buchNeu()}
  /* ---------- DAS PRACHTSTÜCK IN DEN HÄNDEN ----------
     Solange die beiden reden, hält die Spielfigur den Fisch quer vor dem Bauch. [Länge in m, Höhe zur Länge, Rücken, Bauch, Flossen, Muster] */
  const FI={fisch:[.62,.27,[.62,.5,.24],[1.15,.95,.55],[.8,.55,.3],'punkt'],rotauge:[.5,.33,[.5,.62,.66],[1.1,1.15,1.12],[1.1,.35,.2]],stichling:[.2,.28,[.45,.55,.4],[1.2,.5,.4],[.7,.75,.6]],barsch:[.54,.36,[.42,.52,.26],[1.1,1.02,.7],[1.2,.4,.18],'streif'],rotfeder:[.5,.38,[.75,.62,.28],[1.3,1.05,.5],[1.25,.25,.15]],schleie:[.58,.34,[.34,.42,.2],[.85,.78,.36],[.3,.36,.2]],karpfen:[.74,.4,[.55,.42,.22],[1.15,.9,.48],[.7,.45,.28],'schuppe'],aal:[.95,.09,[.24,.26,.2],[.95,.92,.7],[.26,.28,.22]],hecht:[.92,.19,[.38,.5,.24],[1.1,1.1,.75],[.95,.5,.25],'punkth'],quappe:[.68,.21,[.45,.38,.22],[1.05,.95,.7],[.5,.42,.28],'fleck'],zander:[.82,.22,[.42,.5,.42],[1.1,1.12,1.0],[.65,.7,.55],'streif'],wels:[1.08,.25,[.24,.25,.27],[.85,.82,.76],[.3,.3,.32],'bart']};
@@ -64,7 +64,9 @@ const FISCHER=(()=>{
   // Der Fisch zeigt der Kamera seine Seite, auch wenn die Figur den Fischer ansieht. Beide Hände von unten, die eine hinter dem Kopf, die andere vor der Schwanzflosse
   const hh=L*FI[fk][1]*.5*S,b=Math.min(.24,L*.3)*S,G=(q,sd,dy=0)=>{const M=O(0,vor,hoch-hh*.8-.03+dy),a=[M[0]+fc*q-fs*.015,M[1],M[2]-fs*q-fc*.015];k_.greif(H,sd,a[0],a[1],a[2],w)};if(kl)G(-.12*S,1,-.01);else{G(qs-b,1,-b*.1);G(qs+b,-1,b*.1)}k_.K.wach&&k_.K.wach(80)}
  let zw=0;const weg=()=>{if(fm){WORLD.scene.remove(fm);fm.geometry.dispose()}fm=null;fk='';fw=0};
- function update(dt){if(!GAME.S||!(GAME.admin||GAME.probe))return;try{haelt(dt)}catch(e){console.warn('Fischer',e);zeigt=null;weg()}if((T-=dt)>0)return;T=.4;ruhe-=.4;const w=wunsch(),hier=CHARS.gastHier('fischer');
+ // Die Spielregeln stehen nicht im Gespräch, sondern danach auf einem kleinen Zettel
+ function info(){const s=st();s.info=0;GAME.buchNeu();UI.hinweis({titel:'Dein Fischbuch',sym:'i-fischbuch',bild:FISCHEREI.bild('rotauge',{id:'hw'}).replace('<svg','<svg class="frei"'),text:'Jeder neue Fisch kommt ins Fischbuch. Die ganz großen heißen Prachtstücke. Zeig sie dem Fischer!',klein:'Nach jedem Fang braucht der Bach zwei Minuten Ruhe.',knopf:'Fischbuch ansehen',tun:()=>UI.open('fischbuch')})}
+ function update(dt){if(!GAME.S||!(GAME.admin||GAME.probe))return;try{haelt(dt)}catch(e){console.warn('Fischer',e);zeigt=null;weg()}if((T-=dt)>0)return;T=.4;ruhe-=.4;if(st().info&&!zeigt&&!UI.busy()&&!document.body.matches('.win-open,.dlg-open,.fish-open'))info();const w=wunsch(),hier=CHARS.gastHier('fischer');
   if(!w){if(hier&&!document.body.matches('.dlg-open,.fish-open')){if(!geht){geht=1;CHARS.gast('fischer',TOR[0],TOR[1])}else if(CHARS.gastDa('fischer')){CHARS.gastFort('fischer');geht=0}}return}
   if(!frei())return;const p=platz(),a=CHARS.ort();
   if(!hier||geht){geht=0;const q=WORLD.project(new THREE.Vector3(p[0],1,p[1]),{}),sicht=!q.hinten&&q.x>-60&&q.x<innerWidth+60&&q.y>-60&&q.y<innerHeight+90;CHARS.gast('fischer',p[0],p[1],hier?null:sicht&&w!=='fang'?TOR:p)}

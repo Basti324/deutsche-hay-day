@@ -454,7 +454,7 @@ diffuseColor.rgb*=col;`);
  function tufts(B,x0,x1,z0,z1,n,sd=1,hmin=.3,hmax=.7){seed(sd);const P=[];for(let i=0;i<n;i++)P.push([x0+rnd()*(x1-x0),z0+rnd()*(z1-z0),(hmin+rnd()*(hmax-hmin))*.8,rnd()]);const t=GRAST();
   P.forEach(([x,z,h,q],i)=>{if(B.kahl&&Math.hypot((x-B.kahl[0])/B.kahl[2],(z-B.kahl[1])/B.kahl[3])<1)return;const g=tinted(grasGeo(6,h,.09,sd*3+i,true),t.map(v=>v*(.92+q*.16)));g.translate(x,0,z);B.list.push(g)})}
  // Text-Atlas für Schilder (Wegweiser, Hofladen, Backhaus) – eine Textur, ein Material
- const SIGNS=['Geisterholz','Zum Hof','Hofladen','Backhaus','Tafel','Hövelkamp','Bäckerei','Zur Linde','Rathaus','Schule','Geschlossen','Zum Dorf'];
+ const SIGNS=['Geisterholz','Zum Hof','Hofladen','Backhaus','Tafel','Lindenbrook','Bäckerei','Zur Linde','Rathaus','Schule','Geschlossen','Zum Dorf'];
  /* Auf dem Wegweiser im Wald und im Dorf steht der Name vom Hof (Bastian, 27.12.2026: „künftig soll da ja dann der Name des Hofs stehen, vielleicht müssen wir den Hofnamen dann auf 15 Buchstaben begrenzen“). Ohne Namen: „Zum Hof“ */
  let SIGNT=null,hofSchild='';function hofName(n){n=(n||'').trim();if(n===hofSchild)return;hofSchild=n;SIGNS[1]=n||'Zum Hof';if(SIGNT){SIGNT.mal(1);SIGNT.t.needsUpdate=true}}
  function signAtlas(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
@@ -2128,7 +2128,7 @@ diffuseColor.rgb*=col;`);
    lantern(B,LAYOUT.W+3.2,2.2,32.4,true);D.lamps.push({x:LAYOUT.W+3.2,y:2.4,z:32.4,pole:1});pool(D,LAYOUT.W+3.2,32.4,3,.9);blockC(D,LAYOUT.W+3.2,32.4,.3)}
   D.base.list.push(...B.list);B.list=[]}
 
- /* ---------- DORF HÖVELKAMP, HEINZ’ HOF, LANDSCHAFT, INVESTITIONEN ---------- */
+ /* ---------- DORF LINDENBROOK, HEINZ’ HOF, LANDSCHAFT, INVESTITIONEN ---------- */
  function winShut(B,x,y,z,w=1,h=1.1,p=C.gn,t=[.75,.78,.7]){B.box(w+.22,h+.22,.12,C.wh,x,y-h/2-.11,z,0,[.82,.8,.74]);for(const s of[-1,1]){B.box(w/2-.02,h,.08,p,x+s*w/4,y-h/2,z+.08,0,t,.02);B.box(w/2-.1,.06,.1,p,x+s*w/4,y-.12,z+.12,0,t.map(v=>v*.8))}}
  // Allgemeines Dorfhaus: Klinker oder weißer Putz, optional Fachwerk, 1–2 Fensterreihen, Satteldach, Schornstein
  function townHouse(X,o){const B=X.B,w=o.w,d=o.d,H=o.H||3.4,rise=o.rise||3,fz=d/2,open=o.open!==false,wp=o.wall==='white'?C.wh:C.br,wt=o.wall==='white'?(o.wt||[1,.97,.9]):(o.wt||1);
@@ -2364,7 +2364,7 @@ diffuseColor.rgb*=col;`);
  const FKIT=()=>({C,SEA,CROP_MARK,tufts,stamm,pflock,wimpelSeil,flor,LAUB,xR,xAO,xDirt});
  function buildX(o){const X=newX(),R=geoState(o)==='ruine',[w0,d0]=dims0(o),k=o.key||'';
   if((o.type==='apfel'||o.type==='kirsche'||o.type==='hasel')&&istTot(o)){bTot(X,o.type);return X}
-  switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'fischerhuette':FISCHEREI.haus(X,R,Math.min(3,starsOf(o)),{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster});break;case'ententeich':TEICH.haus(X,R,Math.min(3,starsOf(o)),{SEA,xR,xC,xAO,xDirt,tufts,flor,lantern,planks,ab:TEICH.kurz(o)});break;case'wassermuehle':MUEHLE.haus(X,R,Math.min(3,starsOf(o)),{...WKIT(),TI,xR,xAO,xDirt,xPool,kranz,LAUB,bush});break;case'rastplatz':RAST.haus(X,R,Math.min(3,starsOf(o)),{...WKIT(),xR,xC,xAO,xDirt,xPool,flor,unkraut,stamm,bund,ziegelKuebel,leiter,LAUB});break;case'stand':bStand(X,R,starsOf(o));break;
+  switch(o.type){case'brett':X.B.zettel=zettelAn(o);bBrett(X,R?0:Math.min(5,starsOf(o)));break;case'haus':bHaus(X,R,starsOf(o));break;case'lager':bLager(X,R,starsOf(o));break;case'ofen':bOfen(X,R,starsOf(o));break;case'futtermuehle':FUTTER.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,kranz,tufts,pflaster,klinker,kram,TI,SEA,xR,xAO,xDirt,xPool,kuerbis,tanne,efeu,flor,LAUB});break;case'fischerhuette':FISCHEREI.haus(X,R,starsOf(o),{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster});break;case'ententeich':TEICH.haus(X,R,Math.min(3,starsOf(o)),{SEA,xR,xC,xAO,xDirt,tufts,flor,lantern,planks,ab:TEICH.kurz(o)});break;case'wassermuehle':MUEHLE.haus(X,R,Math.min(3,starsOf(o)),{...WKIT(),TI,xR,xAO,xDirt,xPool,kranz,LAUB,bush});break;case'rastplatz':RAST.haus(X,R,Math.min(3,starsOf(o)),{...WKIT(),xR,xC,xAO,xDirt,xPool,flor,unkraut,stamm,bund,ziegelKuebel,leiter,LAUB});break;case'stand':bStand(X,R,starsOf(o));break;
    case'hofschild':SCHILD.haus(X,R,{...WKIT(),xR,xAO,xDirt});break;
    case'hundehuette':{X.B.sp=1;HUETTE[{ruine:1,bau:2}[geoState(o)]||3](X.B);X.h=2.3;xC(X,0,0,1.35);break}
    case'ladestelle':X.B.sp=1;GROSS.haus(X,{ruine:1,bau:2}[geoState(o)]||3,{...WKIT(),xR,xAO,xDirt,xPool,efeu,unkraut,stamm,bund,leiter,ziegelKuebel,pflock,wimpelSeil,richtkranz,LAUB,flor,pflaster,kranz});break;
@@ -2409,7 +2409,7 @@ diffuseColor.rgb*=col;`);
  function mkClipMat(){const m=mkMat('world',{noGlow:1,det:1});m.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),0)];m.clipShadows=true;return m}
  // Fertige Objekte werden je Kachel (30 m) und Material zu wenigen Meshes zusammengefasst (rebuildBatches);
  // eigene Meshes hat ein Objekt nur im Bau: Bodenplatte (Schnittebene) + Gerüst. Bis zum Schluss bleibt es beim Gerüst, dann steht das Gebäude auf einmal da (Staubwolke: 'ausbau').
- const VOLL={wassermuehle:3,haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3,futtermuehle:5,fischerhuette:3,ententeich:3},STEIN={ententeich:3,fischerhuette:3,futtermuehle:2,haus:3,lager:5,ofen:1,brett:3};
+ const VOLL={wassermuehle:3,haus:5,lager:10,ofen:5,stand:5,brett:5,huehner:5,kuehe:5,schweine:5,trueffel:3,futtermuehle:5,fischerhuette:5,ententeich:3},STEIN={ententeich:3,fischerhuette:3,futtermuehle:2,haus:3,lager:5,ofen:1,brett:3};
  // Als Schritte gebaut (yield): Beim Ausbau wird je Bild nur ein Schritt gerechnet, damit das Spiel nicht hakt
  function*geruestSchritte(B,R,o){
   if(o.type==='futtermuehle'){yield*FUTTER.geruest(B,imAusbau(o)?Math.min(5,starsOf(o)+1):1,{stamm,bund,leiter,balken,baustoff,holzVorrat,ziegelKuebel,pflock,wimpelSeil,richtkranz});return}   // eigenes Gerüst rund um den Turm

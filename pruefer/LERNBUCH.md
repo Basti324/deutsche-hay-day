@@ -14,6 +14,18 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 12 · Fassung (97), Testhof · 28.12.2026
+Geprüft: Film „Brett am Wehr“, Wege legen und entfernen in allen Jahreszeiten, Benno an der zweiten Baustelle, erster Fang, Fischbuch, Köder, Hütte in allen Stufen, Radlerin mit der Karte aus Husum, Testhof-Tafel. Handy quer, dazu nah.
+Urteil: noch nicht zufrieden. Kein A, acht B.
+Noten: Wehr 7 · Wege 8 · Benno 8,5 · Angeln 7 · Karte 7 · Tafel 7,5
+Meine Funde mit Vorhersage, dass Bastian es auch so sagt: 1. Hütte 4 und 5 sind dasselbe Haus, 1 und 2 auch (100 %) 2. erstes Rotauge: kein Fisch zu sehen, keine Freude, Spielregel im Gespräch (60 %) 3. nach dem Gespräch der Radlerin keine Info (75 %) 4. Steine am Wehr sehen aus wie blaue Säcke (65 %) 5. Jubeln am Wehr: Fäuste an den Wangen (60 %) 6. Meldungen liegen auf der Knopfleiste der Wege (55 %) 7. dieselbe Radlerin fährt auf der Straße vorbei, während sie am Rastplatz steht (50 %) 8. Zugvögel riesig und schwarz direkt vor der Kamera (45 %). Dazu C: Schaum wie Popcorn, Gold beim Legen nicht erklärt, Köderdose „28 von 30“ und „voll“, im Winter Sandweg verschneit und andere Wege blank, Tafel zeigt nicht, dass sie sich schieben lässt
+Nicht geprüft: iPad, echtes Handy, Ton, Tempo, Nacht, normale Version, Bennos „ausgelernt“-Gespräch
+Fürs nächste Mal: Im Testhof dauert ein Ausbau 12 Sekunden. Für zwei Baustellen zugleich die Probe nehmen und `ue` hochsetzen. Das Hundefenster geht verspätet auf, vor jedem Bild noch einmal schließen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Runde 11 · Fassung (95), letzte Abnahme · 27.12.2026 · Nachprüfung der fünf Punkte für Bastian
 Geprüft: Herd hinein und heraus, Rastplatz-Gespräch mit zwei Radlerinnen, Wels mit dem Fischer rechts (links nur auf fremdem Bild), dazu Aal und Zander, Opa Heinz nach dem Gespräch am Briefkasten. Brust vom Schneemann nur zum Teil selbst, das ganze Aufsetzen auf fremden Bildern.
 Urteil: zufrieden mit diesen fünf Punkten, alle behoben. Kein A und kein B davon offen.
@@ -25,10 +37,17 @@ Nicht geprüft: iPad, echtes Handy, Ton, Nacht und Winter an Rastplatz und Steg.
 4. Wels stößt dem Fischer ins Gesicht: „Stimmt“, 65 %
 5. Opa Heinz läuft in Kalle und Benno: „Stimmt“, 60 %
 Bastian sieht sie als „gefunden und schon behoben“. Das kann die Antwort milder machen.
-### Danach von Bastian
-getroffen: … · übersehen: … · Fehlalarm: … · neu: …
-Treffer: x von y
-Gelernt: …
+### Danach von Bastian (27.12., 23:33 UTC)
+getroffen: alle fünf Vorhersagen, fünfmal „Stimmt“ · Fehlalarm: keiner
+Treffer: 5 von 5
+Übersehen in den Runden 8 bis 10 (dort stand „zufrieden“ oder eine gute Note):
+- alle vier Jahreszeiten-Übergänge „laggen sehr stark“ (ich: 8,5, kein Wort zum Tempo)
+- Küche: Löffel geht durch die Person, Schneiden passt nicht. Teils gemeldet, aber nur Nachbessern verlangt statt eine einfachere Szene
+- Wehr: Steine versperren das Wasser, Strahl passt nicht zur Flusshöhe
+- Wege: gelbes Viereck unverständlich, Entfernen komisch, Farben fehlen (ich: 8,5)
+- Fischerhütte Stufe 4 und 5 sehen gleich aus
+- „Dein erstes Rotauge“ auf „Bitte ändern“, ohne Grund · Testhof-Tafel unübersichtlich
+Gelernt: 1. Ruckeln sieht man auf Bildern nicht, also immer als ungeprüft nennen oder messen. 2. Alle Stufen nebeneinanderlegen. 3. Bei Wasser fragen: Kann es dort überhaupt laufen? 4. Jede Farbe und jeden Rahmen fragen: Wer weiß, was das heißt? 5. Klemmt dieselbe Handszene zweimal, eine andere Szene fordern.
 
 ## Runde 10 · Fassung (95), nachgebessert · 27.12.2026 · Nachprüfung der neun Funde aus Runde 9
 Geprüft: alle neun Funde und die Kleinigkeiten, Handy quer, größter Schneemann mit allen Hüten, alle zwölf Fische, alle drei Radlerinnen.

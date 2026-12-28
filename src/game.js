@@ -590,7 +590,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
      return{key:'backen:'+k,label:r.name+' backen',job:r.name+' backen',kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
    case'lager':return[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}];
    case'info':{const xa=extActions(o);if(xa)return xa;if(o.type==='hundehuette')return S.hund?[]:[{key:'hund',label:'Hund aussuchen',panel:'hund'}];return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':o.type==='ladestelle'?'Kisten ansehen':'Stand öffnen',panel:T.panel}]:[]}
-   case'weg':return[{key:'reisen',label:o.to==='wald'?'Ins Geisterholz gehen':o.to==='dorf'?'Nach Hövelkamp gehen':'Zurück zum Hof',job:o.to==='wald'?'Ins Geisterholz':o.to==='dorf'?'Nach Hövelkamp':'Zurück zum Hof',kind:'reisen',energy:0,n:0,icon:'weg'}];
+   case'weg':return[{key:'reisen',label:o.to==='wald'?'Ins Geisterholz gehen':o.to==='dorf'?'Nach Lindenbrook gehen':'Zurück zum Hof',job:o.to==='wald'?'Ins Geisterholz':o.to==='dorf'?'Nach Lindenbrook':'Zurück zum Hof',kind:'reisen',energy:0,n:0,icon:'weg'}];
    default:return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':o.type==='ladestelle'?'Kisten ansehen':'Stand öffnen',panel:T.panel}]:[]}}
  function npcActions(id){const n=NPC(id);return[
   {key:'sprechen',label:'Sprechen',job:'Mit '+n.name+' sprechen',kind:'reden',anim:'reden',sec:1.2,energy:0,n:0,icon:'reden'},
@@ -771,7 +771,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function mei(o){if(!o||!(ADMIN||PB)||!NUTZ[o.type])return 0;const s=S.obj[o.id];if(!s)return 0;const n=nutzN(o,s);let i=0;while(i<3&&n>=MEI.ab[i])i++;return i}
  function meiZ(o){return 1-MEI.zeit[mei(o)]}
  // Von welchem Gebäude eine Ware kommt; gibt es mehrere davon, zählt das beste
- function meiW(k){if(!(ADMIN||PB))return 0;const ty=DATA.crops[k]?'feld':DATA.recipes[k]||Object.values(DATA.recipes).some(r=>r.item===k)?'ofen':k==='fisch'||(DATA.fische||[]).some(f=>f.k===k)?'angel':DATA.futter&&DATA.futter[k]?'futtermuehle':/^(mehl|schrot|nussoel)$/.test(k)?'wassermuehle':/^(entenei|schilf|federn)$/.test(k)?'ententeich':null;let b=0;for(const o of OBJS)if(NUTZ[o.type]&&(ty?o.type===ty:TY(o).item===k))b=Math.max(b,mei(o));return b}
+ function meiW(k){if(!(ADMIN||PB))return 0;const ty=DATA.crops[k]?'feld':DATA.recipes[k]||Object.values(DATA.recipes).some(r=>r.item===k)?'ofen':k==='fisch'||(DATA.fische||[]).some(f=>f.k===k)?'angel':DATA.futter&&DATA.futter[k]?'futtermuehle':/^(mehl|schrot|griess)$/.test(k)?'wassermuehle':/^(entenei|schilf|federn)$/.test(k)?'ententeich':null;let b=0;for(const o of OBJS)if(NUTZ[o.type]&&(ty?o.type===ty:TY(o).item===k))b=Math.max(b,mei(o));return b}
  function meiXp(o,xp){const p=MEI.xp[mei(o)]*xp;if(!p)return 0;const v=(S.mr||0)+p,n=Math.floor(v+1e-9);S.mr=v-n;return n}   // Bruchteile sammeln sich an
  function meiTaler(r){let w=0,p=0;for(const k in r.items){const q=I(k).price,m=(q[0]+q[1])/2*r.items[k];w+=m;p+=m*MEI.taler[meiW(k)]}const f=(w?p/w:0)+MEI.taler[mei(OBJ.brett)];return f?Math.max(1,Math.round(r.coins*f)):0}
  function meiNeu(o){const s=o&&S.obj[o.id],m=mei(o);if(!m||(s.ms||0)>=m)return;s.ms=m;markDirty();emit('stern',{id:o.id,st:m,name:MEI.name[m],title:title(o)})}
@@ -969,7 +969,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   return false}
  // Rezepte hängen an der Stufe des Backhauses (st) und am Level. Ein zweites Backhaus fängt wieder bei Stufe 1 an
  const rezOk=R=>S.lv>=R.lv&&OBJS.some(o=>o.type==='ofen'&&okState(o)&&(!R.st||S.obj[o.id].stars>=R.st));
- const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&srcOk(k);
+ // Feldfrüchte brauchen kein Feld, auf dem sie gerade stehen: Es reicht, dass man sie säen kann oder genug davon in der Scheune liegt
+ const avail=k=>S.lv>=(DATA.orderMinLv[k]||1)&&(srcOk(k)||!!DATA.crops[k]&&S.lv>=DATA.crops[k].lv&&(wannOk(k,now())?ADMIN||PB:have(k)>=5));
  function genOrder(slot){if(S.tut&&!ADMIN){const a=STORY.anfang.auftrag;if(slot!==0||S.stats.auftrag>0)return null;const r=makeOrder(S,0,a.from,{...a.items});if(a.taler)r.coins=a.taler;return r}const busy=new Set(S.orders.filter(r=>r&&r.from).map(r=>r.from));
   const mix=NPCIDS().filter(id=>ADMIN||!S.wild||id==='aenne'||kennt(id)).sort(()=>Math.random()-.5),fams=mix.filter(id=>!busy.has(id)).concat(mix.filter(id=>busy.has(id)));   // erst Nachbarn ohne Zettel, sonst hängt jemand einen zweiten auf
   return neuAuftrag(slot,fams)}
@@ -1387,7 +1388,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function mayor(){if(!S)return null;const M=DATA.village.mayor,n=NPCIDS().filter(id=>S.npc[id].hearts>=M.hearts).length;
   return{is:!!S.mayor,since:S.mayor?S.mayor.since:null,can:wahlOk(),phase:elS().phase,reqs:[{label:'Level '+M.lv,done:S.lv>=M.lv},{label:'Bäckerei wieder offen',done:projDone('baeckerei')},
    {label:'„Linde“ wieder offen',done:projDone('kneipe')}]}}
- function becomeMayor(){if(S.mayor)return;S.mayor={since:now()};S.kasseDay=CORE.time().dayIndex;toast('Hövelkamp hat gewählt: Du bist jetzt Bürgermeister!');emit('mayor',{is:true});
+ function becomeMayor(){if(S.mayor)return;S.mayor={since:now()};S.kasseDay=CORE.time().dayIndex;toast('Lindenbrook hat gewählt: Du bist jetzt Bürgermeister!');emit('mayor',{is:true});
   for(const k in npcC)delete npcC[k];refresh('rathaus',false);markDirty();save()}
  /* ---------- BESUCHER (wie die Kunden bei Hay Day): Ab und zu kommt ein Nachbar auf den Hof und möchte etwas kaufen ----------
     Grenzen, damit es nicht zu stark wird: höchstens etwa einmal pro Spieltag, der Besucher bestimmt Ware und Menge,
@@ -1415,7 +1416,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   electionTick();
   if(S.mayor){const di=CORE.time(t).dayIndex;if(S.kasseDay==null)S.kasseDay=di;if(di>S.kasseDay&&PB&&elS().phase!=='amt')S.kasseDay=di;   // Probe: ohne gewonnene Wahl kein Kassengeld
    if(di>S.kasseDay){const K=DATA.village.kasse,days=Math.min(7,di-S.kasseDay),pay=(K.base+K.per*investCount())*days;
-   S.kasseDay=di;S.coins+=pay;emit('coins');toast(`Gemeindekasse: +${pay} Taler für Hövelkamp-Arbeit.`);markDirty()}}}
+   S.kasseDay=di;S.coins+=pay;emit('coins');toast(`Gemeindekasse: +${pay} Taler für Lindenbrook-Arbeit.`);markDirty()}}}
  // Schlafen (21–6 Uhr) – Sprung über CORE.offset, die Zeit zählt für alles mit
  function canSleep(j){if(!S)return{ok:false,why:'Einen Moment noch …'};const c=CORE.time(),V=DATA.village.sleep;if(!(c.h>=V.from||c.h<V.to))return{ok:false,why:`Schlafen geht erst ab ${V.from} Uhr.`};
   if(G.queue.some(q=>q!==j&&q.kind!=='schlafen'))return{ok:false,why:'Erst die Warteschlange abarbeiten.'};return{ok:true,why:null}}
@@ -1527,7 +1528,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const RS=RSCN();sQ.push(first?'k6_wahlabend':(RS.abend&&RS.abend.id));
   if(won){e.record.wins++;if(!S.mayor){S.mayor={since:now()};S.kasseDay=dayNow();emit('mayor',{is:true})}e.phase='amt';e.term=dayNow();e.promises=e.picked.slice();e.base=Object.assign({},S.stats);e.season=CORE.time().season;e.warned=false;
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
-   toast(`Hövelkamp hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
+   toast(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
    const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
@@ -1543,7 +1544,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    e.record.terms++;e.record.kept+=kept;e.record.broken+=broken;
    if(broken){S.trust=Math.max(0,S.trust-EL().broken*broken);for(const n of NPCIDS()){const s=S.npc[n];if(s.hearts>0){s.hearts--;s.pts=0}}emit('npcs');
     toast(`Die Amtszeit ist um. ${broken===1?'Ein Versprechen':broken+' Versprechen'} nicht gehalten – das Dorf ist enttäuscht.`)}
-   if(kept){S.trust=Math.min(100,S.trust+EL().kept*kept);for(const n of NPCIDS())addPts(n,kept);if(!broken)toast('Die Amtszeit ist um – alle Versprechen gehalten! Hövelkamp vertraut dir.')}
+   if(kept){S.trust=Math.min(100,S.trust+EL().kept*kept);for(const n of NPCIDS())addPts(n,kept);if(!broken)toast('Die Amtszeit ist um – alle Versprechen gehalten! Lindenbrook vertraut dir.')}
    const k=broken===0?'gehalten':kept===0?'gebrochen':'teils';if(RS[k])sQ.push(RS[k].id);if(RS.neuwahl)sQ.push(RS.neuwahl.id);
    e.phase='offen';e.running=false;elEmit({termEnd:{kept,broken}})}
   if(e.phase==='fremd'&&d>=e.fremd.until){e.phase='offen';e.fremd=null;e.running=false;if(RS.fremd_ende)sQ.push(RS.fremd_ende.id);elEmit()}}
@@ -1671,7 +1672,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1]*meiZ(o);if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+fmt(ofenRest(o,t)/1000);c.left=Math.ceil(ofenRest(o,t)/1000);c.progress=1-ofenRest(o,t)/tot}}
     break}
    case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
-   case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Hövelkamp':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – Pilze, Holz und Brombeeren.':o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Hövelkamp.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
+   case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Lindenbrook':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – Pilze, Holz und Brombeeren.':o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Lindenbrook.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
    case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Im Bearbeiten-Modus kannst du es verschieben.';break;
    default:
     c.sub=T.sub||'';
@@ -1687,7 +1688,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);c.project=p;c.sub=p.text||c.sub;
      c.status=p.done?(p.text||'Wieder geöffnet!'):p.state==='bau'?`${p.text} – noch ${fmt(p.left)}`:p.locked?`Dorfprojekt: ${p.why}.`:'Dorfprojekt: '+(p.desc||'Hilf beim Wiederaufbau.');
      if(p.state==='bau'){c.progress=p.progress;c.left=p.left}if(p.locked)c.actions.forEach(a=>{a.enabled=false;a.why=p.why})}
-    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Werner hat sein Amt niedergelegt – Hövelkamp wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Hövelkamp als Nächstes bekommt.':'Bürgermeister Werner Tenbrink sitzt hier über den Akten.'}
+    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Werner hat sein Amt niedergelegt – Lindenbrook wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Lindenbrook als Nächstes bekommt.':'Bürgermeister Werner Tenbrink sitzt hier über den Akten.'}
     else if(o.type==='hof_heinz')c.status='Heinz’ Hof. Der Kater liegt auf der Fensterbank, im Garten wachsen Bohnen.';
     else if(o.type==='schule')c.status='Die Dorfschule. Sabine unterrichtet hier und wohnt oben unterm Dach.';
     else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Werners Tomaten.';

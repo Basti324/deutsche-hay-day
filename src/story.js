@@ -18,12 +18,12 @@ const STORY=(()=>{
  const chapters=[
   {id:1,title:'Ankommen',intro:'Opas alter Hof – und ein Dorf, das schon lange auf jemanden wartet.'},
   {id:2,title:'Der Hof lebt',intro:'Die ersten Hühner gackern, am Brett hängen Zettel. Auf dem alten Hof tut sich wat.'},
-  {id:3,title:'Brot für Hövelkamp',intro:'Seit sechs Jahren ist Martinas Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
+  {id:3,title:'Brot für Lindenbrook',intro:'Seit sechs Jahren ist Martinas Backstube kalt. Dabei fehlt dem Dorf nichts so sehr wie frisches Brot.'},
   {id:4,title:'Der Hofstand',intro:'An der Landstraße kommen wieder Leute vorbei. Zeit, ihnen etwas anzubieten.'},
   {id:5,title:'Licht in der „Linde“',intro:'Ein Dorf ohne Kneipe ist wie ein Stammtisch ohne Tisch. Willi hat einen Plan – und kein Geld.'},
   {id:6,title:'Die Wahl',intro:'Werner Tenbrink legt die Amtskette ab. Wer sie als Nächstes trägt, entscheidet das Dorf – und drei wollen sie haben.'},
-  {id:7,title:'Hövelkamp blüht auf',intro:'Der Schlüssel zum Rathaus liegt jetzt bei dir. Ein Jahr Amtszeit, zwei Versprechen – und ein Dorf, das mitzählt.'},
-  {id:8,title:'Schützenfest',intro:'Neun Jahre hing die Vogelstange leer. Dieses Jahr wird in Hövelkamp wieder gefeiert.'}];
+  {id:7,title:'Lindenbrook blüht auf',intro:'Der Schlüssel zum Rathaus liegt jetzt bei dir. Ein Jahr Amtszeit, zwei Versprechen – und ein Dorf, das mitzählt.'},
+  {id:8,title:'Schützenfest',intro:'Neun Jahre hing die Vogelstange leer. Dieses Jahr wird in Lindenbrook wieder gefeiert.'}];
 
  // ---------- Szenen ----------
  const scenes=[
@@ -35,7 +35,7 @@ const STORY=(()=>{
     D('Der Hof hat meinem Opa gehört. Jetzt hat er ihn mir vererbt, er wollte nicht so lange warten.'),
     B('Deinem Opa? Dann kommt ja doch noch einer! Im Dorf is der Laden zu, und in der Kneipe brennt kein Licht. Wir könnten wieder ’n bissken Leben brauchen.'),
     D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
-    B('Jau, so reden hier die Richtigen. Und nich wundern, wenn wat klemmt. Dat is in Hövelkamp mit allem so.','lacht')]},
+    B('Jau, so reden hier die Richtigen. Und nich wundern, wenn wat klemmt. Dat is in Lindenbrook mit allem so.','lacht')]},
   // nurWild = nur auf dem verlassenen Hof. whenWild, linesWild und taskWild ersetzen dort when, lines und task.
   // In der Probe läuft vorher die Einführung (STORY.anfang); die Szenen in STORY.anfangWeg entfallen deshalb. Im normalen Spiel fängt auch der verlassene Hof mit Werner und Heinz an.
   {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},linesWild:[
@@ -56,7 +56,7 @@ const STORY=(()=>{
     H('Angucken macht ihn nicht schneller. Hab ich vierzig Jahre lang probiert.','lacht')],
    task:{text:'Ernte den reifen Weizen',goal:{first:'ernte'}}},
   {id:'e_ernten',chapter:1,when:{first:'ernte'},once:true,lines:[
-    H('Sauber! Deine erste Ernte in Hövelkamp. Die landet gleich in der Scheune.','froh'),
+    H('Sauber! Deine erste Ernte in Lindenbrook. Die landet gleich in der Scheune.','froh'),
     H('Aber guck: Dat Feld is getz leer. Von allein wächst da nix nach – nach jeder Ernte musst du neu einsäen.'),
     H('Dafür darfst du jedes Mal neu wählen, wat drauf soll. Wat mutt, dat mutt.')],
    reward:{xp:2}},
@@ -116,7 +116,7 @@ const STORY=(()=>{
    task:{text:'Erfülle einen Auftrag am Auftragsbrett',goal:{first:'auftrag'}}},
   {id:'k2_auftrag',chapter:2,when:{first:'auftrag'},once:true,lines:[
     M('Hallo! Du lieferst wirklich? In der Schule hat sich das in zehn Minuten rumgesprochen.','froh'),
-    M('In Hövelkamp gibt es zwölf Schulkinder und keinen Laden. Ein Hof, der etwas hergibt, ist da eine Sensation.'),
+    M('In Lindenbrook gibt es zwölf Schulkinder und keinen Laden. Ein Hof, der etwas hergibt, ist da eine Sensation.'),
     D('Zehn Minuten? Das ging ja schnell.'),
     M('Das war langsam. Früher hätte Martina es über die Brottheke erledigt.','lacht')],
    reward:{taler:10}},
@@ -136,10 +136,10 @@ const STORY=(()=>{
     H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
-    H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Hövelkamp.'),
+    H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Lindenbrook.'),
     H('Da wohnen se alle: Martina, Willi, Sabine, der Werner. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
-   task:{text:'Besuche das Dorf Hövelkamp',goal:{first:'dorf'}}},
+   task:{text:'Besuche das Dorf Lindenbrook',goal:{first:'dorf'}}},
   {id:'k2_dorf',chapter:2,when:{first:'dorf'},once:true,lines:[
     E('Der Dorfplatz: eine alte Linde, ein Brunnen, die Kirche. An der Bäckerei sind die Läden zu, das Gasthaus ist dunkel.'),
     A('Da bist du ja endlich mal im Dorf! Dat da war meine Bäckerei. Getz back ich nur noch für mich.','traurig'),
@@ -175,7 +175,7 @@ const STORY=(()=>{
     M('Nur ewig hält so ein Baum nicht. Trägt er eines Tages nichts mehr, wird er gefällt, und du pflanzt einen neuen.'),
     H('Und Schatten gibt er auch. Für Leute, die arbeiten, is dat allerdings nix.','lacht')]},
 
-  // ===== Kapitel 3 – Brot für Hövelkamp (Level 4–6) =====
+  // ===== Kapitel 3 – Brot für Lindenbrook (Level 4–6) =====
   {id:'k3_start',chapter:3,when:{level:4},once:true,lines:[
     A('Schätzken, ich hab deinen Weizen gesehen. So schöner Weizen, und keiner backt wat draus!','traurig'),
     A('Mein Ofen im Dorf is vor sechs Jahren gerissen. Seitdem is die Backstube zu.'),
@@ -207,7 +207,7 @@ const STORY=(()=>{
     E('Vier Uhr früh. Zum ersten Mal seit sechs Jahren brennt Licht in der Bäckerei Hölscher. Es duftet bis zur Kirche.'),
     A('Auf! Wir haben auf! Dat Schild hab ich dreimal poliert.','stolz'),
     H('Ein Brötchen, Martina. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','froh'),
-    B('Der erste Ort is zurück. Siehst du dat, Hövelkamp? Et geht doch!'),
+    B('Der erste Ort is zurück. Siehst du dat, Lindenbrook? Et geht doch!'),
     A('Für dich gibt’s ab getz neue Rezepte, Schätzken. Und ich häng dir öfter mal wat ans Brett.')],
    task:{text:'Erreiche Level 7',goal:{level:7}},reward:{taler:60,xp:15,energie:10}},
 
@@ -224,7 +224,7 @@ const STORY=(()=>{
    task:{text:'Verkaufe etwas an deinem Hofstand',goal:{first:'verkauf'}}},
   {id:'k4_verkauf',chapter:4,when:{first:'verkauf'},once:true,lines:[
     E('Eine Radfahrerin hält an, kauft, schaut sich um. „Schön habt ihr’s hier“, sagt sie. Und meint das ganze Dorf.'),
-    M('Hast du das gehört? „Schön habt ihr’s hier.“ Das hat seit Jahren niemand über Hövelkamp gesagt.','froh'),
+    M('Hast du das gehört? „Schön habt ihr’s hier.“ Das hat seit Jahren niemand über Lindenbrook gesagt.','froh'),
     J('Durchreisende! Mit Durst! Und ich steh hier ohne Zapfhahn. Dat is doch Folter.')],
    task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
 
@@ -248,7 +248,7 @@ const STORY=(()=>{
     H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),
     H('Bratkartoffeln mit Speck … ich sach nur: Mein Sonntag is gerettet.')]},
   {id:'e_trueffel',chapter:5,side:true,when:{bought:'trueffel'},once:true,lines:[
-    J('Ein Trüffelschwein! In Hövelkamp! Ich werd verrückt.','lacht'),
+    J('Ein Trüffelschwein! In Lindenbrook! Ich werd verrückt.','lacht'),
     J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
     J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
   {id:'k5_linde',chapter:5,when:{project:'kneipe'},once:true,lines:[
@@ -262,7 +262,7 @@ const STORY=(()=>{
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
   {id:'k6_ruecktritt',chapter:6,when:{level:10},once:true,lines:[
     B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
-    B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Hövelkamp wählt einen neuen Bürgermeister.'),
+    B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Lindenbrook wählt einen neuen Bürgermeister.'),
     D('Und wer soll das machen?'),
     B('Dat entscheid nicht ich, dat entscheidet dat Dorf. Aber aufstellen lassen kann sich jeder. Auch vom Kotten.'),
     B('Wenn du willst: Im Rathaus liegt die Liste. Gewählt bist du damit noch lange nicht. Du trittst gegen andere an.')],
@@ -277,7 +277,7 @@ const STORY=(()=>{
     E('Am nächsten Morgen hängen drei Plakate am Dorfplatz. Deins ist das in der Mitte. Das schiefe.'),
     G('Renate Vornholt, Landfrauen. Ich kandidier auch. Einer muss ja aufpassen, dat hier keiner dat Geld verjubelt.'),
     G('Nix für ungut. Ich find dich nett. Aber nett füllt keine Gemeindekasse.'),
-    L('Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!','lacht'),
+    L('Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Lindenbrook wird Weltstadt!','lacht'),
     L('Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'),
     D('Dann sehen wir uns am Wahlabend.')]},
   {id:'e_wahlkampf',chapter:6,when:{after:'k6_gegner'},once:true,lines:[
@@ -294,14 +294,14 @@ const STORY=(()=>{
     L('Brauchste nicht, Renate. Meinen Stapel erkennt man von hier.'),
     B('Dreißig Jahre hab ich da vorn gesessen. Von hier hinten is dat viel spannender. Fang an, Sabine!','froh')]},
   {id:'k6_sieg',chapter:6,when:{mayor:true},once:true,lines:[
-    M('Damit steht es fest. Hövelkamp hat gewählt – und das Rathaus geht an den Kotten!','froh'),
-    B('Dann häng ich dir die Kette um. Pass gut auf Hövelkamp auf. Ich pass derweil auf meine Tomaten auf.','stolz'),
+    M('Damit steht es fest. Lindenbrook hat gewählt – und das Rathaus geht an den Kotten!','froh'),
+    B('Dann häng ich dir die Kette um. Pass gut auf Lindenbrook auf. Ich pass derweil auf meine Tomaten auf.','stolz'),
     G('Glückwunsch. Ich guck dir trotzdem auf die Finger. Jeden Taler.'),
     L('Respekt! Wenn du mal wat Großes bauen willst – meine Karte haste ja. Und die von meinem Bagger.'),
     H('Von nebenan ins Rathaus! Dat erzähl ich jedem. Auch denen, die et nicht hören wollen.','stolz')],
    reward:{taler:150,xp:40,energie:20}},
 
-  // ===== Kapitel 7 – Hövelkamp blüht auf (Level 10–14) =====
+  // ===== Kapitel 7 – Lindenbrook blüht auf (Level 10–14) =====
   {id:'e_rathaus',chapter:7,when:{after:'k6_sieg'},once:true,lines:[
     B('Hier, der Schlüssel zum Rathaus. Der klemmt übrigens auch.','lacht'),
     B('Deine Amtszeit dauert ein ganzes Jahr: Frühling, Sommer, Herbst, Winter. Danach wird neu gewählt.'),
@@ -314,23 +314,23 @@ const STORY=(()=>{
     M('Ich komme ganz amtlich: Die Kinder haben eine Frage. Was ist ein Schützenfest? Sie kennen es nur von Fotos.'),
     H('Neun Jahre is dat letzte her. Da war Werner noch König und Willi hat dat Zelt fast abgefackelt.'),
     J('Dat war die Fritteuse! … Aber der Platz hinterm Dorf, der wär noch da. Zugewachsen, aber da.'),
-    D('Dann richten wir ihn her. Hövelkamp kriegt sein Schützenfest zurück.')],
+    D('Dann richten wir ihn her. Lindenbrook kriegt sein Schützenfest zurück.')],
    task:{text:'Richte als Bürgermeister den Schützenplatz her',goal:{invest:'schuetzenplatz'}}},
 
   // ===== Kapitel 8 – Schützenfest (Level 15, Finale) =====
   {id:'k8_fest',chapter:8,event:'schuetzenfest',when:{unlocked:'schuetzenfest',mayor:true},once:true,lines:[
     E('Samstagmorgen. Fahnen an jedem Haus, die Blaskapelle aus dem Nachbardorf, und über dem Platz hängt wieder ein Holzvogel.'),
     B('Neun Jahre hat die Stange leer gestanden. Und du hast se wieder aufgestellt. Also eröffnest du auch dat Fest!','stolz'),
-    D('Hövelkamp! Als ich hier ankam, hatte der Kotten ein Loch im Dach, und in der „Linde“ war es dunkel. Guckt euch an, was daraus geworden ist.'),
+    D('Lindenbrook! Als ich hier ankam, hatte der Kotten ein Loch im Dach, und in der „Linde“ war es dunkel. Guckt euch an, was daraus geworden ist.'),
     J('Schön gesacht! Und getz wird geschossen, gegessen und getanzt. In der Reihenfolge, sonst gibt et Verletzte.','lacht'),
     A('Butterkuchen für alle! Ich hab seit drei Uhr gebacken.','froh'),
-    E('Der Vogel fällt beim 214. Schuss. Wer ihn getroffen hat? Darüber streitet Hövelkamp noch in zwanzig Jahren.')],
+    E('Der Vogel fällt beim 214. Schuss. Wer ihn getroffen hat? Darüber streitet Lindenbrook noch in zwanzig Jahren.')],
    reward:{taler:300,xp:80,energie:30}},
   {id:'k8_ausklang',chapter:8,when:{after:'k8_fest'},once:true,lines:[
     E('Spät am Abend. Die Lichterketten brennen noch, vom Platz weht Musik herüber.'),
     H('Weißt du noch? Loch im Dach, drei leere Felder und ein Schlüssel, der klemmt.'),
     H('Getz is hier Leben. Ohne dich wär et still geblieben. Dat mein ich ernst.','stolz'),
-    H('So. Und morgen früh wird wieder gesät. Von allein wächst hier nämlich nix – außer Hövelkamp.','lacht')]}];
+    H('So. Und morgen früh wird wieder gesät. Von allein wächst hier nämlich nix – außer Lindenbrook.','lacht')]}];
 
  // ---------- Dorfprojekte (vor dem Amt) ----------
  // suggest = unverbindlicher Vorschlag des Autors für Level, Kosten (Taler + Waren) und Bauzeit in s; GAME entscheidet.
@@ -363,7 +363,7 @@ const STORY=(()=>{
     H('Kein Schlagloch mehr! Ich bin die Strecke mit dem Rad gefahren und hab nicht einmal geflucht.','froh'),
     A('Und die Brötchen kommen heil bei dir an. Getz bist du ruckzuck im Dorf, Schätzken.')]},
    suggest:{lv:10,taler:400,items:{holz:10},time:600}},
-  strasse_hof:{id:'strasse_hof',promise:'Ich baue die Landstraße aus – mit Radweg, damit wieder Gäste nach Hövelkamp finden.',likes:{heinz:2,aenne:1,jupp:3,marlies:0,alfons:1},hard:2,name:'Landstraße ausbauen',
+  strasse_hof:{id:'strasse_hof',promise:'Ich baue die Landstraße aus – mit Radweg, damit wieder Gäste nach Lindenbrook finden.',likes:{heinz:2,aenne:1,jupp:3,marlies:0,alfons:1},hard:2,name:'Landstraße ausbauen',
    desc:'Die Landstraße am Hof wird breiter und bekommt einen Radweg.',effect:'Mehr Reisende kaufen an deinem Hofstand',
    bau:'An der Landstraße wird gebaut',done:'Die Landstraße ist ausgebaut!',
    scene:{id:'i_strasse_hof',chapter:7,lines:[
@@ -385,9 +385,9 @@ const STORY=(()=>{
     B('Auf dem Markt zahlen die Leute besser als an der Straße. Bring ruhig deine feinsten Sachen her.'),
     J('Und wer vom Einkaufen Durst kriegt, weiß ja, wo ich wohne.','lacht')]},
    suggest:{lv:12,taler:800,items:{holz:20},time:900}},
-  bus:{id:'bus',promise:'Ich sorge dafür, dass der Bus aus der Kreisstadt wieder in Hövelkamp hält.',likes:{heinz:0,aenne:2,jupp:1,marlies:3,alfons:2},hard:2,name:'Bushaltestelle',
-   desc:'Der Bus aus der Kreisstadt hält wieder in Hövelkamp.',effect:'Mehr Aufträge am Auftragsbrett',
-   bau:'Am Dorfrand entsteht eine Bushaltestelle',done:'Der Bus hält wieder in Hövelkamp!',
+  bus:{id:'bus',promise:'Ich sorge dafür, dass der Bus aus der Kreisstadt wieder in Lindenbrook hält.',likes:{heinz:0,aenne:2,jupp:1,marlies:3,alfons:2},hard:2,name:'Bushaltestelle',
+   desc:'Der Bus aus der Kreisstadt hält wieder in Lindenbrook.',effect:'Mehr Aufträge am Auftragsbrett',
+   bau:'Am Dorfrand entsteht eine Bushaltestelle',done:'Der Bus hält wieder in Lindenbrook!',
    scene:{id:'i_bus',chapter:7,lines:[
     M('Der Bus hält wieder! Dreimal am Tag. Zwei neue Familien haben schon ihre Kinder angemeldet.','froh'),
     H('Mehr Leute, mehr Hunger. Guck mal aufs Brett – da hängen getz mehr Zettel als früher.')]},
@@ -400,8 +400,8 @@ const STORY=(()=>{
     M('Das ganze Dorf redet davon. So etwas vergessen dir die Leute nicht.'),
     J('Ich hab die Rutsche getestet. Hält.','lacht')]},
    suggest:{lv:12,taler:550,items:{holz:25},time:720}},
-  schuetzenplatz:{id:'schuetzenplatz',promise:'Ich richte den Schützenplatz her – Hövelkamp feiert wieder Schützenfest.',likes:{heinz:2,aenne:2,jupp:3,marlies:1,alfons:3},hard:3,name:'Schützenplatz herrichten',
-   desc:'Gras mähen, Vogelstange aufrichten, Tanzboden zimmern, Fahnen aufhängen.',effect:'Hövelkamp kann wieder Schützenfest feiern',
+  schuetzenplatz:{id:'schuetzenplatz',promise:'Ich richte den Schützenplatz her – Lindenbrook feiert wieder Schützenfest.',likes:{heinz:2,aenne:2,jupp:3,marlies:1,alfons:3},hard:3,name:'Schützenplatz herrichten',
+   desc:'Gras mähen, Vogelstange aufrichten, Tanzboden zimmern, Fahnen aufhängen.',effect:'Lindenbrook kann wieder Schützenfest feiern',
    bau:'Der Schützenplatz wird hergerichtet',done:'Der Schützenplatz ist bereit fürs Fest!',
    scene:{id:'i_schuetzenplatz',chapter:8,lines:[
     B('Die Vogelstange steht. Kerzengerade. Ich hab se selbst mit der Wasserwaage geprüft.','stolz'),
@@ -414,7 +414,7 @@ const STORY=(()=>{
  // plan: [Stunde ab, Ort, Tätigkeit, Text]. Ort 'tuer_<id>' mit 'weg' = im eigenen Haus; anderer Ort mit 'weg' = dort im Gebäude.
  const npcs={
   alfons:{id:'alfons',name:'Werner',full:'Werner Tenbrink',role:'Bürgermeister',family:'Familie Tenbrink',home:'tuer_alfons',
-   about:'Seit dreißig Jahren Bürgermeister von Hövelkamp. Müde vom Amt, aber nicht vom Dorf.',
+   about:'Seit dreißig Jahren Bürgermeister von Lindenbrook. Müde vom Amt, aber nicht vom Dorf.',
    likes:['apfelkuchen','fisch','kirschen','haselnuss'],thanks:{apfel:3},
    orderWants:{apfel:2,kartoffel:2,brot:2,fisch:1,ei:1,kirschen:1,apfelkuchen:1},
    plan:[[0,'tuer_alfons','weg','Schläft'],[7,'d_kirche','stehen','Dreht seine Morgenrunde um die Kirche'],[8,'d_rathaus','stehen','Schließt das Rathaus auf'],
@@ -425,7 +425,7 @@ const STORY=(()=>{
    lines:[
     ['Dreißig Jahre Bürgermeister. Am Anfang hab ich Bänder durchgeschnitten, am Ende nur noch Läden zugemacht.',
      'Elf Jahre hat hier keiner Licht gemacht. Und dann kommst du, für ein Wochenende!',
-     'Die Gemeindekasse? Da liegt ein Taler drin. Den hab ich reingelegt, damit et klimpert.','Hövelkamp is nicht tot. Et hält bloß ’n sehr langen Mittagsschlaf.'],
+     'Die Gemeindekasse? Da liegt ein Taler drin. Den hab ich reingelegt, damit et klimpert.','Lindenbrook is nicht tot. Et hält bloß ’n sehr langen Mittagsschlaf.'],
     ['Die grüne Krawatte is vom Schützenverein. Ich trag se jeden Tag, damit se nicht aus der Übung kommt.',
      'Meine Tomaten sind dat Einzige im Dorf, wat jedes Jahr pünktlich fertig wird.','Früher hab ich jeden Samstag auf dem Platz die Hände geschüttelt. Getz schüttel ich den Kopf.',
      'Heinz und ich waren zusammen in der Schule. Er hat abgeschrieben. Von mir! Dat erklärt einiges.'],
@@ -456,7 +456,7 @@ const STORY=(()=>{
       'Der Werner zählt seit der Wahl seine Tomaten. Er sacht, dat is entspannter als der Haushalt.'],
      ['Wenn du Straßen baust, denk an mein Knie. Kopfsteinpflaster is wat für junge Leute.','Früher hab ich über die Gemeinde geschimpft. Getz bist du die Gemeinde. Dat is unpraktisch.',
       'Bratkartoffeln mit Speck gehen auch mit Amtskette. Ich lad dich ein.'],
-     ['Du regierst dat Dorf, und ich hab dir dat Säen beigebracht. Dat steht mal auf meinem Grabstein.','Hövelkamp war noch nie so lebendig. Und ich wohn hier seit fünfundsechzig Jahren.',
+     ['Du regierst dat Dorf, und ich hab dir dat Säen beigebracht. Dat steht mal auf meinem Grabstein.','Lindenbrook war noch nie so lebendig. Und ich wohn hier seit fünfundsechzig Jahren.',
       'Egal, wat auf dem Türschild steht: Für mich bist du dat Kind vom Kotten.']]}},
   aenne:{cond:{project:'baeckerei'},
    before:{home:'tuer_aenne',about:'Bäckerin ohne Backstube: Ihre Bäckerei im Dorf ist seit sechs Jahren geschlossen. Das Herz ist groß geblieben.',
@@ -515,7 +515,7 @@ const STORY=(()=>{
      ['Weißt du, warum Münsterländer nie hetzen? Weil et eh gleich regnet.','Beim Doppelkopf verlier ich immer gegen Heinz. Der schummelt, sach ich dir.',
       'Pilze aus’m Wald, Kartoffeln vom Hof – mehr braucht keine gute Küche.','Sabine hat mir mal Gedichte vorgelesen. Bin eingeschlafen. Sach ihr dat nicht.'],
      ['Bei mir is dat erste Getränk für dich umsonst. Na gut – dat erste Wasser.','Du bist für mich wie Familie. Laut und hungrig, aber Familie!',
-      'Auf der Karte steht getz „Forelle vom Hövelkamp“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
+      'Auf der Karte steht getz „Forelle aus Lindenbrook“. Dat is deine!','Wenn du mal heiratest, die Feier machen wir bei mir. Ehrensache.']],
     order:['Die Küche braucht {items}. Steht am Brett, sei so gut.'],
     notes:['Für die Kneipenküche','Für den Stammtisch am Freitag','Für das Mittagsgericht','Für die Karte der Woche']}},
   marlies:{cond:{mayor:true},
@@ -538,7 +538,7 @@ const STORY=(()=>{
      ['Ich habe eine Liste mit Vorschlägen fürs Rathaus. Sie ist alphabetisch sortiert und elf Seiten lang.','Die Kinder spielen in der Pause Dorfversammlung. Willi wird immer überstimmt.',
       'Haselnüsse sind gut fürs Gehirn, sag ich meinen Schülern immer. Auch im Rathaus.'],
      ['Die Bewerbungen für die Stadt hab ich weggeworfen. Ich bleibe.','Die Kinder haben dich gemalt – mit Amtskette und Hühnern. Es hängt im Klassenzimmer.',
-      'Weißt du was? Du bist meine liebste Nachbarschaft. Und so gut wie jetzt wurde Hövelkamp noch nie regiert, aber sag das Werner nicht.']]}},
+      'Weißt du was? Du bist meine liebste Nachbarschaft. Und so gut wie jetzt wurde Lindenbrook noch nie regiert, aber sag das Werner nicht.']]}},
   alfons:{cond:{unlocked:'wahl'},
    before:{},
    after:{role:'Altbürgermeister',about:'Dreißig Jahre Bürgermeister, jetzt glücklich im Ruhestand. Hilft dir mit Rat, Tomaten und alten Geschichten.',
@@ -571,9 +571,9 @@ const STORY=(()=>{
   schulbrot:{id:'schulbrot',name:'Pausenbrot für alle',promise:'Kein Kind lernt mit leerem Magen – ich bringe der Schule in jeder Jahreszeit 15 Brote.',
    desc:'Liefere in jeder Jahreszeit deines Amtsjahres 15 Brote an die Schule (60 im Jahr).',likes:{heinz:1,aenne:3,jupp:0,marlies:3,alfons:1},hard:1,
    done:'Versprechen gehalten: Die Schulkinder sind satt!',suggest:{goal:{items:{brot:15},perSeason:true,spot:'d_schule'}}},
-  hofladen:{id:'hofladen',name:'Hövelkamp is(s)t regional',promise:'Was hier wächst, wird hier verkauft – 400 Waren vom Hof für Dorf und Durchreisende.',
+  hofladen:{id:'hofladen',name:'Lindenbrook is(s)t regional',promise:'Was hier wächst, wird hier verkauft – 400 Waren vom Hof für Dorf und Durchreisende.',
    desc:'Verkaufe in deinem Amtsjahr 400 Waren am Hofstand oder auf dem Wochenmarkt.',likes:{heinz:2,aenne:1,jupp:3,marlies:1,alfons:1},hard:1,
-   done:'Versprechen gehalten: 400 Waren aus Hövelkamp verkauft!',suggest:{goal:{verkauf:400}}}};
+   done:'Versprechen gehalten: 400 Waren aus Lindenbrook verkauft!',suggest:{goal:{verkauf:400}}}};
 
  // ---------- Gegenkandidaten ----------
  // look = Vorgabe fürs Figurenbuch (Spielzeugfigur wie alle: runder großer Kopf, Punktaugen, rosa Wangen, kein Mund).
@@ -585,7 +585,7 @@ const STORY=(()=>{
    look:{text:'Klein und drahtig. Silbergraue Dauerwelle, Lesebrille an einer Kette, dunkelblaue Steppweste über weißer Bluse mit Blümchen, '
      +'grauer Wollrock, feste braune Schuhe. Hat immer ein Haushaltsbuch unterm Arm.',
     hair:'#c9cdd2',vest:'#2f4a6b',blouse:'#f4f1ea',skirt:'#6f7378',shoes:'#5a3a22',prop:'Haushaltsbuch (rot, #a8322c)'},
-   slogan:'Erst rechnen, dann reden.',poster:'Renate Vornholt – Hövelkamp kann sich mich leisten.',
+   slogan:'Erst rechnen, dann reden.',poster:'Renate Vornholt – Lindenbrook kann sich mich leisten.',
    program:[{name:'Sparkurs',text:'Kein Taler geht raus, bevor er zweimal umgedreht is.'},
     {name:'Dorfputz',text:'Jeden Samstag wird gefegt. Besen kosten nix, die hat jeder.'}],
    lean:{heinz:1,aenne:2,jupp:0,marlies:1,alfons:2},
@@ -599,7 +599,7 @@ const STORY=(()=>{
      'Der Averbeck verspricht ’ne Umgehungsstraße. Um wat denn? Hier is doch nix, wat man umgehen müsste.','Ich mach Wahlkampf an der Haustür. Da gibt’s meistens noch ’n Stück Kuchen.'],
     vorn:['Die Umfrage sieht gut aus für mich. Ich freu mich aber erst, wenn et nix mehr kostet.','Siehste: Die Leute mögen et, wenn einer rechnen kann.'],
     hinten:['Du liegst vorn. Ich hab dreimal nachgerechnet. Leider stimmt et.','Noch is nicht gewählt. Und ich hab noch Marmelade zu verteilen.'],
-    sieg:['Ich nehm die Wahl an. Die Amtskette wird übrigens nicht neu vergoldet, dat sach ich gleich.','Danke, Hövelkamp. Die Feier is kurz, der Strom is teuer.'],
+    sieg:['Ich nehm die Wahl an. Die Amtskette wird übrigens nicht neu vergoldet, dat sach ich gleich.','Danke, Lindenbrook. Die Feier is kurz, der Strom is teuer.'],
     niederlage:['Glückwunsch. Ich guck dir trotzdem auf die Finger. Jeden Taler.','Verloren. Na gut. Dann spar ich mir wenigstens die Antrittsrede.'],
     amt:['Als Bürgermeisterin sach ich dir: Die Kasse stimmt. Auf den Taler.','Bauen? Getz? Frag nächstes Jahr nochmal. Oder besser: Stell dich wieder auf.',
      'Du machst gute Arbeit auf dem Hof. Dat sach ich nicht oft. Dat kost mich Überwindung.']}},
@@ -608,21 +608,21 @@ const STORY=(()=>{
    look:{text:'Groß und breit. Dunkelblonde, nach hinten gekämmte Haare, Schnäuzer, gelber Bauhelm unterm Arm oder auf dem Kopf, '
      +'kariertes Sakko in Braun-Beige über hellblauem Hemd, zu kurze rote Krawatte, dunkle Hose, staubige Arbeitsschuhe.',
     hair:'#b08a4a',helmet:'#f2c21a',jacket:'#9a7a52',shirt:'#a9c8e6',tie:'#c0392b',trousers:'#3a3a40',shoes:'#6b5a48',prop:'Bauhelm, aufgerollter Bauplan'},
-   slogan:'Averbeck baut dat!',poster:'Jürgen Averbeck – Großes für Hövelkamp. Sehr Großes.',
+   slogan:'Averbeck baut dat!',poster:'Jürgen Averbeck – Großes für Lindenbrook. Sehr Großes.',
    program:[{name:'Umgehungsstraße',text:'Vier Spuren ums Dorf. Dann is man schneller dran vorbei.'},
-    {name:'Gewerbepark Hövelkamp-Süd',text:'Auf der Kuhwiese. Die Kühe kriegen ’n Parkplatz.'}],
+    {name:'Gewerbepark Lindenbrook-Süd',text:'Auf der Kuhwiese. Die Kühe kriegen ’n Parkplatz.'}],
    lean:{heinz:1,aenne:0,jupp:2,marlies:0,alfons:1},
    effect:{text:'Dauerbaustelle: Im Dorf steht ein Bagger, Shop-Objekte sind etwas schneller gebaut, aber die Nachbarn sind genervt.',suggest:{buildTime:0.9}},
    home:'tuer_ludger',
    greet:['Na, Chef! Alles im Lot?','Tach! Haste mein Plakat gesehen? Dat große?','Moin! Ich hab da wat vor. Wat Großes.'],
    lines:{
-    vorstellung:['Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Hövelkamp wird Weltstadt!',
+    vorstellung:['Averbeck, Averbeck Bau! Jürgen für dich. Ich sach nur: Umgehungsstraße. Gewerbepark. Lindenbrook wird Weltstadt!',
      'Du machst dat mit den Möhren ganz prima. Dat Große überlass mal einem, der ’n Bagger hat.'],
     wahlkampf:['Ich hab hundert Plakate drucken lassen. Dat Dorf hat vierzig Wähler. Sicher is sicher.','Dein Programm is süß. Meins hat ’n Kreisverkehr.',
      'Die Renate will sparen. Ich will bauen. Und du willst … wat war et noch? Wat mit Hühnern?','Wenn ich gewinn, kriegt jeder Haushalt ’ne Schubkarre. Mit meinem Namen drauf.'],
     vorn:['Die Umfrage! Hasse gesehen? Ich überleg schon, wo mein Denkmal hinkommt.','Läuft bei mir. Wie frischer Estrich.'],
     hinten:['Umfragen sind wie Kostenvoranschläge. Am Ende kommt et immer anders.','Du liegst vorn? Dat is nur, weil mein Plakat die Sicht versperrt.'],
-    sieg:['Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','Danke, danke! Die Feier geht auf mich. Die Rechnung an die Gemeinde.'],
+    sieg:['Lindenbrook, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','Danke, danke! Die Feier geht auf mich. Die Rechnung an die Gemeinde.'],
     niederlage:['Respekt! Wenn du mal wat Großes bauen willst – meine Karte haste ja. Und die von meinem Bagger.','Verloren? Ich? Na, dann bau ich mir eben ’ne Garage. ’ne große.'],
     amt:['Als Bürgermeister sach ich: Et wird gebaut! Wat genau, klär ich noch.','Der Gewerbepark verzögert sich. Im Frühling war et zu nass, im Sommer zu heiß. Getz wollen die Kühe nicht umziehen.',
      'Ehrlich? Regieren is mehr Papier als Beton. Dat hat mir keiner gesacht.']}}};
@@ -633,7 +633,7 @@ const STORY=(()=>{
  // season = Zwischenstand von Werner zu Beginn jeder Jahreszeit im Amtsjahr: [alle Versprechen fertig, noch offen].
  const election={
   days:2,term:120,termText:'ein Spieljahr (120 Spieltage, alle vier Jahreszeiten)',votes:40,
-  ui:{offen:'Hövelkamp wählt! Im Rathaus kannst du dich aufstellen lassen.',
+  ui:{offen:'Lindenbrook wählt! Im Rathaus kannst du dich aufstellen lassen.',
    auswahl:'Wähle 2 von 6 Vorhaben. Wirst du gewählt, müssen beide in deiner Amtszeit fertig werden.',
    wahlkampf:'Wahlkampf – noch {tage} bis zum Wahlabend. Reden, Geschenke und erfüllte Aufträge bringen Stimmen.',
    wahl:'Heute ist Wahltag! Eröffne den Wahlabend, dann wird in der „Linde“ ausgezählt.',
@@ -657,7 +657,7 @@ const STORY=(()=>{
     B('Die Kette steht dir. Ein Jahr, vier Jahreszeiten, zwei Versprechen. Du weißt ja, wie dat läuft.'),
     H('Hab ich doch gesacht! Willi, eine Runde! Dat Rathaus zahlt.','lacht')]},
    wiederwahl:{id:'w_wiederwahl',lines:[
-    M('Wiedergewählt! Hövelkamp weiß, was es an dir hat.','froh'),
+    M('Wiedergewählt! Lindenbrook weiß, was es an dir hat.','froh'),
     A('Wer Wort hält, kriegt auch wieder ’n Kreuzken. So einfach is dat, Schätzken.'),
     B('Zweimal gewählt. Dat hab ich beim ersten Mal auch gedacht: einmal noch. Dann waren et dreißig Jahre.','lacht')]},
    niederlage:{
@@ -668,7 +668,7 @@ const STORY=(()=>{
      B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]},
     ludger:{id:'w_niederlage_ludger',lines:[
      M('Die meisten Stimmen hat … Jürgen Averbeck. Es tut mir leid. Ich habe wirklich zweimal gezählt.','traurig'),
-     L('Hövelkamp, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','lacht'),
+     L('Lindenbrook, ihr habt Großes gewählt! Morgen früh um sieben rollt der Bagger!','lacht'),
      H('Kopf hoch. Nächstes Jahr wird wieder gewählt. Bis dahin haben alle genug vom Baulärm, wirst sehen.'),
      B('Ich hab meine erste Wahl auch verloren. Gegen ’n Mann mit ’nem größeren Hut. Stell dich wieder auf.')]}},
    gehalten:{id:'w_gehalten',lines:[

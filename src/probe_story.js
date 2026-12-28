@@ -86,7 +86,7 @@ const PROBE_STORY=ST=>{
   N('n3_platz',{fertig:'n3_forellen'},[
     J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht'),
     J('Komm ma mit rüber ins Dorf. Is nich mehr viel los, aber dat musst du gesehen haben.')],
-   {statt:'k2_dorf',task:T('Besuche das Dorf Hövelkamp',{first:'dorf'}),reward:{taler:20}}),
+   {statt:'k2_dorf',task:T('Besuche das Dorf Lindenbrook',{first:'dorf'}),reward:{taler:20}}),
   N('n3_still',{fertig:'n3_platz',wach:1},[
     E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
     J('Dat da is meine. Die „Linde“. Samstags hat man die früher bis zu eurem Hof gehört.','nachdenklich'),

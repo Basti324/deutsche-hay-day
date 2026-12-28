@@ -219,6 +219,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · hinterer Wald · Chat · „Sag vielleicht nicht beim Wald, mit einem höheren Level sondern mit mehr Erfahrung...“
 
 ## Bewegungen, Hände und Kamera
+- 27.12. · Bewegungen in der Küche (Hausrezept) · Auswahl nicht überliefert · „deutlich besser geworden aber es treten viele Fehler auf, ich finde du suchst dir auch sehr schwierige Videos raus zum machen, oftmals bugt immernoch ein Gegenstand durch den anderen oder die Schneide anitmation passt nicht oder der Löffel geht durch die Person durch, finde eine Lösung, lasse Jarvis das am Ende kontrollieren“
 - 23.12. · Gebäude fährt langsam hoch · Chat · „Das sich das gebäude so langsam nach oben lädt find ich sieht auch nicht so gut aus“
 - 26.12. · Haus steht sofort · Chat · „Wieso war das Haus instant fertig, Mach eine kurze Animation wie die beiden zusammen daran bauen“
 - 23.12. · Hämmern neben dem Haus · Chat · „er sikk schon mit dem hammer auf das gebäude hämmern nur nicht durch das gebäude“
@@ -260,6 +261,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · erster Weg zum Kotten · Chat · „Die Route die der Charakter am anfang zum Kotten läuft ist wild, aber geht wahrscheinlich auch nicht viel besser bei dem Durcheinander“
 
 ## Bedienen
+- 27.12. · Knöpfe im Testhof · Auswahl nicht überliefert · „es sind so viele und soviele die man nicht  mehr braucht, dadurch ist es so unübersichtlich“
 - 23.12. · Pfütze · Chat · „Ich kann nicht auf die Pfütze drücken, treten so fehler öfter auf bei den hit boxen?“
 - 27.12. · Fischerhütte und Steg · nur Kommentar · „man sollte sie einzeln antippen können da sie ja unterschiedliche Funktionen haben“
 - 23.12. · Schrift auf dem Knopf · Chat · „Da sollte nich stehen zur warteschlange sondern ernten anpflanzen, sammeln“

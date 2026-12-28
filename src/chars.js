@@ -1441,7 +1441,9 @@ const TRV=[];let pendingKunde=0;
 function laneZ(T){const z=LAYOUT.road.z,g=GROSS.spurZ(T.H.m.x,0);if(g)return g;return T.bike?(T.dir>0?z-.85:z+.85):(T.dir>0?z-1.75:z+1.75)}
 function updTrav(T,dt,t){const H=T.H,m=H.m;
  if(T.mode==='road'){const fl=GEWITTER.flucht();m.v=damp(m.v,fl?Math.max(T.v*1.9,3):T.v,3,dt);m.x+=T.dir*m.v*dt;m.z=damp(m.z,laneZ(T),2,dt);m.tyaw=T.dir>0?PI/2:-PI/2;
-  const RR=Math.max(-LAYOUT.areas.hof.bounds[0],LAYOUT.areas.hof.bounds[1])+CFG.roadRange;if(Math.abs(m.x)>RR){T.dir=-Math.sign(m.x);m.x=Math.sign(m.x)*RR;m.z=laneZ(T);m.yaw=m.tyaw=T.dir>0?PI/2:-PI/2;T.off=T.night&&t.isNight||fl;H.grp.visible=!T.off}
+  const RR=Math.max(-LAYOUT.areas.hof.bounds[0],LAYOUT.areas.hof.bounds[1])+CFG.roadRange;if(Math.abs(m.x)>RR){T.dir=-Math.sign(m.x);m.x=Math.sign(m.x)*RR;m.z=laneZ(T);m.yaw=m.tyaw=T.dir>0?PI/2:-PI/2;T.off=T.night&&t.isNight||fl||!!T.gast;H.grp.visible=!T.off}
+  // Wer gerade am Rastplatz sitzt, fährt nicht gleichzeitig auf der Straße
+  if(T.bike&&typeof RAST!=='undefined'){const g=RAST.zuGast(T.k);if(g&&!T.off&&!T.gast&&Math.abs(m.x)>30)T.off=true,H.grp.visible=false;T.gast=g}
   if(!T.bike&&!T.off){const st=LAYOUT.byId.stand,dx=(st?st.x:5)-m.x;H.lookAt=Math.abs(dx)<7&&dx*T.dir>-2?clamp(wrapA(Math.atan2(dx,(st?st.z:22.5)-m.z)-m.yaw),-1,1):null}}
  else if(T.mode==='kunde'){if(moverStep(m,dt)){T.mode='look';T.t=3.6;m.tyaw=PI}H.lookAt=null}
  else if(T.mode==='look'){T.t-=dt;m.v=0;if(T.t<=0){T.mode='back';moverLine(m,m.x+T.dir*1.4,laneZ(T))}}
@@ -1783,7 +1785,7 @@ function init(){try{
   let p=null;try{p=GAME.npcPlan(id,CORE.time())}catch(e){}if(p)applyPlan(N,p,true)});
  // Reisende
  [['wanderer',0,1,-18,1.25],['frau',0,-1,24,1.1],['radler1',1,1,-46,4.3],['radler2',1,-1,40,3.4]].forEach(([k,bike,dir,x,v],i)=>{
-  const H=mkHuman(k,bike?['bike']:[]);H.bike=!!bike;H.walkRef=1.3;H.cycle=.85;const T={H,bike:!!bike,dir,v,mode:'road',t:0,off:false,night:i===1||i===3};
+  const H=mkHuman(k,bike?['bike']:[]);H.bike=!!bike;H.walkRef=1.3;H.cycle=.85;const T={H,k,bike:!!bike,dir,v,mode:'road',t:0,off:false,night:i===1||i===3};
   H.m.x=x;H.m.z=laneZ(T);H.m.yaw=H.m.tyaw=dir>0?PI/2:-PI/2;H.m.vmax=1.4;TRV.push(T)});
  initAnimals();initVillage();pollVillage();
  CORE.on('ground',e=>{if(!ready||!e)return;try{if(typeof UI.busy==='function'&&UI.busy())return;const u=UI.state;if(u&&(u.card||u.win||u.dialog||u.fishing||u.popup||u.edit||u.place||u.ghost||u.scene))return}catch(err){}const q=GAME.queue;if((q&&q.length)||AV.anim||AV.doRes||AV.res)return;const m=AV.H.m;if(e.area&&e.area!==m.area)return;moverGo(m,e.x,e.z,false)});

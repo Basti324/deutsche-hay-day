@@ -111,7 +111,7 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
    sommer:['Dreißig Jahre im Amt, und nie im Liegestuhl.','Die Ente hat et richtig gemacht.','Weiße Wäsche. Dat is die beste Flagge.'],
    herbst:['Dat kommt ins Gemeindeblatt.','So ’nen Kürbis hatten wir seit Jahren nich.','Den Drachen hätt ich früher genehmigen müssen.'],
    winter:['Dem Schneemann geb ich meine Stimme.','Am Feuer redet et sich leichter als im Saal.','Ein Schlitten voll Geschenke. Und keiner stellt ’nen Antrag.'],
-   immer:['Dafür gibt et eigentlich ’ne Urkunde.','Dat zeig ich jedem, der durchs Dorf kommt.','Hövelkamp wird wieder hübsch.']}};
+   immer:['Dafür gibt et eigentlich ’ne Urkunde.','Dat zeig ich jedem, der durchs Dorf kommt.','Lindenbrook wird wieder hübsch.']}};
  // Zu welchem Stück des Sets jeder Satz gehört (Stelle in IDX, - = zum ganzen Set): Wer das sagt, steht davor und guckt es an
  const ZU={heinz:['201','102','012','201'],aenne:['210','021','02-','210'],jupp:['202','010','021','201'],marlies:['-12','102','102','012'],alfons:['021','012','-01','021']};
  // Nächster Satz: reihum, damit sich keiner wiederholt, bevor alles einmal dran war. zahl = gespeicherter Zähler je Person

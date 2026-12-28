@@ -693,7 +693,7 @@ const UI=(()=>{
  // Öffnet der Spieler selbst ein Fenster (Dock, Menü …), während Level-up/Geschenk angezeigt wird, wird dieses zurückgestellt
  // und nach dem Schließen des Fensters wieder gezeigt (der Hintergrund des Level-up-Fensters blockiert Dock und HUD nicht).
  function popHold(){if(!POP.on||!POP.cur)return;POP.q.unshift(POP.cur);POP.cur=null;POP.on=false;const el=$('pop');el.hidden=true;el.innerHTML=''}
- function openWin(kind,arg){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:{}};renderWin(true);$('wins').hidden=false;rahmenWin();body().classList.add('win-open')}
+ function openWin(kind,arg,stand){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:stand||{}};renderWin(true);$('wins').hidden=false;rahmenWin();body().classList.add('win-open')}
  function closeWin(){if(!WN)return;const k=WN.kind;if(k==='buch')HOFBUCH.gesehen(WN.st);WN=null;$('wins').hidden=true;body().classList.remove('win-open');clearTimeout(U.discT);CORE.emit('ui:close',{kind:k});if(POP.q.length)setTimeout(tryPop,250)}
  function renderWin(fresh){if(!WN)return;const o=WINS[WN.kind](WN.arg,WN.st);if(!o){closeWin();return}
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
@@ -990,7 +990,7 @@ const UI=(()=>{
  // --- Karte (Gebiete) ---
  const ILL={hof:`<svg class="ill" viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="#a6c96c"/><path d="M70 96c4-28-4-46 10-64S90 2 92 0h10c-2 10-6 20-12 32s-4 36-8 64z" fill="#e7d3a0"/><path d="M0 78c18-6 30 6 50 0" stroke="#6fb6d9" stroke-width="7" fill="none"/><g transform="translate(18 12)"><path d="M2 18h40v20H2z" fill="#b5452f"/><path d="M-2 20L22 2l24 18z" fill="#5a4640"/><path d="M17 38v-9a5 5 0 0 1 10 0v9z" fill="#3f7a4a"/></g><g fill="#8a5a32"><rect x="98" y="48" width="24" height="17" rx="2"/><rect x="126" y="48" width="24" height="17" rx="2"/><rect x="98" y="70" width="24" height="17" rx="2"/></g><g stroke="#e2b84a" stroke-width="3" stroke-linecap="round"><path d="M102 53h16M102 58h16M130 53h16M130 58h16"/></g><g stroke="#5aa040" stroke-width="3" stroke-linecap="round"><path d="M102 75h16M102 80h16"/></g><circle cx="140" cy="22" r="11" fill="#6e9a48"/><circle cx="66" cy="72" r="7" fill="#fbf8f0"/><circle cx="58" cy="80" r="6" fill="#c8955a"/></svg>`,
   wald:`<svg class="ill" viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="#86a95e"/><path d="M76 96c4-20-6-38 4-58S86 8 84 0h10c2 12 2 24-6 40s0 36-4 56z" fill="#d9c08a"/><g fill="#3f6b3a" stroke="#2c4a28" stroke-width="1.2">${[[16,30],[36,18],[24,62],[50,48],[112,24],[134,40],[120,70],[146,78],[8,86],[58,84]].map(([x,y])=>`<path d="M${x} ${y-22}l12 26h-24z"/>`).join('')}</g><g><rect x="96" y="58" width="3" height="5" fill="#f3e6cc"/><path d="M92 59a5.5 4.5 0 0 1 11 0z" fill="#b8682f"/><rect x="104" y="62" width="3" height="4" fill="#f3e6cc"/><path d="M101 63a4.5 3.5 0 0 1 9 0z" fill="#b8682f"/></g><g fill="#7a4b2a"><rect x="30" y="74" width="20" height="6" rx="3"/></g><circle cx="62" cy="30" r="4" fill="#3d2150"/><circle cx="66" cy="32" r="4" fill="#3d2150"/></svg>`};
- const AREA_TXT={hof:'Felder, Tiere, Backhaus und dein Stand an der Landstraße.',wald:'Pilze, Holz und Brombeeren – und Ruhe unter den Kiefern.',dorf:'Hövelkamp: Dorfplatz mit Linde, Bäckerei, „Zur Linde“, Schule und Rathaus.'};
+ const AREA_TXT={hof:'Felder, Tiere, Backhaus und dein Stand an der Landstraße.',wald:'Pilze, Holz und Brombeeren – und Ruhe unter den Kiefern.',dorf:'Lindenbrook: Dorfplatz mit Linde, Bäckerei, „Zur Linde“, Schule und Rathaus.'};
  ILL.dorf=`<svg class="ill" viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="#a6c96c"/><path d="M0 70h160v12H0z" fill="#cdbb9a"/><circle cx="80" cy="76" r="16" fill="#d9c8a6"/><circle cx="80" cy="64" r="14" fill="#5f8f3f"/><rect x="78" y="66" width="4" height="12" fill="#7a4b2a"/><g><path d="M10 60V40l12-10 12 10v20z" fill="#b5452f"/><path d="M8 41l14-12 14 12" fill="none" stroke="#5a4640" stroke-width="4"/><path d="M118 62V36h28v26z" fill="#f3ead8"/><path d="M118 36l14-12 14 12z" fill="#5a4640"/><path d="M126 36V16h12v20z" fill="#b8ad9c"/><path d="M124 17l8-10 8 10z" fill="#5a4640"/><path d="M42 62V44h26v18z" fill="#b5452f"/><path d="M40 45l15-10 15 10" fill="none" stroke="#3e302b" stroke-width="4"/><path d="M92 62V46h22v16z" fill="#e8dcc4"/><path d="M90 47l13-9 13 9" fill="none" stroke="#5a4640" stroke-width="4"/></g><g fill="#ffe7a0"><rect x="16" y="46" width="5" height="5"/><rect x="48" y="50" width="5" height="5"/><rect x="97" y="51" width="5" height="5"/></g></svg>`;
  WINS.karte=()=>{const cur=avatarArea();const ar=Object.keys(LAYOUT.areas);
   return{title:'Karte',sub:'Wohin soll es gehen?',icon:ic('i-karte'),cls:'mid',
@@ -1001,7 +1001,7 @@ const UI=(()=>{
   if(!legs[0]){const a=T.find(t=>t.from===cur&&t.to==='hof'),b=T.find(t=>t.from==='hof'&&t.to===d.to);legs=a&&b?[a,b]:[]}
   if(!legs.length){toast('Dahin führt von hier kein Weg.');return}
   let r={};for(const t of legs){r=act(()=>G('enqueue',t.id,'reisen'));if(r.ok===false)break}
-  if(r.ok!==false){closeWin();toast(d.to==='wald'?'Auf geht’s ins Geisterholz!':d.to==='dorf'?'Auf nach Hövelkamp!':'Auf geht’s zurück zum Hof!','i-weg')}};
+  if(r.ok!==false){closeWin();toast(d.to==='wald'?'Auf geht’s ins Geisterholz!':d.to==='dorf'?'Auf nach Lindenbrook!':'Auf geht’s zurück zum Hof!','i-weg')}};
  // --- Tagesaufgaben ---
  /* ---------- OBEN LINKS: LEVEL, ENERGIE, UHR ----------
     Medaille mit zwei Leisten, darunter die Uhr als kleiner Himmel. Jede öffnet ihr eigenes Fenster. */
@@ -1087,6 +1087,9 @@ const UI=(()=>{
    (w==='nebel'?'<g fill="#eef2f4" opacity=".72"><ellipse cx="110" cy="140" rx="170" ry="14"/><ellipse cx="350" cy="128" rx="180" ry="13"/><ellipse cx="240" cy="162" rx="260" ry="13"/></g>':'')+`<g font-size="12" font-weight="900" fill="#fff" stroke="#2b1a28" stroke-opacity=".55" stroke-width="3" paint-order="stroke" text-anchor="middle"><text transform="translate(150 160) scale(${uwK()} 1)">${uhrz(tag?a:b)}</text><text transform="translate(450 160) scale(${uwK()} 1)">${uhrz(tag?b:a)}</text></g></svg>`}
  /* GROSSLIEFERUNG: neun Kisten, jede zahlt sofort */
  WINS.buch=(a,st)=>HOFBUCH.fenster(a,st);
+ // Kleines Hinweisfenster: Bild, ein Satz, ein Knopf. {titel,sym,bild,text,klein,knopf,tun}
+ WINS.hinweis=a=>({title:a.titel,icon:`<svg class="ic"><use href="#${a.sym}"/></svg>`,cls:'hinweis',body:`<div class="hw"><div class="hw-b">${a.bild||''}</div><div class="hw-t"><p>${a.text}</p>${a.klein?`<small>${a.klein}</small>`:''}<div class="hw-k">${a.tun?`<button type="button" class="btn-g" data-a="hwtun">${a.knopf}</button>`:''}<button type="button" class="${a.tun?'btn-c':'btn-g'}" data-a="hwzu">${a.tun?'Später':a.knopf||'Alles klar'}</button></div></div></div>`});
+ ACT.hwzu=()=>closeWin();ACT.hwtun=()=>{const f=WN.arg.tun;closeWin();f()};const hinweis=a=>openWin('hinweis',a);
  WINS.rezeptheft=(a,st)=>REZEPT.fenster(a,st);ACT.kueche=()=>{closeWin();KUECHE.auf()};ACT.rz=d=>{const w=WN,r=REZEPT.klick(d,WN.st,WN.arg||{},(WN.arg||{}).o);if(r==='zu')closeWin();else if(r==='heft')openWin('rezeptheft',{});else if(r==='neu'&&WN===w){const g=$('wins').querySelector('.rz-z'),y=g?g.scrollTop:0,l=$('wins').querySelector('.rz-l'),y2=l?l.scrollTop:0;renderWin(false);const g2=$('wins').querySelector('.rz-z');if(g2)g2.scrollTop=y;const l2=$('wins').querySelector('.rz-l');if(l2)l2.scrollTop=y2}};CORE.on('dialog:end',d=>{if(d&&d.ende&&WINS[d.ende])setTimeout(()=>{if(!WN&&!DL)openWin(d.ende,{})},250)});
  WINS.rastkarten=(a,st)=>RAST.fenster(a,st);ACT.rakarte=d=>{WN.st.k=+d.k;WN.st.r=0;renderWin(false)};ACT.razur=()=>{WN.st.k=null;renderWin(false)};ACT.radreh=()=>{const e=$('wins').querySelector('.ra-b');if(e)e.classList.toggle('um')};
  WINS.fischbuch=(a,st)=>FISCHEREI.fenster(a,st);ACT.fbwahl=d=>{WN.st.k=d.k;renderWin(false)};ACT.fbbrunnen=()=>{const p=G('findSpot','d_fischbrunnen')||null,id=p&&G('smStell',p.x,p.z,'d_fischbrunnen');if(!id){toast('Dafür ist gerade kein Platz auf dem Hof. Der Brunnen braucht fünf mal fünf Schritte.');return}closeWin();toast('Der goldene Wels steht! Mit „Verschieben“ bekommt er seinen Platz.','i-fischbrunnen');WORLD.focus(p.x,p.z)};
@@ -1246,7 +1249,7 @@ const UI=(()=>{
  function promHtml(e){const P=e.promises||[],O2=e.options||[];return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
    return`<div class="prom${x.done?' ok':''}">${x.done?ic('i-haken'):icon(invIc(x.id))}<span>${esc(x.name||o.name||x.id)}</span>${x.done?'':x.progress!=null?`<span class="bar"><i style="width:${(clamp(+x.progress,0,1)*100).toFixed(0)}%"></i></span>`:''}</div>`}).join('')}</div>`:''}
  function electionBody(e,st){const ph=e.phase,days=e.days!=null?+e.days:null;
-  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Hövelkamp wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
+  if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Lindenbrook wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
    (e.rivals||[]).map(rivCard).join('')+`<button type="button" class="btn-g wide" data-a="elrun">${ic('i-kette')}Kandidieren</button>`;
   if((ph==='offen'||ph==='wahlkampf')&&(e.picked||[]).length<2&&(e.options||[]).length){const sel=st.pick||(st.pick=(e.picked||[]).slice());if(e.running===false&&ph==='offen'&&!(e.picked||[]).length&&!e.options.length)return null;
    return`<p class="sec">Wähle 2 Vorhaben für dein Wahlprogramm</p><div class="opts">${e.options.map(o=>{const on=sel.includes(o.id),fans=o.fans||o.likes||[];
@@ -1266,19 +1269,19 @@ const UI=(()=>{
  function evening(res){if(!res)return;const V=res.votes||res.poll||{},keys=Object.keys(V).filter(k=>k!=='total'),sig=JSON.stringify(V)+res.day;if(U.eveSig===sig)return;U.eveSig=sig;if(!keys.length)return;const tot=keys.reduce((a,k)=>a+(+V[k]||0),0)||1,e=elect()||{},top=keys.filter(k=>k!=='du').reduce((a,k)=>!a||+V[k]>+V[a]?k:a,null);let win=res.winner||keys.reduce((a,k)=>+V[k]>+V[a]?k:a,keys[0]);if(res.won===false&&win==='du')win=top;if(res.won===true)win='du';
   U.eve={V,tot,keys,win,e};popup('wahlabend',{})}
  function eveningHtml(){const{V,tot,keys,win,e}=U.eve,max=Math.max(...keys.map(k=>+V[k]||0))||1;
-  return`<div class="pop-t">Wahlabend in Hövelkamp</div><div class="pop-card paper eve">${keys.map(k=>{const r=(e.rivals||[]).find(x=>x.id===k);
+  return`<div class="pop-t">Wahlabend in Lindenbrook</div><div class="pop-card paper eve">${keys.map(k=>{const r=(e.rivals||[]).find(x=>x.id===k);
    return`<div class="pr${k==='du'?' me':''}${k===win?' win':''}">${ptImg(k==='du'?'du':k)}<span class="pn">${esc(k==='du'?'Du':(rivalName(r)||whoName(k)).split(' ')[0])}</span><span class="bar"><i data-w="${(+V[k]/max*100).toFixed(1)}" style="width:0%"></i></span><b data-v="${+V[k]||0}">0</b></div>`}).join('')}
-   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Hövelkamp hat eine neue Bürgermeisterin, einen neuen Bürgermeister – dich.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
+   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Lindenbrook hat eine neue Bürgermeisterin, einen neuen Bürgermeister – dich.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
  function eveningRun(el){const bars=[...el.querySelectorAll('.eve .bar i')],nums=[...el.querySelectorAll('.eve b[data-v]')];let t0=null;
   const step=ts=>{if(!el.isConnected)return;t0=t0||ts;const k=clamp((ts-t0)/2600,0,1),e=1-Math.pow(1-k,3);bars.forEach(b=>b.style.width=(+b.dataset.w*e).toFixed(1)+'%');nums.forEach(n=>n.textContent=Math.round(+n.dataset.v*e));
    if(k<1)requestAnimationFrame(step);else{el.querySelector('.eve-res').hidden=false;el.querySelector('.eve').classList.add('done')}};requestAnimationFrame(step)}
  WINS.rathaus=()=>{const m=G('mayor')||{},L=G('invests')||[],e=elect();
   if(e&&e.phase&&e.phase!=='keine'&&e.phase!=='amt'){const b=electionBody(e,WN.st);if(b)return{title:'Rathaus',sub:PHN[e.phase]||'Wahl',icon:ic('i-kette'),cls:'mid',body:b}}
   WN.st.amt=e&&e.phase==='amt'?electionBody(e,WN.st):'';
-  if(!m.is)return{title:'Rathaus',sub:'Gemeinde Hövelkamp',icon:ic('i-rathaus'),cls:'mid',
+  if(!m.is)return{title:'Rathaus',sub:'Gemeinde Lindenbrook',icon:ic('i-rathaus'),cls:'mid',
    body:`<div class="pj-h">${ptImg('alfons')}<p>${esc((e&&e.why)||m.why||'Noch ist Werner Tenbrink Bürgermeister. Bring erst wieder Leben ins Dorf – dann reden wir weiter.')}</p></div>`+(m.reqs||[]).map(reqRow).join('')};
   const h=hud(),inv=invMap();
-  return{title:'Rathaus',sub:'Investitionen für Hövelkamp',icon:ic('i-kette'),extra:coinChip(),
+  return{title:'Rathaus',sub:'Investitionen für Lindenbrook',icon:ic('i-kette'),extra:coinChip(),
    body:(WN.st.amt||'')+`<p class="sec">Investitionen</p><div class="invs">${L.map(x=>{const c=x.cost||{},co=+pick(c.taler,c.coins,0),st=x.state==='done'?'fertig':x.state||'offen',lock=st==='gesperrt'||(x.locked&&st!=='fertig');
     const chips=(co?`<span class="chip ${h.coins<co?'miss':''}">${ic('i-taler')}${fmtN(co)}</span>`:'')+toList(c.items).map(([k,n])=>`<span class="chip ${(inv[k]||0)<n?'miss':''}">${itemIc(k)}${fmtN(inv[k]||0)}/${n}</span>`).join('');
     return`<div class="inv ${st}"><div class="inv-ic">${icon(invIc(x.id))}</div><div class="inv-b"><b>${esc(x.name)}</b><small>${esc(x.desc||'')}</small>${x.effect?`<small class="eff">${ic('i-stern')}${esc(x.effect)}</small>`:''}`+
@@ -1538,7 +1541,7 @@ const UI=(()=>{
   const rw=toList(d.rewards||d.items).map(([k,v])=>`<span class="chip">${itemIc(k)}+${fmtN(v)}</span>`).join('');
   let h=`<div class="rays"></div><div class="confetti"></div><div class="pop-in pop-${kind}">`;
   if(kind==='wahlabend'){h+=eveningHtml();if(U.eve.win==='du')POP.after='rathaus'}
-  else if(kind==='mayor'){h+=`<div class="pop-big">${ic('i-kette')}</div><div class="pop-t">${esc(d.title||'Bürgermeister von Hövelkamp!')}</div><div class="pop-s">${esc(d.text||'Im Rathaus kannst du jetzt ins Dorf investieren.')}</div><button type="button" class="btn-g" data-a="ok">Ins Rathaus</button>`;POP.after='rathaus'}
+  else if(kind==='mayor'){h+=`<div class="pop-big">${ic('i-kette')}</div><div class="pop-t">${esc(d.title||'Bürgermeister von Lindenbrook!')}</div><div class="pop-s">${esc(d.text||'Im Rathaus kannst du jetzt ins Dorf investieren.')}</div><button type="button" class="btn-g" data-a="ok">Ins Rathaus</button>`;POP.after='rathaus'}
   else if(kind==='levelup'){const un=(d.unlocks||[]).map(String);
    h+=`<div class="pop-big">${ic('i-stern')}<b>${esc(d.lv)}</b></div><div class="pop-t">Level ${esc(d.lv)}!</div><div class="pop-s">Klasse – dein Hof wächst!</div>`+
     ((un.length||rw)?`<div class="pop-card paper">${un.length?`<h4>Neu freigeschaltet</h4><ul>${un.slice(0,6).map(u=>`<li>${ic('i-haken')}<span>${esc(u)}</span></li>`).join('')}</ul>`:''}${rw?`<h4>Belohnung</h4><div class="rw">${rw}</div>`:''}</div>`:'')+
@@ -1555,13 +1558,13 @@ const UI=(()=>{
   const life=clamp(1800+String(text).length*35,2400,5200);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),320)},life)}
 
  function toastPlace(){const box=$('toasts'),c=$('card'),eb=$('editbar');if(CD&&!c.hidden&&!WN&&innerWidth<700){box.style.top='auto';box.style.bottom=(c.offsetHeight+10)+'px'}
-  else if(ED.on&&!WN&&eb&&!eb.hidden){box.style.top='auto';box.style.bottom=(eb.offsetHeight+18)+'px'}else{box.style.top='';box.style.bottom=''}}
+  else if(document.body.classList.contains('wegbau')){box.style.top='calc(var(--st) + 62px)';box.style.bottom='auto'}else if(ED.on&&!WN&&eb&&!eb.hidden){box.style.top='auto';box.style.bottom=(eb.offsetHeight+18)+'px'}else{box.style.top='';box.style.bottom=''}}
 
  /* ---------- WOLKEN-ÜBERBLENDUNG ---------- */
  function buildClouds(){const el=$('clouds');const C=[['l','-18%','-14%','6vmax'],['l','-30%','28%','-4vmax'],['l','-22%','66%','8vmax'],['r','40%','-6%','-6vmax'],['r','46%','40%','4vmax'],['r','36%','78%','-8vmax'],['l','10%','12%','10vmax'],['r','14%','56%','-10vmax']];
   el.innerHTML='<div class="veil"></div>'+C.map(([d,x,y,tx])=>`<div class="cl ${d}" style="left:${x};top:${y};--tx:${tx}"></div>`).join('')+'<div class="cl-t"></div>'}
  function travel(d){const el=$('clouds'),to=d&&d.to;closeCard();closeWin();const A=LAYOUT.areas[to]||{};
-  el.querySelector('.cl-t').innerHTML=icon(to==='wald'?'pilze':to==='dorf'?'i-rathaus':'haus')+esc(to==='wald'?'Ab ins Geisterholz':to==='hof'?'Zurück zum Hof':to==='dorf'?'Auf nach Hövelkamp':(A.name||''));
+  el.querySelector('.cl-t').innerHTML=icon(to==='wald'?'pilze':to==='dorf'?'i-rathaus':'haus')+esc(to==='wald'?'Ab ins Geisterholz':to==='hof'?'Zurück zum Hof':to==='dorf'?'Auf nach Lindenbrook':(A.name||''));
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(U.clT);U.clT=setTimeout(()=>el.classList.remove('go'),1700)}
 
  /* ---------- START & SCHLEIFE ---------- */
@@ -1620,5 +1623,5 @@ const UI=(()=>{
  function liveTimers(){HOFBUCH.takt();if(!WN)return;if(WN.kind==='gross'){const g=G('gross');if(g&&WN.st.s!==g.st)renderWin(false)}for(const e of $('wins').querySelectorAll('[data-until]')){const s=(+e.dataset.until-CORE.now())/1000,t=s>0?e.dataset.pre+fmtT(s):e.dataset.end;if(e.textContent!==t)e.textContent=t}}
  // Nichts offen, nichts in der Hand: Dann darf ein Film anfangen
  const filmFrei=()=>!WN&&!CD&&!DL&&!FS&&!POP.on&&!ED.on&&!ED.P;
- return{filmFrei,bildVon:ptImg,_rmWeg:rmWeg,bauen:editSet,icon,boot,wahl,init,update,fatal,toast,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
+ return{filmFrei,bildVon:ptImg,_rmWeg:rmWeg,bauen:editSet,icon,boot,wahl,init,update,fatal,toast,hinweis,open:openWin,close:closeWin,card:openCard,closeCard,get state(){return{win:WN&&WN.kind,card:CD&&CD.id,dialog:!!DL,fishing:!!FS,popup:POP.on,edit:ED.on,placing:ED.P?(ED.P.id||ED.P.key):null}},
   busy:()=>!!(WN||CD||DL||FS||POP.on||ED.on),edit:editSet,buy:k=>{const it=shopItem(k);if(it)startBuy(it)},move:startMove,placeOk,placeCancel,placeRotate}})();
