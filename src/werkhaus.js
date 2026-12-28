@@ -147,8 +147,8 @@ const WERK=(()=>{
    const m=koch?koch.reihe||1:cl(2+Math.floor(pr*3.99),2,5);if(koch&&koch.da<.05)return;St('wkFl'+m,0,x,TY_,z,koch?koch.dr:A.dr||0,0,0,koch?koch.da:1);if(koch)A.dr=koch.dr;return}
   // Wanne und Eimer
   const T=PL.kelterei.T[L],E=PL.kelterei.E,wa=rec&&(REZ[rec].g==='t'||REZ[rec].g==='z'),wein=rec==='wein',zT=!wa?0:koch?koch.drin:wein?0:hol?1-.9*hol.aus:1,zE=!wa?0:koch?.25*koch.matsch:wein?0:hol?1-hol.aus:.25+.75*pr;
-  const da=(q,z,r)=>A.neu||A[q]===undefined?z:A[q]+cl(z-A[q],-dt*r,dt*r);A.wa=koch?zT:da('wa',zT,.16);A.ei=wein&&!koch?(A.ei=da('ei',A.wa>.05?.8:0,A.wa>.05?.16:.3)):da('ei',zE,.4);A.ma=koch?koch.matsch:wa?da('ma',1,1):A.wa>.02?A.ma||1:0;
-  if(A.wa>.02){const y=.2+.17*A.wa,ma=A.ma||0,tr=koch?koch.tr:null;St('wkBrei',0,T[0],y,T[1],0,0,0,1);if(ma<.98||koch)for(const s of[-1,1])St(s>0?'wkTrR':'wkTrL',0,T[0],y+.1-.07*ma-(tr?.05*tr[s>0?1:0]:0),T[1],0,0,0,1).scale.y=1-.45*ma;else{K.weg_('wkTrR',0,1);K.weg_('wkTrL',0,1)}}else for(const n of['wkBrei','wkTrL','wkTrR'])K.weg_(n,0,1);
+  const da=(q,z,r)=>A.neu||A[q]===undefined?z:A[q]+cl(z-A[q],-dt*r,dt*r);A.wa=koch?zT:da('wa',zT,wein&&!hol?.16:1.1);A.ei=wein&&!koch?(A.ei=da('ei',A.wa>.05?.8:0,A.wa>.05?.16:.3)):da('ei',zE,.4);A.ma=koch?koch.matsch:wa?da('ma',1,1):A.wa>.02?A.ma||1:0;
+  if(A.wa>.02){const y=.2+.17*A.wa,ma=A.ma||0,tr=koch?koch.tr:null;St('wkBrei',0,T[0],y,T[1],0,0,0,1);if(ma<.98)for(const s of[-1,1])St(s>0?'wkTrR':'wkTrL',0,T[0],y+.1-.07*ma-.16*ma*ma-(tr?.05*tr[s>0?1:0]:0),T[1],0,0,0,1).scale.y=1-.72*ma;else{K.weg_('wkTrR',0,1);K.weg_('wkTrL',0,1)}}else for(const n of['wkBrei','wkTrL','wkTrR'])K.weg_(n,0,1);
   const ex=T[0]+E[0],ez=T[1]+E[1];if(A.ei>.02){const q=.86+.14*A.ei;St('wkSaft',0,ex,.045+.16*A.ei,ez,0,0,0,q)}else K.weg_('wkSaft',0,1);
   const laeuft=koch&&wa?koch.matsch>.05:wa&&!fertig&&(!wein||A.wa>.05);if(laeuft){const y1=.325,y0=.05+.16*A.ei,q=1+.12*Math.sin(uhr*17);const m=St('wkRinn',0,ex,y1,ez-.055);m.scale.set(q,y1-y0,q);K.K.wach(90)}else K.weg_('wkRinn',0,1);
   // Trockengestell: Die Büschel werden der Reihe nach braun. Während verteilt wird, führt nach() sie

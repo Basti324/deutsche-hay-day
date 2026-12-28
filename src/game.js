@@ -394,7 +394,7 @@ const GAME=(()=>{
   {k:'schnee',icon:'w-schnee',titel:'Schnee',kurz:'Warmes Essen bringt mehr',text:'Für Aufträge mit Essen aus dem Ofen gibt es ein Fünftel mehr Taler.',heinz:'Bei Schnee wollen alle was Warmes. Lieferst du jetzt Sachen aus dem Backhaus, zahlen die Nachbarn mehr.'}];
  const wetterJetzt=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);return w==='gewitter'?'regen':w!=='sonne'||t.h>=11&&t.h<17?w:''};
  const OBSTIG={apfel:1,kirsche:1,hasel:1,weinstock:1,beeren:1},warm=k=>!!DATA.recipes[k]||Object.keys(DATA.recipes).some(r=>DATA.recipes[r].item===k);
- function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&OBSTIG[o.type]||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
+ function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&OBSTIG[o.type]&&!ruht(o,now())||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
  function wetterTick(t,quiet){const d=Math.min(2000,Math.max(0,t-(S.wt||t)));S.wt=t;if(quiet||!d)return;const w=wetterJetzt();if(!w)return;
   if(w==='regen'||w==='sonne')for(const o of OBJS){const s=S.obj[o.id];if(s&&o.state==='ok'&&!s.tot&&(w==='regen'?o.type==='feld'&&o.crop:OBSTIG[o.type])&&prog(o,t)<1)s.t0-=d*.1}
   if(w==='wind')for(const o of OBJS){const s=S.obj[o.id];if(o.type==='futtermuehle'&&s&&s.rec&&s.end>t&&!s.up)s.end-=d*.25}
@@ -837,7 +837,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // TIERE: werden einzeln gekauft und ziehen in einen Stall mit freiem Platz
  const teichZu=o=>o.type==='ententeich'&&TEICH.zu(),staelle=it=>OBJS.filter(o=>o.type===it.stall&&o.state==='ok'&&!teichZu(o)),viehOf=it=>OBJS.reduce((n,o)=>n+(o.type===it.stall?tierN(o):0),0),viehItem=type=>{for(const k in SHOP)if(SHOP[k].stall===type)return SHOP[k];return null};
  function viehEntry(it){const L=staelle(it),da=viehOf(it),pl=L.reduce((n,o)=>n+tierPl(o),0),frei=L.some(o=>tierN(o)<tierPl(o)),price=it.price+it.step*da,T=DATA.types[it.stall],lvLock=S.lv<it.lv,bau=OBJS.some(o=>o.type===it.stall&&o.state==='bau');
-  const why=lvLock?'Ab Level '+it.lv:!L.length?(bau?`${T.name} wird noch gebaut`:it.stall==='ententeich'?'Erst die Brücke reparieren':`Erst ${T.name} kaufen`):!frei?'Kein Platz mehr – Stall ausbauen':null;
+  const why=lvLock?'Ab Level '+it.lv:!L.length?(bau?`${T.name} wird noch gebaut`:it.stall==='ententeich'?'Erst die Brücke reparieren':`Erst ${T.name} kaufen`):!frei?it.stall==='ententeich'?'Kein Platz mehr – Entenhaus ausbauen':'Kein Platz mehr – Stall ausbauen':null;
   return{key:it.key,type:'vieh',stall:it.stall,vieh:true,name:it.name,price,time:0,lv:it.lv,owned:da,max:pl,locked:!!why,why,afford:S.coins>=price,w:1,d:1,h:1,desc:it.desc,icon:DATA.types[it.stall].item||it.key,xp:it.xp||0}}
  function buyTier(key,id){if(!S)return{ok:false,msg:'Einen Moment noch …'};const it=SHOP[key];if(!it||!it.stall)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=viehEntry(it);
   let o=id?O(id):null;if(o&&(o.type!==it.stall||o.state!=='ok'||teichZu(o)))o=null;if(!o)o=staelle(it).find(q=>tierN(q)<tierPl(q));
@@ -1636,7 +1636,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    sleep:'Die Bentheimer schlafen tief und fest im Stroh.',night:'. Die Schweine schlafen – ab 6 Uhr kannst du den Speck holen.',wait:l=>'Die Bentheimer suhlen sich – Speck in '+l},
   trueffel:{n:r=>r===1?'Das Trüffelschwein hat einen Trüffel erschnüffelt!':`Das Trüffelschwein hat ${r} Trüffel erschnüffelt!`,full:'Mehr Trüffel findet es gerade nicht',fullDay:'Mehr Trüffel findet es gerade nicht – hol sie dir!',
    sleep:'Das Trüffelschwein schnarcht unter dem Baumstumpf.',night:'. Es schläft jetzt – ab 6 Uhr kannst du die Trüffel holen.',wait:l=>'Das Trüffelschwein wühlt mit dem Rüssel – vielleicht findet es in '+l+' etwas'}};
- function tiereKarte(c,o){const vi=viehItem(o.type),cnt=tierN(o),pl=tierPl(o);if(!vi)return;const e=viehEntry(vi);c.tiere={n:cnt,max:pl,label:TY(o).animal,key:vi.key,name:vi.name,price:e.price,can:cnt<pl&&S.coins>=e.price&&S.lv>=vi.lv,why:cnt>=pl?(S.obj[o.id].stars<maxSt(o)?'Alle Plätze belegt – bau den Stall aus':'Alle Plätze belegt'):S.lv<vi.lv?'Ab Level '+vi.lv:S.coins<e.price?`Dir fehlen ${e.price-S.coins} Taler`:null}}
+ function tiereKarte(c,o){const vi=viehItem(o.type),cnt=tierN(o),pl=tierPl(o);if(!vi)return;const e=viehEntry(vi);c.tiere={n:cnt,max:pl,label:TY(o).animal,key:vi.key,name:vi.name,price:e.price,can:cnt<pl&&S.coins>=e.price&&S.lv>=vi.lv,why:cnt>=pl?(S.obj[o.id].stars<maxSt(o)?o.type==='ententeich'?'Alle Plätze belegt – bau das Entenhaus aus':'Alle Plätze belegt – bau den Stall aus':'Alle Plätze belegt'):S.lv<vi.lv?'Ab Level '+vi.lv:S.coins<e.price?`Dir fehlen ${e.price-S.coins} Taler`:null}}
  function card(id){if(!S)return null;if(isNpc(id))return npcCard(id.slice(4));const o0=O(id);if(!o0)return null;const o=id===HUETTE_&&o0.state!=='ok'?O(id='angel'):o0;
   const T=TY(o),s=S.obj[id],t=now(),L=locked(o),okS=o.state==='ok',star=!!T.up&&okS;
   const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?maxSt(o):0,status:'',
@@ -1646,7 +1646,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const acts=actionsOf(o).map(a=>{const x={key:a.key,label:a.label,enabled:true,why:null};if(a.icon)x.icon=a.icon;
    if(a.panel){x.panel=a.panel;return x}
    x.need={energy:a.energy||0,items:Object.assign({},a.items||{})};if(a.taler)x.need.taler=a.taler;
-   x.get=a.kind==='backen'||a.kind==='mahlen'?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
+   x.get=a.kind==='backen'||a.kind==='mahlen'||a.kind==='hkochen'&&a.out>1?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
    if(a.crop){x.crop=a.crop;if(DATA.crops[a.crop].wann)x.wann=DATA.crops[a.crop].wann}
    if(L&&a.kind!=='reparieren'){x.enabled=false;x.why='Ab Level '+o.lv}
    else if(qd&&a.kind!=='angeln'){x.enabled=false;x.why='Steht schon in der Warteschlange';x.label='In der Warteschlange'}

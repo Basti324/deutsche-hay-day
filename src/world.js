@@ -2858,7 +2858,7 @@ diffuseColor.rgb*=col;`);
     const f=cl(v.fruit??(v.ripe?1:0),0,1);
     if(spring&&!OBST_ON&&(o.type==='apfel'||o.type==='kirsche')&&f<.5)F.pts.forEach((p,i)=>dPush('bluete',p[0],p[1]+.05,p[2],i*1.3,.8+(i%3)*.15,undefined,i%3?_blW:_blP));
     if(f<.15)continue;const kind=F.kind==='apfel'?'apfel':F.kind==='nuss'?'nuss':F.kind==='traube'?'traube':'kirsche',n=Math.round(F.pts.length*(.5+.5*f));
-    for(let i=0;i<n;i++){const p=F.pts[i];if(kind==='apfel')_apC.lerpColors(_apG,_apR,f*f);else if(kind==='nuss')_apC.lerpColors(_nG,_nB,f*f);else if(kind==='traube')_apC.setRGB(mix_(.45,.13,f*f*f),mix_(.68,.045,f*f*f),mix_(.16,.27,f*f*f));else _apC.lerpColors(_kG,_kR,f*f);
+    for(let i=0;i<n;i++){const p=F.pts[i];if(kind==='apfel')_apC.lerpColors(_apG,_apR,f*f);else if(kind==='nuss')_apC.lerpColors(_nG,_nB,f*f);else if(kind==='traube'){const q=f>=1?1:cl((f-.42-.045*((i*7)%10))/.14,0,1);/* jede Traube färbt sich für sich, erst rötlich, dann blau */_apC.setRGB(q<.5?mix_(.45,.52,q*2):mix_(.52,.13,q*2-1),q<.5?mix_(.68,.16,q*2):mix_(.16,.045,q*2-1),q<.5?mix_(.16,.24,q*2):mix_(.24,.27,q*2-1))}else _apC.lerpColors(_kG,_kR,f*f);
      dPush(kind,p[0],p[1],p[2],i,(kind==='apfel'?.5+.5*f:.7+.3*f),undefined,_apC)}
     if(f>=1)for(const p of F.ground)dPush(kind,p[0],p[1],p[2],0,.9,undefined,kind==='kirsche'?_kR:_apR)}
    else if(PEN[o.type]){if(fx)TUN.zeig(o,v,fx)}   // Tor, Eier im Legenest, Räucherkammer
@@ -3324,7 +3324,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function buildBlocked(){for(const a of AREAS){const D=A[a],b=LAYOUT.areas[a].bounds,nx=Math.round((b[1]-b[0])/RS),nzz=Math.round((b[3]-b[2])/RS),g=new Uint8Array(nx*nzz);
   const fill=(x0,x1,z0,z1,f)=>{const i0=Math.max(0,Math.floor((x0-b[0])/RS)),i1=Math.min(nx-1,Math.floor((x1-b[0])/RS)),j0=Math.max(0,Math.floor((z0-b[2])/RS)),j1=Math.min(nzz-1,Math.floor((z1-b[2])/RS));
    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=b[0]+(i+.5)*RS,z=b[2]+(j+.5)*RS;if(f(x,z))g[j*nx+i]=1}};
-  for(const q of D.blk){if(q.t===0)fill(q.x0,q.x1,q.z0,q.z1,()=>true);else fill(q.x-q.r,q.x+q.r,q.z-q.r,q.z+q.r,(x,z)=>Math.hypot(x-q.x,z-q.z)<q.r)}
+  for(const q of D.blk){if(q.nur)continue;if(q.t===0)fill(q.x0,q.x1,q.z0,q.z1,()=>true);else fill(q.x-q.r,q.x+q.r,q.z-q.r,q.z+q.r,(x,z)=>Math.hypot(x-q.x,z-q.z)<q.r)}
   if(a==='hof'){if(!BACHZ){BACHZ=[];fill(-34,-17,b[2],b[3],(x,z)=>{if(brookQ(x,z)<BR.w/2+.6&&Math.abs(z-LAYOUT.road.z)>LAYOUT.road.w/2)BACHZ.push(Math.floor((z-b[2])/RS)*nx+Math.floor((x-b[0])/RS));return false})}for(const i of BACHZ)g[i]=1}
   for(const p of LAYOUT.ponds)if(p.area===a)fill(p.x-p.r-1.5,p.x+p.r+1.5,p.z-p.r-1.5,p.z+p.r+1.5,(x,z)=>Math.hypot(x-p.x,z-p.z)<p.r+.7);
   RA[a]={g0:g,g:new Uint8Array(g),nx,nz:nzz,b}}stampBlocked()}
