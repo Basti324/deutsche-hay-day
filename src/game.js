@@ -763,7 +763,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  /* STERNE (Bastian, 26.12.2026, Testhof und Probe): Statt „erst benutzen, dann ausbauen“ sammelt jedes Gebäude beim Benutzen drei Sterne.
     Jeder Stern macht ein bisschen schneller, gibt etwas mehr Erfahrung, und was von dort kommt, bringt etwas mehr Taler. Gezählt wird immer, auch im normalen Spiel. */
  const MEI={ab:[100,250,500],zeit:[0,.03,.06,.1],xp:[0,.05,.1,.15],taler:[0,.03,.06,.1],name:['','Bronze','Silber','Gold']};
- const NUTZ={feld:'ernten',huehner:'Eier holen',kuehe:'melken',schweine:'Speck holen',trueffel:'Trüffel holen',angel:'angeln',ofen:'backen',futtermuehle:'mahlen',fischerhuette:'Köder machen',ententeich:'Teich versorgen',wassermuehle:'mahlen',hofkueche:'kochen',molkerei:'buttern',brett:'liefern',stand:'verkaufen',holz:'Holz holen',pilze:'sammeln',beeren:'pflücken'};
+ const NUTZ={feld:'ernten',huehner:'Eier holen',kuehe:'melken',schweine:'Speck holen',trueffel:'Trüffel holen',angel:'angeln',ofen:'backen',futtermuehle:'mahlen',fischerhuette:'Köder machen',ententeich:'Teich versorgen',wassermuehle:'mahlen',hofkueche:'kochen',molkerei:'arbeiten',brett:'liefern',stand:'verkaufen',holz:'Holz holen',pilze:'sammeln',beeren:'pflücken'};
  // Bastian, 25.12.2026, seit dem 27.12.2026 in allen Versionen: Ab Stufe 3 darf ein Gebäude dem Kotten höchstens eine Stufe voraus sein. Das ersetzt das Level, damit es nie mehr als zwei Bedingungen sind.
  // Die Scheune hat zehn eigene Stufen, das Trüffelgehege kommt erst nach dem fertigen Kotten: Für beide gilt weiter das Level
  const kottenFuer=(o,st)=>st>2&&!['haus','lager','trueffel'].includes(o.type)&&S.obj.haus?st-1:0;
@@ -897,7 +897,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const o=mkPlaced(p),t=now();OBJS.push(o);OBJ[id]=o;const so=S.obj[id]=objInit(o,t,true);so.st='bau';so.bs=ADMIN?t-2000:t;so.be=ADMIN?t-1000:t+(it.time||0)*1000*(fremdEff('buildTime')||1);
   if(key.slice(0,2)==='d_'){so.st='ok';so.bs=so.be=0;count('gebaut',1)}   // Deko steht sofort, ohne Baustelle
   syncState(o);refresh(id,true);
-  count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Baustelle eingerichtet – fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);const zahl=S.placed.filter(q=>q.key===key).length,M=S.meist||(S.meist={});if(zahl>(M[key]||0)){M[key]=zahl;addXp(it.xp||0,id)}   // abbauen und neu kaufen bringt keine Erfahrung
+  count('kauf',1);emit('coins');emit('objs',{added:[id],removed:[],moved:[]});toast(it.time?`${it.name}: Der Bau läuft, fertig in ${fmt(it.time)}.`:`${it.name} aufgestellt!`);const zahl=S.placed.filter(q=>q.key===key).length,M=S.meist||(S.meist={});if(zahl>(M[key]||0)){M[key]=zahl;addXp(it.xp||0,id)}   // abbauen und neu kaufen bringt keine Erfahrung
   if(it.sea)dekoSet();
   markDirty();save();return{ok:true,msg:`${it.name} aufgestellt`,id}}
  const aufHof=(k,t)=>{const p=npcPlan(k,t);return!!p&&(p.area||'hof')==='hof'&&p.act!=='weg'};

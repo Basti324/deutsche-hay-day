@@ -14,6 +14,39 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Runde 16 · Fassung (97), Abnahme Hofküche, Hofmolkerei, Hausküche · 28.12.2026
+Geprüft: Reste aus Runde 15. Stufe 1 bis 3, ohne Mütze, Mütze, Afro, lange Haare, eine neue Drehung. 8 Läufe.
+Urteil: nicht zufrieden. Fast alles behoben, ein neuer Fehler am Butterfass. Danach letzter Blick mit 3 Läufen: Butterfass behoben, zufrieden. Rest: obere Hand am Stab etwas offen (30 %).
+Meine Funde mit Vorhersage: 1. Knauf und obere Hand stecken beim Stampfen im Kinn (65 %) 2. Figur steht knapp 2 s mit hängenden Armen am Kessel und Bottich (35 %) 3. Milchkanne schrumpft frei in der Luft (35 %) 4. Flammen glatte Kegel (35 %) 5. Dampf sticht durchs Vordach (30 %)
+Nicht geprüft: echtes Gerät, Ton, Winter, Nacht, zwei Butterstücke auf dem Tisch
+Fürs nächste Mal: Wer die Finger verbessert, rückt oft die Figur näher heran. Danach immer altes und neues Bild von der Seite nebeneinander legen und Knauf, Hand und Kinn suchen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 15 · Fassung (97), Nachprüfung Hofküche, Hofmolkerei, Hausküche · 28.12.2026
+Geprüft: alle 22 Punkte aus Runde 14 und die Reste der Hausküche. Stufe 1 bis 3, ohne Mütze, Mütze, Afro, gedreht, Winter. 18 Läufe.
+Urteil: nicht zufrieden. Von 22 Punkten 12 behoben, 7 halb, 2 nicht, 1 nicht geprüft. Hausküche: 2 behoben, 2 halb.
+Meine Funde mit Vorhersage: 1. Abholen: Arm steckt im Bauch, Stummel an der Schulter (85 %) 2. Figur steht 3,5 s mit hängenden Armen am Kessel und Bottich (60 %) 3. flache Hände am Butterstab (60 %) 4. Strohdach wie Dielen (50 %) 5. ein Stück Butter mehr zu sehen als man bekommt (45 %) 6. Pfanne schwebt über dem Herdloch (40 %) 7. Milchstrahl beginnt neben der Kanne (40 %) 8. Löffel plötzlich im Topf (30 %)
+Nicht geprüft: echtes Gerät, Tempo, Ton, lange Haare, normaler Hof, vierte Drehung, Übergang zum fertigen Gericht
+Fürs nächste Mal: Der Umbau des Abholens hat den alten Bottich-Fehler an eine neue Stelle gebracht. Nach jedem Umbau jede Bewegung mit beiden Händen genau von der Seite ansehen, ob zwischen Schulter und Hand ein Arm zu sehen ist.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
+## Runde 14 · Fassung (97), Hofküche und Hofmolkerei im Testhof, Nachschau Hausküche · 28.12.2026
+Geprüft: beide Häuser in allen Stufen, Winter, Nacht, alle Gerichte gekocht und abgeholt, Karten, Shop, Baustelle, Gerüst, Lieferkisten, Afro und Mütze, gedreht. Hausküche mit zwei schlechten Kuchen. 20 Läufe.
+Urteil: nicht zufrieden. Hausküche: von S1, S2, T1 bis T7 und Punkt 14 sind 6 behoben, 3 halb, 1 nicht.
+Meine Funde mit Vorhersage: 1. Pfosten und Dachkante gehen am Herd durchs Gesicht (95 %) 2. Löffelstiel steckt beim Rühren im Gesicht (90 %) 3. Am Bottich verschwindet der Arm im Bauch (85 %) 4. Pfanne ab Stufe 2: Unterarm im Mantel (75 %) 5. Teller schwebt zur Hand (70 %) 6. offene Finger am Löffel und Butterstab (60 %) 7. Zutaten als bunte Kugeln, Milch als Kügelchen (55 %) 8. Reetdach wie gelbe Bretter (55 %) 9. „Es steht auf dem Tisch“, „Es fehlt 3 Kartoffeln“ (55 %) 10. Schornstein raucht ohne Feuer (50 %) 11. Dampf wie Popcorn, Feuer wie Eistüten (45 %) 12. gedreht verdeckt das Haus die Arbeit (45 %) 13. Späteres lohnt sich weniger (45 %) 14. Pfanneninhalt fliegt als Scheibe (40 %) 15. kein Feuer zu sehen in Stufe 3 (40 %) 16. Gedankenstrich in der Kaufmeldung (40 %)
+Nicht geprüft: echtes Gerät, Tempo, Ton, lange Haare, normaler Hof, keine Gegenprobe durch einen Zweiten
+Fürs nächste Mal: Stufe 1 war an der Pfanne sauber, Stufe 2 und 3 nicht. Darum jede Arbeit in jeder Stufe von nah ansehen. Die Drehungen gleich am Anfang aus der Spielkamera prüfen.
+### Danach von Bastian
+getroffen: … · übersehen: … · Fehlalarm: … · neu: …
+Treffer: x von y
+Gelernt: …
+
 ## Runde 13 · Fassung (97), Küche „Hausrezept“, zwei Durchgänge · 28.12.2026
 Geprüft: Durchgang 1 mit 20 Funden, danach Umbau. Durchgang 2: 12 Kuchen von 1 bis 5 Sternen, dreimal Milch, iPad, Zurücklegen, Afro und Strohhut, erstes Backen, Überspringen.
 Urteil: nicht zufrieden. Alte Punkte: 17 behoben, 2 halb, 1 nicht.

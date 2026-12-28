@@ -3063,8 +3063,8 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   const fl=.8+.2*Math.sin(W.uTime.value*7.3)*Math.sin(W.uTime.value*3.1+1);LT.emberMat.opacity=(ST.busy?.95:ST.ovenReady?.45:.22)*fl*(.65+.35*night)}
  // Rauch aus Schornsteinen (Billboards, keine neuen Objekte)
  function stepPuffs(){const m=LT.puff,D=A[W.area],q=W.camera.quaternion,tt=W.uTime.value;let n=0;
-  for(const s of D.smokeL||[]){if(!s.on||s.blitz&&!GEWITTER.raucht(s.id))continue;for(let i=0;i<11&&n<m.instanceMatrix.count;i++){const t=(tt*.14+i/11)%1,sc=(.7+t*1.6)*(t<.08?t/.08:t>.75?(1-t)/.25:1)*(s.k||1);
-    m.setMatrixAt(n++,_M.compose(_P.set(s.x+t*2.6+Math.sin(tt*.6+i*1.7)*.3,s.y+t*2.6+Math.sin(t*3)*.3,s.z-t*.5),q,_S.set(sc,sc,sc)))}}
+  for(const s of D.smokeL||[]){if(!s.on||s.blitz&&!GEWITTER.raucht(s.id)||s.hk&&!HOFK.raucht(s.id,s.g))continue;const h=s.h||1;for(let i=0;i<11&&n<m.instanceMatrix.count;i++){const t=(tt*.14+i/11)%1,sc=(.7+t*1.6)*(t<.08?t/.08:t>.75?(1-t)/.25:1)*(s.k||1);
+    m.setMatrixAt(n++,_M.compose(_P.set(s.x+(t*(s.g?.5:2.6)+Math.sin(tt*.6+i*1.7)*.3)*h,s.y+(t*2.6+Math.sin(t*3)*.3)*(h<1?h*1.5:1),s.z-t*.5*h),q,_S.set(sc,sc,sc)))}}
   m.count=n;m.instanceMatrix.needsUpdate=true;if(LT.ember.visible)LT.ember.quaternion.copy(q)}
 
  // Lampen, Lichtflecken, Rauch und Glut aus festen Teilen + Objekten (nach jeder Objektänderung)
