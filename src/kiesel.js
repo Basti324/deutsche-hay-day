@@ -7,7 +7,7 @@
 const KIESEL=(()=>{const cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k;
  const Z={eimer:.3,hol:.5,lupf:.72,drin:1.42,ende:2.15};
  /* Jeder liegt frei: nichts Großes davor oder daneben, damit man ihn sieht und der Pfeil eindeutig ist */
- const ORTE=[[-5.6,2.4,1],[.3,-1.9,2],[-4,-1.2,3],[3.9,.4,1],[-9.6,3.4,2],[9.6,-2.2,3],[10.4,-5.4,1],[-5.4,6.2,3],[2.5,10.9,2],[15.9,6.2,1]];
+ const ORTE=[[-5.6,2.4,1],[.3,-1.9,2],[-4,-1.2,3],[3.9,.4,1],[-9.6,3.4,2],[9.6,-2.2,3],[10.7,-6.5,1],[-5.4,6.2,3],[2.6,13.1,2],[16.7,6.3,1]];
  // Form, Mitte auf dem Boden, etwas eingesunken
  function form(b,k,C,moos){if(k===1){b.blob(.2,C.sn,0,.11,0,1.14,.8,1,[1,1,.99],.08,5,2);b.blob(.05,C.sn,.2,.03,.13,1.1,.7,1,[.9,.89,.88],.1,3,1);if(moos)moos(b,-.03,-.02,.12,14,{n:16})}
   else if(k===2){/* flacher Sandstein: warme Farbe, zwei dunklere Schichten rundum, oben eine abgesprungene Kante */b.blob(.235,C.sn,0,.085,0,1.18,.52,.88,[1.3,1.08,.82],.07,3,2);for(const[y,r,f]of[[.065,.262,.74],[.115,.236,.86]])b.g(new THREE.TorusGeometry(r,.011,5,26),C.sn,0,y,0,Math.PI/2,.04,0,1.02,.77,1,[1.3*f,1.02*f,.72*f]);b.blob(.045,C.sn,-.22,.025,.14,1.2,.6,1,[1.24,1.02,.76],.1,6,1)}

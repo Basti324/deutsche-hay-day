@@ -273,7 +273,7 @@ const GAME=(()=>{
   if(dailyEnsure()&&!quiet)emit('daily');
   refreshAll(quiet);if(!quiet)storyTick();tipRefresh();S.last=t}
  function update(dt){if(!S)return;if(G.halt){const n=Date.now();CORE.offset-=n-G.halt;G.halt=n}
-  tutUhr(dt||0);if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
+  tutUhr(dt||0);if(tutAb>0&&(tutAb-=dt||0)<=0){tutAb=0;try{storyTick()}catch(e){}}if(pend.length){const a=pend.splice(0);for(const p of a)emit(p[0],p[1])}
   if(!restored){restoreArea();try{rueck()}catch(e){console.error(e)}}
   acc+=dt||0;if(acc<TICK)return;acc=0;tick(false);
   const p=apos();if(p&&p.area&&LAYOUT.areas[p.area]){if(areaHold&&p.area===S.area)areaHold=false;if(!areaHold&&p.area!==S.area){S.area=p.area;dirty=true}}
@@ -728,7 +728,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Reisen mit Umstieg (Wald ↔ Dorf über den Hof)
  async function goArea(a,g){for(let i=0;i<3;i++){const p=apos();if(!p||p.area===a)return;const direct=LAYOUT.travel.some(t=>t.from===p.area&&t.to===a);
    await within(CHARS.avatarTravel(direct?a:'hof'),60000);if(g!==gen)return}}
- function arrived(a){const q=apos();S.area=(q&&q.area)||a;areaHold=false;dirty=true;if(a==='wald')count('reise',1);if(a==='dorf')count('dorf',1)}
+ function arrived(a){const q=apos();S.area=(q&&q.area)||a;areaHold=false;dirty=true;if(a==='wald')count('reise',1);if(a==='dorf')count('dorf',1);tutAnkunft(a)}
  async function fishing(j,g){emit('fish:start',{job:j,id:j.id});let done=false;
   let h;const p=new Promise(r=>{fishWait=r;h=setTimeout(()=>{if(fishWait===r){fishWait=null;r(null)}},FISCHEREI.lern()?900000:FISCHEREI.an()?150000:45000)});
   const loop=(async()=>{while(!done&&g===gen){const t0=Date.now();try{await within(CHARS.avatarDo('angeln',.8),3000)}catch(e){break}if(Date.now()-t0<50)await sleep(250)}})();
@@ -1234,7 +1234,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
   const lines=(S.wild&&(sc.je?sc.je(S,OBJS):sc.linesWild)||sc.lines||[]).map(l=>({who:l.who,name:l.who==='du'&&S.ich&&S.ich.n?S.ich.n:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null,tu:l.tu||null}));
   const ch=null;   // keine Kapitel mehr: alles läuft über das Level
-  emit('scene',{id:sc.id,hin:sc.hin,spaet:sc.spaet,ort:sc.ort==='blitz'?S.blitz&&S.blitz.id:sc.ort,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
+  emit('scene',{id:sc.id,hin:sc.hin,spaet:sc.spaet,gleich:!!sc.gleich,ort:sc.ort==='blitz'?S.blitz&&S.blitz.id:sc.ort,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
 
  /* ---------- EINFÜHRUNG (nur verlassener Hof) ----------
     Ablauf und Texte stehen in STORY.anfang. S.tut = {i: Schritt, p: 'tun', k0: gejätet vorher, h: Uhrzeit}. Solange sie läuft, steht die Uhr. */
@@ -1261,12 +1261,20 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const c=CORE.time(n);S.epoch=CORE.epoch+(c.h-T.h-.004)*60/CORE.SPEED*1000;CORE.setEpoch(S.epoch)}
  // Bis die Einführung vorbei ist, geht die Figur jeden Weg zu Fuß (chars.js). Im normalen Spiel ohne Einführung gilt das, bis der Kotten repariert ist
  const zuFuss=()=>!!S&&!ADMIN&&(!!S.tut||!PB&&!!S.wild&&!!OBJ.haus&&OBJ.haus.state!=='ok');
- function tutTick(){const st=tutS();if(!st){tutEnde();return}const T=S.tut;
-  if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}if(st.guck&&sOpen)return;T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');setTimeout(()=>{try{storyTick()}catch(e){}},700);return}
+ function tutFilm(st,gleich){if(typeof CHARS!=='undefined'&&CHARS.halt)CHARS.halt();return INTRO.an({buch:st.film,gleich,fertig(){if(S&&S.tut){S.tut.film=st.id;/* nach dem Abend am Feuer ist es sofort Nacht, sonst leuchtet kurz noch einmal das Abendrot (Jarvis, 28.12.2026) */if(st.film==='abend'){S.tut.h=21.5;tutUhr(0)}}markDirty();setTimeout(()=>{try{storyTick()}catch(e){}},0)}})}
+ /* Im Geisterholz beginnt der Film, solange die Wolken noch zu sind: Man sieht sich nicht erst dort stehen (Bastian, 29.12.2026: „Wenn man ins geisterholz geht sollte sofort die cutszene kommen bevor man dort spawnt“) */
+ function tutAnkunft(a){const st=tutS();if(!st||S.tut.p!=='tun'||!st.ziel||st.ziel.ort!==a||!tutZiel(st.ziel)||typeof INTRO==='undefined'||INTRO.laeuft)return;const n=STORY.anfang.schritte[S.tut.i+1],film=n&&n.film===a&&S.tut.film!==n.id,hin=n&&a==='hof'&&n.hin&&n.lines&&S.tut.sagt!==n.id&&OBJ[n.hin];if(!film&&!hin)return;S.tut.i++;S.tut.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');if(film)return tutFilm(n,true);
+  // Zurück mit dem Holz: Wenn die Wolken aufgehen, stehen schon alle an der Scheune und reden, statt dass man allein davorsteht
+  const p=[[1,3.2],[0,3.6],[-1.5,3.4],[2,4],[0,4.6]].map(([x,z])=>[hin.x+x,hin.z+(hin.d||3)/2+z]).find(([x,z])=>!WORLD.isBlocked('hof',x,z));if(p){if(CHARS.halt)CHARS.halt();CHARS.place('hof',p[0],p[1],0);WORLD.showArea('hof',p[0],p[1])}
+  S.tut.sagt=n.id;emitScene({id:'tut:'+n.id,lines:n.lines,hin:n.hin,spaet:n.spaet,ort:n.ort,gleich:!!p})}
+ let tutAb=0;   // so viele Sekunden fliegen Garben und Taler noch, erst danach redet jemand (Jarvis, 29.12.2026)
+ function tutTick(){const st=tutS();if(!st){tutEnde();return}const T=S.tut;if(tutAb>0&&T.p!=='tun')return;
+  if(T.p==='tun'){if(st.ziel&&!tutZiel(st.ziel)){tutFehlt(st);return}if(st.guck&&sOpen)return;T.i++;T.p=null;markDirty();save();emit('tut',{fertig:st.id});emit('story');{const n=STORY.anfang.schritte[T.i],w=n&&n.film?0:st.ziel&&(st.ziel.ernte&&st.id!=='morgen'||st.ziel.auftrag)?st.ziel.auftrag?2100:1600:250;if(w>250)tutAb=w/1000;else setTimeout(()=>{try{storyTick()}catch(e){}},w)}return}
+
   if(T.k0==null||T.i&&STORY.anfang.schritte[T.i].id==='kraut')T.k0=S.stats.unkraut||0;
   if(st.ziel&&!st.ziel.kraut&&!st.fest&&!(st.film&&T.film!==st.id)&&tutZiel(st.ziel)){T.i++;return tutTick()}   // schon erledigt: überspringen
   // Erst sieht man, wie Heinz nebenan stutzt und losgeht (intro.js), dann redet er. Wer mittendrin neu lädt, sieht es noch einmal
-  if(st.film&&T.film!==st.id&&typeof INTRO!=='undefined'){if(INTRO.laeuft||WORLD.area!==(st.film==='wald'?'wald':'hof')||!UI.filmFrei())return;if(typeof CHARS!=='undefined'&&CHARS.halt)CHARS.halt();if(INTRO.an({buch:st.film,fertig(){if(S&&S.tut){S.tut.film=st.id;/* nach dem Abend am Feuer ist es sofort Nacht, sonst leuchtet kurz noch einmal das Abendrot (Jarvis, 28.12.2026) */if(st.film==='abend'){S.tut.h=21.5;tutUhr(0)}}markDirty();setTimeout(()=>{try{storyTick()}catch(e){}},0)}}))return}
+  if(st.film&&T.film!==st.id&&typeof INTRO!=='undefined'){if(INTRO.laeuft||WORLD.area!==(st.film==='wald'?'wald':'hof')||!UI.filmFrei())return;if(tutFilm(st))return}
   if(st.lines&&T.sagt!==st.id){T.sagt=st.id;emitScene({id:'tut:'+st.id,lines:st.lines,hin:st.hin,spaet:st.spaet,ort:st.ort});return}tutLos()}
  // Fehlt mitten im Schritt das Material (etwa in einem alten Spielstand), bringt Heinz es noch einmal
  function tutFehlt(st){if(G.queue.length)return;const o=OBJ[st.ziel.bau||st.ziel.repaired],R=o&&o.state==='ruine'&&REP(o),m=R&&missing(R.items);if(m){give(m);emit('inv');emit('tut',{gib:m});markDirty()}if(S.energy<4){S.energy=8;emit('energy');markDirty()}

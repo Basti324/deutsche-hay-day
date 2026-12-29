@@ -512,6 +512,7 @@ body.win-open #toasts{top:auto;bottom:calc(var(--sb) + 14px)}
 #clouds.go .cl.r{animation:clR 1.6s ease-in-out forwards}
 #clouds .cl-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 26px var(--font);color:var(--ink2);opacity:0;white-space:nowrap;display:flex;align-items:center;gap:8px}
 #clouds .cl-t .ic{width:36px;height:36px}
+#clouds.halt *{animation-play-state:paused!important}
 #clouds.go .cl-t{animation:clT 1.6s ease-in-out forwards}
 
 /* ---------- Animationen ---------- */
@@ -1173,8 +1174,8 @@ body.tut .cd-mei,body.tut .rbadge.stf,body.tut .cd-mv,body.tut:not(.tut-ausbau) 
  .ihw>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;gap:0 8px;align-content:start}.ihw .ih-e{display:contents}.ihw .ih-e label{gap:2px;font-size:11.5px}.ihw .ih-e input{font-size:15px;padding:0 9px}
  .ihw .ih-s{margin:0;align-self:end;gap:5px;padding:2px;overflow:visible;display:grid;grid-template-columns:1fr 1fr}.ihw .ih-s button{min-width:0;padding:0;font-size:0;gap:0;justify-content:center}.ihw .ih-t,.ihw .ih-l{grid-column:1/-1;min-width:0}.ihw .ih-t{margin-top:9px}.ih-l .ih-h:first-child{margin-top:7px}}
 /* ---------- Intro: Film im Breitbild ---------- */
-body.film:not(.film-halt)>*:not(#cv):not(#film):not(script):not(style){visibility:hidden!important}
-body.film.film-halt>*:not(#cv):not(#film):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}body.film-halt #film .fi-ob{transform:translateY(-102%)}body.film-halt #film .fi-u{transform:translateY(102%)}body.film-halt #wins{background:radial-gradient(ellipse 60% 80% at 12% 0,rgba(255,241,205,.36),rgba(255,241,205,0)),linear-gradient(rgba(255,238,206,.16),rgba(255,232,196,.1))}
+body.film:not(.film-halt)>*:not(#cv):not(#film):not(#clouds):not(script):not(style){visibility:hidden!important}
+body.film.film-halt>*:not(#cv):not(#film):not(#clouds):not(#wins):not(script):not(style){visibility:hidden!important}body.film.film-halt #wins{visibility:visible!important}body.film-halt #film .fi-w,body.film-halt #film .fi-t{display:none}body.film-halt #film .fi-ob{transform:translateY(-102%)}body.film-halt #film .fi-u{transform:translateY(102%)}body.film-halt #wins{background:radial-gradient(ellipse 60% 80% at 12% 0,rgba(255,241,205,.36),rgba(255,241,205,0)),linear-gradient(rgba(255,238,206,.16),rgba(255,232,196,.1))}
 /* Filmende: Die Balken fahren weich hinaus, die Anzeigen kommen erst danach */
 body.film-nach .hud,body.film-nach #dock,body.film-nach #tip,body.film-nach #marks{opacity:0!important;transition:none!important}
 body.film-nach #atmo{animation:filmAtmo 1.6s ease-in-out both}@keyframes filmAtmo{from{opacity:0}}

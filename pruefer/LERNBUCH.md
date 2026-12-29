@@ -14,6 +14,79 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Endstand Einführung für 109 · Kopie s32 (109 37eda2a4b0) · 29.12.2026, 15:09 bis 15:15 UTC
+Urteil: abgenommen, kein Muss gefunden (quer, 844 mal 390). Das ist mein Urteil, abhaken darf nur Bastian.
+- Das Muss aus s31 ist behoben: Auch bei ganz schnellem Tippen (mitten in den laufenden Text) redet Heinz nach dem Unkraut erst, wenn er da ist. Dazwischen 2,0 s, man sieht ihn kommen (`ab5/K_028.45_wwald.jpg` bis `K_030.55_Twald.jpg`).
+- Schnell getippt ohne Hänger: Heinz erstes Mal bis zum Schluss, Scheune (bis „der trägt für zwei“), Brett, Auftragsbrett, 2. März, Brunnen, Tor. Film im Geisterholz ganz gesehen, außerhalb des Films wird dort nicht geredet.
+- Sollte: Kalle sagt am Brunnen seinen ersten Satz mit dem Rücken zu uns, Benno vor ihm (`ab5/V_007.85_Tbrunnen.jpg`). Vorhersage: Bastian sagt „Kalle steht falschrum“. Kalles Hut wird vom längsten Satz oben noch leicht berührt (`ab5/V_049.70_Tende.jpg`). Beim ersten Wort am Brunnen liegt die Blase kurz auf Heinz’ Gesicht (`ab5/V_004.00_wbrunnen.jpg`).
+- Nicht geprüft: hochkant, echtes Handy, Neuöffnen mitten im Gespräch, Schluss des Scheunen-Gesprächs, Gespräch vor dem Schlafen, Ankunft, Umsehen und Beet in dieser Kopie.
+- Gelernt: Beim schnellen Tippen auch mitten in den laufenden Text tippen, das ist der härteste Fall.
+### Danach von Bastian (offen)
+
+## Schlussprüfung Einführung für 109 · Kopie s31 (109 47c14896ac) · 29.12.2026, 14:58 bis 15:06 UTC
+Urteil: nicht abgenommen, ein Muss. Das Muss aus s28 (Heinz am 2. März) ist behoben (`ab4/M_021.20_Tsteine.jpg`).
+- Muss, nach dem Unkraut, quer, bei zügigem Tippen: Heinz sagt „Den Rest machen wir später“, ist aber noch unterwegs. Rund 1,3 s ist er nicht oder nur ohne Kopf zu sehen, die Blase zeigt auf den leeren Weg (`ab4/C_063.55_Twald.jpg`, `C_063.95`). Liest man 1,8 s länger, ist es nur ein kurzer Moment (`ab4/K_036.80_Twald.jpg`). Gleiche Art wie Kalle am Brunnen in s26, deshalb gleich gewertet. In s28 hatte ich von diesem Gespräch keine Bilder angesehen und das nicht gesagt. Vorhersage: Bastian sagt „Heinz redet, aber man sieht ihn nicht“.
+- Sollte: Kalles langer Satz nach dem Brunnen: Gesicht frei, Hut noch verdeckt (`ab4/V_053.40_Tende.jpg`). Wird das Spiel genau dort neu geöffnet, sind auch die Augen verdeckt (`ab4/T_009.05_Tende.jpg`). Kalle beginnt am Brunnen weiter mit dem Rücken zu uns, Benno vor ihm (`ab4/V_008.70_Tbrunnen.jpg`). Taler noch kurz auf „Sechzehn Taler!“ (`ab4/E_051.40_Tsaat2.jpg`).
+- Gut: Kein Sprecher unten oder seitlich abgeschnitten, Kamera in den Bildfolgen ruhig. Film abend bis zum Schluss gut. Nach dem fertigen Brunnen 2,9 s bis zum Text, darin Staub, Schwenk und Benno, der zurückgeht.
+- Nicht geprüft: hochkant, echtes Handy, Gespräche im Geisterholz und vor dem Schlafen (nur ein Bild), der Schluss des ersten Heinz-Gesprächs im Bild.
+- Gelernt: Wer mitten im Gespräch dazukommt, wird mit schnellem und mit langsamem Tippen geprüft, denn nur beim schnellen redet er, bevor er da ist.
+### Danach von Bastian (offen)
+
+## Nachschau Einführung für 109 · Kopie s28 (108 ccf476d102) · 29.12.2026, 14:46 bis 14:56 UTC
+Urteil: nicht abgenommen, ein Muss. Meine drei Punkte aus s26 sind behoben.
+- Muss, 2. März nach der Ernte, Handy quer: Heinz steht jetzt weiter hinten, seine eigene lange Blase deckt sein ganzes Gesicht zu (`ab3/M_021.10_Tsteine.jpg`, `M_022.70`). In s24 stand er richtig (`ab/H_023.35`). In s26 war es schon da (`ab2/M_018.90`), das habe ich dort nicht gemeldet. Hochkant aus gespeichertem Stand gut. Vorhersage: Bastian sagt „man sieht Heinz nicht“.
+- Sollte: Kalle nach dem Brunnen, langer Satz deckt Augen und Hut (`ab3/N_003.90_Tende.jpg`). Taler fliegen noch rund eine halbe Sekunde über „Sechzehn Taler!“ und Mikas Gesicht (`ab3/E_051.05_Tsaat2.jpg`). Kalle beginnt am Brunnen mit dem Rücken zu uns, Benno läuft da noch vor ihm (`ab3/V_008.70_Tbrunnen.jpg`).
+- Warten nach dem Ankommen: Umsehen 0,1 s, Heinz nach dem Film 0,5 s (vorher 0,2), Säen 2,1 s (Staub, Heinz kommt), Unkraut 0,5 s, Wald 0,2 s, Brett 1,7 s, Auftrag 1,7 s (vorher 0,5, Staub und Heinz kommt), Steine 0,2 s, Brunnen 0,2 s, Kalle 1,8 bis 2,5 s (man sieht ihn kommen), bleiben 0,2 s. Kein leeres Stehen gefunden.
+- Nicht geprüft: Ende des Films abend (ab Bild 10), hochkant außer dem Steine-Gespräch, das Warten direkt nach dem fertigen Brunnen, echtes Handy.
+- Gelernt: Wird eine Figur an einen neuen Platz gestellt, danach dort die längste Blase quer ansehen, ob das Gesicht des Sprechers frei bleibt.
+### Danach von Bastian (offen)
+
+## Nachschau Einführung für 109 · Kopie s26 (108 11e4a8e3b2) · 29.12.2026, 14:34 bis 14:42 UTC
+Neu von Bastian, wörtlich: „Bei der szene wo heinz uns das erste mal sieht bugt er so hoch kannst du dir das auch mal ansehen“
+übersehen. Den Film hatte ich in s24 angesehen, aber nur Gesicht und Text, und die 5. Szene fehlte. 7 cm sieht man in Bildern alle halbe Sekunde kaum. Treffer: 0 von 1
+Nachgemessen in s26: Heinz’ Höhe bei jedem gezeichneten Bild im ganzen Film gleich 0, kein Hüpfer, danach im Gespräch ebenso ruhig (im Bild).
+Urteil: noch nicht. Gut: Film heinz, Scheune (nageln vorn an der Wand, alle ganz im Bild), Wartezeit am 2. März, wald ganz.
+Meine Funde mit Vorhersage: 1. Garben liegen weiter über Mikas und Heinz’ Text, das Gespräch kommt schon 0,8 s nach der Ernte statt 1,9 s; ebenso Taler (A, 65 %) 2. Am 2. März verdeckt Heinz’ eigene Blase ihn etwa 1 s ganz, er redet im Laufen (A, 55 %) 3. Brunnen: Kalles Blase verdeckt Mika und Heinz, dann steht Mika hinter Benno und dem toten Baum (A, 55 %)
+Gelernt: Bei jeder Figur die Füße mitmessen, Bild für Bild, nicht nur Gesicht und Hände ansehen. Und eine angekündigte Pause immer mit der Uhr nachmessen: Hier war sie im Spiel nicht angekommen.
+### Danach von Bastian
+(offen)
+
+## Abnahme Einführung für Version 109 · Kopie s24 (108 3f58ffbe75) · 29.12.2026, 14:09 bis 14:27 UTC
+Bastian heute, wörtlich:
+a) „So richtig gut sehen die Holzstellen auch immernoch nicht aus, das kannst du besser“
+b) „Sie sollten aber auch am gebäude arbeiten, das kann ja eine der Animationen sein“ und „Bei kurzen bauten wie bei dem Wiederaufbau der Scheune sieht man das nicht“
+c) „Der erste Abend 0:42, Heinz: ‚So, viele Hände, schnelles Ende! …‘ → Irgendwie geht der Satz länger als die Szene...“
+d) „Ist die Feuerstelle einfach über Nacht despawned?“
+e) „Die kleinen Steine sind teilweise so versteckt unter andderen Hindernissen dass man sie gar nicht mehr sieht“
+f) „Der Bart von Kalle ist aus manchen Blickwinkeln nicht an seinem Gesicht, da ist eine Lücke zwischen“
+g) „kein bock mehr darauf … streng dich an und lass jarvis sie abnehmen“
+getroffen: keiner ganz · halb: f (ich hatte zweimal Bart und Haar bei Kalle von der Seite, 25 % und 20 %, aber am Ohr und nur als Kleinigkeit) · übersehen: a bis e
+Treffer: 0 ganz, 1 halb von 6
+Warum: a) Nur geprüft, ob das Hacken stimmt, nicht, ob der Ort schön ist, bevor man hackt. b) Werkplatz auf langen Bauten geprüft, nie auf der kurzen Scheune in der Einführung. c) Sätze gelesen, aber nie mit der Szenenlänge verglichen. d) Abend und Morgen einzeln angesehen. e) Der Pfeil zeigte auf den Stein, darum habe ich nicht gefragt, ob man ihn ohne Pfeil sieht. f) Figuren nur von vorn und von der Seite, nie rundherum und von unten.
+Geprüft: ganze Einführung in zehn Abschnitten, alle halbe Sekunde ein Bild, Stehzeiten durchgehend. Filme heinz, bau, wald, abend, glocke. Kalles Kopf aus 16 Richtungen (fünf davon verdeckt), alle neun kleinen Steine einzeln, die Holzstellen vor und während des Hackens.
+Urteil: noch nicht.
+Meine Funde mit Vorhersage: 1. Nach der ersten Ernte fliegen Garben über Mikas Text, von Heinz sieht man nur die Mütze, seine Blase verdeckt Mika (A, 70 %) 2. Scheunenbau: Köpfe von Heinz und Mika unten abgeschnitten, Kalle und Benno nageln an einer Latte, die frei neben dem Gerüst steht (A, 65 %) 3. Steine am 2. März: 3,2 s Stehen (A, 60 %) 4. Mika steht noch vor der Schwelle, wenn „Gute Nacht“ kommt (B, 40 %) 5. Taler fliegen über Heinz’ Satz (B, 35 %) 6. Uhr am Bau verschwindet bei 5 s (C, 20 %)
+Nicht geprüft: Ton, echtes Gerät, echte Bildrate, Afro und andere Figuren, Brunnen beim Umsehen, je eine Szene in den Filmen heinz (5.) und wald (6.)
+Falle: Der Film „bau“ aus dem Testmodus zeigte hinter „wie neu“ eine Ruine. Im echten Spiel stimmt es. Filme immer aus dem Spielstand davor ansehen, nicht nur einzeln.
+Gelernt: Wer Wartezeit wegnimmt, holt neue Fehler: Der Text kommt jetzt, bevor die Garben weg sind und die Kamera da ist. Nach jeder Beschleunigung das erste Bild jedes Gesprächs groß ansehen: Sieht man beide Gesichter, und liegt nichts über dem Text?
+### Danach von Bastian
+(offen)
+
+## Nachtrag Einführung · Fassung (108) · 29.12.2026, 14:30 Uhr
+Zwei neue Kommentare von Bastian, wörtlich:
+1. „Wenn der Charakter zum Haus geht steht er da 3 sekunden vor und macht nichts bei vielen gebäuden so wo er hinläuft“
+2. „Wenn man ins geisterholz geht sollte sofort die cutszene kommen bevor man dort spawnt“
+übersehen: beide. Beides war in jeder meiner Runden mit der Einführung zu sehen, keins stand in einem Fund von mir.
+Warum übersehen: 1. Mein Skript wartet selbst, bis Text da ist, und tippt dann weiter. Das Warten sah für mich aus wie Ladezeit des Werkzeugs, nicht wie Spiel. Ich hatte ein Bild je Schritt, und auf einem Standbild sieht „steht herum“ genauso aus wie „ist gerade angekommen“. Die Regel „Wo passiert länger als 2 Sekunden nichts“ hatte ich, aber nur für Filme und Bauzeiten angewendet. 2. Ankunft und Film habe ich einzeln angesehen und beide für gut befunden. Dass erst der Wald kommt und dann der Film, stand in meinen Bildern, ich hielt es für den normalen Ablauf. Die Regel „Jede Naht ansehen“ hatte ich nur auf Sprünge von Figuren angewendet, nicht auf die Reihenfolge.
+Künftige Frage: „Was tut die Figur in jeder Sekunde nach dem Ankommen, und was sehe ich in der Sekunde vor jedem Film und jedem Gespräch, das ich gar nicht sehen müsste?“
+Gemessen (alle Bilder mitgeschrieben, Zeit vom Ankommen bis zum ersten Satz), alter Stand: Kotten, Beet und Scheune beim Umsehen je 2,1 s · Heinz nach seinem Film 2,4 s · Feld nach dem Hämmern 3,2 s · vor dem Geisterholz 2,9 s · Scheune mit Holz 4,2 s · Steine am 2. März 3,5 s · Kalle am Brunnen 3,6 s · Brunnen fertig 5,1 s. Geisterholz: 0,9 bis 1,2 s Wald bis zum Abblenden begann beziehungsweise bis es schwarz war.
+Während der Messung wurde das Spiel um 13:45 UTC neu gebaut. Danach: Umsehen unter 0,1 s, Geisterholz schwarz, bevor der Wald zu sehen ist. Die übrigen Wartezeiten, die ich nachgemessen habe, sind unverändert.
+Ursache, soweit ich sie sehe: Das Gespräch beginnt erst, wenn der Nachbar am Platz steht, und er läuft oft erst los, wenn die Figur schon da ist.
+Fehler dabei: Den Neubau habe ich erst nach mehreren Läufen bemerkt. Vor und nach jedem Lauf `docs/version.txt` lesen.
+Vorsicht mit Bildern: Die Wolken laufen in meinem Werkzeug schneller als das Spiel. Ob sie den Ort im richtigen Moment verdecken, zeigt nur ein echtes Gerät.
+Treffer: 0 von 2
+Gelernt: Eine Regel, die ich nur an einer Stelle anwende, hilft nicht. Stehzeiten für die ganze Strecke messen, alles über 1 s aufschreiben, auch wenn es gewollt aussieht.
+
 ## Runde 22 · Fassung (105), Schritt 5 aus A118 und Nachschau, Kopie s14 · 28.12.2026
 Vorher geschrieben, 15:10 UTC, noch kein Bild gesehen. Was Bastian wohl sagt: 1. Rosinen: Die Harke geht durch Trauben oder Hände, sieht noch nach Bug aus (55 %) 2. Beim Stampfen stecken Füße oder Wannenrand ineinander, der Hüpfer hinein sieht komisch aus (50 %) 3. Beim Übergang springt etwas oder taucht einfach auf, etwa die Flasche neben dem Eimer (50 %) 4. Während das Haus allein arbeitet, bewegt sich zu wenig (35 %) 5. Ententeich gefällt als Ruine, das Gerüst sieht verloren aus (35 %) 6. Hände greifen beim Flechten neben den Korb (40 %) 7. Weinstock im Winter zu kahl oder unklar, warum nichts wächst (25 %)
 Geprüft: Korbhaus und Kelterei Stufe 1 bis 3 in Sommer, Herbst (gedreht) und Winter, alle sechs Rezepte mit Abholen in dichten Bildern, Abbrechen, Karte während der Arbeit, Neuladen beim Arbeiten, Ausbau mit Ware darin. Ententeich als Ruine, Gerüst, Stufe 1 bis 3 in vier Jahreszeiten, alle vier Arbeiten. Weinstock Reife, Ernte, Winter. Nachschau Angeln, Wege, Brett, Hofküche und Molkerei.

@@ -830,7 +830,7 @@ const STORY=(()=>{
     H('Und et gibt noch wat zu tun: der Brunnen. Ohne Wasser läuft aufm Hof gar nix.'),
     D('Der ist aber ganz eingestürzt …','ernst'),
     H('Dann bauen wir ihn wieder auf, bevor dein Bus kommt! Dafür brauchen wir Steine. Die dicken Brocken bleiben liegen, dafür brauchst du später ’ne Spitzhacke.'),
-    H('Aber die kleinen, die hier überall rumliegen, sammelst du einfach im Eimer. Fünf Stück reichen. Ich mach solang den Brunnenrand frei.','froh')],
+    H('Aber die kleinen, die hier überall rumliegen, sammelst du einfach im Eimer. Fünf Stück reichen. Ich räum solang dat Dreibein weg und mach den Brunnenrand frei.','froh')],
    ziel:{hab:{stein:5}},darf:['kiesel'],pfeil:'kiesel',aufgabe:'Sammle fünf kleine Steine',hilfe:'Tipp einen kleinen Stein an und dann auf die Hand darüber.'},
   // spaet = Kalle und Benno kommen erst dazu, wenn Heinz sie gerufen hat
   {id:'brunnen',uhr:8,hin:'brunnen',spaet:1,lines:[
