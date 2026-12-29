@@ -302,6 +302,13 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - 15 Heinz bleibt stehen, bis das Bild schwarz ist. 16 Klöppel hängt frei in der Glocke, Kamera zeigt beide Gesichter ohne Pfosten davor
     - Von Jarvis beim Prüfen gefunden und behoben: Stange ging beim Löschen durch die Hand; Kalle und Benno liefen ineinander und durch dich hindurch; nach dem Löschen kurz noch einmal Abendrot; Heinz stellte sich vor der Brunnenreparatur mitten in Kalle. Dazu bleibst du nach dem Film da stehen, wo du gelöscht hast
     - In (99) nachgeholt: Kalles Bart reicht bis an die Haare, Männer mit Mütze haben hinten einen Haarkranz, die Glocke ist frei zu sehen, „übernehmen den Bau“ statt „sind unterwegs“. **Bleibt:** Schlammhaufen dicht an der Wäscheleine. Verschieben würfelt alle Bäume und Steine am Hof neu, das würde die abgenommene Einführung verändern
+- [ ] A120. **Erste Antworten auf den Bericht `2026-12-28-b` (Bastian, 29.12., 14:53 Uhr). Der Bericht ist noch nicht fertig beantwortet, die Seite bleibt bis dahin in Ruhe. Vor dem Bauen lernt Jarvis daraus.**
+    - Berichtsseite: „Bilder reinkopieren können wäre super“, „Es sollten auch die Sekunden da stehen“ (Bild angehängt, beim Bearbeiten ansehen)
+    - Werkplatz, Balken neben dem Gebäude: Gut so, „Sie sollten aber auch am gebäude arbeiten, das kann ja eine der Animationen sein“ (in (109) gebaut, Urteil offen)
+    - Drei Balken fertig: Bitte ändern, „Bei kurzen bauten wie bei dem Wiederaufbau der Scheune sieht man das nicht“ (in (109) gebaut, Urteil offen)
+    - Antippen, Platz und Laterne, Benno allein an der zweiten Stelle: Gut so
+    - Eigener Film je Gebäude: „Nein die Gebäude haben ja auch unterschiedlich lange Bauzeiten, ausserdem gibt es ja auch upgrades“
+    - Kalle und Benno insgesamt: Verschieben, „Noch nicht komplett zufrieden, sie sollten schon am normalen Gebäude arbeite, wie sieht die Animation später aus wenn sie alleine arbeiten“ (offen: Bilder von einem allein am Gebäude zeigen)
 - [ ] A119. **Einführung, letzte Runde (Bastian, 29.12., für (109)). Danach „passt es fürs erste“, Bastian schaut sie nicht noch einmal an, Jarvis nimmt sie ab.** Alle Punkte wörtlich:
     1. „Wenn der Charakter zum Haus geht steht er da 3 sekunden vor und macht nichts / bei vielen gebäuden so wo er hinläuft“
     2. „Wenn man ins geisterholz geht sollte sofort die cutszene kommen bevor man dort spawnt“
