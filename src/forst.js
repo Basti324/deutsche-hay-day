@@ -188,9 +188,9 @@ const FORST=(()=>{
   K.jahr(D,b=>{const w=K.SEA==='winter';stumpf(b,o.x+.02,o.z-.12,.23,.3,nr);for(let i=0;i<6;i++){const a=i*1.05+nr;moos(b,o.x+Math.cos(a)*.62,.015,o.z+Math.sin(a)*.5,.36,i+nr)}streu(b,o.x,o.z+.1,1.35,w?10:22,nr*7);if(!w)schwaemmchen(b,o.x+.24,.02,o.z-.36,5,.13,nr);
    const f=K.tuff('farn',nr);for(const[u,v,s]of[[-.95,-.75,1.05],[.9,-.85,.9]])setz(b,f,o.x+u,o.z+v,u+nr,s);f.dispose();zapfen(b,o.x+1.05,o.z+.5,1);zapfen(b,o.x-1.1,o.z+.25,2.4)});
   K.erdeWeich(D,o.x,o.z,2,.7);K.blockC(D,o.x,o.z,.75)}
-/* Holzplatz (Bastian, 29.12.2026: „So richtig gut sehen die Holzstellen auch immernoch nicht aus, das kannst du besser“), erst Probe, Testhof und Einführung:
+/* Holzplatz (Bastian, 29.12.2026: „So richtig gut sehen die Holzstellen auch immernoch nicht aus, das kannst du besser“; am selben Tag abgenommen, seitdem in allen Versionen):
     Ein vom Sturm umgeworfener Baum mit Wurzelteller. Davon sind vier Stücke abgesägt, jedes liegt anders, eins steht schon aufrecht. Daneben der Holzstoß aus gespaltenen Scheiten zwischen vier Pfählen */
- const HNEU=()=>GAME.admin||GAME.probe,HL=.6,HR=.42;
+ const HL=.6,HR=.42;
  // Wo die vier Stücke liegen: [x (zum Holzstoß hin), y, z, Drehung, aufrecht, Dicke]. Nummer 0 wird zuerst gehackt. Zwei stehen schon aufrecht, eins zeigt den Schnitt nach vorn, eins liegt noch dort, wo es vom Stamm abgesägt wurde
  const HP=[[.2,.4,.86,-1.02,0,.95],[1.02,HL/2,.66,.4,1,.97],[.7,HL/2,-.28,1.3,1,1.04],[-.16,.425,-.13,.42,0,1.02]];
  /* Rinde aus echten Platten mit Furchen und Querrissen, jede Fläche hat genau eine Farbe: So bleibt sie auch von ganz nah scharf (Bastian, 29.12.2026: „der sieht so scheiße aus was war denn da los“).
@@ -269,9 +269,7 @@ const FORST=(()=>{
  const scheitNeu=b=>scheit(b,.6,.33,.78,1,1);
  // Ort und Lage eines Stücks: [x,y,z,rx,ry,rz,Größe]
  const hort=(o,s,i)=>{const p=HP[i];return[o.x-s*.35+s*p[0],p[1],o.z+p[2],0,s>0?-p[3]:PI+p[3],p[4]?PI/2:0,p[5]]};
- function holzStelle(o){const s=seite(o);if(HNEU()){K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.dirtC.push({x:o.x-s*3.1,z:o.z-.6,r:1.5,amt:1});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});K.jahr(D,b=>holzNeu(b,o,s));return}K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});
-  K.jahr(D,b=>{for(const u of[-1.25,.75])b.cylC(.1,.12,1.25,C.wd2,o.x-s*.35+u,.09,o.z,PI/2,0,0,8,RINDE);const x=o.x+s*2;for(const q of[-1,1]){b.cyl(.055,.07,.95,C.wd2,x+q*.64,0,o.z-.38,7,RINDE)}for(const q of[-1,1])b.boxC(1.25,.08,.09,C.wd2,x,.05,o.z+q*.24,0,0,0,RINDE);
-   K.seed(o.x);for(let i=0;i<16;i++)b.boxC(.13,.025,.08,C.wd,o.x+(K.rnd()-.5)*3.4,.015,o.z+.75+K.rnd()*.8,0,K.rnd()*3,0,[1.15,1,.76]);moos(b,o.x-s*2,.02,o.z-.5,.4,o.z|0);streu(b,o.x,o.z+.6,2,8,o.x)})}
+ function holzStelle(o){const s=seite(o);K.blockR(D,o.x,o.z,o.w+.5,o.d);D.dirtC.push({x:o.x,z:o.z+.3,r:3,amt:.65});D.dirtC.push({x:o.x-s*3.1,z:o.z-.6,r:1.5,amt:1});D.aoR.push({x:o.x,z:o.z,w:o.w,d:o.d,amt:.4});K.jahr(D,b=>holzNeu(b,o,s))}
  // Brombeerhecke: lange, bogige Ranken in allen Höhen, dreiteilige gezähnte Blätter, Beeren in Trauben an den Ranken
  function beerenStelle(o){K.seed(o.x*3+o.z);const RK=[];for(let i=0;i<17;i++){const a=i*2.39996+.2,q=i%3,l=q===0?1.62:q===1?1.28:.85,h=q===0?.95+K.rnd()*.3:q===1?1.35+K.rnd()*.3:1.6+K.rnd()*.25,x0=(K.rnd()-.5)*1.3,z0=(K.rnd()-.5)*.5,c=Math.cos(a)*1.3*l,n=Math.sin(a)*.92*l,b=(K.rnd()-.5)*.7,P=[[o.x+x0,.05,o.z+z0],[o.x+x0*.8+c*.32,h*.78,o.z+z0+n*.32],[o.x+c*.72+b*.3,h,o.z+n*.72-b*.2],[o.x+c*.98+b*.6,h*.72,o.z+n-b*.3],[o.x+c*1.12+b*.8,h*(q===0?.2:.42),o.z+n*1.14-b*.4]];RK.push({a,P,cv:new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p)))})}
   const F=D.fruit[o.id];if(F&&!F.rk){F.rk=1;RK.forEach((r,i)=>{if(Math.sin(r.a)<-.35)return;const p=r.cv.getPoint(.62+.1*(i%3));for(let k=0;k<2+(i%2);k++){const w=k*2.1+i;F.pts.push([p.x+Math.cos(w)*.085,p.y-.1-.05*k,p.z+Math.sin(w)*.085+.04])}})}
@@ -283,8 +281,7 @@ const FORST=(()=>{
  // Teile, die sich ändern, als Instanzen
  function buildDyn(){const M=K.W.mats,mk=(n,f,cap,m=M.world)=>{const b=new K.Bd();f(b);const d=K.dyn(n,K.mitAG(b.geo()),m,cap,'wald');d.m.castShadow=true};
   mk('wpS',b=>steinpilz(b,0,0,1.12,1),8);mk('wpP',b=>{pfifferling(b,0,0,1.2,1);pfifferling(b,.17,.09,.85,3);pfifferling(b,-.1,.17,.7,5)},8);mk('wpM',b=>steinpilz(b,0,0,1.1,2,PF.ma,.72),8);mk('wpR',b=>parasol(b,0,0,1.15,1),8);mk('wpZ',b=>parasol(b,0,0,1.05,2,1),8);
-  if(HNEU()){mk('wRund',rundNeu,24);mk('wScheit',scheitNeu,120,M.base);mk('wKlotz',b=>stammHolz(b,KLH,X=>.42+.07*sst(.05,-KLH/2,X),5.7,[0,1],19).fertig(b),4,M.base);/* ohne Schnee: frisch gespalten */}else{mk('wRund',b=>{b.cylC(.42,.42,.74,C.wd2,0,0,0,0,0,PI/2,14,RINDE);schnitt(b,.41,.374,0,0,0,0,-PI/2);schnitt(b,.41,-.374,0,0,0,0,PI/2)},24);
-  mk('wScheit',b=>{const g=new THREE.CylinderGeometry(.3,.3,.74,7,1,false,-.75,1.5);g.rotateZ(PI/2);form(b,g,(X,Y,Z,nx,ny,nz)=>Math.abs(nx)>.8?ringe(.3)(Y,0,Z):RINDE.map((v,i)=>v*lin('#6e4528')[i]),0,-.15,0,-PI/2);const w=(a)=>{const h=new THREE.PlaneGeometry(.74,.3);form(b,h,(X,Y)=>mal3(lin('#ddb078'),.9+.12*Math.sin(Y*60+X*4)),0,-.15+Math.cos(a)*.15,Math.sin(a)*.15,-PI/2+(PI/2-a)*(1)+(a>0?0:PI),0,0)};w(.75);w(-.75)},120)}
+  mk('wRund',rundNeu,24);mk('wScheit',scheitNeu,120,M.base);mk('wKlotz',b=>stammHolz(b,KLH,X=>.42+.07*sst(.05,-KLH/2,X),5.7,[0,1],19).fertig(b),4,M.base);/* ohne Schnee: frisch gespalten */
   mk('wAst',b=>{K.ast(b,[[-.95,.1,0],[-.2,.16,.1],[.9,.09,-.05]],.075,.035,C.wd2,RINDE,7);K.ast(b,[[.1,.15,.08],[.4,.24,.4],[.75,.2,.62]],.04,.015,C.wd2,RINDE,5);K.ast(b,[[-.35,.14,.05],[-.1,.26,-.3],[.15,.2,-.55]],.035,.012,C.wd2,RINDE,5)},16);
   const b=new K.Bd(false);for(let j=0;j<3;j++)for(let i=0;i<(j===1?6:4);i++){const a=i*TAU/(j===1?6:4)+j*.5,q=j===1?.05:.03;b.orb(.036,C.wh,Math.cos(a)*q,(j-1)*.043,Math.sin(a)*q,1,1,1,[.72,1.05,1.5][j],7);if(j>0)b.orb(.011,C.wh,Math.cos(a)*q*1.35,(j-1)*.043+.027,Math.sin(a)*q*1.35+.006,1,1,1,5,5)}K.dyn('wBeere',b.geo(),M.base,130,'wald',true)}
  // Korb der Figur in der Welt
@@ -302,7 +299,7 @@ const FORST=(()=>{
  const erst=(A,i,f)=>{if(!A.da[i]){A.da[i]=1;f()}},laut=n=>{if(typeof LIFE!=='undefined')LIFE.play(n)};
  // Kleiner Haufen neben dem Hackklotz: unten fünf mit dem Rücken nach unten, die hellen Spaltflächen oben, darauf drei quer. Werte: x, y, z, Neigung um die Achse, Drehung
  const HAUF=[[-.72,.15,.1,PI,1.38],[-.24,.15,-.05,PI,1.68],[.25,.15,.06,PI,1.5],[.73,.15,-.04,PI,1.76],[-.3,.19,.72,PI,.22],[.42,.19,.7,PI,-.3],[-.02,.44,.02,PI*1.02,.12],[.06,.17,1.16,PI*.97,.55]];
- const hauf=(x,z,i)=>{if(HNEU()){const p=HAUF[i];return[x+p[0],p[1],z+p[2],p[3],p[4]]}const o=i>4,n=o?i-5:i;return[x+(o?(n-1)*.27+.03:(n-2)*.27),.09+(o?.2:0),z+((i*7)%5-2)*.035,i%2?PI:0,PI/2+((i*5)%7-3)*.07]};
+ const hauf=(x,z,i)=>{const p=HAUF[i];return[x+p[0],p[1],z+p[2],p[3],p[4]]};
  // Zeichnet den Stand einer Sammelstelle; true = erledigt, world.js zeichnet nichts eigenes
  function zeig(o,v){if(o.area!=='wald')return false;
   if(o.type==='pilze'){if(v.locked)return true;const a=v.ready?1:cl(v.amount??0,0,1),P=PLAETZE[o.id],L=lauf(o),so=SORTE[o.id]||'wpS';
@@ -312,15 +309,13 @@ const FORST=(()=>{
     K.stell(n,x,y,z,rx,ry,rz,s*g,s*g*sy,s*g)});if(L)CHARS.korbFuell('pilz',da/NP);return true}
   if(o.type==='holz'){const s=seite(o),L=lauf(o),a=v.ready?1:cl(v.amount??0,0,1),X=o.x-s*.35,neuR=(o.fL||(o.fL={r:null,t:0}));
    if(neuR.r===false&&v.ready){neuR.t=performance.now();CHARS.staub(X,o.z,1.2,10,'laub',.4);K.wach(700)}neuR.r=!!v.ready;const pop=neuR.t?feder((performance.now()-neuR.t)/650):1;
-   const bank=(i,f=1)=>{const r=Math.floor(i/4);return[o.x+s*2+(i%4-1.5)*.29,.23+r*.255,o.z-.04+(r%2)*.03,i%2?PI:0,PI/2+.06*Math.sin(i*3)]},leg=(n)=>{for(let i=0;i<n;i++){const p=bank(i);K.stell('wScheit',p[0],p[1]+(i%2?-.02:.03),p[2],0,p[4],p[3],1,1,1)}};
-   if(v.locked){if(!HNEU())leg(5);return true}
-   if(L){const[A,t]=L;let da=0;let h=CHARS.haltung();if(HNEU()){/* der Platz gilt vom ersten Augenblick bis zum letzten Scheit */if(!A.platz&&CHARS.hieb()!=null)A.platz={x:h.x,z:h.z,yaw:CHARS.blick()};h=A.platz||h}const bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575,ziel=(i,k)=>hauf(bx+Math.sin(h.yaw)*.3,bz+1.0,i*2+k),fort=sst(A.sek-.02,A.sek+.42,t);if(HNEU()){const g=sst(0,.16,t)*(1-sst(A.sek+.15,A.sek+.42,t));if(g>.02)K.stell('wKlotz',bx,KLH/2*g,bz,0,h.yaw+.6,PI/2,g,g,g)}   // Die Scheite fallen auf einen kleinen Haufen neben dem Hackklotz. Ist der letzte Schlag getan, springen sie von dort in die Leiste (Bastian, 28.12.2026: „wo die item dann so hinfliegen wie in die XP Leiste“)
-    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,rx=X+s*(-1.13+.755*i)*-1,vor=.62,R=HNEU()?hort(o,s,i):[rx,.6,o.z,0,0,0,1];if(t<th-vor){K.stell('wRund',R[0],R[1],R[2],R[3],R[4],R[5],R[6],R[6],R[6]);continue}
+   if(v.locked)return true;
+   if(L){const[A,t]=L;let da=0;let h=CHARS.haltung();{/* der Platz gilt vom ersten Augenblick bis zum letzten Scheit */if(!A.platz&&CHARS.hieb()!=null)A.platz={x:h.x,z:h.z,yaw:CHARS.blick()};h=A.platz||h}const bx=h.x+Math.sin(h.yaw)*1.575,bz=h.z+Math.cos(h.yaw)*1.575,ziel=(i,k)=>hauf(bx+Math.sin(h.yaw)*.3,bz+1.0,i*2+k),fort=sst(A.sek-.02,A.sek+.42,t);{const g=sst(0,.16,t)*(1-sst(A.sek+.15,A.sek+.42,t));if(g>.02)K.stell('wKlotz',bx,KLH/2*g,bz,0,h.yaw+.6,PI/2,g,g,g)}   // Die Scheite fallen auf einen kleinen Haufen neben dem Hackklotz. Ist der letzte Schlag getan, springen sie von dort in die Leiste (Bastian, 28.12.2026: „wo die item dann so hinfliegen wie in die XP Leiste“)
+    for(let i=0;i<NH;i++){const th=(i+.74)/1.15,vor=.62,R=hort(o,s,i);if(t<th-vor){K.stell('wRund',R[0],R[1],R[2],R[3],R[4],R[5],R[6],R[6],R[6]);continue}
      if(t<th){const w=sst(0,1,(t-th+vor)/(vor-.27)),y=mix(R[1],1.0,w)+Math.sin(w*PI)*.5,g=mix(R[6],.78,w);K.stell('wRund',mix(R[0],bx,w),y,mix(R[2],bz,w),0,mix(R[4],h.yaw,w),mix(R[5],PI/2,w),g,g,g);continue}
      erst(A,i,()=>{laut('axt');CHARS.staub(bx,bz,.35,9,'holz',1)});for(let k=0;k<2;k++){const u=(t-th-.05*k)/.62,p=ziel(i,k);if(u>=1){da++;const f=1-fort;if(f>.03)K.stell('wScheit',p[0],p[1]+fort*.9,p[2],0,p[4],p[3],f,f,f);continue}const e=sst(0,1,u),q=k?1:-1,g=1;K.stell('wScheit',mix(bx+q*.12*Math.cos(h.yaw),p[0],e),mix(1,p[1],e)+Math.sin(Math.max(0,u)*PI)*.85,mix(bz-q*.12*Math.sin(h.yaw),p[2],e),u*6.28*(1-e*.0),mix(h.yaw,p[4],e),mix(PI/2,p[3],e),g,g,g)}}
-    if(!HNEU())leg(8);return true}
-   if(!HNEU())leg(8);
-   if(v.ready)for(let i=0;i<NH;i++){const R=HNEU()?hort(o,s,i):[X+s*(1.13-.755*i),.6,o.z,0,0,0,1],g=R[6]*pop;K.stell('wRund',R[0],R[1]*pop,R[2],R[3],R[4],R[5],g,g,g)}
+    return true}
+   if(v.ready)for(let i=0;i<NH;i++){const R=hort(o,s,i),g=R[6]*pop;K.stell('wRund',R[0],R[1]*pop,R[2],R[3],R[4],R[5],g,g,g)}
    else for(let i=0;i<3;i++){const w=feder(cl((a-.2-i*.24)/.12,0,1));if(w>.02)K.stell('wAst',X+(i-1)*.45,.1*i+.12,o.z+(i-1)*.12,0,i*2.4+.3,.05*(i-1),w*1.05,w*1.05,w*1.05)}
    return true}
   if(o.type==='beeren'){obst(o,v,D.fruit[o.id],'wBeere');return true}

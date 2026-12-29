@@ -391,7 +391,7 @@ const DATA=(()=>{
   {id:'stand',text:'Der Hofstand an der Straße ist umgekippt. Reparier ihn, dann kaufen Reisende deine Waren.'},
   {id:'ausbau',text:'Felder und Ställe kannst du ausbauen. Dann gibt’s mehr Ertrag. Schau mal auf die Sterne in der Karte.'}];
  const tipEnergy='Du bist ganz schön geschafft. Schlaf eine Nacht, dann ist deine Energie wieder voll. Ein neues Level gibt auch welche.';
- const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat am Hofstand oder bau die Scheune mit Holz aus.';
+ const tipFull='Deine Scheune ist fast voll! Liefer Aufträge, verkauf wat oder bau die Scheune mit Holz aus.';
 
  // Erfahrung fürs Aufräumen: kleine Sachen 1, große ein paar mehr
  // Was beim Wegräumen abfällt, was man beim Ernten findet und wie das Unkraut nachwächst (Vorschlag vom 23.12.2026)

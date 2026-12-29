@@ -94,6 +94,8 @@ const ZAHLEN=D=>{
  // ---------- Diamanten: Überspringen wird je Minute billiger, je länger es dauert ----------
  D.gemZeit=s=>s<=30?1:Math.max(1,Math.round(Math.pow(s/60,.75)));
 };
+// Welches Gebäck ab welcher Backhaus-Stufe geht (Testhof und Probe, Bastian 29.12.2026: auf Stufe 1 darf nicht alles frei sein)
+const BACKSTUFEN=D=>{const S={brot:1,butterkuchen:2,apfelkuchen:3};for(const k in S)D.recipes[k].st=S[k]};
 const PROBE=D=>{
  const min=60,std=3600;
 ['Neu: Butterkuchen, 10 % schneller','Neu: Apfelkuchen, 20 % schneller','Neu: Nuss-Stuten, +1 Stück je Backgang','40 % schneller'].forEach((e,i)=>{D.types.ofen.up[i].eff=e});
@@ -129,7 +131,7 @@ const PROBE=D=>{
  D.stiefel=.04;   // ab und zu hängt ein alter Gummistiefel am Haken
  const R=(k,name,lv,zu,zeit,energy,xp,busy,ready)=>{D.recipes[k]={item:k,name,lv,in:zu,out:1,time:zeit,energy,xp,busy,ready}};
  // Gebäck hängt an der Stufe des Backhauses (st). Alles aus Pfanne, Topf und Rauch hängt nur am Level und zieht später in die Sommerküche um
- Object.assign(D.recipes.brot,{st:1});Object.assign(D.recipes.butterkuchen,{lv:6,st:2});Object.assign(D.recipes.apfelkuchen,{lv:9,st:3});
+ D.recipes.butterkuchen.lv=6;D.recipes.apfelkuchen.lv=9;BACKSTUFEN(D);
  R('marmelade','Brombeermarmelade',6,{brombeeren:4},5*min,1,9,'Die Marmelade köchelt','Die Marmelade ist fertig – im ganzen Hof riecht es nach Sommer!');
  R('pickert','Reibekuchen',9,{kartoffel:4,ei:1},5*min,1,10,'Die Reibekuchen brutzeln','Die Reibekuchen sind goldbraun!');
  R('raeucherfisch','Räucherforelle',10,{fisch:2,holz:1},10*min,1,14,'Die Forellen hängen im Rauch','Die Räucherforelle ist fertig!');

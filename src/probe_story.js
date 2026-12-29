@@ -10,7 +10,6 @@ const PROBE_STORY=ST=>{
  const ab=ST.scenes.findIndex(s=>s.id==='k6_ruecktritt'),bleibt=new Set(['k1_scheune','e_trueffel']);
  const ZAHL=['null','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
  const stumpf='hi:stumpf:12.8:9.0',alt=ST.scenes.filter((s,i)=>i>=ab||ST.anfangWeg.includes(s.id)||bleibt.has(s.id));
- Object.assign(ST.scenes.find(s=>s.id==='k1_scheune'),{taskWild:{text:'Erfülle zwei Aufträge am Brett',goal:{count:{auftrag:3}}},linesWild:[H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),H('Guck getz öfter mal aufs Brett. Zwei Zettel noch, dann hast du Taler für wat Größeres.')]});
  const N=(id,when,lines,o)=>({id,chapter:+id[1]<4?2:+id[1]<7?3:5,once:true,nurWild:true,when,lines,...(o||{})}),T=(text,goal)=>({text,goal});
  const neu=[
   // ---------- Level 2: Leben auf den Hof ----------

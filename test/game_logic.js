@@ -54,19 +54,14 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  ok(G.cap().max===50&&G.objects()===objs,'Scheunen-Ruine fasst 50; objects() stabil');
  ok(st.getItem('hof2-spielstand')===null,'Startdaten werden beim Laden NICHT gespeichert');
 
- console.log('\n2) Geschichte: erste Szenen');
- G.update(.6);let sc=(ev.scene||[])[0];ok(sc&&sc.id==='k1_ankunft'&&!sc.chapter&&sc.lines.length>=2,"'scene' k1_ankunft ohne Kapitel");
- ok(sc.lines.some(l=>l.who==='erzaehler'&&l.name==='')&&sc.lines.some(l=>l.who==='alfons'&&l.name==='Werner'),'Sprecher-Namen (Erzähler leer, Werner)');
- G.update(.6);ok((ev.scene||[]).length===1,'nie zwei Szenen zugleich (wartet auf sceneDone)');
- G.sceneDone('k1_ankunft');await sleep(5);G.update(.6);sc=ev.scene[ev.scene.length-1];ok(sc.id==='e_saeen'&&sc.task,'nächste Szene e_saeen mit Aufgabe: '+(sc.task&&sc.task.text));
- G.sceneDone('e_saeen');ok(G.story().task&&G.story().task.text===sc.task.text&&G.tip().task,'story().task und tip() zeigen die Aufgabe');
+ console.log('\n2) Geschichte: Anfang erzählt die Einführung (test/geschichte.js), hier gibt es noch keine Szene');
+ G.update(.6);let sc=(ev.scene||[])[0];ok(!sc,'keine Szene vor der ersten Lieferung');
 
  console.log('\n3) Säen und ernten');
  let cd=G.card('p1');ok(cd.crops&&cd.crops.find(c=>c.crop==='kartoffel').locked&&cd.actions.find(a=>a.key==='saeen:weizen').enabled&&cd.actions.find(a=>a.key==='saeen:weizen').get.weizen===4,'Karte: Sortenwahl, Kartoffel gesperrt, Weizen +4');
  let r=G.enqueue('p1','saeen:weizen');ok(r.ok,'Weizen säen');await drain(E);
  ok(E.CHARS.log.includes('do saeen')&&G.view('p1').state==='waechst'&&G.view('p1').crop==='weizen'&&S.coins===120&&S.energy===70,"avatarDo('saeen'), wächst, Saat gratis, keine Energie");
  ok(G.objects().find(o=>o.id==='p1').crop==='weizen','objects(): crop am selben Objekt');
- ok(G.story().task.done,'Aufgabe „Säe Weizen“ erledigt');
  ok(!G.enqueue('p2','saeen:mais',{silent:true}).ok,'Mais erst ab Level 3');S.lv=3;r=G.enqueue('p2','saeen:mais');await drain(E);S.lv=1;ok(S.coins===118,'Mais-Saat kostet 2 Taler');
  adv(E,61);ok(G.view('p1').state==='reif','nach 1 min reif');
  r=G.enqueue('p1','ernten');await drain(E);ok(G.inv().weizen===7&&S.energy===69&&G.view('p1').state==='leer'&&G.view('p1').crop===null,'geerntet: 3+4 Weizen, Feld wieder leer');
@@ -422,13 +417,13 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
      for(const k in s.inv)s.inv[k]=0;s.inv.apfel=5;let da=0;for(let i=0;i<400;i++){rs().g=[];if(R.gastNeu(0).w==='apfel')da++}ok(da>240,'drei von vier Radlern wollen etwas, das in der Scheune liegt ('+da+' von 400)');rs().g=[]}
     const Nr=boot(makeStore());Nr.RAST.start('normal');await Nr.GAME.init(null,'normal');ok(!Nr.GAME.objects().some(o=>o.type==='rastplatz'),'normales Spiel: kein Rastplatz')}
    // Hausrezept: drei Zutaten, Sterne, Heft, einmal wählen, Zettel, Wechsel mit Diamanten; nach dem Laden ist alles noch da
-   {const sr=makeStore(),Er=boot(sr);Er.REZEPT.start('admin');await Er.GAME.init(null,'admin');const G=Er.GAME,s=G.S,R=Er.REZEPT,S5=z=>R.sterne(z);
+   {const sr=makeStore(),Er=boot(sr);Er.REZEPT.start('admin');Er.MUEHLE.start('admin');await Er.GAME.init(null,'admin');const G=Er.GAME,s=G.S,R=Er.REZEPT,S5=z=>R.sterne(z);
     ok(S5(['gruenkohl','kirschen','fisch'])===1&&S5(['apfel','apfel','apfel'])===2&&S5(['apfel','kirschen','erdbeere'])===3&&S5(['apfel','haselnuss','kirschen'])===4&&S5(['kirschen','milch','haselnuss'])===5&&S5(['kartoffel','speck','zwiebel'])===5,'Sterne von eins bis fünf');
     ok(R.name(['apfel','haselnuss','kirschen'])==='Apfel-Nuss-Kuchen'&&/Matsch$/.test(R.name(['gruenkohl','kirschen','fisch'])),'Namen von allein: '+R.name(['kirschen','milch','haselnuss']));
-    s.coins=99999;const p=G.findSpot('ofen'),b=G.buy('ofen',p.x,p.z,p.rot||0);Er.CORE.offset+=9e6;G.update(.6);G.update(.6);const of=G.objects().find(o=>o.type==='ofen');ok(!!of&&of.state==='ok','Backhaus steht');const mal=()=>{while(Er.CORE.time().h<9||Er.CORE.time().h>=18)Er.CORE.offset+=6e5;R.takt();Er.CORE.offset+=4e4;R.takt()};mal();ok(!(s.hr&&s.hr.da),'Martina platzt nicht mitten in den Bau vom Backhaus');s.stats.backen=1;mal();ok(s.hr&&s.hr.da===1,'Martina bringt das Heft');
-    for(const k of['weizen','ei','apfel','haselnuss','kirschen','milch'])s.inv[k]=9;s.energy=70;ok(G.card(of.id).rezept&&!Er.DATA.recipes.versuch,'Karte: Rezeptheft, kein Probekuchen in der Liste');{const ha=G.objects().find(o=>o.type==='haus');if(ha)ok(ha.state!=='ok'||G.card(ha.id).kueche,'Kotten: In die Küche')}
+    s.coins=99999;const p=G.findSpot('ofen'),b=G.buy('ofen',p.x,p.z,p.rot||0);Er.CORE.offset+=9e6;G.update(.6);G.update(.6);const of=G.objects().find(o=>o.type==='ofen');ok(!!of&&of.state==='ok','Backhaus steht');const mal=()=>{while(Er.CORE.time().h<9||Er.CORE.time().h>=18)Er.CORE.offset+=6e5;R.takt();Er.CORE.offset+=4e4;R.takt()};mal();ok(!(s.hr&&s.hr.da),'Martina platzt nicht mitten in den Bau vom Backhaus');s.stats.backen=1;{const wm=G.objects().find(q=>q.id==='wassermuehle');s.obj.wassermuehle.st='ruine';wm.state='ruine'}mal();ok(!(s.hr&&s.hr.da),'ohne Mühle kein Mehl, also noch kein Heft');{const wm=G.objects().find(q=>q.id==='wassermuehle');s.obj.wassermuehle.st='ok';wm.state='ok'}mal();ok(s.hr&&s.hr.da===1,'Martina bringt das Heft');
+    for(const k of['mehl','weizen','ei','apfel','haselnuss','kirschen','milch'])s.inv[k]=9;s.energy=70;ok(G.card(of.id).rezept&&!Er.DATA.recipes.versuch,'Karte: Rezeptheft, kein Probekuchen in der Liste');{const ha=G.objects().find(o=>o.type==='haus');if(ha)ok(ha.state!=='ok'||G.card(ha.id).kueche,'Kotten: In die Küche')}
     const back=async z=>R.kueche.backen(z);
-    const r1=await back(['kirschen','milch','haselnuss']);ok(r1.ok&&r1.e.st===5&&s.hr.h.length===1&&s.hr.h[0].st===5&&s.energy===68,'erster Versuch steht im Heft, fünf Sterne '+(r1.msg||''));ok(s.inv.kirschen===8&&s.inv.weizen===7,'Zutaten sind verbraucht');
+    const r1=await back(['kirschen','milch','haselnuss']);ok(r1.ok&&r1.e.st===5&&s.hr.h.length===1&&s.hr.h[0].st===5&&s.energy===68,'erster Versuch steht im Heft, fünf Sterne '+(r1.msg||''));ok(s.inv.kirschen===8&&s.inv.mehl===8&&s.inv.ei===8&&s.inv.weizen===9,'Zutaten und ein Mehl und ein Ei für den Teig sind verbraucht');
     ok(!(await back(['milch','kirschen','haselnuss'])).ok&&s.hr.h.length===1,'dieselbe Mischung gibt es nur einmal');await back(['apfel','haselnuss','kirschen']);ok(s.hr.h.length===2,'zweiter Versuch');ok(!Er.DATA.recipes.hausrezept,'noch kein Hausrezept');ok(R._dbg.waehlen(0).ok&&Er.DATA.recipes.hausrezept&&Er.DATA.items.hausrezept.name===s.hr.h[0].n,'zum Hausrezept gemacht: '+Er.DATA.items.hausrezept.name+' '+Er.DATA.items.hausrezept.price);
     ok(G.enqueue(of.id,'backen:hausrezept',{silent:true}).ok,'Hausrezept lässt sich backen');await drain(Er);Er.CORE.offset+=2e6;G.update(.6);G.enqueue(of.id,'holen');await drain(Er);ok(s.inv.hausrezept>=1,'und liegt in der Scheune');
     s.gems=100;ok(!R._dbg.waehlen(1).ok,'Wechsel erst, wenn das alte verkauft ist');const n0=s.inv.hausrezept;s.inv.hausrezept=0;R.verkauft('hausrezept',31);ok(R.ruhm()===1,'nach dreißig Stück reden die Nachbarn');const g0=s.gems;ok(R._dbg.waehlen(1).ok&&g0-s.gems===30&&s.hr.w.n===0,'Wechsel kostet 30 Diamanten und fängt bei null an');

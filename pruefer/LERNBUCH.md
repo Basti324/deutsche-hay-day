@@ -14,6 +14,46 @@ Treffer: x von y
 Gelernt: …
 ```
 
+
+## Endstand (111) · Stand c111/s14 (111 75a1e64f37) · 29.12.2026, 20:20 bis 20:25 UTC
+Urteil: abgenommen für das, was ich angesehen habe. Das ist mein Urteil, abhaken darf nur Bastian. Bilder in c111/jarvis.
+- Brücke: aus Süden, Norden, Osten und über das Dorf alle drei frei im Bild, Sabine redet erst, wenn sie da ist (`m41.jpg`). Steg aus beiden Richtungen frei (`m42.jpg`).
+- Sekunden auf Feld, Baum, Hühnerhof (`zt_k_p4.jpg` bis `p6.jpg`). Backhaus im normalen Spiel mit „Kommt später dazu“ (`k1_p3_u.jpg`).
+- Kann: 3 bis 5 Sekunden Lauf und Kamerafahrt, bis an Brücke und Steg Text kommt (30 %). Die kleine Leiste über dem Backhaus zeigt „4 Min“, die Karte 3:20 min (`zt_k_p7.jpg`); so gewollt seit (97), „so dass es nicht nervt“, trotzdem Bastian fragen (30 %).
+Bilanz (111): 6 Muss-Funde in der ersten Runde, alle 6 nach zwei Nachbesserungen behoben; der an der Brücke brauchte beide. 1 Fund vor dem Bericht als falsch erkannt (Schilder über Bauten). Trefferquote gegen Bastian: noch offen, er hat (111) noch nicht gesehen.
+Nicht geprüft: Probe, iPad und echtes Handy mit s14, Hundehütte und Ladestelle als Gesprächsort, normales Spiel ab Level 6 der Reihe nach, Zählung der zwei Aufträge.
+Gelernt: 1. Laufrichtung gehört zum Prüfen: jede Gesprächsstelle aus zwei Richtungen und einmal auf dem echten Weg. 2. Bevor ich eine Anzeige als Fehler melde, nachlesen, ob Bastian sie so wollte. 3. Fund erst mit Bild, Code allein reicht nicht.
+### Danach von Bastian (offen)
+
+## Nachprüfung (111) · Stand c111/s12 (111 f1e3056d7b) · 29.12.2026, 20:07 bis 20:17 UTC
+Urteil: nicht abgenommen, ein Muss offen. Bilder in c111/jarvis.
+Offen: Gespräch nach der Brücke steckt weiter hinter dem Baum, wenn die Figur von Süden kommt (sie bleibt bei -19,8/4,7 stehen, `y3_027_text.jpg`, `y7_027_text.jpg`, `g6_16.jpg`, `g8_16.jpg`), fünfmal von fünf. Von Norden kommt sie bei -19,9/4,0 an und geht richtig über die Brücke (`g1_12.jpg`). Bei g6 bis g8 redet Sabine außerdem schon, während sie noch weit weg läuft (80 %).
+Behoben: Sekunden am Feld, Dorf-Aufgabe, Steg, Martina und Werner im Bild, Kalle und Benno im Bild, Benno am Hofstand, Satz zu den Hühnern.
+Kann: Beim ersten Satz stehen Martina oder Heinz manchmal noch vor oder hinter der Figur (`y3_066_text.jpg`, `y4_018_text.jpg`); drei Sekunden Kamerafahrt durch Bäume vor dem Text (`g1_01` bis `g1_05.jpg`); Ansage von Benno beginnt auch über einem offenen Fenster (`g2_12.jpg`).
+Nicht geprüft: Baum- und Tierkarte im Bild, Zählung der zwei Aufträge, Gespräche mit mehreren Leuten im Testhof (dort ist nur Heinz unterwegs), Probe.
+Gelernt: Eine Stelle, die von der Laufrichtung abhängt, aus mindestens zwei Richtungen prüfen. Der erste gute Durchlauf hätte mich hier fast getäuscht.
+### Danach von Bastian (offen)
+
+## Prüfung (111) · Stand c111/s9, Rest auf c111/s10 (111 433c2d9539) · 29.12.2026, 19:08 bis 19:54 UTC
+Urteil: nicht abgenommen. Bilder in c111/jarvis.
+Muss: 1. Karten von Feld, Baum und Tieren ohne Sekunden (`sch_p1_karte.jpg`, `ze1_k_p4` bis `p6.jpg`) (90 %). 2. Normales Spiel: Aufgabe „Besuche das Dorf“ auf Level 2, Dorf erst ab 3 (`s4_013_karte.jpg`) (80 %). 3. Gespräche an Brücke und Steg hinter einem Baum (`v1_016_text.jpg`, `v1_025_text.jpg`) (90 %). 4. Heinz nennt die Futtermühle auf Level 2, es gibt sie ab 4 (`s4.log`) (50 %). 5. Martina redet im Bäckerei-Gespräch außerhalb des Bildes (`u2_016`, `u4_016_text.jpg`) (70 %). 6. Benno allein am Hofstand: Fuß im Baumstamm, Hammer trifft nur Luft (`zm_1_04` bis `zm_1_09.jpg`) (60 %).
+Kann: Aufgabe „zwei Aufträge“ zählt bis 3; Tipp Hofstand, obwohl Ruine; rote Stelle beim Hühnerhof; Meldungen über Sprechblasen; Benno bei „Ich kann’t getz alleine“ nicht im Bild (`bn_t2.jpg`).
+Gut: Karten je Stufe im Testhof, Speck ohne Flackern, Küche und Martina auf Handy und iPad, Fischerhütte 1 bis 5, einmal angeln, Charaktererstellung, Bauplatz-Regel.
+Fast falsch gemeldet: „Schilder über Bauten ohne Sekunden“ hatte ich nur im Code gelesen, im Bild stehen sie mit Sekunden (`sch_hundehuette.jpg`).
+Nicht geprüft: Probe Karte Backhaus, Wartezeit am Auftragsbrett, normales Spiel ab Level 6 der Reihe nach, Neuöffnen mitten im Gespräch, Hofküche Ausbau 2 auf 3, echtes Handy.
+Gelernt: 1. Was ich nur im Code lese, ist kein Fund, erst das Bild. 2. Wenn zwei Leute getrennt arbeiten sollen, jeden an seinem Platz ansehen und schauen, was der Hammer trifft.
+### Danach von Bastian (offen)
+## Antworten auf den Bericht 2026-12-28-b, dazu (110) · 29.12.2026, 19:02 bis 19:27 Uhr (Bastian)
+Meine beiden letzten Abnahmen haben gehalten: Holzstellen aus (110) „Holz sieht gut aus … sonst passt es so für mich“, Einführung „Sonst passt die Einführung“. Beide erst nach mehreren Durchgängen, bei den Holzstellen war meine erste Abnahme falsch.
+Fehler, die er in dem Bericht gefunden hat:
+- halb: Martina, „trotzdem komisch animation und komisch kamerawinkel“. Ich hatte in Runde 21 nur „beißt ohne Gabel und Bissen“ (25 %), nichts zum Winkel
+- übersehen: „Es sollten auch die Sekunden da stehen“ (Hofmolkerei, „noch 4 min“). Ich habe die Anzeige oft im Bild gehabt und nie gefragt, ob sie reicht
+- übersehen: Backhaus Stufe 1 mit allen Rezepten. In Runde 20 habe ich die Karten nur an Hofküche und Molkerei je Stufe gelesen, obwohl er genau das einen Tag vorher gemeldet hatte
+- übersehen: „der Speck bugt aber noch rum und flackert“. In Runde 21 stand Küche mit Fleisch unter „nicht geprüft“, ich habe es danach nie nachgeholt
+- übersehen: Fischerhütte verdeckt etwas die Brücke, „recht eng am Fluss“. Ich habe die Hütte und das Angeln angesehen, nicht die Stelle als Ganzes
+Treffer: 0 ganz, 1 halb von 5.
+Gelernt: 1. Ein gemeldeter Fehler wird sofort an allen Gebäuden derselben Art gesucht. 2. Was unter „nicht geprüft“ steht, ist die erste Aufgabe der nächsten Runde. 3. Bei jedem neuen Gebäude ein Bild von weiter weg: Was verdeckt es, ist es zu eng? 4. Jede Zahl auf einer Karte fragen: Reicht sie dem Spieler?
+
 ## Nachprüfung Holzstellen für (110) · Stand c110/s9 (110 5450028146) · 29.12.2026, 18:16 bis 18:21 UTC
 Urteil: abgenommen, kein Muss mehr gefunden. Das ist mein Urteil, abhaken darf nur Bastian. Bilder in b100/jarvis/h111.
 - Muss 1 behoben: gleiche Kamera an holz2, alle 50 ms. Klotz und Scheite bleiben stehen, während die Figur sich umdreht, und schrumpfen an Ort und Stelle (`X2_e22_-0.59.jpg` bis `X2_e26_0.55.jpg`). Auch an holz3 und im Winter an holz1.
@@ -23,7 +63,8 @@ Urteil: abgenommen, kein Muss mehr gefunden. Das ist mein Urteil, abhaken darf n
 - Kann: An holz3 steht das Insektenhotel zwischen Kamera und Figur und verdeckt beim Hacken Körper und einen Teil vom Klotz (`X3_e08_2.06.jpg`). Vorhersage: „man sieht nicht was er macht“, 30 %.
 Nicht geprüft: Hacken in Probe und Einführung, holz3 von der Seite, echtes Handy.
 Gelernt: Bei jeder Arbeitsstelle auch fragen, was zwischen Kamera und Figur steht. holz3 hatte ich vorher nie beim Hacken gesehen.
-### Danach von Bastian (offen)
+### Danach von Bastian
+„Holz sieht gut aus … sonst passt es so für mich“ (29.12., 19:27 Uhr). Zum Insektenhotel hat er nichts gesagt.
 
 ## Prüfung neue Holzstellen für (110) · Stand c110/s7 (109 16976bf4e4) · 29.12.2026, 18:05 bis 18:13 UTC
 Urteil: nicht abgenommen, zwei Muss. Baum, Stücke und Scheite selbst sind sehr viel besser: ein durchgehender Stamm mit scharfer Rinde, echte Schnittflächen, Wurzeln, Moos, keine hohle Stelle gefunden. Beide Ausschnitte von Bastian nachgestellt (Bilder liegen in b100/jarvis/h110: `A_00.jpg`, daneben alt und neu `KVO.jpg`, Stücke `X_a1200_36.jpg`).
@@ -54,7 +95,8 @@ Urteil: abgenommen, kein Muss gefunden (quer, 844 mal 390). Das ist mein Urteil,
 - Sollte: Kalle sagt am Brunnen seinen ersten Satz mit dem Rücken zu uns, Benno vor ihm (`ab5/V_007.85_Tbrunnen.jpg`). Vorhersage: Bastian sagt „Kalle steht falschrum“. Kalles Hut wird vom längsten Satz oben noch leicht berührt (`ab5/V_049.70_Tende.jpg`). Beim ersten Wort am Brunnen liegt die Blase kurz auf Heinz’ Gesicht (`ab5/V_004.00_wbrunnen.jpg`).
 - Nicht geprüft: hochkant, echtes Handy, Neuöffnen mitten im Gespräch, Schluss des Scheunen-Gesprächs, Gespräch vor dem Schlafen, Ankunft, Umsehen und Beet in dieser Kopie.
 - Gelernt: Beim schnellen Tippen auch mitten in den laufenden Text tippen, das ist der härteste Fall.
-### Danach von Bastian (offen)
+### Danach von Bastian
+„Sonst passt die Einführung“ (29.12., 19:02 Uhr), bis auf die Holzstellen, siehe Nachtrag oben. Zu Kalle mit dem Rücken hat er nichts gesagt.
 
 ## Schlussprüfung Einführung für 109 · Kopie s31 (109 47c14896ac) · 29.12.2026, 14:58 bis 15:06 UTC
 Urteil: nicht abgenommen, ein Muss. Das Muss aus s28 (Heinz am 2. März) ist behoben (`ab4/M_021.20_Tsteine.jpg`).

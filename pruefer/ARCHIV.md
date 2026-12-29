@@ -306,3 +306,21 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 29.12. · Kalle · Fehler · „Der Bart von Kalle ist aus manchen Blickwinkeln nicht an seinem Gesicht, da ist eine Lücke zwischen“
 - 29.12. · Einführung · Ansage · „kein bock mehr darauf … streng dich an und lass jarvis sie abnehmen“
 - 29.12. · Film heinz · Fehler · „Bei der szene wo heinz uns das erste mal sieht bugt er so hoch kannst du dir das auch mal ansehen“
+- 29.12., 19:27 Uhr · Holzstellen aus (110) · Gut so · „Holz sieht gut aus … sonst passt es so für mich“
+- 29.12., 19:02 Uhr · Einführung · Gut so · „Sonst passt die Einführung“
+- 29.12. · Zeiten an Gebäuden (Bild Hofmolkerei, „noch 4 min“) · Bitte ändern · „Es sollten auch die Sekunden da stehen“
+- 29.12. · Backhaus Stufe 1 mit allen Rezepten (Bild) · Fehler · „Sieht schon so aus als wenn man auf level 1 alles freigeschaltet hat“
+- 29.12. · Küche im Kotten, Schneiden · Verschieben · „Gute schneide animation, der Speck bugt aber noch rum und flackert“
+- 29.12. · Küche im Kotten, Martina · Verschieben · „Weiß nicht trotzdem komisch animation und komisch kamerawinkel“
+- 29.12. · Mehl und Eier als Grundzutaten · Kommentar · „Man muss erst die Mühle freischalten bevor man das machen kann, es sollte kein Feature für den Anfang sein, und muss man also pro versuch 1 mehl und 1 ei investieren, fände ich okay muss aber angezeigt werden“
+- 29.12. · Bratforelle mit Butter statt Milch · „Ja“
+- 29.12. · Platz der Fischerhütte · A oder C · „A oder C beides gut, finde es verdeckt nur ein bisschen die Brücke, es wird alles recht eng am Fluss und vor allem an der Stelle“ · B: „Nein“
+- 29.12. · Teig · Bitte ändern, Konzept · „Boah da bräuchte man auch ein konzept für, vielleicht stellt man erst den Teig zusammen und dann die Toppings & das was reingeschnippelt wird … wenn du sagst zu umständlich ung kompliziert dann sag das“
+- 29.12. · Reihenfolge beim Freischalten · Auftrag · „Mache mal eine Auflistung aller Produkte und Gebäude die man freischaltet und ich nummeriere dann in welcher reihenfolge sie dran kommen sollten“
+- 29.12. · Bericht · „Bilder reinkopieren können wäre super“
+- 29.12. · Käse und Quark · Frage · „Wird Käse und Quark genau gleich hergestellt oder warum die gleiche animation, die animation gefällt nur aber gut“
+- 29.12. · Molkerei ab Level 5 · Frage · „Aber nicht im Spiel oder? Da nur 3 Level“
+- 29.12. · Eigener Film je Gebäude · Verschieben, Meinung geändert · „Habs mir doch anders überlegt, fände ich gut, aber es muss eine auf das Gebäude angepasste Animation und muss zum aufbau oder upgrade passen, das ist eine große aufgabe“
+- 29.12. · Kalle und Benno insgesamt · Verschieben · „Noch nicht komplett zufrieden, sie sollten schon am normalen Gebäude arbeite, wie sieht die Animation später aus wenn sie alleine arbeiten“
+- 29.12. · Neue Themen · Ansage · „lass erstmal keine neuen aufmachen sondern erst die alten abschließen“
+- 29.12. · Gut so ohne Fehler (sinngemäß aus A123) · Topf und Pfanne, Bewegung beim Kochen, Sahne, Molkerei Stufe 2, Fertiges bleibt auf dem Herd, Hofküche Stufe 1, Teigfarben, Fischhappen, Antippen, Platz und Laterne, Benno allein. Gespräch am Backhaus: „Muss ich in game testen“

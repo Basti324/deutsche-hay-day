@@ -28,70 +28,15 @@ const STORY=(()=>{
  // ---------- Szenen ----------
  const scenes=[
   // ===== Kapitel 1 – Ankommen (Level 1) =====
-  {id:'k1_ankunft',chapter:1,when:{start:true},once:true,lines:[
-    // Seit 26.12.2026 läuft vorher das Intro (intro.js): Der Hof kommt von Opa, der Schlüssel auch. Der Bürgermeister hat nichts mehr zu verkaufen
-    E('Das Tor ist kaputt. Dahinter steht das Gras bis zu den Knien. Elf Jahre war hier keiner mehr.'),
-    B('Nanu, steht da einer am Tor? Tenbrink, Bürgermeister. Ach wat – ich bin der Werner. Hier duzt sich alles.','froh'),
-    D('Der Hof hat meinem Opa gehört. Jetzt hat er ihn mir vererbt, er wollte nicht so lange warten.'),
-    B('Deinem Opa? Dann kommt ja doch noch einer! Im Dorf is der Laden zu, und in der Kneipe brennt kein Licht. Wir könnten wieder ’n bissken Leben brauchen.'),
-    D('Ein ganzes Dorf wecken? Ich fang mal mit dem Dach an.'),
-    B('Jau, so reden hier die Richtigen. Und nich wundern, wenn wat klemmt. Dat is in Lindenbrook mit allem so.','lacht')]},
   // nurWild = nur auf dem verlassenen Hof. whenWild, linesWild und taskWild ersetzen dort when, lines und task.
-  // In der Probe läuft vorher die Einführung (STORY.anfang); die Szenen in STORY.anfangWeg entfallen deshalb. Im normalen Spiel fängt auch der verlassene Hof mit Werner und Heinz an.
-  {id:'e_saeen',chapter:1,when:{after:'k1_ankunft'},linesWild:[
-    H('Moin! Heinz Brüning, der Hof nebenan. Ich bin in Rente, also hab ich Zeit, dir im Weg zu stehen.','froh'),
-    H('Siehste den Acker? Ich auch nich. Unterm Unkraut is noch dat alte Beet. Tipp et an und dann auf „Reparieren“.'),
-    H('Dat Unkraut drumherum ziehst du mit der Hand raus. Dafür braucht keiner Werkzeug, bloß ’n Rücken.','lacht')],
-   taskWild:{text:'Repariere das alte Beet',goal:{repaired:'beet'}},once:true,lines:[
-    H('Moin! Heinz Brüning, der Hof nebenan. Ich bin in Rente, also hab ich Zeit, dir im Weg zu stehen.','froh'),
-    H('Erstmal brauchst du wat auf dem Acker. Tipp ein leeres Feld an und such dir ’ne Sorte aus.'),
-    H('Weizen-Saat kost nix, davon hab ich Säcke voll. Für die anderen Sorten zahlst du ein paar Taler.')],
-   task:{text:'Säe Weizen auf einem deiner Felder',goal:{first:'saat'}}},
-  {id:'w_saeen',nurWild:true,chapter:1,when:{after:'e_saeen',repaired:'beet'},once:true,lines:[
-    H('Kiek an, dat is ja wieder ’n Beet! Tipp et an und such dir ’ne Sorte aus.','froh'),
-    H('Weizen-Saat kost nix, davon hab ich Säcke voll. Für die anderen Sorten zahlst du später ein paar Taler.')],
-   task:{text:'Säe Weizen auf deinem Beet',goal:{first:'saat'}}},
-  {id:'e_wachsen',chapter:1,when:{first:'saat'},once:true,lines:[
-    H('Na bitte, drin isser. Weizen braucht ungefähr ’ne Minute, dann steht er goldgelb.'),
-    H('Angucken macht ihn nicht schneller. Hab ich vierzig Jahre lang probiert.','lacht')],
-   task:{text:'Ernte den reifen Weizen',goal:{first:'ernte'}}},
-  {id:'e_ernten',chapter:1,when:{first:'ernte'},once:true,lines:[
-    H('Sauber! Deine erste Ernte in Lindenbrook. Die landet gleich in der Scheune.','froh'),
-    H('Aber guck: Dat Feld is getz leer. Von allein wächst da nix nach – nach jeder Ernte musst du neu einsäen.'),
-    H('Dafür darfst du jedes Mal neu wählen, wat drauf soll. Wat mutt, dat mutt.')],
-   reward:{xp:2}},
-  {id:'e_reparieren',chapter:1,when:{after:'e_ernten'},once:true,lines:[
-    H('So, und getz zu deinem Dach. Tipp den Kotten an und dann auf „Reparieren“.'),
-    H('Dat kost ein paar Taler und Kraft, und ’n Moment dauert et auch. Beim Decken helf ich dir.'),
-    H('So geht dat mit allem, wat hier kaputt rumsteht. Und dat is einiges.','lacht')],
-   task:{text:'Repariere den Kotten',goal:{repaired:'haus'}}},
-  {id:'k1_kotten',chapter:1,when:{repaired:'haus'},once:true,lines:[
-    E('Das Dach ist dicht, im Fenster brennt Licht. Zum ersten Mal seit Jahren.'),
-    H('Kiek an. Da wohnt wieder einer. Meine Frau hat schon gefragt, ob du Eintopf magst.','froh'),
-    D('Ich mag alles, wofür ich nicht selbst kochen muss.')],
-   reward:{taler:10}},
-  {id:'e_wald',chapter:1,when:{after:'k1_kotten'},once:true,lines:[
-    H('Die Scheune is als Nächstes dran. Dafür brauchst du Holz, und dat liegt im Geisterholz.'),
-    H('Oben am Wegweiser geht dat Pättken rein. Tipp ihn an, dann läufst du rüber.'),
-    H('Bruchholz, Pilze, Brombeeren – im Geisterholz wächst alles von selbst nach. Du musst bloß öfter mal gucken gehen.')],
-   task:{text:'Sammle Holz im Geisterholz und repariere die Scheune',goal:{repaired:'lager'}}},
-  {id:'k1_scheune',chapter:1,when:{repaired:'lager',after:'k1_kotten'},once:true,lines:[
+  // Vorher läuft in allen Versionen die Einführung (STORY.anfang, von Bastian am 29.12.2026 abgenommen). Danach geht es mit k1_scheune weiter: Die Szene gilt als erzählt, nur ihre Aufgabe zählt.
+  {id:'k1_scheune',chapter:1,when:{repaired:'lager'},once:true,lines:[
     H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),
-    B('Ich komm grad vorbei und trau meinen Augen nicht. Licht im Kotten, Bretter an der Scheune!'),
-    B('Mach weiter so. Im Dorf reden se schon über dich. Bislang nur Gutes, dat is hier selten.','lacht'),
-    H('Eins noch: Vorm Kotten liegt dat alte Auftragsbrett im Dreck. Zwei Stück Holz und ’n paar Taler, dann steht et wieder.')],
-   task:{text:'Repariere das Auftragsbrett vor dem Kotten',goal:{repaired:'brett'}},reward:{taler:15,energie:5}},
-  {id:'w_brunnen',nurWild:true,chapter:1,side:true,when:{after:'e_dorf'},once:true,lines:[
-    H('Siehst du die ollen Steine links neben dem Kotten? Dat war mal der Brunnen.'),
-    H('Da is hier jeden Morgen der erste Eimer hochgekommen. Vor dem Kaffee, bei jedem Wetter.'),
-    H('Für die Mauer brauchst du Steine und Holz. Steine kommen beim Ernten aus dem Acker, die wachsen hier praktisch mit.','lacht')]},
-  {id:'w_brunnen_da',nurWild:true,chapter:1,side:true,when:{repaired:'brunnen'},once:true,lines:[
-    E('Die Kurbel quietscht, der Eimer sinkt. Dann, ganz unten, ein Platschen.'),
-    H('Hörst du dat? So hat hier früher jeder Morgen angefangen.','froh'),
-    D('Dann hol ich mal den ersten Eimer hoch.')],reward:{taler:15}},
-  {id:'w_axt',nurWild:true,chapter:1,when:{after:'k2_auftrag'},once:true,lines:[
+    H('Guck getz öfter mal aufs Brett. Zwei Zettel noch, dann hast du Taler für wat Größeres.')],
+   task:{text:'Erfülle zwei Aufträge am Brett',goal:{seit:{auftrag:2}}}},
+  {id:'w_axt',nurWild:true,chapter:1,when:{after:'k2_auftrag'},once:true,warte:1,lines:[
     H('Getz brauchst du Platz für Viecher. Auf der Wiese steht ’n Baumstumpf im Weg.'),
-    H('Hier, noch ’ne olle Axt. Die hält genau einen Stumpf, dann is se hin. Neue gibt’s bei jedem Level, und im Shop is auch welche.')],
+    H('Hier, noch ’ne olle Axt. Die hält genau einen Stumpf, dann is se hin. Neue gibt’s bei jedem Level, und ab Level drei auch im Shop.')],
    task:{text:'Räum den Baumstumpf auf der Wiese weg',goal:{weg:'hi:stumpf:12.8:9.0'}},reward:{zeug:{axt:1}}},
   {id:'w_saege',nurWild:true,chapter:2,side:true,when:{level:3,after:'k2_bruecke'},once:true,lines:[
     H('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du weiter die Axt.'),
@@ -99,21 +44,8 @@ const STORY=(()=>{
   {id:'w_hacke',nurWild:true,chapter:3,side:true,when:{level:4,after:'k3_start',bought:'ofen'},once:true,lines:[
     H('Auf deiner Wiese liegen noch dicke Steine. Hier, die Spitzhacke hab ich im Schuppen gefunden.'),
     H('Einmal feste drauf, dann hast du Platz und wat zum Mauern. Danach is se hin, aber et gibt ja neue.')],reward:{zeug:{spitzhacke:1}}},
-  {id:'e_schlafen',chapter:1,side:true,when:{repaired:'haus',hour:21},once:true,lines:[
-    H('Neun Uhr durch! Um die Zeit lieg ich sonst längst in der Kiste.'),
-    H('Ab getz kannst du dich im Kotten hinlegen. Tipp den Kotten an oder den Mond da oben.'),
-    H('Um sechs bist du wieder wach und frisch. Und der Acker wächst über Nacht ganz normal weiter.')]},
-  {id:'e_morgen',chapter:1,side:true,when:{first:'schlafen'},once:true,lines:[
-    E('Sechs Uhr. Über den Feldern hängt Nebel, irgendwo kräht ein Hahn.'),
-    H('Moin! Na, ausgeschlafen? Dann is die Kraft ja wieder voll. Auf geht’s!','froh')]},
 
   // ===== Kapitel 2 – Der Hof lebt (Level 2–3) =====
-  {id:'e_brett',chapter:2,when:{repaired:'brett',after:'k1_scheune'},once:true,lines:[
-    H('Dat Brett vorm Kotten steht wieder! Da hängen die Nachbarn ihre Wünsche dran.','froh'),
-    H('Bring ihnen, wat draufsteht. Dafür gibt’s Taler und Erfahrung – und se mögen dich jedes Mal ’n bissken mehr.'),
-    H('Passt dir ein Zettel nicht, nimm ihn runter. Dann hängt bald ein neuer da.'),
-    H('Und wenn du dat Brett ausbaust, passen mehr Zettel dran. Sechs sind dat Höchste.')],
-   task:{text:'Erfülle einen Auftrag am Auftragsbrett',goal:{first:'auftrag'}}},
   {id:'k2_auftrag',chapter:2,when:{first:'auftrag'},once:true,lines:[
     M('Hallo! Du lieferst wirklich? In der Schule hat sich das in zehn Minuten rumgesprochen.','froh'),
     M('In Lindenbrook gibt es zwölf Schulkinder und keinen Laden. Ein Hof, der etwas hergibt, ist da eine Sensation.'),
@@ -122,7 +54,7 @@ const STORY=(()=>{
    reward:{taler:10}},
   {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
     H('Sauber, da passt getz ’n Hühnerhof hin! Den gibt’s im Shop.','froh'),
-    H('Schieb ihn hin, wo et grün leuchtet. Drehen geht auch. Bauen dauert zwei Minuten.')],once:true,lines:[
+    H('Such ihm ’n schönen Platz. Leuchtet et rot, liegt noch wat im Weg, dat räumst du dann erst weg. Bauen dauert zwei Minuten.')],once:true,lines:[
     H('Getz wird et Zeit für Viecher. Im Shop gibt’s Ställe, Felder und Bäume – die stellst du selber auf.'),
     H('Nach dem Kaufen schiebst du dat Ding hin, wo et grün leuchtet. Drehen geht auch.'),
     H('Dann wird erstmal gebaut. Dat dauert – ein Feld kurz, ein Stall länger. Die Uhr drüber zeigt dir, wann et fertig is.'),
@@ -136,22 +68,17 @@ const STORY=(()=>{
     H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
-    H('Sach mal, warste eigentlich schon im Dorf? Am Wegweiser an der Landstraße geht et nach Lindenbrook.'),
+    H('Sach mal, warste eigentlich schon im Dorf? Bis Level drei hast du hier noch genug zu tun, dann gehst du ma am Wegweiser an der Landstraße runter nach Lindenbrook.'),
     H('Da wohnen se alle: Martina, Willi, Sabine, der Werner. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
-   task:{text:'Besuche das Dorf Lindenbrook',goal:{first:'dorf'}}},
+   task:{text:'Besuche ab Level 3 das Dorf Lindenbrook',goal:{first:'dorf'}}},
   {id:'k2_dorf',chapter:2,when:{first:'dorf'},once:true,lines:[
     E('Der Dorfplatz: eine alte Linde, ein Brunnen, die Kirche. An der Bäckerei sind die Läden zu, das Gasthaus ist dunkel.'),
     A('Da bist du ja endlich mal im Dorf! Dat da war meine Bäckerei. Getz back ich nur noch für mich.','traurig'),
     J('Und dat da is meine „Linde“. Wirt ohne Wirtschaft, dat bin ich. Dat Bier is alle, der Humor noch nicht.','lacht'),
     B('Früher war hier samstags kein Durchkommen. Du siehst, et gibt wat zu tun. Aber eins nach dem andern.')],
    task:{text:'Kümmere dich um Hof und Aufträge, bis du Level 3 erreichst',goal:{level:3}},reward:{taler:15}},
-  {id:'e_ausbau',chapter:2,side:true,when:{unlocked:'ausbau'},whenWild:{unlocked:'ausbau',after:'k2_dorf'},once:true,lines:[
-    H('Siehst du die Sterne auf der Karte? Felder, Ställe und die Scheune kannst du ausbauen.'),
-    H('Dafür musst du oft genug geerntet haben, dat richtige Level haben und Taler hinlegen.'),
-    H('Der Ausbau braucht auch seine Bauzeit, und so lange macht dat Gebäude Pause: keine Eier, keine Milch, kein Brot. Felder wachsen weiter.'),
-    H('Danach gibt’s mehr Ertrag oder et geht schneller. Fünf Sterne sind dat höchste der Gefühle.')]},
-  {id:'k2_bruecke',chapter:2,when:{level:3},once:true,lines:[
+  {id:'k2_bruecke',chapter:2,when:{level:3,first:'dorf'},once:true,lines:[
     H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
     H('Mit Holz und ein paar Talern kriegst du die wieder hin. Dat wär wat fürs ganze Dorf.')],
    task:{text:'Repariere die Brücke über den Bach',goal:{repaired:'bruecke'}}},
@@ -862,7 +789,7 @@ const STORY=(()=>{
     H('Und hier, fünfzehn Taler für die Fahrkarte. Falls du se brauchst.','lacht')],
    reward:{taler:15},aufgabe:null}]};
  // Diese Szenen hat die Einführung schon erzählt; danach geht es mit den Aufträgen weiter
- const anfangWeg=['k1_ankunft','e_saeen','e_wachsen','e_ernten','e_reparieren','k1_kotten','e_wald','e_brett','k1_scheune','e_schlafen','e_morgen','e_ausbau','n2_eimer','n2_platsch'],anfangDanach='k1_scheune';
+ const anfangWeg=['k1_scheune','n2_eimer','n2_platsch'],anfangDanach='k1_scheune';
 
  who.zimmerer='Kalle';
  return{who,chapters,scenes,projects,invests,pledges,rivals,election,npcs,npcPatch,anfang,anfangWeg,anfangDanach}})();

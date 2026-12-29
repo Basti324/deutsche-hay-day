@@ -1,10 +1,10 @@
-/* ===== HEINZ GUCKT NACH DEM RECHTEN (Testhof und Probe, seit 26.12.2026) =====
+/* ===== HEINZ GUCKT NACH DEM RECHTEN (seit 26.12.2026) =====
    Opa hat ihn heimlich angerufen: „Guck mal, ob dat Kind klarkommt.“ Darum ist Heinz morgens ab und zu „grad zufällig in der Gegend“, bleibt vor dem Neuesten stehen und sagt etwas dazu, das nebenbei auch erklärt, wie es geht.
    Am Tor hängt seine alte Glocke: Läuten holt Rat, wenn er Zeit hat. Er läuft dann wirklich her (komm in game.js). Seine Katze bleibt auf seinem Hof, und Opa ruft sonntags nicht mehr an (Bastian, 26.12.2026).
    S.hz = {s: was er schon kennt {id:Sterne}, tag: letzter Besuch, n: Besuche, gl: Glocke hängt, lt: hat schon einmal geläutet, z: welche Sätze schon dran waren} */
 const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length);
  let modus='',P=null,L=[],G=null,dr=0,uhr=0,laeut=0,nr=0,zwang=0;
- const start=m=>{modus=m},an=()=>(GAME.admin||GAME.probe)&&!!P&&!!P.S(),st=()=>{const S=P.S();return S.hz||(S.hz={s:null,tag:-9,n:0,gl:GAME.admin?1:0,z:{}})};
+ const start=m=>{modus=m},an=()=>!!P&&!!P.S()&&(GAME.admin||!!P.S().wild),st=()=>{const S=P.S();return S.hz||(S.hz={s:null,tag:-9,n:0,gl:GAME.admin?1:0,z:{}})};
  const spiel=p=>{P=p};
  // reihum, damit nichts zweimal hintereinander kommt
  const einer=(k,a)=>{const z=st().z,i=(z[k]||0)%a.length;z[k]=i+1;return a[i]};
@@ -12,7 +12,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  /* ---------- WAS ER SAGT ---------- */
  const NEU={
   feld:['Noch ’n Feld! Leg dir Sachen drauf, die lange wachsen, wenn du schlafen gehst.','Dat Feld is schön gerade. Meins war immer ’n bisken krumm.','Je mehr Felder, desto weniger Leerlauf. Hat dein Opa auch immer gesacht. Und dann saß er auf der Bank.'],
-  huehner:['Hühner! Denk dran: Leer legen die nix. Futter kommt aus der Futtermühle, Korn rein, Sack raus.'],
+  huehner:['Hühner! Denk dran: Leer legen die nix. Erstmal tut et dein Weizen, den picken se gern.'],
   futtermuehle:['Ah, ’ne Futtermühle. Da kommt rein, wat auf dem Feld steht, und für jedes Tier wat anderes raus.'],
   kuehe:['Kühe! Die wollen Futter und Gesellschaft. Milch gibt et trotzdem nur mit Futter.'],
   schweine:['Schweine! Pass auf den Zaun auf. Mein Vater hat mal drei Tage gesucht.'],
@@ -110,7 +110,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  /* ---------- GLOCKE AM TOR: BILD ----------  zwei Eichenpfosten mit kleinem Dach, darunter Heinz’ Messingglocke mit Seil */
  // DH: Das Dach sitzt höher als jede Mütze und jeder Lockenkopf (Jarvis, 27.12.2026), die Glocke hängt darunter an zwei Eisen. GY = Drehpunkt der Glocke
  let K=null;const RING=[],DH=.8,GY=2.06;
- function bau(k){K=k;if(!(GAME.admin||GAME.probe))return;const D=K.A.hof;K.blockR(D,GX,GZ,1.3,.7)}
+ function bau(k){K=k;const D=K.A.hof;K.blockR(D,GX,GZ,1.3,.7)}
  function mesh(f){const b=new K.Bd(false);f(b,K.C);const m=new THREE.Mesh(b.geo(),K.W.mats.base);m.castShadow=m.receiveShadow=true;m.raycast=()=>{};return m}
  function bild(){const w=K.SEA==='winter';if(G&&G.sea===K.SEA)return;if(G){K.W.scene.remove(G.g);for(const q of G.m)q.geometry.dispose()}
   const g=new THREE.Group(),EI=[.98,.84,.68];g.position.set(GX,0,GZ);g.rotation.y=.12;
