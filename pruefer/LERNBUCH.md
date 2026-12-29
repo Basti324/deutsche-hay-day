@@ -14,6 +14,39 @@ Treffer: x von y
 Gelernt: …
 ```
 
+## Nachprüfung Holzstellen für (110) · Stand c110/s9 (110 5450028146) · 29.12.2026, 18:16 bis 18:21 UTC
+Urteil: abgenommen, kein Muss mehr gefunden. Das ist mein Urteil, abhaken darf nur Bastian. Bilder in b100/jarvis/h111.
+- Muss 1 behoben: gleiche Kamera an holz2, alle 50 ms. Klotz und Scheite bleiben stehen, während die Figur sich umdreht, und schrumpfen an Ort und Stelle (`X2_e22_-0.59.jpg` bis `X2_e26_0.55.jpg`). Auch an holz3 und im Winter an holz1.
+- Muss 2 behoben: gleiche Blickwinkel an holz1, die Pfähle stehen frei vor den Scheiten (`A_00.jpg`, `A_01.jpg`), ebenso holz2 (`D_01.jpg`).
+- Knüppel, Schnee auf dem Holzstoß und Wurzeln hinten sind da (`A_02.jpg`, `B_00.jpg`, `D_00.jpg`). Frische Scheite im Winter ohne Schnee passen.
+- Nachwachsen: Die vier Stücke wachsen in rund 0,1 s aus dem Nichts auf (`X3_n04.jpg`, `X3_n05.jpg`), ruckelt nicht.
+- Kann: An holz3 steht das Insektenhotel zwischen Kamera und Figur und verdeckt beim Hacken Körper und einen Teil vom Klotz (`X3_e08_2.06.jpg`). Vorhersage: „man sieht nicht was er macht“, 30 %.
+Nicht geprüft: Hacken in Probe und Einführung, holz3 von der Seite, echtes Handy.
+Gelernt: Bei jeder Arbeitsstelle auch fragen, was zwischen Kamera und Figur steht. holz3 hatte ich vorher nie beim Hacken gesehen.
+### Danach von Bastian (offen)
+
+## Prüfung neue Holzstellen für (110) · Stand c110/s7 (109 16976bf4e4) · 29.12.2026, 18:05 bis 18:13 UTC
+Urteil: nicht abgenommen, zwei Muss. Baum, Stücke und Scheite selbst sind sehr viel besser: ein durchgehender Stamm mit scharfer Rinde, echte Schnittflächen, Wurzeln, Moos, keine hohle Stelle gefunden. Beide Ausschnitte von Bastian nachgestellt (Bilder liegen in b100/jarvis/h110: `A_00.jpg`, daneben alt und neu `KVO.jpg`, Stücke `X_a1200_36.jpg`).
+- Muss 1: Nach dem letzten Schlag dreht sich die Figur um, und Hackklotz samt Haufen wandern im Bogen mit über die Wiese, rund 0,3 s, dann schrumpfen sie (`X_e09_-1.46.jpg`, `X_e10_-0.59.jpg`, `X_e12_0.16.jpg`). War schon in (109) so, dort noch länger, von mir nie gemeldet. Ursache im Quelltext: Ort hängt an der Blickrichtung der Figur. Vorhersage: „der Hackklotz fliegt mit“.
+- Muss 2: Am äußeren Ende des Holzstoßes gehen die Pfähle durch die Scheite (`A_10.jpg`, `A_05.jpg`, holz1).
+- Kann: runde Knüppel haben drei dunkle Flecken wie ein Gesicht (`A_03.jpg`) · Holzstoß im Winter kaum verschneit, Klötze daneben ganz weiß (`SW_02.jpg`) · Wurzelteller von hinten ein glatter Klumpen (`A_09.jpg`).
+Geprüft: holz1 bis holz3 rundherum im Sommer, holz1 im Frühling und Winter, holz3 im Herbst, Hacken an holz1 und holz2, leere Stelle, nachgewachsener Zustand, Film im Geisterholz, nächster Zoom des Spielers (Abstand 14) mit Drehen und Neigen.
+Nicht geprüft: der Augenblick des Nachwachsens selbst, Hacken an holz3, Hacken in Probe und Einführung, Hacken im Winter, echtes Handy.
+Gelernt: Nach jeder Arbeit das Umdrehen der Figur alle 50 ms ansehen: Was sie nicht in der Hand hat, muss stehen bleiben.
+### Danach von Bastian (offen)
+
+## Nachtrag Holzstellen · Fassung (109) · 29.12.2026, 18:53 Uhr (Bastian)
+Bastian, wörtlich, mit zwei Bildern von nah: „Sorry aber das geht nicht, da muss wirklich noch ordentlich was gemacht werden, der sieht so scheiße aus was war denn da los“
+übersehen. Treffer: 0 von 1. Es ist schon das zweite Mal bei den Holzstellen („immernoch nicht aus, das kannst du besser“, 29.12.), und ich hatte die Einführung mit ihnen abgenommen.
+Was auf seinen Bildern zu sehen ist (meine Beschreibung, er nennt keine Einzelheiten):
+- Baum: Der Stamm besteht aus vier einzelnen, kantigen Röhren, die in Höhe und Dicke nicht zueinander passen. Zwischen ihnen sind Lücken, in einer sieht man eine dunkle Fläche statt Holz. Das letzte Stück sieht aus, als hinge es über dem Boden. Die Rinde ist verwaschen. Der Wurzelteller ist eine flache Platte, die Wurzeln liegen wie Schläuche darauf. Der Stapel dahinter besteht aus Keilen mit Löchern dazwischen.
+- Gehackte Stücke: drei fast gleiche dunkle Klötze, schräg im Boden. Man erkennt kaum helles Holz und kein gespaltenes Scheit.
+Warum übersehen: 1. Entfernung: Ich habe die Holzstellen nur aus der normalen Spielkamera und im Film angesehen, dort ist der Baum klein, und oft nur in kleinen Bildern auf einem Bogen. Bastian ist herangezoomt. 2. Nur von einer Seite, nie rundherum. 3. Meine Frage war, ob das Hacken stimmt und niemand herumsteht, nicht, ob der Baum schön ist. Das hatte ich in s24 schon als Fehler aufgeschrieben und dann nicht geändert. 4. In den Runden s26 bis s32 habe ich nur die gemeldeten Stellen nachgeprüft. Unter „nicht geprüft“ stand nie, dass ich die Gegenstände nicht von nah gesehen hatte.
+Künftig bei jedem Gegenstand: nächster Zoom, den ein Spieler einstellen kann · so weit gedreht und geneigt, wie es geht (im Spiel zurzeit 70 Grad nach beiden Seiten, 13 bis 74 Grad von oben), dazu Rückseite und beide Enden · jedes Bild einzeln und groß, kein Bogen · jeder Zustand (ganz, halb gehackt, Stücke am Boden, leer) · Fragen: Lücken? hohl? schwebt? Schnittflächen? Rinde scharf? Würde ein Fremder „Baum“ sagen? Danach sein Bild neben meins legen, gleicher Ausschnitt.
+Gelernt: „Abgenommen“ gilt nur für die Entfernung, aus der ich geschaut habe. Fehlt der nächste Zoom, steht das unter „nicht geprüft“, und die Stelle ist nicht abgenommen.
+### Offen
+Der Umbau kommt noch zu mir. Zuerst genau diese zwei Ausschnitte nachstellen.
+
 ## Endstand Einführung für 109 · Kopie s32 (109 37eda2a4b0) · 29.12.2026, 15:09 bis 15:15 UTC
 Urteil: abgenommen, kein Muss gefunden (quer, 844 mal 390). Das ist mein Urteil, abhaken darf nur Bastian.
 - Das Muss aus s31 ist behoben: Auch bei ganz schnellem Tippen (mitten in den laufenden Text) redet Heinz nach dem Unkraut erst, wenn er da ist. Dazwischen 2,0 s, man sieht ihn kommen (`ab5/K_028.45_wwald.jpg` bis `K_030.55_Twald.jpg`).

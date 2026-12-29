@@ -298,6 +298,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 28.12. · Themen · Ansage · „lass uns sonst auch Sachen merken und dann erst die einen Themen fertig machen“
 - 28.12. · Jarvis · Ansage · „Immer weiter entwickeln und verbessern“
 - 29.12. · Holzstellen im Geisterholz · Bitte ändern · „So richtig gut sehen die Holzstellen auch immernoch nicht aus, das kannst du besser“
+- 29.12., 18:53 Uhr · Holzstellen aus (109), umgestürzter Baum und gehackte Stücke von nah, zwei Bilder · Bitte ändern · „Sorry aber das geht nicht, da muss wirklich noch ordentlich was gemacht werden, der sieht so scheiße aus was war denn da los“
 - 29.12. · Kalle und Benno · Bitte ändern · „Sie sollten aber auch am gebäude arbeiten, das kann ja eine der Animationen sein“ · „Bei kurzen bauten wie bei dem Wiederaufbau der Scheune sieht man das nicht“
 - 29.12. · Der erste Abend 0:42 · Fehler · „Irgendwie geht der Satz länger als die Szene...“
 - 29.12. · Feuerstelle am Morgen · Frage · „Ist die Feuerstelle einfach über Nacht despawned?“
