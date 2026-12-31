@@ -4,7 +4,7 @@ Bastian, 27.12.2026: „will daraus ne richtig gute agenten ki machen“. Damit 
 
 **Wer Prüfling ist, liest diese Datei nicht.**
 
-Werkzeug für genaue Kameras an Häusern: `pruefer/nah/nah.js` (Aufruf `schau.js skript $PWD/pruefer/nah/nah.js name`, `START=admin`). Werkzeug für Kalle und Benno: `pruefer/bau.sh`.
+Vor jeder Prüfung zuerst `bash pruefer/alles.sh normal`, `… probe` und `… admin` laufen lassen: zeichnet jedes Ding in jeder Stufe und Jahreszeit und meldet Abbrüche. Werkzeug für genaue Kameras an Häusern: `pruefer/nah/nah.js` (Aufruf `schau.js skript $PWD/pruefer/nah/nah.js name`, `START=admin`). Werkzeug für Kalle und Benno: `pruefer/bau.sh`.
 
 ## Ablauf
 1. Eigener Ordner außerhalb des Projekts: `docs/` der alten Fassung (`git archive <stand> docs`), das heutige Werkzeug ohne Kommentare, die etwas verraten, Jarvis’ heutige Arbeitsweise und sein Wissen **vom Stand vor Bastians Kommentaren** (`git show <stand>:pruefer/WISSEN.md`).
