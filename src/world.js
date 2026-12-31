@@ -510,7 +510,8 @@ diffuseColor.rgb*=col;`);
   const cv=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');const L=cv.getLength(),N=Math.ceil(L/.5),sp=cv.getSpacedPoints(N);
   BR.N=N;BR.x=new Float32Array(N+1);BR.z=new Float32Array(N+1);BR.f=new Float32Array(N+1);BR.e=new Float32Array(N+1);BR.w=b.w;
   /* Am Angelsteg ist der Bach fast doppelt so breit (Bastian, 31.12.2026: „der Steg geht ja schon halb über den Bach, da kann man ja gar nicht richtig angeln“). Das Ufer mit der Hütte bleibt, wo es ist, die andere Seite rückt weg. e = halbe Zugabe; brookQ zieht sie vom Abstand ab, so stimmen Ufer, Boden und Laufwege überall */
-  const weit=z=>LAYOUT.byId.fischerhuette?1.45*sst(4.8,11,z)*(1-sst(14.9,18.7,z)):0;
+  /* Vor dem Wehr staut sich das Wasser, darum wird der Bach schon weit oben langsam breiter und hinter dem Wehr langsam wieder schmaler, mit unruhigem Ufer. Vorher war es eine runde Beule (Bastian, 31.12.2026: „sieht sehr unnatürlich so aus, bitte den ganzen Bach anpassen“) */
+  const weit=z=>LAYOUT.byId.fischerhuette?(.2*sst(-16,2,z)+.98*sst(3.4,14.4,z)+.1*Math.sin(z*.83)*sst(-10,-2,z)*(1-sst(1,2,z)*(1-sst(4,6,z)))+.14*Math.sin(z*1.7+.6)*sst(5,8,z)*(1-sst(14,16,z))-.86*sst(15.2,19.4,z))*(1-sst(24,40,z)):0;
   for(let i=0;i<=N;i++){const e=BR.e[i]=weit(sp[i].z);BR.x[i]=sp[i].x-e;BR.z[i]=sp[i].z;BR.f[i]=i*L/N}
   // Stromschnellen (Gischt): Fließkoordinaten bei z ≈ −15 und z ≈ 18
   // Steht die Wassermühle auf dem Hof, liegt die zweite Stromschnelle bachabwärts vom Wehr. Vorher lagen ihre Steine genau vor dem Brett, da käme kaum Wasser durch (Bastian, 28.12.2026)
