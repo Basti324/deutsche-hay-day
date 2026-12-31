@@ -1036,7 +1036,7 @@ const UI=(()=>{
    let n=x.name,tag=ARTT[x.art]||['',''];if(x.art==='mehr')tag=['Jetzt bis zu '+x.n,'m'];if(x.art==='neu'&&/^Im Geisterholz: /.test(n)){n=n.slice(16);tag=['Im Geisterholz','n']}return{...x,name:n,i,tag}}).filter(Boolean)}
  // Meilensteine als eigene große Kachel
  const LVBILD={3:['Das Dorf','i-rathaus'],5:['Bäckerei im Dorf','i-brot'],8:['Gasthaus im Dorf','i-bratkartoffeln'],10:['Bürgermeisterwahl','i-wahl'],12:['Große Pläne im Rathaus','i-rathaus'],15:['Schützenfest','i-fest']};
- function lvKacheln(n){const L=lvNeu(n),m=LVBILD[n],K=L.filter(x=>x.art!=='stufe').map(x=>({n:x.name,i:x.i,t:x.tag}));if(m)K.unshift({n:m[0],i:symOk(m[1])?m[1]:'i-stern',t:['Meilenstein','g']});return{K,st:L.filter(x=>x.art==='stufe')}}
+ function lvKacheln(n){const L=lvNeu(n),m=LVBILD[n],K=L.filter(x=>x.art!=='stufe').map(x=>({n:x.name,i:x.i,t:x.tag}));if(m)K.unshift({n:m[0],i:symOk(m[1])?m[1]:'i-stern',t:[n===15?'Nur als Bürgermeister':'Meilenstein','g']});return{K,st:L.filter(x=>x.art==='stufe')}}
  const LX=i=>70+(i-1)*98,LY=i=>104+Math.sin(i*1.15)*17;
  function lvWeg(lv,sel){const M=DATA.maxLv,W=LX(M)+70,P=[];for(let i=1;i<=M;i++)P.push([LX(i),LY(i)]);
   const weg=a=>a.reduce((s,[x,y],i)=>i?s+`C${a[i-1][0]+49} ${a[i-1][1].toFixed(1)} ${x-49} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`:`M${x} ${y.toFixed(1)}`,'');
