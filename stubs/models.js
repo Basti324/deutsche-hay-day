@@ -40,7 +40,7 @@ const MODELS=(()=>{
     for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=1.5;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);let b=(.5+.5*rad)*(.72+.38*hy);if(/Pine/.test(old.name)){const h1=(p.getY(k)-bb.min.y)/(bb.max.y-bb.min.y),rr=Math.hypot(p.getX(k),p.getZ(k))/((bb.max.x-bb.min.x)*.5*(1.08-h1)+.12);b=.42+.72*Math.min(1,rr)+.12*h1}col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
     ge.setAttribute('color',new THREE.BufferAttribute(col,3));nn.needsUpdate=true;
     const nadel=/Pine/.test(old.name),lk=nadel?'nadel':'laub';let lm=leafMs[lk];
-    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:nadel?old.map:UFER.laub(old.map),alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
+    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:nadel?UFER.nadel(old.map):UFER.laub(old.map),alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
      lm.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:lm.map,alphaTest:.42});if(nadel){lm.color.setRGB(.86,.9,.86);lm.userData.nadel=1}else leafM=lm}
     m.material=lm;m.customDepthMaterial=lm.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
    else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:UFER.an()?new THREE.Color().setRGB(1.02,1.22,1.36):new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5',false,false,UFER.an());m.receiveShadow=true}});return sc}

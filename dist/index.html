@@ -4383,6 +4383,16 @@ else{`;
    const G=g.createLinearGradient(-l*.5,0,l*.55,0);G.addColorStop(0,C(.6));G.addColorStop(.45,C(1));G.addColorStop(1,C(1.22,1.05));P();g.fillStyle=G;g.fill();g.lineWidth=2.2;g.strokeStyle=C(.55);g.stroke();
    g.save();P();g.clip();g.fillStyle=C(1.2,1.04);g.globalAlpha=.5;g.beginPath();g.moveTo(-l*.5,0);g.lineTo(l*.55,0);g.lineTo(l*.2,-w*1.4);g.lineTo(-l*.3,-w*1.4);g.fill();g.globalAlpha=.75;g.strokeStyle=C(1.45,1.1);g.lineWidth=1.8;g.beginPath();g.moveTo(-l*.45,0);g.lineTo(l*.45,0);g.stroke();g.globalAlpha=.4;g.lineWidth=1.1;for(let i=-1;i<3;i++)for(const v of[-1,1]){g.beginPath();g.moveTo(i*l*.14-l*.06,0);g.lineTo(i*l*.14+l*.09,v*w*.8);g.stroke()}g.restore();g.restore()}
   lt=new THREE.CanvasTexture(c);lt.colorSpace=THREE.SRGBColorSpace;lt.flipY=alt?alt.flipY:false;lt.anisotropy=4;return lt}
+ // Fichtenzweig: Haupttrieb, Seitentriebe und einzelne Nadeln statt einer glatten Blattfläche. Umriss und Farbe im Mittel wie vorher
+ let nt=null;function nadel(alt){if(!AN)return alt;if(nt)return nt;const N=1024,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let s=11;const z=()=>{s=(s*16807)%2147483647;return s/2147483647};g.fillStyle='rgba(48,92,20,0.004)';g.fillRect(0,0,N,N);g.lineCap='round';
+  const X0=.492*N,ub=.945*N,uo=.045*N,W=y=>{const v=y/N;return(v<.56?.035+.235*Math.pow(v/.56,.92):.27-.18*Math.pow((v-.56)/.39,1.15))*N};
+  const zweig=(x0,y0,x1,y1,l0,l1,hell)=>{const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx),n=Math.round(L/3.4);g.strokeStyle='rgb(40,78,18)';g.lineWidth=l0*.8;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+dx*.86,y0+dy*.86);g.stroke();
+   for(let r=0;r<2;r++)for(let i=0;i<n;i++)for(const q of[-1,1]){const u=(i+z()*.8)/n,l=(l0+(l1-l0)*u)*(.75+z()*.45),w=a+q*(.62+z()*.35-u*.25),x=x0+dx*u,y=y0+dy*u,k=(r?1:.6)*(.82+z()*.42)*(hell||1)*(.72+.85*u*u);g.strokeStyle=`rgb(${Math.round(82*k)},${Math.round(150*k)},${Math.round(38*k)})`;g.lineWidth=2.1+z()*1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(w)*l,y+Math.sin(w)*l);g.stroke()}
+   g.strokeStyle='rgb(92,62,32)';g.lineWidth=2.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+dx*.9,y0+dy*.9);g.stroke()};
+  const T=[];for(let i=0;i<15;i++){const y=ub-(ub-uo)*(.02+i/15*.92);for(const q of[-1,1])T.push([y+(z()-.5)*16+(q>0?24:0),q,i])}
+  for(const[y,q,i]of T){const w=W(y)*(.86+z()*.26),x1=X0+q*w,y1=Math.max(uo,y-w*(.62+.1*z())),k=.86+.24*z();for(let j=1;j<4&&w>110;j++){const u=.22+j*.2,x=X0+(x1-X0)*u,yy=y+(y1-y)*u,l=w*(.30-.05*j);for(const p of[-1,1]){const b=Math.atan2(y1-y,x1-X0)+p*.72;zweig(x,yy,x+Math.cos(b)*l,yy+Math.sin(b)*l,17,11,k*.92)}}zweig(X0,y,x1,y1,24,13,k)}
+  zweig(X0,ub,X0,uo,26,15,.74);g.strokeStyle='rgb(78,52,26)';g.lineWidth=8;g.beginPath();g.moveTo(X0,ub);g.lineTo(X0,N*.12);g.stroke();
+  nt=new THREE.CanvasTexture(c);nt.colorSpace=THREE.SRGBColorSpace;nt.flipY=alt?alt.flipY:false;nt.anisotropy=4;return nt}
  // Rinde: unten Moos und Schatten am Boden, nach oben sauber
  const RINDE='float mz=sin(vWP.x*3.1+vWP.y*2.3)*sin(vWP.z*3.7-vWP.y*1.9);diffuseColor.rgb*=mix(.62,1.,smoothstep(-.05,.55,vWP.y));float mk=smoothstep(.95,.05,vWP.y+mz*.35)*smoothstep(-.2,.5,normalize(vWN).z*.5+mz*.7+.25);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.165,.03)*(.8+.4*mz),mk*.75);';
  // Abstand jedes Bodenpunkts zum Wasser, gemerkt als 3 minus Meter (0 = weit weg)
@@ -4623,7 +4633,7 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
 
 /* ==== src/world.js ==== */
 /* ===== WORLD: Welt & Licht =====
@@ -8989,8 +8999,8 @@ const FORST=(()=>{
  const VORL={
   // Farn: gebogene Wedel mit vielen schmalen Fiedern
   farn:v=>{const b=new K.Bd(false),S=K.SEA,L=[],up=oben(),W=S==='winter',n=W?4:7,F=S==='herbst'?[lin('#c47a2c'),lin('#a8602a'),lin('#d39a45')]:W?[lin('#8a6a4a'),lin('#a08158'),lin('#7a5c40')]:[lin('#5f9a34'),lin('#74ae3c'),lin('#4c8630')],T=[[],[],[]];K.seed(v*7+90);
-   for(let i=0;i<n;i++){const a=i/n*TAU+v*.4+K.rnd()*.3,l=.62+K.rnd()*.22,h=W?.16:.4+K.rnd()*.14,c=Math.cos(a),q=Math.sin(a),P=u=>new THREE.Vector3(c*l*u,h*Math.sin(u*2.35)*1.05+.02,q*l*u),m=10;K.ast(b,[P(0),P(.35),P(.7),P(1)].map(p=>[p.x,p.y,p.z]),.011,.004,C.wh,lin(W||S==='herbst'?'#8a5a34':'#6f8f3c'),4);
-    for(let k=1;k<=m;k++){const u=.14+k*.084,p=P(u),t=P(u+.04).sub(p).normalize(),g=.25*Math.sin(Math.min(1,u*1.25)*PI*.86+.32)+.02;for(const s of[-1,1]){const d=new THREE.Vector3(-q*s,-.12,c*s).multiplyScalar(.92).addScaledVector(t,.42).normalize();T[(i+k)%3].push([p,d,up,g,g*.3,.8+.35*u])}}}
+   for(let i=0;i<n;i++){const a=i/n*TAU+v*.4+K.rnd()*.3,l=.62+K.rnd()*.22,h=W?.16:.4+K.rnd()*.14,c=Math.cos(a),q=Math.sin(a),P=u=>new THREE.Vector3(c*l*u,h*Math.sin(u*2.35)*1.05+.02,q*l*u),fe=UFER.an(),m=fe?17:10;K.ast(b,[P(0),P(.35),P(.7),P(1)].map(p=>[p.x,p.y,p.z]),.011,.004,C.wh,lin(W||S==='herbst'?'#8a5a34':'#6f8f3c'),4);
+    for(let k=1;k<=m;k++){const u=.14+k*(fe?.0495:.084),p=P(u),t=P(u+.04).sub(p).normalize(),g=.25*Math.sin(Math.min(1,u*1.25)*PI*.86+.32)+.02;for(const s of[-1,1]){const d=new THREE.Vector3(-q*s,-.12,c*s).multiplyScalar(.92).addScaledVector(t,.42).normalize();T[fe?i%3:(i+k)%3].push([p,d,up,fe?g*.92:g,g*(fe?.135:.3),.8+.35*u])}}}
    T.forEach((q,i)=>K.blaetter(b,q,C.wh,F[i],.5));return b.geo()},
   heidel:v=>{const b=new K.Bd(),S=K.SEA;K.seed(v+31);if(S==='winter'){for(let i=0;i<9;i++){const a=i*.7,l=.2+K.rnd()*.16;b.twig(.007,.012,l,C.wd2,Math.cos(a)*.13,l*.45,Math.sin(a)*.13,Math.sin(a)*.6,0,-Math.cos(a)*.6,4,[.8,1,.7])}return b.geo()}
    const t=S==='herbst'?[[1.5,.45,.3],[1.3,.62,.32],[1.05,.8,.4]][v%3]:S==='fruehling'?[.95,1.25,.6]:[.62,.92,.6];K.polster(b,0,.16,0,.3,26,t,v+2,{sy:.62,l:.125,w:.46});K.polster(b,.27,.1,.12,.19,14,mal3(t,1.08),v+9,{sy:.62,l:.11,w:.46});
@@ -23119,7 +23129,7 @@ const MODELS=(()=>{
     for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=1.5;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);let b=(.5+.5*rad)*(.72+.38*hy);if(/Pine/.test(old.name)){const h1=(p.getY(k)-bb.min.y)/(bb.max.y-bb.min.y),rr=Math.hypot(p.getX(k),p.getZ(k))/((bb.max.x-bb.min.x)*.5*(1.08-h1)+.12);b=.42+.72*Math.min(1,rr)+.12*h1}col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
     ge.setAttribute('color',new THREE.BufferAttribute(col,3));nn.needsUpdate=true;
     const nadel=/Pine/.test(old.name),lk=nadel?'nadel':'laub';let lm=leafMs[lk];
-    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:nadel?old.map:UFER.laub(old.map),alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
+    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:nadel?UFER.nadel(old.map):UFER.laub(old.map),alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
      lm.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:lm.map,alphaTest:.42});if(nadel){lm.color.setRGB(.86,.9,.86);lm.userData.nadel=1}else leafM=lm}
     m.material=lm;m.customDepthMaterial=lm.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
    else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:UFER.an()?new THREE.Color().setRGB(1.02,1.22,1.36):new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5',false,false,UFER.an());m.receiveShadow=true}});return sc}

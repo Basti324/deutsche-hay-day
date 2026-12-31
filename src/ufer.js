@@ -84,6 +84,16 @@ else{`;
    const G=g.createLinearGradient(-l*.5,0,l*.55,0);G.addColorStop(0,C(.6));G.addColorStop(.45,C(1));G.addColorStop(1,C(1.22,1.05));P();g.fillStyle=G;g.fill();g.lineWidth=2.2;g.strokeStyle=C(.55);g.stroke();
    g.save();P();g.clip();g.fillStyle=C(1.2,1.04);g.globalAlpha=.5;g.beginPath();g.moveTo(-l*.5,0);g.lineTo(l*.55,0);g.lineTo(l*.2,-w*1.4);g.lineTo(-l*.3,-w*1.4);g.fill();g.globalAlpha=.75;g.strokeStyle=C(1.45,1.1);g.lineWidth=1.8;g.beginPath();g.moveTo(-l*.45,0);g.lineTo(l*.45,0);g.stroke();g.globalAlpha=.4;g.lineWidth=1.1;for(let i=-1;i<3;i++)for(const v of[-1,1]){g.beginPath();g.moveTo(i*l*.14-l*.06,0);g.lineTo(i*l*.14+l*.09,v*w*.8);g.stroke()}g.restore();g.restore()}
   lt=new THREE.CanvasTexture(c);lt.colorSpace=THREE.SRGBColorSpace;lt.flipY=alt?alt.flipY:false;lt.anisotropy=4;return lt}
+ // Fichtenzweig: Haupttrieb, Seitentriebe und einzelne Nadeln statt einer glatten Blattfläche. Umriss und Farbe im Mittel wie vorher
+ let nt=null;function nadel(alt){if(!AN)return alt;if(nt)return nt;const N=1024,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let s=11;const z=()=>{s=(s*16807)%2147483647;return s/2147483647};g.fillStyle='rgba(48,92,20,0.004)';g.fillRect(0,0,N,N);g.lineCap='round';
+  const X0=.492*N,ub=.945*N,uo=.045*N,W=y=>{const v=y/N;return(v<.56?.035+.235*Math.pow(v/.56,.92):.27-.18*Math.pow((v-.56)/.39,1.15))*N};
+  const zweig=(x0,y0,x1,y1,l0,l1,hell)=>{const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx),n=Math.round(L/3.4);g.strokeStyle='rgb(40,78,18)';g.lineWidth=l0*.8;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+dx*.86,y0+dy*.86);g.stroke();
+   for(let r=0;r<2;r++)for(let i=0;i<n;i++)for(const q of[-1,1]){const u=(i+z()*.8)/n,l=(l0+(l1-l0)*u)*(.75+z()*.45),w=a+q*(.62+z()*.35-u*.25),x=x0+dx*u,y=y0+dy*u,k=(r?1:.6)*(.82+z()*.42)*(hell||1)*(.72+.85*u*u);g.strokeStyle=`rgb(${Math.round(82*k)},${Math.round(150*k)},${Math.round(38*k)})`;g.lineWidth=2.1+z()*1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(w)*l,y+Math.sin(w)*l);g.stroke()}
+   g.strokeStyle='rgb(92,62,32)';g.lineWidth=2.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+dx*.9,y0+dy*.9);g.stroke()};
+  const T=[];for(let i=0;i<15;i++){const y=ub-(ub-uo)*(.02+i/15*.92);for(const q of[-1,1])T.push([y+(z()-.5)*16+(q>0?24:0),q,i])}
+  for(const[y,q,i]of T){const w=W(y)*(.86+z()*.26),x1=X0+q*w,y1=Math.max(uo,y-w*(.62+.1*z())),k=.86+.24*z();for(let j=1;j<4&&w>110;j++){const u=.22+j*.2,x=X0+(x1-X0)*u,yy=y+(y1-y)*u,l=w*(.30-.05*j);for(const p of[-1,1]){const b=Math.atan2(y1-y,x1-X0)+p*.72;zweig(x,yy,x+Math.cos(b)*l,yy+Math.sin(b)*l,17,11,k*.92)}}zweig(X0,y,x1,y1,24,13,k)}
+  zweig(X0,ub,X0,uo,26,15,.74);g.strokeStyle='rgb(78,52,26)';g.lineWidth=8;g.beginPath();g.moveTo(X0,ub);g.lineTo(X0,N*.12);g.stroke();
+  nt=new THREE.CanvasTexture(c);nt.colorSpace=THREE.SRGBColorSpace;nt.flipY=alt?alt.flipY:false;nt.anisotropy=4;return nt}
  // Rinde: unten Moos und Schatten am Boden, nach oben sauber
  const RINDE='float mz=sin(vWP.x*3.1+vWP.y*2.3)*sin(vWP.z*3.7-vWP.y*1.9);diffuseColor.rgb*=mix(.62,1.,smoothstep(-.05,.55,vWP.y));float mk=smoothstep(.95,.05,vWP.y+mz*.35)*smoothstep(-.2,.5,normalize(vWN).z*.5+mz*.7+.25);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.165,.03)*(.8+.4*mz),mk*.75);';
  // Abstand jedes Bodenpunkts zum Wasser, gemerkt als 3 minus Meter (0 = weit weg)
@@ -324,4 +334,4 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
