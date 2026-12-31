@@ -501,7 +501,7 @@ function cowGeos(){const W='#fbf8f1',BK='#2f2a29',PK='#f4adb0',PD='#e58e95',HF='
  const t=new PB({skin:false,lo:-.9,hi:0});t.add(CYL(.034,.022,.66,0,-.33,-.03,.05,0,0,8),W);t.add(SPH(.075,0,-.72,-.045,.95,1.7,.95,10,8),BK);t.add(CONE(.05,.14,0,-.86,-.045,PI,0,0,8),BK);
  return{bodyA:body(0),bodyB:body(1),neck:n.build(),head:h.build(),leg:l.build(),tail:t.build(),lid:lider(.2,.075,.207,.076,'#4a4140',.72,1.05)}}
 // Schweine (Figur schaut nach +z): Körper je Rasse, Kopf/Beine/Schwanz geteilt und je Instanz getönt (rosa bzw. braun; Schlamm dunkelt alles ab)
-function pigGeos(){const W='#ffffff';
+function pigGeos(){const W='#ffffff';if(UFER.an())return schweinFein();
  const body=(col,o)=>{const b=new PB({skin:false,tint:true,lo:.1,hi:.8});b.add(xf(new THREE.CapsuleGeometry(.38,.3,4,14),0,.52,0,PI/2,o.ry||0,0,.98,1,1),col,0,Object.assign({tint:1},o));return b};
  const bodyB=body(W,{cell:CELL.pig,ry:.6});
  const bodyT=body('#8a5a3a',{});bodyT.add(SPH(.33,0,.42,.04,.9,.55,1.25,10,8),'#6e4228',0,{tint:1,k:.95});
@@ -513,6 +513,31 @@ function pigGeos(){const W='#ffffff';
  const head=h.build();head.translate(0,-.56,-.42);
  const l=new PB({skin:false,tint:true,lo:-.3,hi:0});l.add(CYL(.08,.075,.24,0,-.13,0,0,0,0,7),W,0,{tint:1});l.add(CYL(.081,.081,.06,0,-.25,0,0,0,0,7),'#4a3a34',0,{tint:0});
  const t=new PB({skin:false,tint:true,lo:0,hi:.2});const tg=new THREE.TorusGeometry(.06,.022,5,12,PI*1.7);tg.rotateY(PI/2);tg.translate(0,.055,-.05);t.add(tg,W,0,{tint:1});
+ return{bodyB:bodyB.build(),bodyT:bodyT.build(),head,leg:l.build(),tail:t.build(),lid:lider(.142,.683-.56,.803-.42,.046,W,1,1.05)}}
+// Schweine von ganz nah (Testhof und Probe, seit 31.12.2026): Schinken und Schultern, Ohren mit rosa Innenseite, Rüsselscheibe, gespaltene Klauen; das Trüffelschwein bekommt richtiges Fell mit hellem Bauch und dunklem Rücken
+function schweinFein(){const W='#ffffff',C1=new THREE.Color(),C2=new THREE.Color(),mix=(a,b,t)=>C1.set(a).lerp(C2.set(b),clamp(t,0,1)),wo=(x,y,z)=>.5+.5*Math.sin(x*13+z*17+2*Math.sin(y*19+x*7));
+ /* Rumpf mit gleichmäßig vielen Punkten auch in der Mitte, sonst werden Flecken eckig */const rumpf=(u,v)=>{const g=new THREE.SphereGeometry(1,u,v),P=g.attributes.position,N=g.attributes.normal,R=.38,H=.3,k=R*PI/2,L=2*k+H;for(let i=0;i<P.count;i++){const j=i/(u+1)|0,a=(i%(u+1))/u*TAU,s=j/v*L,w=s<k?s/R:s>k+H?(s-H)/R:PI/2,z=(s<k?H/2:s>k+H?-H/2:H/2-(s-k))+R*Math.cos(w),n=Math.sin(w);P.setXYZ(i,Math.cos(a)*n*R,Math.sin(a)*n*R,z);N.setXYZ(i,Math.cos(a)*n,Math.sin(a)*n,Math.cos(w))}return g};
+ const body=(col,o)=>{const b=new PB({skin:false,tint:true,lo:.1,hi:.8});const g=rumpf(o.fl?64:34,o.fl?56:30);b.add(xf(g,0,.52,0,0,0,0,.98,1,1),col,0,Object.assign({tint:1},o));return b};
+ /* schwarze Flecken mit weichem, leicht zerzaustem Rand, darunter grau durchscheinende Haut */
+ const FL=[[.33,.66,.02,.2],[-.3,.74,-.2,.19],[.1,.9,-.38,.15],[-.34,.5,.2,.15],[.05,.88,.2,.13],[.3,.42,-.42,.13],[-.2,.36,-.05,.1],[.36,.46,.34,.09]],rosa=(x,y,z)=>{let d=9;for(const f of FL)d=Math.min(d,Math.hypot(x-f[0],y-f[1],z-f[2])-f[3]);d+=.018*Math.sin(x*41+z*23)+.014*Math.sin(y*53-z*37);return d<0?mix('#4a3c40','#241d1f',-d/.02):d<.03?mix('#4a3c40','#f6b9bd',d/.03):mix('#fbc6c8','#ee9fa6',(.5-y)*1.6+wo(x,y,z)*.1)};
+ const bodyB=body(W,{fl:1,cf:rosa});for(const q of[-1,1])bodyB.add(SPH(.2,q*.215,.44,-.27,.8,1.12,1.02,36,28),W,0,{tint:1,cf:rosa});
+ const fell=(x,y,z)=>{const h=y-.52,s=wo(x,y,z)*.12;return h>.02?mix('#80502f','#4a2c1b',(h-.02)/.3+s-.06):mix('#80502f','#b98258',-(h+.05)/.27+s-.08)};
+ const bodyT=body('#8a5a3a',{cf:fell});for(const q of[-1,1]){bodyT.add(SPH(.2,q*.215,.45,-.27,.8,1.15,1.05,16,12),'#80502f',0,{tint:1,cf:fell});bodyT.add(SPH(.17,q*.225,.46,.25,.78,1.15,.98,14,10),'#80502f',0,{tint:1,cf:fell})}
+ const hh=(x,y,z,ry,rz,l,c)=>bodyT.add(xf(new THREE.ConeGeometry(.017,l,3),x,y,z,-1.12,ry,rz),c,0,{tint:1,ao:false});
+ for(let i=0;i<190;i++){const u=((i*.618)%1)*2-1,a=((i*.7548)%1)*TAU,c=Math.cos(a),q=.386;if(c<-.55)continue;const z=u*.4,r=q*Math.sqrt(1-Math.max(0,(Math.abs(z)-.16)/.4)**2),x=Math.sin(a)*r*.98,y=.52+c*r;hh(x,y,z,0,Math.sin(a)*-.5,.1+.05*((i*.37)%1),'#'+C1.copy(fell(x,y,z)).multiplyScalar(i%3?.82:1.2).getHexString())}
+ for(let k=0;k<17;k++){const z=-.36+k*.045,y=.885-Math.max(0,Math.abs(z)-.14)**2*1.6;bodyT.add(CONE(.034,.16+.05*Math.sin(k*2.3),(k%3-1)*.022,y,z,-.75,0,(k%2?.2:-.2),5),k%2?'#3a2115':'#4e3020',0,{tint:1})}
+ const h=new PB({skin:false,tint:true,lo:.3,hi:.8});h.add(SPH(.3,0,.6,.58,1,.95,1.02,24,18),W,0,{tint:1});
+ for(const s of[-1,1])h.add(SPH(.13,s*.165,.52,.72,1,.92,.8,16,12),W,0,{tint:1,k:1.03});   // Backen
+ h.add(CYL(.135,.165,.16,0,.54,.83,PI/2,0,0,20),'#eadada',0,{tint:1});h.add(TOR(.121,.024,0,.54,.912,0,0,0,TAU,22,8),'#f2dede',0,{tint:1});h.add(SPH(.12,0,.54,.905,1,1,.14,18,8),'#dcb9bb',0,{tint:1});
+ for(const s of[-1,1]){h.add(SPH(.031,s*.052,.545,.921,.82,1.12,.32,10,8),'#5a3236',0,{ao:false});
+  h.add(SPH(.036,s*.14,.68,.8,1,1.1,.8,12,9),'#1c1614',0,{ao:false});h.add(SPH(.013,s*.146,.696,.83,1,1,1,8,6),'#ffffff',0,{ao:false});h.add(SPH(.006,s*.128,.668,.833,1,1,1,6,4),'#ffffff',0,{ao:false});
+  h.add(SPH(.05,s*.215,.58,.772,1,.75,.42,14,10),'#ffd9d6',0,{tint:1});
+  h.add(SPH(.13,s*.2,.84,.5,.5,1,.75,16,12,.55,0,-s*.5),W,0,{tint:1,k:.95});h.add(SPH(.098,s*.202,.838,.526,.42,1,.72,14,10,.55,0,-s*.5),'#e59a9c',0,{tint:1})}
+ h.add(TOR(.082,.0085,0,.452,.832,-.55,0,PI,PI,16,5,1,.5,1),'#8a4c4e',0,{ao:false});
+ for(let i=0;i<9;i++)h.add(CONE(.014,.075,(i%3-1)*.045,.868-.012*(i/3|0),.52+(i/3|0)*.045,.75,0,-(i%3-1)*.35,4),W,0,{tint:1,k:.84});   // Stirnhaare
+ const head=h.build();head.translate(0,-.56,-.42);
+ const l=new PB({skin:false,tint:true,lo:-.3,hi:0});l.add(CYL(.088,.07,.22,0,-.11,0,0,0,0,14),W,0,{tint:1});l.add(SPH(.074,0,-.2,.004,1,.62,1,12,8),W,0,{tint:1});for(const q of[-1,1])l.add(SPH(.05,q*.031,-.245,.014,.72,.78,1.18,12,8),'#4a3a34',0,{tint:0});l.add(CYL(.066,.07,.03,0,-.266,.006,0,0,0,12),'#4a3a34',0,{tint:0});
+ const t=new PB({skin:false,tint:true,lo:0,hi:.2});const tg=new THREE.TorusGeometry(.06,.02,8,22,PI*1.7);tg.rotateY(PI/2);tg.translate(0,.055,-.05);t.add(tg,W,0,{tint:1});t.add(SPH(.026,0,.0,-.012,1,1,1,8,6),W,0,{tint:1});
  return{bodyB:bodyB.build(),bodyT:bodyT.build(),head,leg:l.build(),tail:t.build(),lid:lider(.142,.683-.56,.803-.42,.046,W,1,1.05)}}
 function inst(geo,cap){const m=new THREE.InstancedMesh(geo,MAT.body,cap);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.count=0;m.visible=false;
  m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;m.raycast=()=>{};WORLD.scene.add(m);return m}

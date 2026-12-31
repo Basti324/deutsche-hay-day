@@ -1631,7 +1631,7 @@ const UI=(()=>{
   const w=e.offsetWidth/2+8;let lo=w,hi=innerWidth-w;const oben=p.y-14-e.offsetHeight,n=performance.now();
   if(n-(SG.m||0)>400){SG.m=n;const l=$('hudL').getBoundingClientRect(),r=$('hudR').getBoundingClientRect();SG.h=[l.right,l.bottom,r.left,r.bottom]}   // nicht unter die Anzeigen oben rutschen
   if(oben<SG.h[1]&&p.x>SG.h[0]-60)lo=Math.max(lo,SG.h[0]+w);if(oben<SG.h[3]&&p.x<SG.h[2]+60)hi=Math.min(hi,SG.h[2]-w);if(lo>hi)lo=hi=(lo+hi)/2;
-  const x=clamp(p.x,lo,hi),pf=clamp(p.x-x,24-w,w-24);e.style.setProperty('--pf',pf+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+(p.y-10).toFixed(1)+'px,0) translate(-50%,-100%)'}
+  const x=clamp(p.x,lo,hi),pf=clamp(p.x-x,24-w,w-24);e.style.setProperty('--pf',pf+'px');e.style.transform='translate3d('+x.toFixed(1)+'px,'+Math.max(p.y-10,e.offsetHeight+8).toFixed(1)+'px,0) translate(-50%,-100%)'}
  /* Zweiter Morgen: Während du erntest, kommt Heinz schon über den Hof, statt dass du danach allein dastehst (Jarvis, 29.12.2026) */
  function heinzKommt(){const t=G('tut'),an=!!t&&t.schritt==='morgen'&&!!t.tun&&!DL&&CHARS.beschaeftigt();if(!an){if(!t||t.schritt!=='morgen')U.hzk=0;return}if(U.hzk)return;U.hzk=1;const o=OBJ('lager');if(o)CHARS.begleite('heinz',[o.x+.6,o.z+9.5,1])/* dort stellst du dich gleich zum Reden hin */}
  // Unkraut: Beim letzten Büschel macht Heinz sich schon auf den Weg zu dir, gleich redet er mit (Jarvis, 29.12.2026)
