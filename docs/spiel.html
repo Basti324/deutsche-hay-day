@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["111","21aac61855"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["111","3346e988ad"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -6031,12 +6031,12 @@ diffuseColor.rgb*=col;`);
     if(L>=3&&(L<5||SEA!=='winter')){const P=[];for(let i=0;i<=20;i++)P.push([-w/2+i/20*w,(L===5?2.1:2.28)+.005-.2*Math.sin(i/20*Math.PI),(L===5?.76:.62)+.01]);ast(B,P,.012,.012,C.wh,TI.cream,4)}
     if(L<5||SEA!=='winter')for(let i=0;i<11;i++){const u=i/10,x=-w/2+u*w,y=(L===5?2.1:2.28)-.2*Math.sin(u*Math.PI),g=new THREE.Shape();g.moveTo(-.11,0);g.lineTo(.11,0);g.lineTo(0,-.24);if(L>=3)B.g(new THREE.ExtrudeGeometry(g,{depth:.02,bevelEnabled:false}),[C.rd,C.wh,C.gn][i%3],x,y,L===5?.76:.62,0,0,0,1,1,1,[1,TI.cream,[1.1,1.25,1.1]][i%3])}
     if(L>=4)lichter(B,13,u=>[-w/2+u*w,(L===5?2.09:2.21)-.14*Math.sin(u*Math.PI*2)**2,L===5?1.3:.46])
-    for(const q of L>=4?[1,-1]:[1])if(L===5){lantern(B,q*2.37,1.55,.98);B.box(.035,.42,.035,C.dk,q*2.37,2.12,.98)}else{lantern(B,q*2.36,1.6,.55);B.box(.035,.14,.035,C.dk,q*2.36,2.14,.55);B.box(.34,.045,.045,C.dk,q*2.25,2.24,.55)}if(L>=4){X.fx.lamps.push({x:-2.25,y:2,z:.6})}
+    for(const q of L>=4?[1,-1]:[1])if(L===5){lantern(B,q*2.37,1.55,.98);B.box(.035,.42,.035,C.dk,q*2.37,2.12,.98)}else{lantern(B,q*2.36,1.6,.55);B.box(.035,.14,.035,C.dk,q*2.36,2.14,.55);B.box(.34,.045,.045,C.dk,q*2.25,2.24,.55)}if(L>=4){X.fx.lamps.push({x:-2.25,y:L===5?1.75:2,z:L===5?1.4:.6})}
     const z1=L===5?1.12:.98;kiste(-1.35,z1,.06,0);kiste(L>=3?-.4:1.2,z1,-.05,L>=3?1:2);kram(X,'korb',.45,.02,z1,.4,1);if(L>=3)kiste(1.35,z1,.1,2);
     for(const x of L>=3?[-1.35,-.4,1.35]:[-1.35,1.2])preis(B,x,.5,z1+.36);if(L>=3)for(const q of[-1,1])(q<0?zopf:kraeuter)(B,q*(w/2-.22),L===5?2.36:2.3,L===5?.86:.66);if(L>=4)pflaster(B,-w/2-.2,w/2+.4,L===5?.8:.7,L===5?1.75:1.6,L);tafel(w/2+.75);B.box(.7,.45,.5,C.wd,-w/2-.65,0,.6,.2,1,.03);B.box(.6,.4,.5,C.wd,-w/2-.6,.45,.6,-.1,.92,.03);for(let i=0;i<5;i++)B.orb(.12,C.rd,-w/2-.8+i*.1,.9,.6+(i%2)*.1,1,1,1,1,8);
     if(L>=3){if(SEA==='winter'){tanne(B,-w/2-.65,-.35,1.7);kram(X,'karre',w/2+2.1,0,.35,-.35,1)}else{kram(X,'karre',w/2+2.1,0,.35,-.35,1);if(SEA==='herbst'){kram(X,'kuerbis',w/2+2.05,.36,.4,.5,.95);kram(X,'kuerbisk',w/2+2.15,.36,-.05,2,.8)}else{kram(X,'topf',w/2+2,.36,.5,0,.95);kram(X,'lavendel',w/2+2,.56,.5,.8,1.05);kram(X,'topf',w/2+2.15,.36,.02,1,.8);kram(X,'klee',w/2+2.15,.52,.02,2,1)}}xC(X,w/2+2.1,.35,.8)}
     kram(X,'hocker',-w/2-.66,0,-.25,.4,1)}
-   tufts(B,-w/2-.5,w/2+.5,-1,-.8,5,41);X.fx.lamps.push({x:2.25,y:2,z:.45});xPool(X,2.25,1.35,2.4,.7);if(L>=4)xPool(X,-2,1.4,2.6,.7)}
+   tufts(B,-w/2-.5,w/2+.5,-1,-.8,5,41);X.fx.lamps.push({x:2.25,y:!R&&L===5?1.75:2,z:!R&&L===5?1.4:.45});xPool(X,2.25,1.35,2.4,.7);if(L>=4)xPool(X,-2,1.4,2.6,.7)}
   else{B.box(w,.8,1.2,C.wd,0,0,0,0,[.8,.72,.66],.04);for(let i=0;i<9;i++)if(i%3!==1)B.box(w/9-.03,.75-(i%2)*.25,.06,C.wd2,-w/2+(i+.5)*w/9,.04,.62,0,[.95,.82,.7]);
    B.boxC(w*.6,.08,1.3,C.wd2,-.7,.84,0,0,0,.08,[.85,.75,.68],.02);for(const sz of[-.55,.55])B.box(.14,2.65,.14,C.wd2,-w/2-.02,0,sz,0,[.9,.8,.72]);
    B.boxC(.14,2.4,.14,C.wd2,w/2+.15,1.1,-.55,0,0,-.35,[.9,.8,.72]);B.boxC(.14,1.2,.14,C.wd2,w/2,.55,.55,0,0,.2,[.9,.8,.72]);
