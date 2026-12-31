@@ -159,7 +159,8 @@ body.card-open #dock button{pointer-events:none}
 .mk-c .ic{width:35px;height:35px;z-index:1}
 .mk.rdy .mk-c{background:#fffaf0;box-shadow:0 0 0 2.5px #4b2338,inset 0 0 0 3px #f4b92f,0 4px 0 2.5px rgba(34,18,29,.25)}
 .mk-n{position:absolute;right:-9px;top:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c8362c;color:#fff;font:900 13px/22px var(--font);text-align:center;box-shadow:0 0 0 2px #fffaf0;z-index:2}.mk-n[hidden]{display:none}
-.mk-c[hidden],.mk-b[hidden]{display:none}
+.mk-c[hidden],.mk-b[hidden]{display:none}.mk-pk{display:none}.mk.kart .mk-pk{display:block;position:absolute;right:-17px;bottom:-9px;width:31px;height:31px;z-index:2;transform:rotate(9deg);filter:drop-shadow(0 0 0 #fffaf0) drop-shadow(0 2px 0 rgba(34,18,29,.3))}
+.ra-neu{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 12px;border-radius:14px;background:#fff0c4;box-shadow:inset 0 0 0 2px #e6b84a;color:#4b2338;font-size:15px;line-height:1.3}.ra-neu .ic{width:38px;height:38px;flex:none}
 /* Nachbar denkt laut (Deko): Sprechblase zum Angucken */
 .sagt{position:absolute;left:0;top:0;max-width:min(230px,60vw);padding:8px 12px 9px;border-radius:15px;background:#fffaf0;color:#4b2338;font:800 14px/1.25 var(--font);text-align:center;box-shadow:0 0 0 2.5px #4b2338,0 4px 0 2.5px rgba(34,18,29,.25);opacity:0;transition:opacity .35s;pointer-events:none;width:max-content;visibility:hidden}
 .sagt.da{opacity:1;visibility:visible}
@@ -248,9 +249,9 @@ button.req{width:100%;min-height:44px;border:0;background:none;text-align:left;c
 @keyframes sfs{0%{transform:translateY(46px) scale(0) rotate(-200deg)}26%{transform:scale(1.12) rotate(8deg)}36%,78%{transform:none}100%{transform:translateY(-34px) scale(.5);opacity:0}}@keyframes sfr{0%{transform:scale(0);opacity:0}25%,75%{opacity:1}100%{transform:scale(1.15) rotate(70deg);opacity:0}}@keyframes sfu{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sfei::before,.sfei u{display:none}.sfei .ic{animation-duration:1.6s}}
 .up-ko{display:flex;align-items:center;gap:8px;font:900 13.5px var(--font);color:var(--ink2);flex-wrap:wrap}.up-ko .chips{margin:0;flex:1}.up-ko small{display:inline-flex;align-items:center;gap:3px;font:800 13px var(--font)}.up-ko small .ic{width:17px;height:17px}
-.cd-x{position:absolute;right:4px;top:4px;z-index:2}.cd-frage{position:absolute;right:52px;top:6px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--plum);font:900 20px var(--font);box-shadow:0 0 0 2.5px var(--plum),0 3px 0 2px rgba(34,18,29,.3)}.cd-frage+.cd-head h3{padding-right:46px}
+.cd-x{position:absolute;right:4px;top:4px;z-index:2}.cd-frage{position:absolute;right:52px;top:6px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--plum);font:900 20px var(--font);box-shadow:0 0 0 2.5px var(--plum),0 3px 0 2px rgba(34,18,29,.3)}
 .cd-frage.wi-frage{position:static;flex:none;margin:0 6px 3px 0}#infokarte{position:fixed;inset:0;z-index:70;background:rgba(34,18,29,.45);display:grid;place-items:center;padding:14px;font-family:var(--font);color:var(--plum);animation:ikr .18s both}#infokarte.zu{opacity:0;transition:opacity .16s}#infokarte .sm-hk{animation:ikh .3s cubic-bezier(.3,1.4,.5,1) both}#infokarte .sm-h3 svg{width:140px;max-width:100%;height:92px}@keyframes ikr{from{opacity:0}}@keyframes ikh{from{transform:scale(.86) translateY(14px)}}
-#card .cd-head{padding-right:48px}
+#card .cd-head{padding-right:48px}#card .cd-frage+.cd-head{padding-right:92px}
 #card.npc .cd-ic{background:#cfe3b8}
 
 /* ---------- Fenster ---------- */
