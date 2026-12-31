@@ -69,7 +69,9 @@ else{`;
  const G=[];   // Uferpflanzen, einmal ausgelost: [x,z,winkel,kennzahl,abstand vom wasser]
  let AN=false;
  const an=()=>AN;
- function start(GU){AN=typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);GU.neu.value=AN?1:0}
+ /* Seit dem 31.12.2026 auch im normalen Spiel: Bastian hat die Bilder abgenommen. Nur die runderen Figuren (fein) warten noch auf seinen Vergleich */
+ function start(GU){AN=typeof GAME!=='undefined';GU.neu.value=AN?1:0}
+ const fein=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);
  /* Tageslicht: Schatten nicht mehr fast schwarz, sondern weich und leicht violettblau, die Sonne dafür ein wenig wärmer. Nachts bleibt alles, wie es war */
  function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold));}
  // Lampen, Fenster und Lichtflecken gehen schon in der Dämmerung an, nicht erst im Dunkeln
@@ -330,4 +332,4 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,lampe,acker,wein,weizen,stroh,heu,bluete,blumen,kanne,halmrand,apfel,quader,matte,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{fein,nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,lampe,acker,wein,weizen,stroh,heu,bluete,blumen,kanne,halmrand,apfel,quader,matte,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();

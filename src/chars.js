@@ -21,7 +21,7 @@ const CFG={
  waterY:-.1,bobDist:3.3,   // Wasserhöhe des Bachs (world.js) und Abstand der Pose vor der Figur (m)
  planEvery:2.5,    // Nachbar-Tagesplan alle x s neu abfragen
  blobs:120,zMax:48,ringY:2.3,ring:true,   // ring: 3D-Fortschrittsring über dem Kopf (CHARS.showRing(false), falls die UI selbst einen zeigt)
- get det(){return typeof UFER!=='undefined'&&UFER.an()?1:.62},         // Detailstufe der Rundungen (Segmente × det); kleiner = weniger Dreiecke
+ get det(){return typeof UFER!=='undefined'&&UFER.fein()?1:.62},         // Detailstufe der Rundungen (Segmente × det); kleiner = weniger Dreiecke
  roadRange:22      // Reisende kehren 22 m hinter dem Kartenrand um (außerhalb des Bildes)
 };
 

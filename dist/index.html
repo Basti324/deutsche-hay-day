@@ -4478,7 +4478,9 @@ else{`;
  const G=[];   // Uferpflanzen, einmal ausgelost: [x,z,winkel,kennzahl,abstand vom wasser]
  let AN=false;
  const an=()=>AN;
- function start(GU){AN=typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);GU.neu.value=AN?1:0}
+ /* Seit dem 31.12.2026 auch im normalen Spiel: Bastian hat die Bilder abgenommen. Nur die runderen Figuren (fein) warten noch auf seinen Vergleich */
+ function start(GU){AN=typeof GAME!=='undefined';GU.neu.value=AN?1:0}
+ const fein=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);
  /* Tageslicht: Schatten nicht mehr fast schwarz, sondern weich und leicht violettblau, die Sonne dafür ein wenig wärmer. Nachts bleibt alles, wie es war */
  function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold));}
  // Lampen, Fenster und Lichtflecken gehen schon in der Dämmerung an, nicht erst im Dunkeln
@@ -4739,7 +4741,7 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,lampe,acker,wein,weizen,stroh,heu,bluete,blumen,kanne,halmrand,apfel,quader,matte,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{fein,nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,lampe,acker,wein,weizen,stroh,heu,bluete,blumen,kanne,halmrand,apfel,quader,matte,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
 
 /* ==== src/world.js ==== */
 /* ===== WORLD: Welt & Licht =====
@@ -6666,7 +6668,7 @@ diffuseColor.rgb*=col;`);
    // Efeu klettert am linken Pfosten hoch bis aufs Dach
    if(!w)for(const[x,y,z,r]of[[-2.35,.2,1.78,.4],[-2.3,.7,1.78,.3],[-2.42,1.2,1.76,.27],[-2.3,1.7,1.78,.26],[-2.38,2.2,1.76,.27],[-2.2,2.7,1.82,.34],[-1.75,3.12,1.55,.36],[-1.3,3.12,1.15,.28],[-2.1,3.05,1,.3],[2.5,.25,1.75,.38],[2.05,.18,2,.3],[-1.7,.12,2,.28]])polster(B,x,y,z,r,24,EFEU(x*7|0),(x*9+y*5)|0,{p:EFEUP(Math.abs(x*7|0)),l:.24,w:.44});
    if(!w)for(const[x,z]of[[-2.9,-1],[2.9,.2],[.2,-2.1],[1.6,-2.2]])hohesGras(B,x,z,.45,8,(x*5+z*3+40)|0)},
-  tuempel(B,k){const R=[.8,1.3,2][k-1];B.cyl(R*1.12,R*1.2,.05,C.so,0,0,0,18,[.95,.88,.8]);B.cyl(R*.95,R*.95,.03,C.gl,0,.045,0,18,SEA==='winter'?[1.3,1.35,1.4]:[.5,.72,.6]);for(let i=0;i<8+k*4;i++){const a=i*2.4;B.cylC(.02,.03,.9+(i%3)*.25,C.lf,Math.cos(a)*R,.45,Math.sin(a)*R,(i%3-1)*.12,0,(i%2-.5)*.2,4,SEA==='winter'?[1.6,1.1,.7]:LAUB());if(i%3===0)B.cylC(.05,.05,.26,C.wd2,Math.cos(a)*R+.02,.98+(i%2)*.15,Math.sin(a)*R,0,0,0,7,1)}if(SEA!=='winter')for(let i=0;i<k+1;i++){B.cyl(.2,.2,.02,C.lf,Math.cos(i*2)*R*.45,.08,Math.sin(i*2)*R*.45,10,[.9,1.2,.75]);if(!i)B.orb(.09,C.wh,Math.cos(0)*R*.45,.14,0,1,.7,1,TI.pink,8)}for(let i=0;i<5;i++)B.g(new THREE.DodecahedronGeometry(.2,0),C.sn,Math.cos(i*1.3+.4)*R*1.12,.08,Math.sin(i*1.3+.4)*R*1.12,i,i,0,1.2,.7,1,1)},
+  tuempel(B,k){const R=[.8,1.3,2][k-1];B.cyl(R*1.12,R*1.2,.05,C.so,0,0,0,18,[.95,.88,.8]);B.cyl(R*.95,R*.95,.03,C.gl,0,.045,0,18,SEA==='winter'?[1.3,1.35,1.4]:[.5,.72,.6]);for(let i=0;i<8+k*4;i++){const a=i*2.4;B.cylC(.02,.03,.9+(i%3)*.25,C.lf,Math.cos(a)*R,.45,Math.sin(a)*R,(i%3-1)*.12,0,(i%2-.5)*.2,4,SEA==='winter'?[1.6,1.1,.7]:LAUB());if(i%3===0)B.cylC(.05,.05,.26,C.wd2,Math.cos(a)*R+.02,.98+(i%2)*.15,Math.sin(a)*R,0,0,0,7,1)}if(SEA!=='winter')for(let i=0;i<k+1;i++){B.cyl(.2,.2,.02,C.lf,Math.cos(i*2)*R*.45,.08,Math.sin(i*2)*R*.45,10,[.9,1.2,.75]);if(!i)B.orb(.09,C.wh,Math.cos(0)*R*.45,.14,0,1,.7,1,TI.pink,8)}/* runde Feldsteine rundum, mal groß, mal klein */{const n=Math.round(R*9);for(let i=0;i<n;i++){const a=(i+(i*7%5)*.07)/n*6.2832,g=.13+(i*5%7)*.017,q=R*(1.08+(i*3%4)*.022),f=[[1,1,.98],[.86,.9,.8],[1.1,1.02,.9],[.8,.84,.86]][i*3%4];B.blob(g,C.sn,Math.cos(a)*q,.05,Math.sin(a)*q,1.2,.78,1,f,.14,i+R,1)}}},
   // Alter Handkarren: ein Rad sitzt noch auf der Achse, das andere ist abgegangen und liegt daneben. Darum liegt er schief auf Achse und Deichsel
   schrott(B){const rad=k=>{const w=[1.05,.9,.8],e=[1.25,.78,.52];k.g(new THREE.TorusGeometry(.43,.05,8,24),C.wd2,0,0,0,0,0,0,1,1,1.15,w);k.g(new THREE.CylinderGeometry(.485,.485,.05,28,1,true),C.dk,0,0,0,Math.PI/2,0,0,1,1,1,e);for(let i=0;i<4;i++)k.boxC(.84,.055,.045,C.wd,0,0,0,0,0,i*.785+.2,[.9,.82,.74],.01);k.cylC(.085,.085,.17,C.wd2,0,0,0,Math.PI/2,0,0,12,w);k.cylC(.04,.04,.19,C.dk,0,0,0,Math.PI/2,0,0,8,e)};
    schief(B,-.15,.28,0,-.36,0,-.16,k=>{k.cylC(.045,.045,1.3,C.dk,0,0,0,Math.PI/2,0,0,10,[1.2,.78,.55]);const h=[1,.88,.78];
@@ -6865,7 +6867,7 @@ diffuseColor.rgb*=col;`);
  function hindWeg(id){const h=HI[id],D=A.hof;if(!h||h.weg)return false;h.weg=1;HWEG.add(id);teileWeg([...D.fest,...Object.values(D.jahrM).flat()],n=>n===h.nr);
   D.blk=D.blk.filter(b=>b.hi!==id);for(const p of D.pfuetzen||[])if(p.hi===id)p.weg=1;if(/pfuetze|see|tuempel/.test(h.art))D.grundV=(D.grundV|0)+1;if(/^baum/.test(h.art))D.packTrees=D.packTrees.filter(p=>Math.abs(p.x-h.x)>.01||Math.abs(p.z-h.z)>.01);if(/^baum|hecke/.test(h.art))CORE.emit('baum:weg',{area:'hof',x:h.x,z:h.z});
   if(h.art==='see'){const i=LAYOUT.ponds.findIndex(p=>p.x===h.x&&p.z===h.z&&p.wild);if(i>=0)LAYOUT.ponds.splice(i,1);for(const m of D.grp.children.slice())if(m.name==='teich'&&m.position.x===h.x&&m.position.z===h.z){D.grp.remove(m);m.geometry.dispose()}
-   const g=D.ground.geometry,p=g.attributes.position;for(let i=0;i<p.count;i++)if(Math.hypot(p.getX(i)-h.x,p.getZ(i)-h.z)<h.r+3)p.setY(i,hoehe('hof',p.getX(i),p.getZ(i))-depth('hof',p.getX(i),p.getZ(i)));p.needsUpdate=true;g.computeVertexNormals()}
+   const g=D.ground.geometry,p=g.attributes.position;for(let i=0;i<p.count;i++)if(Math.hypot(p.getX(i)-h.x,p.getZ(i)-h.z)<h.r+3)p.setY(i,hoehe('hof',p.getX(i),p.getZ(i))-depth('hof',p.getX(i),p.getZ(i)));p.needsUpdate=true;UFER.rand(g,'hof',brookQ,BR)/* der Kies am Ufer geht mit dem Wasser */;g.computeVertexNormals()}
   {const da=q=>Math.abs(q.x-h.x)<.01&&Math.abs(q.z-h.z)<.01;D.dirtC=D.dirtC.filter(q=>!da(q));D.aoC=D.aoC.filter(q=>!da(q));drawMask('hof',D.maskX0,D.maskZ0,[h.x,h.z,h.r+3.2]);composeMask('hof')}
   delete HF[id];if(HL.id===id)highlight(null);rasterNeu();rebuildHits();grasNeu('hof');W.shDirty=true;W.objVer=(W.objVer|0)+1;return true}
  /* Bewegung beim Abbauen: Das Hindernis wackelt, wird kleiner, fällt um oder hebt ab, bevor es weg ist. Es steckt in großen gemeinsamen Netzen; verschoben werden nur seine eigenen Punkte (und bei Bäumen das eigene Bild im Wald).
@@ -6899,8 +6901,8 @@ diffuseColor.rgb*=col;`);
    for(const[n,G]of[['m',g],['o',g2]]){const m=BU[n]=new THREE.InstancedMesh(G,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),BUN);m.name='dyn-bueschel';m.castShadow=true;m.frustumCulled=false;m.raycast=()=>{};for(let q=0;q<BUN;q++)m.setMatrixAt(q,HFA.makeScale(0,0,0));A.hof.grp.add(m)}}
   for(const m of[BU.m,BU.o]){m.setMatrixAt(i,M&&(m===BU.o)===!!ohne?M:HFA.makeScale(0,0,0));m.instanceMatrix.needsUpdate=true}}
  // Tümpel und Seen zuschütten: Der Boden kommt Schaufel für Schaufel hoch, bis das Wasser verschwunden ist (k 0..1)
- function seeFuell(id,k){const h=HI[id],D=A.hof;if(!h||h.weg||h.art!=='see')return;const g=D.ground.geometry,p=g.attributes.position;if(!h.bod){h.bod=[];const alle=LAYOUT.ponds.slice(),i=LAYOUT.ponds.findIndex(q=>q.x===h.x&&q.z===h.z&&q.wild);for(let j=0;j<p.count;j++)if(Math.hypot(p.getX(j)-h.x,p.getZ(j)-h.z)<h.r+3)h.bod.push([j,p.getY(j),0]);if(i>=0)LAYOUT.ponds.splice(i,1);for(const q of h.bod)q[2]=hoehe('hof',p.getX(q[0]),p.getZ(q[0]))-depth('hof',p.getX(q[0]),p.getZ(q[0]));LAYOUT.ponds.length=0;LAYOUT.ponds.push(...alle)}
-  for(const[j,a,b]of h.bod)p.setY(j,a+(b-a)*k);p.needsUpdate=true;g.computeVertexNormals();W.shDirty=true}
+ function seeFuell(id,k){const h=HI[id],D=A.hof;if(!h||h.weg||h.art!=='see')return;const g=D.ground.geometry,p=g.attributes.position;if(!h.bod){h.bod=[];const alle=LAYOUT.ponds.slice(),i=LAYOUT.ponds.findIndex(q=>q.x===h.x&&q.z===h.z&&q.wild);for(let j=0;j<p.count;j++)if(Math.hypot(p.getX(j)-h.x,p.getZ(j)-h.z)<h.r+3)h.bod.push([j,p.getY(j),0]);if(i>=0)LAYOUT.ponds.splice(i,1);for(const q of h.bod)q[2]=hoehe('hof',p.getX(q[0]),p.getZ(q[0]))-depth('hof',p.getX(q[0]),p.getZ(q[0]));const U=g.attributes.aUf;if(U){UFER.rand(g,'hof',brookQ,BR);const N=g.attributes.aUf;for(const q of h.bod)q.push(U.getX(q[0]),N.getX(q[0]));g.setAttribute('aUf',U)}LAYOUT.ponds.length=0;LAYOUT.ponds.push(...alle)}
+  const uf=g.attributes.aUf;for(const[j,a,b,u,v]of h.bod){p.setY(j,a+(b-a)*k);if(uf&&u!==undefined)uf.setX(j,u+(v-u)*k)}p.needsUpdate=true;if(uf)uf.needsUpdate=true;g.computeVertexNormals();W.shDirty=true}
  // Frische Erde an der Stelle: zieht in rund 15 Sekunden wieder ein, dann ist dort Gras
  const FE={L:[],m:null};
  function frischErde(x,z,r){if(!FE.m){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),G=g.createRadialGradient(64,64,6,64,64,62);G.addColorStop(0,'rgba(112,78,46,.95)');G.addColorStop(.55,'rgba(120,84,50,.82)');G.addColorStop(1,'rgba(126,90,54,0)');g.fillStyle=G;g.fillRect(0,0,128,128);const s0=seedN;seed(77);for(let i=0;i<90;i++){const a=rnd()*6.28,q=Math.sqrt(rnd())*50;g.fillStyle=rnd()<.5?'rgba(84,56,32,.5)':'rgba(158,118,74,.45)';g.beginPath();g.arc(64+Math.cos(a)*q,64+Math.sin(a)*q,1+rnd()*2.6,0,7);g.fill()}seedN=s0;FE.t=new THREE.CanvasTexture(c);FE.t.colorSpace=THREE.SRGBColorSpace;FE.g=new THREE.PlaneGeometry(2,2,6,6).rotateX(-Math.PI/2);FE.m=1}
@@ -11581,7 +11583,7 @@ const CFG={
  waterY:-.1,bobDist:3.3,   // Wasserhöhe des Bachs (world.js) und Abstand der Pose vor der Figur (m)
  planEvery:2.5,    // Nachbar-Tagesplan alle x s neu abfragen
  blobs:120,zMax:48,ringY:2.3,ring:true,   // ring: 3D-Fortschrittsring über dem Kopf (CHARS.showRing(false), falls die UI selbst einen zeigt)
- get det(){return typeof UFER!=='undefined'&&UFER.an()?1:.62},         // Detailstufe der Rundungen (Segmente × det); kleiner = weniger Dreiecke
+ get det(){return typeof UFER!=='undefined'&&UFER.fein()?1:.62},         // Detailstufe der Rundungen (Segmente × det); kleiner = weniger Dreiecke
  roadRange:22      // Reisende kehren 22 m hinter dem Kartenrand um (außerhalb des Bildes)
 };
 
