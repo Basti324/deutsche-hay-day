@@ -1,9 +1,9 @@
 /* ===== HAUSREZEPT (Testhof und Probe, seit 26.12.2026) =====
-   Ab Level 14 bringt Martina ein leeres Rezeptheft. Ausprobiert wird in der Küche im Kotten (kueche.js): Drei Zutaten aussuchen, umrühren, backen, und Martina vergibt ein bis fünf Sterne. Dieselben Zutaten geben immer dasselbe Ergebnis.
+   Ab Level 12 bringt Martina ein leeres Rezeptheft. Ausprobiert wird in der Küche im Kotten (kueche.js): Drei Zutaten aussuchen, umrühren, backen, und Martina vergibt ein bis fünf Sterne. Dieselben Zutaten geben immer dasselbe Ergebnis.
    Jeder Versuch steht danach mit Bild im Heft. Einer davon wird das Hausrezept: Es lässt sich ab dann im Backhaus backen, verkaufen und taucht auf Zetteln auf. Gewählt wird einmal, ein Wechsel kostet Diamanten und fängt wieder von vorne an.
    Stand: S.hr = {h:[{z:[Zutaten], st:Sterne, n:Name}], w:{i:Versuch, n:verkauft, a:Aufträge beim letzten Zettel}|null, da:1 (Martina war da), t:Schritt der Einführung} */
 const REZEPT=(()=>{
- const LV=14,WECHSEL=30,TEIG={weizen:2,ei:1},GRUND={mehl:1,ei:1},basis=()=>GRUND,   // Jeder Versuch kostet 1 Mehl und 1 Ei, darum gibt es das Rezeptheft erst, wenn die Wassermühle läuft (Bastian, 29.12.2026). TEIG nur noch zum Rechnen vom Preis
+ const LV=12,WECHSEL=30,TEIG={weizen:2,ei:1},GRUND={mehl:1,ei:1},basis=()=>GRUND,   // Jeder Versuch kostet 1 Mehl und 1 Ei, darum gibt es das Rezeptheft erst, wenn die Wassermühle läuft (Bastian, 29.12.2026). TEIG nur noch zum Rechnen vom Preis
   BEKANNT=[30,130,380],F=[0,.6,.9,1.25,1.6,2.1];let c=null,AN=false;
  // Zutat: Richtung (s süß, h herzhaft, n beides), Name vorn im Wort, Name nach „mit“, Füllung, Tipp von Martina
  const Z={apfel:['s','Apfel','Äpfeln','#f0cd74','Zu Äpfeln fehlt noch wat zum Knacken.'],kirschen:['s','Kirsch','Kirschen','#cf4152','Kirschen vertragen wat Weißes aus dem Stall.'],erdbeere:['s','Erdbeer','Erdbeeren','#ee6f6c','Zu Erdbeeren gehört doch wat Sahniges.'],

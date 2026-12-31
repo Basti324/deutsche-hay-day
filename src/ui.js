@@ -31,7 +31,7 @@ const UI=(()=>{
   if(Array.isArray(x))return x.map(e=>Array.isArray(e)?[e[0],+e[1]||1]:typeof e==='string'?[e,1]:[pick(e.item,e.k,e.key,e.id),+pick(e.need,e.n,e.qty,e.count,1)]).filter(e=>e[0]);
   return Object.keys(x).filter(k=>+x[k]>0).map(k=>[k,+x[k]])}
  const invMap=()=>G('inv')||(GAME.S&&GAME.S.inv)||{};
- const itemKeys=()=>(DATA.order&&DATA.order.slice())||Object.keys(DATA.items||{});
+ const itemKeys=()=>{const L=(DATA.order&&DATA.order.slice())||Object.keys(DATA.items||{}),W=DATA.weg,I=W&&GAME.S&&GAME.S.inv;if(I)for(const k in W)if(I[k]>0&&!L.includes(k))L.push(k);return L};   // DATA.weg: gibt es nicht mehr, liegt aber vielleicht noch in der Scheune
  function itemName(k,n){const it=DATA.items&&DATA.items[k];if(it){if(n===1&&it.one)return it.one;return it.name||k}
   const S={taler:'Taler',energie:'Energie',xp:'Erfahrung',herz:'Herz'};return S[k]||(k?k[0].toUpperCase()+k.slice(1):'')}
  const NPCN=id=>{const n=(G('npcs')||[]).find(x=>x.id===id)||(DATA.npcs||[]).find(x=>x.id===id);return n};

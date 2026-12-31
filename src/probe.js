@@ -160,3 +160,27 @@ const PROBE=D=>{
  MAIS(D);
 
 };
+/* ---------- REIHE: Bastians Reihenfolge vom 31.12.2026 (Testhof und Probe) ----------
+   Ein Gebäude je Level: Futtermühle und Hühnerhof 2, Wassermühle 3, Backhaus 4, Hundehütte 5, Hofstand 6, Kuhweide 7, Hofmolkerei 8, Rastplatz 9, Schweinestall 10, Fischerhütte 11,
+   Küche im Kotten 12, Hofküche 13, Ladestelle 14, Brücke 15, Ententeich 16, Korbhaus 17, Kelterei 18, Trüffelschweinehof 20. Was es nur im Testhof und in der Probe gibt, trägt sein Level selbst
+   (hofkueche.js, werkhaus.js, muehle.js, teich.js, rast.js, rezept.js). Hier steht, was auch das normale Spiel kennt und dort anders bleibt. Wird als Letztes angewandt */
+const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.key]=i;const L=(k,o)=>it[k]&&Object.assign(it[k],o),up=(k,A)=>{const U=(D.types[k]||{}).up;if(U)A.forEach((lv,i)=>{if(U[i])U[i].lv=lv})};
+ // Felder: Mais, Möhren, Grünkohl, Kartoffeln, Zwiebeln, Kürbis, Erdbeeren. Kartoffeln kommen zusammen mit den Schweinen, die brauchen sie im Futter
+ for(const[k,lv]of[['mais',3],['moehre',5],['gruenkohl',9],['kartoffel',10],['zwiebel',13],['kuerbis',16],['erdbeere',18]])if(D.crops[k])D.crops[k].lv=lv;
+ Object.assign(D.crops.gruenkohl,{grow:300,xp:5});Object.assign(D.crops.kartoffel,{grow:330,xp:6});D.items.gruenkohl.price=[6,9];D.items.kartoffel.price=[7,10];
+ {const a={...D.crops};for(const k in D.crops)delete D.crops[k];for(const k of Object.keys(a).sort((x,y)=>a[x].lv-a[y].lv))D.crops[k]=a[k]}
+ L('futtermuehle',{lv:2,max:[[2,1]]});L('kuehe',{lv:7,max:[[7,1],[13,2]]});L('t_kuh',{lv:7});L('schweine',{lv:10,max:[[10,1],[15,2]]});L('t_schwein',{lv:10});
+ L('apfel',{lv:6,max:[[6,1],[9,2],[12,3],[16,4]]});L('hasel',{lv:14,max:[[14,1],[16,2],[18,3]]});L('kirsche',{lv:16,max:[[16,1],[18,2],[20,3]]});
+ Object.assign(D.repair.stand,{lv:6});Object.assign(D.repair.angel,{lv:11,taler:320,items:{holz:14,stein:4},time:300,xp:34});Object.assign(D.repair.bruecke,{lv:15,taler:900,items:{holz:28,stein:12},time:900,xp:60});if(D.repair.ladestelle)D.repair.ladestelle.lv=14;
+ up('kuehe',[8,11,14,18]);up('schweine',[11,14,17,21]);up('angel',[12,14,16,19]);up('stand',[7,9,12,16]);up('ofen',[7,9,15,18]);up('futtermuehle',[7,10,20,22]);
+ if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten und Struwen, +1 Stück je Backgang';
+ for(const[k,lv,st]of[['brot',4,1],['butterkuchen',7,2],['apfelkuchen',9,3],['stuten',15,4]])if(D.recipes[k])Object.assign(D.recipes[k],{lv,st});
+ // Nicht ausgewählt, also erst mal nicht im Spiel. Was in alten Spielständen noch im Ofen oder in der Scheune liegt, bleibt
+ const WEG=['marmelade','raeucherfisch','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel','pumpernickel','griesskuchen','bratforelle','schrot'];
+ D.weg=Object.fromEntries(WEG.map(k=>[k,1]));
+ for(const k of[...WEG,'pickert','fruehstueck'])if(D.recipes[k])D.recipes[k].hk=1;
+ for(const k of WEG){for(const n in D.orderWants)delete D.orderWants[n][k];delete D.orderQty[k];const i=D.order.indexOf(k);if(i>=0)D.order.splice(i,1)}
+ {const T=D.daily.flat();for(const[k,lv]of[['milch',7],['obst',6],['speck',10],['fisch',11],['gruenkohl',9],['backen',4],['stand',6]]){const q=T.find(x=>x.c===k);if(q)q.lv=lv}}
+ Object.assign(D.orderMinLv,{fisch:11});
+ D.levelExtra={3:['Im Shop: Werkzeug, höchstens drei am Tag'],12:['Die Küche im Kotten: dein eigenes Rezept']};
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Futtermühle, Hühnerhof und die ersten Hühner'],[3,'Mais, die Wassermühle, das Dorf, das Hofschild und die Säge'],[4,'Backhaus mit Brot und die Spitzhacke'],[5,'Möhren, die Hundehütte, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Hofstand, Apfelbaum und die Schaufel'],[7,'Kuhweide und Butterkuchen (Backhaus Stufe 2)'],[8,'Hofmolkerei mit Butter und das Gasthaus „Zur Linde“'],[9,'Rastplatz, Grünkohl und Apfelkuchen (Backhaus Stufe 3)'],[10,'Schweinestall, Kartoffeln, Sahne (Hofmolkerei Stufe 2) und zweiter Hühnerhof'],[11,'Fischerhütte mit Angelsteg'],[12,'Die Küche im Kotten, Opa und Oma zu Besuch, zweites Backhaus'],[13,'Hofküche mit Grünkohl und Pilzpfanne, Zwiebeln und zweite Kuhweide'],[14,'Ladestelle, Haselnussstrauch, Reibekuchen (Hofküche Stufe 2), Käse (Hofmolkerei Stufe 3) und das sechste Feld'],[15,'Die Brücke, Bratkartoffeln, Nuss-Stuten (Backhaus Stufe 4) und zweiter Schweinestall'],[16,'Ententeich mit den ersten Enten, Kirschbaum, Kürbis und Quark'],[17,'Korbhaus, Struwen und Kürbissuppe (Hofküche Stufe 3)'],[18,'Kelterei, Weinstock und Erdbeeren'],[19,'Bauernfrühstück und Kartoffelkorb'],[20,'Trüffelschweine und Rosinen (Kelterei Stufe 2)'],[22,'Hundekorb (Korbhaus Stufe 3)'],[23,'Wein (Kelterei Stufe 3) und Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']]};

@@ -2450,6 +2450,30 @@ const PROBE=D=>{
  MAIS(D);
 
 };
+/* ---------- REIHE: Bastians Reihenfolge vom 31.12.2026 (Testhof und Probe) ----------
+   Ein Gebäude je Level: Futtermühle und Hühnerhof 2, Wassermühle 3, Backhaus 4, Hundehütte 5, Hofstand 6, Kuhweide 7, Hofmolkerei 8, Rastplatz 9, Schweinestall 10, Fischerhütte 11,
+   Küche im Kotten 12, Hofküche 13, Ladestelle 14, Brücke 15, Ententeich 16, Korbhaus 17, Kelterei 18, Trüffelschweinehof 20. Was es nur im Testhof und in der Probe gibt, trägt sein Level selbst
+   (hofkueche.js, werkhaus.js, muehle.js, teich.js, rast.js, rezept.js). Hier steht, was auch das normale Spiel kennt und dort anders bleibt. Wird als Letztes angewandt */
+const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.key]=i;const L=(k,o)=>it[k]&&Object.assign(it[k],o),up=(k,A)=>{const U=(D.types[k]||{}).up;if(U)A.forEach((lv,i)=>{if(U[i])U[i].lv=lv})};
+ // Felder: Mais, Möhren, Grünkohl, Kartoffeln, Zwiebeln, Kürbis, Erdbeeren. Kartoffeln kommen zusammen mit den Schweinen, die brauchen sie im Futter
+ for(const[k,lv]of[['mais',3],['moehre',5],['gruenkohl',9],['kartoffel',10],['zwiebel',13],['kuerbis',16],['erdbeere',18]])if(D.crops[k])D.crops[k].lv=lv;
+ Object.assign(D.crops.gruenkohl,{grow:300,xp:5});Object.assign(D.crops.kartoffel,{grow:330,xp:6});D.items.gruenkohl.price=[6,9];D.items.kartoffel.price=[7,10];
+ {const a={...D.crops};for(const k in D.crops)delete D.crops[k];for(const k of Object.keys(a).sort((x,y)=>a[x].lv-a[y].lv))D.crops[k]=a[k]}
+ L('futtermuehle',{lv:2,max:[[2,1]]});L('kuehe',{lv:7,max:[[7,1],[13,2]]});L('t_kuh',{lv:7});L('schweine',{lv:10,max:[[10,1],[15,2]]});L('t_schwein',{lv:10});
+ L('apfel',{lv:6,max:[[6,1],[9,2],[12,3],[16,4]]});L('hasel',{lv:14,max:[[14,1],[16,2],[18,3]]});L('kirsche',{lv:16,max:[[16,1],[18,2],[20,3]]});
+ Object.assign(D.repair.stand,{lv:6});Object.assign(D.repair.angel,{lv:11,taler:320,items:{holz:14,stein:4},time:300,xp:34});Object.assign(D.repair.bruecke,{lv:15,taler:900,items:{holz:28,stein:12},time:900,xp:60});if(D.repair.ladestelle)D.repair.ladestelle.lv=14;
+ up('kuehe',[8,11,14,18]);up('schweine',[11,14,17,21]);up('angel',[12,14,16,19]);up('stand',[7,9,12,16]);up('ofen',[7,9,15,18]);up('futtermuehle',[7,10,20,22]);
+ if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten und Struwen, +1 Stück je Backgang';
+ for(const[k,lv,st]of[['brot',4,1],['butterkuchen',7,2],['apfelkuchen',9,3],['stuten',15,4]])if(D.recipes[k])Object.assign(D.recipes[k],{lv,st});
+ // Nicht ausgewählt, also erst mal nicht im Spiel. Was in alten Spielständen noch im Ofen oder in der Scheune liegt, bleibt
+ const WEG=['marmelade','raeucherfisch','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel','pumpernickel','griesskuchen','bratforelle','schrot'];
+ D.weg=Object.fromEntries(WEG.map(k=>[k,1]));
+ for(const k of[...WEG,'pickert','fruehstueck'])if(D.recipes[k])D.recipes[k].hk=1;
+ for(const k of WEG){for(const n in D.orderWants)delete D.orderWants[n][k];delete D.orderQty[k];const i=D.order.indexOf(k);if(i>=0)D.order.splice(i,1)}
+ {const T=D.daily.flat();for(const[k,lv]of[['milch',7],['obst',6],['speck',10],['fisch',11],['gruenkohl',9],['backen',4],['stand',6]]){const q=T.find(x=>x.c===k);if(q)q.lv=lv}}
+ Object.assign(D.orderMinLv,{fisch:11});
+ D.levelExtra={3:['Im Shop: Werkzeug, höchstens drei am Tag'],12:['Die Küche im Kotten: dein eigenes Rezept']};
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Futtermühle, Hühnerhof und die ersten Hühner'],[3,'Mais, die Wassermühle, das Dorf, das Hofschild und die Säge'],[4,'Backhaus mit Brot und die Spitzhacke'],[5,'Möhren, die Hundehütte, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Hofstand, Apfelbaum und die Schaufel'],[7,'Kuhweide und Butterkuchen (Backhaus Stufe 2)'],[8,'Hofmolkerei mit Butter und das Gasthaus „Zur Linde“'],[9,'Rastplatz, Grünkohl und Apfelkuchen (Backhaus Stufe 3)'],[10,'Schweinestall, Kartoffeln, Sahne (Hofmolkerei Stufe 2) und zweiter Hühnerhof'],[11,'Fischerhütte mit Angelsteg'],[12,'Die Küche im Kotten, Opa und Oma zu Besuch, zweites Backhaus'],[13,'Hofküche mit Grünkohl und Pilzpfanne, Zwiebeln und zweite Kuhweide'],[14,'Ladestelle, Haselnussstrauch, Reibekuchen (Hofküche Stufe 2), Käse (Hofmolkerei Stufe 3) und das sechste Feld'],[15,'Die Brücke, Bratkartoffeln, Nuss-Stuten (Backhaus Stufe 4) und zweiter Schweinestall'],[16,'Ententeich mit den ersten Enten, Kirschbaum, Kürbis und Quark'],[17,'Korbhaus, Struwen und Kürbissuppe (Hofküche Stufe 3)'],[18,'Kelterei, Weinstock und Erdbeeren'],[19,'Bauernfrühstück und Kartoffelkorb'],[20,'Trüffelschweine und Rosinen (Kelterei Stufe 2)'],[22,'Hundekorb (Korbhaus Stufe 3)'],[23,'Wein (Kelterei Stufe 3) und Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']]};
 
 /* ==== src/story.js ==== */
 /* ===== STORY: Geschichte, Szenen, Erklärungen (Autor) =====
@@ -3310,34 +3334,24 @@ const PROBE_STORY=ST=>{
     D('Ich bleib noch ein bisschen. Hier ist ja noch so viel zu tun.'),
     H('Dat hört auch nich auf. Dat is ja dat Schöne.','froh')],{side:true}),
 
-  // ---------- Level 3: Der kurze Weg ----------
-  N('n3_bruecke',{level:3,tiere:'huehner'},[
-    H('Hömma, die Brücke überm Bach is hin. Seitdem laufen alle den langen Weg über die Straße. Oder gar nich. Meistens gar nich.'),
-    Z('Die kriegen wir hin. Taler für uns, Holz für die Balken. Benno hat schon nachgemessen, wie tief dat Wasser is.'),
-    Z('Nicht mit Absicht.','lacht')],
-   {statt:'k2_bruecke',klar:{repaired:'bruecke'},task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
-  N('n3_haelt',{fertig:'n3_bruecke'},[
-    E('Auf der Brücke steht einer mit einer Angel unterm Arm und wippt.'),
-    J('Hält. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
-    J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
-    D('Das ist doch Opas Steg.'),
-    J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],
-   {ort:'bruecke',statt:'e_bruecke',schon:[{repaired:'angel'},3,J('Dat hat dein Opa auch immer gesacht. Und du hast ihn schon wieder heile, wie ich seh. Dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
-  N('n3_saege',{level:3,repaired:'bruecke',after:'n3_haelt'},[
+  // ---------- Level 3: Das Rad am Bach (Reihenfolge von Bastian, 31.12.2026: Mühle früh, Angelsteg erst auf 11, Brücke erst auf 15) ----------
+  N('n3_muehle',{level:3,tiere:'huehner'},[
+    H('Hömma, hörst du dat? Nix. Früher hat man von hier die Mühle klappern gehört. Den ganzen Tag.','nachdenklich'),
+    H('Dat Rad hängt schief im Bach, und die Mauern sind mehr Efeu als Stein. Aber der Mahlstein, der is noch gut. Der is ja auch aus Stein.','lacht'),
+    Z('Dat Rad kriegen wir wieder dran. Benno is schon mal reingeklettert.'),
+    Z('Et hat sich gedreht. Benno auch.','lacht')],
+   {statt:'n3_bruecke',klar:{repaired:'wassermuehle'},ort:'wassermuehle',task:T('Repariere die Wassermühle am Bach',{repaired:'wassermuehle'})}),
+  N('n3_haelt',{fertig:'n3_muehle'},[
+    E('Vor der Mühle steht einer mit den Händen in den Taschen und hört dem Rad zu.'),
+    J('Sie klappert. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
+    J('Dat Klappern hört man bis ins Dorf. Ich hab gedacht, ich träum. Dann hab ich gemerkt, ich hab ja gar nich geschlafen.','lacht'),
+    J('Komm ma mit rüber nach Lindenbrook. Is nich mehr viel los, aber dat musst du gesehen haben.')],
+   {ort:'wassermuehle',statt:'k2_dorf',klar:{first:'dorf'},task:T('Besuche das Dorf Lindenbrook',{first:'dorf'}),reward:{taler:20}}),
+  N('n3_saege',{level:3,repaired:'wassermuehle',after:'n3_haelt'},[
     Z('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du die Axt.'),
     Z('Benno sacht, du sollst zur Seite gehen, bevor der Baum fällt. Dat war wichtig, dat hat er sogar gezeigt.')],
    {side:true,statt:'n8_baeume',reward:{zeug:{saege:1}}}),
-  N('n3_forellen',{fertig:'n3_haelt'},[
-    {who:'fischer',text:'Moin. Schön leise hier.'},
-    D('Hallo! Hat Willi dich geschickt?'),
-    {who:'fischer',text:'Der Willi redet mir zu laut für die Fische. Da bin ich lieber selbst gekommen. Ich hab den Fischladen im Dorf.'},
-    {who:'fischer',text:'Da vorne steht ein Rotauge. Tipp den Steg an, ich sag dir, wann du ziehen musst.'}],
-   {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
-  N('n3_platz',{fertig:'n3_forellen'},[
-    J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht'),
-    J('Komm ma mit rüber ins Dorf. Is nich mehr viel los, aber dat musst du gesehen haben.')],
-   {statt:'k2_dorf',task:T('Besuche das Dorf Lindenbrook',{first:'dorf'}),reward:{taler:20}}),
-  N('n3_still',{fertig:'n3_platz',wach:1},[
+  N('n3_still',{fertig:'n3_haelt',wach:1},[
     E('Eine alte Linde, ein Brunnen, eine Kirche. In der Bäckerei sind die Läden zu, im Gasthaus ist es dunkel.'),
     J('Dat da is meine. Die „Linde“. Samstags hat man die früher bis zu eurem Hof gehört.','nachdenklich'),
     D('Und warum ist sie zu?'),
@@ -3345,8 +3359,14 @@ const PROBE_STORY=ST=>{
     J('Wenn du hier wat heile machen willst: Dat muss der Werner unterschreiben, unser Bürgermeister. Der unterschreibt alles, wenn et nix kostet.','lacht')],
    {statt:'n3_platz',reward:{taler:15}}),
 
+  N('n3_schild',{level:3,after:'n3_still',tag:1},[
+    H('Dat Schild an der Einfahrt, da steht noch „Opas Hof“ drauf. Also, wenn man weiß, dat et da steht.','lacht'),
+    D('Eigentlich passt das ja nicht mehr so ganz.'),
+    H('Dann bau dir ’n neues und schreib drauf, wat du willst. Nur nich „Heinz“, sonst krieg ich deine Rechnungen.','lacht')],
+   {ort:'hofschild',side:true,klar:{repaired:'hofschild'},task:T('Bau das Hofschild neu und gib deinem Hof einen Namen',{repaired:'hofschild'})}),
+
   // ---------- Level 4: Der Duft ----------
-  N('n4_weizen',{level:4,after:'n3_bruecke'},[
+  N('n4_weizen',{level:4,after:'n3_muehle'},[
     E('Am Feldrand steht eine Frau mit weißer Schürze und hat die Augen zu.'),
     A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
     A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
@@ -3357,7 +3377,7 @@ const PROBE_STORY=ST=>{
     Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches. Hält alles einmal, sacht Benno. Also, er hat eine kaputt gemacht.','lacht')],
    {side:true,statt:'n5_ueber',reward:{zeug:{spitzhacke:1}}}),
   N('n4_klappe',{fertig:'n4_weizen'},[
-    A('Dat Backhaus antippen und Brot aussuchen. Drei Weizen rein, dann heißt et warten.'),
+    A('Dat Backhaus antippen und Brot aussuchen. Ein Sack Mehl rein, dann heißt et warten. Mehl machst du dir in deiner Mühle, aus Weizen.'),
     A('Und die Klappe bleibt zu! Wer alle zwei Minuten guckt, backt Knäckebrot.')],
    {ort:'ofen',statt:'e_backhaus',task:T('Backe dein erstes Brot',{first:'backen'})}),
   N('n4_mehl',{fertig:'n4_klappe'},[
@@ -3365,18 +3385,6 @@ const PROBE_STORY=ST=>{
     A('Kruste gut. Krume gut. Schätzken, dat is ein Brot.','stolz'),
     A('Getz hab ich wat im Auge. Mehl wahrscheinlich.')],
    {ort:'ofen',statt:'k3_brot',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:20,xp:5}}),
-  N('n4_verkehr',{fertig:'n4_mehl'},[
-    H('Heute sind zwei Autos vorbeigekommen! Gut, dat zweite war dat erste, bloß zurück.','lacht'),
-    H('Unten an der Straße liegt noch der alte Hofstand. Stell den auf, dann hält auch mal einer an.')],
-   {statt:'k4_start',schon:[{repaired:'stand'},1,H('Und der alte Hofstand steht auch schon wieder. Kein Wunder, dat da einer anhält.','froh')],task:T('Repariere den Hofstand an der Straße',{repaired:'stand'})}),
-  N('n4_preis',{fertig:'n4_verkehr'},[
-    H('Stand antippen, Ware rein, Preis dran. Billig geht fix, teuer dauert.'),
-    H('Du musst nicht danebenstehen. Dat macht die Leute nur nervös, sacht meine Frau immer, wenn ich danebensteh.')],
-   {ort:'stand',statt:'e_hofstand',task:T('Verkaufe etwas am Hofstand',{first:'verkauf'})}),
-  N('n4_radlerin',{fertig:'n4_preis'},[
-    E('Eine Radfahrerin hält an, kauft und schaut sich um. „Schön habt ihr’s hier“, sagt sie.'),
-    H('Hast du dat gehört? Sonst fragen die Leute nur, wo et hier wieder rausgeht.','froh')],
-   {side:true,statt:'k4_verkauf',reward:{taler:15}}),
 
   // ---------- Level 5: Einer jault, einer mauert ----------
   N('n5_jaulen',{level:5,after:'n4_weizen'},[
@@ -3413,6 +3421,18 @@ const PROBE_STORY=ST=>{
     A('Du musst warten, Heinz. Dat erste gehört dem Kind vom Kotten.','stolz')],
    {ort:'baeckerei',statt:'k3_baeckerei',task:T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}}),reward:{taler:60,xp:15,items:{brot:1}}}),
 
+  N('n4_verkehr',{level:6,fertig:'n4_mehl'},[
+    H('Heute sind zwei Autos vorbeigekommen! Gut, dat zweite war dat erste, bloß zurück.','lacht'),
+    H('Unten an der Straße liegt noch der alte Hofstand. Stell den auf, dann hält auch mal einer an.')],
+   {statt:'k4_start',schon:[{repaired:'stand'},1,H('Und der alte Hofstand steht auch schon wieder. Kein Wunder, dat da einer anhält.','froh')],task:T('Repariere den Hofstand an der Straße',{repaired:'stand'})}),
+  N('n4_preis',{fertig:'n4_verkehr'},[
+    H('Stand antippen, Ware rein, Preis dran. Billig geht fix, teuer dauert.'),
+    H('Du musst nicht danebenstehen. Dat macht die Leute nur nervös, sacht meine Frau immer, wenn ich danebensteh.')],
+   {ort:'stand',statt:'e_hofstand',task:T('Verkaufe etwas am Hofstand',{first:'verkauf'})}),
+  N('n4_radlerin',{fertig:'n4_preis'},[
+    E('Eine Radfahrerin hält an, kauft und schaut sich um. „Schön habt ihr’s hier“, sagt sie.'),
+    H('Hast du dat gehört? Sonst fragen die Leute nur, wo et hier wieder rausgeht.','froh')],
+   {side:true,statt:'k4_verkauf',reward:{taler:15}}),
   N('n6_schule',{level:6,after:'n5_mauern'},[
     M('Guten Tag! Sabine Kemper, die Lehrerin. Meine zwölf Schulkinder wollen wissen, wer hier Licht hat.','froh'),
     M('Wir haben abgestimmt. Elf sind für ein Gespenst.'),
@@ -3423,22 +3443,9 @@ const PROBE_STORY=ST=>{
   N('n6_gezaehlt',{fertig:'n6_schule'},[
     M('Vier Ernten! Die Kinder haben mitgeschrieben. Das Gespenst ist jetzt mit elf zu eins abgewählt.','lacht')],
    {side:true,statt:'n2_zettel',reward:{taler:20}}),
-  N('n6_glas',{level:6,fertig:'n6_broetchen'},[
-    A('Frische Brötchen hab ich getz. Und wat kommt da drauf? Luft?','lacht'),
-    A('Im Geisterholz hängen die Brombeeren. Dat Rezept von meiner Mutter liegt schon bei dir im Backhaus.')],
-   {task:T('Koch im Backhaus ein Glas Brombeermarmelade',{seit:{r_marmelade:1}})}),
-  N('n6_drauf',{fertig:'n6_glas'},[
-    A('Dat is se. Genau so hat früher der Sonntag geschmeckt.','stolz'),
-    H('Ich kann dat noch nich beurteilen. Gib ma noch ’n Löffel.','lacht')],
-   {side:true,nimm:['marmelade'],reward:{taler:50,xp:12}}),
 
-  // ---------- Level 7: Speck und Kuchen ----------
-  N('n7_speck',{level:7},[
-    J('Hömma, rein theoretisch: Wenn einer ’ne Küche hätte, wo kriegt der seinen Speck her?'),
-    D('Rein theoretisch: von mir.'),
-    J('Dann stell dir ’n Schweinestall hin. Bentheimer, die mit den Flecken. Den Rest erzähl ich dir, wenn et nicht mehr theoretisch is.','lacht')],
-   {statt:'e_schweine',task:T('Kaufe einen Schweinestall und dein erstes Schwein',{tiere:'schweine'})}),
-  N('n7_schulamt',{fertig:'n7_speck',project:'baeckerei',after:'n6_schule'},[
+  // ---------- Level 7: Kuchen fürs Schulamt ----------
+  N('n7_schulamt',{level:7,project:'baeckerei',after:'n6_schule'},[
     M('Morgen kommt das Schulamt. Wird es bei mir auch nur ein Kind weniger, machen die zu.','ernst'),
     M('Ich habe gelesen, dass man mit Kuchen im Mund schlecht Nein sagen kann.'),
     D('Dann back ich besser einen großen.'),
@@ -3449,9 +3456,18 @@ const PROBE_STORY=ST=>{
     M('„Vorerst“ ist das schönste Wort, das ich von denen je gehört habe.','froh')],
    {side:true,statt:'k5_start',nimm:['butterkuchen','apfelkuchen'],reward:{taler:60,xp:12}}),
 
-  // ---------- Level 8: Der leere Stuhl ----------
-  N('n8_linde',{level:8,project:'baeckerei'},[
-    J('So, getz is et nicht mehr theoretisch. Ich mach die „Linde“ wieder auf.','froh'),
+  // ---------- Level 8: Butter und der leere Stuhl ----------
+  N('n8_butter',{level:8,fertig:'n7_schulamt'},[
+    A('Frische Brötchen hab ich getz. Und wat kommt da drauf? Luft?','lacht'),
+    A('Du hast doch Kühe. Dann stell dir ’ne Molkerei hin! Milch ins Fass und stampfen, bis et anders klingt. Dann is et Butter.'),
+    A('Meine Mutter hat dabei gesungen. Ich nich. Bei mir wird die Milch davon sauer.')],
+   {statt:'n6_glas',task:T('Stell eine Hofmolkerei auf und mach dein erstes Stück Butter',{seit:{r_butter:1}})}),
+  N('n8_drauf',{fertig:'n8_butter'},[
+    A('Dat is se. Genau so hat früher der Sonntag geschmeckt.','stolz'),
+    H('Ich kann dat noch nich beurteilen. Gib ma noch ’n Brötchen.','lacht')],
+   {side:true,statt:'n6_drauf',nimm:['butter'],reward:{taler:50,xp:12}}),
+  N('n8_linde',{level:8,project:'baeckerei',after:'n8_butter'},[
+    J('Martina hat wieder auf, bei dir klappert die Mühle. Wat hab ich da noch für ’ne Ausrede? Ich mach die „Linde“ wieder auf.','froh'),
     J('Neun Jahre is da kein Licht. Die Theke hab ich trotzdem jede Woche poliert. Die kann ja nix dafür.'),
     J('Wat fehlt, steht an der Tür. Lass dir Zeit. Wat neun Jahre zu war, läuft im Winter auch nich weg.'),
     J('Unterschrieben is schon. Und diesmal kommt die Fritteuse nach draußen.','lacht')],
@@ -3473,15 +3489,17 @@ const PROBE_STORY=ST=>{
     Wt('Frag, ob dat Kind auch wat Warmes isst!'),
     Ot('Oma fragt, ob du wat Warmes isst.','lacht')],{side:true}),
 
-  // ---------- Level 9: Reibekuchenfreitag ----------
-  N('n9_pfanne',{level:9,after:'n8_stuhl',obst:'kartoffel'},[
-    J('Freitag is Reibekuchen. Dat war hier Gesetz. Neun Jahre lang hat sich keiner dran gehalten.'),
-    J('Meine Küche kann getz alles, nur keine Reibekuchen. Die Fritteuse und ich, wir reden grad nich miteinander.','lacht')],
-   {task:T('Back im Backhaus eine Portion Reibekuchen',{seit:{r_pickert:1}})}),
-  N('n9_freitag',{fertig:'n9_pfanne',naechster:'n9_pfanne'},[
-    J('Zwölf Leute wollten welche, eine Portion war da. Die haben se mit der Gabel durch zwölf geteilt.','lacht'),
-    M('Bei meinen Schulkindern heißt das Bruchrechnen.')],
-   {side:true,nimm:['pickert'],reward:{taler:80,xp:16}}),
+  // ---------- Level 9: Der Rastplatz ----------
+  N('n9_rast',{level:9,after:'n8_stuhl'},[
+    H('Gestern is hier einer mit dem Rad durch. Der hat gefragt, wo man sich hinsetzen kann. Ich hab gesacht: Auf dat Rad.','lacht'),
+    H('Da vorne war früher ’n Rastplatz. Mit Tisch und Bank. Da saßen se sonntags wie die Hühner auf der Stange, nur bunter.'),
+    H('Mach den heile, dann halten se wieder an. Und wer sitzt, der kriegt Hunger.')],
+   {ort:'rastplatz',klar:{repaired:'rastplatz'},task:T('Repariere den Rastplatz',{repaired:'rastplatz'})}),
+  N('n9_hosen',{fertig:'n9_rast'},[
+    H('Da sitzen se getz wieder. In den engen Hosen.','nachdenklich'),
+    D('Willst du nicht auch mal mitfahren, Heinz?'),
+    H('Ich hab ’n Trecker. Der hat auch ’n Sattel, und der is weicher.','lacht')],
+   {side:true,reward:{taler:60}}),
 
   // ---------- Level 10: Zweiundfünfzig ----------
   N('n10_schild',{level:10,after:'n8_stuhl'},[
@@ -3503,8 +3521,29 @@ const PROBE_STORY=ST=>{
     L('Ich lass mal meine Karte da.'),
     G('Und wenn du wat fürs Dorf tun willst: Dat Brett hängt voll. Dat kost nix.')],
    {task:T('Erfülle drei Aufträge am Brett',{seit:{auftrag:3}})}),
+  N('n7_speck',{level:10,fertig:'n10_wiese'},[
+    J('Die „Linde“ läuft getz. Die Leute sitzen, die Leute trinken, und dann gucken se mich an und fragen nach Bratkartoffeln.'),
+    D('Und was sagst du dann?'),
+    J('Dat ich keinen Speck hab. Bratkartoffeln ohne Speck, dat is nur Gemüse mit schlechter Laune.','lacht'),
+    J('Stell dir ’n Schweinestall hin. Bentheimer, die mit den Flecken. Die fressen Kartoffeln, also pflanz gleich welche mit.')],
+   {statt:'e_schweine',klar:{tiere:'schweine'},task:T('Kaufe einen Schweinestall und dein erstes Schwein',{tiere:'schweine'})}),
 
-  // ---------- Level 11 bis 19: kleine Geschichten, damit kein Level leer bleibt. Level 11 gehört allein der Wahl, gekocht wird nur in 14 und 19 ----------
+  // ---------- Level 11: Der Fischer ----------
+  N('n11_steg',{level:11,after:'n8_stuhl'},[
+    J('Da unten am Bach, dat war dem Dorf sein Angelsteg. Elf Jahre hab ich den nur von weitem angeguckt.'),
+    D('Das ist doch Opas Steg.'),
+    J('Dat hat dein Opa auch immer gesacht. Mach den heile, und die Hütte daneben gleich mit. Dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],
+   {ort:'angel',statt:'n3_haelt',klar:{repaired:'angel'},task:T('Repariere die Fischerhütte mit dem Angelsteg',{repaired:'angel'})}),
+  N('n3_forellen',{repaired:'angel',after:'n11_steg'},[
+    {who:'fischer',text:'Moin. Schön leise hier.'},
+    D('Hallo! Hat Willi dich geschickt?'),
+    {who:'fischer',text:'Der Willi redet mir zu laut für die Fische. Da bin ich lieber selbst gekommen. Ich hab den Fischladen im Dorf.'},
+    {who:'fischer',text:'Da vorne steht ein Rotauge. Tipp den Steg an, ich sag dir, wann du ziehen musst.'}],
+   {ort:'angel',statt:'e_angeln',task:T('Angle einmal am Steg',{first:'angeln'})}),
+  N('n11_hose',{fertig:'n3_forellen'},[
+    J('Für ’nen Anfänger war dat ordentlich. Dein Opa hat am ersten Tag nur sich selber geangelt. An der Hose.','lacht')],
+   {side:true,statt:'n3_platz',reward:{taler:80}}),
+
   // ---------- Level 12: Opa und Oma zu Besuch (Taxi und Rundgang: besuch.js) ----------
   N('n12_anruf',{level:12,after:'n8_anruf',tag:1,naechster:'n8_anruf'},[
     E('Das Telefon klingelt. Im Hintergrund schreien Möwen.'),
@@ -3551,22 +3590,44 @@ const PROBE_STORY=ST=>{
     W('Und hier is ’n Kuchen. Damit du wat Vernünftiges isst.','froh'),
     D('Kommt ihr wieder?'),
     W('Nur übers Wochenende.','lacht')],{side:true,reward:{taler:150,items:{apfelkuchen:1}}}),
-  N('n13_kirsche',{level:11,after:'n8_stuhl'},[
-    M('Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),
-    M('Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],
-   {statt:'n11_kirsche',je:(S,L)=>[M(L.some(o=>o.type==='kirsche')?'Du hast ja einen Kirschbaum! So einer stand auch mal auf unserem Schulhof. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.':'Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),M(L.some(o=>o.type==='kirsche')?'Ich komme morgen mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.':'Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
-  N('n13_gucken',{fertig:'n13_kirsche',naechster:'n13_kirsche'},[
-    M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
-   {side:true,statt:'n11_gucken',reward:{taler:60,xp:15}}),
-  N('n14_gruetze',{level:14,obst:'kirschen',after:'n10_wiese'},[
-    A('Rote Grütze! ’n großen Topf. Die Renate behauptet, ihre wär besser als die von meiner Mutter.'),
-    D('Und, ist sie das?'),
-    A('Dat sagen wir nich laut, Schätzken. Dat ändern wir. Kirschen von dir, Brombeeren aus’m Geisterholz.','ernst')],
-   {statt:'n13_gruetze',task:T('Koch im Backhaus Rote Grütze',{seit:{r_rotegruetze:1}})}),
-  N('n14_probiert',{fertig:'n14_gruetze',naechster:'n14_gruetze'},[
-    A('Die Renate hat probiert. Dreimal. Se sacht, se kommt zu keinem eindeutigen Ergebnis.','lacht'),
-    A('Dat Rezept wollt se trotzdem haben.','stolz')],
-   {side:true,statt:'n13_probiert',nimm:['rotegruetze'],reward:{taler:130,xp:22}}),
+  // ---------- Level 13: Oma fragt nach ----------
+  N('n13_warm',{level:13,after:'n8_anruf',tag:1},[
+    E('Das Telefon klingelt. Man hört Oma schon, bevor man den Hörer am Ohr hat.'),
+    Wt('Und? Isst du auch wat Warmes?','ernst'),
+    D('Ich hab ganz viel Kuchen, Oma.'),
+    Wt('Kuchen is kein Mittagessen! Stell dir ’ne Küche auf ’n Hof, und dann gibt et Grünkohl. Mit Speck. Der wärmt bis in die Socken.'),
+    Ot('Mach lieber, wat se sacht.','lacht')],
+   {task:T('Stell eine Hofküche auf und koch Grünkohl mit Speck',{seit:{r_gruenkohlspeck:1}})}),
+  N('n13_socken',{fertig:'n13_warm',naechster:'n13_warm',tag:1},[
+    E('Das Telefon klingelt.'),
+    Wt('Na, warme Socken?','froh'),
+    D('Bis zu den Knien, Oma.','lacht'),
+    Ot('Sach ma, is noch wat übrig? Nur mal so gefragt.','nachdenklich')],
+   {side:true,reward:{taler:130}}),
+
+  // ---------- Level 14: Reibekuchenfreitag ----------
+  N('n9_pfanne',{level:14,after:'n8_stuhl',obst:'kartoffel'},[
+    J('Freitag is Reibekuchen. Mit Apfelmus. Dat war hier Gesetz. Neun Jahre lang hat sich keiner dran gehalten.'),
+    J('Meine Küche kann alles, nur keine Reibekuchen. Die Fritteuse und ich, wir reden grad nich miteinander.','lacht'),
+    J('Aber du hast ja ’n Herd auf ’m Hof. Wenn du den noch ’n Stück ausbaust, passt da auch die große Pfanne drauf.')],
+   {task:T('Brate Reibekuchen mit Apfelmus (Hofküche Stufe 2)',{seit:{r_pickert:1}})}),
+  N('n9_freitag',{fertig:'n9_pfanne',naechster:'n9_pfanne'},[
+    J('Zwölf Leute wollten welche, eine Portion war da. Die haben se mit der Gabel durch zwölf geteilt.','lacht'),
+    M('Bei meinen Schulkindern heißt das Bruchrechnen.')],
+   {side:true,nimm:['pickert'],reward:{taler:120,xp:16}}),
+
+  // ---------- Level 15: Über den Bach ----------
+  N('n15_bruecke',{level:15,after:'n10_schild'},[
+    H('Hömma, hinter der alten Brücke liegt auch noch wat von eurem Land. Dat hab ich dir extra nich früher erzählt. Du hattest ja genug zu tun.','lacht'),
+    D('Was ist denn da drüben?'),
+    H('Wat Schönes. Aber erst muss die Brücke wieder tragen. Getz trägt se grad ma ’ne Ente.'),
+    Z('Die kriegen wir hin. Benno hat schon nachgemessen, wie tief dat Wasser is.'),
+    Z('Nicht mit Absicht.','lacht')],
+   {ort:'bruecke',statt:'n3_bruecke',klar:{repaired:'bruecke'},task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
+  N('n15_drueben',{fertig:'n15_bruecke'},[
+    E('Die Bretter knarren, aber sie halten. Drüben steht hohes Gras, und dahinter quakt es.'),
+    H('Da hat deine Oma ihre Enten gehabt. Die sind damals nich mit an die Nordsee. Denen war et da zu windig.','lacht')],
+   {ort:'bruecke',side:true,statt:'n3_bruecke',reward:{taler:120}}),
   N('n15_mais',{level:15,saat:'mais',after:'n6_schule'},[
     M('Freitag machen wir ein Feuer auf dem Schulhof. Zwölf Kinder, zwölf Stöcke, und nichts zum Draufstecken.'),
     D('Wie wär’s mit Mais?'),
@@ -3575,6 +3636,13 @@ const PROBE_STORY=ST=>{
   N('n15_satt',{fertig:'n15_mais',naechster:'n15_mais'},[
     M('Alle sind satt geworden. Es gab drei verbrannte Finger, und die gehören alle mir.','lacht')],
    {side:true,statt:'n14_recht',nimm:{mais:13},reward:{taler:190,xp:25}}),
+  N('n13_kirsche',{level:16,after:'n8_stuhl'},[
+    M('Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),
+    M('Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],
+   {statt:'n11_kirsche',je:(S,L)=>[M(L.some(o=>o.type==='kirsche')?'Du hast ja einen Kirschbaum! So einer stand auch mal auf unserem Schulhof. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.':'Auf unserem Schulhof stand mal ein Kirschbaum. Den hat derselbe Sturm geholt, der auch das Dach von Heinz mitgenommen hat.'),M(L.some(o=>o.type==='kirsche')?'Ich komme morgen mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.':'Wenn du einen pflanzt, komme ich mit der ganzen Klasse zum Gucken. Wirklich nur zum Gucken.')],task:T('Kaufe im Shop einen Kirschbaum und pflanz ihn ein',{bought:'kirsche'})}),
+  N('n13_gucken',{fertig:'n13_kirsche',naechster:'n13_kirsche'},[
+    M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
+   {side:true,statt:'n11_gucken',reward:{taler:60,xp:15}}),
   N('n16_fiete',{level:16,after:'n10_schild'},[
     Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
     Z('Wir machen wat oben auf’m Gerüst. Sach ma allen Bescheid. Aber leise, der Benno hört besser, als er redet.')],
@@ -3605,12 +3673,12 @@ const PROBE_STORY=ST=>{
    {side:true,reward:{taler:250,xp:60}}),
   N('n19_decke',{level:19,project:'kneipe'},[
     J('Einmal will ich ’ne Festtafel in der „Linde“. Mit Tischdecke. Mit ’ner weißen!'),
-    J('Räucherforelle, Bratkartoffeln, Rote Grütze. Da wird sogar der Werner still.')],
-   {task:T('Richte im Backhaus eine Festtafel an',{seit:{r_festtafel:1}})}),
+    J('Zwei Teller Grünkohl, zwei Portionen Reibekuchen, zwei Teller Kürbissuppe. Da wird sogar der Werner still.')],
+   {task:T('Leg für die Festtafel zurück: 2 Grünkohl mit Speck, 2 Reibekuchen, 2 Kürbissuppe',{have:{gruenkohlspeck:2,pickert:2,kuerbissuppe:2}})}),
   N('n19_tische',{fertig:'n19_decke',naechster:'n19_decke'},[
     E('Am Abend standen in der „Linde“ alle Tische zusammen. Abgesprochen hatte das keiner.'),
     J('Schön war dat. Aber dat mit der weißen Decke mach ich nich nochmal.','lacht')],
-   {side:true,nimm:['festtafel'],reward:{taler:450,xp:70}}),
+   {side:true,nimm:{gruenkohlspeck:2,pickert:2,kuerbissuppe:2},reward:{taler:900,xp:70}}),
   N('n20_koffer',{level:20,after:'n12_tschuess',tag:1,naechster:'n12_tschuess'},[
     E('Das Telefon klingelt. Diesmal schreien keine Möwen.'),
     Wt('Ich wollt nur sagen: Die Koffer stehen noch im Flur, seit wir bei dir waren. Opa räumt se nich weg.'),
@@ -3650,9 +3718,9 @@ const PROBE_STORY=ST=>{
  const k9=alt1('k8_ausklang');k9.whenWild={after:'k8_fest',hour:19};k9.linesWild=[E('Auf der Bank vorm Kotten sitzt Heinz und hört der Musik zu.'),H('Dein Opa hat immer gesacht: Ein Fest is gut, wenn man et bis zum Hof hört.'),D('Und? Hört man es?'),H('Sei ma still.','nachdenklich'),H('Jau. Hört man.','lacht')];
  const sch=alt.find(s=>s.id==='k1_scheune');sch.taskWild=T('Erfülle zwei Aufträge am Brett',{seit:{auftrag:2}});
  ST.scenes.length=0;ST.scenes.push(...alt.slice(0,alt.findIndex(s=>s.id==='k6_ruecktritt')),...neu,...alt.slice(alt.findIndex(s=>s.id==='k6_ruecktritt')));
- // Dorfprojekte: ohne Milch, denn eine Kuhweide ist auf Level 5 noch viel Geld
+ // Dorfprojekte: nur was es auf dem Level schon gibt
  Object.assign(ST.projects.baeckerei.suggest,{lv:5,taler:150,items:{weizen:15,holz:8,ei:5},time:180});
- Object.assign(ST.projects.kneipe.suggest,{lv:8,taler:400,items:{holz:15,kartoffel:12,mais:8,fisch:3,speck:4},time:300});
+ Object.assign(ST.projects.kneipe.suggest,{lv:8,taler:400,items:{holz:15,mais:10,milch:6,brot:3,butter:2},time:300});
  // Wer ab wann da ist: Vorher ist die Figur nirgends zu sehen und kommt auch nicht zu Besuch
  ST.kennt={jupp:'n3_haelt',aenne:'n4_weizen',marlies:'n6_schule',alfons:'n10_schild'};
  // Sätze, die in der Probe anders sind. Dass der Kotten von Opa kommt, erzählt seit dem 26.12.2026 auch das normale Spiel (story.js)
@@ -15291,11 +15359,11 @@ const TEICH=(()=>{
  function daten(D){if(D.types.ententeich)return;const I=(k,name,one,many,art,preis,xp)=>{D.items[k]={name,one,many,price:preis,xp,art,src:'Ententeich'};D.order.push(k)};
   I('entenei','Enteneier','Entenei','Enteneier','das',[7,10],4);I('schilf','Schilf','Bündel Schilf','Bündel Schilf','das',[9,13],4);I('federn','Federn','Handvoll Federn','Handvoll Federn','die',[16,22],6);
   D.types.ententeich={act:['teich:<tun>'],kind:'teich',cap:ENTEN,animal:'Enten',name:'Ententeich',verb:'nach den Enten sehen',done:'Enten versorgt',anim:'sammeln',sec:3,sub:'Hier wohnen Enten. Um ihr Futter kümmern sie sich selbst, sie fressen Schnecken.',
-   up:[{lv:14,n:0,taler:900,items:{holz:18,stein:8},eff:'Das Entenhaus bekommt ein Dach aus Schilf und hat Platz für 5 Enten',zeit:900},{lv:18,n:0,taler:2600,items:{holz:26,stein:20,schilf:14},eff:'Ein großes Entenhaus mit Steg und Platz für 7 Enten, und im Frühling gibt es Küken',zeit:3600}]};
-  D.foot.ententeich=[18.4,12.4,HOCH[1]];D.repair.ententeich={lv:11,taler:450,items:{holz:14,stein:10},energy:4,time:480,xp:45,ruin:'Hier war mal ein Teich. Entengrütze, Schilf und ein Entenhaus, das bald umfällt. Enten hat hier lange keiner mehr gesehen.',bau:'Der Teich wird entschlammt, das Schilf ausgelichtet und das Entenhaus neu aufgestellt',done:'Der Ententeich ist fertig! Das Wasser ist wieder klar, jetzt fehlen nur noch die Enten.'};D.standOff.ententeich=.5;D.icons.ententeich='s-ententeich';
+   up:[{lv:18,n:0,taler:900,items:{holz:18,stein:8},eff:'Das Entenhaus bekommt ein Dach aus Schilf und hat Platz für 5 Enten',zeit:900},{lv:21,n:0,taler:2600,items:{holz:26,stein:20,schilf:14},eff:'Ein großes Entenhaus mit Steg und Platz für 7 Enten, und im Frühling gibt es Küken',zeit:3600}]};
+  D.foot.ententeich=[18.4,12.4,HOCH[1]];D.repair.ententeich={lv:16,taler:450,items:{holz:14,stein:10},energy:4,time:480,xp:45,ruin:'Hier war mal ein Teich. Entengrütze, Schilf und ein Entenhaus, das bald umfällt. Enten hat hier lange keiner mehr gesehen.',bau:'Der Teich wird entschlammt, das Schilf ausgelichtet und das Entenhaus neu aufgestellt',done:'Der Ententeich ist fertig! Das Wasser ist wieder klar, jetzt fehlen nur noch die Enten.'};D.standOff.ententeich=.5;D.icons.ententeich='s-ententeich';
   D.items.struwen={name:'Struwen',one:'Portion Struwen',many:'Portionen Struwen',price:[46,60],xp:9,art:'die',src:'Backhaus'};D.order.push('struwen');D.orderQty.struwen=[1,1];
-  D.recipes.struwen={item:'struwen',name:'Struwen',lv:12,st:3,in:{mehl:1,entenei:2,milch:1},out:1,time:420,energy:2,xp:16,busy:'Die Struwen backen in der Pfanne',ready:'Die Struwen sind fertig, dick und goldbraun!'};
-  const V=D.shop.find(q=>q.cat==='vieh');if(V)V.items.splice(Math.max(0,V.items.findIndex(i=>i.key==='t_trueffel')),0,{key:'t_ente',type:'vieh',stall:'ententeich',name:'Ente',price:90,step:40,lv:11,max:[[11,99]],xp:8,desc:'Wohnt am Teich hinter der Brücke. Legt Eier und sucht sich ihr Futter selbst.'});
+  D.recipes.struwen={item:'struwen',name:'Struwen',lv:17,st:4,in:{mehl:1,entenei:2,milch:1},out:1,time:420,energy:2,xp:16,busy:'Die Struwen backen in der Pfanne',ready:'Die Struwen sind fertig, dick und goldbraun!'};
+  const V=D.shop.find(q=>q.cat==='vieh');if(V)V.items.splice(Math.max(0,V.items.findIndex(i=>i.key==='t_trueffel')),0,{key:'t_ente',type:'vieh',stall:'ententeich',name:'Ente',price:90,step:40,lv:16,max:[[16,99]],xp:8,desc:'Wohnt am Teich hinter der Brücke. Legt Eier und sucht sich ihr Futter selbst.'});
   const W={aenne:{entenei:1.4,federn:.7,struwen:1.6},heinz:{entenei:.8,struwen:1.2},jupp:{schilf:1},alfons:{schilf:.9,entenei:.5},marlies:{entenei:.8,federn:.4}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);Object.assign(D.orderQty,{entenei:[1,3],schilf:[1,2],federn:[1,1]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  // Feste Stelle: hinter der Brücke links am Weg, dort wo sonst der kleine Waldteich liegt
@@ -15565,7 +15633,7 @@ const RAST=(()=>{
   karte:'<rect x="4" y="9" width="32" height="23" rx="2.500" fill="#fffaf0" stroke="#4b2a1c" stroke-width="2.200"/><path d="M7 12h26v17H7z" fill="#8cc3d6"/><path d="M7 24l8-7 6 6 5-4 7 6v4H7z" fill="#5d9a54"/><circle cx="27" cy="16" r="2.600" fill="#ffe08a"/><path d="M20 4v7" stroke="#4b2a1c" stroke-width="4.600" stroke-linecap="round"/><path d="M20 4v7" stroke="#d0483a" stroke-width="2.200" stroke-linecap="round"/>'};
  function daten(D){if(D.types.rastplatz)return;D.types.rastplatz={act:['rast:<gast>'],kind:'rast',name:'Rastplatz',verb:'einen Radler bewirten',done:'Radler bewirtet',anim:'sammeln',sec:3,sub:'Hier machen Radfahrer Pause.',
    up:[{lv:12,n:0,taler:850,items:{holz:26,stein:10},eff:'Ein zweiter Tisch und ein Dach. Radler halten jetzt auch bei Regen an',zeit:900},{lv:16,n:0,taler:2200,items:{holz:34,stein:26},eff:'Ein Strandkorb für zwei, eine Pumpe, eine Wanderkarte und Platz für sechs Räder',zeit:3600}]};
-  D.repair.rastplatz={lv:10,taler:320,items:{holz:14,stein:6},energy:4,time:300,xp:35,ruin:'Früher haben hier Radfahrer Rast gemacht. Heute sitzt nur noch das Unkraut. Repariert halten sie wieder an und haben Hunger.',bau:'Der Rastplatz bekommt einen neuen Tisch, Bänke und einen Fahrradständer',done:'Der Rastplatz ist fertig! Bei schönem Wetter halten hier jetzt Radfahrer an.'};
+  D.repair.rastplatz={lv:9,taler:320,items:{holz:14,stein:6},energy:4,time:300,xp:35,ruin:'Früher haben hier Radfahrer Rast gemacht. Heute sitzt nur noch das Unkraut. Repariert halten sie wieder an und haben Hunger.',bau:'Der Rastplatz bekommt einen neuen Tisch, Bänke und einen Fahrradständer',done:'Der Rastplatz ist fertig! Bei schönem Wetter halten hier jetzt Radfahrer an.'};
   D.icons.rastplatz='s-rastplatz';
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k==='karte'?'postkarte':k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k==='karte'?'postkarte':k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x},an=()=>AN&&typeof GAME!=='undefined'&&!!GAME.S,obj=()=>GAME.objects().find(o=>o.id==='rastplatz'),ok=()=>{const o=obj();return!!(o&&o.state==='ok')},stufe=()=>Math.max(1,Math.min(3,(GAME.S.obj.rastplatz||{}).stars||1));
@@ -15754,11 +15822,11 @@ const RAST=(()=>{
 
 /* ==== src/rezept.js ==== */
 /* ===== HAUSREZEPT (Testhof und Probe, seit 26.12.2026) =====
-   Ab Level 14 bringt Martina ein leeres Rezeptheft. Ausprobiert wird in der Küche im Kotten (kueche.js): Drei Zutaten aussuchen, umrühren, backen, und Martina vergibt ein bis fünf Sterne. Dieselben Zutaten geben immer dasselbe Ergebnis.
+   Ab Level 12 bringt Martina ein leeres Rezeptheft. Ausprobiert wird in der Küche im Kotten (kueche.js): Drei Zutaten aussuchen, umrühren, backen, und Martina vergibt ein bis fünf Sterne. Dieselben Zutaten geben immer dasselbe Ergebnis.
    Jeder Versuch steht danach mit Bild im Heft. Einer davon wird das Hausrezept: Es lässt sich ab dann im Backhaus backen, verkaufen und taucht auf Zetteln auf. Gewählt wird einmal, ein Wechsel kostet Diamanten und fängt wieder von vorne an.
    Stand: S.hr = {h:[{z:[Zutaten], st:Sterne, n:Name}], w:{i:Versuch, n:verkauft, a:Aufträge beim letzten Zettel}|null, da:1 (Martina war da), t:Schritt der Einführung} */
 const REZEPT=(()=>{
- const LV=14,WECHSEL=30,TEIG={weizen:2,ei:1},GRUND={mehl:1,ei:1},basis=()=>GRUND,   // Jeder Versuch kostet 1 Mehl und 1 Ei, darum gibt es das Rezeptheft erst, wenn die Wassermühle läuft (Bastian, 29.12.2026). TEIG nur noch zum Rechnen vom Preis
+ const LV=12,WECHSEL=30,TEIG={weizen:2,ei:1},GRUND={mehl:1,ei:1},basis=()=>GRUND,   // Jeder Versuch kostet 1 Mehl und 1 Ei, darum gibt es das Rezeptheft erst, wenn die Wassermühle läuft (Bastian, 29.12.2026). TEIG nur noch zum Rechnen vom Preis
   BEKANNT=[30,130,380],F=[0,.6,.9,1.25,1.6,2.1];let c=null,AN=false;
  // Zutat: Richtung (s süß, h herzhaft, n beides), Name vorn im Wort, Name nach „mit“, Füllung, Tipp von Martina
  const Z={apfel:['s','Apfel','Äpfeln','#f0cd74','Zu Äpfeln fehlt noch wat zum Knacken.'],kirschen:['s','Kirsch','Kirschen','#cf4152','Kirschen vertragen wat Weißes aus dem Stall.'],erdbeere:['s','Erdbeer','Erdbeeren','#ee6f6c','Zu Erdbeeren gehört doch wat Sahniges.'],
@@ -15907,18 +15975,18 @@ const MUEHLE=(()=>{
   pumpernickel:`<path d="M6 16l6-6h23l-5 6z" fill="#7a4a2a" ${O_}/><path d="M30 16l5-6v14l-5 7z" fill="#4e2c18" ${O_}/><path d="M6 16h24v15H6z" fill="#5f3820" ${O_}/><g fill="#a8744a"><circle cx="11" cy="21" r="1.300"/><circle cx="16" cy="25" r="1.300"/><circle cx="21" cy="20" r="1.300"/><circle cx="25" cy="26" r="1.300"/><circle cx="12" cy="28" r="1.200"/><circle cx="20" cy="29" r="1.200"/></g>`,
   [ID]:`<path d="M17 17l10-9 10 9v18H17z" fill="#d9853f" ${O_}/><path d="M14 18L27 6l12 12" fill="none" stroke="#4b2a1c" stroke-width="6"/><path d="M14 18L27 6l12 12" fill="none" stroke="#9c4a2c" stroke-width="3"/><path d="M24 25h7v10h-7z" fill="#4f7a45" stroke="#4b2a1c" stroke-width="1.800"/><circle cx="12" cy="26" r="9.500" fill="none" stroke="#4b2a1c" stroke-width="5"/><circle cx="12" cy="26" r="9.500" fill="none" stroke="#d99a4e" stroke-width="2.200"/><path d="M12 16.500v19M2.500 26h19M5.300 19.300l13.400 13.400M18.700 19.300L5.300 32.700" stroke="#4b2a1c" stroke-width="2"/><path d="M1 37c3-3 5 2 8-1s5 2 8-1 5 2 8 0" fill="none" stroke="#3f9ac0" stroke-width="3.200" stroke-linecap="round"/>`};
  const SORTEN_={mehl:{item:'mehl',name:'Mehl',st:1,in:[{weizen:9},{weizen:12},{weizen:18}],out:[3,5,8],time:90,xp:4,busy:'Der Weizen wird zu Mehl gemahlen',ready:'Das Mehl ist fertig!',korn:'wKorn'},
-  schrot:{item:'schrot',name:'Schrot',st:2,in:[null,{weizen:10},{weizen:14}],out:[0,5,7],time:120,xp:6,busy:'Die Körner werden grob gebrochen',ready:'Das Schrot ist fertig!',korn:'wKorn'},
-  griess:{item:'griess',name:'Grieß',st:3,in:[null,null,{weizen:16}],out:[0,0,5],time:180,xp:9,busy:'Der Weizen wird gebrochen und gesiebt',ready:'Der Grieß ist fertig!',korn:'wKorn'}};
+  schrot:{weg:1,item:'schrot',name:'Schrot',st:2,in:[null,{weizen:10},{weizen:14}],out:[0,5,7],time:120,xp:6,busy:'Die Körner werden grob gebrochen',ready:'Das Schrot ist fertig!',korn:'wKorn'},
+  griess:{item:'griess',name:'Grieß',st:2,in:[null,{weizen:12},{weizen:16}],out:[0,3,5],time:180,xp:9,busy:'Der Weizen wird gebrochen und gesiebt',ready:'Der Grieß ist fertig!',korn:'wKorn'}};
  const ALT={};let DD=null;
  function daten(D){if(D.types[ID])return;DD=D;const W=(k,name,one,many,price,xp,art,src)=>{D.items[k]={name,one,many,price,xp,art,src};D.order.push(k)};
   W('mehl','Mehl','Sack Mehl','Säcke Mehl',[9,13],2,'das','Wassermühle');W('schrot','Schrot','Sack Schrot','Säcke Schrot',[7,10],2,'das','Wassermühle');W('griess','Grieß','Sack Grieß','Säcke Grieß',[13,18],3,'der','Wassermühle');W('griesskuchen','Grießkuchen','Grießkuchen','Grießkuchen',[88,116],12,'der','Backhaus');W('pumpernickel','Pumpernickel','Pumpernickel','Pumpernickel',[36,48],9,'der','Backhaus');
-  D.recipes.pumpernickel={item:'pumpernickel',name:'Pumpernickel',lv:13,st:4,in:{schrot:3},out:1,time:900,energy:2,xp:18,busy:'Der Pumpernickel zieht bei kleiner Hitze',ready:'Der Pumpernickel ist fertig, schwarz und süß!'};
-  D.recipes.griesskuchen={item:'griesskuchen',name:'Grießkuchen',lv:18,st:5,in:{griess:2,milch:2,ei:2,kirschen:2},out:1,time:780,energy:2,xp:22,busy:'Der Grießkuchen wird goldgelb',ready:'Der Grießkuchen ist fertig, mit Kirschen obendrauf!'};
+  D.recipes.pumpernickel={hk:1,item:'pumpernickel',name:'Pumpernickel',lv:13,st:4,in:{schrot:3},out:1,time:900,energy:2,xp:18,busy:'Der Pumpernickel zieht bei kleiner Hitze',ready:'Der Pumpernickel ist fertig, schwarz und süß!'};
+  D.recipes.griesskuchen={hk:1,item:'griesskuchen',name:'Grießkuchen',lv:18,st:5,in:{griess:2,milch:2,ei:2,kirschen:2},out:1,time:780,energy:2,xp:22,busy:'Der Grießkuchen wird goldgelb',ready:'Der Grießkuchen ist fertig, mit Kirschen obendrauf!'};
   D.types[ID]={act:['wmahlen:<sorte>','wsaecke'],kind:'muehle',name:'Wassermühle',verb:'mahlen',done:'gemahlen',anim:'tun',sec:6.4,mul:[1,.85,.7],add:[0,0,0],ripe:'Mahlgut fertig',sub:'Der Bach dreht das Rad, das Rad dreht die Steine.',
-   up:[{lv:13,n:0,taler:1400,items:{holz:26,stein:18},eff:'Neu: Schrot für Pumpernickel, 5 Säcke Mehl, schneller',zeit:1800},{lv:18,n:0,taler:3800,items:{holz:34,stein:30},eff:'Neu: Grieß für Grießkuchen, 8 Säcke Mehl, am schnellsten',zeit:5400}]};
-  D.repair[ID]={lv:6,taler:350,items:{holz:15,stein:8},energy:4,time:420,xp:40,ruin:'Alte Mauern am Bach und ein Rad, das schief im Wasser hängt. Das muss mal eine Mühle gewesen sein.',bau:'Die Wassermühle bekommt neue Mauern, ein Dach und ein Rad',done:'Die Wassermühle ist fertig! Der Bach dreht das Rad ganz von allein.'};
+   up:[{lv:13,n:0,taler:1400,items:{holz:26,stein:18},eff:'Neu: Grieß, 5 Säcke Mehl, schneller',zeit:1800},{lv:18,n:0,taler:3800,items:{holz:34,stein:30},eff:'8 Säcke Mehl, 5 Säcke Grieß, am schnellsten',zeit:5400}]};
+  D.repair[ID]={lv:3,taler:90,items:{holz:8,stein:4},energy:4,time:180,xp:24,ruin:'Alte Mauern am Bach und ein Rad, das schief im Wasser hängt. Das muss mal eine Mühle gewesen sein.',bau:'Die Wassermühle bekommt neue Mauern, ein Dach und ein Rad',done:'Die Wassermühle ist fertig! Der Bach dreht das Rad ganz von allein.'};
   D.icons[ID]='s-'+ID;D.standOff[ID]=.6;
-  const B={aenne:{mehl:1.6,griess:1,griesskuchen:.5},heinz:{pumpernickel:1.3,mehl:.4},jupp:{pumpernickel:1.1,griesskuchen:.8},alfons:{pumpernickel:1.2},marlies:{mehl:.7,pumpernickel:.6,griesskuchen:1}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],griess:[1,3],griesskuchen:[1,2],pumpernickel:[1,2]});
+  const B={aenne:{mehl:1.6,griess:1},heinz:{mehl:.4},jupp:{griess:.6},marlies:{mehl:.7,griess:.8}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);Object.assign(D.orderQty,{mehl:[1,3],griess:[1,3]});
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x},an=()=>AN&&typeof GAME!=='undefined'&&!!GAME.S,obj=()=>GAME.objects().find(o=>o.id===ID),laeuft=()=>{const o=an()&&obj();return!!(o&&o.state==='ok')},stufe=()=>Math.max(1,Math.min(3,(GAME.S.obj[ID]||{}).stars||1));
  // Backen mit Mehl: drei Weizen werden ein Mehl. Der Teig ist damit schneller fertig
@@ -15927,9 +15995,9 @@ const MUEHLE=(()=>{
 
  /* ---------- SPIELREGELN ---------- */
  const zutat=r=>r.in[Math.max(stufe(),r.st)-1],ertrag=r=>r.out[Math.max(stufe(),r.st)-1],kannSorte=k=>laeuft()&&stufe()>=SORTEN_[k].st;
- const quelle=k=>!!SORTEN_[k]&&kannSorte(k);
+ const quelle=k=>!!SORTEN_[k]&&!SORTEN_[k].weg&&kannSorte(k);
  function actions(o,s){if(o.type!==ID)return null;const r=SORTEN_[s.rec];if(r)return[{key:'wsaecke',label:r.item==='nussoel'?'Flaschen abholen':'Säcke abholen',job:r.name+' abholen',kind:'wsaecke',anim:'tun',sec:3,energy:0,item:r.item,n:ertrag(r),icon:r.item,rec:s.rec}];
-  return Object.keys(SORTEN_).filter(k=>stufe()>=SORTEN_[k].st).map(k=>{const q=SORTEN_[k];return{key:'wmahlen:'+k,label:q.name+(k==='nussoel'?' pressen':' mahlen'),job:q.name+(k==='nussoel'?' pressen':' mahlen'),kind:'wmahlen',anim:'tun',sec:6.4,energy:1,item:q.item,n:0,icon:k,rec:k,items:zutat(q),out:ertrag(q)}})}
+  return Object.keys(SORTEN_).filter(k=>!SORTEN_[k].weg&&stufe()>=SORTEN_[k].st).map(k=>{const q=SORTEN_[k];return{key:'wmahlen:'+k,label:q.name+(k==='nussoel'?' pressen':' mahlen'),job:q.name+(k==='nussoel'?' pressen':' mahlen'),kind:'wmahlen',anim:'tun',sec:6.4,energy:1,item:q.item,n:0,icon:k,rec:k,items:zutat(q),out:ertrag(q)}})}
  function check(j,o,s,t){const N=(msg,why)=>({ok:false,msg,why});if(j.kind==='wmahlen'){const r=SORTEN_[j.rec];if(s.up)return N('An der Mühle wird gerade gebaut. Danach mahlt sie wieder.','Wird ausgebaut');if(s.rec)return N('In der Mühle ist schon etwas.','Mühle belegt');if(stufe()<r.st)return N(`${r.name} geht ab Stufe ${r.st}.`,'Ab Stufe '+r.st);const m=c.missing(zutat(r));if(m)return N(`Noch nötig: ${c.list(m)}.`,`Noch nötig: ${c.list(m)}`)}
   if(j.kind==='wsaecke'&&c.ovenState(o,t)!=='fertig')return N('Es ist noch nichts fertig.','Noch nicht fertig');return null}
  const einsatz=j=>j.kind==='wmahlen'?{...zutat(SORTEN_[j.rec])}:null;
@@ -15937,7 +16005,7 @@ const MUEHLE=(()=>{
   if(j.kind==='wsaecke'){const r=SORTEN_[s.rec];if(!r)return true;const n=Math.min(ertrag(r),c.free());s.rec=null;s.end=0;s.n++;if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.addXp(r.xp+c.meiXp(o,r.xp),o.id);c.meiNeu(o);return true}return false}
  function marker(o,s,t){if(o.type!==ID)return undefined;const st=c.ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:SORTEN_[s.rec].item};if(s.up)return undefined;return st==='backt'?{icon:'uhr',text:CORE.rest(c.ofenRest(o,t)/1000),ready:false,item:SORTEN_[s.rec].item}:null}
  function ansicht(o,v,s,t){if(o.type!==ID||o.state!=='ok')return;o.h=HOCH[s.stars||1];const st=c.ovenState(o,t),r=SORTEN_[s.rec];v.busy=st==='backt';v.ready=st==='fertig';v.recipe=s.rec||null;v.out=r?ertrag(r):0;v.progress=r?Math.floor(cl(1-c.ofenRest(o,t)/(r.time*1000*c.mul(o)),0,1)*40)/40:0}
- function card(k,o,s,t){if(o.type!==ID||o.state!=='ok')return;const st=c.ovenState(o,t),A=Object.keys(SORTEN_),L=stufe();k.sub=DATA.types[ID].sub;for(const a of k.actions||[]){const m=/^wmahlen:(.+)/.exec(a.key);if(m)a.icon=m[1];else if(s.rec)a.icon=s.rec}
+ function card(k,o,s,t){if(o.type!==ID||o.state!=='ok')return;const st=c.ovenState(o,t),A=Object.keys(SORTEN_).filter(k=>!SORTEN_[k].weg),L=stufe();k.sub=DATA.types[ID].sub;for(const a of k.actions||[]){const m=/^wmahlen:(.+)/.exec(a.key);if(m)a.icon=m[1];else if(s.rec)a.icon=s.rec}
   if(st==='frei')k.status='Zieh den Sack hoch und leg den Hebel um, dann läuft das Wasser unter dem Rad durch.';else{const r=SORTEN_[s.rec],tot=r.time*1000*c.mul(o),l=c.ofenRest(o,t);if(st==='fertig')k.status=r.ready+' Die Säcke stehen unten an der Rutsche.';else{k.status=r.busy+', noch '+CORE.rest(l/1000);k.left=Math.ceil(l/1000);k.progress=1-l/tot}}
   k.vorrat=A.filter(q=>L>=SORTEN_[q].st||c.have(q)).map(q=>[q,c.have(q)]);k.gesperrt=A.filter(q=>L<SORTEN_[q].st).map(q=>[q,SORTEN_[q].name,'Ab Stufe '+SORTEN_[q].st]);if(s.up)k.status='Wird gerade ausgebaut. So lange steht das Rad still.'}
  let zuvor=false;   // Testhof: Dort steht die Mühle fertig da. Der Film kommt von selbst nur, wenn man sie gerade erst repariert hat, sonst über das Testmenü
@@ -16119,35 +16187,37 @@ const HOFK=(()=>{
   molkerei:`<path d="M9 18h22v17H9z" fill="#fbf4e2" ${O_}/><path d="M3 20L16 8h8l13 12z" fill="#66707e" ${O_}/><path d="M16 8V4h8v4z" fill="#bfe0ec" ${O_}/><path d="M15 22h7v13h-7z" fill="#4f7a45" ${O_}/><path d="M26 25h8l1.500 3v7h-11v-7z" fill="#c9d2d8" ${O_}/><path d="M27 23h6v2.500h-6z" fill="#8f9aa3" ${O_}/>`};
  // in = Zutaten, out = Stück, beides je Stufe (null = geht noch nicht). g = Kessel k oder Pfanne p, Bottich b, Butterfass f. fa = was hineinfällt
  const R_=(haus,item,name,lv,st,g,zu,out,time,xp,busy,ready,fa)=>({haus,item,name,lv,st,g,in:[1,2,3].map(i=>i<st?null:Object.fromEntries(Object.entries(zu).map(([k,n])=>[k,n*out[i-1]]))),out,time,xp,busy,ready,fa});
- const REZ={bratkartoffeln:R_('hofkueche','bratkartoffeln','Bratkartoffeln mit Speck',8,1,'p',{kartoffel:3,speck:1},[1,1,2],300,12,'Die Kartoffeln werden knusprig','Die Bratkartoffeln sind fertig!',[0xe8c25a,0xd9776a]),
-  gruenkohlspeck:R_('hofkueche','gruenkohlspeck','Grünkohl mit Speck',10,1,'k',{gruenkohl:3,speck:1},[1,1,2],360,14,'Der Grünkohl schmort ganz langsam','Der Grünkohl ist fertig!',[0x4f8a42,0xd9776a]),
-  bratforelle:R_('hofkueche','bratforelle','Bratforelle',11,2,'p',{fisch:1,kartoffel:2,butter:1},[0,1,2],300,13,'Die Forelle brutzelt in der Pfanne','Die Bratforelle ist fertig!',[0xc9b08a,0xe8c25a]),
-  pilzpfanne:R_('hofkueche','pilzpfanne','Pilzpfanne',13,2,'p',{pilze:3,zwiebel:2},[0,1,2],420,16,'Pilze und Zwiebeln werden braun','Die Pilzpfanne ist fertig!',[0xc79a63,0xf0dfe8]),
+ const REZ={bratkartoffeln:R_('hofkueche','bratkartoffeln','Bratkartoffeln mit Speck',15,2,'p',{kartoffel:3,speck:1},[0,1,2],300,12,'Die Kartoffeln werden knusprig','Die Bratkartoffeln sind fertig!',[0xe8c25a,0xd9776a]),
+  gruenkohlspeck:R_('hofkueche','gruenkohlspeck','Grünkohl mit Speck',13,1,'k',{gruenkohl:3,speck:1},[1,1,2],360,14,'Der Grünkohl schmort ganz langsam','Der Grünkohl ist fertig!',[0x4f8a42,0xd9776a]),
+  bratforelle:Object.assign(R_('hofkueche','bratforelle','Bratforelle',11,2,'p',{fisch:1,kartoffel:2,butter:1},[0,1,2],300,13,'Die Forelle brutzelt in der Pfanne','Die Bratforelle ist fertig!',[0xc9b08a,0xe8c25a]),{weg:1}),   // weg = gibt es nicht mehr (Bastian, 31.12.2026), nur noch für alte Spielstände
+  pickert:R_('hofkueche','pickert','Reibekuchen mit Apfelmus',14,2,'p',{kartoffel:3,ei:1,apfel:2},[0,1,2],360,15,'Die Reibekuchen brutzeln, nebenan köcheln die Äpfel','Die Reibekuchen sind goldbraun, das Apfelmus steht daneben!',[0xe8c25a,0xe3c46a]),
+  fruehstueck:R_('hofkueche','fruehstueck','Bauernfrühstück',19,3,'p',{kartoffel:3,ei:3,speck:1},[0,0,2],420,18,'Das Bauernfrühstück brutzelt','Das Bauernfrühstück ist fertig!',[0xe8c25a,0xffd35a]),
+  pilzpfanne:R_('hofkueche','pilzpfanne','Pilzpfanne',13,1,'p',{pilze:3,zwiebel:2},[1,1,2],420,16,'Pilze und Zwiebeln werden braun','Die Pilzpfanne ist fertig!',[0xc79a63,0xf0dfe8]),
   kuerbissuppe:R_('hofkueche','kuerbissuppe','Kürbissuppe',17,3,'k',{kuerbis:2,moehre:2,milch:1},[0,0,2],480,20,'Die Suppe köchelt','Die Kürbissuppe ist fertig!',[0xf08a24,0xf6a13c]),
-  butter:R_('molkerei','butter','Butter',5,1,'f',{milch:3},[1,2,2],240,9,'Der Rahm wird fest','Die Butter ist fertig!',[0xfff6dc]),
-  sahne:R_('molkerei','sahne','Sahne',9,2,'b',{milch:3},[0,1,2],300,10,'Der Rahm setzt sich oben ab','Die Sahne ist fertig!',[0xfffaf0]),
-  quark:R_('molkerei','quark','Quark',10,2,'b',{milch:4},[0,1,2],420,12,'Die Milch wird dick, dann tropft der Quark ab','Der Quark ist fertig!',[0xffffff]),
-  kaese:R_('molkerei','kaese','Käse',15,3,'b',{milch:6},[0,0,1],900,20,'Der Käse reift auf seinem Brett','Der Käse ist fertig!',[0xffffff])};
- const HAUS={hofkueche:1,molkerei:1},HOCH={hofkueche:[0,4.7,4.8,5.6],molkerei:[0,4.4,5.3,6.6]},von=t=>Object.keys(REZ).filter(k=>REZ[k].haus===t);
+  butter:R_('molkerei','butter','Butter',8,1,'f',{milch:3},[1,2,2],240,9,'Der Rahm wird fest','Die Butter ist fertig!',[0xfff6dc]),
+  sahne:R_('molkerei','sahne','Sahne',10,2,'b',{milch:3},[0,1,2],300,10,'Der Rahm setzt sich oben ab','Die Sahne ist fertig!',[0xfffaf0]),
+  quark:R_('molkerei','quark','Quark',16,3,'b',{milch:4},[0,0,2],420,12,'Die Milch wird dick, dann tropft der Quark ab','Der Quark ist fertig!',[0xffffff]),
+  kaese:R_('molkerei','kaese','Käse',14,3,'b',{milch:6},[0,0,1],900,20,'Der Käse reift auf seinem Brett','Der Käse ist fertig!',[0xffffff])};
+ const HAUS={hofkueche:1,molkerei:1},HOCH={hofkueche:[0,4.7,4.8,5.6],molkerei:[0,4.4,5.3,6.6]},von=t=>Object.keys(REZ).filter(k=>REZ[k].haus===t&&!REZ[k].weg).sort((a,b)=>REZ[a].st-REZ[b].st||REZ[a].lv-REZ[b].lv);
  let c=null,KF=null,MF=null,req=false,uhr=0;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),AW={};
 
  /* ---------- WAREN UND GEBÄUDE ---------- */
  function daten(D){if(D.types.hofkueche)return;const W=(k,name,one,many,price,xp,art,src)=>{D.items[k]={name,one,many,price,xp,art,src};D.order.push(k)};
-  Object.assign(D.items.bratkartoffeln,{src:'Hofküche'});D.recipes.bratkartoffeln.hk=1;   // im Backhaus gibt es sie nicht mehr; was dort noch im Ofen steht, läuft zu Ende
+  Object.assign(D.items.bratkartoffeln,{src:'Hofküche'});for(const k of['pickert','fruehstueck']){Object.assign(D.items[k]||(D.items[k]={name:'',one:'',many:'',price:[0,0],xp:0,art:'die'}),{src:'Hofküche'});if(!D.order.includes(k))D.order.push(k)}Object.assign(D.items.pickert,{name:'Reibekuchen mit Apfelmus',one:'Portion Reibekuchen',many:'Portionen Reibekuchen',price:[48,62],xp:9,art:'die'});Object.assign(D.items.fruehstueck,{name:'Bauernfrühstück',one:'Bauernfrühstück',many:'Portionen Bauernfrühstück',price:[70,92],xp:14,art:'das'});D.recipes.bratkartoffeln.hk=1;   // im Backhaus gibt es sie nicht mehr; was dort noch im Ofen steht, läuft zu Ende
   W('gruenkohlspeck','Grünkohl mit Speck','Teller Grünkohl mit Speck','Teller Grünkohl mit Speck',[54,70],10,'der','Hofküche');W('bratforelle','Bratforelle','Bratforelle','Bratforellen',[48,62],9,'die','Hofküche');W('pilzpfanne','Pilzpfanne','Portion Pilzpfanne','Portionen Pilzpfanne',[56,74],11,'die','Hofküche');W('kuerbissuppe','Kürbissuppe','Teller Kürbissuppe','Teller Kürbissuppe',[66,86],13,'die','Hofküche');
   W('butter','Butter','Stück Butter','Stück Butter',[34,44],6,'die','Hofmolkerei');W('sahne','Sahne','Krug Sahne','Krüge Sahne',[40,52],7,'die','Hofmolkerei');W('quark','Quark','Schüssel Quark','Schüsseln Quark',[46,60],8,'der','Hofmolkerei');W('kaese','Käse','Laib Käse','Laibe Käse',[128,164],14,'der','Hofmolkerei');
   const T=(k,name,verb,done,sub,up)=>{D.types[k]={act:['hkochen:<sorte>','hteller'],kind:'muehle',name,verb,done,anim:'tun',sec:6,mul:[1,.9,.8],add:[0,0,0],ripe:name+': fertig',sub,up};D.icons[k]='s-'+k;D.standOff[k]=.7};
-  T('hofkueche','Hofküche','kochen','gekocht','Hier wird gekocht und gebraten, draußen am Feuer.',[{lv:11,n:0,taler:1400,items:{holz:16,stein:18},eff:'Gemauerter Herd mit Vordach. Neu: Bratforelle und Pilzpfanne, schneller',zeit:1800},{lv:17,n:0,taler:4800,items:{holz:28,stein:30},eff:'Dazu eine Bratstelle. Immer zwei Portionen auf einmal, neu: Kürbissuppe',zeit:7200}]);
-  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Quark und Käse.',[{lv:9,n:0,taler:1500,items:{holz:18,stein:14},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne und Quark, 2 Stück Butter auf einmal',zeit:3000},{lv:15,n:0,taler:5200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse, am schnellsten',zeit:9000}]);
+  T('hofkueche','Hofküche','kochen','gekocht','Hier wird gekocht und gebraten, draußen am Feuer.',[{lv:14,n:0,taler:1400,items:{holz:16,stein:18},eff:'Gemauerter Herd mit Vordach. Neu: Reibekuchen und Bratkartoffeln, schneller',zeit:1800},{lv:17,n:0,taler:4800,items:{holz:28,stein:30},eff:'Dazu eine Bratstelle. Immer zwei Portionen auf einmal, neu: Kürbissuppe und Bauernfrühstück',zeit:7200}]);
+  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Käse und Quark.',[{lv:10,n:0,taler:1500,items:{holz:18,stein:14},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne, 2 Stück Butter auf einmal',zeit:3000},{lv:14,n:0,taler:5200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse und Quark, am schnellsten',zeit:9000}]);
   D.foot.hofkueche=[7,5.8,HOCH.hofkueche[1]];D.foot.molkerei=[7.4,6.8,HOCH.molkerei[1]];
-  const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'hofkueche',type:'hofkueche',name:'Hofküche',price:420,step:0,lv:8,time:480,max:[[8,1]],xp:24,desc:'Kochen und braten am offenen Feuer: Bratkartoffeln, Grünkohl und mit jeder Stufe mehr.'},{key:'molkerei',type:'molkerei',name:'Hofmolkerei',price:380,step:0,lv:5,time:420,max:[[5,1]],xp:20,desc:'Ein achteckiges Milchhaus. Hier stampfst du Butter, später gibt es auch Sahne, Quark und Käse.'});WERK.daten(D,T);
-  const B={jupp:{gruenkohlspeck:3,bratforelle:2,pilzpfanne:2,kaese:2,bratkartoffeln:3},heinz:{gruenkohlspeck:2,pilzpfanne:1,kaese:1,bratkartoffeln:1},alfons:{bratforelle:1,kuerbissuppe:1,kaese:3,gruenkohlspeck:1},marlies:{pilzpfanne:2,kuerbissuppe:2,quark:2,sahne:2,butter:1},aenne:{kuerbissuppe:1,butter:3,quark:2,sahne:2}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);for(const k in REZ)D.orderQty[k]=[1,1];
+  const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'hofkueche',type:'hofkueche',name:'Hofküche',price:420,step:0,lv:13,time:480,max:[[13,1]],xp:24,desc:'Kochen und braten am offenen Feuer: Grünkohl, Pilzpfanne und mit jeder Stufe mehr.'},{key:'molkerei',type:'molkerei',name:'Hofmolkerei',price:380,step:0,lv:8,time:420,max:[[8,1]],xp:20,desc:'Ein achteckiges Milchhaus. Hier stampfst du Butter, später gibt es auch Sahne, Käse und Quark.'});WERK.daten(D,T);
+  const B={jupp:{gruenkohlspeck:3,pilzpfanne:2,kaese:2,bratkartoffeln:3,pickert:3,fruehstueck:2},heinz:{gruenkohlspeck:2,pilzpfanne:1,kaese:1,bratkartoffeln:1,pickert:2,fruehstueck:3},alfons:{fruehstueck:1,kuerbissuppe:1,kaese:3,gruenkohlspeck:1},marlies:{pilzpfanne:2,kuerbissuppe:2,quark:2,sahne:2,butter:1},aenne:{kuerbissuppe:1,butter:3,quark:2,sahne:2}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);for(const k in REZ)if(!REZ[k].weg)D.orderQty[k]=[1,1];
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
 
  /* ---------- SPIELREGELN ---------- */
  const spiel=x=>{c=x},an=()=>!!c&&!!DATA.types.hofkueche&&typeof GAME!=='undefined'&&!!GAME.S,sorte=k=>an()&&REZ[k]||null;
  const stufe=o=>cl((GAME.S.obj[o.id]||{}).stars||1,1,3),zutat=(o,r)=>r.in[Math.max(stufe(o),r.st)-1],ertrag=(o,r)=>r.out[Math.max(stufe(o),r.st)-1],mein=o=>!!HAUS[o.type];
- const quelle=k=>{const r=REZ[k];if(!r||c.S().lv<r.lv)return false;const o=GAME.objects().find(q=>q.type===r.haus&&(q.state||'ok')==='ok');return!!o&&stufe(o)>=r.st&&Object.keys(r.in[2]).every(c.srcOk)};
+ const quelle=k=>{const r=REZ[k];if(!r||r.weg||c.S().lv<r.lv)return false;const o=GAME.objects().find(q=>q.type===r.haus&&(q.state||'ok')==='ok');return!!o&&stufe(o)>=r.st&&Object.keys(r.in[2]).every(c.srcOk)};
  const zeig=(o,k)=>stufe(o)>=REZ[k].st&&c.S().lv>=REZ[k].lv;
  function actions(o,s){if(!mein(o))return null;const r=REZ[s.rec];if(r)return[{key:'hteller',label:'Abholen',job:r.name+' abholen',kind:'hteller',anim:'tun',sec:2,energy:0,item:r.item,n:ertrag(o,r),icon:r.item,rec:s.rec}];
   return von(o.type).filter(k=>zeig(o,k)).map(k=>{const q=REZ[k],w=q.g==='p'?'braten':q.g==='k'?'kochen':q.g==='f'?'stampfen':fremd(o.type)?WERK.VERB[q.g]:'machen';return{key:'hkochen:'+k,label:q.name,job:q.name+' '+w,kind:'hkochen',anim:'tun',sec:6,energy:1,item:q.item,n:0,icon:k,rec:k,items:zutat(o,q),out:ertrag(o,q)}})}
@@ -16155,7 +16225,7 @@ const HOFK=(()=>{
   if(j.kind==='hteller'&&c.ovenState(o,t)!=='fertig')return N('Es ist noch nicht fertig.','Noch nicht fertig');return null}
  const einsatz=(j,o)=>j.kind==='hkochen'?{...zutat(o,REZ[j.rec])}:null;
  function book(j,o,s,t){if(j.kind==='hkochen'){const r=REZ[j.rec];s.rec=j.rec;s.end=t+(s.dau=r.time*1000*c.mul(o));c.float(o.id,r.busy,r.item);c.count('hkochen',1);return true}
-  if(j.kind==='hteller'){const r=REZ[s.rec];if(!r)return true;const n=Math.min(ertrag(o,r),c.free());s.rec=null;s.end=0;s.n=(s.n||0)+1;if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.addXp(r.xp+c.meiXp(o,r.xp),o.id);c.meiNeu(o);return true}return false}
+  if(j.kind==='hteller'){const r=REZ[s.rec];if(!r)return true;const n=Math.min(ertrag(o,r),c.free());s.rec=null;s.end=0;s.n=(s.n||0)+1;if(n>0){c.give({[r.item]:n});c.float(o.id,'+'+n,r.item)}c.count('r_'+r.item,1);c.addXp(r.xp+c.meiXp(o,r.xp),o.id);c.meiNeu(o);return true}return false}
  function marker(o,s,t){if(!mein(o))return undefined;const st=c.ovenState(o,t);if(st==='fertig')return{icon:'hand',text:null,ready:true,item:REZ[s.rec]?REZ[s.rec].item:null};if(s.up)return undefined;return st==='backt'?{icon:'uhr',text:CORE.rest(c.ofenRest(o,t)/1000),ready:false,item:REZ[s.rec].item}:null}
  function ansicht(o,v,s,t){if(!mein(o)||(o.state||'ok')!=='ok')return;o.h=HOCH[o.type][cl(s.stars||1,1,3)];const st=c.ovenState(o,t),r=REZ[s.rec];v.busy=st==='backt';v.ready=st==='fertig';v.recipe=s.rec||null;v.out=r?ertrag(o,r):0;v.progress=r?Math.floor(cl(1-c.ofenRest(o,t)/(r.time*1000*c.mul(o)),0,1)*40)/40:0}
  function card(k,o,s,t){if(!mein(o)||(o.state||'ok')!=='ok')return;const st=c.ovenState(o,t),A=von(o.type),L=stufe(o),lv=c.S().lv;k.sub=DATA.types[o.type].sub;if(st==='frei'&&(k.actions||[]).length>1)k.need=k.get=null;for(const a of k.actions||[]){const m=/^hkochen:(.+)/.exec(a.key);if(m)a.icon=m[1];else if(s.rec&&a.key==='hteller')a.icon=s.rec}
@@ -16240,12 +16310,17 @@ const HOFK=(()=>{
   inh('bratkartoffeln',stk(22,(b,x,z,i)=>i%4===3?b.boxC(.07,.025,.04,C.wh,x,.035,z,0,i,0,[.86,.42,.38],.006):b.cylC(.055,.055,.02,C.st,x,.025+(i%3)*.012,z,.25*Math.sin(i),0,.25*Math.cos(i),12,i%3?[1.25,.95,.42]:[1.08,.74,.3])));
   inh('pilzpfanne',stk(20,(b,x,z,i)=>{if(i%3===2)b.g(new THREE.TorusGeometry(.04,.009,5,14),C.wh,x,.035,z,PI/2,.2*i,0,1,1,1,[.98,.78,.6]);else{b.cylC(.018,.022,.05,C.wh,x,.035,z,1.2,i,0,8,[.88,.7,.48]);b.g(new THREE.SphereGeometry(.045,12,6,0,TAU,0,PI*.52),C.wh,x,.035,z,.5*Math.sin(i),i,.4*Math.cos(i),1,.8,1,i%2?[.5,.31,.16]:[.62,.4,.22])}}));
   inh('bratforelle',b=>{b.sub(0,0,.02,.35,b=>{b.orb(.13,C.wd,-.02,.045,0,1.75,.36,.62,[1.3,.88,.42],18);b.orb(.055,C.wd,.2,.045,0,1.15,.6,.85,[1.1,.7,.34],12);for(const u of[-1,1])b.boxC(.17,.022,.075,C.wd,-.3,.05,u*.055,0,u*.62,0,[.82,.46,.2],.008);b.boxC(.12,.05,.02,C.wd,0,.085,0,0,0,0,[.82,.46,.2],.006);for(let i=0;i<4;i++)b.boxC(.012,.006,.1,C.wd,-.1+i*.065,.092-.004*Math.abs(i-1.5),0,0,.3,0,[.7,.4,.2],.002);b.orb(.01,C.dk,.215,.077,.02,1,1,1,.8,6)});for(const[x,z]of[[-.05,.2],[.1,.19],[-.16,.15],[.04,-.2],[.17,-.16],[-.12,-.17]])b.orb(.045,C.st,x,.035,z,1.15,.75,1,[1.25,.98,.48],10)});
+  const puffer=(b,x,y,z,r,i)=>{b.cylC(r,r*1.02,.022,C.st,x,y,z,.06*Math.sin(i*2.1),i,.06*Math.cos(i*1.7),16,i%2?[1.18,.72,.26]:[1.06,.62,.22]);for(let j=0;j<9;j++){const a=j*2.4+i,q=r*(j<6?.98:.45);b.boxC(.034,.008,.01,C.st,x+Math.cos(a)*q,y+(j<6?0:.012),z+Math.sin(a)*q,0,-a+1.2,.1,j%3?[1.35,.95,.42]:[.86,.46,.16],.003)}};
+  inh('pickert',b=>{puffer(b,-.13,.02,-.07,.125,0);puffer(b,.13,.022,-.06,.12,1);puffer(b,.0,.032,.13,.125,2)});
+  inh('fruehstueck',b=>{b.blob(.25,C.wh,0,.012,0,1.05,.12,1,[1.32,1.0,.42],.12,3,5);viele(17,.23,(x,z,i)=>i%4===3?b.boxC(.06,.02,.034,C.wh,x,.048,z,.1,i,0,[.86,.42,.38],.005):i%4===1?b.cylC(.045,.045,.018,C.st,x,.042,z,.25*Math.sin(i),0,.2*Math.cos(i),12,[1.2,.86,.36]):b.orb(.038,C.wh,x,.036,z,1.3,.5,1,i%3?[1.4,1.12,.5]:[1.12,1.06,.94],8));viele(12,.22,(x,z,i)=>b.boxC(.016,.006,.007,C.lf,x*.97+.01,.062,z*.95,0,i,0,[.7,1.15,.5],.002))});
   inh('gruenkohlspeck',b=>{scheibe(b,.29,[.24,.42,.2]);viele(22,.26,(x,z,i)=>i%5===4?b.boxC(.08,.03,.04,C.wh,x,.045,z,.2,i,0,[.88,.45,.41],.006):b.blob(.05,C.lf,x,.022,z,1.2,.55,1,i%2?[.5,.78,.42]:[.66,.95,.5],.35,i,1))});
   inh('kuerbissuppe',b=>{scheibe(b,.29,[1.25,.66,.2]);b.g(new THREE.TorusGeometry(.13,.011,5,28,PI*1.6),C.wh,0,.021,0,PI/2,0,.4,1,1,.5,[1.05,1,.9]);viele(7,.23,(x,z,i)=>b.orb(.018,C.lf,x,.024,z,1.3,.35,.9,[.8,1,.5],7))});
   inh('wasser',b=>scheibe(b,.29,[.62,.8,.88]));
   // Fertiges auf dem Tisch: Teller, Napf, Butterstück, Quarkschüssel, Käselaib
   const teller=(b,r=.2)=>{b.cyl(r,r*.72,.03,C.wh,0,0,0,26,WE);b.g(new THREE.TorusGeometry(r*.97,.009,6,30),C.wh,0,.032,0,PI/2,0,0,1,1,1,[.55,.72,.95])},napf=b=>{b.cyl(.17,.1,.1,C.wh,0,0,0,24,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.168,.011,6,28),C.wh,0,.1,0,PI/2,0,0,1,1,1,[.8,.92,1.05])};RB.hkTeller=b=>teller(b);RB.hkNapf=b=>{b.g(new THREE.LatheGeometry([[0,0],[.1,0],[.13,.03],[.172,.1],[.16,.105],[.115,.035],[.08,.018],[0,.016]].map(q=>new THREE.Vector2(...q)),28),C.wh,0,0,0,0,0,0,1,1,1,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.167,.009,6,28),C.wh,0,.102,0,PI/2,0,0,1,1,1,[.8,.92,1.05])};const auf=(k,s,y)=>b=>{(y>.05?napf:teller)(b);const e=new b.constructor(false);RB['hkI_'+k](e);const g=e.geo();g.scale(s,s,s);g.translate(0,y,0);b.list.push(g)};
-  for(const k of['bratkartoffeln','pilzpfanne','bratforelle'])RB['hkT_'+k]=auf(k,.56,.03);for(const k of['gruenkohlspeck','kuerbissuppe'])RB['hkT_'+k]=auf(k,.56,.09);
+  for(const k of['bratkartoffeln','pilzpfanne','bratforelle','fruehstueck'])RB['hkT_'+k]=auf(k,.56,.03);for(const k of['gruenkohlspeck','kuerbissuppe'])RB['hkT_'+k]=auf(k,.56,.09);
+  RB.hkMus=b=>{b.cyl(.075,.05,.06,C.wh,0,0,0,20,[.5,.7,.9]);b.g(new THREE.TorusGeometry(.074,.006,6,22),C.wh,0,.06,0,PI/2,0,0,1,1,1,[.8,.92,1.05]);b.blob(.066,C.wh,0,.058,0,1,.34,1,[1.2,1.0,.5],.12,2,4)};
+  RB.hkT_pickert=b=>{teller(b,.21);b.sub(-.04,.032,0,0,b=>{puffer(b,-.045,.012,-.05,.082,0);puffer(b,.05,.016,.02,.08,1);puffer(b,-.045,.03,.055,.08,2)});b.sub(.12,.03,-.09,0,b=>{b.cyl(.052,.036,.045,C.wh,0,0,0,18,[.5,.7,.9]);b.blob(.046,C.wh,0,.044,0,1,.36,1,[1.18,.98,.5],.12,2,4)})};
   RB.hkT_butter=b=>{b.box(.32,.025,.24,C.wd,0,0,0,0,HELL,.008);b.box(.24,.12,.16,C.st,0,.025,0,0,[1.62,1.36,.62],.02);b.g(new THREE.TorusGeometry(.036,.006,5,18),C.st,0,.147,0,PI/2,0,0,1.2,1,1,[1.3,1,.4]);for(let i=0;i<5;i++)b.orb(.012,C.st,Math.cos(i*1.257)*.02,.146,Math.sin(i*1.257)*.02,1,.4,1,[1.35,1.05,.42],6)};
   RB.hkT_quark=b=>{b.cyl(.18,.12,.12,C.wd,0,0,0,24,[1.2,.72,.42]);b.g(new THREE.TorusGeometry(.178,.012,6,28),C.wd,0,.12,0,PI/2,0,0,1,1,1,[1.35,.85,.52]);b.blob(.155,C.wh,0,.115,0,1,.42,1,[1.07,1.06,1.02],.1,4,3);for(let i=0;i<9;i++)b.boxC(.03,.006,.008,C.lf,.08*Math.cos(i*2.4)*Math.sqrt(i/9),.183-.02*i/9,.08*Math.sin(i*2.4)*Math.sqrt(i/9),0,i,0,[.7,1.1,.5],.002)};
   RB.hkT_sahne=b=>{b.cyl(.11,.12,.2,C.sn,0,0,0,22,[.72,.9,1.08]);b.cyl(.125,.11,.05,C.sn,0,.2,0,22,[.8,.98,1.15]);b.g(new THREE.TorusGeometry(.121,.008,6,26),C.wh,0,.1,0,PI/2,0,0,1,1,1,WE);b.g(new THREE.TorusGeometry(.06,.014,7,16,PI),C.sn,.115,.12,0,0,0,-PI/2,1,1,1,[.72,.9,1.08]);b.blob(.105,C.wh,0,.245,0,1,.5,1,[1.1,1.08,1.0],.1,5,2)};
@@ -16255,7 +16330,7 @@ const HOFK=(()=>{
  const neben=(n,i)=>n<2?0:i?.155:-.155,klein=n=>n>1?.74:1,TL=.054;
  function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){if(fremd(typ))continue;const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
   const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;weg(typ)}continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K)}}
- function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
+ function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkMus','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
  /* Zwischen dem Ende der Bewegung und dem Verbuchen vergeht ein Augenblick. Solange bleibt das Bild, wie die Figur es hinterlassen hat: Sonst hing kurz der Suppentopf statt der Pfanne da, und die Butter lag noch einmal auf der Bank (Bastian, 28.12.2026) */
  const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
  function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,hol=ar&&ar.k==='holen'?ar:null,hl=halt(A,v),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m};
@@ -16313,7 +16388,7 @@ const HOFK=(()=>{
   stabWeg=(F,d)=>{const q=sst(.3,.8,d);return[F.x+.1*q,F.z-.46*q,.27*sst(0,.35,d)-.72*sst(.62,1,d)]};
  function rein(j){const M=MF,m=kit().I.AV.H.m;if(!M||M.j!==j)return true;if(Math.hypot(m.x-M.x,m.z-M.z)>.8){MF=null;return true}M.sek=j.sec=M.k==='kochen'?sekF(M):holF(M);j.anim='tun';M.phase='arbeit';if(M.k==='kochen'&&M.g!=='f')laut('knirsch',.25);return true}
  const dreh=()=>MF&&MF.phase==='arbeit'?{yaw:MF.yaw}:null;
- function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A){A.tr=0;if(M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)A.hl={k:M.k,rec:M.rec,bis:uhr+2.5}}const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);K.weg_('hkNapf',0,2);for(const n of INH)K.weg_(n,3,12);if(M){for(const k in REZ)K.weg_('hkT_'+k,0,4);if(M.k==='holen')for(let j=0;j<2;j++)K.weg_('hkTeller',j*4+3,j*4+4)}K.K.wach(200)}}
+ function ende(){const M=MF;MF=null;if(M){const A=AW[M.o.type];if(A){A.tr=0;if(M.phase==='arbeit'&&M.t>.3&&!M.j.cancel)A.hl={k:M.k,rec:M.rec,bis:uhr+2.5}}const K=kit();for(const n of['hkSchale','hkKanne','hkStrahl','hkRoh'])K.weg_(n,0,1);K.weg_('hkNapf',0,2);kit().weg_('hkMus',0,2);for(const n of INH)K.weg_(n,3,12);if(M){for(const k in REZ)K.weg_('hkT_'+k,0,4);if(M.k==='holen')for(let j=0;j<2;j++)K.weg_('hkTeller',j*4+3,j*4+4)}K.K.wach(200)}}
  // Stampfen: ein ruhiger Takt, der Körper geht mit. Am Kessel und am Bottich wird nicht gerührt (Handregel): Zutaten hinein, dann hineinschauen und schnuppern
  const TAKT=TAU*1.25,vh0=s=>s.d<0?-1:1;
  function pose(H,t,w,ov){const M=MF;if(!M||M.phase!=='arbeit')return false;const P=CHARS._tun.POSE;if(M.k==='holen'){const T=tsF(M),a=berg(0,.35,T+.55,T+1.0,t),v=berg(T,T+.3,T+.45,T+.95,t);ov[P.TP]+=(.1*a+.16*v)*w;ov[P.NP]+=(.14*a+.08*v)*w;return true}
@@ -16339,7 +16414,7 @@ const HOFK=(()=>{
     for(let i=0;i<3;i++){const g=i<n?sst(1.05+i*.06,1.42+i*.06,t):1,ziel=i%M.n;if(g<1){const q=imPf(ein,n,i),ox=q[0]*Math.cos(f)-q[1]*Math.sin(f)*1,oz=q[0]*Math.sin(f)+q[1]*Math.cos(f);St('hkI_'+M.rec,i,mix(cx+ox,tx(ziel),g),mix(y+.066,ty+.04,g)+.1*Math.sin(g*PI),mix(cz+oz,s.az,g),i*2.1*(ein?0:1)-f*(1-g),-.7*ro*(1-g),0,q[2]*mix(1,.62,g))}else K.weg_('hkI_'+M.rec,i,i+1);if(i<n)voll[ziel]=Math.max(voll[ziel],sst(.8,1,g))}
     M.aus=sst(1.1,1.5,t);G(vh0(s),lo(hx-.02,y+.115,s.z),berg(.12,.42,2.0,2.2,t));if(t>1.15&&!M.kl){M.kl=1;laut('rupf',.6)}}
    const e=sst(T+.35,T+.9,t),v=sst(T+1.1,T+1.32,t),dx=s.ax-s.px,dz=s.az-s.pz,l=Math.hypot(dx,dz),fx=dx/l,fz=dz/l,sg=fz<0?-1:1,zx=s.px+fx*.58,zz=s.pz+fz*.58,y=mix(ty,1.06,e),k=1-.96*v,mx=mix(s.ax,zx,e),mz=mix(s.az,zz,e);
-   for(let i=0;i<2;i++){const da=i<ne,mit=i<M.n,nn=neben(ne,i),c=mit?e:0,ax=mix(1,sg*fz,c),az=mix(0,-sg*fx,c),x=mit?mx+nn*ax*k:tx(i),z=mit?mz+nn*az*k:s.az,yy=mit?y:ty,kk=mit?k:1;if(!da||kk<.06){K.weg_('hkTeller',i*4+3,i*4+4);K.weg_('hkNapf',i,i+1);K.weg_('hkI_'+M.rec,6+i,7+i);continue}if(M.g==='k'&&mit){const q=sst(.02,.3,t);St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);St('hkNapf',i,x,yy+.016*kk,z,0,0,0,Math.max(.02,.82*kk*q))}else St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);if(voll[i]>.02)St('hkI_'+M.rec,6+i,x,yy+(M.g==='k'?.035+.04*voll[i]:.028)*kk,z,i,0,0,(M.g==='k'?.3+.12*voll[i]:.46*(.5+.5*voll[i]))*kk);else K.weg_('hkI_'+M.rec,6+i,7+i)}
+   for(let i=0;i<2;i++){const da=i<ne,mit=i<M.n,nn=neben(ne,i),c=mit?e:0,ax=mix(1,sg*fz,c),az=mix(0,-sg*fx,c),x=mit?mx+nn*ax*k:tx(i),z=mit?mz+nn*az*k:s.az,yy=mit?y:ty,kk=mit?k:1;if(!da||kk<.06){K.weg_('hkTeller',i*4+3,i*4+4);K.weg_('hkNapf',i,i+1);K.weg_('hkI_'+M.rec,6+i,7+i);continue}if(M.g==='k'&&mit){const q=sst(.02,.3,t);St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);St('hkNapf',i,x,yy+.016*kk,z,0,0,0,Math.max(.02,.82*kk*q))}else St('hkTeller',i*4+3,x,yy,z,0,0,0,.74*kk);if(voll[i]>.02)St('hkI_'+M.rec,6+i,x,yy+(M.g==='k'?.035+.04*voll[i]:.028)*kk,z,i,0,0,(M.g==='k'?.3+.12*voll[i]:.46*(.5+.5*voll[i]))*kk);else K.weg_('hkI_'+M.rec,6+i,7+i);if(M.rec==='pickert'){const q=mit?sst(.75,1,voll[i])*kk:0;if(q>.03)St('hkMus',i,x+.1*kk,yy+.026*kk,z-.075*kk,0,0,0,q);else K.weg_('hkMus',i,i+1)}}
    if(v>.3)weck(mx,1.1,mz);const w=berg(T+.05,T+.33,T+1.2,T+1.48,t),br=M.n>1?.29:.14,ax=mix(1,sg*fz,e),az=mix(0,-sg*fx,e);G(-sg,lo(mx+ax*br,y-.015,mz+az*br),w);G(sg,lo(mx-ax*br,y-.015,mz-az*br),w);return true}
   if(M.g==='f'){// Butterfass: beide Hände übereinander am Stab, gleichmäßig auf und ab
    const w=berg(.15,.5,SEK-.45,SEK-.12,t),u=(t-T1)*TAKT,k=berg(.45,.8,SEK-.9,SEK-.5,t),h=M.hub=k*(.085+.085*Math.sin(u));G(1,lo(s.x-s.d*.03,.75+h+.45,s.z),w);G(-1,lo(s.x-s.d*.03,.75+h+.29,s.z),w);const n=Math.floor(u/TAU+.25);if(k>.5&&n!==M.kl){M.kl=n;laut('klopf',.35)}if(k>.5&&Math.random()<.12){const p=ort(o,s.x,s.z);K.I.kruemel(p[0]+rr(-.05,.05),.78,p[1]+rr(-.05,.05),rr(-.3,.3),rr(.4,.9),rr(-.3,.3),rr(.01,.018),K.F.milch,.5,0)}M.drin=1;return true}
@@ -16378,12 +16453,12 @@ const WERK=(()=>{
   korbhaus:`<path d="M9 18h22l-1 17H10z" fill="#d39a52" ${O_}/>${flecht(10,20,20,14)}<path d="M4 20Q8 6 20 6t16 14q-16 4-32 0z" fill="#d9b154" ${O_}/><path d="M14 7q0-6 6-6t6 6" fill="none" stroke="#4b2a1c" stroke-width="3.600"/><path d="M14 7q0-6 6-6t6 6" fill="none" stroke="#c4823e" stroke-width="1.400"/><path d="M15.500 35v-8q0-4 4.500-4t4.500 4v8z" fill="#5d8f4a" ${O_}/>`,
   kelterei:`<circle cx="18" cy="20" r="15" fill="#a8623a" ${O_}/><circle cx="18" cy="20" r="11.500" fill="#c98a54" ${O_}/><path d="M11 11v18M18 8.500v23M25 11v18" stroke="#8a5226" stroke-width="1.500"/><path d="M13.500 31v-8q0-4.500 4.500-4.500t4.500 4.500v8z" fill="#4f7a45" ${O_}/>`+beeren([[28,25],[34,25],[31,30],[36,31],[33.500,35.500]],3.200)});
  const Z_=(...a)=>{const r=R_(...a);REZ[r.item]=r;return r};
- Z_('korbhaus','eierkorb','Eierkorb',12,1,'w',{schilf:3},[1,1,2],420,14,'Der Eierkorb wächst Reihe um Reihe','Der Eierkorb ist fertig!',[0xd8b45a]);
- Z_('korbhaus','kartoffelkorb','Kartoffelkorb',16,2,'w',{schilf:3,holz:2},[0,1,2],600,18,'Der Kartoffelkorb wächst Reihe um Reihe','Der Kartoffelkorb ist fertig!',[0xd8b45a]);
- Z_('korbhaus','hundekorb','Hundekorb',20,3,'w',{schilf:4,federn:1},[0,0,1],900,26,'Der Hundekorb wächst Reihe um Reihe','Der Hundekorb ist fertig!',[0xd8b45a]);
- Z_('kelterei','traubensaft','Traubensaft',14,1,'t',{trauben:3},[1,2,2],300,13,'Der Saft läuft in den Eimer','Der Traubensaft ist fertig!',[0x6b3f9c]);
- Z_('kelterei','rosinen','Rosinen',17,2,'r',{trauben:3},[0,1,2],600,16,'Die Trauben trocknen in der Sonne','Die Rosinen sind fertig!',[0x6b3f9c]);
- Z_('kelterei','wein','Wein',21,3,'z',{trauben:5},[0,0,1],1800,32,'Der Wein reift im kleinen Fass','Der Wein ist fertig!',[0x6b3f9c]);
+ Z_('korbhaus','eierkorb','Eierkorb',17,1,'w',{schilf:3},[1,1,2],420,14,'Der Eierkorb wächst Reihe um Reihe','Der Eierkorb ist fertig!',[0xd8b45a]);
+ Z_('korbhaus','kartoffelkorb','Kartoffelkorb',19,2,'w',{schilf:3,holz:2},[0,1,2],600,18,'Der Kartoffelkorb wächst Reihe um Reihe','Der Kartoffelkorb ist fertig!',[0xd8b45a]);
+ Z_('korbhaus','hundekorb','Hundekorb',22,3,'w',{schilf:4,federn:1},[0,0,1],900,26,'Der Hundekorb wächst Reihe um Reihe','Der Hundekorb ist fertig!',[0xd8b45a]);
+ Z_('kelterei','traubensaft','Traubensaft',18,1,'t',{trauben:3},[1,2,2],300,13,'Der Saft läuft in den Eimer','Der Traubensaft ist fertig!',[0x6b3f9c]);
+ Z_('kelterei','rosinen','Rosinen',20,2,'r',{trauben:3},[0,1,2],600,16,'Die Trauben trocknen in der Sonne','Die Rosinen sind fertig!',[0x6b3f9c]);
+ Z_('kelterei','wein','Wein',23,3,'z',{trauben:5},[0,0,1],1800,32,'Der Wein reift im kleinen Fass','Der Wein ist fertig!',[0x6b3f9c]);
  Object.assign(HAUS,MEIN);Object.assign(HOCH,{korbhaus:[0,3.2,4.7,4.9],kelterei:[0,2.8,3.9,4.7]});
  // Was auf der Karte steht: ruhig, belegt, beim Ausbauen, fertig
  const TEXT={korbhaus:{frei:'Hocker und Tisch stehen bereit. Was willst du flechten?',belegt:'Auf dem Tisch liegt schon ein Korb.',up:'Wird gerade ausgebaut. So lange wird nicht geflochten.',da:' Er steht auf dem Tisch.'},kelterei:{frei:'Die Wanne ist sauber. Jetzt fehlen nur noch die Trauben.',belegt:'In der Kelterei ist schon etwas in Arbeit.',up:'Wird gerade ausgebaut. So lange bleibt die Wanne leer.',da:''}},VERB={w:'flechten',t:'stampfen',r:'trocknen',z:'ansetzen'};
@@ -16392,13 +16467,13 @@ const WERK=(()=>{
  function daten(D,T){const W=(k,name,one,many,price,xp,art,src)=>{D.items[k]={name,one,many,price,xp,art,src};D.order.push(k)};
   W('trauben','Weintrauben','Rebe Weintrauben','Reben Weintrauben',[8,12],3,'die','Weinstock');W('eierkorb','Eierkorb','Eierkorb','Eierkörbe',[58,74],11,'der','Korbhaus');W('kartoffelkorb','Kartoffelkorb','Kartoffelkorb','Kartoffelkörbe',[78,98],14,'der','Korbhaus');W('hundekorb','Hundekorb','Hundekorb','Hundekörbe',[84,106],16,'der','Korbhaus');
   W('traubensaft','Traubensaft','Flasche Traubensaft','Flaschen Traubensaft',[46,60],9,'der','Kelterei');W('rosinen','Rosinen','Schale Rosinen','Schalen Rosinen',[54,70],10,'die','Kelterei');W('wein','Wein','Krug Wein','Krüge Wein',[124,160],18,'der','Kelterei');
-  T('korbhaus','Korbhaus','flechten','geflochten','Hier entstehen Körbe aus Schilf vom Ententeich. Alle zum Verkaufen.',[{lv:16,n:0,taler:1900,items:{holz:22,schilf:8},eff:'Ein großes Korbhaus mit Haube aus Schilf. Neu: Kartoffelkorb, schneller',zeit:3000},{lv:20,n:0,taler:5400,items:{holz:34,stein:16,schilf:12},eff:'Dazu eine offene Werkstatt mit Regal. Neu: Hundekorb, zwei kleine Körbe auf einmal',zeit:9000}]);
-  T('kelterei','Kelterei','keltern','gekeltert','Aus Weintrauben wird Saft, später auch Rosinen und Wein.',[{lv:17,n:0,taler:2400,items:{holz:28,stein:18},eff:'Ein riesiges Fass mit Tür, Presse und Trockengestell. Neu: Rosinen, zwei Flaschen Saft auf einmal',zeit:3600},{lv:21,n:0,taler:6200,items:{holz:44,stein:34},eff:'Ein zweites Fass zum Reifen. Neu: Wein, am schnellsten',zeit:10800}]);
+  T('korbhaus','Korbhaus','flechten','geflochten','Hier entstehen Körbe aus Schilf vom Ententeich. Alle zum Verkaufen.',[{lv:19,n:0,taler:1900,items:{holz:22,schilf:8},eff:'Ein großes Korbhaus mit Haube aus Schilf. Neu: Kartoffelkorb, schneller',zeit:3000},{lv:22,n:0,taler:5400,items:{holz:34,stein:16,schilf:12},eff:'Dazu eine offene Werkstatt mit Regal. Neu: Hundekorb, zwei kleine Körbe auf einmal',zeit:9000}]);
+  T('kelterei','Kelterei','keltern','gekeltert','Aus Weintrauben wird Saft, später auch Rosinen und Wein.',[{lv:20,n:0,taler:2400,items:{holz:28,stein:18},eff:'Ein riesiges Fass mit Tür, Presse und Trockengestell. Neu: Rosinen, zwei Flaschen Saft auf einmal',zeit:3600},{lv:23,n:0,taler:6200,items:{holz:44,stein:34},eff:'Ein zweites Fass zum Reifen. Neu: Wein, am schnellsten',zeit:10800}]);
   D.foot.korbhaus=[8.8,6.2,HOCH.korbhaus[1]];D.foot.kelterei=[9.2,6,HOCH.kelterei[1]];D.foot.weinstock=[4.4,2,2];D.standOff.weinstock=.7;D.icons.weinstock='trauben';
   D.types.weinstock={act:'ernten',kind:'grow',name:'Weinstock',item:'trauben',grow:420,yield:4,energy:2,xp:5,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],sub:'Drei alte Reben am Holzpfahl. Weinstöcke werden nie zu alt',ripe:'Die Trauben sind reif',grows:'Die Trauben werden langsam blau'};
   const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen')),P=D.shop.find(q=>q.items.some(i=>i.key==='kirsche'));
-  if(P)P.items.push({key:'weinstock',type:'weinstock',time:90,name:'Weinstock',price:240,step:160,lv:13,max:[[13,2],[17,3],[21,4]],xp:12,desc:'Weintrauben alle 7 Minuten, von Frühling bis Herbst. Für Saft, Rosinen und Wein.'});
-  if(G)G.items.push({key:'korbhaus',type:'korbhaus',name:'Korbhaus',price:700,step:0,lv:12,time:600,max:[[12,1]],xp:30,desc:'Ein Haus wie ein Korb. Hier flichtst du aus Schilf Körbe zum Verkaufen.'},{key:'kelterei',type:'kelterei',name:'Kelterei',price:900,step:0,lv:14,time:720,max:[[14,1]],xp:34,desc:'Du stampfst Weintrauben zu Saft. Mit jeder Stufe kommt etwas dazu: erst Rosinen, dann Wein.'});
+  if(P)P.items.push({key:'weinstock',type:'weinstock',time:90,name:'Weinstock',price:240,step:160,lv:18,max:[[18,2],[20,3],[23,4]],xp:12,desc:'Weintrauben alle 7 Minuten, von Frühling bis Herbst. Für Saft, Rosinen und Wein.'});
+  if(G)G.items.push({key:'korbhaus',type:'korbhaus',name:'Korbhaus',price:700,step:0,lv:17,time:600,max:[[17,1]],xp:30,desc:'Ein Haus wie ein Korb. Hier flichtst du aus Schilf Körbe zum Verkaufen.'},{key:'kelterei',type:'kelterei',name:'Kelterei',price:900,step:0,lv:18,time:720,max:[[18,1]],xp:34,desc:'Du stampfst Weintrauben zu Saft. Mit jeder Stufe kommt etwas dazu: erst Rosinen, dann Wein.'});
   const B={aenne:{eierkorb:2,rosinen:2,traubensaft:1},heinz:{wein:2,kartoffelkorb:2,hundekorb:1},jupp:{hundekorb:2,kartoffelkorb:2,wein:1},alfons:{wein:3,rosinen:1,trauben:1},marlies:{eierkorb:1,traubensaft:2,rosinen:2,trauben:2}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);D.orderQty.trauben=[2,5];/* Körbe und Wein sind teuer: höchstens einer je Zettel, sonst zahlte ein einziger Zettel über 700 Taler (Bastian, 31.12.2026) */D.einzeln={eierkorb:1,kartoffelkorb:1,hundekorb:1,wein:1}}
 
  /* ---------- BAUEN ---------- */
@@ -18247,7 +18322,7 @@ const GAME=(()=>{
   if(!a.b){a.b={};const m=lies();for(const i in m)m[i].st='ok';a.b.n=m;if(k==='w')setz(null,'ruine')}else if(a.k!==k){a.b[a.k]=lies();setz(a.b[k],k==='w'?'ruine':'ok')}
   a.k=k;for(const p of k==='w'?s.placed:[])if(p.key==='feld'&&p.x===0&&p.z===2.5){p.x=6.4;p.z=-2.9}   // das erste Beet liegt jetzt neben der Tafel
   return s}
- function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o.type==='ladestelle'?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
+ function adminGame(t){const s=newGame(t);s.placed=[];s.obj={};s.ansicht={k:WILD?'w':'n',w:[],n:[],b:{}};fix(s);s.lv=DATA.maxLv;s.played=true;s.tipOff=true;s.gems=9999;s.inv={holz:200};for(const k in DATA.items)if(!(DATA.weg&&DATA.weg[k]))s.inv[k]=99;for(const o of LAYOUT.objects)if(o.ruin)s.obj[o.id].st=WILD||o.type==='ladestelle'?'ruine':'ok';for(const sc of scenesAll())s.story.seen[sc.id]=1;return s}
  function adminFill(){if(!ADMIN||!S)return;S.coins=999999;if(DATA.ausbauNeu)for(const k of['holz','stein'])if((S.inv[k]||0)<60)S.inv[k]=99;S.energy=eMax();S.gems=9999}
  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
  function save(){if(!S||!S.played||zu)return;S.off=CORE.offset;S.savedAt=now();dirty=false;lastSave=Date.now();
@@ -18274,9 +18349,9 @@ const GAME=(()=>{
   emit('state');emit('queue');for(const e of['inv','coins','energy','xp','orders','npcs','daily'])emit(e);for(const o of OBJS)emit('obj',{id:o.id})}
  function summary(){let sold=0,ripe=0;for(const x of S.stall)if(x&&x.sold)sold++;for(const o of OBJS)if(o.type==='feld'&&prog(o,now())>=1)ripe++;return{sold,ripe}}
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
- function storyNeu(){const T=S.story;if(T.neu===3)return;T.neu=3;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
+ function storyNeu(){const T=S.story;if(T.neu===4)return;T.neu=4;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='einfuehrung';G.nurTag=mode==='einfuehrung';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}else if(ADMIN)BACKSTUFEN(DATA);MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SAMMEL.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA);HOFK.daten(DATA)}if(!ADMIN&&mode!=='zahm')SANFT(DATA);SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});if(ADMIN||PB)HOFK.spiel({S:()=>S,srcOk:k=>zutatOk(k),ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')}});HEINZ.spiel({S:()=>S,objs:()=>OBJS,prog,missing,free,welk:o=>!!(S.obj[o.id]&&S.obj[o.id].welk),hunger:o=>!!(FUTTER.SORTE[o.type]&&(G.view(o.id)||{}).hungrig),name:o=>typeof o==='string'?I(o).name:title(o),wer:id=>(NPC(id)||{name:'dem Dorf'}).name,
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='einfuehrung';G.nurTag=mode==='einfuehrung';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}else if(ADMIN)BACKSTUFEN(DATA);MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SAMMEL.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA);HOFK.daten(DATA)}if(!ADMIN&&mode!=='zahm')SANFT(DATA);SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);if(ADMIN||PB)REIHE(DATA);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});if(ADMIN||PB)HOFK.spiel({S:()=>S,srcOk:k=>zutatOk(k),ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')}});HEINZ.spiel({S:()=>S,objs:()=>OBJS,prog,missing,free,welk:o=>!!(S.obj[o.id]&&S.obj[o.id].welk),hunger:o=>!!(FUTTER.SORTE[o.type]&&(G.view(o.id)||{}).hungrig),name:o=>typeof o==='string'?I(o).name:title(o),wer:id=>(NPC(id)||{name:'dem Dorf'}).name,
    kann:o=>{const R=REP(o);return!!R&&!locked(o)&&S.lv>=(R.lv||1)&&S.coins>=(R.taler||0)&&!missing(R.items||{})},ausbau:()=>OBJS.find(o=>{const u=upInfo(o);return u&&!u.busy&&u.can}),xp:()=>S.xp/xpNeed(S.lv),
    ruhig:()=>!sOpen&&!G.warten&&!G.queue.length&&WORLD.area==='hof'&&(typeof UI==='undefined'||!UI.filmFrei||UI.filmFrei()),frei:()=>!DG&&!(AB&&AB.id==='heinz'),tut_:()=>AB&&AB.id==='heinz'?'kiste':DG&&DG.komm?'kommt':'',raw:(x,z)=>typeof CHARS!=='undefined'&&CHARS._raw?CHARS._raw('hof',x,z)||0:0,
    hin(text,o,label){// vor das Gebäude oder daneben, wo wirklich Platz ist
@@ -18636,7 +18711,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv)add('rep',title(o),{typ:o.type,ruine:o.state==='ruine'})}
   for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('laden',it.name,{key:k,typ:it.type});else if(lv>it.lv&&maxRoh(it,lv)>maxRoh(it,lv-1))add('mehr',it.name,{key:k,typ:it.type,n:maxRoh(it,lv)})}
   if(lv>1)for(const k in DATA.crops)if(DATA.crops[k].lv===lv)add('saat',I(k).name,{typ:'feld',crop:k,item:k});
-  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv&&!(DATA.recipes[k].st>1))add('rezept',DATA.recipes[k].name,{item:DATA.recipes[k].item});
+  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv&&!DATA.recipes[k].hk&&!(DATA.recipes[k].st>1))add('rezept',DATA.recipes[k].name,{item:DATA.recipes[k].item});if(DATA.types.hofkueche)for(const k in HOFK.REZ){const r=HOFK.REZ[k];if(r.lv===lv&&!r.weg&&r.st===1)add('rezept',r.name,{item:r.item})}
   for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv&&!kottenFuer({type:k},i+2))add('stufe',T.name+' ★'+(i+2),{typ:k,titel:T.name,n:i+2,eff:u.eff})})}
   for(const x of(DATA.levelExtra[lv]||[]))add('extra',x);
   return L}
@@ -20041,7 +20116,7 @@ const HOFBUCH=(()=>{
   {k:'fische',t:'Fische',u:'Was im Mühlenbach schwimmt. Tipp einen Fisch an, dann geht das Fischbuch auf.',i:'i-fisch',L:[],eigen:fische},
   {k:'alles',t:'Sammelstücke',u:'Für jede volle Seite gibt es ein Stück für den Hof und fünf Diamanten.',i:'i-geschenk',L:[],eigen:album}];
  // Gerichte kommen aus den Rezepten des Spiels, also genau die, die man kochen kann
- const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus&&r.st>1?' und Stufe '+r.st:'')+(r.haus?' in der '.replace('der',r.haus==='korbhaus'?'dem':'der').replace('in dem','im')+DATA.types[r.haus].name:' im Backhaus')]);
+ const REZ=()=>[...Object.values(DATA.recipes).filter(r=>!r.hk),...(DATA.types.hofkueche?Object.values(HOFK.REZ).filter(r=>!r.weg).map(r=>({...r,in:r.in[r.st-1]})):[])],kueche=()=>REZ().sort((a,b)=>a.lv-b.lv).map(r=>[r.item,r.name,/^i-/.test(r.item)?r.item:'i-'+r.item,r.lv>=12?3:r.lv>=7?2:1,'Ab Level '+r.lv+(r.haus&&r.st>1?' und Stufe '+r.st:'')+(r.haus?' in der '.replace('der',r.haus==='korbhaus'?'dem':'der').replace('in dem','im')+DATA.types[r.haus].name:' im Backhaus')]);
  const felder=p=>p.L||(p.L=kueche()),alle=()=>SEITEN.flatMap(felder),FD={};
  const feld=k=>{if(!FD.da){for(const f of alle())FD[f[0]]=f;FD.da=1}return FD[k]};
  // Besondere Stücke beim Ernten: [aus welcher Pflanze, Chance je Ernte]. pech zählt mit, damit es irgendwann klappt
@@ -20221,7 +20296,7 @@ const UI=(()=>{
   if(Array.isArray(x))return x.map(e=>Array.isArray(e)?[e[0],+e[1]||1]:typeof e==='string'?[e,1]:[pick(e.item,e.k,e.key,e.id),+pick(e.need,e.n,e.qty,e.count,1)]).filter(e=>e[0]);
   return Object.keys(x).filter(k=>+x[k]>0).map(k=>[k,+x[k]])}
  const invMap=()=>G('inv')||(GAME.S&&GAME.S.inv)||{};
- const itemKeys=()=>(DATA.order&&DATA.order.slice())||Object.keys(DATA.items||{});
+ const itemKeys=()=>{const L=(DATA.order&&DATA.order.slice())||Object.keys(DATA.items||{}),W=DATA.weg,I=W&&GAME.S&&GAME.S.inv;if(I)for(const k in W)if(I[k]>0&&!L.includes(k))L.push(k);return L};   // DATA.weg: gibt es nicht mehr, liegt aber vielleicht noch in der Scheune
  function itemName(k,n){const it=DATA.items&&DATA.items[k];if(it){if(n===1&&it.one)return it.one;return it.name||k}
   const S={taler:'Taler',energie:'Energie',xp:'Erfahrung',herz:'Herz'};return S[k]||(k?k[0].toUpperCase()+k.slice(1):'')}
  const NPCN=id=>{const n=(G('npcs')||[]).find(x=>x.id===id)||(DATA.npcs||[]).find(x=>x.id===id);return n};
