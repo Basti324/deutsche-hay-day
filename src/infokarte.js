@@ -26,7 +26,7 @@ const INFOKARTE=(()=>{
   kelterei:['So geht die Kelterei',[['Trauben holen','Weintrauben wachsen am Weinstock, von Frühling bis Herbst.',eins('i-trauben')],['Stampfen','Du stampfst sie in der Wanne. Der Saft läuft ins Fass.',paar('i-trauben','i-traubensaft')],['Warten','Saft ist schnell fertig. Wein muss lange gären.',mal('i-wein','i-uhr')]]],
   rastplatz:['So geht der Rastplatz',[['Radler kommen','Ab und zu hält jemand mit dem Rad und hat Hunger.',eins('i-brotzeit')],['Essen bringen','Tipp den Gast an. Du siehst, was er gern hätte.',paar('i-brot','i-taler')],['Karten sammeln','Selten hat jemand eine Ansichtskarte dabei. Du bekommst sie fürs Essen.',eins('i-postkarte')]]],
   holz:['So geht Holz holen',[['Baum fällen','Markierte Bäume im Geisterholz darfst du fällen.',paar('i-axt','i-holz')],['Kraft sparen','Schwere Arbeit kostet Kraft. Sie kommt von allein wieder.',eins('i-energie')],['Bauen','Holz und Steine brauchst du für jedes Haus und jede neue Stufe.',und('i-holz','i-stein')]]]};
- const ART={apfel:'obst',hasel:'obst',kirsche:'obst',weinstock:'obst'};let E=null;
+ const ART={apfel:'obst',hasel:'obst',kirsche:'obst',weinstock:'obst',birne:'obst',zwetschge:'obst',walnuss:'obst',holunder:'obst',johannis:'obst',stachel:'obst',hagebutte:'obst'};let E=null;
  const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S&&!GAME.S.tut,st=()=>GAME.S.info||(GAME.S.info={}),von=o=>{const k=o&&(ART[o.type]||o.type);return K[k]?k:null};
  const hat=id=>{if(!an()||!id)return null;const o=GAME.objects().find(q=>q.id===id);return o&&(!o.state||o.state==='ok')?von(o):null};
  function weg(){if(!E)return;const e=E;E=null;e.classList.add('zu');setTimeout(()=>e.remove(),170);document.removeEventListener('keydown',taste,true)}
