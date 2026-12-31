@@ -37,6 +37,11 @@ head = '''<!doctype html>
 <meta name="claude:search" content="Gemütliches 3D-Farmspiel fürs Handy im Münsterland: eigene Spielfigur mit Warteschlange und Energie, Tag und Nacht, Jahreszeiten mit Schnee, Felder, Hühner und Kühe, Obst, Wald mit Pilzen und Holz, Angeln, Backhaus, Auftragsbrett, Verkaufsstand und Nachbarn mit Tagesablauf.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
 <style>
 ''' + css + '''
 </style>
@@ -44,7 +49,6 @@ head = '''<!doctype html>
 <body>
 <canvas id="cv" aria-label="Hofansicht"></canvas>
 ''' + body + '''
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';

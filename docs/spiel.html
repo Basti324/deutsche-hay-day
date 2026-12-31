@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["112","edf0352277"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["112","b2f0c0ee3c"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -17,6 +17,11 @@
 <meta name="claude:search" content="Gemütliches 3D-Farmspiel fürs Handy im Münsterland: eigene Spielfigur mit Warteschlange und Energie, Tag und Nacht, Jahreszeiten mit Schnee, Felder, Hühner und Kühe, Obst, Wald mit Pilzen und Holz, Angeln, Backhaus, Auftragsbrett, Verkaufsstand und Nachbarn mit Tagesablauf.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
 <style>
 /* ===== UI: Stile (Oberfläche) =====
    Warm und gemütlich: Papier mit Steppnaht, dunkelrotes Kreuzstich-Zierband, grüne Druckknöpfe, HUD-Kacheln in dunkler Pflaume. */
@@ -1719,7 +1724,6 @@ body.wegbau #editbar,body.wegbau #marks,body.wegbau #dock,body.wegbau #btn-edit,
  <div id="night" aria-hidden="true"><div class="nt-sky"></div><div class="nt-t"><svg class="ic"><use href="#w-mond"/></svg><b id="nt-txt">Gute Nacht!</b></div></div>
 </div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -8363,7 +8367,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   {const sm=r.shadowMap,orig=sm.render.bind(sm);sm.render=(l,sc,cam)=>{const run=sm.enabled&&(sm.autoUpdate||sm.needsUpdate);if(run){PS.c0=r.info.render.calls;PS.t0=r.info.render.triangles}orig(l,sc,cam);if(run){PS.c1=r.info.render.calls;PS.t1=r.info.render.triangles}}}
   const sc=W.scene=new THREE.Scene();sc.background=new THREE.Color(0xcfe0e6);sc.fog=new THREE.Fog(0xcfe0e6,80,200);W.camera=new THREE.PerspectiveCamera(FOV,1,1,1100);
   try{const p=localStorage.getItem('hof2-grafik');if(p&&(QS[p]||p==='auto')){Q.pick=p;if(p!=='auto')Q.lvl=p}}catch(e){}
-  r.localClippingEnabled=true;const t0=performance.now();nebelBau();makeMaterials();buildWorld();for(const T of BAUT)if(T.n)teilBau(T);setupLights();buildDyn();buildBlocked();buildBuildable();syncObjects(true);for(const id of HNR.slice())if(HI[id].art==='see'&&(HWEG.has(id)||gebaut(HI[id].x,HI[id].z,HI[id].r+1)))hindWeg(id);if(GAME.nachL().length)nachBau();CORE.on('nach',e=>{nachBau();NA.neu=e.n===1?{id:e.id,t:0}:null;nachLauf(0)});buildInvest();
+  r.localClippingEnabled=true;const t0=performance.now();nebelBau();makeMaterials();buildWorld();for(const T of BAUT)if(T.n)teilBau(T);setupLights();buildDyn();buildBlocked();buildBuildable();/* gleich in der richtigen Jahreszeit bauen: Vorher entstand der ganze Hof erst im Sommerkleid und gleich noch einmal neu, das kostete beim Laden gut zwei Sekunden */{const q=CORE.time().season;if(q!==SEA&&SEASON[q]){jahrDa(q);SEA=q;KOHL.jahr(WKIT(),DYN);for(const T of BAUT)if(T.n)teilBau(T)}}syncObjects(true);for(const id of HNR.slice())if(HI[id].art==='see'&&(HWEG.has(id)||gebaut(HI[id].x,HI[id].z,HI[id].r+1)))hindWeg(id);if(GAME.nachL().length)nachBau();CORE.on('nach',e=>{nachBau();NA.neu=e.n===1?{id:e.id,t:0}:null;nachLauf(0)});buildInvest();
   W.ring=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),W.mats.ring);W.ring.visible=false;W.ring.renderOrder=8;W.ring.frustumCulled=false;sc.add(W.ring);
   const t=CORE.time();applyTime(t,0);lastSun.copy(sunDir);applyQuality();if(Q.pick==='auto')try{Q.basis=stufeJetzt();const i=parseInt(localStorage.getItem(LKEY),10);if(i>=0&&i<LEITER.length&&i>stufeJetzt())stufeAuf(i)}catch(e){}const s=LAYOUT.areas.hof.cam,port=innerWidth<innerHeight;
   // Startbild: auf dem Handy hochkant den Kotten ganz zeigen (unter dem HUD), sonst der Kamerapunkt aus LAYOUT
