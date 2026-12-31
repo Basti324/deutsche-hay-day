@@ -113,7 +113,7 @@ if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,no
    if(o.aut){v='attribute float aRnd;varying float vRnd;\n'+v.replace('#include <begin_vertex>','#include <begin_vertex>\nvRnd=aRnd;')}
    sh.vertexShader=v.replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
    let f=(F_HEAD+sh.fragmentShader).replace('#include <color_fragment>',F_SNOW).replace('#include <emissivemap_fragment>',F_GLOW);
-   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec3(aG.xy*.001,aG.z);');f='varying vec3 vG;uniform float uNeu;\n'+f.replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;').replace('#include <normal_fragment_begin>',F_REL)}
+   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;varying float vFrei;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFrei=aG.z<0.?0.:1.;vG=vec3(aG.xy*.001,aG.z<0.?-aG.z-1.:aG.z);');f='varying vec3 vG;varying float vFrei;uniform float uNeu;\n'+f.replace('uSnowK*(1.-isGlass)','uSnowK*(1.-isGlass)*step(.5,vFrei)').replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;').replace('#include <normal_fragment_begin>',F_REL)}
    if(o.two)f=f.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
    if(o.aut)f='uniform float uAut;uniform vec3 uAutC[4];varying float vRnd;\n'+f.replace('float isGlass=0.;','diffuseColor.rgb*=mix(vec3(.9+.2*vRnd),uAutC[int(min(3.,floor(vRnd*4.)))],uAut);\nfloat isGlass=0.;');
    sh.fragmentShader=f};
@@ -2488,8 +2488,14 @@ diffuseColor.rgb*=col;`);
    case'apfel':bApfel(X,hashId(o.id)%3);break;case'hasel':bHasel(X,hashId(o.id)%3);break;case'kirsche':bKirsche(X,hashId(o.id)%3);break;
    default:bDekoX(X,k.startsWith('d_')?k:o.type,w0,d0)}
   return X}
+ // Unter Dach liegt kein Schnee: Höhenkarte der nach oben zeigenden Flächen, was rundum verdeckt ist, bekommt eine negative Kennzahl (aG.z)
+ function unterDach(g){const P=g.attributes.position.array,N=g.attributes.normal.array,Z=g.attributes.aG&&g.attributes.aG.array;if(!Z)return;g.computeBoundingBox();const b=g.boundingBox,q=.2,w=Math.ceil((b.max.x-b.min.x)/q)+3,d=Math.ceil((b.max.z-b.min.z)/q)+3,x0=b.min.x-q,z0=b.min.z-q;if(w*d>40000||b.max.y<1.2)return;
+  const H=new Float32Array(w*d).fill(-9),n=P.length/9;
+  for(let i=0;i<n;i++){const o=i*9;if(N[o+1]+N[o+4]+N[o+7]<.9)continue;const ax=(P[o]-x0)/q,ay=P[o+1],az=(P[o+2]-z0)/q,bx=(P[o+3]-x0)/q,by=P[o+4],bz=(P[o+5]-z0)/q,cx=(P[o+6]-x0)/q,cy=P[o+7],cz=(P[o+8]-z0)/q;if(ay<1&&by<1&&cy<1)continue;const D=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(D)<1e-6)continue;
+   for(let u=Math.max(0,Math.ceil(Math.min(ax,bx,cx)));u<=Math.max(ax,bx,cx)&&u<w;u++)for(let v=Math.max(0,Math.ceil(Math.min(az,bz,cz)));v<=Math.max(az,bz,cz)&&v<d;v++){const l=((bz-cz)*(u-cx)+(cx-bx)*(v-cz))/D,m=((cz-az)*(u-cx)+(ax-cx)*(v-cz))/D;if(l<-.001||m<-.001||l+m>1.001)continue;const y=l*ay+m*by+(1-l-m)*cy;if(y>H[v*w+u])H[v*w+u]=y}}
+  for(let i=0;i<n;i++){const o=i*9;if(N[o+1]+N[o+4]+N[o+7]<.3)continue;const y=Math.max(P[o+1],P[o+4],P[o+7])+.35,u=Math.round(((P[o]+P[o+3]+P[o+6])/3-x0)/q),v=Math.round(((P[o+2]+P[o+5]+P[o+8])/3-z0)/q);if(u<1||v<1||u>w-2||v>d-2)continue;let zu=1;for(let e=-1;e<2&&zu;e++)for(let f=-1;f<2;f++)if(H[(v+f)*w+u+e]<y){zu=0;break}if(zu)for(const k of[2,5,8])Z[o+k]=-Z[o+k]-1}}
  function acquire(o){const key=geoKey(o);let e=GEO[key];
-  if(!e){const X=buildX(o),G={B:X.B.geo(),T:X.T&&X.T.geo(),K:X.K&&X.K.geo(),P:X.P&&X.P.geo(),S:X.signs.length?mergeGeometries(X.signs):null};X.signs.forEach(g=>g.dispose());
+  if(!e){const X=buildX(o),G={B:X.B.geo(),T:X.T&&X.T.geo(),K:X.K&&X.K.geo(),P:X.P&&X.P.geo(),S:X.signs.length?mergeGeometries(X.signs):null};X.signs.forEach(g=>g.dispose());if(G.B&&UFER.an())unterDach(G.B);
    for(const g of Object.values(G))if(g)g.computeBoundingSphere();e=GEO[key]={key,ref:0,X,G}}e.ref++;return e}
  // SCHAUSTÜCKE für empfang.js: dieselben Gebäude, Deko und Pflanzen wie im Spiel, aber ohne Spielstand, zu wenigen Meshes zusammengefasst
  // [Art, x, z, Drehung, {s Stufe, key, w, d, k Größe}] · Pflanzen je Sorte als Liste [x, z, Drehung, Größe]
