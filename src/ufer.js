@@ -189,6 +189,52 @@ else{`;
   return b.geo()}
  // Loses Stroh: flacher Haufen, darüber einzelne Halme kreuz und quer
  function stroh(B,C,x,z,rx,rz,n,sd){B.blob(1,C.st,x,.0,z,rx*.86,.13,rz*.86,[.70,.54,.30],.16,sd,3);for(let i=0;i<n;i++){const a=i*2.4+sd,r=Math.sqrt((i+.5)/n)*(1+.14*H1(i)),y=.14*(1-r*r*.8)+.012,l=.2+.2*H1(i*3+sd),w=H1(i*7+sd)*6.28;B.boxC(l,.011,.015,C.st,x+Math.cos(a)*r*rx,Math.max(.018,y),z+Math.sin(a)*r*rz,.1*(H1(i)-.5),w,.34*(H1(i*5)-.5),[[1.02,.80,.46],[.86,.66,.36],[1.12,.92,.58]][i%3])}}
+ /* Der alte Bulldog: Reifen mit Stollen, Schwungrad, Glühkopf, Auspuff mit Deckel, Federsitz, Lenkrad, geschwungene Kotflügel */
+ function bulldog(B,K){const{C,SEA,ast}=K,P2=Math.PI/2,bl=[.42,.60,.98],bd=[.32,.47,.80],rt=[.92,.74,.70],gu=[.62,.60,.62];
+  const rad=(x,y,z,R,t,n,s)=>{const D=R-t;B.g(new THREE.TorusGeometry(D,t,12,34),C.dk,x,y,z,0,0,0,1,1,1.12,gu);B.cylC(D-t*.55,D-t*.55,t*1.1,C.rd,x,y,z,P2,0,0,26,rt.map(v=>v*.8));B.g(new THREE.TorusGeometry(D-t*.72,t*.17,7,30),C.rd,x,y,z+s*t*.7,0,0,0,1,1,1,rt);B.cylC(D*.34,D*.42,t*.9,C.rd,x,y,z+s*t*.5,s*P2,0,0,18,rt);B.cylC(D*.16,D*.2,t*.5,C.st,x,y,z+s*t*1.05,s*P2,0,0,14,[1.1,.8,.32]);
+   for(let i=0;i<6;i++){const a=i*TAU/6;B.orb(R*.035,C.dk,x+Math.cos(a)*D*.27,y+Math.sin(a)*D*.27,z+s*t*.98,1,1,.6,1.6,6)}
+   for(let i=0;i<n;i++)for(const q of[-1,1]){const a=(i+(q>0?.5:0))/n*TAU;B.boxC(t*.42,t*.34,t*1.25,C.dk,x+Math.cos(a)*(R-.01),y+Math.sin(a)*(R-.01),z+q*t*.52,0,q*.42,a-P2,gu.map(v=>v*.85),.015)}};
+  for(const s of[-1,1]){rad(-.55,.8,s*.78,.8,.19,16,s);rad(1.35,.42,s*.62,.42,.1,14,s);
+   // Kotflügel: ein Bogen über dem Hinterrad mit umgelegter Kante
+   for(let i=0;i<9;i++){const a=.35+i/8*2.25,r=.93;B.boxC(.30,.045,.5,C.sl,-.55+Math.cos(a)*r,.8+Math.sin(a)*r,s*.8,0,0,a+P2,bl,.015);B.boxC(.30,.09,.035,C.sl,-.55+Math.cos(a)*(r-.03),.8+Math.sin(a)*(r-.03),s*1.05,0,0,a+P2,bd,.012)}
+   B.boxC(.5,.05,.4,C.dk,.1,.52,s*.55,0,0,0,1.2,.015);B.boxC(.05,.3,.05,C.dk,.1,.66,s*.4,0,0,0,1.2,.01)}
+  B.cylC(.07,.07,1.5,C.dk,-.55,.8,0,P2,0,0,12,1.3);B.cylC(.055,.055,1.2,C.dk,1.35,.42,0,P2,0,0,12,1.3);B.boxC(.16,.3,.22,C.sl,1.35,.58,0,0,0,0,bd,.04);
+  // Rumpf: Getriebe, Motorblock, Haube mit Nietenbändern, vorn der Glühkopf
+  B.boxC(1.0,.62,.62,C.sl,-.45,.92,0,0,0,0,bd,.09);B.boxC(1.55,.34,.52,C.sl,.72,.72,0,0,0,0,bd,.07);B.cylC(.40,.40,1.5,C.sl,.72,1.06,0,0,0,P2,30,bl);B.orb(.4,C.sl,1.46,1.06,0,.42,1,1,bl,24);
+  for(const x of[.08,.72,1.32]){B.g(new THREE.TorusGeometry(.405,.024,7,34),C.sl,x,1.06,0,0,P2,0,1,1,1,bd);for(let i=0;i<9;i++){const a=.1+i*.37;B.orb(.018,C.sn,x,1.06+Math.sin(a)*.428,Math.cos(a)*.428,1,1,1,[.9,.95,1.05],6)}}
+  B.cylC(.20,.24,.2,C.dk,1.66,1.06,0,0,0,-P2,20,1.5);B.orb(.19,C.dk,1.77,1.06,0,.7,1,1,1.7,18);B.cylC(.05,.05,.14,C.st,1.93,1.06,0,0,0,P2,12,[1.1,.8,.32]);
+  for(let i=0;i<6;i++)for(const s of[-1,1])B.boxC(.05,.26,.02,C.dk,.3+i*.11,.98,s*.402,s*.18,0,0,.9,.006);
+  B.boxC(.34,.13,.02,C.st,1.0,1.12,.405,-.14,0,0,[1.15,.86,.36],.01);B.boxC(.27,.03,.012,C.dk,1.0,1.12,.42,-.14,0,0,1,.004);
+  // Schwungrad mit Speichen, daneben die Riemenscheibe
+  B.g(new THREE.TorusGeometry(.33,.055,9,32),C.dk,.25,.95,.55,0,0,0,1,1,1.5,1.35);for(let i=0;i<6;i++){const a=i*TAU/6;B.cylC(.024,.032,.3,C.dk,.25+Math.cos(a)*.16,.95+Math.sin(a)*.16,.55,0,0,a-P2,7,1.35)}B.cylC(.075,.075,.2,C.sn,.25,.95,.55,P2,0,0,14,[.8,.84,.9]);B.cylC(.2,.2,.16,C.sn,.25,.95,-.52,P2,0,0,24,[.62,.66,.72]);
+  // Auspuff mit Deckel, zwei Scheinwerfer
+  B.cylC(.055,.065,.95,C.dk,1.0,1.85,.0,0,0,0,14,1.3);B.cylC(.10,.10,.34,C.dk,1.0,1.75,0,0,0,0,18,1.55);for(const y of[1.58,1.92])B.cylC(.108,.108,.025,C.dk,1.0,y,0,0,0,0,18,2.2);B.cylC(.085,.085,.018,C.dk,1.04,2.36,0,0,0,.5,14,1.8);
+  for(const s of[-1,1]){B.boxC(.05,.22,.05,C.dk,1.3,1.42,s*.27,s*.3,0,0,1.2,.01);B.cylC(.115,.07,.15,C.sl,1.36,1.55,s*.31,0,0,-P2,20,bl);B.cylC(.098,.098,.02,C.wh,1.44,1.55,s*.31,0,0,-P2,20,[1,.98,.86]);B.g(new THREE.TorusGeometry(.105,.016,7,22),C.sn,1.44,1.55,s*.31,0,P2,0,1,1,1,[1.15,1.18,1.25])}
+  // Fahrerplatz: Lenkrad, Federsitz mit Kissen, Hebel, Trittblech, Anhängerkupplung
+  ast(B,[[-.02,1.2,0],[-.22,1.55,0],[-.32,1.72,0]],.032,.026,C.dk,1.4,8);B.sub(0,0,0,0,b=>{b.g(new THREE.TorusGeometry(.24,.026,8,28),C.dk,-.33,1.74,0,P2,-.52,0,1,1,1,1.15);for(let i=0;i<3;i++)b.boxC(.42,.018,.03,C.dk,-.33,1.735,0,0,i*TAU/6,-.52,1.5,.006)});
+  ast(B,[[-.75,1.16,0],[-1.0,1.24,0],[-1.02,1.40,0],[-.9,1.48,0]],.035,.03,C.dk,1.5,8);B.orb(.25,C.dk,-.88,1.52,0,1,.24,1.05,1.7,18);B.boxC(.1,.2,.42,C.dk,-1.1,1.6,0,0,0,.25,1.6,.05);B.orb(.21,C.rd,-.87,1.585,0,1,.24,1.05,[.75,.62,.60],16);
+  for(const[z,x,t]of[[.2,-.2,C.rd],[-.2,-.28,C.dk],[.3,-.4,C.dk]]){ast(B,[[x,1.18,z],[x-.03,1.35,z],[x-.1,1.5,z*1.1]],.015,.013,C.dk,1.4,6);B.orb(.036,t,x-.1,1.52,z*1.1,1,1,1,1,10)}
+  B.boxC(.26,.07,.16,C.dk,-1.12,.72,0,0,0,0,1.4,.015);B.g(new THREE.TorusGeometry(.07,.022,7,16),C.dk,-1.28,.72,0,P2,0,0,1,1,1,1.6);
+  if(SEA==='winter'){for(const s of[-1,1])B.blob(.3,C.wh,-.55,1.76,s*.8,1.2,.22,.85,SNW,.1,3,3);B.blob(.3,C.wh,.8,1.46,0,1.9,.24,.9,SNW,.1,5,3)}
+  else{K.tufts(B,-1.3,-.2,.75,1.0,7,23,.16,.36);K.tufts(B,1.0,1.7,.6,.8,5,24,.14,.3)}}
+ // Brennholz unter Dach: gespaltene und runde Scheite mit Rinde, Jahresringen, Hackklotz mit Axt
+ function holzstapel(B,K){const{C,SEA}=K,P2=Math.PI/2;
+  for(let r=0;r<7;r++)for(let i=0;i<14;i++){const h=H1(i*7+r*31),h2=H1(i*3+r*17),x=-1.17+i*.18+(r%2)*.05,y=.16+r*.165,k=h<.55,R_=.078+.024*h2,L=.86+.12*H1(i+r*5),zz=.03*(h2-.5);B.sub(x,y,zz,0,b=>{const n=k?3:10,a=h*6;b.cylC(R_*(k?1.18:1),R_*(k?1.18:1),L,C.wd2,0,0,0,P2,a,0,n,[.60,.50,.44]);const q=.80+.32*h2;for(const s of[-1,1]){b.cylC(R_*(k?1.08:.9),R_*(k?1.08:.9),.012,C.wd,0,0,s*(L/2+.003),P2,a,0,n,[1.18*q,.95*q,.64*q]);if(!k)b.cylC(R_*.42,R_*.42,.014,C.wd,0,0,s*(L/2+.005),P2,a,0,8,[.92*q,.68*q,.42*q])}})}
+  for(const s of[-1,1])for(const z of[-.42,.42])B.boxC(.11,z>0?1.62:1.42,.11,C.wd,s*1.36,z>0?.81:.71,z,0,s*.03,0,[.70,.58,.48],.02);for(const z of[-.34,.34])B.boxC(2.7,.08,.1,C.wd,0,.05,z,0,0,0,[.62,.50,.42],.015);
+  for(const s of[-1,1])B.boxC(.07,.07,1.0,C.wd,s*1.36,1.5,0,-.2,0,0,[.70,.58,.48],.012);for(let i=0;i<9;i++)B.boxC(.33,.045,1.32,C.wd,-1.36+i*.34,1.575+.01*(i%2),0,-.2,0,.012*((i%3)-1),[.78,.66,.55].map(v=>v*(.88+.08*((i*2)%3))),.012);for(const z of[-.35,.35])B.boxC(3.0,.04,.07,C.wd,0,1.62-z*-.2,z,-.2,0,0,[.62,.50,.42],.01);
+  if(SEA==='winter')for(let i=0;i<5;i++)B.boxC(.62,.07,1.3,C.wh,-1.24+i*.62,1.64+.006*(i%2),0,-.2,0,0,SNW,.03);
+  B.sub(1.05,0,1.05,.4,b=>{b.cylC(.27,.31,.44,C.wd2,0,.22,0,0,0,0,14,[.66,.54,.46]);b.cylC(.255,.255,.012,C.wd,0,.445,0,0,0,0,14,[1.12,.9,.62]);for(const r of[.19,.11])b.g(new THREE.TorusGeometry(r,.007,5,20),C.wd,0,.452,0,P2,0,0,1,1,1,[.72,.52,.34]);b.cylC(.02,.024,.62,C.wd,.2,.72,0,0,0,-.62,8,[1.1,.86,.58]);b.boxC(.2,.13,.035,C.sn,-.0,.50,0,0,0,-.62,[.86,.9,.96],.01)});
+  for(let i=0;i<14;i++)B.boxC(.05+.07*H1(i),.014,.03,C.wd,.45+1.1*H1(i*3),.015,.75+.75*H1(i*5),0,H1(i*7)*6,0,[1.15,.95,.66],.004)}
+ // Farn: gebogene Wedel mit einzelnen Fiedern statt großer Dreiecke, in der Mitte junge Triebe
+ function farn(B,K,sd){const{C,SEA}=K,t=SEA==='herbst'?[.42,.19,.03]:SEA==='winter'?[.27,.15,.05]:SEA==='fruehling'?[.10,.30,.04]:[.065,.225,.03],W=SEA==='winter',n=W?6:9,P=[],N=[],Q=[];
+  for(let i=0;i<n;i++){const a=i/n*TAU+.5*H1(i+sd*9),l=.74+.28*H1(i*3+sd),c=Math.cos(a),s=Math.sin(a),h=W?.12:.40+.14*H1(i*5+sd),f=.78+.42*H1(i*7+sd),M=17,at=u=>[c*u*l,(W?.05:.03)+Math.sin(u*2.35)*h,s*u*l],put=(p,k)=>{P.push(...p);N.push(c*.25,1,s*.25);Q.push(t[0]*f*k,t[1]*f*k,t[2]*f*k)};
+   for(let k=1;k<=M;k++){const u=k/M,o=at(u-.03),e=at(Math.min(1.03,u+.03)),w=.19*Math.pow(Math.sin(Math.PI*Math.min(1,.16+u*.84)),.8)*(1.08-u*.42)+.012,d=l/M;for(const q of[-1,1]){const m=[o[0]+c*d*.50-s*q*w*.45,o[1]+.014,o[2]+s*d*.50+c*q*w*.45],m2=[o[0]-c*d*.14-s*q*w*.5,o[1]+.004,o[2]-s*d*.14+c*q*w*.5],T=[o[0]+c*d*.55-s*q*w,o[1]-.05,o[2]+s*d*.55+c*q*w];const A=[[o,m,m2],[m,T,m2]];for(const[x,y,z]of A){const F=q>0?[x,z,y]:[x,y,z];put(F[0],.72);put(F[1],F[1]===T?1.28:1);put(F[2],F[2]===T?1.28:1)}}
+    if(k<M){const b=at(u+.05);put([o[0]-s*.008,o[1]+.006,o[2]+c*.008],.55);put([b[0],b[1]+.006,b[2]],.6);put([o[0]+s*.008,o[1]+.006,o[2]-c*.008],.55)}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));B.g(g,C.wh,0,0,0,0,0,0,1,1,1,[1,1,1]);const ca=B.list[B.list.length-1].attributes.color.array;for(let i=0;i<Q.length&&i<ca.length;i++)ca[i]*=Q[i]}
+ // Strohdach vom Korbhaus: einzelne Halme über der glatten Haube und eine ausgefranste Kante
+ function strohhut(c,K,RR,H,hh){const C=K.C,W=K.SEA==='winter',F=[[1.0,.82,.42],[.90,.72,.35],[1.08,.89,.47],[.95,.77,.38]],P2=Math.PI/2;
+  for(let i=0;i<92;i++)for(let k=0;k<2;k++){const a=(i+k*.5)/92*TAU,l=.26+.14*H1(i*3+k);c.sub(0,0,0,a,e=>e.cylC(.030,.036,l,C.st,0,H-.02-k*.05,RR-.07,P2+1.0,0,.1*(H1(i+k*50)-.5),5,F[(i*3+k)%4]))}
+  if(!W)for(let i=0;i<460;i++){const a=i*2.39996,u=.04+.78*H1(i*5),f=v=>RR*Math.cos(v*P2*.93),y=v=>H+.05+hh*Math.sin(v*P2),v=u+.13,dr=f(v)-f(u),dy=y(v)-y(u),l=Math.hypot(dr,dy)*(1+.5*H1(i));c.sub(0,0,0,a,e=>e.boxC(.020,l*1.25,.018,C.st,0,(y(u)+y(v))/2+.055,(f(u)+f(v))/2+.035,Math.atan2(dr,dy),0,.12*(H1(i*7)-.5),F[i%4],.006))}}
  /* Schnee von nah: weiche Verwehungen mit Licht- und Schattenseite, feine Windrippen, dazu Fährten. Hasen und Rehe laufen je in lockeren Bögen, die Spur hört nirgends plötzlich auf */
  const SCHNEE=`if(uNeu>.5&&uSnow>.01){vec2 w0=vec2(q.x*.8+q.y*.6,q.y*.8-q.x*.6);float d0=vn2(w0*vec2(.22,.55)+7.),d1=vn2(w0*vec2(.22,.55)+vec2(7.03,7.16)),e0=vn2(w0*vec2(1.1,3.6)),e1=vn2(w0*vec2(1.1,3.6)+vec2(.04,.3));snowC*=1.+clamp((d0-d1)*1.5,-.16,.10)+gn*clamp((e0-e1)*.22,-.05,.05)*smoothstep(.35,.7,d0);
 if(gn>.01){float sp=0.;
@@ -278,4 +324,4 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
