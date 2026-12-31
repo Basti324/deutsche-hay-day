@@ -69,7 +69,12 @@ else{`;
  const an=()=>AN;
  function start(GU){AN=typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);GU.neu.value=AN?1:0}
  /* Tageslicht: Schatten nicht mehr fast schwarz, sondern weich und leicht violettblau, die Sonne dafür ein wenig wärmer. Nachts bleibt alles, wie es war */
- function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold))}
+ function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold));
+  // Mondnacht: alles bleibt blau und dunkel, aber man erkennt Wiese, Zaun und Baum auch ohne Lampe
+  if(night>0){const m=night*(1-.85*E.snow);H.intensity+=.88*m;S.intensity+=.65*m;H.color.lerp(MOND,.45*night);H.groundColor.lerp(MONDB,.6*night)}}
+ const MOND=new THREE.Color(0x8ea6f0),MONDB=new THREE.Color(0x3b4f8c);
+ // Lampen, Fenster und Lichtflecken gehen schon in der Dämmerung an, nicht erst im Dunkeln
+ const lampe=(night,el,h)=>AN&&h>12?Math.max(night,.9*(1-sst(.05,.24,Math.max(el,0)))):night;
  /* ---------- BÄUME ----------
     Laub: Auf jeder Blattkarte saßen zehn einfarbige Riesenblätter. Jetzt sind es viele kleine mit Mittelader, hellem Rand und Schatten am Stiel. Die Farbe bleibt im Mittel gleich, damit Jahreszeiten und Bäume weiter stimmen */
  let lt=null;function laub(alt){if(!AN)return alt;if(lt)return lt;const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let s=7;const z=()=>{s=(s*16807)%2147483647;return s/2147483647};
@@ -224,4 +229,4 @@ else{`;
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();

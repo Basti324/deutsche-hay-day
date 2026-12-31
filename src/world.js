@@ -3097,10 +3097,10 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
    u.uSun.value.copy(sunDir);u.uSunC.value.copy(S.color).multiplyScalar(lerp(1,.55,night)*(.25+.75*ENV.sunK));u.uNight.value=night;u.uCloud.value=ENV.wx==='sonne'?.42:ENV.wx==='wolken'?.8:1;LT.sky.position.copy(W.camera.position)}
   ENV.gold=gold;
   // Fenster, Lichtflecken, Laternen
-  GU.win.value=night*1.3;W.mats.glow.opacity=night*.75;const pon=LT.pon=Q.lvl!=='niedrig'&&night>(LT.pon?.03:.08);for(const p of LT.pts)p.intensity=pon?night*5.5:0;
+  const lampe=UFER.lampe(night,el,t.h);GU.win.value=lampe*1.3;W.mats.glow.opacity=lampe*.75;const pon=LT.pon=Q.lvl!=='niedrig'&&lampe>(LT.pon?.03:.08);for(const p of LT.pts)p.intensity=pon?lampe*5.5:0;
   {const w=GEWITTER.staerke()*(1-night),bl=GEWITTER.hell();if(w>.01)H.color.lerp(COL.tmp.set(0x8794c4),.8*w);const g=HAGEL.staerke()*(1-night);W.renderer.toneMappingExposure=W.licht=lerp(lerp(.93,1.06,gold),1.12,night)*(1-.24*g)*(1-.36*w)*(1+(.75+.5*night)*bl);if(g>.01)H.color.lerp(COL.tmp.set(0x9fb6c9),.75*g)}   // Hagelschauer: dunkel und kühl
   // Wasser und Wetter
-  const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);
+  const wl=W.mats.water.uniforms.uLight.value;wl.setRGB(1,1,1).multiplyScalar(.82+.18*ENV.sunK).lerp(COL.sunGold,gold*.25).lerp(COL.wNight,night);if(lampe>night)wl.multiplyScalar(1-.38*(lampe-night));
   const wm=W.mats.weather.uniforms;wm.uMode.value=ENV.mode;wm.uAmt.value=ENV.precip*QS[Q.lvl].wx;wm.uCol.value.setRGB(1,1,1).lerp(COL.wNight,night*.55);if(ENV.mode)wm.uCol.value.multiplyScalar(.8);
   LT.rain.visible=ENV.precip>.02;
   // Glut
