@@ -25,7 +25,7 @@ const WORLD=(()=>{
   blue:[.62,.66,.75],cream:[1,.96,.86],dark:[.55,.55,.55],lanz:[.62,.72,1.0],moss:[.8,.95,.7]};
  const palUV=i=>[((i%4)+.5)/4,1-(Math.floor(i/4)+.5)/4];
  // gemeinsame Uniforms (Schnee, Fenster-Leuchten, Jahreszeit-Farben des Bodens)
- const GU={fein:{value:1},wiese:{value:new THREE.Vector2(1,0)},snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
+ const GU={fein:{value:1},neu:{value:0},wiese:{value:new THREE.Vector2(1,0)},snow:{value:0},snowCol:{value:new THREE.Color(.88,.98,1.24)},win:{value:0},
   g1:{value:new THREE.Color()},g2:{value:new THREE.Color()},p1:{value:new THREE.Color()},p2:{value:new THREE.Color()},
   d1:{value:new THREE.Color()},bank:{value:new THREE.Color()},roadC:{value:new THREE.Color(0x6c6a6e)},s1:{value:new THREE.Color(0xeef3f9)},
   autC:{value:[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()]},s2:{value:new THREE.Color(0xc9d6e8)},mud:{value:new THREE.Color(0x8c7a70)},wet:{value:0},cl:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1),new THREE.Vector4(0,0,1,1)]},clA:{value:0}};
@@ -149,7 +149,7 @@ if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,no
     Attribute: aW = (Uferabstand 0..1, Fließkoordinate m, Querkoordinate m, Stromschnelle 0..1), aS = Fließgeschwindigkeit */
  function waterMat(){return new THREE.ShaderMaterial({fog:true,
   uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{uTime:{value:0},uDeep:{value:new THREE.Color(0x16525f)},uShallow:{value:new THREE.Color(0x3b8f98)},
-   uFoam:{value:new THREE.Color(0xeef7f8)},uLight:{value:new THREE.Color(1,1,1)},uIce:{value:0},uSt:{value:Array.from({length:18},()=>new THREE.Vector4(9999,9999,.1,0))}}]),
+   uFoam:{value:new THREE.Color(0xeef7f8)},uLight:{value:new THREE.Color(1,1,1)},uIce:{value:0},uNeu:{value:0},uSt:{value:Array.from({length:18},()=>new THREE.Vector4(9999,9999,.1,0))}}]),
   vertexShader:`#include <fog_pars_vertex>
 attribute vec4 aW;attribute float aS;varying vec4 vW;varying float vS;varying vec2 vXZ;
 void main(){vW=aW;vS=aS;vXZ=position.xz;vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;
@@ -157,17 +157,19 @@ void main(){vW=aW;vS=aS;vXZ=position.xz;vec4 mvPosition=modelViewMatrix*vec4(pos
 }`,
   fragmentShader:`#include <common>
 #include <fog_pars_fragment>
-uniform float uTime;uniform float uIce;uniform vec4 uSt[18];uniform vec3 uDeep,uShallow,uFoam,uLight;varying vec4 vW;varying float vS;varying vec2 vXZ;
+uniform float uTime;uniform float uIce,uNeu;uniform vec4 uSt[18];uniform vec3 uDeep,uShallow,uFoam,uLight;varying vec4 vW;varying float vS;varying vec2 vXZ;
 ${NOISE}
+${UFER.KIES}
 void main(){// Zwei Strömungen mit fester Geschwindigkeit werden überblendet. Eine ortsabhängige Geschwindigkeit mal Zeit würde das Muster mit der Spieldauer zu Streifen stauchen
  float fl=step(.01,vS),rk=clamp(vW.w,0.,1.),e=vW.x,f=vW.y-uTime*fl*1.25,fs=vW.y-uTime*fl*2.3,u=vW.z;
  float n1=mix(vn2(vec2(u*1.1,f*.55)),vn2(vec2(u*1.1+3.,fs*.7)),rk),n2=mix(vn2(vec2(u*2.7+7.,f*1.6)),vn2(vec2(u*2.7+1.,fs*1.5)),rk),n3=vn2(vXZ*1.5+vec2(uTime*.25,-uTime*.2));
- vec3 c=mix(uDeep,uShallow,smoothstep(.15,1.,e));
+ vec3 c;float still=step(vS,.01);${UFER.WASSER}
+ c=mix(uDeep,uShallow,smoothstep(.15,1.,e));
  c+=smoothstep(.5,.85,n1*.6+n2*.4)*.11*(1.-e*.6);
  c-=smoothstep(.55,.9,n2)*.035;
  c+=smoothstep(.4,.7,n3*vn2(vXZ*2.2-uTime*.3))*.05;
- float still=step(vS,.01),ef=smoothstep(mix(.8,.9,still),1.,e+(n2-.5)*.2);c=mix(c,uFoam,ef*mix(.8,.45,still));
- float rf=smoothstep(.78,1.16,rk*.6+n1*.34+n2*.36);c=mix(c,uFoam,rf*.5);
+ float ef=smoothstep(mix(.8,.9,still),1.,e+(n2-.5)*.2);c=mix(c,uFoam,ef*mix(.8,.45,still));
+ float rf=smoothstep(.78,1.16,rk*.6+n1*.34+n2*.36);c=mix(c,uFoam,rf*.5);}
  if(rk>.002){float sf=0.,sd=0.;for(int i=0;i<18;i++){vec2 d=vXZ-uSt[i].xy;float q=dot(d,d);if(q>9.)continue;float ca=cos(uSt[i].w),sa=sin(uSt[i].w),r=uSt[i].z*1.12,a=d.x*ca+d.y*sa,b=-d.x*sa+d.y*ca,l=sqrt(q)-r;
    float br=vn2(vXZ*3.4+vec2(uTime*.5,-uTime*.7)+uSt[i].z*9.),vo=step(a,0.);
    sf=max(sf,smoothstep(mix(.1,.2,vo)*(.35+1.1*br),-.03,l)*mix(smoothstep(.2,.6,br)*.75,.85,vo));
@@ -259,10 +261,10 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
      const m=new THREE.Mesh(f.geo(),W.mats.world);m.position.set(x,y+11.6,z+3.3);m.name='fluegel-'+a;D.grp.add(m);(D.fluegel||(D.fluegel=[])).push(m)}}
   finishMesh(D,B,W.mats.world,false,'fernort-'+a)}
  function groundMat(mask,road,a){const m=new THREE.MeshLambertMaterial({map:mask});const U={uRoad:{value:new THREE.Vector4(road?road.z:0,road?road.w/2:0,road?1:0,0)}};
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,uGras:{value:grasTex()},uKarte:{value:A[a].karte||(A[a].karte=karteTex(a))},uGeb:{value:new THREE.Vector4(...areaC(a),(LAYOUT.areas[a].bounds[1]-LAYOUT.areas[a].bounds[0])/2,(LAYOUT.areas[a].bounds[3]-LAYOUT.areas[a].bounds[2])/2)},
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uAmp:{value:0},uSnowK:{value:1},uNeu:GU.neu,uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:GU.win,uGras:{value:grasTex()},uKarte:{value:A[a].karte||(A[a].karte=karteTex(a))},uGeb:{value:new THREE.Vector4(...areaC(a),(LAYOUT.areas[a].bounds[1]-LAYOUT.areas[a].bounds[0])/2,(LAYOUT.areas[a].bounds[3]-LAYOUT.areas[a].bounds[2])/2)},
     uG1:GU.g1,uG2:GU.g2,uP1:GU.p1,uP2:GU.p2,uD1:GU.d1,uBank:GU.bank,uRoadC:GU.roadC,uS1:GU.s1,uS2:GU.s2,uMud:GU.mud,uWiese:GU.wiese,uWet:GU.wet,uCl:GU.cl,uClA:GU.clA});
-   sh.vertexShader=(V_HEAD+sh.vertexShader).replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
-   sh.fragmentShader=(F_HEAD+'uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;uniform vec2 uWiese;uniform vec4 uGeb;uniform sampler2D uGras,uKarte;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
+   sh.vertexShader=('attribute float aUf;varying float vUf;\n'+V_HEAD+sh.vertexShader).replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P).replace('#include <begin_vertex>','#include <begin_vertex>\nvUf=aUf;');
+   sh.fragmentShader=(F_HEAD+UFER.KIES+'varying float vUf;uniform float uNeu;uniform vec3 uG1,uG2,uP1,uP2,uD1,uBank,uRoadC,uS1,uS2,uMud;uniform vec4 uRoad,uCl[3];uniform float uWet,uClA;uniform vec2 uWiese;uniform vec4 uGeb;uniform sampler2D uGras,uKarte;\n'+sh.fragmentShader).replace('#include <map_fragment>',`
 vec2 mr2=min(vMapUv,1.-vMapUv);vec4 mk=texture2D(map,vMapUv)*smoothstep(0.,.03,min(mr2.x,mr2.y));vec2 q=vSnP.xz,qr=mat2(.8,-.6,.6,.8)*q;
 float n1=vn2(q*.045),n2=vn2(qr*.17+7.),n3=vn2(qr*1.7+3.)*.65+vn2(mat2(.6,.8,-.8,.6)*q*3.1)*.35;
 float gpx=max(length(fwidth(q)),1e-4),gn=1.-smoothstep(.03,.15,gpx),gf=1.-smoothstep(.012,.05,gpx);
@@ -277,7 +279,7 @@ float gw=1.-smoothstep(.018,.045,gpx);if(gw>.01&&fern<.5&&uWiese.x+uWiese.y>.01)
  if(h<uWiese.x*(.04+.32*grp)){float an=atan(f.y,f.x),rd=length(f),gelb=step(.62,k),R=mix(.052*(.8+.2*abs(cos(an*4.))),.042,gelb);gc*=1.-.35*gw*(1.-smoothstep(R,R*1.9,length(f-vec2(.012,.02))));
   vec3 bc=mix(mix(vec3(.95,.72,.08),vec3(.93,.92,.88),smoothstep(.014,.02,rd)),vec3(.98,.74,.04)*(.85+.3*smoothstep(.0,.03,rd)),gelb);gc=mix(gc,bc,gw*(1.-smoothstep(R*.85,R,rd)));}
  else if(h>1.-uWiese.y*(.12+.4*grp)){float w=k*6.28;f=mat2(cos(w),-sin(w),sin(w),cos(w))*f;float e=length(f*vec2(1.,1.9+2.5*abs(f.x)/.09)),mr=1.-.3*(1.-smoothstep(.003,.007,abs(f.y)));vec3 lc=k<.35?vec3(.72,.26,.05):k<.7?vec3(.85,.52,.08):vec3(.5,.13,.06);gc*=1.-.3*gw*(1.-smoothstep(.09,.14,e));gc=mix(gc,lc*mr,gw*(1.-smoothstep(.075,.09,e)));}}
-float pe=mk.r+(n3-.5)*.16-gn*(hb-.35)*.2,pth=mix(smoothstep(.15,.6,pe),smoothstep(.31,.41,pe),gn);
+float pe=mk.r+(n3-.5)*(.16+.12*uNeu*gn)-gn*(hb-.35)*.2,pth=mix(smoothstep(.15,.6,pe),smoothstep(.31,.41,pe),gn);
 gc*=1.-gn*.3*smoothstep(.12,.34,pe);
 vec3 sand=mix(uP1,uP2,n2*.7+n3*.3);
 if(gn>.01){float sk=vn2(q*19.);sand*=1.+gn*((sk-.5)*.16+gf*(vn2(q*52.)-.5)*.2);vec2 pc=floor(q*4.2),pf=fract(q*4.2)-.5;float ph=h21(pc+77.);vec2 po=(pf-(vec2(h21(pc+1.),h21(pc+5.))-.5)*.6)*vec2(1.,1.25);float pr=length(po)/(.05+.09*fract(ph*7.));
@@ -285,6 +287,7 @@ if(gn>.01){float sk=vn2(q*19.);sand*=1.+gn*((sk-.5)*.16+gf*(vn2(q*52.)-.5)*.2);v
 float dirt=clamp(mk.g+(n3-.5)*.25,0.,1.);
 float road=uRoad.z*(1.-smoothstep(uRoad.y-.2,uRoad.y+.1,abs(q.y-uRoad.x)+(n3-.5)*.12));
 vec3 col=mix(gc,uD1*(.82+.32*n2)*(1.+gn*((vn2(q*13.)-.5)*.34+gf*(vn2(q*41.)-.5)*.3)),dirt*.9);
+${UFER.BODEN}${UFER.SAND}
 col=mix(col,sand,pth);
 vec3 asp=uRoadC*(.9+.14*n3);if(gn>.01&&road>.01){float k1=h21(floor(q*34.)),k2=vn2(q*27.),ri=abs(vn2(q*vec2(.7,1.1)+3.)-.5)+abs(vn2(q*5.)-.5)*.05;float sp=abs(abs(q.y-uRoad.x)-uRoad.y*.5);
  asp*=1.+gn*((k2-.5)*.3+gf*(k1-.5)*.34*step(.45,k1)-.1*(1.-smoothstep(.2,.7,sp))-.34*gf*(1.-smoothstep(.004,.016,ri))*smoothstep(.5,.7,n1));}
@@ -443,7 +446,7 @@ diffuseColor.rgb*=col;`);
    B.twig(.012,.017,hh,C.wh,x,hh*.5,z,0,0,0,4,SEA==='winter'?[.2,.3,.1]:[.12,.34,.05]);B.g(kopf(n,l*s,w*s,up),C.wh,x,hh,z,tr,a,tl,1,1,1,t.map(v=>v*k));if(up<.9)B.g(new THREE.OctahedronGeometry(l*.24*s,0),C.wh,x,hh+l*up*.2+.012,z,tr,a,tl,1,.6,1,m)}
   const g=grasGeo(9,Math.max(.14,h*.62),.42,sd+5,true);B.list.push(tinted(g,gt));return B.geo()}
  // Fels: Kugel, von zufälligen Ebenen abgeschlagen. Oben heller, unten dunkler, mit etwas Moos
- function felsGeo(r,sd,moos){seed(sd*31+7);let g=new THREE.IcosahedronGeometry(1,1);if(g.index)g=g.toNonIndexed();const p=g.attributes.position,E=[];for(let k=0;k<9;k++){const a=rnd()*6.283,y=k===0?1:rnd()*1.3-.35,q=Math.sqrt(Math.max(0,1-Math.min(1,y*y)));E.push([Math.cos(a)*q,Math.min(1,y),Math.sin(a)*q,.62+rnd()*.24])}
+ function felsGeo(r,sd,moos){if(UFER.an())return UFER.fels(r,sd,moos,{seed,rnd,nz,palUV,sst,C});seed(sd*31+7);let g=new THREE.IcosahedronGeometry(1,1);if(g.index)g=g.toNonIndexed();const p=g.attributes.position,E=[];for(let k=0;k<9;k++){const a=rnd()*6.283,y=k===0?1:rnd()*1.3-.35,q=Math.sqrt(Math.max(0,1-Math.min(1,y*y)));E.push([Math.cos(a)*q,Math.min(1,y),Math.sin(a)*q,.62+rnd()*.24])}
   const sx=1+rnd()*.45,sz=.85+rnd()*.3,sy=.72+rnd()*.2;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);for(const e of E){const d=x*e[0]+y*e[1]+z*e[2];if(d>e[3]){const f=d-e[3];x-=e[0]*f;y-=e[1]*f;z-=e[2]*f}}p.setXYZ(i,x*r*sx,y*r*sy,z*r*sz)}
   g.computeVertexNormals();const n=g.attributes.normal,N=p.count,uv=new Float32Array(N*2),col=new Float32Array(N*3),[u,v]=palUV(C.sn);const wm=.94+rnd()*.12;
   for(let t=0;t<N;t+=3){const ny=n.getY(t),my=(p.getY(t)+p.getY(t+1)+p.getY(t+2))/3/r,b=(.72+.34*(ny*.5+.5))*(.95+rnd()*.1),mo=moos&&ny>.25&&nz(p.getX(t)*3/r,sd,p.getZ(t)*3/r)>.05;
@@ -505,7 +508,7 @@ diffuseColor.rgb*=col;`);
   const nx=xs.length,nzz=zs.length,pos=new Float32Array(nx*nzz*3),uv=new Float32Array(nx*nzz*2),M=MS(a),x0=cx-M/2,z0=cz-M/2;
   for(let j=0;j<nzz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=xs[i],z=zs[j];pos[k*3]=x;pos[k*3+1]=hoehe(a,x,z)-depth(a,x,z);pos[k*3+2]=z;uv[k*2]=(x-x0)/M;uv[k*2+1]=1-(z-z0)/M}
   const idx=[];for(let j=0;j<nzz-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i;idx.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();UFER.rand(g,a,brookQ,BR);
   const mask=drawMask(a,x0,z0);D.mask=mask;D.karte=karteTex(a);D.karte.jahr('sommer');const road=LAYOUT.road.area===a?LAYOUT.road:null;
   const m=new THREE.Mesh(g,groundMat(mask,road,a));m.receiveShadow=true;m.name='boden-'+a;D.grp.add(m);D.ground=m;
   // Erdwälle der Hecken: sanfte Hügel mit unruhigem Rand, gleiches Material wie der Boden
@@ -2903,7 +2906,7 @@ diffuseColor.rgb*=col;`);
  function geoPost(){const B=new Bd();B.box(.15,1,.15,C.wd2,0,0,0,0,1.1,.03);B.orb(.09,C.wd2,0,1,0,1,.55,1,1.1,6);return B.geo()}
  function geoPicket(){const B=new Bd();B.box(.08,.82,.035,C.wd,0,0,0,0,[1.15,1.05,.9]);B.g(new THREE.ConeGeometry(.057,.14,4,1,true),C.wd,0,.89,0,0,Math.PI/4,0,1,1,.45,[1.15,1.05,.9]);return B.geo()}
  const TREE_GEO={};
- function buildWorld(){testLaden();setupBrook();for(const a of AREAS)newArea(a);FORST.bau(WKIT(),1);
+ function buildWorld(){testLaden();UFER.start(GU);W.mats.water.uniforms.uNeu=GU.neu;setupBrook();for(const a of AREAS)newArea(a);FORST.bau(WKIT(),1);
   // feste Objekte ohne Zustand gleich in die Kacheln; alles mit Zustand oder Ort aus GAME kommt später über das Objektsystem
   for(const o of LAYOUT.objects){const D=A[o.area];switch(o.type){case'weg':bWeg(o,D);break;case'pilze':FORST.pilzStelle(o,D);break;
    case'holz':FORST.holzStelle(o,D);break;case'beeren':bBeeren(o,D);FORST.beerenStelle(o);break;case'angel':angelReeds(o,D);break}}
@@ -2917,7 +2920,7 @@ diffuseColor.rgb*=col;`);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
-  for(const p of LAYOUT.ponds)buildPond(p);buildBrook();
+  for(const p of LAYOUT.ponds)buildPond(p);buildBrook();UFER.bau(WKIT(),{brookQ,BR,grasGrund,GRAST});
   for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}alleeFrei(A.hof);if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
@@ -3086,7 +3089,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
   sunDir.copy(_V).lerp(moonDir,sst(.35,.9,night)).normalize();if(W.filmBild&&W.filmSonne)sunDir.set(...W.filmSonne).normalize();
   const S=LT.sun;S.color.copy(COL.sunDay).lerp(COL.sunGold,gold).lerp(COL.moon,night);S.intensity=lerp(lerp(3.25,2.85,gold)*(.25+.75*ENV.sunK),.7,night);
   const H=LT.hemi;H.color.copy(COL.skyDay).lerp(COL.skyDusk,gold*.7).lerp(COL.skyNight,night);H.groundColor.copy(COL.gGreen).lerp(COL.gSnow,ENV.snow).lerp(COL.gNight,night);
-  H.intensity=lerp(1.0+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);
+  H.intensity=lerp(1.0+(1-ENV.sunK)*.7+ENV.snow*.45,1.25,night);UFER.licht(S,H,night,gold,ENV,COL);
   // Nebel/Hintergrund
   const fc=COL.fog.copy(ENV.snow>.5?COL.fogWin:COL.fogDay);if(ENV.wx==='wolken'||ENV.wx==='schnee')fc.lerp(COL.fogGrey,.25);if(ENV.wx==='regen'||ENV.wx==='hagel'||ENV.wx==='gewitter')fc.lerp(COL.fogRain,ENV.wx==='regen'?.7:.85);
   fc.lerp(COL.fogDusk,gold*.6).lerp(COL.fogNight,night);if(ENV.neb>.004)fc.lerp(COL.tmp.copy(ENV.snow>.5?COL.nebWin:COL.nebTag).lerp(COL.fogDusk,gold*.3).lerp(COL.nebNacht,night),ENV.neb);W.scene.fog.color.copy(fc);W.scene.background.copy(fc);
