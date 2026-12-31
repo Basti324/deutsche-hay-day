@@ -5686,7 +5686,7 @@ diffuseColor.rgb*=col;`);
   {const y=gy+4.1+.25,z=1.4;B.cyl(.03,.03,1,C.dk,0,y,z,5,.7);B.boxC(.9,.035,.035,C.dk,0,y+.55,z,0,Math.PI/2,0,.7);B.cone(.07,.18,C.dk,0,y+.47,z+.5,4,.7);
    B.boxC(.05,.3,.34,C.st,0,y+.86,z,0,0,0,[1.1,.85,.4],.03);B.boxC(.05,.2,.16,C.st,0,y+1.02,z+.16,0,0,0,[1.1,.85,.4],.03);B.boxC(.05,.22,.18,C.rd,0,y+.9,z-.24,.5,0,0,1,.02);B.orb(.05,C.rd,0,y+1.15,z+.18,.6,1,1,1,5)}
   // Efeu an der rechten Hausecke
-  for(let i=0;i<7;i++)B.blob(.26-(i*.02),EFEUP(i),4.95+Math.sin(i*2.1)*.12,.5+i*.5,fz+.12+Math.cos(i*1.3)*.05,1,.95,.6,EFEU(i),.24,i+11,0)}
+  if(UFER.an())efeu(B,4.95,.1,3.5,fz+.08,7);else for(let i=0;i<7;i++)B.blob(.26-(i*.02),EFEUP(i),4.95+Math.sin(i*2.1)*.12,.5+i*.5,fz+.12+Math.cos(i*1.3)*.05,1,.95,.6,EFEU(i),.24,i+11,0)}
 
  // SCHEUNE / SPEICHER: unten Klinker, oben Fachwerk mit hellem Gefach, Aufzugsgaube mit Kranbalken, großes Holztor
  /* SCHEUNE IN STUFEN (wie bei Hay Day): 1 Bretterschuppen · 2 kleine rote Scheune · 3 Scheune auf Klinkersockel · 4 Fachwerkscheune mit Aufzugsgaube · 5 dazu Dachreiter, Anbau mit Heu, Blumen
@@ -5990,8 +5990,17 @@ diffuseColor.rgb*=col;`);
  // WEIDE: Gänseblümchen, Löwenzahn, Kleenester, Halme, Kuhfladen, Maulwurfshügel; je Jahreszeit anders
  function weideDeko(B,x0,x1,z0,z1,n,sd=1){halme(B,()=>weideDeko0(B,x0,x1,z0,z1,n,sd))}
  function weideDeko0(B,x0,x1,z0,z1,n,sd){seed(sd*13+3);const P=()=>[x0+rnd()*(x1-x0),z0+rnd()*(z1-z0)];
-  if(SEA==='winter'){for(let i=0;i<n*.5;i++){const[x,z]=P();for(let k=0;k<3;k++)B.boxC(.018,.2+rnd()*.12,.018,C.st,x+k*.05,.1,z,(rnd()-.5)*.5,0,(rnd()-.5)*.5,[.9,.8,.6])}return}
-  if(SEA==='herbst')for(let i=0;i<n*1.2;i++){const[x,z]=P();B.boxC(.15,.012,.1,C.st,x,.025,z,0,rnd()*3,0,[[1.15,.62,.25],[1.15,.85,.3],[.95,.42,.22]][i%3])}
+  if(SEA==='winter'){for(let i=0;i<n*.5;i++){const[x,z]=P();if(UFER.an()){const n0=B.list.length;for(let k=0;k<7;k++){const h=.14+rnd()*.17,a=rnd()*6.28,l=.12+rnd()*.3,q=.03*rnd();B.cylC(.002,.0055,h,C.st,x+Math.cos(a)*(q+l*h*.5),h/2-.01,z+Math.sin(a)*(q+l*h*.5),Math.sin(a)*l,0,-Math.cos(a)*l,4,[[.86,.7,.46],[.98,.82,.56],[.74,.6,.4]][k%3]);if(k%3===0)B.orb(.011,C.st,x+Math.cos(a)*(q+l*h),h-.01,z+Math.sin(a)*(q+l*h),.8,1.7,.8,[.8,.62,.38],5)}B.list.push(verschmelze(B.list.splice(n0)));continue}for(let k=0;k<3;k++)B.boxC(.018,.2+rnd()*.12,.018,C.st,x+k*.05,.1,z,(rnd()-.5)*.5,0,(rnd()-.5)*.5,[.9,.8,.6])}return}
+  if(SEA==='herbst')for(let i=0;i<n*1.2;i++){const[x,z]=P();if(UFER.an()){fallblatt(B,C.st,x,z,rnd()*6,[[1.15,.52,.2],[1.15,.8,.25],[.95,.36,.18]][i%3]);continue}B.boxC(.15,.012,.1,C.st,x,.025,z,0,rnd()*3,0,[[1.15,.62,.25],[1.15,.85,.3],[.95,.42,.22]][i%3])}
+  if(UFER.an()){// Gänseblümchen, Löwenzahn und Klee aus einzelnen Blättern
+   const V=(a,b,c)=>new THREE.Vector3(a,b,c),f=SEA==='herbst'?.3:SEA==='fruehling'?1.3:1;let W=[],G=[],K=[],R=[],n0=B.list.length;/* je Pflanze ein Teil, damit festDazu einzelne Pflanzen wegnehmen kann */const fertig=()=>{blaetter(B,W,C.wh,[1,.98,.95],.35,.76);blaetter(B,G,C.st,[1.2,.88,.14],.35,.7);blaetter(B,K,C.lf,[.72,.95,.55],.5,.6);blaetter(B,R,C.lf,[.72,1,.62],.5,.66);W=[];G=[];K=[];R=[];const T=B.list.splice(n0);if(T.length)B.list.push(verschmelze(T));n0=B.list.length};
+   for(let i=0;i<n*f;i++){const[x,z]=P(),h0=.08+rnd()*.07,k=2+(rnd()*3|0);for(let j=0;j<k;j++){const u=x+(rnd()-.5)*.34,v=z+(rnd()-.5)*.34,h=h0*(.8+rnd()*.5),N=V((rnd()-.5)*.6,1,.1+rnd()*.35).normalize(),H=V(u,h,v),gb=i%3;B.cylC(.005,.007,h,C.lf,u,h/2,v,0,0,0,4,[.85,1.05,.6]);
+     for(const[m,l,q]of gb?[[10,.056,.1]]:[[10,.05,.15],[8,.036,.75]])for(let e=0;e<m;e++){const w=(e+(q>.5?.5:0))/m*6.2832+j,g=V(Math.cos(w),0,Math.sin(w));g.addScaledVector(N,-g.dot(N)+q).normalize();(gb?W:G).push([H,g,N,l,gb?.0105:.011,.88+rnd()*.24])}
+     if(gb)B.orb(.0165,C.st,u+N.x*.006,h+N.y*.006,v+N.z*.006,1,.7,1,[1.2,.86,.2],7);
+     for(let e=0;e<4;e++){const w=e*1.6+j+i;K.push([V(u,.012,v),V(Math.cos(w),.28,Math.sin(w)).normalize(),V(-Math.cos(w)*.3,1,-Math.sin(w)*.3).normalize(),.075+rnd()*.03,.015,.7+rnd()*.3])}fertig()}}
+   for(let i=0;i<n*.45;i++){const[x,z]=P();for(let j=0;j<10;j++){const a=j*2.4,q=.03+j*.024,u=x+Math.cos(a)*q,v=z+Math.sin(a)*q,h=.045+rnd()*.035;for(let e=0;e<3;e++){const w=e*2.094+j;R.push([V(u,h,v),V(Math.cos(w),.12,Math.sin(w)).normalize(),V(0,1,.15).normalize(),.05,.021,.75+rnd()*.4])}
+     if(j%4===1&&SEA!=='herbst'){B.cylC(.004,.005,.1,C.lf,u+.02,.05,v,0,0,0,4,[.85,1.05,.6]);B.g(new THREE.IcosahedronGeometry(.025,1),C.wh,u+.02,.112,v,0,j,0,1,1.05,1,i%2?[1,.66,.82]:[1,.96,.9])}fertig()}}
+   return}
   const bl=SEA==='herbst'?.3:SEA==='fruehling'?1.3:1;
   for(let i=0;i<n*bl;i++){const[x,z]=P(),h=.09+rnd()*.07,k=2+(rnd()*3|0);for(let j=0;j<k;j++){const u=x+(rnd()-.5)*.34,v=z+(rnd()-.5)*.34;B.cylC(.008,.01,h,C.lf,u,h/2,v,0,0,0,5,[1,1.15,.7]);if(i%3){B.orb(.052,C.wh,u,h,v,1,.35,1,[1,.98,.95],9);B.orb(.022,C.st,u,h+.014,v,1,.6,1,[1.25,.95,.25],6)}else B.orb(.05,C.st,u,h,v,1,.62,1,[1.3,.98,.2],8)}}
   for(let i=0;i<n*.45;i++){const[x,z]=P();for(let j=0;j<7;j++){const a=j*2.4,q=.05+j*.03,u=x+Math.cos(a)*q,v=z+Math.sin(a)*q;for(let e=0;e<3;e++)B.orb(.034,C.lf,u+Math.cos(e*2.1)*.03,.05,v+Math.sin(e*2.1)*.03,1,.28,1,[.8,1.08,.72],6);if(j%3===0&&SEA!=='herbst')B.orb(.032,C.wh,u+.02,.1,v,1,1.1,1,i%2?[1,.72,.86]:[1,.96,.92],7)}}}
@@ -6165,7 +6174,7 @@ diffuseColor.rgb*=col;`);
   if(holz)for(let i=0;i<4;i++){const a=Math.atan2(rise,w/2),u=.35+i*.28;moosAuf(B,cx+Math.cos(a)*u,cz-.7+i*.5,.19,i+4,{lz:1.5})}
   const p=new THREE.Shape();p.moveTo(-dw/2,0);p.lineTo(dw/2,0);p.lineTo(dw/2,.55);p.absarc(0,.55,dw/2,0,Math.PI,false);p.lineTo(-dw/2,0);B.g(new THREE.ExtrudeGeometry(p,{depth:.05,bevelEnabled:false,curveSegments:12}),C.dk,dx,.14,fz+.02,0,0,0,1,1,1,.3);
   for(const q of[-1,1])B.box(.12,.66,.13,holz?C.wd2:C.sn,dx+q*(dw/2+.05),.1,fz+.06,0,holz?1.05:[1,.95,.86],.03);B.g(new THREE.TorusGeometry(dw/2+.05,.07,7,14,Math.PI),holz?C.wd2:C.sn,dx,.7,fz+.07,0,0,0,1,1,1,holz?1.05:[1,.95,.86]);
-  if(w>2.3){win(B,cx-w*.29,.98,fz+.02,.46,.44,{});if(!holz){B.box(.62,.14,.2,C.wd2,cx-w*.29,.5,fz+.16,0,1,.02);for(let i=0;i<4;i++){const f=flor(i+1);B.orb(.08,C.lf,cx-w*.29-.21+i*.14,.68,fz+.17,1,.8,1,LAUB(),7);B.orb(.055,f[0],cx-w*.29-.2+i*.14,.76,fz+.2,1,1,1,f[1],7)}}}
+  if(w>2.3){win(B,cx-w*.29,.98,fz+.02,.46,.44,{});if(!holz){B.box(.62,.14,.2,C.wd2,cx-w*.29,.5,fz+.16,0,1,.02);for(let i=0;i<4;i++){const f=flor(i+1);if(UFER.an()&&SEA!=='winter'){UFER.blumen(B,C,cx-w*.29-.21+i*.14,.66,fz+.17,.105,f,LAUB(),i+4,3);continue}B.orb(.08,C.lf,cx-w*.29-.21+i*.14,.68,fz+.17,1,.8,1,LAUB(),7);B.orb(.055,f[0],cx-w*.29-.2+i*.14,.76,fz+.2,1,1,1,f[1],7)}}}
   if(!holz)kranz(B,cx,h+.1+rise*.4,fz+.12,Math.min(.2,w*.07));else B.g(new THREE.TorusGeometry(.12,.028,6,14,Math.PI*1.45),C.sn,cx,h+.1+rise*.42,fz+.08,0,0,-2.35,1,1,1,.8)}
  function dSchweine(Y,W,D,gz,L=4){const B=Y.B,hw=W/2,hd=D/2;penFence(B,W,D,gz,L===1?{rails:[.7,.38],rh:.14,h:.85,step:1.8,rt:[.95,.84,.7]}:{rails:[.78,.48,.18],rh:.2,h:.95,step:1.5,rt:[1.05,.92,.78],...(L>=5?{rc:C.wh,rt:TI.cream}:{})});
   const cx=-hw+[1.6,1.7,1.75,1.85,1.85][L-1],cz=-hd+1.35,sw=[2.5,2.8,3.1,3.3,3.3][L-1],sd=2.3,fz=cz+sd/2,bk=(x,y,w,h,z=fz+.03,rz=0)=>B.boxC(w,h,.09,C.dk,x,y,z,0,0,rz,[.9,.85,.82],.02);
@@ -6191,7 +6200,7 @@ diffuseColor.rgb*=col;`);
   // Trog und Heu
   const tz=L>=5?-hd+2.55:-hd+.9;B.box(1.6,.32,.5,C.wd,hw-1.25,0,tz,0,[1.05,.9,.75],.04);B.box(1.42,.03,.36,C.sn,hw-1.25,.3,tz,0,SEA==='winter'?[1.05,1.2,1.35]:[.42,.72,.92]);if(NEU)UFER.ballen(B,C,hw-.95,hd-3.95,.5,.9,.5);else B.cylC(.5,.5,.9,C.st,hw-.95,.5,hd-3.95,Math.PI/2,.5,0,12,[1.02,.9,.6]);
   if(L>=4){B.box(.66,.14,.18,C.wd2,cx-.85,.8,fz+.14,0,1,.02);for(let i=0;i<4;i++){const f=flor(i+1);LB(B,.07,cx-1.06+i*.14,.98,fz+.15,.8,LAUB(),5,i);BL(B,.05,f,cx-1.06+i*.14,1.05,fz+.18,i,5)}
-  for(let i=0;i<5;i++)B.blob(.22-i*.02,EFEUP(i),cx+sw/2-.05+Math.sin(i*2)*.08,.3+i*.36,cz+sd/2+.06,1,.95,.55,EFEU(i),.24,i+31,0);}
+  if(UFER.an())efeu(B,cx+sw/2-.05,.02,1.9,cz+sd/2+.04,5);else for(let i=0;i<5;i++)B.blob(.22-i*.02,EFEUP(i),cx+sw/2-.05+Math.sin(i*2)*.08,.3+i*.36,cz+sd/2+.06,1,.95,.55,EFEU(i),.24,i+31,0);}
   if(L>=2){const lx=cx+sw/2-.35;lantern(B,lx,1.45,cz+sd/2+.3);B.box(.1,.1,.34,C.dk,lx,1.95,cz+sd/2+.16);Y.fx.lamps.push({x:lx,y:1.6,z:cz+sd/2+.4})}xPool(Y,cx+1.15,cz+sd/2+1.3,2.2,.7);
   schild(B,hw-.35,hd-.2,-.4);if(L<5)kram(Y,'kanne',hw-2.35,0,-hd+.9,.5,.9);kram(Y,'harke',cx+sw/2+.14,.02,cz-.1,Math.PI/2,1,[-.16,0]);
   if(L>=5);else if(SEA==='herbst'){kuerbis(B,hw-.7,-hd+1.75,.26);kuerbis(B,hw-1.2,-hd+1.95,.19)}else if(SEA==='winter'){B.box(.8,.44,.5,C.st,hw-.8,0,-hd+1.85,.2,[1.05,.95,.6],.06)}else for(let i=0;i<3;i++){B.orb(.15,C.lf,hw-.65-i*.3,.12,-hd+1.75+(i%2)*.2,1.1,.85,1.1,SEA==='sommer'?[.9,1.15,.7]:[1.2,1.25,.85],7)}
