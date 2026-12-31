@@ -1425,7 +1425,8 @@ const UI=(()=>{
   return out}
  function onDialog(d){if(!d||!(d.lines||d.text))return;U.dlgN=(U.dlgN||0)+1;DQ.push(d);if(!DL&&!POP.on){if(ruhig(d))nextDialog();else dlgWarten()}}
  // Geschichten platzen nicht mehr in offene Fenster, ins Bauen oder mitten ins Tippen (Probe). Erst feiert das Level, dann wird geredet
- const ruhig=d=>!d||!d.scene||!GAME.wild||GAME.admin||G('tut')||!(WN||CD||FS||RM.el||ED.on||ED.frei||POP.on||POP.q.length||XF.offen>0||performance.now()-(U.tippT||0)<1400||performance.now()-(U.dlgEnde||-1e9)<9000);
+ // ruhe = etwas meldet sich von selbst (Hubert kommt, Tiere haben Hunger): nie über einem offenen Fenster
+ const ruhig=d=>d&&d.ruhe?!(WN||CD||FS||RM.el||ED.on||ED.frei||POP.on):!d||!d.scene||!GAME.wild||GAME.admin||G('tut')||!(WN||CD||FS||RM.el||ED.on||ED.frei||POP.on||POP.q.length||XF.offen>0||performance.now()-(U.tippT||0)<1400||performance.now()-(U.dlgEnde||-1e9)<9000);
  function dlgWarten(){clearTimeout(U.dlgT);U.dlgT=setTimeout(()=>{if(DL||POP.on||!DQ.length){if(DQ.length)dlgWarten();return}if(ruhig(DQ[0]))nextDialog();else dlgWarten()},350)}
  function onScene(sc){if(!sc||!sc.lines||!sc.lines.length)return;onDialog(Object.assign({},sc,{scene:sc.id||true}))}
  /* Neues Gesprächsbild (Probe und Testhof, seit 23.12.2026): Die Kamera geht nah heran, beide Figuren stehen sich gegenüber, der Text steht als Sprechblase über dem Kopf.
