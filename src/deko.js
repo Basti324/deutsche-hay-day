@@ -5,8 +5,14 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
  const latten=(B,C,n,w,y0,y1,z,t)=>{for(let i=0;i<n;i++)B.box(w/n-.02,y1-y0,.05,C.wd,-w/2+(i+.5)*w/n,y0,z,0,t,.015)};
  const kuerbis=(B,C,x,y,z,r,t=ORA)=>{for(let i=0;i<8;i++){const a=i/8*TAU;B.orb(r*.62,C.wh,x+Math.cos(a)*r*.44,y+r*.72,z+Math.sin(a)*r*.44,1,1.12,1,t.map(v=>v*(i%2?1:.92)),12)}B.cylC(r*.1,r*.14,r*.42,C.gn,x,y+r*1.5,z,.2,0,.25,7,.8)};
  const fruehling=[
- (B,{C,THREE,SEA})=>{// Blütenbogen: rosa, rote Rosen, Herbstlaub, Tannengrün mit Beeren
+ (B,{C,THREE,SEA,ranke})=>{// Blütenbogen: rosa, rote Rosen, Herbstlaub, Tannengrün mit Beeren
   const F={fruehling:[ROSA,WEISS],sommer:[ROT,WEISS],herbst:[ORA,GELB],winter:[ROT,ROT]}[SEA],G=SEA==='herbst'?[4.2,.95,.35]:SEA==='winter'?[.5,.72,.6]:1;
+  if(ranke){// Rankgitter mit Sprossen, daran zwei Triebe je Seite, die sich oben treffen
+   for(const z of[-.16,.16]){for(const s of[-1,1])B.box(.07,2,.07,C.wh,s*.85,.1,z,0,1,.015);for(let i=0;i<14;i++){const a=PI*(i+.5)/14;B.boxC(.2,.07,.06,C.wh,-Math.cos(a)*.85,2.08+Math.sin(a)*.72,z,0,0,PI/2-a,1,.012)}}
+   for(const s of[-1,1])for(let i=0;i<6;i++)B.boxC(.035,.035,.36,C.wh,s*.85,.62+i*.27,0);for(let i=1;i<9;i++){const a=PI*i/9;B.boxC(.035,.035,.36,C.wh,-Math.cos(a)*.85,2.08+Math.sin(a)*.72,0,0,0,-a)}
+   for(const s of[-1,1]){B.cyl(.32,.25,.4,C.wd,s*.85,0,0,16,HOLZ);for(const y of[.08,.3])B.cyl(.27+y*.17,.265+y*.17,.035,C.dk,s*.85,y,0,16,.9);B.cyl(.29,.29,.03,C.so,s*.85,.375,0,14,.9);
+    for(const z of[.17,-.17]){const P=[];for(let i=0;i<5;i++)P.push([s*(.85+.05*Math.sin(i*2.1+z*9)),.38+i*.42,z]);for(let i=1;i<=5;i++){const a=PI*i*.105;P.push([s*Math.cos(a)*.87,2.08+Math.sin(a)*.74,z])}ranke(B,P,3.4,s>0?4:9,1,{f:F,laub:G===1?null:G,viel:SEA==='winter'?4:3.4})}}
+   return}
   for(const s of[-1,1]){B.box(.12,2,.12,C.wh,s*.85,0,0,0,1,.02);B.cyl(.32,.26,.42,C.wd,s*.85,0,0,14,HOLZ);for(let i=0;i<7;i++)B.blob(.13,C.lf,s*.85+Math.sin(i*2.2)*.09,.5+i*.23,.06+Math.cos(i*3)*.06,1,1,1,G,.12,i,1)}
   for(let i=0;i<=16;i++){const a=PI*i/16,x=-Math.cos(a)*.85,y=2+Math.sin(a)*.72;B.boxC(.2,.1,.12,C.wh,x,y,0,0,0,PI/2-a,1,.02);B.blob(.14,C.lf,x,y+.04,.03,1.1,1,1,G,.12,i,1)}
   for(let i=0;i<34;i++){const u=i/33,links=u<.27,re=u>.73,a=PI*(u-.27)/.46,x=links?-.85:re?.85:-Math.cos(a)*.85,y=links?.5+u/.27*1.5:re?2-(u-.73)/.27*1.5:2+Math.sin(a)*.72;B.orb(SEA==='winter'?.045:.066,C.wh,x+Math.sin(i*5)*.1,y+Math.cos(i*7)*.07,.15,1,1,.7,F[i%3?0:1],8)}},
