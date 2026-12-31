@@ -335,7 +335,7 @@ const STORY=(()=>{
     J('Zelt bestellt, Fässer bestellt, Fritteuse steht diesmal draußen. Ich lern ja dazu.','lacht'),
     A('Fehlt nur noch, dat der Bürgermeister dat Fest ausruft. Sobald du so weit bist, Schätzken.')],
     task:{text:'Erreiche Level 15 – dann beginnt das Schützenfest',goal:{unlocked:'schuetzenfest'}}},
-   suggest:{lv:14,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
+   suggest:{lv:12,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
 
  // ---------- Neuer Nachbar: Werner (Aufbau wie DATA.npcs) ----------
  // plan: [Stunde ab, Ort, Tätigkeit, Text]. Ort 'tuer_<id>' mit 'weg' = im eigenen Haus; anderer Ort mit 'weg' = dort im Gebäude.

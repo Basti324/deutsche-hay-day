@@ -1207,11 +1207,10 @@ const UI=(()=>{
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
  ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.weg){closeWin();WEGE.beginn(it.weg);return}if(it.vieh||it.zeug){const r=G(it.zeug?'buyZeug':'buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
- const LVPLAN=[[1,'Felder bestellen, Kotten, Scheune und Auftragsbrett reparieren'],[2,'Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
  WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
   return{title:'Aufgaben',sub:'Mit jedem Level kommt Neues dazu',icon:ic('i-buch'),cls:'mid',
    body:(d.task.text?`<div class="st-cur"><small>Jetzt dran</small><b>${esc(d.task.text)}</b>${d.pr!=null?`<span class="bar"><i style="width:${(d.pr*100).toFixed(0)}%"></i></span>`:''}${d.task.spaeter?'<button type="button" class="btn s ghost st-spaeter" data-a="spaeter">Später</button>':''}</div>`:'')+(d.raw&&d.raw.neben?`<div class="st-cur neben"><small>Nebenbei</small><b>${esc(d.raw.neben.text)}</b></div>`:'')+
-    `<ol class="chaps">${(DATA.plan||LVPLAN).map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
+    `<ol class="chaps">${(DATA.plan||[]).map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
  ACT.spaeter=()=>{act(()=>G('spaeter'));closeWin()};
  // --- Säen (wenn GAME nur eine Aktion mit Sortenwahl liefert) ---
  WINS.seeds=a=>{const id=a&&a.id,c=G('card',id)||{},acts=(c.actions||[]).filter(x=>/^saeen:/.test(x.key));

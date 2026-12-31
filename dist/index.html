@@ -2178,12 +2178,12 @@ const DATA=(()=>{
 
  // ---------- Aufträge ----------
  // Gewichte je Familie (Nachbar-id) und Mengen je Ware [min,max]
- const orderWants={heinz:{kartoffel:3,weizen:2,holz:2,milch:2,brot:2,moehre:1,fisch:1,speck:2},
-  aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,brot:1,kirschen:2},
-  jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,milch:1,speck:2,trueffel:1},
-  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:2,ei:1,kirschen:2,weizen:1}};
+ const orderWants={heinz:{kartoffel:3,weizen:2,holz:2,milch:2,brot:2,moehre:1,fisch:1,speck:2,bratkartoffeln:2},
+  aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,brot:1,kirschen:2,butterkuchen:2},
+  jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,milch:1,speck:2,trueffel:1,bratkartoffeln:3},
+  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:2,ei:1,kirschen:2,weizen:1,butterkuchen:2}};
  const orderQty={weizen:[3,6],moehre:[2,5],kartoffel:[2,5],gruenkohl:[2,4],ei:[2,5],milch:[1,3],apfel:[2,5],haselnuss:[2,4],pilze:[2,4],holz:[2,5],
-  brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5]};
+  brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5],butterkuchen:[1,1],bratkartoffeln:[1,1]};
  const orderFirst=[{from:'heinz',items:{weizen:4}},{from:'marlies',items:{moehre:3}},{from:'aenne',items:{weizen:3}},{from:'jupp',items:{moehre:2,weizen:2}}];
  /* AUFTRÄGE (seit 24.12.2026 in allen Versionen): drei Größen, keine Ware hängt doppelt am Brett.
    Goldener Zettel: höchstens einer am Brett. Die Chance fängt bei „chance“ an und steigt mit jeder Lieferung um „plus“, nach „spaet“ Lieferungen kommt er sicher.
@@ -2192,6 +2192,7 @@ const DATA=(()=>{
  const auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
   gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,schatz:[{zeug:'axt',n:1,lv:1,w:3},{zeug:'spitzhacke',n:1,lv:4,w:4},{zeug:'saege',n:1,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},
    {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2}]},
+  winter:{ab:6,back:1.9},   // Winteraufträge sind schwerer: ab diesem Level mindestens zwei Waren, und Gebackenes oder Gekochtes wird öfter verlangt (Bastian: „ganz wichtig“)
   backArten:(art,lv)=>art==='gross'?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
   zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
@@ -2382,7 +2383,7 @@ const ZAHLEN=D=>{
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag']};
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Futtermühle, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Futtermühle, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[16,'Kürbis'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
@@ -2470,7 +2471,7 @@ const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.ke
  L('apfel',{lv:6,max:[[6,1],[9,2],[12,3],[16,4]]});L('hasel',{lv:14,max:[[14,1],[16,2],[18,3]]});L('kirsche',{lv:16,max:[[16,1],[18,2],[20,3]]});
  Object.assign(D.repair.stand,{lv:6});Object.assign(D.repair.angel,{lv:11,taler:320,items:{holz:14,stein:4},time:300,xp:34});Object.assign(D.repair.bruecke,{lv:15,taler:900,items:{holz:28,stein:12},time:900,xp:60});if(D.repair.ladestelle)D.repair.ladestelle.lv=14;
  up('kuehe',[8,11,14,18]);up('schweine',[11,14,17,21]);up('angel',[12,14,16,19]);up('stand',[7,9,12,16]);up('ofen',[7,9,15,18]);up('futtermuehle',[7,10,20,22]);
- if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten und Struwen, +1 Stück je Backgang';
+ if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten, ab Level 17 auch Struwen, +1 Stück je Backgang';
  for(const[k,lv,st]of[['brot',4,1],['butterkuchen',7,2],['apfelkuchen',9,3],['stuten',15,4]])if(D.recipes[k])Object.assign(D.recipes[k],{lv,st});
  // Nicht ausgewählt, also erst mal nicht im Spiel. Was in alten Spielständen noch im Ofen oder in der Scheune liegt, bleibt
  const WEG=['marmelade','raeucherfisch','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel','pumpernickel','griesskuchen','bratforelle','schrot'];
@@ -2820,7 +2821,7 @@ const STORY=(()=>{
     J('Zelt bestellt, Fässer bestellt, Fritteuse steht diesmal draußen. Ich lern ja dazu.','lacht'),
     A('Fehlt nur noch, dat der Bürgermeister dat Fest ausruft. Sobald du so weit bist, Schätzken.')],
     task:{text:'Erreiche Level 15 – dann beginnt das Schützenfest',goal:{unlocked:'schuetzenfest'}}},
-   suggest:{lv:14,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
+   suggest:{lv:12,taler:1500,items:{holz:40,brot:10,speck:10},time:1200}}};
 
  // ---------- Neuer Nachbar: Werner (Aufbau wie DATA.npcs) ----------
  // plan: [Stunde ab, Ort, Tätigkeit, Text]. Ort 'tuer_<id>' mit 'weg' = im eigenen Haus; anderer Ort mit 'weg' = dort im Gebäude.
@@ -16695,8 +16696,8 @@ const HOFK=(()=>{
   W('gruenkohlspeck','Grünkohl mit Speck','Teller Grünkohl mit Speck','Teller Grünkohl mit Speck',[54,70],10,'der','Hofküche');W('bratforelle','Bratforelle','Bratforelle','Bratforellen',[48,62],9,'die','Hofküche');W('pilzpfanne','Pilzpfanne','Portion Pilzpfanne','Portionen Pilzpfanne',[56,74],11,'die','Hofküche');W('kuerbissuppe','Kürbissuppe','Teller Kürbissuppe','Teller Kürbissuppe',[66,86],13,'die','Hofküche');
   W('butter','Butter','Stück Butter','Stück Butter',[34,44],6,'die','Hofmolkerei');W('sahne','Sahne','Krug Sahne','Krüge Sahne',[40,52],7,'die','Hofmolkerei');W('quark','Quark','Schüssel Quark','Schüsseln Quark',[46,60],8,'der','Hofmolkerei');W('kaese','Käse','Laib Käse','Laibe Käse',[128,164],14,'der','Hofmolkerei');
   const T=(k,name,verb,done,sub,up)=>{D.types[k]={act:['hkochen:<sorte>','hteller'],kind:'muehle',name,verb,done,anim:'tun',sec:6,mul:[1,.9,.8],add:[0,0,0],ripe:name+': fertig',sub,up};D.icons[k]='s-'+k;D.standOff[k]=.7};
-  T('hofkueche','Hofküche','kochen','gekocht','Hier wird gekocht und gebraten, draußen am Feuer.',[{lv:14,n:0,taler:1400,items:{holz:16,stein:18},eff:'Gemauerter Herd mit Vordach. Neu: Reibekuchen und Bratkartoffeln, schneller',zeit:1800},{lv:17,n:0,taler:4800,items:{holz:28,stein:30},eff:'Dazu eine Bratstelle. Immer zwei Portionen auf einmal, neu: Kürbissuppe und Bauernfrühstück',zeit:7200}]);
-  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Käse und Quark.',[{lv:10,n:0,taler:1500,items:{holz:18,stein:14},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne, 2 Stück Butter auf einmal',zeit:3000},{lv:14,n:0,taler:5200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse und Quark, am schnellsten',zeit:9000}]);
+  T('hofkueche','Hofküche','kochen','gekocht','Hier wird gekocht und gebraten, draußen am Feuer.',[{lv:14,n:0,taler:1400,items:{holz:16,stein:18},eff:'Gemauerter Herd mit Vordach. Neu: Reibekuchen und Bratkartoffeln, schneller',zeit:1800},{lv:17,n:0,taler:4800,items:{holz:28,stein:30},eff:'Dazu eine Bratstelle. Immer zwei Portionen auf einmal, neu: Kürbissuppe, ab Level 19 auch Bauernfrühstück',zeit:7200}]);
+  T('molkerei','Hofmolkerei','Milch verarbeiten','Milch verarbeitet','Aus Milch wird Butter, später auch Sahne, Käse und Quark.',[{lv:10,n:0,taler:1500,items:{holz:18,stein:14},eff:'Umgang mit Dach und ein Bottich. Neu: Sahne, 2 Stück Butter auf einmal',zeit:3000},{lv:14,n:0,taler:5200,items:{holz:34,stein:32},eff:'Laterne auf dem Dach. Neu: Käse, ab Level 16 auch Quark, am schnellsten',zeit:9000}]);
   D.foot.hofkueche=[7,5.8,HOCH.hofkueche[1]];D.foot.molkerei=[7.4,6.8,HOCH.molkerei[1]];
   const G=D.shop.find(q=>q.items.some(i=>i.key==='ofen'));if(G)G.items.push({key:'hofkueche',type:'hofkueche',name:'Hofküche',price:420,step:0,lv:13,time:480,max:[[13,1]],xp:24,desc:'Kochen und braten am offenen Feuer: Grünkohl, Pilzpfanne und mit jeder Stufe mehr.'},{key:'molkerei',type:'molkerei',name:'Hofmolkerei',price:380,step:0,lv:8,time:420,max:[[8,1]],xp:20,desc:'Ein achteckiges Milchhaus. Hier stampfst du Butter, später gibt es auch Sahne, Käse und Quark.'});WERK.daten(D,T);
   const B={jupp:{gruenkohlspeck:3,pilzpfanne:2,kaese:2,bratkartoffeln:3,pickert:3,fruehstueck:2},heinz:{gruenkohlspeck:2,pilzpfanne:1,kaese:1,bratkartoffeln:1,pickert:2,fruehstueck:3},alfons:{fruehstueck:1,kuerbissuppe:1,kaese:3,gruenkohlspeck:1},marlies:{pilzpfanne:2,kuerbissuppe:2,quark:2,sahne:2,butter:1},aenne:{kuerbissuppe:1,butter:3,quark:2,sahne:2}};for(const n in B)if(D.orderWants[n])Object.assign(D.orderWants[n],B[n]);for(const k in REZ)if(!REZ[k].weg)D.orderQty[k]=[1,1];
@@ -19349,7 +19350,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   for(const o of OBJS){const R=REP(o);if(R&&R.lv===lv)add('rep',title(o),{typ:o.type,ruine:o.state==='ruine'})}
   for(const k in SHOP){const it=SHOP[k];if(it.lv===lv)add('laden',it.name,{key:k,typ:it.type});else if(lv>it.lv&&maxRoh(it,lv)>maxRoh(it,lv-1))add('mehr',it.name,{key:k,typ:it.type,n:maxRoh(it,lv)})}
   if(lv>1)for(const k in DATA.crops)if(DATA.crops[k].lv===lv)add('saat',I(k).name,{typ:'feld',crop:k,item:k});
-  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv&&!DATA.recipes[k].hk&&!(DATA.recipes[k].st>1))add('rezept',DATA.recipes[k].name,{item:DATA.recipes[k].item});if(DATA.types.hofkueche)for(const k in HOFK.REZ){const r=HOFK.REZ[k];if(r.lv===lv&&!r.weg&&r.st===1)add('rezept',r.name,{item:r.item})}
+  for(const k in DATA.recipes)if(DATA.recipes[k].lv===lv&&!DATA.recipes[k].hk)add('rezept',DATA.recipes[k].name+(DATA.recipes[k].st>1?` (${DATA.types.ofen.name} Stufe ${DATA.recipes[k].st})`:''),{item:DATA.recipes[k].item});if(DATA.types.hofkueche)for(const k in HOFK.REZ){const r=HOFK.REZ[k];if(r.lv===lv&&!r.weg)add('rezept',r.name+(r.st>1?` (${(DATA.types[r.haus]||{name:'Ausbau'}).name} Stufe ${r.st})`:''),{item:r.item})}
   for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv&&!kottenFuer({type:k},i+2))add('stufe',T.name+' ★'+(i+2),{typ:k,titel:T.name,n:i+2,eff:u.eff})})}
   for(const x of(DATA.levelExtra[lv]||[]))add('extra',x);
   return L}
@@ -19773,9 +19774,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
     So lohnt sich ein Vorrat, und kein Zettel hängt fest, weil gerade nichts davon wächst */
  const gebackt=k=>!!DATA.recipes[k]||!!HOFK.sorte(k),frucht=k=>!!DATA.crops[k];
  function neuAuftrag(slot,fams){const A=DATA.auftrag,da=S.orders.filter((r,i)=>r&&r.from&&i!==slot),hat=new Set(da.flatMap(r=>Object.keys(r.items))),leicht=da.some(r=>Object.keys(r.items).every(k=>frucht(k)||have(k)>=r.items[k]));
-  const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':S.lv<3||q<.35?'klein':S.lv<6||q<.78?'normal':'gross';
-  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?1.1:FISCHEREI.an()&&fischArt(k)&&!da.some(r=>Object.keys(r.items).some(fischArt))?2.6:1.3)*(hat.has(k)?.15:1);
-   for(const k in w)if(!w[k])delete w[k];if(!Object.keys(w).length)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
+  const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,wi=A.winter&&S.lv>=A.winter.ab&&CORE.time().season==='winter',gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':(S.lv<3||q<.35)&&!wi?'klein':S.lv<6||q<.78?'normal':'gross';
+  for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?wi?A.winter.back:1.1:FISCHEREI.an()&&fischArt(k)&&!da.some(r=>Object.keys(r.items).some(fischArt))?2.6:1.3)*(hat.has(k)?.15:1);
+   for(const k in w)if(!w[k])delete w[k];if(!Object.keys(w).length||wi&&streng&&Object.keys(w).length<2)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
    while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?DATA.einzeln&&DATA.einzeln[k]?1:rnd(1,A.back(S.lv)):m[1]===1?1:Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
    const r=makeOrder(S,slot,f,items),fa=(n<A[art].waren&&!gold?1:A[art].f)*(Object.keys(items).some(FISCHEREI.seltenAuf)?1.4:1);r.coins=Math.round(r.coins*fa*(gold?A.gold.f:1)*(Object.keys(items).some(k=>frucht(k)&&!wannOk(k,now()))?1.25:1));r.xp=Math.round(r.xp*fa*(gold?1.5:1));if(gold){S.gz=0;r.gold=1;{const G0=go.schatz.filter(g=>S.lv>=g.lv&&(g.zeug?S.wild||ADMIN:!(S.wild||ADMIN)));let q=Math.random()*G0.reduce((a,g)=>a+g.w,0);const g=G0.find(g=>(q-=g.w)<0)||G0[0];r.zeug=g.zeug||g.ware;r.zeugN=g.n;return r}}if(!S.wild)return r;
    const Z=Object.keys(DATA.zeug).filter(z=>zeugKennt(z)&&zeugN(z)<DATA.wild.zeugVoll);if(Z.length&&Math.random()<A.zeug+(f==='heinz'?.15:0))r.zeug=Z.sort((a,b)=>zeugN(a)-zeugN(b))[0];return r}
@@ -22110,11 +22111,10 @@ const UI=(()=>{
  ACT.cat=d=>{WN.st.cat=d.c;renderWin(true)};
  ACT.shopbuy=d=>{const it=shopItem(d.k);if(!it)return;const s=shopState(it,hud());if(!s.can){toast(s.why||'Das geht gerade nicht.');return}if(it.weg){closeWin();WEGE.beginn(it.weg);return}if(it.vieh||it.zeug){const r=G(it.zeug?'buyZeug':'buyTier',it.key)||{};if(r.ok===false)toast(r.msg||'Das geht gerade nicht.');renderWin(false);return}startBuy(it)};
  // --- Geschichte: Kapitel-Übersicht ---
- const LVPLAN=[[1,'Felder bestellen, Kotten, Scheune und Auftragsbrett reparieren'],[2,'Shop'],[3,'Das Dorf, die Brücke und der Angelsteg'],[4,'Backhaus'],[5,'Dorfprojekt: Bäckerei Hölscher'],[7,'Hofstand an der Straße'],[8,'Dorfprojekt: Gasthaus „Zur Linde“'],[10,'Bürgermeisterwahl'],[12,'Große Pläne im Rathaus'],[15,'Schützenfest']];
  WINS.story=()=>{const d=storyData()||{ch:{},task:{}},lv=+((G('hud')||{}).level||(G('hud')||{}).lv||1);
   return{title:'Aufgaben',sub:'Mit jedem Level kommt Neues dazu',icon:ic('i-buch'),cls:'mid',
    body:(d.task.text?`<div class="st-cur"><small>Jetzt dran</small><b>${esc(d.task.text)}</b>${d.pr!=null?`<span class="bar"><i style="width:${(d.pr*100).toFixed(0)}%"></i></span>`:''}${d.task.spaeter?'<button type="button" class="btn s ghost st-spaeter" data-a="spaeter">Später</button>':''}</div>`:'')+(d.raw&&d.raw.neben?`<div class="st-cur neben"><small>Nebenbei</small><b>${esc(d.raw.neben.text)}</b></div>`:'')+
-    `<ol class="chaps">${(DATA.plan||LVPLAN).map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
+    `<ol class="chaps">${(DATA.plan||[]).map(([n,t])=>{const st=lv>=n?'done':'next';return`<li class="${st}"><span class="cn">${st==='done'?ic('i-haken'):n}</span><div><b>Level ${n}</b><small>${esc(t)}</small></div></li>`}).join('')}</ol>`}};
  ACT.spaeter=()=>{act(()=>G('spaeter'));closeWin()};
  // --- Säen (wenn GAME nur eine Aktion mit Sortenwahl liefert) ---
  WINS.seeds=a=>{const id=a&&a.id,c=G('card',id)||{},acts=(c.actions||[]).filter(x=>/^saeen:/.test(x.key));

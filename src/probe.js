@@ -85,7 +85,7 @@ const ZAHLEN=D=>{
  D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag']};
- D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Futtermühle, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
+ D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Futtermühle, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[16,'Kürbis'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
 
  // ---------- Aufträge (Größen und goldener Zettel: data.js) ----------
  D.orderMinLv={pilze:3,brombeeren:2,holz:8,fisch:3,trueffel:20};
@@ -173,7 +173,7 @@ const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.ke
  L('apfel',{lv:6,max:[[6,1],[9,2],[12,3],[16,4]]});L('hasel',{lv:14,max:[[14,1],[16,2],[18,3]]});L('kirsche',{lv:16,max:[[16,1],[18,2],[20,3]]});
  Object.assign(D.repair.stand,{lv:6});Object.assign(D.repair.angel,{lv:11,taler:320,items:{holz:14,stein:4},time:300,xp:34});Object.assign(D.repair.bruecke,{lv:15,taler:900,items:{holz:28,stein:12},time:900,xp:60});if(D.repair.ladestelle)D.repair.ladestelle.lv=14;
  up('kuehe',[8,11,14,18]);up('schweine',[11,14,17,21]);up('angel',[12,14,16,19]);up('stand',[7,9,12,16]);up('ofen',[7,9,15,18]);up('futtermuehle',[7,10,20,22]);
- if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten und Struwen, +1 Stück je Backgang';
+ if(D.types.ofen.up[2])D.types.ofen.up[2].eff='Neu: Nuss-Stuten, ab Level 17 auch Struwen, +1 Stück je Backgang';
  for(const[k,lv,st]of[['brot',4,1],['butterkuchen',7,2],['apfelkuchen',9,3],['stuten',15,4]])if(D.recipes[k])Object.assign(D.recipes[k],{lv,st});
  // Nicht ausgewählt, also erst mal nicht im Spiel. Was in alten Spielständen noch im Ofen oder in der Scheune liegt, bleibt
  const WEG=['marmelade','raeucherfisch','rotegruetze','apfelmus','brotzeit','kaffeetafel','festtafel','pumpernickel','griesskuchen','bratforelle','schrot'];

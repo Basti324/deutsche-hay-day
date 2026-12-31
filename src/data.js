@@ -286,12 +286,12 @@ const DATA=(()=>{
 
  // ---------- Aufträge ----------
  // Gewichte je Familie (Nachbar-id) und Mengen je Ware [min,max]
- const orderWants={heinz:{kartoffel:3,weizen:2,holz:2,milch:2,brot:2,moehre:1,fisch:1,speck:2},
-  aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,brot:1,kirschen:2},
-  jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,milch:1,speck:2,trueffel:1},
-  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:2,ei:1,kirschen:2,weizen:1}};
+ const orderWants={heinz:{kartoffel:3,weizen:2,holz:2,milch:2,brot:2,moehre:1,fisch:1,speck:2,bratkartoffeln:2},
+  aenne:{weizen:3,ei:3,milch:2,apfel:2,haselnuss:1,brombeeren:1,brot:1,kirschen:2,butterkuchen:2},
+  jupp:{kartoffel:2,gruenkohl:3,pilze:2,fisch:2,brot:1,moehre:2,weizen:1,milch:1,speck:2,trueffel:1,bratkartoffeln:3},
+  marlies:{apfel:2,moehre:2,brombeeren:2,haselnuss:2,apfelkuchen:2,ei:1,kirschen:2,weizen:1,butterkuchen:2}};
  const orderQty={weizen:[3,6],moehre:[2,5],kartoffel:[2,5],gruenkohl:[2,4],ei:[2,5],milch:[1,3],apfel:[2,5],haselnuss:[2,4],pilze:[2,4],holz:[2,5],
-  brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5]};
+  brombeeren:[2,5],fisch:[1,2],brot:[1,2],apfelkuchen:[1,1],speck:[1,3],trueffel:[1,1],kirschen:[2,5],butterkuchen:[1,1],bratkartoffeln:[1,1]};
  const orderFirst=[{from:'heinz',items:{weizen:4}},{from:'marlies',items:{moehre:3}},{from:'aenne',items:{weizen:3}},{from:'jupp',items:{moehre:2,weizen:2}}];
  /* AUFTRÄGE (seit 24.12.2026 in allen Versionen): drei Größen, keine Ware hängt doppelt am Brett.
    Goldener Zettel: höchstens einer am Brett. Die Chance fängt bei „chance“ an und steigt mit jeder Lieferung um „plus“, nach „spaet“ Lieferungen kommt er sicher.
@@ -300,6 +300,7 @@ const DATA=(()=>{
  const auftrag={klein:{waren:1,f:1},normal:{waren:2,f:1.1},gross:{waren:3,f:1.3},
   gold:{ab:4,chance:.05,plus:.04,spaet:8,weg:.25,f:1.7,schatz:[{zeug:'axt',n:1,lv:1,w:3},{zeug:'spitzhacke',n:1,lv:4,w:4},{zeug:'saege',n:1,lv:3,w:4},{zeug:'schaufel',n:1,lv:6,w:3},
    {ware:'holz',n:8,lv:1,w:2},{ware:'stein',n:6,lv:1,w:2}]},
+  winter:{ab:6,back:1.9},   // Winteraufträge sind schwerer: ab diesem Level mindestens zwei Waren, und Gebackenes oder Gekochtes wird öfter verlangt (Bastian: „ganz wichtig“)
   backArten:(art,lv)=>art==='gross'?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
   zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
