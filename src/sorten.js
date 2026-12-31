@@ -7,7 +7,7 @@
    Wann etwas eingeht, steht in game.js (S.obj[id].we = Zeitpunkt, .welk = so weit war die Pflanze). */
 const SORTEN=(()=>{
  const PI=Math.PI,TAU=PI*2,GA=2.39996,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,t)=>{t=cl((t-a)/(b-a),0,1);return t*t*(3-2*t)},zf=i=>(i*.618)%1;
- const NEU=['zwiebel','erdbeere','kuerbis'];
+ const NEU=['zwiebel','erdbeere','kuerbis'];   // Porree: porree.js
  const WANN={mais:['fruehling','sommer','herbst'],kartoffel:['fruehling','sommer','herbst'],gruenkohl:['herbst','winter'],zwiebel:['fruehling','sommer','herbst'],erdbeere:['fruehling','sommer'],kuerbis:['herbst']};
  const JZ=['fruehling','sommer','herbst','winter'],NAME={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'};
  const wort=w=>!w?'Das ganze Jahr':w.length===1?'Nur im '+NAME[w[0]]:w.length===2?NAME[w[0]]+' und '+NAME[w[1]]:NAME[w[0]]+' bis '+NAME[w[w.length-1]];
@@ -44,7 +44,7 @@ const SORTEN=(()=>{
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,c=a+n+1;I.push(a,a+1,c,c,a+1,c+1)}
   let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();b.g(g,C.wh,x,y,z,0,0,0,1,1,1,t);const c=b.list[b.list.length-1].attributes.color.array;for(let i=0;i<I.length;i++)for(let k=0;k<3;k++)c[i*3+k]*=H[I[i]];
   if(!ohneStiel){K.ast(b,[[x,y+r*.5,z],[x+r*.04,y+r*.78,z],[x+r*.2,y+r*1.0,z+r*.06]],r*.13,r*.085,C.wh,[.36,.44,.13],7);b.cylC(r*.1,r*.1,.012,C.wh,x+r*.205,y+r*1.0,z+r*.062,0,0,-.8,8,[.75,.78,.45])}}
- function geo(kit,k,st){K=kit;const C=K.C,B=new K.Bd(),reif=st===2,L=[],soil=[.98,.96,.94];
+ function geo(kit,k,st){K=kit;if(k==='porree')return PORREE.geo(kit,st);const C=K.C,B=new K.Bd(),reif=st===2,L=[],soil=[.98,.96,.94];
   if(k==='zwiebel'){B.orb(.3,C.so,0,-.05,0,1.2,.44,1.1,soil,12);
    /* Drei dicht beieinander: zwei goldene, eine rote. Die Knollen schieben sich aus der Erde, reif liegt das Laub gelb zur Seite.
       In der zweiten Stufe trägt eine die weiße Blütenkugel */
@@ -83,7 +83,7 @@ const SORTEN=(()=>{
   {const c=b.list[b.list.length-1].attributes.color.array,p=b.list[b.list.length-1].attributes.position;for(let q=0;q<p.count;q++){const h=cl((p.getY(q)-y)/r,-1,1),f=rot<1?0:sst(.35,.95,h);c[q*3]*=.9+.12*h;c[q*3+1]=mix(c[q*3+1],.3,f*.5);c[q*3+2]=mix(c[q*3+2],.12,f*.5)}}
   const ns=klein?7:14;if(r>.04)for(let q=0;q<ns;q++){const a=q*GA,v=.5-1.4*(q/ns),rr=r*(v>.05?.94:mix(.94,.36,(.05-v)/1.0));b.orb(r*.062,C.wh,x+Math.cos(a)*rr,y+v*r,z+Math.sin(a)*rr,1,1.5,1,[1.2,.9,.3],4)}
   for(let q=0;q<6;q++){const a=q*1.0472+i;b.g(new THREE.ConeGeometry(r*.25,r*.85,klein?3:4,1,true),C.wh,x+Math.cos(a)*r*.42,y+r*.86,z+Math.sin(a)*r*.42,Math.sin(a)*1.3,0,-Math.cos(a)*1.3,1,1,.45,[.24,.56,.12])}}
- const platz=(k,rnd)=>{if(k!=='kuerbis')return null;const a=[];for(const x of[-1.35,0,1.35])for(const z of[-.98,.98])a.push([x+(rnd()-.5)*.12,z+(rnd()-.5)*.14,rnd()*6.28,.94+rnd()*.14]);return a};
+ const platz=(k,rnd)=>{if(k==='porree')return PORREE.platz(rnd);if(k!=='kuerbis')return null;const a=[];for(const x of[-1.35,0,1.35])for(const z of[-.98,.98])a.push([x+(rnd()-.5)*.12,z+(rnd()-.5)*.14,rnd()*6.28,.94+rnd()*.14]);return a};
 
  /* ---------- VERWELKT ----------
     Farbe: strohiges Braun, Helligkeit bleibt. Form: in sich zusammengesunken, zur Seite geneigt, Spitzen hängen */

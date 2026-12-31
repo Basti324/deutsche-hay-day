@@ -166,7 +166,7 @@ const PROBE=D=>{
    (hofkueche.js, werkhaus.js, muehle.js, teich.js, rast.js, rezept.js). Hier steht, was auch das normale Spiel kennt und dort anders bleibt. Wird als Letztes angewandt */
 const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.key]=i;const L=(k,o)=>it[k]&&Object.assign(it[k],o),up=(k,A)=>{const U=(D.types[k]||{}).up;if(U)A.forEach((lv,i)=>{if(U[i])U[i].lv=lv})};
  // Felder: Mais, Möhren, Grünkohl, Kartoffeln, Zwiebeln, Kürbis, Erdbeeren. Kartoffeln kommen zusammen mit den Schweinen, die brauchen sie im Futter
- for(const[k,lv]of[['mais',3],['moehre',5],['gruenkohl',9],['kartoffel',10],['zwiebel',13],['kuerbis',16],['erdbeere',18]])if(D.crops[k])D.crops[k].lv=lv;
+ for(const[k,lv]of[['mais',3],['moehre',5],['gruenkohl',9],['kartoffel',10],['zwiebel',13],['kuerbis',16],['erdbeere',18],['porree',20]])if(D.crops[k])D.crops[k].lv=lv;
  Object.assign(D.crops.gruenkohl,{grow:300,xp:5});Object.assign(D.crops.kartoffel,{grow:330,xp:6});D.items.gruenkohl.price=[6,9];D.items.kartoffel.price=[7,10];
  {const a={...D.crops};for(const k in D.crops)delete D.crops[k];for(const k of Object.keys(a).sort((x,y)=>a[x].lv-a[y].lv))D.crops[k]=a[k]}
  L('futtermuehle',{lv:2,max:[[2,1]]});L('kuehe',{lv:7,max:[[7,1],[13,2]]});L('t_kuh',{lv:7});L('schweine',{lv:10,max:[[10,1],[15,2]]});L('t_schwein',{lv:10});
