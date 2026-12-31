@@ -299,7 +299,7 @@ vec3 mud=mix(vec3(.50,.47,.47),vec3(.70,.74,.84),smoothstep(.2,.65,n3*.6+n2*.4+g
 col=mix(col,mud,uSnow*pth*.92);
 float cov=uSnow*(1.-pth*.9)*(1.-road*.9)*(1.-slope*.92)*(1.-dirt*.35)*(1.-.2*mk.b);
 snowC*=1.-.07*zeile*fern;snowC*=1.+(vn2(q*vec2(.8,2.1)+n2*2.)-.5)*.1+gn*((vn2(q*8.)-.5)*.07+gf*step(.99,fract(sin(dot(mod(floor(q*30.),211.),vec2(12.9898,78.233)))*43758.5453))*smoothstep(.5,.15,length(fract(q*30.)-.5))*.55);
-col=mix(col,snowC,clamp(cov,0.,1.));
+${UFER.SCHNEE}col=mix(col,snowC,clamp(cov,0.,1.));
 col*=1.-uWet*.16*(1.-cov);
 col*=1.-mk.b*.5;
 if(uClA>0.)for(int i=0;i<3;i++){float cd=length((q-uCl[i].xy)/uCl[i].zw)+(n1-.5)*.7+(n2-.5)*.2;col*=1.-uClA*smoothstep(1.,.25,cd);}
@@ -1556,13 +1556,13 @@ diffuseColor.rgb*=col;`);
   for(let i=0;i<o.n;i++){const az=i*6.283/o.n+sd*.9+(rnd()-.5)*.5,up=o.up+(rnd()-.5)*.16,h=Math.sqrt(1-up*up);grow([Math.cos(az)*.06,o.h0,Math.sin(az)*.06],[Math.cos(az)*h,up,Math.sin(az)*h],o.l*(.9+rnd()*.2),o.r,0)}
   grow([0,o.h0,0],[.08,.99,.05],o.l*.75,o.r*.9,1);return cl}
  // Laubbüschel: unten und innen dunkler, oben heller, jedes etwas anders getönt
- function laub(K,cl,sd,tints,sy=.8){let y0=1e9,y1=-1e9;for(const c of cl){y0=Math.min(y0,c[2]);y1=Math.max(y1,c[2])}
-  cl.forEach(([r,x,y,z],i)=>{const k=.74+(y-y0)/(y1-y0+.01)*.36,t=tints[i%tints.length];K.blob(r,C.lf,x,y,z,1.08,sy,1.08,t.map(v=>v*k),.17,i*3+sd,2)})}
+ function laub(K,cl,sd,tints,sy=.8,o={}){let y0=1e9,y1=-1e9;for(const c of cl){y0=Math.min(y0,c[2]);y1=Math.max(y1,c[2])}
+  cl.forEach(([r,x,y,z],i)=>{const k=.74+(y-y0)/(y1-y0+.01)*.36,t=tints[i%tints.length];if(UFER.an()&&o.fein)polster(K,x,y,z,r*1.06,42,t.map(v=>v*k*1.12),i*3+sd+1,{sx:1.08,sy,sz:1.08,l:.25,w:.42,tief:1.7});else K.blob(r,C.lf,x,y,z,1.08,sy,1.08,t.map(v=>v*k),.17,i*3+sd,2)})}
  function haengen(cl,n){const pts=[];for(let i=0;i<n;i++){const[r,cx,cy,cz]=cl[(i*5+1)%cl.length],a=i*2.4+rnd()*.6,b=-.7+rnd()*1.05;pts.push([cx+Math.cos(a)*r*Math.cos(b)*1.02,cy+Math.sin(b)*r*.8,cz+Math.sin(a)*r*Math.cos(b)*1.02])}return pts}
  // APFELBAUM: kurzer knorriger Stamm, breit ausladende Äste, lockere Krone, Äpfel hängen unter dem Laub
  function bApfel(X,sd,own){if(!own&&obstVar('apfel',sd))return bObst(X,'apfel',sd,'apfel',[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]);const T=XT(X),K=XK(X),bk=[.98,.9,.84];seed(sd*3+1);T.cyl(.25,.44,.4,C.wd2,0,0,0,10,bk);T.cylC(.21,.26,.62,C.wd2,.03,.68,0,0,0,-.07,10,bk);T.cylC(.2,.215,.5,C.wd2,.02,1.2,.01,.04,0,.08,10,bk);for(let i=0;i<4;i++)T.boxC(.5,.16,.2,C.wd2,Math.cos(i*1.6+.4)*.36,.08,Math.sin(i*1.6+.4)*.36,0,-(i*1.6+.4),-.3,bk,.07);
   T.orb(.2,C.wd2,.2,.85,.12,1,.8,.8,bk,6);
-  const cl=astBaum(T,sd,{n:4,h0:1.38,up:.66,l:.86,r:.13,sp:.9,cr:.5,bk});laub(K,cl,sd,[[.84,1,.74],[.92,1.08,.78],[.78,.95,.7],[.88,1.02,.72]]);
+  const cl=astBaum(T,sd,{n:4,h0:1.38,up:.66,l:.86,r:.13,sp:.9,cr:.5,bk});laub(K,cl,sd,[[.84,1,.74],[.92,1.08,.78],[.78,.95,.7],[.88,1.02,.72]],.8,{fein:own});
   X.fx.fruit={kind:'apfel',pts:haengen(cl,24),ground:[[.8,.08,1.1],[-.6,.08,1.3],[1.3,.08,.2]]};X.h=4.4;xC(X,0,0,.55);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  const BUSCH_PTS=[[0.191,0.652,0.462],[0.677,0.883,-0.517],[0.026,0.141,-0.465],[0.843,0.672,0.173],[-0.376,0.636,0.753],[-0.431,0.573,-0.309],[-0.129,0.262,0.468],[-0.117,0.525,-0.74],[0.43,0.465,-0.432],[0.106,0.839,-0.49],[0.362,0.996,0.449],[-0.043,0.484,0.735],[-0.782,0.998,-0.007],[0.091,0.506,-0.439],[0.373,0.881,-0.145],[0.062,1.062,0.194],[-0.491,0.845,0.52],[-0.003,1.102,-0.436],[0.224,0.429,0.66],[0.62,0.758,0.233],[-0.172,0.294,-0.512],[0.406,0.592,0.344],[0.196,0.18,0.443]];
  function bHasel(X,sd){const T=XT(X),mo=obstVar('hasel',sd);if(mo){seed(sd+7);for(let i=0;i<9;i++){const a=i*.7+rnd()*.3,t=.18+rnd()*.22,l=1+rnd()*.35;T.cylC(.035,.06,l,C.wd2,Math.cos(a)*(.12+l*t*.5),l*.46,Math.sin(a)*(.12+l*t*.5),Math.sin(a)*t,0,-Math.cos(a)*t,5,[.95,.85,.75])}
@@ -1574,7 +1574,7 @@ diffuseColor.rgb*=col;`);
   X.fx.fruit={kind:'nuss',pts,ground:[]};if(SEA==='winter'){for(let i=0;i<22;i++){const a=i*2.4,l=.5+rnd()*.5,y=1+rnd()*1,r=.3+rnd()*.5;T.cylC(.012,.022,l,C.wd2,Math.cos(a)*r,y+l*.4,Math.sin(a)*r,Math.sin(a)*.6,0,-Math.cos(a)*.6,4,[1.05,.9,.8])}}X.h=3;xC(X,0,0,1.1);X.fx.ao.push({c:1,x:0,z:0,r:1.8,amt:.5})}
  // KIRSCHBAUM: rotbraune Ringelborke, runde Krone; Kirschen paarweise, im Frühling Blüten
  function bKirsche(X,sd,own){if(!own&&obstVar('kirsche',sd))return bObst(X,'kirsche',sd,'kirsche',[[.7,.06,1],[-.5,.06,1.2]]);const T=XT(X),K=XK(X),bk=[1.15,.72,.68];seed(sd*5+2);T.cyl(.19,.27,1.9,C.wd2,0,0,0,8,bk);for(let i=0;i<5;i++)T.cyl(.2+i*.0,.205,.04,C.dk,0,.3+i*.32,0,8,.6);
-  T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);const cr=astBaum(T,sd+4,{n:4,h0:1.85,up:.8,l:.85,r:.105,sp:.8,cr:.47,bk});laub(K,cr,sd+20,[[.74,.94,.72],[.82,1,.76],[.7,.9,.68]],.85);
+  T.cyl(.25,.42,.35,C.wd2,0,0,0,10,[1.1,.7,.66]);const cr=astBaum(T,sd+4,{n:4,h0:1.85,up:.8,l:.85,r:.105,sp:.8,cr:.47,bk});laub(K,cr,sd+20,[[.74,.94,.72],[.82,1,.76],[.7,.9,.68]],.85,{fein:own});
   const pts=haengen(cr,18);
   X.fx.fruit={kind:'kirsche',pts,ground:[[.7,.06,1],[-.5,.06,1.2]]};X.h=5;xC(X,0,0,.5);X.fx.ao.push({c:1,x:0,z:0,r:2.1,amt:.5})}
  // DEKO zum Kaufen
@@ -2938,6 +2938,7 @@ diffuseColor.rgb*=col;`);
    for(const p of T.eiche){if(p.al&&p.x>94){p.rv=rnd();if(p.z<40&&(p.x<99||p.x>102&&p.x<110))continue}/* an der Haltestelle aus dem Intro: schöne Bäume, und keiner direkt vor der Kamera oder am Bus */if(pk(p,'eiche'))continue;put(D.soft,G.eicheS,p,p.sy);putR(crS,G.eicheK,p,p.sy);putR(crW,G.eicheKW,p,p.sy)}
    for(const p of T.birke){if(pk(p,'birke'))continue;put(D.soft,G.birkeS,p);putR(crS,G.birkeK,p);putR(crW,G.birkeKW,p)}
    for(const p of T.weide){if(pk(p,'weide'))continue;put(D.soft,G.weideS,p);putR(crS,G.weideK,p)}
+   if(UFER.an())D.hedge.forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*4.7+p.z*8.3)*713.7)%1;if(h>.45)return;for(let k=0;k<3;k++){const w=h*60+k*2.1,r=(p.s||1)*1.15+.3,x=p.x+Math.cos(w)*r,z=p.z+Math.sin(w)*r;if(Math.abs(z-LAYOUT.road.z)<LAYOUT.road.w/2+.5||pathDist(a,x,z)<.5||!free(a,x,z,.15))continue;D.flowerPts.push({x,z})}});
    for(const p of D.hedge)if(!pk(p,'busch'))put(D.soft,G.hecke,p);
    for(const p of D.posts)put(D.base,G.post,{x:p.x,z:p.z,ry:p.ry,s:1},p.h);for(const p of D.pickets)put(D.base,G.picket,p);for(const[i,p]of(D.bachS||[]).entries())put(D.base,G.fels[(i*3+1)%5],{x:p.x,y:p.y,z:p.z,s:p.s,ry:i*2.1});D.stones.forEach((p,j)=>p.weg||hiTeil(put(D.base,(p.y<0?G.fels:G.felsG)[(j>=(D.stAb??1e9)?j+12:j)%5],{x:p.x,y:p.y,z:p.z,s:p.s*(p.y<0?.95:1.05),ry:(j>=(D.stAb??1e9)?j+12:j)*2.4}),p.nr));
    D.flowS={};{const wo=[];if(a==='wald'||a==='hof')for(const k of['fichte','kiefer','eiche'])T[k].forEach((p,i)=>{const h=Math.abs(Math.sin(p.x*9.7+p.z*4.1)*811.3)%1;if(h<(a==='wald'?.42:p.z<-30?.35:.05)){const x=p.x+Math.cos(h*40)*1.5,z=p.z+Math.sin(h*40)*1.5;if(pathDist(a,x,z)>.7&&free(a,x,z,.2))wo.push({x,z,s:.95+h*.7,ry:h*50})}});

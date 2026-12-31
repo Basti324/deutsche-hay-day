@@ -189,6 +189,14 @@ else{`;
   return b.geo()}
  // Loses Stroh: flacher Haufen, darüber einzelne Halme kreuz und quer
  function stroh(B,C,x,z,rx,rz,n,sd){B.blob(1,C.st,x,.0,z,rx*.86,.13,rz*.86,[.70,.54,.30],.16,sd,3);for(let i=0;i<n;i++){const a=i*2.4+sd,r=Math.sqrt((i+.5)/n)*(1+.14*H1(i)),y=.14*(1-r*r*.8)+.012,l=.2+.2*H1(i*3+sd),w=H1(i*7+sd)*6.28;B.boxC(l,.011,.015,C.st,x+Math.cos(a)*r*rx,Math.max(.018,y),z+Math.sin(a)*r*rz,.1*(H1(i)-.5),w,.34*(H1(i*5)-.5),[[1.02,.80,.46],[.86,.66,.36],[1.12,.92,.58]][i%3])}}
+ /* Schnee von nah: weiche Verwehungen mit Licht- und Schattenseite, feine Windrippen, dazu Fährten. Hasen und Rehe laufen je in lockeren Bögen, die Spur hört nirgends plötzlich auf */
+ const SCHNEE=`if(uNeu>.5&&uSnow>.01){vec2 w0=vec2(q.x*.8+q.y*.6,q.y*.8-q.x*.6);float d0=vn2(w0*vec2(.22,.55)+7.),d1=vn2(w0*vec2(.22,.55)+vec2(7.03,7.16)),e0=vn2(w0*vec2(1.1,3.6)),e1=vn2(w0*vec2(1.1,3.6)+vec2(.04,.3));snowC*=1.+clamp((d0-d1)*1.5,-.16,.10)+gn*clamp((e0-e1)*.22,-.05,.05)*smoothstep(.35,.7,d0);
+if(gn>.01){float sp=0.;
+{vec2 t=vec2(q.x*.88+q.y*.47,q.y*.88-q.x*.47);float r=floor(t.y/15.);t.y-=(r+.5)*15.+2.6*sin(t.x*.19+r*2.3)+.7*sin(t.x*.47+r);t.x+=r*.37;float c=floor(t.x/.95);t.x=(t.x/.95-c)*.95;t.y+=.10*(h21(vec2(c,r))-.5);t.y+=0.;
+sp=max(sp,smoothstep(1.,.62,length((t-vec2(.62,.075))/vec2(.105,.042))));sp=max(sp,smoothstep(1.,.62,length((t-vec2(.60,-.075))/vec2(.105,.042))));sp=max(sp,smoothstep(1.,.6,length((t-vec2(.36,.02))/vec2(.055,.036))));sp=max(sp,smoothstep(1.,.6,length((t-vec2(.20,-.02))/vec2(.055,.036))));}
+{vec2 t=vec2(q.y*.93-q.x*.37,q.x*.93+q.y*.37);float r=floor(t.y/24.);t.y-=(r+.5)*24.+3.2*sin(t.x*.15+r*1.7);float c=floor(t.x/.48);t.x=(t.x/.48-c)*.48-.24;t.y+=(mod(c,2.)-.5)*.17;float g2=abs(t.y)-.026;sp=max(sp,smoothstep(1.,.55,length(vec2(t.x/(.075),g2/.021))));}
+snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
+`;
  const streu=(B,C,x0,x1,z0,z1,y,n)=>{for(let i=0;i<n;i++){const x=x0+(x1-x0)*H1(i*3+1),z=z0+(z1-z0)*H1(i*7+2);B.boxC(.2+.22*H1(i),.011,.016,C.st,x,y+.05*H1(i*11),z,.16*(H1(i*5)-.5),H1(i*13)*6.28,.3*(H1(i*17)-.5),[[1.05,.82,.46],[.84,.64,.34],[1.15,.95,.6]][i%3])}};
  // Kopfweide im Winter: knorriger Kopf, daraus dünne, gebogene Ruten mit Schnee in den Gabeln statt gerader Stangen
  function kopfweide(B,K,x,z,sd){const{C,ast}=K,t=[.86,.76,.68];B.sub(x,0,z,sd,b=>{ast(b,[[0,-.05,0],[.03,.5,.02],[-.02,1,0],[.02,1.5,.01]],.33,.23,C.wd2,t,11);for(let i=0;i<6;i++){const a=i*1.05,c=Math.cos(a),s=Math.sin(a);ast(b,[[c*.2,.34,s*.2],[c*.33,.10,s*.33],[c*(.52+.12*(i%2)),-.02,s*(.52+.12*(i%2))]],.11,.03,C.wd2,t,7);b.blob(.13+.03*(i%3),C.wd2,c*.25,1.55+.07*(i%3),s*.25,1.1,1,1.1,t.map(v=>v*(.9+.06*i%.2)),.3,i+sd,2)}b.blob(.3,C.wd2,0,1.58,0,1.1,.75,1.05,t,.25,sd+3,3);
@@ -270,4 +278,4 @@ else{`;
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
