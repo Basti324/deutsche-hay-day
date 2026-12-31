@@ -50,7 +50,7 @@ const FORST=(()=>{
  const VORL={
   // Farn: gebogene Wedel mit vielen schmalen Fiedern
   farn:v=>{const b=new K.Bd(false),S=K.SEA,L=[],up=oben(),W=S==='winter',n=W?4:7,F=S==='herbst'?[lin('#c47a2c'),lin('#a8602a'),lin('#d39a45')]:W?[lin('#8a6a4a'),lin('#a08158'),lin('#7a5c40')]:[lin('#5f9a34'),lin('#74ae3c'),lin('#4c8630')],T=[[],[],[]];K.seed(v*7+90);
-   for(let i=0;i<n;i++){const a=i/n*TAU+v*.4+K.rnd()*.3,l=.62+K.rnd()*.22,h=W?.16:.4+K.rnd()*.14,c=Math.cos(a),q=Math.sin(a),P=u=>new THREE.Vector3(c*l*u,h*Math.sin(u*2.35)*1.05+.02,q*l*u),fe=UFER.an(),m=fe?17:10;K.ast(b,[P(0),P(.35),P(.7),P(1)].map(p=>[p.x,p.y,p.z]),.011,.004,C.wh,lin(W||S==='herbst'?'#8a5a34':'#6f8f3c'),4);
+   for(let i=0;i<n;i++){const a=i/n*TAU+v*.4+K.rnd()*.3,l=.62+K.rnd()*.22,h=W?.16:.4+K.rnd()*.14,c=Math.cos(a),q=Math.sin(a),P=u=>new THREE.Vector3(c*l*u,h*Math.sin(u*2.35)*1.05+.02,q*l*u),fe=!!(GAME.admin||GAME.probe),m=fe?17:10;K.ast(b,[P(0),P(.35),P(.7),P(1)].map(p=>[p.x,p.y,p.z]),.011,.004,C.wh,lin(W||S==='herbst'?'#8a5a34':'#6f8f3c'),4);
     for(let k=1;k<=m;k++){const u=.14+k*(fe?.0495:.084),p=P(u),t=P(u+.04).sub(p).normalize(),g=.25*Math.sin(Math.min(1,u*1.25)*PI*.86+.32)+.02;for(const s of[-1,1]){const d=new THREE.Vector3(-q*s,-.12,c*s).multiplyScalar(.92).addScaledVector(t,.42).normalize();T[fe?i%3:(i+k)%3].push([p,d,up,fe?g*.92:g,g*(fe?.135:.3),.8+.35*u])}}}
    T.forEach((q,i)=>K.blaetter(b,q,C.wh,F[i],.5));return b.geo()},
   heidel:v=>{const b=new K.Bd(),S=K.SEA;K.seed(v+31);if(S==='winter'){for(let i=0;i<9;i++){const a=i*.7,l=.2+K.rnd()*.16;b.twig(.007,.012,l,C.wd2,Math.cos(a)*.13,l*.45,Math.sin(a)*.13,Math.sin(a)*.6,0,-Math.cos(a)*.6,4,[.8,1,.7])}return b.geo()}
