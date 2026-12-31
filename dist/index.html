@@ -3968,6 +3968,45 @@ const DEKO=(()=>{const PI=Math.PI,TAU=PI*2,HOLZ=[1.1,.94,.7],HELL=[1.2,1.05,.82]
  const becher=(B,C,x,y,z,t,ry=0)=>B.sub(x,y,z,ry,b=>{b.cyl(.052,.045,.1,C.wh,0,0,0,14,t);b.cyl(.054,.054,.012,C.wh,0,.09,0,14,WEISS);b.cyl(.044,.044,.004,C.so,0,.1,0,12,[.6,.4,.28]);b.g(new THREE.TorusGeometry(.03,.009,6,12),C.wh,.06,.05,0,0,0,0,1,1,1,t)});
  let THREE=null;
  const FEIN={
+  bildstock(B,{C,SEA,teil}){// alter Bildstock aus Sandstein: Sockel, Schaft mit Kreuz, Nische mit Figur, Ziegeldach
+   if(teil!=='jahr'){const S1=[1.16,1.06,.9],S2=[1.05,.96,.82],S3=[.92,.85,.74],bog=(w,h)=>{const s=new THREE.Shape();s.moveTo(-w,0);s.lineTo(w,0);s.lineTo(w,h);s.absarc(0,h,w,0,PI,false);s.lineTo(-w,0);return s};
+   B.box(.98,.13,.86,C.sn,0,0,0,0,S3,.035);B.box(.84,.14,.72,C.sn,0,.12,0,0,S2,.03);B.box(.7,.1,.58,C.sn,0,.25,0,0,S1,.035);
+   B.box(.46,.74,.38,C.sn,0,.34,0,0,S1,.05);B.boxC(.3,.5,.02,C.sn,0,.72,.19,0,0,0,S3,.01);B.boxC(.05,.32,.02,C.sn,0,.72,.205,0,0,0,S1,.008);B.boxC(.19,.05,.02,C.sn,0,.78,.206,0,0,0,S1,.008);
+   B.box(.56,.07,.48,C.sn,0,1.06,0,0,S2,.025);B.box(.68,.07,.58,C.sn,0,1.12,0,0,S1,.028);
+   {const f=new THREE.Shape([[-.3,0],[.3,0],[.3,.78],[-.3,.78]].map(q=>new THREE.Vector2(...q))),l=new THREE.Path();l.moveTo(-.18,.08);l.lineTo(.18,.08);l.lineTo(.18,.46);l.absarc(0,.46,.18,0,PI,false);l.lineTo(-.18,.08);f.holes.push(l);B.g(new THREE.ExtrudeGeometry(f,{depth:.2,bevelEnabled:false,curveSegments:14}),C.sn,0,1.18,.06,0,0,0,1,1,1,S1)}
+   B.box(.6,.78,.32,C.sn,0,1.18,-.1,0,S2,.02);B.g(new THREE.ExtrudeGeometry(bog(.178,.38),{depth:.01,bevelEnabled:false,curveSegments:14}),C.wh,0,1.26,.062,0,0,0,1,1,1,[.42,.56,.82]);for(let i=0;i<7;i++){const w=PI*(.12+.127*i);B.orb(.011,C.st,cos(w)*.135,1.64+sin(w)*.135,.078,1,1,.4,[1.3,1.1,.6],7)}
+   for(let i=0;i<9;i++){const w=PI*(i+.5)/9;B.boxC(.05,.066,.03,C.sn,cos(w)*.212,1.64+sin(w)*.212,.265,0,0,w-PI/2,i===4?[1.24,1.14,.98]:i%2?S2:S3,.01)}for(const q of[-1,1]){B.box(.06,.38,.03,C.sn,q*.212,1.26,.262,0,S3,.01);B.boxC(.075,.045,.04,C.sn,q*.212,1.63,.265,0,0,0,S1,.01)}B.box(.44,.05,.08,C.sn,0,1.215,.27,0,S1,.015);
+   // die Figur: Frau mit blauem Umhang und Kind
+   {const y=1.26,z=.15;B.cyl(.09,.1,.03,C.sn,0,y,z,14,S2);B.cylC(.045,.085,.2,C.wh,0,y+.13,z,0,0,0,14,[1.05,1,.94]);B.cylC(.056,.1,.24,C.wh,0,y+.145,z-.022,0,0,0,14,[.34,.52,.88]);B.orb(.062,C.wh,0,y+.285,z-.012,1,1.08,.95,[.34,.52,.88],14);B.orb(.046,C.wh,0,y+.285,z+.018,1,1.1,.9,[1.12,.92,.76],12);for(const q of[-1,1]){B.orb(.006,C.dk,q*.016,y+.288,z+.058,1,1,.6,.5,6);B.cylC(.014,.018,.1,C.wh,q*.05,y+.18,z+.045,.9,0,q*.75,8,[.34,.52,.88])}B.orb(.03,C.wh,.03,y+.195,z+.08,1,1.3,.9,[1.05,1,.94],10);B.orb(.026,C.wh,.034,y+.245,z+.082,1,1,1,[1.12,.92,.76],10);B.g(new THREE.TorusGeometry(.07,.006,6,22),C.st,0,y+.3,z-.045,0,0,0,1,1,1,[1.35,1.1,.5])}
+   for(const x of[-.12,0,.12])B.cylC(.006,.006,x?.44:.54,C.dk,x,1.26+(x?.22:.27),.255,0,0,0,6,1.2);B.cylC(.006,.006,.36,C.dk,0,1.45,.255,0,0,PI/2,6,1.2);for(const x of[-.06,.06])B.g(new THREE.TorusGeometry(.024,.005,5,12),C.dk,x,1.45,.256,0,0,0,1,1,1,1.2);
+   // Dach aus kleinen Biberschwänzen
+   B.g(new THREE.ExtrudeGeometry(new THREE.Shape([[-.34,0],[.34,0],[0,.34]].map(q=>new THREE.Vector2(...q))),{depth:.42,bevelEnabled:false}),C.sn,0,1.95,-.2,0,0,0,1,1,1,S1);
+   for(const q of[-1,1])for(let r=0;r<4;r++)for(let i=0;i<5;i++){const k=.06+r*.125,o=(r%2)*.055;if(r%2&&i===4&&0)continue;const w=[[1,.96,.94],[.88,.84,.82],[1.1,1,.94],[.95,.86,.8]][(i*3+r*5+(q>0?1:0))%4];B.boxC(.155,.03,.128,C.rf,q*(.03+k*.8),2.35-k*.8+.012*(3-r),-.27+i*.122+o*.7,0,0,-q*(PI/4-.12),w,.012)}
+   for(let i=0;i<5;i++)B.cylC(.045,.05,.14,C.rf,0,2.355,-.25+i*.125,PI/2,0,0,10,i%2?[1.05,.98,.92]:.9);
+   B.box(.15,.09,.15,C.sn,0,2.37,0,0,S1,.02);B.boxC(.06,.36,.06,C.sn,0,2.6,0,0,0,0,S1,.016);B.boxC(.24,.06,.06,C.sn,0,2.66,0,0,0,0,S1,.016);for(const[x,y]of[[0,2.78],[-.125,2.66],[.125,2.66]])B.orb(.04,C.sn,x,y,0,1,1,.8,S1,9);
+   // Laterne mit Kerze, Topf, Strauß
+   B.sub(.27,.25,.36,-.2,b=>{b.box(.13,.02,.13,C.dk,0,0,0,0,1.3,.004);for(const x of[-.052,.052])for(const z of[-.052,.052])b.box(.012,.15,.012,C.dk,x,.02,z,0,1.3,.003);b.box(.094,.13,.094,C.gl,0,.025,0,0,[1.3,1.05,.62],.004);b.cyl(.022,.022,.06,C.wh,0,.03,.0,10,[1.1,1,.86]);b.g(new THREE.ConeGeometry(.1,.07,4),C.dk,0,.2,0,0,PI/4,0,1,1,1,1.3);b.g(new THREE.TorusGeometry(.024,.004,5,12),C.dk,0,.255,0,0,0,0,1,1,1,1.3)});
+   topf(B,C,THREE,-.36,.55,.13,.2);return}
+   if(SEA==='winter'){taennchen(B,C,-.36,.17,.55,.42,1);for(let i=0;i<6;i++)B.orb(.016,C.rd,-.36+cos(i*2.1)*(.13-.015*i),.27+.055*i,.55+sin(i*2.1)*(.13-.015*i),1,1,1,1,8)}
+   else{const F={fruehling:[[1.2,1,.35],[1.15,.7,.8],[1.15,1.1,1]],sommer:[[1.1,.24,.22],[1.18,.4,.38],[1.1,.24,.22]],herbst:[[1.15,.55,.2],[.72,.34,.62],[1.2,.85,.25]]}[SEA]||[[1.1,.24,.22]];for(let i=0;i<16;i++){const a=i*2.4,q=.05+.11*Math.sqrt(i/16);B.boxC(.075,.012,.05,C.lf,-.36+cos(a)*q,.21+.05*(i%3),.55+sin(a)*q,.35*sin(a),-a,.4,[.8+.1*(i%3),1,.75],.006)}
+    for(let i=0;i<11;i++){const a=i*2.4+.4,q=.13*Math.sqrt((i+.5)/11),x=-.36+cos(a)*q,z=.55+sin(a)*q,y=.36-.6*q+.03*(i%2);B.cylC(.004,.005,.14,C.gn,x,y-.07,z,0,0,0,4,.9);for(let k=0;k<5;k++)B.orb(.02,C.wh,x+cos(k*1.257)*.02,y,z+sin(k*1.257)*.02,1,.6,1,F[i%3],7);B.orb(.012,C.st,x,y+.01,z,1,.7,1,1,6)}}
+   // Moos am Fuß
+   if(SEA!=='winter')for(let i=0;i<9;i++)B.blob(.05+.02*(i%3),C.lf,[-.42,.4,-.1,.3,-.44,.45,.1,-.3,.46][i],.06+.09*(i%3===0),[.36,-.3,.42,.41,-.1,.12,-.42,-.42,.36][i],1.3,.45,1,[.7,.86,.5],.2,i+1,1);
+   else{for(const q of[-1,1])B.boxC(.6,.06,.66,C.wh,q*.235,2.2,0,0,0,-q*(PI/4-.12),WEISS,.03);B.boxC(.2,.05,.68,C.wh,0,2.41,0,0,0,0,WEISS,.025);B.box(.9,.03,.24,C.wh,0,.125,-.26,0,WEISS,.015);B.boxC(.22,.025,.06,C.wh,0,2.7,0,0,0,0,WEISS,.01)}},
+  briefkasten(B,{C,SEA,teil}){// Briefkasten als kleines Haus auf einem Pfosten, Klappe zur Straße (+z)
+   if(teil!=='jahr'){const G=[.62,.86,.66],GD=[.5,.72,.54];
+   B.box(.1,1.02,.1,C.wd,0,0,0,0,HOLZ,.016);for(const q of[-1,1])B.boxC(.05,.34,.05,C.wd,0,.84,q*.13,q*.72,0,0,HOLZ,.01);B.box(.38,.035,.5,C.wd,0,.99,0,0,HELL,.012);for(let i=0;i<5;i++){const a=i*1.26;B.blob(.06,C.sn,cos(a)*.1,.02,sin(a)*.1,1.2,.7,1,[1,.96,.9],.2,i,1)}
+   B.box(.34,.28,.44,C.gn,0,1.025,0,0,G,.018);B.g(new THREE.ExtrudeGeometry(new THREE.Shape([[-.17,0],[.17,0],[0,.13]].map(q=>new THREE.Vector2(...q))),{depth:.44,bevelEnabled:false}),C.gn,0,1.303,-.22,0,0,0,1,1,1,G);
+   for(const q of[-1,1])for(let r=0;r<3;r++)B.boxC(.1,.022,.54,C.rf,q*(.045+r*.072),1.443-r*.055+.006*(2-r),0,0,0,-q*.62,r%2?.92:[1.06,1,.96],.008);B.cylC(.022,.022,.55,C.rf,0,1.46,0,PI/2,0,0,9,.86);
+   B.boxC(.26,.17,.016,C.gn,0,1.13,.225,0,0,0,GD,.006);B.boxC(.22,.03,.02,C.gn,0,1.262,.226,.25,0,0,[.8,1.05,.84],.006);B.boxC(.2,.01,.01,C.dk,0,1.242,.228,0,0,0,.6,.002);B.cylC(.012,.012,.014,C.st,.09,1.1,.238,PI/2,0,0,10,[1.2,1,.6]);
+   // Posthorn und ein Brief, der herausschaut
+   B.g(new THREE.TorusGeometry(.036,.009,7,20),C.st,-.02,1.14,.24,0,0,0,1,1,.7,[1.3,1.08,.5]);B.g(new THREE.ConeGeometry(.024,.05,10),C.st,.038,1.118,.24,0,0,PI/2+.5,1,1,.7,[1.3,1.08,.5]);B.sub(.03,1.258,.235,.08,b=>{b.boxC(.13,.004,.09,C.wh,0,0,.03,.3,0,0,[1.05,1.02,.95],.001);b.boxC(.02,.005,.022,C.rd,.045,.004,.055,.3,0,0,1,.001)});
+   // Fähnchen: Post ist da; Zeitungsrolle darunter
+   B.cylC(.01,.01,.04,C.dk,.185,1.13,.1,0,0,PI/2,8,1.4);B.boxC(.012,.22,.022,C.rd,.196,1.23,.1,0,0,0,1.05,.004);B.boxC(.012,.075,.11,C.rd,.196,1.31,.145,0,0,0,1.05,.006);
+   B.g(new THREE.CylinderGeometry(.062,.062,.36,16,1,true),C.gn,0,.9,.02,PI/2,0,0,1,1,1,GD);B.cylC(.056,.056,.355,C.dk,0,.9,.018,PI/2,0,0,14,.6);B.cylC(.04,.04,.4,C.wh,.004,.893,.045,PI/2,0,0,12,[1.02,1,.94]);B.g(new THREE.TorusGeometry(.024,.003,4,14),C.dk,.004,.893,.247,0,0,0,1,1,.5,2.2);return}
+   if(SEA==='winter'){for(const q of[-1,1])B.boxC(.25,.045,.55,C.wh,q*.1,1.45,0,0,0,-q*.62,WEISS,.02);for(let i=0;i<9;i++){const a=i/9*TAU;for(let k=0;k<3;k++)B.cylC(.004,.012,.07,C.lf,cos(a)*.07-.0,1.0+sin(a)*.07-.36,.07+.01*k,.5*(k-1),0,a+k*.6,4,[.45,.75,.5])}B.orb(.02,C.rd,-.025,.575,.095,1,1,1,1,8);B.orb(.02,C.rd,.02,.57,.1,1,1,1,1,8)}
+   else{// Clematis klettert am Pfosten hoch
+    const T=SEA==='herbst'?[1.35,.7,.25]:[.85,1.05,.72],F=SEA==='fruehling'?[1.15,.78,.95]:SEA==='sommer'?[.62,.42,1.02]:null;for(let i=0;i<46;i++){const u=i/45,a=u*TAU*2.6,y=.05+u*.86,r=.075+.02*(i%3);B.cylC(.006,.007,.05,C.wd2,cos(a)*.07,y,sin(a)*.07,sin(a)*.5,0,cos(a)*.5,4,.9);B.boxC(.06,.01,.045,C.lf,cos(a+.5)*(r+.02),y+.02,sin(a+.5)*(r+.02),.5*sin(a),-a,.5+.3*(i%2),T.map(v=>v*(.86+.09*(i%4))),.004);if(F&&i%5===2)B.sub(cos(a-.3)*(r+.045),y+.03,sin(a-.3)*(r+.045),PI/2-(a-.3),b=>{for(let k=0;k<6;k++)b.orb(.026,C.wh,cos(k*1.047)*.028,sin(k*1.047)*.028,0,1,.62,.35,F.map(v=>v*(k%2?1:.92)),7);b.orb(.013,C.st,0,0,.012,1,1,.7,[1.2,1.1,.6],7)})}}},
   d_bank(B,{C,SEA}){// Gartenbank aus Latten mit geschwungener Lehne, Armstützen und einem Herz
    for(const s of[-1,1]){B.boxC(.085,.44,.085,C.wd,s*.78,.22,.22,0,0,0,HOLZ,.018);B.boxC(.085,.98,.085,C.wd,s*.78,.48,-.235,-.13,0,0,HOLZ,.018);B.boxC(.07,.07,.46,C.wd,s*.78,.33,0,0,0,0,HOLZ,.014);B.boxC(.06,.26,.06,C.wd,s*.78,.52,.22,0,0,0,HOLZ,.014);B.boxC(.11,.045,.56,C.wd,s*.78,.665,-.02,.03,0,0,HELL,.02);B.orb(.056,C.wd,s*.78,.655,.265,1,.55,1,HELL,12);B.boxC(.05,.06,.42,C.wd,s*.78,.12,0,0,0,0,HOLZ,.012)}
    for(let i=0;i<4;i++)B.boxC(1.72,.042,.108,C.wd,0,.4-.006*Math.abs(i-1.5),-.15+i*.122,0,0,0,[HELL,HOLZ,[1.16,1,.76],HELL][i],.014);
@@ -6541,6 +6580,7 @@ diffuseColor.rgb*=col;`);
    B.cylC(.42,.42,1.9,C.sl,.55,.95,0,0,0,Math.PI/2,14,bl);B.orb(.46,C.sl,1.55,.95,0,.55,1,1,bl,12);B.box(.5,.8,.9,C.sl,-.4,.5,0,0,bl,.08);
    B.box(.3,.35,.36,C.dk,-.75,1.05,0,0,.8,.06);B.cylC(.25,.25,.05,C.dk,-.95,1.65,0,0,0,.7,10);B.boxC(.5,.06,.5,C.dk,-1.1,1.38,0,0,0,0,.6,.06);
    B.cyl(.07,.07,.9,C.dk,.9,1.3,0,6,.6);B.cylC(.14,.14,.36,C.sn,1.95,.95,0,0,0,Math.PI/2,10,.9);B.box(.8,.06,.4,C.wd,-1.35,.35,0,0,.9);bw=3.6;bd=2.1}
+  else if(d.type==='bildstock'&&UFER.an()){DEKO.fein(B,{THREE,C,SEA,teil:'fest'},'bildstock');jahr(D,b=>b.sub(d.x,0,d.z,d.rot||0,q=>DEKO.fein(q,{THREE,C,SEA,teil:'jahr'},'bildstock')));pool(D,d.x,d.z+.9,1.4,.6);bw=.9;bd=.9}
   else if(d.type==='bildstock'){B.box(.8,.3,.8,C.sn,0,0,0,0,.8,.05);B.box(.55,1.7,.5,C.sn,0,.3,0,0,[1.02,1,.95],.04);B.box(.36,.5,.1,C.dk,0,1.25,.23,0,.5);
    B.orb(.1,C.wh,0,1.42,.24,1,1.4,.6,TI.cream,6);gableZ(B,0,2,0,.85,.75,.35,null,1,C.rf,1,.1,{step:.3});B.box(.06,.5,.06,C.dk,0,2.4,0,0,1);B.box(.3,.06,.06,C.dk,0,2.7,0,0,1);
    B.cyl(.16,.13,.25,C.rd,-.2,0,.55,8,[.8,.55,.45]);B.orb(.18,C.lf,-.2,.32,.55,1,.7,1,1,6);B.orb(.07,C.rd,-.17,.42,.62);B.orb(.07,C.rd,-.27,.4,.5);
@@ -6956,7 +6996,7 @@ diffuseColor.rgb*=col;`);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
  function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
-   B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);blockC(D,-10.1,38.65,.3);
+   if(UFER.an()){B.sub(-10.1,0,38.65,.25,b=>DEKO.fein(b,{THREE,C,SEA,teil:'fest'},'briefkasten'));jahr(D,b=>b.sub(-10.1,0,38.65,.25,q=>DEKO.fein(q,{THREE,C,SEA,teil:'jahr'},'briefkasten')))}else{B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);}blockC(D,-10.1,38.65,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
     for(const x of[-1,1])for(const z of[-1,1])ast(b,[[x*1.02,-.1,z*1.02],[x*.86,1.7,z*.86],[x*.72,3.25,z*.72]],.1,.08,C.wd2,k,8);

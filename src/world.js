@@ -1811,6 +1811,7 @@ diffuseColor.rgb*=col;`);
    B.cylC(.42,.42,1.9,C.sl,.55,.95,0,0,0,Math.PI/2,14,bl);B.orb(.46,C.sl,1.55,.95,0,.55,1,1,bl,12);B.box(.5,.8,.9,C.sl,-.4,.5,0,0,bl,.08);
    B.box(.3,.35,.36,C.dk,-.75,1.05,0,0,.8,.06);B.cylC(.25,.25,.05,C.dk,-.95,1.65,0,0,0,.7,10);B.boxC(.5,.06,.5,C.dk,-1.1,1.38,0,0,0,0,.6,.06);
    B.cyl(.07,.07,.9,C.dk,.9,1.3,0,6,.6);B.cylC(.14,.14,.36,C.sn,1.95,.95,0,0,0,Math.PI/2,10,.9);B.box(.8,.06,.4,C.wd,-1.35,.35,0,0,.9);bw=3.6;bd=2.1}
+  else if(d.type==='bildstock'&&UFER.an()){DEKO.fein(B,{THREE,C,SEA,teil:'fest'},'bildstock');jahr(D,b=>b.sub(d.x,0,d.z,d.rot||0,q=>DEKO.fein(q,{THREE,C,SEA,teil:'jahr'},'bildstock')));pool(D,d.x,d.z+.9,1.4,.6);bw=.9;bd=.9}
   else if(d.type==='bildstock'){B.box(.8,.3,.8,C.sn,0,0,0,0,.8,.05);B.box(.55,1.7,.5,C.sn,0,.3,0,0,[1.02,1,.95],.04);B.box(.36,.5,.1,C.dk,0,1.25,.23,0,.5);
    B.orb(.1,C.wh,0,1.42,.24,1,1.4,.6,TI.cream,6);gableZ(B,0,2,0,.85,.75,.35,null,1,C.rf,1,.1,{step:.3});B.box(.06,.5,.06,C.dk,0,2.4,0,0,1);B.box(.3,.06,.06,C.dk,0,2.7,0,0,1);
    B.cyl(.16,.13,.25,C.rd,-.2,0,.55,8,[.8,.55,.45]);B.orb(.18,C.lf,-.2,.32,.55,1,.7,1,1,6);B.orb(.07,C.rd,-.17,.42,.62);B.orb(.07,C.rd,-.27,.4,.5);
@@ -2226,7 +2227,7 @@ diffuseColor.rgb*=col;`);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
  function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
-   B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);blockC(D,-10.1,38.65,.3);
+   if(UFER.an()){B.sub(-10.1,0,38.65,.25,b=>DEKO.fein(b,{THREE,C,SEA,teil:'fest'},'briefkasten'));jahr(D,b=>b.sub(-10.1,0,38.65,.25,q=>DEKO.fein(q,{THREE,C,SEA,teil:'jahr'},'briefkasten')))}else{B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);}blockC(D,-10.1,38.65,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-12.9,-11.4,-12.3,-11.1,8,5));blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
     for(const x of[-1,1])for(const z of[-1,1])ast(b,[[x*1.02,-.1,z*1.02],[x*.86,1.7,z*.86],[x*.72,3.25,z*.72]],.1,.08,C.wd2,k,8);
