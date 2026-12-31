@@ -31,7 +31,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
   brettl:(b,C)=>{b.boxC(1.3,.05,.17,C.wd,0,0,0,0,0,0,H,.012)},
   nagel:(b,C)=>{b.cylC(.03,.024,.22,C.wd,0,-.11,0,0,0,0,8,H2.map(v=>v*.86))},
   krumen:(b,C)=>{for(let i=0;i<14;i++){const q=.08+.3*((i*7)%11)/11;b.boxC(.05,.016,.03,C.wd,cos(i*2.4)*q,.012,sin(i*2.4)*q,0,i,.1,H.map(v=>v*(1-.05*(i%4))),.004)}}};
- function kit(){const k=TUN._k();if(!k.K)return null;RB=k.RB;K=k;if(!RB.bs_becher){const C=k.K.C;for(const n in TEILE)RB['bs_'+n]=b=>TEILE[n](b,C);for(const s in SZ)if(SZ[s].teile)for(const n in SZ[s].teile)RB['bs_'+n]=b=>SZ[s].teile[n](b,C,k.K)}return k}
+ function kit(){const k=TUN._k();if(!k.K)return null;RB=k.RB;K=k;if(!RB.wlampe)WPLATZ._kit();if(!RB.bs_becher){const C=k.K.C;for(const n in TEILE)RB['bs_'+n]=b=>TEILE[n](b,C);for(const s in SZ)if(SZ[s].teile)for(const n in SZ[s].teile)RB['bs_'+n]=b=>SZ[s].teile[n](b,C,k.K)}return k}
  /* ---------- Hilfen für die Szenen ---------- */
  const leer=()=>({x:0,z:0,y:0,yaw:0,tp:0,ty:0,tr:0,np:0,ny:0,nr:0,hy:0,hz:0,ll:0,lr:0,la:0,ra:0,kl:0,kr:0,hl:0,hr:0,L:null,R:null,gehn:0,blick:0,schwung:0});
  // In die Hocke: a = 0 … 1. Oberschenkel nach vorn, Schienbein zurück, die Füße bleiben unter der Hüfte

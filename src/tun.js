@@ -196,7 +196,7 @@ const TUN=(()=>{
   pfanneF=b=>{b.cyl(.235,.2,.055,C.dk,0,0,0,24,[1.1,1.05,1.05]);b.g(new THREE.TorusGeometry(.232,.012,6,28),C.dk,0,.056,0,PI/2,0,0,1,1,1,1.6);b.cyl(.215,.215,.008,C.dk,0,.04,0,22,.7);b.boxC(.17,.022,.05,C.dk,.3,.055,0,0,0,.12,1.5,.01)},
   brettF=b=>b.box(.56,.03,.36,C.wh,0,0,0,0,[.7,.5,.31],.012);
  // rq(art, nr): Netz holen, beim ersten Mal bauen
- function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
+ function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);if(!RB[n])throw Error('Requisit fehlt: '+n);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
  function stell(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const m=rq(n,i);m.visible=s>.01;m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(s);return m}
  const weg_=(n,von=0,bis=9)=>{for(let i=von;i<bis;i++){const m=RQ[n+i];if(m)m.visible=false}};
  function allesWeg(){for(const k in RQ)if(RQ[k].isMesh)RQ[k].visible=false}

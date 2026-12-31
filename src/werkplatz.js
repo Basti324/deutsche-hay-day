@@ -154,4 +154,4 @@ const WPLATZ=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl(
  const SATZ=[['Hömma, nich so nah anne Säge!','Dat wird wat, wart ma ab.','Vier Nägel, und dat hält hundert Jahre.','Der Benno sägt, und ich pass auf.'],['Moment, ich bin gleich durch.','Riecht gut, so frisches Holz.','Kalle redet, ich säge.','Dat passt auf den Millimeter.']];
  const tipp=i=>{const q=SS[0]||SS[1];if(!q)return;const n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*4)-1)+1)%4;return GAME.nachbarSagt(i?'geselle':'zimmerer',SATZ[i][n])};
  const nagel=c=>{const N=[.2,.15,.1,.05];let y=N[0];const s=[.42,.9,1.38];for(let i=0;i<3;i++)y=mix(y,N[i+1],st(s[i]-.005,s[i]+.03,c));return y};
- return{suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,mitten,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();
+ return{_kit:kit,suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,mitten,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();

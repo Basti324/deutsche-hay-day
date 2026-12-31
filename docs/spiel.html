@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["111","6be3e90053"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["111","9b4d75fc44"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -10473,7 +10473,7 @@ const WPLATZ=(()=>{const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,st=(a,b,t)=>{t=cl(
  const SATZ=[['Hömma, nich so nah anne Säge!','Dat wird wat, wart ma ab.','Vier Nägel, und dat hält hundert Jahre.','Der Benno sägt, und ich pass auf.'],['Moment, ich bin gleich durch.','Riecht gut, so frisches Holz.','Kalle redet, ich säge.','Dat passt auf den Millimeter.']];
  const tipp=i=>{const q=SS[0]||SS[1];if(!q)return;const n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*4)-1)+1)%4;return GAME.nachbarSagt(i?'geselle':'zimmerer',SATZ[i][n])};
  const nagel=c=>{const N=[.2,.15,.1,.05];let y=N[0];const s=[.42,.9,1.38];for(let i=0;i<3;i++)y=mix(y,N[i+1],st(s[i]-.005,s[i]+.03,c));return y};
- return{suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,mitten,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();
+ return{_kit:kit,suche,platz,start,takt,nach,zeig,aus,sperrt,verbaut,allein,mitten,ruhe,tipp,da:(i=0)=>SS[i]&&SS[i].id,an:o=>o.id!=='brunnen'&&o.id!=='beet',_s:(i=0)=>SS[i]}})();
 
 /* ==== src/bauspiel.js ==== */
 /* ====== BAUSPIEL: FÜR JEDEN BAU EINE EIGENE ANIMATION ======
@@ -10509,7 +10509,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
   brettl:(b,C)=>{b.boxC(1.3,.05,.17,C.wd,0,0,0,0,0,0,H,.012)},
   nagel:(b,C)=>{b.cylC(.03,.024,.22,C.wd,0,-.11,0,0,0,0,8,H2.map(v=>v*.86))},
   krumen:(b,C)=>{for(let i=0;i<14;i++){const q=.08+.3*((i*7)%11)/11;b.boxC(.05,.016,.03,C.wd,cos(i*2.4)*q,.012,sin(i*2.4)*q,0,i,.1,H.map(v=>v*(1-.05*(i%4))),.004)}}};
- function kit(){const k=TUN._k();if(!k.K)return null;RB=k.RB;K=k;if(!RB.bs_becher){const C=k.K.C;for(const n in TEILE)RB['bs_'+n]=b=>TEILE[n](b,C);for(const s in SZ)if(SZ[s].teile)for(const n in SZ[s].teile)RB['bs_'+n]=b=>SZ[s].teile[n](b,C,k.K)}return k}
+ function kit(){const k=TUN._k();if(!k.K)return null;RB=k.RB;K=k;if(!RB.wlampe)WPLATZ._kit();if(!RB.bs_becher){const C=k.K.C;for(const n in TEILE)RB['bs_'+n]=b=>TEILE[n](b,C);for(const s in SZ)if(SZ[s].teile)for(const n in SZ[s].teile)RB['bs_'+n]=b=>SZ[s].teile[n](b,C,k.K)}return k}
  /* ---------- Hilfen für die Szenen ---------- */
  const leer=()=>({x:0,z:0,y:0,yaw:0,tp:0,ty:0,tr:0,np:0,ny:0,nr:0,hy:0,hz:0,ll:0,lr:0,la:0,ra:0,kl:0,kr:0,hl:0,hr:0,L:null,R:null,gehn:0,blick:0,schwung:0});
  // In die Hocke: a = 0 … 1. Oberschenkel nach vorn, Schienbein zurück, die Füße bleiben unter der Hüfte
@@ -13469,7 +13469,7 @@ const TUN=(()=>{
   pfanneF=b=>{b.cyl(.235,.2,.055,C.dk,0,0,0,24,[1.1,1.05,1.05]);b.g(new THREE.TorusGeometry(.232,.012,6,28),C.dk,0,.056,0,PI/2,0,0,1,1,1,1.6);b.cyl(.215,.215,.008,C.dk,0,.04,0,22,.7);b.boxC(.17,.022,.05,C.dk,.3,.055,0,0,0,.12,1.5,.01)},
   brettF=b=>b.box(.56,.03,.36,C.wh,0,0,0,0,[.7,.5,.31],.012);
  // rq(art, nr): Netz holen, beim ersten Mal bauen
- function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
+ function rq(n,i=0){const k=n+i;let m=RQ[k];if(m)return m;const f=RQ['_'+n]||(RQ['_'+n]=(()=>{const b=new K.Bd(false);if(!RB[n])throw Error('Requisit fehlt: '+n);RB[n](b);return b.geo()})());m=RQ[k]=new THREE.Mesh(f,K.W.mats.base);m.castShadow=n==='kiste'||n==='karre'||n==='kistes'||n==='schieber'||n==='schuessel'||n in BKS;m.receiveShadow=true;m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.rotation.order='YXZ';WORLD.scene.add(m);return m}
  function stell(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const m=rq(n,i);m.visible=s>.01;m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(s);return m}
  const weg_=(n,von=0,bis=9)=>{for(let i=von;i<bis;i++){const m=RQ[n+i];if(m)m.visible=false}};
  function allesWeg(){for(const k in RQ)if(RQ[k].isMesh)RQ[k].visible=false}
