@@ -62,6 +62,8 @@ Gesammelt aus allen Chat-Nachrichten seit dem 22.12.2026 und aus allen Antworten
 - Nichts Abruptes: „etwas abrupt … eine animation bzw einen Übergang einbauen“ (27.12. R93), „Kannst du den übergang … etwas smoother machen?“ (26.12.)
 - Jeder Wechsel der Jahreszeit bekommt eine eigene Szene in der Nacht, am letzten Tag kommt vorher eine Warnung (27.12.) Sie läuft flüssig („laggen sehr stark“, 27.12., alle vier) und zeigt den Kotten so, wie er im Spiel gerade aussieht. Ruckeln misst kein Standbild: Bildrate messen oder als „nicht geprüft“ melden
 - Neue Gebäude mit ihrer Umgebung ansehen, bei jeder Größe: Sieht man Brücke, Weg und Steg noch, ist genug Platz? Fischerhütte: „finde es verdeckt nur ein bisschen die Brücke, es wird alles recht eng am Fluss“ (29.12.). Nichts verdeckt die Sicht, nichts ragt aus dem Bild: „hat ein Baum gerade die Kamera blockiert“ (26.12.). Antippen verschiebt die Kamera nicht unnötig (24.12.). Schatten verhalten sich ruhig (22.12., 26.12.)
+- **Bauen (31.12., mehrfach):** Jeder Bau mit Kalle und Benno hat seine eigene Szene, „auf das Gebäude angepasst“ und passend zu Aufbau oder Ausbau. Sie „sollten schon am normalen Gebäude arbeiten“, auch bei kurzen Bauten sichtbar, auch wenn Kalle allein ist. Prüffragen: Erkennt man ohne Text, was sie bauen? Gibt es einen kleinen Spaß, der sich von selbst erklärt? Sind beide Gesichter frei? Verdeckt nichts davor die Szene? Läuft der Schluss wieder ruhig in den Anfang?
+- Beim Messen: Köpfe zweier Leute berühren sich unter etwa 1,2 Abstand, eine Hand steckt im Kopf unter 0,6 von der Kopfmitte. Was an den Mund soll, muss etwa 0,7 vor der Körpermitte sein, sonst verschwindet es im Kopf
 
 ## 2. Der Spieler versteht alles und wird nicht überrumpelt (rund 75)
 - Alles, was man bekommt, hat einen sichtbaren Grund: „Wieso habe ich gerade beim ernten einen Stein bekommen?“ (27.12.)
@@ -166,6 +168,7 @@ Der häufigste Fehler, wenn Bastian eine Szene ansieht. Darum gilt für jede Sze
 - Deko ist nur schön: keine Vorteile (25.12.), keine Erfahrung (27.12.), wird im Laden für Taler gekauft, nicht selbst gebaut. Einzige Ausnahme ist der Schneemann aus Schnee (26.12.)
 - Seltene Auszeichnungen fallen auf: „sie muss rausstechen und ein Flex sein“ (25.12.). Schild am Hof: Torbogen und Balken nein, Eichenbrett und Wagenrad ja (25.12.). Es beginnt als Ruine, das Aussehen wählt man beim Aufbau (27.12.)
 - Fenster und Bücher schön gezeichnet und übersichtlich: „das kannst du alles schöner und übersichtlicher gestalten“ (23.12.)
+- **Jedes einzelne Objekt schön und detailliert (31.12.):** „Schaue dir jedes einzelne objekte jedes haus jedes detail an“, „so dass man auch ran zoomen kann, soll ein cozy spiel sein“, „mit viel liebe im Detail“. Darum alles in der nächsten Kameraeinstellung ansehen, die ein Spieler wählen kann, in allen vier Jahreszeiten
 
 ## 9. Leute und Geschichte (rund 100)
 - Es gibt einen Grund, warum jemand da ist oder hilft: „es muss aber auch ein grund geben warum die immer aufm hof sind“ (25.12.)
@@ -214,6 +217,7 @@ Der häufigste Fehler, wenn Bastian eine Szene ansieht. Darum gilt für jede Sze
   - „weiß ja nicht“, „bin ich mir noch unsicher“, „keine ahnung“: eher nein, anderer Vorschlag nötig
   - „geht aber in eine Richtung“: Grundgedanke behalten, Aussehen neu
   - „erstmal“: gilt für jetzt, kommt wieder
+- **Listen nach Gebäude (31.12., mit Nachdruck):** „will das pro gebäude machen“, in der Reihenfolge, in der es im Gebäude freigeschaltet wird. Felder und Bäume getrennt voneinander, und eine eigene Liste, in welcher Reihenfolge die Gebäude selbst kommen
 
 ## 13. Ordnung zwischen den Fassungen (rund 30)
 - Veraltetes ist weg. Alte Kommentare, alte Texte und alte Punkte stehen nirgends mehr (25.12. bis 27.12.)

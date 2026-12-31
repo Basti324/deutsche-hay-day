@@ -10,6 +10,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  let S=null,RB=null,K=null;const SS=[null,null];
  /* ---------- Sachen ---------- H = frisches helles Holz, A = altes dunkles Holz */
  const H=[1.24,1.19,1.13],H2=[1.13,1.07,1.0],A=[.95,.8,.66],ROT=[1.25,.4,.2],ROT2=[1.05,.33,.17],EIS=[.72,.76,.82];
+ const schal=(b,C,f,g)=>{for(let i=0;i<20;i++){const a=i/20*PI*2;b.blob(.088,C.wh,sin(a)*.235,.012*sin(i*2),cos(a)*.225,1,.92,1,i%5===4?g:f,.1,i,1)}for(let i=0;i<20;i++){const a=(i+.5)/20*PI*2;b.blob(.075,C.wh,sin(a)*.21,.085,cos(a)*.2,1,.85,1,i%5===3?g:f,.1,i+3,1)}for(let i=0;i<7;i++)b.boxC(.15,.052,.05,C.wh,.1+.004*i,-.06-.05*i,.29+.012*i-.0012*i*i,-.12,0,.08,i%3===2?g:f,.018);for(let i=0;i<5;i++)b.cylC(.008,.006,.07,C.wh,.06+.028*i,-.42,.335,0,0,0,5,g)};
  const TEILE={
   /* Bühne: breiter Bretterboden auf vier Pfosten, Oberkante 0. Ursprung Mitte oben */
   buehne:(b,C)=>{const w=2.5,d=1.25,y=.95;for(const x of[-1,1])for(const z of[-1,1]){b.cylC(.07,.08,y,C.wd,x*(w/2-.12),-y/2-.03,z*(d/2-.12),0,0,0,8,H2);b.blob(.14,C.sn,x*(w/2-.12)+.02,-y+.03,z*(d/2-.12)+.02,1.2,.55,1.1,.85,.2,3)}
@@ -23,6 +24,8 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
   ziegel:(b,C)=>{const F=[[-.17,.015,.42],[-.085,-.035,-.18],[.0,-.035,.18],[.085,.02,.62],[.165,.045,-.35]];for(const[x,y,r]of F)b.boxC(.115,.038,.46,C.sn,x,y,0,0,0,r,r>.4?ROT:ROT2,.012);b.boxC(.4,.05,.04,C.sn,0,.0,.235,0,0,0,ROT,.012);b.boxC(.12,.05,.05,C.sn,0,-.06,-.19,0,0,0,ROT2,.012)},
   palette:(b,C)=>{for(let i=0;i<5;i++)b.boxC(.1,.035,.72,C.wd,-.32+i*.16,.115,0,0,0,0,A.map(v=>v*(1.1-.05*(i%2))),.01);for(const z of[-.28,0,.28])b.boxC(.76,.085,.08,C.wd,0,.05,z,0,0,0,A,.01)},
   /* Becher aus Emaille, Butterbrot, Kanne */
+  /* Winterschals: dick gestrickt, ein Ende hängt vorn herunter */
+  schala:(b,C)=>schal(b,C,[1.25,.3,.24],[1.02,.97,.86]),schalb:(b,C)=>schal(b,C,[.3,.5,.95],[1.02,.97,.86]),
   becher:(b,C)=>{/* blauer Emaillebecher mit weißen Tupfen, groß genug, dass man ihn vom Hof aus sieht */const L=[[0,0],[.088,0],[.096,.014],[.1,.17],[.09,.17],[.084,.02],[0,.017]].map(q=>new THREE.Vector2(...q));b.g(new THREE.LatheGeometry(L,18),C.sl,0,0,0,0,0,0,1,1,1,[.55,.85,1.5]);b.g(new THREE.TorusGeometry(.096,.01,6,20),C.wh,0,.17,0,PI/2,0,0,1,1,1,[1,1,.98]);b.g(new THREE.TorusGeometry(.05,.014,6,14),C.sl,.12,.088,0,0,0,0,1,1.1,1,[.5,.78,1.4]);for(let i=0;i<14;i++)b.orb(.009,C.wh,cos(i*2.4)*.099,.03+.009*i,sin(i*2.4)*.099,1,1,1,1.05,5);b.cyl(.086,.086,.004,C.so,0,.136,0,16,[.62,.42,.3])},
   brot:(b,C)=>{for(const y of[0,.045])b.boxC(.19,.032,.12,C.wd,0,y,0,0,0,0,[1.05,.72,.42],.014);b.boxC(.2,.014,.13,C.gr,0,.024,0,0,.05,0,[1.1,1.25,.7],.005);b.boxC(.19,.012,.125,C.rd,.005,.036,0,0,-.06,0,[1.25,.9,.85],.005)},
   kanne:(b,C)=>{const L=[[0,0],[.13,0],[.145,.02],[.12,.26],[.085,.32],[.085,.34],[0,.35]].map(q=>new THREE.Vector2(...q));b.g(new THREE.LatheGeometry(L,18),C.sl,0,0,0,0,0,0,1,1,1,[.55,.85,1.35]);for(let i=0;i<16;i++)b.orb(.008,C.wh,cos(i*2.4)*.135,.03+.014*i,sin(i*2.4)*.135*(1-.01*i),1,1,1,1.05,5);b.orb(.025,C.dk,0,.37,0,1,1,1,1,8);b.cylC(.02,.03,.17,C.sl,.155,.21,0,0,0,-.75,9,[.55,.85,1.35]);b.g(new THREE.TorusGeometry(.085,.013,6,14,PI),C.dk,-.13,.19,0,0,0,PI/2,1,1,1,1.2)},
@@ -341,9 +344,10 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(neu)pin(PT,.5,PI/2);if(E.bei(T-.4)){E.staub(TX,TZ,.8,16,'saege',.4);E.laut('plopp',.4)}}}}
  /* ---------- TRÜFFELSCHWEINE: die junge Eiche ----------
     Benno gräbt, Kalle bringt die kleine Eiche. Einpflanzen, antreten, angießen – und Benno kriegt den letzten Schwall auf die Schuhe */
- {const PX=.1,PZ=.12,K0=[1.75,-.5],KE=[.88,-.5],B0=[-.74,-.42],HP=[-1.5,.05],
-   teile={eiche:(b,C)=>{b.cylC(.022,.036,.85,C.wd,0,.5,0,.03,0,.04,8,BORKE);for(let i=0;i<9;i++){const a=i*2.4,y=.55+.055*i,l=.3-.018*i;b.cylC(.007,.013,l,C.wd,cos(a)*l*.4,y+l*.28,sin(a)*l*.4,sin(a)*.95,0,-cos(a)*.95,5,BORKE);for(let k=0;k<3;k++){const q=.45+.28*k,x=cos(a)*l*q*1.15,z=sin(a)*l*q*1.15,yy=y+l*q*.75,e=a+k*2.1;for(const[d,g]of[[0,.075],[.07,.06],[.125,.04]])b.orb(g,C.gr,x+cos(e)*d,yy+.03*k-.03*d,z+sin(e)*d,1.15,.16,.75,[[.92,1.0,.62],[.78,.92,.5],[1.1,1.1,.62]][(i+k)%3],7)}}
+ {const EI=()=>({fruehling:'eichef',sommer:'eiche',herbst:'eicheh',winter:'eichew'})[CORE.time().season]||'eiche',PX=.1,PZ=.12,K0=[1.75,-.5],KE=[.88,-.5],B0=[-.74,-.42],HP=[-1.5,.05],
+   eichlein=(b,C,art)=>{const FB={s:[[.92,1.0,.62],[.78,.92,.5],[1.1,1.1,.62]],f:[[1.25,1.35,.62],[1.1,1.25,.55],[1.4,1.4,.7]],h:[[1.25,.62,.2],[1.1,.5,.16],[1.4,.82,.25]],w:[[.8,.5,.28],[.7,.42,.24],[.86,.56,.32]]}[art],FM=art==='h'||art==='w'?C.wd:C.gr;b.cylC(.022,.036,.85,C.wd,0,.5,0,.03,0,.04,8,BORKE);for(let i=0;i<9;i++){const a=i*2.4,y=.55+.055*i,l=.3-.018*i;b.cylC(.007,.013,l,C.wd,cos(a)*l*.4,y+l*.28,sin(a)*l*.4,sin(a)*.95,0,-cos(a)*.95,5,BORKE);for(let k=0;k<3;k++){const q=.45+.28*k,x=cos(a)*l*q*1.15,z=sin(a)*l*q*1.15,yy=y+l*q*.75,e=a+k*2.1;for(const[d,g]of[[0,.075],[.07,.06],[.125,.04]])if(art!=='w'||(i*3+k)%4===0&&d<.1)b.orb(g*(art==='w'?.8:1),FM,x+cos(e)*d,yy+.03*k-.03*d,z+sin(e)*d,1.15,.16,.75,FB[(i+k)%3],7);else if(!d)b.orb(.014,C.wd,x,yy,z,1,1.6,1,[.7,.5,.36],5)}}
       b.blob(.17,C.so,0,-.02,0,1,.82,1,ERDE2,.14,3,3);for(let i=0;i<7;i++){const a=i*.9;b.cylC(.004,.008,.13,C.wd,cos(a)*.13,-.1,sin(a)*.13,sin(a)*.7,0,-cos(a)*.7,4,[1.1,.9,.66])}},
+   teile={eiche:(b,C)=>eichlein(b,C,'s'),eichef:(b,C)=>eichlein(b,C,'f'),eicheh:(b,C)=>eichlein(b,C,'h'),eichew:(b,C)=>eichlein(b,C,'w'),
     loch:(b,C)=>{b.cylC(.27,.27,.012,C.so,0,.012,0,0,0,0,20,[.34,.26,.2]);for(let i=0;i<14;i++){const a=i/14*PI*2;b.blob(.055+.014*(i%3),C.so,cos(a)*.29,.02,sin(a)*.29,1.2,.6,1.1,i%2?ERDE:ERDE2,.16,i,1)}},
     scheibe:(b,C)=>{b.blob(.3,C.so,0,.0,0,1,.22,1,ERDE2,.12,6,3);for(let i=0;i<12;i++){const a=i/12*PI*2;b.blob(.045,C.so,cos(a)*.3,.02,sin(a)*.3,1.2,.7,1.1,ERDE,.14,i,1)}},
     stab:(b,C)=>{b.cylC(.022,.026,1.1,C.wd,0,.5,0,0,0,0,7,H);b.cone(.024,.06,C.wd,0,1.07,0,7,H2)},
@@ -363,12 +367,12 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     // die Eiche
     const TR=a,steh=[1.62,.2,-.72];
     if(solo){// Kalle alleine: gräbt, holt den Baum, tritt an, gießt
-     if(!gr){if(t<10.4)geh(a,t,[[6.4,...B],[7.6,1.05,-.42],[8.1,1.05,-.42],[9.4,...B],[10.4,...B]],t<8.1&&t>7.6?1.6:zu({x:B[0],z:B[1]},PX,PZ));const bu=berg(7.5,7.85,8,8.3,t)+berg(9.4,9.7,9.9,10.3,t);hocke(a,.7*bu);a.tp+=.45*bu;const tr=vor(a,0,.42,.62),z=t<7.9?[1.62,.2,-.42]:t<9.4?lin([1.62,.2,-.42],tr,st(7.9,8.2,t)):lin(tr,[PX,.02,PZ],st(9.4,9.8,t));if(!neu)E.t('eiche',0,...(t<9.8?z:[PX,.02,PZ]),.4,0,t<9.8?0:wack);const w=berg(7.6,7.9,9.9,10.3,t);if(w){a.R=[...lin(z,vor(a,.14,.34,.95),.5),w];a.R[0]=z[0]-cos(a.yaw)*.13;a.R[1]=z[1]+.12;a.R[2]=z[2]+sin(a.yaw)*.13;a.L=[z[0]+cos(a.yaw)*.13,z[1]+.12,z[2]-sin(a.yaw)*.13,w]}}
-     else E.t('eiche',0,1.62,.2,-.42,.4)}
+     if(!gr){if(t<10.4)geh(a,t,[[6.4,...B],[7.6,1.05,-.42],[8.1,1.05,-.42],[9.4,...B],[10.4,...B]],t<8.1&&t>7.6?1.6:zu({x:B[0],z:B[1]},PX,PZ));const bu=berg(7.5,7.85,8,8.3,t)+berg(9.4,9.7,9.9,10.3,t);hocke(a,.7*bu);a.tp+=.45*bu;const tr=vor(a,0,.42,.62),z=t<7.9?[1.62,.2,-.42]:t<9.4?lin([1.62,.2,-.42],tr,st(7.9,8.2,t)):lin(tr,[PX,.02,PZ],st(9.4,9.8,t));if(!neu)E.t(EI(),0,...(t<9.8?z:[PX,.02,PZ]),.4,0,t<9.8?0:wack);const w=berg(7.6,7.9,9.9,10.3,t);if(w){a.R=[...lin(z,vor(a,.14,.34,.95),.5),w];a.R[0]=z[0]-cos(a.yaw)*.13;a.R[1]=z[1]+.12;a.R[2]=z[2]+sin(a.yaw)*.13;a.L=[z[0]+cos(a.yaw)*.13,z[1]+.12,z[2]-sin(a.yaw)*.13,w]}}
+     else E.t(EI(),0,1.62,.2,-.42,.4)}
     else{const Q0=[1.45,-.3];
-     if(t<6.6){a.x=K0[0];a.z=K0[1];a.yaw=-1.05+.1*sin(t);a.tp=.02;const h=vor(a,-.02,.62,.46);E.t('eiche',0,h[0],h[1]+.02*sin(t*1.3),h[2],.4,.03*sin(t*1.3));a.L=[h[0]+.0,h[1]+.1,h[2]+.15,1];a.R=[h[0]+.0,h[1]+.1,h[2]-.15,1];a.np=.1}
-     else if(t<9.6){geh(a,t,[[6.6,...K0],[8.4,...KE]],zu({x:KE[0],z:KE[1]},PX,PZ));const h=t<8.6?vor(a,-.02,.62,.46):lin(vor(a,-.02,.62,.46),[PX,.02,PZ],st(8.6,9.5,t)),bu=st(8.6,9.4,t);hocke(a,.8*bu);a.tp+=.2*bu;E.t('eiche',0,...h,.4,.03*sin(t*7)*(t<8.4?1:0));const c=cos(a.yaw)*.14,s=sin(a.yaw)*.14;a.R=[h[0]-c,h[1]+mix(.06,.2,bu),h[2]+s,1];a.L=[h[0]+c,h[1]+mix(.06,.2,bu),h[2]-s,1]}
-     else{a.x=KE[0];a.z=KE[1];a.yaw=zu(a,PX,PZ);if(!neu)E.t('eiche',0,PX,.02,PZ,.4,0,wack);const h=1-st(14.4,14.9,t),bu=1-st(9.7,10.4,t);hocke(a,.8*bu);a.tp+=.2*bu+.1*h;const g=st(9.7,10.4,t),z=[PX,mix(.2,.62,g),PZ];a.R=[z[0]+.02,z[1],z[2]-.03,h];a.L=[z[0]+.05,z[1]+.14*g+.0,z[2]+.04,h]}
+     if(t<6.6){a.x=K0[0];a.z=K0[1];a.yaw=-1.05+.1*sin(t);a.tp=.02;const h=vor(a,-.02,.62,.46);E.t(EI(),0,h[0],h[1]+.02*sin(t*1.3),h[2],.4,.03*sin(t*1.3));a.L=[h[0]+.0,h[1]+.1,h[2]+.15,1];a.R=[h[0]+.0,h[1]+.1,h[2]-.15,1];a.np=.1}
+     else if(t<9.6){geh(a,t,[[6.6,...K0],[8.4,...KE]],zu({x:KE[0],z:KE[1]},PX,PZ));const h=t<8.6?vor(a,-.02,.62,.46):lin(vor(a,-.02,.62,.46),[PX,.02,PZ],st(8.6,9.5,t)),bu=st(8.6,9.4,t);hocke(a,.8*bu);a.tp+=.2*bu;E.t(EI(),0,...h,.4,.03*sin(t*7)*(t<8.4?1:0));const c=cos(a.yaw)*.14,s=sin(a.yaw)*.14;a.R=[h[0]-c,h[1]+mix(.06,.2,bu),h[2]+s,1];a.L=[h[0]+c,h[1]+mix(.06,.2,bu),h[2]-s,1]}
+     else{a.x=KE[0];a.z=KE[1];a.yaw=zu(a,PX,PZ);if(!neu)E.t(EI(),0,PX,.02,PZ,.4,0,wack);const h=1-st(14.4,14.9,t),bu=1-st(9.7,10.4,t);hocke(a,.8*bu);a.tp+=.2*bu+.1*h;const g=st(9.7,10.4,t),z=[PX,mix(.2,.62,g),PZ];a.R=[z[0]+.02,z[1],z[2]-.03,h];a.L=[z[0]+.05,z[1]+.14*g+.0,z[2]+.04,h]}
      // Benno wartet, schaufelt zu
      if(!gr&&t<11.2){b.x=B0[0];b.z=B0[1];b.yaw=zu(b,PX,PZ);const s=berg(6.6,7,10.6,11,t);b.np=.12*st(8,9,t);b.R=[...vor(b,.34,.1,.8),s];b.L=[...vor(b,-.34,.1,.8),s]}
      if(t>9.6&&t<9.62)0}
@@ -390,7 +394,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
       const V=[-.42,-.4];b.x=V[0];b.z=V[1];b.yaw=zu(b,PX,PZ);if(t<t0+.0)0;const n=berg(22.25,22.4,23.4,23.7,t),s=sin(t*15);b.y=.1*Math.abs(s)*n;b.ll=.6*Math.max(0,s)*n;b.lr=.6*Math.max(0,-s)*n;b.kl=.8*Math.max(0,s)*n;b.kr=.8*Math.max(0,-s)*n;b.np=.3*n;b.L=[...vor(b,-.5,.12,1.15),n];b.R=[...vor(b,.5,.12,1.15),n];b.x-=.12*st(22.3,23,t)*(1-st(25.6,26.4,t));
       const sch=berg(24.2,24.4,25.3,25.6,t);b.lr+=.6*sch;b.kr+=.35*sch+.3*sch*sin(t*24);b.tr-=.08*sch;const l=berg(24.2,24.5,24.9,25.15,t);a.tp+=(.12+.05*sin(t*17))*l;a.hy+=.012*sin(t*17)*l;a.L=[...vor(a,-.08,.3,.92),l]}}
     if(neu)E.t('giess',0,...kn0,.9);if(E.bei(T-.4)){E.staub(PX,PZ,.5,16,'krume',.3);E.laut('plopp',.4)}
-    if(t>T-1&&!solo)geh(b,t,[[T-1,-.42,-.4],[T-.4,...B0]],1);if(neu){const h=vor({x:K0[0],z:K0[1],yaw:-1.05,y:0},-.02,.62,.46);if(solo)E.t('eiche',0,1.62,.2,-.42,.4);else E.t('eiche',0,h[0],mix(.2,h[1],st(T-.35,T-.05,t)),h[2],.4)}}}}
+    if(t>T-1&&!solo)geh(b,t,[[T-1,-.42,-.4],[T-.4,...B0]],1);if(neu){const h=vor({x:K0[0],z:K0[1],yaw:-1.05,y:0},-.02,.62,.46);if(solo)E.t(EI(),0,1.62,.2,-.42,.4);else E.t(EI(),0,h[0],mix(.2,h[1],st(T-.35,T-.05,t)),h[2],.4)}}}}
  /* kleine Haltungen, die öfter vorkommen */
  const lach=(P,l,t)=>{if(l<=0)return;P.L=[...vor(P,-.08,.3,.95),l];P.R=[...vor(P,.1,.32,.86),l];P.tp+=(.18+.05*sin(t*17))*l;P.np-=.14*l;P.hy+=.012*sin(t*17)*l},
   huefte=(P,s,r=1,l=1)=>{if(s<=0)return;if(r)P.R=[...vor(P,.34,.1,.8),s];if(l)P.L=[...vor(P,-.34,.1,.8),s]},
@@ -884,7 +888,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Die Szene für diesen Augenblick ausrechnen: Haltung und Hände für beide
  function rechne(){if(S.bild===S.t&&S.fertig)return;S.bild=S.t;S.fertig=1;for(const P of S.A){const n=leer();for(const k in n)P[k]=n[k]}
   // Die Sachen stellt erst zeig() hin, darum hier ohne
-  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0;for(let r=0;r<2;r++)weich(S.A[r],S.W[r]||(S.W[r]={}),S.dt||0)}
+  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0;if(wx().nass)for(let r=0;r<2;r++){const u=(S.t+r*5.3)%10.6,k=berg(0,.18,.65,.95,u);if(k>0)S.A[r].ny+=.3*sin(u*24)*k}for(let r=0;r<2;r++)weich(S.A[r],S.W[r]||(S.W[r]={}),S.dt||0)}
  /* Nichts darf springen: Wechselt eine Haltung, eine Drehung oder ein Handgriff in einem einzigen Bild, holt die Figur das in etwa einer Viertelsekunde weich nach. Schnelle, gewollte Bewegungen (Hammerschlag, Hüpfen) bleiben unter der Schwelle und ganz scharf */
  const WS={tp:.3,ty:.3,tr:.25,np:.3,ny:.32,nr:.25,hy:.09,ll:.5,lr:.5,kl:.6,kr:.6,la:.3,ra:.3,y:.16},rund=v=>v-PI*2*Math.round(v/(PI*2));
  function weich(P,W,dt){const f=Math.max(1,dt/.034),z=Math.exp(-dt*10),neu=!W.v;const v=W.v||(W.v={}),o=W.o||(W.o={});
@@ -900,8 +904,14 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const draussen=(h,c,P)=>{let x=h[0]-c[0],y=h[1]-c[1],z=h[2]-c[2],d=Math.hypot(x,y,z);const R=.63;if(d>=R)return h;x+=sin(P.yaw)*.12;z+=cos(P.yaw)*.12;d=Math.hypot(x,y,z)||1;return[c[0]+x/d*R,c[1]+y/d*R,c[2]+z/d*R]};
  function nach(X,rolle,dt){const q=SS[X.eigen?1:0];if(!q)return;S=q;const k=kit();if(!k)return;const H=X.H,P=S.A[rolle==='bb'?1:0];
   if(P.L||P.R){H.grp.updateMatrixWorld(true);const c=kopf(X,0,0,0);for(const s of[1,-1]){const h=s>0?P.R:P.L;if(h&&h[3]>.01){const q=draussen(h,c,P);k.greif(H,s,S.x+q[0],q[1],S.z+q[2],h[3])}}}else H.grp.updateMatrixWorld(true)}
+ /* Sie arbeiten bei jedem Wetter: im Winter mit dickem Schal und Atemwölkchen, im Regen tropft es von der Hutkrempe */
+ const WX={t:-9,w:'',win:false,nass:false},wx=()=>{const n=CORE.now();if(Math.abs(n-WX.t)>900){WX.t=n;const t=CORE.time();WX.win=t.season==='winter';WX.w=CORE.weather(t.dayIndex,t.h);WX.nass=!WX.win&&/regen|gewitter/.test(WX.w)}return WX};
+ function wetter(lebt){const w=wx();if(!w.win&&!w.nass)return;for(let r=0;r<(S.zwei?2:1);r++){const X=S.X[r];if(!X||!X.H||!X.H.B)continue;const P=S.A[r],yaw=X.H.m.yaw??P.yaw;
+   if(w.win){const n=kopf(X,0,-.4,0);E.t(r?'schalb':'schala',0,n[0],n[1],n[2],yaw,P.tp*.6);
+    if(lebt&&E.dt){const u=(S.t+r*1.4)%3.1;if(u<.55&&Math.random()<E.dt*26){const m=kopf(X,(Math.random()-.5)*.05,-.24,.62);E.krume(m[0],m[1],m[2],sin(yaw)*.5+(Math.random()-.5)*.12,.14,cos(yaw)*.5+(Math.random()-.5)*.12,.055+.03*Math.random(),0xf6fafc,1.1,1)}}}
+   else if(lebt&&E.dt&&Math.random()<E.dt*7){const a=Math.random()*PI*2,m=kopf(X,sin(a)*.66,.42,cos(a)*.62);E.krume(m[0],m[1],m[2],0,-.2,0,.02,0xa9d3ea,.8)}}}
  function zeig(){for(let i=0;i<2;i++){const q=SS[i];if(!q||!kit())continue;S=q;const sicht=S.an&&WORLD.area===S.area&&!(GAME.wartetBau&&GAME.wartetBau(S.id));S.auf=sicht?1:0;if(sicht&&!S.puff){S.puff=1;CHARS.markGrid&&CHARS.markGrid(S.area);CHARS.staub(S.x,S.z,1.2,24,'saege',.3)}
-   S.war=S.zeigt;S.zeigt=new Set();S.gl||(S.gl={});S.bildnr=(S.bildnr||0)+1;S.huhn=0;if(S.hier[0]>0)S.hier[0]--;const lebt=S.hier[0]>0;E.dt=lebt?S.dt||0:0;for(const P of S.A){const n=leer();for(const k in n)P[k]=n[k]}spiele(lebt&&sicht?E:{...STUMM,t:E.t});S.t0=S.t;
+   S.war=S.zeigt;S.zeigt=new Set();S.gl||(S.gl={});S.bildnr=(S.bildnr||0)+1;S.huhn=0;if(S.hier[0]>0)S.hier[0]--;const lebt=S.hier[0]>0;E.dt=lebt?S.dt||0:0;for(const P of S.A){const n=leer();for(const k in n)P[k]=n[k]}spiele(lebt&&sicht?E:{...STUMM,t:E.t});if(sicht)wetter(lebt);S.t0=S.t;
    if(CORE.time().h>=18.5||CORE.time().h<6.5){const L=S.Q.lampe||[S.Q.feld[1]-.25,S.Q.feld[3]-.25];K.stell('wlampe',30+S.nr,S.x+L[0],0,S.z+L[1],.3,0,0,S.auf).castShadow=true;if(S.auf)WORLD.bauLicht(S.nr,S.x+L[0]*.8,.75,S.z+L[1]*.8+.15);else WORLD.bauLicht(S.nr)}else{K.weg_('wlampe',30+S.nr,31+S.nr);WORLD.bauLicht(S.nr)}
    S.huhnDa=S.huhn;for(const n of S.war)if(!S.zeigt.has(n)){const j=n.lastIndexOf('|');K.weg_('bs_'+n.slice(0,j),+n.slice(j+1),+n.slice(j+1)+1)}}zaehlHuhn()}
  // Angetippt: ein kurzer Satz, passend zu dem, was sie gerade bauen

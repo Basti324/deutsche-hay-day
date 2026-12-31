@@ -1646,6 +1646,7 @@ diffuseColor.rgb*=col;`);
   else if(SAMMEL.hat(key)){SAMMEL.bau(B,{THREE,C,SEA},key);const m=SAMMEL.mass(key);X.h=m[2];if(key==='d_s_tiere')xC(X,0,0,.62);else xR(X,0,0,w-.5,d-.5);xAO(X,0,.02,w-.3,d-.3,.42)}
   else if(SCHILD.hat(key)){SCHILD.bau(B,key);X.h=2.4;xR(X,0,.05,w-.6,d-.5);xAO(X,0,.1,w-.3,d-.3,.4)}
   else if(DEKO.hat(key)){DEKO.bau(B,{THREE,C,SEA,ranke:UFER.an()?ranke:null},key);const m=DEKO.mass(key);X.h=m[2];if(key==='d_bogen')for(const s of[-1,1])xC(X,s*.85,0,.34);else xR(X,0,.05,w-.3,d-.2);xAO(X,0,.05,w-.1,d-.1,.4);if(key==='d_feuer'){X.fx.lamps.push({x:0,y:.95,z:0});xPool(X,0,0,3.4,1.1)}}
+  else if(UFER.an()&&DEKO.fein(B,{THREE,C,SEA},key,(n,x,y,z,r,k,o)=>kram(X,n,x,y,z,r,k,o))){const Q={d_bank:[1,0,0,1.8,.6],d_vogelhaus:[2.6,0,0,0,0,.3],d_lavendel:[1,0,.1,0,0,.55],d_sitz:[1,0,.1,w,d-.2],d_geraet:[1.5,0,.1,w,.5]}[key];X.h=Q[0];if(Q[5])xC(X,Q[1],Q[2],Q[5]);else xR(X,Q[1],Q[2],Q[3],Q[4]);xAO(X,0,.05,Q[5]?1.2:Q[3]+.2,Q[5]?1:Q[4]+.3,.4);if(key==='d_bank')tufts(B,-.9,.9,-.4,.4,4,81);if(key==='d_vogelhaus')tufts(B,-.3,.3,-.3,.3,2,82)}
   else if(key==='d_bank'){B.box(1.7,.09,.46,C.wd,0,.36,.05,0,1.1,.02);B.boxC(1.7,.36,.07,C.wd,0,.72,-.2,-.12,0,0,1.05,.02);for(const s of[-.7,.7]){B.box(.1,.36,.4,C.wd2,s,0,.05,0,1);B.box(.08,.5,.08,C.wd2,s,.4,-.19,0,1)}
    tufts(B,-.9,.9,-.4,.4,4,81);X.h=1;xR(X,0,0,1.8,.6);xAO(X,0,0,2,.9,.4)}
   else if(key==='d_laterne'){lantern(B,0,2.6,0,true);B.box(.45,.12,.45,C.sn,0,0,0,0,.8,.03);X.h=3;X.fx.lamps.push({x:0,y:2.8,z:0});xPool(X,0,.2,3.4,1);xC(X,0,0,.3);xAO(X,0,0,.8,.8,.35)}
