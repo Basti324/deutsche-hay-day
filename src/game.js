@@ -100,7 +100,7 @@ const GAME=(()=>{
   return s}
  function reward(items){let c=0,x=0,k=0;for(const i in items){const it=I(i);c+=(it.price[0]+it.price[1])/2*items[i];x+=it.xp*items[i];k++}
   return{coins:Math.round(c*1.6)+2,xp:Math.round(x*1.2)+1,hearts:k>1?2:1}}
- function makeOrder(s,slot,from,items){if(items.hausrezept&&S&&s===S)REZEPT.zettelNeu();const r=reward(items),n=NPC(from);if(S&&s===S){const f=(invEff('pay')||1)*(fremdEff('orderTaler')||1)*((from==='aenne'&&projDone('baeckerei'))||(from==='jupp'&&projDone('kneipe'))?1.25:1);r.coins=Math.round(r.coins*f)}
+ function makeOrder(s,slot,from,items){if(items.hausrezept&&S&&s===S)REZEPT.zettelNeu();const r=reward(items),n=NPC(from);if(S&&s===S){const f=(DATA.auftrag.lohn?DATA.auftrag.lohn(S.lv):1)*(invEff('pay')||1)*(fremdEff('orderTaler')||1)*((from==='aenne'&&projDone('baeckerei'))||(from==='jupp'&&projDone('kneipe'))?1.25:1);r.coins=Math.round(r.coins*f)}
   return{id:'a'+(s.seq++),slot,from,items,coins:r.coins,xp:r.xp,hearts:r.hearts,note:pick(n.notes)}}
  // Der verlassene Hof hat zwei Ruinen mehr: Brunnen und Beet. Das reparierte Beet wird ein ganz normales Feld
  const WILDBAU=[{id:'brunnen',type:'brunnen',area:'hof',x:-13.5,z:-6.5,w:2.9,d:2.6,h:3.5,stand:[-13.5,-4.4],name:'Brunnen',ruin:true},{id:'beet',type:'beet',area:'hof',x:6.4,z:-2.9,w:4.8,d:4.8,h:1.2,stand:[6.4,.2],name:'Altes Beet',ruin:true}],feste=s=>s&&s.wild?LAYOUT.objects.concat(WILDBAU):LAYOUT.objects;

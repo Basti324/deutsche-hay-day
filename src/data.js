@@ -304,6 +304,7 @@ const DATA=(()=>{
   backArten:(art,lv)=>art==='gross'?2:1,   // so viele verschiedene Speisen dürfen auf einen Zettel
   zeug:.12,                                                   // so oft legt der Nachbar auf einen normalen Zettel ein Werkzeug dazu
   menge:lv=>1+Math.min(1.5,.09*(lv-1)),                       // Mengen wachsen langsam mit, höchstens das 2,5-fache
+  lohn:lv=>1+.03*Math.max(0,lv-15),                           // ab Level 16 wachsen die Mengen nicht mehr, dafür zahlen die Nachbarn je Level drei Hundertstel mehr (Regel: jedes Level bringt mehr)
   back:lv=>1+Math.floor(lv/9)};                               // so viele Backwaren je Zettel höchstens
  const orderPause={discard:[60,180,300,420,540,660]};      // Nach dem Liefern hängt sofort ein neuer Zettel; nach dem Ablehnen Sekunden je Platz von links nach rechts länger
 
