@@ -105,4 +105,6 @@ const LAYOUT=(()=>{
  // Hilfen
  const byId={};for(const x of objects)byId[x.id]=x;
  const areaOf=(x)=>x>W-80?'wald':x<D+80?'dorf':'hof';
- return{W,D,areas,objects,byId,paths,road,brook,bridges,ponds,spots,deco,travel,areaOf,start,buildZone,frei,invest,scenery}})();
+ // Abstand zur Mitte eines Teichs. Beim Ententeich (rx, rz) so umgerechnet, dass p.r überall das Ufer ist
+ const pd=(p,x,z)=>{const u=x-p.x,w=z-p.z,h=Math.hypot(u,w);if(!p.rx)return h;const k=Math.hypot(u/p.rx,w/p.rz)/p.k(Math.atan2(w/p.rz,u/p.rx));return k<.02?p.r-p.rz:p.r+h*(1-1/k)};
+ return{pd,W,D,areas,objects,byId,paths,road,brook,bridges,ponds,spots,deco,travel,areaOf,start,buildZone,frei,invest,scenery}})();

@@ -111,12 +111,12 @@ const FISCHEREI=(()=>{
    L.filter(f=>!document.getElementById('i-'+f.k)).map(f=>`<symbol id="i-${f.k}" viewBox="-1 0 66 40">${bild(f.k,{id:'s'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</symbol>`).join(''))}catch(e){}}
  const spiel=x=>{c=x};
  /* Feste Stelle am Ufer, der Steg liegt davor. gleich() hält Zustand und Stufe der Hütte auf dem Stand vom Steg (game.js ruft es bei jedem Takt) */
- const ID='fischerhuette',OX=-20.5,OZ=10.2,SX=-23.85,SZ=13.1,MIT=[1,1,2,3,3];   // MIT: ab welcher Stufe welcher Köder (Maiskörner und Fischhappen ab 3)
+ const ID='fischerhuette',OX=-20.5,OZ=10.2,SX=-23.95,SZ=14.75,MIT=[1,1,2,3,3];   // MIT: ab welcher Stufe welcher Köder (Maiskörner und Fischhappen ab 3)
  function an_(mode){if(mode==='normal'||LAYOUT.byId[ID])return;
-  // Die Hütte steht direkt am Ufer, der Steg beginnt vor ihrer Tür, der Weg führt außen herum zum Vorplatz (Bastian, 28.12.2026: „steht iwie komisch neben dem Steg“). Seit 29.12.2026 gut drei Meter bachabwärts, mitten zwischen Brücke und Mühle: Vorher verdeckte das Dach die Brücke („es wird alles recht eng am Fluss“). Im normalen Spiel bleibt der Steg an seiner alten Stelle
-  {const A=LAYOUT.byId.angel;A.x=SX;A.z=SZ;A.stand=[SX+1.4,SZ];const w=LAYOUT.paths.find(p=>p.area==='hof'&&p.pts.some(q=>q[0]===-22&&q[1]===7));if(w)w.pts=w.pts.slice(0,2);LAYOUT.paths.push({area:'hof',w:2,pts:[[-16.2,2.8],[-16.2,OZ+3.8],[-20.9,OZ+3.8]]})}
+  // Die Hütte steht direkt am Ufer, der Steg beginnt vor ihrer Tür, der Weg führt außen herum zum Vorplatz (Bastian, 28.12.2026: „steht iwie komisch neben dem Steg“). Seit 29.12.2026 gut drei Meter bachabwärts, mitten zwischen Brücke und Mühle: Vorher verdeckte das Dach die Brücke („es wird alles recht eng am Fluss“). Seit 31.12.2026 liegen zwischen Vorplatz und Steg gut anderthalb Meter („Die sind schon sehr nah an einander, kannst du eine kleine Lücke lassen“). Im normalen Spiel bleibt der Steg an seiner alten Stelle
+  {const A=LAYOUT.byId.angel;A.x=SX;A.z=SZ;A.stand=[SX+1.4,SZ];const w=LAYOUT.paths.find(p=>p.area==='hof'&&p.pts.some(q=>q[0]===-22&&q[1]===7));if(w)w.pts=w.pts.slice(0,2);LAYOUT.paths.push({area:'hof',w:2,pts:[[-16.2,2.8],[-16.2,SZ-.1],[-21.1,SZ]]})}
   const o={id:ID,type:ID,area:'hof',x:OX,z:OZ,w:5.6,d:4.4,h:HOEHE[1],stand:[OX,OZ+3.1],name:'Fischerhütte',ruin:true};LAYOUT.objects.push(o);LAYOUT.byId[ID]=o;
-  LAYOUT.frei=LAYOUT.frei.filter(f=>!/Angelhäuschen/.test(f.why));LAYOUT.frei.push({area:'hof',x0:OX-3.6,x1:OX+3.1,z0:OZ-2.4,z1:OZ+4.4,why:'Hier steht die Fischerhütte.'})}
+  LAYOUT.frei=LAYOUT.frei.filter(f=>!/Angelhäuschen/.test(f.why));LAYOUT.frei.push({area:'hof',x0:OX-3.6,x1:OX+3.1,z0:OZ-2.4,z1:SZ+1.4,why:'Hier steht die Fischerhütte.'})}
  function gleich(S){const a=S.obj.angel,h=S.obj[ID];if(!a||!h)return false;const st=a.stars||1,up=a.up||0,neu=h.st!==a.st||h.stars!==st||h.up!==up;h.st=a.st;h.stars=st;h.up=up;h.bs=a.bs;h.be=a.be;h.ub=a.ub;h.ue=a.ue;return neu}
  const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
  const st=()=>{const S=GAME.S;return S.fi||(S.fi={dose:{},an:'',buch:{},pech:0,wurf:0})};

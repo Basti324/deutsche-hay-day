@@ -98,7 +98,7 @@ else{`;
  const RINDE='float mz=sin(vWP.x*3.1+vWP.y*2.3)*sin(vWP.z*3.7-vWP.y*1.9);diffuseColor.rgb*=mix(.62,1.,smoothstep(-.05,.55,vWP.y));float mk=smoothstep(.95,.05,vWP.y+mz*.35)*smoothstep(-.2,.5,normalize(vWN).z*.5+mz*.7+.25);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.165,.03)*(.8+.4*mz),mk*.75);';
  // Abstand jedes Bodenpunkts zum Wasser, gemerkt als 3 minus Meter (0 = weit weg)
  function rand(g,a,brookQ,BR){if(!AN)return;const p=g.attributes.position,n=p.count,b=new Float32Array(n),T=LAYOUT.ponds.filter(q=>q.area===a);
-  for(let i=0;i<n;i++){const x=p.getX(i),z=p.getZ(i);let d=9;if(a==='hof'&&x>-36&&x<-15)d=brookQ(x,z)-(BR.w/2+.55);for(const q of T)d=Math.min(d,Math.hypot(x-q.x,z-q.z)-q.r-.62);b[i]=Math.max(0,3-d)}
+  for(let i=0;i<n;i++){const x=p.getX(i),z=p.getZ(i);let d=9;if(a==='hof'&&x>-36&&x<-15)d=brookQ(x,z)-(BR.w/2+.55);for(const q of T)d=Math.min(d,LAYOUT.pd(q,x,z)-q.r-(q.rx?.35:.62));b[i]=Math.max(0,3-d)}
   g.setAttribute('aUf',new THREE.BufferAttribute(b,1))}
  /* Runder Feldstein statt Splitter: Kugel, von weichen Ebenen abgeflacht, unten schwer und dunkel, oben ein Moospolster mit weichem Rand.
     Verbraucht genauso viele Zufallszahlen wie die alte Form, damit sonst nichts auf dem Hof verrutscht */
@@ -356,7 +356,7 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
   // Gruppen auf beiden Seiten. Frei bleiben Brücke, Steg, Fischerhütte, Mühle mit Wehr und die Landstraße
   const zu=(x,z,s)=>Math.abs(z-LAYOUT.road.z)<4.6||Math.abs(z-2.8)<2.9||s>0&&z>7&&z<29||s<0&&z>19&&z<24.5;let art=0;
   for(let i=6;i<BR.N-6;i++){const z=BR.z[i];if(z<-34||z>40)continue;for(const s of[-1,1]){if(rnd()>.27||zu(BR.x[i],z,s))continue;const tx=BR.x[i+1]-BR.x[i-1],tz=BR.z[i+1]-BR.z[i-1],l=Math.hypot(tx,tz),nx=-tz/l,nz=tx/l,A_=['rohr','iris','dotter','kerze','blau','iris','rohr','blau'][(art++*5)%8],n=A_==='rohr'?4:3;
-    for(let k=0;k<n;k++){const u=(k-(n-1)/2)*(.3+rnd()*.14),ab=A_==='rohr'?.32+rnd()*.12:A_==='iris'?.52+rnd()*.2:.72+rnd()*.3,d=s*(BR.w/2+ab);const x=BR.x[i]+nx*d+tx/l*u,zz=z+nz*d+tz/l*u;if(D.stones.some(q=>Math.hypot(q.x-x,q.z-zz)<.34*q.s+.1))continue;
+    for(let k=0;k<n;k++){const u=(k-(n-1)/2)*(.3+rnd()*.14),ab=A_==='rohr'?.32+rnd()*.12:A_==='iris'?.52+rnd()*.2:.72+rnd()*.3,d=s*(BR.w/2+BR.e[i]+ab);const x=BR.x[i]+nx*d+tx/l*u,zz=z+nz*d+tz/l*u;if(D.stones.some(q=>Math.hypot(q.x-x,q.z-zz)<.34*q.s+.1))continue;
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
