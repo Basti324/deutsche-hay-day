@@ -1014,6 +1014,8 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const mitten=dt=>{const q=SS[0];if(!q||!q.an||!q.hier[1])return false;q.wart=(q.wart||0)+dt;const g=q.Q.los?q.Q.los(q.t):q.t<.5;if(g)q.wart=0;return!g&&q.wart<30};
  const allein=()=>{const q=SS[0];if(!q)return;if(q.X[1]&&q.X[1].H){q.X[1].H.sp=null;q.X[1].H.hoehe=0}q.X[1]=null;q.hier[1]=0;neu(q)};
  const ruhe=()=>{const q=SS[0];if(q){q.ruht=1;neu(q);for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}q.hier=[0,0]}};
+ // Beide gehen für eine Weile an die Hauswand: Die Sachen bleiben am Anfang der Runde liegen
+ const pausiert=nr=>{const q=SS[nr];if(!q)return;q.t=0;q.t0=0;for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}q.X=[null,null];q.hier=[0,0];q.war2=undefined;q.nah0=q.nah1=0;q.wechsel=1;q.sam=0;q.los=0;q.geht0=q.geht1=1};
  function neu(q){q.t=0;q.t0=0;if(q.Q.neu)q.Q.neu(q)}
  /* Am Haus ist jeder Handgriff verschieden lang */const dauer=()=>S.Q===SZ.am&&S.T||(S.zwei?S.Q.T:(S.Q.T1||S.Q.T));
  const da=(i=0)=>SS[i]&&SS[i].id;
@@ -1060,4 +1062,4 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Angetippt: ein kurzer Satz, passend zu dem, was sie gerade bauen
  const tipp=i=>{const q=i?SS[1]||SS[0]:SS[0]||SS[1];if(!q)return null;/* wer allein arbeitet, ruft nicht nach dem anderen */const A=q.Q.satz&&q.Q.satz[i];if(!A)return null;const B=q.zwei?A:A.filter(z=>!/Benno|Kalle|entscheid dich|Uaah/.test(z)),L=B.length?B:A,n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*L.length)-1)+1)%L.length;return GAME.nachbarSagt(i?'geselle':'zimmerer',L[n])};
  /* Wo steht das Bauteil? Der Baustaub hüllt es am Ende mit ein */const wand=id=>{const q=SS.find(q=>q&&q.an&&q.id===id&&q.sz==='am');if(!q)return[];const P=[];for(let i=0;i<20;i++){const st=i>13,u=st?((i-14)%3-1)*.8:((i%5)-2)*.62,v=st?SZ_+.25:ZW+.3,y=st?.35:.45+(i/5|0)*.8;P.push([q.x+u*q.co+v*q.si,y,q.z-u*q.si+v*q.co])}return P};
- return{wand,AM,an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,verbaut,mitten,allein,ruhe,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();
+ return{wand,AM,an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,verbaut,mitten,allein,ruhe,pausiert,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();

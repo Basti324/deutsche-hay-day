@@ -720,7 +720,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   j.state='work';emit('queue');emit('job:start',{job:j});markDirty();if(rand)WORLD.feldStart(j,rand);if(stk)FORST.start(o,stk);
   const ab=j.kind==='faellen',a0=ab&&apos(),hz=zimmer?await sleep(700):film?await sleep(j.id==='beet'&&typeof LIFE!=='undefined'&&LIFE.staubVor&&LIFE.staubVor(o,()=>{})?520:150):await within(ab&&HZ?HZ.baum(o,GAME.view(o.id),j.anim==='saegen',j):CHARS.avatarDo(j.anim,j.sec,TU&&TU.dreh(),stk?[o.x,o.z]:null),(j.sec+8)*1000);
   if(ab&&!(hz&&hz.ganz)&&!j.cancel&&g===gen&&typeof GEWITTER!=='undefined'){const dx=o.x-a0.x,dz=o.z-a0.z,d=Math.hypot(dx,dz)||1;await within(GEWITTER.umfallen(o,dx/d,dz/d),4000)}
-  if(j.anim==='bauen'&&!zimmer&&!film&&!j.cancel&&g===gen)await within(CHARS.hammerZurueck(),2500);
+  if(j.anim==='bauen'&&!zimmer&&!film&&!j.cancel&&g===gen&&!(j.kind==='ausbau'&&CHARS.hsAn&&CHARS.hsAn()))await within(CHARS.hammerZurueck(),2500);
   if(g!==gen)return;
   let res;if(j.kind==='angeln')res=await fishing(j,g);
   if(g!==gen)return;
