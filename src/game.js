@@ -1742,7 +1742,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  const GEM={start:20,perMin:1,energy:5,talerPerGem:12},gemZeit=s=>DATA.gemZeit?DATA.gemZeit(s):Math.max(1,Math.ceil(s/60*GEM.perMin));
  function gems(){if(!S)return 0;if(S.gems==null)S.gems=GEM.start;return S.gems}
  // Restzeit eines Objekts in Sekunden + Art der Wartezeit
- function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(o.state==='bau')return['bau',(s.be-t)/1000];
+ function waitOf(o,t){const s=S.obj[o.id],T=TY(o);if(!s)return null;if(ADMIN&&s.up){const l=(ADM_UP[o.id]||0)-Date.now();return l>0?['up',l/1000]:null}if(o.state==='bau')return['bau',(s.be-t)/1000];
   if(T.kind==='grow'&&!(o.type==='feld'&&!o.crop)&&o.state==='ok'&&!s.tot&&!s.welk&&!ruht(o,t)){const l=leftS(o,t);if(l>0)return['grow',l]}
   if(s.up&&STEHT[T.kind])return s.ue>t?['up',(s.ue-t)/1000]:null;
   if(T.kind==='tier'&&FUTTER.satt(o,s)<=0)return s.up&&s.ue>t?['up',(s.ue-t)/1000]:null;
@@ -1750,11 +1750,11 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(T.kind==='angel'&&(s.cd||0)>t)return['angel',(s.cd-t)/1000];
   if((T.kind==='ofen'||T.kind==='muehle')&&s.rec&&s.end>t)return['ofen',(s.end-t)/1000];
   if(s.up&&s.ue>t)return['up',(s.ue-t)/1000];return null}
- /* Die Fischerhütte wird mit dem Steg gebaut: „Sofort fertig“ an der Hütte gilt dem Steg, sonst waren die Diamanten weg und der Bau lief weiter (Bastian, 28.12.2026) */const gemId=id=>{const s=id===HUETTE_&&S&&S.obj[id];return s&&(s.st==='bau'||s.up)?'angel':id};
+ /* Die Fischerhütte wird mit dem Steg gebaut: „Sofort fertig“ an der Hütte gilt dem Steg, sonst waren die Diamanten weg und der Bau lief weiter (Bastian, 28.12.2026) */const gemId=id=>{const s=id===HUETTE_&&S&&S.obj.angel;return s&&(s.st==='bau'||s.up)?'angel':id};
  function gemCost(id){id=gemId(id);const o=O(id);if(!o||!S)return 0;const w=waitOf(o,now());return w&&w[1]>1?gemZeit(w[1]):0}
  function gemSkip(id){id=gemId(id);const o=O(id);if(!o||!S)return{ok:false};const t=now(),w=waitOf(o,t),n=gemCost(id);if(!w||!n)return{ok:false,msg:'Hier gibt es nichts zu überspringen.'};
   if(gems()<n){toast(`Dafür brauchst du ${n} Diamanten – du hast ${S.gems}.`);return{ok:false,msg:'Zu wenig Diamanten'}}
-  const s=S.obj[o.id],v=t-1000;S.gems-=n;/* eine Sekunde Vorsprung: Bei angehaltener Uhr (Testhof) springt die Zeit je Bild ein paar Tausendstel zurück, sonst blieb es bei „1 s“ stehen */if(w[0]==='bau')s.be=v;else if(w[0]==='grow')s.t0=v-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=v;else if(w[0]==='up'){s.ue=v;delete ADM_UP[o.id]}
+  const s=S.obj[o.id],v=t-1000;S.gems-=n;/* Kalle und Benno sind noch unterwegs: dann eben ohne sie, sonst passierte nach „Sofort fertig!“ bis zu 45 Sekunden lang nichts (Bastian, 31.12.2026) */if(w[0]==='bau'||w[0]==='up')delete WARTE[o.id];/* eine Sekunde Vorsprung: Bei angehaltener Uhr (Testhof) springt die Zeit je Bild ein paar Tausendstel zurück, sonst blieb es bei „1 s“ stehen */if(w[0]==='bau')s.be=v;else if(w[0]==='grow')s.t0=v-growMs(o);else if(w[0]==='tier'){s.acc=TY(o).every*1000;s.last=t}else if(w[0]==='angel')s.cd=0;else if(w[0]==='ofen')s.end=v;else if(w[0]==='up'){s.ue=v;delete ADM_UP[o.id]}
   emit('gems');tick(false);refresh(o.id,false);markDirty();save();toast('Sofort fertig!');return{ok:true,msg:'Sofort fertig!',gems:n}}
  function gemEnergy(){if(!S)return{ok:false};const M=eMax();if(S.energy>=M)return{ok:false,msg:'Deine Energie ist schon voll.'};if(gems()<GEM.energy)return{ok:false,msg:`Dafür brauchst du ${GEM.energy} Diamanten.`};
   S.gems-=GEM.energy;S.energy=M;emit('gems');emit('energy');markDirty();save();return{ok:true,msg:'Energie aufgefüllt!'}}
