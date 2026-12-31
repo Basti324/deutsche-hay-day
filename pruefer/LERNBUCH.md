@@ -15,6 +15,18 @@ Gelernt: …
 ```
 
 
+## Häuser und Objekte von nah, drei Durchsichten · 31.12.2026
+Auftrag aus Bastians Satz „Schaue dir jedes einzelne objekte jedes haus jedes detail an und designe es schön und detailliert“.
+Durchsicht 1: 36 sichere Funde in 27 Minuten. Durchsicht 2: davon 27 weg, 7 halb, 2 noch da, dazu 11 neue sichere, zum Teil erst durch die Reparaturen entstanden. Durchsicht 3: 8 sichere Funde, alle behoben und nachgesehen (Fenster im Anbau, Lampe am falschen Platz, zu kurze Streben am Turm und an den Gauben, Kasten im Dach, Schornstein an der Gaube, zu großes Giebelfenster, glatte Flicken im Schnee).
+Gelernt:
+- Zuerst `bash pruefer/alles.sh` laufen lassen. Ein einziger Zeichenfehler (Deko-Zaun) kann alles danach verschlucken, ohne dass es jemand auf Bildern sieht.
+- Typische Fehler an Häusern: Streben, die in die falsche Richtung zeigen oder zu kurz sind; Laternen und Lampen ohne Halt; Ranken und Blumen durch Boden, Bretter oder Fensterbank; Balken quer vor einem Fenster; alte und neue Teile doppelt übereinander; Schneekeile unter einem Dach.
+- Nach jeder Reparatur die Nachbarn mit ansehen: Was steht jetzt neben dem verschobenen Teil? Ein Drittel der neuen Funde kam daher.
+- Jede Stufe einzeln. Ein Teil, das auf Stufe 5 passt, hängt auf Stufe 3 in der Luft.
+- Nachts und im Winter noch einmal: Lampen unter dem Dach beleuchten nur das Dach, und Schnee bekommt ein eigenes Maß.
+- Leuchtpunkte am Tag sind auf Standbildern das kurze Funkeln beim Bauen, keine Glühwürmchen. Erst nachstellen, dann melden.
+### Danach von Bastian (offen)
+
 ## Bau-Szenen von Kalle und Benno, drei Runden · 31.12.2026, 04:30 bis 07:50 UTC+1
 Auftrag aus Bastians Satz „Auch diese auf bugs von jarvis testen lassen und verbessern, geb dir mühe“. 23 Szenen, dazu Kalle allein, Benno geht und Benno kommt zurück. Werkzeug: `pruefer/bau.sh` (messen und bilder).
 Runde 1: rund 18 Muss, Durchschnitt 6,2. Runde 2: 10 Muss, 7,6. Runde 3: 9 von 10 behoben, 1 halb (danach auch behoben), Durchschnitt der zwölf nachgeprüften 8,1.
