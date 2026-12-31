@@ -43,6 +43,8 @@ const WEGE=(()=>{
   const R1=new Map();for(const[x,z,eng]of W1)if(!eng)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&!da(x+a,z+b)&&![[1,0],[-1,0],[0,1],[0,-1]].some(q=>da(x+a+q[0],z+b+q[1])===1))R1.set(key(x+a,z+b),[x+a,z+b]);W1.push(...R1.values());
   const feld=(x,z,e)=>{const r=(.18+e)*s;g.beginPath();g.roundRect?g.roundRect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s,r):g.rect(X(x+.1-e),Z(z+.1-e),(.8+2*e)*s,(.8+2*e)*s);g.fill()};
   g.globalCompositeOperation='source-over';for(const[x,z,eng]of W1)for(let i=0;i<4;i++){g.fillStyle='rgba(0,0,0,'+(i===3?1:.45)+')';feld(x,z,eng?.17-i*.04:.42-i*.1)}
+  // Der alte Hofweg läuft schräg durch die Felder und füllt sie am Rand nur halb. Liegt daneben ein eigener Weg, wird dieses Feld ganz mit Sand gefüllt, sonst bleibt ein Grasstreifen (Bastian, 31.12.2026)
+  const N1=new Map(),nb=(x,z)=>{for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=x+a,w=z+b;if(roh(u,w)===undefined&&alt(u,w))N1.set(key(u,w),[u,w])}};for(const k of L){const q=ganz(k);if(roh(...q)>0)nb(...q)}for(const k of anschluss().keys())nb(...ganz(k));S1.push(...N1.values());
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,0,0,.25)';for(const[x,z]of S1)for(let i=0;i<4;i++)feld(x,z,.34-i*.1);
   // Selbst gelegter Sand läuft unter festen Belag durch, sonst blieb zwischen beiden ein Grasstreifen (Bastian, 28.12.2026: „verschiedene Wegtypen verknüpfen sich nicht miteinander“)
   for(const[x,z]of U1)for(let i=0;i<4;i++)feld(x,z,.04-i*.05)}
