@@ -841,7 +841,7 @@ diffuseColor.rgb*=col;`);
   B.g(new THREE.ExtrudeGeometry(door(3.2,2.3,1.6,.85),{depth:.16,bevelEnabled:false,curveSegments:14}),C.gn,0,.34,fz+.02,0,0,0,1,1,1,R?[.7,.68,.6]:1);
   const zu=!HAT.auf;for(let i=zu?0:4;i<8;i++){const x=-1.4+i*.4;B.box(.04,2.3,.04,C.gn,x,.36,fz+.19,0,.7)}if(zu)B.box(.08,3.1,.06,C.gn,0,.34,fz+.2,0,.6);else{B.g(new THREE.ExtrudeGeometry(halbTor(1.6),{depth:.03,bevelEnabled:false,curveSegments:14}),C.dk,-1.6,.34,fz+.17,0,0,0,1,1,1,[.34,.27,.22]);B.box(1.56,.03,.05,C.wd,-.8,.35,fz+.2,0,.6)}
   if(!R){for(const s of zu?[-1,1]:[1]){B.boxC(1.55,.16,.06,C.wh,s*.8,1.35,fz+.22,0,0,s*.75,.95);B.box(1.5,.14,.06,C.wh,s*.8,.6,fz+.22,0,.95);B.box(1.5,.14,.06,C.wh,s*.8,2.1,fz+.22,0,.95)}
-   B.orb(.06,C.dk,.28,1.3,fz+.25);B.box(3.9,.3,.2,C.wd,0,3.5,fz+.06,0,1.05,.03);for(let i=0;i<6;i++)B.box(.3,.06,.22,C.wd2,-1.25+i*.5,3.6,fz+.07,0,.9)}
+   B.orb(.06,C.dk,.28,1.3,fz+.25);if(L<5){/* ab Stufe 5 sitzt hier der Steinbogen */B.box(3.9,.3,.2,C.wd,0,3.5,fz+.06,0,1.05,.03);for(let i=0;i<6;i++)B.box(.3,.06,.22,C.wd2,-1.25+i*.5,3.6,fz+.07,0,.9)}}
   else{B.boxC(3.4,.28,.08,C.wd2,0,1.7,fz+.26,0,0,.16,[.9,.8,.7],.02);B.boxC(3.4,.28,.08,C.wd2,0,.95,fz+.27,0,0,-.12,[.85,.78,.7],.02);B.box(.9,.9,.06,C.dk,.9,.36,fz+.21,0,.5);
    B.boxC(3.9,.3,.2,C.wd,.25,3.35,fz+.1,0,0,-.08,[.8,.72,.65],.03)}
   B.box(3.9,.16,.8,C.sn,0,0,fz+.35,0,.8,.04);
@@ -1776,7 +1776,7 @@ diffuseColor.rgb*=col;`);
    if(L===3)for(const q of[-1,1]){B.box(.42,.5,.42,C.br,q*px,0,0,0,1,.02);klinker(B,.42,.48,q*px,.01,.22,q+5);B.box(.5,.08,.5,C.sn,q*px,.5,0,0,.95,.02)}
    else{B.box(W+.4,.46,L===5?.95:.5,C.br,0,0,0,0,1,.02);klinker(B,W+.4,.44,0,.01,L===5?.48:.26,L+6);B.box(W+.52,.08,L===5?1.08:.64,C.sn,0,.46,0,0,.97,.02)}
    const g=L>=4?C.gn:C.wd2,gt=L>=4?1.05:1.1;
-   for(const q of[-1,1]){const zz=L===5?[.28,-.28]:[0];for(const z of zz){B.box(.2,ph-.5,.2,L===5?C.wh:C.wd2,q*px,.5,z,0,L===5?1:1.12,.04);B.boxC(.1,.72,.1,L===5?C.wh:C.wd2,q*(px-.24),ph-.28,z,0,0,q*.78,L===5?1:1.05,.02)}}
+   for(const q of[-1,1]){const zz=L===5?[.28,-.28]:[0];for(const z of zz){B.box(.2,ph-.5,.2,L===5?C.wh:C.wd2,q*px,.5,z,0,L===5?1:1.12,.04);B.boxC(.1,1,.1,L===5?C.wh:C.wd2,q*(px-.33),ph-.25,z,0,0,q*.78,L===5?1:1.05,.02)}}
    B.box(W-.12,hb,.12,C.wd2,0,y0,0,0,.95,.02);B.box(W-.3,hb-.16,.06,C.wd,0,y0+.08,.05,0,[1.1,.97,.78],.01);
    for(const y of[y0+.04,y0+hb-.04])B.boxC(W-.05,.14,.2,g,0,y,.05,0,0,0,gt,.03);for(const q of L===5?[-1,1]:[-1,1])B.boxC(.13,hb,.2,g,q*(W/2-.14),y0+hb/2,.05,0,0,0,gt,.03);
    zettelReihen(B,n,[0,0,0,.82,.88,.94][L],y0+hb*.735,y0+hb*(L===4?.32:.3),.1);
@@ -3039,7 +3039,7 @@ diffuseColor.rgb*=col;`);
     const b0=LAYOUT.areas[a].bounds,inn=p=>p.x>b0[0]-26&&p.x<b0[1]+26&&p.z>b0[2]-26&&p.z<b0[3]+26;
     // Blumen einer Jahreszeit: Schritt für Schritt (jedes yield ist eine Pause), damit im Spiel nichts stockt
     D.blumenBau=function*(q){if(D.blu)delete D.blu[q];const fw=new Bd(),TG={},tg=(art,v)=>TG[art+v]||(TG[art+v]=tuff(art,v));let n=0;for(const p of wo)if(inn(p)){put(fw,tg('farn',1),p);if(!(++n%40))yield}
-     for(const p of D.flowerPts){if(!(++n%40))yield;const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];const g=tg(art,1+Math.floor(h2*97)%2);put(fw,g,{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5});bluete(D,q,g,p,h2*40,.95+h2*.5)}
+     for(const p of D.flowerPts){if(!(++n%40))yield;if(a==='hof'&&Math.hypot(p.x-HU.x,p.z-HU.z)<1.7)continue;/* nicht durch den Boden der Hundehütte */const h=Math.abs(Math.sin(Math.round(p.x/6)*12.9+Math.round(p.z/6)*78.2)*4375.5)%1,h2=Math.abs(Math.sin(p.x*3.3+p.z*7.7)*951.1)%1;if(q==='winter'&&h2>.3||q==='herbst'&&h2>.65)continue;const L=ARTEN[q],art=L[Math.floor((h2<.18?h2*5.5:h)*L.length)%L.length];const g=tg(art,1+Math.floor(h2*97)%2);put(fw,g,{x:p.x,z:p.z,ry:h2*40,s:.95+h2*.5});bluete(D,q,g,p,h2*40,.95+h2*.5)}
      if(a==='wald'){yield;FORST.stauden(fw)}
      D.flowS[q]=yield*meshBau(D,fw,M.plant,false,'blumen-'+q+'-'+a);for(const k in TG)TG[k].dispose()}}
    umland(a);for(const p of T.fichteF)D.fernB.push({x:p.x,z:p.z,y:0,s:p.s*.95,k:rnd()<.5?'fichte':'fichte1'});D.fernB.sort((p,q)=>q.z-p.z);
