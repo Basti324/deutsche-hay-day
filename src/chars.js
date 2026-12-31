@@ -222,7 +222,7 @@ const shell=(pr,y0,y1,d)=>pr.filter(p=>p[0]>0&&p[1]>=y0&&p[1]<=y1).map(p=>[p[0]+
    Kopf ~45 % der Höhe (Figur ≈ 1,8 m). Gesicht: vordere Kopfhälfte mit planarer Atlas-Projektion, Lider als eigener Knochen (Blinzeln). */
 const HIP=.46,SHY=.86,NECK=.97,HR=.4,HSX=1.04,HSY=.97,EYE_Y=-.04;
 // Sammelkorb, der sich sichtbar füllt (vorerst nur im Testhof): je Ernte ein eigener Inhalt
-const KORBART=['pilz','beere','apfel','kirsche','nuss','saat'];
+const KORBART=['pilz','beere','apfel','kirsche','nuss','saat','traube'];
 function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-.37;
  const D=[['root',null,0,0,0],['hips','root',0,HIP,0],['torso','hips',0,HIP+.04,0],['head','torso',0,NECK,0],['lids','head',0,hy+EYE_Y*HR*HSY,0],
   ['armL','torso',shX,SHY,0],['armR','torso',-shX,SHY,0],['legL','hips',.1,HIP,0],['legR','hips',-.1,HIP,0]];
@@ -307,7 +307,7 @@ const FLL=1.08;
 function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
  if(bi.basket!==undefined)basketParts(P,bi.basket,hx,hY,0);
  if(bi.korb!==undefined){basketParts(P,bi.korb,hx,hY,0,1.2,1);const yo=hY-.158;
-  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']]};
+  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']],traube:[.036,34,['#4a2478','#5c3192','#3a1a60']]};
   for(const k of KORBART){const[r,n,F]=L[k],b=bi['in_'+k];if(k==='saat')P.add(SPH(.17,hx,yo-.012,0,1,.16,1,14,6),'#d4a850',b);for(let i=0;i<n;i++){const oben=i>=n*.72,u=oben?.35:Math.sqrt((i+.5)/(n*.72)),q=(.165-r*.7)*u,a=i*2.4,X=hx+Math.cos(a)*q,Zz=Math.sin(a)*q,Y=yo+(oben?r*1.15:r*.25);
    if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
    else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
@@ -786,6 +786,7 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
    if(on){bt[TP]=.48;bt[HY]=-.05;bt[LLA]=.08;bt[LRA]=.08;bt[ALP]=.35;bt[ALA]=.12;bt[NP]=-.1}
    ov[ARP]+=(1.1+.35*c)*w;ov[ARA]-=(.1+.1*c)*w;ov[TP]+=.04*c*w;break}
   case'pfluecken':{const c=Math.sin(t*5.5);
+   /* Weinstock: Die Trauben hängen vor der Brust. Die Hand greift nach vorn, zieht herunter und legt in den Korb */if(FORST.lese()){const u=(t%1.15)/1.15,g=sst(0,.32,u)*(1-sst(.55,.9,u)),z=sst(.34,.5,u)*(1-sst(.6,.8,u)),k=sst(.6,.8,u)*(1-sst(.88,1,u));if(on){bt[NP]=.1;bt[TP]=.07;bt[ALP]=.55;bt[ALA]=.1}ov[ARP]+=(.75+.75*g-.12*z)*w;ov[ARA]-=(.06+.34*k)*w;ov[TY]+=.16*k*w;ov[TP]+=.07*g*w;ov[NP]+=(.06*g+.14*k)*w;ov[NY]+=.12*k*w;break}
    if(on){bt[NP]=-.38;bt[ALP]=.35;bt[ALA]=.12;bt[HY]=.03}
    ov[ARP]+=(2.55+.3*c)*w;ov[ARA]+=.12*w;ov[HY]+=.028*Math.abs(c)*w;ov[TR]+=.04*Math.sin(t*2.75)*w;break}
   // Hagel und Gewitter: Schultern hoch, von einem Bein aufs andere, ab und zu ein Blick nach oben. Der rechte Arm hält den Schirm (schirm.js)

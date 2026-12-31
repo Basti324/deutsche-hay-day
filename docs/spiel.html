@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["114","e837ec9193"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["114","189d86f5be"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -9473,7 +9473,7 @@ const FORST=(()=>{
 
  /* ---------- SAMMELN: Pilze, Holz, Beeren; Obst und Nüsse auf dem Hof ----------
     ARB[id] = laufende Arbeit {art, t0, sek, …}. Jedes Teil wird einzeln genommen und fliegt in den Korb. */
- const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:4.4,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6};
+ const ARB={},PLAETZE={},NP=6,NH=4,SEK={pilze:3.6,holz:4.4,beeren:3.6,apfel:3.6,kirsche:3.6,hasel:3.6,weinstock:4.6};
  const SORTE={pilz1:'wpS',pilz2:'wpP',pilz3:'wpM',pilz4:'wpR'};
  const zufall=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
  const feder=u=>u<=0?0:u>=1?1:1-Math.exp(-5.5*u)*Math.cos(11*u);
@@ -9580,13 +9580,13 @@ const FORST=(()=>{
   mk('wAst',b=>{K.ast(b,[[-.95,.1,0],[-.2,.16,.1],[.9,.09,-.05]],.075,.035,C.wd2,RINDE,7);K.ast(b,[[.1,.15,.08],[.4,.24,.4],[.75,.2,.62]],.04,.015,C.wd2,RINDE,5);K.ast(b,[[-.35,.14,.05],[-.1,.26,-.3],[.15,.2,-.55]],.035,.012,C.wd2,RINDE,5)},16);
   const b=new K.Bd(false);for(let j=0;j<3;j++)for(let i=0;i<(j===1?6:4);i++){const a=i*TAU/(j===1?6:4)+j*.5,q=j===1?.05:.03;b.orb(.036,C.wh,Math.cos(a)*q,(j-1)*.043,Math.sin(a)*q,1,1,1,[.72,1.05,1.5][j],7);if(j>0)b.orb(.011,C.wh,Math.cos(a)*q*1.35,(j-1)*.043+.027,Math.sin(a)*q*1.35+.006,1,1,1,5,5)}K.dyn('wBeere',b.geo(),M.base,130,'wald',true)}
  // Korb der Figur in der Welt
- const KART={pilze:'pilz',beeren:'beere',apfel:'apfel',kirsche:'kirsche',hasel:'nuss'};
+ const KART={pilze:'pilz',beeren:'beere',apfel:'apfel',kirsche:'kirsche',hasel:'nuss',weinstock:'traube'};
  const korbArt=()=>{for(const id in ARB){const A=ARB[id];if(KART[A.type]&&performance.now()-A.t0<A.sek*1000)return KART[A.type]}return null};
  function korb(){const o=CHARS.korbOrt&&CHARS.korbOrt();if(o)return[o[0],o[1]+.12,o[2]];const h=CHARS.haltung(),c=Math.cos(h.yaw),s=Math.sin(h.yaw);return[h.x+s*.62+c*.42,1.28,h.z+c*.62-s*.42]}
  // Dauer einer Sammelarbeit (null = nichts zum Sammeln)
  const sekunden=(o)=>o&&SEK[o.type]||null;
  // Beim Obstpflücken steht die Figur seitlich vor dem Baum, damit man Hände, Früchte und Korb sieht
- function stehplatz(o){if(!/^(apfel|kirsche|hasel)$/.test(o.type))return null;const p=CHARS.ort(),b=o.type==='hasel'?1.95:1.55,q=o.type==='hasel'?.75:.95,W=K.W,s0=p[2]===o.area&&p[0]>o.x?1:-1;for(const s of[s0,-s0]){const x=o.x+s*b,z=o.z+q;if(!W.isBlocked(o.area,x,z)&&!W.isBlocked(o.area,x+s*.3,z+.3))return[x,z]}return null}
+ function stehplatz(o){/* Weinstock: genau davor, auf der Seite, auf der die Trauben hängen */if(o.type==='weinstock'){const a=(o.rot|0)*PI/2,q=Math.cos(a),s=Math.sin(a),W=K.W;for(const[x,z]of[[.35,1.35],[-.35,1.35],[1.2,1.35],[-1.2,1.35]]){const X=o.x+x*q+z*s,Z=o.z-x*s+z*q;if(!W.isBlocked(o.area,X,Z))return[X,Z]}return null}if(!/^(apfel|kirsche|hasel)$/.test(o.type))return null;const p=CHARS.ort(),b=o.type==='hasel'?1.95:1.55,q=o.type==='hasel'?.75:.95,W=K.W,s0=p[2]===o.area&&p[0]>o.x?1:-1;for(const s of[s0,-s0]){const x=o.x+s*b,z=o.z+q;if(!W.isBlocked(o.area,x,z)&&!W.isBlocked(o.area,x+s*.3,z+.3))return[x,z]}return null}
  function start(o,sek){if(!sekunden(o))return;const p=CHARS.ort();ARB[o.id]={t0:performance.now(),sek,da:{},av:[p[0],p[1]],type:o.type};K.wach(sek*1000+900)}
  const lauf=o=>{const A=ARB[o.id];if(!A)return null;let t=(performance.now()-A.t0)/1000;/* Beim Holz zählt die Bewegung der Figur: Der Klotz springt genau dann auseinander, wenn die Axt trifft */if(A.type==='holz'){const h=CHARS.hieb();if(h!=null)A.off=t-h;if(A.off!=null)t-=A.off}if(t>A.sek+.45){delete ARB[o.id];return null}return[A,t]};
  // Ein Teil auf dem Weg in den Korb: u = Zeit seit dem Griff. Liefert [x,y,z,Größe] oder null, wenn es im Korb liegt
@@ -9616,12 +9616,12 @@ const FORST=(()=>{
   if(o.type==='beeren'){obst(o,v,D.fruit[o.id],'wBeere');return true}
   return false}
  // Früchte an Bäumen und Sträuchern: reifen einzeln, werden beim Pflücken eine nach der anderen in den Korb geholt
- const _f=new THREE.Color(),FA={apfel:[0x8fb34a,0xd8402c],nuss:[0x9cb85a,0x8a5a32],kirsche:[0xc8d65a,0xb0101e],wBeere:[0x9db35a,0x4a1c6c]},_g=new THREE.Color(),_r=new THREE.Color(0xc02a3e);
- function obst(o,v,F,art){if(!F)return false;const beere=o.type==='beeren',f=beere?(v.ready||v.ripe?1:cl(v.amount??v.fruit??0,0,1)):cl(v.fruit??(v.ripe?1:0),0,1),L=lauf(o),n=F.pts.length,kind=art||(F.kind==='apfel'?'apfel':F.kind==='nuss'?'nuss':'kirsche');if(!L&&f<.12)return true;const[c0,c1]=FA[kind],z0=L?1:f;
+ const _f=new THREE.Color(),FA={apfel:[0x8fb34a,0xd8402c],nuss:[0x9cb85a,0x8a5a32],kirsche:[0xc8d65a,0xb0101e],wBeere:[0x9db35a,0x4a1c6c],traube:[0x8fae5a,0x5a2f8c]},_g=new THREE.Color(),_r=new THREE.Color(0xc02a3e);
+ function obst(o,v,F,art){if(!F)return false;const beere=o.type==='beeren',f=beere?(v.ready||v.ripe?1:cl(v.amount??v.fruit??0,0,1)):cl(v.fruit??(v.ripe?1:0),0,1),L=lauf(o),n=F.pts.length,kind=art||(F.kind==='apfel'?'apfel':F.kind==='nuss'?'nuss':F.kind==='traube'?'traube':'kirsche');if(!L&&f<.12)return true;const[c0,c1]=FA[kind],z0=L?1:f;
   let ord=null,da=0;if(L){ord=F.pts.map((p,i)=>[Math.hypot(p[0]-L[0].av[0],p[2]-L[0].av[1])+.35*Math.abs(p[1]-1.9),i]).sort((a,b)=>a[0]-b[0]);const r=[];ord.forEach((q,i)=>r[q[1]]=i);ord=r}
   for(let i=0;i<n;i++){const h=zufall(i,3),w=Math.min(beere&&i%5===2?.62:1,cl((z0*1.35-h*.35),0,1));if(w<.1)continue;let[x,y,z]=F.pts[i],g=(.45+.55*w)*(beere?1.55:kind==='apfel'?1:1.05),ry=i;
    if(L){const[A,t]=L,ts=(.1+.82*ord[i]/n)*A.sek,u=t-ts;if(u>0){erst(A,i,()=>{if(ord[i]%3===0||n<9){laut('plop')}if(ord[i]%2===0)CHARS.staub(x,z,.25,2,'laub',y)});const k=flug(x,y,z,u,.42+.05*Math.max(0,y-2),.3);if(!k){da++;continue}x=k[0];y=k[1];z=k[2];g*=k[3];ry+=u*9}else if(u>-.16)x+=Math.sin(u*70)*.03}
-   _f.set(c0).lerp(_g.set(c1),w*w);if(beere)w<.6?_f.set(c0).lerp(_r,w/.6):_f.copy(_r).lerp(_g.set(c1),(w-.6)/.4);K.stell(kind,x,y,z,0,ry,0,g,g,g,_f)}
+   _f.set(c0).lerp(_g.set(c1),w*w);if(beere)w<.6?_f.set(c0).lerp(_r,w/.6):_f.copy(_r).lerp(_g.set(c1),(w-.6)/.4);if(kind==='traube'){_f.setRGB(.13,.045,.27);g=(L?1:.7+.3*w)*(g/(.45+.55*w)/1.05)}K.stell(kind,x,y,z,0,ry,0,g,g,g,_f)}
   if(L)CHARS.korbFuell(KART[o.type],da/n);
   if(L&&typeof MODELS!=='undefined'&&MODELS.wackeln)MODELS.wackeln(o.id,L[1]<L[0].sek?Math.sin(L[1]*11)*.012*sst(0,.3,L[1]):0);
   if(!L&&f>=1)for(const p of F.ground)K.stell(kind,p[0],p[1],p[2],0,0,0,.9,.9,.9,_f.set(c1));return true}
@@ -9859,7 +9859,7 @@ const FORST=(()=>{
   for(const r of RING){r.t+=dt;if(r.t>1.4){r.m.visible=false;continue}const s=.15+r.t*.95;r.m.scale.set(s,1,s);r.m.material.opacity=.6*(1-r.t/1.4)}}
  // Tier angetippt: es reagiert, keine Meldung
  function tipp(id){if(id==='wt:kitz'&&WUNDER.kitz())return;const T=TI[id.slice(3)];if(T&&typeof HOFBUCH!=='undefined'&&HOFBUCH.tier(id.slice(3),T))return;if(T&&!T.zahm)T.schreck=1}
- return{scheit:scheitNeu,igel:igelBauen,reh:()=>TI.reh&&TI.kitz?[(TI.reh.x+TI.kitz.x)/2,(TI.reh.z+TI.kitz.z)/2]:[LAYOUT.W-11,10],korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
+ return{lese:()=>{for(const id in ARB)if(ARB[id].type==='weinstock'&&performance.now()-ARB[id].t0<ARB[id].sek*1000)return true;return false},scheit:scheitNeu,igel:igelBauen,reh:()=>TI.reh&&TI.kitz?[(TI.reh.x+TI.kitz.x)/2,(TI.reh.z+TI.kitz.z)/2]:[LAYOUT.W-11,10],korbArt,kit,bau,stauden,pilzStelle,holzStelle,beerenStelle,buildDyn,zeig,obst,sekunden,stehplatz,start,laeuft:id=>!!ARB[id],update,tipp,vertrauen:v=>v==null?vertrauen():vSetz(v),_dbg:{SU,vSetz,scheu,TI,ARB,HEIM,EI,FB,KR,AM,lebenBauen}}})();
 
 /* ==== src/figur.js ==== */
 /* FIGUR: feines Modell für die selbst gestaltete Spielfigur (nur dort; Nachbarn und normale Spielfigur kommen weiter aus chars.js).
@@ -11862,7 +11862,7 @@ const shell=(pr,y0,y1,d)=>pr.filter(p=>p[0]>0&&p[1]>=y0&&p[1]<=y1).map(p=>[p[0]+
    Kopf ~45 % der Höhe (Figur ≈ 1,8 m). Gesicht: vordere Kopfhälfte mit planarer Atlas-Projektion, Lider als eigener Knochen (Blinzeln). */
 const HIP=.46,SHY=.86,NECK=.97,HR=.4,HSX=1.04,HSY=.97,EYE_Y=-.04;
 // Sammelkorb, der sich sichtbar füllt (vorerst nur im Testhof): je Ernte ein eigener Inhalt
-const KORBART=['pilz','beere','apfel','kirsche','nuss','saat'];
+const KORBART=['pilz','beere','apfel','kirsche','nuss','saat','traube'];
 function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-.37;
  const D=[['root',null,0,0,0],['hips','root',0,HIP,0],['torso','hips',0,HIP+.04,0],['head','torso',0,NECK,0],['lids','head',0,hy+EYE_Y*HR*HSY,0],
   ['armL','torso',shX,SHY,0],['armR','torso',-shX,SHY,0],['legL','hips',.1,HIP,0],['legR','hips',-.1,HIP,0]];
@@ -11947,7 +11947,7 @@ const FLL=1.08;
 function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
  if(bi.basket!==undefined)basketParts(P,bi.basket,hx,hY,0);
  if(bi.korb!==undefined){basketParts(P,bi.korb,hx,hY,0,1.2,1);const yo=hY-.158;
-  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']]};
+  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']],traube:[.036,34,['#4a2478','#5c3192','#3a1a60']]};
   for(const k of KORBART){const[r,n,F]=L[k],b=bi['in_'+k];if(k==='saat')P.add(SPH(.17,hx,yo-.012,0,1,.16,1,14,6),'#d4a850',b);for(let i=0;i<n;i++){const oben=i>=n*.72,u=oben?.35:Math.sqrt((i+.5)/(n*.72)),q=(.165-r*.7)*u,a=i*2.4,X=hx+Math.cos(a)*q,Zz=Math.sin(a)*q,Y=yo+(oben?r*1.15:r*.25);
    if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
    else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
@@ -12426,6 +12426,7 @@ function actPose(H,a,t,w,on){const bt=H.bt,ov=H.ov;
    if(on){bt[TP]=.48;bt[HY]=-.05;bt[LLA]=.08;bt[LRA]=.08;bt[ALP]=.35;bt[ALA]=.12;bt[NP]=-.1}
    ov[ARP]+=(1.1+.35*c)*w;ov[ARA]-=(.1+.1*c)*w;ov[TP]+=.04*c*w;break}
   case'pfluecken':{const c=Math.sin(t*5.5);
+   /* Weinstock: Die Trauben hängen vor der Brust. Die Hand greift nach vorn, zieht herunter und legt in den Korb */if(FORST.lese()){const u=(t%1.15)/1.15,g=sst(0,.32,u)*(1-sst(.55,.9,u)),z=sst(.34,.5,u)*(1-sst(.6,.8,u)),k=sst(.6,.8,u)*(1-sst(.88,1,u));if(on){bt[NP]=.1;bt[TP]=.07;bt[ALP]=.55;bt[ALA]=.1}ov[ARP]+=(.75+.75*g-.12*z)*w;ov[ARA]-=(.06+.34*k)*w;ov[TY]+=.16*k*w;ov[TP]+=.07*g*w;ov[NP]+=(.06*g+.14*k)*w;ov[NY]+=.12*k*w;break}
    if(on){bt[NP]=-.38;bt[ALP]=.35;bt[ALA]=.12;bt[HY]=.03}
    ov[ARP]+=(2.55+.3*c)*w;ov[ARA]+=.12*w;ov[HY]+=.028*Math.abs(c)*w;ov[TR]+=.04*Math.sin(t*2.75)*w;break}
   // Hagel und Gewitter: Schultern hoch, von einem Bein aufs andere, ab und zu ein Blick nach oben. Der rechte Arm hält den Schirm (schirm.js)
@@ -16475,6 +16476,7 @@ const WERK=(()=>{
   beeren=(L,r)=>L.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${['#6b3f9c','#7d4fb3','#5a3388'][i%3]}" ${O_}/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.28}" fill="#c9a6ec"/>`).join('');
  Object.assign(SYM,{
   trauben:`<path d="M20 9q-1-5 3-7" stroke="#7a5230" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M21 9q2-7 13-5-1 9-12 7z" fill="#6fae3f" ${O_}/>`+beeren([[11,14],[19,13],[27,15],[14.500,21],[23,21],[18.500,28],[26,27.500],[21,34]],4.800),
+  weinstock:`<ellipse cx="20" cy="36.300" rx="16" ry="2.300" fill="#000" opacity=".15"/><path d="M5 36V9M35 36V9" stroke="#4b2a1c" stroke-width="5" stroke-linecap="round"/><path d="M5 36V9M35 36V9" stroke="#a8754a" stroke-width="2.400" stroke-linecap="round"/><path d="M5 15h30M5 23h30" stroke="#8a8f96" stroke-width="1.300"/><path d="M20 36q-3-6 0-10t0-9M20 24q-6-1-9-5M20 24q6-1 9-5" fill="none" stroke="#4b2a1c" stroke-width="4.600" stroke-linecap="round"/><path d="M20 36q-3-6 0-10t0-9M20 24q-6-1-9-5M20 24q6-1 9-5" fill="none" stroke="#7a5a42" stroke-width="2.200" stroke-linecap="round"/><g fill="#5aa040" ${O_}><path d="M8 7l3 2 3-3 2 3 4-1-1 4 2 3-4 1-1 3-3-2-4 1 0-4-3-2 3-2z"/><path d="M22 5l3 2 3-3 2 3 4-1-1 4 2 3-4 1-1 3-3-2-4 1 0-4-3-2 3-2z"/><path d="M15 3l2.500 1.500L20 2l1.500 2.500 3.500-.5-1 3.500 1.500 2.500-3.500 1-1 2.500-2.500-1.500-3.500.5.5-3.500-2.500-1.500 2.500-2z" fill="#7cc24f"/></g>`+beeren([[9.500,21],[14,21],[11.700,25],[26,21],[30.500,21],[28.200,25],[17.800,27.500],[22.200,27.500],[20,31.500]],2.700),
   eierkorb:`<path d="M8 21q0-17 12-17t12 17" fill="none" stroke="#4b2a1c" stroke-width="5"/><path d="M8 21q0-17 12-17t12 17" fill="none" stroke="#d39a52" stroke-width="2.400"/><g fill="#fdf1dc" ${O_}><ellipse cx="13" cy="19" rx="4.500" ry="5.500"/><ellipse cx="21" cy="17.500" rx="4.500" ry="5.500" fill="#e2a878"/><ellipse cx="28" cy="19.500" rx="4.300" ry="5.200"/></g><path d="M4 21h32l-4 13q-12 4-24 0z" fill="#d39a52" ${O_}/>${flecht(9,23,22,10)}`,
   kartoffelkorb:`<g fill="#c99a5a" ${O_}><ellipse cx="13" cy="15" rx="6" ry="5"/><ellipse cx="27" cy="15" rx="6" ry="5"/><ellipse cx="20" cy="11.500" rx="6.500" ry="5"/></g><path d="M4 18h32l-3 17q-13 4-26 0z" fill="#c4823e" ${O_}/>${flecht(8,21,24,13)}<path d="M4 18h32" stroke="#8a5226" stroke-width="3.400"/><path d="M2 20q-1 7 4 7M38 20q1 7-4 7" fill="none" stroke="#4b2a1c" stroke-width="2.600"/>`,
   hundekorb:`<ellipse cx="20" cy="22" rx="17.500" ry="10" fill="#c4823e" ${O_}/><ellipse cx="20" cy="20.500" rx="13.500" ry="6.500" fill="#d0503f" ${O_}/><path d="M2.500 22q0 13 17.500 13t17.500-13q-2 5-8 6.500h-19Q4 27 2.500 22z" fill="#d39a52" ${O_}/>${flecht(10,28.500,20,5)}<path d="M16 19.500l7 2.500" stroke="#fff3dc" stroke-width="3" stroke-linecap="round"/><g fill="#fff3dc"><circle cx="15.500" cy="18.500" r="1.700"/><circle cx="14.800" cy="20.600" r="1.700"/><circle cx="24" cy="21" r="1.700"/><circle cx="23.200" cy="23.200" r="1.700"/></g>`,
@@ -16591,7 +16593,7 @@ const WERK=(()=>{
   // Spindel mit Platte und Griff für die Presse, Ursprung an der Platte
   RB.wkSpindel=b=>{b.cyl(.36,.36,.09,C.wd2,0,0,0,20,EI2);b.cyl(.13,.15,.07,C.wd2,0,.09,0,14,EI);b.cyl(.085,.085,1.25,C.wd,0,.06,0,12,HELL);for(let i=0;i<13;i++)b.g(new THREE.TorusGeometry(.088,.015,5,14),C.wd2,0,.12+i*.09,0,PI/2+.12,0,0,1,1,1,EI2);b.boxC(1.25,.08,.08,C.wd2,0,1.22,0,0,0,0,EI2,.03);for(const q of[-1,1])b.orb(.075,C.wd2,q*.62,1.22,0,1,1,1,EI2,10)};
   // Tuch mit Trester
-  RB.wkTuch=b=>{const V=[.62,.36,.7];b.blob(.3,C.wh,0,0,0,1,.84,1,V,.1,5,3);for(let i=0;i<11;i++){const a=i/11*TAU;b.boxC(.022,.22,.03,C.wh,Math.cos(a)*.15,.17,Math.sin(a)*.15,-Math.sin(a)*.8,0,Math.cos(a)*.8,V.map(v=>v*.84),.008)}b.orb(.085,C.wh,0,.29,0,1,.8,1,V.map(v=>v*1.1),10);for(let i=0;i<6;i++){const a=i/6*TAU;b.boxC(.08,.16,.02,C.wh,Math.cos(a)*.08,.39,Math.sin(a)*.08,Math.sin(a)*.5,-a,-Math.cos(a)*.5,[1.05,.98,1.05],.008)}b.g(new THREE.TorusGeometry(.066,.015,6,16),C.wd,0,.325,0,PI/2,0,0,1,1,1,[.8,.55,.3])};
+  RB.wkTuch=b=>{const V=[.5,.24,.56];b.blob(.3,C.wh,0,0,0,1,.84,1,V,.1,5,3);for(let i=0;i<11;i++){const a=i/11*TAU;b.boxC(.022,.22,.03,C.wh,Math.cos(a)*.15,.17,Math.sin(a)*.15,-Math.sin(a)*.8,0,Math.cos(a)*.8,V.map(v=>v*.84),.008)}b.orb(.085,C.wh,0,.29,0,1,.8,1,V.map(v=>v*1.1),10);for(let i=0;i<6;i++){const a=i/6*TAU;b.boxC(.08,.16,.02,C.wh,Math.cos(a)*.08,.39,Math.sin(a)*.08,Math.sin(a)*.5,-a,-Math.cos(a)*.5,[1.05,.98,1.05],.008)}b.g(new THREE.TorusGeometry(.066,.015,6,16),C.wd,0,.325,0,PI/2,0,0,1,1,1,[.8,.55,.3])};
   // Griff am Zapfhahn: quer = zu, längs = auf
   RB.wkGriff=b=>{b.cyl(.03,.035,.07,C.rf,0,0,0,10,KU);b.boxC(.24,.05,.05,C.wd,0,.09,0,0,0,0,HELL,.02);for(const q of[-1,1])b.orb(.036,C.wd,q*.12,.09,0,1,1,1,HELL,9)};
   // Gärröhrchen: Korken und zwei gläserne Kugeln, darin steigen Blasen
