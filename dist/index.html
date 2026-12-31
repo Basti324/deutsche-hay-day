@@ -17354,7 +17354,7 @@ const FUTTER=(()=>{
   else{sockel(B,X,L,h);
    if(L===2){// 2: Untergeschoss fertig, Notdach. Flügelkreuz und Mühlstein warten
     B.g(okt(1.14,1.1,.08),C.wd,x,2.9,z,0,0,0,1,1,1,HOLZ);zelt(B,1.25,2.98,3.95,WI);B.cyl(.07,.07,.42,C.dk,x,3.85,z,10,1.3);B.cyl(.13,.13,.06,C.dk,x,4.2,z,14,1.4);
-    frei3(B,b=>arm(b,2.15,3),1.9,.02,-.42,-.36,1.2,0);frei3(B,b=>arm(b,2.15,3),1.98,.02,-1.35,-.4,1.62,0);
+    for(const[a,q,n,d]of[[AU+.8,.3,-.3,.05],[AU+1.02,-.22,-.36,-.06]]){const p=ort(3,a,q);frei3(B,b=>arm(b,2.15,3),p[0],.02,p[1],n,PI*.75+d,0)}
     frei3(B,b=>{b.cylC(.42,.42,.16,C.sn,0,.42,0,PI/2,0,0,24,[.95,.93,.88]);b.cylC(.1,.1,.17,C.dk,0,.42,0,PI/2,0,0,12,.6);for(let i=0;i<8;i++)b.boxC(.02,.26,.01,C.dk,Math.sin(i*PI/4)*.25,.42+Math.cos(i*PI/4)*.25,.083,0,0,-i*PI/4,1.4)},-1.42,.0,-.62,-.2,-PI/2+.62,0)}
    else{const w8=2*TA,bal=L>=5,ab=bal?1.5:1.24;
     // Umlauf: Gesims, auf Stufe 5 ein Balkon mit Geländer
