@@ -19,7 +19,6 @@ const LAYOUT=(()=>{
   o('ladestelle','ladestelle','hof',21,34.2,9.2,2.8,4,[14.4,34.6],{name:'Ladestelle',ruin:true}),
   o('bruecke','bruecke','hof',-25.8,2.8,6,2.4,1.2,[-22.4,2.8],{name:'Brücke',ruin:true}),
   o('angel','angel','hof',-23.6,7,2.2,1.6,.6,[-22.2,7],{name:'Angelsteg',ruin:true}),
-  o('hof_heinz','hof_heinz','hof',50,-7,12,9,8,[50,-0.4],{name:'Heinz’ Hof'}),
   // Wegweiser
   o('weg:hof-wald','weg','hof',3.6,-44,1,1,2.6,[2,-44],{name:'Wegweiser',to:'wald'}),
   o('weg:hof-dorf','weg','hof',-15.6,38.6,1,1,2.6,[-14,38.4],{name:'Wegweiser',to:'dorf'}),
@@ -58,7 +57,7 @@ const LAYOUT=(()=>{
   {area:'hof',w:2.4,pts:[[-6.5,2.8],[-22,2.8],[-22,7]]},
   {area:'hof',w:2.4,pts:[[-3.5,14.2],[17,14.2],[17,-6.5]]},
   {area:'hof',w:2.2,pts:[[-3.5,35.4],[5,35.4]]},
-  {area:'hof',w:2.6,pts:[[15,-8.5],[30,-8.5],[42,-3.6],[50,-0.4]]},
+  {area:'hof',w:2.6,pts:[[15,-8.5],[30,-8.5],[42,-3.6],[51,-1.3],[60,-1]]},
   {area:'wald',w:2.6,pts:[[W,36],[W-2,24],[W+2,12],[W-3,0],[W+1,-12],[W-1,-24],[W,-36]]},
   // Dorf: Hauptstraße Süd–Nord, Querstraße, Platz (kind:'platz' = runder Dorfplatz)
   {area:'dorf',w:4,pts:[[D,46],[D,5.5]],street:1},
@@ -80,7 +79,8 @@ const LAYOUT=(()=>{
   brett:{area:'hof',x:-4.3,z:-5,face:1.69,plaetze:[[-4.3,-5,1.69],[2.7,-4.9,-1.69],[-6.2,-4.7,1.72],[4.6,-4.6,-1.72]]},bank:{area:'hof',x:-9.6,z:-11.25,bench:true,face:0},bank2:{area:'hof',x:0.6,z:37.6,bench:true,face:0},
   kunde:{area:'hof',x:5,z:40.4,face:Math.PI},feld:{area:'hof',x:-2.8,z:6,face:-Math.PI/2},bach:{area:'hof',x:-21.5,z:1,face:-Math.PI/2},
   hof:{area:'hof',x:8,z:-8.6,face:0},bildstock:{area:'hof',x:-9,z:38.2,face:0},west:{area:'hof',x:-59,z:42},ost:{area:'hof',x:59,z:42},
-  tuer_heinz:{area:'hof',x:47.6,z:-2.2,face:0},heinz_garten:{area:'hof',x:42,z:-12.5,face:Math.PI/2},
+  // Der Feldweg zu Heinz: Hier geht er durch die Hecke. raus = so weit läuft er noch, bis er wirklich weg ist (sein Hof liegt hinter dem Acker, siehe HEINZHOF.fern)
+  tuer_heinz:{area:'hof',x:57.4,z:-1.1,face:-Math.PI/2,raus:[84,-1]},
   d_platz:{area:'dorf',x:D-1,z:4,face:0},d_brunnen:{area:'dorf',x:D+3,z:4.7,face:Math.PI},d_baeckerei:{area:'dorf',x:D-9,z:-4.4,face:Math.PI},
   d_kneipe:{area:'dorf',x:D+10,z:3.4,face:0},d_schule:{area:'dorf',x:D-11,z:2.9,face:0},d_rathaus:{area:'dorf',x:D+9,z:-4.4,face:Math.PI},
   d_kirche:{area:'dorf',x:D,z:-19.4,face:Math.PI},d_kirchtuer:{area:'dorf',x:D,z:-24.2,face:0},d_bank:{area:'dorf',x:D-4.6,z:-4.3,bench:true,face:0},d_schuetzen:{area:'dorf',x:D-24,z:31,face:-Math.PI/2},
@@ -99,7 +99,7 @@ const LAYOUT=(()=>{
  // Landschaft (nur Optik): Allee an der Landstraße, Streuobstwiese, Blumenwiesen, Nachbarfelder
  const scenery={allee:{z:[38.6,45.4],x0:-120,x1:120,step:9},obstwiese:{area:'hof',x0:44,x1:58,z0:6,z1:32},
   wiesen:[{area:'hof',x:-45,z:24,r:9},{area:'hof',x:28,z:-36,r:7},{area:'hof',x:-40,z:-34,r:6}],
-  felder:[{x0:-80,x1:-40,z0:52,z1:76},{x0:-30,x1:20,z0:52,z1:70},{x0:56,x1:96,z0:-20,z1:20,rand:6}]};
+  felder:[{x0:-80,x1:-40,z0:52,z1:76},{x0:-30,x1:20,z0:52,z1:70},{x0:56,x1:96,z0:-20,z1:20,rand:6,weg:[-3.4,1.4]}]};
  const travel=[{id:'weg:hof-wald',from:'hof',to:'wald',at:[2,-44],arrive:[W,29]},{id:'weg:wald-hof',from:'wald',to:'hof',at:[W,31.6],arrive:[2,-41]},
   {id:'weg:hof-dorf',from:'hof',to:'dorf',at:[-14,38.4],arrive:[D,2.6]},{id:'weg:dorf-hof',from:'dorf',to:'hof',at:[D,15.4],arrive:[-12,38]}];
  // Hilfen

@@ -56,7 +56,7 @@ const UI=(()=>{
  const TYPE={mond:'mond',saat:'saat',feld:'weizen',huehner:'ei',kuehe:'milch',hasel:'haselnuss',beeren:'brombeeren',backhaus:'ofen',reisen:'weg',wegweiser:'weg',brett:'auftrag',auftraege:'auftrag',
   orders:'auftrag',stall:'stand',verkaufen:'stand',npc:'nachbarn',nachbar:'herz',ernten:'hand',ernte:'weizen',lock:'schloss',zeit:'uhr',schlaf:'zzz',sprechen:'reden',
   schenken:'geschenk',tiere:'ei',sammeln:'pilze',wald:'pilze',backen:'ofen',angeln:'angel',melken:'milch',ausbau:'stern',level:'stern',speicher:'lager',kotten:'haus',
-  futtermuehle:'mehl',ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel',baeckerei:'brot',kneipe:'krug',schule:'buch',schuetzenplatz:'fest',haus_alfons:'haus',hof_heinz:'haus'};
+  futtermuehle:'mehl',ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel',baeckerei:'brot',kneipe:'krug',schule:'buch',schuetzenplatz:'fest',haus_alfons:'haus'};
  const PFA={anne:'aenne','änne':'aenne',spieler:'du',player:'du',ich:'du',avatar:'du',buergermeister:'alfons','bürgermeister':'alfons'};
  const pfId=id=>{id=String(id||'').toLowerCase().replace(/^npc:/,'');id=PFA[id]||id;return PF[id]?id:'gast'};
  function symFor(k){if(!k)return'i-kiste';k=String(k);if(isNpc(k))return'pf-'+pfId(k);if(/^(i|s|sf|w)-/.test(k)&&symOk(k))return k;

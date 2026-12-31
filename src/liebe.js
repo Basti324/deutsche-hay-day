@@ -1,7 +1,7 @@
 /* ===== LIEBE: kleine Dinge, die man erst beim zweiten Hinsehen bemerkt (seit 25.12.2026) =====
-   1 bis 4 gelten in allen Versionen (von Bastian abgenommen), 5 bis 7 nur im Testhof
+   1 bis 4 gelten in allen Versionen (von Bastian abgenommen), 6 und 7 nur im Testhof
    1 In der Kiste liegt, was bestellt war · 2 Licht im Fenster nach dem Tagesplan · 3 Fußspuren im Schnee · 4 Atemwölkchen bei Kälte
-   5 Heinz' Katze wartet auf der Fensterbank · 6 Willi verliert etwas aus der Kiste und dreht um · 7 Spatzen laufen Willi hinterher
+   6 Willi verliert etwas aus der Kiste und dreht um · 7 Spatzen laufen Willi hinterher
    Alles rein fürs Auge: kein Spielwert, kein Hinweis, kein Tippen. welt() baut, update() läuft jedes Bild nach den Figuren. */
 const LIEBE=(()=>{
  const TAU=Math.PI*2,PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,k)=>a+(b-a)*k,rr=(a,b)=>a+Math.random()*(b-a),sst=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},wi=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -57,7 +57,7 @@ const LIEBE=(()=>{
 
  /* ---------- 2 · LICHT IM FENSTER ----------
     Über den Scheiben liegt eine dunkle Haut. Wo jemand wach ist, wird sie durchsichtig. Wer zu Bett geht, hat oben noch kurz Licht. Hinter geschlossenen Läden sieht man es durch die Ritzen. */
- const HAUS={hof_heinz:['tuer_heinz',1,'hof'],baeckerei:['tuer_aenne',0,'dorf'],kneipe:['tuer_jupp',0,'dorf'],schule:['tuer_marlies',0,'dorf'],haus_alfons:['tuer_alfons',1,'dorf'],rathaus:['d_rathaus',0,'dorf']},LU=['heinz','aenne','jupp','marlies','alfons'],
+ const HAUS={baeckerei:['tuer_aenne',0,'dorf'],kneipe:['tuer_jupp',0,'dorf'],schule:['tuer_marlies',0,'dorf'],haus_alfons:['tuer_alfons',1,'dorf'],rathaus:['d_rathaus',0,'dorf']},LU=['heinz','aenne','jupp','marlies','alfons'],
   RITZ={baeckerei:[[0,4.85,.85,.9],[3,4.85,.85,.9],[-3,4.85,.85,.9]],kneipe:[[-3.75,2.05,.95,1.05],[3.75,2.05,.95,1.05],[.9,5.1,.62,.7],[-.9,5.1,.62,.7]]};
  const FE={},RUHT=/Schläft|Nickerchen|Mittagsruhe|bleibt liegen|auf dem Sofa/;let feT=0;
  // Wie viel ist los? 0 = alles schläft oder ist weg, .5 = geht gerade ins Bett, 1 = jemand ist auf, 2 = Besuch
@@ -121,27 +121,6 @@ const LIEBE=(()=>{
   if(!AT.m)return;let n=0;for(const p of AT.L){if(!p||p.t>=p.d)continue;p.t+=dt;if(p.t<0)continue;const u=p.t/p.d,b=Math.exp(-1.9*dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vx*=b;p.vz*=b;const s=p.s*mix(.13,.52,Math.sqrt(cl(u,0,1)));AT.k.setX(n,.62*sst(0,.12,u)*(1-sst(.35,1,u)));AT.m.setMatrixAt(n++,_m.compose(_v.set(p.x,p.y,p.z),_q.identity(),_s.set(s,s,s)))}
   AT.m.count=n;AT.m.visible=n>0;if(n){AT.m.instanceMatrix.needsUpdate=AT.k.needsUpdate=true;AT.m.material.uniforms.uL.value=1-.8*(K.ENV.night||0)}}
 
- /* ---------- 5 · HEINZ' KATZE ----------
-    Ist Heinz unterwegs, sitzt sie auf der Fensterbank und wartet. Kommt er heim, springt sie runter, läuft ihm entgegen und geht mit hinein. */
- const KZ={da:0,ph:'weg',t:0,x:0,z:0,y:0,yaw:0,kopf:0,gr:0,G:null,na:2,zi:0,lz:3};
- // Ein roter Tiger mit weißer Brust: sitzend und laufend je ein Netz mit Knochen für Kopf, Lider, Beine und Schwanz (klein.js)
- function katzeBau(){const g=new THREE.Group(),S=KLEIN.kater('sitz'),L=KLEIN.kater('lauf');g.add(S,L);g.visible=false;K.W.scene.add(g);Object.assign(KZ,{G:g,S,L,s:S.B,l:L.B,be:['VL','VR','HL','HR'].map(n=>[L.B[n],L.B[n+'2']])})}
- const BANK=[51.3,1.462,-3.3],TUER=[47.35,-2.55],UNTEN=[51.0,-1.9];
- function katze(dt,area,t){if(area!=='hof'){if(KZ.G)KZ.G.visible=false;if(KZ.ph!=='bank')KZ.ph='weg';return}if(!KZ.G)katzeBau();
-  const w=CORE.weather(t.dayIndex,t.h),nass=['regen','gewitter','hagel'].includes(w);let p=null;try{p=GAME.npcPlan('heinz',t)}catch(e){}const heim=!p||p.act==='weg'&&(p.spot==='tuer_heinz'||!p.spot&&Math.hypot((p.x||0)-47.6,(p.z||0)+2.2)<3),N=CHARS.npcs.find(q=>q.id==='heinz'),hm=N&&N.H.grp.visible&&N.H.m.area==='hof'?N.H.m:null;
-  const nah=hm?Math.hypot(hm.x-TUER[0],hm.z-TUER[1]):99,soll=ZWANG.kater>uhr||!heim&&!nass&&t.h>=6&&t.h<22.5;KZ.t+=dt;
-  const P=KZ,lauf=(x,z,v)=>{const d=Math.hypot(x-P.x,z-P.z);if(d<.06)return true;const s=Math.min(d,v*dt);P.x+=(x-P.x)/d*s;P.z+=(z-P.z)/d*s;P.yaw+=wi(Math.atan2(x-P.x,z-P.z)-P.yaw)*Math.min(1,dt*10);P.g=(P.g||0)+s*9.5;return false},neu=ph=>{P.ph=ph;P.t=0};
-  switch(P.ph){
-   case'weg':P.da=0;if(soll){if(!P.erst){P.erst=1;P.x=BANK[0];P.z=BANK[2]+.02;P.y=BANK[1]+.01;P.yaw=.15;P.da=1;neu('bank')}else if(P.t>9){P.x=TUER[0];P.z=TUER[1];P.y=0;P.yaw=0;P.da=1;neu('raus')}}else P.erst=1;break;   // beim ersten Blick sitzt sie schon da
-   case'raus':if(lauf(UNTEN[0],UNTEN[1],1.7))neu('hoch');break;
-   case'hoch':case'runter':{const auf=P.ph==='hoch',d=.55,u=cl((P.t-.35)/d,0,1),a=auf?UNTEN:[BANK[0],BANK[2]+.02],b=auf?[BANK[0],BANK[2]+.02]:UNTEN;P.duck=P.t<.35?sst(0,.3,P.t):0;P.yaw+=wi(Math.atan2(b[0]-a[0],b[1]-a[1])-P.yaw)*Math.min(1,dt*12);P.x=mix(a[0],b[0],u);P.z=mix(a[1],b[1],u);const h=BANK[1]+.01;P.y=auf?h*(1-(1-u)*(1-u))+.35*Math.sin(u*PI)*(1-u*.4):h*(1-u*u)+.22*Math.sin(u*PI);if(u>=1){P.y=auf?h:0;neu(auf?'bank':'gruss')}break}
-   case'bank':P.yaw+=wi(.15-P.yaw)*Math.min(1,dt*6);if(!soll&&P.t>1.2||hm&&heim&&nah<9)neu('runter');break;
-   case'gruss':{if(hm&&nah>1.1&&P.t<14){const x=hm.x+Math.cos(hm.yaw)*.62,z=hm.z-Math.sin(hm.yaw)*.62;if(Math.hypot(x-P.x,z-P.z)>.25)lauf(x,z,2.1);else P.yaw+=wi(hm.yaw-P.yaw)*Math.min(1,dt*4)}else if(lauf(TUER[0],TUER[1],1.8)&&!(hm&&nah<2.6)){P.da=0;neu('weg')}break}}
-  P.gr=mix(P.gr,P.da,Math.min(1,dt*9));P.G.visible=P.gr>.03;if(!P.G.visible)return;P.G.position.set(P.x,P.y,P.z);P.G.rotation.y=P.yaw;P.G.scale.setScalar(1.28*P.gr);P.lz-=dt;if(P.lz<-.16)P.lz=rr(2.4,6);const li=(P.pu>0&&P.ph==='bank'?1:P.lz<0?1-Math.abs(P.lz+.08)/.08:0)*1.0;for(const B of[P.s,P.l])B.lidL.rotation.x=B.lidR.rotation.x=li;const sitzt=P.ph==='bank';P.S.visible=sitzt;P.L.visible=!sitzt;
-  if(sitzt){P.na-=dt;if(P.na<=0){P.na=rr(2.2,5.5);P.zi=rr(-.9,.9);P.pu=Math.random()<.25?2.4:0}P.pu=Math.max(0,(P.pu||0)-dt);let z=P.zi,nk=0;const a=CHARS._tun.AV.H.m;if(hm&&Math.hypot(hm.x-P.x,hm.z-P.z)<13)z=cl(wi(Math.atan2(hm.x-P.x,hm.z-P.z)-P.yaw),-1.25,1.25);else if(a.area==='hof'&&Math.hypot(a.x-P.x,a.z-P.z)<4.5){z=cl(wi(Math.atan2(a.x-P.x,a.z-P.z)-P.yaw),-1.2,1.2);nk=.22}else if(P.pu>0){z=.5;nk=.55+.12*Math.sin(uhr*9)}   // guckt nach Heinz, nach dir, oder putzt sich
-   P.kopf+=(z-P.kopf)*Math.min(1,dt*3.4);P.nk=mix(P.nk||0,nk,Math.min(1,dt*4));const B=P.s,zu=Math.max(0,Math.sin(uhr*.9+1))**14;B.head.rotation.set(P.nk+.03*Math.sin(uhr*2.2),P.kopf*.85,.07*Math.sin(uhr*.7)-.1*P.kopf);B.leib.rotation.y=P.kopf*.1;B.ohrL.rotation.z=-.22*zu;B.ohrR.rotation.z=.22*Math.max(0,Math.sin(uhr*.7+4))**18;const wa=.5+.5*Math.sin(uhr*.55);B.s1.rotation.y=.16*Math.sin(uhr*1.5)*wa;B.s2.rotation.y=.5*Math.sin(uhr*1.5-.7)*wa+.1*Math.sin(uhr*4.1);B.s2.rotation.x=-.35*Math.max(0,Math.sin(uhr*1.5-.7))*wa;B.leib.scale.set(1,1+.012*Math.sin(uhr*2.2),1)}
-  else{const g=P.g||0,l=P.ph==='hoch'||P.ph==='runter'?0:1,sp=P.ph==='hoch'||P.ph==='runter'?Math.sin(cl((P.t-.35)/.55,0,1)*PI):0;const B=P.l,ruht=l&&g===P.g0;P.g0=g;P.la=mix(P.la||0,ruht?0:l,Math.min(1,dt*10));P.be.forEach(([o,u],i)=>{const h=i>1,p=g+[0,PI,PI*1.15,PI*.15][i],s=Math.sin(p),c=Math.max(0,Math.cos(p));o.rotation.x=P.la*(.5*s-(h?.08:-.05))+sp*(h?.95:-1);u.rotation.x=P.la*(h?.75*c+.1:-.95*c)+sp*(h?-.2:.35)+(P.duck||0)*(h?-.3:.4)});B.leib.position.y=B.leib.w[1]/2.4+P.la*.008*Math.abs(Math.sin(g))-.05*(P.duck||0);B.leib.rotation.set(P.ph==='hoch'?-.5*sp:P.ph==='runter'?.45*sp:0,0,P.la*.05*Math.sin(g));B.s1.rotation.set(.12*Math.sin(g*.5)-.5*sp,.18*Math.sin(uhr*1.7),0);B.s2.rotation.set(-.6*sp,.22*Math.sin(uhr*1.7-.6),0);B.s3.rotation.set(.18*Math.sin(uhr*2.1),.3*Math.sin(uhr*1.7-1.2),0);B.head.rotation.set((P.ph==='hoch'?-.3:P.ph==='runter'?.35:0)*(sp+(P.duck||0))-.02,.06*Math.sin(g*.5),0)}}
-
  /* ---------- 6 · WILLI VERLIERT ETWAS ----------
     Auf dem Heimweg kullert ihm ein Apfel (eine Kartoffel, eine Nuss) aus der Kiste. Er merkt es, dreht um, bückt sich und legt ihn zurück. Aufgerufen von tun.js, solange er eine Kiste trägt. */
  const ROLLT={apfel:['einen Apfel',.054],kartoffel:['eine Kartoffel',.05],haselnuss:['eine Haselnuss',.032],kirschen:['eine Kirsche',.03],pilze:['einen Pilz',.045],ei:0,trueffel:['einen Trüffel',.046]},AP={A:null,n:0};
@@ -198,9 +177,9 @@ const LIEBE=(()=>{
 
  /* ---------- RAHMEN ---------- */
  // Testhof: sofort zeigen. Der Kater bleibt eine Minute sitzen, die Spatzen folgen eine Minute lang der eigenen Figur
- const ZWANG={apfel:0,kater:0,spatzen:0};
- function zeig(v){if(v==='apfel'){ZWANG.apfel=1;return{}}ZWANG[v]=uhr+60;if(v==='kater'){Object.assign(KZ,{ph:'bank',t:0,x:BANK[0],z:BANK[2]+.02,y:BANK[1]+.01,yaw:.15,da:1,erst:1});return{x:BANK[0],z:BANK[2]+3,msg:'Da sitzt er und wartet auf Heinz.'}}const m=CHARS._tun.AV.H.m;return{x:m.x,z:m.z,msg:'Eine Minute lang hüpfen dir Willis Spatzen hinterher. Lauf ein Stück.'}}
+ const ZWANG={apfel:0,spatzen:0};
+ function zeig(v){if(v==='apfel'){ZWANG.apfel=1;return{}}ZWANG[v]=uhr+60;const m=CHARS._tun.AV.H.m;return{x:m.x,z:m.z,msg:'Eine Minute lang hüpfen dir Willis Spatzen hinterher. Lauf ein Stück.'}}
  function welt(kit){K=kit;C=kit.C}
  let fehler=0;
- function update(dt,area){if(!K||!CHARS.npcs.length)return;uhr+=dt;const t=CORE.time();for(const f of an()?[fenster,spuren,atem,katze,spatzen]:[fenster,spuren,atem])try{f(Math.min(dt,.05),area,t)}catch(e){if(!fehler++)console.error('LIEBE',e)}}
- return{welt,update,zeig,kiste,rad,apfel,heben,heimSatz,_dbg:{KZ,SZ,SP,AT,FE,AP,W,los,fuelle,hauch}}})();
+ function update(dt,area){if(!K||!CHARS.npcs.length)return;uhr+=dt;const t=CORE.time();for(const f of an()?[fenster,spuren,atem,spatzen]:[fenster,spuren,atem])try{f(Math.min(dt,.05),area,t)}catch(e){if(!fehler++)console.error('LIEBE',e)}}
+ return{welt,update,zeig,kiste,rad,apfel,heben,heimSatz,_dbg:{SZ,SP,AT,FE,AP,W,los,fuelle,hauch}}})();

@@ -1180,7 +1180,7 @@ function npcDoor(N){const d=LAYOUT.spots['tuer_'+N.id];return d&&LAYOUT.areas[d.
 function npcShow(N,v){N.H.grp.visible=v;N.hit.visible=v}
 function npcVanish(N){N.mode='gone';npcShow(N,false);N.H.m.moving=false;N.hold=0}
 function npcAppear(N){const m=N.H.m,d=N.haus||npcDoor(N);N.haus=null;npcShow(N,true);N.mode='walk';
- if(d){m.area=d.area||'hof';m.x=d.x;m.z=d.z;m.yaw=m.tyaw=d.face??0}
+ if(d){m.area=d.area||'hof';m.x=d.x;m.z=d.z;m.yaw=m.tyaw=d.face??0;if(d.raus&&m.area===WORLD.area&&imBild(d.x,d.z)){m.x=d.raus[0];m.z=d.raus[1];N.rein=d}}
  else{m.area='hof';m.x=N.homeX;m.z=LAYOUT.road.z-.8;m.yaw=m.tyaw=N.homeX<0?PI/2:-PI/2}}
 // Zum Ziel gehen, auch in ein anderes Gebiet (sichtbar: über den Wegweiser; ungesehen: direkt), danach stehen ('idle') oder verschwinden ('gone')
 function npcGoto(N,area,x,z,exact,then){const m=N.H.m;N.tx=x;N.tz=z;N.tarea=area;N.exact=exact;N.then=then;
@@ -1188,6 +1188,7 @@ function npcGoto(N,area,x,z,exact,then){const m=N.H.m;N.tx=x;N.tz=z;N.tarea=area
   if(tr&&m.area===seen){N.tr=tr;N.mode='sign';moverGo(m,tr.at[0],tr.at[1],false);if(!m.moving)npcArrive(N);return}
   if(tr&&area===seen){m.area=area;m.x=tr.arrive[0];m.z=tr.arrive[1]}
   else{m.area=area;m.x=x;m.z=z;m.moving=false;N.mode='walk';npcArrive(N);return}}
+ if(N.rein){const d=N.rein;N.rein=null;N.mode='rein';moverLine(m,d.x,d.z);return}   // kommt draußen vom Feldweg, erst durch die Hecke
  N.mode='walk';moverGo(m,x,z,exact);if(!m.moving)npcArrive(N)}
 function applyPlan(N,p,snap){const m=N.H.m;N.plan=p;const area=p.area||'hof';
  if(AWAY[p.act]||!LAYOUT.areas[area]){const zu=p.drin&&LAYOUT.spots[p.spot]||npcDoor(N);   // Testhof: von Haus zu Haus geht man sichtbar, zum Beispiel zum Doppelkopf
@@ -1206,7 +1207,8 @@ function applyPlan(N,p,snap){const m=N.H.m;N.plan=p;const area=p.area||'hof';
  npcGoto(N,area,N.tx,N.tz,!!(spt&&spt.bench),'idle')}
 function npcArrive(N){const m=N.H.m;
  switch(N.mode){
-  case'walk':if(N.then==='gone')npcVanish(N);else{N.mode='idle';if(N.faceYaw!=null)m.tyaw=N.faceYaw}break;
+  case'rein':npcGoto(N,N.tarea,N.tx,N.tz,N.exact,N.then);break;
+  case'walk':if(N.then==='gone'){const d=N.haus||npcDoor(N);if(d&&d.raus&&m.area===WORLD.area&&Math.hypot(m.x-d.x,m.z-d.z)<2&&imBild(d.x,d.z)){N.mode='exit2';moverLine(m,d.raus[0],d.raus[1]);break}npcVanish(N)}else{N.mode='idle';if(N.faceYaw!=null)m.tyaw=N.faceYaw}break;
   case'exit1':moverLine(m,N.homeX,LAYOUT.road.z-.8);N.mode='exit2';break;
   case'exit2':npcVanish(N);break;
   case'sign':{const a=N.tr.arrive;m.area=N.tr.to;m.x=a[0];m.z=a[1];N.mode='walk';moverGo(m,N.tx,N.tz,N.exact);if(!m.moving)npcArrive(N);break}}}
@@ -1884,7 +1886,7 @@ function update(dt,t){if(!ready)return;try{clk+=dt;T=t;nb=0;zN=0;
  animT-=dt;if(animT<=0){animT=1;pollPens();pollVillage()}
  updVillage(dt,t,area);
  for(const a in GRT)if(GRT[a]>0){GRT[a]-=dt;if(GRT[a]<=0){regrid(a)}}
- updAnimals(dt,area);TUN.update(dt,area);LIEBE.update(dt,area);SCHNEEMANN.update(dt,area);SCHILD.update(dt);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();FISCHER.update(dt);
+ updAnimals(dt,area);TUN.update(dt,area);LIEBE.update(dt,area);SCHNEEMANN.update(dt,area);SCHILD.update(dt);ERNTE.update(dt);HOLZ.update();HOFBUCH.update();FISCHER.update(dt);HEINZHOF.fern(dt);
  Z.count=zN;Z.visible=zN>0;if(zN)Z.instanceMatrix.needsUpdate=true;
  BL.count=nb;BL.visible=nb>0;BL.instanceMatrix.needsUpdate=true;
  const li=t&&t.light!=null?t.light:1,night=1-sst(.12,.62,li);MAT.blob.opacity=.2+.22*li;MAT.uNight.value=night;MAT.uRim.value=.16+.24*night;

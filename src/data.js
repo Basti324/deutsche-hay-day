@@ -76,7 +76,6 @@ const DATA=(()=>{
   kirsche:{act:'ernten',kind:'grow',name:'Kirschbaum',item:'kirschen',grow:300,yield:4,energy:2,xp:4,verb:'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],
    sub:'Im Frühling blüht er schneeweiß',ripe:'Die Kirschen sind reif',grows:'Die Kirschen reifen'},
   bruecke:{kind:'info',name:'Brücke',sub:'Alte Holzbrücke über den Bach'},
-  hof_heinz:{kind:'info',name:'Heinz’ Hof',sub:'Hier wohnt Heinz mit seinen Katzen'},
   rathaus:{kind:'info',name:'Rathaus',sub:'Backstein, Uhrturm und viele Akten'},
   baeckerei:{kind:'info',name:'Bäckerei Hölscher',sub:'Martina wohnt über der Backstube',panel:'projekt'},
   kneipe:{kind:'info',name:'Gasthaus „Zur Linde“',sub:'Willis Dorfkneipe unter der alten Linde',panel:'projekt'},
@@ -358,7 +357,7 @@ const DATA=(()=>{
  const planFix={
   heinz:{before:[[0,'tuer_heinz','weg','Schläft'],[6,'hof','arbeiten','Schaut auf dem Hof nach dem Rechten'],[8,'feld','stehen','Begutachtet deine Felder'],
    [10,'brett','lesen','Liest das Auftragsbrett'],[11,'bank','sitzen','Macht Pause auf der Bank'],[13,'bach','stehen','Schaut am Bach den Forellen zu'],
-   [15,'hof','arbeiten','Hilft auf dem Hof'],[17,'heinz_garten','arbeiten','Gießt seinen Garten'],[19,'bildstock','stehen','Hält am Bildstock inne'],
+   [15,'hof','arbeiten','Hilft auf dem Hof'],[17,'tuer_heinz','weg','Gießt seinen Garten'],[19,'bildstock','stehen','Hält am Bildstock inne'],
    [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']]},
   aenne:{before:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
    [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],

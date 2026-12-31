@@ -48,7 +48,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
  const objs=G.objects(),placed=objs.filter(o=>o.movable);
  ok(placed.length===3&&placed.map(o=>o.id).join()==='p1,p2,p3'&&placed.every(o=>o.type==='feld'&&o.key==='feld'&&o.crop===null),'3 leere Startfelder (p1–p3, crop null)');
  ok(['haus','lager','stand','bruecke','angel'].every(id=>objs.find(o=>o.id===id).state==='ruine')&&!objs.some(o=>o.type==='ofen'),'Ruinen: Kotten, Scheune, Hofstand, Brücke, Steg; kein Backhaus im Lageplan');
- ok(['hof_heinz','rathaus','baeckerei','kneipe','schule','haus_alfons','schuetzenplatz','weg:hof-dorf'].every(id=>objs.some(o=>o.id===id)),'Heinz’ Hof und Dorf-Gebäude vorhanden');
+ ok(['rathaus','baeckerei','kneipe','schule','haus_alfons','schuetzenplatz','weg:hof-dorf'].every(id=>objs.some(o=>o.id===id)),'Dorf-Gebäude vorhanden');
  ok(G.view('p1').state==='leer'&&G.marker('p1').icon==='saat','Feld: state leer, Marker saat');
  ok(G.marker('stand').icon==='lock'&&G.marker('stand').text==='Lv 4','Hofstand erst ab Level 4');
  ok(G.cap().max===50&&G.objects()===objs,'Scheunen-Ruine fasst 50; objects() stabil');
@@ -247,7 +247,7 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
  console.log('\n19) Tagesaufgaben, Karten');
  {const E9=boot(makeStore());await E9.GAME.init(null,'zahm');const d9=E9.GAME.daily();ok(d9.length===4&&!d9.some(x=>/Eier|Hofstand|Obst|Milch/.test(x.label)),'Lv 1: '+d9.map(x=>x.label).join(' | '));}
  let bad=0;for(const o of G.objects()){const c=G.card(o.id);if(!c||!c.title||!c.status){bad++;console.log('    leer:',o.id)}}ok(!bad,'alle Karten vollständig');
- for(const id of['rathaus','baeckerei','kneipe','hof_heinz','schuetzenplatz','haus',ov.id])console.log('    '+G.card(id).title+' – '+G.card(id).status);
+ for(const id of['rathaus','baeckerei','kneipe','schuetzenplatz','haus',ov.id])console.log('    '+G.card(id).title+' – '+G.card(id).status);
 
  console.log('\n19b) Testhof (Admin)');
  {const sa=makeStore(),N=boot(sa);await N.GAME.init(null,'normal');N.GAME.dev.coins(77);N.GAME.dev.save();const vor=sa.getItem('hof2-spielstand');
@@ -470,7 +470,7 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
 
  // Tagespläne im Testhof: jeder Tag, jede Jahreszeit, jedes Wetter auf Logik geprüft
  {const A=boot(makeStore()),N=boot(makeStore());await A.GAME.init(null,'admin');await N.GAME.init(null,'zahm');const T=A.TAGE,SP=A.LAYOUT.spots,bad=[],hofLeer=[];let lagen=0,maxHof=0,labels=new Set();
-  const um=(L,h)=>{let e=L[0];for(const q of L)if(q[0]<=h)e=q;return e},hof=e=>e[2]!=='weg'&&SP[e[1]].area==='hof'&&!['heinz_garten','bach','bildstock'].includes(e[1]),haus=(id,e)=>e[4]?e[1]:e[2]==='weg'?'tuer_'+id:e[1];
+  const um=(L,h)=>{let e=L[0];for(const q of L)if(q[0]<=h)e=q;return e},hof=e=>e[2]!=='weg'&&SP[e[1]].area==='hof'&&!['bach','bildstock'].includes(e[1]),haus=(id,e)=>e[4]?e[1]:e[2]==='weg'?'tuer_'+id:e[1];
   for(let t=0;t<7;t++)for(const jahr of['fruehling','sommer','herbst','winter'])for(let m=0;m<64;m++){const c={t,jahr,regen:!!(m&1),zettel:!!(m&2),back:!!(m&4),linde:!!(m&8),amt:!!(m&16),stand:!!(m&32)};if(jahr==='winter'&&c.regen)continue;lagen++;const L={};for(const id of T.wer){const l=L[id]=T.plan(id,c),w=id+JSON.stringify(c);
     if(l[0][0]!==0||l.some((e,i)=>i&&e[0]<=l[i-1][0]))bad.push('Reihenfolge '+w);for(const e of l){labels.add(e[3]);if(!SP[e[1]]||!['weg','stehen','sitzen','lesen','arbeiten'].includes(e[2])||e[3].length>58)bad.push('Eintrag '+e);if(e[2]==='sitzen'&&!SP[e[1]].bench)bad.push('keine Bank '+e);if(e[1]==='brett'&&!c.zettel)bad.push('am Brett ohne Zettel '+w);if(e[1]==='kunde'&&!c.stand)bad.push('kein Hofstand '+w);
       if(jahr==='winter'&&(e[2]==='sitzen'||/Garten|Gerani|Libell|Laub|Kaulq/.test(e[3])))bad.push('Winter '+e);if(c.regen&&e[2]!=='weg')bad.push('Regen '+e);if(jahr==='sommer'&&/Unterrichtet|Schultor|Hefte/.test(e[3]))bad.push('Ferien '+e);if(t>=5&&/Unterrichtet|Akten|Schultor/.test(e[3]))bad.push('Wochenende '+e);if(!c.linde&&/Zapft|Fr\u00fchschoppen|in der \u201eLinde/.test(e[3]))bad.push('Linde zu '+e);if(!c.back&&/Verkauft Br|Holt Br\u00f6tchen|Backstube ein/.test(e[3]))bad.push('B\u00e4ckerei zu '+e);if(!c.amt&&/im Rathaus|Rathausschl|Kreis/.test(e[3]))bad.push('kein Amt '+e)}

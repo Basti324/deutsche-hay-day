@@ -117,7 +117,6 @@ diffuseColor=vec4(col,al);`).replace('#include <normal_fragment_begin>','#includ
  function rechnung(){let k=0,r=0,neu=0,weg=0;for(const[q,v]of M.plan){const a=C[q];if(a>0)r+=zurueck(a);if(v>0){k+=preis(v);neu++}else weg++}return{taler:k-Math.floor(r),neu,weg}}
  const grund=(x,z)=>{const px=x+.5,pz=z+.5;
   if(Math.abs(px)>58||Math.abs(pz)>47)return'Hier endet dein Hof.';if(Math.abs(pz-LAYOUT.road.z)<LAYOUT.road.w/2+.6)return'Das ist die Straße.';
-  if(px>40)return'Das gehört schon zu Heinz.';
   for(const o of GAME.objects())if(o.area==='hof'&&o.type!=='weg'&&Math.abs(px-o.x)<(o.w||1)/2+.35&&Math.abs(pz-o.z)<(o.d||1)/2+.35)return'Da steht schon etwas.';
   if(WORLD.nass(px,pz))return'Da ist Wasser.';let n=0;for(const[a,b]of[[0,0],[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]])if(WORLD.isBlocked('hof',px+a,pz+b))n++;return n>1&&!alt(x,z)?'Da steht etwas im Weg.':null};
  function setz(x,z,v){const k=key(x,z),vor=M.plan.has(k)?M.plan.get(k):undefined,w=C[k]??(alt(x,z)?-1:null);   // w: was im Spielstand liegt, -1 = alter Hofweg

@@ -243,15 +243,15 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
  const giebel=(B,w,h,d,p,x,y,z,ry,t)=>{const f=new THREE.Shape();f.moveTo(-w/2,0);f.lineTo(w/2,0);f.lineTo(0,h);f.closePath();const g=new THREE.ExtrudeGeometry(f,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);B.g(g,p,x,y,z,0,ry,0,1,1,1,t)};
  function fernhaus(B,x,y,z,w,d,ry,rot){B.sub(x,y-1.5,z,ry,b=>{b.box(w,5,d,C.br,0,0,0,0,[1,.92,.88]);giebel(b,w+.9,w*.62,d+.9,C.rf,0,4.9,0,0,rot?1:[.8,.72,.72]);for(const q of[-1,1])for(let i=-1;i<2;i++)b.box(.12,1.1,.9,C.wh,q*(w/2+.02),2.9,i*d*.3);b.box(w*.34,2.6,.12,C.gn,0,1.5,d/2+.03);b.box(.8,2.4,.8,C.br,w*.18,5+w*.32,-d*.2)})}
  // Orte relativ zur Gebietsmitte: k = Kirchdorf, h = Einzelhof, m = Mühle
- const FERNORT={hof:[['k',-128,-138],['m',118,-124],['h',22,-152],['h',196,-58],['h',-186,-26]],wald:[['m',-120,-118],['h',128,-104]],dorf:[['m',112,-116],['h',-60,-140],['h',-158,-40],['h',168,-30]]};
+ const FERNORT={hof:[['k',-128,-138],['m',118,-124],['h',22,-152],['h',196,-58],['h',-186,-26],['z',112,5.5]],wald:[['m',-120,-118],['h',128,-104]],dorf:[['m',112,-116],['h',-60,-140],['h',-158,-40],['h',168,-30]]};
  function umland(a){const D=A[a],[cx,cz]=areaC(a),b=LAYOUT.areas[a].bounds,hw=(b[1]-b[0])/2,hd=(b[3]-b[2])/2,O=FERNORT[a]||[],rz=LAYOUT.road.area===a?LAYOUT.road.z:1e9,B=new Bd(false);seed(a.length*91+7);
   // Bäume des Umlands: nur Ort, Größe und Art. MODELS zeichnet dafür Bilder der echten Waldbäume (fernbilder). Waldstücke dicht, Feldgrenzen als Wallhecke mit Überhältern
-  const F=D.fernB=[],frei=(x,z)=>{const e=kante(a,x,z);if(e<31||e>212)return false;if(z-cz>hd+18&&Math.abs(x-cx)<hw+70)return false;if(Math.abs(z-rz)<7||a==='hof'&&Math.abs(x-brookX(z))<5)return false;for(const o of O)if(Math.hypot(x-cx-o[1],z-cz-o[2])<(o[0]==='k'?34:15))return false;
+  const F=D.fernB=[],frei=(x,z)=>{const e=kante(a,x,z);if(e<31||e>212)return false;if(z-cz>hd+18&&Math.abs(x-cx)<hw+70)return false;if(Math.abs(z-rz)<7||a==='hof'&&Math.abs(x-brookX(z))<5)return false;for(const o of O)if(Math.hypot(x-cx-o[1],z-cz-o[2])<(o[0]==='k'?34:o[0]==='z'?UFER.an()?29:0:15))return false;
    for(const f of(LAYOUT.scenery||{}).felder||[])if(x>f.x0-2&&x<f.x1+2&&z>f.z0-2&&z<f.z1+2)return false;return true};
   for(let gz=cz+hd+90;gz>cz-hd-212;gz-=2)for(let gx=cx-hw-212;gx<cx+hw+212;gx+=2){const x=gx+rnd()*1.6,z=gz+rnd()*1.6,t=rnd(),u=rnd(),v=rnd();if(!frei(x,z))continue;const c=zelle(a,x,z),y=hoehe(a,x,z);
    if(c.k===5){if(t<.2)F.push({x,z,y,s:.95+u*.5,k:v<(c.h<.5?.72:.25)?['fichte','fichte1','fichte2','kiefer'][v*40%4|0]:v*37%1<.6?'eiche':'birke'});else if(t<.3&&c.e<3)F.push({x,z,y,s:.8+u*.5,k:'busch'})}
    else if(c.e<1.7&&c.hk>.2){F.push({x,z,y:y-.15,s:.85+u*.65,k:'busch'});if(t<.13)F.push({x,z,y,s:.8+v*.55,k:u<.6?'eiche':'birke'})}}
-  for(const[k,dx,dz]of O){const x=cx+dx,z=cz+dz,y=hoehe(a,x,z);
+  for(const[k,dx,dz]of O){const x=cx+dx,z=cz+dz,y=hoehe(a,x,z);if(k==='z'){if(UFER.an())for(const[u,v,s,k]of HEINZHOF.BAUMFERN)F.push({x:x+u,z:z+v,y:hoehe(a,x+u,z+v),s,k});continue}
    if(k==='h'){fernhaus(B,x,y,z,9,14,.4+dx,true);fernhaus(B,x+13,hoehe(a,x+13,z+5),z+5,7,9,1.7+dx,false)}
    else if(k==='k'){B.sub(x,y-1,z,.5,q=>{q.box(6,19,6,C.sn,0,0,-8,0,[1.1,1.02,.9]);q.box(6.5,.5,6.5,C.sn,0,19,-8,0,.9);q.g(new THREE.ConeGeometry(4.5,15,4),C.sl,0,27,-8,0,Math.PI/4,0,1,1,1,[.75,1.05,.95]);q.orb(.35,C.st,0,34.8,-8,1,1,1,1.3);for(const s of[-1,1]){q.box(.1,2.4,1.3,C.dk,s*3.02,14,-8);q.box(1.3,2.4,.1,C.dk,0,14,-8+s*3.02);for(let i=0;i<4;i++)q.box(.12,3.6,1.1,C.dk,s*4.53,2.4,-2.5+i*3.6)}
       q.box(9,8,16,C.sn,0,0,3,0,[1.1,1.02,.9]);giebel(q,10,6.5,16.6,C.rf,0,7.9,3,0,.95)});
@@ -2045,7 +2045,24 @@ diffuseColor.rgb*=col;`);
  const verdeckt=(x,z)=>Math.abs(x+.7)<3.8&&z>-5&&z<9||[LAYOUT.byId.hofschild?[-12.4,36.2]:[-9.6,28.4],[6,5.8],[-14.6,-3.4],/* Hofglocke am Tor: kein Baum davor */[-2.6,26],[-1,28.5]].some(q=>Math.abs(x-q[0])<2.8&&z>q[1]-1&&z<q[1]+6);
  // Was schon gebaut ist, bleibt frei: kein Wildwuchs und kein See in Gebäuden, Feldern und Gehegen
  // beim Auswürfeln zählen nur die festen Gebäude (fest = true), sonst sähe der Wildwuchs nach jedem Bauen anders aus
- const gebaut=(x,z,r,fest)=>GAME.objects().some(o=>o.area==='hof'&&o.w&&!(fest&&o.movable)&&!BAUT.some(T=>T.id===o.id)&&Math.abs(x-o.x)<Math.max(o.w,o.d)/2+r&&Math.abs(z-o.z)<Math.max(o.w,o.d)/2+r);
+ /* DER HOF BLEIBT, WIE ER WAR (31.12.2026): Bäume, Steine und Wildwuchs werden ausgewürfelt, im Spielstand stehen sie mit ihrem Ort. Zieht ein festes Haus um, würde sonst alles verrutschen und längst Weggeräumtes stünde wieder da.
+    Deshalb wird weiter mit dem alten Lageplan gewürfelt (Heinz' Haus am Rand, kleiner Teich an der Brücke, schmaler Bach am Steg), danach kommt weg, was jetzt im Weg stünde */
+ let FRUEH=null;
+ function wieFrueher(D,fn){const L=LAYOUT,S=[],setz=(o,k,v)=>{S.push([o,k,o[k],k in o]);o[k]=v},p8=L.paths.find(p=>p.area==='hof'&&p.pts.some(q=>q[0]===60&&q[1]===-1)),T=L.byId.ententeich,A0=L.byId.angel,steg=FISCHEREI.an()&&L.paths.find(p=>p.area==='hof'&&p.pts[0][0]===-16.2),H={id:'frueher',area:'hof',type:'hof_heinz',x:50,z:-7,w:12,d:9,h:8,stand:[50,-.4]};
+  if(p8)setz(p8,'pts',[[15,-8.5],[30,-8.5],[42,-3.6],[50,-.4]]);if(steg){setz(steg,'pts',[[-16.2,2.8],[-16.2,13],[-21.1,13.1]]);setz(A0,'x',-23.85);setz(A0,'z',13.1);setz(A0,'stand',[-22.45,13.1])}
+  if(TEICH.tief&&T){setz(T,'x',-39);setz(T,'z',-5);setz(T,'w',11.4);setz(T,'d',8.2);setz(T,'stand',[-39,-.4])}
+  setz(L,'objects',[...L.objects,H]);setz(L.spots.tuer_heinz,'x',47.6);setz(L.spots.tuer_heinz,'z',-2.2);setz(L.spots,'heinz_garten',{area:'hof',x:42,z:-12.5});setz(L,'ponds',L.ponds.filter(p=>!p.teich));
+  if(BR.e){setz(BR,'x',BR.x.map((x,i)=>x+BR.e[i]));setz(BR,'e',new Float32Array(BR.N+1))}
+  const nb=D.blk.filter(b=>b.neu),np=D.extraPaths.filter(p=>p.neu);D.blk=D.blk.filter(b=>!b.neu);D.extraPaths=D.extraPaths.filter(p=>!p.neu);
+  if(nb.length){D.blk.push({t:0,x0:-45.2,x1:-32.8,z0:-9.4,z1:-.6,fr:1},{t:0,x0:-44.9,x1:-32.1,z0:-.6,z1:1.4,fr:1})}if(np.some(p=>p.neu==='teich'))D.extraPaths.push({pts:[[-31.4,2.6],[-34,1.2],[-37,.1],[-41.6,-.1]],w:1.9,fr:1});
+  FRUEH={hof_heinz:H,angel:steg?{x:-23.85,z:13.1}:null,ententeich:TEICH.tief&&T?{x:-39,z:-5,w:11.4,d:8.2}:null};
+  try{fn()}finally{FRUEH=null;for(const[o,k,v,da]of S.reverse())if(da)o[k]=v;else delete o[k];D.blk=D.blk.filter(b=>!b.fr).concat(nb);D.extraPaths=D.extraPaths.filter(p=>!p.fr).concat(np)}}
+ // Was jetzt im neuen Teich, im breiteren Bach oder auf dem Feldweg stünde, kommt weg. Die Hecke bekommt ihre Lücke
+ function platzNeu(D){const N=D.blk.filter(b=>b.neu),P=[...D.extraPaths.filter(p=>p.neu),...LAYOUT.paths.filter(p=>p.area==='hof'&&p.pts.some(q=>q[0]===60||q[0]===-16.2))],weg=(x,z,m)=>N.some(b=>x>b.x0-m&&x<b.x1+m&&z>b.z0-m&&z<b.z1+m)||P.some(p=>p.pts.slice(1).some((q,i)=>segDist(x,z,p.pts[i][0],p.pts[i][1],q[0],q[1])<p.w/2+m))||x<-15&&x>-36&&z>2&&z<21&&brookQ(x,z)<BR.w/2+m;
+  const lücke=p=>Math.abs(p.x-59)<3&&p.z>-3.6&&p.z<1.7,fort=(L,m)=>L.filter(p=>{if(!(p.hecke?lücke(p):weg(p.x,p.z,m)||UFER.an()&&Math.hypot(p.x-112,p.z-5.5)<27))return true;for(const id of HNR){const h=HI[id];if(!h.weg&&Math.abs(h.x-p.x)<.01&&Math.abs(h.z-p.z)<.01)h.weg=1}for(const K of['blk','aoC'])D[K]=D[K].filter(b=>!(Math.abs(b.x-p.x)<.01&&Math.abs(b.z-p.z)<.01));return false});
+  for(const k in D.trees)D.trees[k]=fort(D.trees[k],1.1);D.hedge=fort(D.hedge,1);D.stones=fort(D.stones.filter(p=>p.y>=0),.3).concat(D.stones.filter(p=>!(p.y>=0)));
+  D.blk=D.blk.filter(b=>!(b.t===1&&b.r===1.45&&lücke(b)));D.walls=(D.walls||[]).flatMap(w=>w[0]===59&&w[2]===59&&w[4]>60?[[59,w[1],59,-3.3,-3.3-w[1]],[59,1.3,59,w[3],w[3]-1.3]]:[w])}
+ const gebaut=(x,z,r,fest)=>(FRUEH?[...GAME.objects().map(o=>FRUEH[o.id]?{...o,...FRUEH[o.id]}:o),FRUEH.hof_heinz]:GAME.objects()).some(o=>o.area==='hof'&&o.w&&!(fest&&o.movable)&&!BAUT.some(T=>T.id===o.id)&&Math.abs(x-o.x)<Math.max(o.w,o.d)/2+r&&Math.abs(z-o.z)<Math.max(o.w,o.d)/2+r);
  // Erst die großen Teile (nach außen dichter), danach werden alle kahlen Stellen mit kleinem Zeug gefüllt
  // Vor Beet, Hütte und Brunnen (Blick von Süden) steht kein großer Baum, und keiner steht im Wasser
  const sichtBau=(x,z,L=ORTE)=>L.some(t=>Math.abs(x-t.x)<4.6&&z>t.z-2&&z<t.z+9.5)||LAYOUT.ponds.some(p=>p.area==='hof'&&LAYOUT.pd(p,x,z)<p.r+1.2)||Math.hypot(x-18,z-25)<3.4;
@@ -2244,7 +2261,7 @@ diffuseColor.rgb*=col;`);
   EI.v=q(1.45,2.4);const k=q(0,1.5)-q(2.6,4.6),sch=.06*Math.sin(t*5)*(1-k)*(t<4.6?1:Math.max(0,1-(t-4.6)/1.2)),tief=.5*(q(1.35,1.7)-q(1.9,2.4));eimerStell(k,sch+tief);
   if(EI.n<6&&t>3.1+(EI.n-2)*.42){EI.n++;tropf(3,1.38-k*1.1-.4,.12)}
   if(t>5.8){EI.t=-1;eimerStell(0)}}
- function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD){verfall(D);vollWild(D)}const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
+ function bExtras(D,a){if(a==='hof'&&(GAME.admin||WILD)){blockC(D,BRU.x,BRU.z,1.4);if(BEE.n)D.blk.push({t:0,x0:BEE.x-2.2,x1:BEE.x+2.2,z0:BEE.z-2.2,z1:BEE.z+2.2,hi:'beet'})}if(a==='hof'&&WILD)wieFrueher(D,()=>{verfall(D);vollWild(D)});const B=new Bd();if(a==='hof'){lantern(B,15,2.6,-11,true);D.lamps.push({x:15,y:2.8,z:-11,pole:1});pool(D,15,-10.4,3.4,1);blockC(D,15,-11,.3);
    if(UFER.an()){B.sub(-10.1,0,38.65,.25,b=>DEKO.fein(b,{THREE,C,SEA,teil:'fest'},'briefkasten'));jahr(D,b=>b.sub(-10.1,0,38.65,.25,q=>DEKO.fein(q,{THREE,C,SEA,teil:'jahr'},'briefkasten')))}else{B.cyl(.06,.06,1.1,C.wd2,-10.1,0,38.65,6);B.box(.42,.36,.55,C.gn,-10.1,1.05,38.65,0,.85,.06);B.box(.06,.25,.05,C.rd,-9.86,1.2,38.45);}blockC(D,-10.1,38.65,.3);
    B.blob(.5,C.lf,-12.1,.35,-13.2,1.2,.9,1,1.05,.2,4);B.blob(.4,C.lf,-12,.3,-14.6,1.1,.8,1,.95,.2,5);jahr(D,b=>flowers(b,-10.9,-10.2,-12.6,-11.2,8,5));/* neben der Hundehütte, nicht darunter */blockC(D,-12.1,-13.2,.8);blockC(D,-12,-14.6,.6)}
   else if(a==='wald'){const mal=(t,f)=>t.map(v=>v*f);B.sub(LAYOUT.W+14,0,30,-.5,b=>{const h=[1.12,1.02,.9],k=[1.15,1.3,1.35];   // Hochsitz: Kanzel mit Tür und Fenstern, davor eine richtige Leiter
@@ -2312,6 +2329,16 @@ diffuseColor.rgb*=col;`);
  function bAlfons(X){const B=X.B,fz=3.5;townHouse(X,{w:8,d:7,H:3.4,rise:3.2,wall:'white',fach:true,open:true,doorX:0,doorP:C.rd,nW:2,boxes:1,shut:1});
   for(let i=0;i<6;i++){const x=-3.4+i*.55+(i>2?4:0);B.blob(.3,C.lf,x,.35,fz+1.3,1,.9,1,1,.2,i,0);B.orb(.1,C.rd,x+.1,.62,fz+1.4,1,1,1,i%2?TI.pink:1,6)}
   for(const s of[-1,1])B.box(2.6,.55,.06,C.wh,s*2.4,0,fz+1.8,0,1,.02)}
+ function bRathaus(X){const w=11,fz=4,B=X.B;townHouse(X,{w,d:8,H:5.6,floors:2,rise:3.4,wall:'white',wt:[1,.97,.92],open:true,doorX:0,doorP:C.wd2,nW:4,roofP:C.sl,roofT:[.85,.9,1],gWin:0,chim:false});
+  B.box(3,.15,1.4,C.sn,0,0,fz+.7,0,.85,.02);B.box(2.4,.15,1,C.sn,0,.15,fz+.55,0,.9,.02);B.cylC(.55,.55,.1,C.wh,0,6.6,fz+.06,Math.PI/2,0,0,16,1);B.cylC(.45,.45,.12,C.st,0,6.6,fz+.08,Math.PI/2,0,0,16,[1.05,.95,.6]);
+  B.boxC(.05,.38,.04,C.dk,0,6.72,fz+.16,0,0,.2,1);B.boxC(.04,.28,.04,C.dk,.08,6.55,fz+.16,0,0,-1.1,1);shopSign(X,8,0,3.3,fz+.05,2.4,.6);
+  B.cyl(.06,.08,7,C.wh,w/2+1.2,0,fz+.6,6,.9);B.box(1.3,.8,.03,C.gn,w/2+1.85,6,fz+.6,0,[.8,1.1,.8]);B.box(1.3,.27,.035,C.wh,w/2+1.85,6.27,fz+.6,0,1);flowerPots(B,-1.6,1.6,fz+1.5,2,65);xC(X,w/2+1.2,fz+.6,.3)}
+ function bSchule(X){const w=10,fz=3.5,B=X.B;townHouse(X,{w,d:7,H:4,rise:3,wall:'brick',wt:[1.05,.95,.9],open:true,doorX:-3.2,nW:5});
+  B.box(.9,1.1,.9,C.wh,1.2,6.9,0,0,1);B.cone(.75,1.2,C.sl,1.2,8,0,4,[.85,.9,1]);B.orb(.2,C.st,1.2,7.4,.46,1,1,.6,[1.1,.9,.5],8);shopSign(X,9,1.6,3.6,fz+.05,2.2,.58);
+  for(let i=0;i<4;i++)B.g(new THREE.TorusGeometry(.32,.03,4,10),C.dk,w/2+.6,.32,fz-1.2+i*.55,0,Math.PI/2,0)}
+ function bAlfons(X){const B=X.B,fz=3.5;townHouse(X,{w:8,d:7,H:3.4,rise:3.2,wall:'white',fach:true,open:true,doorX:0,doorP:C.rd,nW:2,boxes:1,shut:1});
+  for(let i=0;i<6;i++){const x=-3.4+i*.55+(i>2?4:0);B.blob(.3,C.lf,x,.35,fz+1.3,1,.9,1,1,.2,i,0);B.orb(.1,C.rd,x+.1,.62,fz+1.4,1,1,1,i%2?TI.pink:1,6)}
+  for(const s of[-1,1])B.box(2.6,.55,.06,C.wh,s*2.4,0,fz+1.8,0,1,.02)}
  function bHofHeinz(X){const B=X.B,d=9;const Y=newX();townHouse(Y,{w:8.4,d:8,H:3.4,rise:3.6,wall:'brick',wt:[.95,.88,.85],open:true,doorX:-1.2,doorP:C.gn,nW:3,boxes:1,shut:1,roofP:C.sl,roofT:[.8,.85,.95]});
   const g=Y.B.geo();g.translate(-1.5,0,-.5);B.list.push(g);for(const k of['smoke','lamps','pools'])for(const p of Y.fx[k])X.fx[k].push({...p,x:p.x-1.5,z:p.z-.5});
   B.box(3.2,2.8,6,C.wd,4.6,.25,-.6,0,[.95,.8,.66],.03);planks(B,3.2,2.6,.08,C.wd2,4.6,.3,2.42,8,[1.05,.9,.75]);B.sub(4.6,3.05,-.6,0,b=>gableZ(b,0,0,0,3.2,6,1.4,C.wd,[.95,.8,.66],C.sl,[.8,.85,.95],.3,{step:.45}));
@@ -2343,7 +2370,7 @@ diffuseColor.rgb*=col;`);
   B.sub(0,8,2.6,0,b=>{b.cylC(.3,.3,.4,C.dk,0,0,0,Math.PI/2,0,0,8);for(let k=0;k<4;k++){const a=k*Math.PI/2+.3,ca=Math.cos(a),sa=Math.sin(a);b.boxC(.22,7,.15,C.wd2,-sa*3.5,ca*3.5,.2,0,0,a);b.boxC(1.3,5,.06,C.wh,-sa*4+ca*.8,ca*4+sa*.8,.28,0,0,a,.95)}});
   B.box(1.2,2,.1,C.wd2,0,0,3.1,0,1);const m=new THREE.Mesh(B.geo(),W.mats.world);m.position.set(d.x,0,d.z);m.name='windmuehle';m.castShadow=m.receiveShadow=true;D.grp.add(m);D.muehle=m}   // eigenes Teil, weil im Film nur ein einzelner Flügel über die Bäume ragen würde
  const DECO2={kirche:bKirche,linde:bLinde,brunnen:bBrunnen,dorfhaus:bDorfhaus,windmuehle:bMuehle};
- function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of(LAYOUT.scenery||{}).felder||[]){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
+ function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of((LAYOUT.scenery||{}).felder||[]).flatMap(f=>f.weg?[{...f,z1:f.weg[0]},{...f,z0:f.weg[1]}]:[f])){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
   const w=f.x1-f.x0,dz=f.z1-f.z0,cx=(f.x0+f.x1)/2,cz=(f.z0+f.z1)/2,tt=[[C.so,.95],[C.st,[1.05,1,.7]],[C.lf,[.95,1.05,.8]],[C.gr,[1,1.08,.75]]][Math.floor(rnd()*4)];
   B.box(w,.06,dz,tt[0],cx,0,cz,0,tt[1]);const n=Math.floor(w/1.6);for(let i=0;i<n;i++)B.box(.7,.12,dz-1,tt[0],f.x0+.8+i*1.6,0,cz,0,Array.isArray(tt[1])?tt[1].map(v=>v*.86):tt[1]*.86)}}
  // Laternenplätze im Dorf: vor der Investition stehen dort alte, dunkle Masten
@@ -2508,7 +2535,7 @@ diffuseColor.rgb*=col;`);
    case'bruecke':{const br=LAYOUT.bridges[0]||{len:6,w:2.4};bBruecke(X,R,br.len,br.w);break}case'angel':bSteg(X,R,starsOf(o));break;
    case'feld':FELD.bau(X,w0,d0,o.crop||k.split(':')[1],starsOf(o),FKIT());break;
    case'huehner':case'kuehe':case'schweine':case'trueffel':{const[g,gz]=penGate(o,w0,d0);penBuild(X,w0,d0,g,gz,PEN[o.type],starsOf(o));break}
-   case'hof_heinz':bHofHeinz(X);break;case'rathaus':bRathaus(X);break;case'baeckerei':bBaeckerei(X,projOpen('baeckerei'));break;case'kneipe':bKneipe(X,projOpen('kneipe'));break;
+   case'rathaus':bRathaus(X);break;case'baeckerei':bBaeckerei(X,projOpen('baeckerei'));break;case'kneipe':bKneipe(X,projOpen('kneipe'));break;
    case'schule':bSchule(X);break;case'haus_alfons':bAlfons(X);break;case'schuetzenplatz':bSchuetzen(X);break;
    case'apfel':bApfel(X,hashId(o.id)%3);break;case'hasel':bHasel(X,hashId(o.id)%3);break;case'kirsche':bKirsche(X,hashId(o.id)%3);break;
    default:bDekoX(X,k.startsWith('d_')?k:o.type,w0,d0)}
@@ -3020,14 +3047,14 @@ diffuseColor.rgb*=col;`);
   for(const d of LAYOUT.deco)if(A[d.area])(DECO2[d.type]||bDeco)(d,A[d.area]);
   for(const s of Object.values(LAYOUT.spots))if(s.bench&&A[s.area])bBench(s,A[s.area]);for(const a of AREAS)bExtras(A[a],a);
   seed(55);wallhecke('hof',-21,-28.6,44,-28.6,[[.316,.392]]);wallhecke('hof',59,-46,59,34);wallhecke('hof',-58,-46,-58,34);wallhecke('hof',-20,-46.5,59,-46.5,[[.26,.32]]);
-  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85});GROSS.bau(WKIT());RAST.bau(WKIT());HEINZ.bau(WKIT());MUEHLE.bau(WKIT());TEICH.bau(WKIT());BESUCH.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
+  A.hof.extraPaths.push({pts:[[-5,40],[-5,45],[-7,70]],w:2.6,amt:.85},{pts:[[59,-1],[72,-1.1],[84,-1]],w:2.4,amt:.95,neu:'heinz'});GROSS.bau(WKIT());RAST.bau(WKIT());HEINZ.bau(WKIT());MUEHLE.bau(WKIT());TEICH.bau(WKIT());BESUCH.bau(WKIT());feldflur('hof');dorfFlur();A.dorf.extraPaths.push({pts:[[LAYOUT.D,46],[LAYOUT.D,70]],w:3,amt:.8});
   {const R=LAYOUT.road,B=A.hof.base;for(let x=R.x0;x<R.x1;x+=4)B.box(1.9,.02,.13,C.wh,x,.004,R.z,0,1);for(const s of[-1,1])for(let x=R.x0;x<R.x1;x+=15)B.box(15,.02,.1,C.wh,x+7.5,.004,R.z+s*(R.w/2-.3),0,.95);
    const bx=brookX(R.z);for(const s of[-1,1]){B.box(5.4,.55,.38,C.br,bx,0,R.z+s*(R.w/2+.35),0,[.9,.85,.82],.06);B.box(5.6,.12,.5,C.sn,bx,.55,R.z+s*(R.w/2+.35),0,.85,.04);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
   for(const p of LAYOUT.ponds)buildPond(p);buildBrook();UFER.bau(WKIT(),{brookQ,BR,grasGrund,GRAST});UFER.kram(WKIT());
-  for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}alleeFrei(A.hof);if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
+  for(const a of AREAS){if(a!=='hof'){plantForest(a);entzerren(a);scatterSmall(a);continue}wieFrueher(A.hof,()=>{plantForest(a);entzerren(a);scatterSmall(a)});platzNeu(A.hof);const st=A.hof.stones.slice();scatterSmall(a);A.hof.stones=st}alleeFrei(A.hof);if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();

@@ -30,7 +30,7 @@ const TEICH=(()=>{
  const ID='ententeich',OX=-46.5,OZ=-13,tief=[OZ-7,OZ+6.5];let AN=false;   // seit 31.12.2026 weiter weg von der Brücke, hinten auf der Wiese
  function an_(mode){AN=mode!=='normal';if(!AN||LAYOUT.byId[ID])return;const o={id:ID,type:ID,area:'hof',x:OX,z:OZ,w:18.4,d:12.4,h:HOCH[1],stand:[OX,OZ+TM[1]+RZ+1.4],name:'Ententeich',ruin:true};LAYOUT.objects.push(o);LAYOUT.byId[ID]=o;
   const i=LAYOUT.ponds.findIndex(p=>p.area==='hof'&&!p.wild);if(i>=0)LAYOUT.ponds.splice(i,1);LAYOUT.ponds.push({area:'hof',x:OX+TM[0],z:OZ+TM[1],r:RZ,rx:RX,rz:RZ,k:R0,teich:1})}
- function bau(k){if(!AN)return;const n=k.A.hof.blk.length;k.blockR(k.A.hof,OX,OZ,19.4,13);k.blockR(k.A.hof,OX+.5,OZ+9.4,18,8);for(const q of k.A.hof.blk.slice(n))q.nur=1;/* nur: hier wächst nichts, gehen darf man. Sonst stand die Figur beim Arbeiten zwei Meter daneben und nichts bewegte sich */k.A.hof.extraPaths.push({pts:[[-31.4,2.6],[-35.4,1.5],[-39.2,-1.8],[-42.8,-5.2],[-47.8,-6.6]],w:1.9,amt:.85})}
+ function bau(k){if(!AN)return;const n=k.A.hof.blk.length;k.blockR(k.A.hof,OX,OZ,19.4,13);k.blockR(k.A.hof,OX+.5,OZ+9.4,18,8);for(const q of k.A.hof.blk.slice(n)){q.nur=1;q.neu=1}/* nur: hier wächst nichts, gehen darf man. Sonst stand die Figur beim Arbeiten zwei Meter daneben und nichts bewegte sich */k.A.hof.extraPaths.push({pts:[[-31.4,2.6],[-35.4,1.5],[-39.2,-1.8],[-42.8,-5.2],[-47.8,-6.6]],w:1.9,amt:.85,neu:'teich'})}
  const spiel=x=>{c=x};const an=()=>typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe)&&!!GAME.S;
 
  /* ---------- SPIELREGELN ---------- */

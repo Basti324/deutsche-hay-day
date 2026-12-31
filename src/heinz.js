@@ -67,7 +67,7 @@ const HEINZ=(()=>{const PI=Math.PI,mo=(id,a)=>Math.floor(Math.random()*a.length)
  const zahl=(n,g)=>{const w=['null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][n]||String(n);return g?w[0].toUpperCase()+w.slice(1):w};
 
  /* ---------- WAS IST NEU SEIT GESTERN ---------- */
- const guck=o=>(o.area||'hof')==='hof'&&o.state==='ok'&&!/^(weg|hof_heinz)/.test(o.id)&&o.type!=='holz'&&o.type!=='pilze',merk=()=>{const s={};for(const o of P.objs())if(guck(o))s[o.id]=o.stars||1;st().s=s};
+ const guck=o=>(o.area||'hof')==='hof'&&o.state==='ok'&&!/^weg/.test(o.id)&&o.type!=='holz'&&o.type!=='pilze',merk=()=>{const s={};for(const o of P.objs())if(guck(o))s[o.id]=o.stars||1;st().s=s};
  const GROSSE={feld:1,deko:0};
  function neues(){const s=st().s;if(!s)return[];const R=[];for(const o of P.objs()){if(!guck(o))continue;const a=s[o.id],n=o.stars||1,d=/^d_/.test(o.key||o.type);if(a===undefined)R.push([o,0,d?1:o.type==='feld'?2:4]);else if(n>a)R.push([o,1,o.type==='feld'?2:3])}
   // jede Sorte nur einmal, das Wichtigste zuerst
