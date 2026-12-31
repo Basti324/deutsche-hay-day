@@ -379,7 +379,7 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
    Eb.GAME.S.tut={i:4,p:'tun',v:2};Eb.GAME.dev.save();const Ec=boot(sa);await Ec.GAME.init(null,'probe');ok(Ec.GAME.tut().schritt==='beet','Einführung vom Vormittag: weiter an derselben Stelle')}
   // Hund: Diamant 1 von 100, kein Stiefel, kein Trüffel, jeder Fund bringt XP
   {const g=G,s=g.S,z={},h0=s.hund,l0=s.lv;s.lv=12;g.hund({k:'golden',s:'m',n:'Balu'});const n=20000;for(let i=0;i<n;i++){s.hund.fund=null;s.hund.erkl=1;g.dev.hundFand();z[s.hund.fund.k]=(z[s.hund.fund.k]||0)+1}const d=z.diamant/n*100;ok(!z.stiefel&&!z.trueffel&&d>.75&&d<1.28,'Hund: '+Object.entries(z).map(([k,v])=>k+' '+(v/n*100).toFixed(1)).join(', '));
-   const xp0=s.xp;s.hund.fund={k:'taler',n:8};g.hundFund();ok(s.xp===xp0+2,'Hund: auch Taler bringen XP');s.hund=h0;s.lv=l0}
+   const xp0=s.xp;s.hund.fund={k:'taler',n:8};g.hundFund();ok(s.xp===xp0+1,'Hund: auch Taler bringen XP');s.hund=h0;s.lv=l0}
 
   S1.inv.holz=0;S1.wild.weg.length=0;S1.wild.zeug&&(S1.wild.zeug.axt=0);
   G.dev.setLevel(1);S1.xp=0;G.dev.xp(28);ok(S1.lv===2&&G.zeugN('axt')===0,'Level 2: noch keine Axt, die hat noch keiner gezeigt');S1.story.seen.n2_stumpf=1;G.dev.setLevel(1);S1.xp=0;G.dev.xp(28);ok(S1.lv===2&&G.zeugN('axt')===2,'Axt gezeigt: Level 2 bringt zwei');G.geraeumt({id:'hi:baum:1',art:'baum',zeug:'axt',x:3,z:9});ok(G.zeugN('axt')===1&&G.inv().holz===2,'Baum fällen: Axt weg, 2 Holz');

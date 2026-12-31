@@ -406,9 +406,10 @@ const GAME=(()=>{
     FUNDE: [was, Menge von, bis, Gewicht, ab Level, XP]. Alles mit Gewicht teilt sich, was nach SELTEN übrig bleibt.
     SELTEN: [was, Menge von, bis, Chance, ab Level, XP]. Wird vorher gezogen, die Chance gilt also genau (.01 = 1 von 100).
     Beide Listen sind offen für spätere Gegenstände: Was in DATA.items steht, wandert in die Scheune, Taler und Diamanten auf ihr Konto. */
- const FUNDE=[['holz',1,2,25,1,2],['taler',8,20,22,1,2],['stein',1,1,20,1,2],['pilze',1,2,16,4,3],['haselnuss',2,3,16,4,3]],SELTEN=[['diamant',1,1,.01,1,5]];
+ /* Nur eine kleine Nebensache: Bastian, 31.12.2026 („Die Items vom Hund müssen schlechter gemacht werden“). Vorher bis zu 20 Taler, je zwei bis drei Stück und alle halbe Stunde */
+ const FUNDE=[['holz',1,1,34,1,1],['taler',2,5,30,1,1],['stein',1,1,20,1,1],['pilze',1,1,8,4,1],['haselnuss',1,1,8,4,1]],SELTEN=[['diamant',1,1,.01,1,5]];
  // Der erste Fund kommt nach einer Minute, danach etwa alle 30 echten Minuten (Wunsch vom 24.12.2026), auch im Testhof. Dort gibt es einen Knopf zum Ausprobieren
- const fundPause=erst=>erst?6e4:(25+10*Math.random())*6e4;
+ const fundPause=erst=>erst?6e4:(40+20*Math.random())*6e4;
  function hundTick(){const h=S.hund;if(!h||typeof CHARS==='undefined'||!CHARS.hundSucht||(OBJ.hundehuette||{}).state!=='ok')return;const n=Date.now();if(!h.fz){h.fz=n+fundPause(!h.funde);return}
   if(h.fund||n<h.fz||h.wo==='heim'||CORE.time().isNight||S.tut&&!ADMIN)return;if(!CHARS.hundSucht(hundFand)){h.fz=n+3000;return}h.fz=n+4e4}
  /* Sind die Tiere zum ersten Mal hungrig, erklärt Heinz das Füttern und bringt ein paar Säcke mit. So steht auch auf älteren Höfen nichts still */
@@ -994,7 +995,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   const go=A.gold,gz=S.gz||0,weg=(S.orders[slot]||{}).weg,gold=S.lv>=go.ab&&!da.some(r=>r.gold)&&(Math.random()<(go.chance+go.plus*gz)*(weg?go.weg:1)||!weg&&gz>=go.spaet),q=Math.random(),art=gold?'gross':S.lv<3||q<.35?'klein':S.lv<6||q<.78?'normal':'gross';
   for(const streng of[true,false])for(const f of fams){const ow=DATA.orderWants[f]||{},w={};for(const k in ow)if((avail(k)||k==='hausrezept'&&have(k)>0)&&(k!=='hausrezept'||REZEPT.zettel(hat.has(k)))&&(!streng||!hat.has(k)&&(leicht||frucht(k)||have(k)>=6)))w[k]=ow[k]*(frucht(k)?(wannOk(k,now())?1:have(k)>=5?.35:0):gebackt(k)?1.1:FISCHEREI.an()&&fischArt(k)&&!da.some(r=>Object.keys(r.items).some(fischArt))?2.6:1.3)*(hat.has(k)?.15:1);
    for(const k in w)if(!w[k])delete w[k];if(!Object.keys(w).length)continue;const n=Math.min(Object.keys(w).length,A[art].waren),items={};let back=0;
-   while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?rnd(1,A.back(S.lv)):m[1]===1?1:Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
+   while(Object.keys(items).length<n&&Object.keys(w).length){const k=pickW(w);delete w[k];if(gebackt(k)&&back>=(gold?2:A.backArten?A.backArten(art,S.lv):1))continue;const m=DATA.orderQty[k]||[1,3],g=gebackt(k);if(g)back++;items[k]=g?DATA.einzeln&&DATA.einzeln[k]?1:rnd(1,A.back(S.lv)):m[1]===1?1:Math.max(1,Math.round(rnd(m[0],m[1])*A.menge(S.lv)*(n===1?1.25:1)));if(frucht(k)&&!wannOk(k,now()))items[k]=Math.min(items[k],have(k))}
    const r=makeOrder(S,slot,f,items),fa=(n<A[art].waren&&!gold?1:A[art].f)*(Object.keys(items).some(FISCHEREI.seltenAuf)?1.4:1);r.coins=Math.round(r.coins*fa*(gold?A.gold.f:1)*(Object.keys(items).some(k=>frucht(k)&&!wannOk(k,now()))?1.25:1));r.xp=Math.round(r.xp*fa*(gold?1.5:1));if(gold){S.gz=0;r.gold=1;{const G0=go.schatz.filter(g=>S.lv>=g.lv&&(g.zeug?S.wild||ADMIN:!(S.wild||ADMIN)));let q=Math.random()*G0.reduce((a,g)=>a+g.w,0);const g=G0.find(g=>(q-=g.w)<0)||G0[0];r.zeug=g.zeug||g.ware;r.zeugN=g.n;return r}}if(!S.wild)return r;
    const Z=Object.keys(DATA.zeug).filter(z=>zeugKennt(z)&&zeugN(z)<DATA.wild.zeugVoll);if(Z.length&&Math.random()<A.zeug+(f==='heinz'?.15:0))r.zeug=Z.sort((a,b)=>zeugN(a)-zeugN(b))[0];return r}
   return null}
