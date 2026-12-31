@@ -4,6 +4,8 @@ Bastian, 27.12.2026: „will daraus ne richtig gute agenten ki machen“. Damit 
 
 **Wer Prüfling ist, liest diese Datei nicht.**
 
+Werkzeug für genaue Kameras an Häusern: `pruefer/nah/nah.js` (Aufruf `schau.js skript $PWD/pruefer/nah/nah.js name`, `START=admin`). Werkzeug für Kalle und Benno: `pruefer/bau.sh`.
+
 ## Ablauf
 1. Eigener Ordner außerhalb des Projekts: `docs/` der alten Fassung (`git archive <stand> docs`), das heutige Werkzeug ohne Kommentare, die etwas verraten, Jarvis’ heutige Arbeitsweise und sein Wissen **vom Stand vor Bastians Kommentaren** (`git show <stand>:pruefer/WISSEN.md`).
 2. Drei Prüflinge, je ein Blick, gleichzeitig. Sie dürfen nur in ihren Ordner sehen.
@@ -21,6 +23,7 @@ Bastian, 27.12.2026: „will daraus ne richtig gute agenten ki machen“. Damit 
 | 27.12.2026 | (92) | ein Durchgang, die erste Runde | 3 | 4 | 20 | 25 % |
 | 27.12.2026 | (87) | drei Blicke, Zeitlupe nur für Hände | 2 | 2 | 10 | 30 % |
 | 27.12.2026 | (94)/(95) | ein Prüfer, sieben Runden (Runden 2 bis 7), keine Blindprüfung | 0 | 0 | 16 | 0 % |
+| 31.12.2026 | (98) | ein Prüfling, jede Arbeit Bild für Bild (alle 50 ms), genaue Kameras an jedem Haus und jeder Stufe | 6 | 2 | 9 | 78 % |
 
 ### (87), 27.12.2026, im Einzelnen
 Ganz: 1 Tor klemmt, 6 Hände im Balken. Halb: 5 Hintergrund im Baufilm (fremdes Dach vorn, Schatten ohne Besitzer), 8 Unkraut-Pfeil (falsch gezeigt, aber nicht das vierte Büschel). Übersehen: 2, 3, 4, 7, 9, 10.
@@ -30,6 +33,14 @@ Warum übersehen:
 - **Rauszoomen auf den Wald:** Kamerafahrten im Spiel wurden nur an zwei Stellen fotografiert. → `spielen` schreibt jetzt jede Kamerafahrt mit und meldet „raus und wieder rein“ und Sprünge
 - **„zufällig dabei“:** Zufall als Erklärung war keine Frage in Blick 2. → ergänzt
 - **viertes Büschel:** Niemand hat mehr getan als verlangt. → ergänzt in Blick 3
+
+### (98), 31.12.2026, im Einzelnen
+Stand `b0045bf`, Kommentare in FAHRPLAN A117, 9 auffindbar. **Schlüssel, vor der Prüfung festgelegt:** 1 Suppentopf springt nach den Bratkartoffeln für einen Moment an den Platz der Pfanne · 2 Butter liegt nach dem Abholen noch einmal auf der Bank · 3 Martinas Sprechblase unten, Zipfel weit weg vom Kopf · 4 Gabel schwebt · 5 Reetdach mit Pflöcken, leerer Ring · 6 Weg über Sandweg, Rand passt nicht · 7 Wasser am Wehr komisch · 8 Kette hängt in der Luft · 9 fertige Mehlsäcke stehen schon da
+Ganz: 1, 2, 3, 4, 6, 7. Halb: 5 (Löcher und Klötzchen im Reet, den Ring nicht), 8 (Seil am Kran endet in der Luft, die Kette im Film nicht). Übersehen: 9.
+Dazu 16 weitere Funde. Sieben davon steckten noch in der heutigen Fassung und waren echt: Laternen ineinander, Fallrohr ohne Rinne, Gauben am Lager, Dachbrett am Kotten, Seil ohne Ende. Von den zehn sichersten war keiner falsch.
+Ehrlich dazu: Kleine Prüfung, ein Prüfling, vor allem Dinge, die springen, schweben oder nicht passen. Darin ist er jetzt gut. Ob ein Mensch komisch findet, wie sich jemand bewegt, hat diese Fassung kaum abgefragt, das bleibt die offene Schwäche aus (87) und (94).
+Warum besser: 1. Nach jeder Arbeit weiter zugesehen, auch nach dem Abholen, alle 50 ms statt alle 500. 2. Kamera genau an Ecken, Traufen und Laternen gestellt statt nur das ganze Haus. 3. Funde nach Sicherheit geordnet und mit Bild belegt.
+Warum 9 übersehen: Der Film wurde nur in Standbildern angesehen. Bei Filmen fehlt die Frage „Was steht schon da, was erst später entstehen soll?“
 
 ### (94)/(95), 27.12.2026, im Einzelnen
 Echter Einsatz: Jarvis nahm die Einführung ab, danach spielte Bastian sie. Kommentare in FAHRPLAN A114, 17 Punkte, davon 16 auffindbar (8 ist ein Wunsch). Mit den Noten oben nur bedingt vergleichbar: Was Jarvis fand, war schon behoben und konnte nicht mehr auf Bastians Liste stehen. Die Zahl sagt also, wie viel nach „zufrieden“ noch übrig war: 16 Punkte.

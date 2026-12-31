@@ -15,6 +15,24 @@ Gelernt: …
 ```
 
 
+## Bau-Szenen von Kalle und Benno, drei Runden · 31.12.2026, 04:30 bis 07:50 UTC+1
+Auftrag aus Bastians Satz „Auch diese auf bugs von jarvis testen lassen und verbessern, geb dir mühe“. 23 Szenen, dazu Kalle allein, Benno geht und Benno kommt zurück. Werkzeug: `pruefer/bau.sh` (messen und bilder).
+Runde 1: rund 18 Muss, Durchschnitt 6,2. Runde 2: 10 Muss, 7,6. Runde 3: 9 von 10 behoben, 1 halb (danach auch behoben), Durchschnitt der zwölf nachgeprüften 8,1.
+Gelernt:
+- Erst messen, dann ansehen: Kopfabstand unter 1,25, Hand über 0,3 daneben, Sprünge über 0,5 in einem Bild. Das findet Ruckler, die man im Bogen nicht sieht.
+- Der Neubeginn einer Runde ist die häufigste Bruchstelle: Was springt zurück, deckt die Wolke genau das zu?
+- Ein Ding, das an der falschen Stelle steht, hängt oft an der alten Stelle der Figur (Pinsel am Boot). Wo springt es, wenn die Figur geht?
+- Kleine Bälle als Staub oder Wolke sehen von nah wie Perlen oder Porzellan aus.
+- Sätze dazu lesen: Passt der Spruch, wenn einer allein ist?
+### Danach von Bastian (offen)
+
+## Blindprüfung an der alten Fassung (98) · 31.12.2026
+6 ganz und 2 halb von 9, 78 % (beste Note davor 30 %). Genau in `PRUEFUNG.md`, aber das liest nur, wer nicht gerade Prüfling ist.
+Gelernt:
+- Nach dem Abholen, Weglegen und Fertigwerden noch 2 Sekunden Bild für Bild weitersehen. Dort springt am meisten.
+- Kamera an Ecken, Traufen, Laternen, Gauben, Rinnen und Seilenden stellen, je Haus und Stufe. Das ganze Haus im Bild reicht nicht. So wurden Fehler gefunden, die seit Wochen im Spiel waren.
+- Filme nie nur in Standbildern prüfen, und am Anfang fragen: Was steht schon da, das erst am Ende entstehen soll?
+
 ## Grafik von nah · Stand c111/s14 (111 75a1e64f37) · 31.12.2026
 Auftrag aus Bastians Satz „mache die grafik sonst einfach noch weiter schöner und detaillierter, so dass man auch ran zoomen kann, soll ein cozy spiel sein“. Nur Bilder von nah, keine Einführung, keine Hände, kein Dorf. Elf Bögen (j1 bis j11).
 Vermutung, was Bastian an der Grafik zuerst kritisiert: 1. Baumkronen, flache einfarbige Blattscheiben (60 %) 2. Bach und Teich, breiter weißer Rand und glattes Ufer (55 %) 3. nachts abseits der Lampen fast schwarz (45 %) 4. Wege, leerer Sand mit ausgestanzter Kante (40 %) 5. Matschkuhle bei den Schweinen, glatte dunkle Scheibe (35 %) 6. Kopfweide im Winter, Stangen wie ein Stachelkopf (35 %)

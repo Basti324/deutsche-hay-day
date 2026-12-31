@@ -1,0 +1,8 @@
+module.exports=async(c)=>{await require('./lib.js')(c);const{ev,lauf,log,foto}=c;const ids=await c.setup([['hofkueche',2,10]]);await ev(()=>{__G.GAME.adminDo.hour(11);__G.GAME.adminDo.hold(true)});
+ const O=async t=>ev(t=>{const o=__G.GAME.objects().find(o=>o.type===t||o.key===t);__G.WORLD.focus(o.x,o.z);return{id:o.id,x:o.x,z:o.z}},t);
+ const run=async(t,st,name,V)=>{const o=await O(t);let s=1;const B=[];for(const S of st){while(s<S){await c.stufe(o.id,1);s++}await lauf(1600,100);await c.zu();for(const[n,a,b]of V){await c.kam(o.x+a[0],a[1],o.z+a[2],o.x+b[0],b[1],o.z+b[2],a[3]||44);await lauf(80,40);B.push(c.AUS+'/'+await foto(`n_${name}${S}_${n}`))}}c.bogenX('n_'+name,B,3,840)};
+ await run('wassermuehle',[1,2,3],'wm',[['rad',[-5,2.6,4.5],[-2.6,1.2,.4]],['radoben',[-4,6.5,5],[-2.4,1,0]],['radhinten',[-5.5,3,-4],[-2.6,1.4,0]],['vorn',[.5,1.8,7],[0,1.8,1.5]],['vornL',[-3,1.6,6.5],[-1.2,1.2,2]],['dach',[4,7,5],[0,3.8,0]]]);
+ await run('hofkueche',[1,2,3],'hk',[['strebe',[4.5,1.2,4],[1.6,2,.6]],['anschluss',[4.6,5.2,3.6],[1.3,2.8,0]],['first',[2.5,6.4,4.5],[0,4,0]],['rost',[3.6,2.6,3],[1.9,.9,.6,36]],['tisch',[.5,2,6.5],[.3,.7,2.8]],['hinten',[4.5,3.2,-4.5],[1,2.2,-.5]]]);
+ await run('haus',[2,3,4,5],'ha',[['anbau',[-7,4.6,4],[-2.5,2.4,0]],['anbauhinten',[-6.5,4.5,-5],[-2,2.4,-.5]],['dach',[4.5,7.5,6],[0,4.4,0]],['oben',[-3,10,3],[-1,3.5,0]],['tuer',[0,2,8],[0,1.6,2]],['seiteR',[7,3.2,1],[1.5,2.6,0]]]);
+ await run('lager',[4,5,9,10],'la',[['dach',[3,8,7],[0,5,0]],['gaube',[-1,6,7],[-1,4.5,1]],['ecke',[4.5,3,6],[2,3,1.5]],['efeu',[-4,2.6,6],[-2.4,2.4,1.8]],['hinten',[5,7,-6],[1.5,4,0]],['tor',[0,1.8,7.5],[0,1.7,2]]]);
+ await run('fischerhuette',[2,4,5],'fi',[['vorn',[2,2,5],[0,1.4,.5]],['seite',[5,2.6,1.5],[1,1.3,0]],['dach',[3,5.5,4],[0,2.4,0]]])}

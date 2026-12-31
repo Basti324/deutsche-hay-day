@@ -21,7 +21,7 @@ Bastian, 27.12.2026: „Er soll gerne immer auf die bewegungen der figuren achte
 Im Bericht steht zu jedem der drei Punkte ein eigener Absatz mit Bildern, auch wenn nichts gefunden wurde.
 
 ## Auftrag „prüfen“
-Schau das Spiel wirklich an. `pruefer/schau.js` spielt es und macht Bilder (Anleitung oben in der Datei). Code lesen ersetzt das Hinsehen nicht. Messungen (`node test/arme.js`) sind nur ein Vorfilter: „0 Fehler“ ist nie ein Beleg.
+Schau das Spiel wirklich an. `pruefer/schau.js` spielt es und macht Bilder (Anleitung oben in der Datei). Für die Bau-Szenen von Kalle und Benno gibt es `pruefer/bau.sh`, für genaue Kameras an Ecken und Dächern `pruefer/nah/nah.js`. Code lesen ersetzt das Hinsehen nicht. Messungen (`node test/arme.js`) sind nur ein Vorfilter: „0 Fehler“ ist nie ein Beleg.
 
 Eine große Prüfung läuft mit **drei Blicken**, jeder für sich und ohne die anderen zu kennen. Im Auftrag steht, welcher Blick du bist. Steht nichts da, machst du alle drei nacheinander.
 
