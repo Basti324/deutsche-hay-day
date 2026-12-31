@@ -15,6 +15,24 @@ Gelernt: …
 ```
 
 
+## Bauteil neben dem Haus, Teig im Ofen, Entwürfe · Fassung docs_117, Testhof · 31.12.2026, 15:29 bis 15:49 UTC
+Geprüft: Kotten, Scheune, Backhaus, Kelterei, Hofküche, Molkerei, Wassermühle, Hühner, Kühe, alle neun Plätze schräg von oben oder von nah, einzelne gedreht um 25, 30, 60 und 180 Grad. Dazu drei Bauten mit eigener Zeit angelaufen (einer davon 79 Sekunden lang), ein Ende Bild für Bild (Backhaus, Bauzeit dafür verkürzt). Küche: Butter, Quark, Milch bis Martina. Entwürfe nur als Bild. Bilder in scratchpad jarvis117 und n31/f/jz_1 bis jz_8.
+Urteil: A und B nicht freigegeben. Gut: Ofen und Türen werden nicht mehr zugemauert, Wege bleiben frei, der Zaun an den Gehegen ist weiter das Beste, das Schild „Eine Stunde später“ ist klein.
+Muss, mit Vorhersage:
+1. Wassermühle: Ein Baum verdeckt Kalle, Benno und die Wand fast die ganze Bauzeit (75 %)
+2. Am Ende verschwindet die Wand samt Stapel in einem Augenblick von der Wiese, keiner bringt sie zum Haus (60 %)
+3. Testhof: Die Mauer steht beim Anfang schon zu zwei Dritteln (34 von 52 Steinen), die ersten 35 Sekunden kommt kein Stein dazu: schauen, fugen, Pause (55 %)
+4. Pause: Der Becher steckt beim Trinken in Bart und Halstuch, die Hand bleibt unter dem Kinn (50 %)
+5. Küche: Zwischen Füllung und Teigrand sind Zacken, bei Milch eine weiße gezackte Linie (55 %)
+6. Küche, Milch: Im Ofen schaut kurz heller Teig unten aus der Form heraus (50 %)
+Kann: gekniffener Rand wächst aus flüssigem Teig, sieht dann aus wie Mürbeteig (40 %) · Teig ist in der Schüssel flüssig, dann fällt eine feste Platte von oben, danach fließt noch einmal Teig (40 %) · Hutkrempen berühren sich in der Pause (30 %) · Halme vor der Mauer am Kotten (30 %) · von oben verdecken die Rücken die Arbeit (30 %) · Kirschen backen mit Stiel und Blatt (25 %)
+Noten: Bau Aussehen 7,5, Bewegung 7,5, Sinn 6, Detail 6,5. Küche Aussehen 8, Bewegung 7, Sinn 6,5, Detail 6,5.
+Entwürfe, meine Vorhersage, was Bastian nimmt: Räucherhaus A (55 %), Suppenküche A (45 %) oder B (40 %), Tannen B zum Fällen mit C zum Verkaufen (50 %). Nussöl wird abgelehnt (85 %), es war schon einmal abgelehnt.
+Nicht geprüft: Winter und Nacht beim Bau, Kalle allein, Schweine, Trüffel, Futtermühle, Korbhaus, Fischerhütte, ein ganzer Bau ohne Eingriff bis zum Ende, Streichen als ganze Bewegung, andere Hofanordnung, Ton, echtes Gerät, Ruckeln, normales Spiel.
+Vorsicht mit dem Werkzeug: AM.sh kennt nur DO, nicht DOCS, sonst prüft es still den Ordner docs/. Auf den Weitbildern steht ein riesiger Hund: Das ist sehr wahrscheinlich ein Bild aus einem ausgeblendeten Fenster, das mein Skript sichtbar macht, kein Fehler im Spiel. „streichen“ an einem Haus, das gerade gemauert wird, bricht ab, auch das liegt am Skript.
+Gelernt: 1. Wird ein Platz verlegt, zuerst jedes Gebäude aus der normalen Spielkamera ansehen: Was steht jetzt davor? Von nah ist der Baum nicht im Bild. 2. Bei jedem Bau mitschreiben, wie viel zu Beginn schon steht und wann das erste neue Teil kommt. 3. Alles, was wächst, auch von unten und am Rand ansehen: Wo kommt es her, schaut es irgendwo heraus? 4. Jeden Vorschlag zuerst in FAHRPLAN.md suchen, ob Bastian ihn schon abgelehnt hat.
+### Danach von Bastian (offen)
+
 ## Bau-Szene am Haus und Küche in drei Schritten · Fassung (116 fd3de22678), Testhof · 31.12.2026, 14:39 bis 15:00 UTC
 Geprüft: Kotten, Scheune, Backhaus, Hühner, Kühe, Schweine, Trüffel, Kelterei, Korbhaus, Hofküche, Molkerei, Wassermühle; alle acht Handgriffe; gerade und um ±60 Grad gedreht; Winter, Herbst, Nacht mit Regen; Kalle allein. Drei Bauten am Stück bis nach dem Ende. Küche: zwei Filme ganz, zwei Abläufe mit Knöpfen, davon einer in Handygröße, dazu alle Mischungen durchgerechnet. Bilder in scratchpad n31/f/jarvisN1 bis N10 und jarvis116/o.
 Urteil: nicht zufrieden. Die Idee trägt: Jedes Standbild sagt „die bauen eine Wand“, der Zaun bei den Tieren ist das Beste. Aber was sie bauen, passt nicht ans Haus.
