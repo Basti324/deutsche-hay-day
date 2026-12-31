@@ -158,9 +158,9 @@ const DATA=(()=>{
   {cat:'felder',name:'Felder',items:[
    {key:'feld',type:'feld',name:'Feld',price:30,step:20,lv:1,time:20,max:[[1,3],[3,4],[5,5],[8,6],[12,8]],xp:2,desc:'Ein leeres Feld. Nach jeder Ernte säst du neu – Weizen, Mais, Möhren und später noch mehr.'}]},
   {cat:'baeume',name:'Bäume & Sträucher',items:[
-   {key:'apfel',type:'apfel',time:60,name:'Apfelbaum',price:60,step:40,lv:3,max:[[3,1],[6,2],[10,3]],xp:4,desc:'Äpfel alle 4 Minuten.'},
-   {key:'hasel',type:'hasel',time:60,name:'Haselnussstrauch',price:90,step:50,lv:5,max:[[5,1],[9,2]],xp:5,desc:'Haselnüsse alle 6 Minuten.'},
-   {key:'kirsche',type:'kirsche',time:60,name:'Kirschbaum',price:120,step:60,lv:7,max:[[7,1],[11,2]],xp:6,desc:'Kirschen alle 5 Minuten.'}]},
+   {key:'apfel',type:'apfel',time:60,name:'Apfelbaum',price:60,step:40,lv:3,max:[[3,1],[6,2],[10,3]],xp:4,desc:'Äpfel alle 8 Minuten.'},
+   {key:'hasel',type:'hasel',time:60,name:'Haselnussstrauch',price:90,step:50,lv:5,max:[[5,1],[9,2]],xp:5,desc:'Haselnüsse alle 12 Minuten.'},
+   {key:'kirsche',type:'kirsche',time:60,name:'Kirschbaum',price:120,step:60,lv:7,max:[[7,1],[11,2]],xp:6,desc:'Kirschen alle 10 Minuten.'}]},
   {cat:'gebaeude',name:'Gebäude',items:[
    {key:'ofen',type:'ofen',name:'Backhaus',price:300,step:0,lv:4,time:300,max:[[4,1]],xp:20,desc:'Ein Backhaus mit Steinofen. Hier backst du Brot und Kuchen.'}]},
   {cat:'deko',name:'Deko',items:[

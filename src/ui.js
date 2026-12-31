@@ -532,7 +532,7 @@ const UI=(()=>{
   if(neu&&(!t.tun||k==='kraut')){const a=CHARS.ort();if(a)CHARS.begleite('heinz',[a[0],a[1],1],true)}const q=k&&(k==='wald'||k==='holz'?{ort:'lager'}:k==='steine'?{ort:'brunnen'}:G('pfeil')),solo=k&&(STORY.anfang.schritte.find(z=>z.id===k)||{});if(solo&&solo.allein)CHARS.begleite('heinz',null);if(q&&q.ort&&k==='umsehen')return;if(q&&q.ort){const o=OBJ(q.ort);if(o&&o.area==='hof'){if(!solo.allein)CHARS.begleite('heinz',[o.x,o.z+(o.d||2)/2+(k==='dach'?2.6:.4),Math.min(o.w||2,k==='dach'?5:4),k==='beet'?[[o.x+3.8,o.z+.6],[o.x+3.8,o.z-.6],[o.x+2.4,o.z+3.5]]:q.ort==='brunnen'?[[o.x+3.2,o.z-.8],[o.x+3.3,o.z-1.8]]:k==='scheune'||k==='wald'||k==='holz'?[[o.x-4.4,o.z+6.4],[o.x-5.2,o.z+6]]:null],neu)}}}
  function openCard(id){let c=G('card',id);if(!c&&isNpc(id))c=npcFallback(id);if(!c)return;if(WN)closeWin();if(id==='kneipe'&&c.project&&c.project.done)G('gesehen','linde');
   CD={id,key:'',upOpen:false};const el=$('card');el.hidden=false;body().classList.add('card-open');W('highlight',id);renderCard(c);toastPlace();
-  requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id)},60))}
+  requestAnimationFrame(()=>setTimeout(()=>{fitQueue();zoneRefresh();reveal(id)},60));INFOKARTE.erste(id)}
  // Kamera beim Antippen: Sie bleibt stehen, solange man das Angetippte zum größten Teil sieht. Nur wenn die Karte (oder der Bildrand) es
  // verdeckt, rutscht das Bild genau so weit, bis es wieder frei liegt, auch bei gedrehtem Blick. Winkel und Entfernung ändern sich nie.
  const RV={rc:null,pl:null,nd:null,c:null,v:null};
@@ -618,7 +618,7 @@ const UI=(()=>{
   const ms=+pick(c.maxStars,0),st=+pick(c.stars,0);let stars='';if(ms>0){stars='<span class="stars" aria-label="Stufe '+st+' von '+ms+'">';for(let i=0;i<ms;i++)stars+=ic(i<st?'i-stern':'i-stern0');stars+='</span>';stars=stufe(st,ms)}
   if(c.meister&&c.meister.st)stars+=`<span class="me-kl" aria-hidden="true">${[1,2,3].slice(0,c.meister.st).map(i=>`<i class="m${i} an">${ic('i-mst')}</i>`).join('')}</span>`;
   const title=npc&&String(c.title).includes(':')?((NPCN(CD.id.slice(4))||{}).name||c.title):c.title;
-  let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>`+
+  let h=`<button type="button" class="xbtn cd-x" data-a="close" aria-label="Karte schließen">${ic('i-kreuz')}</button>${INFOKARTE.hat(CD.id)?`<button type="button" class="cd-frage" data-a="infok" aria-label="Wie geht das?">?</button>`:''}`+
    `<div class="cd-head"><div class="cd-ic ${rs==='ruine'?'ruin':''}">${npc?pt(c.portrait||CD.id):icon(c.icon||objIcon(CD.id))}</div><div class="cd-t"><h3 id="cd-title">${esc(title)}${rs==='ruine'?'<span class="rbadge">Ruine</span>':rs==='bau'?'<span class="rbadge bau">Im Bau</span>':stars}</h3>`+
    `${c.sub?`<p class="cd-st mute" style="font-size:12.5px">${esc(c.sub)}</p>`:''}<p class="cd-st" id="cd-status">${esc(c.status||'')}</p>${c.wetter?`<p class="cd-we">${ic(c.wetter.icon)}${esc(c.wetter.text)}</p>`:''}</div></div>`;
   if(npc){const hs=+pick(c.hearts,0),mh=+pick(c.maxHearts,5);let hh='';for(let i=0;i<mh;i++)hh+=ic(i<hs?'i-herz':'i-herz0');
@@ -699,13 +699,13 @@ const UI=(()=>{
  // Öffnet der Spieler selbst ein Fenster (Dock, Menü …), während Level-up/Geschenk angezeigt wird, wird dieses zurückgestellt
  // und nach dem Schließen des Fensters wieder gezeigt (der Hintergrund des Level-up-Fensters blockiert Dock und HUD nicht).
  function popHold(){if(!POP.on||!POP.cur)return;POP.q.unshift(POP.cur);POP.cur=null;POP.on=false;const el=$('pop');el.hidden=true;el.innerHTML=''}
- function openWin(kind,arg,stand){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:stand||{}};renderWin(true);$('wins').hidden=false;rahmenWin();body().classList.add('win-open')}
+ function openWin(kind,arg,stand){if(!WINS[kind])return;rmZu();closeCard();popHold();if(ED.P)placeCancel(true);WN={kind,arg,st:stand||{}};renderWin(true);$('wins').hidden=false;rahmenWin();body().classList.add('win-open');INFOKARTE.fensterAuf(kind)}
  function closeWin(){if(!WN)return;const k=WN.kind;if(k==='buch')HOFBUCH.gesehen(WN.st);WN=null;$('wins').hidden=true;body().classList.remove('win-open');clearTimeout(U.discT);CORE.emit('ui:close',{kind:k});if(POP.q.length)setTimeout(tryPop,250)}
  function renderWin(fresh){if(!WN)return;const o=WINS[WN.kind](WN.arg,WN.st);if(!o){closeWin();return}
   const win=$('wins').firstElementChild,old=win.querySelector('.wb'),sc=old&&!fresh?old.scrollTop:0,sc2=win.querySelector('.sell-list');const sl=sc2&&!fresh?sc2.scrollTop:0;
   win.className='win paper '+(o.cls||'');
   win.innerHTML=`<header class="wh">${o.back?`<button type="button" class="rnd" data-a="back" aria-label="Zurück">${ic('i-zurueck')}</button>`:''}${o.icon?`<span class="wic">${o.icon}</span>`:''}`+
-   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}${o.fest?'':`<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button>`}</header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
+   `<h2 id="w-title">${o.title}${o.sub?`<small>${o.sub}</small>`:''}</h2>${o.extra||''}${WN&&INFOKARTE.fuers(WN.kind)?`<button type="button" class="cd-frage wi-frage" data-a="infok" aria-label="Wie geht das?">?</button>`:''}${o.fest?'':`<button type="button" class="xbtn" data-a="close" aria-label="Schließen">${ic('i-kreuz')}</button>`}</header><div class="wb">${o.extra?`<div class="wcm">${o.extra}</div>`:''}${o.body}</div>${o.foot?`<div class="wf">${o.foot}</div>`:''}`;
   const nb=win.querySelector('.wb');if(nb&&sc)nb.scrollTop=sc;const nl=win.querySelector('.sell-list');if(nl&&sl)nl.scrollTop=sl;rahmenWin()}
  // Beim Öffnen ist das Fenster beim ersten Zeichnen noch unsichtbar und hat keine Breite, deshalb ruft openWin das danach noch einmal auf
  const rahmenWin=()=>{if(WN)RAHMEN.um($('wins').firstElementChild,WRAHMEN[WN.kind]||WN.kind)};
@@ -923,6 +923,7 @@ const UI=(()=>{
   return{slots:out,maxQty:+pick(s.maxQty,10)}}
  function ruinNote(id,t1,t2,btn){return`<div class="ruin-note">${ic('i-hammer')}<div><b>${esc(t1)}</b><p>${esc(t2)}</p></div></div>`+
   (btn===false?'':`<button type="button" class="btn-g wide" data-a="goruin" data-id="${esc(id)}">${ic('i-hammer')}${esc(btn||'Zur Reparatur')}</button>`)}
+ ACT.infok=()=>{const k=WN?INFOKARTE.fuers(WN.kind):CD&&INFOKARTE.hat(CD.id);if(k)INFOKARTE.zeig(k)};
  ACT.goruin=d=>{closeWin();const o=OBJ(d.id);if(o&&o.area&&o.area!==WORLD.area){toast(`${titleOf(d.id)} steht auf dem ${(LAYOUT.areas[o.area]||{}).name||o.area}.`);return}openCard(d.id)};
  WINS.stall=(a,st)=>{if(objState('stand')!=='ok'){const bau=objState('stand')==='bau';
    return{title:'Dein Hofstand',icon:ic('i-stand'),cls:'mid',body:ruinNote('stand',bau?'Der Hofstand wird gerade gebaut.':'Der Hofstand an der Straße ist noch eine Ruine.',
