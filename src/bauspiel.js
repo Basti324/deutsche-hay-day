@@ -9,7 +9,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const laut=(n,v)=>{if(typeof LIFE!=='undefined')LIFE.play(n,v)};
  let S=null,RB=null,K=null;const SS=[null,null];
  /* ---------- Sachen ---------- H = frisches helles Holz, A = altes dunkles Holz */
- const H=[1.24,1.19,1.13],H2=[1.13,1.07,1.0],A=[.95,.8,.66],ROT=[1.42,.56,.36],ROT2=[1.24,.47,.3],EIS=[.72,.76,.82];
+ const H=[1.24,1.19,1.13],H2=[1.13,1.07,1.0],A=[.95,.8,.66],ROT=[1.25,.4,.2],ROT2=[1.05,.33,.17],EIS=[.72,.76,.82];
  const TEILE={
   /* Bühne: breiter Bretterboden auf vier Pfosten, Oberkante 0. Ursprung Mitte oben */
   buehne:(b,C)=>{const w=2.5,d=1.25,y=.95;for(const x of[-1,1])for(const z of[-1,1]){b.cylC(.07,.08,y,C.wd,x*(w/2-.12),-y/2-.03,z*(d/2-.12),0,0,0,8,H2);b.blob(.14,C.sn,x*(w/2-.12)+.02,-y+.03,z*(d/2-.12)+.02,1.2,.55,1.1,.85,.2,3)}
@@ -782,7 +782,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(!gag){const w=st(0,.3,t)*(neu?0:1);b.L=[BX+.68,YB+.14,BZ-.08,w];b.R=[BX+.3,YB+.15,BZ-.1,w];b.tp+=.34*w;hocke(b,.2*w);b.np=.1;b.ny=.1*sin(t*.8)}
     // die Ente: watschelt, schaut hoch, flattert auf den Hut, macht es sich gemütlich, fliegt wieder runter
     const g=t-8;if(!gag){const z=t<8?st(1,7.2,t):1-st(21,25,t),x=mix(1.75,1.35,z),lf=t<7.2&&t>1||t>21&&t<25;ente(E,[x,0,.62],t<8?(t<7.2?-1.4:-2.2):1.3,{hop:lf?.014*Math.abs(sin(t*7)):0,wack:lf?.07*sin(t*7):0,np:t>7.3&&t<8?-.4:.0});if(E.bei(7.4))E.laut('quak',.35)}
-    else{const auf0=[1.35,0,.62];if(g<.5)ente(E,auf0,-2.4,{np:-.5});else if(g<1.3){const k=(g-.5)/.8;ente(E,bogen(auf0,HU,.5,k),-2.4,{wack:.16*sin(t*40),np:-.2})}else if(g<11.0){const s=g>8.7?0:1;ente(E,[HU[0],HU[1]-.02+.012*sin(t*3),HU[2]],b.yaw+.25*sin(g*.9),{ny:.6*sin(g*1.3),np:.5*berg(4.4,4.7,5.4,5.7,g)*(.6+.4*sin(t*9)),wack:.05*sin(t*9)*berg(1.3,1.5,2.2,2.6,g)})}else if(g<11.8){const k=(g-11)/.8;ente(E,bogen(HU,[1.35,0,.62],.35,k),.4,{wack:.16*sin(t*40)})}else ente(E,[1.35,0,.62],.6,{ny:.4*sin(g*2),hop:.02*Math.abs(sin(g*8))*(g<12.2?1:0)});
+    else{const auf0=[1.35,0,.62];if(g<.5)ente(E,auf0,-2.4,{np:-.5});else if(g<1.3){const k=(g-.5)/.8;ente(E,bogen([1.35,0,.62],HU,1.05,k),-2.4,{wack:.16*sin(t*40),np:-.2})}else if(g<11.0){const s=g>8.7?0:1;ente(E,[HU[0],HU[1]-.02+.012*sin(t*3),HU[2]],b.yaw+.25*sin(g*.9),{ny:.6*sin(g*1.3),np:.5*berg(4.4,4.7,5.4,5.7,g)*(.6+.4*sin(t*9)),wack:.05*sin(t*9)*berg(1.3,1.5,2.2,2.6,g)})}else if(g<11.8){const k=(g-11)/.8;ente(E,bogen(HU,[1.35,0,.62],.35,k),.4,{wack:.16*sin(t*40)})}else ente(E,[1.35,0,.62],.6,{ny:.4*sin(g*2),hop:.02*Math.abs(sin(g*8))*(g<12.2?1:0)});
      if(E.bei(8.5)||E.bei(19.0))E.laut('wisch',.5);if(E.bei(9.6)||E.bei(12.6)||E.bei(19.9))E.laut('quak',.35);
      // Benno erstarrt, schielt nach oben, ganz vorsichtig
      const er=st(1.3,1.6,g)*(1-st(11,11.6,g));b.yaw=mix(-.7,-.15,er);const w0=1-st(1.2,1.5,g)+st(11.8,12.4,g);b.L=[BX+.68,YB+.14,BZ-.08,w0];b.R=[BX+.3,YB+.15,BZ-.1,w0];b.tp+=.34*w0;hocke(b,.2*w0+.08*berg(1.3,1.45,1.6,1.9,g));b.np=.1*w0-.1*er;if(er>0){b.L=[...vor(b,-.46,.14,.98+.02*sin(t*5)),er];b.R=[...vor(b,.46,.14,.98-.02*sin(t*5)),er]}b.nr=.05*sin(t*1.7)*er;
@@ -840,6 +840,8 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const grasWeg=(a,x,z)=>SS.some(q=>{if(!q||a!==q.area)return false;const F=q.Q.feld;return x>q.x+F[0]-.2&&x<q.x+F[1]+.2&&z>q.z+F[2]-.2&&z<q.z+F[3]+1});
  function start(o,q,nr=0){const Q=SZ[q.sz];S=SS[nr]={id:o.id,type:o.type,area:o.area||'hof',x:q.x,z:q.z,sz:q.sz,Q,nr,t:0,runde:0,hier:[0,0],A:[leer(),leer()],X:[null,null],zeigt:new Set(),war:new Set(),auf:0,t0:0};CHARS.markGrid&&CHARS.markGrid(S.area);WORLD.grasFrei(grasWeg,S.area)}
  function aus(nr=0){const q=SS[nr];if(!q)return;SS[nr]=null;CHARS.markGrid&&CHARS.markGrid(q.area);WORLD.grasFrei(grasWeg,q.area);if(q.an&&(WORLD.area||'hof')===q.area)CHARS.staub(q.x,q.z,1.1,22,'saege',.3);const k=TUN._k();if(k.K&&RB)for(const n of new Set([...q.zeigt,...q.war])){const i=n.lastIndexOf('|');k.weg_('bs_'+n.slice(0,i),+n.slice(i+1),+n.slice(i+1)+1)}for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}}
+ // Steht hier jemand mitten in der Szene oder davor im Bild? (der Hund räumt dann den Platz)
+ const imBild=(a,x,z)=>SS.some(q=>{if(!q||!q.an||a!==q.area)return false;const F=q.Q.feld;return x>q.x+F[0]-.4&&x<q.x+F[1]+.4&&z>q.z+F[2]-.2&&z<q.z+F[3]+1.5});
  const sperrt=(a,x,z)=>SS.some(q=>{if(!q||!q.an||a!==q.area)return false;const F=q.Q.feld;return x>q.x+F[0]+.1&&x<q.x+F[1]-.1&&z>q.z+F[2]+.1&&z<q.z+F[3]-.1});
  const verbaut=()=>{const q=SS[0];if(!q)return false;const F=q.Q.feld;return GAME.objects().some(o=>o.id!==q.id&&(o.area||'hof')===q.area&&o.x+(o.w||1)/2>q.x+F[0]+.4&&o.x-(o.w||1)/2<q.x+F[1]-.4&&o.z+(o.d||1)/2>q.z+F[2]+.4&&o.z-(o.d||1)/2<q.z+F[3]-.4)};
  // Benno muss an die zweite Baustelle oder kommt zurück: Die Szene geht dann mit einem oder mit zweien weiter
@@ -873,4 +875,4 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
    S.huhnDa=S.huhn;for(const n of S.war)if(!S.zeigt.has(n)){const j=n.lastIndexOf('|');K.weg_('bs_'+n.slice(0,j),+n.slice(j+1),+n.slice(j+1)+1)}}zaehlHuhn()}
  // Angetippt: ein kurzer Satz, passend zu dem, was sie gerade bauen
  const tipp=i=>{const q=SS[0]||SS[1];if(!q)return null;const L=q.Q.satz&&q.Q.satz[i];if(!L)return null;const n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*L.length)-1)+1)%L.length;return GAME.nachbarSagt(i?'geselle':'zimmerer',L[n])};
- return{an,suche,platz,start,takt,pose,nach,zeig,aus,da,sperrt,verbaut,mitten,allein,ruhe,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();
+ return{an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,verbaut,mitten,allein,ruhe,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();

@@ -34,7 +34,7 @@ const STORY=(()=>{
     H('Die Scheune steht! Getz passt richtig wat rein. Vorher war dat ja eher ’n Regal mit Dach.','froh'),
     H('Guck getz öfter mal aufs Brett. Zwei Zettel noch, dann hast du Taler für wat Größeres.')],
    task:{text:'Erfülle zwei Aufträge am Brett',goal:{seit:{auftrag:2}}}},
-  {id:'w_axt',nurWild:true,chapter:1,when:{after:'k2_auftrag'},once:true,warte:1,lines:[
+  {id:'w_axt',nurWild:true,chapter:1,when:{after:'k2_auftrag'},klar:{weg:'hi:stumpf:12.8:9.0'},once:true,warte:1,lines:[
     H('Getz brauchst du Platz für Viecher. Auf der Wiese steht ’n Baumstumpf im Weg.'),
     H('Hier, noch ’ne olle Axt. Die hält genau einen Stumpf, dann is se hin. Neue gibt’s bei jedem Level, und ab Level drei auch im Shop.')],
    task:{text:'Räum den Baumstumpf auf der Wiese weg',goal:{weg:'hi:stumpf:12.8:9.0'}},reward:{zeug:{axt:1}}},
@@ -78,7 +78,7 @@ const STORY=(()=>{
     J('Und dat da is meine „Linde“. Wirt ohne Wirtschaft, dat bin ich. Dat Bier is alle, der Humor noch nicht.','lacht'),
     B('Früher war hier samstags kein Durchkommen. Du siehst, et gibt wat zu tun. Aber eins nach dem andern.')],
    task:{text:'Kümmere dich um Hof und Aufträge, bis du Level 3 erreichst',goal:{level:3}},reward:{taler:15}},
-  {id:'k2_bruecke',chapter:2,when:{level:3,first:'dorf'},once:true,lines:[
+  {id:'k2_bruecke',chapter:2,when:{level:3,first:'dorf'},klar:{repaired:'bruecke'},once:true,lines:[
     H('Hömma, die Brücke überm Bach. Seit die eingebrochen is, laufen alle den langen Weg außen rum.'),
     H('Mit Holz und ein paar Talern kriegst du die wieder hin. Dat wär wat fürs ganze Dorf.')],
    task:{text:'Repariere die Brücke über den Bach',goal:{repaired:'bruecke'}}},
@@ -135,11 +135,11 @@ const STORY=(()=>{
     A('Auf! Wir haben auf! Dat Schild hab ich dreimal poliert.','stolz'),
     H('Ein Brötchen, Martina. Ach wat, gib mir vier. Ich hab sechs Jahre nachzuholen.','froh'),
     B('Der erste Ort is zurück. Siehst du dat, Lindenbrook? Et geht doch!'),
-    A('Für dich gibt’s ab getz neue Rezepte, Schätzken. Und ich häng dir öfter mal wat ans Brett.')],
+    A('Für dich hab ich ab getz immer wat zu tun, Schätzken. Ich häng dir öfter mal wat ans Brett.')],
    task:{text:'Erreiche Level 7',goal:{level:7}},reward:{taler:60,xp:15,energie:10}},
 
   // ===== Kapitel 4 – Der Hofstand (Level 7) =====
-  {id:'k4_start',chapter:4,when:{level:7},once:true,lines:[
+  {id:'k4_start',chapter:4,when:{level:7},klar:{repaired:'stand'},once:true,lines:[
     H('Is dir dat aufgefallen? Seit auf dem Kotten wieder wat los is, fahren Leute über die Landstraße.'),
     H('Unten an der Straße liegt noch der alte Hofstand. Umgekippt, aber dat Holz is gut.'),
     H('Stell den wieder auf. Dann halten die Reisenden an und kaufen bei dir ein.')],
@@ -162,7 +162,7 @@ const STORY=(()=>{
     B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
     J('Ich brauch Holz, wat für die Küche und ein paar Taler. Dafür koch ich dir den besten Grünkohl im Kreis.','froh')],
    task:{text:'Dorfprojekt: Mach im Gasthaus „Zur Linde“ das Licht wieder an',goal:{project:'kneipe'}}},
-  {id:'e_hund',chapter:3,side:true,when:{level:5},once:true,lines:[
+  {id:'e_hund',chapter:3,side:true,when:{level:5},klar:{repaired:'hundehuette'},once:true,lines:[
     H('Hömma, hast du dat gehört heut Nacht? Da hat wat gejault, hinten am Kotten.'),
     H('Dat is ’n Hund. Der streunt hier rum, seit der Hof leer steht. Richtig gesehen hat den noch keiner.'),
     H('Neben dem Kotten steht noch die alte Hundehütte. Mach die ma heile, dann bleibt er vielleicht.')]},
@@ -704,7 +704,7 @@ const STORY=(()=>{
   {id:'holz',uhr:11.8,film:'wald',ziel:{hab:{holz:6}},darf:['weg:hof-wald:reisen','holz:ernten'],pfeil:'holz',aufgabe:'Hack zwei Stapel Holz im Geisterholz',hilfe:'Erst brauchen wir zwei Stapel Holz aus dem Geisterholz.'},
   {id:'heim',uhr:12.75,ziel:{ort:'hof'},darf:['weg:wald-hof:reisen'],pfeil:'weg:wald-hof',aufgabe:'Bring das Holz zurück zum Hof',hilfe:'Das reicht! Der Wegweiser bringt dich zurück zum Hof.'},
   {id:'scheune',uhr:13,hin:'lager',lines:[
-    H('Guter Stapel! Die Axt lass ich dir da, die brauchst du noch. Und ich hab dir auch noch ’n Arm voll dazugelegt.','froh'),
+    H('Guter Stapel! Und ich hab dir auch noch ’n Arm voll dazugelegt.','froh'),
     H('Kotten und Beet, dat ging zu zweit. Aber die Scheune is ’ne Nummer zu groß für uns, da müssen richtige Zimmerleute ran.'),
     H('Darum hab ich dir wen mitgebracht: Dat sind Kalle und Benno. Die haben im Dorf schon jedes zweite Dach geflickt.','froh'),
     Z('Moin! Ich bin der Kalle, und dat is mein Geselle, der Benno. Sach ma wat, Benno!','froh'),
@@ -771,7 +771,7 @@ const STORY=(()=>{
   {id:'ende',uhr:8.75,hin:'brunnen',ort:'brunnen',lines:[
     E('Der Eimer sinkt in die Tiefe. Unten platscht es.'),
     D('Klares Wasser! Genau wie früher.','froh'),
-    H('Dat erzähl ich deinem Opa am Sonntag. Da freut der sich.','froh'),
+    H('Dat erzähl ich deinem Opa, sobald ich ihn seh. Da freut der sich.','froh'),
     Z('So läuft dat ab getz immer: Material von dir, Lohn für uns. Und wat schon steht, machen wir dir auch größer. Dat heißt dann „Ausbauen“.'),
     Z('Dafür brauchen wir Taler und Holz, für wat Größeres auch ma Steine. So, wir müssen weiter. Benno guckt schon.')],
    aufgabe:null},

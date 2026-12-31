@@ -1105,7 +1105,12 @@ function suchHund(dt){const m=DOG.H.m,A=AV.H.m,yaw0=m.yaw;SU.t+=dt;if(m.area!==A
   else if(SU.ph==='bell'){m.tyaw=Math.atan2(A.x-m.x,A.z-m.z);if(SU.t>1.7){SU.t=0;const w=Math.atan2(m.x-A.x,m.z-A.z);DOG.akt=null;if(NA.wo!=='frei'&&Math.hypot(A.x-m.x,A.z-m.z)>2&&moverGo(m,A.x+Math.sin(w)*1.4,A.z+Math.cos(w)*1.4,false)){SU.ph='bring';DOG.state='follow'}else{SU=null;DOG.state='sit';DOG.st=0;HE.t=14;trailReset()}}}}
  m.yaw=dampA(m.yaw,m.tyaw,8,dt);poseHund(dt,yaw0)}
 const hundOrt=()=>!DOG.H||DOG.weg||!DOG.rig||NA.m==='drin'?null:{area:DOG.H.m.area,x:DOG.H.m.x,y:DOG.H.grp.position.y+1.02*CFG.scale*DOG.g,z:DOG.H.m.z};
-function updDog(dt){fxLauf(dt);if(DOG.weg){DOG.H.grp.visible=false;return}if(nachtHund(dt))return;if(SU){suchHund(dt);return}if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=TUN.hund(AV.H.m),yaw0=m.yaw;
+// Kalle und Benno bauen hier: Der Hund steht auf und setzt sich daneben, damit man die beiden sieht
+function platzHund(dt){const m=DOG.H.m,A=AV.H.m;if(DOG.raus){const yaw0=m.yaw;m.vmax=2.6;DOG.state='follow';if(moverStep(m,dt)||!m.moving||(DOG.raus-=dt)<=0){DOG.raus=0;m.moving=false;m.v=0;DOG.state='sit';DOG.st=0;HE.ziel=null;HE.t=9}m.yaw=dampA(m.yaw,m.tyaw,8,dt);if(m.area===(WORLD.area||'hof'))poseHund(dt,yaw0);else DOG.H.grp.visible=false;return true}
+ if(A.moving||m.moving||m.v>.3||typeof BAUSPIEL==='undefined'||!BAUSPIEL.imBild(m.area,m.x,m.z))return false;const G=grid(m.area);let b=null,bs=1e9;
+ for(let i=0;i<48;i++){const w=i*.393,r=1.8+(i>>4)*1.3,x=m.x+Math.sin(w)*r,z=m.z+Math.cos(w)*r;if(!inGrid(G,x,z)||G.blk[cellAt(G,x,z)]||BAUSPIEL.imBild(m.area,x,z))continue;const s=r+Math.hypot(A.x-x,A.z-z)*.3;if(s<bs){bs=s;b=[x,z]}}
+ if(!b||!moverGo(m,b[0],b[1],false))return false;DOG.akt=null;DOG.raus=6;return true}
+function updDog(dt){fxLauf(dt);if(DOG.weg){DOG.H.grp.visible=false;return}if(nachtHund(dt))return;if(SU){suchHund(dt);return}if(platzHund(dt))return;if(NA.heim){if(NA.wo==='frei')freiHund(dt);else heimHund(dt);return}const m=DOG.H.m,A=TUN.hund(AV.H.m),yaw0=m.yaw;
  if(m.area!==A.area){m.area=A.area;m.x=A.x+1;m.z=A.z+.6;trailReset()}
  // Rest-Spur bis zur Spielfigur
  if(AV.tn-DOG.ti>500)DOG.ti=AV.tn-4;

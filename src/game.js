@@ -595,7 +595,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'angel':return[{key:T.act||'angeln',label:'Angeln',job:'Angeln',kind:'angeln',anim:T.anim,sec:T.sec,energy:T.energy,item:'fisch',n:1,icon:'fisch'}];
    case'ofen':{if(s.rec){const r=DATA.recipes[s.rec];return[{key:'holen',label:'Herausholen',job:r.name+' herausholen',kind:'holen',anim:'backen',sec:1.4,energy:0,item:r.item,n:r.out+T.add[s.stars-1],icon:r.item,rec:s.rec}]}
     return Object.keys(DATA.recipes).filter(k=>!DATA.recipes[k].hk).map(k=>{const r=DATA.recipes[k];
-     return{key:'backen:'+k,label:r.name+' backen',job:r.name+' backen',kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
+     const tu=/brotzeit|gruetze|apfelmus|marmelade|fruehstueck|raeucher|festtafel|pickert|bratkart/.test(k)?' zubereiten':' backen';return{key:'backen:'+k,label:r.name+tu,job:r.name+tu,kind:'backen',anim:T.anim,sec:T.sec,energy:r.energy,item:r.item,n:0,icon:r.item,rec:k,items:r.in,out:r.out+T.add[s.stars-1]}})}
    case'lager':return[{key:'oeffnen',label:'Scheune ansehen',panel:'lager'}];
    case'info':{const xa=extActions(o);if(xa)return xa;if(o.type==='hundehuette')return S.hund?[]:[{key:'hund',label:'Hund aussuchen',panel:'hund'}];return T.panel?[{key:'oeffnen',label:o.type==='brett'?'Aufträge ansehen':o.type==='ladestelle'?'Kisten ansehen':'Stand öffnen',panel:T.panel}]:[]}
    case'weg':return[{key:'reisen',label:o.to==='wald'?'Ins Geisterholz gehen':o.to==='dorf'?'Nach Lindenbrook gehen':'Zurück zum Hof',job:o.to==='wald'?'Ins Geisterholz':o.to==='dorf'?'Nach Lindenbrook':'Zurück zum Hof',kind:'reisen',energy:0,n:0,icon:'weg'}];
@@ -639,7 +639,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'backen':{const r=DATA.recipes[j.rec];if(baut(o))return{ok:false,msg:'Das Backhaus wird gerade ausgebaut. Danach kannst du wieder backen.',why:'Wird ausgebaut'};if(s.rec)return{ok:false,msg:'Im Ofen ist schon etwas.',why:'Ofen belegt'};
     if(r.st&&s.stars<r.st)return{ok:false,msg:`${r.name} kannst du backen, sobald dieses Backhaus Stufe ${r.st} hat.`,why:'Ab Stufe '+r.st};
     if(S.lv<r.lv)return{ok:false,msg:`${r.name} kannst du ab Level ${r.lv} backen.`,why:'Ab Level '+r.lv};
-    const m=missing(r.in);if(m)return{ok:false,msg:'Dir fehlen noch '+list(m)+'.',why:'Zutaten fehlen'};break}
+    const m=missing(r.in);if(m)return{ok:false,msg:'Noch nötig: '+list(m)+'.',why:'Zutaten fehlen'};break}
    case'holen':if(ovenState(o,t)!=='fertig')return{ok:false,msg:'Es ist noch nichts fertig.',why:'Noch nicht fertig'};break}
   const pe=atWork?0:pendE(),py=atWork?0:pendY();
   if(j.energy&&S.energy-pe<j.energy)return{ok:false,msg:'Dafür fehlt dir gerade Energie. Wenn du schläfst, ist sie morgens wieder voll.',why:'Zu wenig Energie'};
@@ -837,7 +837,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // TIERE: werden einzeln gekauft und ziehen in einen Stall mit freiem Platz
  const teichZu=o=>o.type==='ententeich'&&TEICH.zu(),staelle=it=>OBJS.filter(o=>o.type===it.stall&&o.state==='ok'&&!teichZu(o)),viehOf=it=>OBJS.reduce((n,o)=>n+(o.type===it.stall?tierN(o):0),0),viehItem=type=>{for(const k in SHOP)if(SHOP[k].stall===type)return SHOP[k];return null};
  function viehEntry(it){const L=staelle(it),da=viehOf(it),pl=L.reduce((n,o)=>n+tierPl(o),0),frei=L.some(o=>tierN(o)<tierPl(o)),price=it.price+it.step*da,T=DATA.types[it.stall],lvLock=S.lv<it.lv,bau=OBJS.some(o=>o.type===it.stall&&o.state==='bau');
-  const why=lvLock?'Ab Level '+it.lv:!L.length?(bau?`${T.name} wird noch gebaut`:it.stall==='ententeich'?'Erst die Brücke reparieren':`Erst ${T.name} kaufen`):!frei?it.stall==='ententeich'?'Kein Platz mehr – Entenhaus ausbauen':'Kein Platz mehr – Stall ausbauen':null;
+  const why=lvLock?'Ab Level '+it.lv:!L.length?(bau?`${T.name} wird noch gebaut`:it.stall==='ententeich'?(OBJ.bruecke&&OBJ.bruecke.state!=='ok'?'Erst die Brücke reparieren':'Erst den Ententeich herrichten'):`Erst ${T.name} kaufen`):!frei?it.stall==='ententeich'?'Kein Platz mehr – Entenhaus ausbauen':'Kein Platz mehr – Stall ausbauen':null;
   return{key:it.key,type:'vieh',stall:it.stall,vieh:true,name:it.name,price,time:0,lv:it.lv,owned:da,max:pl,locked:!!why,why,afford:S.coins>=price,w:1,d:1,h:1,desc:it.desc,icon:DATA.types[it.stall].item||it.key,xp:it.xp||0}}
  function buyTier(key,id){if(!S)return{ok:false,msg:'Einen Moment noch …'};const it=SHOP[key];if(!it||!it.stall)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=viehEntry(it);
   let o=id?O(id):null;if(o&&(o.type!==it.stall||o.state!=='ok'||teichZu(o)))o=null;if(!o)o=staelle(it).find(q=>tierN(q)<tierPl(q));
@@ -1232,7 +1232,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   return null}
  function chapterOf(id){const st=SY();return st&&st.chapters?st.chapters.find(c=>c.id===id)||null:null}
  function emitScene(sc){sOpen={id:sc.id,at:Date.now()};const st=SY(),who=(st&&st.who)||{};
-  const lines=(S.wild&&(sc.je?sc.je(S,OBJS):sc.linesWild)||sc.lines||[]).map(l=>({who:l.who,name:l.who==='du'&&S.ich&&S.ich.n?S.ich.n:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null,tu:l.tu||null}));
+  // schon: Wofür die Szene bitten will, steht längst. [Bedingung, Nummer der Zeile, andere Zeile]
+  const roh=S.wild&&(sc.je?sc.je(S,OBJS):sc.linesWild)||sc.lines||[],mal=S.wild&&sc.schon&&condOk(sc.schon[0],sc.id)?roh.map((l,i)=>i===sc.schon[1]?sc.schon[2]:l):roh;
+  const lines=mal.map(l=>({who:l.who,name:l.who==='du'&&S.ich&&S.ich.n?S.ich.n:who[l.who]!==undefined?who[l.who]:((NPC(l.who)||{}).name||''),text:l.text,mood:l.mood||null,tu:l.tu||null}));
   const ch=null;   // keine Kapitel mehr: alles läuft über das Level
   emit('scene',{id:sc.id,hin:sc.hin,spaet:sc.spaet,gleich:!!sc.gleich,ort:sc.ort==='blitz'?S.blitz&&S.blitz.id:sc.ort,lines,chapter:ch?{id:ch.id,title:ch.title,intro:ch.intro}:null,event:sc.event||null,side:!!sc.side,task:sc.task&&!sc.side?{text:sc.task.text}:null})}
 

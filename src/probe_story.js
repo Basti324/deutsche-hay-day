@@ -22,7 +22,7 @@ const PROBE_STORY=ST=>{
     H('Getz brauchst du Platz für Viecher. Der Baumstumpf auf der Wiese muss weg.'),
     H('Hier, noch ’ne olle Axt. Einen Stumpf schafft se noch, dann hat se Feierabend. Wie ich.','lacht'),
     H('Und zwei neue leg ich dir dazu. So is dat mit Werkzeug: Jedes hält einmal, dann is et hin. Neue gibt’s bei jedem Level.')],
-   {statt:'w_axt',task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:3}}}),
+   {statt:'w_axt',klar:{weg:stumpf},task:T('Räum den Baumstumpf auf der Wiese weg',{weg:stumpf}),reward:{zeug:{axt:3}}}),
   N('n2_stall',{fertig:'n2_stumpf'},[
     H('Da passt getz ’n Hühnerhof hin! Den gibt’s im Shop. Steht noch Gestrüpp im Weg, leuchtet et rot. Dat räumst du gleich mit weg.','froh'),
     Z('Dat Aufbauen machen wir. Zwei Minuten. Benno sacht, anderthalb.'),
@@ -64,14 +64,14 @@ const PROBE_STORY=ST=>{
     H('Hömma, die Brücke überm Bach is hin. Seitdem laufen alle den langen Weg über die Straße. Oder gar nich. Meistens gar nich.'),
     Z('Die kriegen wir hin. Taler für uns, Holz für die Balken. Benno hat schon nachgemessen, wie tief dat Wasser is.'),
     Z('Nicht mit Absicht.','lacht')],
-   {statt:'k2_bruecke',task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
+   {statt:'k2_bruecke',klar:{repaired:'bruecke'},task:T('Repariere die Brücke über den Bach',{repaired:'bruecke'})}),
   N('n3_haelt',{fertig:'n3_bruecke'},[
     E('Auf der Brücke steht einer mit einer Angel unterm Arm und wippt.'),
     J('Hält. Dat ich dat noch erleb! Willi mein Name, Wirt von der „Linde“. Also, wenn se offen wär.','froh'),
     J('Da hinten is mein Angelsteg. Elf Jahre hab ich den nur von drüben angeguckt.'),
     D('Das ist doch Opas Steg.'),
     J('Dat hat dein Opa auch immer gesacht. Mach den heile, dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],
-   {ort:'bruecke',statt:'e_bruecke',task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
+   {ort:'bruecke',statt:'e_bruecke',schon:[{repaired:'angel'},3,J('Dat hat dein Opa auch immer gesacht. Und du hast ihn schon wieder heile, wie ich seh. Dann schick ich dir einen vorbei, der wat davon versteht.','lacht')],task:T('Repariere den Angelsteg am Bach',{repaired:'angel'})}),
   N('n3_saege',{level:3,repaired:'bruecke',after:'n3_haelt'},[
     Z('Hier, ’ne Säge. Damit kriegst du alles klein, wat noch steht. Für Gestrüpp und Stümpfe nimmst du die Axt.'),
     Z('Benno sacht, du sollst zur Seite gehen, bevor der Baum fällt. Dat war wichtig, dat hat er sogar gezeigt.')],
@@ -100,7 +100,7 @@ const PROBE_STORY=ST=>{
     A('Psst. Ich riech grad. Dat is Weizen. Richtiger Weizen.','froh'),
     A('Martina Hölscher, Bäckerin. Aus deinen drei Weizen hab ich Grütze gekocht. Grütze! Ich!'),
     A('Mein Ofen is vor sechs Jahren gerissen. Im Shop gibt’s ’n Backhaus. Stell et auf, dann bring ich dir dat Backen bei, Schätzken.')],
-   {statt:'k3_start',task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
+   {statt:'k3_start',schon:[{bought:'ofen'},3,A('Mein Ofen is vor sechs Jahren gerissen. Aber du hast ja schon ’n Backhaus! Dann bring ich dir dat Backen bei, Schätzken.')],task:T('Kaufe im Shop ein Backhaus und stell es auf',{bought:'ofen'})}),
   N('n4_hacke',{level:4,after:'n4_weizen',bought:'ofen'},[
     Z('So, dat Backhaus steht. Die Spitzhacke lass ich dir da. Damit gehen die dicken Steine auf deiner Wiese weg.'),
     Z('Neues Werkzeug gibt’s bei jedem Level. Manchmal liegt eins im Acker, und im Shop is auch welches. Hält alles einmal, sacht Benno. Also, er hat eine kaputt gemacht.','lacht')],
@@ -117,7 +117,7 @@ const PROBE_STORY=ST=>{
   N('n4_verkehr',{fertig:'n4_mehl'},[
     H('Heute sind zwei Autos vorbeigekommen! Gut, dat zweite war dat erste, bloß zurück.','lacht'),
     H('Unten an der Straße liegt noch der alte Hofstand. Stell den auf, dann hält auch mal einer an.')],
-   {statt:'k4_start',task:T('Repariere den Hofstand an der Straße',{repaired:'stand'})}),
+   {statt:'k4_start',schon:[{repaired:'stand'},1,H('Und der alte Hofstand steht auch schon wieder. Kein Wunder, dat da einer anhält.','froh')],task:T('Repariere den Hofstand an der Straße',{repaired:'stand'})}),
   N('n4_preis',{fertig:'n4_verkehr'},[
     H('Stand antippen, Ware rein, Preis dran. Billig geht fix, teuer dauert.'),
     H('Du musst nicht danebenstehen. Dat macht die Leute nur nervös, sacht meine Frau immer, wenn ich danebensteh.')],
@@ -327,7 +327,7 @@ const PROBE_STORY=ST=>{
   N('n16_fiete',{level:16,after:'n10_schild'},[
     Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
     Z('Wir machen wat oben auf’m Gerüst. Sach ma allen Bescheid. Aber leise, der Benno hört besser, als er redet.')],
-   {task:T('Lade drei Nachbarn zu Bennos Geburtstag ein: antippen und reden',{seit:{reden:3}})}),
+   {task:T('Bring drei Aufträge weg und sag dabei allen wegen Bennos Geburtstag Bescheid',{seit:{auftrag:3}})}),
   N('n16_genickt',{fertig:'n16_fiete',naechster:'n16_fiete'},[
     Z('Alle waren da, sogar der Werner auf der Leiter. Und Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
    {side:true,reward:{taler:150,xp:35}}),
