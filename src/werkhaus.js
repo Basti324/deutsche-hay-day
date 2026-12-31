@@ -82,7 +82,7 @@ const WERK=(()=>{
  function kelter(X,b,S,h){const{tufts,pflaster,flowers,lantern,SEA,xR,xC,xAO,xDirt,xPool}=h,P=PL.kelterei,W=SEA==='winter',T=P.T[S];
   if(S===1){fassHaus(b,h,-1.4,-.55,.72,{});xR(X,-1.4,-.55,2.5,2.7);xAO(X,-1.4,-.55,2.9,3,.55);kiste(b,h,.05,1.95,.2);xR(X,.05,1.95,.75,.5);fass(b,-3.1,0,.75,.32,.66);xC(X,-3.1,.75,.3);tufts(b,-2.7,-.3,1.1,1.5,7,3,.18,.34);if(!W)flowers(b,-2.5,-1.6,1.1,1.5,5,2)}
   else{const x=-2.2;fassHaus(b,h,x,-.5,1,{tuer:1,reb:1,ofen:S===3});xR(X,x,-.5,3.4,3.5);xR(X,x,1.7,1.3,.9);xAO(X,x,-.4,3.9,4,.6);X.fx.lamps.push({x:x+.9,y:2.0,z:1.4});kiste(b,h,1.35,2.35,.2);xR(X,1.35,2.35,.75,.5);fass(b,-4.05,0,1.75,.4,.86);xC(X,-4.05,1.75,.36);pflaster(b,x-.7,x+.7,2.15,2.75,4);horde(b,h,...P.H[S]);tufts(b,-3.6,-3,1.6,2.0,5,3,.18,.34);
-   if(S===2)presse(b,h,1.0,-.75);else{fassHaus(b,h,1.25,-1.15,.72,{});xR(X,1.25,-1.15,2.5,2.6);presse(b,h,3.55,-1.1);b.cyl(.2,.2,.05,C.wd,P.Z[0],.28,P.Z[1]+.16,18,HELL);for(let i=0;i<3;i++)b.cylC(.022,.026,.3,C.wd2,P.Z[0]+.13*Math.cos(i*2.1),.14,P.Z[1]+.16+.13*Math.sin(i*2.1),0,0,0,8,EI2);X.fx.smoke.push({x,y:4.7,z:-1.4,k:.35});b.cyl(.06,.075,.9,C.wd2,-.35,0,1.35,10,EI2);b.box(.26,.05,.26,C.wd2,-.35,.88,1.35,0,EI2,.01);lantern(b,-.35,.93,1.35)}}
+   if(S===2)presse(b,h,1.0,-.75);else{fassHaus(b,h,1.25,-1.15,.72,{});xR(X,1.25,-1.15,2.5,2.6);presse(b,h,3.55,-1.1);b.cyl(.2,.2,.05,C.wd,P.Z[0],.28,P.Z[1]+.16,18,HELL);for(let i=0;i<3;i++)b.cylC(.022,.026,.3,C.wd2,P.Z[0]+.13*Math.cos(i*2.1),.14,P.Z[1]+.16+.13*Math.sin(i*2.1),0,0,0,8,EI2);X.fx.smoke.push({x,y:4.7,z:-1.4,k:.35});b.cyl(.06,.075,.9,C.wd2,-.2,0,.52,10,EI2);b.box(.26,.05,.26,C.wd2,-.2,.88,.52,0,EI2,.01);lantern(b,-.2,.93,.52)}}
   tretfass(b,h,...T);xDirt(X,0,1.9,7,2,.5);xAO(X,T[0],T[1],1.8,1.8,.4);xPool(X,0,1.8,2.8,.7)}
 
  /* KORBHAUS */

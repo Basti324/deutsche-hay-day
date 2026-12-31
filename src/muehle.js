@@ -114,7 +114,7 @@ const MUEHLE=(()=>{
   B.sub(0,0,0,PI/2,b=>{win(b,.9,2.6,w/2+.03,.8,.8,{shut:1});win(b,-1,2.6,w/2+.03,.8,.8,{shut:1})});
   // Steg, Säcke, Mühlstein am Haus
   h.pflaster(B,-2.35,2.7,fz+.1,fz+2.2,4);if(L<3)stein(B,h,2.86,.5,fz-.62,.5,.17,PI/2-.2);
-  lantern(B,1.4,2.3,fz+.12);if(L>2){efeu(B,w/2-.3,.3,2.6,fz+.14,2);if(!W)flowers(B,2.35,2.62,fz+.25,fz+.6,4,3);
+  lantern(B,1.4,2.3,fz+.12);if(L>2){efeu(B,w/2-.12,.3,2.6,fz+.14,2);if(!W)flowers(B,2.35,2.62,fz+.25,fz+.6,4,3);
    // Anbau rechts: Siebkasten für den Grieß unter Schleppdach, der Kasten selbst rüttelt (wSieb)
    B.box(1.9,.2,3,C.sn,w/2+.95,0,-.5,0,.88,.04);for(const z of[-1.9,.9])B.box(.16,1.34,.16,C.wd2,w/2+1.75,.2,z,0,1.05,.03);B.boxC(2.35,.12,3.5,C.rf,w/2+.95,1.79,-.5,0,0,-.27,[.86,.8,.78],.03);for(let i=0;i<5;i++)B.boxC(.46,.09,3.5,C.rf,w/2+.05+i*.45,2.1-i*.125,-.5,0,0,-.3,DACHROT.map(v=>v*(i%2?1:.93)),.03);
    const px=w/2+.95,pz=-.45;for(const s of[-1,1])for(const q of[-1,1])B.box(.11,s*q>0?1.42:1.42,.11,C.wd2,px+s*.62,.2,pz+q*.95,0,1.02,.02);for(const q of[-1,1])B.boxC(1.35,.1,.1,C.wd2,px,.5,pz+q*.95,0,0,0,1,.015);for(const s of[-1,1])B.boxC(.1,.1,1.95,C.wd2,px+s*.62,1.56,pz,0,0,0,1.05,.015);

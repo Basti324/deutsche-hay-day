@@ -80,7 +80,7 @@ const HOFK=(()=>{
   b.sub(cx,0,cz,0,b=>{b.box(w,H,d,C.br,0,y,0,0,BR,.02);for(const[a,z,L]of[[0,fz,w],[PI/2,w/2,d],[-PI/2,w/2,d],[PI,fz,w]])b.sub(0,0,0,a,c=>klinker(c,L-.02,H-.02,0,y+.01,z+.005,3+a|0,.36));if(S>1)for(let i=0;i<9;i++)b.box(.2,.12,.1,C.br,-w/2+.2+i*(w-.4)/8,H+y-.14,fz+.03,0,[1.15,.98,.88],.01);
    if(reet)FISCHEREI.reet(b,H+y,w+.05,d+.05,LEHM,{ri:2.15,ov:.34,y0:-.2,W,fisch:0,fein:1});else{gableZ(b,0,H+y,0,w+.05,d+.05,1.85,C.wh,LEHM,DM,DT,.4,{barge:C.wd2,wulst:W?.35:0});b.cylC(.11,.11,d+.85,W?C.wh:C.sl,0,H+y+1.98,0,PI/2,0,0,12,W?[1.02,1.03,1.06]:PF.map(v=>v*.86))}
    b.box(1.16,2.06,.08,C.dk,-.62,.26,fz+.02,0,.5);planks(b,1.08,1.98,.09,C.gn,-.62,.28,fz+.05,5,[.78,.98,1.15]);for(const yy of[.6,1.85])band(b,-.62,yy,fz+.12,.9,1);b.box(1.4,.17,.6,C.sn,-.62,0,fz+.35,0,.9,.04);for(let i=0;i<=8;i++){const a=PI*(.2+.6*i/8);b.boxC(.13,.24,.12,C.br,-.62+Math.cos(a)*.78,1.78+Math.sin(a)*.78,fz+.05,0,0,a-PI/2,[1.15,.98,.86],.01)}
-   win(b,.82,1.72,fz+.06,.8,.85,S>1?{box:1}:{});win(b,0,H+(reet?1.55:1.3),fz+.1,reet?.62:.5,reet?.68:.55,S>1?{shut:1}:{});if(S>1)b.sub(w/2,0,0,PI/2,c=>win(c,1.35,1.75,.06,.6,.75,{}))});
+   win(b,.82,1.72,fz+.06,.8,.85,S>1?{box:1}:{});win(b,0,H+(reet?1.55:1.3),fz+.1,reet?.62:.5,reet?.68:.55,S>1&&!reet?{shut:1}:{});if(S>1)b.sub(w/2,0,0,PI/2,c=>win(c,1.35,1.75,.06,.6,.75,{}))});
   const M=PL.hofkueche,[hx,hz0]=M.K[S],hz=S===2?0:hz0;
   if(S!==2){const[ax,az,ah]=M.A[S];b.cyl(.36,.4,ah-.06,C.wd2,ax,0,az,18,[1.05,.9,.75]);b.cyl(.34,.34,.06,C.wd,ax,ah-.06,az,20,HELL);for(let i=1;i<4;i++)b.g(new THREE.TorusGeometry(.08*i,.005,4,24),C.wd2,ax,ah+.001,az,PI/2,0,0,1,1,.4,EI2);xC(X,ax,az,.36)}
   if(S===1){// Dreibein. Der Kessel hängt als bewegtes Teil daran, die Pfanne steht vorn auf einem Dreifuß über eigener Glut
