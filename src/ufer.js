@@ -198,6 +198,27 @@ else{`;
     const X=P2[0]+dx*(nei+e)*L*.5,Yy=P2[1]+L*(1-e*.18),Z=P2[2]+dz*(nei+e)*L*.5;for(let j=0;j<3;j++){const c=j*2.1+a;b.g(new THREE.ConeGeometry(.0045,.15,3,1,true),reif?C.st:C.lf,X+Math.cos(c)*.02,Yy+.05,Z+Math.sin(c)*.02,Math.sin(c)*.25+dz*e,0,-Math.cos(c)*.25-dx*e,1,1,1,reif?[1.1,.86,.5]:[1.2,1.25,.7])}}}
   return b.geo()}
  // Loses Stroh: flacher Haufen, darüber einzelne Halme kreuz und quer
+ /* Eine offene Blüte mit einzelnen Blütenblättern und Mitte. n = Richtung, in die sie schaut */
+ function bluete(B,C,x,y,z,r,f,sd=0,n=[0,.55,.84]){const m=new THREE.Matrix4(),N=new THREE.Vector3(...n).normalize(),U=new THREE.Vector3(H1(sd)-.5,.2,H1(sd+3)-.5).cross(N).normalize(),V=new THREE.Vector3().crossVectors(N,U),k=5+(sd%2),T=Array.isArray(f[1])?f[1]:[f[1],f[1],f[1]];
+  for(let i=0;i<k;i++){const a=i/k*6.283+sd,e=new THREE.Vector3().addScaledVector(U,Math.cos(a)).addScaledVector(V,Math.sin(a)).addScaledVector(N,.28).normalize(),q=new THREE.Vector3().crossVectors(N,e).normalize(),o=new THREE.Vector3().crossVectors(e,q),E=new THREE.Euler().setFromRotationMatrix(m.makeBasis(e,o,q)),h=.86+.2*H1(i*3+sd);
+   B.g(new THREE.SphereGeometry(r*.5,6,4),f[0],x+e.x*r*.52,y+e.y*r*.52,z+e.z*r*.52,E.x,E.y,E.z,1.02,.24,.74,T.map(v=>v*h))}
+  B.orb(r*.27,C.st,x+N.x*r*.16,y+N.y*r*.16,z+N.z*r*.16,1,1,1,[1.05,.78,.25],6)}
+ /* Kissen aus Blättern mit mehreren Blüten in verschiedene Richtungen (Blumenkasten, Kübel) */
+ function blumen(B,C,x,y,z,r,f,t,sd,n=3){B.blob(r,C.lf,x,y,z,1,.8,1,t,.2,sd);for(let i=0;i<n;i++){const a=.5+i*6.283/n+H1(sd+i)*1.1,w=i?.5+.35*H1(sd*3+i):.1,d=[Math.cos(a)*w,.8,Math.sin(a)*w+.25],l=Math.hypot(...d);bluete(B,C,x+d[0]/l*r*.98,y+d[1]/l*r*.92,z+d[2]/l*r*.98,r*(.44+.12*H1(sd+i*7)),f,sd+i,d)}}
+ /* Milchkanne: Henkel, Wulst und Deckel mit Griff */
+ function kanne(B,C,x,z,t){const g=[1.12*t,1.13*t,1.2*t];B.cyl(.2,.195,.46,C.sn,x,0,z,16,g);B.cyl(.206,.206,.035,C.sn,x,.03,z,16,g.map(v=>v*.86));B.cyl(.206,.206,.03,C.sn,x,.42,z,16,g.map(v=>v*1.1));B.cyl(.115,.2,.14,C.sn,x,.46,z,16,g);B.cyl(.112,.112,.09,C.sn,x,.59,z,14,g.map(v=>v*.92));B.cyl(.14,.135,.05,C.sn,x,.67,z,16,g.map(v=>v*1.12));B.cyl(.09,.13,.025,C.sn,x,.72,z,14,g);B.cylC(.014,.014,.13,C.sn,x,.775,z,0,.4,Math.PI/2,6,g.map(v=>v*.8));for(const q of[-1,1])B.cylC(.012,.012,.04,C.sn,x+q*.05*Math.cos(.4),.757,z-q*.05*Math.sin(.4),0,0,0,6,g.map(v=>v*.8));
+  for(const q of[-1,1])B.g(new THREE.TorusGeometry(.075,.015,6,12,Math.PI),C.sn,x+q*.155,.535,z,0,0,-q*(Math.PI/2+.45),1,1,1,g.map(v=>v*.78))}
+ /* Einzelne Halme, die aus einem eckigen Ballen herausstehen */
+ function halmrand(B,C,x,y,z,w,h,d,ry,n,sd){const c=Math.cos(ry),s=Math.sin(ry);for(let i=0;i<n;i++){const f=i%3,u=H1(i*3+sd)-.5,v=H1(i*5+sd)-.5,q=f===0?[u*w,h*.99,v*d]:f===1?[u*w,(v+.5)*h,d/2]:[(i%2?1:-1)*w/2,(v+.5)*h,u*d],l=.08+.12*H1(i*7+sd);B.boxC(l,.008,.01,C.st,x+q[0]*c+q[2]*s,y+q[1],z-q[0]*s+q[2]*c,(H1(i)-.5)*1.4,H1(i*11+sd)*6.28,(H1(i*13+sd)-.5)*1.1,[[1.05,.84,.5],[.88,.68,.38],[1.15,.96,.62]][i%3])}}
+ /* Eckiger Strohballen: Lagen aus gepresstem Stroh, zwei Bindfäden, die leicht einschneiden, und abstehende Halme */
+ function quader(B,C,x,y,z,w,h,d,ry,sd=0){B.sub(x,y,z,ry,b=>{const n=5;for(let i=0;i<n;i++){const k=.92+.12*H1(i*3+sd),e=.02*(H1(i+sd)-.5);b.boxC(w-.02+e,h/n+.012,d-.02-e,C.st,0,(i+.5)*h/n,0,0,0,0,[.92*k,.72*k,.42*k],i===0||i===n-1?.045:.02)}
+   for(const q of[-.24,.24]){for(const y of[.004,h-.004])b.boxC(.022,.014,d+.012,C.wd,q*w,y,0,0,0,0,[1.25,1.05,.75]);for(const o of[-1,1])b.boxC(.022,h,.014,C.wd,q*w,h/2,o*(d/2+.004),0,0,0,[1.25,1.05,.75])}
+   halmrand(b,C,0,0,0,w,h,d,0,Math.round(110*w*d+22),sd)})}
+ /* Fußmatte aus Kokosfaser mit dunklem Rand und Fransen */
+ function matte(B,C,x,y,z,w,d,t){B.boxC(w,.03,d,C.wd,x,y+.015,z,0,0,0,[.72,.5,.34],.008);B.boxC(w-.14,.036,d-.14,C.st,x,y+.018,z,0,0,0,[.78,.56,.32],.008);for(const q of[-1,1])B.boxC(w*.62,.04,.028,C.rd,x,y+.02,z+q*d*.24,0,0,0,t||[.8,.5,.42],.006);
+  const n=Math.round(d/.045);for(const q of[-1,1])for(let i=0;i<n;i++)B.boxC(.05,.01,.016,C.st,x+q*(w/2+.02),y+.012,z-d/2+(i+.5)*d/n,0,(H1(i+q)-.5)*.5,q*-.15,[.86,.66,.4])}
+ /* Apfel mit Stiel und Blatt */
+ function apfel(B,C,x,y,z,r,t,sd){B.orb(r,C.rd,x,y,z,1.02,.92,1.02,t,12);B.cylC(r*.07,r*.09,r*.55,C.wd2,x,y+r*1.02,z,.25*(H1(sd)-.5),0,.5*(H1(sd+2)-.5),5,.8);if(sd%2===0)B.g(new THREE.SphereGeometry(r*.34,6,4),C.lf,x+r*.32,y+r*1.08,z,.2,H1(sd)*6,.3,1.1,.18,.55,[.9,1.1,.7])}
  /* Heuhaufen: dunkler Kern, darüber einzelne Halme, die der Rundung folgen und am Rand herunterhängen. Gleiche Angaben wie blob() */
  function heu(B,C,r,x,y,z,sx,sy,sz,t,sd){const N=Math.round(46+r*90),k=t||[1,.9,.58];B.blob(r*.93,C.st,x,y,z,sx,sy,sz,k.map(v=>v*.72),.22,sd,3);
   for(let i=0;i<N;i++){const u=(i+.5)/N,w=i*2.4+sd,p=Math.acos(1-u*1.12),R=1+.05*H1(i*3+sd),nx=Math.sin(p)*Math.cos(w),ny=Math.cos(p),nz=Math.sin(p)*Math.sin(w),l=(.16+.2*H1(i*5+sd))*Math.min(1.25,.6+r),q=H1(i*7+sd)*6.28,f=[[1.02,.82,.5],[.88,.68,.4],[1.12,.94,.62],[.96,.84,.46]][i%4];
@@ -339,4 +360,4 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,heu,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,heu,bluete,blumen,kanne,halmrand,apfel,quader,matte,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
