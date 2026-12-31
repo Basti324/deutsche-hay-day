@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["111","33f48f30fb"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["111","9871bdc712"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -18649,9 +18649,9 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // Leiste „hier wird etwas hergestellt“ über Backhaus und Mühlen: Ware, Restzeit, wie weit (dau = ganze Dauer, steht seit (95) im Stand)
  const herRest=id=>{const s=S&&S.obj[id],o=s&&s.rec&&OBJ[id];if(!o||s.up||o.state!=='ok'||!(ADMIN||PB))return null;const l=ofenRest(o,now());if(l<=0)return null;return{rest:l/1000,teil:CORE.clamp(1-l/Math.max(s.dau||0,l,1),0,1),item:warenArt(s.rec)}};
  const warenArt=r=>{const q=DATA.recipes[r]||DATA.futter&&DATA.futter[r]||MUEHLE.an()&&MUEHLE.sorte(r)||HOFK.sorte(r);return q&&q.item||r};
- const bauRest=id=>{const s=S&&S.obj[id],o=s&&OBJ[id];if(!s||!o||WARTE[id])return null;let a,b,t=now();if(s.up){if(ADMIN){t=Date.now();b=ADM_UP[id]||0;a=b-12000}else{a=s.ub;b=s.ue}}else if(o.state==='bau'){a=s.bs;b=s.be;if(S.tut&&!ADMIN&&b-t<4500)return null}else return null;
+ const bauRest=id=>{const s=S&&S.obj[id],o=s&&OBJ[id];if(!s||!o||WARTE[id])return null;let a,b,t=now();if(s.up){if(ADMIN){t=Date.now();b=ADM_UP[id]||0;a=b-ADM_BAU}else{a=s.ub;b=s.ue}}else if(o.state==='bau'){a=s.bs;b=s.be;if(S.tut&&!ADMIN&&b-t<4500)return null}else return null;
   return{rest:Math.max(0,b-t)/1000,teil:CORE.clamp((t-a)/Math.max(1,b-a),0,1)}};
- const ADM_UP={};   // Testhof: Ausbau dauert immer 12 echte Sekunden, auch bei angehaltener Uhr
+ const ADM_UP={},ADM_BAU=30000;   // Testhof: Ausbau dauert immer 30 echte Sekunden, auch bei angehaltener Uhr. So lang ist eine Bau-Szene von Kalle und Benno
  // Der Ausbau ist eine Aufgabe. Die Figur hämmert zuerst, danach steht das Gerüst (los = es geht wirklich los)
  function upgrade(id,los){if(!S)return{ok:false};if(id===HUETTE_)id='angel';const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}
@@ -18660,7 +18660,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(!u.can){if(u.voll){toast(u.voll);return{ok:false,msg:u.voll}}if(u.kosten){toast(u.why+'.');return{ok:false,msg:u.why+'.'}}const r=u.reqs.find(x=>!x.done),m=r?'Noch nicht ganz: '+r.label+'.':u.why+'.';toast(m);return{ok:false,msg:m}}
   if(!los){const fail=m=>{toast(m);return{ok:false,msg:m}};if(G.queue.some(j=>j.id===id))return fail('Das steht schon in der Warteschlange.');if(G.queue.length>=QMAX)return fail('Deine Warteschlange ist voll – höchstens 5 Aufgaben auf einmal.');
    G.queue.push(mkJob(id,{key:'ausbau',icon:'hammer',label:title(o)+' ausbauen',kind:'ausbau',anim:'bauen',sec:DATA.repairSec},{}));emit('queue');refresh(id,true);run();return{ok:true,wartet:true}}
-  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();if(TY(o).kind==='tier')tierTick(o,t);if((TY(o).kind==='ofen'||TY(o).kind==='muehle')&&s.rec&&s.end>t)s.rest=s.end-t;s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+12000;const wa=bauWarte(o);emit('ausbau',{id,wartet:wa});
+  S.coins-=u.cost;take(u.items);const s=S.obj[id],t=now();if(TY(o).kind==='tier')tierTick(o,t);if((TY(o).kind==='ofen'||TY(o).kind==='muehle')&&s.rec&&s.end>t)s.rest=s.end-t;s.up=s.stars+1;s.ub=t;s.ue=ADMIN?t+5e6:t+u.time*1000;if(ADMIN)ADM_UP[id]=Date.now()+ADM_BAU;const wa=bauWarte(o);emit('ausbau',{id,wartet:wa});
   count('ausbau',1);emit('coins');emit('inv');markDirty();
   toast(wa&&!ADMIN?kommenBau(o,u.time):ADMIN?`${title(o)} wird ausgebaut …`:`${title(o)} wird ausgebaut – fertig in ${fmt(u.time)} (${u.effect}).`);
   refresh(id,false);save();return{ok:true,stars:s.stars,toStars:s.up,time:u.time}}
