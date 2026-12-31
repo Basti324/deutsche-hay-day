@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["111","70fb735e1e"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["111","332c2240c4"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -10506,7 +10506,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
   ziegel:(b,C)=>{const F=[[-.17,.015,.42],[-.085,-.035,-.18],[.0,-.035,.18],[.085,.02,.62],[.165,.045,-.35]];for(const[x,y,r]of F)b.boxC(.115,.038,.46,C.sn,x,y,0,0,0,r,r>.4?ROT:ROT2,.012);b.boxC(.4,.05,.04,C.sn,0,.0,.235,0,0,0,ROT,.012);b.boxC(.12,.05,.05,C.sn,0,-.06,-.19,0,0,0,ROT2,.012)},
   palette:(b,C)=>{for(let i=0;i<5;i++)b.boxC(.1,.035,.72,C.wd,-.32+i*.16,.115,0,0,0,0,A.map(v=>v*(1.1-.05*(i%2))),.01);for(const z of[-.28,0,.28])b.boxC(.76,.085,.08,C.wd,0,.05,z,0,0,0,A,.01)},
   /* Becher aus Emaille, Butterbrot, Kanne */
-  becher:(b,C)=>{const L=[[0,0],[.062,0],[.07,.01],[.074,.125],[.066,.125],[.06,.015],[0,.012]].map(q=>new THREE.Vector2(...q));b.g(new THREE.LatheGeometry(L,16),C.wh,0,0,0,0,0,0,1,1,1,[.93,.96,1]);b.g(new THREE.TorusGeometry(.071,.007,6,18),C.sl,0,.125,0,PI/2,0,0,1,1,1,[.5,.75,1.3]);b.g(new THREE.TorusGeometry(.036,.01,6,12),C.wh,.088,.065,0,0,0,0,1,1.1,1,[.9,.93,1]);b.cyl(.063,.063,.004,C.so,0,.1,0,14,[.62,.42,.3])},
+  becher:(b,C)=>{/* blauer Emaillebecher mit weißen Tupfen, groß genug, dass man ihn vom Hof aus sieht */const L=[[0,0],[.088,0],[.096,.014],[.1,.17],[.09,.17],[.084,.02],[0,.017]].map(q=>new THREE.Vector2(...q));b.g(new THREE.LatheGeometry(L,18),C.sl,0,0,0,0,0,0,1,1,1,[.55,.85,1.5]);b.g(new THREE.TorusGeometry(.096,.01,6,20),C.wh,0,.17,0,PI/2,0,0,1,1,1,[1,1,.98]);b.g(new THREE.TorusGeometry(.05,.014,6,14),C.sl,.12,.088,0,0,0,0,1,1.1,1,[.5,.78,1.4]);for(let i=0;i<14;i++)b.orb(.009,C.wh,cos(i*2.4)*.099,.03+.009*i,sin(i*2.4)*.099,1,1,1,1.05,5);b.cyl(.086,.086,.004,C.so,0,.136,0,16,[.62,.42,.3])},
   brot:(b,C)=>{for(const y of[0,.045])b.boxC(.19,.032,.12,C.wd,0,y,0,0,0,0,[1.05,.72,.42],.014);b.boxC(.2,.014,.13,C.gr,0,.024,0,0,.05,0,[1.1,1.25,.7],.005);b.boxC(.19,.012,.125,C.rd,.005,.036,0,0,-.06,0,[1.25,.9,.85],.005)},
   kanne:(b,C)=>{const L=[[0,0],[.13,0],[.145,.02],[.12,.26],[.085,.32],[.085,.34],[0,.35]].map(q=>new THREE.Vector2(...q));b.g(new THREE.LatheGeometry(L,18),C.sl,0,0,0,0,0,0,1,1,1,[.55,.85,1.35]);for(let i=0;i<16;i++)b.orb(.008,C.wh,cos(i*2.4)*.135,.03+.014*i,sin(i*2.4)*.135*(1-.01*i),1,1,1,1.05,5);b.orb(.025,C.dk,0,.37,0,1,1,1,1,8);b.cylC(.02,.03,.17,C.sl,.155,.21,0,0,0,-.75,9,[.55,.85,1.35]);b.g(new THREE.TorusGeometry(.085,.013,6,14,PI),C.dk,-.13,.19,0,0,0,PI/2,1,1,1,1.2)},
   hammer:(b,C)=>{b.cylC(.026,.03,.5,C.wd,0,0,0,0,0,0,8,H2);b.cylC(.085,.085,.27,C.wd,0,.27,0,PI/2,0,0,12,[1.1,.85,.58]);for(const z of[-.1,.1])b.g(new THREE.TorusGeometry(.087,.009,5,16),C.dk,0,.27,z,0,0,0,1,1,1,1.3)},
@@ -11046,9 +11046,9 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
      if(solo){huefte(a,berg(1.4,1.8,4.2,4.7,g));a.ny=.0;a.np=-.08+.1*sin(t*3)}
      else{// Das Brot: Benno beißt ab, legt es auf eine Schaufel, wenn sie bei ihm waagerecht vorbeikommt; das Rad trägt es oben herum zu Kalle
       const tA=3.4,tB=tA+PI/(.55);// halbe Umdrehung
-      const bh=vor(b,-.14,.38,1.12),mu=vor(b,-.06,.44,1.44);let p,ry=0;const auf_=g2=>{const f=0+.55*(g2-tA);return[RX+cos(f)*(R+.06),RY+sin(f)*(R+.06)+.06,RZ+.14]};
+      const bh=vor(b,-.14,.38,1.12),mu=vor(b,-.04,.7,1.3);let p,ry=0;const auf_=g2=>{const f=0+.55*(g2-tA);return[RX+cos(f)*(R+.06),RY+sin(f)*(R+.06)+.06,RZ+.14]};
       // Drehsinn: Rad dreht rechts nach oben
-      if(g<2.7){const bi=berg(1.7,2.0,2.2,2.5,g);p=lin(bh,mu,bi);b.L=[p[0],p[1]-.04,p[2],berg(1.1,1.4,9,9,g)];b.np+=.06*bi}else if(g<tA){p=lin(bh,auf_(tA),st(2.7,3.3,g));b.L=[p[0]+.05,p[1]-.02,p[2]+.02,1];b.tp+=.12*st(2.7,3.2,g)}else if(g<tB){p=auf_(g);const e=1-st(tA+.05,tA+.4,g);b.L=[...lin(vor(b,-.2,.3,1.1),[p[0]+.05,p[1],p[2]],e),1-st(tA+.3,tA+.8,g)]}else{const ka=vor(a,.1,.36,1.08),km=vor(a,.06,.44,1.44),bi=berg(tB+.7,tB+1,tB+1.3,tB+1.6,g)+berg(tB+2.2,tB+2.5,tB+2.8,tB+3.1,g);p=lin(lin(auf_(tB),ka,st(tB,tB+.5,g)),km,bi)}
+      if(g<2.7){const bi=berg(1.7,2.0,2.2,2.5,g);p=lin(bh,mu,bi);b.L=[p[0],p[1]-.04,p[2],berg(1.1,1.4,9,9,g)];b.np+=.06*bi}else if(g<tA){p=lin(bh,auf_(tA),st(2.7,3.3,g));b.L=[p[0]+.05,p[1]-.02,p[2]+.02,1];b.tp+=.12*st(2.7,3.2,g)}else if(g<tB){p=auf_(g);const e=1-st(tA+.05,tA+.4,g);b.L=[...lin(vor(b,-.2,.3,1.1),[p[0]+.05,p[1],p[2]],e),1-st(tA+.3,tA+.8,g)]}else{const ka=vor(a,.1,.36,1.08),km=vor(a,.04,.7,1.3),bi=berg(tB+.7,tB+1,tB+1.3,tB+1.6,g)+berg(tB+2.2,tB+2.5,tB+2.8,tB+3.1,g);p=lin(lin(auf_(tB),ka,st(tB,tB+.5,g)),km,bi)}
       const kw=berg(tB-.7,tB-.15,tB+5.2,tB+5.6,g);if(g>tB-.7){const z=auf_(tB);a.R=[...(g<tB?lin(vor(a,.1,.36,1.05),[z[0]-.05,z[1]+.02,z[2]+.03],st(tB-.7,tB-.15,g)):[p[0]-.02,p[1]-.02,p[2]]),kw]}
       if(g>1.1&&g<tB+5.2)E.t('brot',0,p[0],p[1],p[2],.3,.0,0,g>tB+2.8?1.25:1.6);if(E.bei(ges+.6+tB+1.1)||E.bei(ges+.6+tB+2.6)){E.laut('knirsch',.3);for(let z=0;z<4;z++)E.krume(a.x+.35,1.45,a.z+.1,(Math.random()-.5)*.6,.4,(Math.random()-.5)*.6,.02,0xe0b878,.7)}
       // Benno winkt dem Rad zu, dreht sich um, sucht sein Brot
@@ -11119,11 +11119,11 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     // Pflaster
     const m=neu?0:ar?i+(u>1.0?1:0):N,pp=j=>[.38+(j%4)*.33+(j>3?.16:0),.055,.1+(j>3?.28:0)];const hop=(k)=>.16*k;for(let j=0;j<m;j++){const q=pp(j);E.t('pflaster',j,q[0],q[1]+(j===m-1?.14:.03)*sto,q[2],.06*sin(j*3),j===m-1?.3*sto:0,0)}for(let j=0;j<8-m-(ar&&u>.3&&u<=1?1:0);j++)E.t('pflaster',20+j,KX+.0+(j%2-.5)*.32,.065+.13*(j>>1),-.75,.05*(j%3));
     if(solo){return}
-    E.t('kiste',0,KX,0,-.12,.1);const kb=.36+.3*sto,ge=t-ende,tr=berg(5.75,6.1,6.6,6.95,ge),KB=[KX,kb+(t>ende?.22*berg(2.62,2.8,2.85,3.02,ge):0),-.1],PB={x:1.0,z:B0[1],yaw:.55,y:0,hy:0},HB=vor(PB,.1,.42,1.05),MB=vor(PB,.02,.56,1.34),BE=ge>5.3&&ge<7.1?lin(lin(KB,HB,berg(5.38,5.75,6.95,7.05,ge)),MB,tr):KB,mix3=(p,q,k)=>[p[0]-.02,p[1]+.06,p[2]-.03];E.t('becher',0,...BE,1,-.5*tr);if(E.bei(ende+6.3))E.laut('tipp',.2);
+    E.t('kiste',0,KX,0,-.12,.1);const kb=.36+.3*sto,ge=t-ende,tr=berg(5.75,6.1,6.6,6.95,ge),KB=[KX,kb+(t>ende?.22*berg(2.62,2.8,2.85,3.02,ge):0),-.1],PB={...b,x:1.0,z:B0[1],yaw:.55,y:0},HB=vor(PB,.1,.42,1.05),MB=vor(PB,.02,.74,1.24),BE=ge>5.3&&ge<7.1?lin(lin(KB,HB,berg(5.38,5.75,6.95,7.05,ge)),MB,tr):KB,mix3=(p,q,k)=>[p[0]-.02,p[1]+.06,p[2]-.03];E.t('becher',0,...BE,1,-.5*tr);if(E.bei(ende+6.3))E.laut('tipp',.2);
     const hu=sto*.3;b.x=B0[0]+(ar?.0:0);b.z=B0[1];if(ar){const q=pp(i),ho=berg(.0,.3,.42,.72,u),bx=j=>j<0?B0[0]:.62+.192*(j%4);b.x=mix(bx(i-1),bx(i),st(0,.34,u))+.3*ho;b.yaw=mix(0,PI/2+.35,ho);b.gehn=u<.2||u>.5&&u<.75?1:0;hocke(b,.68);b.tp+=.42;b.y=hu;const st0=[KX-.05,.3,-.72],p=u<.32?st0:u<.7?lin(st0,vor(b,0,.45,.72),st(.32,.6,u)):lin(vor(b,0,.45,.72),[q[0],q[1]+.03,q[2]],st(.65,1.0,u));if(u>.3&&u<=1)E.t('pflaster',19,...p,b.yaw*.5);const w=st(.05,.25,u)*(1-st(1.36,1.4,u));b.R=[p[0]-cos(b.yaw)*.14,p[1]+.05,p[2]+sin(b.yaw)*.14,w];b.L=[p[0]+cos(b.yaw)*.14,p[1]+.05,p[2]-sin(b.yaw)*.14,w];if(sto>.03){const z=st(1.36,1.44,u)*(1-st(1.65,1.95,u));b.R=[...vor(b,.5,.2,1.3),z];b.L=[...vor(b,-.5,.2,1.3),z];b.np=-.2*z}else b.np=.12}
     else{// Rache: Benno steht auf, holt Schwung und stampft selber auf
      const g=t-ende;b.x=mix(1.3,1.0,st(.0,.5,g));b.yaw=mix(0,-.75,st(.1,.6,g));huefte(b,berg(.5,.9,2.0,2.3,g));b.np=.08;const he=berg(1.9,2.4,2.5,2.62,g);b.lr=1.25*he;b.kr=1.3*he;b.hy+=.04*he;b.tp-=.1*he;b.la=.1;if(he>0){b.L=[...vor(b,-.5,.1,1.35),he];b.R=[...vor(b,.5,.1,1.35),he]}if(E.bei(ende+2.62)){E.laut('fall',.6);E.staub(b.x-.2,b.z+.25,.3,10,'krume',.04)}
-     const er=berg(2.62,2.72,3.2,3.6,g);if(er>.01){a.np=-.2*er;a.ny=.5*er}a.ny=Math.max(a.ny,.55*berg(3,3.4,6.8,7.4,g));a.yaw=mix(a.yaw,.7,berg(3,3.4,6.8,7.4,g));lach(b,berg(3.6,3.9,4.7,5.0,g),t);const la=berg(4.2,4.5,5.1,5.4,g);{/* Feierabend: Benno trinkt seinen Kaffee, Kalle wischt sich die Stirn */const n=berg(5.0,5.4,7.0,7.4,g);b.yaw=mix(b.yaw,.55,n);if(n>0&&g>5.0){b.R=null;b.L=[...mix3(BE,KB,1),n]}const wi=berg(5.3,5.7,6.7,7.1,g);if(wi>0){a.R=[...vor(a,.34+.06*sin(t*5),.3,1.98),wi];a.np=-.06*wi;a.hy-=.03*wi}}a.hy+=.014*sin(t*17)*la;a.tp+=.05*sin(t*17)*la;if(g>7.4){b.yaw=mix(-.75,0,st(7.4,8,g));b.x=mix(1.0,.62,st(7.4,8.2,g));b.gehn=g<8.2?1:0}}
+     const er=berg(2.62,2.72,3.2,3.6,g);if(er>.01){a.np=-.2*er;a.ny=.5*er}a.ny=Math.max(a.ny,.55*berg(3,3.4,6.8,7.4,g));a.yaw=mix(a.yaw,.7,berg(3,3.4,6.8,7.4,g));lach(b,berg(3.6,3.9,4.7,5.0,g),t);const la=berg(4.2,4.5,5.1,5.4,g);{/* Feierabend: Benno trinkt seinen Kaffee, Kalle wischt sich die Stirn */const n=berg(5.0,5.4,7.0,7.4,g);b.yaw=mix(b.yaw,.55,n);if(n>0&&g>5.0){b.R=null;b.L=[...mix3(BE,KB,1),n]}const wi=berg(5.3,5.7,6.7,7.1,g);if(wi>0){a.R=[...vor(a,.42+.06*sin(t*5),.42,1.86),wi];a.np=-.06*wi;a.hy-=.03*wi}}a.hy+=.014*sin(t*17)*la;a.tp+=.05*sin(t*17)*la;if(g>7.4){b.yaw=mix(-.75,0,st(7.4,8,g));b.x=mix(1.0,.62,st(7.4,8.2,g));b.gehn=g<8.2?1:0}}
     if(E.bei(T-.4)){E.staub(.9,.2,.8,16,'krume',.1);E.laut('plopp',.4)}}}}
  /* ---------- HUNDEHÜTTE: Platz! ----------
     Kalle nagelt das Dach, Benno probiert aus, ob man davor gut sitzen kann. Braver Benno! */
@@ -11226,7 +11226,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(solo){huefte(a,berg(FA+.5,FA+.9,T-1,T-.6,t));a.np=.12*berg(FA+.5,FA+.9,T-1,T-.6,t)}
     else{// Kalle sitzt mit seinem Becher auf dem Ende
      const auf=st(17.6,18.5,t),sy=mix(YB+.07,.21,f*f);a.x=K[0]+.4*auf;a.z=mix(K[1]+.1,.42,auf);a.yaw=mix(-.1,-.9,auf);sitz(a,sy,1-auf);if(auf>0&&auf<1){a.tp+=.5*sin(auf*PI)}a.tp+=.0;const wu=.06*Math.exp(-Math.max(0,g-.26)*4)*sin(g*22)*(g>.26?1:0);a.hy+=wu*.6;if(!ab){a.ll+=.1*sin(t*2.2);a.lr-=.1*sin(t*2.2);a.ny=.3*sin(t*.6);a.np=-.05}else{a.kl-=1.12*(1-auf)*f;a.kr-=1.12*(1-auf)*f;a.la=.16*(1-auf);a.ra=.16*(1-auf);a.ll+=.05*(1-auf)}
-     const sch=berg(FA+.02,FA+.12,FA+.5,FA+.9,t),trink=berg(3.4,3.8,4.6,5,t)+berg(7.6,8,8.8,9.2,t)+berg(FA+3.1,FA+3.5,FA+4.4,FA+4.8,t),be=lin(vor(a,.17,.36,1.06),vor(a,.05,.42,1.42),trink),h=lin(be,vor(a,.28,.34,1.75),sch),bw=neu?0:1;if(!neu){E.t('becher',0,h[0],h[1]-.07,h[2],a.yaw,-.35*trink);a.R=[h[0]-.03,h[1]-.02,h[2],1];a.np+=-.1*trink}
+     const sch=berg(FA+.02,FA+.12,FA+.5,FA+.9,t),trink=berg(3.4,3.8,4.6,5,t)+berg(7.6,8,8.8,9.2,t)+berg(FA+3.1,FA+3.5,FA+4.4,FA+4.8,t),be=lin(vor(a,.17,.36,1.06),vor(a,.04,.72,1.24),trink),h=lin(be,vor(a,.28,.34,1.75),sch),bw=neu?0:1;if(!neu){E.t('becher',0,h[0],h[1]-.07,h[2],a.yaw,-.35*trink);a.R=[h[0]-.03,h[1]-.02,h[2],1];a.np+=-.1*trink}
      if(sch>0){a.L=[...vor(a,-.55,.15,1.35),sch];a.tp-=.2*sch}
      const bl=berg(FA+1.2,FA+1.6,FA+2.6,FA+3,t);a.ny=bl*-.6;const da=berg(FA+3.0,FA+3.3,FA+4.6,FA+5,t);
      // Benno merkt es
@@ -11293,7 +11293,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(E.bei(T-.4)){E.staub(BX,BZ,.6,14,'saege',.6);E.laut('plopp',.4)}}}}
  /* ---------- RASTPLATZ: die Bank ----------
     Das Brett liegt schon auf dem Klotz, ist aber noch nicht fest. Benno setzt sich. Kalle setzt sich auch. Und dann wippen zwei erwachsene Männer */
- {const YB=.5,BZ=.0,K=[-1.2,-.2],B0=[1.35,-.2],SK=[-.98,.1],SB=[.98,.1],
+ {const YB=.5,BZ=.0,K=[-1.2,-.2],B0=[1.35,-.2],SK=[-1.02,.02],SB=[1.02,.02],YR=1.12,
    teile={klotz:(b,C)=>{b.cylC(.2,.23,.42,C.wd,0,.21,0,0,0,0,14,BORKE);b.cylC(.195,.195,.02,C.wd,0,.425,0,0,0,0,14,H);b.g(new THREE.TorusGeometry(.12,.008,4,18),C.wd2,0,.437,0,PI/2,0,0,1,1,1,[1.1,1,.9]);b.g(new THREE.TorusGeometry(.06,.008,4,14),C.wd2,0,.437,0,PI/2,0,0,1,1,1,[1.1,1,.9])},
     brett2:(b,C)=>{b.boxC(2.5,.075,.42,C.wd,0,0,0,0,0,0,H,.02);for(const x of[-.7,.2,.85])b.boxC(.11,.006,.05,C.wd2,x,.04,.08*(x>0?1:-1),0,0,0,[.95,.86,.76],.002)},
     fuss:(b,C)=>{b.cylC(.12,.14,.42,C.wd,0,.21,0,0,0,0,11,BORKE);b.cylC(.115,.115,.02,C.wd,0,.425,0,0,0,0,11,H)}};
@@ -11310,13 +11310,13 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     const hL=YB+.04-.98*sin(r),hR=YB+.04+.98*sin(r);
     // Benno setzt sich zuerst (rechts), Kalle danach (links)
     const sb=st(1.7,2.3,t)*(1-st(19.6,20.3,t)),sa=st(6.4,7.1,t)*(1-st(20.6,21.3,t));
-    geh(b,t,[[0,...B0],[.5,...B0],[1.3,SB[0],SB[1]+.32],[19.7,SB[0],SB[1]+.32],[20.8,1.42,.25],[21.6,...B0],[27,...B0]],t<1.3?-.6:t<20.2?0:-.6);if(t>1.3&&t<20.2){b.yaw=mix(-.6,-.0,st(1.3,1.7,t));b.gehn=0;b.z=mix(SB[1]+.32,SB[1]-.02,sb)}sitz(b,Math.max(.02,hR),sb);
-    geh(a,t,[[0,...K],[5.0,...K],[5.9,SK[0]-.2,.55],[6.2,SK[0],SK[1]+.32],[20.7,SK[0],SK[1]+.32],[21.6,-1.5,.2],[22.2,...K],[27,...K]],t<5?.75:.0);if(t>6.2&&t<21.2){a.yaw=0;a.gehn=0;a.z=mix(SK[1]+.32,SK[1]-.02,sa)}sitz(a,Math.max(.02,hL),sa);
+    geh(b,t,[[0,...B0],[.5,...B0],[1.3,SB[0],SB[1]+.32],[19.7,SB[0],SB[1]+.32],[20.8,1.42,.25],[21.6,...B0],[27,...B0]],t<1.3?-.6:t<20.2?0:-.6);if(t>1.3&&t<20.2){b.yaw=mix(-.6,-YR,st(1.3,1.7,t));b.gehn=0;b.z=mix(SB[1]+.32,SB[1]-.02,sb)}sitz(b,Math.max(.02,hR),sb);
+    geh(a,t,[[0,...K],[5.0,...K],[5.9,SK[0]-.2,.55],[6.2,SK[0],SK[1]+.32],[20.7,SK[0],SK[1]+.32],[21.6,-1.5,.2],[22.2,...K],[27,...K]],t<5?.75:.0);if(t>6.2&&t<21.2){a.yaw=mix(0,YR,st(6.2,6.6,t));a.gehn=0;a.z=mix(SK[1]+.32,SK[1]-.02,sa)}sitz(a,Math.max(.02,hL),sa);
     // unten Beine an, oben baumeln
-    for(const[P,h,s]of[[b,hR,sb],[a,hL,sa]]){const ob=cl((h-YB)/.18);P.kl-=.35*(1-ob)*s*(h<YB?1:0);P.kr-=.35*(1-ob)*s*(h<YB?1:0);P.ll+=.16*sin(t*6)*ob*s;P.lr-=.16*sin(t*6)*ob*s}
+    for(const[P,h,s]of[[b,hR,sb],[a,hL,sa]]){const ob=cl((h-YB+.05)/.2);/* oben hängen die Beine herunter, unten stehen die Füße auf der Erde */for(const k of['ll','lr'])P[k]=mix(P[k],mix(1.25,.72,ob),s);for(const k of['kl','kr'])P[k]=mix(P[k],mix(1.75,.5,ob),s);P.la+=.36*s;P.ra+=.36*s;P.ll+=.12*sin(t*6)*ob*s;P.lr-=.12*sin(t*6)*ob*s;P.tp+=(h-YB)*.9*s}
     // Plumps: Benno erschrickt, dann hebt Kalles Seite … und umgekehrt
     const s1=berg(2.3,2.5,3.1,3.5,t);schreck(b,s1);if(E.bei(2.6)||E.bei(7.45)){E.laut('klopf',.5);E.staub(t<5?1.1:-1.1,BZ,.25,7,'krume',.05)}lach(a,berg(2.9,3.3,4.6,5,t),t);const s2=berg(7.15,7.35,7.8,8.2,t);schreck(b,s2*.9);
-    if(wipp||t>8.2&&t<19){const w=berg(8.3,8.7,18.4,18.9,t);for(const[P,x,h]of[[a,-1,hL],[b,1,hR]]){const u=t*PI*2/2.5;P.L=[P.x+.17*1,h+.1,P.z+.16,w];P.R=[P.x-.17,h+.1,P.z+.16,w];P.tr+=-.6*r*w*0;P.np-=.08*w}
+    if(wipp||t>8.2&&t<19){const w=berg(8.3,8.7,18.4,18.9,t);for(const[P,x,h]of[[a,-1,hL],[b,1,hR]]){const u=t*PI*2/2.5;const hh=h+(YB+.04-h)*.36+.07;P.L=[P.x-x*.38,hh,BZ-x*.17,w];P.R=[P.x-x*.38,hh,BZ+x*.17,w];P.tr+=-.6*r*w*0;P.np-=.08*w}
      // einer reißt oben die Arme hoch
      const ja=(P,t0)=>{const j=berg(t0,t0+.25,t0+.75,t0+1.05,t);if(j>0){P.L=[...vor(P,-.42,.2,1.75+P.hy*0),j];P.R=[...vor(P,.42,.2,1.75),j]}};ja(a,12.0);ja(b,13.3);ja(a,14.5);ja(b,15.8);for(let n=0;n<8;n++)if(E.bei(8.6+1.25*(n+1))){E.laut('knarz',.22);E.laut('tipp',.3)}}
     // Räuspern, aufstehen, unschuldig gucken, ein Fuß drunter
