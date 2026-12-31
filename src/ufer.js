@@ -198,6 +198,11 @@ else{`;
     const X=P2[0]+dx*(nei+e)*L*.5,Yy=P2[1]+L*(1-e*.18),Z=P2[2]+dz*(nei+e)*L*.5;for(let j=0;j<3;j++){const c=j*2.1+a;b.g(new THREE.ConeGeometry(.0045,.15,3,1,true),reif?C.st:C.lf,X+Math.cos(c)*.02,Yy+.05,Z+Math.sin(c)*.02,Math.sin(c)*.25+dz*e,0,-Math.cos(c)*.25-dx*e,1,1,1,reif?[1.1,.86,.5]:[1.2,1.25,.7])}}}
   return b.geo()}
  // Loses Stroh: flacher Haufen, darüber einzelne Halme kreuz und quer
+ /* Heuhaufen: dunkler Kern, darüber einzelne Halme, die der Rundung folgen und am Rand herunterhängen. Gleiche Angaben wie blob() */
+ function heu(B,C,r,x,y,z,sx,sy,sz,t,sd){const N=Math.round(46+r*90),k=t||[1,.9,.58];B.blob(r*.93,C.st,x,y,z,sx,sy,sz,k.map(v=>v*.72),.22,sd,3);
+  for(let i=0;i<N;i++){const u=(i+.5)/N,w=i*2.4+sd,p=Math.acos(1-u*1.12),R=1+.05*H1(i*3+sd),nx=Math.sin(p)*Math.cos(w),ny=Math.cos(p),nz=Math.sin(p)*Math.sin(w),l=(.16+.2*H1(i*5+sd))*Math.min(1.25,.6+r),q=H1(i*7+sd)*6.28,f=[[1.02,.82,.5],[.88,.68,.4],[1.12,.94,.62],[.96,.84,.46]][i%4];
+   /* Richtung in der Fläche: Gemisch aus Falllinie und quer */const a=Math.cos(q)*.75,b=Math.sin(q),X=[Math.cos(p)*Math.cos(w)*a-Math.sin(w)*b,-Math.sin(p)*a,Math.cos(p)*Math.sin(w)*a+Math.cos(w)*b],m=new THREE.Matrix4(),e=new THREE.Vector3(...X).normalize(),n=new THREE.Vector3(nx,ny,nz),v=new THREE.Vector3().crossVectors(n,e).normalize();n.crossVectors(e,v);const E=new THREE.Euler().setFromRotationMatrix(m.makeBasis(e,n,v));
+   B.boxC(l,.012,.017,C.st,x+nx*r*sx*R,y+ny*r*sy*R,z+nz*r*sz*R,E.x,E.y,E.z,f)}}
  function stroh(B,C,x,z,rx,rz,n,sd){B.blob(1,C.st,x,.0,z,rx*.86,.13,rz*.86,[.70,.54,.30],.16,sd,3);for(let i=0;i<n;i++){const a=i*2.4+sd,r=Math.sqrt((i+.5)/n)*(1+.14*H1(i)),y=.14*(1-r*r*.8)+.012,l=.2+.2*H1(i*3+sd),w=H1(i*7+sd)*6.28;B.boxC(l,.011,.015,C.st,x+Math.cos(a)*r*rx,Math.max(.018,y),z+Math.sin(a)*r*rz,.1*(H1(i)-.5),w,.34*(H1(i*5)-.5),[[1.02,.80,.46],[.86,.66,.36],[1.12,.92,.58]][i%3])}}
  /* Der alte Bulldog: Reifen mit Stollen, Schwungrad, Glühkopf, Auspuff mit Deckel, Federsitz, Lenkrad, geschwungene Kotflügel */
  function bulldog(B,K){const{C,SEA,ast}=K,P2=Math.PI/2,bl=[.42,.60,.98],bd=[.32,.47,.80],rt=[.92,.74,.70],gu=[.62,.60,.62];
@@ -334,4 +339,4 @@ snowC=mix(snowC,vec3(.36,.52,.92),sp*.55*gn);}}
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{nadel,bulldog,holzstapel,farn,strohhut,SCHNEE,streu,kopfweide,tritt,reetrand,heinz,lampe,acker,wein,weizen,stroh,heu,suhle,ballen,STRASSE,kram,aehre,WIESE,wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
