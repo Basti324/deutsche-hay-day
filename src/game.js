@@ -395,7 +395,7 @@ const GAME=(()=>{
   {k:'schnee',icon:'w-schnee',titel:'Schnee',kurz:'Warmes Essen bringt mehr',text:'Für Aufträge mit Essen aus dem Ofen gibt es ein Fünftel mehr Taler.',heinz:'Bei Schnee wollen alle was Warmes. Lieferst du jetzt Sachen aus dem Backhaus, zahlen die Nachbarn mehr.'}];
  const wetterJetzt=()=>{const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);return w==='gewitter'?'regen':w!=='sonne'||t.h>=11&&t.h<17?w:''};
  const OBSTIG={apfel:1,kirsche:1,hasel:1,weinstock:1,beeren:1},warm=k=>!!DATA.recipes[k]||Object.keys(DATA.recipes).some(r=>DATA.recipes[r].item===k);
- function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&(OBSTIG[o.type]||neuObst(o.type))&&!ruht(o,now())||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
+ function wetterFuer(o){const w=wetterJetzt();return w==='regen'&&o.type==='feld'&&o.crop||w==='sonne'&&!(o.type==='beeren'&&CORE.time().season==='winter')&&(OBSTIG[o.type]||neuObst(o.type))&&!ruht(o,now())||w==='nebel'&&o.type==='pilze'||w==='wind'&&o.type==='futtermuehle'?WETTER.find(x=>x.k===w):null}
  function wetterTick(t,quiet){const d=Math.min(2000,Math.max(0,t-(S.wt||t)));S.wt=t;if(quiet||!d)return;const w=wetterJetzt();if(!w)return;
   if(w==='regen'||w==='sonne')for(const o of OBJS){const s=S.obj[o.id];if(s&&o.state==='ok'&&!s.tot&&(w==='regen'?o.type==='feld'&&o.crop:OBSTIG[o.type])&&prog(o,t)<1)s.t0-=d*.1}
   if(w==='wind')for(const o of OBJS){const s=S.obj[o.id];if(o.type==='futtermuehle'&&s&&s.rec&&s.end>t&&!s.up)s.end-=d*.25}

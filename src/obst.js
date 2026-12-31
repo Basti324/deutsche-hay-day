@@ -8,13 +8,13 @@ const OBSTE=(()=>{
  /* ---------- WAREN ----------
     weise: hoch = über Kopf, schuettel = Baum schütteln, brust = Strauch vor der Brust. korb: Art der Früchte im Korb */
  const ART={
-  birne:{name:'Birnbaum',item:'birne',weise:'hoch',lv:21,grow:660,n:3,xp:4,preis:[8,12],kauf:260,f:[3.4,3.4,5],sek:3.8,one:'Birne',many:'Birnen',art:'die',ripe:'Die Birnen sind reif',grows:'Die Birnen werden langsam gelb',sub:'Ein schlanker alter Birnbaum mit gekalktem Stamm'},
-  zwetschge:{name:'Zwetschgenbaum',item:'zwetschgen',weise:'schuettel',lv:24,grow:720,n:4,xp:4,preis:[7,11],kauf:280,f:[3.4,3.4,5],sek:4.6,one:'Zwetschge',many:'Zwetschgen',art:'die',ripe:'Die Zwetschgen sind reif',grows:'Die Zwetschgen werden langsam blau',sub:'Reife Zwetschgen schüttelt man auf ein Tuch'},
-  walnuss:{name:'Walnussbaum',item:'walnuss',weise:'schuettel',lv:27,grow:1080,n:4,xp:6,preis:[11,16],kauf:360,f:[4.2,4.2,5.4],sek:4.6,one:'Walnuss',many:'Walnüsse',art:'die',ripe:'Die Walnüsse platzen auf',grows:'Die Walnüsse stecken noch in der grünen Schale',sub:'Ein breiter Baum, der viel Schatten macht'},
-  holunder:{name:'Holunder',item:'holunder',weise:'hoch',lv:22,grow:600,n:4,xp:3,preis:[6,9],kauf:190,f:[3,2.8,3],sek:3.6,one:'Dolde Holunder',many:'Dolden Holunder',nam:'Holunderbeeren',art:'der',ripe:'Der Holunder ist reif',grows:'Die Beeren werden langsam schwarz',sub:'Ein großer Strauch. Im Frühling blüht er weiß'},
+  birne:{name:'Birnbaum',item:'birne',weise:'hoch',lv:21,grow:660,n:3,xp:4,preis:[8,12],kauf:260,f:[3.4,3.4,5],sek:5.2,one:'Birne',many:'Birnen',art:'die',ripe:'Die Birnen sind reif',grows:'Die Birnen werden langsam gelb',sub:'Ein schlanker alter Birnbaum mit gekalktem Stamm'},
+  zwetschge:{name:'Zwetschgenbaum',item:'zwetschgen',weise:'schuettel',lv:24,grow:720,n:4,xp:4,preis:[7,11],kauf:280,f:[3.4,3.4,5],sek:5.4,one:'Zwetschge',many:'Zwetschgen',art:'die',ripe:'Die Zwetschgen sind reif',grows:'Die Zwetschgen werden langsam blau',sub:'Reife Zwetschgen schüttelt man auf ein Tuch'},
+  walnuss:{name:'Walnussbaum',item:'walnuss',weise:'schuettel',lv:27,grow:1080,n:4,xp:6,preis:[11,16],kauf:360,f:[4.2,4.2,5.4],sek:5.4,one:'Walnuss',many:'Walnüsse',art:'die',ripe:'Die Walnüsse platzen auf',grows:'Die Walnüsse stecken noch in der grünen Schale',sub:'Ein breiter Baum, der viel Schatten macht'},
+  holunder:{name:'Holunder',item:'holunder',weise:'hoch',lv:22,grow:600,n:4,xp:3,preis:[6,9],kauf:190,f:[3,2.8,3],sek:4.6,one:'Dolde Holunder',many:'Dolden Holunder',nam:'Holunderbeeren',art:'der',ripe:'Der Holunder ist reif',grows:'Die Beeren werden langsam schwarz',sub:'Ein großer Strauch. Im Frühling blüht er weiß'},
   johannis:{name:'Johannisbeeren',item:'johannisbeeren',weise:'brust',lv:20,grow:420,n:4,xp:3,preis:[5,8],kauf:160,f:[3.6,2,1.8],sek:3.8,one:'Rispe Johannisbeeren',many:'Rispen Johannisbeeren',nam:'Johannisbeeren',art:'die',ripe:'Die Johannisbeeren sind reif',grows:'Die Beeren werden langsam rot',sub:'Zwei Büsche an einem Holzgeländer'},
   stachel:{name:'Stachelbeeren',item:'stachelbeeren',weise:'brust',lv:25,grow:480,n:4,xp:3,preis:[6,9],kauf:180,f:[3.6,2,1.9],sek:3.8,one:'Stachelbeere',many:'Stachelbeeren',art:'die',ripe:'Die Stachelbeeren sind reif',grows:'Die Beeren werden langsam dick',sub:'Zwei kleine Stämmchen mit runder Krone. Vorsicht, die piksen'},
-  hagebutte:{name:'Hagebutten',item:'hagebutten',weise:'brust',lv:26,grow:600,n:4,xp:4,preis:[8,12],kauf:210,f:[3.2,2.6,2.6],sek:3.8,winter:1,one:'Hagebutte',many:'Hagebutten',art:'die',ripe:'Die Hagebutten sind reif',grows:'Die Hagebutten werden langsam rot',sub:'Eine wilde Rose. Sie trägt als Einzige auch im Winter'}};
+  hagebutte:{name:'Hagebutten',item:'hagebutten',weise:'brust',lv:26,grow:600,n:4,xp:4,preis:[8,12],kauf:210,f:[3.2,2.6,2.6],sek:4.6,winter:1,one:'Hagebutte',many:'Hagebutten',art:'die',ripe:'Die Hagebutten sind reif',grows:'Die Hagebutten werden langsam rot',sub:'Eine wilde Rose. Sie trägt als Einzige auch im Winter'}};
  const IST=t=>!!ART[t],ruht=t=>IST(t)&&!ART[t].winter,O_='stroke="#4b2a1c" stroke-width="2.200" stroke-linejoin="round"',BL=(x,y,r)=>`<path d="M${x} ${y}q4-7 11-6-1 7-11 6z" fill="#6fa04a" ${O_} transform="rotate(${r} ${x} ${y})"/>`;
  const kug=(L,f,d)=>L.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#4b2a1c" stroke-width="1.700"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.26}" fill="${d}"/>`).join('');
  const SYM={
@@ -47,7 +47,7 @@ const OBSTE=(()=>{
  const modell=t=>TEILE[t]?{s:1,y:0,teile:TEILE[t],laub:LAUB[t],typ:t}:null;
  // Punkte außen auf der Krone, nach vorn sortiert; o.u: nur dieser Höhenbereich, o.d: Mindestabstand
  function kronen(t,n,o={}){const L=[];for(const[f,x,y,z,b,h,r]of TEILE[t]){const c=Math.cos(r),q=Math.sin(r),K=KR[f],y0=Math.min(...K.map(p=>p[1])),y1=Math.max(...K.map(p=>p[1]));for(const p of K){const u=(p[1]-y0)/(y1-y0);if(u<(o.u||[0,1])[0]||u>(o.u||[0,1])[1])continue;const k=o.k||.93;L.push([x+(p[0]*c+p[2]*q)*b*k,y+p[1]*h,z+(-p[0]*q+p[2]*c)*b*k])}}
-  const M=L.map((p,i)=>[p,H1(i*3+(o.sd||1))*.9-(p[2]>-.15?.8:0)]).sort((a,b)=>a[1]-b[1]),A=[];for(const[p]of M){if(A.length>=n)break;if(!A.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])<(o.d||.2)))A.push(p)}return A}
+  const M=L.map((p,i)=>[p,H1(i*3+(o.sd||1))*.9-(p[2]>-.15?.36:0)]).sort((a,b)=>a[1]-b[1]),A=[];for(const[p]of M){if(A.length>=n)break;if(!A.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])<(o.d||.2)))A.push(p)}return A}
  const GR={satt:[[.70,.94,.58],[.60,.84,.52],[.82,1.04,.62]]},HB={gelb:[[1.15,.86,.26],[1.05,.70,.22],[1.2,1.0,.38]],rot:[[1.0,.40,.20],[.86,.28,.17],[1.12,.60,.24]],gold:[[1.1,.76,.24],[.92,.58,.20],[1.16,.90,.32]],gruengelb:[[.86,.86,.30],[.72,.76,.28],[1.02,.98,.36]]};
  const erde=(X,h,r=.42,sd=3,x0=0)=>{const T=X.B;T.blob(r,C.so,x0,.01,0,1.25,.14,1.25,h.SEA==='winter'?[.7,.6,.52]:[.8,.68,.58],.16,sd,3);if(h.SEA!=='winter')for(let i=0;i<22;i++){const a=i*.29,q=r+.02+H1(i+sd)*.16,g=.02+.03*H1(i*3+sd);T.orb(g,i%6?C.so:C.sn,x0+Math.cos(a)*q,.012,Math.sin(a)*q,1.25,.65,1,i%6?[.86,.72,.56]:[.95,.92,.86],6)}};
  // Falllaub im Herbst
@@ -59,13 +59,13 @@ const OBSTE=(()=>{
  const BAU={
   // Birne: schlanke, hohe Krone, gekalkter Stamm (das macht man gegen Frostrisse)
   birne(X,h){const B=X.B;h.ast(B,[[.02,-.03,-.01],[.022,.2,0],[.028,.46,.012],[.03,.72,.022]],.35,.2,C.wh,[.98,.97,.92],16);for(let i=0;i<11;i++){const a=i*.571;B.orb(.042,C.wh,Math.cos(a)*.195+.03,.705+.04*Math.sin(i*2.1),Math.sin(a)*.195+.02,1,1.25,1,[.98,.97,.92],7)}erde(X,h,.44,2);fall(X,h,'gelb',1.5);
-   return{pts:kronen('birne',22,{sd:3,u:[0,.86],d:.34}),ground:[[.8,.09,1.0],[-.6,.09,1.25]],h:4.6,r:.5}},
-  zwetschge(X,h){erde(X,h,.42,5);fall(X,h,'gold',1.6);return{pts:kronen('zwetschge',38,{sd:5,d:.2}),ground:[],h:3.7,r:.5}},
+   return{pts:kronen('birne',27,{sd:3,u:[0,.86],d:.34}),ground:[[.8,.09,1.0],[-.6,.09,1.25]],h:4.6,r:.5}},
+  zwetschge(X,h){erde(X,h,.42,5);fall(X,h,'gold',1.6);return{pts:kronen('zwetschge',46,{sd:5,k:.86,d:.2}),ground:[],h:3.7,r:.5}},
   // Walnuss: im Frühling hängen grüne Kätzchen
-  walnuss(X,h){erde(X,h,.6,7);fall(X,h,'gruengelb',2);if(h.SEA==='fruehling')kronen('walnuss',34,{sd:8,d:.3}).forEach(([x,y,z],i)=>{for(let k=0;k<4;k++)X.B.orb(.03-.003*k,C.lf,x+.01*Math.sin(k+i),y-.05*k,z,1,1.3,1,[1.35,1.4,.5],6)});return{pts:kronen('walnuss',26,{sd:9,d:.36}),ground:[[.9,.08,1.2],[-.8,.08,1.35],[.2,.08,1.6]],h:4.6,r:.55}},
+  walnuss(X,h){erde(X,h,.6,7);fall(X,h,'gruengelb',2);if(h.SEA==='fruehling')kronen('walnuss',34,{sd:8,d:.3}).forEach(([x,y,z],i)=>{for(let k=0;k<4;k++)X.B.orb(.03-.003*k,C.lf,x+.01*Math.sin(k+i),y-.05*k,z,1,1.3,1,[1.35,1.4,.5],6)});return{pts:kronen('walnuss',26,{k:.86,sd:9,d:.36}),ground:[[.9,.08,1.2],[-.8,.08,1.35],[.2,.08,1.6]],h:4.6,r:.55}},
   // Holunder: viele helle Ruten vom Boden aus, die Dolden liegen oben auf dem Laub
   holunder(X,h){for(let i=0;i<11;i++){const a=i*2.4,b=.11+.05*(i%3),k=.3+.5*H1(i),hh=1.55+.85*H1(i+4)*(1.3-k),e=[Math.cos(a)*k,hh,Math.sin(a)*k*.9],R=[1.6,1.7,1.75],P=[[Math.cos(a)*b,-.04,Math.sin(a)*b],[Math.cos(a+.3)*b*1.6,.5,Math.sin(a+.3)*b*1.6],[e[0]*.72,hh*.66,e[2]*.72],e];h.ast(h.T,P,.055,.01,C.wd2,R,7);if(!i)h.ast(h.T,[[0,-.04,0],[.05,.7,.02],[-.02,1.3,0],[.02,1.9,-.02]],.06,.03,C.wd2,R,8);for(let j=0;j<5;j++){const u=j/5,w=a+j*2.1,q=[mix(P[2][0],e[0],u),mix(P[2][1],hh,u),mix(P[2][2],e[2],u)];h.ast(h.T,[q,[q[0]+Math.cos(w)*.13,q[1]+.12,q[2]+Math.sin(w)*.13],[q[0]+Math.cos(w)*.2,q[1]+.3,q[2]+Math.sin(w)*.2]],.018,.005,C.wd2,R,4)}}
-   if(h.SEA==='fruehling')kronen('holunder',26,{sd:4,u:[.35,1],d:.36}).forEach(p=>dolde(X.B,p[0],p[1],p[2]+.02));erde(X,h,.48,9);fall(X,h,'gruengelb',1.3);return{pts:kronen('holunder',17,{sd:2,u:[.3,1],d:.36}),ground:[],h:2.8,r:.75}},
+   if(h.SEA==='fruehling')kronen('holunder',26,{sd:4,u:[.35,1],d:.36}).forEach(p=>dolde(X.B,p[0],p[1],p[2]+.02));erde(X,h,.48,9);fall(X,h,'gruengelb',1.3);return{pts:kronen('holunder',21,{sd:2,u:[.3,1],d:.36}),ground:[],h:2.8,r:.75}},
   // Johannisbeere: zwei runde Büsche hinter einem niedrigen Geländer
   johannis(X,h){for(const s of[-1,1])erde(X,h,.36,3+s,s*.86);gelaender(X.B,h,[-1.72,0,1.72],.74,.46);fall(X,h,'rot',1.2);const pts=kronen('johannis',34,{sd:3,u:[.12,.95],d:.17});if(h.SEA==='fruehling')pts.forEach(([x,y,z],i)=>{for(let k=0;k<5;k++)X.B.orb(.02,C.lf,x+(k%2?.012:-.012),y-.035*k,z+.02,1,1,1,[1.35,1.4,.7],6)});return{pts,ground:[],h:1.5,r:0,blk:[[-.86,0],[.86,0]]}},
   // Stachelbeere: zwei Hochstämmchen am Pfahl, wie in vielen Bauerngärten
@@ -96,22 +96,57 @@ const OBSTE=(()=>{
  const FARBE={ob_birne:[0x8fae3c,0xe6c22e],ob_zwetschge:[0x8fae5a,0x3f3290],ob_walnuss:[0xc4d8a8,0xffffff],ob_holunder:[0x8fae4a,0x2a1636],ob_johannis:[0xa4c052,0xd0141f],ob_stachel:[0x86ad42,0xb4cc50],ob_hagebutte:[0x93ab4a,0xe0301a]};
  // Tuch unter dem Zwetschgenbaum: kariertes altes Laken, in der Mitte ein Loch für den Stamm
  function tuch(b,D){const r=1.75,n=14;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-r+(i+.5)*2*r/n,z=-r+(j+.5)*2*r/n;if(Math.hypot(x,z)<.36||Math.abs(x)+Math.abs(z)>r*1.72)continue;const s=(i%4<1)+(j%4<1);b.boxC(2*r/n+.006,.014,2*r/n+.006,C.wh,x,.045+.016*Math.sin(x*4)*Math.cos(z*3.3),z,.05*Math.cos(z*3),0,.05*Math.cos(x*4),s===2?[.62,.2,.2]:s?[.96,.56,.52]:[1.02,.99,.92],0)}}
- const netze=(B,dyn,M)=>{for(const t in NETZ){const b=new B(false);NETZ[t](b);dyn('ob_'+t,b.geo(),M.base,150,'hof',true)}const b=new B(false);tuch(b);dyn('ob_tuch',b.geo(),M.base,2,'hof')};
+ // Haselstock zum Abschlagen und Obstpflücker: Ursprung ist die Spitze, der Stiel läuft nach unten
+ const stiel=(b,l,r)=>{for(let i=0;i<5;i++)b.cylC(r*(1-.05*i),r*(1-.05*(i-1)),l/5+.01,C.wd,.006*Math.sin(i*2),-l+l/5*(i+.5),.006*Math.cos(i*3),0,0,0,8,[1.02-.05*(i%2),.8-.04*(i%2),.52]);b.orb(r*1.02,C.wd,0,-l,0,1,.6,1,[.9,.68,.42],8)};
+ const stock=b=>{stiel(b,2.5,.036);for(const[y,a]of[[-.5,1],[-1.1,3],[-1.7,5]])b.orb(.026,C.wd,Math.cos(a)*.03,y,Math.sin(a)*.03,1,1.3,1,[.7,.5,.3],7)};
+ const pfluecker=b=>{stiel(b,2.5,.03);b.g(new THREE.TorusGeometry(.15,.013,7,24),C.dk,0,.1,0,PI/2,0,0,1,1,1,1.6);for(let i=0;i<9;i++){const a=i/9*TAU;b.cylC(.008,.011,.07,C.dk,Math.cos(a)*.15,.13,Math.sin(a)*.15,0,0,0,5,1.7)}const L=[[0,-.18],[.07,-.17],[.13,-.09],[.15,.02],[.145,.1]].map(q=>new THREE.Vector2(...q)),G=new THREE.LatheGeometry(L,18);b.g(G,C.wh,0,0,0,0,0,0,1,1,1,[.93,.86,.7]);const G2=G.clone();G2.scale(-1,1,1);b.g(G2,C.wh,0,0,0,0,0,0,.94,1,.94,[.7,.62,.48])};
+ const netze=(B,dyn,M)=>{for(const t in NETZ){const b=new B(false);NETZ[t](b);dyn('ob_'+t,b.geo(),M.base,150,'hof',true)}const b=new B(false);tuch(b);dyn('ob_tuch',b.geo(),M.base,2,'hof');for(const[k,f]of[['ob_stock',stock],['ob_pfluecker',pfluecker]]){const q=new B(false);f(q);dyn(k,q.geo(),M.base,2,'hof',true)}};
 
  /* ---------- ERNTEN ---------- */
  const erst=(A,i,f)=>{if(!A.da[i]){A.da[i]=1;f()}};
- // Schütteln: zweimal kräftig, die Früchte prasseln herunter, hüpfen einmal und kommen dann in den Korb
- const stoss=(t,s)=>{let k=0;for(const a of[.35,1.35])if(t>a&&t<a+.95)k=Math.max(k,Math.sin((t-a)/.95*PI));return k*s};
- function ernten(o,F,A,t,K,korb,laut){const n=F.pts.length,sek=A.sek,w=stoss(t,1);MODELS.wackeln(o.id,t<sek?Math.sin(t*27)*.022*w:0);let da=0;const zw=o.type==='zwetschge';
-  if(zw){const g=sst(0,.3,t)*(1-sst(sek-.1,sek+.35,t));if(g>.02)K.stell('ob_tuch',o.x,0,o.z,0,.2,0,g,1,g)}if(w>.5&&Math.random()<.5)CHARS.staub(o.x+(Math.random()-.5)*1.8,o.z+(Math.random()-.5)*1.4,.5,2,'blatt',2.2+Math.random());
-  for(let i=0;i<n;i++){const[x0,y0,z0]=F.pts[i],h1=H1(i*3+1),h2=H1(i*5+2),t0=h1<.55?.5+.5*h1/.55*.9:1.5+.65*(h1-.55)/.45,T=Math.sqrt(2*Math.max(.2,y0-.1)/9.5),bx=o.x+(x0-o.x)*(zw?.92:1.12)+(h2-.5)*.3,bz=o.z+(z0-o.z)*(zw?.92:1.12)+.18+(H1(i*7)-.5)*.3,yb=zw?.13:.1,tk=2.55+(sek-2.75)*((i*7)%n)/n;let x=x0,y=y0,z=z0,g=1,rx=0,rz=0;
+ /* Mit der langen Stange (Jarvis, 31.12.2026: Beim Schütteln steckte der Kopf in der Krone, bei der Birne blieb die Hand einen Meter vor dem Baum).
+    Zwetschge und Walnuss schlägt man mit einem Haselstock herunter, Birnen holt der Obstpflücker mit dem Beutel. Holunder und Hagebutte greift die Hand wirklich.
+    A.S = Stellen am Baum, an denen die Figur nacheinander arbeitet; jede Frucht gehört zur nächsten Stelle */
+ const STA={birne:1,zwetschge:1,walnuss:1},HAND={holunder:1,hagebutte:1},LANG=2.5,SCH=1.16;
+ function plan(o,F,A){if(A.S)return A.S;const[ax,az]=A.av,y=Math.atan2(o.x-ax,o.z-az),s=Math.sin(y),c=Math.cos(y),sh=[ax-c*.3,SCH,az+s*.3],R={y,s,c,sh,L:[],von:[]},vorn=p=>-((p[0]-o.x)*s+(p[2]-o.z)*c),n=o.type==='birne'?6:STA[o.type]?4:5;
+  const reich=p=>{const d=Math.hypot(p[0]-sh[0],p[1]-sh[1],p[2]-sh[2]);return HAND[o.type]?p[1]<1.95&&p[1]>.75&&d<1.45:p[1]>1.5&&vorn(p)>-.1&&d<3.3};let K=F.pts.map((p,i)=>i).filter(i=>reich(F.pts[i]));if(K.length<3)K=F.pts.map((p,i)=>i).sort((a,b)=>Math.hypot(F.pts[a][0]-sh[0],F.pts[a][1]-sh[1],F.pts[a][2]-sh[2])-Math.hypot(F.pts[b][0]-sh[0],F.pts[b][1]-sh[1],F.pts[b][2]-sh[2])).slice(0,8);
+  const W=[K[0]];while(W.length<Math.min(n,K.length)){let b=-1,bs=-1;for(const i of K){const d=Math.min(...W.map(j=>Math.hypot(F.pts[i][0]-F.pts[j][0],F.pts[i][1]-F.pts[j][1],F.pts[i][2]-F.pts[j][2])));if(d>bs){bs=d;b=i}}W.push(b)}
+  W.sort((a,b)=>F.pts[a][1]-F.pts[b][1]);R.L=W.map(i=>F.pts[i]);const Z=R.L.map(()=>0);R.von=F.pts.map(p=>{let k=0,d=99;R.L.forEach((q,i)=>{const e=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(e<d){d=e;k=i}});return[k,Z[k]++]});R.Z=Z;return A.S=R}
+ // Zeitfenster der Stellen: beim Abschlagen bis 2,6 s, danach wird aufgelesen
+ const fen=(A,typ)=>{const E=ART[typ].weise==='schuettel'?2.7:A.sek-.75;return[.4,(E-.4)/A.S.L.length]};
+ // Spitze der Stange zur Zeit t, k = wie weit sie schon oben ist, h = Schlag
+ function spitze(A,typ,t){const S=A.S,[t0,D]=fen(A,typ),n=S.L.length,u=(t-t0)/D,k=cl(Math.floor(u),0,n-1),f=cl(u-k,0,1),P=S.L[k],V=k?S.L[k-1]:P,e=sst(0,.38,f),E=t0+D*n,auf=sst(.08,.5,t)*(1-sst(E,E+.4,t)),q=[0,1,2].map(i=>mix(V[i],P[i],e)),d=[q[0]-S.sh[0],q[1]-S.sh[1],q[2]-S.sh[2]],l=Math.hypot(...d);
+  const schl=typ!=='birne'&&u>0&&u<n?Math.sin(cl((f-.36)/.5,0,1)*PI*2.999)*(f<.86?1:0):0,ein=typ==='birne'?-.02+.03*Math.sin(t*16)*(f>.4?1:0):-.12+.2*Math.max(0,schl)-.1*Math.max(0,-schl);const z=q.map((v,i)=>v+d[i]/l*ein);if(typ==='birne')z[1]-=.16;else z[1]+=.12*schl;
+  // unten: die Stange steht schräg vor der Figur
+  const un=typ==='birne'?[S.sh[0]+S.s*.75+S.c*.45,1.62,S.sh[2]+S.c*.75-S.s*.45]:[S.sh[0]+S.s*1.5,.9,S.sh[2]+S.c*1.5];return{p:z.map((v,i)=>mix(un[i],v,auf)),auf,k,f,E,n}}
+ const _d=new THREE.Vector3(),_u=new THREE.Vector3(0,1,0),_qq=new THREE.Quaternion(),_ee=new THREE.Euler(0,0,0,'YXZ');
+ const griff=(S,p)=>{const d=[p[0]-S.sh[0],p[1]-S.sh[1],p[2]-S.sh[2]],l=Math.hypot(...d)||1,r=Math.min(.58,l*.5);return[S.sh[0]+d[0]/l*r+S.s*.1,S.sh[1]+d[1]/l*r,S.sh[2]+d[2]/l*r+S.c*.1]};
+ function stange(o,A,t,K){const Q=spitze(A,o.type,t),g=griff(A.S,Q.p),da=sst(.02,.3,t)*(1-sst(Q.E+.3,Q.E+.55,t));if(da<.02)return Q;_d.set(Q.p[0]-g[0],Q.p[1]-g[1],Q.p[2]-g[2]).normalize();_ee.setFromQuaternion(_qq.setFromUnitVectors(_u,_d));K.stell(o.type==='birne'?'ob_pfluecker':'ob_stock',Q.p[0],Q.p[1],Q.p[2],_ee.x,_ee.y,_ee.z,da,da,da);return Q}
+ // Haltung der Figur, läuft nach der Grundbewegung (chars.js)
+ function nach(H){const O=FORST.obstWeise();if(!O||!O[3]||!O[3].S)return;const[w,t,typ,A]=O,S=A.S;H.grp.updateMatrixWorld(true);
+  if(STA[typ]){const Q=spitze(A,typ,t),g=griff(S,Q.p),k=sst(.02,.25,t)*(1-sst(Q.E+.25,Q.E+.5,t));if(k>.01)ARME.greif(H,1,g[0],g[1],g[2],k);
+   if(w==='schuettel'&&t>Q.E+.45&&A.gr&&t<A.sek){const G=A.gr;ARME.greif(H,1,G[0],G[1]+.08,G[2],sst(Q.E+.45,Q.E+.75,t)*(1-sst(A.sek-.25,A.sek,t)))}return}
+  if(HAND[typ]){const[t0,D]=fen(A,typ),u=(t-t0)/D,k=Math.floor(u),f=u-k;if(k<0||k>=S.L.length)return;const P=S.L[k],g=sst(.02,.34,f)*(1-sst(.62,.95,f));if(g>.01)ARME.greif(H,1,P[0]-S.s*.05,P[1]+.02+.03*Math.sin(t*30)*sst(.34,.4,f)*(1-sst(.5,.56,f)),P[2]-S.c*.05,g)}}
+ // Abschlagen: Die Früchte prasseln herunter, hüpfen einmal, dann liest die Figur sie auf
+ function ernten(o,F,A,t,K,korb,laut){const n=F.pts.length,sek=A.sek,S=plan(o,F,A),[t0_,D]=fen(A,o.type),Q=stange(o,A,t,K),wk=Q.auf>.9&&Q.f>.36&&Q.f<.95?1:0;MODELS.wackeln(o.id,Math.sin(t*27)*.012*wk);let da=0;const zw=o.type==='zwetschge';A.gr=null;let gb=1e9;
+  if(zw){const g=sst(0,.3,t)*(1-sst(sek-.1,sek+.35,t));if(g>.02)K.stell('ob_tuch',o.x,0,o.z,0,.2,0,g,1,g)}if(wk&&Math.random()<.4)CHARS.staub(Q.p[0]+(Math.random()-.5)*.6,Q.p[2]+(Math.random()-.5)*.6,.3,2,'blatt',Q.p[1]);
+  for(let i=0;i<n;i++){const[x0,y0,z0]=F.pts[i],h1=H1(i*3+1),h2=H1(i*5+2),[k,r]=S.von[i],t0=t0_+D*(k+.44+.5*h1),T=Math.sqrt(2*Math.max(.2,y0-.1)/9.5),bx=o.x+(x0-o.x)*(zw?.92:1.12)+(h2-.5)*.3-S.s*.25,bz=o.z+(z0-o.z)*(zw?.92:1.12)+(H1(i*7)-.5)*.3-S.c*.25,yb=zw?.13:.1,tk=Q.E+.7+(sek-Q.E-1.15)*((i*7)%n)/n;let x=x0,y=y0,z=z0,g=1,rx=0,rz=0;
    if(t>t0){const u=t-t0;if(u<T){const e=u/T;x=mix(x0,bx,e*.7);z=mix(z0,bz,e*.7);y=mix(y0,yb,e*e);rz=u*5*(h2-.5)}else{const v=(u-T)/.34,e=Math.min(1,v);x=mix(mix(x0,bx,.7),bx,e);z=mix(mix(z0,bz,.7),bz,e);y=yb+(v<1?Math.sin(v*PI)*.2:0);rz=1.3*(h2-.5)+PI*.5*e;erst(A,i,()=>{if(i%4===0)laut('plop')})}
-    if(t>tk){const u=(t-tk)/.46;if(u>=1){da++;continue}const k=korb(),e=sst(0,1,u);x=mix(x,k[0],e);y=mix(y,k[1],e)+Math.sin(u*PI)*.55;z=mix(z,k[2],e);g=1-.5*e*e}}else if(w>.1)x+=Math.sin(t*27)*.022*w*y0;
+    // aufgelesen: erst rollt sie zur Hand, dann hebt die Hand sie in den Korb
+    const hx=S.sh[0]+S.s*.72,hz=S.sh[2]+S.c*.72;if(t>tk-.55&&t>t0+T+.1){const e=sst(tk-.55,tk,t);x=mix(x,hx+(h2-.5)*.25,e*.85);z=mix(z,hz+(h1-.5)*.25,e*.85)}
+    if(tk-t<.35&&tk-t>-.1&&Math.abs(tk-t)<gb){gb=Math.abs(tk-t);A.gr=[hx,.22,hz]}
+    if(t>tk){const u=(t-tk)/.4;if(u>=1){da++;continue}const k=korb(),e=sst(0,1,u);x=mix(x,k[0],e);y=mix(y,k[1],e)+Math.sin(u*PI)*.3;z=mix(z,k[2],e);g=1-.5*e*e}}else if(wk&&k===Q.k)x+=Math.sin(t*27+i)*.02;
    K.stell('ob_'+o.type,x,y,z,rx,i,rz,g,g,g,farbe('ob_'+o.type,1,i))}
   return da/n}
+ // Birne mit dem Beutel, Holunder und Hagebutte mit der Hand: eine Stelle nach der anderen
+ function pfluecken(o,F,A,t,K,korb,laut){const n=F.pts.length,S=plan(o,F,A),[t0_,D]=fen(A,o.type),b=o.type==='birne',Q=b?stange(o,A,t,K):null,kind='ob_'+o.type;let da=0;
+  for(let i=0;i<n;i++){let[x,y,z]=F.pts[i],g=1;const[k,r]=S.von[i],ts=t0_+D*(k+(b?.36:.42)+(b?.55:.2)*r/Math.max(1,S.Z[k])),u=t-ts;
+   if(u>0){erst(A,i,()=>{if(r%2===0)laut('plop');CHARS.staub(x,z,.15,1,'blatt',y)});if(b){const w=u/.16;if(w>=1){da++;continue}x=mix(x,Q.p[0],w);y=mix(y,Q.p[1]+.05,w);z=mix(z,Q.p[2],w);g=1-.45*w}else{const w=u/.5;if(w>=1){da++;continue}const q=korb(),e=sst(0,1,w);x=mix(x,q[0],e);y=mix(y,q[1],e)+Math.sin(w*PI)*.12;z=mix(z,q[2],e);g=1-.5*e*e}}else if(u>-.16)x+=Math.sin(u*70)*.02;
+   K.stell(kind,x,y,z,0,i*1.7,0,g,g,g,farbe(kind,1,i))}
+  if(b){/* zum Schluss kullern die Birnen aus dem Beutel in den Korb */const E=Q.E+.25;for(let i=0;i<6;i++){const u=(t-E-i*.06)/.3;if(u<=0||u>=1)continue;const q=korb(),e=sst(0,1,u);K.stell(kind,mix(Q.p[0],q[0],e),mix(Q.p[1],q[1],e)+Math.sin(u*PI)*.15,mix(Q.p[2],q[2],e),0,i,u*3,.6,.6,.6,farbe(kind,1,i))}return sst(E,E+.5,t)}return da/n}
  const _a=new THREE.Color(),_b=new THREE.Color();function farbe(kind,w,i){const[c0,c1]=FARBE[kind];_a.set(c0);if(kind==='ob_stachel'&&i%3===0)_b.set(0xb8485a);else _b.set(c1);return _a.lerp(_b,w*w)}
  const weise=t=>IST(t)?ART[t].weise:null;
  // Wo die Figur steht: beim Schütteln direkt am Stamm, bei den Sträuchern genau davor
- function platz(o,W){const w=weise(o.type),p=CHARS.ort(),r=p[2]===o.area&&p[0]>o.x?1:-1;let L;if(w==='schuettel'){const b=o.type==='walnuss'?.79:.7;L=[[r*b,.36],[-r*b,.36],[r*b,.6],[-r*b,.6]]}else if(w==='brust'){const a=(o.rot|0)*PI/2,q=Math.cos(a),s=Math.sin(a);L=(o.type==='hagebutte'?[[.3,1.62],[-.3,1.62],[1.7,.3]]:[[.62,1.12],[-.62,1.12],[.62,1.35]]).map(([x,z])=>[x*q+z*s,-x*s+z*q])}else L=o.type==='birne'?[[r*1.35,.95],[-r*1.35,.95]]:[[r*1.25,1.15],[-r*1.25,1.15]];
+ function platz(o,W){const w=weise(o.type),p=CHARS.ort(),r=p[2]===o.area&&p[0]>o.x?1:-1;let L;if(w==='schuettel'){const b=o.type==='walnuss'?.79:.7;L=b>.75?[[r*1.75,1.35],[-r*1.75,1.35],[r*1.9,.8],[-r*1.9,.8],[r*1.2,1.95]]:[[r*1.5,1.2],[-r*1.5,1.2],[r*1.65,.7],[-r*1.65,.7],[r*1.1,1.65]]}else if(w==='brust'){const a=(o.rot|0)*PI/2,q=Math.cos(a),s=Math.sin(a);L=(o.type==='hagebutte'?[[.3,1.62],[-.3,1.62],[1.7,.3]]:[[.62,1.12],[-.62,1.12],[.62,1.35]]).map(([x,z])=>[x*q+z*s,-x*s+z*q])}else L=o.type==='birne'?[[r*1.4,1.0],[-r*1.4,1.0],[r*1.65,.5],[-r*1.65,.5]]:[[r*.95,1.12],[-r*.95,1.12],[r*1.35,.7],[-r*1.35,.7]];
   for(const[x,z]of L)if(!W.isBlocked(o.area,o.x+x,o.z+z))return[o.x+x,o.z+z];return null}
- return{ART,IST,ruht,modell,SYM,daten,bau,netze,FARBE,farbe,ernten,weise,platz,KORB:Object.keys(ART)}})();
+ return{ART,IST,ruht,modell,SYM,daten,bau,netze,FARBE,farbe,ernten,pfluecken,nach,STA,HAND,weise,platz,KORB:Object.keys(ART)}})();
