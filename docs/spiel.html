@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["114","6c6fd40da9"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["114","b6161456bf"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -16291,9 +16291,15 @@ const HOFK=(()=>{
    else{const yk=um?5.02:4.03;b.orb(.12,C.st,0,yk,0,1,1.1,1,[1.5,1.15,.5],12);b.cylC(.015,.015,.4,C.st,0,yk+.28,0,0,0,0,6,[1.5,1.15,.5])}
    for(let i=0;i<2;i++)b.box(1.5-.1*i,.15*(2-i),.32,C.sn,0,0,vo+.13+i*.28,0,.92,.03);lantern(b,-.72,1.9,ap+.25);pflaster(b,-.8,.8,vo+.8,vo+1.25,6);if(um)b.sub(1.15,.3,1.9,.5,c=>{kanne(c,-.2,0,1);kanne(c,.28,.06,.95)})});
   if(S===3){b.sub(2.85,0,.5,.75,c=>{for(const q of[-1,1])for(const e of[-1,1])c.box(.07,1.55,.07,C.wd2,q*.58,0,e*.17,0,EI2,.02);for(const yy of[.3,.72,1.14])c.box(1.24,.05,.42,C.wd,0,yy,0,0,HELL,.015);c.boxC(1.42,.07,.6,W?C.wh:C.sl,0,1.6,0,.12,0,0,W?SN:SCHI,.02);for(let i=0;i<8;i++){const yy=[.35,.77,1.19][i/3|0],x=(i%3-1)*.38;if(i===5)continue;c.cyl(.16,.16,.12,C.st,x,yy,.02,24,[[1.45,1.0,.36],[1.3,.62,.25],[1.55,1.2,.62]][i%3]);c.cyl(.145,.145,.01,C.st,x,yy+.118,.02,24,[1.6,1.18,.48])}});xR(X,2.85,.5,1.1,1.0)}
-  const M=PL.molkerei;{const[x,z]=M.T;b.sub(x,0,z,0,c=>{c.box(1.05,.07,.5,C.wd,0,.62,0,0,HELL,.02);for(const q of[-1,1])c.box(.07,.62,.4,C.wd2,q*.42,0,0,0,EI2,.02);c.box(.8,.05,.36,C.wd2,0,.2,0,0,EI,.01);c.cyl(.11,.12,.22,C.sn,-.3,.69,0,18,[.92,1,1.08]);c.cyl(.09,.11,.05,C.sn,-.3,.91,0,18,[1,1.08,1.16]);c.box(.36,.025,.26,C.wd,.18,.69,.02,.1,HELL,.008);c.box(.2,.05,.2,C.wh,.18,.715,.02,.3,[1.05,1.02,.95],.02);c.box(.2,.012,.05,C.rd,.18,.766,.02,.3,1,.004)});xR(X,x,z,1.1,.55)}
+  const M=PL.molkerei;{const[x,z]=M.T;b.sub(x,0,z,0,c=>{c.box(1.05,.07,.5,C.wd,0,.62,0,0,HELL,.02);for(const q of[-1,1])c.box(.07,.62,.4,C.wd2,q*.42,0,0,0,EI2,.02);c.box(.8,.05,.36,C.wd2,0,.2,0,0,EI,.01);if(S===3){presse(c);c.cyl(.11,.12,.22,C.sn,-.18,.25,.02,18,[.92,1,1.08]);c.cyl(.09,.11,.05,C.sn,-.18,.47,.02,18,[1,1.08,1.16]);return}c.cyl(.11,.12,.22,C.sn,-.3,.69,0,18,[.92,1,1.08]);c.cyl(.09,.11,.05,C.sn,-.3,.91,0,18,[1,1.08,1.16]);c.box(.36,.025,.26,C.wd,.18,.69,.02,.1,HELL,.008);c.box(.2,.05,.2,C.wh,.18,.715,.02,.3,[1.05,1.02,.95],.02);c.box(.2,.012,.05,C.rd,.18,.766,.02,.3,1,.004)});xR(X,x,z,1.1,.55)}
   b.cyl(.4,.42,.05,C.sn,M.F[0],0,M.F[1],16,.88);xC(X,M.F[0],M.F[1],.25);if(S>1){b.cyl(.6,.62,.05,C.sn,M.V[0],0,M.V[1],18,.88);xC(X,M.V[0],M.V[1],.45)}if(!um)kanne(b,1.35,2.45,1);kuebel(b,3.05,1.7,2);kuebel(b,-2.95,-.2,4);
   xC(X,0,cz,RA+.05);xR(X,0,cz+RA+.2,1.5,.5);xAO(X,0,cz,RA*2+.5,RA*2+.5,.55);xDirt(X,0,2.7,6.2,1.9,.5);X.fx.lamps.push({x:-.72,y:1.8,z:cz+2.15});xPool(X,0,2.7,2.8,.8);if(S===3)X.fx.lamps.push({x:0,y:4.7,z:cz+1.15})}
+ /* Käse (Bastian, 31.12.2026: „kann nicht ab der Hälfte der Zeit eine Folge-Animation kommen, die Figur muss dafür nichts machen“). Ab Stufe 3 steht auf dem Tisch eine Presse.
+    Halbe Zeit: Der Bruch steigt im Tuch aus dem Bottich in die Form, die Presse dreht sich zu, Molke tropft in den Eimer. Letztes Fünftel: Der Laib liegt auf seinem Brett, wird ab und zu gewendet und langsam gelb. A.kz = 0 rühren, 1 pressen, 2 reifen */
+ const KP={fx:.24,bx:-.27,y:.69,vorn:.45},
+  presse=c=>{for(const q of[-1,1]){c.box(.07,.86,.09,C.wd2,KP.fx+q*.235,.69,-.02,0,EI2,.012);c.box(.09,.05,.3,C.wd2,KP.fx+q*.235,.69,-.02,0,EI,.012)}c.box(.62,.11,.13,C.wd2,KP.fx,1.5,-.02,0,EI,.02);c.g(new THREE.TorusGeometry(.055,.014,6,18),C.dk,KP.fx,1.5,-.02,PI/2,0,0,1,1,1,1.3);
+   for(let i=0;i<12;i++){const a=i/12*TAU;c.boxC(.088,.19,.024,C.wd,KP.fx+Math.sin(a)*.175,.8,Math.cos(a)*.175-.02,0,a,0,HELL.map(v=>v*(i%2?.88:1.04)),.005)}for(const y of[.745,.855])c.g(new THREE.TorusGeometry(.19,.011,6,28),C.dk,KP.fx,y,-.02,PI/2,0,0,1,1,1,1.3);c.cyl(.17,.17,.012,C.wd2,KP.fx,.695,-.02,20,EI);
+   c.boxC(.06,.022,.16,C.wd,KP.fx,.705,.22,.12,0,0,HELL,.006);c.cyl(.12,.095,.17,C.wd,KP.fx,0,KP.vorn,18,[1.05,.78,.5]);c.g(new THREE.TorusGeometry(.118,.01,6,24),C.dk,KP.fx,.13,KP.vorn,PI/2,0,0,1,1,1,1.2);c.cyl(.108,.108,.01,C.wh,KP.fx,.13,KP.vorn,18,[1.06,1.05,.96])};
  const bau=(X,typ,L,h)=>{if(fremd(typ))return WERK.bau(X,typ,L,h);L=cl(L,1,3);X.h=HOCH[typ][L];(typ==='molkerei'?molk:kueche)(X,X.B,L,h)};
 
  /* ---------- BEWEGTE TEILE ---------- */
@@ -16334,13 +16340,16 @@ const HOFK=(()=>{
   RB.hkT_butter=b=>{b.box(.32,.025,.24,C.wd,0,0,0,0,HELL,.008);b.box(.24,.12,.16,C.st,0,.025,0,0,[1.62,1.36,.62],.02);b.g(new THREE.TorusGeometry(.036,.006,5,18),C.st,0,.147,0,PI/2,0,0,1.2,1,1,[1.3,1,.4]);for(let i=0;i<5;i++)b.orb(.012,C.st,Math.cos(i*1.257)*.02,.146,Math.sin(i*1.257)*.02,1,.4,1,[1.35,1.05,.42],6)};
   RB.hkT_quark=b=>{b.cyl(.18,.12,.12,C.wd,0,0,0,24,[1.2,.72,.42]);b.g(new THREE.TorusGeometry(.178,.012,6,28),C.wd,0,.12,0,PI/2,0,0,1,1,1,[1.35,.85,.52]);b.blob(.155,C.wh,0,.115,0,1,.42,1,[1.07,1.06,1.02],.1,4,3);for(let i=0;i<9;i++)b.boxC(.03,.006,.008,C.lf,.08*Math.cos(i*2.4)*Math.sqrt(i/9),.183-.02*i/9,.08*Math.sin(i*2.4)*Math.sqrt(i/9),0,i,0,[.7,1.1,.5],.002)};
   RB.hkT_sahne=b=>{b.cyl(.11,.12,.2,C.sn,0,0,0,22,[.72,.9,1.08]);b.cyl(.125,.11,.05,C.sn,0,.2,0,22,[.8,.98,1.15]);b.g(new THREE.TorusGeometry(.121,.008,6,26),C.wh,0,.1,0,PI/2,0,0,1,1,1,WE);b.g(new THREE.TorusGeometry(.06,.014,7,16,PI),C.sn,.115,.12,0,0,0,-PI/2,1,1,1,[.72,.9,1.08]);b.blob(.105,C.wh,0,.245,0,1,.5,1,[1.1,1.08,1.0],.1,5,2)};
-  RB.hkT_kaese=b=>{b.box(.44,.025,.4,C.wd,0,0,0,0,HELL,.008);b.cyl(.18,.18,.13,C.st,0,.025,0,30,[1.45,1.0,.36]);b.cyl(.165,.165,.012,C.st,0,.153,0,30,[1.6,1.18,.48]);b.sub(0,.166,0,.4,b=>{b.boxC(.1,.008,.012,C.wd2,0,0,0,0,0,0,EI2,.002);b.boxC(.012,.008,.1,C.wd2,0,0,0,0,0,0,EI2,.002)})};WERK.requisiten(RB)}
+  RB.hkT_kaese=b=>{b.box(.44,.025,.4,C.wd,0,0,0,0,HELL,.008);b.cyl(.18,.18,.13,C.st,0,.025,0,30,[1.45,1.0,.36]);b.cyl(.165,.165,.012,C.st,0,.153,0,30,[1.6,1.18,.48]);b.sub(0,.166,0,.4,b=>{b.boxC(.1,.008,.012,C.wd2,0,0,0,0,0,0,EI2,.002);b.boxC(.012,.008,.1,C.wd2,0,0,0,0,0,0,EI2,.002)})};RB.hkBrettK=b=>b.box(.44,.025,.4,C.wd,0,0,0,0,HELL,.008);
+  RB.hkPressK=b=>{b.cyl(.155,.155,.04,C.wd,0,0,0,24,[1.05,.78,.5]);b.box(.3,.035,.06,C.wd2,0,.04,0,0,EI,.008);b.cylC(.026,.026,.62,C.wd,0,.36,0,0,0,0,12,HELL);for(let i=0;i<14;i++)b.g(new THREE.TorusGeometry(.027,.005,4,14),C.wd,0,.12+i*.036,0,PI/2+.12,0,0,1,1,1,[.86,.62,.38]);b.cylC(.018,.018,.5,C.dk,0,.64,0,0,0,PI/2,10,1.4);for(const q of[-1,1])b.orb(.032,C.wd,q*.25,.64,0,1,1,1,EI2,10)};
+  RB.hkTuch=b=>{b.blob(.17,C.wh,0,0,0,1,.82,1,[1.08,1.07,1.03],.1,4,3);for(let i=0;i<9;i++){const a=i/9*TAU;b.boxC(.016,.14,.02,C.wh,Math.cos(a)*.085,.1,Math.sin(a)*.085,-Math.sin(a)*.8,0,Math.cos(a)*.8,[.96,.95,.92],.006)}b.orb(.05,C.wh,0,.165,0,1,.8,1,[1.06,1.05,1.0],10);for(let i=0;i<6;i++){const a=i/6*TAU;b.boxC(.05,.1,.014,C.wh,Math.cos(a)*.05,.225,Math.sin(a)*.05,Math.sin(a)*.5,-a,-Math.cos(a)*.5,[1.1,1.09,1.05],.006)}b.g(new THREE.TorusGeometry(.04,.01,6,16),C.wd,0,.185,0,PI/2,0,0,1,1,1,[.8,.55,.3])};
+  [['hkLaib0',[1.08,1.04,.86],[1.12,1.09,.94]],['hkLaib1',[1.3,1.08,.58],[1.4,1.18,.7]],['hkLaib2',[1.45,1.0,.36],[1.6,1.18,.48]]].forEach(([n,r,d])=>{RB[n]=b=>{b.cyl(.18,.18,.13,C.st,0,-.065,0,30,r);for(const q of[-1,1]){b.cylC(.165,.165,.012,C.st,0,q*.066,0,0,0,0,30,d);b.sub(0,q*.072,0,.4,b=>{b.boxC(.1,.008,.012,C.wd2,0,0,0,0,0,0,EI2,.002);b.boxC(.012,.008,.1,C.wd2,0,0,0,0,0,0,EI2,.002)})}}});WERK.requisiten(RB)}
  // Stab von der Spitze a zum oberen Ende (Richtung u), in der Welt
  const UP=new THREE.Vector3(0,1,0),RI=new THREE.Vector3();
  const neben=(n,i)=>n<2?0:i?.155:-.155,klein=n=>n>1?.74:1,TL=.054;
  function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){if(fremd(typ))continue;const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
   const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;weg(typ)}continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K)}}
- function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkMus','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
+ function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkMus','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr','hkBrettK','hkPressK','hkTuch','hkLaib0','hkLaib1','hkLaib2'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
  /* Zwischen dem Ende der Bewegung und dem Verbuchen vergeht ein Augenblick. Solange bleibt das Bild, wie die Figur es hinterlassen hat: Sonst hing kurz der Suppentopf statt der Pfanne da, und die Butter lag noch einmal auf der Bank (Bastian, 28.12.2026) */
  const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
  function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,hol=ar&&ar.k==='holen'?ar:null,hl=halt(A,v),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m};
@@ -16368,12 +16377,24 @@ const HOFK=(()=>{
    // Butterfass: Der Stab stampft von selbst weiter, solange die Butter in Arbeit ist. Zum Herausholen kommt er mit dem Deckel zur Seite
    const u=A.ph*TAU*.55,hub=koch&&but?koch.hub:selbst&&but?.085+.085*Math.sin(u):0,zi=hol&&but?hol.dk:0;A.dk=hol&&but?zi:0;const[dx,dz,dy]=stabWeg(F,A.dk);St('hkDeckel',0,dx,.7+dy,dz,0,0,.0);St('hkStab',0,dx,.75+hub+dy,dz);
    if(selbst&&but){const n=Math.floor(u/TAU+.25);if(n!==A.kl){A.kl=n;ton(o,'klopf',.12,K)}if(Math.random()<dt*2.5){const q=ort(o,F.x,F.z);K.I.kruemel(q[0]+rr(-.05,.05),.8,q[1]+rr(-.05,.05),rr(-.25,.25),rr(.4,.8),rr(-.25,.25),rr(.01,.016),K.F.milch,.5,0)}}
-   if(L>1){St('hkBottich',0,V.x,.05,V.z);const b=g==='b',voll=b?koch?koch.drin:hol?1-.65*hol.aus:1:0,pr=!b||koch?0:v.ready||hol?1:v.progress||0,h=.1+.34*voll;if(voll>.02)St('hkMilch',0,V.x,h,V.z);else K.weg_('hkMilch',0,1);
+   if(L>1){St('hkBottich',0,V.x,.05,V.z);const b=g==='b',voll=b?koch?koch.drin:hol?1-.65*hol.aus:1:0,kae=L===3?kaesen(o,A,v,K,dt,rec,koch,hol,St):0,pr=!b||koch?0:v.ready||hol?1:v.progress||0,h=.1+.34*(kae?hol?.42*(1-hol.aus):.42+.58*(1-sst(.05,.35,kae)):voll);if(voll>.02)St('hkMilch',0,V.x,h,V.z);else K.weg_('hkMilch',0,1);
     // Die Milch dreht sich mit dem Löffel, nach und nach schwimmt oben, was daraus wird
-    if(b&&rec!=='sahne'&&voll>.02&&pr>.08)St('hkBruch',0,V.x,h+.008,V.z,A.ph*.5,0,0,1).scale.set(1,.4+pr,1).multiplyScalar(.35+.65*sst(.08,.7,pr));else K.weg_('hkBruch',0,1);
-    loeffel(o,V,A,hol&&b?PI:A.ph*.9+.6,1,1);if(selbst&&b&&(A.br=(A.br||0)-dt)<=0){A.br=3.4;ton(o,'platsch',.09,K)}}
+    if(b&&rec!=='sahne'&&voll>.02&&pr>.08&&kae<.3)St('hkBruch',0,V.x,h+.008,V.z,A.ph*.5,0,0,1).scale.set(1,.4+pr,1).multiplyScalar((.35+.65*sst(.08,rec==='kaese'&&L===3?.42:.7,pr))*(1-sst(.05,.3,kae)));else K.weg_('hkBruch',0,1);
+    loeffel(o,V,A,hol&&b||kae?PI:A.ph*.9+.6,1,1);if(selbst&&b&&!kae&&(A.br=(A.br||0)-dt)<=0){A.br=3.4;ton(o,'platsch',.09,K)}}
    else{K.weg_('hkBottich',0,1);K.weg_('hkMilch',0,1);K.weg_('hkBruch',0,1);K.weg_('hkRuehr',1,2)}}
   if(!hol)for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
+ function kaesen(o,A,v,K,dt,rec,koch,hol,St){const T=PL.molkerei.T,V=PL.molkerei.V,X=T[0],Z=T[1]-.02,fx=X+KP.fx,bx=X+KP.bx,an_=rec==='kaese'&&!koch&&(v.busy||v.ready||hol),pr=v.ready||hol?1:v.progress||0,ziel=an_?pr>=.8?2:pr>=.5?1:0:0;
+  if(A.kz==null||ziel<A.kz||ziel>A.kz+1)A.kz=ziel;else A.kz=Math.min(ziel,A.kz+dt/3.4);const k=A.kz,u=cl(k,0,1),w=cl(k-1,0,1);
+  if(hol)K.weg_('hkBrettK',0,1);else St('hkBrettK',0,bx,KP.y,Z);
+  // Tuch: aus dem Bottich hoch, abtropfen, hinüber, in die Form
+  if(u>.03&&u<1){const a=sst(.03,.3,u),q=sst(.38,.68,u),r=sst(.7,.86,u),x=mix(V[0],fx,q),z=mix(V[1],Z,q)+.34*Math.sin(q*PI),y=mix(mix(.4,1.5,a),1.03,q)-.2*r,m=St('hkTuch',0,x,y,z,.4*u,.1*Math.sin(uhr*5)*a*(1-r),.12*Math.sin(uhr*4.2)*a*(1-r),mix(.7,1,a)*(1-.1*r));m.scale.y*=1-.35*r;if(a>.4&&q<.9&&Math.random()<dt*16){const p=ort(o,x+rr(-.06,.06),z+rr(-.06,.06));K.I.kruemel(p[0],y-.14,p[1],0,-.2,0,rr(.012,.02),K.F.milch,.6,0)}if(!A.kt&&a>.1){A.kt=1;ton(o,'platsch',.3,K)}}else{K.weg_('hkTuch',0,1);A.kt=0}
+  // Presse: oben, zu, wieder auf. Beim Pressen ruckt sie alle vier Sekunden ein Stück weiter
+  const zu=sst(.84,1,u)*(1-sst(.0,.22,w)),ruck=k===1?Math.floor(uhr/4)+sst(.0,.2,(uhr/4)%1):0,tief=k===1?.02*sst(.5,.8,pr):.02*(w>0?1:0);St('hkPressK',0,fx,mix(1.34,.865,zu)-tief*zu,Z,zu*4+ruck*.9+(w>0?-w*4:0));
+  if(k===1){const n=Math.floor(uhr/4);if(n!==A.kn){A.kn=n;ton(o,'knirsch',.14,K)}if(Math.random()<dt*(2.2-(pr-.5)*4)){const p=ort(o,fx+rr(-.012,.012),Z+.32);K.I.kruemel(p[0],.69,p[1],0,-.1,0,rr(.012,.018),K.F.milch,.42,0)}}
+  // Laib: nach vorn an den Pfosten vorbei auf sein Brett, dann wenden und gelb werden
+  let art=-1;if(w>.2&&!hol){const h=sst(.2,.38,w),q=sst(.4,.82,w),r=sst(.8,1,w),t=(uhr%9)/9,wen=w>=1&&!v.ready?sst(.86,.97,t):0,hu=w>=1&&!v.ready?Math.sin(cl((t-.84)/.15,0,1)*PI):0;art=v.ready?2:w<1?0:pr<.9?(pr<.85?0:1):pr<.96?1:2;
+   St('hkLaib'+art,0,mix(fx,bx,q),mix(mix(.79,1.0,h),KP.y+.1,q)+.14*Math.sin(q*PI)*(1-r)+.3*hu,Z+.42*Math.sin(Math.min(1,h*.4+q*.6)*PI)*(1-r),0,0,PI*wen);if(w>=1&&wen>.98&&!A.kw){A.kw=1;ton(o,'klopf',.12,K)}if(wen<.1)A.kw=0}for(let i=0;i<3;i++)if(i!==art)K.weg_('hkLaib'+i,0,1);
+  return k}
  const ton=(o,n,v,K)=>{const H=K.I.AV.H&&K.I.AV.H.m;if(H){const e=Math.hypot(H.x-o.x,H.z-o.z);if(e<11)laut(n,v*(1-e/11))}};
  // Wo etwas in der Pfanne liegt: eine Forelle quer, zwei nebeneinander, sonst drei Häufchen
  const imPf=(ein,n,i)=>ein?n<2?[0,0,1]:[0,i?.11:-.11,.74]:[.085*Math.cos(i*2.09+.4),.085*Math.sin(i*2.09+.4),.72];
@@ -16390,7 +16411,7 @@ const HOFK=(()=>{
  // Dieselben Teller und Laibe liegen in der Lieferkiste, bis zu zwei übereinander
  function kiste(b,k,x,y,z,w,n){if(!REZ[k])return false;requisiten();const RB=kit().RB,s=Math.min(.68,w/.42),h={butter:.16,quark:.2,kaese:.19}[k]||(REZ[k].g==='k'?.16:.1);
   for(let i=0;i<cl(n,1,2);i++){const e=new b.constructor(false);RB['hkT_'+k](e);const g=e.geo();g.scale(s,s,s);g.rotateY(i*.25);g.translate(x,y+i*h*s,z);b.list.push(g)}return true}
- const back=(o,j)=>{const K=kit();if(!K.K||!K.I.AV.H||(o.area||'hof')!==WORLD.area)return null;requisiten();const v=GAME.view(o.id)||{},L=cl(v.stars||1,1,3),hol=j.kind==='hteller',rec=hol?v.recipe:j.rec,r=REZ[rec];if(!r)return null;const s=platz(o.type,r.g,L),p=ort(o,s.px,s.pz);MF={o,j,rec,g:r.g,k:hol?'holen':'kochen',phase:'hin',t:0,x:p[0],z:p[1],s,L,n:hol?v.out||1:0,aus:0,dk:0,yaw:dre(o)+(s.d<0?-PI/2:PI/2),fa:r.fa,drin:0,w0:.6,hub:0};return p},hatJ=j=>!!(MF&&MF.j===j);
+ const back=(o,j)=>{const K=kit();if(!K.K||!K.I.AV.H||(o.area||'hof')!==WORLD.area)return null;requisiten();const v=GAME.view(o.id)||{},L=cl(v.stars||1,1,3),hol=j.kind==='hteller',rec=hol?v.recipe:j.rec,r=REZ[rec];if(!r)return null;const s=hol&&rec==='kaese'&&L===3?{...platz(o.type,'b',L),x:PL.molkerei.T[0]+KP.bx,z:PL.molkerei.T[1],px:PL.molkerei.T[0]+KP.bx-1.0,pz:PL.molkerei.T[1]+.12,d:1,tisch:1}:platz(o.type,r.g,L),p=ort(o,s.px,s.pz);MF={o,j,rec,g:r.g,k:hol?'holen':'kochen',phase:'hin',t:0,x:p[0],z:p[1],s,L,n:hol?v.out||1:0,aus:0,dk:0,yaw:dre(o)+(s.d<0?-PI/2:PI/2),fa:r.fa,drin:0,w0:.6,hub:0};return p},hatJ=j=>!!(MF&&MF.j===j);
  const SEK=6.2,T1=1.75,sekF=M=>M.g==='f'||M.g==='p'?SEK:2.15,
   // Abholen: TS = Augenblick, in dem alles auf dem Teller ist oder die Butter frei liegt
   tsF=M=>M.g==='k'?.45+Math.max(2,M.n)*1.1:M.g==='p'?2.15:M.g==='f'?1.3:.1,holF=M=>tsF(M)+(M.g==='f'?2.75:M.g==='b'?1.5:1.55),
@@ -16411,7 +16432,7 @@ const HOFK=(()=>{
    const weck=(x,y,z)=>{if(!M.wg){M.wg=1;laut('plop',.8);const p=ort(o,x,z);K.wolke(p[0],y,p[1],8,K.F.gold,.05,.7,1,.7)}};
    if(o.type==='molkerei'){// Butter: Stab und Deckel zur Seite, dann mit beiden Händen herausheben. Aus dem Bottich kommt es direkt hoch
     const b=M.g==='b';if(!b){const d=M.dk=cl((t-.35)/.8,0,1)*(1-cl((t-T-1.6)/.75,0,1)),w=berg(.08,.33,1.15,1.35,t)+berg(T+1.36,T+1.6,T+2.36,T+2.65,t),[x,z,y]=stabWeg(s,d);G(1,lo(x+.03,1.06+y,z),w);G(-1,lo(x+.03,.92+y,z),w);if(t>T+2.3&&!M.zu){M.zu=1;laut('klopf',.4)}}
-    const h=sst(T+.3,T+.85,t),v=sst(T+.5,T+1.0,t),weg=sst(T+1.12,T+1.32,t),fx=s.px+s.d*.6,x0=b?s.x-s.d*.14:s.x,x=mix(x0,fx,v),z=mix(s.z,s.pz,v),y0=b?.36:.42,y=mix(y0,b?1.0:1.02,h),k=1-.96*weg,m=klein(M.n);M.aus=sst(T+.3,T+.6,t);
+    const h=sst(T+.3,T+.85,t),v=sst(T+.5,T+1.0,t),weg=sst(T+1.12,T+1.32,t),fx=s.px+s.d*.6,x0=b?s.x-(s.tisch?0:s.d*.14):s.x,x=mix(x0,fx,v),z=mix(s.z,s.pz,v),y0=s.tisch?.69:b?.36:.42,y=mix(y0,b?1.0:1.02,h),k=1-.96*weg,m=klein(M.n);M.aus=sst(T+.3,T+.6,t);
     if(t>T+.15&&weg<1)for(let i=0;i<M.n;i++){const q=b?[0,neben(M.n,i)]:[0,0];St('hkT_'+M.rec,i,x+q[0]*k,y+(b?0:i*.115)*k,z+q[1]*k,b?.25*Math.sin(i*2+1):PI/2,0,0,k*(b?m:1))}else K.weg_('hkT_'+M.rec,0,4);if(weg>.3)weck(x,1.1,z);
     const w=berg(T,T+.28,T+1.2,T+1.45,t),br=b?(M.n>1?.3:M.rec==='sahne'?.13:.2):.16,gy=Math.max(y,b?.66:.76)+.06;G(-1,lo(x,gy,z-s.d*br),w);G(1,lo(x,gy,z+s.d*br),w);return true}
    // Hofküche: erst auf den Teller tun, dann zur Anrichte drehen und beide Teller nehmen
