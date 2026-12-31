@@ -15,6 +15,42 @@ Gelernt: …
 ```
 
 
+## Lernen aus A129 · Bastians Antworten vom 31.12.2026, 19:32 Uhr, auf den Bericht zur (117)
+Verglichen mit: den Runden „Bauteil neben dem Haus“ (117) und „Bau-Szene am Haus“ (116), dazu den Meinungen, die im Bericht standen.
+
+**1. Eigene Fehlerfunde: 6 von 6 mit „Stimmt“ bestätigt**, kein Fehlalarm. Geschätzt hatte ich im Schnitt 57 %. Achtung: Bastian wurde danach gefragt und hat sie nicht selbst entdeckt, sie waren schon behoben. Das sagt „echt und störend“, nicht „alles gefunden“. Die „Kann“-Funde standen nicht im Bericht, dazu weiß ich nichts.
+
+**2. Was Bastian selbst an Fehlern gefunden hat: 1 ganz, 2 halb, 10 übersehen, von 13**
+- getroffen: wie der Teig in die Form kommt („Bitte ändern“, der Satz ist wohl mit „nicht“ gemeint). Bei mir stand es unter „Kann“, 40 %, und es war nicht im Bericht
+- halb: Kalle und Benno sollen direkt am Gebäude arbeiten. In (116) schrieb ich „passt nicht ans Haus“, in (117) nahm ich den Platz neben dem Haus hin
+- halb: nach dem Hämmern der eigenen Figur „passiert ja gar nichts mehr direkt“. Ich hatte die Pause am Anfang und 35 Sekunden ohne neuen Stein, aber nicht als Hauptsache
+- übersehen, angesehen und nicht erkannt (4): Mühlenprodukte „wtf“, ich schrieb nur, dass den Haferflocken ein Rezept fehlt · Suppen ohne Flüssigkeit, ich schrieb nur etwas zur Farbe · jeder Kuchen bekommt mindestens zwei Sterne, obwohl ich in (116) alle Mischungen gerechnet hatte · Belag ohne Knopf für „ohne“
+- übersehen, sogar gelobt (1): „Eine Stunde später“ klein unten am Rand. Zu groß war nur das Fenster, nicht der Platz in der Mitte
+- übersehen, nicht darauf angesehen (5): graue Scheiben vor der Molkerei, vermutlich die Steinplatten ohne Butterfass (auf einem heilen Bild steht es darauf) · Saft verschwindet im Eimer und kommt aus dem Fass, Gären fehlt · Bach mit Beule am Steg · Radlerin sagt nichts, die Karte kann man verpassen · Jules Geschichte: Einstieg „random“, nach dem Bauen kein Wort
+- offen: Können Kalle und Benno bei vollem Hof in anderen Gebäuden landen? Stand bei mir unter „nicht geprüft“ (andere Hofanordnung). Nächste Runde zuerst
+
+**3. Geschmack: 2 ganz, 2 halb, 1 daneben, von 5**
+| Vorhersage | Bastian | |
+|---|---|---|
+| Wassermühle A | A | ganz |
+| Porree bauen | „Bau Porree erstmal ein“, Feldsalat nicht jetzt | ganz |
+| Räucherhaus A (55 %) | C „bringt neues aussehen“, A „komisch … so schmall“, B „zu Basic“ | halb: Wahl falsch, Grund (B sieht aus wie alle) richtig. „mir gefällt es wie Jarvis denkt“ |
+| Suppenküche A (45 %) oder B (40 %) | A und C, C „noch ein bisschen cooler“, B „Nein“ | halb |
+| Tannen B zum Fällen, C zum Verkaufen (50 %) | A selber züchten, B „iwie low“, C braucht mehr Infos | daneben: „Diesmal liegt Jarvis falsch“ |
+
+Nicht gezählt: Zwetschge zuerst (Bastian mag alle Bäume und Sträucher, die Reihenfolge ist offen) · Grünkohl (Grünkohlsuppe bleibt, nur mit Flüssigkeit, das Grünkohlessen ist gestrichen) · Nussöl weglassen (stand nicht im Bericht).
+Muster: Beide Male war C, der offene Platz, bei mir gar nicht im Rennen. Bastian nimmt die Form, die es noch nicht gibt, will die Arbeit sehen, züchtet lieber selbst und möchte bei Pflanzen mehr statt weniger. „bin so halb überzeugt“ heißt noch nicht nein.
+
+**Neu, nicht zu wissen:** Grundidee des Spiels (steht jetzt ganz oben in WISSEN.md) · Info-Karte beim ersten Mal · Medaillen am Schneemann · Belohnung für die volle Trecker-Lieferung · eigene Gebäude für Tee und für Marmelade, Gelee, Grütze · längeres Wachsen und längere Jahreszeit · Teigkugeln weiter aus Brot, Mais darf weniger geben · Lehrerin auch samstags frei · Erfolge · Bennos Geburtstag weg · Konzepte mit Einleitung, Antworten mit Zusammenhang.
+**Bilanz bisher:** Eigene Funde halten (zuletzt 12 von 12 echt, 6 davon hat Bastian bestätigt). Von dem, was Bastian selbst findet, hatte ich in den letzten zwei Vergleichen zusammen 2 ganz und 3 halb von 36. Das ist die Zahl, die besser werden muss.
+Warum: 1. In (117) sah ich mir Kalle, Benno und den Teig an und alles daneben nicht, obwohl die Molkerei im Bild war. 2. Bei den Entwürfen habe ich über Zweck, Farbe und Rezept geschrieben statt darüber, ob das Ding schön und zu erkennen ist. 3. Ich prüfe, was da ist, und frage zu selten, was fehlt: Fass, Flüssigkeit, „ohne“, ein Stern, ein Wort danach.
+Beim nächsten Mal anders:
+- Vor jeder Runde aus „nicht geprüft“ die erste Aufgabe machen, jetzt: Hof ganz vollstellen und dann bauen
+- Je Gebäude die Dinge zählen und mit einem heilen Bild vergleichen, leer, in Arbeit und danach
+- Jede Ware ohne Schild ansehen, riesig und winzig. Jedes Rezept wie eine Köchin lesen
+- Vor jeder Vorhersage aufschreiben, welche Bauform es auf dem Hof noch nicht gibt. Alle Vorhersagen mit Prozent hierher, bevor der Bericht hinausgeht: Zwetschge, Porree und Mühle fehlten hier
+- Muss-Fehler, die ich sicher im Bild habe, höher schätzen, eher 80 %. Beim Geschmack nicht über 50 %, solange mehrere Entwürfe gut sind
+
 ## Bauteil neben dem Haus, Teig im Ofen, Entwürfe · Fassung docs_117, Testhof · 31.12.2026, 15:29 bis 15:49 UTC
 Geprüft: Kotten, Scheune, Backhaus, Kelterei, Hofküche, Molkerei, Wassermühle, Hühner, Kühe, alle neun Plätze schräg von oben oder von nah, einzelne gedreht um 25, 30, 60 und 180 Grad. Dazu drei Bauten mit eigener Zeit angelaufen (einer davon 79 Sekunden lang), ein Ende Bild für Bild (Backhaus, Bauzeit dafür verkürzt). Küche: Butter, Quark, Milch bis Martina. Entwürfe nur als Bild. Bilder in scratchpad jarvis117 und n31/f/jz_1 bis jz_8.
 Urteil: A und B nicht freigegeben. Gut: Ofen und Türen werden nicht mehr zugemauert, Wege bleiben frei, der Zaun an den Gehegen ist weiter das Beste, das Schild „Eine Stunde später“ ist klein.
@@ -31,7 +67,8 @@ Entwürfe, meine Vorhersage, was Bastian nimmt: Räucherhaus A (55 %), Suppenkü
 Nicht geprüft: Winter und Nacht beim Bau, Kalle allein, Schweine, Trüffel, Futtermühle, Korbhaus, Fischerhütte, ein ganzer Bau ohne Eingriff bis zum Ende, Streichen als ganze Bewegung, andere Hofanordnung, Ton, echtes Gerät, Ruckeln, normales Spiel.
 Vorsicht mit dem Werkzeug: AM.sh kennt nur DO, nicht DOCS, sonst prüft es still den Ordner docs/. Auf den Weitbildern steht ein riesiger Hund: Das ist sehr wahrscheinlich ein Bild aus einem ausgeblendeten Fenster, das mein Skript sichtbar macht, kein Fehler im Spiel. „streichen“ an einem Haus, das gerade gemauert wird, bricht ab, auch das liegt am Skript.
 Gelernt: 1. Wird ein Platz verlegt, zuerst jedes Gebäude aus der normalen Spielkamera ansehen: Was steht jetzt davor? Von nah ist der Baum nicht im Bild. 2. Bei jedem Bau mitschreiben, wie viel zu Beginn schon steht und wann das erste neue Teil kommt. 3. Alles, was wächst, auch von unten und am Rand ansehen: Wo kommt es her, schaut es irgendwo heraus? 4. Jeden Vorschlag zuerst in FAHRPLAN.md suchen, ob Bastian ihn schon abgelehnt hat.
-### Danach von Bastian (offen)
+### Danach von Bastian
+31.12., 19:32: alle sechs Muss-Funde „Stimmt“. Übersehen und Geschmack: siehe „Lernen aus A129“.
 
 ## Bau-Szene am Haus und Küche in drei Schritten · Fassung (116 fd3de22678), Testhof · 31.12.2026, 14:39 bis 15:00 UTC
 Geprüft: Kotten, Scheune, Backhaus, Hühner, Kühe, Schweine, Trüffel, Kelterei, Korbhaus, Hofküche, Molkerei, Wassermühle; alle acht Handgriffe; gerade und um ±60 Grad gedreht; Winter, Herbst, Nacht mit Regen; Kalle allein. Drei Bauten am Stück bis nach dem Ende. Küche: zwei Filme ganz, zwei Abläufe mit Knöpfen, davon einer in Handygröße, dazu alle Mischungen durchgerechnet. Bilder in scratchpad n31/f/jarvisN1 bis N10 und jarvis116/o.
@@ -48,7 +85,8 @@ Noten: Bau Aussehen 7, Bewegung 7, Sinn 5 (Deckel), Detail 6. Küche Aussehen 8,
 Nicht geprüft: Ton, echtes Gerät, Ruckeln, normales Spiel, Bau über echte Stunden, Fischerhütte, Futtermühle, Stufe 4 und 5, Martinas Einführung und die Karten im Heft, ob der Kuchenboden auf dem Teller noch flackert (nur alle 330 ms gesehen), Käsekuchen aus Quark mit Obst.
 Vorsicht mit dem Werkzeug: Wer im Prüfskript einen Handgriff nimmt, der nicht zum Haus gehört (mauern an einem Bretterhaus), sieht Fehler, die es im Spiel nicht gibt. Ich habe sie weggelassen.
 Gelernt: 1. Einen Bau immer einmal ohne Eingriff bis 3 Sekunden nach dem Ende laufen lassen. Die drei schlimmsten Funde waren nur so oder von der Seite zu sehen. 2. Fragen: Was steht hinter dem, was sie bauen? 3. Den Testhof mit seinen eigenen Zeiten prüfen, denn dort schaut Bastian.
-### Danach von Bastian (offen)
+### Danach von Bastian
+31.12., 19:32: „die sollten auch direkt am Gebäude arbeiten“, die Funde waren da schon behoben. Zusammen gezählt in „Lernen aus A129“.
 
 ## Lernen aus A128 · Bastians Antworten vom 31.12.2026, 12:08 Uhr
 Verglichen mit: Häuser von nah, Bau-Szenen, Grafik von nah, Runde 21 und 22 (Angeln, Wege, Teich, Kelterei, Küche, Berichtsentwurf).
@@ -109,7 +147,7 @@ Urteil: abgenommen für das, was ich angesehen habe. Das ist mein Urteil, abhake
 - Brücke: aus Süden, Norden, Osten und über das Dorf alle drei frei im Bild, Sabine redet erst, wenn sie da ist (`m41.jpg`). Steg aus beiden Richtungen frei (`m42.jpg`).
 - Sekunden auf Feld, Baum, Hühnerhof (`zt_k_p4.jpg` bis `p6.jpg`). Backhaus im normalen Spiel mit „Kommt später dazu“ (`k1_p3_u.jpg`).
 - Kann: 3 bis 5 Sekunden Lauf und Kamerafahrt, bis an Brücke und Steg Text kommt (30 %). Die kleine Leiste über dem Backhaus zeigt „4 Min“, die Karte 3:20 min (`zt_k_p7.jpg`); so gewollt seit (97), „so dass es nicht nervt“, trotzdem Bastian fragen (30 %).
-Bilanz (111): 6 Muss-Funde in der ersten Runde, alle 6 nach zwei Nachbesserungen behoben; der an der Brücke brauchte beide. 1 Fund vor dem Bericht als falsch erkannt (Schilder über Bauten). Trefferquote gegen Bastian: noch offen, er hat (111) noch nicht gesehen.
+Bilanz (111): 6 Muss-Funde in der ersten Runde, alle 6 nach zwei Nachbesserungen behoben; der an der Brücke brauchte beide. 1 Fund vor dem Bericht als falsch erkannt (Schilder über Bauten). Trefferquote gegen Bastian: noch offen, Bastian hat (111) noch nicht gesehen.
 Nicht geprüft: Probe, iPad und echtes Handy mit s14, Hundehütte und Ladestelle als Gesprächsort, normales Spiel ab Level 6 der Reihe nach, Zählung der zwei Aufträge.
 Gelernt: 1. Laufrichtung gehört zum Prüfen: jede Gesprächsstelle aus zwei Richtungen und einmal auf dem echten Weg. 2. Bevor ich eine Anzeige als Fehler melde, nachlesen, ob Bastian sie so wollte. 3. Fund erst mit Bild, Code allein reicht nicht.
 ### Danach von Bastian (offen)
@@ -134,10 +172,10 @@ Gelernt: 1. Was ich nur im Code lese, ist kein Fund, erst das Bild. 2. Wenn zwei
 ### Danach von Bastian (offen)
 ## Antworten auf den Bericht 2026-12-28-b, dazu (110) · 29.12.2026, 19:02 bis 19:27 Uhr (Bastian)
 Meine beiden letzten Abnahmen haben gehalten: Holzstellen aus (110) „Holz sieht gut aus … sonst passt es so für mich“, Einführung „Sonst passt die Einführung“. Beide erst nach mehreren Durchgängen, bei den Holzstellen war meine erste Abnahme falsch.
-Fehler, die er in dem Bericht gefunden hat:
+Fehler, die Bastian in dem Bericht gefunden hat:
 - halb: Martina, „trotzdem komisch animation und komisch kamerawinkel“. Ich hatte in Runde 21 nur „beißt ohne Gabel und Bissen“ (25 %), nichts zum Winkel
 - übersehen: „Es sollten auch die Sekunden da stehen“ (Hofmolkerei, „noch 4 min“). Ich habe die Anzeige oft im Bild gehabt und nie gefragt, ob sie reicht
-- übersehen: Backhaus Stufe 1 mit allen Rezepten. In Runde 20 habe ich die Karten nur an Hofküche und Molkerei je Stufe gelesen, obwohl er genau das einen Tag vorher gemeldet hatte
+- übersehen: Backhaus Stufe 1 mit allen Rezepten. In Runde 20 habe ich die Karten nur an Hofküche und Molkerei je Stufe gelesen, obwohl Bastian genau das einen Tag vorher gemeldet hatte
 - übersehen: „der Speck bugt aber noch rum und flackert“. In Runde 21 stand Küche mit Fleisch unter „nicht geprüft“, ich habe es danach nie nachgeholt
 - übersehen: Fischerhütte verdeckt etwas die Brücke, „recht eng am Fluss“. Ich habe die Hütte und das Angeln angesehen, nicht die Stelle als Ganzes
 Treffer: 0 ganz, 1 halb von 5.
@@ -153,7 +191,7 @@ Urteil: abgenommen, kein Muss mehr gefunden. Das ist mein Urteil, abhaken darf n
 Nicht geprüft: Hacken in Probe und Einführung, holz3 von der Seite, echtes Handy.
 Gelernt: Bei jeder Arbeitsstelle auch fragen, was zwischen Kamera und Figur steht. holz3 hatte ich vorher nie beim Hacken gesehen.
 ### Danach von Bastian
-„Holz sieht gut aus … sonst passt es so für mich“ (29.12., 19:27 Uhr). Zum Insektenhotel hat er nichts gesagt.
+„Holz sieht gut aus … sonst passt es so für mich“ (29.12., 19:27 Uhr). Zum Insektenhotel hat Bastian nichts gesagt.
 
 ## Prüfung neue Holzstellen für (110) · Stand c110/s7 (109 16976bf4e4) · 29.12.2026, 18:05 bis 18:13 UTC
 Urteil: nicht abgenommen, zwei Muss. Baum, Stücke und Scheite selbst sind sehr viel besser: ein durchgehender Stamm mit scharfer Rinde, echte Schnittflächen, Wurzeln, Moos, keine hohle Stelle gefunden. Beide Ausschnitte von Bastian nachgestellt (Bilder liegen in b100/jarvis/h110: `A_00.jpg`, daneben alt und neu `KVO.jpg`, Stücke `X_a1200_36.jpg`).
@@ -168,11 +206,11 @@ Gelernt: Nach jeder Arbeit das Umdrehen der Figur alle 50 ms ansehen: Was sie ni
 ## Nachtrag Holzstellen · Fassung (109) · 29.12.2026, 18:53 Uhr (Bastian)
 Bastian, wörtlich, mit zwei Bildern von nah: „Sorry aber das geht nicht, da muss wirklich noch ordentlich was gemacht werden, der sieht so scheiße aus was war denn da los“
 übersehen. Treffer: 0 von 1. Es ist schon das zweite Mal bei den Holzstellen („immernoch nicht aus, das kannst du besser“, 29.12.), und ich hatte die Einführung mit ihnen abgenommen.
-Was auf seinen Bildern zu sehen ist (meine Beschreibung, er nennt keine Einzelheiten):
+Was auf Bastians Bildern zu sehen ist (meine Beschreibung, Bastian nennt keine Einzelheiten):
 - Baum: Der Stamm besteht aus vier einzelnen, kantigen Röhren, die in Höhe und Dicke nicht zueinander passen. Zwischen ihnen sind Lücken, in einer sieht man eine dunkle Fläche statt Holz. Das letzte Stück sieht aus, als hinge es über dem Boden. Die Rinde ist verwaschen. Der Wurzelteller ist eine flache Platte, die Wurzeln liegen wie Schläuche darauf. Der Stapel dahinter besteht aus Keilen mit Löchern dazwischen.
 - Gehackte Stücke: drei fast gleiche dunkle Klötze, schräg im Boden. Man erkennt kaum helles Holz und kein gespaltenes Scheit.
 Warum übersehen: 1. Entfernung: Ich habe die Holzstellen nur aus der normalen Spielkamera und im Film angesehen, dort ist der Baum klein, und oft nur in kleinen Bildern auf einem Bogen. Bastian ist herangezoomt. 2. Nur von einer Seite, nie rundherum. 3. Meine Frage war, ob das Hacken stimmt und niemand herumsteht, nicht, ob der Baum schön ist. Das hatte ich in s24 schon als Fehler aufgeschrieben und dann nicht geändert. 4. In den Runden s26 bis s32 habe ich nur die gemeldeten Stellen nachgeprüft. Unter „nicht geprüft“ stand nie, dass ich die Gegenstände nicht von nah gesehen hatte.
-Künftig bei jedem Gegenstand: nächster Zoom, den ein Spieler einstellen kann · so weit gedreht und geneigt, wie es geht (im Spiel zurzeit 70 Grad nach beiden Seiten, 13 bis 74 Grad von oben), dazu Rückseite und beide Enden · jedes Bild einzeln und groß, kein Bogen · jeder Zustand (ganz, halb gehackt, Stücke am Boden, leer) · Fragen: Lücken? hohl? schwebt? Schnittflächen? Rinde scharf? Würde ein Fremder „Baum“ sagen? Danach sein Bild neben meins legen, gleicher Ausschnitt.
+Künftig bei jedem Gegenstand: nächster Zoom, den ein Spieler einstellen kann · so weit gedreht und geneigt, wie es geht (im Spiel zurzeit 70 Grad nach beiden Seiten, 13 bis 74 Grad von oben), dazu Rückseite und beide Enden · jedes Bild einzeln und groß, kein Bogen · jeder Zustand (ganz, halb gehackt, Stücke am Boden, leer) · Fragen: Lücken? hohl? schwebt? Schnittflächen? Rinde scharf? Würde ein Fremder „Baum“ sagen? Danach Bastians Bild neben meins legen, gleicher Ausschnitt.
 Gelernt: „Abgenommen“ gilt nur für die Entfernung, aus der ich geschaut habe. Fehlt der nächste Zoom, steht das unter „nicht geprüft“, und die Stelle ist nicht abgenommen.
 ### Offen
 Der Umbau kommt noch zu mir. Zuerst genau diese zwei Ausschnitte nachstellen.
@@ -185,7 +223,7 @@ Urteil: abgenommen, kein Muss gefunden (quer, 844 mal 390). Das ist mein Urteil,
 - Nicht geprüft: hochkant, echtes Handy, Neuöffnen mitten im Gespräch, Schluss des Scheunen-Gesprächs, Gespräch vor dem Schlafen, Ankunft, Umsehen und Beet in dieser Kopie.
 - Gelernt: Beim schnellen Tippen auch mitten in den laufenden Text tippen, das ist der härteste Fall.
 ### Danach von Bastian
-„Sonst passt die Einführung“ (29.12., 19:02 Uhr), bis auf die Holzstellen, siehe Nachtrag oben. Zu Kalle mit dem Rücken hat er nichts gesagt.
+„Sonst passt die Einführung“ (29.12., 19:02 Uhr), bis auf die Holzstellen, siehe Nachtrag oben. Zu Kalle mit dem Rücken hat Bastian nichts gesagt.
 
 ## Schlussprüfung Einführung für 109 · Kopie s31 (109 47c14896ac) · 29.12.2026, 14:58 bis 15:06 UTC
 Urteil: nicht abgenommen, ein Muss. Das Muss aus s28 (Heinz am 2. März) ist behoben (`ab4/M_021.20_Tsteine.jpg`).
@@ -307,7 +345,7 @@ Urteil: „noch nicht“. 16 von 16 Punkten im Bild weg, drei neue mittlere Fund
 Meine Funde mit Vorhersage: 1. Dreibeinstange geht beim Löschen durch die Hand (B, 50 %) 2. Kalle und Benno laufen ineinander, wenn sie kommen (B, 45 %) 3. Nach dem Löschen wird es kurz wieder Abendrot, dann erst Nacht (B, 40 %) 4. Lücke zwischen Bart und Haar bei Kalle von der Seite (C, 20 %) 5. Glocke halb hinter dem Torpfosten (C, 20 %) 6. Schlammhaufen liegt an der Wäscheleine (C, 15 %) 7. „sind unterwegs“, obwohl beide neben einem stehen (C, 15 %)
 Nicht geprüft: am Stück ohne Spielstand, Ton, echtes Gerät, Vogel 10 s lang am Boden, Hinweistext beim Neubau nur im Text gelesen
 ### Danach von Bastian (28.12., 9 Punkte und eine Idee)
-**Treffer: 0 von 9.** Von meinen 7 Funden aus dieser Runde hat er keinen genannt, zwei davon (Glocke, Bart) wurden vor ihm behoben und sind nicht messbar.
+**Treffer: 0 von 9.** Von meinen 7 Funden aus dieser Runde hat Bastian keinen genannt, zwei davon (Glocke, Bart) wurden vorher behoben und sind nicht messbar.
 - übersehen, nur vorher und nachher angesehen: Hofküche, der Kessel flackert nach dem Kochen auf · Hofmolkerei, die Butter liegt nach dem Abholen wieder da. In den Runden 14 bis 16 hatte ich genau diese Arbeiten vor mir und schrieb zum Schluss „zufrieden“. „Übergang zum fertigen Gericht“ stand sogar unter „Nicht geprüft“, und ich bin nicht zurückgegangen
 - übersehen, mit dem falschen Spielstand angesehen: Mehlsäcke im Film am Wehr. Mein Hof war leer, seiner nicht
 - übersehen, nicht bis zum Ende verfolgt: Kette am Wehr · Wasserkante neben den Brettern (Runde 12, dort nur Schaum und Steine gemeldet)

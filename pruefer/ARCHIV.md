@@ -5,6 +5,10 @@ Die lehrreichsten Kommentare aus dem Chat und aus den alten Berichten seit dem 2
 Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was Bastian im Bericht angeklickt hat. „nur Kommentar“: im Bericht geschrieben, ohne etwas anzuklicken. „beim Zuschauen“: beim Ansehen des Intros oder der Einführung notiert. „Chat“: im Gespräch geschrieben. Bei Berichten ist das Datum der Tag, an dem die Antwort zum ersten Mal gelesen wurde.
 
 ## Häuser, Dächer und Größen
+- 31.12., 19:32 Uhr · Räucherhaus A, Turm · Bitte ändern · „Sieht bisschen komisch aus so schmall wie das gezogen wurde“
+- 31.12., 19:32 Uhr · Räucherhaus B, Kate aus Fachwerk · Bitte ändern · „Zu Basic, hab schon genug Gebäude die so aussehen“
+- 31.12., 19:32 Uhr · Räucherplatz C, offen mit zwei Schränken · Gut so · „Finde das Gut das bringt neues aussehen in die Stadt, das sollte aber nicht das finale Level sein“
+- 31.12., 19:32 Uhr · Suppenküche · nur Kommentar · „Finde A und C gut … Finde C sogar noch ein bisschen cooler, lasse mich aber auch von A überzeugen“ · B, Wagen: „Nein“
 - 28.12. · Wasser an der Mühle · Chat · „Bei dem Bild mit der Mühle, siehst du wie komisch das auch mit dem Wasserspiegel aussieht“
 - 28.12. · Reetdach, Steinweg über Sandweg, Gabel am Kuchenteller · Bilder ohne Text · leerer Ring am First, Grasstreifen und Sandflecken am Weg, Gabel schwebt
 - 25.12. · alle Häuser im selben Münsterland-Stil · Chat · „Checke ja das das alles in diesem Münsterland Style gemacht wird aber finde dadurch sehen die Häuser auch am Ende alle sehr gleich und eintönig aus. Ideen und Konzepte das zu ändern?“
@@ -45,6 +49,9 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 22.12. · Gerüst beim Ausbauen · Chat · „entweder du machst das bei jeden Objekt ein eigenes Gerpst da es sich drauf anpassen muss und das Baugerüst sich nicht mit dem Gebäude überschreitet oder du machst es wie in hayday“
 
 ## Natur, Pflanzen und Tiere
+- 31.12., 19:32 Uhr · Bach am Steg verbreitert · Bitte ändern · „Gute Idee es sieht aber sehr unnatürlich so aus, bitte den ganzen Bach dann anpassen oder die Stelle, lass dir was einfallen“
+- 31.12., 19:32 Uhr · Tannen · Gut so (eigene Schonung) · „Finde glaube selber züchten besser“ · im Wald schlagen: „Ne iwie low“
+- 31.12., 19:32 Uhr · neue Bäume und Sträucher · Gut so · „Finde alle gut erhrlich gesagt, designe die schöner mit Jarvis“
 - 22.12. · Rasen · Chat · „der rasen sieht noch echt nicht gut aus, mach den auch noch neu“
 - 22.12. · Bäume und Büsche · Chat · „die verteilung von Bäumen und Büschen passt nicht so gut, sie stehen teilweise ineinander“
 - 23.12. · kahle Stellen auf dem Hof · Chat · „Bei dem Start sind an manchen Stellen noch kahle Flächen das sieht etwas komisch aus, mache da gerne auch was hin“
@@ -83,6 +90,10 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 26.12. · Hintergrund hinter der Figurenwahl · Chat · „mache den hintergrund schöner gib dir mühe, er muss von design her zum hof passen und vo, vibe“
 
 ## Wo etwas hingehört und wie es gemacht wird
+- 31.12., 19:32 Uhr · Mehl, Haferflocken, Maisgrieß als Bild · nur Kommentar · „Das Design der drei Sachen geht so nicht, das kannst du viel schöner, lass jarvis bitte auch das nächste mal drüber schauen, wtf“
+- 31.12., 19:32 Uhr · Molkerei und Kelterei · Bitte ändern, mit Bild (zwei leere graue Scheiben auf dem Pflaster) · „irgendwas bugt da bei der Molkerei“ · „Das mit den Stiefeln gefällt mir, aber das der Saft in den Eimer geht da despawnt und dann aus dem Fass kommt gefällt mir nicht“
+- 31.12., 19:32 Uhr · Kartoffelsuppe, Grünkohlsuppe · „Da fehlt Füssigkeit“
+- 31.12., 19:32 Uhr · Belag auf dem Kuchen · Bitte ändern · „Soltle als Pflichtauswahl kommen, ohne extra Topping sollte auch zur Auswahl stehen“
 - 25.12. · Bauernfrühstück, Apfelmus, Räucherforelle und mehr · nur Kommentar · „Gehört nicht in ein Backhaus“
 - 26.12. · Backhaus · Bitte ändern · „Marmelade, Apfelmus, Rote Grütze passt da nicht rein, das kocht man ja auch eigentlich mehr“
 - 25.12. · Marmelade, Grünkohl und Suppe zusammen · nur Kommentar · „kessel hört sich nicht gut an, und marmelade, grünkohl mit speck und kürbissuppe in einem gebäude? weiß ja nicht“
@@ -111,6 +122,9 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 26.12. · Bus im Intro, Fahrkarte · beim Zuschauen · „es gibt doch immer feste Bushaltestellen im Normalfall, es ist ja kein Taxi“
 
 ## Level, Preise und Belohnungen
+- 31.12., 19:32 Uhr · Sterne in der Küche · Bitte ändern · „Man sollte auch nur einen Stern bekommen können“
+- 31.12., 19:32 Uhr · Trecker · „Was bringt es eine Lieferung komplett abzuschließen? Man sollte dafür auch irgendwas besonderes bekommen“
+- 31.12., 19:32 Uhr · Schneemann · Bitte ändern · „Man sollte nach dem bauen bronze, silber oder gold dafür bekommen oder gar nichts wenn man verkackt hat“
 - 27.12. · was ab Level 2 dazukommt · Chat · „Was man ab Level 2 freischaltet ist übringens alles zuviel das ist völlig unveerhältnismäßig für den Start“
 - 23.12. · Verteilung über die Level · Chat · „habe das gefühl das vor allem am anfang immer sehr viel pro level kommt und später nichts“
 - 25.12. · Levelplan · Bitte ändern · „Denk es einmal logisch durch und mache Vorschläge von dir aus, auch so dass es nicht zuviel wird und der Content nicht ausgeht“
@@ -167,6 +181,9 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 25.12. · Ansichtskarten · Gut so · „Kann auch jeder zwanzigste oder so, muss du auch mal testen aber soll auch eher besonders sein“
 
 ## Geschichte und Leute
+- 31.12., 19:32 Uhr · **Grundidee des Spiels** · „Es sollte ein Cozy Spiel sein was auf typisch deutschen Sachen basiert. Die Story ist ein Teil aber sie sollte eher im Hintergrund sein und nicht zuviel, sie sollte das Spiel stützen und den Figuren Charakter geben. Es sollte aber eher ein Cozy Grind Spiel sein auf einem deutschen Hof. … Es sollte events geben aber in grenzen. Es soll ausserdem so gebaut werden dass es später ein Mehrspieler Spiel ist und man mit Spielern auf der ganzen Welt spielen kann. Zuviel unnötige Solo Story würde es kaputt machen finde ich.“
+- 31.12., 19:32 Uhr · Filme · „Baue sonst auch einfach mit story karten, bei diesen Cutszenes die zulange gehen treten auch oft viele Fehler auf, hab jetzt schon Angst mir die Angel Story anzusehen“
+- 31.12., 19:32 Uhr · Bennos Geburtstag · „Kann weg unnötig, zuviel Storygame“
 - 24.12. · Grundgedanke · Chat · „es muss eine Erklärung geben warum man den Hof hat und persöhnliche Storys mit den anderen Figuren aufbauen“
 - 24.12. · Tempo der Geschichte · Chat · „lass und die geschichte langsam aufbauen und die personen langsam einfügen“
 - 25.12. · Anfang · nur Kommentar · „man will nur über das wochenende hin um zu gucken wie es aussieht und bleibt dann weil einem die arbeit spaß macht“
@@ -201,6 +218,8 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · Gespräch zwischen Stümpfen und Büschen, zweites Mal · Chat · „Wieso stehen wir mitten auf der Wiese und nicht auf dem weg vor dem Brunnen“
 
 ## Erklären und Führen
+- 31.12., 19:32 Uhr · Info-Karten · „Arbeite mehr mit Info karten, falls man Dialoge skippt oder so, generell wenn man etwas das erste mal macht so eine info karte wie bei dem Schneemann bau“
+- 31.12., 19:32 Uhr · Karte vom Meer · Bitte ändern · „Bei mir sagt sie dazu gar nichts, Man kann das verpassen … es sollte da stehen dass man eine Karte bekommt wenn man das essen bei der Person abgibt“
 - 23.12. · Einführung, erster Versuch · Chat · „Das tutorial ist scheiße, wieso repariert man das beet vor seinem Haus?“
 - 23.12. · Uhr läuft weiter · Chat · „ich bin noch beim unkraut jäten und es wird schon nacht“
 - 23.12. · Möhren zu früh · Chat · „Immernoch sehr früh oder“
@@ -221,6 +240,7 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 27.12. · hinterer Wald · Chat · „Sag vielleicht nicht beim Wald, mit einem höheren Level sondern mit mehr Erfahrung...“
 
 ## Bewegungen, Hände und Kamera
+- 31.12., 19:32 Uhr · Kalle und Benno, Wand neben dem Haus · Bitte ändern · „einfaches Hammern würde ja reichen, sie sollten aber nicht beide gleichzeitig synchron fie gleichen bewegungen machen … wäre am Anfang schon mit der gleichen Animaiton zufrieden gewesen wie die von den Bauarbeitern von Clash of Clans.. … aber die sollten auch direkt am Gebäude arbeiten“
 - 28.12. · Film an der Wassermühle, 0:06 „Da steckt ja ein Brett davor!“ · Chat · „Wann wird dieser Film eigentlich gezeigt? Wenn man die Mühle wieder aufgebaut hat? Oder wenn man das erste mal etwas mahlen will?“
 - 28.12. · Film an der Wassermühle, 0:10 „Und die Kette hier geht … bis zum Hebel.“ · Chat · „Die Kette hängt in der Luft“
 - 28.12. · Film an der Wassermühle, 0:21 · Chat · „Warum liegen da schon fertige Mehlsäcke“
@@ -278,6 +298,9 @@ Aufbau: Datum · worum es ging · Auswahl · „Zitat“. Auswahl ist das, was B
 - 24.12. · Zettel am Brett · Chat · „Wieso sind auf dem Brett in der Ansicht 5 Zettel wenn es nur 4 aufträge auf dem level gibt“
 
 ## Berichte
+- 31.12., 19:32 Uhr · Konzepte · Dauerregel · „schreibe immer eine kurze Einleitung in das Thema in dem Bericht … erkläre mir am anfang kurz die Grundidee und gehe dann weiter mit Bildern und co wie normal, mache das ab jetzt immer so“
+- 31.12., 19:32 Uhr · Antwort zu Sabine und Werner · „In welchem Kontext habe ich das gefragt, das musst du schon immer dazu sagen sonst kein plan mehr worum es ging“
+- 31.12., 19:32 Uhr · Winter, Jarvis war anderer Meinung · „Diesmal liegt Jarvis falsch aber finde es gut dass ihr unterschielich denkt und es auch in den Bericht geschrieben wird“
 - 28.12. · Anhänge · Chat · „Hier ein paar Bugs, kann leider keine Datein in den Bericht anhängen, wäre vielleicht auch eine Idee“
 - 26.12. · unklare Punkte · Verschieben · „Du musst auch immer bitte bei so Sachen kontext geben, das versteht man sonst nicht“
 - 26.12. · unklare Punkte · Verschieben · „Versteh ich nicht, manchmal wäre etwas kontext gut“

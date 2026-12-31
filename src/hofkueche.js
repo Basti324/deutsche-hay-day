@@ -35,7 +35,11 @@ const HOFK=(()=>{
   quark:R_('molkerei','quark','Quark',16,3,'b',{milch:4},[0,0,2],420,12,'Die Milch wird dick, dann tropft der Quark ab','Der Quark ist fertig!',[0xffffff]),
   kaese:R_('molkerei','kaese','Käse',14,3,'b',{milch:6},[0,0,1],900,20,'Der Käse reift auf seinem Brett','Der Käse ist fertig!',[0xffffff])};
  const HAUS={hofkueche:1,molkerei:1},HOCH={hofkueche:[0,4.7,4.8,5.6],molkerei:[0,4.4,5.3,6.6]},von=t=>Object.keys(REZ).filter(k=>REZ[k].haus===t&&!REZ[k].weg).sort((a,b)=>REZ[a].st-REZ[b].st||REZ[a].lv-REZ[b].lv);
- let c=null,KF=null,MF=null,req=false,uhr=0;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),AW={};
+ /* Zweites Haus derselben Sorte (nur im Testhof möglich): bekommt eigene Netze mit verschobener Nummer, sonst standen dort nur die Steine ohne Fass und Bottich (Bastian, 31.12.2026) */
+ let VERS=null;const versetzt=(K,n)=>{const v=Object.create(K);v.rq=(a,i=0)=>K.rq(a,i+n);v.stell=(a,i,...r)=>K.stell(a,i+n,...r);v.weg_=(a,von=0,bis=9)=>K.weg_(a,von+n,Math.min(bis,38)+n);return v};
+ let c=null,KF=null,MF=null,req=false,uhr=0;const kit0=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),kit=()=>VERS||kit0(),AW={},EXTRA={};
+ const ruhe=v=>v.upgrading?{...v,busy:false,ready:false,recipe:null,progress:0}:v;   // Beim Ausbau ruht die Arbeit, Fass und Bottich bleiben aber stehen
+ const erster=(L,mf)=>L.find(o=>mf&&mf.o.id===o.id)||L.find(o=>{const v=GAME.view(o.id)||{};return v.busy||v.ready})||L[0]||null;
 
  /* ---------- WAREN UND GEBÄUDE ---------- */
  function daten(D){if(D.types.hofkueche)return;const W=(k,name,one,many,price,xp,art,src)=>{D.items[k]={name,one,many,price,xp,art,src};D.order.push(k)};
@@ -173,8 +177,9 @@ const HOFK=(()=>{
  // Stab von der Spitze a zum oberen Ende (Richtung u), in der Welt
  const UP=new THREE.Vector3(0,1,0),RI=new THREE.Vector3();
  const neben=(n,i)=>n<2?0:i?.155:-.155,klein=n=>n>1?.74:1,TL=.054;
- function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){if(fremd(typ))continue;const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
-  const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;weg(typ)}continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K)}}
+ function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in HAUS){if(fremd(typ))continue;const A=AW[typ]||(AW[typ]={tr:0,ph:0,gl:0,nr:typ==='hofkueche'?0:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const L=GAME.objects().filter(q=>q.type===typ&&(q.state||'ok')==='ok'&&!q.moving);A.o=erster(L,MF);A.v=A.o?ruhe(GAME.view(A.o.id)||{}):null;A.mehr=L.filter(q=>q!==A.o).slice(0,3)}
+  const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.moving){if(A.da){A.da=0;weg(typ)}zweite(typ,A,[],dt,K);continue}requisiten();A.da=1;stelle(typ,A,o,v,dt,K);zweite(typ,A,A.mehr||[],dt,K)}}
+ function zweite(typ,A,L,dt,K){if(!L.length&&!A.nz)return;for(let i=0;i<Math.max(L.length,A.nz||0);i++){VERS=versetzt(K,40*(i+1));try{const o=L[i],B=EXTRA[typ+i]||(EXTRA[typ+i]={tr:0,ph:0,gl:0,neu:1});if(!o)weg(typ);else stelle(typ,B,o,ruhe(GAME.view(o.id)||{}),dt,VERS)}finally{VERS=null}}A.nz=L.length}
  function weg(typ){const K=kit(),N=typ==='hofkueche'?['hkKessel1','hkKessel2','hkPfanne','hkGlut','hkGlutK','hkKelle','hkTeller','hkNapf','hkMus','hkBlase',...INH]:['hkFass','hkStab','hkDeckel','hkBottich','hkMilch','hkBruch','hkRuehr','hkBrettK','hkPressK','hkTuch','hkLaib0','hkLaib1','hkLaib2'];for(const n of N)K.weg_(n,0,12);for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
  /* Zwischen dem Ende der Bewegung und dem Verbuchen vergeht ein Augenblick. Solange bleibt das Bild, wie die Figur es hinterlassen hat: Sonst hing kurz der Suppentopf statt der Pfanne da, und die Butter lag noch einmal auf der Bank (Bastian, 28.12.2026) */
  const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
@@ -286,4 +291,4 @@ const HOFK=(()=>{
   return true}
  function tu(){const K=kit();if(!K.K||!K.I.AV.H||!MF)return;const q=GAME.queue,da=q&&q.includes(MF.j)&&!MF.j.cancel;if(!da||MF.phase==='arbeit'&&K.I.AV.anim!=='tun'&&(MF.t>.3||MF.j.booked)||K.I.wohnt()||WORLD.area!==(MF.o.area||'hof'))ende();else{K.K.wach(80);if(MF.phase==='arbeit'){const m=K.I.AV.H.m;m.x+=(MF.x-m.x)*.18;m.z+=(MF.z-m.z)*.18;if(MF.k==='holen'&&MF.s.ay){const s=MF.s,p=ort(MF.o,s.ax,s.az);m.tyaw=MF.t>tsF(MF)-.2?Math.atan2(p[0]-MF.x,p[1]-MF.z):MF.yaw}}}}
  function update(dt){if(!an())return;uhr+=dt;tu();welt(Math.min(dt,.1));WERK.update(dt)}
- return{REZ,HAUS,HOCH,SYM,R_,requisiten,sorte,von,daten,spiel,an,mein,quelle,actions,check,einsatz,book,card,marker,ansicht,haus:bau,kiste,back:(o,j)=>fremd(o.type)?WERK.back(o,j):back(o,j),hat:j=>hatJ(j)||WERK.hat(j),rein:j=>WERK.hat(j)?WERK.rein(j):rein(j),dreh:()=>dreh()||WERK.dreh(),pose:(...a)=>pose(...a)||WERK.pose(...a),nach:H=>nach(H)||WERK.nach(H),update,platz,raucht:(id,g)=>{for(const t in AW){const A=AW[t];if(A.o&&A.o.id===id)return A.da&&(!g||A.rz===g)?A.ra||0:0}return 0},_dbg:{AW,get MF(){return MF}}}})();
+ return{versetzt,ruhe,erster,REZ,HAUS,HOCH,SYM,R_,requisiten,sorte,von,daten,spiel,an,mein,quelle,actions,check,einsatz,book,card,marker,ansicht,haus:bau,kiste,back:(o,j)=>fremd(o.type)?WERK.back(o,j):back(o,j),hat:j=>hatJ(j)||WERK.hat(j),rein:j=>WERK.hat(j)?WERK.rein(j):rein(j),dreh:()=>dreh()||WERK.dreh(),pose:(...a)=>pose(...a)||WERK.pose(...a),nach:H=>nach(H)||WERK.nach(H),update,platz,raucht:(id,g)=>{for(const t in AW){const A=AW[t];if(A.o&&A.o.id===id)return A.da&&(!g||A.rz===g)?A.ra||0:0}return 0},_dbg:{AW,get MF(){return MF}}}})();

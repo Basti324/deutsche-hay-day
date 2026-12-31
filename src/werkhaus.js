@@ -114,7 +114,7 @@ const WERK=(()=>{
  const traubenNetz=B=>{const b=new B(false);traube(b,0,0,0,0,.95,[[1,1,1],[.88,.88,.92],[1.1,1.1,1.05]]);return b.geo()};
 
  /* ---------- BEWEGTE TEILE ---------- */
- const SITZ=.92,AW={},NB=24;let MF=null,uhr=0,req=false,GL=null;const kit=()=>TUN._k();
+ const SITZ=.92,AW={},NB=24;let MF=null,uhr=0,req=false,GL=null;const kit=()=>VERS||TUN._k(),EXTRA={};let VERS=null;
  // Wo die Trauben auf dem Gestell am Ende liegen: x längs, z quer. Bahn = in welchem Zug der Harke sie verteilt werden
  const LAGE=Array.from({length:NB},(_,i)=>{const n=i%8,r=i/8|0;return{x:-.64+n*.172+.03*Math.sin(i*5),z:(r-1)*.24+.035*Math.sin(i*3),b:r}}),hy=z=>HO[0]+.05-z*HO[1];
  function requisiten(RB){if(req)return;req=true;const viele=(n,r,f)=>{for(let i=0;i<n;i++)f(r*Math.cos(i*2.4)*Math.sqrt((i+.5)/n),r*Math.sin(i*2.4)*Math.sqrt((i+.5)/n),i)};
@@ -149,8 +149,9 @@ const WERK=(()=>{
  function krug(K){if(GL)return GL;const g=new THREE.Group(),m=(geo,c,o)=>{const q=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,side:THREE.DoubleSide,depthWrite:o>=1}));q.frustumCulled=false;q.raycast=()=>{};g.add(q);return q},V=L=>L.map(q=>new THREE.Vector2(...q));g.w=m(new THREE.LatheGeometry(V([[0,.008],[.1,.01],[.122,.05],[.127,.13],[.096,.2],[0,.2]]),24),0x9a1a3e,1);m(new THREE.LatheGeometry(V(KRUG),26),0xd4eaee,.34);const h=m(new THREE.TorusGeometry(.075,.014,8,18,PI),0xd4eaee,.62);h.position.set(.115,.16,0);h.rotation.z=-PI/2;g.visible=false;WORLD.scene.add(g);return GL=g}
  const TEILE={kelterei:['wkTrL','wkTrR','wkBrei','wkSaft','wkRinn','wkWeinS','wkRebe','wkFrisch','wkTrocken','wkHarke','wkEimer','wkStiefel','wkSpindel','wkTuch','wkGriff','wkGaer','wkPerle'],korbhaus:['wkRute','wkFl1','wkFl2','wkFl3','wkFl4','wkFl5']};
  function weg(typ){const K=kit();for(const n of TEILE[typ])K.weg_(n,0,NB);for(const k in REZ)if(REZ[k].haus===typ)K.weg_('hkT_'+k,0,6);if(GL&&typ==='kelterei')GL.visible=false}
- function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in MEIN){const A=AW[typ]||(AW[typ]={tr:0,ph:0,neu:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const o=GAME.objects().find(q=>q.type===typ);A.o=o&&(o.state||'ok')==='ok'&&!o.moving?o:null;A.v=A.o?GAME.view(o.id)||{}:null}
-  const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.upgrading||v.moving){if(A.da){A.da=0;A.neu=1;weg(typ)}continue}HOFK.requisiten();A.da=1;stelle(typ,A,o,v,dt,K);A.neu=0}}
+ function welt(dt){const K=kit();if(!K.K||!K.RB)return;for(const typ in MEIN){const A=AW[typ]||(AW[typ]={tr:0,ph:0,neu:1});A.tr-=dt;if(A.tr<=0){A.tr=.3;const L=GAME.objects().filter(q=>q.type===typ&&(q.state||'ok')==='ok'&&!q.moving);A.o=HOFK.erster(L,MF);A.v=A.o?HOFK.ruhe(GAME.view(A.o.id)||{}):null;A.mehr=L.filter(q=>q!==A.o).slice(0,3)}
+  const o=A.o,v=A.v;if(!o||WORLD.area!==(o.area||'hof')||v.moving){if(A.da){A.da=0;A.neu=1;weg(typ)}zweite(typ,A,[],dt,K);continue}HOFK.requisiten();A.da=1;stelle(typ,A,o,v,dt,K);A.neu=0;zweite(typ,A,A.mehr||[],dt,K)}}
+ function zweite(typ,A,L,dt,K){if(!L.length&&!A.nz)return;for(let i=0;i<Math.max(L.length,A.nz||0);i++){VERS=HOFK.versetzt(K,40*(i+1));try{const o=L[i],B=EXTRA[typ+i]||(EXTRA[typ+i]={tr:0,ph:0,neu:1});if(!o)weg(typ);else{stelle(typ,B,o,HOFK.ruhe(GAME.view(o.id)||{}),dt,VERS);B.neu=0}}finally{VERS=null}}A.nz=L.length}
  const halt=(A,v)=>{const h=A.hl;if(!h)return null;if(uhr>h.bis||(h.k==='kochen'?v.busy||v.ready:!v.ready)){A.hl=null;return null}return h.k};
  const tisch=(M,i,n)=>n<2?0:i?.2:-.2;   // zwei Körbe stehen nebeneinander auf dem Tisch
  function stelle(typ,A,o,v,dt,K){const L=cl(v.stars||1,1,3),a=dre(o),ar=MF&&MF.phase==='arbeit'&&MF.o.id===o.id?MF:null,koch=ar&&ar.k==='kochen'?ar:null,hol=ar&&ar.k==='holen'?ar:null,hl=halt(A,v),St=(n,i,x,y,z,ry=0,rx=0,rz=0,s=1)=>{const p=ort(o,x,z),m=K.stell(n,i,p[0],y,p[1],ry+a,rx,rz,s);m.castShadow=true;return m};
