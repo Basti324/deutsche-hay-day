@@ -8,14 +8,14 @@ const MODELS=(()=>{
  // Schnee wie in der übrigen Welt: liegt auf allem, was nach oben zeigt, und taut mit der Jahreszeit
  // Waldkronen, die zwischen Kamera und Bildmitte stehen, werden durchscheinend (gilt nur für Instanzen = Wald, nicht für die eigenen Obstbäume)
  let zielF=0;const ZIEL={get value(){const j=performance.now(),d=WORLD._dbg.CAM.cd||30;if(WORLD.filmt()){zielF=j;return .5}const q=zielF?Math.min(1,(j-zielF)/3500):1;return .5+(d-.5)*q}},FADE='#ifdef USE_INSTANCING\n{float nah=1.-smoothstep(.5,.74,length(vViewPosition)/uZiel),mi=1.-smoothstep(.45,.85,length(vCP.xy/vCP.w*vec2(1.,.9)));vec2 px=mod(floor(gl_FragCoord.xy),4.);float ra=fract(dot(px,vec2(.25,.5625))+mod(px.x*px.y,2.)*.1875);if(ra<nah*mi*.9)discard;}\n#endif';
- function snowy(m,lo,hi,leaf,nadel){m.onBeforeCompile=sh=>{const G=WORLD._dbg.GU;sh.uniforms.uSnow=G.snow;sh.uniforms.uSnowCol=G.snowCol;
+ function snowy(m,lo,hi,leaf,nadel,rinde){m.onBeforeCompile=sh=>{const G=WORLD._dbg.GU;sh.uniforms.uSnow=G.snow;sh.uniforms.uSnowCol=G.snowCol;
    sh.vertexShader='varying vec3 vWN;varying vec3 vWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vWN=normalize(mat3(modelMatrix)*normal);vWP=(modelMatrix*vec4(position,1.)).xyz;');
    let f='uniform float uSnow;uniform vec3 uSnowCol;varying vec3 vWN;varying vec3 vWP;\n'+sh.fragmentShader;
-   f=f.replace('#include <color_fragment>','#include <color_fragment>\n {float wv=sin(vWP.x*5.3+vWP.y*3.1)*sin(vWP.z*4.7-vWP.y*2.3)*'+(leaf?'.24':'.09')+';float sk=smoothstep('+lo+','+hi+',normalize(vWN).y+wv'+(nadel?'*.55+(dot(diffuseColor.rgb,vec3(.3,.6,.1))/max(.35,vColor.r)-.085)*3.2':'')+')*uSnow;'+(leaf?'float sh0=clamp(vColor.r,.55,1.);diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol*sh0,sk);':'diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol,sk);')+'}');
+   f=f.replace('#include <color_fragment>','#include <color_fragment>\n {float wv=sin(vWP.x*5.3+vWP.y*3.1)*sin(vWP.z*4.7-vWP.y*2.3)*'+(leaf?'.24':'.09')+';float sk=smoothstep('+lo+','+hi+',normalize(vWN).y+wv'+(nadel?'*.55+(dot(diffuseColor.rgb,vec3(.3,.6,.1))/max(.35,vColor.r)-.085)*3.2':'')+')*uSnow;'+(rinde?UFER.RINDE:'')+(leaf?'float sh0=clamp(vColor.r,.55,1.);diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol*sh0,sk);':'diffuseColor.rgb=mix(diffuseColor.rgb,uSnowCol,sk);')+'}');
    if(leaf){sh.uniforms.uZiel=ZIEL;sh.vertexShader=sh.vertexShader.replace('varying vec3 vWN;','varying vec3 vWN;varying vec4 vCP;').replace('#include <project_vertex>','#include <project_vertex>\n vCP=gl_Position;');
     f='uniform float uZiel;varying vec4 vCP;\n'+f.replace('#include <map_fragment>',FADE+'\n#include <map_fragment>')}
    if(leaf)f=f.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
-   sh.fragmentShader=f};m.customProgramCacheKey=()=>'schnee'+lo+hi+(leaf?1:0)+(nadel?'n':'')}
+   sh.fragmentShader=f};m.customProgramCacheKey=()=>'schnee'+lo+hi+(leaf?1:0)+(nadel?'n':'')+(rinde?'r':'')}
  const cache={},live={};let L=null,ready=false,decoDone=false;
  function load(f){if(!cache[f])cache[f]=new Promise((res,rej)=>{L.load(DIR+f+'.gltf',g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;const mt=m.material;if(mt.map)mt.map.colorSpace=THREE.SRGBColorSpace;mt.metalness=0;mt.roughness=.85;if(!mt.userData.sn){mt.userData.sn=1;snowy(mt,'.45','.7')}}});res(g.scene)},undefined,rej)});return cache[f]}
  function fit(src,w){const o=src.clone(true),b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3()),k=w/Math.max(s.x,s.z),g=new THREE.Group();o.scale.setScalar(k);o.position.y=-b.min.y*k;g.add(o);return g}
@@ -40,10 +40,10 @@ const MODELS=(()=>{
     for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).sub(c);const rad=Math.min(1,v.length()/R),hy=Math.min(1,Math.max(0,(v.y/R+1)*.5));v.normalize();v.y+=1.5;v.normalize();nn.setXYZ(k,v.x,v.y,v.z);let b=(.5+.5*rad)*(.72+.38*hy);if(/Pine/.test(old.name)){const h1=(p.getY(k)-bb.min.y)/(bb.max.y-bb.min.y),rr=Math.hypot(p.getX(k),p.getZ(k))/((bb.max.x-bb.min.x)*.5*(1.08-h1)+.12);b=.42+.72*Math.min(1,rr)+.12*h1}col[k*3]=b;col[k*3+1]=b;col[k*3+2]=b}
     ge.setAttribute('color',new THREE.BufferAttribute(col,3));nn.needsUpdate=true;
     const nadel=/Pine/.test(old.name),lk=nadel?'nadel':'laub';let lm=leafMs[lk];
-    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:old.map,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
-     lm.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:old.map,alphaTest:.42});if(nadel){lm.color.setRGB(.86,.9,.86);lm.userData.nadel=1}else leafM=lm}
+    if(!lm){lm=leafMs[lk]=new THREE.MeshLambertMaterial({map:nadel?old.map:UFER.laub(old.map),alphaTest:.42,side:THREE.DoubleSide,vertexColors:true});lm.userData.kind=lk;snowy(lm,nadel?'.62':'.58',nadel?'.78':'.86',true,nadel);
+     lm.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:lm.map,alphaTest:.42});if(nadel){lm.color.setRGB(.86,.9,.86);lm.userData.nadel=1}else leafM=lm}
     m.material=lm;m.customDepthMaterial=lm.userData.depth;m.receiveShadow=false;m.userData.leaf=1}
-   else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5');m.receiveShadow=true}});return sc}
+   else{m.material=new THREE.MeshLambertMaterial({map:old.map,color:UFER.an()?new THREE.Color().setRGB(1.02,1.22,1.36):new THREE.Color().setRGB(1.45,1.3,1.15)});snowy(m.material,'.12','.5',false,false,UFER.an());m.receiveShadow=true}});return sc}
  // Wintergeäst: dünne Zweige vom nächsten Ast zu den Stellen, an denen sonst Laub sitzt. So hat der kahle Baum eine volle, natürliche Krone
  let twigM=null;
  function twigs(sc){let bark=null,leaf=null;sc.traverse(m=>{if(m.isMesh){if(m.userData.leaf)leaf=m;else bark=m}});if(!bark||!leaf)return;
@@ -122,7 +122,7 @@ const MODELS=(()=>{
   const names=Object.keys(n.attributes),out={};for(const a of names)out[a]=[];for(let t=0;t<p.count;t+=3){if(key[t]===key[t+1]||key[t]===key[t+2]||key[t+1]===key[t+2])continue;for(let q=0;q<3;q++){const i=t+q,c=cell.get(key[i]);for(const a of names){const A=n.attributes[a];if(a==='position')out[a].push(c[0]/c[3],c[1]/c[3],c[2]/c[3]);else for(let w=0;w<A.itemSize;w++)out[a].push(A.array[i*A.itemSize+w])}}}
   const g2=new THREE.BufferGeometry();for(const a of names)g2.setAttribute(a,new THREE.Float32BufferAttribute(out[a],n.attributes[a].itemSize));return g2}
  function lite(pt,nadel){const o={},tri=g=>(g.index?g.index.count:g.attributes.position.count)/3;for(const k in pt){const q=pt[k];let g=q.g;
-   if(k==='leaf'){const busch=!pt.bark,r=thin(g,nadel?.62:busch?.5:.3,nadel?1.2:busch?1.35:1.75);g=r[0]}else if(k==='bark')g=coarse(g,.2);else g=coarse(g,.09);o[k]={g,mat:q.mat,dep:q.dep};
+   if(k==='leaf'){const busch=!pt.bark,N=UFER.an(),r=thin(g,nadel?.62:busch?(N?.62:.5):N?.55:.3,nadel?1.2:busch?(N?1.25:1.35):N?1.42:1.75);g=r[0]}else if(k==='bark')g=coarse(g,UFER.an()?.09:.2);else g=coarse(g,.09);o[k]={g,mat:q.mat,dep:q.dep};
    // Fernfassung: aus der Weite nicht zu unterscheiden, aber nur ein Bruchteil der Dreiecke
    o[k].fern=k==='leaf'?thin(g,nadel?.5:.42,nadel?1.32:1.5)[0]:coarse(g,k==='bark'?.42:.16);LITE.push([k,tri(q.g),tri(g)])}return o}
  const LITE=[],LOD=[];const LV=new THREE.Vector3();

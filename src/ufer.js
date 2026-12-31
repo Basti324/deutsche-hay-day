@@ -18,6 +18,14 @@ if(uNeu>.5&&vUf>.01){float ub=3.-vUf;float br=ub+(n3-.5)*.55+(n1-.5)*.5;float er
  else{col=mix(col,vec3(.24,.21,.17),er*.6);}
  float mo=smoothstep(.5,.75,vn2(q*1.3+4.))*(1.-smoothstep(.2,.95,br))*smoothstep(-.1,.3,br);col=mix(col,vec3(.13,.2,.035)*(.7+.6*n3),mo*.55*(1.-uSnow));
  col*=mix(.52,1.,smoothstep(-.02,.22,ub+(n3-.5)*.08));}`;
+ /* Häuser: Balken als dunkles Eichenholz statt Schwarz, Dachpfannen und Ziegel nicht mehr einer wie der andere, auf alten Pfannen etwas Flechte. pi = Farbe der Palette, d = Helligkeit, near = nah genug */
+ // Grundton, gilt auf jede Entfernung
+ const TON=`if(uNeu>.5){int p0=int(floor(vMapUv.x*4.))+4*int(floor((1.-vMapUv.y)*4.));if(p0==1)diffuseColor.rgb=diffuseColor.rgb*1.75+vec3(.0065,.0025,.0005);else if(p0==3)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.45,.45,.1)))*vec3(1.75,.74,.52),.42);}`;
+ const HAUS=`if(uNeu>.5){
+ if(pi==3&&kz>1999.){vec2 q=vG.xy/vec2(.25,.6);float h=h21(vec2(floor(q.x),sd+3.1)),l=vn2(vSnP.xz*1.1+vSnP.y*.7);vec3 c0=diffuseColor.rgb;
+  c0*=h<.16?vec3(.66,.62,.66):h<.30?vec3(1.06,1.42,1.25):h<.40?vec3(.82,.95,1.1):vec3(1.);c0=mix(c0,vec3(.20,.19,.12),smoothstep(.62,.82,l*.7+vn2(g*5.)*.3)*.38);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near);}
+ else if(pi==2&&gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);float h=h21(floor(q)+9.3);vec3 c0=diffuseColor.rgb;c0*=h<.17?vec3(.62,.56,.68):h<.34?vec3(1.08,1.36,1.2):h<.42?vec3(.86,1.02,1.12):vec3(1.);vec2 pw=fwidth(vG.xy);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near*(1.-smoothstep(.05,.12,max(pw.x*.35,pw.y))));}}
+`;
  /* Wege: festgetretene helle und feuchte dunkle Stellen, feiner Splitt, am Rand mehr und größere Steinchen, dazwischen wächst Gras herein */
  const SAND=`
 if(uNeu>.5&&pth>.01&&gn>.01){float w1=vn2(q*.5+9.),w2=vn2(qr*1.25+2.),w3=vn2(qr*3.6+6.),hk;float rd=1.-smoothstep(.44,.98,pe);
@@ -41,7 +49,17 @@ else{`;
  const an=()=>AN;
  function start(GU){AN=typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);GU.neu.value=AN?1:0}
  /* Tageslicht: Schatten nicht mehr fast schwarz, sondern weich und leicht violettblau, die Sonne dafür ein wenig wärmer. Nachts bleibt alles, wie es war */
- function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.62*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold))}
+ function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold))}
+ /* ---------- BÄUME ----------
+    Laub: Auf jeder Blattkarte saßen zehn einfarbige Riesenblätter. Jetzt sind es viele kleine mit Mittelader, hellem Rand und Schatten am Stiel. Die Farbe bleibt im Mittel gleich, damit Jahreszeiten und Bäume weiter stimmen */
+ let lt=null;function laub(alt){if(!AN)return alt;if(lt)return lt;const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let s=7;const z=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  g.fillStyle='rgba(74,104,2,0.004)';g.fillRect(0,0,N,N);const B=[];for(let i=0;i<64;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/64)*N*.415;B.push([N/2+Math.cos(a)*r+(z()-.5)*22,N/2+Math.sin(a)*r+(z()-.5)*22,a+(z()-.5)*1.7,(.82+z()*.42)*44,z()])}B.sort((a,b)=>Math.hypot(b[0]-N/2,b[1]-N/2)-Math.hypot(a[0]-N/2,a[1]-N/2)+(a[4]-b[4])*60);
+  for(const[x,y,a,l,q]of B){const k=.74+q*.5,C=(f,m=1)=>`rgb(${Math.round(Math.min(255,88*k*f*m))},${Math.round(Math.min(255,122*k*f))},${Math.round(6*k*f)})`;g.save();g.translate(x,y);g.rotate(a);const w=l*.33,P=()=>{g.beginPath();g.moveTo(-l*.5,0);g.bezierCurveTo(-l*.26,-w*1.25,l*.2,-w*1.15,l*.55,0);g.bezierCurveTo(l*.2,w*1.15,-l*.26,w*1.25,-l*.5,0)};
+   const G=g.createLinearGradient(-l*.5,0,l*.55,0);G.addColorStop(0,C(.6));G.addColorStop(.45,C(1));G.addColorStop(1,C(1.22,1.05));P();g.fillStyle=G;g.fill();g.lineWidth=2.2;g.strokeStyle=C(.55);g.stroke();
+   g.save();P();g.clip();g.fillStyle=C(1.2,1.04);g.globalAlpha=.5;g.beginPath();g.moveTo(-l*.5,0);g.lineTo(l*.55,0);g.lineTo(l*.2,-w*1.4);g.lineTo(-l*.3,-w*1.4);g.fill();g.globalAlpha=.75;g.strokeStyle=C(1.45,1.1);g.lineWidth=1.8;g.beginPath();g.moveTo(-l*.45,0);g.lineTo(l*.45,0);g.stroke();g.globalAlpha=.4;g.lineWidth=1.1;for(let i=-1;i<3;i++)for(const v of[-1,1]){g.beginPath();g.moveTo(i*l*.14-l*.06,0);g.lineTo(i*l*.14+l*.09,v*w*.8);g.stroke()}g.restore();g.restore()}
+  lt=new THREE.CanvasTexture(c);lt.colorSpace=THREE.SRGBColorSpace;lt.flipY=alt?alt.flipY:false;lt.anisotropy=4;return lt}
+ // Rinde: unten Moos und Schatten am Boden, nach oben sauber
+ const RINDE='float mz=sin(vWP.x*3.1+vWP.y*2.3)*sin(vWP.z*3.7-vWP.y*1.9);diffuseColor.rgb*=mix(.62,1.,smoothstep(-.05,.55,vWP.y));float mk=smoothstep(.95,.05,vWP.y+mz*.35)*smoothstep(-.2,.5,normalize(vWN).z*.5+mz*.7+.25);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.165,.03)*(.8+.4*mz),mk*.75);';
  // Abstand jedes Bodenpunkts zum Wasser, gemerkt als 3 minus Meter (0 = weit weg)
  function rand(g,a,brookQ,BR){if(!AN)return;const p=g.attributes.position,n=p.count,b=new Float32Array(n),T=LAYOUT.ponds.filter(q=>q.area===a);
   for(let i=0;i<n;i++){const x=p.getX(i),z=p.getZ(i);let d=9;if(a==='hof'&&x>-36&&x<-15)d=brookQ(x,z)-(BR.w/2+.55);for(const q of T)d=Math.min(d,Math.hypot(x-q.x,z-q.z)-q.r-.62);b[i]=Math.max(0,3-d)}
@@ -81,6 +99,12 @@ else{`;
   // Blutweiderich: hohe Kerzen in Rosa
   kerze(b,K,p,S){const g=GR[S];for(let i=0;i<5;i++){const a=p.a+i*2.4,r=.04+.09*(i/5),x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r,h=(S==='fruehling'?.35:.62)+.13*(i%3),kx=Math.cos(a)*.1,kz=Math.sin(a)*.1;b.twig(.007,.011,h,K.C.wh,x+kx*h*.5,p.y+h/2,z+kz*h*.5,kz,0,-kx,4,g);for(let k=0;k<4;k++){const w=a+k*1.8;halm(b,K,x+kx*h*k*.15,p.y+h*(.1+k*.13),z+kz*h*k*.15,.17,.03,Math.cos(w)*1.2,Math.sin(w)*1.2,g,1.1)}
     if(S==='sommer')for(let k=0;k<7;k++){const q=.52+k*.075,w=k*2.4;b.orb(.03-.0026*k,K.C.wh,x+kx*h*q+Math.cos(w)*.014,p.y+h*q+.02,z+kz*h*q+Math.sin(w)*.014,1,1.1,1,k%3?[.66,.10,.44]:[.82,.2,.58],6)}else if(S==='herbst'||S==='winter')b.cylC(.01,.018,h*.4,K.C.wh,x+kx*h*.8,p.y+h*.82,z+kz*h*.8,kz,0,-kx,5,[.22,.1,.06])}}};
+ /* Wurzelanlauf: Die Stämme standen da wie abgesägt. Fünf bis sieben Wurzeln laufen in die Wiese aus, dazwischen Moos */
+ function wurzeln(K){if(!AN)return;const{A,C}=K,RI=[.30,.165,.108];for(const a of['hof','wald']){const D=A[a],b=LAYOUT.areas[a].bounds;for(const[k,sc]of[['eiche',.82],['birke',.8],['weide',.68]])for(const p of D.trees[k]||[]){if(p.x<b[0]-14||p.x>b[1]+14||p.z<b[2]-14||p.z>b[3]+14)continue;
+   const h=Math.abs(Math.sin(p.x*12.9898+p.z*78.233)*43758.5453)%1,s=sc*p.s*(.9+h*.25),n=5+Math.floor(h*3),y0=p.y||0;for(let i=0;i<n;i++){const w=i/n*6.283+h*9+.35*Math.sin(i*2.7+h*20),l=(.5+.34*Math.abs(Math.sin(i*5.1+h*30)))*s,r=.13*s*(.8+.4*Math.abs(Math.sin(i*3.3+h*11))),c=Math.cos(w),q=Math.sin(w),pos=[],nor=[],R=[];
+    for(let u=0;u<=4;u++){const f=u/4,rr=r*(1-f*.85),d=(.26*s)+l*f,hh=.34*s*Math.pow(1-f,2.2)+.015-.05*f,bi=.12*l*Math.sin(f*3+i)*f,row=[];for(let v=0;v<=5;v++){const e=v/5*Math.PI,ox=Math.cos(e)*rr;row.push([p.x+c*d-q*(ox+bi),y0+hh*Math.sin(e)*(.75+.25*Math.sin(e))+(v===0||v===5?-.05:0),p.z+q*d+c*(ox+bi),-q*Math.cos(e),Math.sin(e),c*Math.cos(e)])}R.push(row)}
+    const T=x=>{pos.push(x[0],x[1],x[2]);nor.push(x[3],x[4],x[5])};for(let u=0;u<4;u++)for(let v=0;v<5;v++){const A_=R[u][v],B_=R[u][v+1],C_=R[u+1][v],D_=R[u+1][v+1];for(const x of[A_,B_,C_,B_,D_,C_])T(x)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));const m=i%3===0?.6:0;D.base.g(g,C.wh,0,0,0,0,0,0,1,1,1,RI.map((x,j)=>(x*(1-m)+[.12,.2,.035][j]*m)*(1.25+.2*(i%2))))}}}}
  const WAHL={rohr:'rohr',iris:'iris',dotter:'dotter',blau:'blau',kerze:'kerze'};
  function bau(K,H){if(!AN)return;const{A,rnd}=K,D=A.hof,{brookQ,BR}=H,s0=K.seedN;K.seed(3112);G.length=0;
   // Gruppen auf beiden Seiten. Frei bleiben Brücke, Steg, Fischerhütte, Mühle mit Wehr und die Landstraße
@@ -90,4 +114,4 @@ else{`;
      const t=BR.w/2+.8,y=ab>.8?0:-.62*(1-sst(BR.w/2-.2,t,BR.w/2+ab));G.push({x,z:zz,y:Math.max(-.34,y),nx:-s*nx,nz:-s*nz,a:rnd()*6.28,art:A_})}}}
   K.seedN=s0;
   K.jahr(D,b=>{const S=K.SEA;for(const p of G){if(S==='winter'&&(p.art==='dotter'||p.art==='blau'))continue;const n=b.list.length;ART[WAHL[p.art]](b,K,p,S);for(let i=n;i<b.list.length;i++)b.list[i].userData.halm=null}})}
- return{licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();
+ return{wurzeln,TON,HAUS,laub,RINDE,licht,KIES,BODEN,SAND,WASSER,an,start,rand,fels,bau,G}})();

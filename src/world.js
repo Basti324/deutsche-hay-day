@@ -75,7 +75,7 @@ totalEmissiveRadiance+=isGlass*uWin*step(vSnN.y,.6)*vec3(1.,.48,.11)*.95;`;   //
  const F_DET=`#include <color_fragment>
 float dH=0.;
 #ifdef USE_MAP
-{float px=max(length(fwidth(vG.xy)),1e-4);float near=1.-smoothstep(.02,.085,px),fine=1.-smoothstep(.004,.022,px);
+{float px=max(length(fwidth(vG.xy)),1e-4);float near=1.-smoothstep(.02,.085,px),fine=1.-smoothstep(.004,.022,px);${UFER.TON}
  if(near>.01){int pi=int(floor(vMapUv.x*4.))+4*int(floor((1.-vMapUv.y)*4.));float kz=floor(vG.z+.5),sd=mod(kz,1000.),gross=step(1000.,kz),ho=.007;vec2 g=vG.xy+sd*.37;float d=0.;
   if(pi==5||pi==6||pi==1){float w=vn2(vec2(g.x*.9,g.y*7.))*.5;float a=vn2(vec2(g.x*2.2,g.y*34.+w*5.)),b=vn2(vec2(g.x*5.,g.y*95.+w*9.));float rg=abs(fract(g.y*9.+w*2.6)-.5)*2.;
    d=(a-.5)*.42+(rg-.5)*.2*smoothstep(.2,.8,a)+fine*(b-.5)*.34;vec2 kc=floor(vec2(g.x*1.1,g.y*4.));float kh=h21(kc+sd);if(kh>.8){vec2 kp=(fract(vec2(g.x*1.1,g.y*4.))-.5)*vec2(1.7,.5);float kd=length(kp-vec2(kh-.9,0.));d-=.5*smoothstep(.13,.03,kd)-.18*smoothstep(.2,.14,kd)*smoothstep(.1,.14,kd);}
@@ -96,7 +96,7 @@ float dH=0.;
    d=(bl-.55)*.62+fine*(vn2(g*31.)-.5)*.16;dH=bl*.02*near;ho=0.;}
   else if(pi==11){float a=vn2(g*7.),b=vn2(g*37.);d=(a-.5)*.3+fine*(b-.5)*.34;}
   else if(pi==13){float s=g.x*.8+g.y*.6;d=.34*smoothstep(.3,.34,fract(s*1.3))*(1.-smoothstep(.52,.56,fract(s*1.3)))+.2*smoothstep(.6,.62,fract(s*1.3))*(1.-smoothstep(.66,.68,fract(s*1.3)));ho=0.;}
-  dH+=d*ho*near;diffuseColor.rgb*=1.+d*near;}}
+  ${UFER.HAUS}dH+=d*ho*near;diffuseColor.rgb*=1.+d*near;}}
 #endif
 `;
  // Relief: Die Höhe dH aus F_DET kippt die Normale, dadurch fangen Fugen, Pfannen, Maserung und Blätter echtes Licht
@@ -108,12 +108,12 @@ if(uFein>.5){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,no
    transparent:!!o.transparent,side:o.side??THREE.FrontSide});
   const U={uSnowK:{value:o.snow??1},uAmp:{value:o.wind||0}};m.userData.U=U;
   if(o.aut){U.uAut={value:0};U.uAutC=GU.autC}
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:o.noGlow?{value:0}:GU.win});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,{uTime:W.uTime,uNeu:GU.neu,uFein:GU.fein,uSnow:GU.snow,uSnowCol:GU.snowCol,uWin:o.noGlow?{value:0}:GU.win});
    let v=V_HEAD+sh.vertexShader;if(o.wind)v=v.replace('#include <begin_vertex>',V_WIND);
    if(o.aut){v='attribute float aRnd;varying float vRnd;\n'+v.replace('#include <begin_vertex>','#include <begin_vertex>\nvRnd=aRnd;')}
    sh.vertexShader=v.replace('#include <defaultnormal_vertex>',V_N).replace('#include <project_vertex>',V_P);
    let f=(F_HEAD+sh.fragmentShader).replace('#include <color_fragment>',F_SNOW).replace('#include <emissivemap_fragment>',F_GLOW);
-   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec3(aG.xy*.001,aG.z);');f='varying vec3 vG;\n'+f.replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;').replace('#include <normal_fragment_begin>',F_REL)}
+   if(o.det){sh.vertexShader='attribute vec3 aG;varying vec3 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec3(aG.xy*.001,aG.z);');f='varying vec3 vG;uniform float uNeu;\n'+f.replace('float isGlass=0.;',F_DET.replace('#include <color_fragment>','')+'float isGlass=0.;').replace('#include <normal_fragment_begin>',F_REL)}
    if(o.two)f=f.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
    if(o.aut)f='uniform float uAut;uniform vec3 uAutC[4];varying float vRnd;\n'+f.replace('float isGlass=0.;','diffuseColor.rgb*=mix(vec3(.9+.2*vRnd),uAutC[int(min(3.,floor(vRnd*4.)))],uAut);\nfloat isGlass=0.;');
    sh.fragmentShader=f};
@@ -2925,7 +2925,7 @@ diffuseColor.rgb*=col;`);
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
   G.eicheKW=geoEicheKroneW();G.birkeKW=geoBirkeKroneW();G.weideS=geoWeideStamm();G.weideK=geoWeideKrone();G.hecke=geoHecke();G.tuft=geoTuft();G.stone=geoStone();G.fels=[0,1,2,3,4].map(v=>steinGeo(v,false));G.felsG=[0,1,2,3,4].map(v=>steinGeo(v,true));G.tuftH=geoTuftH();G.flowers=geoFlowers();G.post=geoPost();G.picket=geoPicket();
-  const M=W.mats;
+  const M=W.mats;UFER.wurzeln(WKIT());
   for(const a of AREAS){const D=A[a],T=D.trees;
    // Bäume, Hecken, Pfosten, Latten, Steine, Blumen werden je Kachel mit den statischen Teilen zusammengefasst (wenige Draw Calls, Culling je Kachel)
    const put=(B,geo,p,sy=1)=>{const g=geo.clone(),sc=p.s||1;g.applyMatrix4(_M.compose(_P.set(p.x,p.y||0,p.z),_Q.setFromAxisAngle(_Y,p.ry||0),_S.set(sc,sc*sy,sc)));B.list.push(g);return g};

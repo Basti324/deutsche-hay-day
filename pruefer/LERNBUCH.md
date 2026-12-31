@@ -15,6 +15,12 @@ Gelernt: …
 ```
 
 
+## Grafik von nah · Stand c111/s14 (111 75a1e64f37) · 31.12.2026
+Auftrag aus Bastians Satz „mache die grafik sonst einfach noch weiter schöner und detaillierter, so dass man auch ran zoomen kann, soll ein cozy spiel sein“. Nur Bilder von nah, keine Einführung, keine Hände, kein Dorf. Elf Bögen (j1 bis j11).
+Vermutung, was Bastian an der Grafik zuerst kritisiert: 1. Baumkronen, flache einfarbige Blattscheiben (60 %) 2. Bach und Teich, breiter weißer Rand und glattes Ufer (55 %) 3. nachts abseits der Lampen fast schwarz (45 %) 4. Wege, leerer Sand mit ausgestanzter Kante (40 %) 5. Matschkuhle bei den Schweinen, glatte dunkle Scheibe (35 %) 6. Kopfweide im Winter, Stangen wie ein Stachelkopf (35 %)
+Nicht geprüft: Bewegung von Wasser, Gras und Schatten, Bildrate, echtes Handy, Stufe 1, 2, 4 und 5 der Gebäude, Tiere in den Gehegen, Regen und Nebel nur einmal.
+### Danach von Bastian (offen)
+
 ## Endstand (111) · Stand c111/s14 (111 75a1e64f37) · 29.12.2026, 20:20 bis 20:25 UTC
 Urteil: abgenommen für das, was ich angesehen habe. Das ist mein Urteil, abhaken darf nur Bastian. Bilder in c111/jarvis.
 - Brücke: aus Süden, Norden, Osten und über das Dorf alle drei frei im Bild, Sabine redet erst, wenn sie da ist (`m41.jpg`). Steg aus beiden Richtungen frei (`m42.jpg`).
