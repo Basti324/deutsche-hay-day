@@ -432,6 +432,11 @@ diffuseColor.rgb*=col;`);
  const jahr=(D,fn)=>(D.jahrL||(D.jahrL=[])).push(fn);
  // Blumen (kleine Kugeln auf Stielen)
  function flowers(B,x0,x1,z0,z1,n,sd=2){if(SEA==='winter')return;seed(sd);const F=SEA==='sommer'?[[C.rd,1],[C.st,1],[C.wh,1],[C.wh,[.6,.42,.95]],[C.rd,TI.pink]]:FLOR[SEA];
+  if(UFER.an()){// Stiel mit zwei Blättern, fünf Blütenblätter und eine gelbe Mitte
+   const L=[[],[],[],[],[]],G=[];for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0),h=.24+.12*rnd(),k=.8+rnd()*.45,nx=(rnd()-.5)*.7,nz=.15+rnd()*.45,N=new THREE.Vector3(nx,1,nz).normalize(),q=i*1.3,X=x+nx*.05,Z=z+nz*.05;B.twig(.008,.012,h,C.lf,(x+X)/2,h/2,(z+Z)/2,nz*.15,0,-nx*.15,3,[.75,.95,.6]);
+     for(const w of[q,q+2.6])G.push([new THREE.Vector3(x,.03+.05*rnd(),z),new THREE.Vector3(Math.cos(w)*.8,.75,Math.sin(w)*.8).normalize(),new THREE.Vector3(-Math.cos(w)*.7,.7,-Math.sin(w)*.7).normalize(),.12+rnd()*.06,.017,.7+rnd()*.4]);
+     for(let e=0;e<5;e++){const w=q+e*1.2566,g=new THREE.Vector3(Math.cos(w),0,Math.sin(w));g.addScaledVector(N,-g.dot(N)+.22).normalize();L[i%5].push([new THREE.Vector3(X,h,Z),g,N,.082*k,.034*k,.85+rnd()*.3])}B.orb(.02*k,C.st,X+N.x*.012,h+N.y*.012,Z+N.z*.012,1,.7,1,F[i%5][0]===C.st?[1,.6,.2]:[1.1,.85,.3],5)}
+   blaetter(B,G,C.lf,[.8,1,.65],.4);L.forEach((l,i)=>blaetter(B,l,F[i][0],F[i][1],.35));return}
   for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0),f=F[i%5];B.twig(.018,.018,.3,C.lf,x,.15,z,0,0,0,3);B.g(new THREE.SphereGeometry(.075,4,3),f[0],x,.32,z,0,0,0,1,.7,1,f[1])}}
  // ===== WILDNIS: Grashalme, Blumenarten, Farn, Felsen =====
  // Büschel aus gebogenen Halmen, unten dunkel, zur Spitze hell. both = beide Seiten (für Materialien ohne Rückseite), ripe = Rispen an den Spitzen
@@ -1818,7 +1823,7 @@ diffuseColor.rgb*=col;`);
  // Ein Blatt, das am Boden liegt: leicht gewölbt, mit Spitze
  function fallblatt(B,p,x,z,a,t){blaetter(B,[[new THREE.Vector3(x,.025,z),new THREE.Vector3(Math.cos(a),.12,Math.sin(a)).normalize(),new THREE.Vector3(0,1,0),.2,.062,1]],p,t,.3)}
  // Laubpolster: dunkler Kern, außen liegen Blätter wie Schuppen darüber
- function polster(B,x,y,z,r,n,t,sd=1,o={}){const s0=seedN,T=Array.isArray(t)?t:[t,t,t],E=[o.sx||1,o.sy||.85,o.sz||1],l=o.l||Math.max(.17,r*.5),L=[];B.blob(r*.86,o.p||C.lf,x,y,z,...E,T.map(v=>v*.6),.14,sd,1.01);seed(sd*13.7+5);
+ function polster(B,x,y,z,r,n,t,sd=1,o={}){const fein=UFER.an();if(fein)n=Math.round(n*2.1);const s0=seedN,T=Array.isArray(t)?t:[t,t,t],E=[o.sx||1,o.sy||.85,o.sz||1],l=(o.l||Math.max(.17,r*.5))*(fein?.66:1),L=[];B.blob(r*.86,o.p||C.lf,x,y,z,...E,T.map(v=>v*.6),.14,sd,1.01);seed(sd*13.7+5);
   for(let i=0;i<n;i++){const u=1-(i+.5)/n*(o.tief||1.5),a=i*2.39996+sd+rnd()*.5,q=Math.sqrt(Math.max(0,1-u*u)),d=new THREE.Vector3(q*Math.cos(a),u,q*Math.sin(a)),b=new THREE.Vector3(x+d.x*r*.8*E[0],y+d.y*r*.8*E[1],z+d.z*r*.8*E[2]),g=new THREE.Vector3(rnd()-.5,-.55,rnd()-.5).addScaledVector(d,.15);if(b.y<.02)continue;g.addScaledVector(d,-g.dot(d)).normalize().addScaledVector(d,.5+rnd()*.35).normalize();const k=.8+rnd()*.45;L.push([b,g,d,l*k,l*k*(o.w||.36),.8+rnd()*.42+u*.12])}
   blaetter(B,L,o.p||C.lf,T);seedN=s0}
  // Geschwungener Ast, der zur Spitze dünner wird. pts = [[x,y,z],…]
