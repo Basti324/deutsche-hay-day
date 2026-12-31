@@ -1815,7 +1815,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    refreshAll(false)},
   hundFand,
   repairAll(){const t=now();for(const o of OBJS)if(o.ruin&&o.state!=='ok'){const s=S.obj[o.id];s.st='bau';s.bs=t-2000;s.be=t-1000;syncState(o)}tick(false)},
-  bauHalt(id,ms){if(ADMIN)ADM_UP[id]=Date.now()+ms},
+  bauHalt(id,ms){if(id===HUETTE_)id='angel';if(!ADMIN)return;const s=S.obj[id];if(s&&s.st==='bau')s.be=now()+ms;else ADM_UP[id]=Date.now()+ms},bauAb(id){const o=O(id);if(ADMIN&&o&&o.ruin&&o.state==='ruine')repairStart(o)},
  finishBuild(){const t=now()-1000;for(const k in ADM_UP)delete ADM_UP[k];for(const o of OBJS){const s=S.obj[o.id];if(o.state==='bau')s.be=t;if(s&&s.up)s.ue=t}for(const id in S.proj)if(S.proj[id].st==='bau')S.proj[id].be=t;for(const id in S.invest)if(S.invest[id].st==='bau')S.invest[id].be=t;tick(false)},
   sowAll(c){for(const o of OBJS)if(o.type==='feld'&&o.state==='ok'&&!o.crop){const s=S.obj[o.id];s.crop=c||'weizen';s.t0=0;syncState(o)}refreshAll(false)},
   noPause(){const s=S.obj.angel;if(s)s.cd=0;refreshAll(false)},
