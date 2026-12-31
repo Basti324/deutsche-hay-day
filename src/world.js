@@ -392,7 +392,7 @@ diffuseColor.rgb*=col;`);
  const EFEUP=i=>SEA==='herbst'?(i%3===1?C.st:C.rd):C.lf;
  const EFEU=i=>SEA==='herbst'?(i%3===1?[1.05,.6,.25]:i%2?[.8,.42,.35]:[.95,.6,.4]):SEA==='winter'?(i%2?[.5,.68,.6]:[.6,.75,.62]):i%2?[.72,.95,.7]:[.85,1.05,.8];
  const KUE=[1.12,.52,.12],KUE2=[1,.44,.1];
- function kuerbis(B,x,z,r=.24,y=0){B.orb(r,C.st,x,y+r*.78,z,1.12,.82,1.12,KUE,9);for(let i=0;i<5;i++){const a=i*1.256;B.orb(r*.55,C.st,x+Math.cos(a)*r*.55,y+r*.78,z+Math.sin(a)*r*.55,1.05,1.32,1.05,i%2?KUE:KUE2,7)}B.cylC(r*.12,r*.17,r*.5,C.wd2,x,y+r*1.72,z,.2,0,.15,5,[.8,1,.6])}
+ function kuerbis(B,x,z,r=.24,y=0){if(UFER.an()){SORTEN.kuerbisF(WKIT(),B,C,x,y+r*.8,z,r*1.12,(x*7+z*3|0)%2?[1.0,.36,.05]:[1.0,.44,.08]);return}B.orb(r,C.st,x,y+r*.78,z,1.12,.82,1.12,KUE,9);for(let i=0;i<5;i++){const a=i*1.256;B.orb(r*.55,C.st,x+Math.cos(a)*r*.55,y+r*.78,z+Math.sin(a)*r*.55,1.05,1.32,1.05,i%2?KUE:KUE2,7)}B.cylC(r*.12,r*.17,r*.5,C.wd2,x,y+r*1.72,z,.2,0,.15,5,[.8,1,.6])}
  // Kranz an Wand oder Tor
  // Schleife je Jahreszeit: Rot nur im Winter, sonst sieht der Kranz im März nach Weihnachten aus
  const SCHL=()=>SEA==='winter'?[C.rd,1,.85]:SEA==='herbst'?[C.wh,[.86,.5,.24],[.72,.4,.18]]:SEA==='sommer'?[C.wh,[1,.8,.32],[.92,.68,.22]]:[C.wh,[1,.7,.78],[.94,.58,.68]];
