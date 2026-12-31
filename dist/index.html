@@ -10632,11 +10632,11 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
       a.tp+=(.22+.05*sin(t*17))*l;a.np-=.18*l;a.hy+=.012*sin(t*17)*l;if(l){a.L=[...vor(a,-.08,.3,.95),l];a.R=[...vor(a,.1,.32,.86),l]}}}}}}
  /* ---------- SCHEUNE: der schwere Balken ----------
     Beide ziehen den Balken am Seil hoch. Kalle lässt kurz los, weil seine Nase juckt, und schon hängt Benno in der Luft */
- {const PX=1.15,PZ=-1.0,PY=3.42,KP=[-.72,-.1],BE=[-1.62,.22],HU=1.25,JU=4*HU,JE=JU+4.6,HU2=JE+3*HU,
+ {const PX=1.15,PZ=-1.0,PY=3.42,KP=[-.72,-.1],BE=[-2.1,.32],HU=1.25,JU=4*HU,JE=JU+4.6,HU2=JE+3*HU,
    teile={galgen:(b,C)=>{for(const x of[-1.05,1.05]){for(const s of[-1,1])b.cylC(.06,.075,3.62,C.wd,x,1.74,s*.34,-s*.19,0,0,9,H2);b.g(new THREE.TorusGeometry(.12,.03,6,14),C.st,x,3.44,0,0,PI/2,0,1,1,1,[1.05,.86,.52]);b.cylC(.035,.035,1.06,C.wd,x,.9,0,PI/2,0,0,7,H2);for(const s of[-1,1])b.blob(.15,C.sn,x,.03,s*.68,1.2,.55,1.1,.85,.2,s+3)}b.cylC(.08,.08,2.7,C.wd,0,3.52,0,0,0,PI/2,10,H);for(const s of[-1,1])b.boxC(.07,.75,.07,C.wd,s*.82,3.22,0,0,0,s*.72,H2,.012);b.boxC(.09,.24,.05,C.dk,0,3.36,0,0,0,0,1.2,.01)},
     rolle:(b,C)=>{b.g(new THREE.TorusGeometry(.13,.035,8,22),C.wd,0,0,0,0,0,0,1,1,1,[1.1,.9,.66]);b.cylC(.12,.12,.045,C.wd,0,0,0,PI/2,0,0,18,H2);b.cylC(.025,.025,.14,C.dk,0,0,0,PI/2,0,0,8,1.3);for(let i=0;i<4;i++)b.boxC(.03,.2,.05,C.wd,0,0,0,0,0,i*PI/4,[.95,.76,.56],.005)},
     balken:(b,C)=>{b.boxC(1.9,.2,.2,C.wd,0,0,0,0,0,0,H,.02);for(const s of[-1,1]){for(const[r,q]of[[.07,.9],[.045,1.1],[.022,.85]])b.cylC(r,r,.006,C.wd,s*(.952+.001*(.07-r)*20),0,0,0,0,PI/2,12,H.map(v=>v*q));b.g(new THREE.TorusGeometry(.155,.018,6,14),C.st,s*.5,0,0,0,PI/2,0,1,1,1,[1.1,.92,.58])}for(const x of[-.72,.1,.75])b.boxC(.09,.012,.1,C.wd2,x,.101,0,0,0,0,[.9,.8,.7],.003)}};
-  SZ.seilzug={teile,feld:[-2.6,2.45,-1.75,1.05],T:HU2+3.2,T1:7*HU+3.2,start:[[KP[0],KP[1],1.9],[BE[0],BE[1],1.9]],lampe:[2.1,.7],
+  SZ.seilzug={teile,feld:[-3.05,2.45,-1.75,1.05],T:HU2+3.2,T1:7*HU+3.2,start:[[KP[0],KP[1],1.9],[BE[0],BE[1],1.9]],lampe:[2.1,.7],
    satz:[['Hau ruck! Un noch ma!','Nich loslassen, Benno!','Der Balken kommt ganz nach oben.','Ächz … der is aber auch schwer.'],['Hau ruck!','Kalle, bitte nicht wieder loslassen.','Meine Arme werden immer länger.','Oben ist die Luft ganz gut.']],
    spiel(S,a,b,t,E,T){const solo=!b,nZ=solo?7:7,tz=solo?t:t<JU?t:t<JE?JU:t-(JE-JU),n=Math.min(nZ,Math.floor(tz/HU)),c=cl((tz-n*HU)/HU),zieh=st(.15,.62,c),gag=!solo&&t>=JU&&t<JE,g=t-JU,oben=tz>=nZ*HU,v=oben?tz-nZ*HU:0;
     let h=.24+(n+(n<nZ?zieh:0))*.29;const luft=gag?berg(.55,1.15,2.6,3.15,g):0;h-=.62*luft;const weg=v>1.7;
@@ -10651,7 +10651,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(gag){const los=berg(.25,.5,2.2,2.6,g);wa=1-los;a.tp=mix(a.tp,.02,los);a.ll*=1-los;a.lr*=1-los;if(g>.4&&g<1.5){const s=berg(.45,.75,1.25,1.5,g);a.R=[...lin(vor(a,.15,.4,1.1),vor(a,.02,.3,1.62+.03*sin(g*30)),s),1];a.np=-.1*s;a.L=[...vor(a,-.3,.05,.75),.6]}else if(g>1.5&&g<2.6){a.yaw=mix(a.yaw,Math.atan2(BE[0]-KP[0],BE[1]-KP[1]),1);const s=berg(1.55,1.8,2.1,2.5,g);a.L=[...vor(a,-.4,.4,1.5),s];a.R=[...vor(a,.4,.4,1.5),s];a.hy+=.05*berg(1.55,1.65,1.75,1.9,g)}
      if(E.bei(JU+.55))E.laut('knarz',.4);if(E.bei(JU+3.12)){E.laut('fall',.3);E.staub(BE[0],BE[1],.3,8,'krume',.05)}}
     if(!solo){zug(b,...BE,c,k);let hb=gr(b,0);if(luft>0||gag){// Benno hängt am Seil
-      const y=.72*luft;b.y=y;b.x=mix(BE[0],BE[0]+.2,luft);b.tp=mix(b.tp,.05,luft);b.hy=0;const z=sin(g*13)*luft;b.ll=.35*(1-luft)+.65*z;b.lr=-.2*(1-luft)-.65*z;b.kl=.5*luft+.4*Math.max(0,-z);b.kr=.5*luft+.4*Math.max(0,z);b.la=b.ra=.1+.08*luft;b.np=-.25*luft;b.yaw=mix(b.yaw,b.yaw-.5*luft,1);hb=lin(hb,[b.x+.12,y+2.02,b.z-.05],luft)}
+      const y=.72*luft;b.y=y;b.x=mix(BE[0],BE[0]+.06,luft);b.tp=mix(b.tp,.05,luft);b.hy=0;const z=sin(g*13)*luft;b.ll=.35*(1-luft)+.65*z;b.lr=-.2*(1-luft)-.65*z;b.kl=.5*luft+.4*Math.max(0,-z);b.kr=.5*luft+.4*Math.max(0,z);b.la=b.ra=.1+.08*luft;b.np=-.25*luft;b.yaw=mix(b.yaw,b.yaw-.5*luft,1);hb=lin(hb,[b.x+.12,y+2.02,b.z-.05],luft)}
      for(const s of[1,-1]){const q=[hb[0]+.0,hb[1]+(s>0?.07:-.07),hb[2],oben?1-st(.9,1.2,v):1];if(s>0)b.R=q;else b.L=q}
      if(!oben||v<1.1){if(wa>.5){seil(E,4,RO,ha);seil(E,5,ha,hb);a.R=[ha[0],ha[1]+.07,ha[2],wa];a.L=[ha[0],ha[1]-.07,ha[2],wa]}else{seil(E,4,RO,hb);seil(E,5,hb,hb.map((q,i)=>q+[0,-.01,0][i]))}seil(E,6,hb,[ende[0]+.1,.12,ende[2]])}
      if(gag&&wa<=.5&&!a.R){a.R=null}}
@@ -11033,10 +11033,10 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const BLAU=[.32,.56,.92],ROTT=[1.1,.34,.28],KREM=[1,.96,.86];
  /* ---------- AUFTRAGSBRETT: Hängt es gerade? ----------
     Benno winkt: links höher, rechts höher. Kalle schiebt. Es war die ganze Zeit Benno, der den Kopf schief hält */
- {const PX=-.5,PZ=0,YB=1.0,K=[PX,-.62],B0=[1.36,.08],
+ {const PX=-.5,PZ=0,YB=1.0,K=[PX,-.62],B0=[1.6,.08],
    teile={gestell:(b,C)=>{for(const s of[-1,1]){b.cylC(.055,.065,1.42,C.wd,s*.78,.71,0,0,0,0,9,H2);b.cylC(.06,.06,.03,C.wd,s*.78,1.43,0,0,0,0,9,H);b.boxC(.1,.09,.62,C.wd,s*.78,.045,0,0,0,0,H2,.014);for(const z of[-1,1])b.boxC(.055,.4,.055,C.wd,s*.78,.2,z*.15,-z*.7,0,0,H,.01)}b.cylC(.04,.04,1.6,C.wd,0,1.3,-.03,0,0,PI/2,8,H2);for(const s of[-1,1])b.cylC(.014,.014,.09,C.dk,s*.36,1.3,.03,PI/2,0,0,6,1.7)},
     tafel:(b,C)=>{for(let i=0;i<4;i++)b.boxC(1.18,.148,.035,C.wd,0,-.23+i*.153,0,0,0,0,H.map(v=>v*[1,.93,1.04,.96][i]),.008);for(const s of[-1,1]){b.boxC(.07,.7,.06,C.wd,s*.6,0,.005,0,0,0,H2,.012);b.boxC(1.27,.07,.06,C.wd,0,s*.335,.005,0,0,0,H2,.012)}for(const[x,y,r,c]of[[-.3,.08,.06,KREM],[.05,-.05,-.05,[1,.9,.7]],[.35,.1,.03,[.86,.95,1]]]){b.boxC(.24,.3,.006,C.wh,x,y,.022,0,0,r,c,.001);for(let k=0;k<3;k++)b.boxC(.15,.012,.004,C.dk,x+r*(.05-.06*k)*-1,y+.05-.06*k,.027,0,0,r,2.4,.001);b.orb(.017,C.rd,x-r*.13,y+.13,.03,1,1,.8,1.1,7)}}};
-  SZ.tafel={teile,feld:[-1.6,1.95,-1.05,.6],T:25,T1:15,start:[[K[0],K[1],0],[B0[0],B0[1],-1.1]],lampe:[-1.55,.35],
+  SZ.tafel={teile,feld:[-1.6,2.2,-1.05,.6],T:25,T1:15,start:[[K[0],K[1],0],[B0[0],B0[1],-1.1]],lampe:[-1.55,.35],
    satz:[['Hängt dat jetz gerade oder nich?','Links hoch, rechts hoch … entscheid dich ma!','Du hältst den Kopf schief, Benno.','Da kommen de Aufträge ran.'],['Rechts ein bisschen höher!','Halt! Zu viel! Zurück!','Hm … irgendwas ist da schief.','Perfekt. Fast.']],
    spiel(S,a,b,t,E,T){const solo=!b,neu=t>T-.35;E.t('gestell',0,PX,0,PZ);
     // Schieflage der Tafel
@@ -11046,10 +11046,10 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(na>0){hau(E,a,[PX-.36,1.34,PZ+.02],schlag(t-h0-.4,.75)*.6,na);a.np=0;for(let n=0;n<4;n++)if(E.bei(h0+.4+.75*(n+.75))){E.laut('klopf',.4);E.staub(PX-.36,PZ+.05,.07,3,'saege',1.32)}}else E.t('hammer',0,PX-1.02,.05,PZ+.3,.6,PI/2,0);
     if(solo){huefte(a,berg(T-3.9,T-3.5,T-1,T-.6,t));if(t>T-4&&t<T-.6){a.np=.05}}
     else{b.x=B0[0];b.z=B0[1];b.yaw=zu(b,PX,PZ)+.12;huefte(b,1,1,0);// Kopf schief – mit jedem Mal schiefer
-     const sch=.3*berg(.6,1.2,14.6,15.2,t);b.nr=sch;const wi=(q,s)=>{const w=berg(q,q+.35,q+1.5,q+1.9,t);if(w>0){b.L=[...vor(b,-.24-.0,.42,1.28+s*(.2+.1*sin((t-q)*9))),w]}};wi(2.0,1);wi(5.1,-1);wi(8.3,1);const hm=berg(9.9,10.2,11.9,12.3,t);if(hm>0){b.L=[...vor(b,-.05,.42,1.46),hm];b.np=.06*sin(t*2.4)*hm}
-     // Kalle lässt los, kommt mit der Hand und dreht ihm den Kopf gerade
-     if(t>13.2&&t<19.4){geh(a,t,[[13.2,...K],[14.0,PX+1.0,-.75],[14.6,B0[0]-.88,-.32],[17.4,B0[0]-.88,-.32],[18.1,PX+1.0,-.75],[19.1,...K]],t<17.5?zu({x:B0[0]-.88,z:-.32},B0[0],B0[1]):0);const l=1-st(13.2,13.5,t)+st(19,19.4,t);a.R=[...e(-1),l];a.L=[...e(1),l];const ha=berg(14.6,15.0,15.9,16.3,t);if(ha>0){a.L=[b.x-.2,1.98,b.z-.16,ha];a.R=[b.x-.24,1.7,b.z-.12,0]}a.ny*=.0;b.yaw=mix(b.yaw,zu(b,B0[0]-.88,-.32),berg(14.3,14.7,16.6,17.1,t));if(E.bei(15.0))E.laut('tipp',.4);lach(a,berg(16.3,16.5,17.2,17.5,t),t)}
-     const ah=berg(17.6,18,19.6,20.1,t);if(ah>0){b.L=[...vor(b,-.3,.36,1.5),ah];b.np=-.1*ah;b.hy+=.03*ah}const ok=berg(21.4,21.8,24,24.4,t);if(ok>0)b.L=[...vor(b,-.24,.4,1.32),ok]}
+     const sch=.3*berg(.6,1.2,15.9,16.2,t);b.nr=sch;const wi=(q,s)=>{const w=berg(q,q+.35,q+1.5,q+1.9,t);if(w>0){b.L=[...vor(b,-.24-.0,.42,1.28+s*(.2+.1*sin((t-q)*9))),w]}};wi(2.0,1);wi(5.1,-1);wi(8.3,1);const hm=berg(9.9,10.2,11.9,12.3,t);if(hm>0){b.L=[...vor(b,-.05,.42,1.46),hm];b.np=.06*sin(t*2.4)*hm}
+     // Kalle lässt los, tritt neben ihn und hält den Kopf genauso schief, bis Benno es merkt
+     if(t>13.2&&t<19.4){const W=[-.1,-.62],zb=zu({x:W[0],z:W[1]},B0[0],B0[1])-.35;geh(a,t,[[13.2,...K],[13.9,...W],[18.0,...W],[18.8,...K]],t<18?zb:0);const l=1-st(13.2,13.5,t)+st(18.9,19.3,t);a.R=[...e(-1),l];a.L=[...e(1),l];a.ny=.3*berg(13.9,14.2,17.4,17.9,t);a.nr=-.34*berg(14.3,14.8,16.2,16.6,t);a.np=.05*berg(14.3,14.8,16.2,16.6,t);if(l<.1)huefte(a,berg(14,14.4,16.2,16.6,t),1,1);b.yaw=mix(b.yaw,zu(b,...W)+.25,berg(14.2,14.6,17.4,17.9,t));if(E.bei(16.05))E.laut('plopp',.4);const q=berg(16.6,16.8,17.7,18,t);lach(a,q,t);lach(b,q,t+.3)}
+     const ah=berg(18.2,18.6,19.8,20.2,t);if(ah>0){b.L=[...vor(b,-.3,.36,1.5),ah];b.np=-.1*ah;b.hy+=.03*ah}const ok=berg(21.4,21.8,24,24.4,t);if(ok>0)b.L=[...vor(b,-.24,.4,1.32),ok]}
     if(E.bei(T-.35)){E.staub(PX,PZ,.7,14,'saege',1);E.laut('plopp',.4)}}}}
  /* ---------- HOFSTAND: die neue Markise ----------
     Das gestreifte Tuch ausschütteln. Eine Böe, und Benno steht da wie ein Gespenst */
@@ -11311,7 +11311,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Erster Platz der beiden, dahin laufen sie
  const platz=(q,r)=>{const Q=SZ[q.sz],p=Q.start[r==='bb'?1:0];return{x:q.x+p[0],z:q.z+p[1],yaw:p[2]}};
  const grasWeg=(a,x,z)=>SS.some(q=>{if(!q||a!==q.area)return false;const F=q.Q.feld;return x>q.x+F[0]-.2&&x<q.x+F[1]+.2&&z>q.z+F[2]-.2&&z<q.z+F[3]+1});
- function start(o,q,nr=0){const Q=SZ[q.sz];S=SS[nr]={id:o.id,type:o.type,area:o.area||'hof',x:q.x,z:q.z,sz:q.sz,Q,nr,t:0,runde:0,hier:[0,0],A:[leer(),leer()],X:[null,null],zeigt:new Set(),war:new Set(),auf:0,t0:0};CHARS.markGrid&&CHARS.markGrid(S.area);WORLD.grasFrei(grasWeg,S.area)}
+ function start(o,q,nr=0){const Q=SZ[q.sz];S=SS[nr]={id:o.id,type:o.type,area:o.area||'hof',x:q.x,z:q.z,sz:q.sz,Q,nr,t:0,runde:0,hier:[0,0],A:[leer(),leer()],W:[{},{}],X:[null,null],zeigt:new Set(),war:new Set(),auf:0,t0:0};CHARS.markGrid&&CHARS.markGrid(S.area);WORLD.grasFrei(grasWeg,S.area)}
  function aus(nr=0){const q=SS[nr];if(!q)return;SS[nr]=null;WORLD.bauLicht(nr);CHARS.markGrid&&CHARS.markGrid(q.area);WORLD.grasFrei(grasWeg,q.area);if(q.an&&(WORLD.area||'hof')===q.area)CHARS.staub(q.x,q.z,1.1,22,'saege',.3);const k=TUN._k();if(k.K&&RB)for(const n of new Set([...q.zeigt,...q.war])){const i=n.lastIndexOf('|');k.weg_('bs_'+n.slice(0,i),+n.slice(i+1),+n.slice(i+1)+1)}for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}}
  // Steht hier jemand mitten in der Szene oder davor im Bild? (der Hund räumt dann den Platz)
  const imBild=(a,x,z)=>SS.some(q=>{if(!q||!q.an||a!==q.area)return false;const F=q.Q.feld;return x>q.x+F[0]-.8&&x<q.x+F[1]+.8&&z>q.z+F[2]-.2&&z<q.z+F[3]+3});
@@ -11336,7 +11336,15 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Die Szene für diesen Augenblick ausrechnen: Haltung und Hände für beide
  function rechne(){if(S.bild===S.t&&S.fertig)return;S.bild=S.t;S.fertig=1;for(const P of S.A){const n=leer();for(const k in n)P[k]=n[k]}
   // Die Sachen stellt erst zeig() hin, darum hier ohne
-  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0}
+  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0;for(let r=0;r<2;r++)weich(S.A[r],S.W[r]||(S.W[r]={}),S.dt||0)}
+ /* Nichts darf springen: Wechselt eine Haltung, eine Drehung oder ein Handgriff in einem einzigen Bild, holt die Figur das in etwa einer Viertelsekunde weich nach. Schnelle, gewollte Bewegungen (Hammerschlag, Hüpfen) bleiben unter der Schwelle und ganz scharf */
+ const WS={tp:.3,ty:.3,tr:.25,np:.3,ny:.32,nr:.25,hy:.09,ll:.5,lr:.5,kl:.6,kr:.6,la:.3,ra:.3,y:.16},rund=v=>v-PI*2*Math.round(v/(PI*2));
+ function weich(P,W,dt){const f=Math.max(1,dt/.034),z=Math.exp(-dt*10),neu=!W.v;const v=W.v||(W.v={}),o=W.o||(W.o={});
+  for(const k in WS){const w=P[k];if(!neu&&Math.abs(w-v[k])>WS[k]*f)o[k]=v[k]+(o[k]||0)-w;v[k]=w;if(o[k]){o[k]*=z;if(Math.abs(o[k])<.002)o[k]=0;P[k]=w+o[k]}}
+  if(!neu&&Math.abs(rund(P.yaw-v.yaw))>.3*f)o.yaw=rund(v.yaw+(o.yaw||0)-P.yaw);v.yaw=P.yaw;if(o.yaw){o.yaw*=z;if(Math.abs(o.yaw)<.004)o.yaw=0;P.yaw+=o.yaw}
+  for(const s of['L','R']){const h=W[s]||(W[s]={w:0,p:null,o:[0,0,0]}),q=P[s],w=q?cl(q[3]==null?1:q[3]):0;
+   if(q){if(h.p&&h.w>.08&&Math.hypot(q[0]-h.p[0],q[1]-h.p[1],q[2]-h.p[2])>.26*f)for(let i=0;i<3;i++)h.o[i]=h.p[i]+h.o[i]-q[i];else if(h.w<=.08)h.o=[0,0,0];h.p=[q[0],q[1],q[2]]}
+   for(let i=0;i<3;i++)h.o[i]*=z;h.w=neu?w:h.w+cl(w-h.w,-dt*7,dt*7);if(h.p)P[s]=h.w>.01?[h.p[0]+h.o[0],h.p[1]+h.o[1],h.p[2]+h.o[2],h.w]:null}}
  const spiele=E=>{try{spiele_(E)}catch(e){if(!S.fehler){S.fehler=1;console.error('BAUSPIEL '+S.sz+' t='+S.t.toFixed(2),e)}}},spiele_=E=>S.Q.spiel(S,S.A[0],S.zwei?S.A[1]:null,S.t,E,S.zwei?S.Q.T:(S.Q.T1||S.Q.T));
  function pose(H,t,w,on,bt,ov){const P=H.sp;if(!P)return;const I=CHARS._tun.POSE,g=H.gl;w=Math.min(1,w*1.02);
   ov[I.TP]+=P.tp*w;ov[I.TY]+=P.ty*w;ov[I.TR]+=P.tr*w;ov[I.NP]+=P.np*w;ov[I.NY]+=P.ny*w;ov[I.NR]+=P.nr*w;ov[I.HY]+=P.hy*w;ov[I.HZ]+=P.hz*w;ov[I.LLP]+=P.ll*w;ov[I.LRP]+=P.lr*w;ov[I.LLA]+=P.la*w;ov[I.LRA]+=P.ra*w;g[0]+=P.kl*w;g[1]+=P.kr*w;ov[I.ALA]+=.05*w;ov[I.ARA]+=.05*w}
