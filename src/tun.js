@@ -86,7 +86,13 @@ const TUN=(()=>{
 
  /* ---------- WAS IN DER WELT STEHT (world.js) ---------- */
  // Legenest: flacher Strohkranz im Hühnerhof, sechs Eier haben Platz
- function legenest(B,x,z){const st=[1.1,.96,.62];B.cyl(.4,.44,.05,C.st,x,0,z,18,[.92,.78,.5]);
+ function legenest(B,x,z){const st=[1.1,.96,.62];
+  if(UFER.an()){// aus dünnen Halmen im Kreis gelegt, innen weich ausgepolstert
+   const H=i=>{const v=Math.sin(i*91.7+3.1)*9631.7;return v-Math.floor(v)},F=[[1.02,.82,.5],[.86,.66,.38],[1.14,.95,.62],[.95,.76,.44]];B.cyl(.4,.45,.045,C.st,x,0,z,20,[.72,.55,.31]);B.g(new THREE.TorusGeometry(.4,.062,7,26),C.st,x,.07,z,PI/2,0,0,1,1,1,[.74,.57,.32]);
+   for(let i=0;i<150;i++){const a=i*2.4,w=H(i)*TAU,q=.4+Math.cos(w)*.07,y=.07+Math.sin(w)*.068;B.boxC(.2+.14*H(i+9),.011,.015,C.st,x+Math.cos(a)*q,Math.max(.02,y),z+Math.sin(a)*q,0,-a+PI/2+(H(i+5)-.5)*.75,(H(i+7)-.5)*.35,F[i%4])}
+   for(let i=0;i<46;i++){const a=i*2.4,q=.31*Math.sqrt(i/46);B.boxC(.2,.01,.013,C.st,x+Math.cos(a)*q,.05+.012*H(i),z+Math.sin(a)*q,0,H(i+3)*TAU,0,F[(i+2)%4])}
+   for(let i=0;i<16;i++){const a=i*2.4;B.boxC(.24,.01,.013,C.st,x+Math.cos(a)*(.54+.1*H(i)),.014,z+Math.sin(a)*(.54+.1*H(i)),0,H(i+1)*TAU,0,F[i%4])}
+   return}B.cyl(.4,.44,.05,C.st,x,0,z,18,[.92,.78,.5]);
   for(let i=0;i<34;i++){const a=i/34*TAU,q=.39+.045*Math.sin(i*2.3);B.boxC(.36,.045,.05,C.st,x+Math.cos(a)*q,.075+.035*(i%3),z+Math.sin(a)*q,0,-a+PI/2+.28*Math.sin(i*1.7),.14*Math.sin(i*3.1),i%2?st:[.95,.8,.48],.015)}
   for(let i=0;i<12;i++){const a=i*2.4,q=.08+.022*i;B.boxC(.26,.02,.025,C.st,x+Math.cos(a)*q,.058,z+Math.sin(a)*q,0,a*1.7,0,i%2?[1.1,.98,.66]:[.98,.84,.52])}
   for(let i=0;i<9;i++){const a=i*.7+.3;B.boxC(.3,.016,.02,C.st,x+Math.cos(a)*(.56+.05*(i%3)),.014,z+Math.sin(a)*(.54+.05*(i%2)),0,a+.8*(i%2),0,[1.05,.92,.58])}
