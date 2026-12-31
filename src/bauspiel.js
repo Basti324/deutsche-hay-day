@@ -856,13 +856,19 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     Darum eine einzige Szene, die direkt an der Hauswand spielt: Kalle und Benno bauen ein neues Stück Wand an und streichen es. Wie weit es ist, sagt die echte Bauzeit: Wer nach zehn Minuten wiederkommt, sieht mehr Bretter.
     Die Szene besteht aus kurzen Handgriffen (CLIP), die sich abwechseln: Ist ein Brett fällig, kommt ein Brett, sonst wird nachgenagelt, gemessen, geschaut oder Pause gemacht. Material und Farbe wechseln je Gebäude und Stufe.
     Örtlich: z = 0 ist die Wand, +z zeigt zum Betrachter. Hinten die Wand, vorn der Holzstapel, auf dem sie auch sitzen */
- const AM={haus:['stein','weiss','brett','braun'],lager:['brett','rot','brett','weiss'],ofen:['stein','weiss','brett','braun'],kelterei:['brett','braun','stein','weiss'],korbhaus:['brett','braun','brett','gruen'],hofkueche:['stein','weiss','brett','gruen'],molkerei:['brett','blau','stein','weiss'],wassermuehle:['stein','weiss','brett','braun'],fischerhuette:['brett','blau','brett','weiss'],huehner:['zaun','weiss'],kuehe:['zaun','weiss'],schweine:['zaun','braun'],trueffel:['zaun','gruen']};
- const AFB={weiss:[1.24,1.2,1.1],rot:[.78,.09,.06],braun:[.42,.17,.08],gruen:[.1,.36,.14],blau:[.2,.42,.8]};
+ const AM={/* Material des Hauses und die Farbe, wenn sie ein Holzteil bauen. Neben Steinhäusern wechseln sich Fachwerk mit Ziegeln und eine Bretterwand von Stufe zu Stufe ab */haus:['stein','braun'],lager:['brett','braun'],ofen:['stein','braun'],kelterei:['brett','braun'],hofkueche:['stein','gruen'],molkerei:['stein','blau'],wassermuehle:['stein','braun'],huehner:['zaun','weiss'],kuehe:['zaun','weiss'],schweine:['zaun','braun'],trueffel:['zaun','gruen']};
+ const AFB={weiss:[1.24,1.2,1.1],rot:[.78,.09,.06],braun:[.31,.115,.05],gruen:[.1,.36,.14],blau:[.2,.42,.8]};
  const BW=2.6,ZW=.1,SB=.5,SZ_=1.98;/* Breite der Wand, ihre Vorderseite, Höhe und Ort des Stapels */
  const nag=(b,C,s)=>{for(const x of[-.22*s,.5*s])for(const y of[-.07,.07])b.cylC(.02,.02,.012,C.dk,x,y,.03,PI/2,0,0,8,1.5)};
  const reihe_=(b,C,v)=>{/* ganze Reihe, jede zweite um einen halben Stein versetzt */for(let i=0;i<7+v;i++){const h=v&&(i===0||i===7);b.boxC(h?.165:.35,.13,.12,C.sn,v?h?(i?1:-1)*(BW/2-.093):-BW/2+i*.371:-BW/2+.186+i*.371,0,0,0,0,0,(i+v)%3===1?ROT2:(i+v)%3?ROT:[1.18,.38,.22],.014)}b.boxC(BW,.158,.1,C.sn,0,0,-.004,0,0,0,[1.06,1.02,.94],.003)};
  const AMT={
   rahmen:(b,C)=>{for(const x of[-1,1]){b.boxC(.13,2.42,.13,C.wd,x*(BW/2+.03),1.2,0,0,0,0,H,.018);b.cylC(.03,.03,.02,C.wd,x*(BW/2+.03),2.02,.07,PI/2,0,0,8,H2)}for(const x of[-.43,.43])b.boxC(.09,2.2,.08,C.wd,x,1.15,-.01,0,0,0,H2,.012);b.boxC(BW+.32,.14,.15,C.wd,0,2.44,0,0,0,0,H,.018);b.boxC(BW+.2,.12,.14,C.wd,0,.07,0,0,0,0,A,.015)},
+  /* am Haus: dunkle Latten auf der alten Wand, sie verschwinden unter den Brettern */
+  rahmend:(b,C)=>{for(const x of[-1,1])b.boxC(.09,2.14,.07,C.wd,x*(BW/2-.05),1.13,.03,0,0,0,A,.012);for(const x of[-.43,.43])b.boxC(.08,2.14,.06,C.wd,x,1.13,.03,0,0,0,A,.012);b.boxC(BW,.09,.1,C.wd,0,.05,.05,0,0,0,A,.012)},
+  /* gemauert wird auf einem Streifen Bruchstein */
+  sockel:(b,C)=>{for(let i=0;i<5;i++)b.boxC(BW/5-.012,.1,.17,C.sn,-BW/2+BW/10+i*BW/5,.052,.045,0,0,0,[.72+.05*(i%2),.74+.05*(i%2),.78+.04*(i%3)],.02)},
+  /* freies Bauteil: zwei schräge Stützen dahinter, damit es sichtbar steht */
+  stuetzen:(b,C)=>{for(const x of[-.86,.86]){b.boxC(.09,2.0,.09,C.wd,x,.9,-.46,.5,0,0,H2,.014);b.boxC(.09,.08,1.0,C.wd,x,.05,-.45,0,0,0,A,.014);b.cylC(.045,.06,.3,C.wd,x,.12,-.93,0,0,0,8,A)}},
   zrahmen:(b,C)=>{for(const x of[-1.3,-.43,.43,1.3]){b.boxC(.13,1.36,.13,C.wd,x,.66,-.01,0,0,0,H,.018);b.boxC(.17,.05,.17,C.wd,x,1.36,-.01,0,0,0,H2,.014)}},
   /* ein halbes Brett: 1,3 breit */
   halb:(b,C)=>{b.boxC(1.296,.278,.05,C.wd,0,0,0,0,0,0,H,.012);for(const[y,q]of[[-.05,.7],[.06,.45]])b.boxC(q,.007,.004,C.wd,.12*(y>0?-1:1),y,.026,0,0,.01,A,.001);b.cylC(.022,.022,.004,C.wd,.3,.04,.026,PI/2,0,0,9,[.8,.55,.36])},
@@ -885,31 +891,31 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const am={feld:[-2.15,2.15,.1,2.95],T:12,teile:AMT,lampe:[1.75,2.2],start:[[-HX,HZ_,WY(-1)],[HX,HZ_,WY(1)]],los:t=>t<.3,satz:[
    ['Dat wächst, siehste?','Benno, halt ma dat andere Ende.','Erst messen, dann meckern.','Noch zwei Reihen, dann gibbet Kaffee.'],['Kalle sacht, ich nagel schief. Stimmt gar nich.','Sitzt!','Riechste dat frische Holz?','Ich hab Farbe am Ohr, oder?']],
   /* p = wie viel der Bauzeit herum ist */
-  p:q=>{if(q.pT!=null)return q.pT;const r=GAME.bauRest&&GAME.bauRest(q.type==='fischerhuette'?'angel':q.id);return r?r.teil:0},
-  art(q){if(q.am)return q.am;const M=AM[q.type]||AM.lager,z=((GAME.S.obj[q.type==='fischerhuette'?'angel':q.id]||{}).stars||0),k=M.length>2?z%2*2:0,m=M[k],zaun=m==='zaun';return q.am={m,f:M[k+1],n:m==='stein'?52:zaun?6:14,y0:zaun?.32:.27,dy:zaun?.36:m==='stein'?.157:.29,o:zaun?1.14:2.15}},
-  soll(q){const p=am.p(q),W=am.art(q);return{n:Math.min(W.n,Math.floor(cl(p/.6)*(W.n+.999))),f:Math.min(10,Math.floor(cl((p-.62)/.36)*10.999)),p}},
+  p:(q,vor=0)=>{if(q.pT!=null)return q.pT;const r=GAME.bauRest&&GAME.bauRest(q.id);if(!r)return 0;const D=q.dau=r.rest/Math.max(.001,1-r.teil);return Math.min(1,r.teil+vor/Math.max(20,D))},
+  art(q){if(q.am)return q.am;const M=AM[q.type]||AM.lager,zaun=M[0]==='zaun',frei=!zaun&&!q.flach,z=(GAME.S.obj[q.id]||{}).stars||0,m=frei&&z%2?'brett':M[0];return q.am={m,frei,f:m==='stein'?null:M[1],n:m==='stein'?52:zaun?6:14,y0:zaun?.32:.27,dy:zaun?.36:m==='stein'?.157:.29,o:zaun?1.14:2.15}},
+  soll(q){/* wie weit die Wand sein soll, wenn der nächste Handgriff fertig ist */const p=am.p(q,14),W=am.art(q);return{n:Math.min(W.n,Math.floor(cl(p/(W.f?.58:.9))*(W.n+.999))),f:!W.f?0:Math.min(10,Math.floor(cl((p-.6)/.34)*10.999)),p}},
   /* nächster Handgriff */
-  neu(q){const W=am.art(q),Z=am.soll(q),zwei=q.zwei,e=q.hist||(q.hist=[]);if(q.n==null){q.n=Math.max(0,Z.n-(Z.n<W.n?2:0));q.fa=Math.max(0,Z.f-(Z.f<10?1:0))}
+  neu(q){const W=am.art(q),Z=am.soll(q),zwei=q.zwei,e=q.hist||(q.hist=[]);if(q.n==null||!q.fest&&q.pT==null){if(q.dau)q.fest=1;/* kurze Bauzeit: Ein Teil hängt schon, damit alles fertig und gestrichen ist, bevor der Staub kommt */const da=am.p(q),k=2,v=q.pT!=null||!q.dau?0:Math.max(0,W.n-k*Math.max(1,Math.floor(W.f?q.dau*.55/15:q.dau*.88/7.5)));q.n=Math.max(v,Math.min(W.n,Math.floor(cl(da/(W.f?.58:.9))*(W.n+.999)))-(Z.n<W.n?2:0));if(W.m!=='stein'&&q.n<W.n)q.n-=q.n%2;q.fa=Math.max(0,Z.f-(Z.f<10?1:0))}
    if(!q.folge)q.folge=zwei?am.reihe:[0,1,2,3,4,5,6,7,8,9];
    if(q.clip){q.n=Math.max(q.n,q.nz||0);q.fa=Math.max(q.fa,q.fz||0)}
-   q.nz=q.n;q.fz=q.fa;const malt=Z.n>=W.n&&q.n>=W.n&&Z.p>.61;let c;
-   if(q.test){c=q.test}else if(!malt&&q.n<Z.n||q.n<W.n&&Z.n>=W.n)c=W.m==='stein'?'mauern':'brett';
+   q.nz=q.n;q.fz=q.fa;const malt=W.f&&Z.n>=W.n&&q.n>=W.n&&Z.p>.61;let c;
+   if(q.test){c=q.test}else if(!malt&&q.n<Z.n||q.n<W.n&&Z.n>=W.n||q.n<2)c=W.m==='stein'?'mauern':'brett';
    else if(malt&&q.fa<Z.f)c='streichen';
-   else{const L=(malt||q.n>=W.n?['streichen','pause','schauen','streichen']:W.m==='stein'?['fugen','pause','waage','fugen','schauen']:q.n<2?['schauen','pause','waage']:['nageln','waage','pause','nageln','schauen']).filter(k=>e[0]!==k&&(k!=='pause'||!q.eng&&!e.slice(0,4).includes('pause')));c=L[Math.floor(Math.random()*L.length)]}
+   else{const L=(W.f&&(malt||q.n>=W.n)?['streichen','pause','schauen','streichen']:W.m==='stein'?['fugen','pause','waage','fugen','schauen']:['nageln','waage','pause','nageln','schauen']).filter(k=>e[0]!==k&&(k!=='pause'||!q.eng&&!e.slice(0,4).includes('pause')));c=L[Math.floor(Math.random()*L.length)]}
    e.unshift(c);e.length=Math.min(e.length,6);q.clip=c;const V=CLIP[c];q.T=zwei?V.T:V.T1||V.T;q.wahl=Math.random();
    if(c==='brett'){q.nz=Math.min(W.n,q.n+(zwei?2:1));if(zwei&&q.n%2)q.n--}
    if(c==='mauern')q.nz=Math.min(W.n,Math.max(q.n+1,Z.n));if(c==='streichen')q.fz=Math.max(q.fa,Z.f)},
   spiel(S,a,b,t,E,T){if(!S.clip)am.neu(S);const W=am.art(S),f=W.f,zaun=W.m==='zaun';
    // Grundstellung an der Wand
    a.x=-HX;a.z=HZ_;a.yaw=WY(-1);if(b){b.x=HX;b.z=HZ_;b.yaw=WY(1)}
-   E.t(zaun?'zrahmen':'rahmen',0,0,0,0);E.t('stapel',0,0,0,SZ_);if(W.m==='stein'){E.t('steinh',0,-1.62,0,1.55,.1);E.t('steinh',1,1.62,0,1.55,-.1)}
+   E.t(zaun?'zrahmen':W.frei?'rahmen':W.m==='stein'?'sockel':'rahmend',0,0,0,0);if(W.frei)E.t('stuetzen',0,0,0,0);E.t('stapel',0,0,0,SZ_);if(W.m==='stein'){E.t('steinh',0,-1.62,0,1.55,.1);E.t('steinh',1,1.62,0,1.55,-.1)}
    const Z=CLIP[S.clip].spiel(S,a,b,t,E,S.T||T,W)||{},n=Z.n??S.n,fa=Z.f??S.fa;
    // was schon hängt
    if(W.m==='stein'){const g=Math.floor(n/4),r=n%4;for(let i=0;i<g;i++)E.t(i%2?'steinv':'steinr',i,0,W.y0-.1+i*W.dy,ZW-.07);for(let i=0;i<r;i++){const p=am.stein(W,g*4+i,0),q=am.stein(W,g*4+i,1),T_=g%2&&!i?'amhalb':'amstein';E.t(T_,i,...p);if(q)E.t(T_,4+i,...q)}}
    else for(let i=0;i<n;i++){const x=(i%2?1:-1)*BW/4,y=W.y0+(i>>1)*W.dy;E.t(zaun?'latte':'halb',i,x,y,ZW-.03);E.t(i%2?'naegel':'naegell',i,x,y,ZW-.03)}
    // Anstrich: der letzte Streifen wächst von oben nach unten
    const st_=(i,k)=>{if(k<=.01)return;const m=E.t((zaun?'zstrich_':'anstrich_')+f,i,am.sx(i),W.o,ZW+(W.m==='stein'?.004:.002));if(m&&m.scale)m.scale.y=k*S.auf||.001};for(let i=0;i<Math.floor(fa);i++)st_(S.folge[i],1);if(Z.neuF)for(const[i,k]of Z.neuF)st_(i,k);
-   if(n>=W.n||fa>0)for(const s of[-1,1])E.t('topf_'+f,s>0?1:0,s*1.12,SB+.03,SZ_-.1,s*.4)},
+   if(f&&(n>=W.n||fa>0))for(const s of[-1,1])E.t('topf_'+f,s>0?1:0,s*1.12,SB+.03,SZ_-.1,s*.4)},
   reihe:[0,9,1,8,2,7,3,6,4,5],sx:i=>-BW/2+.13+i*.26,
   stein:(W,n,s)=>{const r=Math.floor(n/4),i=n%4,v=r%2,z=s?1:-1;if(s&&i===3&&!v)return null;return[v?z*(i?BW/2-i*.371:BW/2-.093):z*(BW/2-.186-i*.371),W.y0-.1+r*W.dy,ZW-.07]}};
  /* Ein Schritt zur Seite oder zurück, ohne sich umzudrehen */
@@ -957,7 +963,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
      if(b){schritt(b,.95,VO,st(.3,1.1,t)*(1-st(7.9,8.7,t)));b.yaw=PI+.35;const z=berg(1.7,2,3.2,3.6,t);if(z>0)b.R=[...vor(b,.16,.52,1.35+.16*sin(t*7)),z];huefte(b,berg(1.4,1.8,7,7.5,t),z<.05?1:0,1);b.np+=.24*(berg(5.2,5.35,5.4,5.55,t)+berg(5.7,5.85,5.9,6.05,t));b.nr=-.12*berg(1.5,1.8,3.2,3.6,t)}return{}}},
   schauen:{T:8,spiel(S,a,b,t,E){for(const[P,s]of b?[[a,-1],[b,1]]:[[a,-1]]){{const k=st(.1,1,t)*(1-st(6.9,7.8,t));P.yaw=PI+s*mix(DW,.3,k);schritt(P,s*.8,VO+.02,k)}const h=berg(1,1.5,6.3,6.8,t),ze=s<0?berg(2,2.4,3.4,3.8,t):0;huefte(P,h,ze<.02?1:0,1);if(ze>0)P.R=[...vor(P,.12,.55,1.55),ze];P.nr+=.13*s*berg(1.6,2,3.2,3.6,t);P.ny+=(s<0?-.55:.55)*berg(4.2,4.6,5.6,6,t);P.np+=.2*(berg(5,5.12,5.16,5.3,t)+berg(5.35,5.47,5.5,5.65,t))}return{}}},
   /* Pause: auf dem Holzstapel, Gesicht zu uns */
-  pause:{T:17,spiel(S,a,b,t,E,T){for(const[P,s]of b?[[a,-1],[b,1]]:[[a,-1]]){const u=t-(s>0?.25:0);if(u<8)geh(P,u,u<1.3?[[0,s*HX,HZ_],[.2,s*HX,HZ_],[1.3,s*1.78,1.7]]:[[1.3,s*1.78,1.7],[2,s*1.6,2.5],[2.8,s*.68,2.62]],0);else geh(P,u,u<14.9?[[14.1,s*.68,2.62],[14.9,s*1.6,2.5]]:u<15.6?[[14.9,s*1.6,2.5],[15.6,s*1.78,1.7]]:[[15.6,s*1.78,1.7],[16.7,s*HX,HZ_]],u<14.2?0:WY(s));
+  pause:{T:17,spiel(S,a,b,t,E,T){for(const[P,s]of b?[[a,-1],[b,1]]:[[a,-1]]){const u=t-(s>0?.25:0);if(u<8)geh(P,u,u<1.3?[[0,s*HX,HZ_],[.2,s*HX,HZ_],[1.3,s*1.78,1.7]]:[[1.3,s*1.78,1.7],[2,s*1.6,2.5],[2.8,s*.76,2.62]],0);else geh(P,u,u<14.9?[[14.1,s*.76,2.62],[14.9,s*1.6,2.5]]:u<15.6?[[14.9,s*1.6,2.5],[15.6,s*1.78,1.7]]:[[15.6,s*1.78,1.7],[16.7,s*HX,HZ_]],u<14.2?0:WY(s));
       const k=berg(2.8,3.4,13.4,14,u);if(k>0){sitz(P,SB+.03,k);P.z=mix(P.z,SZ_+.24,k);P.yaw=0}if(u>2.8&&u<14)P.gehn=0}
      if(t>3.6&&t<13.2){pause(S,a,b,(t-3.6),E,9.5)}return{}}},
   /* Streichen: umdrehen, eintunken, zurück an die Wand, von oben nach unten */
@@ -984,21 +990,21 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const an=o=>!!(typeof GAME!=='undefined'&&(GAME.admin||GAME.probe)&&!(GAME.tut&&GAME.tut())&&szeneVon(o)&&SZ[szeneVon(o)]);
  /* Freier Platz: am liebsten mittig vor dem Haus, sonst daneben. frei(x,z,r) kommt aus chars.js, steht = wo schon jemand ist */
  const DAVOR=o=>GAME.objects().filter(q=>q.id!==o.id&&q.area===(o.area||'hof')&&(q.h||0)>1.4).concat(WORLD.hindernisse().map(i=>WORLD.hindernis(i)).filter(h=>h&&(h.h||0)>1.4)).concat((LAYOUT.deco||[]).filter(q=>q.type==='bildstock'&&q.area===(o.area||'hof')).map(q=>({x:q.x,z:q.z,w:1.7,d:1.4,h:2.7}))).flatMap(q=>q.type==='wassermuehle'?/* Giebel nach vorn: hoch nur in der Mitte, rechts das niedrige Vordach */[[-1.9,1.6,3.6],[0,2.4,5.6],[1.9,1.6,3.6],[3.8,2.4,2.6]].map(([u,w,h])=>({x:q.x+u,z:q.z,w,d:q.d,h})):[{x:q.x,z:q.z,w:(q.w||1)+(q.h>3?1.4:0)/* Dachüberstand */,d:q.d||1,h:q.h}]);
- function amHaus(o,frei){if(!AM[o.type])return null;const L=WORLD.werkstelle(o.id);if(!L)return null;for(const q of L){const c=Math.cos(q.rot),s=Math.sin(q.rot);let ok=1,eng=0;for(let u=-1.75;u<=1.8&&ok;u+=.35)for(const v of[.8,1.2,1.7,2.2,2.6])if(!frei(q.x+u*c+v*s,q.z-u*s+v*c,v>2.5?.15:.25)){if(v>2.1){eng=1;continue}ok=0;break}if(ok)return{x:q.x,z:q.z,rot:q.rot,eng,sz:'am'}}return null}
- function suche(o,frei,steht,vorn,zuG){const ah=amHaus(o,frei);if(ah)return ah;const Q=SZ[szeneVon(o)],F=Q.feld,rw=(o.w||2)/2,rd=(o.d||2)/2,L=[];let b=null,bs=1e9;
-  for(let z=o.z-rd*.4-F[2];z<=o.z+rd+4.6-F[2]*.5;z+=.25)for(let x=o.x-rw-3.6;x<=o.x+rw+3.6;x+=.35){const dz=z+F[2]-(o.z+rd),neben=x+F[0]>o.x+rw-.2||x+F[1]<o.x-rw+.2;if(dz<-.4&&!neben)continue;const dx=Math.max(0,x+F[0]-(o.x+rw),o.x-rw-(x+F[1]));
+ function amHaus(o,frei,zaun){if(!AM[o.type]||zaun!==(AM[o.type][0]==='zaun'))return null;const L=WORLD.werkstelle(o.id);if(!L)return null;for(const q of L){const c=Math.cos(q.rot),s=Math.sin(q.rot);let ok=1,eng=0;for(let u=-1.75;u<=1.8&&ok;u+=.35)for(const v of[.8,1.2,1.7,2.2,2.6])if(!frei(q.x+u*c+v*s,q.z-u*s+v*c,v>2.5?.15:.25)){if(v>2.1){eng=1;continue}ok=0;break}if(ok)return{x:q.x,z:q.z,rot:q.rot,eng,flach:1,sz:'am'}}return null}
+ function suche(o,frei,steht,vorn,zuG){const ah=amHaus(o,frei,false)||amHaus(o,frei,true);if(ah)return ah;/* kein glattes Stück Wand frei: Das Bauteil entsteht neben dem Haus, nie vor Tür oder Ofen */const am_=AM[o.type]&&AM[o.type][0]!=='zaun',sz_=am_?'am':szeneVon(o),Q=SZ[sz_],F=am_?[-2.15,2.15,-1.1,2.95]:Q.feld,rw=(o.w||2)/2,rd=(o.d||2)/2,L=[];let b=null,bs=1e9;
+  for(let z=o.z-rd*.4-F[2];z<=o.z+rd+4.6-F[2]*.5;z+=.25)for(let x=o.x-rw-3.6;x<=o.x+rw+3.6;x+=.35){const dz=z+F[2]-(o.z+rd),neben=x+F[0]>o.x+rw-.2||x+F[1]<o.x-rw+.2;if((dz<-.4||am_)&&!neben)continue;const dx=Math.max(0,x+F[0]-(o.x+rw),o.x-rw-(x+F[1]));
    let w=Math.max(0,dz)*1.1+dx*.8+(neben?2.2:0)+Math.max(0,-dz)*.6+Math.abs(x-o.x)*.16;for(const p of steht){const u=Math.hypot(Math.max(0,x+F[0]-p[0],p[0]-x-F[1]),Math.max(0,z+F[2]-p[1],p[1]-z-F[3]));if(u<.5)w+=50;else if(u<1.3)w+=2}if(w<48)L.push([w,x,z])}
   // Davor und daneben alles voll: weiter außen, bei niedrigen Bauten auch dahinter
   const pruef=()=>{L.sort((p,q)=>p[0]-q[0]);
-  for(const[w0,x,z]of L){if(w0>=bs)break;let ok=1,w=w0;for(let u=F[0]+.3;u<=F[1]-.25&&ok;u+=.42)for(let v=F[2]+.3;v<=F[3]-.25;v+=.42){if(!frei(x+u,z+v,.34)){ok=0;break}if(vorn)w+=vorn(x+u,z+v)*.05}
+  for(const[w0,x,z]of L){if(w0>=bs)break;let ok=1,w=w0;for(let u=F[0]+.3;u<=F[1]-.25&&ok;u+=.42)for(let v=F[2]+.3;v<=F[3]-.25;v+=.42){if(!frei(x+u,z+v,.34)){ok=0;break}if(vorn)w+=vorn(x+u,z+v)*(am_?.16:.05)}
    if(ok){if(zuG)for(const p of[[F[0]+.6,0],[0,0],[F[1]-.6,0]])if(zuG(x+p[0],z+p[1]))w+=1.6;for(const v of[.4,.9,1.5])for(const u of[F[0]*.95,F[0]*.5,0,F[1]*.5,F[1]*.95])if(!frei(x+u,z+F[3]+v,.12))w+=.45
-    /* nichts Hohes davor, was die beiden im Bild verdeckt */for(const q of DAVOR(o)){const vh=q.z+q.d/2-(z+F[2]+.6);if(vh<.6)continue;const v0=Math.max(.3,q.z-q.d/2-z),vd=Math.min(x+F[1],q.x+q.w/2)-Math.max(x+F[0],q.x-q.w/2);if(vd>.2&&q.h-v0*.62>.9)w+=Math.min(1,vd/1.1)*Math.min(4.6,(q.h-v0*.62)*1.9)}}
-   if(ok&&w<bs){bs=w;b={x,z,sz:szeneVon(o)}}}};pruef();
+    /* nichts Hohes davor, was die beiden im Bild verdeckt */for(const q of DAVOR(o)){const vh=q.z+q.d/2-(z+F[2]+.6);if(vh<.6)continue;const v0=Math.max(.3,q.z-q.d/2-z),vd=Math.min(x+F[1],q.x+q.w/2)-Math.max(x+F[0],q.x-q.w/2);if(vd>.2&&q.h-v0*.62>.9)w+=Math.min(1,vd/1.1)*Math.min(am_?14:4.6,(q.h-v0*.62)*(am_?5:1.9))}}
+   if(ok&&w<bs){bs=w;b={x,z,sz:sz_}}}};pruef();
   if(!b){L.length=0;const hoch=(o.h||3)>2.6;for(let z=o.z-rd-5.5-F[3];z<=o.z+rd+6;z+=.35)for(let x=o.x-rw-6.5;x<=o.x+rw+6.5;x+=.45){const ueber=x+F[1]>o.x-rw-.3&&x+F[0]<o.x+rw+.3,hint=o.z-rd-(z+F[3]);if(ueber&&hint<.3&&z+F[2]<o.z+rd-.4||ueber&&hoch&&hint>=.3&&hint<4)continue;let w=Math.hypot(x-o.x,(z-o.z)*(z<o.z?1.25:1));for(const p of steht)if(p[0]>x+F[0]-.6&&p[0]<x+F[1]+.6&&p[1]>z+F[2]-.6&&p[1]<z+F[3]+.6)w+=90;if(w<48)L.push([w,x,z])}pruef()}return b}
  // Erster Platz der beiden, dahin laufen sie
  const platz=(q,r)=>{const Q=SZ[q.sz],p=Q.start[r==='bb'?1:0],a=q.rot||0,c=Math.cos(a),s=Math.sin(a);return{x:q.x+p[0]*c+p[1]*s,z:q.z-p[0]*s+p[1]*c,yaw:p[2]+a}};
  const drin=(q,x,z,u,v0,v1)=>{const X=x-q.x,Z=z-q.z,F=q.Q.feld,a=X*q.co-Z*q.si,b=X*q.si+Z*q.co;return a>F[0]-u&&a<F[1]+u&&b>F[2]-v0&&b<F[3]+v1},grasWeg=(a,x,z)=>SS.some(q=>q&&a===q.area&&drin(q,x,z,.2,.2,1));
- function start(o,q,nr=0){const Q=SZ[q.sz];S=SS[nr]={id:o.id,type:o.type,area:o.area||'hof',x:q.x,z:q.z,rot:q.rot||0,eng:q.eng,co:Math.cos(q.rot||0),si:Math.sin(q.rot||0),sz:q.sz,Q,nr,t:0,runde:0,hier:[0,0],A:[leer(),leer()],W:[{},{}],X:[null,null],zeigt:new Set(),war:new Set(),auf:0,t0:0};CHARS.markGrid&&CHARS.markGrid(S.area);WORLD.grasFrei(grasWeg,S.area)}
+ function start(o,q,nr=0){const Q=SZ[q.sz];S=SS[nr]={id:o.id,type:o.type,area:o.area||'hof',x:q.x,z:q.z,rot:q.rot||0,eng:q.eng,flach:q.flach,co:Math.cos(q.rot||0),si:Math.sin(q.rot||0),sz:q.sz,Q,nr,t:0,runde:0,hier:[0,0],A:[leer(),leer()],W:[{},{}],X:[null,null],zeigt:new Set(),war:new Set(),auf:0,t0:0};CHARS.markGrid&&CHARS.markGrid(S.area);WORLD.grasFrei(grasWeg,S.area)}
  function aus(nr=0){const q=SS[nr];if(!q)return;SS[nr]=null;WORLD.bauLicht(nr);CHARS.markGrid&&CHARS.markGrid(q.area);WORLD.grasFrei(grasWeg,q.area);if(q.an&&(WORLD.area||'hof')===q.area)CHARS.staub(q.x,q.z,1.1,22,'saege',.3);const k=TUN._k();if(k.K&&RB)for(const n of new Set([...q.zeigt,...q.war])){const i=n.lastIndexOf('|');k.weg_('bs_'+n.slice(0,i),+n.slice(i+1),+n.slice(i+1)+1)}for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}}
  // Steht hier jemand mitten in der Szene oder davor im Bild? (der Hund räumt dann den Platz)
  const imBild=(a,x,z)=>SS.some(q=>{return!!q&&!!q.an&&a===q.area&&drin(q,x,z,.8,.2,3)});

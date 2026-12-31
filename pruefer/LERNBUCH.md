@@ -15,6 +15,38 @@ Gelernt: …
 ```
 
 
+## Bau-Szene am Haus und Küche in drei Schritten · Fassung (116 fd3de22678), Testhof · 31.12.2026, 14:39 bis 15:00 UTC
+Geprüft: Kotten, Scheune, Backhaus, Hühner, Kühe, Schweine, Trüffel, Kelterei, Korbhaus, Hofküche, Molkerei, Wassermühle; alle acht Handgriffe; gerade und um ±60 Grad gedreht; Winter, Herbst, Nacht mit Regen; Kalle allein. Drei Bauten am Stück bis nach dem Ende. Küche: zwei Filme ganz, zwei Abläufe mit Knöpfen, davon einer in Handygröße, dazu alle Mischungen durchgerechnet. Bilder in scratchpad n31/f/jarvisN1 bis N10 und jarvis116/o.
+Urteil: nicht zufrieden. Die Idee trägt: Jedes Standbild sagt „die bauen eine Wand“, der Zaun bei den Tieren ist das Beste. Aber was sie bauen, passt nicht ans Haus.
+Muss, mit Vorhersage:
+1. Die Wand steht frei rund einen Meter vor dem Haus, genau vor Ofen, Tür oder Tor. Backhaus: „die mauern den Ofen zu“. Kelterei und Wassermühle: Tür vernagelt (75 %)
+2. Testhof: Jeder Bau dauert dort 80 Sekunden. In drei Läufen hingen am Ende 8 von 14 Brettern, gestrichen wurde nie. Bastian sieht das Streichen dort also nicht (70 %)
+3. Am Ende ist die Wand samt Rahmen einfach weg, am fertigen Haus ist nichts davon zu finden (65 %)
+4. Farbe und Material passen nicht: Ziegelhaus Kotten bekommt eine schneeweiße Wand, Backhaus aus Ziegeln bekommt Bretter (45 %)
+5. Küche: Der Teigrand liegt schon fertig in der Form, während oben steht „Erst der Teig. Was soll hinein?“, egal welchen Teig man wählt (45 %)
+6. Küche: Mürbeteig, „schön knusprig“, wird wie Pudding gegossen (40 %)
+Kann: Bau beginnt mit Pause oder Wasserwaage, bevor etwas da ist (35 %) · beim Brettertragen steckt ein Arm im Körper, nur ein weißer Stummel schaut heraus (35 %) · Leiter vom Gerüst steht im neuen Zaun der Trüffelschweine (35 %) · Pause: Brot in den Fäusten kaum zu sehen, Hutkrempen berühren sich (30 %) · Winterschal geht bei Kalle durchs Hemd und übers Halstuch (30 %) · gedreht verdeckt einer den anderen und die Arbeit (30 %) · Käse hängt nach dem Bissen über das Kuchenstück hinaus (30 %) · Speck, Kartoffel und Zwiebel lösen sich beim Rühren auf und liegen danach wieder obendrauf (30 %) · leeres graues Schildchen nach „Eine Stunde später“ (20 %) · Sahne auf dampfendem Kuchen (20 %) · Butter, Quark, Sahne und Käse fehlen im Regal (20 %)
+Noten: Bau Aussehen 7, Bewegung 7, Sinn 5 (Deckel), Detail 6. Küche Aussehen 8,5, Bewegung 8, Sinn 6,5, Detail 7,5.
+Nicht geprüft: Ton, echtes Gerät, Ruckeln, normales Spiel, Bau über echte Stunden, Fischerhütte, Futtermühle, Stufe 4 und 5, Martinas Einführung und die Karten im Heft, ob der Kuchenboden auf dem Teller noch flackert (nur alle 330 ms gesehen), Käsekuchen aus Quark mit Obst.
+Vorsicht mit dem Werkzeug: Wer im Prüfskript einen Handgriff nimmt, der nicht zum Haus gehört (mauern an einem Bretterhaus), sieht Fehler, die es im Spiel nicht gibt. Ich habe sie weggelassen.
+Gelernt: 1. Einen Bau immer einmal ohne Eingriff bis 3 Sekunden nach dem Ende laufen lassen. Die drei schlimmsten Funde waren nur so oder von der Seite zu sehen. 2. Fragen: Was steht hinter dem, was sie bauen? 3. Den Testhof mit seinen eigenen Zeiten prüfen, denn dort schaut Bastian.
+### Danach von Bastian (offen)
+
+## Lernen aus A128 · Bastians Antworten vom 31.12.2026, 12:08 Uhr
+Verglichen mit: Häuser von nah, Bau-Szenen, Grafik von nah, Runde 21 und 22 (Angeln, Wege, Teich, Kelterei, Küche, Berichtsentwurf).
+- getroffen: „Wie lange dauert ein Winter?“ (Vorhersage 60 %, Bastian fragt „10 ingame Tage dauern wielange“)
+- halb: am Korbhaus tut sich zu wenig, wenn die Figur weg ist (Vorhersage 35 %, danach selbst wieder gestrichen)
+- übersehen, Bau-Szenen (4): Balken an der Scheune ohne Sinn · Huhn „foltern“ · Figur im Gerüstboden am Kotten · auf Dauer und bei jeder Stufe gleich
+- übersehen, Kelterei und Weinstock (4): Trauben schweben über der Kiste · mit Straßenkleidung in der Wanne · keine Pflückbewegung, Apfel im Korb · Weinstock im Laden komisch
+- übersehen, Küche (2): Kuchenboden auf Martinas Teller flackert · Fenster „Eine Stunde später“ zu groß
+- übersehen, Bach und Teich (4): Hütte klebt am Steg · Steg geht halb über den Bach · etwas liegt unbenutzt und verbuggt da · Teich wie eine Pfütze (von mir Note 8)
+- übersehen, Rest (7): Wege schließen im Bild nicht an, obwohl ich „alle 21 Paare“ schrieb · rechte Dachseite schärfer · „Sofort fertig“ am Hofschild · Hund bringt 712 Münzen · Regenwürmer kosten Karotten · Marmelade zum achten Mal vorgeschlagen · Heinz läuft quer durch den ganzen Wald
+- Fehlalarm: „nachts fast schwarz“
+- neu, nicht zu finden: Räucherhaus, Tannenbäume, Reihenfolge, Heinz’ Hof weg, Ladezeit (nie mein Auftrag, ab jetzt mitnennen)
+Treffer: 1 ganz und 1 halb von 23.
+Warum 8,1 zu freundlich war: 1. Ich habe Abstände und Sprünge gemessen und daraus die Note gemacht. Die Frage „Was machen die da?“ stand in WISSEN.md, ich habe sie nicht je Szene beantwortet. 2. Ich kannte die Beschreibung („Benno hebt es mit hoch“) und sah den Witz, weil ich ihn wusste. 3. Der Durchschnitt aus zwölf Szenen hat die schlimmen versteckt. 4. Nur wenige Sekunden zugesehen, nie an 20 Minuten gedacht. 5. Meine eigenen Funde nachgeprüft, dann stieg die Note, obwohl die Szene als Idee gleich schlecht blieb.
+Gelernt: Sinn vor Technik, mit Notendeckel (oben in WISSEN.md). Nach „alle geprüft“ immer dazuschreiben, was genau und aus welcher Nähe. Bei jeder Ernte in den Korb schauen: Liegt das Richtige darin? Vorschläge gegen „Abgelehnt“ halten.
+
 ## Häuser und Objekte von nah, drei Durchsichten · 31.12.2026
 Auftrag aus Bastians Satz „Schaue dir jedes einzelne objekte jedes haus jedes detail an und designe es schön und detailliert“.
 Durchsicht 1: 36 sichere Funde in 27 Minuten. Durchsicht 2: davon 27 weg, 7 halb, 2 noch da, dazu 11 neue sichere, zum Teil erst durch die Reparaturen entstanden. Durchsicht 3: 8 sichere Funde, alle behoben und nachgesehen (Fenster im Anbau, Lampe am falschen Platz, zu kurze Streben am Turm und an den Gauben, Kasten im Dach, Schornstein an der Gaube, zu großes Giebelfenster, glatte Flicken im Schnee).
@@ -25,7 +57,8 @@ Gelernt:
 - Jede Stufe einzeln. Ein Teil, das auf Stufe 5 passt, hängt auf Stufe 3 in der Luft.
 - Nachts und im Winter noch einmal: Lampen unter dem Dach beleuchten nur das Dach, und Schnee bekommt ein eigenes Maß.
 - Leuchtpunkte am Tag sind auf Standbildern das kurze Funkeln beim Bauen, keine Glühwürmchen. Erst nachstellen, dann melden.
-### Danach von Bastian (offen)
+### Danach von Bastian
+31.12., 12:08: „Das meiste sieht gut aus“, Häuser in jeder Stufe „Gut so“. Übersehen: rechte Dachseite schärfer als die linke, Hütte klebt am Steg. Zusammen gezählt in der Runde „Lernen aus A128“.
 
 ## Bau-Szenen von Kalle und Benno, drei Runden · 31.12.2026, 04:30 bis 07:50 UTC+1
 Auftrag aus Bastians Satz „Auch diese auf bugs von jarvis testen lassen und verbessern, geb dir mühe“. 23 Szenen, dazu Kalle allein, Benno geht und Benno kommt zurück. Werkzeug: `pruefer/bau.sh` (messen und bilder).
@@ -36,7 +69,8 @@ Gelernt:
 - Ein Ding, das an der falschen Stelle steht, hängt oft an der alten Stelle der Figur (Pinsel am Boot). Wo springt es, wenn die Figur geht?
 - Kleine Bälle als Staub oder Wolke sehen von nah wie Perlen oder Porzellan aus.
 - Sätze dazu lesen: Passt der Spruch, wenn einer allein ist?
-### Danach von Bastian (offen)
+### Danach von Bastian
+31.12., 12:08: Note 8,1 war falsch, siehe Runde „Lernen aus A128“.
 
 ## Blindprüfung an der alten Fassung (98) · 31.12.2026
 6 ganz und 2 halb von 9, 78 % (beste Note davor 30 %). Genau in `PRUEFUNG.md`, aber das liest nur, wer nicht gerade Prüfling ist.
@@ -49,7 +83,8 @@ Gelernt:
 Auftrag aus Bastians Satz „mache die grafik sonst einfach noch weiter schöner und detaillierter, so dass man auch ran zoomen kann, soll ein cozy spiel sein“. Nur Bilder von nah, keine Einführung, keine Hände, kein Dorf. Elf Bögen (j1 bis j11).
 Vermutung, was Bastian an der Grafik zuerst kritisiert: 1. Baumkronen, flache einfarbige Blattscheiben (60 %) 2. Bach und Teich, breiter weißer Rand und glattes Ufer (55 %) 3. nachts abseits der Lampen fast schwarz (45 %) 4. Wege, leerer Sand mit ausgestanzter Kante (40 %) 5. Matschkuhle bei den Schweinen, glatte dunkle Scheibe (35 %) 6. Kopfweide im Winter, Stangen wie ein Stachelkopf (35 %)
 Nicht geprüft: Bewegung von Wasser, Gras und Schatten, Bildrate, echtes Handy, Stufe 1, 2, 4 und 5 der Gebäude, Tiere in den Gehegen, Regen und Nebel nur einmal.
-### Danach von Bastian (offen)
+### Danach von Bastian
+31.12.: Von sechs Vermutungen hat Bastian keine genannt. „nachts fast schwarz“ war ein Fehlalarm: Die hellere Nacht, die daraus entstand, gefiel nicht („fand ich vorher besser“).
 
 ## Endstand (111) · Stand c111/s14 (111 75a1e64f37) · 29.12.2026, 20:20 bis 20:25 UTC
 Urteil: abgenommen für das, was ich angesehen habe. Das ist mein Urteil, abhaken darf nur Bastian. Bilder in c111/jarvis.

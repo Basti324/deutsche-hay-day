@@ -809,14 +809,21 @@ diffuseColor.rgb*=col;`);
  function werkOrt(V,o,R,da){const[w,d]=dims0(o),a=angOf(o),co=Math.cos(a),si=Math.sin(a),welt=(x,z)=>[o.x+x*co+z*si,o.z-x*si+z*co],
    belegt=(x,z)=>{let n=0;for(const u of[-1.6,-.8,0,.8,1.6])for(const v of[.9,1.7,2.5]){const X=x+u,Z=z+v;if(Math.abs(X)<w/2&&Math.abs(Z)<d/2)continue;const q=welt(X,Z);if(isBlocked(o.area||'hof',q[0],q[1]))n++}return n};
   if(da){const L=[];/* links vom Schild */for(const x of[-w/4,-w/8,0,w/8,w/4])if(Math.abs(x)+1.6<w/2+.3)L.push([belegt(x,d/2)*3+L.length*.4,x,d/2+.16]);return L.sort((p,q)=>p[0]-q[0]).map(q=>[q[1],q[2]])}
-  const E=V.mass(.6,2.2),mi=(E.x0+E.x1)/2,ha=1.42,L=[];let st=null;if(o.stand){const x=o.stand[0]-o.x,z=o.stand[1]-o.z;st=[x*co-z*si,x*si+z*co]}
-  for(let x=E.x0+Math.min(ha-.1,(E.x1-E.x0)/2);x<=E.x1-Math.min(ha-.1,(E.x1-E.x0)/2)+.01;x+=.12){let z=E.z1+.7;while(z>E.z0&&V.zahl(x-ha,x+ha,.3,2.35,z-.12,z)===0)z-=.12;
-   for(let k=0;k<9&&V.zahl(x-1.3,x+1.3,1.2,2.8,z+.35,z+2.2)>0;k++)z+=.12;
-   // wie weit steht die Wand im Mittel zurück?
-   let r=0,n=0;for(let u=-1.2;u<=1.21;u+=.3)for(const y of[.9,1.5,2]){let q=0;while(q<1.6&&V.zahl(x+u,x+u,y,y,z-q-.12,z-q)===0)q+=.12;r+=q;n++}r/=n;
-   L.push([r*2.2+Math.abs(x-mi)*.12+(st&&Math.abs(st[0]-x)<1.7&&st[1]>0?.9:0)+belegt(x,z)*2.5+(V.sperr||[]).filter(q=>x+1.8>q[0]&&x-1.8<q[1]&&z+2.7>q[2]&&z+.3<q[3]).length*4,x,z+.1,r])}
-  L.sort((p,q)=>p[0]-q[0]);const b=L[0];if(!b||b[0]>4.5)return null;(V.sperr||(V.sperr=[])).push([b[1]-2.3,b[1]+2.3,b[2]-.35,b[2]+2.9]);return[[b[1],b[2]]]}
- const werkstelle=id=>{const R=REC[id];if(!R||!R.werk)return null;const o=R.o,a=angOf(o),c=Math.cos(a),s=Math.sin(a);return R.werk.map(([x,z])=>({x:o.x+x*c+z*s,z:o.z-x*s+z*c,rot:a}))};
+  /* Nach dem glattesten Stück Wand suchen. s: 0 vorn, 1 rechts, -1 links; u läuft an der Wand entlang, v zeigt nach außen */
+  const E=V.mass(.6,2.0),ha=1.40,L=[],Z=(s,u0,u1,y0,y1,v0,v1)=>s?s>0?V.zahl(v0,v1,y0,y1,-u1,-u0):V.zahl(-v1,-v0,y0,y1,u0,u1):V.zahl(u0,u1,y0,y1,v0,v1),
+   ort=(s,u,v)=>s?s>0?[v,-u]:[-v,u]:[u,v],sperr=(s,u,v)=>{const p=ort(s,u-1.7,v+.25),q=ort(s,u+1.7,v+2.5),x0=Math.min(p[0],q[0]),x1=Math.max(p[0],q[0]),z0=Math.min(p[1],q[1]),z1=Math.max(p[1],q[1]);return(V.sperr||[]).filter(t=>x1>t[0]&&x0<t[1]&&z1>t[2]&&z0<t[3]).length},
+   zu=(s,x,z)=>{let n=0;for(const u of[-1.6,-.8,0,.8,1.6])for(const v of[.9,1.7,2.5]){const p=ort(s,x+u,z+v),q=welt(p[0],p[1]);if(isBlocked(o.area||'hof',q[0],q[1]))n++}return n};let st=null;if(o.stand){const x=o.stand[0]-o.x,z=o.stand[1]-o.z;st=[x*co-z*si,x*si+z*co]}
+  for(const s of[0]/* nur vorn: Unter dem Gerüst an der Seite sähe man die beiden nicht */){const u0=s?s>0?-E.z1:E.z0:E.x0,u1=s?s>0?-E.z0:E.z1:E.x1,vm=s?s>0?E.x1:-E.x0:E.z1,m=Math.min(ha-.1,(u1-u0)/2);
+   for(let u=u0+m;u<=u1-m+.01;u+=.12){let v=vm+.3;while(v>vm-2.6&&Z(s,u-ha,u+ha,.3,2.0,v-.12,v)===0)v-=.12;
+    let r=0,n=0,tief=0;for(let a=-1.2;a<=1.21;a+=.3)for(const y of[.5,.9,1.3,1.7,2]){let q=0;while(q<1.6&&Z(s,u+a,u+a,y,y,v-q-.12,v-q)===0)q+=.12;r+=q;tief=Math.max(tief,q);n++}r/=n;
+    const oben=Z(s,u-1.4,u+1.4,2.0,2.55,v,v+.3),kopf=Z(s,u-1.5,u+1.5,1.2,2.5,v+.35,v+1.9),mu=(u0+u1)/2;
+    L.push([r*9+(s?.7:0)+Math.abs(u-mu)*.05+(!s&&st&&Math.abs(st[0]-u)<1.75&&st[1]>0?3:0)+zu(s,u,v)*2.5+sperr(s,u,v)*4+(kopf?6:0),s,u,v+.02,r,tief,oben,kopf])}}
+  L.sort((p,q)=>p[0]-q[0]);window.WERKDBG&&console.log('WERK '+o.type+' '+(starsOf(o))+' '+JSON.stringify([0].map(s=>(L.find(q=>q[1]===s)||[]).map(v=>+v.toFixed(2)))));
+  /* Nur ein glattes, freies Stück zählt: Tür, Ofen, runde Wand oder Möbel davor scheiden aus. Findet sich keins, zimmern sie das Bauteil frei neben dem Haus (bauspiel.js) */
+  const G=[];for(const b of L){if(b[4]>.32||b[0]>5||G.length>5)continue;if(G.some(g=>g[1]===b[1]&&Math.abs(g[2]-b[2])<.5))continue;G.push(b)}
+  G.slice(0,1).forEach(b=>{const p=ort(b[1],b[2]-2.2,b[3]-.3),q=ort(b[1],b[2]+2.2,b[3]+2.9);(V.sperr||(V.sperr=[])).push([Math.min(p[0],q[0]),Math.max(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[1],q[1])])});
+  return G.map(b=>{const p=ort(b[1],b[2],b[3]);return[p[0],p[1],b[1]*Math.PI/2]})}
+ const werkstelle=id=>{const R=REC[id];if(!R||!R.werk)return null;const o=R.o,a=angOf(o),c=Math.cos(a),s=Math.sin(a);return R.werk.map(([x,z,r=0])=>({x:o.x+x*c+z*s,z:o.z-x*s+z*c,rot:a+r}))};
  // Material und Wimpelseil: steht nur, wo Platz ist
  function baustelle(B,V,E,gross,o={}){const z=E.z1+.55,plz=(x,w,d)=>frei(V,x-w/2,x+w/2,.3,1.3,z-d/2,z+d/2);if(plz(E.x1+1.3,1.9,.8))baustoff(B,E.x1+.1,E.z1+.35,1,gross);if(plz(E.x0-.9,1.4,.8))(o.holz?holzVorrat:ziegelKuebel)(B,E.x0-.2,E.z1+.2,-1);if((o.ziel||3)<3)return;
   const zz=Math.min(E.z1+1.25,o.vorn||99),x1=E.x1+.3;let x0=E.x0-.3;for(const q of V.sperr||[])if(zz>q[2]&&zz<q[3]&&x0<q[1])x0=q[1]+.15;pflock(B,x0,zz);pflock(B,x1,zz);if(x1-x0>5.5){const m=(x0+x1)/2;pflock(B,m,zz);wimpelSeil(B,x0,zz,m,zz);wimpelSeil(B,m,zz,x1,zz,.72,1)}else wimpelSeil(B,x0,zz,x1,zz)}
