@@ -31,7 +31,7 @@ const FISCHEREI=(()=>{
  const KO=[
   {k:'k_wurm',name:'Regenwürmer',einer:'Regenwurm',aus:{moehre:2},n:4,st:1,tun:'Würmer sammeln',satz:'Zwei Möhren in die Wurmkiste, und die Würmer kommen von allein nach oben.',mag:'Forelle, Barsch, Aal, Schleie, Quappe'},
   {k:'k_teig',name:'Teigkugeln',einer:'Teigkugel',aus:{brot:1},n:5,st:1,tun:'Teigkugeln rollen',satz:'Aus einem Brot, mit etwas Bachwasser geknetet.',mag:'Rotauge, Stichling, Rotfeder, Karpfen'},
-  {k:'k_mais',name:'Maiskörner',einer:'Maiskorn',aus:{mais:1},n:5,st:2,tun:'Mais abrubbeln',satz:'Mit Mais angelt man wirklich. Friedfische mögen ihn süß und weich.',mag:'Karpfen, Schleie, Rotauge'},
+  {k:'k_mais',name:'Maiskörner',einer:'Maiskorn',aus:{mais:1},n:3,st:2,tun:'Mais abrubbeln',satz:'Mit Mais angelt man wirklich. Friedfische mögen ihn süß und weich.',mag:'Karpfen, Schleie, Rotauge'},
   {k:'k_happen',name:'Fischhappen',einer:'Fischhappen',aus:{rotauge:1},oder:{stichling:2},n:3,st:2,tun:'Fischhappen schneiden',satz:'Aus einem Rotauge oder zwei Stichlingen. Damit lockt man die Räuber.',mag:'Hecht, Zander, Wels, Aal, Quappe, Barsch'}],KM=Object.fromEntries(KO.map(q=>[q.k,q]));
  const DOSE=[12,16,20,30,40],MED=['Bronze','Silber','Gold','Prachtstück'],GEMS=[1,2,5,10],MEHR=[0,.25,.5,1],CH=[.6,.29,.09,.02],
   /* Je öfter man einen Fisch fängt, desto eher ist ein schwerer dabei: je Fang derselben Art ein halber Punkt mehr für Prachtstück (höchstens 10 von 100) und einer mehr für Gold (höchstens 20). Seltene starten höher */

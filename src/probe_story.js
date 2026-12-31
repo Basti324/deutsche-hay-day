@@ -368,13 +368,6 @@ const PROBE_STORY=ST=>{
   N('n13_gucken',{fertig:'n13_kirsche',naechster:'n13_kirsche'},[
     M('Das mit dem Gucken war gelogen. Drei haben schon gefragt, wann die Kirschen reif sind.','lacht')],
    {side:true,statt:'n11_gucken',reward:{taler:60,xp:15}}),
-  N('n16_fiete',{level:16,after:'n10_schild'},[
-    Z('Der Benno hat heute Geburtstag. Er sacht, dat is nix Besonderes. Also, er sacht gar nix.'),
-    Z('Wir machen wat oben auf’m Gerüst. Sach ma allen Bescheid. Aber leise, der Benno hört besser, als er redet.')],
-   {task:T('Bring drei Aufträge weg und sag dabei allen wegen Bennos Geburtstag Bescheid',{seit:{auftrag:3}})}),
-  N('n16_genickt',{fertig:'n16_fiete',naechster:'n16_fiete'},[
-    Z('Alle waren da, sogar der Werner auf der Leiter. Und Benno hat genickt. Zweimal! Dat hat er zuletzt gemacht, als der Hammer erfunden wurde.','lacht')],
-   {side:true,reward:{taler:150,xp:35}}),
   N('n17_angel',{level:17,after:'n10_schild'},[
     B('Im Rathaus is grad nix los. Da hab ich die Garage gefegt. Zweimal.'),
     B('Der Willi sacht, Angeln beruhigt. Ich steh da seit drei Tagen und bin immer noch ganz aufgeregt. Zeig ma, wie dat geht.')],
