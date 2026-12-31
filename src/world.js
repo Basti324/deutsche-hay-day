@@ -354,13 +354,16 @@ diffuseColor.rgb*=col;`);
 
  /* Bauteile (lokal: Vorderseite zeigt nach +z) */
  // Satteldach, First entlang z (Giebel vorn/hinten). rise = Höhe, ov = Überstand. Ziegelreihen als leicht gekippte Bretter.
+ /* Pfannenreihe: Beide Dachseiten bekommen dieselbe Teilung, von der Unterkante nach oben gemessen (0 = Kante, .34 = hier liegt die nächste Reihe auf). Ohne das lagen Fugen und Schatten auf der linken Seite falsch herum
+    und wurden dort zusätzlich von der Sonne überstrahlt: rechts scharf, links verwaschen (Bastian, 31.12.2026) */
+ function pfReihe(B,s,st){if(!UFER.an())return;const g=B.list[B.list.length-1],a=g&&g.attributes.aG;if(!a||a.array[2]<2000||a.array[2]>2999)return;const q=a.array,h=st*590;for(let i=0;i+8<q.length;i+=9){const stirn=Math.max(Math.abs(q[i+1]),Math.abs(q[i+4]),Math.abs(q[i+7]))<62;for(let j=0;j<9;j+=3){q[i+j+1]=stirn?-400:Math.round((h-s*q[i+j+1])/st*.34);q[i+j+2]+=2000}}}
  function gableZ(B,cx,by,cz,w,d,rise,wall,wt,roof,rt,ov=.45,o={}){const half=w/2,ang=Math.atan2(rise,half);
   if(wall!==null){const sh=new THREE.Shape([new THREE.Vector2(-half,0),new THREE.Vector2(half,0),new THREE.Vector2(0,rise)]);
    for(const zz of[cz+d/2-.18,cz-d/2])B.g(new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:false}),wall,cx,by,zz,0,0,0,1,1,1,wt)}
   const L=Math.hypot(half,rise)+ov,dd=d+ov*2,rr=Array.isArray(rt)?rt:[rt,rt,rt],k3=k=>rr.map(v=>v*k);
   for(const s of[-1,1]){const rot=s<0?ang:-ang,dx=s*Math.cos(ang),dy=-Math.sin(ang),nx=s*Math.sin(ang),ny=Math.cos(ang);
    B.boxC(L,.18,dd,roof,cx+dx*L/2,by+rise+.06+dy*L/2,cz,0,0,rot,k3(.72));const n=Math.max(3,Math.round(L/(o.step||.5))),st=L/n;
-   for(let i=0;i<n;i++){const q=(i+.5)*st;let k=i%2?.94:1.04;if(o.old)k*=.88+.2*rnd();B.boxC(st*1.18,.1,dd,roof,cx+dx*q+nx*.13,by+rise+.06+dy*q+ny*.13,cz,0,0,rot+s*.07,k3(k),.035)}
+   for(let i=0;i<n;i++){const q=(i+.5)*st;let k=i%2?.94:1.04;if(o.old)k*=.88+.2*rnd();B.boxC(st*1.18,.1,dd,roof,cx+dx*q+nx*.13,by+rise+.06+dy*q+ny*.13,cz,0,0,rot+s*.07,k3(k),.035);pfReihe(B,s,st)}
    if(o.barge)for(const zz of[cz+dd/2+.02,cz-dd/2-.02])B.boxC(L,UFER.an()?o.bb||.3:.3,.07,o.barge,cx+dx*L/2+nx*.12,by+rise+dy*L/2+ny*.12,zz,0,0,rot,1);if(o.barge&&s>0&&UFER.an())for(const zz of[cz+dd/2-.015,cz-dd/2-.055]){/* die Bretter stoßen an der Spitze sauber zusammen */const e=.12+(o.bb||.3)/2,V=(a,b)=>new THREE.Vector2(a,b);B.g(new THREE.ExtrudeGeometry(new THREE.Shape([V(0,.12-(o.bb||.3)/2),V(nx*e,ny*e),V(0,e/ny),V(-nx*e,ny*e)]),{depth:.07,bevelEnabled:false}),o.barge,cx,by+rise,zz)}}
   if(o.wulst&&SEA!=='winter')wulst(B,cx,by,cz,w,d,rise,ov,k3(1.06),o.wulst);
   // Winter: geschlossene Schneedecke mit weichem Rand, unten schauen die Ziegel heraus

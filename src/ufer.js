@@ -44,8 +44,9 @@ if(uNeu>.5&&fern<.99){float a1=vn2(q*.085+31.),a2=vn2(qr*.23+17.),a3=vn2(q*.37+5
  const HAUS=`if(uNeu>.5){
  if(pi==3&&kz>1999.){vec2 q=vG.xy/vec2(.25,.6);float h=h21(vec2(floor(q.x),sd+3.1)),l=vn2(vSnP.xz*1.1+vSnP.y*.7);vec3 c0=diffuseColor.rgb;
   c0*=h<.16?vec3(.66,.62,.66):h<.30?vec3(1.06,1.42,1.25):h<.40?vec3(.82,.95,1.1):vec3(1.);c0=mix(c0,vec3(.20,.19,.12),smoothstep(.62,.82,l*.7+vn2(g*5.)*.3)*.38);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near);}
- else if(pi==4&&kz>1999.){vec2 q=vG.xy/vec2(.24,.34);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q);float h=h21(floor(q)+sd),fu=min(min(f.x,1.-f.x)*.7,f.y);vec3 c0=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.5,.2)))*vec3(1.02,1.05,1.12),.5)*(1.25+.55*(h-.5));c0*=h<.12?vec3(1.12,1.02,.84):vec3(1.);c0*=mix(.45,1.,smoothstep(.0,.07,fu))*(.88+.2*f.y);c0=mix(c0,vec3(.13,.15,.08),smoothstep(.66,.84,vn2(vSnP.xz*1.3+3.)*.7+vn2(g*5.)*.3)*.5);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near);}
- else if(pi==2&&gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);float h=h21(floor(q)+9.3);vec3 c0=diffuseColor.rgb;c0*=h<.17?vec3(.62,.56,.68):h<.34?vec3(1.08,1.36,1.2):h<.42?vec3(.86,1.02,1.12):vec3(1.);vec2 pw=fwidth(vG.xy);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near*(1.-smoothstep(.05,.12,max(pw.x*.35,pw.y))));}}
+ else if(pi==4&&kz>1999.){vec2 q=vG.xy/vec2(.24,.34);if(kz<3999.)q.x+=.5*mod(floor(q.y),2.);else q.x+=fract(sd*.37);vec2 f=fract(q);float h=h21(floor(q)+sd),fu=min(min(f.x,1.-f.x)*.7,f.y);vec3 c0=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.5,.2)))*vec3(1.02,1.05,1.12),.5)*(1.25+.55*(h-.5));c0*=h<.12?vec3(1.12,1.02,.84):vec3(1.);c0*=mix(.45,1.,smoothstep(.0,.07,kz>3999.?min(f.x,1.-f.x)*.7:fu))*(.88+.2*f.y);c0=mix(c0,vec3(.13,.15,.08),smoothstep(.66,.84,vn2(vSnP.xz*1.3+3.)*.7+vn2(g*5.)*.3)*.5);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near);}
+ else if(pi==2&&gross>.5){vec2 q=vec2(g.x/.36,g.y/.125);q.x+=.5*mod(floor(q.y),2.);float h=h21(floor(q)+9.3);vec3 c0=diffuseColor.rgb;c0*=h<.17?vec3(.62,.56,.68):h<.34?vec3(1.08,1.36,1.2):h<.42?vec3(.86,1.02,1.12):vec3(1.);vec2 pw=fwidth(vG.xy);diffuseColor.rgb=mix(diffuseColor.rgb,c0,near*(1.-smoothstep(.05,.12,max(pw.x*.35,pw.y))));}
+ if((pi==3||pi==4)&&kz>3999.){float t=vG.y/.34;diffuseColor.rgb*=1.-near*(t<0.?.62:.5*smoothstep(.80,.97,t)+.14*smoothstep(.5,.95,t)-.10*smoothstep(.25,.05,t));}}
 `;
  /* Wege: festgetretene helle und feuchte dunkle Stellen, feiner Splitt, am Rand mehr und größere Steinchen, dazwischen wächst Gras herein */
  const SAND=`
@@ -70,10 +71,7 @@ else{`;
  const an=()=>AN;
  function start(GU){AN=typeof GAME!=='undefined'&&!!(GAME.admin||GAME.probe);GU.neu.value=AN?1:0}
  /* Tageslicht: Schatten nicht mehr fast schwarz, sondern weich und leicht violettblau, die Sonne dafür ein wenig wärmer. Nachts bleibt alles, wie es war */
- function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold));
-  // Mondnacht: alles bleibt blau und dunkel, aber man erkennt Wiese, Zaun und Baum auch ohne Lampe
-  if(night>0){const m=night*(1-.85*E.snow);H.intensity+=.88*m;S.intensity+=.65*m;H.color.lerp(MOND,.45*night);H.groundColor.lerp(MONDB,.6*night)}}
- const MOND=new THREE.Color(0x8ea6f0),MONDB=new THREE.Color(0x3b4f8c);
+ function licht(S,H,night,gold,E,COL){if(!AN)return;const t=(1-night)*(.35+.65*E.sunK)*(1-.6*E.snow);H.intensity+=.78*t;S.intensity*=1-.07*t;H.color.lerp(COL.skyDusk,.22*t*(1-gold));}
  // Lampen, Fenster und Lichtflecken gehen schon in der Dämmerung an, nicht erst im Dunkeln
  const lampe=(night,el,h)=>AN&&h>12?Math.max(night,.9*(1-sst(.05,.24,Math.max(el,0)))):night;
  /* ---------- BÄUME ----------
