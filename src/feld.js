@@ -6,7 +6,8 @@ const FELD=(()=>{
  const HOLZ=[1.12,.98,.8],SAND=[1.16,1.06,.82],KUPFER=[1.5,.78,.42];
  const ERDE=[.98,.9,.86,.8,.74];
  // Erde: dunkler und feiner, je besser das Feld ist
- function erde(B,C,w,d,k,st,h=.26,rand=.26){const t=ERDE[st-1];B.box(w-rand,h,d-rand,C.so,0,0,0,0,t,.04);
+ function erde(B,C,w,d,k,st,h=.26,rand=.26){const t=ERDE[st-1];if(UFER.an()){B.box(w-rand,h-.05,d-rand,C.so,0,0,0,0,t*.8,.04);UFER.acker(B,C,w-rand,d-rand,k,t,h);return}
+  B.box(w-rand,h,d-rand,C.so,0,0,0,0,t,.04);
   for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-rand-.24,C.so,(-1.6+i*.8)*k,h+.02,0,0,0,0,t*(i%2?1.08:1.02),.06)}
  const schild=(B,C,x,z,mk,schoen)=>{B.box(.07,.8,.07,C.wd2,x,0,z,0,1);B.boxC(.5,.36,.04,C.wd,x,.78,z+.02,-.25,0,0,mk?[.95,.86,.76]:[.72,.62,.54],.02);if(schoen)for(const s of[-1,1])B.boxC(.34,.05,.1,C.rf,x+s*.13,1.02,z-.03,0,0,s*-.5,1,.02);if(mk)B.sub(x,.785,z+.052,0,mk)};
  // vier Seiten: f(b,Länge,Seite) zeichnet eine Seite entlang x, außen ist +z
@@ -15,7 +16,7 @@ const FELD=(()=>{
  /* 1: einfacher Acker. Kein Holz, nur aufgeworfene Erde, ein paar Lesesteine und eine gespannte Schnur */
  function s1(X,w,d,k,mk,h){const{C,tufts,stamm}=h,B=X.B,q=Math.SQRT2/2;
   B.g(new THREE.CylinderGeometry((w-.62)*q,(w-.1)*q,.27,4,1),C.so,0,.13,0,0,PI/4,0,1,1,d/w,.96);
-  for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-.75,C.so,(-1.6+i*.8)*k,.28,0,0,0,0,i%2?1.04:.98,.06);
+  if(UFER.an())UFER.acker(B,C,w-.6,d-.6,k,.98,.27);else for(let i=0;i<5;i++)B.boxC(.46*k,.13,d-.75,C.so,(-1.6+i*.8)*k,.28,0,0,0,0,i%2?1.04:.98,.06);
   for(let i=0;i<34;i++){const s=i%4,u=((i*.618)%1-.5)*(w-.3),r=w/2-.13-((i*7)%5)*.035,x=[u,r,-u,-r][s],z=[r,u,-r,-u][s];B.orb(.055+.028*((i*3)%4),C.so,x,.05+((i*5)%3)*.03,z,1.2,.7,1,.9+.06*(i%4),6)}
   for(const[x,z,r]of[[-1.98,1.72,.15],[-1.78,1.98,.11],[1.96,-1.6,.14],[2.02,.55,.1],[-2.02,-.7,.12]])B.orb(r,C.sn,x*w/4.4,.06,z*d/4.4,1.15,.7,1,[1,.97,.9],8);
   const e=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>[a*(w/2-.12),b*(d/2-.12)]);

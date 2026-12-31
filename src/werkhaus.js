@@ -107,7 +107,7 @@ const WERK=(()=>{
  const bau=(X,typ,L,h)=>{L=cl(L,1,3);X.h=HOCH[typ][L];h.X=X;(typ==='kelterei'?kelter:korbhaus)(X,X.B,L,h)};
  /* Weinstock: drei alte Reben am Pfahl. Die Trauben hängt world.js als bewegliche Früchte daran */
  const HT_=[];for(let k=0;k<3;k++)for(let i=0;i<5;i++)HT_.push([-1.45+k*1.45-.4+i*.2,1.1+.09*((i*3+k)%4)/2,.27+.05*(i%2)]);
- function weinstock(X,h){const b=X.B,{tufts}=h;for(const[x,s]of[[-1.45,0],[0,3],[1.45,7]]){b.cyl(.05,.06,1.85,C.wd2,x+.1,0,-.05,10,EI2);b.boxC(1.15,.05,.05,C.wd2,x+.05,1.45,-.05,0,0,0,EI2,.01);reb(b,[[x-.05,0,.05],[x+.06,.35,0],[x-.03,.75,.05],[x+.05,1.15,.02],[x,1.5,.03]],.075);for(const q of[-1,1])reb(b,[[x,1.1,.03],[x+q*.28,1.38,.04],[x+q*.58,1.48,.03]],.035);
+ function weinstock(X,h){if(UFER.an())return UFER.wein(X,h,HT_);const b=X.B,{tufts}=h;for(const[x,s]of[[-1.45,0],[0,3],[1.45,7]]){b.cyl(.05,.06,1.85,C.wd2,x+.1,0,-.05,10,EI2);b.boxC(1.15,.05,.05,C.wd2,x+.05,1.45,-.05,0,0,0,EI2,.01);reb(b,[[x-.05,0,.05],[x+.06,.35,0],[x-.03,.75,.05],[x+.05,1.15,.02],[x,1.5,.03]],.075);for(const q of[-1,1])reb(b,[[x,1.1,.03],[x+q*.28,1.38,.04],[x+q*.58,1.48,.03]],.035);
    for(let i=0;i<17;i++){const a=i*2.4,t=Math.sqrt((i+.5)/17);laub(h,b,x+Math.cos(a)*t*.6,1.34+Math.sin(a)*t*.4,.04+.12*Math.sin(i*5),.2,i+s*9,1)}if(h.SEA==='winter')b.boxC(1.15,.05,.09,C.wh,x+.05,1.49,-.05,0,0,0,SN,.02);tufts(b,x-.4,x+.4,.05,.3,4,3,.14,.26);h.xC(X,x,0,.3)}X.h=2;h.xAO(X,0,0,4.2,1.1,.4);X.fx.fruit={kind:'traube',pts:HT_,ground:[]}}
  const traubenNetz=B=>{const b=new B(false);traube(b,0,0,0,0,.95,[[1,1,1],[.88,.88,.92],[1.1,1.1,1.05]]);return b.geo()};
 

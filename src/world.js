@@ -276,10 +276,10 @@ if(fern>0.){vec2 fr=mat2(.94,.34,-.34,.94)*q;float fw=1.-smoothstep(.25,1.1,gpx)
 gc*=1.+(hb-.5)*1.05+(gm.r-.5)*.8*(1.-.5*fern);gc=mix(gc,gc*vec3(1.2,1.07,.66),gh.g*.42*(1.-fern));
 // Wiese: Gänseblümchen und Löwenzahn in Gruppen (Frühling, Sommer), buntes Laub (Herbst); weiche helle und dunkle Flecken bis in die Ferne
 float gw=1.-smoothstep(.018,.045,gpx);if(gw>.01&&fern<.5&&uWiese.x+uWiese.y>.01)for(int i=0;i<2;i++){vec2 b=(i==0?q:qr)*(i==0?2.3:3.1)+float(i)*21.,c=floor(b);float h=h21(c+5.),k=h21(c+31.);vec2 f=(fract(b)-.5-(vec2(k,fract(k*17.))-.5)*.7)/(i==0?2.3:3.1);float grp=smoothstep(.48,.72,vn2(q*.21+float(i)*13.));
- if(h<uWiese.x*(.04+.32*grp)){float an=atan(f.y,f.x),rd=length(f),gelb=step(.62,k),R=mix(.052*(.8+.2*abs(cos(an*4.))),.042,gelb);gc*=1.-.35*gw*(1.-smoothstep(R,R*1.9,length(f-vec2(.012,.02))));
+ if(h<uWiese.x*mix(.04+.32*grp,.012+.44*grp*grp,uNeu)){float an=atan(f.y,f.x),rd=length(f),gelb=step(.62,k),R=mix(.052*(.8+.2*abs(cos(an*4.))),.042,gelb);gc*=1.-.35*gw*(1.-smoothstep(R,R*1.9,length(f-vec2(.012,.02))));
   vec3 bc=mix(mix(vec3(.95,.72,.08),vec3(.93,.92,.88),smoothstep(.014,.02,rd)),vec3(.98,.74,.04)*(.85+.3*smoothstep(.0,.03,rd)),gelb);gc=mix(gc,bc,gw*(1.-smoothstep(R*.85,R,rd)));}
  else if(h>1.-uWiese.y*(.12+.4*grp)){float w=k*6.28;f=mat2(cos(w),-sin(w),sin(w),cos(w))*f;float e=length(f*vec2(1.,1.9+2.5*abs(f.x)/.09)),mr=1.-.3*(1.-smoothstep(.003,.007,abs(f.y)));vec3 lc=k<.35?vec3(.72,.26,.05):k<.7?vec3(.85,.52,.08):vec3(.5,.13,.06);gc*=1.-.3*gw*(1.-smoothstep(.09,.14,e));gc=mix(gc,lc*mr,gw*(1.-smoothstep(.075,.09,e)));}}
-float pe=mk.r+(n3-.5)*(.16+.12*uNeu*gn)-gn*(hb-.35)*.2,pth=mix(smoothstep(.15,.6,pe),smoothstep(.31,.41,pe),gn);
+${UFER.WIESE}float pe=mk.r+(n3-.5)*(.16+.12*uNeu*gn)-gn*(hb-.35)*.2,pth=mix(smoothstep(.15,.6,pe),smoothstep(.31,.41,pe),gn);
 gc*=1.-gn*.3*smoothstep(.12,.34,pe);
 vec3 sand=mix(uP1,uP2,n2*.7+n3*.3);
 if(gn>.01){float sk=vn2(q*19.);sand*=1.+gn*((sk-.5)*.16+gf*(vn2(q*52.)-.5)*.2);vec2 pc=floor(q*4.2),pf=fract(q*4.2)-.5;float ph=h21(pc+77.);vec2 po=(pf-(vec2(h21(pc+1.),h21(pc+5.))-.5)*.6)*vec2(1.,1.25);float pr=length(po)/(.05+.09*fract(ph*7.));
@@ -291,7 +291,7 @@ ${UFER.BODEN}${UFER.SAND}
 col=mix(col,sand,pth);
 vec3 asp=uRoadC*(.9+.14*n3);if(gn>.01&&road>.01){float k1=h21(floor(q*34.)),k2=vn2(q*27.),ri=abs(vn2(q*vec2(.7,1.1)+3.)-.5)+abs(vn2(q*5.)-.5)*.05;float sp=abs(abs(q.y-uRoad.x)-uRoad.y*.5);
  asp*=1.+gn*((k2-.5)*.3+gf*(k1-.5)*.34*step(.45,k1)-.1*(1.-smoothstep(.2,.7,sp))-.34*gf*(1.-smoothstep(.004,.016,ri))*smoothstep(.5,.7,n1));}
-col=mix(col,asp,road);
+${UFER.STRASSE}col=mix(col,asp,road);
 float slope=(1.-smoothstep(.8,.96,vSnN.y))*(1.-smoothstep(28.,60.,ex));
 col=mix(col,uBank*(.8+.35*n3),slope);
 vec3 snowC=mix(vec3(.86,.98,1.26),vec3(.60,.78,1.16),smoothstep(.35,.85,n1*.75+n3*.25)*.55);
@@ -419,11 +419,11 @@ diffuseColor.rgb*=col;`);
  // ===== WILDNIS: Grashalme, Blumenarten, Farn, Felsen =====
  // Büschel aus gebogenen Halmen, unten dunkel, zur Spitze hell. both = beide Seiten (für Materialien ohne Rückseite), ripe = Rispen an den Spitzen
  function grasGeo(n,h,sp,sd,both,ripe){seed(sd*7+3);const pos=[],nor=[],col=[],hm=[],[u,v]=palUV(C.gr);const put=(x,y,z,c)=>{pos.push(x,y,z);nor.push(0,1,0);col.push(c[0],c[1],c[2])};
-  for(let i=0;i<n;i++){hm.push(pos.length/3,0);const a=i/n*6.283+rnd()*.9,r0=Math.sqrt(rnd())*sp,bx=Math.cos(a)*r0,bz=Math.sin(a)*r0,l=h*(.6+rnd()*.55),be=(.18+rnd()*.38)*l*(r0/sp*.7+.5),w=.017+rnd()*.012+h*.018,dx=Math.cos(a),dz=Math.sin(a),px=-dz*w,pz=dx*w,k=.86+rnd()*.28,
+  for(let i=0;i<n;i++){hm.push(pos.length/3,0);const a=i/n*6.283+rnd()*.9,r0=Math.sqrt(rnd())*sp,bx=Math.cos(a)*r0,bz=Math.sin(a)*r0,l=h*(.6+rnd()*.55),be=(.18+rnd()*.38)*l*(r0/sp*.7+.5),w=(.017+rnd()*.012+h*.018)*(ripe&&i%2===0&&UFER.an()?.42:1),dx=Math.cos(a),dz=Math.sin(a),px=-dz*w,pz=dx*w,k=.86+rnd()*.28,
     B0=[.42*k,.5*k,.34*k],B1=[.62*k,.74*k,.42*k],B2=[.92*k,1.02*k,.46*k],mx=bx+dx*be*.35,mz=bz+dz*be*.35,my=l*.58,tx=bx+dx*be,tz=bz+dz*be,ty=l*(1-.12*be/l);
    const tri=(p,q,o)=>{put(...p);put(...q);put(...o);if(both){put(...p);put(...o);put(...q)}};
    const L0=[bx-px,-.02,bz-pz,B0],R0=[bx+px,-.02,bz+pz,B0],L1=[mx-px*.8,my,mz-pz*.8,B1],R1=[mx+px*.8,my,mz+pz*.8,B1],T=[tx,ty,tz,B2];tri(L0,R0,L1);tri(L1,R0,R1);tri(L1,R1,T);
-   if(ripe&&i%2===0){const e=[1.75*k,1.35*k,.8*k];for(let q=0;q<3;q++){const f=.8+q*.12,x=bx+dx*be*f,z=bz+dz*be*f,y=ty*(.9+q*.08);tri([x-px*1.3,y,z-pz*1.3,e],[x+px*1.3,y,z+pz*1.3,e],[x+dx*.02,y+.09,z+dz*.02,e])}}hm[i*2+1]=pos.length/3-hm[i*2]}
+   if(ripe&&i%2===0&&UFER.an())UFER.aehre(tri,bx,bz,dx,dz,be,ty,k,i);else if(ripe&&i%2===0){const e=[1.75*k,1.35*k,.8*k];for(let q=0;q<3;q++){const f=.8+q*.12,x=bx+dx*be*f,z=bz+dz*be*f,y=ty*(.9+q*.08);tri([x-px*1.3,y,z-pz*1.3,e],[x+px*1.3,y,z+pz*1.3,e],[x+dx*.02,y+.09,z+dz*.02,e])}}hm[i*2+1]=pos.length/3-hm[i*2]}
   const g=new THREE.BufferGeometry(),N=pos.length/3,uv=new Float32Array(N*2);for(let i=0;i<N;i++){uv[i*2]=u;uv[i*2+1]=v}g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.userData.halm=hm;return g}
  function tinted(g,t){const c=g.attributes.color;for(let i=0;i<c.count;i++)c.setXYZ(i,c.getX(i)*t[0],c.getY(i)*t[1],c.getZ(i)*t[2]);return g}
  const GRAST=()=>SEA==='herbst'?[2.1,1.02,.5]:SEA==='winter'?[2.6,1.5,1.3]:SEA==='fruehling'?[1.15,1.15,.85]:[1,1,.9];
@@ -1460,12 +1460,12 @@ diffuseColor.rgb*=col;`);
   B.box(.56,.52,.07,C.wh,cx-.85,.98,fz+.02,0,1,.02);B.box(.44,.4,.08,C.gl,cx-.85,1.04,fz+.025,0,TI.cream);B.box(.04,.4,.1,C.wh,cx-.85,1.04,fz+.03,0,1);B.box(.44,.04,.1,C.wh,cx-.85,1.22,fz+.03,0,1);
   }
   if(L>=5){const ax=hw-1.35,az=-hd+1.1,aw=1.9,ad=1.75;stallhaus(B,ax,az,aw,ad,1.25,.85,false);const ty=1.8+1.25;B.cyl(.022,.022,.55,C.dk,cx,ty+.2,cz,6,.7);B.boxC(.5,.03,.03,C.dk,cx,ty+.55,cz,0,.4,0,.7);B.blob(.15,C.st,cx,ty+.85,cz,1.35,.95,.5,[1.3,.92,.25],.08,2,2);B.orb(.08,C.st,cx+.19,ty+.9,cz,1.1,1,.7,[1.3,.92,.25],8);B.orb(.03,C.st,cx+.28,ty+.89,cz,1,1,1,[1.15,.8,.2],6);for(const u of[-.09,.09])B.boxC(.04,.14,.05,C.st,cx+u,ty+.7,cz,0,0,0,[1.3,.92,.25],.01);Y.anb=[ax,az]}
-  for(let i=0;i<7;i++)B.blob(.35,C.st,cx+.2+(i%4)*.35-.5,.02,cz+sd/2+.35+(i>>2)*.3,1.2,.2,1,[.95,.85,.55],.2,i);
+  const mx=-hw+2.35,mz=hd-1.85,NEU=UFER.an();if(NEU){UFER.stroh(B,C,cx+.2,cz+sd/2+.62,.95,.5,90,3);UFER.suhle(B,WKIT(),mx,mz)}else{for(let i=0;i<7;i++)B.blob(.35,C.st,cx+.2+(i%4)*.35-.5,.02,cz+sd/2+.35+(i>>2)*.3,1.2,.2,1,[.95,.85,.55],.2,i);
   // Suhle
-  const mx=-hw+2.35,mz=hd-1.85;B.orb(1.35,C.so,mx,.0,mz,1.3,.05,1,[.62,.5,.42],14);B.orb(1.05,C.so,mx+.1,.036,mz,1.25,.04,.95,[.46,.36,.3],12);B.orb(.45,C.so,mx-.4,.067,mz-.2,1.4,.03,1,[.4,.31,.26],10);
-  seed(5);for(let i=0;i<8;i++){const a=i*.8,r=1.45+rnd()*.4;B.orb(.12+rnd()*.1,C.so,mx+Math.cos(a)*r*1.25,.03,mz+Math.sin(a)*r,1,.3,1,[.6,.48,.4],6)}
+  B.orb(1.35,C.so,mx,.0,mz,1.3,.05,1,[.62,.5,.42],14);B.orb(1.05,C.so,mx+.1,.036,mz,1.25,.04,.95,[.46,.36,.3],12);B.orb(.45,C.so,mx-.4,.067,mz-.2,1.4,.03,1,[.4,.31,.26],10);
+  seed(5);for(let i=0;i<8;i++){const a=i*.8,r=1.45+rnd()*.4;B.orb(.12+rnd()*.1,C.so,mx+Math.cos(a)*r*1.25,.03,mz+Math.sin(a)*r,1,.3,1,[.6,.48,.4],6)}}
   // Trog und Heu
-  const tz=L>=5?-hd+2.55:-hd+.9;B.box(1.6,.32,.5,C.wd,hw-1.25,0,tz,0,[1.05,.9,.75],.04);B.box(1.42,.03,.36,C.sn,hw-1.25,.3,tz,0,SEA==='winter'?[1.05,1.2,1.35]:[.42,.72,.92]);B.cylC(.5,.5,.9,C.st,hw-.95,.5,hd-3.95,Math.PI/2,.5,0,12,[1.02,.9,.6]);
+  const tz=L>=5?-hd+2.55:-hd+.9;B.box(1.6,.32,.5,C.wd,hw-1.25,0,tz,0,[1.05,.9,.75],.04);B.box(1.42,.03,.36,C.sn,hw-1.25,.3,tz,0,SEA==='winter'?[1.05,1.2,1.35]:[.42,.72,.92]);if(NEU)UFER.ballen(B,C,hw-.95,hd-3.95,.5,.9,.5);else B.cylC(.5,.5,.9,C.st,hw-.95,.5,hd-3.95,Math.PI/2,.5,0,12,[1.02,.9,.6]);
   if(L>=4){B.box(.66,.14,.18,C.wd2,cx-.85,.8,fz+.14,0,1,.02);for(let i=0;i<4;i++){const f=flor(i+1);B.orb(.07,C.lf,cx-1.06+i*.14,.98,fz+.15,1,.8,1,LAUB(),5);B.orb(.05,f[0],cx-1.06+i*.14,1.05,fz+.18,1,1,1,f[1],5)}
   for(let i=0;i<5;i++)B.blob(.22-i*.02,EFEUP(i),cx+sw/2-.05+Math.sin(i*2)*.08,.3+i*.36,cz+sd/2+.06,1,.95,.55,EFEU(i),.24,i+31,0);}
   if(L>=2){const lx=cx+sw/2-.35;lantern(B,lx,1.45,cz+sd/2+.3);B.box(.1,.1,.34,C.dk,lx,1.95,cz+sd/2+.16);Y.fx.lamps.push({x:lx,y:1.6,z:cz+sd/2+.4})}xPool(Y,cx+1.15,cz+sd/2+1.3,2.2,.7);
@@ -2811,7 +2811,7 @@ diffuseColor.rgb*=col;`);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function dynM(kind,M){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);d.m.setMatrixAt(d.n++,M)}
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){if(!DATA.crops[k])continue;const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):SORTEN.NEU.includes(k)?SORTEN.geo(WKIT(),k,i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){if(!DATA.crops[k])continue;const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='weizen'&&UFER.an()?UFER.weizen(WKIT(),i,meshCrop(k,i)):k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):SORTEN.NEU.includes(k)?SORTEN.geo(WKIT(),k,i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);if(DATA.types.weinstock)dyn('traube',WERK.traubenNetz(Bd),M.base,64,'hof',true);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());LIEBE.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());FUTTER.welt(WKIT());
@@ -2920,7 +2920,7 @@ diffuseColor.rgb*=col;`);
     B.box(1.6,.5,.1,C.dk,bx,-.75,R.z+s*(R.w/2+.58),0,.4);blockR(A.hof,bx,R.z+s*(R.w/2+.35),5.6,.6)}
    seed(91);for(const[x,z,k]of[[24,-24,'f'],[30.5,-21,'f'],[-8.5,-24.5,'f'],[26.5,-3.5,'f'],[30.5,5,'f'],[28,16.5,'f'],[-0.6,-21.5,'b'],[17.8,-21,'b'],[-13,-20.5,'b'],[20,-14,'b'],[-21,-14,'b'],[25.5,9.5,'b'],[-20,22.5,'b'],[14.5,23.5,'b'],[30.5,-9,'f'],[-18.5,-26,'f']])
     if(free('hof',x,z,.2)){if(k==='f'){A.hof.trees.fichte.push({x,z,s:.42+rnd()*.25,ry:rnd()*6});blockC(A.hof,x,z,.4);A.hof.aoC.push({x,z,r:1.2,amt:.4})}else{A.hof.hedge.push({x,z,s:.7+rnd()*.3,ry:rnd()*6});blockC(A.hof,x,z,.9)}}}
-  for(const p of LAYOUT.ponds)buildPond(p);buildBrook();UFER.bau(WKIT(),{brookQ,BR,grasGrund,GRAST});
+  for(const p of LAYOUT.ponds)buildPond(p);buildBrook();UFER.bau(WKIT(),{brookQ,BR,grasGrund,GRAST});UFER.kram(WKIT());
   for(const a of AREAS){plantForest(a);entzerren(a);scatterSmall(a)}alleeFrei(A.hof);if(WILD){wildDazu(A.hof);wildFertig(A.hof)}FORST.bau(WKIT());obstwiese('hof');blumenwiesen('hof');
   // Geometrien der Instanzen (einmal, für beide Gebiete geteilt)
   const G=TREE_GEO;G.fichte=geoFichte(false);G.kiefer=geoKiefer();G.eicheS=geoEicheStamm();G.eicheK=geoEicheKrone();G.birkeS=geoBirkeStamm();G.birkeK=geoBirkeKrone();
