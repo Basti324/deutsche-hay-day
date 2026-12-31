@@ -22,7 +22,7 @@ const GROSS=(()=>{
  const sockel=(b,luecke,t=1)=>{b.box(8.3,.44,2,C.sn,0,0,0,0,[.8*t,.78*t,.73*t],.04);for(let j=0;j<2;j++)for(let i=0;i<14;i++){if(luecke&&luecke(i,j))continue;const w=8.5/14,v=(.92+((i*7+j*5)%6)*.035)*t;b.boxC(w-.03,.23,.2,C.sn,-4.25+(i+.5+(j?.25:-.1))*w*.98,.12+j*.235,1.02,0,0,0,[v*1.04,v,v*.93],.05)}for(const s of[-1,1])for(let j=0;j<2;j++)for(let i=0;i<4;i++)b.boxC(.2,.23,.48,C.sn,s*4.2,.12+j*.235,-.72+i*.5,0,0,0,[1.0*t,.97*t,.9*t],.05)};
  const boden=(b,t,ok=()=>1)=>{for(let i=0;i<21;i++)if(ok(i))b.box(.39,.08,2.3,C.wd,-4.1+i*.41,.47,.02,0,t.map(v=>v*(.92+(i*5%4)*.05)),.02)};
  const pfosten=(b,x,z,h,t)=>{b.box(.2,h,.2,C.wd2,x,.54,z,0,t,.03);b.box(.3,.1,.3,C.sn,x,.53,z,0,.95,.02)};
- const buegel=(b,x,z,s,t)=>b.boxC(.1,.72,.1,C.wd2,x+s*.27,2.5,z,0,0,s*-.78,t,.02);
+ const buegel=(b,x,z,s,t)=>b.boxC(.1,.96,.1,C.wd2,x+s*.35,2.58,z,0,0,s*-.78,t,.02);
  function haus(X,st,h){K=K||h;C=h.C;const B=X.B,w=h.SEA==='winter';X.h=st===1?2:4;h.xR(X,0,.1,9.2,2.8);h.xAO(X,0,0,9.4,3,.6);
   if(st===1){h.xDirt(X,0,.8,10,4,.4);sockel(B,(i,j)=>j&&(i>9&&i<13||i===3)||!j&&i===11,.86);boden(B,ALT,i=>i%7!==3&&(i<13||i%3));
    // rechts ist alles eingestürzt, links steht noch ein Rest
@@ -45,10 +45,10 @@ const GROSS=(()=>{
   // fertig
   sockel(B,null,1.02);boden(B,[1.16,.97,.75]);for(const x of PX)for(const z of[-.85,.85])pfosten(B,x,z,2.4,FE);for(const z of[-.85,.85]){B.boxC(8.2,.18,.18,C.wd2,0,3,z,0,0,0,FE,.03);for(const x of PX)for(const s of[-1,1])if(Math.abs(x+s*.6)<4.2)buegel(B,x,z,s,FE)}
   // Rückwand: unten Bretter, oben Gefache in Weiß
-  for(let k=0;k<3;k++){const x=-2.6+k*2.6;for(let i=0;i<6;i++)B.box(.39,1.15,.07,C.wd,x-1+i*.4,.55,-.86,0,[1.08*(.93+i%3*.05),.86,.62],.015);B.boxC(2.45,.1,.12,C.wd2,x,1.74,-.85,0,0,0,FE,.02);B.box(2.4,1.16,.08,C.wh,x,1.76,-.88,0,[1,.97,.9]);B.boxC(.1,1.3,.1,C.wd2,x-.55,2.34,-.83,0,0,k%2?.5:-.5,FE,.02);B.boxC(.1,1.16,.1,C.wd2,x+.45,2.34,-.83,0,0,0,FE,.02)}
+  for(let k=0;k<3;k++){const x=-2.6+k*2.6;for(let i=0;i<6;i++)B.box(.39,1.15,.07,C.wd,x-1+i*.4,.55,-.86,0,[1.08*(.93+i%3*.05),.86,.62],.015);B.boxC(2.45,.1,.12,C.wd2,x,1.74,-.85,0,0,0,FE,.02);B.box(2.4,1.16,.08,C.wh,x,1.76,-.88,0,[1,.97,.9]);B.boxC(.1,1.4,.1,C.wd2,x-.55,2.34,-.83,0,0,k%2?.5:-.5,FE,.02);B.boxC(.1,1.16,.1,C.wd2,x+.45,2.34,-.83,0,0,0,FE,.02)}
   // Dach längs, davor ein Zwerchgiebel mit dem Schild
   const RT=[1.12,.96,.92];B.sub(0,3.06,0,Math.PI/2,q=>K.gableZ(q,0,0,0,2.1,8.5,1.05,C.wd,[1.1,.9,.66],C.rf,RT,.38,{barge:C.wh,step:.3}));K.gableZ(B,0,3.06,.66,2.9,1.55,1.12,C.wh,[1,.97,.9],C.rf,RT,.3,{barge:C.wd2,step:.3});
-  B.boxC(3.1,.16,.18,C.wd2,0,2.99,1.42,0,0,0,FE,.03);B.boxC(2.3,.54,.07,C.wd,0,3.05,1.85,0,0,0,[1.5,1.28,.96],.03);for(const y of[2.79,3.32])B.boxC(2.4,.07,.12,C.wd2,0,y,1.86,0,0,0,FE,.02);for(const s of[-1,1])B.boxC(.07,.5,.05,C.wd2,s*.75,3.5,1.82,0,0,0,FE,.01);for(const s of[-1,1]){B.boxC(.12,.95,.12,C.wd2,s*1.12,2.62,1.18,-.72,0,0,FE,.02)}
+  B.boxC(3.1,.16,.18,C.wd2,0,2.99,1.42,0,0,0,FE,.03);B.boxC(2.88,.05,1.5,C.wd2,0,3.04,.64,0,0,0,FE,.01);B.boxC(2.3,.54,.07,C.wd,0,3.05,1.85,0,0,0,[1.5,1.28,.96],.03);for(const y of[2.79,3.32])B.boxC(2.4,.07,.12,C.wd2,0,y,1.86,0,0,0,FE,.02);for(const s of[-1,1])B.boxC(.07,.3,.07,C.wd2,s*.75,3.45,1.8,0,0,0,FE,.01);for(const s of[-1,1]){B.boxC(.12,.95,.12,C.wd2,s*1.3,2.62,1.2,.72,0,0,FE,.02)}
   // Schwenkkran am rechten Ende mit einer Kiste am Seil
   B.box(.24,3.1,.24,C.wd2,4.75,0,.95,0,FE,.03);B.box(.5,.16,.5,C.sn,4.75,0,.95,0,.98,.04);B.boxC(.17,.17,1.9,C.wd2,4.75,3.02,1.55,0,0,0,FE,.03);B.boxC(.12,1.05,.12,C.wd2,4.75,2.55,1.35,.78,0,0,FE,.02);B.cylC(.16,.16,.1,C.sl,4.75,2.86,2.35,0,0,Math.PI/2,16,1.1);B.cylC(.018,.018,2.2,C.so,4.88,1.9,1.05,0,0,0,6,[1.9,1.7,1.35]);B.cylC(.13,.13,.3,C.wd,4.98,1.1,.95,0,0,Math.PI/2,12,[1.2,1,.75]);
   // Ladung auf der Rampe: Kannen, Säcke, Kisten, Fass

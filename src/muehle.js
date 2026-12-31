@@ -116,12 +116,12 @@ const MUEHLE=(()=>{
   h.pflaster(B,-2.35,2.7,fz+.1,fz+2.2,4);if(L<3)stein(B,h,2.86,.5,fz-.62,.5,.17,PI/2-.2);
   lantern(B,1.4,2.3,fz+.12);if(L>2){efeu(B,w/2-.3,.3,2.6,fz+.14,2);if(!W)flowers(B,2.35,2.62,fz+.25,fz+.6,4,3);
    // Anbau rechts: Siebkasten für den Grieß unter Schleppdach, der Kasten selbst rüttelt (wSieb)
-   B.box(1.9,.2,3,C.sn,w/2+.95,0,-.5,0,.88,.04);for(const z of[-1.9,.9])B.box(.16,2.1,.16,C.wd2,w/2+1.75,.2,z,0,1.05,.03);B.boxC(2.35,.12,3.5,C.rf,w/2+.95,2.62,-.5,0,0,-.27,[.86,.8,.78],.03);for(let i=0;i<5;i++)B.boxC(.46,.09,3.5,C.rf,w/2+.05+i*.45,2.93-i*.125,-.5,0,0,-.3,DACHROT.map(v=>v*(i%2?1:.93)),.03);
+   B.box(1.9,.2,3,C.sn,w/2+.95,0,-.5,0,.88,.04);for(const z of[-1.9,.9])B.box(.16,1.34,.16,C.wd2,w/2+1.75,.2,z,0,1.05,.03);B.boxC(2.35,.12,3.5,C.rf,w/2+.95,1.79,-.5,0,0,-.27,[.86,.8,.78],.03);for(let i=0;i<5;i++)B.boxC(.46,.09,3.5,C.rf,w/2+.05+i*.45,2.1-i*.125,-.5,0,0,-.3,DACHROT.map(v=>v*(i%2?1:.93)),.03);
    const px=w/2+.95,pz=-.45;for(const s of[-1,1])for(const q of[-1,1])B.box(.11,s*q>0?1.42:1.42,.11,C.wd2,px+s*.62,.2,pz+q*.95,0,1.02,.02);for(const q of[-1,1])B.boxC(1.35,.1,.1,C.wd2,px,.5,pz+q*.95,0,0,0,1,.015);for(const s of[-1,1])B.boxC(.1,.1,1.95,C.wd2,px+s*.62,1.56,pz,0,0,0,1.05,.015);
    for(const[z,t]of[[.75,[1.25,1.05,.6]],[0,[1.2,.9,.45]],[-.75,[.85,.62,.4]]]){B.cyl(.27,.23,.4,C.wd,px,.2,pz+z,16,HOLZ);B.cylC(.24,.24,.03,C.st,px,.58,pz+z,0,0,0,16,t);B.g(new THREE.TorusGeometry(.262,.016,6,20),C.dk,px,.45,pz+z,PI/2,0,0,1,1,1,1.2)}}}
   luke(B,L);wehr(B,L,W);{const q=RAD[L];B.boxC(.12,1.6,.28,C.wd2,q[3]-q[1]/2-.32,q[2]-.7,-.1,0,0,0,1,.03);B.boxC(.3,.12,.36,C.dk,q[3]-q[1]/2-.32,q[2]+.14,-.1,0,0,0,1.1,.02)}
   X.fx.lamps.push({x:1.4,y:2,z:fz+.3});X.fx.pools.push({x:.8,z:fz+1.3,r:3,k:.8});xR(X,RX,fz+.5,.8,1);if(L>2)xR(X,3.45,-.5,2.2,3.4);
-  if(W)for(let i=0;i<12;i++){const s=i%2?1:-1,l=.14+.1*((i*7)%5)/4;B.cone(.03,-l,C.wh,s*(w/2+.42),(L===1?2.12:3.0),-fz+.2+i*.38,6,[.82,.94,1.12])}}
+  if(W)for(let i=0;i<12;i++){const s=i%2?1:-1,l=.14+.1*((i*7)%5)/4;B.cone(.034,-l,C.wh,s*(w/2+.33),(L===1?2.25:H-.36),-fz+.2+i*.38,6,[.82,.94,1.12])}}
 
  /* ---------- BEWEGLICHE TEILE: Rad, Brett im Wehr, Wasser, Seil, Säcke ---------- */
  let FM=null,KF=null,MF=null,req=false,uhr=0,tt=0;const kit=()=>KF||(KF=typeof TUN==='undefined'?{}:TUN._k()),AW={dr:0,v:0,b:0,h:0,F:null,t:0,o:null,st:null,tr:0};

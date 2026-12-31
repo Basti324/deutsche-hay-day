@@ -301,16 +301,16 @@ const FISCHEREI=(()=>{
   for(const zz of[D/2+.19,-D/2-.19])b.g(new THREE.TorusGeometry(.205,.03,7,18),C.wd,0,f,zz,0,0,0,1,1,1,[1.15,.95,.7]);
   if(o.fisch!==0){b.cyl(.028,.028,.75,C.dk,0,f+.1,D/2-.5,8,.8);b.boxC(.62,.03,.03,C.dk,0,f+.5,D/2-.5,0,.5,0,.8);b.boxC(.62,.03,.03,C.dk,0,f+.5,D/2-.5,0,.5+PI/2,0,.8);b.sub(0,f+.95,D/2-.5,.25,q=>fisch3(q,1.35,[1.55,1.08,.34],[1.35,.9,.25]))}}
  // Laube vor der Tür: Pfosten, Balken, Lichterkette, dazu drei Trophäen über dem Fenster
- function laube(b,H,w,d,h){const z1=d/2+1.42,yB=2.02,x1=w/2+.02;for(const s of[-1,1]){b.box(.13,yB+.1,.13,C.wh,s*x1,-.2,z1,0,CREME,.02);b.boxC(.1,.13,1.5,C.wh,s*x1,yB-.06,d/2+.72,0,0,0,CREME,.02);b.boxC(.55,.08,.08,C.wh,s*(x1-.2),yB-.24,z1,0,0,s*.75,CREME,.02)}
+ function laube(b,H,w,d,h){const z1=d/2+1.42,yB=2.02,x1=w/2+.02;for(const s of[-1,1]){b.box(.13,yB+.1,.13,C.wh,s*x1,-.2,z1,0,CREME,.02);b.boxC(.1,.13,1.5,C.wh,s*x1,yB-.06,d/2+.72,0,0,0,CREME,.02);b.boxC(.55,.08,.08,C.wh,s*(x1-.2),yB-.24,z1,0,0,-s*.75,CREME,.02)}
   b.boxC(w+.42,.15,.13,C.wh,0,yB,z1,0,0,0,CREME,.03);for(let i=0;i<5;i++)b.boxC(.075,.09,1.62,C.wd,-x1+.4+i*(2*x1-.8)/4,yB+.06,d/2+.8,0,0,0,HELL,.015);
   for(let i=0;i<=8;i++){const x=-x1+.12+i*(2*x1-.24)/8,y=yB-.17-.09*Math.sin(i/8*PI*2)**2;b.orb(.058,C.gl,x,y,z1+.09,1,1.15,1,[1.6,1.4,.85],9);b.cylC(.01,.01,.1,C.dk,x,y+.08,z1+.09,0,0,0,4)}
   for(let i=0;i<3;i++)b.sub(.12+i*.56,1.86,d/2+.05,0,q=>{q.g(new THREE.CylinderGeometry(.2,.2,.05,20),C.wd2,0,0,0,PI/2,0,0,1.15,1,.8,[1.05,.92,.75]);q.sub(0,0,.06,0,z=>fisch3(z,.62,[[1.3,.6,.4],[.75,.95,.6],[1.5,1.05,.35]][i]))})
   for(const s of[-1,1]){const{SEA}=h;b.cyl(.2,.15,.3,C.sn,s*(x1-.02),-.2,z1+.3,14,[1.05,.62,.48]);b.blob(.24,C.lf,s*(x1-.02),.22,z1+.3,1,.85,1,SEA==='winter'?[.42,.68,.5]:1,.2,s+3,2);if(SEA!=='winter')for(let i=0;i<7;i++){const a=i*2.4;b.orb(.05,C.wh,s*(x1-.02)+.17*Math.sin(a),.3+.05*(i%3),z1+.3+.17*Math.cos(a),1,1,1,i%2?[1.2,.5,.45]:[1.15,1.05,.95],8)}}}
  // Räucherhaus aus Klinker mit Doppeltür, Kupferdach und zwei Schornsteinen
- function rauchhaus(X,B,h){const{klinker,planks}=h;B.sub(1.3,0,-1.45,0,b=>{b.box(1.36,1.75,.92,C.br,0,0,0,0,[.98,.92,.88],.03);klinker(b,1.3,1.68,0,.04,.468,14,.42);b.box(1.5,.09,1.04,C.sn,0,1.75,0,0,.95,.02);for(const s of[-1,1]){planks(b,.44,1.0,.06,C.wd,s*.235,.62,.48,3,[.95,.72,.52]);b.orb(.035,C.dk,s*.07,1.1,.55);for(const y of[.78,1.46])b.boxC(.36,.045,.03,C.dk,s*.26,y,.53,0,0,0,.7,.01)}
+ function rauchhaus(X,B,h){const{klinker,planks}=h;B.sub(1.78,0,-1.45,0,b=>{b.box(1.36,1.75,.92,C.br,0,0,0,0,[.98,.92,.88],.03);klinker(b,1.3,1.68,0,.04,.468,14,.42);b.box(1.5,.09,1.04,C.sn,0,1.75,0,0,.95,.02);for(const s of[-1,1]){planks(b,.44,1.0,.06,C.wd,s*.235,.62,.48,3,[.95,.72,.52]);b.orb(.035,C.dk,s*.07,1.1,.55);for(const y of[.78,1.46])b.boxC(.36,.045,.03,C.dk,s*.26,y,.53,0,0,0,.7,.01)}
    b.boxC(1.06,.12,.1,C.sn,0,1.69,.48,0,0,0,1.05,.02);b.boxC(.5,.28,.06,C.dk,0,.28,.49,0,0,0,.7,.03);b.boxC(.36,.1,.04,C.st,0,.22,.52,0,0,0,[1.7,.65,.18],.02);
    h.gableZ(b,0,1.8,0,1.36,.92,.66,C.br,[.98,.92,.88],C.rf,[.92,.87,.85],.14,{barge:C.wh});
-   for(const[x,H]of[[-.32,.62],[.36,.84]]){b.cyl(.1,.12,H,C.dk,x,2.2,-.24,12,1.2);b.cone(.2,.16,C.dk,x,2.2+H+.05,-.24,12)}});X.fx.smoke.push({x:1.66,y:3.35,z:-1.7,k:.55})}
+   for(const[x,H]of[[-.32,.62],[.36,.84]]){b.cyl(.1,.12,H,C.dk,x,2.2,-.24,12,1.2);b.cone(.2,.16,C.dk,x,2.2+H+.05,-.24,12)}});X.fx.smoke.push({x:2.14,y:3.35,z:-1.7,k:.55})}
  function haus(X,R,N,h){N=Math.max(1,Math.min(5,N||1));const L=MIT[N-1],B=X.B,{gableZ,win,planks,lantern,tufts,klinker,SEA,xR,xAO,xDirt,xPool,flor,pflaster}=h,w=L===1?2.7:3.1,d=L===1?2.3:2.5,H=[1.75,1.75,1.95,2.05,2.3][N-1],y=.26,t=N===5?[.27,.45,.6]:L===1?HOLZ:BLAU;X.h=HOEHE[N];
   if(R){ruine(X,h);return}
   // Sockel aus Feldsteinen und Vorplatz aus Bohlen
@@ -325,19 +325,19 @@ const FISCHEREI=(()=>{
    if(L>1){for(let i=0;i<12;i++){const a=i/12*TAU;b.g(new THREE.SphereGeometry(.058,10,8),C.wh,1.25+Math.cos(a)*.16,1.42+Math.sin(a)*.16,d/2+.07,0,0,0,1,1,.8,i%3?[1,1,1]:[1.1,.3,.25])}lantern(b,-1.24,1.3,d/2+.14)}});
   if(L>1){X.fx.lamps.push({x:HX-1.24,y:y+1.3,z:HZ+d/2+.3});xPool(X,HX-1.1,HZ+d/2+.7,2.3,.75)}
   // Netz an der linken Wand, Ruder daneben, Reuse vor der Tür
-  B.sub(HX+w/2+.12,.5,HZ-.15,PI/2,b=>netz(b,1.35,L===1?1:1.15));for(const q of[0,1])B.sub(HX-w/2-.1,0,HZ+.55-q*.26,0,b=>{b.cylC(.026,.026,1.7,C.wd,.02,.9,0,0,0,.08,7,HELL);b.boxC(.03,.46,.15,C.wd,-.05,1.8,0,0,0,.08,q?[1.1,.45,.35]:HELL,.02)});
+  /* rechts ist ab Stufe 2 ein Fenster, darum hängt das Netz links */L===1?B.sub(HX+w/2+.12,.5,HZ-.15,PI/2,b=>netz(b,1.35,1)):B.sub(HX-w/2-.12,.5,HZ-.5,-PI/2,b=>netz(b,1.15,1.15));for(const q of[0,1])B.sub(HX-w/2-.1,0,HZ+.55-q*.26,0,b=>{b.cylC(.026,.026,1.7,C.wd,.02,.9,0,0,0,.08,7,HELL);b.boxC(.03,.46,.15,C.wd,-.05,1.8,0,0,0,.08,q?[1.1,.45,.35]:HELL,.02)});
   B.sub(HX+.85,.14,HZ+d/2+.72,.35,b=>reuse(b));
   tisch(B,L);
   // Wurmkiste mit Deckel und Fass
   B.sub(2.35,0,-.35,-.25,b=>{b.box(.66,.4,.5,C.wd2,0,0,0,0,1.02,.02);b.box(.56,.03,.4,C.so,0,.385,0,0,.95);b.boxC(.7,.04,.54,C.wd,0,.62,-.34,1.05,0,0,HOLZ,.01);b.boxC(.34,.13,.02,C.wh,0,.22,.255,0,0,0,CREME,.01);b.g(new THREE.TorusGeometry(.045,.014,6,12,PI*1.3),C.wh,-.04,.22,.27,0,0,0,1,1,1,[1.05,.5,.42]);b.g(new THREE.TorusGeometry(.045,.014,6,12,PI*1.3),C.wh,.05,.235,.27,0,0,PI,1,1,1,[1.05,.5,.42])});
-  if(N===2)schuppen(B,h);const FX=N===1?1.25:2.36,FZ=N===1?-.85:-1.45;B.cyl(.27,.24,.62,C.wd,FX,0,FZ,18,HOLZ);for(const q of[.12,.46])B.g(new THREE.TorusGeometry(.268,.02,6,24),C.dk,FX,q,FZ,PI/2,0,0,1,1,1,1.3);B.cyl(.235,.235,.02,SEA==='winter'?C.wh:C.gl,FX,.58,FZ,18,SEA==='winter'?[.85,.95,1.05]:[.6,.95,1.1]);for(let i=0;i<3;i++)B.cylC(.016,.012,1.9,C.wd2,FX-.06+i*.06,1.1,FZ-.04+i*.03,.06*i,0,.05-.06*i,5,1.15);
+  if(N===2)schuppen(B,h);const FX=N===1?1.25:N===5?2.95:2.36,FZ=N===1?-.85:N===5?-1.2:-1.45;B.cyl(.27,.24,.62,C.wd,FX,0,FZ,18,HOLZ);for(const q of[.12,.46])B.g(new THREE.TorusGeometry(.268,.02,6,24),C.dk,FX,q,FZ,PI/2,0,0,1,1,1,1.3);B.cyl(.235,.235,.02,SEA==='winter'?C.wh:C.gl,FX,.58,FZ,18,SEA==='winter'?[.85,.95,1.05]:[.6,.95,1.1]);for(let i=0;i<3;i++)B.cylC(.016,.012,1.9,C.wd2,FX-.06+i*.06,1.1,FZ-.04+i*.03,.06*i,0,.05-.06*i,5,1.15);
   if(L>1&&N<5){// Bank mit Köderglas und Räucherstange
    B.sub(1.15,0,-1.35,.0,b=>{for(const s of[-1,1])b.box(.09,1.4,.09,C.wd2,s*.55,0,0,0,1.05,.02);b.boxC(1.3,.06,.06,C.wd,0,1.36,0,0,0,0,HELL,.02);if(L===2)for(let i=0;i<4;i++)b.sub(-.38+i*.25,1.02,0,0,q=>{q.sub(0,0,0,0,z=>{z.blob(.08,C.st,0,.1,0,.75,2.1,.5,[1.05,.72,.35],.02,i,2);z.g(new THREE.ConeGeometry(.075,.12,4),C.st,0,-.11,0,0,0,0,1,1,.4,[.95,.6,.3]);z.cylC(.008,.008,.2,C.dk,0,.32,0,0,0,0,4)})})})}
   if(N===5)rauchhaus(X,B,h);if(L===3){// Räucherofen aus Klinker, mit Glut und Schornstein
    if(N===4)B.sub(1.2,0,-1.55,0,b=>{b.box(.98,.85,.8,C.br,0,0,0,0,[.98,.92,.88],.03);klinker(b,.92,.8,0,.02,.41,12,.5);b.box(1.08,.08,.9,C.sn,0,.85,0,0,.95,.02);b.box(.76,1.15,.64,C.wd,0,.93,-.02,0,[.8,.66,.55],.03);planks(b,.56,.92,.05,C.wd,0,1.03,.31,4,HOLZ);b.orb(.035,C.dk,.2,1.5,.37);b.cyl(.09,.11,.62,C.dk,.14,2.06,-.1,12,1.2);b.cone(.19,.15,C.dk,.14,2.72,-.1,12);b.boxC(.4,.32,.06,C.dk,0,.34,.42,0,0,0,.7,.03);b.boxC(.28,.1,.04,C.st,0,.25,.45,0,0,0,[1.5,.6,.18],.02)});if(N===4)X.fx.smoke.push({x:1.34,y:2.95,z:-1.65,k:.55});
    for(let i=0;i<5;i++)B.cylC(.07,.07,.5,C.wd,.42,.08+(i>2?.13:0),-1.75+(i%3)*.15+(i>2?.07:0),0,0,PI/2,9,i%2?1.1:.95)}
   if(SEA!=='winter')tufts(B,HX-w/2-.4,HX-w/2-.12,-1.7,.4,9,6,.25,.5);tufts(B,1.9,2.6,-1.7,-1.4,4,9,.2,.4);flor(B,HX-w/2+.1,HX-.1,HZ+d/2+1.72,HZ+d/2+1.9,9,4);
-  xR(X,HX,HZ,w+.2,d+.2);xR(X,TI[0],TI[1]+.05,1.6,.55);xR(X,2.3,-.35,.75,.6);xR(X,FX,FZ,.6,.6);if(N>1)xR(X,1.2,-1.5,1.3,.7);xAO(X,HX,HZ,w+.5,d+.5,.6);xAO(X,TI[0],TI[1],1.8,.8,.35);xAO(X,2.3,-.8,1,1.6,.35);xDirt(X,1.55,.35,1.5,.7,.6);xDirt(X,HX,HZ+d/2+1.9,1.5,.6,.5)}
+  xR(X,HX,HZ,w+.2,d+.2);xR(X,TI[0],TI[1]+.05,1.6,.55);xR(X,2.3,-.35,.75,.6);xR(X,FX,FZ,.6,.6);if(N>1)xR(X,N===5?1.7:1.2,-1.5,1.3,.7);xAO(X,HX,HZ,w+.5,d+.5,.6);xAO(X,TI[0],TI[1],1.8,.8,.35);xAO(X,2.3,-.8,1,1.6,.35);xDirt(X,1.55,.35,1.5,.7,.6);xDirt(X,HX,HZ+d/2+1.9,1.5,.6,.5)}
 
  /* ---------- BRUNNEN „DER GOLDENE WELS“ ---------- */
  const GO=[2.1,1.45,.35],GO2=[2.5,1.85,.6],BR_=11;
