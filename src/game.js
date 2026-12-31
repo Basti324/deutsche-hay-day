@@ -804,7 +804,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  const warenArt=r=>{const q=DATA.recipes[r]||DATA.futter&&DATA.futter[r]||MUEHLE.an()&&MUEHLE.sorte(r)||HOFK.sorte(r);return q&&q.item||r};
  const bauRest=id=>{const s=S&&S.obj[id],o=s&&OBJ[id];if(!s||!o||WARTE[id])return null;let a,b,t=now();if(s.up){if(ADMIN){t=Date.now();b=ADM_UP[id]||0;a=b-ADM_BAU}else{a=s.ub;b=s.ue}}else if(o.state==='bau'){a=s.bs;b=s.be;if(S.tut&&!ADMIN&&b-t<4500)return null}else return null;
   return{rest:Math.max(0,b-t)/1000,teil:CORE.clamp((t-a)/Math.max(1,b-a),0,1)}};
- const ADM_UP={},ADM_BAU=30000;   // Testhof: Ausbau dauert immer 30 echte Sekunden, auch bei angehaltener Uhr. So lang ist eine Bau-Szene von Kalle und Benno
+ const ADM_UP={},ADM_BAU=80000;   // Testhof: Ausbau dauert immer 80 echte Sekunden, auch bei angehaltener Uhr. So lang ist eine Bau-Szene von Kalle und Benno
  // Der Ausbau ist eine Aufgabe. Die Figur hämmert zuerst, danach steht das Gerüst (los = es geht wirklich los)
  function upgrade(id,los){if(!S)return{ok:false};if(id===HUETTE_)id='angel';const o=O(id);if(!o)return{ok:false,msg:'Das gibt es hier nicht.'};
   const u=upInfo(o);if(!u){const m=o.state!=='ok'?`${title(o)} muss erst repariert werden.`:S.obj[id]&&maxSt(o)&&S.obj[id].stars>=maxSt(o)?'Das ist schon voll ausgebaut.':'Hier gibt es nichts auszubauen.';toast(m);return{ok:false,msg:m}}

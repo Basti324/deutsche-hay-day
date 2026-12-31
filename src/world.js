@@ -784,12 +784,13 @@ diffuseColor.rgb*=col;`);
    stamm(B,mx+.12,.1,mz,mx+.26,.95,mz-.06,.026,1);B.boxC(.2,.26,.03,C.sl,mx+.1,.08,mz,0,0,-.16,[.8,.85,.92],.01);stamm(B,mx+.17,.95,mz-.06,mx+.35,.93,mz-.06,.022,1)}
   // Bretter liegen bereit, wenn davor Platz ist
   if(fr(mx,z1+.75))for(let i=0;i<3;i++)B.boxC(.95,.05,.13,C.wd,mx+.25-(i>1?.06:0),.05+(i>1?.055:0),z1+.62+(i%2)*.16,0,.06*(i-1),0,[1.24-.05*i,1.2-.05*i,1.18],.01)}
- function zaunbau(B,w,d,ziel){const hw=w/2,hd=d/2,S=[[-hw,hd,hw,hd,0,1],[hw,hd,hw,-hd,1,0],[-hw,-hd,-hw,hd,-1,0]];
-  S.forEach(([ax,az,bx,bz,nx,nz],q)=>{const L=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(L/(q?2.7:2.3)));for(let i=0;i<=n;i++){const t=(i+(q?.5:.0))/n;if(t>1)continue;const x=ax+(bx-ax)*t,z=az+(bz-az)*t;
+ function zaunbau(B,w,d,ziel,werk){const hw=w/2,hd=d/2,S=[[-hw,hd,hw,hd,0,1],[hw,hd,hw,-hd,1,0],[-hw,-hd,-hw,hd,-1,0]];
+  S.forEach(([ax,az,bx,bz,nx,nz],q)=>{if(!q&&werk)return;/* vorn bauen Kalle und Benno den Zaun */const L=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(L/(q?2.7:2.3)));for(let i=0;i<=n;i++){const t=(i+(q?.5:.0))/n;if(t>1)continue;const x=ax+(bx-ax)*t,z=az+(bz-az)*t;
      // frischer Pfosten vor dem alten Zaun, nach außen abgestützt
      stamm(B,x+nx*.13,-.08,z+nz*.13,x+nx*.13,1.32,z+nz*.13,.062,i);stamm(B,x+nx*.62,.02,z+nz*.62,x+nx*.15,.92,z+nz*.15,.036,i+1);bund(B,x+nx*.13,.9,z+nz*.13,.09)}
     // einzelne neue Querlatten sind schon dran
     for(let i=0;i<n;i++){const t0=(i+(q?.5:0))/n,t1=t0+1/n;if(t1>1.01||(i+q)%3===2)continue;for(const y of(i+q)%3?[1.02]:[.6,1.02]){const x0=ax+(bx-ax)*t0+nx*.2,z0=az+(bz-az)*t0+nz*.2,x1=ax+(bx-ax)*t1+nx*.2,z1=az+(bz-az)*t1+nz*.2;balken(B,[x0,y,z0],[x1,y,z1],.04,i+q)}}});
+  if(werk)return;
   // Vorrat und Sägebock vor dem Zaun
   B.boxC(1.5,.09,.42,C.wd,-hw*.42,.05,hd+.95,0,.05,0,[1.24,1.2,1.2],.012);for(let i=0;i<4;i++)B.boxC(1.4,.07,.11,C.wd,-hw*.42+.02*i,.13,hd+.8+i*.12,0,.05,0,[[1.3,1.26,1.24],[1.18,1.12,1.08]][i%2],.012)}
  function gehegeBau(B,R,N,o,F,ziel){const[w,d]=dims0(o),f={x0:-w/2-.5,x1:w/2+.5,z0:-d/2-.5,z1:d/2+.5},gs=e=>['B','S'].map(k=>e.G[k]).filter(Boolean),a=vermessen(gs(R.e),f,.2),b=vermessen(gs(N),f,.2),{nx,ny,nz,c}=a,D=new Map(),jm=Math.min(ny-1,30),hs={x0:F.x0+.35,x1:F.x1-.35,z0:F.z0,z1:F.z1-.2};
@@ -800,9 +801,22 @@ diffuseColor.rgb*=col;`);
    const g=.3,X0=Math.max(-w/2+g,x0),X1=Math.min(w/2-g,x1),Z0=Math.max(-d/2+g,z0),Z1=Math.min(d/2-g,z1);if(X1-X0<.2||Z1-Z0<.2)continue;neu.push({X0,X1,Z0,Z1,h:q[5],g:A*(q[5]>.9?3:1)})}
   // nur die größten Neuerungen, sonst wird es zu voll
   neu.sort((a,b)=>b.g-a.g);let fl=0;for(const e of neu.slice(0,4)){if(e.h<=.9&&++fl>2)continue;kleinbau(B,e.X0,e.X1,e.Z0,e.Z1,e.h,fr,nr++);hin.push([(e.X0+e.X1)/2,(e.Z0+e.Z1)/2,Math.max(e.X1-e.X0,e.Z1-e.Z0)/2+.3])}
-  if((ZAUNNEU[o.type]||[]).includes(ziel))zaunbau(B,w,d,ziel);
+  if((ZAUNNEU[o.type]||[]).includes(ziel))zaunbau(B,w,d,ziel,R.werk);
   // Tiere laufen um die kleinen Baustellen herum
   R.hinBau=hin}
+ /* Wo Kalle und Benno am Haus arbeiten (bauspiel.js, „am“): ein Stück Vorderwand, 2,9 breit, möglichst glatt und nicht vor der Tür; davor bleiben drei Meter frei, auch vom Gerüst.
+    Bei den Gehegen ist es der Zaun vorn. Örtliche Maße des Gebäudes, werkstelle(id) rechnet sie in die Welt um */
+ function werkOrt(V,o,R,da){const[w,d]=dims0(o),a=angOf(o),co=Math.cos(a),si=Math.sin(a),welt=(x,z)=>[o.x+x*co+z*si,o.z-x*si+z*co],
+   belegt=(x,z)=>{let n=0;for(const u of[-1.6,-.8,0,.8,1.6])for(const v of[.9,1.7,2.5]){const X=x+u,Z=z+v;if(Math.abs(X)<w/2&&Math.abs(Z)<d/2)continue;const q=welt(X,Z);if(isBlocked(o.area||'hof',q[0],q[1]))n++}return n};
+  if(da){const L=[];/* links vom Schild */for(const x of[-w/4,-w/8,0,w/8,w/4])if(Math.abs(x)+1.6<w/2+.3)L.push([belegt(x,d/2)*3+L.length*.4,x,d/2+.16]);return L.sort((p,q)=>p[0]-q[0]).map(q=>[q[1],q[2]])}
+  const E=V.mass(.6,2.2),mi=(E.x0+E.x1)/2,ha=1.42,L=[];let st=null;if(o.stand){const x=o.stand[0]-o.x,z=o.stand[1]-o.z;st=[x*co-z*si,x*si+z*co]}
+  for(let x=E.x0+Math.min(ha-.1,(E.x1-E.x0)/2);x<=E.x1-Math.min(ha-.1,(E.x1-E.x0)/2)+.01;x+=.12){let z=E.z1+.7;while(z>E.z0&&V.zahl(x-ha,x+ha,.3,2.35,z-.12,z)===0)z-=.12;
+   for(let k=0;k<9&&V.zahl(x-1.3,x+1.3,1.2,2.8,z+.35,z+2.2)>0;k++)z+=.12;
+   // wie weit steht die Wand im Mittel zurück?
+   let r=0,n=0;for(let u=-1.2;u<=1.21;u+=.3)for(const y of[.9,1.5,2]){let q=0;while(q<1.6&&V.zahl(x+u,x+u,y,y,z-q-.12,z-q)===0)q+=.12;r+=q;n++}r/=n;
+   L.push([r*2.2+Math.abs(x-mi)*.12+(st&&Math.abs(st[0]-x)<1.7&&st[1]>0?.9:0)+belegt(x,z)*2.5+(V.sperr||[]).filter(q=>x+1.8>q[0]&&x-1.8<q[1]&&z+2.7>q[2]&&z+.3<q[3]).length*4,x,z+.1,r])}
+  L.sort((p,q)=>p[0]-q[0]);const b=L[0];if(!b||b[0]>4.5)return null;(V.sperr||(V.sperr=[])).push([b[1]-2.3,b[1]+2.3,b[2]-.35,b[2]+2.9]);return[[b[1],b[2]]]}
+ const werkstelle=id=>{const R=REC[id];if(!R||!R.werk)return null;const o=R.o,a=angOf(o),c=Math.cos(a),s=Math.sin(a);return R.werk.map(([x,z])=>({x:o.x+x*c+z*s,z:o.z-x*s+z*c,rot:a}))};
  // Material und Wimpelseil: steht nur, wo Platz ist
  function baustelle(B,V,E,gross,o={}){const z=E.z1+.55,plz=(x,w,d)=>frei(V,x-w/2,x+w/2,.3,1.3,z-d/2,z+d/2);if(plz(E.x1+1.3,1.9,.8))baustoff(B,E.x1+.1,E.z1+.35,1,gross);if(plz(E.x0-.9,1.4,.8))(o.holz?holzVorrat:ziegelKuebel)(B,E.x0-.2,E.z1+.2,-1);if((o.ziel||3)<3)return;
   const zz=Math.min(E.z1+1.25,o.vorn||99),x1=E.x1+.3;let x0=E.x0-.3;for(const q of V.sperr||[])if(zz>q[2]&&zz<q[3]&&x0<q[1])x0=q[1]+.15;pflock(B,x0,zz);pflock(B,x1,zz);if(x1-x0>5.5){const m=(x0+x1)/2;pflock(B,m,zz);wimpelSeil(B,x0,zz,m,zz);wimpelSeil(B,m,zz,x1,zz,.72,1)}else wimpelSeil(B,x0,zz,x1,zz)}
@@ -2603,6 +2617,7 @@ diffuseColor.rgb*=col;`);
   // Kein Holz und kein Pfosten in Pfützen oder Feldern nebenan (Bastian, 27.12.2026: „Bauanimation … viele bugs“)
   if((o.area||'hof')==='hof'){const t=-angOf(o),c=Math.cos(t),n=Math.sin(t),zu=(X,Z,w,d)=>{const x=X-o.x,z=Z-o.z,u=x*c+z*n,v=-x*n+z*c,q=Math.abs(n)>.5,a=q?d:w,b=q?w:d;if(Math.hypot(u,v)<13)(V.sperr||(V.sperr=[])).push([u-a,u+a,v-b,v+b])};
    for(const p of A.hof.pfuetzen||[])if(!p.weg)zu(p.x,p.z,p.r+.12,p.r*.72+.12);for(const q of objList())if((q.type==='feld'||q.type==='beet')&&q.id!==o.id&&(q.area||'hof')==='hof')zu(q.x,q.z,(q.w||4)/2+.15,(q.d||4)/2+.15)}
+  if(typeof BAUSPIEL!=='undefined'&&BAUSPIEL.an(o)&&BAUSPIEL.AM[o.type])R.werk=werkOrt(V,o,R,da);else R.werk=null;
   massGeruest(B,V,{vorn:o.type==='stand'?2:0,dach:up?1:0,lager:da?0:1,ziel,holz:ziel<(STEIN[o.type]||99)});
   if(up&&da&&N){yield;gehegeBau(B,R,N,o,F,ziel)}
   if(up&&ziel>=VOLL[o.type]){// letzte Stufe: Richtfest
@@ -3640,6 +3655,6 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  // Wo liegt an dieser Baustelle Holz bereit? Dort heben die Zimmerleute ihre Bretter auf
  const lagerBei=id=>{const R=REC[id];if(!R||!R.lager)return[];const o=R.o,t=angOf(o),c=Math.cos(t),n=Math.sin(t);return R.lager.map(q=>({x:o.x+q[0]*c+q[1]*n,z:o.z-q[0]*n+q[1]*c,w:Math.abs(c)*q[2]+Math.abs(n)*q[3],d:Math.abs(n)*q[2]+Math.abs(c)*q[3]}))};
  const pfuetzeBei=(a,x,z,r=.3)=>(A[a].pfuetzen||[]).some(p=>!p.weg&&Math.hypot(x-p.x,z-p.z)<p.r+r);
- return Object.assign(W,{ganzerHof,schauHin,bauLos,wartbar,wirft,malen,baubild,nass,wegNeu,lagerBei,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
+ return Object.assign(W,{ganzerHof,schauHin,bauLos,wartbar,wirft,malen,baubild,nass,wegNeu,lagerBei,werkstelle,pfuetzeBei,schneeDa:()=>ENV.snow,mitte:()=>({x:CAM.cx,z:CAM.cz}),ziel:()=>({x:CAM.tx,z:CAM.tz}),blitzTeile,teile,geruestDa,oben,camHeim,camHier,mitgehen,uebersicht,hinfahren,heran,camFree,camAngle,wegBei:(a,x,z)=>sandWert(a,x,z)>.2,camAngles:()=>({yaw:ANG.yaw*180/Math.PI,el:ANG.el*180/Math.PI}),flugRaster,blueten,atmo:()=>({wind:ENV.wind||1,night:ENV.night||0,gold:ENV.gold||0,sunK:ENV.sunK,wx:ENV.wx,lvl:Q.lvl,sun:[sunDir.x,sunDir.y,sunDir.z]}),init,update,render,isBlocked,groundY,bounds:a=>LAYOUT.areas[a].bounds,showArea,focus,nah,nahAb:()=>CAM.nah?Math.max(0,CAM.cd-1.2):0,project,anchor:id=>ANCH[id]||null,highlight,addPickable,feldRand,feldStart,setInset,buildable,setGhost,hideObject,setEdit,ghost:()=>GH.g?{x:GH.x,z:GH.z,drag:!!GH.drag}:null,
   cloudShade,bauLicht,festDazu,grasPruefen,_fest:FEST,_festTreffer:festTreffer,_batch:BATCH,kram(){const L=[];for(const id in REC){const R=REC[id];if(R.fx&&R.fx.kram&&!R.hidden)for(const k of R.fx.kram)L.push({...k,area:R.area})}return L},setQuality,stats,nest:id=>{const q=REC[id];return q&&q.fx&&q.fx.eggs||null},penInfo:id=>{const R=REC[id];return R&&R.fx&&R.fx.pen||null},dispose,
   sperre,grasFrei,hochBei:(a,x,z)=>{const G=flugRaster(a);if(!G)return 0;const i=Math.floor((x-G.x0)/G.r),j=Math.floor((z-G.z0)/G.r);return i<0||j<0||i>=G.nx||j>=G.nz?0:G.h[j*G.nx+i]},baeume:a=>A[a]&&A[a].packTrees||[],tuerStell,tuerOrt,hausTuer,schaustuecke,clipMat:mkClipMat,apfelbaum:i=>({...OBST.apfel[i%OBST.apfel.length],apfel:tinted(geoApple(),[.9,.1,.06])}),film,vorab,filmStrasse,filmCam,filmZiel,bausatz:WKIT,filmt:()=>!!W.filmBild,huette:()=>{const o=OBJ_BY.hundehuette,s=o?o.state||'ok':'ruine';return s==='ok'?3:s==='bau'?2:1},brunnen:n=>n===undefined?BRU.n:teilBau(BRU,n),beet:n=>n===undefined?BEE.n:teilBau(BEE,n),brunnenTipp,bauOrt:id=>{const T=BAUT.find(q=>q.id===id);return T&&{x:T.x,z:T.z,w:T.w,d:T.d,h:T.h}},hindernis:id=>{const h=HI[id];if(!h||h.weg)return null;const a=HART[h.art];return{...h,y:hoehe('hof',h.x,h.z)||0,name:h.gross?'Hohes Unkraut':a[0],zeug:a[1],lv:a[2],tun:h.gross?'Schneiden':a[3]}},hofName,hindernisse:()=>HNR.filter(i=>!HI[i].weg),grundFrei,imWeg,zeigImWeg,hindWeg,nachPlatz,nachBereit,ueberblick:()=>{if(W.area!=='hof')return;focus(5,9);CAM.td=100},bueschel,hindForm,hindStoff:id=>{hindForm(id,null);return hindTeile(id)},seeFuell,frischErde,huetteOrt:[HU.x,HU.z,HU.r],wild:()=>WILD,kit:{Bd,C,TI,PAL,palUV},_dbg:{tap,GU,angOf,altOf,treeOf:o=>istTot(o)?null:obstVar(o.type,hashId(o.id)%3),A,CAM,Q,ENV,LT,RA,DYN,HITS,POST,PS,REC,GEO,NB,GH,checkDyn,syncObjects,JZ,jahrDa}})})();
