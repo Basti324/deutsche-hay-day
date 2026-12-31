@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["111","99ae701097"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["111","ad99b461e3"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -10652,7 +10652,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const gleit=(k,m)=>{if(!m.position||!S.gl)return;const g=S.gl[k]||(S.gl[k]={p:new THREE.Vector3(),q:new THREE.Quaternion(),o:new THREE.Vector3(),d:1,n:-9});if(!m.isMesh)return;const neu=S.bildnr-g.n>1;if(neu){g.o.set(0,0,0);g.d=1}else if(g.p.distanceTo(m.position)>.3*Math.max(1,(S.dt||0)/.034)){g.o.add(g.p).sub(m.position);g.q0=(g.q0||new THREE.Quaternion()).copy(g.qz||m.quaternion);g.d=0}
   g.p.copy(m.position);g.n=S.bildnr;const z=Math.exp(-(S.dt||0)*10);g.o.multiplyScalar(z);g.d=1-(1-g.d)*z;if(g.d<.995){m.position.add(g.o);if(g.q0)m.quaternion.copy(_qa.copy(g.q0).slerp(m.quaternion,g.d))}g.qz=(g.qz||new THREE.Quaternion()).copy(m.quaternion);m.updateMatrix&&m.updateMatrix()};
  const E={dt:0,bei:t=>S.t0<t&&S.t>=t,laut:(n,v=.5)=>{if(S.nah)laut(n,v)},
-  t(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){const q=K,k=n+'|'+(S.nr*40+i);S.zeigt.add(k);const m=q.stell('bs_'+n,S.nr*40+i,S.x+x,y,S.z+z,ry,rx,rz,s*S.auf);m.castShadow=true;if(WERKZEUG.has(n))gleit(k,m);return m},
+  t(n,i,x,y,z,ry=0,rx=0,rz=0,s=1){if(S.wechsel&&S.hd)for(let r=0;r<2;r++)if(S['geht'+r])for(const h of S.hd[r])if(h&&h[3]>.3&&Math.hypot(h[0]-x,h[1]-y,h[2]-z)<.45)return;/* was einer in der Hand hätte, schwebt nicht allein da, solange er noch unterwegs ist */const q=K,k=n+'|'+(S.nr*40+i);S.zeigt.add(k);const m=q.stell('bs_'+n,S.nr*40+i,S.x+x,y,S.z+z,ry,rx,rz,s*S.auf);m.castShadow=true;if(WERKZEUG.has(n))gleit(k,m);return m},
   staub:(x,z,r=.12,n=5,art='saege',y=.1)=>CHARS.staub(S.x+x,S.z+z,r,n,art,y),
   /* helles Wölkchen, wenn eine Runde von vorn beginnt: deckt zu, was zurückspringt */wolke:(x,z,r,y)=>{for(let i=0;i<22;i++){const w=i*2.4,q=Math.sqrt((i+.5)/22);CHARS._tun.kruemel(S.x+x+Math.cos(w)*q*(r*.95+.1),Math.max(.12,y+Math.sin(w)*q*(.34+r*.3)),S.z+z+.16+r*.4+.12*(i%3),Math.cos(w)*.35,.22+.12*(i%3),.15,.3+.07*(i%4),TUN._k().farbe([0xfaf5ea,0xf1e9d8,0xe7dcc6][i%3]),.62+.05*(i%4),1)}},
   krume:(x,y,z,vx,vy,vz,s,f,l=.7,a=0)=>CHARS._tun.kruemel(S.x+x,y,S.z+z,vx,vy,vz,s,TUN._k().farbe(f),l,a)};
@@ -10689,8 +10689,8 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
       // Der Ziegel: in der Hand, in der Luft, bei Benno, auf dem Dach
       const fang=[fx-.36,BY+1.12,zb+.22];let z=null,rx=.2,ry=a.yaw;if(u>.42&&u<1.42){z=kal;rx=mix(.2,.9,st(.95,1.4,u))}
       else if(u>=1.42&&u<2.02){const k=(u-1.42)/.6;z=bogen(los,gag?[S.hutz?S.hutz[0]:fx,S.hutz?S.hutz[1]:BY+2.95,S.hutz?S.hutz[2]:zb]:fang,.55,k);rx=.9+(gag?2*PI-.9:PI*2-.7)*k;ry=yw}
-      else if(gag&&u>=2.02&&u<4.3){/* liegt oben auf dem Hut, wippt, rutscht beim Nicken über die Krempe in Bennos Hände */const m=S.hutz=kopf(S.X[1],0,.93,0);z=m;rx=.06*sin(t*6);ry=yw}
-      else if(gag)S.hutz=kopf(S.X[1],0,.93,0)
+      else if(gag&&u>=2.02&&u<4.3){/* liegt oben auf dem Hut, wippt, rutscht beim Nicken über die Krempe in Bennos Hände */const m=S.hutz=kopf(S.X[1],0,.52,0);z=m;rx=.06*sin(t*6);ry=yw}
+      else if(gag)S.hutz=kopf(S.X[1],0,.52,0)
       // Benno
       const w0=i?pfx((i-1)%4):fx;b.y=BY;b.z=zb;const gx=pfx(i%4);
       b.x=v<2.1?mix(w0,fx,st(.05,1.1,v)):mix(fx,gx,st(2.1,2.45,v));b.gehn=(v>.05&&v<1.1&&Math.abs(w0-fx)>.1||v>2.1&&v<2.45&&Math.abs(gx-fx)>.1)?1:0;const yb=zu(b,a.x,a.z);b.yaw=yb+rund(PI-yb)*st(2.08,2.4,v);
@@ -10846,7 +10846,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
     if(E.bei(T-.4-.14))E.wolke(TX,TZ,.5,1.1);if(E.bei(T-.4)){E.staub(TX,TZ,.5,12,'saege',1.1);E.laut('plopp',.4)}}}}
  /* ---------- KUHSTALL: der Weidezaun ----------
     Benno hält den Pfosten und mag gar nicht hinsehen. Kalle täuscht einmal an. Dann hängt die Stange, Benno lehnt sich gemütlich drauf, und sie gibt nach */
- {const PX=.15,PZ=-.45,K=[1.42,-.62],B=[-.55,-.98],LX=-2.05,HB=1.5,F0=6.0,FD=2.6,N=6,t0=i=>.5+i*HB+(i>3?FD:0),E1=t0(N)+.2,
+ {const PX=.15,PZ=-.45,K=[1.42,-.62],B=[-.68,-1.0],LX=-2.05,HB=1.5,F0=6.0,FD=2.6,N=6,t0=i=>.5+i*HB+(i>3?FD:0),E1=t0(N)+.2,
    teile={pfosten:(b,C)=>{b.cylC(.085,.09,1.5,C.wd,0,.75,0,0,0,0,10,H2);b.cone(.09,.07,C.wd,0,1.5,0,10,H);b.g(new THREE.TorusGeometry(.09,.012,6,16),C.dk,0,1.38,0,PI/2,0,0,1,1,1,1.3);for(const y of[.72,1.18])b.boxC(.06,.13,.05,C.wd2,0,y,-.09,0,0,0,[.8,.72,.64],.01)},
     stange:(b,C)=>{b.cylC(.055,.062,2.42,C.wd,0,0,0,0,0,PI/2,9,H);for(const x of[-.6,.2,.8])b.cylC(.025,.02,.05,C.wd2,x,.05,.02,0,0,.3,6,[.9,.8,.7])},
     schlegel:(b,C)=>{b.cylC(.027,.032,.98,C.wd,0,-.42,0,0,0,0,8,H);b.cylC(.135,.135,.36,C.wd,0,-.95,0,PI/2,0,0,14,[1.08,.88,.64]);for(const z of[-.14,.14])b.g(new THREE.TorusGeometry(.137,.013,6,20),C.dk,0,-.95,z,0,0,0,1,1,1,1.3)}};
@@ -11474,15 +11474,16 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  function takt(X,rolle,dt,MT){const nr=X.eigen?1:0,q=SS[nr];if(!q)return;S=q;S.nah=MT.nah;const r=rolle==='bb'?1:0,H=X.H,m=H.m;S.X[r]=X;S.hier[r]=2;if(S.ruht)S.ruht=0;
   if(r===0){S.an=1;S.dt=dt;S.zwei=S.hier[1]>0;if(S.hier[1]>0)S.hier[1]--;
    // ein neuer kommt dazu oder einer geht: am Anfang der Runde beginnen
-   if(S.war2!==undefined&&S.war2!==S.zwei)neu(S);S.war2=S.zwei;S.t0=S.t;S.t+=dt;const T=S.zwei?S.Q.T:(S.Q.T1||S.Q.T);if(S.t>=T){S.t-=T;S.t0=S.t-dt;S.runde++;if(S.Q.neu)S.Q.neu(S)}}
+   if(S.war2!==undefined&&S.war2!==S.zwei){neu(S);/* erst gehen beide in Ruhe auf ihre Plätze, dann läuft die Uhr wieder */S.nah0=S.nah1=0;S.wechsel=1;S.sam=0;S.los=S.zwei?0:1.3}S.war2=S.zwei;if(S.wechsel){S.sam+=dt;if(S.nah0&&(!S.zwei||S.nah1)||S.sam>8)S.wechsel=0}S.t0=S.t;if(!S.wechsel)S.t+=dt;const T=S.zwei?S.Q.T:(S.Q.T1||S.Q.T);if(S.t>=T){S.t-=T;S.t0=S.t-dt;S.runde++;if(S.Q.neu)S.Q.neu(S)}}
   const P=S.A[r];rechne();
-  const x=S.x+P.x,z=S.z+P.z,d=Math.hypot(x-m.x,z-m.z);m.moving=false;const v=d/Math.max(.001,dt);
-  if(d>.5&&!S['nah'+r]){/* noch nicht am Platz: das letzte Stück gehen */const k=Math.min(1,dt*1.7/d);m.tyaw=Math.atan2(x-m.x,z-m.z);m.x+=(x-m.x)*k;m.z+=(z-m.z)*k;m.v=1.6}else{S['nah'+r]=1;const e=d>.06&&!P.gehn?Math.min(1,dt*9):1;m.x+=(x-m.x)*e;m.z+=(z-m.z)*e;m.v=P.gehn&&v<4?v:MT.damp(m.v,0,14,dt);m.tyaw=P.yaw}
-  MT.setProps(H,null);H.act='bauspiel';H.sp=P;H.hoehe=P.y;H.lookAt=P.blick||0;H.lookP=0;H.lookT=.5}
+  const x=S.x+P.x,z=S.z+P.z,d=Math.hypot(x-m.x,z-m.z);m.moving=false;const v=d/Math.max(.001,dt),O=S.X[1-r];let geht=0;
+  if(S.wechsel&&!S['nah'+r]&&(r===0&&S.los>0||r===1&&!S.nah0&&O&&O.H&&Math.hypot(O.H.m.x-x,O.H.m.z-z)<1.2)){/* einen Augenblick stehen: Benno geht gerade los, oder Kalle macht erst den Platz frei */if(r===0)S.los-=dt;geht=1;m.v=MT.damp(m.v,0,12,dt)}
+  else if(d>(S.wechsel?.07:.5)&&!S['nah'+r]){geht=1;/* noch nicht am Platz: das letzte Stück gehen */const k=Math.min(1,dt*1.7/d);m.tyaw=Math.atan2(x-m.x,z-m.z);m.x+=(x-m.x)*k;m.z+=(z-m.z)*k;m.v=1.6}else{S['nah'+r]=1;const e=d>.06&&!P.gehn?Math.min(1,dt*9):1;m.x+=(x-m.x)*e;m.z+=(z-m.z)*e;m.v=P.gehn&&v<4?v:MT.damp(m.v,0,14,dt);m.tyaw=P.yaw}
+  S['geht'+r]=geht;MT.setProps(H,null);H.act='bauspiel';H.sp=geht&&S.wechsel?leer():P;H.hoehe=geht?0:P.y;H.lookAt=P.blick||0;H.lookP=0;H.lookT=.5}
  // Die Szene für diesen Augenblick ausrechnen: Haltung und Hände für beide
  function rechne(){if(S.bild===S.t&&S.fertig)return;S.bild=S.t;S.fertig=1;for(const P of S.A){const n=leer();for(const k in n)P[k]=n[k]}
   // Die Sachen stellt erst zeig() hin, darum hier ohne
-  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0;if(wx().nass)for(let r=0;r<2;r++){const u=(S.t+r*5.3)%10.6,k=berg(0,.18,.65,.95,u);if(k>0)S.A[r].ny+=.3*sin(u*24)*k}for(let r=0;r<2;r++)weich(S.A[r],S.W[r]||(S.W[r]={}),S.dt||0)}
+  E.dt=S.dt||0;S.stumm=1;spiele(STUMM);S.stumm=0;S.hd=S.A.map(P=>[P.L,P.R]);if(wx().nass)for(let r=0;r<2;r++){const u=(S.t+r*5.3)%10.6,k=berg(0,.18,.65,.95,u);if(k>0)S.A[r].ny+=.3*sin(u*24)*k}for(let r=0;r<2;r++)weich(S.A[r],S.W[r]||(S.W[r]={}),S.dt||0)}
  /* Nichts darf springen: Wechselt eine Haltung, eine Drehung oder ein Handgriff in einem einzigen Bild, holt die Figur das in etwa einer Viertelsekunde weich nach. Schnelle, gewollte Bewegungen (Hammerschlag, Hüpfen) bleiben unter der Schwelle und ganz scharf */
  const WS={tp:.3,ty:.3,tr:.25,np:.3,ny:.32,nr:.25,hy:.09,ll:.5,lr:.5,kl:.6,kr:.6,la:.3,ra:.3,y:.16},rund=v=>v-PI*2*Math.round(v/(PI*2));
  function weich(P,W,dt){const f=Math.max(1,dt/.034),z=Math.exp(-dt*10),neu=!W.v;const v=W.v||(W.v={}),o=W.o||(W.o={});
@@ -11497,7 +11498,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Der Kopf ist groß: Keine Hand greift hinein, sie bleibt immer außen dran
  const draussen=(h,c,P)=>{let x=h[0]-c[0],y=h[1]-c[1],z=h[2]-c[2],d=Math.hypot(x,y,z);const R=.63;if(d>=R)return h;x+=sin(P.yaw)*.12;z+=cos(P.yaw)*.12;d=Math.hypot(x,y,z)||1;return[c[0]+x/d*R,c[1]+y/d*R,c[2]+z/d*R]};
  function nach(X,rolle,dt){const q=SS[X.eigen?1:0];if(!q)return;S=q;const k=kit();if(!k)return;const H=X.H,P=S.A[rolle==='bb'?1:0];
-  if(P.L||P.R){H.grp.updateMatrixWorld(true);const c=kopf(X,0,0,0);for(const s of[1,-1]){const h=s>0?P.R:P.L;if(h&&h[3]>.01){const q=draussen(h,c,P);k.greif(H,s,S.x+q[0],q[1],S.z+q[2],h[3])}}}else H.grp.updateMatrixWorld(true)}
+  if((P.L||P.R)&&!(S.wechsel&&S[rolle==='bb'?'geht1':'geht0'])){H.grp.updateMatrixWorld(true);const c=kopf(X,0,0,0);for(const s of[1,-1]){const h=s>0?P.R:P.L;if(h&&h[3]>.01){const q=draussen(h,c,P);k.greif(H,s,S.x+q[0],q[1],S.z+q[2],h[3])}}}else H.grp.updateMatrixWorld(true)}
  /* Sie arbeiten bei jedem Wetter: im Winter mit dickem Schal und Atemwölkchen, im Regen tropft es von der Hutkrempe */
  const WX={t:-9,w:'',win:false,nass:false},wx=()=>{const n=CORE.now();if(Math.abs(n-WX.t)>900){WX.t=n;const t=CORE.time();WX.win=t.season==='winter';WX.w=CORE.weather(t.dayIndex,t.h);WX.nass=!WX.win&&/regen|gewitter/.test(WX.w)}return WX};
  function wetter(lebt){const w=wx();if(!w.win&&!w.nass)return;for(let r=0;r<(S.zwei?2:1);r++){const X=S.X[r];if(!X||!X.H||!X.H.B)continue;const P=S.A[r],yaw=X.H.m.yaw??P.yaw;
@@ -11509,7 +11510,7 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
    if(CORE.time().h>=18.5||CORE.time().h<6.5){const L=S.Q.lampe||[S.Q.feld[1]-.25,S.Q.feld[3]-.25];K.stell('wlampe',30+S.nr,S.x+L[0],0,S.z+L[1],.3,0,0,S.auf).castShadow=true;if(S.auf)WORLD.bauLicht(S.nr,S.x+L[0]*.8,.75,S.z+L[1]*.8+.15);else WORLD.bauLicht(S.nr)}else{K.weg_('wlampe',30+S.nr,31+S.nr);WORLD.bauLicht(S.nr)}
    S.huhnDa=S.huhn;for(const n of S.war)if(!S.zeigt.has(n)){const j=n.lastIndexOf('|');K.weg_('bs_'+n.slice(0,j),+n.slice(j+1),+n.slice(j+1)+1)}}zaehlHuhn()}
  // Angetippt: ein kurzer Satz, passend zu dem, was sie gerade bauen
- const tipp=i=>{const q=SS[0]||SS[1];if(!q)return null;const L=q.Q.satz&&q.Q.satz[i];if(!L)return null;const n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*L.length)-1)+1)%L.length;return GAME.nachbarSagt(i?'geselle':'zimmerer',L[n])};
+ const tipp=i=>{const q=i?SS[1]||SS[0]:SS[0]||SS[1];if(!q)return null;/* wer allein arbeitet, ruft nicht nach dem anderen */const A=q.Q.satz&&q.Q.satz[i];if(!A)return null;const B=q.zwei?A:A.filter(z=>!/Benno|Kalle|entscheid dich/.test(z)),L=B.length?B:A,n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*L.length)-1)+1)%L.length;return GAME.nachbarSagt(i?'geselle':'zimmerer',L[n])};
  return{an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,verbaut,mitten,allein,ruhe,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();
 
 /* ==== src/chars.js ==== */
@@ -12992,7 +12993,7 @@ function updZimmer(dt){updFeuer(dt);if((HZ_M.fest||[]).length&&!GAME.objects().s
   H.act=null;
   if(X.mode==='flucht'){H.act=null;H.lookAt=null;if(moverStep(m,dt)||!m.moving||X.t>7){X.mode='winken';X.t=1.62;m.moving=false;m.vmax=X.v0||1.7;X.v0=0}}
   else if(X.mode==='gast'){H.act=null;H.lookAt=null;if(zlSchritt(X,dt)||!m.moving){if(X.um===1&&X.zu){/* um die Redenden herum statt hindurch (Jarvis, 28.12.2026: Benno lief am Brunnen durch die Spielfigur) */X.um=2;m.moving=false;moverGo(m,X.zu[0],X.zu[1],false);continue}m.tyaw=zugewandt(m,AV.H.m.x,AV.H.m.z);H.lookAt=0;if(GS.wer===(X===ZL.L[0]?'zimmerer':'geselle'))H.act='plaudern'}}
-  else if(X.mode==='kommt'){H.lookAt=null;const an=zlSchritt(X,dt)||!m.moving,px=Z?X.P.x:X.hin[0],pz=Z?X.P.z:X.hin[1];if(an&&!X.rest&&Math.hypot(m.x-px,m.z-pz)>.08){X.rest=1;moverLine(m,px,pz)}else if(an||X.t>(X.eigen||X.tp?30:14)){X.rest=0;m.moving=false;m.vmax=1.7;m.x=px;m.z=pz;X.mode='arbeit';X.t=-.15;if(Z)setProps(H,['mallet']);else{X.schritt=0;X.st=0}}}
+  else if(X.mode==='kommt'){H.lookAt=null;const an=zlSchritt(X,dt)||!m.moving,px=Z?X.P.x:X.hin[0],pz=Z?X.P.z:X.hin[1];if(X.br==='bb'&&!X.eigen&&X.t>.8&&Math.hypot(m.x-px,m.z-pz)<2.4&&BAUSPIEL.da()){/* fast da: den Rest macht die Szene, damit er nicht auf der Stelle läuft, wenn Kalle dort noch steht */X.rest=0;m.moving=false;m.vmax=1.7;X.mode='arbeit';X.t=-.15}else if(an&&!X.rest&&Math.hypot(m.x-px,m.z-pz)>.08){X.rest=1;moverLine(m,px,pz)}else if(an||X.t>(X.eigen||X.tp?30:14)){X.rest=0;m.moving=false;m.vmax=1.7;m.x=px;m.z=pz;X.mode='arbeit';X.t=-.15;if(Z)setProps(H,['mallet']);else{X.schritt=0;X.st=0}}}
   else if(X.mode==='winken'){if(X.t>.25&&X.t<1.6)H.act='reden';m.v=damp(m.v,0,12,dt);if(X.t>(X.rein?2.05:1.75)){X.um=0;if(X.rein||!zlHeim(X)){X.rein=0;X.da=0;H.grp.visible=false;continue}}}
   // nach dem Winken zu Fuß nach Hause, weg sind sie erst außerhalb des Bildes
   else if(X.mode==='heim'){H.act=null;H.lookAt=null;const an=zlSchritt(X,dt)||!m.moving;if(!imBild(m.x,m.z,110)){X.da=0;X.nm=0;X.um=0;m.moving=false;m.vmax=X.v0||1.7;X.v0=0;H.grp.visible=false;continue}if(an&&X.um===1){X.um=2;if(zlHeim(X))continue}if((an||X.t>40)&&(X.nm=(X.nm||0)+1)<2&&zlHeim(X))continue;if(an||X.t>40){m.vmax=X.v0||1.7;X.v0=0;X.nm=0;X.rein=1;X.mode='winken';X.t=1.68}}
