@@ -241,7 +241,7 @@ const UI=(()=>{
    return`<button type="button" class="flag ${x.claimed?'claimed':''}" data-i="${i}" aria-label="Tagesaufgabe: ${esc(x.label)}${claim?' – Belohnung abholen':done?' – erledigt':''}"><span class="fo"></span><span class="fi">${icon(x.icon||'flagge')}</span>${claim?'<b class="fnew">!</b>':done?`<span class="fchk">${ic('i-haken')}</span>`:''}</button>`}).join('')}
  // Warteschlange
  const RING='<svg class="ring" viewBox="0 0 52 52"><circle class="rb" cx="26" cy="26" r="23"/><circle class="rf" cx="26" cy="26" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg>';
- function objIcon(id){if(isNpc(id))return id;if(TB[id])return TB[id][1];const o=OBJ(id);if(!o)return'kiste';if(o.type==='feld')return o.crop||'weizen';return(DATA.icons&&DATA.icons[o.type])||shopSym(o.key,o.type,o.crop)}
+ function objIcon(id){if(isNpc(id))return id;if(TB[id])return TB[id][1];const o=OBJ(id);if(!o)return'kiste';if(o.type==='feld')return o.crop||'weizen';return WINTERW.symbol(o.type)||(DATA.icons&&DATA.icons[o.type])||shopSym(o.key,o.type,o.crop)}
  function jobIcon(j){if(isNpc(j.id)&&j.action!=='schenken')return j.id;if(j.action==='schenken'&&j.item)return j.item;const k=j.icon;return k&&k!=='feld'?k:objIcon(j.id)}
  function renderQueue(){const q0=GAME.queue||[],box=$('queue');if(!box)return;
   // Bastian, 27.12.2026: „Die Warteschlange wird ausserdem nicht angezeigt“: Unkraut, Steine und Holz (RW) stehen jetzt mit in der Reihe

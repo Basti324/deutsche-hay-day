@@ -18,7 +18,7 @@ const GAME=(()=>{
  const emit=(e,d)=>CORE.emit(e,d);
  const toast=t=>emit('toast',{text:t});
  const O=id=>OBJ[id];
- const TY=o=>DATA.types[o.type]||{kind:'info',name:o.type};
+ const TY=o=>{const T=DATA.types[o.type];return T?T.winter&&CORE.time().season==='winter'?T.winter:T:{kind:'info',name:o.type}};   // Winterfassung einer Sammelstelle: winterwald.js
  const I=k=>DATA.items[k]||{name:k,one:k,many:k,price:[1,2],xp:1};
  const nm=(k,n)=>n===1?I(k).one:I(k).many;
  const qty=(k,n)=>n+' '+nm(k,n);
@@ -42,7 +42,7 @@ const GAME=(()=>{
   if(typeof n.home==='string'&&!n.home.startsWith('tuer_')&&LAYOUT.spots['tuer_'+id])n.home='tuer_'+id;
   return npcC[key]=n}
  const locked=o=>(o.lv||1)>S.lv;
- const title=o=>o.type==='feld'&&o.crop?DATA.crops[o.crop].title:(o.name||TY(o).name);
+ const title=o=>o.type==='feld'&&o.crop?DATA.crops[o.crop].title:TY(o).w?TY(o).name:(o.name||TY(o).name);
  const have=k=>S.inv[k]||0;
  const fmt=s=>CORE.fmt(s),rest_=s=>CORE.rest(s);
  const r1=v=>Math.round(v*10)/10;
@@ -208,7 +208,7 @@ const GAME=(()=>{
  // Probe-Spielstand von vor dem 24.12.2026: Was die alten Szenen schon erzählt haben, erzählt die neue Geschichte nicht noch einmal
  function storyNeu(){const T=S.story;if(T.neu===4)return;T.neu=4;for(const sc of STORY.scenes)if(sc.statt&&T.seen[sc.statt]&&!T.seen[sc.id])T.seen[sc.id]=T.seen[sc.statt];if(T.task){const sc=STORY.scenes.find(s=>s.id===T.task.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(!ta)T.task=null;else if(ta.text!==T.task.text)T.task={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}
  async function init(d,mode){
-  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='einfuehrung';G.nurTag=mode==='einfuehrung';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}else if(ADMIN){BACKSTUFEN(DATA);OBSTE.daten(DATA);PORREE.daten(DATA)};MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SAMMEL.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA);HOFK.daten(DATA)}if(!ADMIN&&mode!=='zahm')SANFT(DATA);SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);if(ADMIN||PB)REIHE(DATA);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});if(ADMIN||PB)HOFK.spiel({S:()=>S,srcOk:k=>zutatOk(k),ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')}});HEINZ.spiel({S:()=>S,objs:()=>OBJS,prog,missing,free,welk:o=>!!(S.obj[o.id]&&S.obj[o.id].welk),hunger:o=>!!(FUTTER.SORTE[o.type]&&(G.view(o.id)||{}).hungrig),name:o=>typeof o==='string'?I(o).name:title(o),wer:id=>(NPC(id)||{name:'dem Dorf'}).name,
+  shopInit();ADMIN=mode==='admin';G.admin=ADMIN;PB=G.probe=mode==='probe'||mode==='einfuehrung';G.nurTag=mode==='einfuehrung';ZAHLEN(DATA);if(PB){PROBE(DATA);PROBE_STORY(STORY)}else if(ADMIN){BACKSTUFEN(DATA);OBSTE.daten(DATA);PORREE.daten(DATA);WINTERW.daten(DATA)};MAIS(DATA);FUTTER.daten(DATA);AUSBAU(DATA);if(ADMIN||PB){DEKO.daten(DATA);SCHNEEMANN.daten(DATA);SAMMEL.daten(DATA);SCHILD.daten(DATA);FISCHEREI.daten(DATA);TEICH.daten(DATA);RAST.daten(DATA);REZEPT.daten(DATA);MUEHLE.daten(DATA);HOFK.daten(DATA)}if(!ADMIN&&mode!=='zahm')SANFT(DATA);SORTEN.daten(DATA,ADMIN||PB?SORTEN.NEU:['kuerbis']);if(ADMIN||PB)REIHE(DATA);shopInit();FISCHEREI.spiel({S:()=>S,locked,have,missing,list,toast,count,float,addXp,meiXp,meiNeu,dirty:markDirty,dialog:d=>emit('dialog',d),taler(n){S.coins+=n;emit('coins')},gems(n){gems();S.gems+=n;emit('gems')}});MUEHLE.spiel({S:()=>S,ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')},dirty:markDirty,neu(){refreshAll(false)},dialog:d=>emit('dialog',d)});if(ADMIN||PB)HOFK.spiel({S:()=>S,srcOk:k=>zutatOk(k),ovenState,ofenRest,mul:o=>TY(o).mul[S.obj[o.id].stars-1]*meiZ(o),have,missing,list,fmt,free,count,float,addXp,meiXp,meiNeu,give(x){give(x);emit('inv')}});HEINZ.spiel({S:()=>S,objs:()=>OBJS,prog,missing,free,welk:o=>!!(S.obj[o.id]&&S.obj[o.id].welk),hunger:o=>!!(FUTTER.SORTE[o.type]&&(G.view(o.id)||{}).hungrig),name:o=>typeof o==='string'?I(o).name:title(o),wer:id=>(NPC(id)||{name:'dem Dorf'}).name,
    kann:o=>{const R=REP(o);return!!R&&!locked(o)&&S.lv>=(R.lv||1)&&S.coins>=(R.taler||0)&&!missing(R.items||{})},ausbau:()=>OBJS.find(o=>{const u=upInfo(o);return u&&!u.busy&&u.can}),xp:()=>S.xp/xpNeed(S.lv),
    ruhig:()=>!sOpen&&!G.warten&&!G.queue.length&&WORLD.area==='hof'&&(typeof UI==='undefined'||!UI.filmFrei||UI.filmFrei()),frei:()=>!DG&&!(AB&&AB.id==='heinz'),tut_:()=>AB&&AB.id==='heinz'?'kiste':DG&&DG.komm?'kommt':'',raw:(x,z)=>typeof CHARS!=='undefined'&&CHARS._raw?CHARS._raw('hof',x,z)||0:0,
    hin(text,o,label){// vor das Gebäude oder daneben, wo wirklich Platz ist
@@ -229,7 +229,7 @@ const GAME=(()=>{
    if(a.ripe)p.push(a.ripe===1?'ein Feld ist reif':a.ripe+' Felder sind reif');
    // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
    const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen','muehle'].includes(T.kind))continue;
-    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:(o.name||T.name),icon:m.item||(c&&c.item)||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
+    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
    pend.push(['welcome',{away:away/1000,rows:rows.slice(0,8),more:Math.max(0,rows.length-8),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
   if(typeof addEventListener==='function'){addEventListener('pagehide',save);
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
@@ -1322,7 +1322,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(S.orders.some(r=>r&&r.from&&!missing(r.items)))L.push('Am Auftragsbrett hängt ein Zettel, den du gleich erfüllen kannst.');
   if(L.length)return L[0];
   if(F.some(o=>!o.crop))L.push('Ein Feld ist leer. Säe Weizen nach, dann hast du bald wieder welchen.');
-  if(ar==='wald'){L.push('Holz, Pilze und Brombeeren wachsen hier immer wieder nach.');return L[L.length-1]}
+  if(ar==='wald'){L.push(WINTERW.an()?'Im Winter findest du hier Tannenzapfen und Tannengrün. Pilze und Brombeeren machen Pause.':'Holz, Pilze und Brombeeren wachsen hier immer wieder nach.');return L[L.length-1]}
   if(S.lv>1&&!da('huehner'))L.push(S.coins<(SHOP.huehner||{price:60}).price?'Im Shop gibt es jetzt den Hühnerhof. Dafür brauchst du noch ein paar Taler.':'Im Shop gibt es jetzt den Hühnerhof. Deine Taler reichen schon.');
   if(S.orders.some(r=>r&&r.from&&r.items.brombeeren&&have('brombeeren')<r.items.brombeeren))L.push('Heinz wünscht sich Brombeeren. Die wachsen im Geisterholz.');
   if(F.length<2&&S.coins>=(SHOP.feld||{price:35}).price)L.push('Im Shop gibt es ein zweites Feld. Dann erntest du doppelt so viel.');
@@ -1651,7 +1651,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
  function tiereKarte(c,o){const vi=viehItem(o.type),cnt=tierN(o),pl=tierPl(o);if(!vi)return;const e=viehEntry(vi);c.tiere={n:cnt,max:pl,label:TY(o).animal,key:vi.key,name:vi.name,price:e.price,can:cnt<pl&&S.coins>=e.price&&S.lv>=vi.lv,why:cnt>=pl?(S.obj[o.id].stars<maxSt(o)?o.type==='ententeich'?'Alle Plätze belegt – bau das Entenhaus aus':'Alle Plätze belegt – bau den Stall aus':'Alle Plätze belegt'):S.lv<vi.lv?'Ab Level '+vi.lv:S.coins<e.price?`Dir fehlen ${e.price-S.coins} Taler`:null}}
  function card(id){if(!S)return null;if(isNpc(id))return npcCard(id.slice(4));const o0=O(id);if(!o0)return null;const o=id===HUETTE_&&o0.state!=='ok'?O(id='angel'):o0;
   const T=TY(o),s=S.obj[id],t=now(),L=locked(o),okS=o.state==='ok',star=!!T.up&&okS;
-  const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?maxSt(o):0,status:'',
+  const c={id,key:o.key,type:o.type,title:title(o),icon:o.type==='feld'?o.crop:T.w&&T.item||DATA.icons[o.type]||o.type,sub:'',stars:star?s.stars:0,maxStars:star?maxSt(o):0,status:'',
    need:{energy:0,items:{}},get:{},actions:[],upgrade:null,repair:null,state:o.state,movable:o.movable,locked:L,lv:o.lv||1,progress:null,left:null,energy:S.energy,
    queued:G.queue.some(j=>j.id===id)};
   const qd=c.queued;
@@ -1695,7 +1695,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else{const r=DATA.recipes[s.rec],tot=r.time*1000*T.mul[s.stars-1]*meiZ(o);if(st==='fertig')c.status=r.ready;else{c.status=r.busy+' – noch '+rest_(ofenRest(o,t)/1000);c.left=Math.ceil(ofenRest(o,t)/1000);c.progress=1-ofenRest(o,t)/tot}}
     break}
    case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
-   case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Lindenbrook':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – Pilze, Holz und Brombeeren.':o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Lindenbrook.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
+   case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Lindenbrook':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – '+(WINTERW.an()?'Holz, Tannengrün und Tannenzapfen.':'Pilze, Holz und Brombeeren.'):o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Lindenbrook.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
    case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Im Bearbeiten-Modus kannst du es verschieben.';break;
    default:
     c.sub=T.sub||'';

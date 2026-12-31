@@ -222,7 +222,7 @@ const shell=(pr,y0,y1,d)=>pr.filter(p=>p[0]>0&&p[1]>=y0&&p[1]<=y1).map(p=>[p[0]+
    Kopf ~45 % der Höhe (Figur ≈ 1,8 m). Gesicht: vordere Kopfhälfte mit planarer Atlas-Projektion, Lider als eigener Knochen (Blinzeln). */
 const HIP=.46,SHY=.86,NECK=.97,HR=.4,HSX=1.04,HSY=.97,EYE_Y=-.04;
 // Sammelkorb, der sich sichtbar füllt (vorerst nur im Testhof): je Ernte ein eigener Inhalt
-const KORBART=['pilz','beere','apfel','kirsche','nuss','saat','traube',...OBSTE.KORB.map(k=>'ob_'+k)];
+const KORBART=['pilz','beere','apfel','kirsche','nuss','saat','traube','zapfen','tanne',...OBSTE.KORB.map(k=>'ob_'+k)];
 function personBones(L,props){const shX=L.shX||.29,hy=NECK+HR*.93,hx=shX,hY=SHY-.37;
  const D=[['root',null,0,0,0],['hips','root',0,HIP,0],['torso','hips',0,HIP+.04,0],['head','torso',0,NECK,0],['lids','head',0,hy+EYE_Y*HR*HSY,0],
   ['armL','torso',shX,SHY,0],['armR','torso',-shX,SHY,0],['legL','hips',.1,HIP,0],['legR','hips',-.1,HIP,0]];
@@ -307,9 +307,11 @@ const FLL=1.08;
 function propParts(P,bi,shX){const hx=shX,hY=SHY-.37;
  if(bi.basket!==undefined)basketParts(P,bi.basket,hx,hY,0);
  if(bi.korb!==undefined){basketParts(P,bi.korb,hx,hY,0,1.2,1);const yo=hY-.158;
-  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']],traube:[.036,34,['#4a2478','#5c3192','#3a1a60']],ob_birne:[.076,7,['#e6c22e','#dcb62a','#e08a3c']],ob_zwetschge:[.052,14,['#3f3290','#51419f','#33287a']],ob_walnuss:[.055,13,['#b07a42','#9a6836','#c08a50']],ob_holunder:[.03,34,['#2a1636','#3b2150','#7a3350']],ob_johannis:[.032,34,['#d0141f','#b80f1a','#e8323a']],ob_stachel:[.05,15,['#b4cc50','#a3bd44','#b8485a']],ob_hagebutte:[.044,18,['#e0301a','#c92a18','#ea5a28']]};
+  const L={pilz:[.075,7,['#8a5230','#9c5f34','#d9a04a','#7d4a2c']],beere:[.034,24,['#2c1738','#3b1d49','#241230']],apfel:[.074,7,['#d5402f','#c93a2a','#de7a34']],kirsche:[.042,17,['#b3152a','#c81f35','#9c1024']],nuss:[.044,16,['#a8713f','#94602f','#b98350']],saat:[.017,60,['#e8c470','#d9ad55','#f0d68e']],traube:[.036,34,['#4a2478','#5c3192','#3a1a60']],zapfen:[.05,11,['#8a5230','#a3683c','#744326']],tanne:[.05,16,['#2c5a34','#3a7042','#234a2b']],ob_birne:[.076,7,['#e6c22e','#dcb62a','#e08a3c']],ob_zwetschge:[.052,14,['#3f3290','#51419f','#33287a']],ob_walnuss:[.055,13,['#b07a42','#9a6836','#c08a50']],ob_holunder:[.03,34,['#2a1636','#3b2150','#7a3350']],ob_johannis:[.032,34,['#d0141f','#b80f1a','#e8323a']],ob_stachel:[.05,15,['#b4cc50','#a3bd44','#b8485a']],ob_hagebutte:[.044,18,['#e0301a','#c92a18','#ea5a28']]};
   for(const k of KORBART){const[r,n,F]=L[k],b=bi['in_'+k];if(k==='saat')P.add(SPH(.17,hx,yo-.012,0,1,.16,1,14,6),'#d4a850',b);for(let i=0;i<n;i++){const oben=i>=n*.72,u=oben?.35:Math.sqrt((i+.5)/(n*.72)),q=(.165-r*.7)*u,a=i*2.4,X=hx+Math.cos(a)*q,Zz=Math.sin(a)*q,Y=yo+(oben?r*1.15:r*.25);
    if(k==='pilz'){P.add(SPH(r,X,Y+.02,Zz,1,.62,1,10,7),F[i%4],b);P.add(CYL(r*.32,r*.4,r*.9,X+Math.cos(a)*r*.2,Y-.012,Zz+Math.sin(a)*r*.2,.5*Math.sin(a),0,-.5*Math.cos(a),7),'#f0e2c8',b)}
+   else if(k==='zapfen'){for(let j=0;j<5;j++)P.add(SPH(r*(1-.17*Math.abs(j-1.6)),X+Math.cos(a*1.7)*(j-2)*r*.62,Y+.01,Zz+Math.sin(a*1.7)*(j-2)*r*.62,1,.95,1,8,6),F[(i+j)%3],b)}
+   else if(k==='tanne'){const w=a*1.3,L=.17;P.add(CYL(.008,.011,L*1.5,X,Y+.05,Zz,.95*Math.sin(w),0,-.95*Math.cos(w),4),'#7a5130',b);for(let j=0;j<4;j++)for(const s of[-1,1])P.add(CYL(.004,.024,.1,X+Math.cos(w)*(j-1)*.04+s*Math.sin(w)*.03,Y+.045+j*.03,Zz+Math.sin(w)*(j-1)*.04-s*Math.cos(w)*.03,.9*Math.sin(w)-s*.7*Math.cos(w),0,-.9*Math.cos(w)-s*.7*Math.sin(w),4),F[(i+j)%3],b)}
    else{P.add(SPH(r,X,Y,Zz,1,k==='nuss'?1.1:1,1,8,6),F[i%3],b);if(k==='apfel')P.add(CYL(.006,.008,.04,X,Y+r,Zz,.3,0,.2,4),'#5a3a22',b);if(k==='nuss')P.add(SPH(r*.9,X,Y-r*.35,Zz,1.05,.6,1.05,7,5),'#8fae52',b)}}}}
  // Mistgabel: drei Zinken. Wie sie gehalten wird, rechnet gabelHalten aus: im Stehen aufrecht auf dem Boden, beim Gehen über der Schulter
  if(bi.axe!==undefined){const b=bi.axe;P.add(CYL(.026,.03,.68,-hx,hY-.26,0),'#9a6a3a',b);P.add(BOX(.07,.16,.2,-hx,hY-.56,.08,0,0,0,.02),'#8d959c',b);P.add(BOX(.074,.16,.04,-hx,hY-.56,.19),'#dfe3e6',b)}

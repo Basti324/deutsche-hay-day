@@ -185,7 +185,7 @@ const FORST=(()=>{
  const seite=o=>{const s=o.stand||[o.x,o.z+2];return s[0]<o.x?1:-1};
  // Fester Teil der Sammelstellen (je Jahreszeit)
  function pilzStelle(o){const P=PLAETZE[o.id]=[],nr=+o.id.slice(4)||1;for(let i=0;i<NP;i++){const a=i*TAU/NP+nr+.35*Math.sin(i*5),q=.5+.24*(i%2)+.08*Math.sin(i*3+nr);P.push([o.x+Math.cos(a)*q*1.12,o.z+Math.sin(a)*q*.95,.98+.34*zufall(i,nr),a*2.3])}
-  K.jahr(D,b=>{const w=K.SEA==='winter';stumpf(b,o.x+.02,o.z-.12,.23,.3,nr);for(let i=0;i<6;i++){const a=i*1.05+nr;moos(b,o.x+Math.cos(a)*.62,.015,o.z+Math.sin(a)*.5,.36,i+nr)}streu(b,o.x,o.z+.1,1.35,w?10:22,nr*7);if(!w)schwaemmchen(b,o.x+.24,.02,o.z-.36,5,.13,nr);
+  K.jahr(D,b=>{const w=K.SEA==='winter';stumpf(b,o.x+.02,o.z-.12,.23,.3,nr);for(let i=0;i<6;i++){const a=i*1.05+nr;moos(b,o.x+Math.cos(a)*.62,.015,o.z+Math.sin(a)*.5,.36,i+nr)}if(w&&DATA.items.zapfen)WINTERW.stumpfDeko(K,b,o.x,o.z,nr);streu(b,o.x,o.z+.1,1.35,w?10:22,nr*7);if(!w)schwaemmchen(b,o.x+.24,.02,o.z-.36,5,.13,nr);
    const f=K.tuff('farn',nr);for(const[u,v,s]of[[-.95,-.75,1.05],[.9,-.85,.9]])setz(b,f,o.x+u,o.z+v,u+nr,s);f.dispose();zapfen(b,o.x+1.05,o.z+.5,1);zapfen(b,o.x-1.1,o.z+.25,2.4)});
   K.erdeWeich(D,o.x,o.z,2,.7);K.blockC(D,o.x,o.z,.75)}
 /* Holzplatz (Bastian, 29.12.2026: „So richtig gut sehen die Holzstellen auch immernoch nicht aus, das kannst du besser“; am selben Tag abgenommen, seitdem in allen Versionen):
@@ -281,12 +281,12 @@ const FORST=(()=>{
  // Teile, die sich ändern, als Instanzen
  function buildDyn(){const M=K.W.mats,mk=(n,f,cap,m=M.world)=>{const b=new K.Bd();f(b);const d=K.dyn(n,K.mitAG(b.geo()),m,cap,'wald');d.m.castShadow=true};
   mk('wpS',b=>steinpilz(b,0,0,1.12,1),8);mk('wpP',b=>{pfifferling(b,0,0,1.2,1);pfifferling(b,.17,.09,.85,3);pfifferling(b,-.1,.17,.7,5)},8);mk('wpM',b=>steinpilz(b,0,0,1.1,2,PF.ma,.72),8);mk('wpR',b=>parasol(b,0,0,1.15,1),8);mk('wpZ',b=>parasol(b,0,0,1.05,2,1),8);
-  mk('wRund',rundNeu,24);mk('wScheit',scheitNeu,120,M.base);mk('wKlotz',b=>stammHolz(b,KLH,X=>.42+.07*sst(.05,-KLH/2,X),5.7,[0,1],19).fertig(b),4,M.base);/* ohne Schnee: frisch gespalten */
+  if(DATA.items.zapfen)WINTERW.netze(K,mk,M);mk('wRund',rundNeu,24);mk('wScheit',scheitNeu,120,M.base);mk('wKlotz',b=>stammHolz(b,KLH,X=>.42+.07*sst(.05,-KLH/2,X),5.7,[0,1],19).fertig(b),4,M.base);/* ohne Schnee: frisch gespalten */
   mk('wAst',b=>{K.ast(b,[[-.95,.1,0],[-.2,.16,.1],[.9,.09,-.05]],.075,.035,C.wd2,RINDE,7);K.ast(b,[[.1,.15,.08],[.4,.24,.4],[.75,.2,.62]],.04,.015,C.wd2,RINDE,5);K.ast(b,[[-.35,.14,.05],[-.1,.26,-.3],[.15,.2,-.55]],.035,.012,C.wd2,RINDE,5)},16);
   const b=new K.Bd(false);for(let j=0;j<3;j++)for(let i=0;i<(j===1?6:4);i++){const a=i*TAU/(j===1?6:4)+j*.5,q=j===1?.05:.03;b.orb(.036,C.wh,Math.cos(a)*q,(j-1)*.043,Math.sin(a)*q,1,1,1,[.72,1.05,1.5][j],7);if(j>0)b.orb(.011,C.wh,Math.cos(a)*q*1.35,(j-1)*.043+.027,Math.sin(a)*q*1.35+.006,1,1,1,5,5)}K.dyn('wBeere',b.geo(),M.base,130,'wald',true)}
  // Korb der Figur in der Welt
  const KART={pilze:'pilz',beeren:'beere',apfel:'apfel',kirsche:'kirsche',hasel:'nuss',weinstock:'traube'};
- const kart=t=>KART[t]||(OBSTE.IST(t)?'ob_'+t:null),korbArt=()=>{for(const id in ARB){const A=ARB[id];if(kart(A.type)&&performance.now()-A.t0<A.sek*1000)return kart(A.type)}return null};
+ const kart=t=>WINTERW.an()&&(t==='pilze'||t==='beeren')?t==='pilze'?'zapfen':'tanne':KART[t]||(OBSTE.IST(t)?'ob_'+t:null),korbArt=()=>{for(const id in ARB){const A=ARB[id];if(kart(A.type)&&performance.now()-A.t0<A.sek*1000)return kart(A.type)}return null};
  function korb(){const o=CHARS.korbOrt&&CHARS.korbOrt();if(o)return[o[0],o[1]+.12,o[2]];const h=CHARS.haltung(),c=Math.cos(h.yaw),s=Math.sin(h.yaw);return[h.x+s*.62+c*.42,1.28,h.z+c*.62-s*.42]}
  // Dauer einer Sammelarbeit (null = nichts zum Sammeln)
  const sekunden=(o)=>o&&(SEK[o.type]||OBSTE.IST(o.type)&&OBSTE.ART[o.type].sek)||null;
@@ -302,6 +302,7 @@ const FORST=(()=>{
  const hauf=(x,z,i)=>{const p=HAUF[i];return[x+p[0],p[1],z+p[2],p[3],p[4]]};
  // Zeichnet den Stand einer Sammelstelle; true = erledigt, world.js zeichnet nichts eigenes
  function zeig(o,v){if(o.area!=='wald')return false;
+  if(K.SEA==='winter'&&WINTERW.an()&&(o.type==='pilze'||o.type==='beeren'))return WINTERW.zeig(o,v,lauf(o),{flug,erst,laut,staub:(...a)=>CHARS.staub(...a),stell:K.stell,fuell:(...a)=>CHARS.korbFuell(...a),wach:K.wach});
   if(o.type==='pilze'){if(v.locked)return true;const a=v.ready?1:cl(v.amount??0,0,1),P=PLAETZE[o.id],L=lauf(o),so=SORTE[o.id]||'wpS';
    let da=0;P.forEach((p,i)=>{let[x,z,s,ry]=p,y=0,n=so,w=cl((a*1.12-i/NP*.4)/.72,0,1),rx=0,rz=0,g=.3+.7*w,sy=1;if(w<.04&&!L)return;if(so==='wpR'&&(w<.55||i%3===1))n='wpZ';
     if(L){const[A,t]=L;g=1;const rang=(i*5+2)%NP,ts=(.13+.82*rang/NP)*A.sek+.1,u=t-ts;if(u>0){erst(A,i,()=>{laut('pop');CHARS.staub(x,z,.12,4,'erde',.35);CHARS.staub(x,z,.2,2,'laub',.4)});const f=flug(x,.05,z,u,.5,.55);if(!f){da++;return}x=f[0];y=f[1];z=f[2];g=f[3];rz=u*2.4;rx=u*1.2}else if(u>-.24){const q=1+u/.24;rz=Math.sin(u*62)*.16*q;y=.05*q;sy=1+.1*q}}
