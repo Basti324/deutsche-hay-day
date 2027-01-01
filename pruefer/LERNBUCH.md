@@ -15,6 +15,48 @@ Gelernt: …
 ```
 
 
+## Runde Nachtprüfung · Fassung (119) bis (121) · 1.1.2027
+Geprüft: ganzes Spiel im Testhof und in der Probe, Wahl von Level 10 bis zum Amt, alle neuen Ernten, Küche, Kelterei, Hofleben über viele Tage, Heinz’ Hof
+Meine Funde: 19, alle echt. Die schwersten: Knopf „Kandidieren“ ohne Wirkung (A) · Geschichte bleibt bei Level 10 stehen (A) · Leute stehen stundenlang ineinander (A) · Wahlfenster verrät den Sieger vorher (B) · Meldungen über Gesichtern (B)
+Nachprüfung der Reparaturen: 16 von 19 ganz weg, 2 halb. Dazu 4 neue Kleinigkeiten, die erst durch die Reparatur auffielen: Meldung über dem Wahlknopf, falsche Reihenfolge am Wahlabend, Hebel der Weinpumpe bewegt sich allein, „eingeplant“ bei jedem Rezept
+Nicht geprüft: Level 16 bis 30 von Hand, nur gerechnet
+Gelernt:
+- **Jeden Knopf einmal mit echter Maus drücken.** Der tote Knopf war in keinem Test und auf keinem Bild zu sehen, nur beim Drücken
+- **Nach jeder Reparatur den ganzen Ablauf noch einmal ansehen, nicht nur die Stelle.** Die Wahl war repariert, aber danach stimmte die Reihenfolge nicht
+- **Was sich von allein bewegt, sieht nach Geist aus.** Hebel, Kurbeln und Deckel brauchen eine Hand, sonst lieber ein Rad, das vom Motor läuft
+- **Arbeiten am Baum:** Kopf frei vom Laub, und die Hand oder das Werkzeug berührt wirklich die Frucht
+- **Zwei Leute bei einer Arbeit:** Abstand über die ganze Bauzeit messen, nicht nur am Anfang
+- **Fehlt etwas auf einem Bild, erst fragen, ob nur mein Foto zu früh war.** Gezeichnet wird in meiner Umgebung erst beim Foto, der große Baum bei Heinz fehlte deshalb auf dem ersten Bild, im Spiel nie
+
+### Voraussagen für den Bericht `2027-01-01-a` (vor Bastians Antwort geschrieben)
+| Punkt | Voraussage | Sicher |
+|---|---|---|
+| 1 Tee | A „gut so“ mit Wünschen, B „Gewächshaus“, nein | 60 % |
+| 2 Marmelade | schwankt zwischen A und B, eher B, Dach ändern | 50 % |
+| 3 Suppenküche | C, zum Film „bitte ändern“ | 75 % |
+| 3 Suppenküche A | „schon genug Häuser, die so aussehen“ | 65 % |
+| 4 Suppen je Jahreszeit | gut so, muss man testen | 80 % |
+| 5 Räucherplatz | gut so, Fische ändern | 75 % |
+| 6 Fischprodukte | ändern, Frikadellen und Aal | 80 % |
+| 7 Wo es entsteht | Ködertisch am Steg ja, Fischbude gefällt | 65 % |
+| 8 Molkerei Stufe 4 | ändern oder verschieben, am ehesten B oder A | 50 % |
+| 9 Mühle | Flocken gut, bei Mehl und Grieß noch etwas | 65 % |
+| 10 Waren | gut so mit einzelnen Kommentaren | 65 % |
+| 11 Trecker | A und B zusammen | 60 % |
+| 12 Erfolge | gut so | 75 % |
+| 13 Schonung | gut so | 70 % |
+| 13 Eigener Baum | bleibt halb überzeugt, „im Spiel ansehen“ | 60 % |
+| 14 Weiden | Idee gut, Aussehen ändern | 75 % |
+| 15 Karte | b oder a und b, Hauptsache nicht verpassen | 70 % |
+| 16 Heinz und der Hebel | muss man im Spiel sehen, zu lang | 60 % |
+| 17 Jahreszeit | 10 Tage zu kurz, länger | 75 % |
+| 18 Eier und Milch | verschieben oder ja mit Änderung | 55 % |
+| 19 Spielidee | gut so | 90 % |
+| Heinz’ Hof | „gute Richtung, aber überall das gleiche rote Dach“, „was bringt es mir, da hinzugehen“, „muss man ingame sehen“ | 50 % |
+
+### Danach von Bastian
+(offen)
+
 ## Lernen aus A129 · Bastians Antworten vom 31.12.2026, 19:32 Uhr, auf den Bericht zur (117)
 Verglichen mit: den Runden „Bauteil neben dem Haus“ (117) und „Bau-Szene am Haus“ (116), dazu den Meinungen, die im Bericht standen.
 
