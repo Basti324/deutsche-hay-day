@@ -228,7 +228,7 @@ const UI=(()=>{
  function setCls(el,c,on){if(el&&el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)}
  function hudTick(){const d=hud();if(MZ.war==null&&G('hud'))MZ.war=d.coins;
   setTxt('en-txt',fmtN(d.en)+' / '+fmtN(d.enMax));setW('en-fill',d.en/Math.max(1,d.enMax));setCls($('en-fill')&&$('en-fill').parentNode,'over',d.en>d.enMax);
-  setTxt('coin-txt',fmtN(Math.max(0,d.coins-Math.round(MZ.offen))));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',q.lv);setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',voll(q.lv)?1:q.xp/Math.max(1,q.need))}
+  setTxt('coin-txt',fmtN(Math.max(0,d.coins-Math.round(MZ.offen))));setTxt('gem-txt',fmtN(G('gems')||0));{const q=XF.zeig||d;setTxt('lv-txt',q.lv);{const e=$('xp-txt').nextElementSibling;if(e)e.hidden=voll(q.lv)}setTxt('xp-txt',voll(q.lv)?'Höchstes Level':fmtN(Math.floor(q.xp))+' / '+fmtN(q.need));setW('xp-fill',voll(q.lv)?1:q.xp/Math.max(1,q.need))}
   {const u=Math.max(0,d.used-Math.round(WF.offen));setTxt('cap-txt',WF.karre?fmtN(Math.max(0,((GAME.inv&&GAME.inv())||{}).holz-Math.round(WF.offen))||0)+' Holz':fmtN(u)+'/'+fmtN(d.max));setW('cap-fill',u/Math.max(1,d.max))}
   const cb=$('cap-fill')&&$('cap-fill').parentNode;setCls(cb,'full',d.used>=d.max);setCls(cb,'warn',d.used<d.max&&d.used>=d.max*.85);
   const t=CORE.time(),w=CORE.weather(t.dayIndex,t.h);setTxt('clk-time',t.label);leisteTick(t,w);{const wt=G('wochentag',t)||'';setTxt('clk-date',wt?wt.slice(0,2)+', '+t.dateLabel.replace(/(\p{L}{3})\p{L}{2,}$/u,'$1.'):t.dateLabel)};
