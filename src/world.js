@@ -236,8 +236,10 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
  function zelle(a,x,z){const wx=x+5*nz(x*.02,2.2,z*.02),wz=z+5*nz(x*.02+9,4.1,z*.02),u=wx*.94+wz*.34,v=-wx*.34+wz*.94,H=52,j=Math.floor(v/H),W0=54+h01(j,3,1)*34,uu=u+h01(j,7,2)*90,i=Math.floor(uu/W0),fu=uu-i*W0,fv=v-j*H,t=h01(i,j,a.length),wa=a==='wald'?.62:.2;
   ZL.h=h01(i,j,5);ZL.e=Math.min(fu,W0-fu,fv,H-fv);ZL.hk=fu<4||W0-fu<4?h01(i+(fu<4?0:1),j,8):h01(Math.floor(uu/W0),j+(fv<4?0:1),9);
   ZL.k=t<wa?5:t<wa+.3*(1-wa)?0:t<wa+.52*(1-wa)?1:t<wa+.68*(1-wa)?2:t<wa+.83*(1-wa)?3:4;return ZL}
+ // Rund um Heinz’ begehbaren Hof ist Wiese, kein Acker und kein Waldstück (Testhof und Probe)
+ const heinzNah=(a,x,z)=>a==='hof'&&(GAME.admin||GAME.probe)&&Math.hypot((x-HEINZHOF.FERN[0]-4)/56,(z-HEINZHOF.FERN[1]-1)/58)+.05*nz(x*.06,3.1,z*.06);
  const FLUR={fruehling:['#72b04c','#7dbb52','#96744e','#8d6b48','#e6cf42','#4f8040'],sommer:['#6ba646','#dcb75c','#528f3c','#639a45','#a7b257','#41733a'],herbst:['#a2a052','#c9aa66','#a98b4c','#7f5d42','#8ba354','#806b3c'],winter:['#8f9a6c','#a59a70','#8a7355','#7a5f48','#8c9a68','#5f6a4a']};
- function karteTex(a){const N=300,id=new Uint8Array(N*N),hh=new Uint8Array(N*N),[cx,cz]=areaC(a);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=cx+(i+.5)/N*920-460,z=cz+(j+.5)/N*920-460,o=zelle(a,x,z);id[j*N+i]=o.k;hh[j*N+i]=o.h*255}
+ function karteTex(a){const N=300,id=new Uint8Array(N*N),hh=new Uint8Array(N*N),[cx,cz]=areaC(a);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=cx+(i+.5)/N*920-460,z=cz+(j+.5)/N*920-460,o=zelle(a,x,z),hz=heinzNah(a,x,z);id[j*N+i]=hz&&hz<1?0:o.k;hh[j*N+i]=o.h*255}
   const d=new Uint8Array(N*N*4),t=new THREE.DataTexture(d,N,N);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;
   t.jahr=s=>{const F=FLUR[s].map(h=>[1,3,5].map(q=>parseInt(h.slice(q,q+2),16)));for(let i=0;i<N*N;i++){const c=F[id[i]],k=.9+hh[i]/255*.2;d[i*4]=Math.min(255,c[0]*k);d[i*4+1]=Math.min(255,c[1]*k);d[i*4+2]=Math.min(255,c[2]*k);d[i*4+3]=id[i]===0||id[i]===5?0:hh[i]&1?128:255}t.needsUpdate=true};return t}
  const giebel=(B,w,h,d,p,x,y,z,ry,t)=>{const f=new THREE.Shape();f.moveTo(-w/2,0);f.lineTo(w/2,0);f.lineTo(0,h);f.closePath();const g=new THREE.ExtrudeGeometry(f,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);B.g(g,p,x,y,z,0,ry,0,1,1,1,t)};
@@ -248,10 +250,10 @@ void main(){vec2 c=gl_PointCoord-.5;float a=uMode<.5?smoothstep(.5,.15,length(c)
   // Bäume des Umlands: nur Ort, Größe und Art. MODELS zeichnet dafür Bilder der echten Waldbäume (fernbilder). Waldstücke dicht, Feldgrenzen als Wallhecke mit Überhältern
   const F=D.fernB=[],frei=(x,z)=>{const e=kante(a,x,z);if(e<31||e>212)return false;if(z-cz>hd+18&&Math.abs(x-cx)<hw+70)return false;if(Math.abs(z-rz)<7||a==='hof'&&Math.abs(x-brookX(z))<5)return false;for(const o of O)if(Math.hypot(x-cx-o[1],z-cz-o[2])<(o[0]==='k'?34:o[0]==='z'?UFER.an()?29:0:15))return false;
    for(const f of(LAYOUT.scenery||{}).felder||[])if(x>f.x0-2&&x<f.x1+2&&z>f.z0-2&&z<f.z1+2)return false;return true};
-  for(let gz=cz+hd+90;gz>cz-hd-212;gz-=2)for(let gx=cx-hw-212;gx<cx+hw+212;gx+=2){const x=gx+rnd()*1.6,z=gz+rnd()*1.6,t=rnd(),u=rnd(),v=rnd();if(!frei(x,z))continue;const c=zelle(a,x,z),y=hoehe(a,x,z);
+  for(let gz=cz+hd+90;gz>cz-hd-212;gz-=2)for(let gx=cx-hw-212;gx<cx+hw+212;gx+=2){const x=gx+rnd()*1.6,z=gz+rnd()*1.6,t=rnd(),u=rnd(),v=rnd();if(!frei(x,z))continue;{const q=heinzNah(a,x,z);if(q&&q<1)continue}const c=zelle(a,x,z),y=hoehe(a,x,z);
    if(c.k===5){if(t<.2)F.push({x,z,y,s:.95+u*.5,k:v<(c.h<.5?.72:.25)?['fichte','fichte1','fichte2','kiefer'][v*40%4|0]:v*37%1<.6?'eiche':'birke'});else if(t<.3&&c.e<3)F.push({x,z,y,s:.8+u*.5,k:'busch'})}
    else if(c.e<1.7&&c.hk>.2){F.push({x,z,y:y-.15,s:.85+u*.65,k:'busch'});if(t<.13)F.push({x,z,y,s:.8+v*.55,k:u<.6?'eiche':'birke'})}}
-  for(const[k,dx,dz]of O){const x=cx+dx,z=cz+dz,y=hoehe(a,x,z);if(k==='z'){if(UFER.an())for(const[u,v,s,k]of HEINZHOF.BAUMFERN)F.push({x:x+u,z:z+v,y:hoehe(a,x+u,z+v),s,k});continue}
+  for(const[k,dx,dz]of O){const x=cx+dx,z=cz+dz,y=hoehe(a,x,z);if(k==='z'){if(UFER.an())for(const[u,v,s,k]of GAME.admin||GAME.probe?HEINZB.BAUMFERN:HEINZHOF.BAUMFERN)F.push({x:x+u,z:z+v,y:hoehe(a,x+u,z+v),s,k});continue}
    if(k==='h'){fernhaus(B,x,y,z,9,14,.4+dx,true);fernhaus(B,x+13,hoehe(a,x+13,z+5),z+5,7,9,1.7+dx,false)}
    else if(k==='k'){B.sub(x,y-1,z,.5,q=>{q.box(6,19,6,C.sn,0,0,-8,0,[1.1,1.02,.9]);q.box(6.5,.5,6.5,C.sn,0,19,-8,0,.9);q.g(new THREE.ConeGeometry(4.5,15,4),C.sl,0,27,-8,0,Math.PI/4,0,1,1,1,[.75,1.05,.95]);q.orb(.35,C.st,0,34.8,-8,1,1,1,1.3);for(const s of[-1,1]){q.box(.1,2.4,1.3,C.dk,s*3.02,14,-8);q.box(1.3,2.4,.1,C.dk,0,14,-8+s*3.02);for(let i=0;i<4;i++)q.box(.12,3.6,1.1,C.dk,s*4.53,2.4,-2.5+i*3.6)}
       q.box(9,8,16,C.sn,0,0,3,0,[1.1,1.02,.9]);giebel(q,10,6.5,16.6,C.rf,0,7.9,3,0,.95)});
@@ -2586,13 +2588,15 @@ diffuseColor.rgb*=col;`);
    for(const g of Object.values(G))if(g)g.computeBoundingSphere();e=GEO[key]={key,ref:0,X,G}}e.ref++;return e}
  // SCHAUSTÜCKE für empfang.js: dieselben Gebäude, Deko und Pflanzen wie im Spiel, aber ohne Spielstand, zu wenigen Meshes zusammengefasst
  // [Art, x, z, Drehung, {s Stufe, key, w, d, k Größe}] · Pflanzen je Sorte als Liste [x, z, Drehung, Größe]
- function schaustuecke(L,PF){const G=new THREE.Group(),parts={B:[],T:[],K:[],P:[]},rauch=[],MA=new THREE.Matrix4(),MAT={B:W.mats.world,T:W.mats.tree,K:W.mats.crownOrch,P:W.mats.plant},s0=seedN,weg=[];
+ function schaustuecke(L,PF){const G=new THREE.Group(),parts={B:[],T:[],K:[],P:[]},rauch=[],AUS=[],MA=new THREE.Matrix4(),MAT={B:W.mats.world,T:W.mats.tree,K:W.mats.crownOrch,P:W.mats.plant},s0=seedN,weg=[];
   for(const[art,x,z,ry,o={}]of L){let X;{STPLUS=(o.s||1)-1;try{X=buildX({id:'schau',type:art,key:o.key,x:0,z:0,rot:0,w:o.w,d:o.d,area:'hof'})}finally{STPLUS=0}}
    MA.compose(_P.set(x,0,z),_Q.setFromAxisAngle(_Y,ry),_S.setScalar(o.k||1));for(const k in parts)if(X[k]){const g=X[k].geo();if(g)parts[k].push(g.applyMatrix4(MA))}X.signs.forEach(g=>g.dispose());
+   if(o.ware&&o.ware.length&&X.fx.slots)X.fx.slots.forEach((p,i)=>AUS.push([MA.clone().multiply(new THREE.Matrix4().makeTranslation(...p)),o.ware[i%o.ware.length]]));
    for(const p of X.fx.smoke)rauch.push(new THREE.Vector3(p.x,p.y,p.z).applyMatrix4(MA))}
   for(const k in parts)if(parts[k].length){const g=verschmelze(parts[k]);parts[k].forEach(q=>q.dispose());g.computeBoundingSphere();const m=new THREE.Mesh(g,MAT[k]);m.castShadow=k!=='P';m.receiveShadow=true;G.add(m);weg.push(g)}
-  for(const k in PF){const P=PF[k],g=k==='gras'?grasGeo(11,.42,.4,3,true):k==='halm'?grasGeo(7,.75,.3,8,true):k==='weizen'?meshCrop('weizen',2):k==='sonne'?(()=>{const B=new Bd();sonnenblume(B,0,0,1.6,0);return B.geo()})():tuff(k,2);
-   const m=new THREE.InstancedMesh(g,k==='gras'||k==='halm'?W.mats.grass:k==='sonne'?W.mats.world:W.mats.plant,P.length);P.forEach((p,i)=>m.setMatrixAt(i,MA.compose(_P.set(p[0],0,p[1]),_Q.setFromAxisAngle(_Y,p[2]),_S.setScalar(p[3]))));m.receiveShadow=true;m.castShadow=k==='weizen'||k==='sonne';m.frustumCulled=false;G.add(m);weg.push(g,m)}
+  if(AUS.length&&DYN.kiste&&DYN.ware)for(const k of['kiste','ware']){const m=new THREE.InstancedMesh(DYN[k].m.geometry,DYN[k].m.material,AUS.length);AUS.forEach(([q,w],i)=>{m.setMatrixAt(i,q);if(k==='ware')m.setColorAt(i,_C.set(ITEM_COL[w]||0xcccccc))});m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);weg.push(m)}
+  for(const k in PF){const fe=k.startsWith('p:')&&k.slice(2),P=fe?PF[k].flatMap(([x,z])=>cropLayout(fe).map(([u,v,r=0,s=1])=>[x-v,z+u,r+Math.PI/2,s])):PF[k],g=fe?feldPflanze(fe,2)||geoCrop(fe,true):k==='gras'?grasGeo(11,.42,.4,3,true):k==='halm'?grasGeo(7,.75,.3,8,true):k==='weizen'?meshCrop('weizen',2):k==='sonne'?(()=>{const B=new Bd();sonnenblume(B,0,0,1.6,0);return B.geo()})():tuff(k,2);
+   const m=new THREE.InstancedMesh(g,k==='gras'||k==='halm'?W.mats.grass:k==='sonne'?W.mats.world:W.mats.plant,P.length);P.forEach((p,i)=>m.setMatrixAt(i,MA.compose(_P.set(p[0],fe?.36:0,p[1]),_Q.setFromAxisAngle(_Y,p[2]),_S.setScalar(p[3]))));m.receiveShadow=true;m.castShadow=!!fe||k==='weizen'||k==='sonne';m.frustumCulled=false;G.add(m);weg.push(g,m)}
   seedN=s0;G.traverse(m=>{m.raycast=()=>{}});return{G,rauch,weg(){G.removeFromParent();weg.forEach(q=>q.dispose())}}}
  function release(e){if(e&&--e.ref<=0){for(const g of Object.values(e.G))if(g)g.dispose();delete GEO[e.key]}}
  // lokale Nebenwirkungen → Welt (Drehungen in 90°-Schritten; Rechtecke bleiben achsparallel)
@@ -2972,8 +2976,9 @@ diffuseColor.rgb*=col;`);
  function dPush(kind,x,y,z,ry,s,sy,hex){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);_M.compose(_P.set(x,y,z),_Q.setFromAxisAngle(_Y,ry),_S.set(s,sy??s,s));d.m.setMatrixAt(d.n,_M);
   if(hex!==undefined&&d.m.instanceColor)d.m.setColorAt(d.n,typeof hex==='number'?_C.set(hex):hex);d.n++}
  function dynM(kind,M){const d=DYN[kind];if(!d)return;if(d.n>=d.cap)dGrow(kind);d.m.setMatrixAt(d.n++,M)}
+ const feldPflanze=(k,i)=>k==='weizen'&&UFER.an()?UFER.weizen(WKIT(),i,meshCrop(k,i)):k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):SORTEN.NEU.includes(k)||k==='porree'?SORTEN.geo(WKIT(),k,i):meshCrop(k,i);
  function buildDyn(){const M=W.mats;
-  for(const k of CROPS){if(!DATA.crops[k])continue;const L=cropLayout(k).length*4,m=[0,1,2].map(i=>k==='weizen'&&UFER.an()?UFER.weizen(WKIT(),i,meshCrop(k,i)):k==='kartoffel'?geoKartoffel(i):k==='mais'?geoMais(i):k==='gruenkohl'?KOHL.geo(WKIT(),i):SORTEN.NEU.includes(k)||k==='porree'?SORTEN.geo(WKIT(),k,i):meshCrop(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
+  for(const k of CROPS){if(!DATA.crops[k])continue;const L=cropLayout(k).length*4,m=[0,1,2].map(i=>feldPflanze(k,i));CROP_M[k]=!!m[2];dyn(k+'a',m[0]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'0',m[1]||geoCrop(k,false),M.plant,L,'hof');dyn(k+'1',m[2]||geoCrop(k,true),M.plant,L,'hof')}
   dyn('weeds',geoWeeds(),M.grass,60,'hof');dyn('apfel',geoApple(),M.base,220,'hof',true);dyn('nuss',geoNut(),M.base,32,'hof',true);if(DATA.types.weinstock)dyn('traube',WERK.traubenNetz(Bd),M.base,64,'hof',true);if(DATA.types.birne)OBSTE.netze(Bd,dyn,M);
   dyn('kirsche',geoCherry(),M.base,40,'hof',true);dyn('bluete',geoBlossom(),M.base,64,'hof',true);
   FORST.kit(WKIT());FORST.buildDyn();TUN.welt(WKIT());LIEBE.welt(WKIT());ERNTE.welt(WKIT());HOLZ.welt(WKIT());FUTTER.welt(WKIT());

@@ -846,6 +846,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(S.lv<it.lv||!o)return{ok:false,msg:e.why||'Dafür fehlt ein Stall.'};if(tierN(o)>=tierPl(o))return{ok:false,msg:'In diesem Stall ist kein Platz mehr. Bau ihn aus.'};
   if(S.coins<e.price)return{ok:false,msg:`Dafür fehlen dir ${e.price-S.coins} Taler.`};
   const s=S.obj[o.id];S.coins-=e.price;if(!s.tiere){s.acc=0;s.ready=0;s.last=now()}s.tiere=tierN(o)+1;count('tierkauf',1);emit('coins');float(o.id,'+1 '+it.name,'herz');toast(`${it.name} ist eingezogen: ${TY(o).name}, ${s.tiere} von ${tierPl(o)} Plätzen belegt.`);addXp(it.xp||0,o.id);refresh(o.id,false);markDirty();save();return{ok:true,id:o.id,tiere:s.tiere}}
+ // Heinz’ Hofladen: bezahlen, mitnehmen, fertig. Jede Ware gibt es am Tag nur einmal
+ function heinzKauf(i){const W=S&&HEINZB.an()?HEINZB.ware():null,w=W&&W[i];if(!w)return{ok:false,msg:'Das gibt es hier nicht.'};if(w.weg)return{ok:false,msg:'Das hast du heute schon mitgenommen.'};if(S.coins<w.p)return{ok:false,msg:`Dafür fehlen dir ${w.p-S.coins} Taler.`};if(free()<w.n)return{ok:false,msg:'Deine Scheune ist voll. Mach erst etwas Platz.'};S.coins-=w.p;w.weg=1;if(w.z)zeugDazu(w.z,w.n);else give({[w.k]:w.n});emit('coins');emit('inv');markDirty();save();return{ok:true,msg:`${w.n} × ${w.z?w.name:DATA.items[w.k][w.n>1?'many':'one']} mitgenommen.`}}
  function shop(){if(!S)return[];return DATA.shop.map(c=>({cat:c.cat,name:c.name,items:c.items.map(shopEntry)}))}
  function typeOfKey(k){const o=O(k);if(o)return o.type;const it=SHOP[k];return it?it.type:null}
  function footprint(k,rot){const t=typeOfKey(k);if(!t)return null;const o=O(k);return footOf(t,rot==null&&o?o.rot:ROT(rot))}
@@ -1550,16 +1552,14 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   // Gleichstand: Der Amtsinhaber bleibt; ohne Amt braucht man mehr Stimmen als jeder Gegner
   const v=votes(),wasM=!!S.mayor,first=!(e.record.votes>0),top=e.rivals.slice().sort((a,b)=>v[b.id]-v[a.id])[0],tie=v.du===v[top.id],won=v.du>v[top.id]||(tie&&wasM),best=won?'du':top.id;
   e.result={votes:v,winner:best,won,tie,day:dayNow()};e.running=false;e.record.votes++;
-  const RS=RSCN();sQ.push(first?'k6_wahlabend':(RS.abend&&RS.abend.id));
+  const RS=RSCN(),ab=sceneById(first?'k6_wahlabend':RS.abend&&RS.abend.id),gleich=!!ab&&!sOpen&&(ab.recurring||!S.story.seen[ab.id]);if(ab&&!gleich)sQ.push(ab.id);
   if(won){e.record.wins++;if(!S.mayor){S.mayor={since:now()};S.kasseDay=dayNow();emit('mayor',{is:true})}e.phase='amt';e.term=dayNow();e.promises=e.picked.slice();e.base=Object.assign({},S.stats);e.season=CORE.time().season;e.warned=false;
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
-   nachher(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
+   }
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
-   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);nachher(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
-  for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
- // Die Meldung kommt erst, wenn im Fenster ausgezählt ist, sonst verrät sie den Sieger (Jarvis, 1.1.2027)
- function nachher(t){setTimeout(()=>{try{toast(t)}catch(e){}},3200)}
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);}
+  for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();if(gleich)emitScene(ab);return{ok:true,result:e.result,szene:gleich?ab.id:null}}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
   if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Heute ist Wahltag! Eröffne im Rathaus den Wahlabend.');elEmit()}
@@ -1665,7 +1665,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
    x.get=a.kind==='backen'||a.kind==='mahlen'||a.kind==='hkochen'&&a.out>1?{[a.item]:a.out}:a.kind==='reparieren'?{xp:REP(o).xp}:a.kind==='saeen'?{[a.crop]:DATA.crops[a.crop].yield+TY(o).add[s.stars-1]}:a.n?{[a.item]:a.n}:{};
    if(a.crop){x.crop=a.crop;if(DATA.crops[a.crop].wann)x.wann=DATA.crops[a.crop].wann}
    if(L&&a.kind!=='reparieren'){x.enabled=false;x.why='Ab Level '+o.lv}
-   else if(qd&&a.kind!=='angeln'){x.enabled=false;x.why='Steht schon in der Warteschlange';x.label='In der Warteschlange'}
+   else if(qd&&a.kind!=='angeln'){x.enabled=false;x.why='Hier ist schon etwas eingeplant';if(G.queue.some(j=>j.id===id&&j.action===a.key)){x.why='Steht schon in der Warteschlange';x.label='In der Warteschlange'}}
    else if(G.queue.length>=QMAX){x.enabled=false;x.why='Warteschlange voll'}
    else{const r=check(mkJob(id,a,{}),false);uid--;if(!r.ok){x.enabled=false;x.why=r.why||r.msg}}
    return x});
@@ -1843,6 +1843,6 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
 
  Object.defineProperty(G,'S',{get:()=>S,enumerable:true});
  return Object.assign(G,{reife:id=>{const o=O(id);return o&&o.crop?S.obj[id].welk||prog(o,now()):0},visitor,visitSell,visitNo,gems,gemCost,gemSkip,gemEnergy,gemPrice,gemBuy,gemInfo:()=>Object.assign({have:gems()},GEM),init,update,objects,view,marker,card:cardG,enqueue,cancel,vor,upgrade,inv:()=>S?S.inv:{},cap,orders,deliver,discard,auftragSofort,
-  shop,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
+  shop,heinzKauf,buyZeug,footprint,canPlace,imBedarf,findSpot,buy,move,remove,election,electionRun,electionPick,electionVote,kasseGive,pledgeGive,story,sceneDone,npc,projects,project,projectGive,mayor,invests,invest,investStart,canSleep,sleep:goSleep,
   wartetBau,bauLos,bauZeit:id=>{const s=S&&S.obj[id];return s?(s.up?s.ue-s.ub:s.be-s.bs)/1000:0},lager:k=>have(k),kenntWen:kennt,tut:()=>S&&S.tut&&!ADMIN?{schritt:(tutS()||{}).id,tun:S.tut.p==='tun',kraut:tutS()&&tutS().ziel&&tutS().ziel.kraut?tutS().ziel.kraut-tutKraut():tutS()&&tutS().pfeil==='kiesel'?Math.max(0,5-have('stein')):0}:null,bauFertig,zuFuss,tuer,tuerAuf,filmUhr(dt){if(S&&S.tut)tutUhr(dt);else if(S&&S.wild&&!ADMIN){S.epoch=now()-CORE.VORLAUF;CORE.setEpoch(S.epoch)}},filmDa(){if(S){S.film=9;markDirty();save()}},tutDarf,tutGuck,tutHilfe,ladeSt,ich,hofName,hundFund,bauRest,herRest,gross,grossFuell,grossLos,grossDa,wunder,kitzDa,buch,buchNeu:()=>markDirty(),smStell,smNeu,smRaus,datum,wunderSagt,wunderFund,wunderNeu:()=>markDirty(),wunderHerzen:(x,y,z)=>CHARS.herzen(x,y,z),wetterListe:()=>({L:WETTER,jetzt:wetterJetzt()}),blitzBar,blitzBaum,pfeil,stall,stallPut,stallCollect,priceRange,npcs,npcPlan,nachbarSagt,wochentag:t=>ADMIN?TAGE.NAMEN[TAGE.tag(t.dayIndex)]:'',sagt,kisten:()=>S&&kistenAn()&&S.kisten||[],kistenAn:()=>!!S&&kistenAn(),kistenOrt,abholer:()=>AB,kisteHoch,kisteFund,kisteWeiter,fundSagt,kisteHeim,kistePark,kisteTrag,kisteLad,kisteSagt,kisteSchnee,karreOrt,talk,gift,fishResult,spaeter,gesehen:k=>{if(S){count(k,1);markDirty()}},daily,claimDaily,tip,tipSkip,tipPause,tipsOff,hud,hund,waldV,energyInfo,xpNeed,levelNeu,zeugN,geraeumt,wegMerken,nachL:()=>S&&S.nach?S.nach.L:[],wildWeg:()=>S&&S.wild?S.wild.weg:[],raeumPlatz,zeugAlle:()=>S&&S.wild?Object.keys(DATA.zeug).filter(z=>zeugN(z)>0).map(z=>[z,zeugN(z)]):ADMIN?[]:null,xpBedarf:lv=>DATA.next[lv]||DATA.next[DATA.next.length-1],reset,save,
   adminDo:admin,peek,reset,buyTier,canRemove,title:id=>{if(isNpc(id)){const n=NPC(id.slice(4));return n?n.name:id}const o=O(id);return o?title(o):id},itemName:nm,dev})})();
