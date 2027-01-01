@@ -64,6 +64,11 @@ Gelernt: Bei jeder neuen Ansicht zuerst prüfen, was von allein startet (Filme, 
 Übersehen und erst von der Armmessung gefunden: Im Film am Wehr sprang Heinz’ Stock beim Gehen einmal je Sekunde um 20 cm. Lehre: Jede Bewegung, die sich wiederholt, genau am Übergang vom Ende zum Anfang ansehen. Und eine Messung nie als Zufall abtun, bevor sie zweimal allein lief.
 Vorhersage für Bastian, vor der Reparatur geschrieben: „im Laden ist immer Weizen“ 45 %, „bei Heinz scheint die Sonne“ 40 %, „man kann nicht alles anklicken“ 35 %, „der Baum ist im Winter grün“ 35 %. Alle vier sind behoben, zählen also nicht als Treffer oder Fehlschuss.
 
+### Runde „Normales Spiel, Level 3 bis 11“ · Fassung (122), behoben in (123)
+Ein Durchlauf von der Einführung bis Level 6, dazu Stände ab Level 3, 8 und 9. Rund 13.000 Aufträge gewürfelt, rund 50-mal neu geladen, jede Veränderung an Talern und Waren mitgeschrieben. Nicht geprüft: ab Level 12, Angeln mit echtem Tippen, Verschieben, Gewitter.
+Acht Funde, alle im Quelltext bestätigt: sechs behoben (verdrängte Aufgabe, Heinz erklärt Vorhandenes, Sprechblase über dem Fenster, Reihenfolge bei „Willkommen zurück!“, verrutschender Tageswechsel, Kleinigkeiten), einer ist Bastians Entscheidung (Rezepte vor dem Dorfprojekt), einer wartet auf eine Freigabe (Winterpause im Wald). Noten: Logik 2+, Führung 3, Aussehen 2.
+Gelernt: Geschichten nicht nur in der geplanten Reihenfolge prüfen, sondern auch so, als hätte der Spieler alles schon vorher gekauft und gebaut.
+
 ## Lernen aus A129 · Bastians Antworten vom 31.12.2026, 19:32 Uhr, auf den Bericht zur (117)
 Verglichen mit: den Runden „Bauteil neben dem Haus“ (117) und „Bau-Szene am Haus“ (116), dazu den Meinungen, die im Bericht standen.
 

@@ -2156,7 +2156,7 @@ const DATA=(()=>{
   {id:'aenne',name:'Martina',full:'Martina Hölscher',role:'Bäckerin',family:'Familie Hölscher',home:'west',
    about:'Hat die Bäckerei im Dorf und ein großes Herz.',likes:['weizen','ei','kirschen','milch'],thanks:{weizen:3},
    plan:[[0,'west','weg','Schläft'],[4,'west','weg','Backt in der Backstube'],[8,'kunde','stehen','Schaut am Hofstand vorbei'],[9,'brett','lesen','Liest das Auftragsbrett'],
-    [10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'west','weg','Verkauft in der Bäckerei'],[14,'bank','sitzen','Strickt auf der Bank'],
+    [10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'west','weg','Verkauft in der Bäckerei'],[14,'bank','sitzen','Strickt auf der Bank'],
     [16,'feld','stehen','Schaut, ob der Weizen gut steht'],[17,'west','weg','Ist zu Hause'],[21,'west','weg','Schläft']],
    greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Ich riech noch nach Hefeteig, oder?'],
    lines:[
@@ -2289,7 +2289,7 @@ const DATA=(()=>{
    [15,'hof','arbeiten','Hilft auf dem Hof'],[17,'tuer_heinz','weg','Gießt seinen Garten'],[19,'bildstock','stehen','Hält am Bildstock inne'],
    [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']]},
   aenne:{before:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
-   [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
+   [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
    [13,'bank','sitzen','Strickt auf der Bank'],[15,'feld','stehen','Schaut, ob der Weizen gut steht'],[16,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],
    [18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']]},
   jupp:{before:[[0,'tuer_jupp','weg','Schläft'],[9,'d_kneipe','arbeiten','Fegt vor der dunklen „Linde“'],[10,'bach','stehen','Steht am Bach und denkt ans Angeln'],
@@ -2574,7 +2574,7 @@ const STORY=(()=>{
     D('Zehn Minuten? Das ging ja schnell.'),
     M('Das war langsam. Früher hätte Martina es über die Brottheke erledigt.','lacht')],
    reward:{taler:10}},
-  {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
+  {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},klar:{bought:'huehner'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
     H('Sauber, da passt getz ’n Hühnerhof hin! Den gibt’s im Shop.','froh'),
     H('Such ihm ’n schönen Platz. Leuchtet et rot, liegt noch wat im Weg, dat räumst du dann erst weg. Bauen dauert zwei Minuten.')],once:true,lines:[
     H('Getz wird et Zeit für Viecher. Im Shop gibt’s Ställe, Felder und Bäume – die stellst du selber auf.'),
@@ -2584,13 +2584,13 @@ const STORY=(()=>{
     H('Und wenn et dir später nicht mehr gefällt: Mit dem Hammer verrückst du alles. Dat geht sofort, ohne Bauzeit.'),
     H('Ich hab meinen Misthaufen dreimal umgesetzt. Meine Frau wollt et so.','lacht')],
    task:{text:'Kaufe im Shop einen Hühnerhof und stell ihn auf',goal:{bought:'huehner'}}},
-  {id:'e_huehner',chapter:2,when:{bought:'huehner'},once:true,lines:[
+  {id:'e_huehner',chapter:2,when:{bought:'huehner'},klar:{tiere:'huehner'},once:true,lines:[
     H('So ’n leerer Stall is nix. Wenn er fertig is, holst du dir im Shop zwei Hühner. Braune oder weiße, wie et kommt.','froh'),
     H('Hühner legen nur tagsüber. Nachts hocken se im Stall und wollen ihre Ruhe.'),
     H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
-    H('Sach mal, warste eigentlich schon im Dorf? Bis Level drei hast du hier noch genug zu tun, dann gehst du ma am Wegweiser an der Landstraße runter nach Lindenbrook.'),
+    H('Sach mal, warste eigentlich schon im Dorf? Ab Level drei kommst du am Wegweiser an der Landstraße runter nach Lindenbrook.'),
     H('Da wohnen se alle: Martina, Willi, Sabine, der Werner. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
    task:{text:'Besuche ab Level 3 das Dorf Lindenbrook',goal:{first:'dorf'}}},
@@ -2678,7 +2678,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
 
   // ===== Kapitel 5 – Licht in der „Linde“ (Level 8–9) =====
-  {id:'k5_start',chapter:5,when:{level:8},once:true,lines:[
+  {id:'k5_start',chapter:5,when:{level:8,project:'baeckerei'},once:true,lines:[
     J('Hömma, ich muss mit dir reden. Die „Linde“ steht seit neun Jahren dunkel. Seit dem letzten Schützenfest.'),
     J('Die Zapfanlage is hin, die Küche auch. Aber die Theke – die Theke is noch erstklassig.'),
     B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
@@ -2700,7 +2700,7 @@ const STORY=(()=>{
     J('Ein Trüffelschwein! In Lindenbrook! Ich werd verrückt.','lacht'),
     J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
     J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
-  {id:'k5_linde',chapter:5,when:{project:'kneipe'},once:true,lines:[
+  {id:'k5_linde',chapter:5,when:{project:'kneipe',after:'k3_baeckerei'},once:true,lines:[
     E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
     H('Dat hab ich gehört, Willi! … Na gut. Aber nur heute.'),
@@ -2910,7 +2910,7 @@ const STORY=(()=>{
   aenne:{cond:{project:'baeckerei'},
    before:{home:'tuer_aenne',about:'Bäckerin ohne Backstube: Ihre Bäckerei im Dorf ist seit sechs Jahren geschlossen. Das Herz ist groß geblieben.',
     plan:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
-     [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
+     [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
      [13,'tuer_aenne','weg','Macht Mittag'],[14,'bank','sitzen','Strickt auf der Bank'],[16,'feld','stehen','Schaut, ob der Weizen gut steht'],
      [17,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],[18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']],
     greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Schön, dat mal einer vorbeikommt.'],
@@ -18919,7 +18919,7 @@ const GAME=(()=>{
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const pickW=w=>{let s=0;for(const k in w)s+=w[k];let r=Math.random()*s;for(const k in w){r-=w[k];if(r<0)return k}return Object.keys(w)[0]};
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
- const dayKey=()=>{const d=new Date(now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ const dayKey=()=>{const d=new Date();/* echte Uhr: now() läuft durch jede verschlafene Nacht ein Stück vor */return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
  const isNpc=id=>typeof id==='string'&&id.startsWith('npc:');
  const SY=()=>typeof STORY!=='undefined'&&STORY?STORY:null;
  const NPCIDS=()=>{const a=DATA.npcs.map(n=>n.id),st=SY();if(st&&st.npcs)for(const k in st.npcs)if(!a.includes(k))a.push(k);return a};
@@ -19112,7 +19112,7 @@ const GAME=(()=>{
   S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now(),mode!=='zahm');if(!ADMIN)WILD=!!S.wild;G.wild=WILD;G.neu=ADMIN||WILD;if(PB&&WILD)storyNeu();if(!S.wild)ohneZeug();{const T=S.story&&S.story.task,sc=T&&sceneById(T.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(ta&&JSON.stringify(ta.goal)===JSON.stringify(T.goal))T.text=ta.text}/* gemerkte Aufgabe: alter Wortlaut (Namen vom 24.12.2026) wird erneuert *//* Probe von vor dem 23.12.2026, in der noch nicht einmal der Kotten steht: neue Einführung */if(!ADMIN&&WILD&&!S.tut&&S.lv<3&&(PB?['haus']:['haus','lager','brett']).some(k=>S.obj[k]&&S.obj[k].st==='ruine')){S.tut={i:0,v:2};S.story.seen={};S.story.task=null}/* im normalen Spiel auch mittendrin: Was schon steht, überspringt die Einführung */if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
   if(mode==='einfuehrung'){S.played=true;S.film=9;if(ichVor){S.ich=ichVor;delete S.ichFrage;save()}try{localStorage.removeItem('hof2-intro')}catch(e){}}
   CORE.setEpoch(S.epoch);buildObjs();
-  const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
+  const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy,jz0=CORE.time(now()-away).season;WELKWEG=[];
   tick(true);                                                     // Offline-Fortschritt nachrechnen
   if(away>60000){const a=summary(),p=[];
    if(a.sold>b.sold)p.push(`am Hofstand wurde ${a.sold-b.sold===1?'einmal':(a.sold-b.sold)+'-mal'} verkauft`);
@@ -19120,7 +19120,10 @@ const GAME=(()=>{
    // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
    const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen','muehle'].includes(T.kind))continue;
     const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
-   pend.push(['welcome',{away:away/1000,rows:rows.slice(0,8),more:Math.max(0,rows.length-8),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
+   // der eigene Hof zuerst, Gleiches in einer Zeile
+   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof').concat(rows.filter(r=>r.area!=='hof'))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
+   const jahr=[jz1!==jz0?`Es ist ${CORE.SEASON_NAME[jz1]} geworden.`:'',WELKWEG.length?`${liste(WELKWEG)} ${WELKWEG.length>1||/n$/.test(WELKWEG[0])?'sind':'ist'} eingegangen.`:''].filter(Boolean).join(' ');
+   pend.push(['welcome',{away:away/1000,jahr,jz:jz1,rows:zus.slice(0,8),more:zus.slice(8).reduce((n,z)=>n+z.n,0),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
   if(typeof addEventListener==='function'){addEventListener('pagehide',save);
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
@@ -19187,9 +19190,10 @@ const GAME=(()=>{
  function wannEnde(k,t){const w=DATA.crops[k].wann;if(!w)return 1e16;let d=CORE.time(t).dayIndex;while(w.includes(CORE.seasonOf(d)))d++;return tagMs(t,d)}
  const wannStart=k=>{const w=DATA.crops[k].wann,J=['fruehling','sommer','herbst','winter'];return CORE.SEASON_NAME[J.find((j,i)=>w.includes(j)&&!w.includes(J[(i+3)%4]))||w[0]]};
  const liste=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' und '+L[L.length-1];
+ let WELKWEG=[];   // was eingegangen ist, während niemand da war: steht im Fenster „Willkommen zurück!“
  function welkTick(t,quiet){let neu=[];for(const o of OBJS){if(o.type!=='feld'||!o.crop||!DATA.crops[o.crop].wann)continue;const s=S.obj[o.id];if(s.welk)continue;if(s.we==null)s.we=wannOk(o.crop,t)?wannEnde(o.crop,t):1e16;   // gesät, bevor es Jahreszeiten gab: darf noch reif werden
    if(t>=s.we&&!G.queue.some(j=>j.id===o.id&&j.state==='work')){s.welk=CORE.clamp((s.we-s.t0)/growMs(o),.02,1);neu.push(I(o.crop).name);refresh(o.id,quiet)}}
-  if(neu.length){markDirty();const L=[...new Set(neu)];if(!quiet)toast(`${CORE.SEASON_NAME[CORE.time(t).season]}: ${liste(L)} ${L.length>1||/n$/.test(L[0])?'sind':'ist'} eingegangen. Räum das Beet ab, dann kannst du neu säen.`)}
+  if(neu.length){markDirty();const L=[...new Set(neu)];if(quiet)WELKWEG=L;else toast(`${CORE.SEASON_NAME[CORE.time(t).season]}: ${liste(L)} ${L.length>1||/n$/.test(L[0])?'sind':'ist'} eingegangen. Räum das Beet ab, dann kannst du neu säen.`)}
   // Vorher Bescheid sagen, eine Viertelstunde und noch einmal drei Minuten
   if(!quiet){let n=1e16;const L=new Set();for(const o of OBJS){const s=S.obj[o.id];if(o.type==='feld'&&o.crop&&!s.welk&&s.we&&s.we-t<9e5){n=Math.min(n,s.we);L.add(I(o.crop).name)}}
    if(L.size){const st=n-t<18e4?2:1,key=Math.round(n/6e5)*10+st;if(S.saisonW!==key){S.saisonW=key;markDirty();toast(`In ${fmt((n-t)/1000)} ist ${CORE.SEASON_NAME[CORE.seasonOf(CORE.time(n+6e4).dayIndex)]}. ${liste([...L])} vorher ernten, sonst geht alles ein.`)}}}}
@@ -19720,7 +19724,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // WERKZEUG, HOLZ, STEINE: Heinz verkauft jeden Spieltag nur ein paar Stück
  const kaufTag=()=>{const w=S.wild,d=CORE.time().dayIndex;if(!w)return{};if(!w.kauf||w.kauf.d!==d)w.kauf={d,n:{}};return w.kauf.n};
  // Werkzeug: höchstens zeugTag Stück je echtem Tag, alle Sorten zusammen
- const echtTag=()=>{const w=S.wild,d=new Date(now()).toDateString();if(!w)return{d,n:0};if(!w.echt||w.echt.d!==d)w.echt={d,n:0};return w.echt};
+ const echtTag=()=>{const w=S.wild,d=new Date().toDateString();if(!w)return{d,n:0};if(!w.echt||w.echt.d!==d)w.echt={d,n:0};return w.echt};
  function zeugEntry(it){const lvLock=S.lv<it.lv,jeTag=!it.ware&&DATA.wild.zeugTag,max=jeTag||maxRoh(it,Math.max(S.lv,it.lv)),da=jeTag?echtTag().n:kaufTag()[it.key]||0,voll=!lvLock&&da>=max,platz=free()<(it.ware?it.n:1);
   return{key:it.key,type:'zeug',zeug:true,name:it.name,price:it.price,time:0,lv:it.lv,owned:da,max,habe:it.ware?have(it.ware):zeugN(it.zeug),echt:!!jeTag,locked:lvLock||voll,why:lvLock?'Ab Level '+it.lv:voll?(jeTag?'Morgen gibt es wieder welche':'Heute ausverkauft'):platz?'Dafür ist in der Scheune kein Platz':null,can:!platz,afford:S.coins>=it.price,w:1,d:1,h:1,desc:it.desc,icon:it.ware||it.zeug,xp:0}}
  function buyZeug(key){if(!S||!S.wild)return{ok:false,msg:'Das gibt es hier nicht.'};const it=SHOP[key];if(!it||!it.zeug)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=zeugEntry(it);
@@ -20017,8 +20021,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function wochenplan(n,t){if(!ADMIN&&!PB||typeof TAGE==='undefined')return n;const w=CORE.weather(t.dayIndex),L=TAGE.plan(n.id,{t:TAGE.tag(t.dayIndex),jahr:t.season,regen:w==='regen',zettel:S.orders.some(r=>r&&r.from===n.id),stand:standOk(),back:projDone('baeckerei'),linde:projDone('kneipe'),amt:!S.mayor&&!['amt','fremd'].includes(elS().phase)});return L?{id:n.id,plan:L}:n}
  function planIdx(n,h){let k=n.plan.length-1;for(let i=0;i<n.plan.length;i++)if(n.plan[i][0]<=h)k=i;return k}
  const planM=new Map();
- function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}if(c[k])return c[k];const e=n.plan[k],sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;
-  return c[k]={area:sp.area||'hof',x:sp.x,z:sp.z,face:sp.face||0,act:e[2],label:e[3],spot:e[1],from:e[0],drin:e[4]}}
+ function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}const e=n.plan[k],kw=/^Bringt Blumen zum Bildstock/.test(e[3])&&CORE.time().season==='winter'?k+'w':k;if(c[kw])return c[kw];const sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;
+  return c[kw]={area:sp.area||'hof',x:sp.x,z:sp.z,face:sp.face||0,act:e[2],label:kw===k?e[3]:e[3].replace('Blumen','Tannengrün'),spot:e[1],from:e[0],drin:e[4]}}
  // Neuer Anfang: Wer in der Geschichte noch nicht dran war, ist nirgends zu sehen
  const FREMD={area:'hof',x:undefined,z:undefined,face:0,act:'weg',label:'Kennst du noch nicht',spot:'west',from:0};
  function kennt(id){if(!S||ADMIN||!PB&&!S.tut)return true;if(id==='heinz')return!S.tut||S.tut.i>=STORY.anfang.schritte.findIndex(q=>q.id==='heinz');const x=(STORY.kennt||{jupp:'x',aenne:'x',marlies:'x',alfons:'x'})[id];/* In der Einführung ist nur Heinz da */return!x||!!S.story.seen[x]||!!sOpen&&sOpen.id===x}
@@ -20232,12 +20236,14 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(!PB&&S.story.task&&!S.story.task.done&&S.story.task.scene==='k6_ruecktritt'&&elS().phase==='keine'&&!wahlOk()){delete S.story.seen.k6_ruecktritt;S.story.task=null;markDirty();emit('story')}
   const wart=S.story.task&&!S.story.task.done;   // eine neue Hauptaufgabe wartet, bis die alte geschafft oder auf später verschoben ist
   for(const sc of scenesAll())if(!S.story.seen[sc.id]&&!(wart&&sc.warte)&&condOk(wenn(sc),sc.id)){if(S.wild&&sc.klar&&condOk(sc.klar)){merkBasis(sc.id,(sc.taskWild||sc.task||{}).goal);S.story.seen[sc.id]=now();markDirty();continue}if(amOrt(sc)){emitScene(sc);return}}   // klar: Wovon die Szene redet, ist längst fertig. Dann fällt sie weg
-  if(!S.story.task||S.story.task.done){const q=offen();if(q){S.story.task=q;markDirty();emit('story')}}}
+  if(!S.story.task||S.story.task.done||S.wild&&nurLevel(S.story.task.goal)){const q=offen();if(q&&!(S.story.task&&!S.story.task.done&&S.story.task.scene===q.scene)){S.story.task=q;markDirty();emit('story')}}}
  // Was an einem Ort passiert ist (sc.ort), wird erst erzählt, wenn die Figur im selben Gebiet ist
  const szOrt=sc=>sc.ort&&(sc.ort==='blitz'&&S.blitz&&O(S.blitz.id)||OBJ[sc.ort]||OBJS.find(o=>o.type===sc.ort&&o.state==='ok'))||null;
  const amOrt=sc=>{if(!S.wild||ADMIN||!sc.ort)return true;const o=szOrt(sc),p=apos();if(!o||!p||o.area===p.area)return true;const T=S.story.ortT||(S.story.ortT={}),t=T[sc.id]||(T[sc.id]=now());return now()-t>120000||now()<t};   // höchstens zwei Minuten warten, sonst hinge die Geschichte
  // Jüngste schon erzählte Aufgabe, die noch nicht geschafft ist
- function offen(){let b=null,z=-1;for(const sc of scenesAll()){const n=S.story.seen[sc.id],ta=S.wild&&sc.taskWild||sc.task;if(n&&ta&&!sc.side&&n>=z&&!(S.story.spaeter||[]).includes(sc.id)&&!condOk(ta.goal,sc.id)){z=n;b={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}return b}
+ // „Erreiche Level X“ ist nur ein Platzhalter und verdrängt nie eine richtige Aufgabe
+ const nurLevel=g=>!!g&&g.level!=null&&Object.keys(g).length===1,zuFrueh=g=>{const d=g&&g.project&&projDef(g.project);return!!(d&&d.after&&!projDone(d.after))};
+ function offen(){let b=null,z=-1,g=-1;for(const sc of scenesAll()){const n=S.story.seen[sc.id],ta=S.wild&&sc.taskWild||sc.task;if(n&&ta&&!sc.side&&!(S.story.spaeter||[]).includes(sc.id)&&!condOk(ta.goal,sc.id)){const w=nurLevel(ta.goal)||zuFrueh(ta.goal)?0:1;if(w<g||w===g&&n<z)continue;g=w;z=n;b={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}return b}
  // Kleine Aufgabe nebenbei: die älteste erzählte, die noch offen ist
  function neben(){if(!S.wild||S.tut)return null;let b=null,z=1/0;for(const sc of scenesAll()){const n=S.story.seen[sc.id];if(n&&sc.side&&sc.task&&n<z&&!condOk(sc.task.goal,sc.id)){z=sc.id==='n12_da'?0:n;b=sc}}return b}
  // „Später“: Die Aufgabe macht Platz und kommt beim nächsten Level wieder
@@ -20245,7 +20251,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut&&!String(id).startsWith('tut:guck:'))tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
   if(sOpen&&sOpen.id===id)sOpen=null;{const Q=S.story.q||[],i=Q.indexOf(id);if(i>=0)Q.splice(i,1)}if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
   if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
-  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
+  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task=nurLevel(ta.goal)&&S.wild?offen():{scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
   const r=sc.reward;if(r){if(r.zeug&&S.wild)for(const k in r.zeug)S.wild.zeug[k]=(S.wild.zeug[k]||0)+r.zeug[k];if(r.taler){S.coins+=r.taler;emit('coins')}if(r.energie){S.energy+=r.energie;emit('energy')}if(r.items){give(r.items);emit('inv')}
    if(r.taler||r.energie||r.items)emit('gift',{title:'Ein Dankeschön',text:'',items:Object.assign({},r.items||{},r.taler?{taler:r.taler}:{},r.energie?{energie:r.energie}:{})});if(r.xp)addXp(r.xp)}
 if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenfest'})}
@@ -21304,7 +21310,7 @@ const UI=(()=>{
   if(H.tip!==txt){H.tip=txt;U.tipId=t.id;U.tipWho=t.who||'heinz';$('tip-txt').textContent=txt;$('tip-use').setAttribute('href','#pf-'+pfId(U.tipWho));tipMini(true);if(el.hidden){el.hidden=false;fitQueue()}U.tipNew=true}
   // Hat gerade jemand geredet, kommt Heinz erst ein paar Sekunden später dazu (vorher lief er Kalle vor die Füße)
   if(DL)U.dlEnde=performance.now();
-  if(U.tipNew&&!DL&&!WN&&!CD&&!FS&&!POP.on&&!ED.on&&performance.now()-(U.dlEnde||-1e9)>9000){U.tipNew=false;const seen=U.tipSeen||(U.tipSeen=new Set());if(!seen.has(txt)){seen.add(txt);tipSay()}}}
+  if(U.tipNew&&!DL&&!WN&&!CD&&!FS&&!POP.on&&!ED.on&&performance.now()-(U.dlEnde||(U.dlEnde=performance.now()))>9000){U.tipNew=false;const seen=U.tipSeen||(U.tipSeen=new Set());if(!seen.has(txt)){seen.add(txt);tipSay()}}}
  function tipSay(){if(!H.tip)return;onDialog({who:U.tipWho,name:whoName(U.tipWho),lines:H.tip.split(/(?<=[.!?…])\s+(?=\S)/).reduce((a,x)=>{const l=a[a.length-1];if(l&&(l+' '+x).length<=140)a[a.length-1]=l+' '+x;else a.push(x);return a},[]),tip:true})}
  function tipMini(on){U.tipMini=true;$('tip').classList.add('mini');setTimeout(zoneRefresh,40);const b=$('tip-open');if(b)b.setAttribute('aria-label','Hinweis von '+whoName(U.tipWho||'heinz')+' anhören')}
  function tipClose(){if(has(GAME,'tipPause'))G('tipPause',3);else U.tipPause=Date.now()+180000;H.tip=null;$('tip').hidden=true;fitQueue();toast('Heinz meldet sich später wieder.')}
@@ -21954,7 +21960,7 @@ const UI=(()=>{
    return`<button type="button" class="slot full" data-a="take" data-i="${x.i}" aria-label="${esc(itemName(x.item))} liegt aus">${itemIc(x.item)}<span class="qty">${x.qty}× ${esc(itemName(x.item,x.qty))}</span><span class="pchip">${ic('i-taler')}${fmtN(x.total)}</span><small class="mute" style="font-size:11.5px">${x.left?'Wartet auf Käufer':'Liegt aus'}</small></button>`}).join('');
   const sold=slots.filter(x=>x.sold).length;
   const sc=G('card','stand')||{};
-  return{title:'Dein Hofladen'+(sc.maxStars?` (Stufe ${sc.stars} von ${sc.maxStars})`:''),sub:sold?'Tippe auf „Verkauft!“, um die Taler einzusammeln':'Reisende auf der Landstraße kaufen hier ein',icon:ic('i-stand'),extra:coinChip(),
+  return{title:'Dein Hofstand'+(sc.maxStars?` (Stufe ${sc.stars} von ${sc.maxStars})`:''),sub:sold?'Tippe auf „Verkauft!“, um die Taler einzusammeln':'Reisende auf der Landstraße kaufen hier ein',icon:ic('i-stand'),extra:coinChip(),
    body:AWN+`<div class="slots">${h}</div>`+meiHtml(sc.meister)+(sc.upgrade?`<div style="margin-top:12px">${upHtml(sc.upgrade,'stand')}</div>`:'')+admHtml('stand')}};
  function sellView(st){const inv=invMap(),keys=itemKeys().filter(k=>inv[k]>0);for(const k in inv)if(inv[k]>0&&!keys.includes(k))keys.push(k);
   const base={title:'Was willst du verkaufen?',back:true,cls:'sell-win mid',icon:null};
@@ -22171,8 +22177,8 @@ const UI=(()=>{
  ACT.gemen=()=>{const r=G('gemEnergy')||{};toast(r.msg||'Das geht gerade nicht.',r.ok?'i-energie':undefined);hudTick();refreshWin('gems')};
  // --- Willkommen zurück ---
  WINS.welcome=a=>{a=a||{};const R=a.rows||[],here=avatarArea();
-  return{title:'Willkommen zurück!',sub:'Du warst '+fmtT(a.away||0)+' weg',icon:ic('i-herz'),cls:'mid',
-   body:`<div class="dl">`+(R.length?R.map(r=>`<div class="dli">${icon(r.icon)}<div><b>${esc(r.name)}</b><small>${esc(r.status||'Bereit')}</small></div>`+
+  return{title:'Willkommen zurück!',sub:'Du warst '+((a.away||0)>=86400?(d=>d===1?'einen Tag':d+' Tage')(Math.round(a.away/86400)):fmtT(Math.floor((a.away||0)/60)*60))+' weg',icon:ic('i-herz'),cls:'mid',
+   body:`<div class="dl">`+(a.jahr?`<div class="dli">${ic({fruehling:'i-saat',sommer:'w-sonne',herbst:'w-wind',winter:'w-schnee'}[a.jz]||'w-sonne')}<div><b>${esc(a.jahr)}</b></div></div>`:'')+(R.length?R.map(r=>`<div class="dli">${icon(r.icon)}<div><b>${r.n>1?r.n+' × ':''}${esc(r.name)}</b><small>${esc(r.status||'Bereit')}</small></div>`+
      (r.area===here?`<button type="button" class="btn-g" data-a="wshow" data-id="${esc(r.id)}">Zeigen</button>`:'')+'</div>').join(''):'<div class="empty">Auf dem Hof ist alles ruhig geblieben.</div>')+
     (a.more?`<div class="dli"><div><small>… und ${a.more} weitere</small></div></div>`:'')+
     (a.sold>0?`<div class="dli">${icon('stand')}<div><b>Hofstand</b><small>${a.sold===1?'Ein Verkauf':a.sold+' Verkäufe'} – Taler abholen</small></div></div>`:'')+
@@ -22219,9 +22225,9 @@ const UI=(()=>{
  function shopCard(it,h){const s=shopState(it,h),sym=shopSym(it.key,it.type,it.crop);
   return`<div class="si${s.lock?' lock':''}${s.can?'':' off'}"><div class="si-ic">${it.bild?`<i class="si-weg" style="background-image:url(${it.bild})"></i>`:ic(sym)}${s.lock?`<span class="si-lv">${ic('i-schloss')}Lv ${s.lv}</span>`:''}${it.seaName?`<span class="si-jz ${esc(it.sea)}">${esc(it.seaName)}</span>`:''}</div>`+
    `<b class="si-n">${esc(it.name||it.key)}</b>${it.desc?`<small class="si-d">${esc(it.desc)}</small>`:''}`+
-   `<span class="si-meta">${it.zeug?`<span class="si-own">Du hast ${it.habe}</span><span class="si-own">Heute noch ${it.max-it.owned}${it.echt?(it.max-it.owned===1?' Werkzeug':' Werkzeuge'):''}</span>`:s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
+   `<span class="si-meta">${it.zeug?`<span class="si-own">Du hast ${it.habe}</span>${it.max>it.owned?`<span class="si-own">Heute noch ${it.max-it.owned}${it.echt?(it.max-it.owned===1?' Werkzeug':' Werkzeuge'):''}</span>`:''}`:s.max!=null?`<span class="si-own">${s.own}/${s.max}</span>`:''}${+it.time>0?`<span class="si-own" title="Bauzeit">${ic('i-uhr')}${fmtT(+it.time)}</span>`:''}</span>`+
    `<button type="button" class="btn-g si-b${s.can?'':' off'}" data-a="shopbuy" data-k="${esc(it.key)}" aria-label="${esc((it.name||it.key)+(s.can?' kaufen für '+s.price+' Taler':' – '+(s.why||'nicht verfügbar')))}">${s.lock?ic('i-schloss')+'<span>Lv '+s.lv+'</span>':s.full?`<span>${it.zeug?'Morgen wieder':it.vieh?(s.max?'Kein Platz':'Kein Stall'):it.seaName&&s.own<s.max?'Im '+esc(it.seaName):'Alle da'}</span>`:ic('i-taler')+'<span>'+fmtN(s.price)+'</span>'}</button>`+
-   (!s.can&&s.why&&!s.lock?`<small class="si-why">${esc(s.why)}</small>`:'')+`</div>`}
+   (!s.can&&s.why&&!s.lock&&!(it.zeug&&s.full)?`<small class="si-why">${esc(s.why)}</small>`:'')+`</div>`}
  WINS.shop=(a,st)=>{const cats=shopData(),h=hud(),base={title:'Shop',sub:'Kaufen und selbst auf dem Hof aufstellen',icon:ic('i-shop'),extra:coinChip(),cls:'shop-win'};
   if(!cats.length)return{...base,body:`<div class="empty">Der Shop wird gerade eingeräumt …<br>Schau gleich nochmal vorbei.</div>`};
   if(!st.cat||!cats.some(c=>c.cat===st.cat))st.cat=(a&&a.cat)||cats[0].cat;const C=cats.find(c=>c.cat===st.cat);
@@ -22643,7 +22649,7 @@ const UI=(()=>{
   on('inv',()=>{refreshWin('orders','lager','stall','gift');if(CD)cardRefresh()});on('coins',()=>{talerMehr();hudTick();refreshWin('orders','stall','lager','shop');if(ED.P){ED.pbKey='';pbRender()}});
   on('energy',()=>hudTick());on('xp',()=>hudTick());on('orders',()=>{refreshWin('orders');badges()});on('npcs',()=>refreshWin('nachbarn','orders'));
   on('daily',()=>{H.flags=null;renderFlags();refreshWin('daily')});on('stall:sold',()=>{badges();refreshWin('stall')});
-  on('float',onFloat);on('stern',d=>{sternFeier(d);if(CD)cardRefresh()});on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN&&!HEINZB.da)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{if(d&&((d.rows||[]).length||d.energy>0||d.sold>0))setTimeout(()=>{if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
+  on('float',onFloat);on('stern',d=>{sternFeier(d);if(CD)cardRefresh()});on('visitor',d=>{if(d){toast(d.who+' ist zu Besuch und möchte etwas kaufen.','i-herz');setTimeout(()=>{if(!WN&&!HEINZB.da)openWin('visitor')},700)}else if(WN&&WN.kind==='visitor')closeWin();refreshWin('nachbarn')});on('gems',()=>{hudTick();refreshWin('gems');if(CD)cardRefresh()});on('welcome',d=>{U.dlEnde=performance.now();/* erst das Fenster, Heinz redet danach */if(d&&((d.rows||[]).length||d.energy>0||d.sold>0||d.jahr))setTimeout(function auf(n){if(DL&&(n|0)<60)return void setTimeout(()=>auf((n|0)+1),500);if(!WN)openWin('welcome',d);else toast(d.text)},900);else toast(d&&d.text)});on('toast',d=>toast(d&&(d.text||d),d&&d.icon));on('dialog',onDialog);on('fish:start',fishStart);
   on('xpflug',xpFlug);addEventListener('pointerup',e=>{U.tx=e.clientX;U.ty=e.clientY;U.tippT=performance.now()},{capture:true,passive:true});on('levelup',d=>{nachXp(()=>popup('levelup',d));refreshWin('shop')});on('gift',d=>{if(d&&d.from&&!DL){onDialog({who:d.from,name:whoName(d.from),lines:[{gift:d}]});return}popup('gift',d)});
   on('tut',onTut);on('story',tutBild);tutBild();on('scene',onScene);on('story',()=>storyTick(true));on('sleep',onSleep);on('bett',()=>{closeCard();closeWin();const h=OBJ('haus');if(h&&WORLD.area===h.area&&!DL){WORLD.focus(h.x,h.z+4.5);WORLD.nah({x:h.x+.3,z:h.z+(innerHeight<560?3.6:4.2),d:13.5,el:27});U.bett=1}});on('mayor',d=>{if(d&&d.is===false)return;setTimeout(()=>{if(!U.abend&&(!U.eve||U.eve.win!=='du'))popup('mayor',d||{})},60)});on('election',d=>{refreshWin('rathaus');if(d&&(d.result||d.votes))setTimeout(()=>{if(!U.abend)evening(d.result||d)},0)});on('town',()=>refreshWin('rathaus'));on('project',()=>refreshWin('project'));on('projects',()=>refreshWin('project'));on('travel',d=>{editSet(false);travel(d)});
   on('panel',d=>{if(!d)return;if(d.name==='projekt'||d.name==='project'){openWin('project',{id:d.id});return}if(d.name==='saeen'||d.name==='seeds'){openWin('seeds',{id:d.id});return}const p=PANELS[d.name];if(p)openWin(p)});on('sync',d=>{const e=$('st-sync');if(e&&d&&d.text)e.textContent=d.text});

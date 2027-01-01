@@ -29,7 +29,7 @@ const GAME=(()=>{
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const pickW=w=>{let s=0;for(const k in w)s+=w[k];let r=Math.random()*s;for(const k in w){r-=w[k];if(r<0)return k}return Object.keys(w)[0]};
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
- const dayKey=()=>{const d=new Date(now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ const dayKey=()=>{const d=new Date();/* echte Uhr: now() läuft durch jede verschlafene Nacht ein Stück vor */return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
  const isNpc=id=>typeof id==='string'&&id.startsWith('npc:');
  const SY=()=>typeof STORY!=='undefined'&&STORY?STORY:null;
  const NPCIDS=()=>{const a=DATA.npcs.map(n=>n.id),st=SY();if(st&&st.npcs)for(const k in st.npcs)if(!a.includes(k))a.push(k);return a};
@@ -222,7 +222,7 @@ const GAME=(()=>{
   S=c[0]?fix(ADMIN?ansicht(c[0]):c[0]):ADMIN?adminGame(now()):newGame(now(),mode!=='zahm');if(!ADMIN)WILD=!!S.wild;G.wild=WILD;G.neu=ADMIN||WILD;if(PB&&WILD)storyNeu();if(!S.wild)ohneZeug();{const T=S.story&&S.story.task,sc=T&&sceneById(T.scene),ta=sc&&(S.wild&&sc.taskWild||sc.task);if(ta&&JSON.stringify(ta.goal)===JSON.stringify(T.goal))T.text=ta.text}/* gemerkte Aufgabe: alter Wortlaut (Namen vom 24.12.2026) wird erneuert *//* Probe von vor dem 23.12.2026, in der noch nicht einmal der Kotten steht: neue Einführung */if(!ADMIN&&WILD&&!S.tut&&S.lv<3&&(PB?['haus']:['haus','lager','brett']).some(k=>S.obj[k]&&S.obj[k].st==='ruine')){S.tut={i:0,v:2};S.story.seen={};S.story.task=null}/* im normalen Spiel auch mittendrin: Was schon steht, überspringt die Einführung */if(ADMIN){S.lv=DATA.maxLv;adminFill();/* Hund und Vertrauen lagen im Testhof bis 23.12.2026 außerhalb des Spielstands */try{const a=localStorage,d=JSON.parse(a.getItem('hof2-testhund')),v=+a.getItem('hof2-testvertrauen');if(d&&d.k&&!S.hund)S.hund={k:d.k,s:d.s,n:d.n,wo:d.wo!=null?d.wo:d.heim?'heim':''};if(v&&!S.waldV)S.waldV=v;for(const k of['hof2-testhund','hof2-testvertrauen','hof2-testhuette','hof2-testhuette-n','hof2-testhuette-w'])a.removeItem(k)}catch(e){}}
   if(mode==='einfuehrung'){S.played=true;S.film=9;if(ichVor){S.ich=ichVor;delete S.ichFrage;save()}try{localStorage.removeItem('hof2-intro')}catch(e){}}
   CORE.setEpoch(S.epoch);buildObjs();
-  const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy;
+  const away=S.played?now()-(S.last||S.savedAt||now()):0,b=summary();const e0=S.energy,jz0=CORE.time(now()-away).season;WELKWEG=[];
   tick(true);                                                     // Offline-Fortschritt nachrechnen
   if(away>60000){const a=summary(),p=[];
    if(a.sold>b.sold)p.push(`am Hofstand wurde ${a.sold-b.sold===1?'einmal':(a.sold-b.sold)+'-mal'} verkauft`);
@@ -230,7 +230,10 @@ const GAME=(()=>{
    // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
    const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen','muehle'].includes(T.kind))continue;
     const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
-   pend.push(['welcome',{away:away/1000,rows:rows.slice(0,8),more:Math.max(0,rows.length-8),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
+   // der eigene Hof zuerst, Gleiches in einer Zeile
+   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof').concat(rows.filter(r=>r.area!=='hof'))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
+   const jahr=[jz1!==jz0?`Es ist ${CORE.SEASON_NAME[jz1]} geworden.`:'',WELKWEG.length?`${liste(WELKWEG)} ${WELKWEG.length>1||/n$/.test(WELKWEG[0])?'sind':'ist'} eingegangen.`:''].filter(Boolean).join(' ');
+   pend.push(['welcome',{away:away/1000,jahr,jz:jz1,rows:zus.slice(0,8),more:zus.slice(8).reduce((n,z)=>n+z.n,0),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
   if(typeof addEventListener==='function'){addEventListener('pagehide',save);
    if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick(false)})}
   await Promise.race([cloud(),sleep(1200)]);
@@ -297,9 +300,10 @@ const GAME=(()=>{
  function wannEnde(k,t){const w=DATA.crops[k].wann;if(!w)return 1e16;let d=CORE.time(t).dayIndex;while(w.includes(CORE.seasonOf(d)))d++;return tagMs(t,d)}
  const wannStart=k=>{const w=DATA.crops[k].wann,J=['fruehling','sommer','herbst','winter'];return CORE.SEASON_NAME[J.find((j,i)=>w.includes(j)&&!w.includes(J[(i+3)%4]))||w[0]]};
  const liste=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' und '+L[L.length-1];
+ let WELKWEG=[];   // was eingegangen ist, während niemand da war: steht im Fenster „Willkommen zurück!“
  function welkTick(t,quiet){let neu=[];for(const o of OBJS){if(o.type!=='feld'||!o.crop||!DATA.crops[o.crop].wann)continue;const s=S.obj[o.id];if(s.welk)continue;if(s.we==null)s.we=wannOk(o.crop,t)?wannEnde(o.crop,t):1e16;   // gesät, bevor es Jahreszeiten gab: darf noch reif werden
    if(t>=s.we&&!G.queue.some(j=>j.id===o.id&&j.state==='work')){s.welk=CORE.clamp((s.we-s.t0)/growMs(o),.02,1);neu.push(I(o.crop).name);refresh(o.id,quiet)}}
-  if(neu.length){markDirty();const L=[...new Set(neu)];if(!quiet)toast(`${CORE.SEASON_NAME[CORE.time(t).season]}: ${liste(L)} ${L.length>1||/n$/.test(L[0])?'sind':'ist'} eingegangen. Räum das Beet ab, dann kannst du neu säen.`)}
+  if(neu.length){markDirty();const L=[...new Set(neu)];if(quiet)WELKWEG=L;else toast(`${CORE.SEASON_NAME[CORE.time(t).season]}: ${liste(L)} ${L.length>1||/n$/.test(L[0])?'sind':'ist'} eingegangen. Räum das Beet ab, dann kannst du neu säen.`)}
   // Vorher Bescheid sagen, eine Viertelstunde und noch einmal drei Minuten
   if(!quiet){let n=1e16;const L=new Set();for(const o of OBJS){const s=S.obj[o.id];if(o.type==='feld'&&o.crop&&!s.welk&&s.we&&s.we-t<9e5){n=Math.min(n,s.we);L.add(I(o.crop).name)}}
    if(L.size){const st=n-t<18e4?2:1,key=Math.round(n/6e5)*10+st;if(S.saisonW!==key){S.saisonW=key;markDirty();toast(`In ${fmt((n-t)/1000)} ist ${CORE.SEASON_NAME[CORE.seasonOf(CORE.time(n+6e4).dayIndex)]}. ${liste([...L])} vorher ernten, sonst geht alles ein.`)}}}}
@@ -830,7 +834,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  // WERKZEUG, HOLZ, STEINE: Heinz verkauft jeden Spieltag nur ein paar Stück
  const kaufTag=()=>{const w=S.wild,d=CORE.time().dayIndex;if(!w)return{};if(!w.kauf||w.kauf.d!==d)w.kauf={d,n:{}};return w.kauf.n};
  // Werkzeug: höchstens zeugTag Stück je echtem Tag, alle Sorten zusammen
- const echtTag=()=>{const w=S.wild,d=new Date(now()).toDateString();if(!w)return{d,n:0};if(!w.echt||w.echt.d!==d)w.echt={d,n:0};return w.echt};
+ const echtTag=()=>{const w=S.wild,d=new Date().toDateString();if(!w)return{d,n:0};if(!w.echt||w.echt.d!==d)w.echt={d,n:0};return w.echt};
  function zeugEntry(it){const lvLock=S.lv<it.lv,jeTag=!it.ware&&DATA.wild.zeugTag,max=jeTag||maxRoh(it,Math.max(S.lv,it.lv)),da=jeTag?echtTag().n:kaufTag()[it.key]||0,voll=!lvLock&&da>=max,platz=free()<(it.ware?it.n:1);
   return{key:it.key,type:'zeug',zeug:true,name:it.name,price:it.price,time:0,lv:it.lv,owned:da,max,habe:it.ware?have(it.ware):zeugN(it.zeug),echt:!!jeTag,locked:lvLock||voll,why:lvLock?'Ab Level '+it.lv:voll?(jeTag?'Morgen gibt es wieder welche':'Heute ausverkauft'):platz?'Dafür ist in der Scheune kein Platz':null,can:!platz,afford:S.coins>=it.price,w:1,d:1,h:1,desc:it.desc,icon:it.ware||it.zeug,xp:0}}
  function buyZeug(key){if(!S||!S.wild)return{ok:false,msg:'Das gibt es hier nicht.'};const it=SHOP[key];if(!it||!it.zeug)return{ok:false,msg:'Das gibt es im Laden nicht.'};const e=zeugEntry(it);
@@ -1127,8 +1131,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function wochenplan(n,t){if(!ADMIN&&!PB||typeof TAGE==='undefined')return n;const w=CORE.weather(t.dayIndex),L=TAGE.plan(n.id,{t:TAGE.tag(t.dayIndex),jahr:t.season,regen:w==='regen',zettel:S.orders.some(r=>r&&r.from===n.id),stand:standOk(),back:projDone('baeckerei'),linde:projDone('kneipe'),amt:!S.mayor&&!['amt','fremd'].includes(elS().phase)});return L?{id:n.id,plan:L}:n}
  function planIdx(n,h){let k=n.plan.length-1;for(let i=0;i<n.plan.length;i++)if(n.plan[i][0]<=h)k=i;return k}
  const planM=new Map();
- function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}if(c[k])return c[k];const e=n.plan[k],sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;
-  return c[k]={area:sp.area||'hof',x:sp.x,z:sp.z,face:sp.face||0,act:e[2],label:e[3],spot:e[1],from:e[0],drin:e[4]}}
+ function planObj(n,k){let c=planM.get(n.plan);if(!c){c=[];planM.set(n.plan,c)}const e=n.plan[k],kw=/^Bringt Blumen zum Bildstock/.test(e[3])&&CORE.time().season==='winter'?k+'w':k;if(c[kw])return c[kw];const sp=LAYOUT.spots[e[1]]||LAYOUT.spots.hof;
+  return c[kw]={area:sp.area||'hof',x:sp.x,z:sp.z,face:sp.face||0,act:e[2],label:kw===k?e[3]:e[3].replace('Blumen','Tannengrün'),spot:e[1],from:e[0],drin:e[4]}}
  // Neuer Anfang: Wer in der Geschichte noch nicht dran war, ist nirgends zu sehen
  const FREMD={area:'hof',x:undefined,z:undefined,face:0,act:'weg',label:'Kennst du noch nicht',spot:'west',from:0};
  function kennt(id){if(!S||ADMIN||!PB&&!S.tut)return true;if(id==='heinz')return!S.tut||S.tut.i>=STORY.anfang.schritte.findIndex(q=>q.id==='heinz');const x=(STORY.kennt||{jupp:'x',aenne:'x',marlies:'x',alfons:'x'})[id];/* In der Einführung ist nur Heinz da */return!x||!!S.story.seen[x]||!!sOpen&&sOpen.id===x}
@@ -1342,12 +1346,14 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(!PB&&S.story.task&&!S.story.task.done&&S.story.task.scene==='k6_ruecktritt'&&elS().phase==='keine'&&!wahlOk()){delete S.story.seen.k6_ruecktritt;S.story.task=null;markDirty();emit('story')}
   const wart=S.story.task&&!S.story.task.done;   // eine neue Hauptaufgabe wartet, bis die alte geschafft oder auf später verschoben ist
   for(const sc of scenesAll())if(!S.story.seen[sc.id]&&!(wart&&sc.warte)&&condOk(wenn(sc),sc.id)){if(S.wild&&sc.klar&&condOk(sc.klar)){merkBasis(sc.id,(sc.taskWild||sc.task||{}).goal);S.story.seen[sc.id]=now();markDirty();continue}if(amOrt(sc)){emitScene(sc);return}}   // klar: Wovon die Szene redet, ist längst fertig. Dann fällt sie weg
-  if(!S.story.task||S.story.task.done){const q=offen();if(q){S.story.task=q;markDirty();emit('story')}}}
+  if(!S.story.task||S.story.task.done||S.wild&&nurLevel(S.story.task.goal)){const q=offen();if(q&&!(S.story.task&&!S.story.task.done&&S.story.task.scene===q.scene)){S.story.task=q;markDirty();emit('story')}}}
  // Was an einem Ort passiert ist (sc.ort), wird erst erzählt, wenn die Figur im selben Gebiet ist
  const szOrt=sc=>sc.ort&&(sc.ort==='blitz'&&S.blitz&&O(S.blitz.id)||OBJ[sc.ort]||OBJS.find(o=>o.type===sc.ort&&o.state==='ok'))||null;
  const amOrt=sc=>{if(!S.wild||ADMIN||!sc.ort)return true;const o=szOrt(sc),p=apos();if(!o||!p||o.area===p.area)return true;const T=S.story.ortT||(S.story.ortT={}),t=T[sc.id]||(T[sc.id]=now());return now()-t>120000||now()<t};   // höchstens zwei Minuten warten, sonst hinge die Geschichte
  // Jüngste schon erzählte Aufgabe, die noch nicht geschafft ist
- function offen(){let b=null,z=-1;for(const sc of scenesAll()){const n=S.story.seen[sc.id],ta=S.wild&&sc.taskWild||sc.task;if(n&&ta&&!sc.side&&n>=z&&!(S.story.spaeter||[]).includes(sc.id)&&!condOk(ta.goal,sc.id)){z=n;b={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}return b}
+ // „Erreiche Level X“ ist nur ein Platzhalter und verdrängt nie eine richtige Aufgabe
+ const nurLevel=g=>!!g&&g.level!=null&&Object.keys(g).length===1,zuFrueh=g=>{const d=g&&g.project&&projDef(g.project);return!!(d&&d.after&&!projDone(d.after))};
+ function offen(){let b=null,z=-1,g=-1;for(const sc of scenesAll()){const n=S.story.seen[sc.id],ta=S.wild&&sc.taskWild||sc.task;if(n&&ta&&!sc.side&&!(S.story.spaeter||[]).includes(sc.id)&&!condOk(ta.goal,sc.id)){const w=nurLevel(ta.goal)||zuFrueh(ta.goal)?0:1;if(w<g||w===g&&n<z)continue;g=w;z=n;b={scene:sc.id,text:ta.text,goal:ta.goal,done:false}}}return b}
  // Kleine Aufgabe nebenbei: die älteste erzählte, die noch offen ist
  function neben(){if(!S.wild||S.tut)return null;let b=null,z=1/0;for(const sc of scenesAll()){const n=S.story.seen[sc.id];if(n&&sc.side&&sc.task&&n<z&&!condOk(sc.task.goal,sc.id)){z=sc.id==='n12_da'?0:n;b=sc}}return b}
  // „Später“: Die Aufgabe macht Platz und kommt beim nächsten Level wieder
@@ -1355,7 +1361,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function sceneDone(id){if(!S)return{ok:false};if(String(id).startsWith('tut:')){sOpen=null;if(S.tut&&!String(id).startsWith('tut:guck:'))tutLos();return{ok:true}}const sc=sceneById(id);if(!sc)return{ok:false,msg:'Unbekannte Szene.'};
   if(sOpen&&sOpen.id===id)sOpen=null;{const Q=S.story.q||[],i=Q.indexOf(id);if(i>=0)Q.splice(i,1)}if(S.story.seen[id]&&!sc.recurring)return{ok:true};S.story.seen[id]=now();
   if(sc.chapter!=null&&!sc.side)S.story.chapter=sc.chapter;
-  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task={scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
+  const ta=S.wild&&sc.taskWild||sc.task;if(ta)merkBasis(id,ta.goal);if(sc.nimm&&S.wild&&!Array.isArray(sc.nimm)){for(const k in sc.nimm)take({[k]:Math.min(have(k),sc.nimm[k])});emit('inv')}else if(sc.nimm&&S.wild){const k=sc.nimm.find(k=>have(k)>0);if(k){take({[k]:1});emit('inv')}}if(ta&&!sc.side&&!condOk(ta.goal,id))S.story.task=nurLevel(ta.goal)&&S.wild?offen():{scene:id,text:ta.text,goal:ta.goal,done:false};   // was schon geschafft ist, wird keine Aufgabe mehr
   const r=sc.reward;if(r){if(r.zeug&&S.wild)for(const k in r.zeug)S.wild.zeug[k]=(S.wild.zeug[k]||0)+r.zeug[k];if(r.taler){S.coins+=r.taler;emit('coins')}if(r.energie){S.energy+=r.energie;emit('energy')}if(r.items){give(r.items);emit('inv')}
    if(r.taler||r.energie||r.items)emit('gift',{title:'Ein Dankeschön',text:'',items:Object.assign({},r.items||{},r.taler?{taler:r.taler}:{},r.energie?{energie:r.energie}:{})});if(r.xp)addXp(r.xp)}
 if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenfest'})}

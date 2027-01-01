@@ -52,7 +52,7 @@ const STORY=(()=>{
     D('Zehn Minuten? Das ging ja schnell.'),
     M('Das war langsam. Früher hätte Martina es über die Brottheke erledigt.','lacht')],
    reward:{taler:10}},
-  {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
+  {id:'e_shop',chapter:2,when:{after:'k2_auftrag'},klar:{bought:'huehner'},whenWild:{after:'w_axt',weg:'hi:stumpf:12.8:9.0'},linesWild:[
     H('Sauber, da passt getz ’n Hühnerhof hin! Den gibt’s im Shop.','froh'),
     H('Such ihm ’n schönen Platz. Leuchtet et rot, liegt noch wat im Weg, dat räumst du dann erst weg. Bauen dauert zwei Minuten.')],once:true,lines:[
     H('Getz wird et Zeit für Viecher. Im Shop gibt’s Ställe, Felder und Bäume – die stellst du selber auf.'),
@@ -62,13 +62,13 @@ const STORY=(()=>{
     H('Und wenn et dir später nicht mehr gefällt: Mit dem Hammer verrückst du alles. Dat geht sofort, ohne Bauzeit.'),
     H('Ich hab meinen Misthaufen dreimal umgesetzt. Meine Frau wollt et so.','lacht')],
    task:{text:'Kaufe im Shop einen Hühnerhof und stell ihn auf',goal:{bought:'huehner'}}},
-  {id:'e_huehner',chapter:2,when:{bought:'huehner'},once:true,lines:[
+  {id:'e_huehner',chapter:2,when:{bought:'huehner'},klar:{tiere:'huehner'},once:true,lines:[
     H('So ’n leerer Stall is nix. Wenn er fertig is, holst du dir im Shop zwei Hühner. Braune oder weiße, wie et kommt.','froh'),
     H('Hühner legen nur tagsüber. Nachts hocken se im Stall und wollen ihre Ruhe.'),
     H('Wenn Eier im Nest liegen, tippst du den Hof an und sammelst ein. Lass se nicht zu lange liegen, mehr passt nicht rein.')],
    task:{text:'Kaufe im Shop dein erstes Huhn',goal:{tiere:'huehner'}},reward:{xp:3}},
   {id:'e_dorf',chapter:2,when:{after:'e_huehner',tiere:'huehner'},once:true,lines:[
-    H('Sach mal, warste eigentlich schon im Dorf? Bis Level drei hast du hier noch genug zu tun, dann gehst du ma am Wegweiser an der Landstraße runter nach Lindenbrook.'),
+    H('Sach mal, warste eigentlich schon im Dorf? Ab Level drei kommst du am Wegweiser an der Landstraße runter nach Lindenbrook.'),
     H('Da wohnen se alle: Martina, Willi, Sabine, der Werner. Jeder hat sein Haus, abends findest du se da.'),
     H('Viel los is nicht. Aber dat sollst du ja ändern.')],
    task:{text:'Besuche ab Level 3 das Dorf Lindenbrook',goal:{first:'dorf'}}},
@@ -156,7 +156,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 8',goal:{level:8}},reward:{taler:30}},
 
   // ===== Kapitel 5 – Licht in der „Linde“ (Level 8–9) =====
-  {id:'k5_start',chapter:5,when:{level:8},once:true,lines:[
+  {id:'k5_start',chapter:5,when:{level:8,project:'baeckerei'},once:true,lines:[
     J('Hömma, ich muss mit dir reden. Die „Linde“ steht seit neun Jahren dunkel. Seit dem letzten Schützenfest.'),
     J('Die Zapfanlage is hin, die Küche auch. Aber die Theke – die Theke is noch erstklassig.'),
     B('Ein Dorf braucht seine Kneipe. Machen wir aus der „Linde“ ein Dorfprojekt.'),
@@ -178,7 +178,7 @@ const STORY=(()=>{
     J('Ein Trüffelschwein! In Lindenbrook! Ich werd verrückt.','lacht'),
     J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
     J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
-  {id:'k5_linde',chapter:5,when:{project:'kneipe'},once:true,lines:[
+  {id:'k5_linde',chapter:5,when:{project:'kneipe',after:'k3_baeckerei'},once:true,lines:[
     E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
     H('Dat hab ich gehört, Willi! … Na gut. Aber nur heute.'),
@@ -388,7 +388,7 @@ const STORY=(()=>{
   aenne:{cond:{project:'baeckerei'},
    before:{home:'tuer_aenne',about:'Bäckerin ohne Backstube: Ihre Bäckerei im Dorf ist seit sechs Jahren geschlossen. Das Herz ist groß geblieben.',
     plan:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
-     [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
+     [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
      [13,'tuer_aenne','weg','Macht Mittag'],[14,'bank','sitzen','Strickt auf der Bank'],[16,'feld','stehen','Schaut, ob der Weizen gut steht'],
      [17,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],[18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']],
     greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Schön, dat mal einer vorbeikommt.'],

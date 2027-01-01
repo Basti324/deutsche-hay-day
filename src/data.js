@@ -229,7 +229,7 @@ const DATA=(()=>{
   {id:'aenne',name:'Martina',full:'Martina Hölscher',role:'Bäckerin',family:'Familie Hölscher',home:'west',
    about:'Hat die Bäckerei im Dorf und ein großes Herz.',likes:['weizen','ei','kirschen','milch'],thanks:{weizen:3},
    plan:[[0,'west','weg','Schläft'],[4,'west','weg','Backt in der Backstube'],[8,'kunde','stehen','Schaut am Hofstand vorbei'],[9,'brett','lesen','Liest das Auftragsbrett'],
-    [10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'west','weg','Verkauft in der Bäckerei'],[14,'bank','sitzen','Strickt auf der Bank'],
+    [10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'west','weg','Verkauft in der Bäckerei'],[14,'bank','sitzen','Strickt auf der Bank'],
     [16,'feld','stehen','Schaut, ob der Weizen gut steht'],[17,'west','weg','Ist zu Hause'],[21,'west','weg','Schläft']],
    greet:['Moin, Schätzken!','Na, mein Kind, wie isses?','Hallo! Ich riech noch nach Hefeteig, oder?'],
    lines:[
@@ -362,7 +362,7 @@ const DATA=(()=>{
    [15,'hof','arbeiten','Hilft auf dem Hof'],[17,'tuer_heinz','weg','Gießt seinen Garten'],[19,'bildstock','stehen','Hält am Bildstock inne'],
    [20,'tuer_heinz','weg','Isst zu Hause Abendbrot'],[22,'tuer_heinz','weg','Schläft']]},
   aenne:{before:[[0,'tuer_aenne','weg','Schläft'],[5,'tuer_aenne','weg','Ist aus Gewohnheit schon wach'],[8,'d_baeckerei','stehen','Steht vor ihrer geschlossenen Backstube'],
-   [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Tannengrün zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
+   [9,'d_brunnen','stehen','Holt Wasser für die Geranien'],[10,'bildstock','stehen','Bringt Blumen zum Bildstock'],[12,'brett','lesen','Liest das Auftragsbrett'],
    [13,'bank','sitzen','Strickt auf der Bank'],[15,'feld','stehen','Schaut, ob der Weizen gut steht'],[16,'d_kirche','stehen','Schmückt die Kirche mit Blumen'],
    [18,'tuer_aenne','weg','Ist zu Hause'],[21,'tuer_aenne','weg','Schläft']]},
   jupp:{before:[[0,'tuer_jupp','weg','Schläft'],[9,'d_kneipe','arbeiten','Fegt vor der dunklen „Linde“'],[10,'bach','stehen','Steht am Bach und denkt ans Angeln'],
