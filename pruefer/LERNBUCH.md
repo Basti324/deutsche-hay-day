@@ -718,3 +718,24 @@ Regeln:
 - **Dinge hintereinander in Blickrichtung wirken enger als auf der Karte.** Das hohe Haus gehört nach hinten, das niedrige nach vorn. Vorschläge zum Ort zuerst in einer Kopie hinstellen und mit der normalen Kamera (Neigung 48 Grad) ansehen.
 - **Voraussagen zu dem schreiben, was neu gebaut wurde,** je Punkt eine, nicht nur zu den Entwürfen.
 Nicht geprüft: Ton, echtes Gerät, Fisch und Trüffel in der Küche, Mürbeteig mit „schlecht“ im Einzelbild, Käse abholen.
+
+### Voraussagen für den nächsten Bericht · Fassung (125) · 1.1.2027 (vor Bastians Antwort geschrieben)
+Grundlage: nur Standbilder, kein Spiel gestartet. Meine eigene Rangfolge beim Platz am Bach: 1 (Note 8), 4 (7), 2 (6), 3 (4).
+| Punkt | Voraussage | Sicher |
+|---|---|---|
+| a Platz am Bach | wählt einen Vorschlag: 1 (50 %), 4 (30 %), 2 (10 %), 3 (5 %), keinen (5 %). Grund: bei 1 haben alle drei Platz, Mühle nah am Kotten sieht schön aus | 50 % |
+| b Köder mit Herstellungszeit | „Gut so“, genau der eigene Wunsch. Wenn Kritik: Fischstücke sehen aus wie Rollen, und beim Teig sieht man nur ein Tuch | 65 % |
+| c Alles wächst länger | „Gut so“, „muss man beim Durchspielen testen“. Wenn Kritik: spät immer noch zu kurz, nicht zu lang | 65 % |
+| d Käse-Film | „Bitte ändern“: Der Griff der Presse geht durch den Querbalken (`fk2_042.jpg`, `fk2_043.jpg`). Wird der behoben, dann „Gut so“ (60 %) | 65 % |
+| e Mais schneiden | „Gut so“. Wenn Kritik: Körner gehen durch die Klinge, der Messergriff sieht hohl aus | 60 % |
+| f Boot, Tor und Stromschnellen | „Bitte ändern“: Das Tor ist zu und sieht aus wie ein Zaun, „wie geht das auf, wohin fährt man“ | 55 % |
+| g Schneemann mit drei Feldern | „Gut so“, Bronze, Silber und Gold erklären den Strich. Wenn Kritik: Goldfeld zu klein oder zu leicht | 75 % |
+| h Sieben neue Bäume und Sträucher | „Gut so“, Bastian mag mehr Pflanzen und hat sie schon einmal gutgeheißen. Dazu Frage nach verwelkten Pflanzen | 80 % |
+| i Jahreszeit 14 Tage | „Gut so“. Zeiten wurden zuletzt schon gutgeheißen, vorher war der Wunsch eher länger | 75 % |
+
+Echter Fehler auf den Bildern: Griff der Käsepresse wandert beim Zudrehen durch den Querbalken (A, 60 %).
+
+#### Danach von Bastian
+(offen)
+
+**Nachtrag 1.1.2027 (125):** Griff der Käsepresse und hohler Messergriff sind behoben, kein Maiskorn geht mehr durch die Klinge, am Bootstor hängt ein Schild mit Boot. Gilt allgemein: Bei Spindeln und Griffen prüfen, ob sie über den ganzen Weg am Balken vorbeikommen.

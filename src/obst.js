@@ -1,4 +1,4 @@
-/* ===== OBSTE: sieben neue Bäume und Sträucher  =====
+/* ===== OBSTE: sieben neue Bäume und Sträucher (nur Testhof, die Waren daraus sind seit dem 1.1.2027 abgenommen) =====
    Bastian, 31.12.2026: „designe die schöner mit Jarvis, baue animationen und eine pflückanimation und bau es in die testversion ein … Baue das noch nicht ins Spiel ein“.
    Birne, Zwetschge, Walnuss, Holunder, Johannisbeere, Stachelbeere, Hagebutte. Reihenfolge und Level sind noch offen, die Zahlen hier sind Platzhalter.
    Jede Sorte hat ihre eigene Form und eine von drei Arten zu ernten: hoch pflücken (Birne, Holunder), schütteln (Zwetschge aufs Tuch, Walnuss ins Gras), vor der Brust pflücken (die Sträucher).

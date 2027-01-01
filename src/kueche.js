@@ -199,7 +199,7 @@ const KUECHE=(()=>{
   const mehl=[];for(let i=0;i<12;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:dM.map,transparent:true,depthWrite:false,opacity:0}));m.raycast=()=>{};s.add(m);mehl.push({m,t:9})}
   const milchM=W.M('#fffef8',{glanz:50}),strahl=new THREE.Mesh(new THREE.LatheGeometry([[0,.5],[.5,.49],[.8,.465],[.86,.42],[.82,.3],[.72,.05],[.64,-.3],[.7,-.46],[.95,-.5]].map(q=>new THREE.Vector2(...q)).reverse(),18),teigM);strahl.visible=false;s.add(strahl);
   // Kochmesser für die Nahaufnahme: Der Griff ist oben außerhalb vom Bild
-  const klinge=teil(s,()=>{const m=M('#cdd3d9',{glanz:95,spec:'#ffffff'}),h=M('#7a4a2c',{glanz:40});zug([[-.25,.034],[.02,.034],[.062,.022],[.088,.002],[.05,.0],[-.25,.0]],.0034,m,0,0,0,.0006,0,-PI/2);rohr([[0,.024,-.25],[0,.026,-.31],[0,.022,-.4]],.0135,h,12,10)});klinge.visible=false;
+  const klinge=teil(s,()=>{const m=M('#cdd3d9',{glanz:95,spec:'#ffffff'}),h=M('#7a4a2c',{glanz:40});zug([[-.25,.034],[.02,.034],[.062,.022],[.088,.002],[.05,.0],[-.25,.0]],.0034,m,0,0,0,.0006,0,-PI/2);rohr([[0,.024,-.25],[0,.026,-.31],[0,.022,-.4]],.0135,h,12,10);sph(.0137,h,0,.024,-.25,1,1,.5);sph(.0137,h,0,.022,-.4)});klinge.visible=false;
 
   /* ---------- LICHT ---------- */
   const hemi=new THREE.HemisphereLight(0xfdf6ee,0x8a705e,nacht?.52:1.12);s.add(hemi);const sonne=new THREE.DirectionalLight(nacht?0x9db4ff:0xfff0cf,nacht?.5:1.15);sonne.position.set(.9,3.0,-3);s.add(sonne);const vo_=new THREE.DirectionalLight(nacht?0xffd9a8:0xfff3e4,nacht?.3:.6);vo_.position.set(-1.6,2.4,4);s.add(vo_);
@@ -322,11 +322,11 @@ const KUECHE=(()=>{
   stell=t=>{const c=Math.min(3,Math.floor(t/HB)),w=cl(t/HB-c,0,1),vorbei=t>=4*HB,ab=sst(.3,.74,w),dreh=c-1+sst(.0,.26,w);G.kern.rotation.y=0;const th=vorbei?3:c?dreh:0;G.kern.rotation.y=th*PI/2;
    const hk=vorbei?0:(HO+.012)*(1-ab),x=X+kern(hk)+.0022;
    // Das Messer gleitet am Kolben herunter, geht rechts weg und kommt oben wieder
-   const hoch=w<.3?sst(0,.3,w):1-0,rechts=w>.74?sst(.74,1,w):w<.3?1-sst(.06,.3,w):0;B.klinge.position.set(x+.05*rechts,Y+(w>.74?mix(0,HO+.012,sst(.78,1,w)):w<.3?HO+.012:hk)+(vorbei?.5*sst(0,.4,t-4*HB):0),Z+.03+(w>=.3&&w<=.74?.012*Math.sin((w-.3)/.44*PI):0));B.klinge.rotation.set(-.04,0,0);
+   const hoch=w<.3?sst(0,.3,w):1-0,rechts=w>.74?sst(.86,1,w):w<.3?1-sst(.06,.3,w):0;B.klinge.position.set(x+.05*rechts,Y+(w>.74?mix(0,HO+.012,sst(.74,.95,w)):w<.3?HO+.012:hk)+(vorbei?.5*sst(0,.4,t-4*HB):0),Z+.03+(w>=.3&&w<=.74?.012*Math.sin((w-.3)/.44*PI):0));B.klinge.rotation.set(-.04,0,0);
    if(!vorbei&&w>.3&&b.kl!==c){b.kl=c;laut('step',.5)}
    G.k.forEach((k,i)=>{const t0=(k.cut+.3+.44*(1-Math.sqrt(cl(k.h/(HO+.012),0,1))*.999))*HB,n=t-t0;let sc=1;if(n<0){const a=k.a+th*PI/2,rr_=kern(k.h)+.0035;P.set(Math.sin(a)*rr_,k.h,Math.cos(a)*rr_);SC.set(.95,.9,.8);E.set(0,a,0)}else{
       const T=.2+k.h*1.1,u=Math.min(1,n/T),q=.058*Math.sqrt(k.q),lx=.083+Math.cos(k.w)*q*.95,lz=.03+Math.sin(k.w)*q*.9,ly=.0055+.02*(1-k.q)*((k.cut+k.v)/4),a=PI/2+((k.a+k.cut*PI/2-PI/2+PI*9)%TAU-PI),r0=kern(k.h)+.006,bo=n>T&&n<T+.16?.007*Math.sin((n-T)/.16*PI):0;
-      P.set(mix(Math.sin(a)*r0,lx,u),mix(k.h,ly,u*u)+.012*Math.sin(Math.min(1,u*2)*PI)*(1-u)+bo,mix(Math.cos(a)*r0,lz,u));SC.set(1,.86,.9);E.set(u*6*k.v,k.w,u*4);if(u>=1&&!k.p&&i%9===0){k.p=1;laut('tipp',.14)}}
+      P.set(mix(Math.sin(a)*r0,lx,u),mix(k.h,ly,u*u)+.012*Math.sin(Math.min(1,u*2)*PI)*(1-u)+bo,mix(Math.cos(a)*r0,lz,u));/* gleich auf die rechte Seite der Klinge, nie hindurch */P.x=mix(P.x,Math.max(P.x,.034),Math.min(1,n/.08));SC.set(1,.86,.9);E.set(u*6*k.v,k.w,u*4);if(u>=1&&!k.p&&i%9===0){k.p=1;laut('tipp',.14)}}
      M4.compose(P,Q.setFromEuler(E),SC);G.K.setMatrixAt(i,M4)});G.K.instanceMatrix.needsUpdate=true};
   los(nah('messer',TT,{an(){ganz();for(const q of F.bel){q.o.visible=false;if(q.T)for(const o of q.T)o.visible=false}B.messer.visible=false;B.klinge.visible=true;CAM.messer[0]=[X+.11,Y+.3,Z+.44];CAM.messer[1]=[X+.045,Y+.055,Z];b.kl=-1;bau();stell(0)},im:t=>stell(t),
    aus(){b.kl=-1;B.s.remove(G);G.traverse(m=>{if(m.geometry){m.geometry.dispose();m.material.dispose()}});G=null;b.o.visible=false;for(const o of b.T){o.visible=true;o.position.copy(o.ort);o.rotation.z=0}b.fertig=1;B.klinge.visible=false}}))}

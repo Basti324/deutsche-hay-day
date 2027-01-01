@@ -77,8 +77,10 @@ const MUEHLE=(()=>{
   B.boxC(.15,.16,1.35,C.wd2,HX-.0,BK[L],FZ+.42,0,0,0,1.05,.02);for(const s of[-1,1])B.boxC(.07,.5,.07,C.wd2,HX,BK[L]-.22,FZ+.2,.8,0,0,1,.01);B.cylC(.1,.1,.07,C.dk,HX,BK[L]-.13,LZ,PI/2*0,0,PI/2,16,1.2)}
  // Wehr: Bohlen quer durch den Bach, vor dem Rad ein Rahmen, in dem das Brett hoch und runter läuft
  const KT=[-7.38,-5.52];
+ // Kleines Holzschild mit einem Boot darauf: Hier geht es durch
+ function kahnschild(B,C,alt){const x=KT[0],y=1.62,W=alt?[.7,.72,.74]:[1.08,1.06,1];B.cylC(.045,.05,.72,C.wd2,x,1.34,WZ,0,0,0,8,1);B.boxC(.62,.44,.05,C.wd2,x,y,WZ,0,0,0,1.05,.03);for(const s of[-1,1]){const z=WZ+s*.03;B.boxC(.54,.36,.02,alt?C.wd:C.bl||C.wh,x,y,z,0,0,0,alt?[.8,.78,.74]:C.bl?1:[.2,.42,.62],.02);const q=z+s*.014;B.boxC(.3,.075,.012,C.wh,x,y-.07,q,0,0,0,W,.006);for(const e of[-1,1])B.boxC(.11,.06,.012,C.wh,x+e*.165,y-.055,q,0,0,e*.55,W,.006);B.boxC(.016,.2,.012,C.wh,x,y+.06,q,0,0,0,W,.004);B.boxC(.1,.1,.012,C.wh,x+.045,y+.06,q,0,0,.78,W,.004);B.boxC(.4,.016,.012,C.wh,x,y-.135,q,0,0,0,W,.004)}}
  /* Kahntor: zwei kleine Flügel, die sich gegen die Strömung aneinanderlehnen. Zum Durchfahren zieht man sie an den langen Balken auf. So ist der Bach am Wehr nicht zu (Bastian, 1.1.2027) */
- function kahntor(B,C,t,alt){const l=(KT[1]-KT[0])/2,v=.2,a=Math.atan2(v,l),n=Math.hypot(l,v),q=alt?t:[1.12,1.02,.86];
+ function kahntor(B,C,t,alt){kahnschild(B,C,alt);const l=(KT[1]-KT[0])/2,v=.2,a=Math.atan2(v,l),n=Math.hypot(l,v),q=alt?t:[1.12,1.02,.86];
   for(const s of[-1,1]){const px=s<0?KT[0]:KT[1],r=-s*a;B.cylC(.1,.115,1.75,C.wd2,px,.2,WZ,0,0,0,10,q);B.cylC(.125,.1,.07,C.dk,px,1.1,WZ,0,0,0,10,1);
    const cx=px-s*l/2,cz=WZ-v/2;for(let i=0;i<5;i++)B.boxC(n-.04,.185,.06,C.wd,cx,-.42+i*.19,cz,0,r,0,q.map(w=>w*(.86+.07*(i%3))),.012);
    for(const u of[-.36,.36])B.boxC(.1,1.08,.05,C.wd2,cx+u*Math.cos(r),-.02,cz+.055-u*Math.sin(r),0,r,0,q,.01);B.boxC(n*.86,.09,.045,C.wd2,cx,-.03,cz+.06,0,r,s*.7,q,.01);
