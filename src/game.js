@@ -229,9 +229,9 @@ const GAME=(()=>{
    if(a.ripe)p.push(a.ripe===1?'ein Feld ist reif':a.ripe+' Felder sind reif');
    // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
    const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen','muehle'].includes(T.kind))continue;
-    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
+    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:S.obj[o.id].welk?'Eingegangen, muss weg':S.obj[o.id].tot?'Muss weg':c?c.ripe:(T.ripe||'Bereit'),weg:S.obj[o.id].welk||S.obj[o.id].tot?1:0})}
    // der eigene Hof zuerst, Gleiches in einer Zeile
-   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof').concat(rows.filter(r=>r.area!=='hof'))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
+   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof'&&!r.weg).concat(rows.filter(r=>r.area!=='hof'&&!r.weg),rows.filter(r=>r.weg))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
    const jahr=[jz1!==jz0?`Es ist ${CORE.SEASON_NAME[jz1]} geworden.`:'',WELKWEG.length?`${liste(WELKWEG)} ${WELKWEG.length>1||/n$/.test(WELKWEG[0])?'sind':'ist'} eingegangen.`:''].filter(Boolean).join(' ');
    pend.push(['welcome',{away:away/1000,jahr,jz:jz1,rows:zus.slice(0,8),more:zus.slice(8).reduce((n,z)=>n+z.n,0),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
   if(typeof addEventListener==='function'){addEventListener('pagehide',save);
@@ -1152,7 +1152,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function addPts(id,p){const s=S.npc[id];if(!s||!p)return false;let up=false;s.pts+=p;
   while(s.hearts<5&&s.pts>=DATA.heartPts[s.hearts]){s.pts-=DATA.heartPts[s.hearts];s.hearts++;up=true;heartGift(id,s.hearts)}
   if(s.hearts>=5)s.pts=0;emit('npcs');if(npcPlan(id).act!=='weg')float('npc:'+id,'+'+p+' Vertrauen','herz');refresh('npc:'+id,true);return up}
- const herzSatz=(id,h)=>(DATA.herzSatz&&DATA.herzSatz[id]||[])[h-1]||DATA.heartUp;
+ const herzSatz=(id,h)=>(DATA.herzSatz&&DATA.herzSatz[id]||[])[h-1]||(id==='marlies'?'Ich glaube, wir werden richtig gute Freunde. Hier, das ist für dich!':DATA.heartUp);
  function heartGift(id,h){const n=NPC(id),items=Object.assign({},n.thanks),taler=15*h,energie=5;
   const room=free();for(const k in items)items[k]=Math.min(items[k],room);give(items);S.coins+=taler;S.energy+=energie;
   emit('inv');emit('coins');emit('energy');
@@ -1706,7 +1706,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     break}
    case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
    case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Lindenbrook':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – '+(WINTERW.an()?'Holz, Tannengrün und Tannenzapfen.':'Pilze, Holz und Brombeeren.'):o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Lindenbrook.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
-   case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Im Bearbeiten-Modus kannst du es verschieben.';break;
+   case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Beim Verschieben kannst du es auch wieder abbauen.';break;
    default:
     c.sub=T.sub||'';
     if(o.type==='brett'){const os=orders(),n=os.filter(x=>!x.wait).length,m=os.filter(x=>!x.wait&&x.can).length;

@@ -696,3 +696,11 @@ Gelernt:
 ## Nachtrag zum Werkzeug (27.12.2026, beim Bau der (93))
 - Bei einem neuen Spielstand läuft von selbst der Anfangsfilm. `schau.js film` hat deshalb ohne `LADE` still den Anfangsfilm gezeigt, egal welches Buch verlangt war. Jetzt wird er vorher beendet und geprüft, ob wirklich das richtige Buch läuft.
 - Lehre: Jede Messung einmal gegen eine Fassung laufen lassen, in der der Fehler sicher drin ist. Schlägt sie dort nicht an, misst sie das Falsche. Gegenprobe Armmessung: (92) „bau“ sieben Fehler, Hand bis 15 cm im Bauch; (93) keiner.
+
+## Runde „Normales Spiel, Level 12 bis 20, Verschieben, Angeln, Wetter“ · Fassung (123), behoben in (124)
+Fünf Funde, im Quelltext und im Spiel bestätigt: eingegangenes Feld heißt im Fenster „reif“ · Lob für Tiere, die es noch nicht gibt · Kalle und Benno sägen am alten Platz weiter, wenn man die Baustelle verschiebt · alle Nachbarn sagen bei jedem Herz denselben Satz · Kleinigkeiten (Meldung über der Leiste, Deko-Karte, „am Abend“ morgens).
+Gelernt:
+- Eine frische Reparatur ist die erste Stelle, an der ich suche: Der erste Fund steckte im gerade neu gebauten Fenster.
+- „Gebaut“ und „bewohnt“ sind zwei Dinge. Bei jedem Satz fragen: Ist das, worüber geredet wird, schon da?
+- Während etwas läuft, den Ort verändern: verschieben, drehen, wegstellen. Dann nachsehen, ob alle Beteiligten mitkommen.
+Nicht geprüft: Level 12 bis 20 am Stück, Regen und Schirme im Aussehen, Fenster ab Level 13 einzeln, Ton.

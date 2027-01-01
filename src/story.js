@@ -115,7 +115,7 @@ const STORY=(()=>{
     A('Dann heißt et warten. Wenn et duftet, holst du dat Brot raus – vorher kannst du nix Neues einschieben.'),
     A('Ein Ofen is wie ein Haustier. Den musst du kennen.')],
    task:{text:'Backe dein erstes Brot',goal:{first:'backen'}}},
-  {id:'e_kuehe',chapter:3,side:true,when:{bought:'kuehe'},once:true,lines:[
+  {id:'e_kuehe',chapter:3,side:true,when:{tiere:'kuehe'},once:true,lines:[
     H('Schwarzbunte! Da geht mir dat Herz auf. Zwölf Stück hatten wir früher.','froh'),
     H('Melken kannst du tagsüber, ab sechs Uhr morgens. Nachts schlafen die Damen, da läuft nix.'),
     H('Milch is gutes Geld. Und die Martina wird se dir aus den Händen reißen.')]},
@@ -170,16 +170,16 @@ const STORY=(()=>{
     H('Na kiek an! Der weicht dir ja nich mehr von der Seite.','froh'),
     H('Wenn er ma nich mitsoll: Tipp auf die Hütte und sag ihm Bescheid. Nachts pennt er da sowieso.'),
     H('Und wenn du im Geisterholz die Rehe sehen willst, lass ihn zu Hause. Vor dem haben se Angst.')]},
-  {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
+  {id:'e_schweine',chapter:5,side:true,when:{tiere:'schweine'},once:true,lines:[
     H('Bentheimer! Rosa mit schwarzen Flecken, die kommen hier aus der Nachbarschaft.','froh'),
     H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),
     H('Bratkartoffeln mit Speck … ich sach nur: Mein Sonntag is gerettet.')]},
-  {id:'e_trueffel',chapter:5,side:true,when:{bought:'trueffel'},once:true,lines:[
+  {id:'e_trueffel',chapter:5,side:true,when:{tiere:'trueffel'},once:true,lines:[
     J('Ein Trüffelschwein! In Lindenbrook! Ich werd verrückt.','lacht'),
     J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
     J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
   {id:'k5_linde',chapter:5,when:{project:'kneipe',after:'k3_baeckerei'},once:true,lines:[
-    E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
+    E('In der „Linde“ gehen die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
     H('Dat hab ich gehört, Willi! … Na gut. Aber nur heute.'),
     A('Brot vom Dorf, Bier vom Dorf. Getz fehlt bloß noch einer, der dat alles zusammenhält.'),

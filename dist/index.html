@@ -2637,7 +2637,7 @@ const STORY=(()=>{
     A('Dann heißt et warten. Wenn et duftet, holst du dat Brot raus – vorher kannst du nix Neues einschieben.'),
     A('Ein Ofen is wie ein Haustier. Den musst du kennen.')],
    task:{text:'Backe dein erstes Brot',goal:{first:'backen'}}},
-  {id:'e_kuehe',chapter:3,side:true,when:{bought:'kuehe'},once:true,lines:[
+  {id:'e_kuehe',chapter:3,side:true,when:{tiere:'kuehe'},once:true,lines:[
     H('Schwarzbunte! Da geht mir dat Herz auf. Zwölf Stück hatten wir früher.','froh'),
     H('Melken kannst du tagsüber, ab sechs Uhr morgens. Nachts schlafen die Damen, da läuft nix.'),
     H('Milch is gutes Geld. Und die Martina wird se dir aus den Händen reißen.')]},
@@ -2692,16 +2692,16 @@ const STORY=(()=>{
     H('Na kiek an! Der weicht dir ja nich mehr von der Seite.','froh'),
     H('Wenn er ma nich mitsoll: Tipp auf die Hütte und sag ihm Bescheid. Nachts pennt er da sowieso.'),
     H('Und wenn du im Geisterholz die Rehe sehen willst, lass ihn zu Hause. Vor dem haben se Angst.')]},
-  {id:'e_schweine',chapter:5,side:true,when:{bought:'schweine'},once:true,lines:[
+  {id:'e_schweine',chapter:5,side:true,when:{tiere:'schweine'},once:true,lines:[
     H('Bentheimer! Rosa mit schwarzen Flecken, die kommen hier aus der Nachbarschaft.','froh'),
     H('Die suhlen sich den ganzen Tag und liefern dir Speck. Abholen kannst du ihn tagsüber, nachts schlafen se.'),
     H('Bratkartoffeln mit Speck … ich sach nur: Mein Sonntag is gerettet.')]},
-  {id:'e_trueffel',chapter:5,side:true,when:{bought:'trueffel'},once:true,lines:[
+  {id:'e_trueffel',chapter:5,side:true,when:{tiere:'trueffel'},once:true,lines:[
     J('Ein Trüffelschwein! In Lindenbrook! Ich werd verrückt.','lacht'),
     J('Die Nase is Gold wert, aber verlass dich nicht drauf: Nicht bei jeder Suche findet et wat.'),
     J('Wenn doch, dann is so ’n Trüffel richtig wat wert. Mit mehr Sternen wird et öfter fündig.')]},
   {id:'k5_linde',chapter:5,when:{project:'kneipe',after:'k3_baeckerei'},once:true,lines:[
-    E('Am Abend gehen in der „Linde“ die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
+    E('In der „Linde“ gehen die Lampen an. Erst eine, dann alle. Auf dem Dorfplatz bleiben die Leute stehen.'),
     J('Herrschaften, et is angezapft! Dat erste geht aufs Haus. Dat zweite auf Heinz.','lacht'),
     H('Dat hab ich gehört, Willi! … Na gut. Aber nur heute.'),
     A('Brot vom Dorf, Bier vom Dorf. Getz fehlt bloß noch einer, der dat alles zusammenhält.'),
@@ -13618,6 +13618,8 @@ function zlSchritt(X,dt){const m=X.H.m;let k=1;if(m.moving&&!m.line){const fx=Ma
 const BMT={moverGo,moverLine,moverStep,damp,setProps,ZIM,nah:false};
 function updZimmer(dt){updFeuer(dt);if(!FILMP){hsAblauf(dt);duWarte(dt)}if((HZ_M.fest||[]).length&&!GAME.objects().some(o=>o.id==='beet'))pfloeckeWeg();if(FILMP){ZL.du=null;return}duMit(dt);if(WPLATZ.da()&&WPLATZ.da()!==ZL.id){if(!ZL.id&&ZL.L.some(X=>X.da&&X.mode==='flucht'))WPLATZ.ruhe();else WPLATZ.aus()}if(BAUSPIEL.da()&&BAUSPIEL.da()!==ZL.id){if(!ZL.id&&ZL.L.some(X=>X.da&&X.mode==='flucht'))BAUSPIEL.ruhe();else BAUSPIEL.aus()}if(BAUSPIEL.da(1)&&!(ZL.L[1]&&ZL.L[1].eigen&&ZL.L[1].eigen.id===BAUSPIEL.da(1)))BAUSPIEL.aus(1);if(WPLATZ.da(1)&&!(ZL.L[1]&&ZL.L[1].eigen&&ZL.L[1].eigen.id===WPLATZ.da(1)))WPLATZ.aus(1);if(BRUNNENBAU.da()&&(GAME.view('brunnen')||{}).state!=='bau')BRUNNENBAU.aus();ZL.chk-=dt;ZL.zeit=ZL.id?(ZL.zeit||0)+dt:0;const BN=ZL.L!==ZL.H?ZL.L[1]:null;if(BN&&BN.eigen)BN.eigen.zeit+=dt;
  if(ZL.chk<=0){ZL.chk=.25;if((!GS.an||(GAME.tut&&GAME.tut()||{}).schritt==='bleiben')&&!zlWartet())for(const X of ZL.L)if(X.da&&X.mode==='gast'&&ZL.L!==ZL.H){X.mode='winken';X.t=0;X.H.m.moving=false}   // ausgeredet: winken und gehen
+  // Die Baustelle wurde verschoben: alles fallen lassen und am neuen Platz weitermachen
+  if(ZL.zog&&!GS.an&&ZL.L!==ZL.H){const z=ZL.zog;ZL.zog=null;if(BN&&BN.eigen&&BN.eigen.id===z){BAUSPIEL.aus(1);WPLATZ.aus(1);bennoFertig(BN)}if(ZL.id===z){WPLATZ.aus();BAUSPIEL.aus();HSG[0]=null;if(ZL.nagel)ZL.nagel.visible=ZL.pfahl.visible=false;ZL.id=null;for(const X of ZL.L)if(X.da&&!X.eigen){hsWeg(X);setProps(X.H,null);X.H.act=null;X.H.hoehe=0;X.H.sp=null;X.mode='gast';X.t=0;X.H.m.moving=false}}}
   if(ZL.id&&!GS.an&&(WPLATZ.da()&&WPLATZ.verbaut()||BAUSPIEL.da()&&BAUSPIEL.verbaut())){WPLATZ.aus();BAUSPIEL.aus();ZL.id=null;for(const X of ZL.L)if(X.da&&!X.eigen){X.mode='gast';X.t=0;X.H.m.moving=false}}
   const L=WORLD.geruestDa?WORLD.geruestDa():[],area=AV.H.m.area,be=BN&&BN.eigen?BN.eigen.id:null,o=L.find(q=>q.id===ZL.id)||L.find(q=>q.id!==be&&(q.area||'hof')===area&&!(GS.an&&heinzBaut(q)));if(be&&!GEWITTER.flucht()&&!L.some(q=>q.id===be))bennoFertig(BN);if(GEWITTER.flucht()){if(ZL.L.some(X=>X.da&&X.mode!=='flucht'&&X.mode!=='winken'))zlFlucht()}else if(ZL.id&&(!o||o.id!==ZL.id))zlEnde();else if(o&&!ZL.id&&!GS.an&&!ZL.L.some(X=>X.da&&!X.eigen&&X.mode!=='gast'&&X.mode!=='heim'))try{zlStart(o)}catch(e){console.error(e)}
   else if(BN&&ZL.id&&!BN.eigen&&!GS.an&&(!BN.da||BN.mode==='arbeit')&&ZL.zeit>.5){const q=L.find(q=>q.id!==ZL.id&&(q.area||'hof')===area);if(q&&!(BN.da&&BN.mode==='arbeit'&&(WPLATZ.mitten(dt)||BAUSPIEL.mitten(dt))))try{bennoAllein(BN,q)}catch(e){console.error(e)}}}
@@ -14022,7 +14024,7 @@ function init(){try{
  CORE.on('stall:sold',()=>kundeKommt());CORE.on('sleep',()=>{startSleep();hundBett()});
  // Runde 4: Objekte gekauft/verschoben/entfernt → Ställe abgleichen, Raster neu einlesen; Ruinen-Zustand (Brücke!) → Raster neu
  CORE.on('objs',e=>{penDirty=true;penT=.15;let any=false;const ids=[].concat(e&&e.added||[],e&&e.moved||[]);
-  for(const id of ids){const o=objById(id);if(o){markGrid(o.area);any=true}}if(!any||(e&&e.removed&&e.removed.length))markGrid('hof')});
+  for(const id of ids){const o=objById(id);if(o){markGrid(o.area);any=true}}if(!any||(e&&e.removed&&e.removed.length))markGrid('hof');for(const id of[].concat(e&&e.moved||[]))if(ZL.id===id||ZL.L[1]&&ZL.L[1].eigen&&ZL.L[1].eigen.id===id)ZL.zog=id});
  CORE.on('gehweg',e=>markGrid(e&&e.area));
  CORE.on('obj',e=>{const id=e&&e.id;if(id&&PENID[id]){penDirty=true;penT=.02}const R=id&&RUIN[id];if(!R)return;let st;try{const v=GAME.view(id);st=v&&v.state}catch(err){}if(st!==R.st){R.st=st;markGrid(R.area)}});
  ready=true;if(pendingPlace){placeApi(...pendingPlace);pendingPlace=null}setTimeout(()=>{try{grid('wald')}catch(e){}},2500);
@@ -19119,9 +19121,9 @@ const GAME=(()=>{
    if(a.ripe)p.push(a.ripe===1?'ein Feld ist reif':a.ripe+' Felder sind reif');
    // „Willkommen zurück“-Fenster: was inzwischen fertig ist (eigene Umsetzung)
    const rows=[];for(const o of OBJS){const m=marker(o.id);if(!m||!m.ready||m.bau||m.icon==='lock'||m.icon==='hammer')continue;const T=TY(o);if(!['grow','tier','angel','ofen','muehle'].includes(T.kind))continue;
-    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:c?c.ripe:(T.ripe||'Bereit')})}
+    const c=o.type==='feld'&&o.crop&&DATA.crops[o.crop];rows.push({id:o.id,area:o.area,name:c?c.title:T.w?T.name:(o.name||T.name),icon:m.item||(c&&c.item)||T.w&&T.item||DATA.icons[o.type]||o.type,status:S.obj[o.id].welk?'Eingegangen, muss weg':S.obj[o.id].tot?'Muss weg':c?c.ripe:(T.ripe||'Bereit'),weg:S.obj[o.id].welk||S.obj[o.id].tot?1:0})}
    // der eigene Hof zuerst, Gleiches in einer Zeile
-   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof').concat(rows.filter(r=>r.area!=='hof'))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
+   const zus=[],jz1=CORE.time().season;for(const r of rows.filter(r=>r.area==='hof'&&!r.weg).concat(rows.filter(r=>r.area!=='hof'&&!r.weg),rows.filter(r=>r.weg))){const q=zus.find(z=>z.name===r.name&&z.status===r.status&&z.area===r.area);if(q)q.n++;else zus.push(Object.assign({n:1},r))}
    const jahr=[jz1!==jz0?`Es ist ${CORE.SEASON_NAME[jz1]} geworden.`:'',WELKWEG.length?`${liste(WELKWEG)} ${WELKWEG.length>1||/n$/.test(WELKWEG[0])?'sind':'ist'} eingegangen.`:''].filter(Boolean).join(' ');
    pend.push(['welcome',{away:away/1000,jahr,jz:jz1,rows:zus.slice(0,8),more:zus.slice(8).reduce((n,z)=>n+z.n,0),energy:Math.max(0,Math.round(S.energy-e0)),sold:a.sold-b.sold,text:'Willkommen zurück!'+(p.length?' Während du weg warst, '+p.join(' und ')+'.':'')}])}
   if(typeof addEventListener==='function'){addEventListener('pagehide',save);
@@ -20042,7 +20044,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  function addPts(id,p){const s=S.npc[id];if(!s||!p)return false;let up=false;s.pts+=p;
   while(s.hearts<5&&s.pts>=DATA.heartPts[s.hearts]){s.pts-=DATA.heartPts[s.hearts];s.hearts++;up=true;heartGift(id,s.hearts)}
   if(s.hearts>=5)s.pts=0;emit('npcs');if(npcPlan(id).act!=='weg')float('npc:'+id,'+'+p+' Vertrauen','herz');refresh('npc:'+id,true);return up}
- const herzSatz=(id,h)=>(DATA.herzSatz&&DATA.herzSatz[id]||[])[h-1]||DATA.heartUp;
+ const herzSatz=(id,h)=>(DATA.herzSatz&&DATA.herzSatz[id]||[])[h-1]||(id==='marlies'?'Ich glaube, wir werden richtig gute Freunde. Hier, das ist für dich!':DATA.heartUp);
  function heartGift(id,h){const n=NPC(id),items=Object.assign({},n.thanks),taler=15*h,energie=5;
   const room=free();for(const k in items)items[k]=Math.min(items[k],room);give(items);S.coins+=taler;S.energy+=energie;
   emit('inv');emit('coins');emit('energy');
@@ -20596,7 +20598,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     break}
    case'lager':{const k=cap();c.sub=T.sub;c.status=`${k.used} von ${k.max} Plätzen belegt`+(k.used>=k.max?' – voll!':k.used>=k.max*.9?' – fast voll!':'');c.progress=k.used/k.max;break}
    case'weg':c.sub=o.to==='wald'?'Richtung Geisterholz':o.to==='dorf'?'Richtung Lindenbrook':'Richtung Hof';c.status=o.to==='wald'?'Das Pättken führt ins Geisterholz – '+(WINTERW.an()?'Holz, Tannengrün und Tannenzapfen.':'Pilze, Holz und Brombeeren.'):o.to==='dorf'?(S.lv<DATA.village.dorfLv?`Ins Dorf geht’s ab Level ${DATA.village.dorfLv}.`:'Die Landstraße führt ins Dorf Lindenbrook.'):'Hier geht’s zurück zum Hof.';c.icon='weg';break;
-   case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Im Bearbeiten-Modus kannst du es verschieben.';break;
+   case'deko':c.sub=T.sub||'';c.icon=o.key;c.status='Schmückt deinen Hof. Beim Verschieben kannst du es auch wieder abbauen.';break;
    default:
     c.sub=T.sub||'';
     if(o.type==='brett'){const os=orders(),n=os.filter(x=>!x.wait).length,m=os.filter(x=>!x.wait&&x.can).length;
@@ -22393,7 +22395,7 @@ const UI=(()=>{
   // passt es gedreht nicht mehr genau hierhin, rückt es höchstens 2 m zur Seite
   if(P.valid&&has(GAME,'canPlace')&&!G('canPlace',P.ref,P.x,P.z,P.rot).ok){let b=null,bd=9;for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){const e=dx*dx+dz*dz;if(e&&e<bd&&G('canPlace',P.ref,P.x+dx,P.z+dz,P.rot).ok){b=[dx,dz];bd=e}}if(b){P.x+=b[0];P.z+=b[1]}}
   placeCheck()}
- function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){toast(P.why||'Hier ist kein Platz.');return}
+ function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){const w=$('pb-why');if(w&&!w.hidden&&w.animate)/* steht schon rot in der Leiste: nur kurz wackeln, nicht noch einmal darüber schreiben */w.animate([0,-6,6,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320});else toast(P.why||'Hier ist kein Platz.');return}
   const n=U.toastN;
   if(P.mode==='buy'){if(!has(GAME,'buy')){toast('Kaufen geht gerade noch nicht.');return}const r=act(()=>G('buy',P.key,P.x,P.z,P.rot));if(r.ok===false)return;
    if(U.toastN===n)toast(r.msg||P.name+' steht jetzt auf deinem Hof!',shopSym(P.key,P.type,P.crop));const back=ED.fromShop;placeEnd();if(back)editSet(false);return}

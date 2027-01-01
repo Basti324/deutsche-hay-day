@@ -1370,7 +1370,7 @@ const UI=(()=>{
   // passt es gedreht nicht mehr genau hierhin, rückt es höchstens 2 m zur Seite
   if(P.valid&&has(GAME,'canPlace')&&!G('canPlace',P.ref,P.x,P.z,P.rot).ok){let b=null,bd=9;for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){const e=dx*dx+dz*dz;if(e&&e<bd&&G('canPlace',P.ref,P.x+dx,P.z+dz,P.rot).ok){b=[dx,dz];bd=e}}if(b){P.x+=b[0];P.z+=b[1]}}
   placeCheck()}
- function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){toast(P.why||'Hier ist kein Platz.');return}
+ function placeOk(){const P=ED.P;if(!P)return;if(!P.valid){const w=$('pb-why');if(w&&!w.hidden&&w.animate)/* steht schon rot in der Leiste: nur kurz wackeln, nicht noch einmal darüber schreiben */w.animate([0,-6,6,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320});else toast(P.why||'Hier ist kein Platz.');return}
   const n=U.toastN;
   if(P.mode==='buy'){if(!has(GAME,'buy')){toast('Kaufen geht gerade noch nicht.');return}const r=act(()=>G('buy',P.key,P.x,P.z,P.rot));if(r.ok===false)return;
    if(U.toastN===n)toast(r.msg||P.name+' steht jetzt auf deinem Hof!',shopSym(P.key,P.type,P.crop));const back=ED.fromShop;placeEnd();if(back)editSet(false);return}
