@@ -150,7 +150,7 @@ const KUECHE=(()=>{
   const ZU={},zus=(k,f)=>{const o=ZU[k]=new THREE.Group();W.extra(()=>{f();W.fertig(o)})},zusatz=k=>{const o=k==='sahne'?abzug(MB.milch,new THREE.Group()):abzug(ZU[k],new THREE.Group());o.k=k;return o};
   zus('butter',()=>{box(.052,.036,.04,M('#f7d774',{glanz:45}),0,.018,0,.006);box(.05,.0015,.038,M('#fdeaa6',{glanz:30}),0,.0362,0,.0006)});
   zus('quark',()=>{const w=M('#fffdf6',{glanz:22});for(const[x,y,z,r]of[[0,.013,0,.03],[.02,.01,.012,.02],[-.02,.011,.008,.021],[.004,.01,-.02,.02],[.002,.028,.002,.019]])W.sph(r,w,x,y,z,1.05,.72,1)});
-  zus('kaese',()=>{const a_=M('#ffd257',{glanz:30}),b_=M('#ffe28a',{glanz:30});for(let i=0;i<11;i++){const a=i*2.4,q=.03*Math.sqrt((i+.5)/11);box(.026,.0042,.0055,i%3?a_:b_,Math.cos(a)*q,.004+.0032*(i%4),Math.sin(a)*q,.0016,.25*Math.sin(i*2),a*1.7,.25*Math.cos(i*3))}});
+  /* Locken vom Reiben: dicker, gebogen und kräftig gelb. Sie liegen flach übereinander */zus('kaese',()=>{const a_=M('#ffc02e',{glanz:30}),b_=M('#ffd766',{glanz:30});for(let i=0;i<9;i++){const a=i*2.4,q=.027*Math.sqrt((i+.3)/9),r=.013+.004*(i%3);W.tor(r,.0034,i%3?a_:b_,Math.cos(a)*q-r*.6*Math.cos(a*1.7),.0035+.0036*Math.floor(i/3),Math.sin(a)*q-r*.6*Math.sin(a*1.7),PI/2+.1*Math.sin(i*2),0,a*1.7-.7,1.5,8)}});
   zus('schmelz',()=>{const a_=M('#f6bf42',{glanz:75}),b_=M('#cf8a2c',{glanz:45});for(const[x,z,r]of[[0,0,.032],[.024,.012,.02],[-.02,.017,.021],[-.006,-.024,.02]])W.sph(r,a_,x,.003,z,1,.22,1);for(let i=0;i<4;i++)W.sph(.006+.002*(i%2),b_,.019*Math.cos(i*1.9),.0085-.0006*i,.019*Math.sin(i*1.9),1.2,.3,.9)});
   // Schüssel mit Teig
   const sch=teil(s,()=>{const k=M('#d8b27a',{glanz:50});lat([[0,0],[.1,0],[.105,.01],[.132,.022],[.163,.046],[.189,.08],[.209,.119],[.224,.156],[.232,.166],[.229,.172],[.219,.171],[.21,.156],[.195,.119],[.175,.084],[.148,.052],[.118,.032],[.088,.022],[0,.02]],M('#c8683f',{glanz:55,spec:'#ffe0c8'}),0,0,0,44);tor(.2235,.0045,k,0,.14,0,PI/2,0,0,TAU,44);tor(.2115,.0035,k,0,.118,0,PI/2,0,0,TAU,44)});sch.scale.setScalar(SG);
@@ -310,6 +310,26 @@ const KUECHE=(()=>{
   // Dreht um die Kante unten bei x=px und legt diese Kante nach zx
   G.lege=(px,y,z,zx,w,hoch=0)=>{T0.makeTranslation(-px,-y,-z);R.makeRotationZ(w);T1.makeTranslation(zx,y+hoch,z);G.matrix.copy(T1).multiply(R).multiply(T0);G.matrixWorldNeedsUpdate=true;E0.forEach((e,i)=>EP[i].copy(e).applyMatrix4(G.matrix))};G.lege(0,0,0,0,0);
   G.weg=()=>{B.s.remove(G);for(const m of MA)m.dispose()};return G}
+ /* Mais wird nicht in Scheiben geschnitten (Bastian, 1.1.2027: „Die Schneideanimation vom Mais ist verbuggt“). Der Kolben steht auf dem Brett, das Messer gleitet viermal an ihm herunter, und die Körner rieseln auf einen Haufen. Jedes Korn ist von Anfang an dasselbe */
+ function maisRunter(b,los,nah,ganz){const X=BR[0]-.07,Z=BR[1]-.02,Y=TI.y+SLH+.0008,RE=15,SP=16,HO=.158,KN=RE*SP,kern=h=>.0205-.0035*cl((h-.11)/.05,0,1)-.002*cl(1-h/.02,0,1),HB=.66,TT=4*HB+.55,sin=i=>{const q=Math.sin(i*91.7)*4371.3;return q-Math.floor(q)};let G=null;
+  const bau=()=>{G=new THREE.Group();G.position.set(X,Y,Z);const me=(g,c,o)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;m.raycast=()=>{};(o||G).add(m);return m};
+   G.kern=me(new THREE.LatheGeometry([0,.004,.02,.06,.11,.14,.157,.164].map((h,i)=>new THREE.Vector2(i===0||i===7?.0001:kern(h)*(i===6?.55:1),h)),20),'#f1e2a4');
+   // Drei Hüllblätter liegen schon abgezogen dahinter
+   for(let i=0;i<3;i++){const g=new THREE.SphereGeometry(.05,14,8);g.scale(1.25-.1*i,.1,.36);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,p.getY(k)+1.6*p.getX(k)**2+3*p.getZ(k)**2);g.computeVertexNormals();const m=me(g,['#8fb84e','#7aa63e','#a5c765'][i]);m.position.set(.115+.03*i,.006+.004*i,-.085+.026*i);m.rotation.y=.25+.5*i}
+   const K=new THREE.InstancedMesh(new THREE.SphereGeometry(.0064,8,6),new THREE.MeshLambertMaterial({color:'#ffffff'}),KN);K.castShadow=K.receiveShadow=true;K.frustumCulled=false;K.raycast=()=>{};G.add(K);G.K=K;G.k=[];const c=new THREE.Color();
+   for(let i=0;i<KN;i++){const re=Math.floor(i/SP),s=i%SP,a=(s+(re%2)*.06)/SP*TAU,h=.011+re*(HO-.016)/RE,cut=Math.round((((PI/2-a)/(PI/2))%4+4)%4)%4;c.set(i%7===0?'#ffe58a':i%3===0?'#ffcf33':'#ffc61e');K.setColorAt(i,c);G.k.push({a,h,cut,q:sin(i),w:sin(i+500)*TAU,v:sin(i+900)})}
+   B.s.add(G)},M4=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),E=new THREE.Euler(),SC=new THREE.Vector3(),
+  stell=t=>{const c=Math.min(3,Math.floor(t/HB)),w=cl(t/HB-c,0,1),vorbei=t>=4*HB,ab=sst(.3,.74,w),dreh=c-1+sst(.0,.26,w);G.kern.rotation.y=0;const th=vorbei?3:c?dreh:0;G.kern.rotation.y=th*PI/2;
+   const hk=vorbei?0:(HO+.012)*(1-ab),x=X+kern(hk)+.0022;
+   // Das Messer gleitet am Kolben herunter, geht rechts weg und kommt oben wieder
+   const hoch=w<.3?sst(0,.3,w):1-0,rechts=w>.74?sst(.74,1,w):w<.3?1-sst(.06,.3,w):0;B.klinge.position.set(x+.05*rechts,Y+(w>.74?mix(0,HO+.012,sst(.78,1,w)):w<.3?HO+.012:hk)+(vorbei?.5*sst(0,.4,t-4*HB):0),Z+.03+(w>=.3&&w<=.74?.012*Math.sin((w-.3)/.44*PI):0));B.klinge.rotation.set(-.04,0,0);
+   if(!vorbei&&w>.3&&b.kl!==c){b.kl=c;laut('step',.5)}
+   G.k.forEach((k,i)=>{const t0=(k.cut+.3+.44*(1-Math.sqrt(cl(k.h/(HO+.012),0,1))*.999))*HB,n=t-t0;let sc=1;if(n<0){const a=k.a+th*PI/2,rr_=kern(k.h)+.0035;P.set(Math.sin(a)*rr_,k.h,Math.cos(a)*rr_);SC.set(.95,.9,.8);E.set(0,a,0)}else{
+      const T=.2+k.h*1.1,u=Math.min(1,n/T),q=.058*Math.sqrt(k.q),lx=.083+Math.cos(k.w)*q*.95,lz=.03+Math.sin(k.w)*q*.9,ly=.0055+.02*(1-k.q)*((k.cut+k.v)/4),a=PI/2+((k.a+k.cut*PI/2-PI/2+PI*9)%TAU-PI),r0=kern(k.h)+.006,bo=n>T&&n<T+.16?.007*Math.sin((n-T)/.16*PI):0;
+      P.set(mix(Math.sin(a)*r0,lx,u),mix(k.h,ly,u*u)+.012*Math.sin(Math.min(1,u*2)*PI)*(1-u)+bo,mix(Math.cos(a)*r0,lz,u));SC.set(1,.86,.9);E.set(u*6*k.v,k.w,u*4);if(u>=1&&!k.p&&i%9===0){k.p=1;laut('tipp',.14)}}
+     M4.compose(P,Q.setFromEuler(E),SC);G.K.setMatrixAt(i,M4)});G.K.instanceMatrix.needsUpdate=true};
+  los(nah('messer',TT,{an(){ganz();for(const q of F.bel){q.o.visible=false;if(q.T)for(const o of q.T)o.visible=false}B.messer.visible=false;B.klinge.visible=true;CAM.messer[0]=[X+.11,Y+.3,Z+.44];CAM.messer[1]=[X+.045,Y+.055,Z];b.kl=-1;bau();stell(0)},im:t=>stell(t),
+   aus(){b.kl=-1;B.s.remove(G);G.traverse(m=>{if(m.geometry){m.geometry.dispose();m.material.dispose()}});G=null;b.o.visible=false;for(const o of b.T){o.visible=true;o.position.copy(o.ort);o.rotation.z=0}b.fertig=1;B.klinge.visible=false}}))}
  /* Alle drei Zutaten färben den Teig, nicht nur die erste (Bastian, 28.12.2026: „Die Zutaten sollten beim Mixen auch die Farbe des Teigs beeinflussen“). Zahl = wie stark sie färbt */
  const SAFT={apfel:['#f0dc96',.5],kirschen:['#c9455c',1.5],erdbeere:['#ee7f86',1.3],brombeeren:['#84508f',1.7],haselnuss:['#c89a63',1],kuerbis:['#f2a13e',1.2],moehre:['#f0a04c',1],kartoffel:['#ecd68c',.5],gruenkohl:['#8fb35c',1.4],speck:['#e2ab8b',.7],zwiebel:['#ead6c4',.4],pilze:['#c7a680',1],mais:['#f7d350',1],fisch:['#eeb294',.7],trueffel:['#8d7360',1.4],milch:['#fff6e2',.7],butter:['#f6d98a',1],quark:['#fffaf0',1]};
  function teigFarbe(z,te){let a=.9,R=.953*a,G=.875*a,B_=.682*a;for(const k of te?[...z,te]:z){const[f,w]=SAFT[k]||['#f3dfae',.5],n=parseInt(f.slice(1),16);R+=w*(n>>16)/255;G+=w*(n>>8&255)/255;B_+=w*(n&255)/255;a+=w}return new THREE.Color().setRGB(R/a,G/a,B_/a,THREE.SRGBColorSpace)}
@@ -343,7 +363,7 @@ const KUECHE=(()=>{
   // Beeren und Nüsse werden nicht geschnitten: Aus dem Stück wird gleich die Handvoll
   const ganz=()=>{for(const b of fest)if(!SCHN(b.k)){b.o.visible=false;for(const o of b.T)o.visible=true}};
   /* 1 SCHNEIDEN: von rechts nach links, je Stück vier Schnitte. Die Scheibe steht noch einen Augenblick an der Klinge und kippt dann um */
-  const HUB=.46,TS=4*HUB+.75,CX=-.11;schn.forEach(b=>{const l=LIEGT[b.k]?.085:DICK[b.k]||.05,px=BR[0]+CX,fi=b.k==='fisch',re=fi?.046:l,W_=(l+re)/5,xs=c=>px+re-W_*(c+1),hoch=LIEGT[b.k]?DICK[b.k]:LEG[b.k].un,y0=Y+SLH+.0008;
+  const HUB=.46,TS=4*HUB+.75,CX=-.11;schn.forEach(b=>{if(b.k==='mais'){maisRunter(b,los,nah,ganz);return}const l=LIEGT[b.k]?.085:DICK[b.k]||.05,px=BR[0]+CX,fi=b.k==='fisch',re=fi?.046:l,W_=(l+re)/5,xs=c=>px+re-W_*(c+1),hoch=LIEGT[b.k]?DICK[b.k]:LEG[b.k].un,y0=Y+SLH+.0008;
    /* Fächer: Die erste Scheibe liegt flach, jede weitere lehnt sich an die davor. AB = Abstand, WI = Winkel, sodass sie sich gerade berühren */
    const AB=1.5*W_,WI=[PI/2,Math.atan(1.42),Math.acos(1/1.5)-.03,Math.acos(1/1.5)-.03],voll=Math.min(2*hoch,.12),FX=c=>Math.min(BR[0]+.19-voll*.7,px+re+.03+3*AB)-c*AB;los(nah('messer',TS,{
     // Jede Zutat kommt in die Mitte vom Brett. Das Messer geht durch, erst dann kippt die Scheibe zur Seite: So steckt nie eine Klinge in einem Stück
@@ -386,9 +406,11 @@ const KUECHE=(()=>{
   los(mit('kuchen',2.1,{an(){formRuht();B.sch.visible=false;B.brett.visible=true;for(const b of fest)for(const o of b.T||[])o.visible=false;F.dampf=1;A.m.position.set(FO[0]-.02,0,HIN[1]);A.m.rotation.y=.1;A.steht();A.blick(0,.3);A.zu=1;A.freut=1;A.ml=1;M.ml=.7;M.miene=[.5,.2];M.blick(.5,.2);if(st<2){A.zu=0;A.freut=0;A.ml=-.3;A.miene=[0,.6];M.ml=-.1}laut('plop',.6)},im(t,u){A.ziel({torso:[.1*Math.sin(cl(u*1.6,0,1)*PI),0,0]});if(u>.62)A.zu=0;M.nickt=u>.5},aus(){A.zu=0;A.freut=0;A.ml=null;M.nickt=0;A.ziel({torso:[0,0,0]})}}));
   /* 8 PROBIEREN: Man sieht das Stück, dann dasselbe Stück mit Biss, dann Martinas Gesicht. Mund auf und Kauen ganz nah ist raus (Bastian, 29.12.2026: „trotzdem komisch animation und komisch kamerawinkel“).
      Die Lücke im Kuchen zeigt zur Kamera */
-  los(mit('martina',1.3,{an(){B.teller.visible=B.gabel.visible=true;B.gabel.position.set(1.4,TI.y+.006,.16);B.gabel.rotation.set(-PI/2,0,.08);stueckDa();B.form.rotation.y=-1.15;A.m.rotation.y=.25;A.blick(.3,.2);M.miene=[.5,.2];M.ml=.6;M.blick(.15,.42);M.gest('L','tisch');M.gest('R','tisch');M.ziel({torso:[.02,0,0]})}}),
+  los(mit('martina',1.3,{an(){B.teller.visible=B.gabel.visible=true;/* Die Gabel liegt von Anfang an, wo sie am Ende liegt: Zinken auf dem Teller, Stiel auf dem Rand. Vorher sprang sie mitten in der Einstellung (Bastian, 1.1.2027) */B.gabel.position.set(1.652,TI.y+.0195,.24);B.gabel.rotation.set(-PI/2-.11,0,.16);stueckDa();B.form.rotation.y=-1.15;A.m.rotation.y=.25;A.blick(.3,.2);M.miene=[.5,.2];M.ml=.6;M.blick(.15,.42);M.gest('L','tisch');M.gest('R','tisch');M.ziel({torso:[.02,0,0]})}}),
    nah('teller',1.1,{an(){B.st.visible=false},aus(){B.st.visible=true}}),
-   nah('teller',1.3,{an(){B.st.visible=false;B.ksp.visible=false;/* Zinken auf dem Teller, Stiel auf dem Rand: Vorher schwebte sie (Bastian, 28.12.2026) */B.gabel.position.set(1.628,TI.y+.0195,.232);B.gabel.rotation.set(-PI/2-.11,0,.16);B.kruemel(1);laut('tipp',.35)},aus(){B.st.visible=true}}),
+   // Dazwischen die Gesichter: So fehlt der Bissen nicht von einem Bild aufs nächste
+   {d:1.2,cam:'martina',schnitt:1,an(){leute(true);B.ksp.visible=true;A.blick(.3,.1);A.miene=[.3,.3];M.miene=[.1,.3];M.blick(.1,.3);M.ml=.15},im(t){M.ziel({head:[.05+.02*Math.sin(t*9),0,0]})},aus(){M.ziel({head:[0,0,0]})}},
+   nah('teller',1.2,{an(){B.st.visible=false;B.ksp.visible=false;B.kruemel(1);laut('tipp',.35)},aus(){B.st.visible=true}}),
    {d:1.1,cam:'martina',schnitt:1,an(){leute(true);M.miene=[.1,.45];M.blick(-.12,-.2);M.ml=.1;A.miene=[.35,.5];F.r0=A.m.rotation.y},im(t,u){A.m.rotation.y=mix(F.r0,-.12,sst(0,.8,u))}},
    {d:2.2,halt:1,cam:'martina',an(){F.schnell=0;leute(true);A.m.rotation.y=-.12;M.griff.R=null;reagiert(st);laut(st>3?'level':st>2?'fertig':'step',.8)},im(t){M.blick(.36,st<2?.1:-.02);if(st>2)M.nickt=t<(st>4?1.6:1.1);if(st===2)M.ziel({head:[0,0,.16],torso:[-.03,0,.03*Math.sin(t*3)]});if(st===1)M.ziel({torso:[-.1,0,0],head:[.05,.22*Math.sin(t*7),0]});if(st===1)A.ziel({torso:[.12,0,.04],head:[.12,.12*Math.sin(t*5),.08]})}},
    {d:.05,cam:'ergebnis',an(){F.ph='fertig';ui()}});
@@ -405,7 +427,9 @@ const KUECHE=(()=>{
   // Sahne in die Lücken und einer in die Mitte, Käse über alles gestreut
   const zu=(k,x,y,zz,s,i)=>{const o=B.zusatz(k);o.zus=k;o.y0=y;o.dy=y-.074;o.position.set(x,y,zz);o.rotation.y=i*1.9;o.scale.setScalar(s);o.we=!!Math.hypot(x,zz)&&Math.abs((Math.atan2(zz,x)-WM+3*PI)%TAU-PI)<.5;o.or={p:o.position.clone(),r:o.rotation.clone(),s};if(k==='kaese'){o.roh=o.children.slice();const g=B.zusatz('schmelz');o.gar=g;g.visible=false;o.add(g)}G.add(o)};
   if(F.ob==='sahne'){for(let i=0;i<8;i++){const a=(i+.5)/8*TAU+.2;zu('sahne',Math.cos(a)*.114,.075,Math.sin(a)*.114,.98,i)}zu('sahne',0,.088,0,1.3,9)}
-  if(F.ob==='kaese')for(let i=0;i<19;i++){const a=i*2.4+.3,q=.128*Math.sqrt((i+.4)/19);zu('kaese',Math.cos(a)*q,.088+(i%3)*.003,Math.sin(a)*q,1.05,i)}for(const o of G.children)o.visible=false}
+  if(F.ob==='kaese'){// Jede Handvoll liegt oben auf dem, was schon da ist. Vorher steckten die Streifen in den Kartoffeln
+   const S_=G.children.slice().map(o=>{const c=new THREE.Box3().setFromObject(o),m=G.worldToLocal(c.max.clone()),n=G.worldToLocal(c.min.clone());return[(m.x+n.x)/2,(m.z+n.z)/2,(m.x-n.x+m.z-n.z)/4,m.y]});
+   for(let i=0;i<17;i++){const a=i*2.4+.3,q=.124*Math.sqrt((i+.4)/17),x=Math.cos(a)*q,z=Math.sin(a)*q,y=S_.reduce((h,e)=>Math.hypot(e[0]-x,e[1]-z)<e[2]+.014?Math.max(h,e[3]-.002):h,.079);zu('kaese',x,y,z,1,i)}}for(const o of G.children)o.visible=false}
  // Rohe und gebackene Farben
  const RUSS=new THREE.Color('#2a1a12'),GOLD=new THREE.Color('#c8803a'),BACK={gut:['#f2dfb4','#d9974a'],flau:['#f2dfb4','#e0bd84'],schlecht:['#e3cfa6','#6a452a']};
  /* Teigrand: 0 = liegt unten in der Form, 1 = fertig. Er steigt an der Wand hoch und ragt nie durch das Blech */

@@ -506,6 +506,7 @@ diffuseColor.rgb*=col;`);
     Farben kommen aus einer 1024er-Maskentextur (Wege mit weichen Rändern, Erde, AO) + Rauschen im Shader. */
  const A={};          // Daten je Gebiet
  const MASKS={hof:168,wald:128,dorf:128},MS=a=>MASKS[a]||128;   // Kantenlänge der Bodenmaske je Gebiet in m
+ const WALDWEG=[[-7,69.5],[-7.4,80],[-10.5,92],[-11,112]];
  const BR={N:0};      // Bach (abgetastet)
  function areaC(a){const b=LAYOUT.areas[a].bounds;return[(b[0]+b[1])/2,(b[2]+b[3])/2]}
  function setupBrook(){const b=LAYOUT.brook,P=b.pts,pts=[[P[0][0]-2,-186],[P[0][0]+1.2,-112],...P,[P[P.length-1][0]-1.2,112]];
@@ -567,7 +568,7 @@ diffuseColor.rgb*=col;`);
   for(const p of LAYOUT.paths)if(p.area===a){if(p.kind==='hofplatz'){line(p.pts,p.w+2.2,'g',1.6,.55);line(p.pts,p.w,'r',.9,.9)}else line(p.pts,p.w-.5,'r',.7,1);
    seed(p.pts.length*13+p.w*7);for(let i=0;i<p.pts.length-1;i++){const[ax,az]=p.pts[i],[bx,bz]=p.pts[i+1],L=Math.hypot(bx-ax,bz-az);
     for(let s=0;s<L;s+=1.1){const t=s/L,nx=-(bz-az)/L,nzz=(bx-ax)/L,sd=(rnd()<.5?-1:1)*(p.w/2-.1+rnd()*.3);circ(ax+(bx-ax)*t+nx*sd,az+(bz-az)*t+nzz*sd,.35+rnd()*.45,'r',.35)}}}
-  for(const p of D.extraPaths)line(p.pts,p.w,'r',.7,p.amt||1);if(a==='hof')WEGE.male(g,X,Z,S);
+  for(const p of D.extraPaths)line(p.pts,p.w,'r',.7,p.amt||1);if(a==='hof')line(WALDWEG,2.6,'r',.7,.85);if(a==='hof')WEGE.male(g,X,Z,S);
   for(const r of D.dirt)rect(r.x,r.z,r.w,r.d,'g',r.soft??1,r.amt??.8);
   for(const r of D.dirtC)circ(r.x,r.z,r.r,'g',r.amt??.7);
   // Bachufer: nasse Erde
@@ -609,7 +610,7 @@ diffuseColor.rgb*=col;`);
   // Stromschnellen: lose Gruppen statt einer Reihe. Große Brocken am Rand, kleine und flache dazwischen, die meisten liegen tief im Wasser. Um jeden Stein schäumt es, dahinter zieht das Wasser eine Fahne (uSt im Wasser-Shader)
   D.stAb=D.stones.length;D.bachS=[];
   {const st=[],L=[[[-2.05,-.5,1.75,.02],[-1.35,.55,1.15,-.2],[-.55,-1.15,.8,-.17],[.25,.35,1.3,-.3],[.95,-.75,.75,-.12],[1.5,.95,.95,-.22],[2.15,.1,1.6,-.02],[-.35,1.9,.7,-.18],[2.0,1.75,.8,-.1]],[[2.1,-.7,1.7,0],[1.25,.35,1.2,-.22],[.55,-1.3,.7,-.14],[-.3,.1,1.15,-.28],[-1.05,-.85,.85,-.16],[-1.45,.9,1.05,-.2],[-2.15,.3,1.65,-.02],[.45,1.75,.75,-.18],[-2.05,2.0,.75,-.1]]];
-   BR.rap.forEach((fr,q)=>{let i=0;while(i<N&&BR.f[i]<fr)i++;const x1=BR.x[i+1]-BR.x[i-1],z1=BR.z[i+1]-BR.z[i-1],l=Math.hypot(x1,z1),dx=x1/l,dz=z1/l,k=BR.w/4.6;for(const[u,f,gr,y]of L[q]){const x=BR.x[i]-dz*u*k+dx*f,z=BR.z[i]+dx*u*k+dz*f;D.bachS.push({x,y:y-.1,z,s:gr});if(st.length<18)st.push(new THREE.Vector4(x,z,gr*.36,Math.atan2(dz,dx)))}for(let k=0;k<12;k++)rnd()});
+   BR.rap.forEach((fr,q)=>{let i=0;while(i<N&&BR.f[i]<fr)i++;const x1=BR.x[i+1]-BR.x[i-1],z1=BR.z[i+1]-BR.z[i-1],l=Math.hypot(x1,z1),dx=x1/l,dz=z1/l,k=BR.w/4.6;for(const[u_,f,gr,y]of L[q]){/* in der Mitte bleibt eine Rinne frei, da passt der Kahn durch (Bastian, 1.1.2027: „Wo soll man mit dem Boot hin?“) */const u=Math.sign(u_)*(1.14+Math.abs(u_)*.45);const x=BR.x[i]-dz*u*k+dx*f,z=BR.z[i]+dx*u*k+dz*f;D.bachS.push({x,y:y-.1,z,s:gr});if(st.length<18)st.push(new THREE.Vector4(x,z,gr*.36,Math.atan2(dz,dx)))}for(let k=0;k<12;k++)rnd()});
    const U=W.mats.water.uniforms.uSt.value;for(let i=0;i<18;i++)U[i].copy(st[i]||new THREE.Vector4(9999,9999,.1,0))}}
  function buildPond(p){if(p.rx)return;/* den Ententeich zeichnet teich.js */const D=A[p.area];if(p.nr==null)return buildPond0(p);const n=D.stones.length,m=D.plant.list.length;buildPond0(p);for(let i=n;i<D.stones.length;i++)D.stones[i].nr=p.nr;for(let i=m;i<D.plant.list.length;i++)hiTeil(D.plant.list[i],p.nr)}
  function buildPond0(p){const D=A[p.area],R=p.r+.85,shore=p.r+.6,g=new THREE.CircleGeometry(R,40);g.rotateX(-Math.PI/2);
@@ -2400,7 +2401,7 @@ diffuseColor.rgb*=col;`);
   B.sub(0,8,2.6,0,b=>{b.cylC(.3,.3,.4,C.dk,0,0,0,Math.PI/2,0,0,8);for(let k=0;k<4;k++){const a=k*Math.PI/2+.3,ca=Math.cos(a),sa=Math.sin(a);b.boxC(.22,7,.15,C.wd2,-sa*3.5,ca*3.5,.2,0,0,a);b.boxC(1.3,5,.06,C.wh,-sa*4+ca*.8,ca*4+sa*.8,.28,0,0,a,.95)}});
   B.box(1.2,2,.1,C.wd2,0,0,3.1,0,1);const m=new THREE.Mesh(B.geo(),W.mats.world);m.position.set(d.x,0,d.z);m.name='windmuehle';m.castShadow=m.receiveShadow=true;D.grp.add(m);D.muehle=m}   // eigenes Teil, weil im Film nur ein einzelner Flügel über die Bäume ragen würde
  const DECO2={kirche:bKirche,linde:bLinde,brunnen:bBrunnen,dorfhaus:bDorfhaus,windmuehle:bMuehle};
- function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of((LAYOUT.scenery||{}).felder||[]).flatMap(f=>f.weg?[{...f,z1:f.weg[0]},{...f,z0:f.weg[1]}]:[f])){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
+ function feldflur(a){const D=A[a],B=D.base;seed(13);for(const f0 of((LAYOUT.scenery||{}).felder||[]).filter(f=>!f.wald).flatMap(f=>f.weg?[{...f,z1:f.weg[0]},{...f,z0:f.weg[1]}]:[f])){const f={...f0,x0:f0.x0+(f0.rand||0)};   // rand: Acker beginnt erst hinter der Hecke
   const w=f.x1-f.x0,dz=f.z1-f.z0,cx=(f.x0+f.x1)/2,cz=(f.z0+f.z1)/2,tt=[[C.so,.95],[C.st,[1.05,1,.7]],[C.lf,[.95,1.05,.8]],[C.gr,[1,1.08,.75]]][Math.floor(rnd()*4)];
   B.box(w,.06,dz,tt[0],cx,0,cz,0,tt[1]);const n=Math.floor(w/1.6);for(let i=0;i<n;i++)B.box(.7,.12,dz-1,tt[0],f.x0+.8+i*1.6,0,cz,0,Array.isArray(tt[1])?tt[1].map(v=>v*.86):tt[1]*.86)}}
  // Laternenplätze im Dorf: vor der Investition stehen dort alte, dunkle Masten
@@ -2842,7 +2843,12 @@ diffuseColor.rgb*=col;`);
    // Allee entlang der Landstraße (Eichen), Kopfweiden um den Teich
    const al=sc.allee;if(al)for(const zz of al.z)for(let x=al.x0;x<=al.x1;x+=al.step){const xx=x+(rnd()-.5)*1.5;if(Math.abs(xx-5)<5||Math.abs(xx+5)<3||Math.abs(xx+15)<3||Math.abs(xx-brookX(LAYOUT.road.z))<5||Math.abs(xx+9)<2.5||Math.abs(xx+7.4)<2||!sichtFrei(a,xx,zz))continue;
     const ei={x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6};if(GROSS.frei(xx,zz))continue;ei.al=1;T.eiche.push(ei);blockC(D,xx,zz,.55)}
-   for(const p of LAYOUT.ponds)if(p.area===a&&!p.rx)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}}}
+   for(const p of LAYOUT.ponds)if(p.area===a&&!p.rx)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}
+   // Der Weg nach Süden läuft im Wald weiter, statt mittendrin aufzuhören
+   for(const k in T)T[k]=T[k].filter(p=>p.z<69||!WALDWEG.slice(1).some((q,i)=>segDist(p.x,p.z,WALDWEG[i][0],WALDWEG[i][1],q[0],q[1])<2.1));
+   // Die beiden alten Äcker im Süden werden Wald. Eigener Zufall, damit alle anderen Bäume bleiben, wo sie sind
+   for(const f of sc.felder||[])if(f.wald)for(let i=0,x0=f.x0-2;x0<f.x1+2;x0+=3.3,i++)for(let j=0,z0=f.z0-2;z0<f.z1+2;z0+=3.3,j++){const q=n=>h01(i+f.x0,j,n),x=x0+q(1)*2.3,z=z0+q(2)*2.3,t=q(4);if(q(3)>.5||Math.abs(x-brookX(z))<BR.w/2+3.2||!free(a,x,z,.9)||!sichtFrei(a,x,z))continue;
+    const k=t<.34?'eiche':t<.6?'birke':t<.85?'fichte':'kiefer';T[Math.abs(x-cx)>farX||Math.abs(z-cz)>farZ?'fichteF':k].push({x,z,s:.85+q(5)*.45,ry:q(6)*6.28})}}}
  // Bäume und Büsche auseinanderrücken: kein Baum in einer Hecke oder in einem anderen Baum, kein Busch am Stamm oder in einem anderen Busch
  function entzerren(a){const D=A[a],T=D.trees,weg=p=>{const i=D.blk.findIndex(b=>b.t===1&&b.x===p.x&&b.z===p.z);if(i>=0)D.blk.splice(i,1);const j=D.aoC.findIndex(b=>b.x===p.x&&b.z===p.z);if(j>=0)D.aoC.splice(j,1)},ok=[];
   const wand=p=>(D.walls||[]).some(([ax,az,bx,bz,l])=>{const t=cl(((p.x-ax)*(bx-ax)+(p.z-az)*(bz-az))/(l*l),0,1);return Math.hypot(p.x-ax-(bx-ax)*t,p.z-az-(bz-az)*t)<2.7});

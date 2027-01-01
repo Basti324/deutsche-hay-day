@@ -1008,6 +1008,12 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  function aus(nr=0){const q=SS[nr];if(!q)return;SS[nr]=null;WORLD.bauLicht(nr);CHARS.markGrid&&CHARS.markGrid(q.area);WORLD.grasFrei(grasWeg,q.area);if(q.an&&(WORLD.area||'hof')===q.area)CHARS.staub(q.x,q.z,1.1,22,'saege',.3);const k=TUN._k();if(k.K&&RB)for(const n of new Set([...q.zeigt,...q.war])){const i=n.lastIndexOf('|');k.weg_('bs_'+n.slice(0,i),+n.slice(i+1),+n.slice(i+1)+1)}for(const X of q.X)if(X&&X.H){X.H.sp=null;X.H.hoehe=0}}
  // Steht hier jemand mitten in der Szene oder davor im Bild? (der Hund räumt dann den Platz)
  const imBild=(a,x,z)=>SS.some(q=>{return!!q&&!!q.an&&a===q.area&&drin(q,x,z,.8,.2,3)});
+ /* Der Eingang zur Szene: vorn oder an der Seite, nie von hinten. Hinten steht die Wand, an der sie arbeiten. Vorher liefen sie zum nächsten freien Fleck, und der lag oft dahinter, also mitten durch die Mauer (Bastian, 1.1.2027).
+    vorn = steht er schon auf der richtigen Seite? */
+ const inS=(a,x,z)=>SS.find(q=>!!q&&!!q.an&&a===q.area&&drin(q,x,z,.05,.05,.05)),lok=(q,x,z)=>{const X=x-q.x,Z=z-q.z;return[X*q.co-Z*q.si,X*q.si+Z*q.co]},
+  kante=q=>q.sz==='am'?.5:(q.Q.feld[2]+q.Q.feld[3])/2,
+  tor=(a,x,z,frei)=>{const q=inS(a,x,z);if(!q)return null;const F=q.Q.feld,[u,v]=lok(q,x,z),k=kante(q),wv=Math.max(v,k+.2);let b=null,bs=1e9;for(const[p,w]of[[u,F[3]+.35],[F[0]-.4,wv],[F[1]+.4,wv],[u*.5,F[3]+.35],[F[0]*.8,F[3]+.35],[F[1]*.8,F[3]+.35]]){const X=q.x+p*q.co+w*q.si,Z=q.z-p*q.si+w*q.co,d=Math.hypot(p-u,w-v)+(frei(X,Z)?0:50);if(d<bs){bs=d;b=[X,Z]}}return bs<40?b:null},
+  vorn=(a,x,z)=>SS.every(q=>{if(!q||!q.an||a!==q.area)return true;const[u,v]=lok(q,x,z);return v>kante(q)||u<q.Q.feld[0]-2.6||u>q.Q.feld[1]+2.6});
  const sperrt=(a,x,z)=>SS.some(q=>{return!!q&&!!q.an&&a===q.area&&drin(q,x,z,-.1,-.1,-.1)});
  const verbaut=()=>{const q=SS[0];if(!q)return false;let F=q.Q.feld;if(q.rot){const E=[[0,2],[0,3],[1,2],[1,3]].map(([i,k])=>[F[i]*q.co+F[k]*q.si,F[k]*q.co-F[i]*q.si]),X=E.map(p=>p[0]),Z=E.map(p=>p[1]);F=[Math.min(...X),Math.max(...X),Math.min(...Z),Math.max(...Z)]}return GAME.objects().some(o=>o.id!==q.id&&(o.area||'hof')===q.area&&o.x+(o.w||1)/2>q.x+F[0]+.4&&o.x-(o.w||1)/2<q.x+F[1]-.4&&o.z+(o.d||1)/2>q.z+F[2]+.4&&o.z-(o.d||1)/2<q.z+F[3]-.4)};
  // Benno muss an die zweite Baustelle oder kommt zurück: Die Szene geht dann mit einem oder mit zweien weiter
@@ -1062,4 +1068,4 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  // Angetippt: ein kurzer Satz, passend zu dem, was sie gerade bauen
  const tipp=i=>{const q=i?SS[1]||SS[0]:SS[0]||SS[1];if(!q)return null;/* wer allein arbeitet, ruft nicht nach dem anderen */const A=q.Q.satz&&q.Q.satz[i];if(!A)return null;const B=q.zwei?A:A.filter(z=>!/Benno|Kalle|entscheid dich|Uaah/.test(z)),L=B.length?B:A,n=q['s'+i]=((q['s'+i]??Math.floor(Math.random()*L.length)-1)+1)%L.length;return GAME.nachbarSagt(i?'geselle':'zimmerer',L[n])};
  /* Wo steht das Bauteil? Der Baustaub hüllt es am Ende mit ein */const wand=id=>{const q=SS.find(q=>q&&q.an&&q.id===id&&q.sz==='am');if(!q)return[];const P=[];for(let i=0;i<20;i++){const st=i>13,u=st?((i-14)%3-1)*.8:((i%5)-2)*.62,v=st?SZ_+.25:ZW+.3,y=st?.35:.45+(i/5|0)*.8;P.push([q.x+u*q.co+v*q.si,y,q.z-u*q.si+v*q.co])}return P};
- return{wand,AM,an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,verbaut,mitten,allein,ruhe,pausiert,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();
+ return{wand,AM,an,suche,platz,start,takt,pose,nach,zeig,aus,da,imBild,sperrt,tor,vorn,verbaut,mitten,allein,ruhe,pausiert,tipp,SZ,WER,_s:(i=0)=>SS[i]}})();

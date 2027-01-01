@@ -302,6 +302,57 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
     - 15 Heinz bleibt stehen, bis das Bild schwarz ist. 16 Klöppel hängt frei in der Glocke, Kamera zeigt beide Gesichter ohne Pfosten davor
     - Von Jarvis beim Prüfen gefunden und behoben: Stange ging beim Löschen durch die Hand; Kalle und Benno liefen ineinander und durch dich hindurch; nach dem Löschen kurz noch einmal Abendrot; Heinz stellte sich vor der Brunnenreparatur mitten in Kalle. Dazu bleibst du nach dem Film da stehen, wo du gelöscht hast
     - In (99) nachgeholt: Kalles Bart reicht bis an die Haare, Männer mit Mütze haben hinten einen Haarkranz, die Glocke ist frei zu sehen, „übernehmen den Bau“ statt „sind unterwegs“. **Bleibt:** Schlammhaufen dicht an der Wäscheleine. Verschieben würfelt alle Bäume und Steine am Hof neu, das würde die abgenommene Einführung verändern
+- [ ] A131. **Antworten auf den Bericht `2027-01-01-a` (Bastian, 1.1.2027, 16:03 Uhr).** Was nicht angekreuzt ist, gilt als verschoben. Antworten im Wortlaut:
+  - *Bäume und Sträucher* (`baum117`): „Gut so“
+  - *Etwas aufgefallen* (`fund`): „Wie sehen verwelkte Obstbäume und Sträucher eigentlich aus? Mir gefällt es iwie immernoch nicht dass die 3 Sachen so nah aneinander stehen, Ideen? Mehere Vorschläge im nächsten Bericht dazu bitte. Mit Jarvis zusammen entwickeln. Kaale stelle mitten im Wald? [Angehängt: Bild 3f1582205152ff09247ebc2cebcebf1c, Bild 96af87f6c238cc5ebeb5a5933ffd0d88]“
+  - *Neu gebaut, insgesamt* (`neu129`): „siehe kommentare“
+  - *Fragezeichen auf den Karten: Es hat nichts getan, jetzt öffnet es wied* (`neu129-01483c`): „Gut so“
+  - *Neuer Tag: Neue Tagesaufgaben und neues Werkzeug kamen mit jeder versc* (`neu129-0c2be1`): „Was bekommt man jede Mitternacht???“
+  - *Film an der Wassermühle: Heinz’ Stock ruckte beim Gehen einmal pro Sek* (`neu129-242458`): „Gut so“
+  - *Jule kommt ab Level 7. Sie sucht am Zaun ihren Schlitten und sieht den* (`neu129-2fa7f3`): „Gut so: Werde ich dann auch beim durchspielen testen, auf die Liste packen, es sollte erklärt werden dass man die Leiste möglichst füllen soll und nicht den Strich treffen soll, falls das so ist und ausserdem sollte gesagt werden so größer die werden desto schwieriger wird das drauf setzen Die Bewertung ist aber auch wird, sitzen die Kugeln gerade gibt es silber, dann sollte es bei dieser Leiste auch mehrere Bereiche geben wo man drückt wo die Kugeln gerade sitzen, so gibt es ja nur nen grünen Bereich dann ist das bisschen random find ich“
+  - *Bild: Das Fenster, wenn du wiederkommst. Nach drei Tagen Pause. Herbst.* (`neu129-2fac84`): „Gut so“
+  - *Kleines: Der Wanderer trägt im Sommer keine Wollmütze mehr, am Kotten * (`neu129-373aae`): „Gut so“
+  - *Bild: Der Bach am Steg. Das Ufer schwingt jetzt weich aus, mit Schilf, Seero* (`neu129-37f7f6`): „Wo soll man mit dem Boot hin, es ist auf beiden Seiten zu, der Bach gefällt mir sonst aber ganz gut vom Design [Angehängt: Bild e213eb795022baf3e54477127465f9d0, Bild 68cda84732bae877c9a394ec74ccd925]“
+  - *„Willkommen zurück!“: Dein Hof steht jetzt oben, Gleiches steht in ein* (`neu129-3ab2b4`): „Gut so“
+  - *Kühe und Schweine: Heinz und Willi lobten die Tiere schon, als der Sta* (`neu129-3fb354`): „Gut so“
+  - *Bild: Dieselbe Stelle im Winter. Am Rand ist Eis, das Schilf ist braun.* (`neu129-434c39`): „Gut so“
+  - *Köder: Ein Maiskolben gibt 3 Körner statt 5. Teigkugeln brauchen Brot * (`neu129-4a0e20`): „Gut so: Im spiel steht 4? Würde es aber auch auf 2 senken“
+  - *Bild: Kelterei: Der Most läuft durch einen Schlauch ins Fass. Vorne arbeitet* (`neu129-5df4b5`): „Gut so: Das blubbern sieht noch etwas komisch aus aber sonst gefällt es mir, nachdem abfüllen verändert sich auch die Farbe der Kanne beim Wein, sonst gefällt es mir so“
+  - *Aufgaben: „Bring Martinas Bäckerei wieder zum Laufen“ verschwand nach * (`neu129-63d8b7`): „Gut so“
+  - *Level 10: Wer im Dorf noch nicht alles fertig hatte, kam mit der Gesch* (`neu129-7815bb`): „Verschieben“
+  - *Weinpumpe an der Kelterei: Der Hebel ging von allein auf und ab, das s* (`neu129-79e5f5`): „Gut so“
+  - *Bürgermeisterwahl: Der Knopf „Kandidieren“ ging nicht, du konntest als* (`neu129-8330a4`): „Verschieben: Thema fürs dorf“
+  - *Meldungen lagen über Gesichtern und über dem Levelfenster. Jetzt warte* (`neu129-8ea3de`): „Gut so“
+  - *Regenwürmer: Du gehst auf die Wiese, stampfst zweimal auf, und die Wür* (`neu129-a3d441`): „Man sollte die auch nicht direkt bekommen auch das sollte Zeit dauern, bedenke das bei der animation ausserdem finde ich die auch nicht so cool das man einfach iwie da im rasen rum gräbt, sollte auch für köder eine produktionszeit und animation geben, auch während der produktion ohne die figur, mach da mal was mit jarvis“
+  - *Bild: Beide arbeiten am Haus und am Gerüst. Jeder hämmert in seinem eigenen * (`neu129-abe051`): „Gut so: Gefällt mit erstmal gut, wird man sehen wie es sich beim durchspielen bewährt, wenn wir das mal durchspielen pack das mit als ein Punkt auf die Checkliste. Einer von beiden ist gerade aber durch die Mauer gelaufen, behebe es dass sowas nicht passieren kann“
+  - *Bild: Die runderen Figuren sind im normalen Spiel. * (`neu129-acf479`): „Gut so“
+  - *Leute im Dorf standen manchmal stundenlang ineinander oder liefen minu* (`neu129-b2f491`): „Verschieben“
+  - *Bild: Die Molkerei ist repariert. Die grauen Steinplatten standen leer herum* (`neu129-b38905`): „Gut so: Bei so Fehlern immer die Quelle suchen und gucen ob es bei anderen Sachen auftreten könnte um dies zu vermeiden“
+  - *Bild: Alles vollgestellt? Dann aufs Gerüst. Hier habe ich alles mit Blumenkü* (`neu129-c9943d`): „Verschieben: Da steht keiner auf dem Gerüst... und bauen die trotzdem dann an ner Mauer oder nur am Haus?“
+  - *Küche: Kirschen haben keinen Stein mehr, Erdbeeren sind halbiert, Brom* (`neu129-ca805a`): „Gut so“
+  - *Bild: Der Schneemann bekommt eine Medaille. Bronze, Silber, Gold oder gar ni* (`neu129-d270b4`): „Bitte ändern: Wofür ist dieser Streich auf dem Balken beim rollen eigentlich?“
+  - *Bennos Geburtstag ist weg.* (`neu129-d58c1b`): „Gut so“
+  - *Wachsen: Apfel 8 Minuten statt 4, Kirsche 10 statt 5, Haselnuss 12 sta* (`neu129-d8ab4f`): „Bitte ändern: Können alle noch etwas länger finde ich, es sollte ein Grindgame ja auch sein, es sollte dauern bis man alles freischaltet, guck dir mal die Produktionszeiten bei hayday an, mach dir mal einen generellem überblick nach Produktionszeiten und wie sie sich pro Level verhalten, also das Level wo man sie freischaltet, bedenke dabei das hayday 100+ Level hat und wir stand jetzt 30“
+  - *Küche: Der Teig rollt sich in der Form ab. Danach wählst du Sahne, Käs* (`neu129-e7ddbd`): „Die schneide animation vom Mais ist verbuggt, das aufeinmal von dem Stück welches abeschnitten wird sowas wegspringt und die gabel aufeinmal auch woanders liegt innerhalb von einem Frame ist auch nicht gut, das ausrollen passt soweit, der Käse der noch nicht geschmolzen ist sieht auch noch verbuggt aus, behebe die Fehler mit Jarvis und dann lass uns hoffentlich auch das Thema abschließen“
+  - *Wahlabend: Erst redet das Dorf in der „Linde“, dann wird gezählt. Vorh* (`neu129-f20750`): „Verschieben“
+  - *Film: Käse pressen als Film. Gepresst wird ab der halben Zeit, die letzten M* (`neu129-f4a479`): „Bitte ändern: Wird der Käse dann einfach da auf dem Brett gereift? Die Grundsätzliche Animation finde ich gut aber es sieht noch sehr verbuggt aus, der Käse geht wenn er rausgeholt wird auch durch das Fass, der Eimer unten sieht auch komisch aus, Fehler einmal mit Jarvis zusammen beheben, er soll das auch gegenchecken“
+  - *Baustelle verschieben: Kalle und Benno sägten am alten, leeren Platz w* (`neu129-f537b7`): „Gut so“
+  - *Heinz und der Hühnerhof: Er hat dir erklärt, wie man einen Hühnerhof k* (`neu129-f7595c`): „Gut so“
+  - *Aufträge bringen auch nach Level 16 noch mit jedem Level mehr. Im Wint* (`neu129-faa1d1`): „Gut so: Test fürs durchspielen“
+  - *Butterkuchen und Bratkartoffeln* (`rezept130`): „Mach die änderungen aber es ist erst generell ein thema für später“
+  - *Käsesuppe mit Porree* (`suppe117-2343c2`): „Gut so“
+  - *Fischsuppe* (`suppe117-2c4ddd`): „Gut so“
+  - *Kürbissuppe* (`suppe117-417cfc`): „Gut so“
+  - *Kartoffelsuppe* (`suppe117-ef0b1b`): „Gut so“
+  - *Felder, Küche, Baustellen* (`zeit108-0bc30f`): „Gut so“
+  - *Tag und Jahreszeit* (`zeit108-2683b4`): „Gut so“
+  - *Kraft* (`zeit108-45c074`): „Gut so“
+  - *Unkraut* (`zeit108-666abd`): „Gut so“
+  - *Jeder Hof hat seine eigene Zeit. Besuchst du jemanden, siehst du desse* (`zeit108-77674c`): „Gut so“
+  - *Baustellen laufen bei allen nach echter Zeit, das ist gerecht.* (`zeit108-7ecfef`): „Gut so“
+  - *Eier, Milch, Enteneier* (`zeit108-90fbc7`): „Gut so“
+  - **Regel daraus:** Bei Fehlern wie den leeren Steinplatten immer die Quelle suchen und prüfen, ob dasselbe bei anderen Gebäuden auch passieren kann.
+  - **Checkliste fürs Durchspielen mit Bastian:** Bauen mit Kalle und Benno (bewährt es sich?) · Schneemann rollen, Leiste verständlich? · Aufträge nach Level 16 und im Winter.
 - [ ] A130. **Zukünftige Designs, wenn sonst nichts mehr zu tun ist (Bastian, 1.1.2027, nachts im Chat, „absolut keine prio“).** „Wenn du später nichts mehr zutun hast kannst du auch schonmal zukünftige designs bauen wie zum Beispiel den hof von heinz, ist aber absolut keine prio“
   - Dazu am 1.1.2027 nachts im Chat: „Inspiriere dich bei dem konzept für heinz farm an der Farm von greg aus hayday“ → nur die Idee dahinter (ein Hof, der voraus ist, voll und lebendig, mit kleinem Laden), keine Grafik, keine Anordnung, keine Texte und Namen von dort
   - Entwurf mit drei Ausbaustufen, allen Jahreszeiten und Nacht steht im Bericht `2027-01-01-a`, wartet auf Bastians Urteil
