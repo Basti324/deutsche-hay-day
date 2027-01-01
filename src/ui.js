@@ -463,7 +463,7 @@ const UI=(()=>{
 
  /* ---------- OBJEKTKARTE ---------- */
  let CD=null;
- const PANELS={orders:'orders',brett:'orders',auftraege:'orders',stall:'stall',stand:'stall',lager:'lager',speicher:'lager',shop:'shop',rathaus:'rathaus',invest:'rathaus',geschichte:'story',story:'story'};
+ const PANELS={orders:'orders',brett:'orders',auftraege:'orders',stall:'stall',stand:'stall',lager:'lager',speicher:'lager',shop:'shop',rathaus:'rathaus',invest:'rathaus',wahl:'rathaus',geschichte:'story',story:'story'};
  function onPick(e){const id=e&&e.id;if(!id||DL||FS||POP.on)return;
   if(id==='hund'){if(ED.on)return;const f=G('hundFund');if(f&&!f.ok)toast(f.msg);CHARS.hundStreicheln();return}   // nur Herzen und ein Kunststück, keine Meldung (Wunsch vom 23.12.2026)
 
