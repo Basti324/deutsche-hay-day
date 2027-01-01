@@ -12,7 +12,7 @@ const MAIN=(()=>{
   CHARS.init();UI.init();WEGE.start(GAME.S,mode==='admin',mode!=='normal');if(mode==='einfuehrung')INTRO.tor();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});
   CORE.on('input',()=>{M.lastIn=performance.now()});
-  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={INFOKARTE,WERK,WPLATZ,BAUSPIEL,FISCHER,SAMMEL,WEGE,KUECHE,JAHR,HEINZHOF,SCHRITTE:STORY.anfang.schritte,STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HOFK,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
+  if(location.protocol==='file:'||location.hostname==='127.0.0.1')window.__G={INFOKARTE,WERK,WPLATZ,BAUSPIEL,FISCHER,SAMMEL,WEGE,KUECHE,JAHR,EMPFANG,UFER,HEINZHOF,SCHRITTE:STORY.anfang.schritte,STORYIDS:STORY.scenes.map(s=>s.id).filter(i=>!i.startsWith("n2_bus")&&i!=="n2_geblieben"),INTRO,FILM,THREE,LIEBE,SCHNEEMANN,SCHILD,FISCHEREI,TEICH,RAST,RASTKARTEN,MUEHLE,HOFK,HEINZ,REZEPT,DEKO,TAGE,WUNDER,GROSS,BESUCH,HOFBUCH,RAHMEN,TUN,ERNTE,FUTTER,HOLZ,HAGEL,GEWITTER,FORST,CORE,LAYOUT,DATA,WORLD,CHARS,GAME,UI,LIFE,MAIN:M};
   // Alle Materialien übersetzen lassen, solange noch der Ladebalken läuft
   INTRO.bereit();await new Promise(r=>WORLD.vorab(null,null,r));
   window.__hofOk=true;requestAnimationFrame(loop)}

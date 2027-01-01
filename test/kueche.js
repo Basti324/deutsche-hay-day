@@ -12,5 +12,5 @@ const runde=async fertig=>{for(let k=0;k<1400;k++){await lauf(ds,ds);zeit+=ds;co
   if(bm&&an&&(bild+=ds)>=bm){bild=0;await foto(N+'_'+String(nr).padStart(2,'0')+'_'+q.t.toFixed(2)+'_'+q.c)}if(fertig(q))return}};
 await ev(t=>__G.KUECHE._dbg.teig(t),arg[4]||'milch');await runde(q=>q.i<0);for(const k of z){await ev(k=>__G.KUECHE._dbg.dazu(k),k);if(await runde(q=>q.i<0))break}
 if(zu){await ev(()=>__G.KUECHE._dbg.raus(1));await runde(q=>q.i<0);await ev(()=>__G.KUECHE._dbg.leeren());await runde(q=>q.i<0)}
-else{if(arg[5])await ev(o=>__G.KUECHE._dbg.oben(o),arg[5]);await ev(()=>document.querySelector('#kue [data-k=los]').click());await runde(q=>q.ph==='fertig')}
+else{/* seit den drei Schritten (31.12.2026) wählt man den Belag immer, auch „Ohne“ */for(let i=0;i<40&&!await ev(()=>!!document.querySelector('#kue [data-k=los]'));i++){await ev(o=>{const L=[...document.querySelectorAll('#kue [data-k=ob]')],b=L.find(q=>(q.dataset.z||'')===(o||''))||L[L.length-1];b&&b.click()},arg[5]||'');await lauf(300,50)}await ev(()=>document.querySelector('#kue [data-k=los]').click());await runde(q=>q.ph==='fertig')}
 let f=0;for(const[k,e]of Object.entries(M))if(e[0]>2){f++;log(`! ${k}: ${e[1].toFixed(3)} m @${e[2].toFixed(2)} ×${e[0]} von ${e[3]}`)}log(`Küche: ${nr+1} Schritte, ${(zeit/1000).toFixed(1)} s, ${f} Fehler`)};

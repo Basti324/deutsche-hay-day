@@ -47,6 +47,12 @@ const KUECHE=(()=>{
   fisch:W=>{const f=W.M('#f2a488',{glanz:45});for(const[x,z,a]of[[-.012,.006,.3],[.014,-.009,-.5]]){W.box(.038,.016,.024,f,x,.009,z,.006,0,a);for(let i=-1;i<2;i++)W.box(.0022,.0163,.02,'#f9cdb8',x+Math.cos(a)*i*.01,.0092,z-Math.sin(a)*i*.01,.001,0,a+.35)}},
   speck:W=>{const F=['#a8362f','#f6cdbb','#c9564a'];for(const[x,z,a]of[[-.016,.004,.2],[.013,-.012,1.1],[.012,.017,-.4]])F.forEach((f,i)=>W.box(.0225,.0075,.02,W.M(f,{glanz:35}),x,.004+i*.0075,z,.002,0,a))},
   gruenkohl:W=>{for(let i=0;i<5;i++){const a=i*2.399,q=.016*Math.sqrt(i);kraus(W,i%2?'#4f8f40':'#3c7a36',.036,.034,Math.cos(a)*q-Math.sin(a+2)*.016,.007+.003*i,Math.sin(a)*q-Math.cos(a+2)*.016,a+2,.3+.12*(i%3))}},
+  // entsteint und ohne Stiel (Jarvis, 31.12.2026: „Kirschen backen mit Stiel und Blatt“)
+  kirschen:W=>{const r=W.M('#b81a2c',{glanz:85}),d=W.M('#7c0e1c',{glanz:30});for(const[x,z]of[[-.02,.004],[.015,-.014],[.012,.02]]){W.sph(.0185,r,x,.0165,z,1,.92,1);W.sph(.0055,d,x+.002,.0322,z,1,.45,1)}},
+  // Erdbeeren halbiert, Schnittfläche nach oben, ohne grünen Schopf
+  erdbeere:W=>{const r=W.M('#d8202c',{glanz:70}),h=W.M('#f4707a',{glanz:45}),w=W.M('#ffe3df',{glanz:30}),T=(R,d)=>{const S=new THREE.Shape();S.moveTo(0,-R*1.25);S.bezierCurveTo(R*.75,-R*.95,R*1.25,R*.1,R*.8,R*.62);S.quadraticCurveTo(R*.4,R*.95,0,R*.72);S.quadraticCurveTo(-R*.4,R*.95,-R*.8,R*.62);S.bezierCurveTo(-R*1.25,R*.1,-R*.75,-R*.95,0,-R*1.25);const G=new THREE.ExtrudeGeometry(S,{depth:d,bevelEnabled:true,bevelSize:.002,bevelThickness:.003,bevelSegments:3,curveSegments:10});G.rotateX(-PI/2);return G};
+   for(const[x,z,a,y]of[[-.016,.006,.5,.003],[.017,-.006,-2.3,.006]])for(const[R,d,m,o]of[[.021,.011,r,0],[.0178,.0125,h,0],[.0075,.0135,w,0]]){const G=T(R,d);G.rotateY(a);W.g(G,m,x,y+o,z)}},
+  brombeeren:W=>{const r=W.M('#4a2250',{glanz:70});for(const[x,z,n]of[[-.016,.004,0],[.015,-.008,1]])for(let i=0;i<16;i++){const y=1-(i+.5)/16*2,q=Math.sqrt(1-y*y),a=i*2.399+n;W.g(new THREE.SphereGeometry(.0078,8,6),r,x+Math.cos(a)*q*.0135,.0175+y*.0135,z+Math.sin(a)*q*.0135)}},
   haselnuss:W=>{const n=W.M('#b26c30',{glanz:60}),k=W.M('#dcbb86');for(const[x,z,a]of[[-.015,.004,0],[.014,-.007,1],[.006,.019,2]]){W.sph(.0148,n,x,.0148,z,1,1.02,1);W.sph(.0112,k,x+.0062*Math.cos(a*2.1),.0122,z+.0062*Math.sin(a*2.1),1,1,1)}},
   pilze:W=>{for(const[x,z,a]of[[-.013,.004,.4],[.015,-.008,-.7]]){const c=Math.cos(a),t=Math.sin(a);W.cyl(.021,.021,.008,W.M('#a8693a'),x,.007,z,0,0,0,22);W.cyl(.0185,.0185,.0084,'#f1e4cc',x+c*.0025,.007,z-t*.0025,0,0,0,22);W.box(.026,.0078,.012,'#f1e4cc',x+c*.022,.007,z-t*.022,.003,0,a)}},
   trueffel:W=>{for(const[x,y,z,r]of[[-.012,.004,.006,0],[.014,.009,-.008,.3],[.004,.013,.012,-.25]]){W.cyl(.02,.02,.0035,'#2f221b',x,y,z,0,0,r,18);W.cyl(.0175,.0175,.0038,'#6a5040',x,y,z,0,0,r,18);W.tor(.009,.0012,'#d8c2a4',x,y+.0018,z,PI/2,r,0,4,12)}},
@@ -274,7 +280,7 @@ const KUECHE=(()=>{
    lauf(HIN[0],HIN[1],0,'weit'))}
 
  /* ---------- BACKEN: schneiden, rühren, umfüllen, belegen, Ofen, probieren ---------- */
- const SCHN=k=>!!BELAG[k]&&!/milch|gruenkohl|haselnuss/.test(k),TB=TI.y,ACH={brett:.012,sch:.13,form:.055},RAD={brett:.232,sch:.158,form:.206};
+ const SCHN=k=>!!BELAG[k]&&!/milch|gruenkohl|haselnuss|kirschen|erdbeere|brombeeren/.test(k),TB=TI.y,ACH={brett:.012,sch:.13,form:.055},RAD={brett:.232,sch:.158,form:.206};
  // Was auf dem Brett liegt, in fünf Teile: Die ersten zwei kommen in den Teig, der Rest obendrauf
  function teile(b){const[x,,z]=platz(b.n),L=[],ro=!!BELAG[b.k]&&!KRUG(b.k);for(let i=0;i<5;i++){const o=ro?B.schnitz(b.k):B.stueck(b.k,.62);o.k=b.k;o.nr=i;o.ort=V(x+[.078,.05,.018,.06,-.014][i],SLH+(ro?.001:LEG[b.k].un*.5),z+[.045,-.05,.05,.0,-.012][i]);o.position.copy(o.ort);o.rotation.set(0,i*2.4+b.n,0);o.scale.setScalar(o.g1=ro?.92:o.scale.x);o.visible=false;B.brett.add(o);L.push(o)}return L}
  const inSch=(i,n=1)=>{const a=1.05+(n>1?i/(n-1):.5)*(TAU-2.1),q=.078-.018*(i%2);return V(SCH[0]+Math.cos(a)*q,TB+.105+.006*(i%2),SCH[1]+Math.sin(a)*q)};
