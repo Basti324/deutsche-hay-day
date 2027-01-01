@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["122","4617fa1e15"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["122","5bd0d5f2b6"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -23617,7 +23617,7 @@ const HEINZB=(()=>{const PI=Math.PI,Q=-PI/2,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t
   const m=new THREE.Mesh(b.geo(),K.W.mats.world);m.castShadow=m.receiveShadow=true;G.add(m);weg.push(m);if(W)return{weg(){m.geometry.dispose()}};
   const g=new THREE.SphereGeometry(.05,6,4);g.scale(1,.8,1.6);const mt=new THREE.MeshLambertMaterial({color:'#f0b429'}),n=14,I=new THREE.InstancedMesh(g,mt,n),M=new THREE.Matrix4(),E=new THREE.Euler(),q=new THREE.Quaternion(),P=new THREE.Vector3(),O=new THREE.Vector3(1,1,1);let T=0;I.frustumCulled=false;G.add(I);
   const ort=(i,t)=>{const u=(t*(.16+.05*zf(i*3))+zf(i*7.7))%1,k=Math.sin(PI*u),a=zf(i*5.1)*2.6-1.3,r=1.2+2.6*zf(i*2.3),z0=bz-1.86+(i%4)*1.24;/* hinaus zu den Blüten und wieder heim */return[bx-.5-r*k*Math.cos(a),.56+k*(.5+zf(i)*.9)+.07*Math.sin(t*7+i*2),z0+r*k*Math.sin(a)+.16*k*Math.sin(t*3.1+i)]};
-  return{takt(t,dt){T+=Math.min(dt||.03,.1);const nacht=CORE.time().light<.35;for(let i=0;i<n;i++){const p=ort(i,T),w=ort(i,T+.05);M.compose(P.set(...p),q.setFromEuler(E.set(0,Math.atan2(w[0]-p[0],w[2]-p[2]),0)),O.setScalar(nacht?.001:1));I.setMatrixAt(i,M)}I.instanceMatrix.needsUpdate=true},weg(){m.geometry.dispose();g.dispose();mt.dispose();I.dispose()}}}
+  return{takt(t,dt){T+=Math.min(dt||.03,.1);const tm=CORE.time(),nacht=tm.light<.35||/regen|gewitter|hagel/.test(CORE.weather(tm.dayIndex,tm.h));/* nachts und bei Regen sind alle zu Hause */for(let i=0;i<n;i++){const p=ort(i,T),w=ort(i,T+.05);M.compose(P.set(...p),q.setFromEuler(E.set(0,Math.atan2(w[0]-p[0],w[2]-p[2]),0)),O.setScalar(nacht?.001:1));I.setMatrixAt(i,M)}I.instanceMatrix.needsUpdate=true},weg(){m.geometry.dispose();g.dispose();mt.dispose();I.dispose()}}}
  /* Die Tannen am Rand des eigenen Hofs stehen von hier aus genau vor der Kamera. Solange du zu Besuch bist, sind die vordersten weg */
  function lichten(){const[ox,oz]=HEINZHOF.FERN,g=WORLD.bausatz().A.hof.grp.getObjectByName('fernbaum-hof');if(!g)return null;const a=g.instanceMatrix.array,L=[];for(let i=0;i<g.count;i++){const x=a[i*16+12]-ox,z=a[i*16+14]-oz;if(x>-34&&x<-8&&z>-50&&z<36)L.push([i*16+13,a[i*16+13]])}for(const[k]of L)a[k]=-60;g.instanceMatrix.needsUpdate=true;return{weg(){for(const[k,y]of L)a[k]=y;g.instanceMatrix.needsUpdate=true}}}
  function eigenes(G,jz){const K=WORLD.bausatz(),C=K.C,T=new THREE.Group(),weg=[];GROSS.trecker(T,.82,[],[1,.9,.66]);T.position.set(TRK[0],0,TRK[1]);T.rotation.y=TRK[2];T.scale.setScalar(.92);G.add(T);
