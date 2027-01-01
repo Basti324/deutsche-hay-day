@@ -178,7 +178,7 @@ const WERK=(()=>{
    const n=Math.floor(ein*6);if(ein>0&&ein<1&&n!==A.rk){A.rk=n;laut('rupf',.1);const p=ort(o,x-.05,z+.22);if(Math.random()<.7)K.I.kruemel(p[0],rh,p[1],rr(-.25,.25),rr(.3,.7),rr(.05,.3),rr(.008,.013),K.F.stroh,.5,0)}return}
   // Wanne und Eimer
   const T=PL.kelterei.T[L],E=PL.kelterei.E,wa=rec&&(REZ[rec].g==='t'||REZ[rec].g==='z'),wein=rec==='wein',zT=!wa?0:koch?koch.drin:wein?1-sst(.06,.97,A.gk||0):hol?1-.9*hol.aus:1,gr=L>1&&wa&&!wein,weit=keltern(o,A,L,rec,pr,koch,hol,fertig,dt,K,St),zE=!wa||wein?0:koch?.25*koch.matsch:hol?1-hol.aus:gr?.25+.75*cl(pr/.28,0,1):.25+.75*pr;
-  const da=(q,z,r)=>A.neu||A[q]===undefined?z:A[q]+cl(z-A[q],-dt*r,dt*r);A.wa=koch?zT:gr&&!fertig?Math.min(1,1-weit):gr?0:da('wa',zT,1.1);A.ei=da('ei',zE,.4);A.ma=koch?koch.matsch:wa?da('ma',1,1):A.wa>.02?A.ma||1:0;
+  const da=(q,z,r)=>A.neu||A[q]===undefined?z:A[q]+cl(z-A[q],-dt*r,dt*r);A.wa=koch?zT:gr&&!fertig?Math.min(1,1-weit):gr?0:da('wa',zT,1.1);A.ei=da('ei',zE,hol||!wa?2.6:.4);/* beim Abholen leert sich der Eimer zugleich mit der Flasche */A.ma=koch?koch.matsch:wa?da('ma',1,1):A.wa>.02?A.ma||1:0;
   if(A.wa>.02){const y=.2+.17*A.wa,ma=A.ma||0,tr=koch?koch.tr:null;St('wkBrei',0,T[0],y,T[1],0,0,0,1);if(ma<.98)for(const s of[-1,1])St(s>0?'wkTrR':'wkTrL',0,T[0],y+.1-.07*ma-.16*ma*ma-(tr?.05*tr[s>0?1:0]:0),T[1],0,0,0,1).scale.y=1-.72*ma;else{K.weg_('wkTrR',0,1);K.weg_('wkTrL',0,1)}}else for(const n of['wkBrei','wkTrL','wkTrR'])K.weg_(n,0,1);
   const ex=T[0]+E[0],ez=T[1]+E[1];const E_=A.eb||[ex,0,ez,0];St('wkEimer',0,E_[0],E_[1],E_[2],0,0,E_[3]);if(A.ei>.02){const q=.86+.14*A.ei,s=.045+.16*A.ei;St('wkSaft',0,E_[0]-Math.sin(E_[3])*s,E_[1]+Math.cos(E_[3])*s,E_[2],0,0,E_[3]*.55,q*(E_[3]?1-.25*Math.abs(E_[3]):1))}else K.weg_('wkSaft',0,1);
   const laeuft=!wa||wein?false:koch?koch.matsch>.05:!fertig&&(gr?pr<.28:true);if(!koch||!wa)for(const i of[0,1])stiefel(o,L,i,0,K);if(laeuft){const y1=.325,y0=.05+.16*A.ei,q=1+.12*Math.sin(uhr*17);const m=St('wkRinn',0,ex,y1,ez-.055);m.scale.set(q,y1-y0,q);K.K.wach(90)}else K.weg_('wkRinn',0,1);
@@ -196,7 +196,7 @@ const WERK=(()=>{
    const zu=sst(.86,1,u)*(1-sst(0,.3,w)),ruck=k===1?Math.floor(uhr/3.6)+sst(0,.22,(uhr/3.6)%1):0,tief=k===1?.12*sst(.28,.8,pr):.12*(w>0?1-sst(0,.3,w):0),ru=mix(u>.001&&u<1&&saft?1.2+.36*sst(.1,.35,u):1.2,1.12,zu)-tief*zu;St('wkSpindel',0,P[0],ru,P[1],.5+zu*4+ruck*.8);
    if(k===1){const n=Math.floor(uhr/3.6);if(n!==A.kn){A.kn=n;laut('knirsch',.12)}}
    // Saft aus der Presse in ihren Eimer
-   const voll=saft&&!hol?cl(fertig?1:k>=1?(pr-.28)/.58:0,0,1):hol&&hol.rec==='traubensaft'?1-hol.aus:0,fl=k===1&&!fertig;A.pv=A.neu||A.pv==null?voll:A.pv+cl(voll-A.pv,-dt*.8,dt*.3);if(A.pv>.02)St('wkSaft',1,P[0],.045+.16*A.pv,P[1]+.86,0,0,0,.86+.14*A.pv);else K.weg_('wkSaft',1,2);
+   const voll=saft&&!hol?cl(fertig?1:k>=1?(pr-.28)/.58:0,0,1):hol&&hol.rec==='traubensaft'?1-hol.aus:0,fl=k===1&&!fertig;A.pv=A.neu||A.pv==null?voll:A.pv+cl(voll-A.pv,-dt*2.6,dt*.3);if(A.pv>.02)St('wkSaft',1,P[0],.045+.16*A.pv,P[1]+.86,0,0,0,.86+.14*A.pv);else K.weg_('wkSaft',1,2);
    if(fl){const y1=.47,y0=.05+.16*A.pv,m=St('wkRinn',1,P[0],y1,P[1]+.77);const q=.8+.12*Math.sin(uhr*17);m.scale.set(q,y1-y0,q)}else K.weg_('wkRinn',1,2)}
   if(L>2){const X=1.25,Y=2.66,Zf=-.466,an_=rec==='wein'&&!koch,ziel=!an_?0:1;if(A.gk==null||A.neu||ziel<A.gk-.99)A.gk=ziel&&pr>.12||fertig?1:0;else A.gk=Math.min(ziel,A.gk+dt/11);if(!an_)A.gk=0;const u=A.gk,pu=an_&&u>0&&u<1?berg(.02,.08,.93,.99,u):0;
    // Pumpen: Der Hebel geht auf und ab, bei jedem Hub steigt der Most im Schauglas ein Stück
