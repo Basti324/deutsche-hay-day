@@ -181,7 +181,7 @@ const HOFK=(()=>{
   RB.hkMolke=b=>b.cyl(1,1,.008,C.wh,0,0,0,24,[1.05,1.06,.93]);
   RB.hkPressK=b=>{b.cyl(.155,.155,.04,C.wd,0,0,0,24,[1.05,.78,.5]);b.box(.3,.035,.06,C.wd2,0,.04,0,0,EI,.008);b.cylC(.026,.026,.62,C.wd,0,.36,0,0,0,0,12,HELL);for(let i=0;i<14;i++)b.g(new THREE.TorusGeometry(.027,.005,4,14),C.wd,0,.12+i*.036,0,PI/2+.12,0,0,1,1,1,[.86,.62,.38]);b.cylC(.018,.018,.5,C.dk,0,.64,0,0,0,PI/2,10,1.4);for(const q of[-1,1])b.orb(.032,C.wd,q*.25,.64,0,1,1,1,EI2,10)};
   RB.hkTuch=b=>{b.blob(.17,C.wh,0,0,0,1,.82,1,[1.08,1.07,1.03],.1,4,3);for(let i=0;i<9;i++){const a=i/9*TAU;b.boxC(.016,.14,.02,C.wh,Math.cos(a)*.085,.1,Math.sin(a)*.085,-Math.sin(a)*.8,0,Math.cos(a)*.8,[.96,.95,.92],.006)}b.orb(.05,C.wh,0,.165,0,1,.8,1,[1.06,1.05,1.0],10);for(let i=0;i<6;i++){const a=i/6*TAU;b.boxC(.05,.1,.014,C.wh,Math.cos(a)*.05,.225,Math.sin(a)*.05,Math.sin(a)*.5,-a,-Math.cos(a)*.5,[1.1,1.09,1.05],.006)}b.g(new THREE.TorusGeometry(.04,.01,6,16),C.wd,0,.185,0,PI/2,0,0,1,1,1,[.8,.55,.3])};
-  [['hkLaib0',[1.08,1.04,.86],[1.12,1.09,.94]],['hkLaib1',[1.3,1.08,.58],[1.4,1.18,.7]],['hkLaib2',[1.45,1.0,.36],[1.6,1.18,.48]]].forEach(([n,r,d])=>{RB[n]=b=>{b.cyl(.18,.18,.13,C.st,0,-.065,0,30,r);for(const q of[-1,1]){b.cylC(.165,.165,.012,C.st,0,q*.066,0,0,0,0,30,d);b.sub(0,q*.072,0,.4,b=>{b.boxC(.1,.008,.012,C.wd2,0,0,0,0,0,0,EI2,.002);b.boxC(.012,.008,.1,C.wd2,0,0,0,0,0,0,EI2,.002)})}}});WERK.requisiten(RB)}
+  [['hkLaib0',[1.0,.96,.84],[1.06,1.03,.93]],['hkLaib1',[1.3,1.08,.58],[1.4,1.18,.7]],['hkLaib2',[1.45,1.0,.36],[1.6,1.18,.48]]].forEach(([n,r,d])=>{const S_=n==='hkLaib0'?C.wh:C.st;RB[n]=b=>{b.cyl(.18,.18,.13,S_,0,-.065,0,30,r);for(const q of[-1,1]){b.cylC(.165,.165,.012,S_,0,q*.066,0,0,0,0,30,d);b.sub(0,q*.072,0,.4,b=>{b.boxC(.1,.008,.012,C.wd2,0,0,0,0,0,0,EI2,.002);b.boxC(.012,.008,.1,C.wd2,0,0,0,0,0,0,EI2,.002)})}}});WERK.requisiten(RB)}
  // Stab von der Spitze a zum oberen Ende (Richtung u), in der Welt
  const UP=new THREE.Vector3(0,1,0),RI=new THREE.Vector3();
  const neben=(n,i)=>n<2?0:i?.155:-.155,klein=n=>n>1?.74:1,TL=.054;
@@ -224,19 +224,20 @@ const HOFK=(()=>{
   if(!hol)for(const k of von(typ))K.weg_('hkT_'+k,0,4)}
  function kaesen(o,A,v,K,dt,rec,koch,hol,St){const T=PL.molkerei.T,V=PL.molkerei.V,X=T[0],Z=T[1]-.02,fx=X+KP.fx,bx=X+KP.bx,an_=rec==='kaese'&&!koch&&(v.busy||v.ready||hol),pr=v.ready||hol?1:v.progress||0,ziel=an_?pr>=.8?2:pr>=.5?1:0:0;
   if(A.kz==null||ziel<A.kz||ziel>A.kz+1)A.kz=ziel;else A.kz=Math.min(ziel,A.kz+dt/3.4);const k=A.kz,u=cl(k,0,1),w=cl(k-1,0,1);
-  if(hol)K.weg_('hkBrettK',0,1);else St('hkBrettK',0,bx,KP.y-.007,T[1]-.01);
+  /* Das Brett aus dem Regal holt den Laib ab: nach vorn, vor die Form, mit dem Laib zurück ins Regal. So schwebt nichts (Jarvis, 1.1.2027) */const bo=w>0&&w<1?sst(.02,.14,w)*(1-sst(.8,.97,w)):0,bq=w>0&&w<1?sst(.14,.32,w)*(1-sst(.56,.78,w)):0;
+  if(hol)K.weg_('hkBrettK',0,1);else St('hkBrettK',0,mix(bx,fx,bq),KP.y-.007+.035*sst(0,.3,bo),T[1]-.01+.52*bo);
   // Tuch: aus dem Bottich hoch, abtropfen, vorn am Regal vorbei, von vorn in die Form
-  if(u>.03&&u<1){const a=sst(.03,.3,u),q=sst(.36,.7,u),r=sst(.72,.88,u),x=mix(V[0]+.1,fx,q),z=mix(V[1],Z,q)+.66*Math.sin(Math.min(1,q*1.06)*PI),y=mix(mix(.4,1.42,a),1.09,sst(.3,1,q))-.27*r,m=St('hkTuch',0,x,y,z,.4*u,.1*Math.sin(uhr*5)*a*(1-r),.12*Math.sin(uhr*4.2)*a*(1-r),mix(.7,1,a)*(1-.08*r));m.scale.y*=1-.3*r;if(a>.4&&q<.9&&Math.random()<dt*16){const p=ort(o,x+rr(-.06,.06),z+rr(-.06,.06));K.I.kruemel(p[0],y-.14,p[1],0,-.2,0,rr(.012,.02),K.F.milch,.6,0)}if(!A.kt&&a>.1){A.kt=1;ton(o,'platsch',.3,K)}}else{K.weg_('hkTuch',0,1);A.kt=0}
+  if(u>.03&&u<1){const a=sst(.03,.3,u),q=sst(.32,.7,u),r=sst(.72,.88,u),x=mix(V[0]+.1,fx,q),z=mix(V[1],Z,q)+.98*Math.sin(Math.min(1,q*1.02)*PI),y=mix(mix(.4,1.42,a),1.05,sst(.3,.8,q))-.25*r,m=St('hkTuch',0,x,y,z,.4*u,.1*Math.sin(uhr*5)*a*(1-r),.12*Math.sin(uhr*4.2)*a*(1-r),mix(.7,1,a)*(1-.08*r));m.scale.y*=(1-.3*r)*(1-.5*sst(.86,.96,u));if(a>.4&&q<.9&&Math.random()<dt*16){const p=ort(o,x+rr(-.06,.06),z+rr(-.06,.06));K.I.kruemel(p[0],y-.14,p[1],0,-.2,0,rr(.012,.02),K.F.milch,.6,0)}if(!A.kt&&a>.1){A.kt=1;ton(o,'platsch',.3,K)}}else{K.weg_('hkTuch',0,1);A.kt=0}
   // Presse: oben, zu, wieder auf. Beim Pressen ruckt sie alle vier Sekunden ein Stück weiter
-  const zu=sst(.86,1,u)*(1-sst(.0,.2,w)),ruck=k===1?Math.floor(uhr/4)+sst(.0,.2,(uhr/4)%1):0,tief=k===1?.02*sst(.5,.8,pr):.02*(w>0?1:0);St('hkPressK',0,fx,mix(1.37,.875,zu)-tief*zu,Z,zu*4+ruck*.9+(w>0?-w*4:0));
+  const zu=sst(.86,1,u)*(1-sst(.0,.2,w)),ruck=k===1?Math.floor(uhr/4)+sst(.0,.2,(uhr/4)%1):0,tief=k===1?.02*sst(.5,.8,pr):.02*(w>0?1:0);St('hkPressK',0,fx,mix(1.4,.875,zu)-tief*zu,Z,zu*4+ruck*.9+(w>0?-w*4:0));
   if(k===1){const n=Math.floor(uhr/4);if(n!==A.kn){A.kn=n;ton(o,'knirsch',.14,K)}if(Math.random()<dt*(2.4-(pr-.5)*4)){const p=ort(o,fx+rr(-.014,.014),T[1]+.35);K.I.kruemel(p[0],.69,p[1],0,-.05,0,rr(.014,.02),K.F.milch,.4,0)}}
   // Die Form klappt vorn auf, wenn der Käse heraus soll, und danach wieder zu
   const auf=.66*sst(.2,.34,w)*(1-sst(.74,.92,w));for(const[n,q]of[['hkFormR',1],['hkFormL',-1]])St(n,0,fx+q*.006,.708,Z-.187,q*auf);
   // Molke im Eimer: steigt beim Pressen
   {const voll=pr<.5||!an_?0:sst(.5,.8,pr);if(voll>.02&&!hol)St('hkMolke',0,fx,.05+.14*voll,T[1]+KP.vorn).scale.set(.135+.012*voll,1,.135+.012*voll);else K.weg_('hkMolke',0,1)}
   // Laib: gerade nach vorn aus der Form, vor dem Pfosten hinüber ins Regal. Dort wird er ab und zu gewendet und langsam gelb
-  let art=-1;if(w>.2&&!hol){const h=sst(.36,.54,w),q=sst(.52,.78,w),r=sst(.76,.96,w),t=(uhr%9)/9,wen=w>=1&&!v.ready?sst(.84,.96,t):0,hu=w>=1&&!v.ready?Math.sin(cl((t-.81)/.18,0,1)*PI):0;art=v.ready?2:w<1?0:pr<.9?(pr<.85?0:1):pr<.96?1:2;
-   St('hkLaib'+art,0,mix(fx,bx,q),mix(.785,KP.y+.09,q)+.07*Math.sin(cl(h-r,0,1)*PI/2)+.1*hu,Z+.5*(h-r)+.02*r,0,0,PI*wen);if(w>=1&&wen>.98&&!A.kw){A.kw=1;ton(o,'klopf',.12,K)}if(wen<.1)A.kw=0}for(let i=0;i<3;i++)if(i!==art)K.weg_('hkLaib'+i,0,1);
+  let art=-1;if(w>0&&!hol){const h=sst(.36,.54,w),q=sst(.56,.78,w),r=sst(.8,.97,w),t=(uhr%9)/9,wen=w>=1&&!v.ready?sst(.84,.96,t):0,hu=w>=1&&!v.ready?Math.sin(cl((t-.81)/.18,0,1)*PI):0;art=v.ready?2:w<1?0:pr<.9?(pr<.85?0:1):pr<.96?1:2;
+   St('hkLaib'+art,0,mix(fx,bx,q),mix(.785,KP.y+.09,q)+.035*Math.sin(cl(h-r,0,1)*PI/2)+.1*hu,Z+.5*(h-r)+.02*r,0,0,PI*wen);if(w>=1&&wen>.98&&!A.kw){A.kw=1;ton(o,'klopf',.12,K)}if(wen<.1)A.kw=0}for(let i=0;i<3;i++)if(i!==art)K.weg_('hkLaib'+i,0,1);
   return k}
  const ton=(o,n,v,K)=>{const H=K.I.AV.H&&K.I.AV.H.m;if(H){const e=Math.hypot(H.x-o.x,H.z-o.z);if(e<11)laut(n,v*(1-e/11))}};
  // Wo etwas in der Pfanne liegt: eine Forelle quer, zwei nebeneinander, sonst drei Häufchen

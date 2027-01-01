@@ -1010,10 +1010,10 @@ const BAUSPIEL=(()=>{const PI=Math.PI,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,st=(a,b,t)=>
  const imBild=(a,x,z)=>SS.some(q=>{return!!q&&!!q.an&&a===q.area&&drin(q,x,z,.8,.2,3)});
  /* Der Eingang zur Szene: vorn oder an der Seite, nie von hinten. Hinten steht die Wand, an der sie arbeiten. Vorher liefen sie zum nächsten freien Fleck, und der lag oft dahinter, also mitten durch die Mauer (Bastian, 1.1.2027).
     vorn = steht er schon auf der richtigen Seite? */
- const inS=(a,x,z)=>SS.find(q=>!!q&&!!q.an&&a===q.area&&drin(q,x,z,.05,.05,.05)),lok=(q,x,z)=>{const X=x-q.x,Z=z-q.z;return[X*q.co-Z*q.si,X*q.si+Z*q.co]},
+ const inS=(a,x,z)=>SS.find(q=>!!q&&a===q.area&&drin(q,x,z,.05,.05,.05)),lok=(q,x,z)=>{const X=x-q.x,Z=z-q.z;return[X*q.co-Z*q.si,X*q.si+Z*q.co]},
   kante=q=>q.sz==='am'?.5:(q.Q.feld[2]+q.Q.feld[3])/2,
   tor=(a,x,z,frei)=>{const q=inS(a,x,z);if(!q)return null;const F=q.Q.feld,[u,v]=lok(q,x,z),k=kante(q),wv=Math.max(v,k+.2);let b=null,bs=1e9;for(const[p,w]of[[u,F[3]+.35],[F[0]-.4,wv],[F[1]+.4,wv],[u*.5,F[3]+.35],[F[0]*.8,F[3]+.35],[F[1]*.8,F[3]+.35]]){const X=q.x+p*q.co+w*q.si,Z=q.z-p*q.si+w*q.co,d=Math.hypot(p-u,w-v)+(frei(X,Z)?0:50);if(d<bs){bs=d;b=[X,Z]}}return bs<40?b:null},
-  vorn=(a,x,z)=>SS.every(q=>{if(!q||!q.an||a!==q.area)return true;const[u,v]=lok(q,x,z);return v>kante(q)||u<q.Q.feld[0]-2.6||u>q.Q.feld[1]+2.6});
+  vorn=(a,x,z)=>SS.every(q=>{if(!q||a!==q.area)return true;const[u,v]=lok(q,x,z);return v>kante(q)||u<q.Q.feld[0]-2.6||u>q.Q.feld[1]+2.6});
  const sperrt=(a,x,z)=>SS.some(q=>{return!!q&&!!q.an&&a===q.area&&drin(q,x,z,-.1,-.1,-.1)});
  const verbaut=()=>{const q=SS[0];if(!q)return false;let F=q.Q.feld;if(q.rot){const E=[[0,2],[0,3],[1,2],[1,3]].map(([i,k])=>[F[i]*q.co+F[k]*q.si,F[k]*q.co-F[i]*q.si]),X=E.map(p=>p[0]),Z=E.map(p=>p[1]);F=[Math.min(...X),Math.max(...X),Math.min(...Z),Math.max(...Z)]}return GAME.objects().some(o=>o.id!==q.id&&(o.area||'hof')===q.area&&o.x+(o.w||1)/2>q.x+F[0]+.4&&o.x-(o.w||1)/2<q.x+F[1]-.4&&o.z+(o.d||1)/2>q.z+F[2]+.4&&o.z-(o.d||1)/2<q.z+F[3]-.4)};
  // Benno muss an die zweite Baustelle oder kommt zurück: Die Szene geht dann mit einem oder mit zweien weiter

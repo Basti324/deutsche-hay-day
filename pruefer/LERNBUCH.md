@@ -704,3 +704,17 @@ Gelernt:
 - „Gebaut“ und „bewohnt“ sind zwei Dinge. Bei jedem Satz fragen: Ist das, worüber geredet wird, schon da?
 - Während etwas läuft, den Ort verändern: verschieben, drehen, wegstellen. Dann nachsehen, ob alle Beteiligten mitkommen.
 Nicht geprüft: Level 12 bis 20 am Stück, Regen und Schirme im Aussehen, Fenster ab Level 13 einzeln, Ton.
+
+## Lernen aus A131 und Gegencheck Käse und Kuchen · Zwischenstand (125) · 1.1.2027
+**Meine 22 Voraussagen zum Bericht `2027-01-01-a`:** nur 2 davon hat Bastian beantwortet. Treffer 1 (Suppen „gut so“), halb 0, daneben 1 („10 Tage zu kurz“, Bastian: Tag und Jahreszeit „Gut so“, länger will er nur das Wachsen). 20 offen, gelten als verschoben und zählen nicht. Zu den 33 Punkten „Neu gebaut“, auf die Bastian wirklich geantwortet hat, stand hier keine einzige Voraussage.
+**Fehler, die Bastian selbst gefunden hat: 0 von 15 hatte ich.** Übersehen: Mais, etwas springt weg · Gabel springt · roher Käse · Käse geht durch das Fass · Eimer komisch · Blubbern in der Kelterei · Farbe der Kanne nach dem Abfüllen · Kalle oder Benno läuft durch die Mauer · keiner auf dem Gerüst, obwohl es dasteht · Bach auf beiden Seiten zu, wohin mit dem Boot · drei Bauten zu eng am Bach · kahle Stelle im Wald · Körnerzahl im Bericht anders als im Spiel · Strich und Wertung beim Schneemann · „Was bekommt man jede Mitternacht???“
+Warum: In der Nachtprüfung stand „Küche, Kelterei geprüft“, gemeint waren Bilder mit großem Abstand und Regeln, nicht jede Bewegung.
+Gegencheck: Gabel und Mais sind weg. Dieselbe Art Fehler steckte noch in den Pilzen (ein dünnes Blatt fliegt bei jedem Schnitt quer über das Brett) und beim Käse (Form ist eine halbe Sekunde leer, dann liegt der Laib darin; Tuch geht durch die Regalpfosten).
+Regeln:
+- **Ein Fehler bei einem Ding heißt: alle Geschwister ansehen.** Jede Zutat, jede Sorte, jedes Gebäude mit demselben Ablauf, alle 100 ms. Nur so fiel der Pilz auf.
+- **Bei jedem Flug den Weg nachrechnen,** nicht nur Anfang und Ende: Abstand zu jedem Pfosten, Dach, Stiel minus eigene Dicke. Im Bild verdeckt der Sack die Stelle, an der er durchgeht.
+- **Behälter in jedem Bild fragen: Ist das drin, was drin sein muss?** Besonders in dem Moment, in dem Deckel, Platte oder Klappe aufgeht.
+- **Ein Fahrzeug im Bild braucht einen Weg.** Boot, Karre, Trecker: Wo kommt es her, wo fährt es hin, was versperrt den Weg?
+- **Dinge hintereinander in Blickrichtung wirken enger als auf der Karte.** Das hohe Haus gehört nach hinten, das niedrige nach vorn. Vorschläge zum Ort zuerst in einer Kopie hinstellen und mit der normalen Kamera (Neigung 48 Grad) ansehen.
+- **Voraussagen zu dem schreiben, was neu gebaut wurde,** je Punkt eine, nicht nur zu den Entwürfen.
+Nicht geprüft: Ton, echtes Gerät, Fisch und Trüffel in der Küche, Mürbeteig mit „schlecht“ im Einzelbild, Käse abholen.
