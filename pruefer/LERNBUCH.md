@@ -57,6 +57,13 @@ Gelernt:
 ### Danach von Bastian
 (offen)
 
+### Nachtrag: Heinz’ Hof (121), behoben in (122)
+Geprüft: Besuch in allen Jahreszeiten, Laden, alle Antippstellen, kleiner und großer Hof, normales Spiel danach. Nicht geprüft: Ton, echtes Gerät, lange Spielstände.
+Neun Funde: 1 schwer (Sonntags- und Jahreszeitenfilm startet mitten im Besuch, danach fehlt die Bedienung), 8 mittel, darunter: Sonne bei Heinz trotz Regen zu Hause, im Laden immer Weizen zuerst, Heinz an zwei Orten zugleich, vieles nicht antippbar. Note 7 von 10.
+Gelernt: Bei jeder neuen Ansicht zuerst prüfen, was von allein startet (Filme, Mitternacht, Besucher, Wetter). Danach fragen: Wo sind die Leute laut Tagesplan gerade?
+Übersehen und erst von der Armmessung gefunden: Im Film am Wehr sprang Heinz’ Stock beim Gehen einmal je Sekunde um 20 cm. Lehre: Jede Bewegung, die sich wiederholt, genau am Übergang vom Ende zum Anfang ansehen. Und eine Messung nie als Zufall abtun, bevor sie zweimal allein lief.
+Vorhersage für Bastian, vor der Reparatur geschrieben: „im Laden ist immer Weizen“ 45 %, „bei Heinz scheint die Sonne“ 40 %, „man kann nicht alles anklicken“ 35 %, „der Baum ist im Winter grün“ 35 %. Alle vier sind behoben, zählen also nicht als Treffer oder Fehlschuss.
+
 ## Lernen aus A129 · Bastians Antworten vom 31.12.2026, 19:32 Uhr, auf den Bericht zur (117)
 Verglichen mit: den Runden „Bauteil neben dem Haus“ (117) und „Bau-Szene am Haus“ (116), dazu den Meinungen, die im Bericht standen.
 
