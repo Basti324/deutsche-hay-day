@@ -113,7 +113,7 @@ const HOLZ=(()=>{
    else if(art==='axt'){const N=7,tiefe=Rv-f,z=(y,B)=>y>=B?INF:c+Rv-tiefe*(1-y/B);a=[];b=[];const wo=w*1.25,wl=w*.75;for(let i=0;i<=N;i++){const y=H*i/N;b.push([y,z(y,wo)]);a.unshift([-y,z(y,wl)])}}
    else{a=[[-H,INF],[0,INF]];b=[[0,INF],[H,INF]]}haelfte(a,B.lo,auf?1:0);haelfte(b,B.up,auf?-1:0)}
   kerbe();
-  const v0=U1[NA>>1].v,rp=bq.holz===2?pal(v0[6],v0[7]):-1,birke=rp===K.C.wh,dunkel=bq.holz===2&&(rp===K.C.dk||v0[8]+v0[9]+v0[10]<1.1);
+  const v0=U1[NA>>1].v,rp=bq.holz===2?pal(v0[6],v0[7]):-1,birke=rp===K.C.wh&&!kalk,dunkel=bq.holz===2&&(rp===K.C.dk||v0[8]+v0[9]+v0[10]<1.1);
   return{hand,R:RM,Rv,cp,cq,n,u,s,O,Lup,Llo,kerbe,hoch,pk,scheit:birke?'birke':dunkel?'kohl':bq.inst?'rinde':'scheit',mitte:add(add(O,u,cp),s,cq),
    weg(){for(const l of[...Lup,...Llo]){WORLD.scene.remove(l.m);if(l.eigen)l.m.geometry.dispose();if(l.m.isInstancedMesh)l.m.dispose()}}}}
 
@@ -370,7 +370,7 @@ const HOLZ=(()=>{
 
  /* ---------- VON AUSSEN ---------- */
  function fertig(ok){const Y=S;S=null;leer();voll();if(PU){PU.count=0;PU.visible=false}if(!Y)return;if(Y.Z){Y.Z.weg();if(!ok)Y.o.aus(false)}WORLD.shDirty=true}
- async function los(o){if(!K||!inn().AV.H)return{ok:false};if(S)fertig(false);const Y=o.modus==='strauch'?bauenS(o):bauen(o);S=Y;if(o.j)o.j.sec=Y.sek;K.wach(Y.sek*1000+600);const ok=await CHARS.avatarDo('holz',Y.sek,{yaw:Y.yaw});if(S===Y)fertig(ok);return{ok,ganz:Y.tF!=null}}
+ async function los(o){if(!K||!inn().AV.H){kalk=false;return{ok:false}}if(S)fertig(false);const Y=o.modus==='strauch'?bauenS(o):bauen(o);kalk=false;S=Y;if(o.j)o.j.sec=Y.sek;K.wach(Y.sek*1000+600);const ok=await CHARS.avatarDo('holz',Y.sek,{yaw:Y.yaw});if(S===Y)fertig(ok);return{ok,ganz:Y.tF!=null}}
  // Die Figur meldet sich im selben Bild fertig wie hier: Zu Ende Gespieltes darf nicht noch einmal aufblitzen
  function update(){if(S&&S.t>.2&&inn().AV.anim!=='holz')fertig(S.t>S.sek-.15)}
 
@@ -400,6 +400,7 @@ const HOLZ=(()=>{
  const paket=id=>typeof MODELS!=='undefined'&&MODELS.baum?MODELS.baum(id):null,verstecke=(id,an)=>{WORLD.hideObject(id,an);if(paket(id))MODELS.zeig(id,!an)};
  // Haselstrauch, vom Blitz getroffen oder alt: Ruten kappen, Stock spalten und herausheben
  function strauch(o,v,j){const blitz=!!(v&&v.tot&&!v.alt),T=obstTeile(o,blitz);if(blitz)T.forEach((q,i)=>{q.rolle=i===0?'boden':i===1?'steht':'liegt'});return los({j,art:'axt',modus:'strauch',T,x:o.x,z:o.z,kohle:blitz,aus:an=>verstecke(o.id,an)})}
- function baum(o,v,saege,j){if(o.type==='hasel')return strauch(o,v,j);
+ let kalk=false;   // Birnbäume tragen unten einen weißen Kalkanstrich, das ist keine Birke
+ function baum(o,v,saege,j){kalk=true;if(/^(hasel|holunder|johannis|stachel|hagebutte)$/.test(o.type))return strauch(o,v,j);
   const blitz=!!(v&&v.tot&&!v.alt),T=obstTeile(o,blitz);return los({j,art:saege?'saege':'axt',modus:'baum',T,x:o.x,y:0,z:o.z,h:.5,r:.8,laub:false,schlaege:4,kohle:blitz,aus:an=>verstecke(o.id,an)})}
  return{staub:puff,staubLauf:puffLauf,welt:k=>{K=k},pose,nach,update,hind,kann,platz,baum,gern,get szene(){return S},_rest:()=>[!!S,Object.values(NZ).reduce((a,d)=>a+d.m.count,0),WORLD.scene.children.filter(m=>m.name==='holz-teil').length]}})();

@@ -1,4 +1,4 @@
-/* ===== OBSTE: sieben neue Bäume und Sträucher (nur Testhof) =====
+/* ===== OBSTE: sieben neue Bäume und Sträucher  =====
    Bastian, 31.12.2026: „designe die schöner mit Jarvis, baue animationen und eine pflückanimation und bau es in die testversion ein … Baue das noch nicht ins Spiel ein“.
    Birne, Zwetschge, Walnuss, Holunder, Johannisbeere, Stachelbeere, Hagebutte. Reihenfolge und Level sind noch offen, die Zahlen hier sind Platzhalter.
    Jede Sorte hat ihre eigene Form und eine von drei Arten zu ernten: hoch pflücken (Birne, Holunder), schütteln (Zwetschge aufs Tuch, Walnuss ins Gras), vor der Brust pflücken (die Sträucher).
@@ -28,7 +28,7 @@ const OBSTE=(()=>{
  function daten(D){if(D.types.birne)return;const P=D.shop.find(q=>q.items.some(i=>i.key==='kirsche'));
   for(const t in ART){const a=ART[t],k=a.item;D.items[k]={name:a.nam||a.many,one:a.one,many:a.many,price:a.preis,xp:a.xp,art:a.art,src:a.name};D.order.push(k);D.icons[t]=k;D.foot[t]=a.f;D.standOff[t]=.7;
    D.types[t]={act:'ernten',kind:'grow',name:a.name,item:k,grow:a.grow,yield:a.n,energy:2,xp:a.xp,verb:a.weise==='schuettel'?'schütteln':'pflücken',done:'gepflückt',anim:'pfluecken',sec:2.4,add:[0],mul:[1],sub:a.sub,ripe:a.ripe,grows:a.grows};
-   if(P)P.items.push({key:t,type:t,time:80,name:a.name,price:a.kauf,step:Math.round(a.kauf*.6/10)*10,lv:a.lv,max:[[a.lv,1],[a.lv+3,2]],xp:9,desc:`${a.nam||a.many} alle ${a.grow/60} Minuten, ${a.winter?'das ganze Jahr, auch im Winter':'von Frühling bis Herbst'}. Nur zum Ansehen im Testhof.`});D.orderQty[k]=[2,5]}
+   if(P)P.items.push({key:t,type:t,time:80,name:a.name,price:a.kauf,step:Math.round(a.kauf*.6/10)*10,lv:a.lv,max:[[a.lv,1],[a.lv+3,2]],xp:9,desc:`${a.nam||a.many} alle ${a.grow/60} Minuten, ${a.winter?'das ganze Jahr, auch im Winter':'von Frühling bis Herbst'}.`});D.orderQty[k]=[2,5]}
   const W={aenne:{birne:2,zwetschgen:2,walnuss:1},marlies:{johannisbeeren:2,stachelbeeren:2,birne:1},alfons:{holunder:1,walnuss:1},heinz:{zwetschgen:1,birne:1},jupp:{hagebutten:1,walnuss:1}};for(const n in W)if(D.orderWants[n])Object.assign(D.orderWants[n],W[n]);
   try{document.getElementById('ui-sprite').insertAdjacentHTML('beforeend',Object.keys(SYM).map(k=>`<symbol id="i-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol><symbol id="s-${k}" viewBox="0 0 40 40">${SYM[k]}</symbol>`).join(''))}catch(e){}}
 

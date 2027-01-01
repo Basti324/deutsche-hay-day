@@ -53,7 +53,7 @@ const UI=(()=>{
  const ALIAS={eier:'ei',moehren:'moehre',karotte:'moehre',kartoffeln:'kartoffel',aepfel:'apfel',pilz:'pilze',beeren:'brombeeren',brombeere:'brombeeren',forelle:'fisch',
   kohl:'gruenkohl',nuss:'haselnuss',haselnuesse:'haselnuss',kuchen:'apfelkuchen',xp:'stern',sterne:'stern',coins:'taler',muenzen:'taler',geld:'taler',energy:'energie',
   hearts:'herz',herzen:'herz',trust:'herz',vertrauen:'herz'};
- const TYPE={mond:'mond',saat:'saat',feld:'weizen',huehner:'ei',kuehe:'milch',hasel:'haselnuss',beeren:'brombeeren',backhaus:'ofen',reisen:'weg',wegweiser:'weg',brett:'auftrag',auftraege:'auftrag',
+ const TYPE={mond:'mond',saat:'saat',feld:'weizen',huehner:'ei',kuehe:'milch',hasel:'haselnuss',zwetschge:'zwetschgen',johannis:'johannisbeeren',stachel:'stachelbeeren',hagebutte:'hagebutten',beeren:'brombeeren',backhaus:'ofen',reisen:'weg',wegweiser:'weg',brett:'auftrag',auftraege:'auftrag',
   orders:'auftrag',stall:'stand',verkaufen:'stand',npc:'nachbarn',nachbar:'herz',ernten:'hand',ernte:'weizen',lock:'schloss',zeit:'uhr',schlaf:'zzz',sprechen:'reden',
   schenken:'geschenk',tiere:'ei',sammeln:'pilze',wald:'pilze',backen:'ofen',angeln:'angel',melken:'milch',ausbau:'stern',level:'stern',speicher:'lager',kotten:'haus',
   futtermuehle:'mehl',ruine:'hammer',bau:'hammer',reparieren:'hammer',bauen:'hammer',scheune:'lager',move:'verschieben',schweine:'speck',kirsche:'kirschen',steg:'angel',baeckerei:'brot',kneipe:'krug',schule:'buch',schuetzenplatz:'fest',haus_alfons:'haus'};
