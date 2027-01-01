@@ -1025,6 +1025,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 @keyframes pfNein{0%,100%{transform:scale(1)}30%{transform:scale(1.5) rotate(-9deg)}65%{transform:scale(1.35) rotate(9deg)}}
 /* In der Einführung nur das Nötige */
 body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tut #flags,body.tut #tip{display:none!important}
+body:has(#pop:not([hidden])) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* nicht über dem Levelfenster */
 body.dlg-open:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* beim Gespräch nicht über den Gesichtern */
 body.tut.dlg-open #toasts{opacity:0}
 body.tut:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}@media(min-width:700px){body.tut.card-open:not(.win-open) #toasts{left:25%}}   /* nicht mitten auf das, worauf der Pfeil zeigt */
@@ -1330,7 +1331,7 @@ body.film-nach #atmo{animation:filmAtmo 1.6s ease-in-out both}@keyframes filmAtm
 .ra-c::before{content:"";position:absolute;left:50%;top:-11px;width:9px;height:19px;margin-left:-4px;border-radius:3px;background:linear-gradient(90deg,#e0a860,#b97a3c);border:1.500px solid #6b4224;z-index:1}
 .ra-c.leer{filter:none;border:2px dashed rgba(107,66,36,.32);border-radius:6px;cursor:default}
 .ra-c.leer::before{opacity:.45}
-.ra p{margin:4px 6px 0;text-align:center;font-weight:700;color:#6b4a36}
+.ra p{margin:0 6px 2px;text-align:center;font-weight:700;color:#6b4a36}
 .ra-k{display:flex;gap:10px}.ra-k button{min-width:130px}
 .ra-g{display:flex;flex-direction:column;align-items:center;gap:10px;perspective:1200px}
 .ra-b{position:relative;width:min(100%,calc((100dvh - 190px)*1.5),520px);aspect-ratio:3/2;padding:0;border:0;background:none;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}

@@ -193,7 +193,7 @@ const LOOKS={
  kind:{cell:15,skin:SK,hair:['short','#d9b35a'],top:['jacket','#d0483a'],legs:'#3b5a8a',shoes:'#5a3a22',face:{brow:'#b8923a',freck:1,ca:.75}},
  kind2:{cell:15,skin:SK,hat:['bobble','#3f8f7a'],hair:['bun','#b8743a'],top:['coatTop','#e6b13a'],skirt:['coat','#e6b13a'],legs:'#5a4a6a',shoes:'#4a3020',schal:'#d0483a',face:{brow:'#b8923a',freck:1,ca:.75}},
  kind3:{cell:15,skin:SK,hat:['bobble','#c8463a'],hair:['short','#5a3a22'],top:['jacket','#3e6fa0'],legs:'#4a4a44',shoes:'#3a2a20',schal:'#f0e6d0',face:{brow:'#b8923a',freck:1,ca:.75}},
- wanderer:{cell:5,skin:SK,hat:['bobble','#4a7a8a'],hair:['sides','#7a4a2a'],top:['jacket','#3e6fa0'],legs:'#8a7a5a',shoes:'#5a3a22',beard:'#7a4a2a',pack:'#d9822b',
+ wanderer:{cell:5,skin:SK,hat:['schlapp','#7d7a4a'],hair:['sides','#7a4a2a'],top:['jacket','#3e6fa0'],legs:'#8a7a5a',shoes:'#5a3a22',beard:'#7a4a2a',pack:'#d9822b',
   cuffs:1,face:{brow:'#6a3e22'}},
  frau:{cell:6,skin:SK,hat:['scarf','#e6b84a'],top:['coatTop','#8fb8d8'],skirt:['coat','#8fb8d8'],legs:'#4a4450',shoes:'#5a3a2a',basket:1,face:{brow:'#7a4a2a',lash:1}},
  radler1:{cell:7,skin:SK,hat:['helmet','#3f8fd0'],hair:['sides','#3a2a1e'],top:['jacket','#e8c23a'],legs:'#3a3f4a',shoes:'#2c2826',bike:['#3e8a5a',0],face:{brow:'#3a2a1e'}},

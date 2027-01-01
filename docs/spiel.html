@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["119","03e2725fa7"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["119","01b59fe771"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -1050,6 +1050,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 @keyframes pfNein{0%,100%{transform:scale(1)}30%{transform:scale(1.5) rotate(-9deg)}65%{transform:scale(1.35) rotate(9deg)}}
 /* In der Einführung nur das Nötige */
 body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tut #flags,body.tut #tip{display:none!important}
+body:has(#pop:not([hidden])) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* nicht über dem Levelfenster */
 body.dlg-open:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* beim Gespräch nicht über den Gesichtern */
 body.tut.dlg-open #toasts{opacity:0}
 body.tut:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}@media(min-width:700px){body.tut.card-open:not(.win-open) #toasts{left:25%}}   /* nicht mitten auf das, worauf der Pfeil zeigt */
@@ -1355,7 +1356,7 @@ body.film-nach #atmo{animation:filmAtmo 1.6s ease-in-out both}@keyframes filmAtm
 .ra-c::before{content:"";position:absolute;left:50%;top:-11px;width:9px;height:19px;margin-left:-4px;border-radius:3px;background:linear-gradient(90deg,#e0a860,#b97a3c);border:1.500px solid #6b4224;z-index:1}
 .ra-c.leer{filter:none;border:2px dashed rgba(107,66,36,.32);border-radius:6px;cursor:default}
 .ra-c.leer::before{opacity:.45}
-.ra p{margin:4px 6px 0;text-align:center;font-weight:700;color:#6b4a36}
+.ra p{margin:0 6px 2px;text-align:center;font-weight:700;color:#6b4a36}
 .ra-k{display:flex;gap:10px}.ra-k button{min-width:130px}
 .ra-g{display:flex;flex-direction:column;align-items:center;gap:10px;perspective:1200px}
 .ra-b{position:relative;width:min(100%,calc((100dvh - 190px)*1.5),520px);aspect-ratio:3/2;padding:0;border:0;background:none;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}
@@ -2685,7 +2686,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
 
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
-  {id:'k6_ruecktritt',chapter:6,when:{level:10},once:true,lines:[
+  {id:'k6_ruecktritt',chapter:6,when:{level:10,project:['baeckerei','kneipe']},once:true,lines:[
     B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
     B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Lindenbrook wählt einen neuen Bürgermeister.'),
     D('Und wer soll das machen?'),
@@ -12232,7 +12233,7 @@ const LOOKS={
  kind:{cell:15,skin:SK,hair:['short','#d9b35a'],top:['jacket','#d0483a'],legs:'#3b5a8a',shoes:'#5a3a22',face:{brow:'#b8923a',freck:1,ca:.75}},
  kind2:{cell:15,skin:SK,hat:['bobble','#3f8f7a'],hair:['bun','#b8743a'],top:['coatTop','#e6b13a'],skirt:['coat','#e6b13a'],legs:'#5a4a6a',shoes:'#4a3020',schal:'#d0483a',face:{brow:'#b8923a',freck:1,ca:.75}},
  kind3:{cell:15,skin:SK,hat:['bobble','#c8463a'],hair:['short','#5a3a22'],top:['jacket','#3e6fa0'],legs:'#4a4a44',shoes:'#3a2a20',schal:'#f0e6d0',face:{brow:'#b8923a',freck:1,ca:.75}},
- wanderer:{cell:5,skin:SK,hat:['bobble','#4a7a8a'],hair:['sides','#7a4a2a'],top:['jacket','#3e6fa0'],legs:'#8a7a5a',shoes:'#5a3a22',beard:'#7a4a2a',pack:'#d9822b',
+ wanderer:{cell:5,skin:SK,hat:['schlapp','#7d7a4a'],hair:['sides','#7a4a2a'],top:['jacket','#3e6fa0'],legs:'#8a7a5a',shoes:'#5a3a22',beard:'#7a4a2a',pack:'#d9822b',
   cuffs:1,face:{brow:'#6a3e22'}},
  frau:{cell:6,skin:SK,hat:['scarf','#e6b84a'],top:['coatTop','#8fb8d8'],skirt:['coat','#8fb8d8'],legs:'#4a4450',shoes:'#5a3a2a',basket:1,face:{brow:'#7a4a2a',lash:1}},
  radler1:{cell:7,skin:SK,hat:['helmet','#3f8fd0'],hair:['sides','#3a2a1e'],top:['jacket','#e8c23a'],legs:'#3a3f4a',shoes:'#2c2826',bike:['#3e8a5a',0],face:{brow:'#3a2a1e'}},
@@ -16235,7 +16236,7 @@ const RAST=(()=>{
  // Fenster: Wäscheleine mit Karten. Antippen holt eine nach vorn, noch einmal antippen dreht sie um
  function fenster(a,s){const S=st(),N=RASTKARTEN.N;if(s.k!=null){const z=RASTKARTEN.Z[s.k];return{title:z[1],icon:'<svg class="ic"><use href="#i-postkarte"/></svg>',cls:'rastkarten',body:`<div class="ra-g"><button type="button" class="ra-b" data-a="radreh" aria-label="Karte umdrehen"><span class="ra-v">${RASTKARTEN.bild(s.k,600)}</span><span class="ra-r"><em>${z[3]}</em><i><svg viewBox="0 0 40 48"><path d="M2 2h36v44H2z" fill="#fffaf0" stroke="#b9a07c" stroke-width="2" stroke-dasharray="3 2.500"/><path d="M6 7h28v28H6z" fill="${['#c8574a','#3f7f95','#6a9a55','#b8763a'][s.k%4]}"/><circle cx="13" cy="28" r="4.500" fill="none" stroke="#fffaf0" stroke-width="1.600"/><circle cx="27" cy="28" r="4.500" fill="none" stroke="#fffaf0" stroke-width="1.600"/><path d="M13 28l4-8h7l3 8M17 20l4 8h-8M16 18h3M23 17h4" fill="none" stroke="#fffaf0" stroke-width="1.600"/><path d="M7 42h26" stroke="#8a6a4a" stroke-width="2"/></svg><b>An den Rastplatz<br>Lindenbrook</b><small>${z[2]}</small></i></span></button><div class="ra-k"><button type="button" class="btn-g" data-a="radreh">Umdrehen</button><button type="button" class="btn-c ra-z" data-a="razur">Zurück zur Leine</button></div></div>`}}
   const R=[[],[]];S.k.forEach((k,i)=>R[i%2].push(k));const l=(Q,leer)=>`<div class="ra-l">${Q.map((k,i)=>`<button type="button" class="ra-c" data-a="rakarte" data-k="${k}" style="--w:${((k*37)%9-4)*.9}deg" aria-label="${RASTKARTEN.Z[k][1]}">${RASTKARTEN.bild(k,240)}</button>`).join('')}${mehr(Math.max(0,leer-Q.length))}</div>`,mehr=n=>Array.from({length:n},()=>'<span class="ra-c leer"></span>').join('');
-  return{title:'Ansichtskarten',icon:'<svg class="ic"><use href="#i-postkarte"/></svg>',cls:'rastkarten',body:`<div class="ra">${l(R[0],3)}${l(R[1],3)}<p>${S.k.length?S.k.length===N?'Alle zwanzig Karten hängen. So eine volle Leine hat sonst keiner.':`${S.k.length} von ${N} Karten. Ab und zu lässt ein Radler eine da, wenn es ihm geschmeckt hat.`:'Noch ist die Leine leer. Wem es hier gefällt, der lässt vielleicht mal eine Karte da.'}</p></div>`}}
+  return{title:'Ansichtskarten',icon:'<svg class="ic"><use href="#i-postkarte"/></svg>',cls:'rastkarten',body:`<div class="ra"><p>${S.k.length?S.k.length===N?'Alle zwanzig Karten hängen. So eine volle Leine hat sonst keiner.':`${S.k.length} von ${N} Karten. Ab und zu lässt ein Radler eine da, wenn es ihm geschmeckt hat.`:'Noch ist die Leine leer. Wem es hier gefällt, der lässt vielleicht mal eine Karte da.'}</p>${l(R[0],3)}${l(R[1],3)}</div>`}}
 
  /* ---------- BAUEN: 0 = zugewachsen, 1 = Tisch, Bank, Ständer, Leine, 2 = Dach und zweiter Tisch, 3 = Strandkorb, Pumpe, Karte ---------- */
  const C={wh:0,dk:1,br:2,rf:3,sl:4,wd:5,wd2:6,gn:7,gr:8,lf:9,st:10,so:11,sn:12,gl:13,sk:14,rd:15},HELL=[1.18,1.02,.78],HOLZ=[1.04,.86,.64],ALT=[.8,.76,.72],CREME=[1,.96,.86],BLAU=[.2,.42,.62];
@@ -19422,7 +19423,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   for(const k in DATA.types){const T=DATA.types[k];if(T.up)T.up.forEach((u,i)=>{if(u.lv===lv&&!kottenFuer({type:k},i+2))add('stufe',T.name+' ★'+(i+2),{typ:k,titel:T.name,n:i+2,eff:u.eff})})}
   for(const x of(DATA.levelExtra[lv]||[]))add('extra',x);
   return L}
- const NEUTXT={neu:x=>x.name,rep:x=>'Reparieren: '+x.name,laden:x=>'Im Laden: '+x.name,mehr:x=>`Im Laden: ${x.name} (jetzt bis zu ${x.n})`,saat:x=>'Neue Saat: '+x.name,rezept:x=>'Rezept: '+x.name,stufe:x=>'Ausbau: '+x.name,extra:x=>x.name};
+ const NEUTXT={neu:x=>x.name,rep:x=>'Reparieren: '+x.name,laden:x=>'Im Laden: '+x.name,mehr:x=>`Im Laden: ${x.name} (jetzt bis zu ${x.n})`,saat:x=>'Neue Saat: '+x.name,rezept:x=>'Rezept: '+x.name,stufe:x=>'Ausbau: '+x.name.replace(/\s*★\s*(\d)/,', Stufe $1'),extra:x=>x.name};
  function unlock(lv){for(const o of OBJS){if(!o.movable&&!o.ruin&&(o.lv||1)===lv){if(TY(o).kind==='grow')S.obj[o.id].t0=0;refresh(o.id,false)}else if(REP(o)&&REP(o).lv===lv&&o.state==='ruine')refresh(o.id,false)}
   return levelNeu(lv).filter(x=>x.art!=='rep'||lv>1&&x.ruine).map(x=>NEUTXT[x.art](x))}
  function levelUp(lv){if(S.story.spaeter)S.story.spaeter=[];const r=DATA.levelReward(lv);S.coins+=r.taler;S.energy+=r.energie;gems();S.gems+=2;emit('gems');
@@ -20061,7 +20062,7 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
    case'unlocked':if(!unlockedKey(v))return false;break;
    case'blitz':{const B=S.blitz,o=B&&O(B.id);if(!o||!S.obj[B.id].tot||now()-B.t<5000||(o.type==='hasel'?'strauch':'baum')!==v)return false;break}   // erst wenn der Baum liegt und raucht
    case'gold':if(!S.orders.some(r=>r&&r.gold))return false;break;
-   case'project':if(!projDone(v))return false;break;
+   case'project':if(!(Array.isArray(v)?v:[v]).every(projDone))return false;break;
    case'mayor':if(!!S.mayor!==!!v)return false;break;
    case'hour':if(!(t.h>=v||(v>=18&&t.h<6)))return false;break;
    case'first':if(!(S.stats[FIRST[v]||v]>0))return false;break;
@@ -20185,6 +20186,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
   if(typeof TUN!=='undefined'&&TUN.wartet)return;   // erst zu Ende liefern, dann reden
   const tk=S.story.task;if(tk&&!tk.done&&condOk(tk.goal,tk.scene)){tk.done=true;toast('Aufgabe geschafft: '+tk.text);emit('story')}
   const Q=S.story.q||(S.story.q=[]);if(sQ.length){for(const id of sQ.splice(0))if(id)Q.push(id);markDirty()}while(Q.length){const id=Q[0],sc=sceneById(id);if(sc&&(sc.recurring||!S.story.seen[id])){emitScene(sc);return}Q.shift()}   // erst nach dem Lesen von der Liste (sceneDone)
+  // Alte Spielstände: Werner hatte sein Amt schon niedergelegt, obwohl Bäckerei oder Linde noch zu sind. Dann gäbe es im Rathaus nichts zu tun (Jarvis, 1.1.2027)
+  if(!PB&&S.story.task&&!S.story.task.done&&S.story.task.scene==='k6_ruecktritt'&&elS().phase==='keine'&&!wahlOk()){delete S.story.seen.k6_ruecktritt;S.story.task=null;markDirty();emit('story')}
   const wart=S.story.task&&!S.story.task.done;   // eine neue Hauptaufgabe wartet, bis die alte geschafft oder auf später verschoben ist
   for(const sc of scenesAll())if(!S.story.seen[sc.id]&&!(wart&&sc.warte)&&condOk(wenn(sc),sc.id)){if(S.wild&&sc.klar&&condOk(sc.klar)){merkBasis(sc.id,(sc.taskWild||sc.task||{}).goal);S.story.seen[sc.id]=now();markDirty();continue}if(amOrt(sc)){emitScene(sc);return}}   // klar: Wovon die Szene redet, ist längst fertig. Dann fällt sie weg
   if(!S.story.task||S.story.task.done){const q=offen();if(q){S.story.task=q;markDirty();emit('story')}}}
@@ -20560,7 +20563,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
     else if(o.type==='baeckerei'||o.type==='kneipe'){const p=project(o.type);c.project=p;c.sub=p.text||c.sub;
      c.status=p.done?(p.text||'Wieder geöffnet!'):p.state==='bau'?`${p.text} – noch ${rest_(p.left)}`:p.locked?`Dorfprojekt: ${p.why}.`:'Dorfprojekt: '+(p.desc||'Hilf beim Wiederaufbau.');
      if(p.state==='bau'){c.progress=p.progress;c.left=p.left}if(p.locked)c.actions.forEach(a=>{a.enabled=false;a.why=p.why})}
-    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Werner hat sein Amt niedergelegt – Lindenbrook wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Lindenbrook als Nächstes bekommt.':'Bürgermeister Werner Tenbrink sitzt hier über den Akten.'}
+    else if(o.type==='rathaus'){c.mayor=mayor();c.election=election();const ph=c.election.phase;if(ph==='offen')c.status='Werner hat sein Amt niedergelegt – Lindenbrook wählt neu. Lass dich aufstellen!';else if(ph==='wahlkampf')c.status=`Wahlkampf! Noch ${c.election.days} ${c.election.days===1?'Tag':'Tage'} bis zur Wahl.`;else if(ph==='wahl')c.status='Wahltag – die Urne steht bereit.';else if(ph==='fremd')c.status=`${c.election.fremd.name} ist Bürgermeister. ${c.election.fremd.effect}`;else c.status=S.mayor?'Dein Amtszimmer. Hier planst du, was Lindenbrook als Nächstes bekommt.':'Bürgermeister Werner Tenbrink sitzt hier über den Akten.'+(!PB&&!ADMIN&&S.lv>=DATA.village.mayor.lv-2&&!wahlOk()?' Gewählt wird erst, wenn '+[S.lv<DATA.village.mayor.lv?'du Level '+DATA.village.mayor.lv+' bist':'',projDone('baeckerei')?'':'die Bäckerei wieder backt',projDone('kneipe')?'':'die „Linde“ wieder offen ist'].filter(Boolean).join(' und ')+'.':'')}
     else if(o.type==='schule')c.status='Die Dorfschule. Sabine unterrichtet hier und wohnt oben unterm Dach.';
     else if(o.type==='haus_alfons')c.status='Haus Tenbrink. Am Spalier wachsen Werners Tomaten.';
     else if(o.type==='schuetzenplatz')c.status=S.fest?'Hier wurde wieder Schützenfest gefeiert!':investDone('schuetzenplatz')?'Der Schützenplatz ist hergerichtet – die Vogelstange steht.':'Verwildert. Hier stand früher das Festzelt.'}
@@ -20568,7 +20571,7 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   if(T.kind==='ofen'&&s&&!s.rec){const rz=a=>/^backen:/.test(a.key||'')?DATA.recipes[a.key.slice(7)]:null,zu=(c.actions||[]).filter(a=>{const r=rz(a);return r&&(r.st>s.stars||S.lv<r.lv)});if(zu.length){c.actions=c.actions.filter(a=>!zu.includes(a));c.gesperrt=zu.sort((a,b)=>(rz(a).st||0)-(rz(b).st||0)||rz(a).lv-rz(b).lv).map(a=>{const r=rz(a);return[r.item,r.name,r.st>s.stars?'Ab Stufe '+r.st:'Ab Level '+r.lv]})}}
   FUTTER.card(c,o,s,t);if(FISCHEREI.an())FISCHEREI.card(c,o);if(TEICH.an()&&s){TEICH.card(c,o,s);RAST.card(c,o);REZEPT.card(c,o);SCHILD.card(c,o,s);MUEHLE.card(c,o,s,t);HOFK.card(c,o,s,t)}
   if((ADMIN||PB)&&s&&s.rec&&!s.up&&c.left!=null&&(T.kind==='ofen'||T.kind==='muehle')&&ofenRest(o,t)>0){const a=warenArt(s.rec),h=(c.actions||[]).find(q=>/^(holen|saecke|wsaecke|hteller)/.test(q.key));c.her={item:a,name:I(a).name,n:h&&h.get&&h.get[a]||0};c.progress=herRest(o.id).teil;c.actions=(c.actions||[]).filter(q=>q!==h||q.enabled!==false);c.status=c.status.replace(/(,| –) noch [^.]*$/,'').replace(/([^.!])$/,'$1.')}
-  if(steht(o)&&T.kind!=='muehle'){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange bleibt der Ofen kalt.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
+  if(steht(o)&&T.kind!=='muehle'){const da=T.kind==='tier'?s.ready>0:T.kind==='ofen'&&ovenState(o,t)==='fertig',W={tier:'Die Tiere machen so lange Pause.',ofen:s.rec?'Der Teig wartet so lange im Ofen.':'So lange wird nicht gebacken.',angel:'So lange kannst du hier nicht angeln.'}[T.kind];
    c.status='Wird gerade ausgebaut. '+W+(da?' Was fertig ist, kannst du noch abholen.':'');c.progress=c.left=null}
   if(!L){const W=wetterFuer(o);if(W)c.wetter={icon:W.icon,text:W.kurz}}
   if(!L){const m=meiInfo(o);if(m)c.meister=m}
@@ -21819,7 +21822,7 @@ const UI=(()=>{
   fest();const jetzt=CHARS.ort();if(P.sprung&&!RW.L.length&&von[2]==='hof'&&!CHARS.erreicht(jetzt[0],jetzt[1],von[0],von[1])){if(!CHARS.zuFuss())CHARS.plopp(von[0],von[1],h.x,h.z);else await CHARS.raus(von[0],von[1])}return true}
  // ---- Hund aussuchen: einmal, sobald die Hundehütte fertig ist (Rasse, Geschlecht, Name) ----
  const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
- const HDN={m:['Bruno','Benno','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
+ const HDN={m:['Bruno','Bobby','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
  const hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
  // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
  function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const k=i.dataset.hb;i.removeAttribute('data-hb');i.src=hdBild(k);hdFuell()},30)}
@@ -22533,7 +22536,7 @@ const UI=(()=>{
   if(kind==='wahlabend'){h+=eveningHtml();if(U.eve.win==='du')POP.after='rathaus'}
   else if(kind==='mayor'){h+=`<div class="pop-big">${ic('i-kette')}</div><div class="pop-t">${esc(d.title||'Bürgermeister von Lindenbrook!')}</div><div class="pop-s">${esc(d.text||'Im Rathaus kannst du jetzt ins Dorf investieren.')}</div><button type="button" class="btn-g" data-a="ok">Ins Rathaus</button>`;POP.after='rathaus'}
   else if(kind==='levelup'){const un=(d.unlocks||[]).map(String);
-   h+=`<div class="pop-big">${ic('i-stern')}<b>${esc(d.lv)}</b></div><div class="pop-t">Level ${esc(d.lv)}!</div><div class="pop-s">Klasse – dein Hof wächst!</div>`+
+   h+=`<div class="pop-big">${ic('i-stern')}<b>${esc(d.lv)}</b></div><div class="pop-t">Level ${esc(d.lv)}!</div><div class="pop-s">Klasse, dein Hof wächst!</div>`+
     ((un.length||rw)?`<div class="pop-card paper">${un.length?`<h4>Neu freigeschaltet</h4><ul>${un.slice(0,6).map(u=>`<li>${ic('i-haken')}<span>${esc(u)}</span></li>`).join('')}</ul>`:''}${rw?`<h4>Belohnung</h4><div class="rw">${rw}</div>`:''}</div>`:'')+
     `<button type="button" class="btn-g" data-a="ok">Weiter</button>`}
   else{h+=`<div class="pop-big">${ic('i-geschenk')}</div><div class="pop-t">${esc(d.title||'Du hast ein Geschenk bekommen!')}</div>${d.text?`<div class="pop-s">${esc(d.text)}</div>`:''}`+

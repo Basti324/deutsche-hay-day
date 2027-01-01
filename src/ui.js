@@ -847,7 +847,7 @@ const UI=(()=>{
   fest();const jetzt=CHARS.ort();if(P.sprung&&!RW.L.length&&von[2]==='hof'&&!CHARS.erreicht(jetzt[0],jetzt[1],von[0],von[1])){if(!CHARS.zuFuss())CHARS.plopp(von[0],von[1],h.x,h.z);else await CHARS.raus(von[0],von[1])}return true}
  // ---- Hund aussuchen: einmal, sobald die Hundehütte fertig ist (Rasse, Geschlecht, Name) ----
  const HD={labrador:['Labrador','Verfressen, treu, liebt Wasser'],golden:['Golden Retriever','Sanft und fröhlich, trägt dir gern alles hinterher'],dackel:['Dackel','Klein, mutig und ziemlich stur'],muensterlaender:['Münsterländer','Von hier! Liebt lange Runden durchs Feld'],schaeferhund:['Schäferhund','Klug und wachsam, lernt schnell'],hovawart:['Hovawart','Der alte Hofwächter, ruhig und gemütlich'],spitz:['Spitz','Flauschig und meldet jeden Besuch'],rottweiler:['Rottweiler','Stark wie ein Bär, verschmust wie eine Katze']};
- const HDN={m:['Bruno','Benno','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
+ const HDN={m:['Bruno','Bobby','Balu','Emil','Oskar','Anton','Rudi','Max'],w:['Emma','Frieda','Lotte','Bella','Paula','Mina','Greta','Luna']},HDB={};
  const hdBild=k=>HDB[k]||(HDB[k]=CHARS.hundBild(k,'m'));
  // kleine Bilder nacheinander zeichnen, damit das Fenster sofort aufgeht
  function hdFuell(){clearTimeout(U.hdT);U.hdT=setTimeout(()=>{if(!WN||WN.kind!=='hund')return;const i=$('wins').querySelector('img[data-hb]');if(!i)return;const k=i.dataset.hb;i.removeAttribute('data-hb');i.src=hdBild(k);hdFuell()},30)}
@@ -1561,7 +1561,7 @@ const UI=(()=>{
   if(kind==='wahlabend'){h+=eveningHtml();if(U.eve.win==='du')POP.after='rathaus'}
   else if(kind==='mayor'){h+=`<div class="pop-big">${ic('i-kette')}</div><div class="pop-t">${esc(d.title||'Bürgermeister von Lindenbrook!')}</div><div class="pop-s">${esc(d.text||'Im Rathaus kannst du jetzt ins Dorf investieren.')}</div><button type="button" class="btn-g" data-a="ok">Ins Rathaus</button>`;POP.after='rathaus'}
   else if(kind==='levelup'){const un=(d.unlocks||[]).map(String);
-   h+=`<div class="pop-big">${ic('i-stern')}<b>${esc(d.lv)}</b></div><div class="pop-t">Level ${esc(d.lv)}!</div><div class="pop-s">Klasse – dein Hof wächst!</div>`+
+   h+=`<div class="pop-big">${ic('i-stern')}<b>${esc(d.lv)}</b></div><div class="pop-t">Level ${esc(d.lv)}!</div><div class="pop-s">Klasse, dein Hof wächst!</div>`+
     ((un.length||rw)?`<div class="pop-card paper">${un.length?`<h4>Neu freigeschaltet</h4><ul>${un.slice(0,6).map(u=>`<li>${ic('i-haken')}<span>${esc(u)}</span></li>`).join('')}</ul>`:''}${rw?`<h4>Belohnung</h4><div class="rw">${rw}</div>`:''}</div>`:'')+
     `<button type="button" class="btn-g" data-a="ok">Weiter</button>`}
   else{h+=`<div class="pop-big">${ic('i-geschenk')}</div><div class="pop-t">${esc(d.title||'Du hast ein Geschenk bekommen!')}</div>${d.text?`<div class="pop-s">${esc(d.text)}</div>`:''}`+

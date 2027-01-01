@@ -187,7 +187,7 @@ const STORY=(()=>{
    task:{text:'Erreiche Level 10',goal:{level:10}},reward:{taler:100,xp:25,energie:10}},
 
   // ===== Kapitel 6 – Die Wahl (Level 10) =====
-  {id:'k6_ruecktritt',chapter:6,when:{level:10},once:true,lines:[
+  {id:'k6_ruecktritt',chapter:6,when:{level:10,project:['baeckerei','kneipe']},once:true,lines:[
     B('Setz dich mal. Ich mach dat getz dreißig Jahre. Mein Knie is durch und die Amtskette wird jedes Jahr schwerer.'),
     B('Ich leg dat Amt nieder. Morgen hängt der Aushang am Rathaus: Lindenbrook wählt einen neuen Bürgermeister.'),
     D('Und wer soll das machen?'),
