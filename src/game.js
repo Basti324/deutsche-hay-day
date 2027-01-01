@@ -1553,11 +1553,13 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const RS=RSCN();sQ.push(first?'k6_wahlabend':(RS.abend&&RS.abend.id));
   if(won){e.record.wins++;if(!S.mayor){S.mayor={since:now()};S.kasseDay=dayNow();emit('mayor',{is:true})}e.phase='amt';e.term=dayNow();e.promises=e.picked.slice();e.base=Object.assign({},S.stats);e.season=CORE.time().season;e.warned=false;
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
-   toast(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
+   nachher(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
-   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);nachher(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
+ // Die Meldung kommt erst, wenn im Fenster ausgezählt ist, sonst verrät sie den Sieger (Jarvis, 1.1.2027)
+ function nachher(t){setTimeout(()=>{try{toast(t)}catch(e){}},3200)}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
   if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Heute ist Wahltag! Eröffne im Rathaus den Wahlabend.');elEmit()}

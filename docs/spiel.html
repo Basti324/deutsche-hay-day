@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<script>window.__V=["119","c2ca994517"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
+<script>window.__V=["119","8ad69f31c8"];if(self===top&&!/[?&]quer=1/.test(location.search)&&matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints)location.replace("./"+location.search)</script>
 <title>Deutsche Hay Day</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1d2e">
@@ -809,7 +809,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 .pr{display:grid;grid-template-columns:46px 78px 1fr 46px;align-items:center;gap:8px}
 .pr .pn{font:900 13.5px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr .bar{height:14px;background:#d8c7a2}.pr .bar>i{background:linear-gradient(#c9b8a0,#9a8a72)}
 .pr.me .bar>i{background:linear-gradient(#9ed86a,#4f9a3a)}.pr b{font:900 14px var(--font);text-align:right}
-.pr.win .pn::after{content:' 🏆'}
+.done .pr.win .pn::after{content:' 🏆'}
 .el-days{display:flex;align-items:center;justify-content:center;gap:6px;font:900 15px var(--font);background:var(--plum);color:#fbeee0;border-radius:10px;padding:8px}.el-days .ic{width:22px;height:22px}
 .proms{display:flex;flex-direction:column;gap:6px}.prom{display:flex;align-items:center;gap:8px;background:var(--paper2);border-radius:10px;padding:6px 10px;box-shadow:inset 0 0 0 1.5px var(--line);font:900 14px var(--font)}
 .prom .ic{width:26px;height:26px}.prom span:not(.bar){flex:1}.prom .bar{width:80px;height:8px;background:#d8c7a2}.prom .bar>i{background:linear-gradient(#9ed86a,#5aa83a)}.prom.ok{color:var(--greenD)}.prom.ok .ic{color:var(--green)}
@@ -12688,6 +12688,12 @@ function abstand(m,dt){if(m.moving)return;const G=GR[m.area];for(let i=-1;i<GS.L
   // Kommt die Spielfigur gelaufen, tritt er zur Seite und lässt sie vorbei, statt vor ihr her geschoben zu werden
   if(o.moving&&o.v>.3){const fx=Math.sin(o.tyaw),fz=Math.cos(o.tyaw);if(dx*fx+dz*fz<-.2)continue;const s=dx*fz-dz*fx<0?-1:1,k=Math.min(R-d+.2,2.4*dt);for(const q of[s,-s]){const nx=m.x+fz*q*k,nz=m.z-fx*q*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz;break}}continue}
   const k=Math.min(R-d,1.6*dt)/d,nx=m.x+dx*k,nz=m.z+dz*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz}}}
+// Zwei Nachbarn stehen nicht ineinander (Jarvis, 1.1.2027: Heinz und Willi auf dem Dorfplatz). Wer nur steht oder plaudert, macht Platz, wer sitzt oder arbeitet, bleibt
+const FREIST={stehen:1,plaudern:1,reden:1,winken:1,schauen:1};
+function platzMachen(N,act,dt){const m=N.H.m;if(m.moving||act&&!FREIST[act])return;const G=GR[m.area],R=1.2*CFG.scale;for(const O of NPCS){if(O===N||O.mode==='gone'||!O.H.grp.visible)continue;const o=O.H.m;if(o.area!==m.area||o.moving)continue;
+  let dx=m.x-o.x,dz=m.z-o.z,d=Math.hypot(dx,dz);if(d>=R)continue;const fest=O.tact&&!FREIST[O.tact]&&O.tact!=='gehen';if(!fest&&O.idx>N.idx)continue;
+  if(d<.05){dx=Math.cos(N.idx*2.4);dz=Math.sin(N.idx*2.4);d=1}const k=Math.min(R-d+.02,1.2*dt)/d;
+  for(const q of[0,.9,-.9,1.7,-1.7]){const c=Math.cos(q),s=Math.sin(q),nx=m.x+(dx*c-dz*s)*k,nz=m.z+(dx*s+dz*c)*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz;break}}}}
 /* ---------- POSEN ----------
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
@@ -13340,7 +13346,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.weg){H.grp.visible=N.hit.visible=
  // Plaudern mit Nachbarn in der Nähe
  H.lookAt=null;if(idle&&(act==='stehen'||act===null)&&N.mode==='idle'){for(let i=0;i<NPCS.length;i++){const O=NPCS[i];if(O===N||O.mode!=='idle'||O.H.m.area!==m.area)continue;const dx=O.H.m.x-m.x,dz=O.H.m.z-m.z;
    if(dx*dx+dz*dz<6.5*CFG.scale*CFG.scale){m.tyaw=dampA(m.tyaw,Math.atan2(dx,dz),2,dt);act='plaudern';break}}}
- if(idle&&act!=='sitzen')abstand(m,dt);
+ if(idle&&act!=='sitzen')abstand(m,dt);if(idle&&N.mode==='idle')platzMachen(N,act,dt);
  // Deko-Besuch: das Stück angucken und dabei reden. Kiste: am Stapel hochheben (tun.js), danach heimtragen
  if(idle&&N.mode==='idle'&&N.plan&&N.plan.schau&&!(N.hold>0)){const s=N.plan.schau;m.tyaw=Math.atan2(s[0]-m.x,s[1]-m.z);if(act==='gucken'){const g=GAME.sagt&&GAME.sagt();act=g&&g.id===N.id?'plaudern':null}}
  const hebt=act==='kiste'||act==='parken'||act==='laden'||act==='bueck'?act:'';if(hebt)act='heben';
@@ -20403,11 +20409,13 @@ if(sc.event==='schuetzenfest'&&!S.fest){S.fest=now();emit('town',{id:'schuetzenf
   const RS=RSCN();sQ.push(first?'k6_wahlabend':(RS.abend&&RS.abend.id));
   if(won){e.record.wins++;if(!S.mayor){S.mayor={since:now()};S.kasseDay=dayNow();emit('mayor',{is:true})}e.phase='amt';e.term=dayNow();e.promises=e.picked.slice();e.base=Object.assign({},S.stats);e.season=CORE.time().season;e.warned=false;
    if(e.record.wins>1)sQ.push(wasM?(RS.wiederwahl&&RS.wiederwahl.id):(RS.sieg&&RS.sieg.id));
-   toast(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
+   nachher(`Lindenbrook hat gewählt: Du bist Bürgermeister! (${v.du} von ${v.total} Stimmen)`)}
   else{const r=e.rivals.find(x=>x.id===best)||e.rivals[0];if(S.mayor){S.mayor=null;emit('mayor',{is:false})}e.phase='fremd';
    e.fremd={id:r.id,name:r.name,effect:r.effect,eff:r.eff||{},until:dayNow()+(DATA.nachwahl||EL().term)};e.promises=[];
-   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);toast(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
+   const nl=RS.niederlage&&RS.niederlage[r.id];if(nl)sQ.push(nl.id);nachher(`${r.name} gewinnt die Wahl (${v[r.id]} Stimmen, du ${v.du}). In ${DATA.nachwahl||EL().term} Tagen wird neu gewählt.`)}
   for(const k in npcC)delete npcC[k];count('wahl',1);elEmit({result:e.result});emit('story');markDirty();save();return{ok:true,result:e.result}}
+ // Die Meldung kommt erst, wenn im Fenster ausgezählt ist, sonst verrät sie den Sieger (Jarvis, 1.1.2027)
+ function nachher(t){setTimeout(()=>{try{toast(t)}catch(e){}},3200)}
  function electionTick(){if(ADMIN)return;const e=elS(),d=dayNow(),RS=RSCN();
   if(e.phase==='keine'&&wahlOk()){e.phase='offen';e.ever=true;for(const k in npcC)delete npcC[k];elEmit()}
   if(e.phase==='wahlkampf'&&d>=e.camp+EL().campaign){e.phase='wahl';toast('Heute ist Wahltag! Eröffne im Rathaus den Wahlabend.');elEmit()}
@@ -21639,7 +21647,7 @@ const UI=(()=>{
  const chipsGetMini=get=>toList(get).map(([k,n])=>/^(herz|vertrauen)$/.test(k)?`<span class="sub">+${n} Vertrauen</span>`:`<span class="sub">→ ${itemIc(k)}${n}</span>`).join('');
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
-  if(b.dataset.a==='buch'){openWin('buch');return}
+  if(b.dataset.a==='buch'){openWin('buch');return}if(b.dataset.a==='infok'){ACT.infok();return}
   if(b.dataset.a==='fischbuch'||b.dataset.a==='rastkarten'){openWin(b.dataset.a);return}if(b.dataset.a==='rezeptheft'){openWin('rezeptheft',{});return}if(b.dataset.a==='kueche'){closeCard();KUECHE.auf();return}
   if(b.dataset.koe!=null){if(FISCHEREI.waehl(b.dataset.koe)){CD.key='';cardRefresh()}return}
   if(b.dataset.a==='verschieben'){moveFromCard(CD.id);return}
@@ -22229,7 +22237,7 @@ const UI=(()=>{
  function pollRows(e){const P=e.poll||{},keys=Object.keys(P).filter(k=>k!=='total');if(!keys.length)return'';const tot=keys.reduce((a,k)=>a+(+P[k]||0),0)||1;
   return`<div class="poll">${keys.sort((a,b)=>(a==='du'?-1:b==='du'?1:0)).map(k=>{const r=(e.rivals||[]).find(x=>x.id===k),v=+P[k]||0,pc=Math.round(v/tot*100);
    return`<div class="pr${k==='du'?' me':''}">${ptImg(k==='du'?'du':k)}<span class="pn">${esc(k==='du'?'Du':(rivalName(r)||whoName(k)).split(' ')[0])}</span><span class="bar"><i style="width:${pc}%"></i></span><b>${pc} %</b></div>`}).join('')}</div>`}
- function promHtml(e){const P=e.promises||[],O2=e.options||[];return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
+ function promHtml(e){const O2=e.options||[],P=(e.promises||[]).length?e.promises:(e.picked||[]).map(id=>({id}));return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
    return`<div class="prom${x.done?' ok':''}">${x.done?ic('i-haken'):icon(invIc(x.id))}<span>${esc(x.name||o.name||x.id)}</span>${x.done?'':x.progress!=null?`<span class="bar"><i style="width:${(clamp(+x.progress,0,1)*100).toFixed(0)}%"></i></span>`:''}</div>`}).join('')}</div>`:''}
  function electionBody(e,st){const ph=e.phase,days=e.days!=null?+e.days:null;
   if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Lindenbrook wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
@@ -22254,10 +22262,10 @@ const UI=(()=>{
  function eveningHtml(){const{V,tot,keys,win,e}=U.eve,max=Math.max(...keys.map(k=>+V[k]||0))||1;
   return`<div class="pop-t">Wahlabend in Lindenbrook</div><div class="pop-card paper eve">${keys.map(k=>{const r=(e.rivals||[]).find(x=>x.id===k);
    return`<div class="pr${k==='du'?' me':''}${k===win?' win':''}">${ptImg(k==='du'?'du':k)}<span class="pn">${esc(k==='du'?'Du':(rivalName(r)||whoName(k)).split(' ')[0])}</span><span class="bar"><i data-w="${(+V[k]/max*100).toFixed(1)}" style="width:0%"></i></span><b data-v="${+V[k]||0}">0</b></div>`}).join('')}
-   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Lindenbrook hat eine neue Bürgermeisterin, einen neuen Bürgermeister – dich.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
+   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Lindenbrook wird ab jetzt von dir regiert.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
  function eveningRun(el){const bars=[...el.querySelectorAll('.eve .bar i')],nums=[...el.querySelectorAll('.eve b[data-v]')];let t0=null;
   const step=ts=>{if(!el.isConnected)return;t0=t0||ts;const k=clamp((ts-t0)/2600,0,1),e=1-Math.pow(1-k,3);bars.forEach(b=>b.style.width=(+b.dataset.w*e).toFixed(1)+'%');nums.forEach(n=>n.textContent=Math.round(+n.dataset.v*e));
-   if(k<1)requestAnimationFrame(step);else{el.querySelector('.eve-res').hidden=false;el.querySelector('.eve').classList.add('done')}};requestAnimationFrame(step)}
+   if(k<1)requestAnimationFrame(step);else{const r=el.querySelector('.eve-res'),q=el.querySelector('.eve');if(r)r.hidden=false;if(q)q.classList.add('done')}};requestAnimationFrame(step)}
  WINS.rathaus=()=>{const m=G('mayor')||{},L=G('invests')||[],e=elect();
   if(e&&e.phase&&e.phase!=='keine'&&e.phase!=='amt'){const b=electionBody(e,WN.st);if(b)return{title:'Rathaus',sub:PHN[e.phase]||'Wahl',icon:ic('i-kette'),cls:'mid',body:b}}
   WN.st.amt=e&&e.phase==='amt'?electionBody(e,WN.st):'';

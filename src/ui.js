@@ -664,7 +664,7 @@ const UI=(()=>{
  const chipsGetMini=get=>toList(get).map(([k,n])=>/^(herz|vertrauen)$/.test(k)?`<span class="sub">+${n} Vertrauen</span>`:`<span class="sub">→ ${itemIc(k)}${n}</span>`).join('');
  function cardClick(e){const b=e.target.closest('button');if(!b||!CD)return;
   if(b.dataset.a==='close'){closeCard();return}
-  if(b.dataset.a==='buch'){openWin('buch');return}
+  if(b.dataset.a==='buch'){openWin('buch');return}if(b.dataset.a==='infok'){ACT.infok();return}
   if(b.dataset.a==='fischbuch'||b.dataset.a==='rastkarten'){openWin(b.dataset.a);return}if(b.dataset.a==='rezeptheft'){openWin('rezeptheft',{});return}if(b.dataset.a==='kueche'){closeCard();KUECHE.auf();return}
   if(b.dataset.koe!=null){if(FISCHEREI.waehl(b.dataset.koe)){CD.key='';cardRefresh()}return}
   if(b.dataset.a==='verschieben'){moveFromCard(CD.id);return}
@@ -1254,7 +1254,7 @@ const UI=(()=>{
  function pollRows(e){const P=e.poll||{},keys=Object.keys(P).filter(k=>k!=='total');if(!keys.length)return'';const tot=keys.reduce((a,k)=>a+(+P[k]||0),0)||1;
   return`<div class="poll">${keys.sort((a,b)=>(a==='du'?-1:b==='du'?1:0)).map(k=>{const r=(e.rivals||[]).find(x=>x.id===k),v=+P[k]||0,pc=Math.round(v/tot*100);
    return`<div class="pr${k==='du'?' me':''}">${ptImg(k==='du'?'du':k)}<span class="pn">${esc(k==='du'?'Du':(rivalName(r)||whoName(k)).split(' ')[0])}</span><span class="bar"><i style="width:${pc}%"></i></span><b>${pc} %</b></div>`}).join('')}</div>`}
- function promHtml(e){const P=e.promises||[],O2=e.options||[];return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
+ function promHtml(e){const O2=e.options||[],P=(e.promises||[]).length?e.promises:(e.picked||[]).map(id=>({id}));return P.length?`<div class="proms">${P.map(x=>{const o=O2.find(y=>y.id===x.id)||(G('invest',x.id))||{};
    return`<div class="prom${x.done?' ok':''}">${x.done?ic('i-haken'):icon(invIc(x.id))}<span>${esc(x.name||o.name||x.id)}</span>${x.done?'':x.progress!=null?`<span class="bar"><i style="width:${(clamp(+x.progress,0,1)*100).toFixed(0)}%"></i></span>`:''}</div>`}).join('')}</div>`:''}
  function electionBody(e,st){const ph=e.phase,days=e.days!=null?+e.days:null;
   if(ph==='offen'&&(!(e.options||[]).length||e.running===false))return`<div class="pj-h">${ptImg('alfons')}<p>${esc(e.text||'Werner legt sein Amt nieder. Lindenbrook wählt neu – willst du dich aufstellen lassen?')}</p></div>`+
@@ -1279,10 +1279,10 @@ const UI=(()=>{
  function eveningHtml(){const{V,tot,keys,win,e}=U.eve,max=Math.max(...keys.map(k=>+V[k]||0))||1;
   return`<div class="pop-t">Wahlabend in Lindenbrook</div><div class="pop-card paper eve">${keys.map(k=>{const r=(e.rivals||[]).find(x=>x.id===k);
    return`<div class="pr${k==='du'?' me':''}${k===win?' win':''}">${ptImg(k==='du'?'du':k)}<span class="pn">${esc(k==='du'?'Du':(rivalName(r)||whoName(k)).split(' ')[0])}</span><span class="bar"><i data-w="${(+V[k]/max*100).toFixed(1)}" style="width:0%"></i></span><b data-v="${+V[k]||0}">0</b></div>`}).join('')}
-   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Lindenbrook hat eine neue Bürgermeisterin, einen neuen Bürgermeister – dich.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
+   <p class="eve-res" hidden>${win==='du'?'Du hast die Wahl gewonnen! Lindenbrook wird ab jetzt von dir regiert.':esc(rivalName((e.rivals||[]).find(x=>x.id===win))||'Jemand anderes')+' hat diesmal gewonnen. Bei der nächsten Wahl klappt es!'}</p></div><button type="button" class="btn-g" data-a="ok">${win==='du'?'Ins Rathaus':'Weiter'}</button>`}
  function eveningRun(el){const bars=[...el.querySelectorAll('.eve .bar i')],nums=[...el.querySelectorAll('.eve b[data-v]')];let t0=null;
   const step=ts=>{if(!el.isConnected)return;t0=t0||ts;const k=clamp((ts-t0)/2600,0,1),e=1-Math.pow(1-k,3);bars.forEach(b=>b.style.width=(+b.dataset.w*e).toFixed(1)+'%');nums.forEach(n=>n.textContent=Math.round(+n.dataset.v*e));
-   if(k<1)requestAnimationFrame(step);else{el.querySelector('.eve-res').hidden=false;el.querySelector('.eve').classList.add('done')}};requestAnimationFrame(step)}
+   if(k<1)requestAnimationFrame(step);else{const r=el.querySelector('.eve-res'),q=el.querySelector('.eve');if(r)r.hidden=false;if(q)q.classList.add('done')}};requestAnimationFrame(step)}
  WINS.rathaus=()=>{const m=G('mayor')||{},L=G('invests')||[],e=elect();
   if(e&&e.phase&&e.phase!=='keine'&&e.phase!=='amt'){const b=electionBody(e,WN.st);if(b)return{title:'Rathaus',sub:PHN[e.phase]||'Wahl',icon:ic('i-kette'),cls:'mid',body:b}}
   WN.st.amt=e&&e.phase==='amt'?electionBody(e,WN.st):'';

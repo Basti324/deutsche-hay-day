@@ -648,6 +648,12 @@ function abstand(m,dt){if(m.moving)return;const G=GR[m.area];for(let i=-1;i<GS.L
   // Kommt die Spielfigur gelaufen, tritt er zur Seite und lässt sie vorbei, statt vor ihr her geschoben zu werden
   if(o.moving&&o.v>.3){const fx=Math.sin(o.tyaw),fz=Math.cos(o.tyaw);if(dx*fx+dz*fz<-.2)continue;const s=dx*fz-dz*fx<0?-1:1,k=Math.min(R-d+.2,2.4*dt);for(const q of[s,-s]){const nx=m.x+fz*q*k,nz=m.z-fx*q*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz;break}}continue}
   const k=Math.min(R-d,1.6*dt)/d,nx=m.x+dx*k,nz=m.z+dz*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz}}}
+// Zwei Nachbarn stehen nicht ineinander (Jarvis, 1.1.2027: Heinz und Willi auf dem Dorfplatz). Wer nur steht oder plaudert, macht Platz, wer sitzt oder arbeitet, bleibt
+const FREIST={stehen:1,plaudern:1,reden:1,winken:1,schauen:1};
+function platzMachen(N,act,dt){const m=N.H.m;if(m.moving||act&&!FREIST[act])return;const G=GR[m.area],R=1.2*CFG.scale;for(const O of NPCS){if(O===N||O.mode==='gone'||!O.H.grp.visible)continue;const o=O.H.m;if(o.area!==m.area||o.moving)continue;
+  let dx=m.x-o.x,dz=m.z-o.z,d=Math.hypot(dx,dz);if(d>=R)continue;const fest=O.tact&&!FREIST[O.tact]&&O.tact!=='gehen';if(!fest&&O.idx>N.idx)continue;
+  if(d<.05){dx=Math.cos(N.idx*2.4);dz=Math.sin(N.idx*2.4);d=1}const k=Math.min(R-d+.02,1.2*dt)/d;
+  for(const q of[0,.9,-.9,1.7,-1.7]){const c=Math.cos(q),s=Math.sin(q),nx=m.x+(dx*c-dz*s)*k,nz=m.z+(dx*s+dz*c)*k;if(darfHin(G,m,nx,nz)){m.x=nx;m.z=nz;break}}}}
 /* ---------- POSEN ----------
    Kanäle: Grundhaltung (bt → base, weich nachgeführt) + Überlagerung (ov, direkt: Gehen, Arbeit, Blinzeln). */
 const HY=0,HZ=1,HP=2,HRL=3,TP=4,TY=5,TR=6,NP=7,NY=8,NR=9,ALP=10,ALA=11,ARP=12,ARA=13,LLP=14,LRP=15,LLA=16,LRA=17,NC=18;
@@ -1300,7 +1306,7 @@ function updNpc(N,dt,t){const H=N.H,m=H.m;if(N.weg){H.grp.visible=N.hit.visible=
  // Plaudern mit Nachbarn in der Nähe
  H.lookAt=null;if(idle&&(act==='stehen'||act===null)&&N.mode==='idle'){for(let i=0;i<NPCS.length;i++){const O=NPCS[i];if(O===N||O.mode!=='idle'||O.H.m.area!==m.area)continue;const dx=O.H.m.x-m.x,dz=O.H.m.z-m.z;
    if(dx*dx+dz*dz<6.5*CFG.scale*CFG.scale){m.tyaw=dampA(m.tyaw,Math.atan2(dx,dz),2,dt);act='plaudern';break}}}
- if(idle&&act!=='sitzen')abstand(m,dt);
+ if(idle&&act!=='sitzen')abstand(m,dt);if(idle&&N.mode==='idle')platzMachen(N,act,dt);
  // Deko-Besuch: das Stück angucken und dabei reden. Kiste: am Stapel hochheben (tun.js), danach heimtragen
  if(idle&&N.mode==='idle'&&N.plan&&N.plan.schau&&!(N.hold>0)){const s=N.plan.schau;m.tyaw=Math.atan2(s[0]-m.x,s[1]-m.z);if(act==='gucken'){const g=GAME.sagt&&GAME.sagt();act=g&&g.id===N.id?'plaudern':null}}
  const hebt=act==='kiste'||act==='parken'||act==='laden'||act==='bueck'?act:'';if(hebt)act='heben';
