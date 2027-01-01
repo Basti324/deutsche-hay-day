@@ -28,7 +28,7 @@ const WERK=(()=>{
  Z_('kelterei','wein','Wein',23,3,'z',{trauben:5},[0,0,1],1800,32,'Der Wein reift im kleinen Fass','Der Wein ist fertig!',[0x6b3f9c]);
  Object.assign(HAUS,MEIN);Object.assign(HOCH,{korbhaus:[0,3.2,4.7,4.9],kelterei:[0,2.8,3.9,4.7]});
  // Was auf der Karte steht: ruhig, belegt, beim Ausbauen, fertig
- const TEXT={korbhaus:{frei:'Hocker und Tisch stehen bereit. Was willst du flechten?',belegt:'Auf dem Tisch liegt schon ein Korb.',up:'Wird gerade ausgebaut. So lange wird nicht geflochten.',da:' Er steht auf dem Tisch.'},kelterei:{frei:'Die Wanne ist sauber. Jetzt fehlen nur noch die Trauben.',belegt:'In der Kelterei ist schon etwas in Arbeit.',up:'Wird gerade ausgebaut. So lange bleibt die Wanne leer.',da:''}},VERB={w:'flechten',t:'stampfen',r:'trocknen',z:'ansetzen'};
+ const TEXT={korbhaus:{frei:'Hocker und Tisch stehen bereit. Was willst du flechten?',belegt:'Auf dem Tisch liegt schon ein Korb.',up:'Wird gerade ausgebaut. So lange wird nicht geflochten.',da:' Er steht auf dem Tisch.'},kelterei:{frei:'Die Wanne ist sauber. Was soll es werden?',belegt:'In der Kelterei ist schon etwas in Arbeit.',up:'Wird gerade ausgebaut. So lange bleibt die Wanne leer.',da:''}},VERB={w:'flechten',t:'stampfen',r:'trocknen',z:'ansetzen'};
 
  /* ---------- WAREN ---------- */
  function daten(D,T){const W=(k,name,one,many,price,xp,art,src)=>{D.items[k]={name,one,many,price,xp,art,src};D.order.push(k)};

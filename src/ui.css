@@ -250,7 +250,7 @@ button.req{width:100%;min-height:44px;border:0;background:none;text-align:left;c
 @media (prefers-reduced-motion:reduce){.sfei::before,.sfei u{display:none}.sfei .ic{animation-duration:1.6s}}
 .up-ko{display:flex;align-items:center;gap:8px;font:900 13.5px var(--font);color:var(--ink2);flex-wrap:wrap}.up-ko .chips{margin:0;flex:1}.up-ko small{display:inline-flex;align-items:center;gap:3px;font:800 13px var(--font)}.up-ko small .ic{width:17px;height:17px}
 .cd-x{position:absolute;right:4px;top:4px;z-index:2}.cd-frage{position:absolute;right:52px;top:6px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--plum);font:900 20px var(--font);box-shadow:0 0 0 2.5px var(--plum),0 3px 0 2px rgba(34,18,29,.3)}
-.cd-frage.wi-frage{position:static;flex:none;margin:0 6px 3px 0}.win.hofbuch .wi-frage{width:31px;height:31px;font-size:17px;margin:-4px 3px 9px 0}#infokarte{position:fixed;inset:0;z-index:70;background:rgba(34,18,29,.45);display:grid;place-items:center;padding:14px;font-family:var(--font);color:var(--plum);animation:ikr .18s both}#infokarte.zu{opacity:0;transition:opacity .16s}#infokarte .sm-hk{animation:ikh .3s cubic-bezier(.3,1.4,.5,1) both}#infokarte .sm-h3 svg{width:140px;max-width:100%;height:92px}@keyframes ikr{from{opacity:0}}@keyframes ikh{from{transform:scale(.86) translateY(14px)}}
+.cd-frage.wi-frage{position:static;flex:none;margin:0 6px 3px 0}.win.hofbuch .wi-frage{width:31px;height:31px;font-size:17px;margin:-4px 3px 9px 0}#infokarte{position:fixed;inset:0;z-index:70;background:rgba(34,18,29,.45);display:grid;place-items:center;padding:14px;font-family:var(--font);color:var(--plum);animation:ikr .18s both}#infokarte.zu{opacity:0;transition:opacity .16s}#infokarte .sm-hk{animation:ikh .3s cubic-bezier(.3,1.4,.5,1) both}#infokarte .sm-h3 svg{width:140px;max-width:100%;height:92px}#infokarte .sm-h3 use[href="#w-schnee"]{filter:drop-shadow(0 0 .7px #2f6d97) drop-shadow(0 0 .7px #2f6d97)}@keyframes ikr{from{opacity:0}}@keyframes ikh{from{transform:scale(.86) translateY(14px)}}
 #card .cd-head{padding-right:48px}#card .cd-frage+.cd-head{padding-right:92px}
 #card.npc .cd-ic{background:#cfe3b8}
 
@@ -1025,6 +1025,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 @keyframes pfNein{0%,100%{transform:scale(1)}30%{transform:scale(1.5) rotate(-9deg)}65%{transform:scale(1.35) rotate(9deg)}}
 /* In der Einführung nur das Nötige */
 body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tut #flags,body.tut #tip{display:none!important}
+body.dlg-open:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* beim Gespräch nicht über den Gesichtern */
 body.tut.dlg-open #toasts{opacity:0}
 body.tut:not(.win-open) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}@media(min-width:700px){body.tut.card-open:not(.win-open) #toasts{left:25%}}   /* nicht mitten auf das, worauf der Pfeil zeigt */
 body.kein-lager #btn-cap{display:none!important}
