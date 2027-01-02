@@ -3377,7 +3377,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  const heran=()=>{if(CAM.ueb===2){CAM.ueb=0;ANG.tel=EL0;fahrt(2.6)}else if(CAM.ueb){CAM.ueb=0;CAM.lang=1.8;ANG.tel=EL0;if(Math.hypot(CAM.tx-CAM.cx,CAM.tz-CAM.cz)>12||CAM.weit){CAM.tempo=30;CAM.an=0;CAM.weit=0}}};
  // Den Weg entlang zu einem weit entfernten Ziel: ruhig anfahren, gleichmäßig gleiten, sanft ankommen
  function hinfahren(x,z){if(CAM.drag||GH.g)return false;CAM.nah=CAM.fahrt=null;ANG.tyaw=0;ANG.tel=EL0;CAM.yz=null;CAM.vx=CAM.vz=0;CAM.td=Math.min(CAM.def,innerHeight<560?23:30);CAM.tx=x;CAM.tz=z+2.5;clampT();CAM.ueb=CAM.weit=1;CAM.lang=1;CAM.tempo=19;CAM.an=0;return true}
- function nah(q){if(!q){const v=CAM.nah;if(!v)return;CAM.nah=null;CAM.td=v.td;ANG.tel=v.el;if(v.yaw!=null)CAM.yz=v.yaw;return}if(!CAM.nah){const u=CAM.ueb;heran();CAM.nah={td:u?CAM.def:CAM.td,el:ANG.tel}}if(q.yaw!=null){if(CAM.nah.yaw==null)CAM.nah.yaw=ANG.tyaw;CAM.yz=q.yaw*Math.PI/180}CAM.vx=CAM.vz=0;CAM.tx=q.x;CAM.tz=q.z;CAM.td=q.d;ANG.tel=q.el*Math.PI/180;clampT()}
+ function nah(q){if(q&&!(isFinite(q.x)&&isFinite(q.z)))return;if(!q){const v=CAM.nah;if(!v)return;CAM.nah=null;CAM.td=v.td;ANG.tel=v.el;if(v.yaw!=null)CAM.yz=v.yaw;return}if(!CAM.nah){const u=CAM.ueb;heran();CAM.nah={td:u?CAM.def:CAM.td,el:ANG.tel}}if(q.yaw!=null){if(CAM.nah.yaw==null)CAM.nah.yaw=ANG.tyaw;CAM.yz=q.yaw*Math.PI/180}CAM.vx=CAM.vz=0;CAM.tx=q.x;CAM.tz=q.z;CAM.td=q.d;ANG.tel=q.el*Math.PI/180;clampT()}
  /* Bildschirm-Versatz: Der Zielpunkt liegt in der Mitte der freien Fläche zwischen HUD (oben) und Dock/Karte (unten). setInset(top,bottom) in CSS-px. */
  const INS={top:0,bottom:0,cur:0,want:0,set:false};
  function setInset(top,bottom){INS.top=top||0;INS.bottom=bottom||0;INS.set=true;INS.want=(INS.top-INS.bottom)/2}
@@ -3661,7 +3661,7 @@ float nebS(float h,float dick,float gr,vec3 P,float T){float w=smoothstep(h+dick
  function showArea(a,x,z){if(!A[a])return;W.area=a;for(const k of AREAS)A[k].grp.visible=k===a;const c=LAYOUT.areas[a].cam;
   CAM.tx=CAM.cx=x??c[0];CAM.tz=CAM.cz=z??c[1];CAM.vx=CAM.vz=0;clampT();CAM.cx=CAM.tx;CAM.cz=CAM.tz;CAM.cd=CAM.td;
   if(HL.id&&objById(HL.id))highlight(HL.id);if(GH.g)setGhost(GH.g);if(EDIT.mesh)EDIT.mesh.visible=EDIT.on&&a==='hof';placeCam();placePointLights();fitShadow(true)}
- function focus(x,z){CAM.tx=x;CAM.tz=z;CAM.vx=CAM.vz=0;clampT()}
+ function focus(x,z){if(!isFinite(x)||!isFinite(z))return;/* ohne Ort bleibt die Kamera stehen, sonst ist das ganze Bild leer */CAM.tx=x;CAM.tz=z;CAM.vx=CAM.vz=0;clampT()}
  function init(cv){const r=W.renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
   r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
   r.debug.checkShaderErrors=/^(127\.|localhost)/.test(location.hostname);   // online ohne Fehlerabfrage: Die wartet sonst bei jedem neuen Material auf die Grafikkarte
