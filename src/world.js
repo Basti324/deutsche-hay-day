@@ -2854,7 +2854,7 @@ diffuseColor.rgb*=col;`);
     const ei={x:xx,z:zz,s:1.05+rnd()*.25,ry:rnd()*6};if(GROSS.frei(xx,zz))continue;ei.al=1;T.eiche.push(ei);blockC(D,xx,zz,.55)}
    for(const p of LAYOUT.ponds)if(p.area===a&&!p.rx)for(let i=0;i<4;i++){const an=i*1.7+.4,x=p.x+Math.cos(an)*(p.r+2),z=p.z+Math.sin(an)*(p.r+2);if(!sichtFrei(a,x,z))continue;T.weide.push({x,z,s:1+rnd()*.2,ry:rnd()*6});blockC(D,x,z,.5)}
    // Am Bootstor bleibt das linke Ufer frei, sonst verdecken Stämme und Kronen das Tor und stehen mit den Wurzeln im breiteren Bach
-   if(LAYOUT.byId.fischerhuette){const am=p=>p.x>-22.8&&p.x<-14.4&&p.z>-28.1&&p.z<-22/* rund um die Fischerhütte, sonst kommt niemand hinter den Tisch */||p.x>-33.6&&p.x<-26&&p.z>16.2&&p.z<25.6||p.x>-36&&p.x<-15&&p.z>-36&&p.z<40&&Math.abs(p.x-brookX(p.z))<BR.w/2+brookE(p.z)+1.9;for(const k in T)T[k]=T[k].filter(p=>!am(p));D.blk=D.blk.filter(b=>b.t!==1||!am(b));D.aoC=D.aoC.filter(b=>!am(b))}
+   if(LAYOUT.byId.fischerhuette){const am=p=>p.x>-22.8&&p.x<-14.4&&p.z>-28.1&&p.z<-22/* rund um die Fischerhütte, sonst kommt niemand hinter den Tisch */||p.x>-33.6&&p.x<-26&&p.z>16.2&&p.z<25.6||p.x>-23.5&&p.x<-18&&p.z>10.5&&p.z<17/* freier Blick auf die Ruhebank */||p.x>-36&&p.x<-15&&p.z>-36&&p.z<40&&Math.abs(p.x-brookX(p.z))<BR.w/2+brookE(p.z)+1.9;for(const k in T)T[k]=T[k].filter(p=>!am(p));D.blk=D.blk.filter(b=>b.t!==1||!am(b));D.aoC=D.aoC.filter(b=>!am(b))}
    // Der Weg nach Süden läuft im Wald weiter, statt mittendrin aufzuhören
    for(const k in T)T[k]=T[k].filter(p=>p.z<69||!WALDWEG.slice(1).some((q,i)=>segDist(p.x,p.z,WALDWEG[i][0],WALDWEG[i][1],q[0],q[1])<2.1));
    // Südlich der Straße ging der Wald nach wenigen Metern in eine leere Wiese über, und der Waldweg hörte mittendrin auf. Auch hier eigener Zufall

@@ -735,8 +735,20 @@ Grundlage: nur Standbilder, kein Spiel gestartet. Meine eigene Rangfolge beim Pl
 
 Echter Fehler auf den Bildern: Griff der Käsepresse wandert beim Zudrehen durch den Querbalken (A, 60 %).
 
-#### Danach von Bastian
-(offen)
+#### Danach von Bastian (2.1.2027)
+- a Platz: wählt 4 (ich: 1 mit 50 %, 4 mit 30 %) → halb. Begründung: „designe das aber schöner“, der ruhige Platz zählte mehr als der Abstand.
+- b Köder: Bitte ändern (ich: Gut so) → daneben. Würmer eklig, Handbewegung, Schüssel blitzt nach dem Leeren.
+- c Zeiten: „beim Durchspielen testen“ → richtig.
+- d Käse pressen: nach der Reparatur Gut so → richtig.
+- e Mais, f Boot und Tor, g Schneemann → richtig.
+- h Bäume: Bitte ändern (ich: Gut so) → daneben. „Sehen alle gleich aus, nur andere Früchte.“
+- i 14 Tage: nicht beantwortet, zählt nicht.
+Stand: 5 von 8 richtig, 1 halb. Genannte Fehler 7, vorher gefunden nur das Tor halb.
+Regeln:
+- **Nach dem Ekel fragen.** Würmer, Maden, Schleim: nur kurz und niedlich zeigen.
+- **Sorten ohne Früchte nebeneinander stellen.** Sind sie dann nicht zu unterscheiden, ist es eine Sorte mit anderer Farbe.
+- **Nach dem Leeren noch eine Sekunde weiterschauen.** Schüsseln tauchen gern für ein Bild wieder auf.
+- **Kahle Stelle: den ganzen Rand absuchen,** flach, aus allen Richtungen, auch die Wald-Karte.
 
 **Nachtrag 1.1.2027 (125):** Griff der Käsepresse und hohler Messergriff sind behoben, kein Maiskorn geht mehr durch die Klinge, am Bootstor hängt ein Schild mit Boot. Gilt allgemein: Bei Spindeln und Griffen prüfen, ob sie über den ganzen Weg am Balken vorbeikommen.
 
@@ -752,3 +764,17 @@ Regeln:
 - **Mindestens drei Durchgänge je Fall.** Zwei gleiche Spieler lagen bis zu 60 Minuten auseinander.
 - Nie ohne festen Ordner suchen: Eine Suche lief versehentlich über den ganzen Arbeitsordner.
 Nicht geprüft: echtes Tippen, Anzeige, Filme, Geschenke, Rathaus, Level über 20, der Ködervorschlag im Spiel.
+
+### Voraussagen für den nächsten Bericht · Fassung (127) · 2.1.2027 (vor Bastians Antwort geschrieben)
+Aufgeschrieben beim Zusammenstellen des Berichts, aus den Regeln oben abgeleitet.
+| Punkt | Voraussage | Sicher |
+|---|---|---|
+| Fischerbucht | „Gut so“. Wenn Kritik: zu viel Schilf oder der Weg zur Hütte | 65 % |
+| Tor fürs Boot | „Gut so“ | 65 % |
+| Baumformen | „Gut so“ und ja fürs normale Spiel | 75 % |
+| Wurmkiste | wählt C (55 %), A (25 %), B (15 %) | 55 % |
+| Reihenfolge der Köder | „Gut so“ | 75 % |
+| Kahle Stelle | „Gut so“ | 70 % |
+| Käse | „Gut so“. Wenn Kritik: eine Mischung, die nicht geprüft ist | 65 % |
+| Werte von Jarvis | „Gut so“ oder „beim Durchspielen testen“ | 75 % |
+| Jahreszeit 14 Tage | „Gut so“ | 55 % |
