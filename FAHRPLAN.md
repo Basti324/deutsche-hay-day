@@ -340,7 +340,7 @@ Nach Priorität sortiert, oben steht das Wichtigste. Was zusammengehört, ist ei
   - *Bild: Von oben im Vergleich. Antippen zum Vergrößern.* (`platz131-a22558`): „Bitte ändern: Finde 4 am besten also Fischer hinter dem Kotten, designe das aber schöner, passe den Fluss die Landschaft die Wege und die Gebäude daran an, lass das von Jarvis gegen checken dass es schön in die Welt eingebaut ist, auf dem Bild sieht es noch nicht so schön aus aber die Idee gefällt mir“
   - *Bild: 4 von der Seite. Ein ruhiger Platz zwischen Wald und Haus. Alle Bilder* (`platz131-f5f2ac`): „Bitte ändern: Musst du noch schöner einbauen“
   - *Zeiten* (`zeiten131`): „Ich würde das gerne beim durchspielen testen pack es mir daher auf die Checkliste. Lass Jarvis das Game einmal durchspielen auf berücksichtigungen der Zeiten. Er soll testen ob die Zeiten so passen oder ob ihm was ausfällt was zu lange dauert oder was sehr schnell geht oder zu OP ist. Gerne auch berücksichtigen dabei wieviel man aus Sachen bekommt, wie z.b. bei Bäumen, Feldern oder Gebäude, einmal bis Level 20 checken und berichten“
-  - **Gebaut in Fassung 126 und 127 (Häkchen setzt Bastian):**
+  - **Gebaut in Fassung 126 bis 129 (Häkchen setzt Bastian):**
     - Zehn eigene Formen für alle Bäume und Sträucher (`src/wuchs.js`), auch alt, abgestorben, vom Blitz getroffen und beim Ernten. Testhof und Probe; ins normale Spiel erst nach seiner Freigabe (`baum131`)
     - Fischerhütte und Steg hinter dem Kotten: ruhige Bucht, unten breiter Mühlteich, neuer Weg, Ruhebank am alten Platz, schöneres Bootstor mit freier Durchfahrt, Flügel mit der Strömung. Der Bach biegt im Wald nach Westen ab
     - Kahle Stellen: Waldboden geht ohne Lücke weiter, rund um das Geisterholz stehen zusätzliche Fichten

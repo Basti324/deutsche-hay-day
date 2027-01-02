@@ -409,7 +409,7 @@ const GAME=(()=>{
  function wetterTick(t,quiet){const d=Math.min(2000,Math.max(0,t-(S.wt||t)));S.wt=t;if(quiet||!d)return;const w=wetterJetzt();if(!w)return;
   if(w==='regen'||w==='sonne')for(const o of OBJS){const s=S.obj[o.id];if(s&&o.state==='ok'&&!s.tot&&(w==='regen'?o.type==='feld'&&o.crop:OBSTIG[o.type])&&prog(o,t)<1)s.t0-=d*.1}
   if(w==='wind')for(const o of OBJS){const s=S.obj[o.id];if(o.type==='futtermuehle'&&s&&s.rec&&s.end>t&&!s.up)s.end-=d*.25}
-  const G0=S.wetterGes||(S.wetterGes={}),W=WETTER.find(x=>x.k===w);if(W&&!G0[w]&&!sOpen&&!(S.tut&&!ADMIN)&&!freierTag()&&!(S.wetterZuletzt>Date.now()-9e4)&&(w!=='wind'||OBJS.some(o=>o.type==='futtermuehle'))){G0[w]=1;S.wetterZuletzt=Date.now();markDirty();if(ADMIN||PB)toast(W.titel+': '+W.kurz+'.',W.icon);else emit('dialog',{who:'heinz',name:'Heinz',lines:[W.heinz]})}}   // Bastian, 27.12.2026: eine kleine Meldung reicht
+  const G0=S.wetterGes||(S.wetterGes={}),W=WETTER.find(x=>x.k===w);if(W&&!G0[w]&&!sOpen&&heinzWach()&&!(S.tut&&!ADMIN)&&!freierTag()&&!(S.wetterZuletzt>Date.now()-9e4)&&(w!=='wind'||OBJS.some(o=>o.type==='futtermuehle'))){G0[w]=1;S.wetterZuletzt=Date.now();markDirty();if(ADMIN||PB)toast(W.titel+': '+W.kurz+'.',W.icon);else emit('dialog',{who:'heinz',name:'Heinz',lines:[W.heinz]})}}   // Bastian, 27.12.2026: eine kleine Meldung reicht
  const schneeTaler=r=>wetterJetzt()==='schnee'&&Object.keys(r.items).some(warm)?Math.max(1,Math.round(r.coins*.2)):0;
 
  /* ---------- DER HUND FINDET ETWAS (24.12.2026) ----------
@@ -427,7 +427,7 @@ const GAME=(()=>{
  function futterInfo(){if(ADMIN||S.tut||DATA.koerner&&!OBJS.some(o=>o.type==='futtermuehle')||S.futterInfo||sOpen||G.warten||G.queue.some(j=>j.state==='work'))return;const L=OBJS.filter(o=>FUTTER.SORTE[o.type]&&o.state==='ok'&&tierN(o)>0);if(!L.some(o=>S.obj[o.id].satt<=0&&S.obj[o.id].ready<1))return;S.futterInfo=1;
   for(const o of L)give({[FUTTER.SORTE[o.type]]:tierN(o)*2});emit('inv');markDirty();save();emit('dialog',{who:'heinz',name:'Heinz',ruhe:1,lines:['Hömma, deine Tiere haben Hunger. Ohne Futter geben die nix.','Ich hab dir ’n paar Säcke mitgebracht. Tipp den Stall an, dann kannste füttern. Dat reicht für zwei Runden.',OBJS.some(o=>o.type==='futtermuehle')?'Neues Futter machste in deiner Futtermühle.':'Danach machste dat Futter selber. Im Shop bei den Gebäuden gibt et ’ne Futtermühle, die macht aus deiner Ernte Futter.']})}
  function hundFand(){const h=S&&S.hund;if(!h||h.fund)return;const da=L=>L.filter(f=>S.lv>=f[4]);let f=null,r=Math.random();for(const q of da(SELTEN))if((r-=q[3])<0){f=q;break}if(!f){const L=da(FUNDE);let w=Math.random()*L.reduce((a,q)=>a+q[3],0);for(const q of L){f=q;if((w-=q[3])<0)break}}
-  h.fund={k:f[0],n:f[1]+Math.floor(Math.random()*(f[2]-f[1]+1))};emit('fund',h.fund);markDirty();if(!h.erkl){h.erkl=1;emit('dialog',{who:'heinz',name:'Heinz',ruhe:1,lines:[`Guck mal, ${h.n} hat wat ausgebuddelt! Tipp auf die Sprechblase, dann gehört et dir.`,'Dat kommt immer mal wieder vor. Meistens Holz, Steine oder ’n paar Taler.']})}}
+  h.fund={k:f[0],n:f[1]+Math.floor(Math.random()*(f[2]-f[1]+1))};emit('fund',h.fund);markDirty();if(!h.erkl&&heinzWach()){h.erkl=1;emit('dialog',{who:'heinz',name:'Heinz',ruhe:1,lines:[`Guck mal, ${h.n} hat wat ausgebuddelt! Tipp auf die Sprechblase, dann gehört et dir.`,'Dat kommt immer mal wieder vor. Meistens Holz, Steine oder ’n paar Taler.']})}}
  // Antippen: Der Fund wandert in die Scheune. Gibt null zurück, wenn gerade nichts da ist
  function hundFund(){const h=S&&S.hund;if(h&&h.fund&&(h.fund.k==='stiefel'||h.fund.k==='trueffel'))h.fund={k:'holz',n:1};const f=h&&h.fund;if(!f)return null;const p=(CHARS.hundOrt&&CHARS.hundOrt())||{x:0,y:1,z:0},P=[p.x,p.y+.4,p.z],zeig=(text,icon)=>emit('float',{x:P[0],y:P[1],z:P[2],text,icon});
   if(DATA.items[f.k]&&free()<f.n)return{ok:false,msg:'Deine Scheune ist voll. Mach erst Platz für den Fund.'};
@@ -523,7 +523,7 @@ function grossNeu(g){const L=new Set();for(const f in DATA.orderWants)for(const 
 const grossZug=g=>({t:Math.round(g.kisten.reduce((a,c)=>a+c.t,0)*.25),holz:3,stein:3,gems:1});
 function grossWeg(g){g.st='weg';g.ab=Date.now();g.zeit=g.ab+(g.voll?GRZ().schnell:GRZ().pause);markDirty()}
 function grossTick(){if(!S||!ladeOk())return;const n=Date.now(),g=S.gross||(S.gross={st:'',zeit:n+GRZ().erst,kisten:[]});if(g.st==='weg'&&g.voll&&g.zeit>g.ab+GRZ().schnell)g.zeit=g.ab+GRZ().schnell;
- if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',ruhe:1,lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hubert vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
+ if(g.st==='da'&&(n>g.bis||g.voll&&n>g.voll))grossWeg(g);else if(g.st!=='da'&&n>g.zeit){if(grossNeu(g)){markDirty();if(!g.ges&&heinzWach()){g.ges=1;emit('dialog',{who:'heinz',name:'Heinz',ruhe:1,lines:['Hömma, dat Tuckern unten anne Straße! Dat is der Hubert vom Landhandel mit sein Trecker.','Der hat neun leere Kisten auf’m Anhänger. Für jede volle zahlt er sofort, und besser als die Leute am Brett.','Kriegste alle neun voll, legt er noch wat drauf. Tipp den Anhänger einfach an. Er wartet, aber nich ewig.']})}}else g.zeit=n+3e4}}
 const gross=()=>{if(!S||!S.gross||!ladeOk())return null;const g=S.gross;return{...g,zug:g.kisten.length?grossZug(g):null}};
 const grossGeht=()=>{const g=S&&S.gross;return!!(ladeOk()&&g&&g.st==='da'&&g.kisten.some(c=>!c.ok&&(S.inv[c.k]||0)>=c.n))};
 function grossFuell(i){const g=S&&S.gross,c=g&&g.kisten[i];if(!c||c.ok||g.st!=='da')return{ok:false};if((S.inv[c.k]||0)<c.n)return{ok:false,msg:'Davon hast du noch nicht genug.'};
@@ -1327,6 +1327,8 @@ function grossDa(){const g=S&&S.gross;if(ADMIN&&g&&g.st!=='da')g.zeit=0}
  /* DER ZWEITE TAG (Bastian, 27.12.2026: „Finde es gut dass man den zweiten Tag dann selber arbeiten kann, geb einem aber Tipps was man als nächstes machen könnte, aber lass einen dabei frei arbeiten, nur Tipps geben“
     und „Lass den zweiten Tag immer gleiche Bedingungen haben“): Von der Einführung bis zum Bus um sechs gibt es keine Aufgabe, keinen Pfeil und keine Szene, nur einen kleinen Tipp, der zum Hof passt.
     Das Wetter steht fest (core.js: Sonne), die ersten Zettel stehen fest (DATA.orderFirst), Besuch kommt erst danach */
+ // Nachts schläft Heinz (wie in heinzbesuch.js) und erklärt nichts von selbst. Er holt es am Tag nach
+ const heinzWach=()=>{const h=CORE.time().h;return h>=5.5&&h<22};
  const freierTag=()=>!!S&&!ADMIN&&!!S.wild&&!S.tut&&S.bus===0&&CORE.time().dayIndex<=21;
  function tagTipp(){const h=CORE.time().h,ar=(apos()||{}).area||'hof',L=[],F=OBJS.filter(o=>o.type==='feld'&&o.state==='ok'),da=k=>OBJS.some(o=>o.type===k),zu=(id,a)=>typeof WORLD!=='undefined'&&WORLD.hindernisse&&WORLD.hindernisse().some(q=>a.test(q));
   if(h>=17)return'Um sechs kommt der Bus. Bis dahin kannst du noch machen, was du willst.';

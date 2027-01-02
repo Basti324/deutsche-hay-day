@@ -778,3 +778,8 @@ Aufgeschrieben beim Zusammenstellen des Berichts, aus den Regeln oben abgeleitet
 | Käse | „Gut so“. Wenn Kritik: eine Mischung, die nicht geprüft ist | 65 % |
 | Werte von Jarvis | „Gut so“ oder „beim Durchspielen testen“ | 75 % |
 | Jahreszeit 14 Tage | „Gut so“ | 55 % |
+
+## Nachtrag 2.1.2027: Die Nacht muss man im Bild sehen (Fassung 128 und 129)
+- Beim Umkippen um 2 Uhr war das ganze Bild leer, nur die Anzeigen standen noch da. Alle Rechentests waren grün, denn im Spielstand stimmte alles. Gefunden hat es erst der Durchlauf mit Bildern von 22 Uhr bis zum Morgen. Jarvis hatte es nicht gefunden.
+- Neue feste Probe: nach jeder Änderung an Tag und Nacht einmal 22, 0, 1, 2 Uhr und den Morgen danach ansehen, im normalen Spiel, im Testhof und am ersten Abend der Einführung.
+- Dabei immer fragen: Redet nachts jemand, der schon schläft? Legt sich ein Fenster über eine Sprechblase?
