@@ -74,7 +74,6 @@ const ZAHLEN=D=>{
  // ---------- Felder, Wald, Werkzeugfunde ----------
  Object.assign(D.crops.moehre,{lv:5,seed:3,grow:180,xp:4});Object.assign(D.crops.kartoffel,{lv:7,seed:4,grow:240,xp:5});Object.assign(D.crops.gruenkohl,{lv:9,seed:6,grow:360,xp:6});
  D.items.moehre.price=[3,6];D.items.kartoffel.price=[4,7];D.items.gruenkohl.price=[7,10];
- {const T=D.daily.flat();for(const[k,lv]of[['moehre',5],['gruenkohl',9]])T.find(q=>q.c===k).lv=lv;D.daily[1].splice(1,0,{c:'mais',icon:'mais',text:'Ernte {n} Mais',goal:lv=>6+lv,lv:3,need:'mais'})}
  D.types.holz.yield=3;D.types.holz.energy=2;D.types.holz.mehr=[2,3,5,8,11,14,17,20];   // ab diesen Leveln je 1 Holz mehr. Seit es im Shop kein Holz mehr gibt, muss der Wald reichen
  // Neues Level: eine neue Werkzeugsorte bringt gleich zwei davon, sonst gibt es eins, jedes fünfte Level drei. Funde beim Ernten: etwa jede zwanzigste Ernte, spätestens die achtzehnte
  Object.assign(D.wild,{zeugLevel:(lv,neu)=>neu?2:lv%5===0?3:1,zeugFund:.05,zeugPech:18,zeugVoll:6,zeugTag:3});
@@ -82,7 +81,7 @@ const ZAHLEN=D=>{
 
  // ---------- Level: Belohnung und Erfahrung ----------
  D.alt={ernten:12,grau:8};   // selbst gekaufte Obstbäume und Sträucher: nach 12 Ernten ist Schluss, ab der 8. sieht man das Alter
- D.next.splice(0,D.next.length,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält
+ D.next.splice(0,11,0,12,50,105,170,240,315,400,490,585,690);   // Level 2 bis 7 dauern etwas länger, damit die Geschichte Schritt hält. Nur die ersten elf Werte: Vorher flog die ganze Liste raus, und ab Level 10 kostete jedes Level gleich viel (Jarvis, 2.1.2027)
  D.levelReward=lv=>({taler:20+lv*10,energie:15});
  D.levelExtra={2:['Im Shop: Werkzeug, höchstens drei am Tag']};
  D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Hühnerhof, das Dorf und dein erstes Werkzeug'],[3,'Mais, die Brücke, der Angelsteg und die Säge'],[4,'Backhaus, Futtermühle, Hofstand, Apfelbaum und die Spitzhacke'],[5,'Möhren, Kuhweide, Hund, Butterkuchen und Martinas Bäckerei'],[6,'Apfelkuchen und die Schaufel'],[7,'Kartoffeln und Schweinestall'],[8,'Das Gasthaus „Zur Linde“'],[9,'Grünkohl, Haselnuss und die Ladestelle'],[10,'Zweiter Hühnerhof'],[11,'Kirschbaum'],[12,'Zweites Backhaus'],[13,'Zweite Kuhweide'],[14,'Das sechste Feld'],[15,'Zweiter Schweinestall'],[16,'Kürbis'],[20,'Trüffelschweine'],[23,'Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']];
@@ -180,7 +179,6 @@ const REIHE=D=>{const it={};for(const c of D.shop)for(const i of c.items)it[i.ke
  D.weg=Object.fromEntries(WEG.map(k=>[k,1]));
  for(const k of[...WEG,'pickert','fruehstueck'])if(D.recipes[k])D.recipes[k].hk=1;
  for(const k of WEG){for(const n in D.orderWants)delete D.orderWants[n][k];delete D.orderQty[k];const i=D.order.indexOf(k);if(i>=0)D.order.splice(i,1)}
- {const T=D.daily.flat();for(const[k,lv]of[['milch',7],['obst',6],['speck',10],['fisch',11],['gruenkohl',9],['backen',4],['stand',6]]){const q=T.find(x=>x.c===k);if(q)q.lv=lv}}
  Object.assign(D.orderMinLv,{fisch:11});
  D.levelExtra={3:['Im Shop: Werkzeug, höchstens drei am Tag'],12:['Die Küche im Kotten: dein eigenes Rezept']};
  D.plan=[[1,'Kotten, Beet, Scheune und Auftragsbrett'],[2,'Futtermühle, Hühnerhof und die ersten Hühner'],[3,'Mais, die Wassermühle, das Dorf, das Hofschild und die Säge'],[4,'Backhaus mit Brot und die Spitzhacke'],[5,'Möhren, die Hundehütte, Martinas Bäckerei, große Bäume und der alte Schuppen'],[6,'Hofstand, Apfelbaum und die Schaufel'],[7,'Kuhweide und Butterkuchen (Backhaus Stufe 2)'],[8,'Hofmolkerei mit Butter und das Gasthaus „Zur Linde“'],[9,'Rastplatz, Grünkohl und Apfelkuchen (Backhaus Stufe 3)'],[10,'Schweinestall, Kartoffeln, Sahne (Hofmolkerei Stufe 2) und zweiter Hühnerhof'],[11,'Fischerhütte mit Angelsteg'],[12,'Die Küche im Kotten, Opa und Oma zu Besuch, zweites Backhaus'],[13,'Hofküche mit Grünkohl und Pilzpfanne, Zwiebeln und zweite Kuhweide'],[14,'Ladestelle, Haselnussstrauch, Reibekuchen (Hofküche Stufe 2), Käse (Hofmolkerei Stufe 3) und das sechste Feld'],[15,'Die Brücke, Bratkartoffeln, Nuss-Stuten (Backhaus Stufe 4) und zweiter Schweinestall'],[16,'Ententeich mit den ersten Enten, Kirschbaum, Kürbis und Quark'],[17,'Korbhaus, Struwen und Kürbissuppe (Hofküche Stufe 3)'],[18,'Kelterei, Weinstock und Erdbeeren'],[19,'Bauernfrühstück und Kartoffelkorb'],[20,'Trüffelschweine und Rosinen (Kelterei Stufe 2)'],[22,'Hundekorb (Korbhaus Stufe 3)'],[23,'Wein (Kelterei Stufe 3) und Ausbau für die Trüffelschweine'],[26,'Letzte Stufe der Scheune']]};

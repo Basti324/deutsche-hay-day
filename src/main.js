@@ -7,7 +7,7 @@ const MAIN=(()=>{
   let mode=await wahl(d);M.mode=mode;
   try{UI.boot()}catch(e){console.error(e)}
   await new Promise(r=>setTimeout(r,60));
-  RAST.start(mode);HEINZ.start(mode);REZEPT.start(mode);MUEHLE.start(mode);FISCHEREI.an_(mode);TEICH.an_(mode);SCHILD.an_(mode);JAHR.start(mode);await GAME.init(d,mode);
+  RAST.start(mode);HEINZ.start(mode);REZEPT.start(mode);MUEHLE.start(mode);FISCHEREI.an_(mode);WUCHS.an_(mode);TEICH.an_(mode);SCHILD.an_(mode);JAHR.start(mode);await GAME.init(d,mode);
   try{WORLD.init(document.getElementById('cv'))}catch(e){console.error(e);UI.fatal&&UI.fatal('Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.');return}
   CHARS.init();UI.init();HEINZB.start();WEGE.start(GAME.S,mode==='admin',mode!=='normal');if(mode==='einfuehrung')INTRO.tor();
   for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{M.lastIn=performance.now()},{passive:true});

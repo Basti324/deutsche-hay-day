@@ -82,7 +82,7 @@ async function scenesDone(E,log){const G=E.GAME;for(let i=0;i<6;i++){G.update(.6
 
  console.log('\n5) Schlafen');
  toH(E,15);ok(!G.canSleep().ok,'15 Uhr: '+G.canSleep().why);
- toH(E,21.5);ok(G.canSleep().ok,'21:30: Schlafen möglich');G.dev.sowAll('weizen');G.dev.energy(10);
+ toH(E,21.5);ok(!G.canSleep().ok,'21:30: '+G.canSleep().why);toH(E,22.5);ok(G.canSleep().ok,'22:30: Schlafen möglich');G.dev.sowAll('weizen');G.dev.energy(10);
  r=G.sleep();ok(r.ok,'sleep() → Figur geht zum Kotten');await drain(E);
  const t6=E.CORE.time();ok(Math.abs(t6.h-6)<.05&&S.energy>=70&&(ev.sleep||[]).length===1&&S.off===E.CORE.offset,'06:00, Energie voll, Ereignis sleep, Uhr-Versatz gespeichert ('+t6.label+')');
  ok(G.objects().filter(o=>o.type==='feld'&&o.crop).every(o=>G.view(o.id).state==='reif'),'übersprungene Nacht zählt: Felder reif');
@@ -247,8 +247,13 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
  console.log('\n18) Ohne STORY: Ersatz-Tipps');
  {const E8=boot(makeStore(),null,true);await E8.GAME.init(null,'zahm');E8.GAME.update(.6);ok(E8.GAME.tip()&&E8.GAME.tip().id==='saat','Tipp: säen');E8.GAME.tipPause();ok(E8.GAME.tip()===null,'tipPause');}
 
- console.log('\n19) Tagesaufgaben, Karten');
- {const E9=boot(makeStore());await E9.GAME.init(null,'zahm');const d9=E9.GAME.daily();ok(d9.length===4&&!d9.some(x=>/Eier|Hofstand|Obst|Milch/.test(x.label)),'Lv 1: '+d9.map(x=>x.label).join(' | '));}
+ console.log('\n19) Karten');
+ {const E9=boot(makeStore());await E9.GAME.init(null,'zahm');ok(!E9.GAME.daily&&!E9.DATA.daily&&!E9.GAME.S.daily,'keine Tagesaufgaben mehr');
+  // Umkippen um 2 Uhr: müde um 0 und 1 Uhr, um 2 Uhr nach Hause, am nächsten Tag halbe Energie
+  const G9=E9.GAME,S9=G9.S;S9.tut=null;S9.played=true;S9.bus=1;S9.film=null;const ev9=[];for(const k of['muede','umkippen'])E9.CORE.on(k,d=>ev9.push(k+(d&&d.s||'')));E9.CORE.on('sleep',d=>ev9.push('schlaf'+(d.kipp?'K':'')));
+  const vor=async h=>{for(let i=0;i<400&&!(Math.abs(E9.CORE.time().h-h)<.11);i++){E9.CORE.offset+=5e3;G9.update(.6);await sleep(0)}};await vor(23.5);S9.energy=60;const tg=E9.CORE.time().dayIndex;
+  await vor(.5);await vor(1.5);ok(ev9.join()==='muede1,muede2','0 und 1 Uhr: müde ('+ev9.join()+')');for(let i=0;i<40&&!ev9.includes('schlafK');i++){E9.CORE.offset+=3e3;G9.update(.6);await sleep(0)}
+  const z=E9.CORE.time();ok(ev9.join()==='muede1,muede2,umkippen,schlafK'&&Math.abs(z.h-6)<.2&&z.dayIndex===tg+1,'2 Uhr: umgekippt, aufgewacht um '+z.label+' ('+ev9.join()+')');ok(S9.energy===Math.round(G9.hud().energyMax/2),'nur halbe Energie: '+S9.energy+' von '+G9.hud().energyMax)}
  let bad=0;for(const o of G.objects()){const c=G.card(o.id);if(!c||!c.title||!c.status){bad++;console.log('    leer:',o.id)}}ok(!bad,'alle Karten vollständig');
  for(const id of['rathaus','baeckerei','kneipe','schuetzenplatz','haus',ov.id])console.log('    '+G.card(id).title+' – '+G.card(id).status);
 
@@ -334,7 +339,7 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
  // Energie kommt nur durch Schlafen, Level und Diamanten zurück (Wunsch vom 23.12.2026), nicht von selbst
  {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'zahm');const S1=E1.GAME.S,h=E1.CORE.time().h;E1.CORE.offset+=((9-h+24)%24)*60e3;E1.GAME.update(.6);S1.energy=10;adv(E1,300);ok(S1.energy===10,'Energie bleibt nach 5 Minuten bei 10');
   E1.GAME.dev.save();const E2=boot(st);E2.CORE.offset=E1.CORE.offset+3*60e3;await E2.GAME.init(null,'zahm');ok(E2.GAME.S.energy===10,'kurz weg ohne Nacht: nichts dazu');
-  E2.GAME.S.energy=10;E2.GAME.dev.save();const E3=boot(st);E3.CORE.offset=E2.CORE.offset+24*60e3;await E3.GAME.init(null,'zahm');ok(E3.GAME.S.energy===E3.GAME.hud().energyMax||E3.GAME.S.energy>=70,'eine Nacht weg: ausgeschlafen ('+E3.GAME.S.energy+')')}
+  E2.GAME.S.energy=10;E2.GAME.dev.save();const E3=boot(st);E3.CORE.offset=E2.CORE.offset+32*60e3;await E3.GAME.init(null,'zahm');ok(E3.GAME.S.energy===E3.GAME.hud().energyMax||E3.GAME.S.energy>=70,'eine Nacht weg: ausgeschlafen ('+E3.GAME.S.energy+')')}
  // Hundehütte: Ruine bis Level 5, danach reparieren, dann zieht der Hund ein und bleibt im Spielstand
  {const st=makeStore(),E1=boot(st);await E1.GAME.init(null,'zahm');const G=E1.GAME;ok(G.view('hundehuette').state==='ruine'&&!G.S.hund&&!G.repairInfo?.('hundehuette')?.ok,'neues Spiel: Hundehütte ist Ruine, kein Hund');
   G.dev.setLevel(4);G.dev.coins(500);G.dev.give('holz',8);ok(!G.enqueue('hundehuette','reparieren',{silent:true}).ok,'Level 4: Hundehütte noch nicht');G.dev.setLevel(5);const r=G.enqueue('hundehuette','reparieren');await drain(E1);G.dev.finishBuild();ok(r.ok&&G.view('hundehuette').state==='ok'&&G.marker('hundehuette').icon==='pfote'&&G.card('hundehuette').actions[0].panel==='hund','fertige Hütte wartet auf die Auswahl');
@@ -401,12 +406,13 @@ G.dev.setLevel(3);S.obj.p1.n=0;ok(!/benutzen/.test(G.card('p1').upgrade.why||'')
    g.update(.6);ok(!g.shop().some(c=>c.items.some(i=>i.key==='fischerhuette'||i.key==='ententeich')),'Fischerhütte und Ententeich stehen nicht im Shop');ok(s.coins===700&&!s.obj.p901&&!s.obj.p902&&!s.placed.some(p=>/fischer|teich/.test(p.key))&&s.obj.ententeich.stars===2&&s.obj.ententeich.tiere===5,'alter Stand: Hütte und Teich umgezogen, 600 Taler zurück');
    ok(g.view('fischerhuette').state==='ok'&&s.obj.fischerhuette.stars===5&&g.card('fischerhuette').stars===5,'Fischerhütte ist so weit wie der Steg');s.obj.angel.stars=2;g.update(.6);ok(s.obj.fischerhuette.stars===2&&g.card('fischerhuette').upgrade&&/Stufe 3/.test(g.card('fischerhuette').upgrade.label),'Ausbau an der Hütte ist der Ausbau vom Steg');s.obj.angel.stars=5;g.update(.6);
    ok(F.platz()>=0&&g.card('angel').fisteg,'Steg-Karte kennt Köder und Fischbuch');
-   const da={};for(let i=0;i<60;i++){s.energy=70;s.obj.angel.cd=0;s.inv={};const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t);for(const k in s.inv)da[k]=1}ok(da.aal&&!da.barsch&&!da.karpfen&&Object.keys(s.fi.buch).length>=3,'nachts gefangen: '+Object.keys(da).join(', '));
+   {const o=F.chancen('').map(q=>q.f.k).sort().join();ok(o==='fisch,rotauge,stichling'||o==='fisch,rotauge','ohne Köder beißen nur die Gewöhnlichen: '+o)}
+   const da={};for(let i=0;i<60;i++){s.energy=70;s.obj.angel.cd=0;s.inv={};s.fi.dose={k_wurm:5};s.fi.an='k_wurm';const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t);for(const k in s.inv)da[k]=1}ok(da.aal&&!da.barsch&&!da.karpfen&&Object.keys(s.fi.buch).length>=3,'nachts gefangen: '+Object.keys(da).join(', '));
    s.fi.dose={k_wurm:1};s.fi.an='k_wurm';s.energy=70;s.obj.angel.cd=0;{const t=setInterval(()=>g.fishResult(true),2);g.enqueue('angel','angeln',{silent:true});await drain(Ef);clearInterval(t)}ok(!(s.fi.dose.k_wurm>0),'ein Wurf verbraucht einen Köder');
    {const z=()=>s.obj.fischerhuette;s.energy=70;s.fi.dose={};s.inv.mais=2;let r=g.enqueue('fischerhuette','koedern:k_mais');await drain(Ef);ok(r.ok&&z().rec==='k_mais'&&!s.fi.dose.k_mais&&s.inv.mais===1,'Maiskörner kommen nicht sofort, sie quellen erst');
-    const k=g.card('fischerhuette');ok(/quellen/.test(k.status)&&k.left>500&&g.marker('fischerhuette').icon==='uhr','Karte und Schild zeigen die Restzeit: '+k.status);ok(!g.enqueue('fischerhuette','kholen').ok&&!k.actions.some(a=>/^koedern/.test(a.key)),'vorher kann man nichts holen und nichts Neues anfangen');
-    C.offset+=10*60e3+500;g.update(.6);ok(g.marker('fischerhuette').ready,'nach zehn Minuten fertig');r=g.enqueue('fischerhuette','kholen');await drain(Ef);ok(r.ok&&s.fi.dose.k_mais===2&&!z().rec,'ein Maiskolben gibt immer 2 Maiskörner, auch auf der höchsten Stufe: '+s.fi.dose.k_mais);
-    for(const q of['k_wurm','k_teig','k_happen']){s.inv.brot=2;s.inv.rotauge=2;s.energy=70;g.enqueue('fischerhuette','koedern:'+q);await drain(Ef);C.offset+=16*60e3;g.update(.6);g.enqueue('fischerhuette','kholen');await drain(Ef);ok(s.fi.dose[q]>=2,q+' fertig und geholt: '+s.fi.dose[q])}s.fi.dose={}}
+    const k=g.card('fischerhuette');ok(/quellen/.test(k.status)&&k.left>200&&g.marker('fischerhuette').icon==='uhr','Karte und Schild zeigen die Restzeit: '+k.status);ok(!g.enqueue('fischerhuette','kholen').ok&&!k.actions.some(a=>/^koedern/.test(a.key)),'vorher kann man nichts holen und nichts Neues anfangen');
+    C.offset+=4*60e3+500;g.update(.6);ok(g.marker('fischerhuette').ready,'nach vier Minuten fertig');r=g.enqueue('fischerhuette','kholen');await drain(Ef);ok(r.ok&&s.fi.dose.k_mais===6&&!z().rec,'ein Maiskolben gibt 5 Maiskörner, auf der höchsten Stufe 6: '+s.fi.dose.k_mais);
+    for(const q of['k_wurm','k_teig','k_happen']){s.inv.brot=2;s.inv.moehre=2;s.inv.rotauge=2;s.energy=70;g.enqueue('fischerhuette','koedern:'+q);await drain(Ef);C.offset+=16*60e3;g.update(.6);g.enqueue('fischerhuette','kholen');await drain(Ef);ok(s.fi.dose[q]>=2,q+' fertig und geholt: '+s.fi.dose[q])}s.fi.dose={}}
    // Ententeich: Eier am Morgen, Schilf nur im Herbst und Winter, warme Milch nur für Schlittschuhkinder
    {s.coins=99999;s.lv=20;const o=g.objects().find(q=>q.type==='ententeich');s.obj[o.id].tiere=0;s.obj[o.id].stars=1;s.obj.bruecke.st='ruine';ok(!g.buyTier('t_ente',o.id).ok&&!g.enqueue(o.id,'teich:korn',{silent:true}).ok&&/Brücke/.test(g.card(o.id).status),'ohne Brücke keine Enten');s.obj.bruecke.st='ok';const P=[1,2,3].map(()=>{const c=s.coins;g.buyTier('t_ente',o.id);return c-s.coins});ok(P.join()==='90,130,170'&&s.obj[o.id].tiere===3,'drei Enten einzeln gekauft: '+P);if(o){const so=s.obj[o.id],zu=(jz,h)=>was(jz,h);zu('sommer',9);s.inv={weizen:3,milch:2};s.energy=70;so.eier=3;g.enqueue(o.id,'teich:eier',{silent:true});await drain(Ef);ok(s.inv.entenei>=3&&so.eier===0,'Enteneier geholt: '+s.inv.entenei);
      g.enqueue(o.id,'teich:korn',{silent:true});await drain(Ef);ok(s.inv.weizen===2&&!g.enqueue(o.id,'teich:korn').ok,'Körner streuen: einmal am Tag');ok(!g.enqueue(o.id,'teich:schilf').ok,'im Sommer bleibt das Schilf stehen');

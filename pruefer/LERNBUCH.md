@@ -739,3 +739,16 @@ Echter Fehler auf den Bildern: Griff der Käsepresse wandert beim Zudrehen durch
 (offen)
 
 **Nachtrag 1.1.2027 (125):** Griff der Käsepresse und hohler Messergriff sind behoben, kein Maiskorn geht mehr durch die Klinge, am Bootstor hängt ein Schild mit Boot. Gilt allgemein: Bei Spindeln und Griffen prüfen, ob sie über den ganzen Weg am Balken vorbeikommen.
+
+## Level 1 bis 20 durchgespielt · Fassung (125) · 2.1.2027
+Auftrag: Zeiten und Erträge prüfen. 44 Durchgänge mit der echten Spiellogik ohne Bild. Bericht: `jv126/bericht.md`, Werkzeuge `jv126/lader.js`, `spieler.js`, `alle2.sh`, `waren.js`, `k5.js`.
+Ergebnis: Level 20 nach rund 350 Minuten am Spiel. Ab Level 10 braucht jedes Level gleich viel (690), weil `probe.js` mit `D.next.splice(0,D.next.length,…)` die ganze Liste wegwirft. Berichtigt sind es rund 510 bis 580 Minuten.
+Regeln:
+- **Listen nach dem Start auslesen, nicht im Quelltext.** Eine spätere Datei kann sie überschreiben. `GAME.xpNeed(lv)` für alle Level ausgeben.
+- **Jeden Nachbau gegen das Spiel prüfen, bevor man Zahlen glaubt.** Mir fehlten der Bus-Film (`S.bus` blieb 0, die Geschichte stand) und `addEventListener` (das Spiel merkte nicht, dass man weg war). Aufgefallen ist es nur am Spieltag 320 statt 32. Immer Spieltag, `S.bus` und `S.film` mit ausgeben.
+- **Die Gegenprobe gehört auf die gebaute Fassung.** In `src` wird nebenher weitergebaut, eine Kopie kann halb fertig sein. Module aus `spiel.html` herausschneiden.
+- **Ein Köder oder Helfer muss gegen „ohne“ gerechnet werden.** Teigkugeln bringen weniger als gar kein Köder.
+- **Bäume mit Kaufpreis geteilt durch 12 Ernten rechnen, auch den zweiten und dritten.** Der Aufpreis macht sie zum Verlust.
+- **Mindestens drei Durchgänge je Fall.** Zwei gleiche Spieler lagen bis zu 60 Minuten auseinander.
+- Nie ohne festen Ordner suchen: Eine Suche lief versehentlich über den ganzen Arbeitsordner.
+Nicht geprüft: echtes Tippen, Anzeige, Filme, Geschenke, Rathaus, Level über 20, der Ködervorschlag im Spiel.

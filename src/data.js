@@ -1,4 +1,4 @@
-/* ===== DATA: Waren, Objekttypen, Rezepte, Level, Nachbarn, Aufträge, Tagesaufgaben (Spielsysteme) =====
+/* ===== DATA: Waren, Objekttypen, Rezepte, Level, Nachbarn, Aufträge (Spielsysteme) =====
    Reine Daten. Zeiten in Sekunden (Echtzeit), Preise in Talern. Ausbaustufen: Index 0 = ★1 … Index 4 = ★5.
    Hinweis Balancing: Was auf Level 1 freigeschaltet ist, dauert etwa 1–4 Minuten, Späteres immer etwas länger. */
 const DATA=(()=>{
@@ -311,33 +311,10 @@ const DATA=(()=>{
  // ---------- Verkaufsstand ----------
  const stall={slots:6,maxQty:10,fast:[35,80],slow:[240,420]};   // Wartezeit in s bei billigstem/teuerstem Preis
 
- // ---------- Tagesaufgaben (4 Fähnchen, je Echtzeit-Tag neu) ----------
- // c = Zähler, goal(lv) = Ziel, lv = ab Level, need = Ware, für die es eine fertige Quelle geben muss (sonst wird die Aufgabe nicht gewählt)
- const daily=[
-  [{c:'saat',icon:'weizen',text:'Säe {n}-mal auf deinen Feldern',goal:lv=>4+Math.floor(lv/2),lv:1},
-   {c:'ernte',icon:'weizen',text:'Ernte {n}-mal auf den Feldern',goal:lv=>5+Math.floor(lv/2),lv:1},
-   {c:'weizen',icon:'weizen',text:'Ernte {n} Weizen',goal:lv=>12+lv*2,lv:1,need:'weizen'},
-   {c:'gruenkohl',icon:'gruenkohl',text:'Ernte {n} Grünkohl',goal:lv=>6+lv,lv:4,need:'gruenkohl'}],
-  [{c:'moehre',icon:'moehre',text:'Ernte {n} Möhren',goal:lv=>6+lv,lv:1,need:'moehre'},
-   {c:'eier',icon:'ei',text:'Sammle {n} Eier',goal:lv=>6+lv,lv:2,need:'ei'},
-   {c:'obst',icon:'apfel',text:'Pflücke {n}-mal Obst',goal:lv=>2+Math.floor(lv/3),lv:3,need:'obst'},
-   {c:'milch',icon:'milch',text:'Melke {n} Milch',goal:lv=>4+Math.floor(lv/2),lv:4,need:'milch'},
-   {c:'speck',icon:'speck',text:'Hol {n} Speck',goal:lv=>3+Math.floor(lv/4),lv:6,need:'speck'},
-   {c:'fisch',icon:'fisch',text:'Angle {n} Forellen',goal:lv=>2+Math.floor(lv/4),lv:3,need:'fisch'}],
-  [{c:'auftrag',icon:'auftrag',text:'Erfülle {n} Aufträge',goal:lv=>2+Math.floor(lv/5),lv:1},
-   {c:'reden',icon:'reden',text:'Sprich mit {n} Nachbarn',goal:()=>2,lv:1},
-   {c:'schenken',icon:'geschenk',text:'Mach einem Nachbarn ein Geschenk',goal:()=>1,lv:2}],
-  [{c:'wald',icon:'pilze',text:'Sammle {n}-mal im Geisterholz',goal:lv=>3+Math.floor(lv/4),lv:1},
-   {c:'stand',icon:'stand',text:'Verkaufe {n}-mal am Hofstand',goal:lv=>2+Math.floor(lv/5),lv:7,need:'stand'},
-   {c:'holz',icon:'holz',text:'Hacke {n}-mal Holz',goal:lv=>2+Math.floor(lv/4),lv:2},
-   {c:'backen',icon:'brot',text:'Backe {n}-mal im Backhaus',goal:lv=>1+Math.floor(lv/6),lv:4,need:'brot'},
-   {c:'dorf',icon:'weg',text:'Besuche das Dorf',goal:()=>1,lv:3}]];
- const dailyReward=lv=>({taler:12+lv*3,xp:4+lv});
- const dailyBonus=lv=>({taler:40+lv*5,energie:20});
 
  // ---------- Dorf, Angeln, Schlafen, Bürgermeister (Runde 5) ----------
  // Kosten/Level der Dorfprojekte und Investitionen kommen aus STORY.projects/invests[].suggest; investMul verlängert Investitionen (Minuten bis Stunden).
- const village={dorfLv:3,angelPause:180,sleep:{from:21,to:6},investMul:6,kasse:{base:20,per:15},mayor:{lv:10,hearts:2,npcs:3},
+ const village={dorfLv:3,angelPause:180,sleep:{from:22,um:2,to:6},investMul:6,kasse:{base:20,per:15},mayor:{lv:10,hearts:2,npcs:3},
   projectAfter:{kneipe:'baeckerei'},
   // Wahl (12.8/12.9): Wahlkampf 2 Spieltage, Amtszeit ein Spieljahr (term 0 = CORE.YDAYS), knapp = Warnung so viele Tage vor Ende, Stimmen: je benannter Nachbar 4 (Familie) + 20 Haushalte ohne Namen
   election:{campaign:2,term:0,knapp:10,familyVotes:4,households:20,trustStart:50,kept:15,broken:25},
@@ -402,4 +379,4 @@ const DATA=(()=>{
  const wild={zeugLevel:2,zeugFund:.06,steinFund:.35,krautFund:.06,nachStunden:8,nachMax:45,nachGross:2};
  const raeumXp={kiesel:1,unkraut:1,distel:1,pfuetze:1,busch1:1,zaun:1,schild:1,tor:1,leine:1,scheuche:1,pflug:2,busch:2,hecke:2,stumpf:2,stein:2,tot:2,fels:3,baum:3,stamm:3,schrott:3,totgross:4,stammgross:4,felsen:4,baumgross:5,schuppen:6,tuempel:5,see:8};
  return{auftrag,raeumXp,raeumFund,zeug,wild,baumStufen,village,planFix,items,order,crops,types,icons,foot,standOff,repair,repairAnim,repairSec,shop,placeGap,upTime,recipes,next,maxLv,levelReward,levelExtra,orderMinLv,energy,start,npcs,heartPts,moods,talkAgain,weatherLine,heartUp,
-  orderWants,orderQty,orderFirst,orderPause,stall,daily,dailyReward,dailyBonus,tips,tipEnergy,tipFull}})();
+  orderWants,orderQty,orderFirst,orderPause,stall,tips,tipEnergy,tipFull}})();

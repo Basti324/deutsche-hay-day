@@ -78,16 +78,6 @@ h2,h3,h4,p{margin:0}
 .bar{position:relative;display:block;background:var(--plumD);border-radius:6px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
 .bar>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;transition:width .4s ease}
 .en-bar.over>i{box-shadow:inset 0 0 6px #fff4b8}
-.flags{display:flex;gap:6px}
-.flag{position:relative;width:40px;height:50px;filter:drop-shadow(0 2px 0 rgba(34,18,29,.45))}
-.flag .fo{position:absolute;inset:0;background:#8e1f24;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
-.flag .fi{position:absolute;inset:2.5px 2.5px 4px;background:var(--cream);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);display:flex;justify-content:center;padding-top:5px}
-.flag .fi .ic{width:26px;height:26px}
-.flag .fchk{position:absolute;right:-6px;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--greenD)}
-.flag .fchk .ic{width:14px;height:14px}
-.flag .fnew{position:absolute;right:-6px;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 14px/20px var(--font);text-align:center;box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--goldD);animation:bob 1s ease-in-out infinite}
-.flag.claimed .fi{background:#e9e2d2}
-.flag.claimed .fi .ic{opacity:.55}
 #dbg{position:fixed;z-index:21;pointer-events:none;left:calc(var(--sl) + 8px);bottom:calc(var(--sb) + 104px);max-width:calc(100vw - 16px)}
 .t-dbg{padding:5px 11px 6px;font:800 12px/1.35 var(--font);color:#c8f0a8;white-space:pre;font-variant-numeric:tabular-nums}
 body.win-open #dbg{opacity:.35}
@@ -519,7 +509,6 @@ body.win-open #toasts{top:auto;bottom:calc(var(--sb) + 14px)}
 
 /* ---------- Animationen ---------- */
 @keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 6px))}}
-.flag .fnew{animation-name:bob2}
 @keyframes bob2{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
@@ -596,8 +585,8 @@ body.win-open #toasts{top:auto;bottom:calc(var(--sb) + 14px)}
 body.win-open #btn-edit,body.card-open #btn-edit,body.dlg-open #btn-edit,body.fish-open #btn-edit,body.edit-mode #btn-edit{opacity:0;pointer-events:none}
 #tip{right:calc(var(--sr) + 74px)}
 #dock .dk-main .dk-c{box-shadow:0 0 0 3px var(--greenD),0 0 0 5px #fffaf0,0 0 0 6.5px rgba(58,34,52,.55),0 5px 0 6px rgba(34,18,29,.3)}
-body.edit-mode #dock,body.edit-mode #tip,body.edit-mode #flags{opacity:0;pointer-events:none}
-body.edit-mode #dock button,body.edit-mode #flags .flag{pointer-events:none}
+body.edit-mode #dock,body.edit-mode #tip{opacity:0;pointer-events:none}
+body.edit-mode #dock button{pointer-events:none}
 #editbar{position:fixed;z-index:21;left:0;right:0;margin:0 auto;bottom:calc(var(--sb) + 8px);width:min(560px,calc(100vw - 16px - var(--sl) - var(--sr)));display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:14px;
  background:var(--paper);box-shadow:0 0 0 2px var(--redD),0 8px 20px rgba(30,10,20,.3);animation:sheetIn .2s ease-out}
 #editbar::after{content:'';position:absolute;inset:3px;border:1.5px dashed rgba(163,38,43,.4);border-radius:11px;pointer-events:none}
@@ -822,7 +811,7 @@ body.win-open #btn-sleep,body.card-open #btn-sleep,body.dlg-open #btn-sleep,body
 .pb-r{width:auto;border-radius:24px;display:flex;align-items:center;gap:6px;padding:0 15px 0 11px;font:900 15px var(--font)}
 .t-adm{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:4px 14px 4px 6px;font:900 15px var(--font)}
 .t-adm[hidden]{display:none}.t-adm .ic{width:30px;height:30px}
-body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
+body.admin #story,body.admin #tip{display:none!important}
 #adm{position:fixed;z-index:24;left:calc(var(--sl) + 8px);top:50%;transform:translateY(-50%);width:258px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;padding:23px 8px 8px;border-radius:14px}
 #adm-in{padding:0 5px 10px}
 #adm[hidden]{display:none}
@@ -928,6 +917,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 .hx .hx-w{position:absolute;left:8px;top:3px;width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .hx-u b{position:absolute;left:48px;top:0;font:900 22px/38px var(--font);color:#fff;text-shadow:0 2px 0 rgba(40,20,30,.6),0 0 4px rgba(40,20,30,.5)}
 .hx-u small{position:absolute;right:12px;top:0;font:900 13px/38px var(--font);color:#fff;text-shadow:0 1.5px 0 rgba(40,20,30,.65),0 0 4px rgba(40,20,30,.6)}
+.hx-u.spaet b{color:#ffc9a8;animation:spaet 1.6s ease-in-out infinite}@keyframes spaet{50%{opacity:.55}}
 .hx-u.nacht::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 62% 26%,#fff 0 1.1px,transparent 1.6px),radial-gradient(circle at 66% 55%,#fff 0 .8px,transparent 1.3px),radial-gradient(circle at 70% 24%,#fff 0 .7px,transparent 1.2px)}
 /* rechts im selben Stil */
 .t-coin,.t-cap{border-radius:14px;background:linear-gradient(#4a2d41,#2c1a28);box-shadow:0 0 0 2px #f2c665,0 0 0 4px #3a1a16,0 5px 0 3px rgba(34,18,29,.4)}
@@ -1024,7 +1014,7 @@ body.admin #story,body.admin #flags,body.admin #tip{display:none!important}
 @keyframes pfHuepf{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 @keyframes pfNein{0%,100%{transform:scale(1)}30%{transform:scale(1.5) rotate(-9deg)}65%{transform:scale(1.35) rotate(9deg)}}
 /* In der Einführung nur das Nötige */
-body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tut #flags,body.tut #tip{display:none!important}
+body.tut #dock,body.tut #btn-edit,body.tut:not(.tut-schlafen) #btn-sleep,body.tut #tip{display:none!important}
 body:has(#pop:not([hidden])) #toasts{top:auto;bottom:calc(var(--sb) + 14px)}   /* nicht über dem Levelfenster */
 .eve-ok:not(.da){visibility:hidden}   /* verrät sonst schon beim Zählen den Sieger */
 body:has(#pop:not([hidden])) #toasts .toast:not(:last-child){display:none}   /* nur eine Meldung, sonst verdecken sie die Belohnung */
